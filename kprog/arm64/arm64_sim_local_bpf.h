@@ -256,15 +256,8 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
 #define ARM64_SIM_L_REG_CELL(REG, NAME) [KPROG_ARM64_GPR_CELL(REG)] = &__a64_##NAME,
 #define ARM64_SIM_L_TAG_CELL(REG, NAME) [KPROG_ARM64_GPR_CELL(REG)] = &__a64_##NAME##_tag,
 
-/* Packed tag words retain verifier-known bits across field updates. */
-typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+7U)&~7U)
-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[(__u64)(INDEX)&~7ULL])
-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) \
-    do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)(*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&7U)*8U)); } while (0)
-#define ARM64_SIM_L_TAG_GET(INDEX) \
-    ({ __u8 __a64_tag_result; ARM64_SIM_L_TAG_GET_INTO(__a64_tag_result, (INDEX)); __a64_tag_result; })
-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&7U)*8U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(255ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+#include "../formal/c/VerifierCallShaping.h"
+
 #ifndef ARM64_SIM_STACK_PAYLOAD_WORDS
 #define ARM64_SIM_STACK_PAYLOAD_WORDS KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)
 #endif
@@ -2923,35 +2916,6 @@ ARM64_SIM_CONCAT(__a64_sim_tb_fallthrough_, ID):                             \
 
 #define ARM64_SIM_A64_ADR(REG, ADDRESS)                                    \
 	ARM64_SIM_L_WRITE_REG_PTR_TAG((REG), (void *)(long)(ADDRESS), ARM64_SIM_TAG_CODE)
-
-#define ARM64_SIM_A64_LINK(RETURN_ADDR)                                     \
-	do {                                                               \
-		__a64_lr = (RETURN_ADDR);                                  \
-		ARM64_SIM_A64_ADR(ARM64_X30, __a64_lr);                  \
-	} while (0)
-
-#define ARM64_SIM_A64_CALL(LABEL, RETURN_ADDR)                              \
-	do {                                                               \
-		ARM64_SIM_A64_LINK(RETURN_ADDR);                           \
-		goto LABEL;                                                \
-	} while (0)
-
-#define ARM64_SIM_A64_RET_TO(REG, CASES)                                    \
-	do {                                                               \
-		__a64_lr = ARM64_SIM_L_READ_REG_RAW(REG);                      \
-		if (__a64_lr || ARM64_SIM_L_REG_TAG(REG) != ARM64_SIM_TAG_RETURN) {\
-			if (ARM64_SIM_L_REG_TAG(REG) != ARM64_SIM_TAG_CODE) { \
-				ARM64_SIM_L_REJECT_PC();                         \
-			} else switch (__a64_lr) {                               \
-			CASES                                                   \
-			default: ARM64_SIM_L_REJECT_PC(); break;          \
-			}                                                 \
-		}                                                          \
-		ARM64_SIM_RET();                                          \
-	} while (0)
-
-#define ARM64_SIM_A64_RET_REG(REG) ARM64_SIM_A64_RET_TO((REG), ARM64_SIM_RETURN_CASES)
-#define ARM64_SIM_A64_RET() ARM64_SIM_A64_RET_REG(ARM64_X30)
 
 #define ARM64_SIM_LICENSE() char LICENSE[] SEC("license") = "GPL"
 

@@ -20,6 +20,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
 
 from x86_abi import check_definedness
 import kfunc_codegen
+from verifier_shaping import X86CallReturnShaping
 from verifier_shaping import annotated_fixed_count_ops
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
                               readonly_load_declarations, fault_recovered_load)
@@ -34,6 +35,8 @@ from generated_x86_reg_lane_aux import c_reg_lane_aux
 from generated_x86_specialization import (X86_SPECIALIZATION_AUX_CALL,
                                          X86_SPECIALIZATION_DIRECT_CALL)
 
+
+calls = X86CallReturnShaping(sys.modules[__name__])
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MICRO_PROGRAMS = REPO_ROOT / "micro" / "programs"
@@ -1203,206 +1206,6 @@ def code_address(insn: NativeInsn) -> int | None:
     return None
 
 
-def indirect_targets(insns: list[NativeInsn], exit_addr: int | None = None,
-                     function_starts: set[int] | None = None
-                     ) -> dict[int, frozenset[tuple[str, int]]]:
-    """Join finite reaching definitions on the native CFG, without execution fuel.
-
-    Only literal definitions, code addresses and exact register/stack copies
-    create values. Other writes become unknown, so cycles terminate on a finite
-    lattice of source definitions rather than a guessed iteration bound. This analysis
-    selects dispatch cases; C still dispatches on the actual architectural value.
-    """
-    registers = tuple(dict.fromkeys(info[0] for info in REGS.values()))
-    indices = {reg: i for i, reg in enumerate(registers)}
-    helpers = helper_idents()
-    helper_numbers = {name: number for number, name in helpers.items()}
-    by_addr = {i.addr: i for i in insns}
-    following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
-    starts = sorted(function_starts or {insns[0].addr})
-    owners = {addr: max(start for start in starts if start <= addr) for addr in by_addr}
-    returns: dict[int, set[int]] = {}
-    # The last state component holds full-width RSP-relative spill definitions.
-    # A stack adjustment or call discards them, so offsets never cross frames.
-    states = {insns[0].addr: (None,) * len(registers) + ({},)}
-    queue = deque(states)
-
-    def stack_slot(operand):
-        if re.fullmatch(
-                r"(?:byteptr|wordptr|dwordptr|qwordptr)?"
-                r"\[rsp(?:[+-](?:0x[0-9a-f]+|[0-9]+))?\]",
-                operand.replace(" ", "").lower()):
-            return mem_disp(operand)
-        return None
-
-    def read(state, operand):
-        if is_mem(operand):
-            slot = stack_slot(operand)
-            return state[-1].get(slot) if operand_width(operand) == 64 else None
-        reg = reg_info(operand)
-        if reg is None:
-            return None
-        values = state[indices[reg[0]]]
-        if values is None or reg[1] == 64:
-            return values
-        if any(kind == "code" for kind, value in values):
-            return None
-        return frozenset((kind, (value >> reg[2]) & ((1 << reg[1]) - 1))
-                         for kind, value in values)
-
-    def joined(a, b):
-        return None if a is None or b is None else a | b
-
-    def push(target, state):
-        if target == exit_addr:
-            return
-        if target not in by_addr:
-            raise ValueError(f"native CFG target 0x{target:x} is not an instruction")
-        old = states.get(target)
-        merged = state if old is None else (
-            tuple(joined(a, b) for a, b in zip(old[:-1], state[:-1])) +
-            ({slot: joined(old[-1][slot], state[-1][slot])
-              for slot in old[-1].keys() & state[-1].keys()},))
-        if merged != old:
-            states[target] = merged
-            queue.append(target)
-
-    def call_edge(target, addr, state):
-        push(target, state[:-1] + ({},))
-        continuation = following[addr]
-        destinations = returns.setdefault(owners[target], set())
-        if continuation not in destinations:
-            destinations.add(continuation)
-            queue.extend(a for a in states if by_addr[a].mnemonic == "ret"
-                         and owners[a] == owners[target])
-
-    while queue:
-        addr = queue.popleft()
-        insn = by_addr[addr]
-        op, args = insn.mnemonic, insn.operands
-        incoming = states[addr]
-        outgoing = list(incoming)
-        outgoing[-1] = dict(incoming[-1])
-        dst = reg_info(args[0]) if args else None
-        if dst and op not in {"cmp", "test", "bt", "push", "jmp", "call"}:
-            outgoing[indices[dst[0]]] = None
-        implicit = []
-        if op in {"mul", "imul", "div", "idiv"} and len(args) == 1:
-            implicit = ["X86_RAX", "X86_RDX"]
-        elif op in {"cqo", "cdq", "cwd"}:
-            implicit = ["X86_RDX"]
-        elif op == "cdqe":
-            implicit = ["X86_RAX"]
-        elif op == "rep":
-            implicit = (["X86_RDI", "X86_RCX"] if args and
-                        args[0].startswith("stos ") else
-                        ["X86_RSI", "X86_RDI", "X86_RCX"])
-        elif op in {"xchg", "xadd", "mulx"}:
-            implicit = [canonical_reg(a) for a in args[:2]]
-        elif op == "cmpxchg":
-            implicit = ["X86_RAX"]
-        for reg in implicit:
-            if reg is not None:
-                outgoing[indices[reg]] = None
-        if ("X86_RSP" in implicit or (dst and dst[0] == "X86_RSP" and
-             op not in {"cmp", "test", "bt", "jmp", "call", "push"}) or
-                op in {"push", "pop", "enter", "leave", "rep", "stos", "movs"}):
-            outgoing[-1].clear()
-        if args and is_mem(args[0]) and op in {"mov", "movabs"}:
-            slot = stack_slot(args[0])
-            if slot is None:
-                outgoing[-1].clear()
-            else:
-                width = operand_width(args[0]) // 8
-                outgoing[-1] = {offset: value for offset, value in outgoing[-1].items()
-                                if offset + 8 <= slot or slot + width <= offset}
-                value = read(incoming, args[1])
-                if width == 8 and value is not None:
-                    outgoing[-1][slot] = value
-        elif any(is_mem(arg) for arg in args) and op not in {
-                "mov", "movabs", "lea", "cmp", "test", "bt", "jmp", "call"}:
-            # Includes RMW and implicit/second-operand writes; unknown aliases
-            # cannot leave an old spill definition live.
-            outgoing[-1].clear()
-        if dst and op in {"mov", "movabs"} and dst[1] in {32, 64}:
-            value = None
-            if insn.code_table is not None:
-                value = frozenset(('code', target) for _, target in insn.code_table)
-            elif insn.map_table is not None:
-                pass  # A selected capability is not a scalar/code address.
-            elif is_int(args[1]):
-                value = frozenset({("scalar", parse_int(args[1]) & ((1 << dst[1]) - 1))})
-            elif insn.reloc_symbol in helper_numbers:
-                value = frozenset({("scalar", helper_numbers[insn.reloc_symbol])})
-            elif reg_info(args[1]) or is_mem(args[1]):
-                value = read(incoming, args[1])
-            if dst[1] == 32 and value is not None:
-                value = None if any(k == "code" for k, v in value) else frozenset(
-                    (k, v & 0xffffffff) for k, v in value)
-            outgoing[indices[dst[0]]] = value
-        elif dst and op.startswith("cmov") and dst[1] == 64:
-            outgoing[indices[dst[0]]] = joined(read(incoming, args[0]), read(incoming, args[1]))
-        elif dst and code_address(insn) in by_addr and dst[1] == 64:
-            outgoing[indices[dst[0]]] = frozenset({("code", code_address(insn))})
-        outgoing = tuple(outgoing)
-        indirect = is_indirect_branch(insn)
-        if indirect:
-            values = read(incoming, args[0])
-            if values is not None:
-                for kind, target in values:
-                    if kind == "code":
-                        if op == "call":
-                            call_edge(target, addr, outgoing)
-                        else:
-                            push(target, outgoing)
-            helper_call = values is not None and any(k == "scalar" for k, v in values)
-        else:
-            helper_call = op == "call" and (insn.kernel_function is not None or is_helper_symbol(insn.reloc_symbol) or
-                                             insn.reloc_symbol in {"memcpy", "memset"})
-            if op in {"jmp", "call"} and not helper_call:
-                target = insn.reloc_target if insn.reloc_target is not None else branch_target(args[0])
-                if op == "call":
-                    call_edge(target, addr, outgoing)
-                else:
-                    push(target, outgoing)
-        if op == "ret":
-            # Join return contexts of this callee; don't assume ABI preservation.
-            for target in returns.get(owners[addr], set()):
-                push(target, outgoing[:-1] + ({},))
-        elif helper_call:
-            clobbered = list(outgoing)
-            clobbered[-1] = {}
-            for reg in ("RAX", "RCX", "RDX", "RSI", "RDI", "R8", "R9", "R10", "R11"):
-                clobbered[indices["X86_" + reg]] = None
-            if addr in following:
-                push(following[addr], tuple(clobbered))
-        elif op not in {"jmp", "call"}:
-            if op in CC_AUX and op.startswith("j"):
-                push(insn.reloc_target if insn.reloc_target is not None
-                     else branch_target(args[0]), outgoing)
-            if addr in following:
-                push(following[addr], outgoing)
-
-    targets = {}
-    for insn in insns:
-        if not is_indirect_branch(insn):
-            continue
-        if insn.addr not in states:
-            continue
-        values = read(states[insn.addr], insn.operands[0])
-        if values is None:
-            raise ValueError(f"unresolved finite indirect target at 0x{insn.addr:x}: {insn.raw}")
-        for kind, target in values:
-            if kind == "code" and target in by_addr:
-                continue
-            if insn.mnemonic == "call" and kind == "scalar" and target in helpers:
-                continue
-            raise ValueError(f"invalid indirect target {kind}:0x{target:x} at 0x{insn.addr:x}")
-        targets[insn.addr] = values
-    return targets
-
-
-
 def append_step(lines: list[str], insn: NativeInsn, indent: str = "\t",
                 step_macro: str = "X86_SIM_RUN_OP",
                 rodata_idents: dict[str, str] | None = None) -> None:
@@ -1449,194 +1252,6 @@ def append_encoded_step(lines: list[str], encoded: EncodedInsn,
         f"{encoded.op}, {encoded.dst}, {encoded.src}, "
         f"{encoded.flags}, {encoded.aux}, {encoded.imm});"
     )
-
-
-def append_indirect(lines: list[str], insn: NativeInsn,
-                    targets: frozenset[tuple[str, int]], next_addr: int | None,
-                    indent: str) -> None:
-    reg = reg_info(insn.operands[0])
-    if reg is None or reg[1] != 64:
-        raise ValueError(f"indirect target needs a 64-bit register: {insn.raw}")
-    helpers = helper_idents()
-    lines.extend([f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */",
-                  f"{indent}{{",
-                  f"{indent}\t__u64 __x86_target = X86_SIM_L_READ_REG({reg[0]});",
-                  f"{indent}\tswitch (X86_SIM_L_REG_TAG({reg[0]})) {{"])
-    for kind, tag in (("code", "X86_SIM_TAG_CODE"), ("scalar", "X86_SIM_TAG_SCALAR"),
-                      ("scalar", "X86_SIM_TAG_HELPER_ID")):
-        choices = sorted(target for k, target in targets if k == kind)
-        if not choices:
-            continue
-        lines.extend([f"{indent}\tcase {tag}:", f"{indent}\t\tswitch (__x86_target) {{"])
-        for target in choices:
-            if kind == "code":
-                if insn.mnemonic == "call":
-                    if next_addr is None:
-                        raise ValueError(f"missing CALL continuation: {insn.raw}")
-                    action = f"X86_SIM_X86_CALL(x86_l_{target:x}, 0x{next_addr:x}ULL);"
-                else:
-                    action = f"goto x86_l_{target:x};"
-            else:
-                action = f"X86_SIM_RUN_OP(X86_OP_CALL_HELPER, 0, 0, 0, 0, X86_SIM_HELPER_{helpers[target]}); break;"
-            lines.append(f"{indent}\t\tcase 0x{target:x}ULL: {action}")
-        lines.extend([f"{indent}\t\tdefault: __x86_sim_unresolved_indirect_target();",
-                      f"{indent}\t\t}}", f"{indent}\t\tbreak;"])
-    lines.extend([f"{indent}\tdefault: __x86_sim_unresolved_indirect_target();",
-                  f"{indent}\t}}", f"{indent}}}"])
-
-
-def append_branch_or_ret(lines: list[str], insn: NativeInsn, addrs: set[int],
-                         indent: str = "\t", next_addr: int | None = None,
-                         call_functions: dict[int, str] | None = None,
-                         subroutine: bool = False,
-                         step_macro: str = "X86_SIM_RUN_OP",
-                         ret_statement: str = "X86_SIM_X86_RET();",
-                         return_targets: set[int] | None = None,
-                         rodata_idents: dict[str, str] | None = None,
-                         targets: dict[int, frozenset[tuple[str, int]]] | None = None) -> None:
-    branch_macro = "X86_SIM_X86_SUB_JCC" if subroutine else "X86_SIM_X86_JCC"
-    jump_macro = "X86_SIM_X86_SUB_JMP" if subroutine else "X86_SIM_X86_JMP"
-    return_targets = return_targets or set()
-    if insn.map_table is not None:
-        dst, index = (reg_info(operand)[0] for operand in insn.operands)
-        lines.extend([f'{indent}/* Image-bound immutable capability table; private base is dead. */',
-                      f'{indent}switch (X86_SIM_L_READ_REG({index}) << 3) {{'])
-        for offset, value in insn.map_table:
-            if isinstance(value, tuple):
-                is_value, expression = value
-                encoded = enc('X86_OP_MOV_LOAD_MAP_PTR', dst=dst,
-                              aux='X86_MAP_PTR_AUX_VALUE' if is_value else '0', imm=c_ptr_u64(expression))
-            else:
-                encoded = enc('X86_OP_MOV_IMM', dst=dst, imm=c_u64(value))
-            step = f'{step_macro}({encoded.op}, {encoded.dst}, {encoded.src}, {encoded.flags}, {encoded.aux}, {encoded.imm});'
-            lines.append(f'{indent}case {offset}ULL: {step.rstrip(";")}; break;')
-        lines.extend([f'{indent}default: X86_SIM_L_ARCHITECTURAL_FAULT();', f'{indent}}}'])
-        return
-    if insn.code_table is not None:
-        destination, index = [reg_info(operand)[0] for operand in insn.operands]
-        lines.extend([f'{indent}/* Capture image-bound code identity before scheduled instructions. */',
-                      f'{indent}switch (X86_SIM_L_READ_REG({index}) << 2) {{'])
-        for offset, target in insn.code_table:
-            lines.append(f'{indent}case {offset}ULL: X86_SIM_X86_CODE_ADDRESS({destination}, 0x{target:x}ULL); break;')
-        lines.extend([f'{indent}default: __x86_sim_unresolved_indirect_target();', f'{indent}}}'])
-        return
-    if is_indirect_branch(insn):
-        append_indirect(lines, insn, (targets or {}).get(insn.addr, frozenset()), next_addr, indent)
-        return
-    if insn.mnemonic == "call" and insn.kernel_function is not None:
-        lines.extend(kfunc_codegen.call(insn.kernel_function, indent))
-        return
-    if (insn.kernel_function is not None and insn.mnemonic in {"cmp", "test"}
-            and insn.reloc_type and "GOTPCREL" in insn.reloc_type
-            and not insn.symbol_offset and is_mem(insn.operands[0])):
-        width = operand_width(insn.operands[0])
-        rhs = reg_info(insn.operands[1])
-        right = f'X86_SIM_L_READ_REG({rhs[0]})' if rhs else c_u64(parse_int(insn.operands[1]))
-        operator = '-' if insn.mnemonic == 'cmp' else '&'
-        lines.extend([indent + 'do {',
-            indent + f'    __u64 __kf_left = (__u64)(long)&{insn.reloc_symbol};',
-            indent + f'    __u64 __kf_right = {right};',
-            indent + f'    __u64 __kf_value = x86_apply_width(__kf_left {operator} __kf_right, X86_WIDTH_{width});'])
-        if insn.mnemonic == 'cmp':
-            lines.append(indent + f'    X86_SIM_L_SET_SUB_FLAGS(__kf_left, __kf_right, __kf_value, X86_WIDTH_{width});')
-        else:
-            lines.append(indent + f'    X86_SIM_L_SET_LOGIC_FLAGS(__kf_value, X86_WIDTH_{width});')
-        lines.append(indent + '} while (0);')
-        return
-    if insn.mnemonic == "mul":
-        source = reg_info(insn.operands[0]) if len(insn.operands) == 1 else None
-        if source is None or source[1] != 64:
-            raise ValueError(f"unsupported unsigned multiply form: {insn.raw}")
-        lines.extend([f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */",
-                      f"{indent}x86_sim_inline_mul(&__x86_inline_bindings, {source[0]});"])
-        return
-    address = code_address(insn)
-    if address in addrs and reg_info(insn.operands[0])[1] == 64:
-        lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
-        lines.append(f"{indent}X86_SIM_X86_CODE_ADDRESS({reg_info(insn.operands[0])[0]}, 0x{address:x}ULL);")
-        return
-    if insn.mnemonic in CC_AUX and insn.mnemonic.startswith("j"):
-        lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
-        target = (
-            insn.reloc_target
-            if insn.reloc_target is not None
-            else branch_target(insn.operands[0]) if insn.operands else 0
-        )
-        if target in return_targets:
-            lines.append(f"{indent}if (X86_SIM_L_EVAL_CC({CC_AUX[insn.mnemonic]}))")
-            lines.append(f"{indent}\t{ret_statement}")
-            return
-        if target in addrs:
-            lines.append(
-                f"{indent}{branch_macro}({CC_AUX[insn.mnemonic]}, "
-                f"0x{insn.addr:x}, 0x{target:x}, x86_l_{target:x});"
-            )
-        else:
-            raise ValueError(f"unsupported external branch target in {insn.raw}")
-        return
-    if insn.mnemonic == "jmp":
-        if is_helper_symbol(insn.reloc_symbol):
-            # A sibling helper call returns to this function's caller, rather
-            # than the placeholder displacement carried by the proof ELF.
-            encoded = encode(replace(insn, mnemonic="call"), rodata_idents or {})
-            append_encoded_step(lines, encoded, indent, step_macro)
-            lines.append(f"{indent}{ret_statement}")
-            return
-        if len(insn.operands) != 1 or not has_direct_branch_target(insn.operands[0]):
-            raise ValueError(f"unsupported indirect jump target in {insn.raw}")
-        lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
-        target = (
-            insn.reloc_target
-            if insn.reloc_target is not None
-            else branch_target(insn.operands[0]) if insn.operands else 0
-        )
-        if target in return_targets:
-            lines.append(f"{indent}{ret_statement}")
-            return
-        if target in addrs:
-            lines.append(
-                f"{indent}{jump_macro}(0x{insn.addr:x}, 0x{target:x}, "
-                f"x86_l_{target:x});"
-            )
-        else:
-            raise ValueError(f"unsupported external jump target in {insn.raw}")
-        return
-    if insn.mnemonic == "call":
-        lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
-        if is_helper_symbol(insn.reloc_symbol) or insn.reloc_symbol in {"memcpy", "memset"}:
-            encoded = encode(insn, rodata_idents or {})
-            append_encoded_step(lines, encoded, indent, step_macro)
-            return
-        if insn.operands:
-            call_reg = reg_info(insn.operands[0])
-            if call_reg is not None:
-                encoded = encode(insn, rodata_idents or {})
-                append_encoded_step(lines, encoded, indent, step_macro)
-                return
-        target = (
-            insn.reloc_target
-            if insn.reloc_target is not None
-            else branch_target(insn.operands[0]) if insn.operands else 0
-        )
-        if call_functions and target in call_functions:
-            if next_addr is None:
-                raise ValueError(f"cannot compute return address for {insn.raw}")
-            lines.append(
-                f"{indent}X86_SIM_X86_CALL({call_functions[target]}, "
-                f"0x{next_addr:x}ULL);"
-            )
-            return
-        raise ValueError(f"unsupported unresolved call target in {insn.raw}")
-        return
-    if insn.mnemonic == "ud2":
-        lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
-        lines.append(f"{indent}X86_SIM_L_INVALID_OPCODE_FAULT();")
-        return
-    if insn.mnemonic == "ret":
-        lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
-        lines.append(f"{indent}{ret_statement}")
-        return
-    append_step(lines, insn, indent, step_macro, rodata_idents)
 
 
 def program_kind(item: dict) -> str:
@@ -1686,7 +1301,7 @@ def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
     lines = [f"\t/* native subroutine {c_comment(symbol)} */"]
     for insn in insns:
         lines.append(f"x86_l_{insn.addr:x}:")
-        append_branch_or_ret(lines, insn, addrs, subroutine=True,
+        calls.append_branch_or_ret(lines, insn, addrs, subroutine=True,
                              next_addr=next_addrs.get(insn.addr),
                              call_functions=call_functions,
                              step_macro="X86_SIM_RUN_OP",
@@ -1770,7 +1385,7 @@ def render_program(name: str, insns: list[NativeInsn],
                 if not (getattr(data, 'code_relocations', ()) or getattr(data, 'map_relocations', ()) or
                         getattr(data, 'absolute_code_relocations', ())) or name in referenced_after_lowering}
     has_indirect = any(is_indirect_branch(i) for i in all_insns)
-    targets = indirect_targets(all_insns, exit_addr, {
+    targets = calls.indirect_targets(all_insns, exit_addr, {
         insns[0].addr, *(fn[0].addr for fn in subfunctions.values() if fn)
     }) if has_indirect else {}
     native_return_sites = set()
@@ -1923,7 +1538,7 @@ def render_program(name: str, insns: list[NativeInsn],
     for insn in insns:
         label = f"x86_l_{insn.addr:x}"
         lines.append(f"{label}:")
-        append_branch_or_ret(lines, insn, addrs,
+        calls.append_branch_or_ret(lines, insn, addrs,
                              next_addr=next_addrs.get(insn.addr),
                              call_functions=subroutine_label_by_addr,
                              ret_statement=ret_statement,

@@ -1208,7 +1208,7 @@ class Arm64RangeProvenance:
                     and move.addr not in self.incoming and branch.addr not in self.incoming):
                 enc = self.isa.encode(insn, self.rodata_idents, self.reloc_idents)
                 effect = []
-                self.isa.append_insn(effect, move, self.all_addrs, self.next_by_addr.get(move.addr),
+                self.isa.calls.append_insn(effect, move, self.all_addrs, self.next_by_addr.get(move.addr),
                             self.targets_by_addr.get(move.addr), self.rodata_idents, self.reloc_idents)
                 # A register MOV preserves NZCV. Capture both CMP operands
                 # before emitting it, including when it overwrites either.
@@ -1233,7 +1233,7 @@ class Arm64RangeProvenance:
                     and following.operands[2].startswith('x')
                     and self.isa.reg_const(following.operands[2]) == self.isa.reg_const(insn.operands[0])
                     and following.addr == insn.addr + 4):
-                self.isa.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
+                self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
                             self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
                 lines.extend(['    {',
                               f'        __u64 __a64_masked_offset = ARM64_SIM_L_READ_REG({self.isa.reg_const(insn.operands[0])});',
@@ -1515,3 +1515,696 @@ def annotated_fixed_count_ops(insns, *, isa):
             if dst is not None:
                 values.pop(dst, None)
     return out
+
+
+class X86CallReturnShaping:
+    """Pass 5: retain native call targets, continuations and actual-value dispatch."""
+
+    def __init__(self, isa):
+        self.isa = isa
+
+    def indirect_targets(self, insns: list[NativeInsn], exit_addr: int | None = None,
+                         function_starts: set[int] | None = None
+                         ) -> dict[int, frozenset[tuple[str, int]]]:
+        """Join finite reaching definitions on the native CFG, without execution fuel.
+
+        Only literal definitions, code addresses and exact register/stack copies
+        create values. Other writes become unknown, so cycles terminate on a finite
+        lattice of source definitions rather than a guessed iteration bound. This analysis
+        selects dispatch cases; C still dispatches on the actual architectural value.
+        """
+        registers = tuple(dict.fromkeys(info[0] for info in self.isa.REGS.values()))
+        indices = {reg: i for i, reg in enumerate(registers)}
+        helpers = self.isa.helper_idents()
+        helper_numbers = {name: number for number, name in helpers.items()}
+        by_addr = {i.addr: i for i in insns}
+        following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+        starts = sorted(function_starts or {insns[0].addr})
+        owners = {addr: max(start for start in starts if start <= addr) for addr in by_addr}
+        returns: dict[int, set[int]] = {}
+        # The last state component holds full-width RSP-relative spill definitions.
+        # A stack adjustment or call discards them, so offsets never cross frames.
+        states = {insns[0].addr: (None,) * len(registers) + ({},)}
+        queue = self.isa.deque(states)
+
+        def stack_slot(operand):
+            if self.isa.re.fullmatch(
+                    r"(?:byteptr|wordptr|dwordptr|qwordptr)?"
+                    r"\[rsp(?:[+-](?:0x[0-9a-f]+|[0-9]+))?\]",
+                    operand.replace(" ", "").lower()):
+                return self.isa.mem_disp(operand)
+            return None
+
+        def read(state, operand):
+            if self.isa.is_mem(operand):
+                slot = stack_slot(operand)
+                return state[-1].get(slot) if self.isa.operand_width(operand) == 64 else None
+            reg = self.isa.reg_info(operand)
+            if reg is None:
+                return None
+            values = state[indices[reg[0]]]
+            if values is None or reg[1] == 64:
+                return values
+            if any(kind == "code" for kind, value in values):
+                return None
+            return frozenset((kind, (value >> reg[2]) & ((1 << reg[1]) - 1))
+                             for kind, value in values)
+
+        def joined(a, b):
+            return None if a is None or b is None else a | b
+
+        def push(target, state):
+            if target == exit_addr:
+                return
+            if target not in by_addr:
+                raise ValueError(f"native CFG target 0x{target:x} is not an instruction")
+            old = states.get(target)
+            merged = state if old is None else (
+                tuple(joined(a, b) for a, b in zip(old[:-1], state[:-1])) +
+                ({slot: joined(old[-1][slot], state[-1][slot])
+                  for slot in old[-1].keys() & state[-1].keys()},))
+            if merged != old:
+                states[target] = merged
+                queue.append(target)
+
+        def call_edge(target, addr, state):
+            push(target, state[:-1] + ({},))
+            continuation = following[addr]
+            destinations = returns.setdefault(owners[target], set())
+            if continuation not in destinations:
+                destinations.add(continuation)
+                queue.extend(a for a in states if by_addr[a].mnemonic == "ret"
+                             and owners[a] == owners[target])
+
+        while queue:
+            addr = queue.popleft()
+            insn = by_addr[addr]
+            op, args = insn.mnemonic, insn.operands
+            incoming = states[addr]
+            outgoing = list(incoming)
+            outgoing[-1] = dict(incoming[-1])
+            dst = self.isa.reg_info(args[0]) if args else None
+            if dst and op not in {"cmp", "test", "bt", "push", "jmp", "call"}:
+                outgoing[indices[dst[0]]] = None
+            implicit = []
+            if op in {"mul", "imul", "div", "idiv"} and len(args) == 1:
+                implicit = ["X86_RAX", "X86_RDX"]
+            elif op in {"cqo", "cdq", "cwd"}:
+                implicit = ["X86_RDX"]
+            elif op == "cdqe":
+                implicit = ["X86_RAX"]
+            elif op == "rep":
+                implicit = (["X86_RDI", "X86_RCX"] if args and
+                            args[0].startswith("stos ") else
+                            ["X86_RSI", "X86_RDI", "X86_RCX"])
+            elif op in {"xchg", "xadd", "mulx"}:
+                implicit = [self.isa.canonical_reg(a) for a in args[:2]]
+            elif op == "cmpxchg":
+                implicit = ["X86_RAX"]
+            for reg in implicit:
+                if reg is not None:
+                    outgoing[indices[reg]] = None
+            if ("X86_RSP" in implicit or (dst and dst[0] == "X86_RSP" and
+                 op not in {"cmp", "test", "bt", "jmp", "call", "push"}) or
+                    op in {"push", "pop", "enter", "leave", "rep", "stos", "movs"}):
+                outgoing[-1].clear()
+            if args and self.isa.is_mem(args[0]) and op in {"mov", "movabs"}:
+                slot = stack_slot(args[0])
+                if slot is None:
+                    outgoing[-1].clear()
+                else:
+                    width = self.isa.operand_width(args[0]) // 8
+                    outgoing[-1] = {offset: value for offset, value in outgoing[-1].items()
+                                    if offset + 8 <= slot or slot + width <= offset}
+                    value = read(incoming, args[1])
+                    if width == 8 and value is not None:
+                        outgoing[-1][slot] = value
+            elif any(self.isa.is_mem(arg) for arg in args) and op not in {
+                    "mov", "movabs", "lea", "cmp", "test", "bt", "jmp", "call"}:
+                # Includes RMW and implicit/second-operand writes; unknown aliases
+                # cannot leave an old spill definition live.
+                outgoing[-1].clear()
+            if dst and op in {"mov", "movabs"} and dst[1] in {32, 64}:
+                value = None
+                if insn.code_table is not None:
+                    value = frozenset(('code', target) for _, target in insn.code_table)
+                elif insn.map_table is not None:
+                    pass  # A selected capability is not a scalar/code address.
+                elif self.isa.is_int(args[1]):
+                    value = frozenset({("scalar", self.isa.parse_int(args[1]) & ((1 << dst[1]) - 1))})
+                elif insn.reloc_symbol in helper_numbers:
+                    value = frozenset({("scalar", helper_numbers[insn.reloc_symbol])})
+                elif self.isa.reg_info(args[1]) or self.isa.is_mem(args[1]):
+                    value = read(incoming, args[1])
+                if dst[1] == 32 and value is not None:
+                    value = None if any(k == "code" for k, v in value) else frozenset(
+                        (k, v & 0xffffffff) for k, v in value)
+                outgoing[indices[dst[0]]] = value
+            elif dst and op.startswith("cmov") and dst[1] == 64:
+                outgoing[indices[dst[0]]] = joined(read(incoming, args[0]), read(incoming, args[1]))
+            elif dst and self.isa.code_address(insn) in by_addr and dst[1] == 64:
+                outgoing[indices[dst[0]]] = frozenset({("code", self.isa.code_address(insn))})
+            outgoing = tuple(outgoing)
+            indirect = self.isa.is_indirect_branch(insn)
+            if indirect:
+                values = read(incoming, args[0])
+                if values is not None:
+                    for kind, target in values:
+                        if kind == "code":
+                            if op == "call":
+                                call_edge(target, addr, outgoing)
+                            else:
+                                push(target, outgoing)
+                helper_call = values is not None and any(k == "scalar" for k, v in values)
+            else:
+                helper_call = op == "call" and (insn.kernel_function is not None or self.isa.is_helper_symbol(insn.reloc_symbol) or
+                                                 insn.reloc_symbol in {"memcpy", "memset"})
+                if op in {"jmp", "call"} and not helper_call:
+                    target = insn.reloc_target if insn.reloc_target is not None else self.isa.branch_target(args[0])
+                    if op == "call":
+                        call_edge(target, addr, outgoing)
+                    else:
+                        push(target, outgoing)
+            if op == "ret":
+                # Join return contexts of this callee; don't assume ABI preservation.
+                for target in returns.get(owners[addr], set()):
+                    push(target, outgoing[:-1] + ({},))
+            elif helper_call:
+                clobbered = list(outgoing)
+                clobbered[-1] = {}
+                for reg in ("RAX", "RCX", "RDX", "RSI", "RDI", "R8", "R9", "R10", "R11"):
+                    clobbered[indices["X86_" + reg]] = None
+                if addr in following:
+                    push(following[addr], tuple(clobbered))
+            elif op not in {"jmp", "call"}:
+                if op in self.isa.CC_AUX and op.startswith("j"):
+                    push(insn.reloc_target if insn.reloc_target is not None
+                         else self.isa.branch_target(args[0]), outgoing)
+                if addr in following:
+                    push(following[addr], outgoing)
+
+        targets = {}
+        for insn in insns:
+            if not self.isa.is_indirect_branch(insn):
+                continue
+            if insn.addr not in states:
+                continue
+            values = read(states[insn.addr], insn.operands[0])
+            if values is None:
+                raise ValueError(f"unresolved finite indirect target at 0x{insn.addr:x}: {insn.raw}")
+            for kind, target in values:
+                if kind == "code" and target in by_addr:
+                    continue
+                if insn.mnemonic == "call" and kind == "scalar" and target in helpers:
+                    continue
+                raise ValueError(f"invalid indirect target {kind}:0x{target:x} at 0x{insn.addr:x}")
+            targets[insn.addr] = values
+        return targets
+
+    def append_indirect(self, lines: list[str], insn: NativeInsn,
+                        targets: frozenset[tuple[str, int]], next_addr: int | None,
+                        indent: str) -> None:
+        reg = self.isa.reg_info(insn.operands[0])
+        if reg is None or reg[1] != 64:
+            raise ValueError(f"indirect target needs a 64-bit register: {insn.raw}")
+        helpers = self.isa.helper_idents()
+        lines.extend([f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */",
+                      f"{indent}{{",
+                      f"{indent}\t__u64 __x86_target = X86_SIM_L_READ_REG({reg[0]});",
+                      f"{indent}\tswitch (X86_SIM_L_REG_TAG({reg[0]})) {{"])
+        for kind, tag in (("code", "X86_SIM_TAG_CODE"), ("scalar", "X86_SIM_TAG_SCALAR"),
+                          ("scalar", "X86_SIM_TAG_HELPER_ID")):
+            choices = sorted(target for k, target in targets if k == kind)
+            if not choices:
+                continue
+            lines.extend([f"{indent}\tcase {tag}:", f"{indent}\t\tswitch (__x86_target) {{"])
+            for target in choices:
+                if kind == "code":
+                    if insn.mnemonic == "call":
+                        if next_addr is None:
+                            raise ValueError(f"missing CALL continuation: {insn.raw}")
+                        action = f"X86_SIM_X86_CALL(x86_l_{target:x}, 0x{next_addr:x}ULL);"
+                    else:
+                        action = f"goto x86_l_{target:x};"
+                else:
+                    action = f"X86_SIM_RUN_OP(X86_OP_CALL_HELPER, 0, 0, 0, 0, X86_SIM_HELPER_{helpers[target]}); break;"
+                lines.append(f"{indent}\t\tcase 0x{target:x}ULL: {action}")
+            lines.extend([f"{indent}\t\tdefault: __x86_sim_unresolved_indirect_target();",
+                          f"{indent}\t\t}}", f"{indent}\t\tbreak;"])
+        lines.extend([f"{indent}\tdefault: __x86_sim_unresolved_indirect_target();",
+                      f"{indent}\t}}", f"{indent}}}"])
+
+    def append_branch_or_ret(self, lines: list[str], insn: NativeInsn, addrs: set[int],
+                             indent: str = "\t", next_addr: int | None = None,
+                             call_functions: dict[int, str] | None = None,
+                             subroutine: bool = False,
+                             step_macro: str = "X86_SIM_RUN_OP",
+                             ret_statement: str = "X86_SIM_X86_RET();",
+                             return_targets: set[int] | None = None,
+                             rodata_idents: dict[str, str] | None = None,
+                             targets: dict[int, frozenset[tuple[str, int]]] | None = None) -> None:
+        branch_macro = "X86_SIM_X86_SUB_JCC" if subroutine else "X86_SIM_X86_JCC"
+        jump_macro = "X86_SIM_X86_SUB_JMP" if subroutine else "X86_SIM_X86_JMP"
+        return_targets = return_targets or set()
+        if insn.map_table is not None:
+            dst, index = (self.isa.reg_info(operand)[0] for operand in insn.operands)
+            lines.extend([f'{indent}/* Image-bound immutable capability table; private base is dead. */',
+                          f'{indent}switch (X86_SIM_L_READ_REG({index}) << 3) {{'])
+            for offset, value in insn.map_table:
+                if isinstance(value, tuple):
+                    is_value, expression = value
+                    encoded = self.isa.enc('X86_OP_MOV_LOAD_MAP_PTR', dst=dst,
+                                  aux='X86_MAP_PTR_AUX_VALUE' if is_value else '0', imm=self.isa.c_ptr_u64(expression))
+                else:
+                    encoded = self.isa.enc('X86_OP_MOV_IMM', dst=dst, imm=self.isa.c_u64(value))
+                step = f'{step_macro}({encoded.op}, {encoded.dst}, {encoded.src}, {encoded.flags}, {encoded.aux}, {encoded.imm});'
+                lines.append(f'{indent}case {offset}ULL: {step.rstrip(";")}; break;')
+            lines.extend([f'{indent}default: X86_SIM_L_ARCHITECTURAL_FAULT();', f'{indent}}}'])
+            return
+        if insn.code_table is not None:
+            destination, index = [self.isa.reg_info(operand)[0] for operand in insn.operands]
+            lines.extend([f'{indent}/* Capture image-bound code identity before scheduled instructions. */',
+                          f'{indent}switch (X86_SIM_L_READ_REG({index}) << 2) {{'])
+            for offset, target in insn.code_table:
+                lines.append(f'{indent}case {offset}ULL: X86_SIM_X86_CODE_ADDRESS({destination}, 0x{target:x}ULL); break;')
+            lines.extend([f'{indent}default: __x86_sim_unresolved_indirect_target();', f'{indent}}}'])
+            return
+        if self.isa.is_indirect_branch(insn):
+            self.append_indirect(lines, insn, (targets or {}).get(insn.addr, frozenset()), next_addr, indent)
+            return
+        if insn.mnemonic == "call" and insn.kernel_function is not None:
+            lines.extend(self.isa.kfunc_codegen.call(insn.kernel_function, indent))
+            return
+        if (insn.kernel_function is not None and insn.mnemonic in {"cmp", "test"}
+                and insn.reloc_type and "GOTPCREL" in insn.reloc_type
+                and not insn.symbol_offset and self.isa.is_mem(insn.operands[0])):
+            width = self.isa.operand_width(insn.operands[0])
+            rhs = self.isa.reg_info(insn.operands[1])
+            right = f'X86_SIM_L_READ_REG({rhs[0]})' if rhs else self.isa.c_u64(self.isa.parse_int(insn.operands[1]))
+            operator = '-' if insn.mnemonic == 'cmp' else '&'
+            lines.extend([indent + 'do {',
+                indent + f'    __u64 __kf_left = (__u64)(long)&{insn.reloc_symbol};',
+                indent + f'    __u64 __kf_right = {right};',
+                indent + f'    __u64 __kf_value = x86_apply_width(__kf_left {operator} __kf_right, X86_WIDTH_{width});'])
+            if insn.mnemonic == 'cmp':
+                lines.append(indent + f'    X86_SIM_L_SET_SUB_FLAGS(__kf_left, __kf_right, __kf_value, X86_WIDTH_{width});')
+            else:
+                lines.append(indent + f'    X86_SIM_L_SET_LOGIC_FLAGS(__kf_value, X86_WIDTH_{width});')
+            lines.append(indent + '} while (0);')
+            return
+        if insn.mnemonic == "mul":
+            source = self.isa.reg_info(insn.operands[0]) if len(insn.operands) == 1 else None
+            if source is None or source[1] != 64:
+                raise ValueError(f"unsupported unsigned multiply form: {insn.raw}")
+            lines.extend([f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */",
+                          f"{indent}x86_sim_inline_mul(&__x86_inline_bindings, {source[0]});"])
+            return
+        address = self.isa.code_address(insn)
+        if address in addrs and self.isa.reg_info(insn.operands[0])[1] == 64:
+            lines.append(f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */")
+            lines.append(f"{indent}X86_SIM_X86_CODE_ADDRESS({self.isa.reg_info(insn.operands[0])[0]}, 0x{address:x}ULL);")
+            return
+        if insn.mnemonic in self.isa.CC_AUX and insn.mnemonic.startswith("j"):
+            lines.append(f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */")
+            target = (
+                insn.reloc_target
+                if insn.reloc_target is not None
+                else self.isa.branch_target(insn.operands[0]) if insn.operands else 0
+            )
+            if target in return_targets:
+                lines.append(f"{indent}if (X86_SIM_L_EVAL_CC({self.isa.CC_AUX[insn.mnemonic]}))")
+                lines.append(f"{indent}\t{ret_statement}")
+                return
+            if target in addrs:
+                lines.append(
+                    f"{indent}{branch_macro}({self.isa.CC_AUX[insn.mnemonic]}, "
+                    f"0x{insn.addr:x}, 0x{target:x}, x86_l_{target:x});"
+                )
+            else:
+                raise ValueError(f"unsupported external branch target in {insn.raw}")
+            return
+        if insn.mnemonic == "jmp":
+            if self.isa.is_helper_symbol(insn.reloc_symbol):
+                # A sibling helper call returns to this function's caller, rather
+                # than the placeholder displacement carried by the proof ELF.
+                encoded = self.isa.encode(self.isa.replace(insn, mnemonic="call"), rodata_idents or {})
+                self.isa.append_encoded_step(lines, encoded, indent, step_macro)
+                lines.append(f"{indent}{ret_statement}")
+                return
+            if len(insn.operands) != 1 or not self.isa.has_direct_branch_target(insn.operands[0]):
+                raise ValueError(f"unsupported indirect jump target in {insn.raw}")
+            lines.append(f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */")
+            target = (
+                insn.reloc_target
+                if insn.reloc_target is not None
+                else self.isa.branch_target(insn.operands[0]) if insn.operands else 0
+            )
+            if target in return_targets:
+                lines.append(f"{indent}{ret_statement}")
+                return
+            if target in addrs:
+                lines.append(
+                    f"{indent}{jump_macro}(0x{insn.addr:x}, 0x{target:x}, "
+                    f"x86_l_{target:x});"
+                )
+            else:
+                raise ValueError(f"unsupported external jump target in {insn.raw}")
+            return
+        if insn.mnemonic == "call":
+            lines.append(f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */")
+            if self.isa.is_helper_symbol(insn.reloc_symbol) or insn.reloc_symbol in {"memcpy", "memset"}:
+                encoded = self.isa.encode(insn, rodata_idents or {})
+                self.isa.append_encoded_step(lines, encoded, indent, step_macro)
+                return
+            if insn.operands:
+                call_reg = self.isa.reg_info(insn.operands[0])
+                if call_reg is not None:
+                    encoded = self.isa.encode(insn, rodata_idents or {})
+                    self.isa.append_encoded_step(lines, encoded, indent, step_macro)
+                    return
+            target = (
+                insn.reloc_target
+                if insn.reloc_target is not None
+                else self.isa.branch_target(insn.operands[0]) if insn.operands else 0
+            )
+            if call_functions and target in call_functions:
+                if next_addr is None:
+                    raise ValueError(f"cannot compute return address for {insn.raw}")
+                lines.append(
+                    f"{indent}X86_SIM_X86_CALL({call_functions[target]}, "
+                    f"0x{next_addr:x}ULL);"
+                )
+                return
+            raise ValueError(f"unsupported unresolved call target in {insn.raw}")
+            return
+        if insn.mnemonic == "ud2":
+            lines.append(f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */")
+            lines.append(f"{indent}X86_SIM_L_INVALID_OPCODE_FAULT();")
+            return
+        if insn.mnemonic == "ret":
+            lines.append(f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */")
+            lines.append(f"{indent}{ret_statement}")
+            return
+        self.isa.append_step(lines, insn, indent, step_macro, rodata_idents)
+
+
+class Arm64CallReturnShaping:
+    """Pass 5: retain native call targets, continuations and actual-value dispatch."""
+
+    def __init__(self, isa):
+        self.isa = isa
+
+    def indirect_targets(self, insns: list[NativeInsn]) -> dict[int, frozenset[tuple[str, int]]]:
+        """Finite reaching constants, joined over the native CFG, never last-seen guesses.
+
+        This is specialization analysis, not an executable ISA reference. Unknown
+        values stay unknown; every emitted dispatch also checks the actual value.
+        Code pointers are offsets in the same local code space as call/ret labels.
+        """
+        by_addr = {i.addr: i for i in insns}
+        next_addr = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+        # An adjacent CMP fact is usable only if every edge executes that CMP.
+        entries = {self.isa.branch_target(i.operands[-1]) for i in insns
+                   if i.mnemonic in {"b", "cbz", "cbnz", "tbz", "tbnz"}
+                   or i.mnemonic.startswith("b.")}
+        entries |= {self.isa.branch_target(i.operands[1]) for i in insns if i.mnemonic == "adr"}
+        entries |= {self.isa.branch_target(i.operands[0]) for i in insns
+                    if i.mnemonic == "bl" and not i.reloc_symbol}
+        entries |= {next_addr[i.addr] for i in insns if i.mnemonic in {"bl", "blr"}}
+        states = {insns[0].addr: (None,) * 31}
+        queue = self.isa.deque([insns[0].addr])
+        # Scalars come only from literal definitions; arithmetic is not guessed.
+        def read(state, reg):
+            index = self.isa.target_register(reg)
+            if reg in {"xzr", "wzr"}:
+                return frozenset({("scalar", 0)})
+            return state[index] if index is not None else None
+
+        def joined(left, right):
+            return None if left is None or right is None else left | right
+
+        def push(addr, state):
+            if addr not in by_addr:
+                raise ValueError(f"branch target 0x{addr:x} is outside the linked program")
+            old = states.get(addr)
+            merged = state if old is None else tuple(joined(a, b) for a, b in zip(old, state))
+            if old != merged:
+                states[addr] = merged
+                queue.append(addr)
+
+        while queue:
+            addr = queue.popleft()
+            insn = by_addr[addr]
+            op, args = insn.mnemonic, insn.operands
+            incoming = states[addr]
+            outgoing = list(incoming)
+            if op in self.isa.GPR_WRITE_OPS or op == "adr":
+                written = [args[0]]
+                if op == "ldp":
+                    written.append(args[1])
+                for reg in written:
+                    index = self.isa.target_register(reg)
+                    if index is not None:
+                        outgoing[index] = None
+            if op == "mov":
+                index = self.isa.target_register(args[0])
+                if index is not None:
+                    if args[1].startswith("#"):
+                        value = self.isa.parse_shifted_imm(args, 1) & ((1 << (self.isa.reg_width(args[0]) * 8)) - 1)
+                        outgoing[index] = frozenset({("scalar", value)})
+                    else:
+                        values = read(incoming, args[1])
+                        if self.isa.reg_width(args[0]) == 8:
+                            outgoing[index] = values
+                        elif values is not None and all(k == "scalar" for k, v in values):
+                            outgoing[index] = frozenset((k, v & 0xffffffff) for k, v in values)
+            elif op == "adr":
+                index = self.isa.target_register(args[0])
+                if index is not None:
+                    outgoing[index] = frozenset({("code", self.isa.branch_target(args[1]))})
+            elif op == "csel" and self.isa.reg_width(args[0]) == 8:
+                index = self.isa.target_register(args[0])
+                if index is not None:
+                    outgoing[index] = joined(read(incoming, args[1]), read(incoming, args[2]))
+            # Pre/post-index loads and stores also write their address register.
+            for position, arg in enumerate(args):
+                if arg.startswith("[") and (arg.endswith("!") or position + 1 < len(args)):
+                    base = self.isa.split_operands(arg.removeprefix("[").split("]", 1)[0])[0]
+                    index = self.isa.target_register(base)
+                    if index is not None:
+                        outgoing[index] = None
+            if op in {"bl", "blr"}:
+                # AAPCS caller-saved registers cannot retain an old helper ID.
+                outgoing[:19] = [None] * 19
+                outgoing[30] = None
+                if op == "bl" and not insn.reloc_symbol:
+                    callee = list(incoming)
+                    callee[30] = frozenset({("code", next_addr[addr])})
+                    push(self.isa.branch_target(args[0]), tuple(callee))
+            if op == "b" and self.isa.is_kfunc_symbol(insn.reloc_symbol):
+                continue
+            if op == "b":
+                push(self.isa.branch_target(args[0]), tuple(outgoing))
+            elif op.startswith("b.") or op in {"cbz", "cbnz", "tbz", "tbnz"}:
+                taken, fallthrough = tuple(outgoing), tuple(outgoing)
+                previous = by_addr.get(addr - 4)
+                # This fact comes from the actual hardware CMP/branch pair. In
+                # particular, Cilium reuses a map value proven ==1 as helper ID1.
+                if (op in {'b.eq', 'b.ne'} and addr not in entries and previous is not None
+                        and previous.mnemonic == 'cmp' and self.isa.reg_width(previous.operands[0]) == 8
+                        and previous.operands[1].startswith('#')):
+                    index = self.isa.target_register(previous.operands[0])
+                    if index is not None:
+                        equal = list(outgoing)
+                        equal[index] = frozenset({('scalar', self.isa.parse_shifted_imm(previous.operands, 1))})
+                        if op == 'b.eq':
+                            taken = tuple(equal)
+                        else:
+                            fallthrough = tuple(equal)
+                push(self.isa.branch_target(args[-1]), taken)
+                if addr in next_addr:
+                    push(next_addr[addr], fallthrough)
+            elif op in {"br", "blr"}:
+                values = read(incoming, args[0])
+                if values is not None:
+                    for kind, target in values:
+                        if kind == "code":
+                            callee = list(incoming)
+                            if op == "blr":
+                                callee[30] = frozenset({("code", next_addr[addr])})
+                            push(target, tuple(callee))
+                if op == "blr" and addr in next_addr:
+                    push(next_addr[addr], tuple(outgoing))
+            elif op != "ret" and addr in next_addr:
+                push(next_addr[addr], tuple(outgoing))
+
+        targets = {}
+        for insn in insns:
+            if insn.mnemonic not in {"br", "blr"}:
+                continue
+            if insn.addr not in states:
+                # The instructions remain emitted; LLVM removes unreachable labels.
+                continue
+            values = read(states[insn.addr], insn.operands[0])
+            if values is None:
+                raise ValueError(f"unbounded indirect target at 0x{insn.addr:x}: {insn.raw}")
+            for kind, target in values:
+                if kind == "code" and target in by_addr:
+                    continue
+                if kind == "scalar" and target in self.isa.HELPER_IDENTS:
+                    continue
+                raise ValueError(f"invalid indirect target {kind}:0x{target:x} at 0x{insn.addr:x}")
+            targets[insn.addr] = values
+        return targets
+
+    def return_targets(self, insns, indirect):
+        """Call-site continuations reaching each return, excluding callee CFGs.
+
+        Each emitted return still tests actual LR. This removes impossible
+        cross-subroutine edges from the global return ladder, not value checks.
+        """
+        by_addr = {i.addr: i for i in insns}
+        following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+        callers = {insns[0].addr: set()}
+        for i in insns:
+            targets = ({self.isa.branch_target(i.operands[0])} if i.mnemonic == 'bl' and not i.reloc_symbol
+                       else {v for k, v in indirect.get(i.addr, ()) if k == 'code'}
+                       if i.mnemonic == 'blr' else set())
+            for target in targets:
+                callers.setdefault(target, set()).add(following[i.addr])
+        returns = {i.addr: set() for i in insns if i.mnemonic in {'ret', 'br'}
+                   or (i.mnemonic == 'b' and self.isa.is_kfunc_symbol(i.reloc_symbol))}
+        for entry, continuations in callers.items():
+            pending, seen = [entry], set()
+            while pending:
+                addr = pending.pop()
+                if addr in seen:
+                    continue
+                seen.add(addr)
+                i = by_addr[addr]
+                op = i.mnemonic
+                external_tail = op == 'b' and self.isa.is_kfunc_symbol(i.reloc_symbol)
+                if op in {'ret', 'br'} or external_tail:
+                    returns.setdefault(addr, set()).update(continuations)
+                if op == 'ret' or external_tail:
+                    continue
+                if op == 'br':
+                    pending.extend(v for k, v in indirect.get(addr, ()) if k == 'code')
+                    continue
+                if op == 'b' or op.startswith('b.') or op in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                    pending.append(self.isa.branch_target(i.operands[-1]))
+                if op != 'b' and addr in following:
+                    pending.append(following[addr])
+        return returns
+
+    def append_indirect(self, lines, insn, targets, next_addr):
+        register = self.isa.reg_const(insn.operands[0])
+        lines.extend(["\t{", f"\t\t__u64 __a64_target = ARM64_SIM_L_READ_REG({register});",
+                      f"\t\tif (ARM64_SIM_L_REG_TAG({register}) == ARM64_SIM_TAG_CODE) {{",
+                      "\t\t\tswitch (__a64_target) {"])
+        for kind, target in sorted(targets):
+            if kind == "code":
+                action = (f"ARM64_SIM_A64_CALL({self.isa.label(target)}, 0x{next_addr:x}ULL);"
+                          if insn.mnemonic == "blr" else f"goto {self.isa.label(target)};")
+                lines.append(f"\t\t\tcase 0x{target:x}ULL: {action} break;")
+        lines.extend(["\t\t\tdefault: ARM64_SIM_L_REJECT_PC(); break;", "\t\t\t}",
+                      "\t\t} else {", "\t\t\tswitch (__a64_target) {"])
+        for kind, target in sorted(targets):
+            if kind == "scalar":
+                link = f"ARM64_SIM_A64_LINK(0x{next_addr:x}ULL); " if insn.mnemonic == "blr" else ""
+                tail = " ARM64_SIM_A64_RET();" if insn.mnemonic == "br" else ""
+                lines.append(f"\t\t\tcase {target}ULL: {link}ARM64_SIM_BPF_CALL_{self.isa.HELPER_IDENTS[target]}();{tail} break;")
+        lines.extend(["\t\t\tdefault: ARM64_SIM_L_REJECT_PC(); break;", "\t\t\t}", "\t\t}", "\t}"])
+
+    def append_insn(self, lines: list[str], insn: NativeInsn, all_addrs: set[int],
+                    next_addr: int | None,
+                    targets: frozenset[tuple[str, int]] | None,
+                    rodata_idents: dict[str, str],
+                    reloc_idents: dict[str, str]) -> None:
+        lines.append(f"\t/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */")
+        op = insn.mnemonic
+        if insn.source_pointer is not None and op == "ldr":
+            mem = self.isa.parse_mem(insn.operands, 1)
+            if self.isa.reg_width(insn.operands[0]) != 8 or mem.index != "ARM64_REG_NONE" or mem.offset or mem.flags or insn.reloc_addend:
+                raise ValueError(f"source-map GOT load must retain its exact base: {insn.raw}")
+            value, _ = insn.source_pointer
+            tag = "ARM64_SIM_TAG_MAP_VALUE" if value else "ARM64_SIM_TAG_MAP_PTR"
+            lines.append(f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({self.isa.reg_const(insn.operands[0])}, ARM64_SIM_L_READ_REG_PTR({mem.base}), {tag});")
+            return
+        if op.startswith("b."):
+            target = self.isa.branch_target(insn.operands[0])
+            lines.append(f"\tARM64_SIM_A64_JCC({self.isa.COND[op.split('.', 1)[1]]}, 0x{insn.addr:x}, 0x{target:x}, {self.isa.label(target)});")
+            return
+        if op == "b" and self.isa.is_kfunc_symbol(insn.reloc_symbol):
+            lines.append(f"\tARM64_SIM_KFUNC_VOID_CALL({insn.reloc_symbol});")
+            lines.append(f"\tARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_{insn.addr:x});")
+            return
+        if op == "b":
+            target = self.isa.branch_target(insn.operands[0])
+            lines.append(f"\tARM64_SIM_A64_JMP(0x{insn.addr:x}, 0x{target:x}, {self.isa.label(target)});")
+            return
+        if op in {"cbz", "cbnz"}:
+            target = self.isa.branch_target(insn.operands[1])
+            macro = "ARM64_SIM_A64_CBZ" if op == "cbz" else "ARM64_SIM_A64_CBNZ"
+            if insn.operands[0].lower().startswith("w"):
+                macro += "_W"
+            lines.append(f"\t{macro}({self.isa.reg_const(insn.operands[0])}, 0x{insn.addr:x}, 0x{target:x}, {self.isa.label(target)});")
+            return
+        if op in {"tbz", "tbnz"}:
+            target = self.isa.branch_target(insn.operands[2])
+            macro = "ARM64_SIM_A64_TBZ" if op == "tbz" else "ARM64_SIM_A64_TBNZ"
+            lines.append(f"\t{macro}({self.isa.reg_const(insn.operands[0])}, {self.isa.parse_imm(insn.operands[1])}, 0x{insn.addr:x}, 0x{target:x}, {self.isa.label(target)});")
+            return
+        if op == "bl":
+            if insn.reloc_symbol in {"memcpy", "memset"}:
+                lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+                lines.append(f"\tARM64_SIM_LIBC_{insn.reloc_symbol.upper()}();")
+                return
+            if self.isa.is_kfunc_symbol(insn.reloc_symbol):
+                lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+                lines.append(f"\tARM64_SIM_KFUNC_VOID_CALL({insn.reloc_symbol});")
+                return
+            if self.isa.is_helper_symbol(insn.reloc_symbol):
+                lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+                lines.append(f"\tARM64_SIM_BPF_CALL_{insn.reloc_symbol}();")
+                return
+            target = self.isa.branch_target(insn.operands[0])
+            if target not in all_addrs or next_addr is None:
+                raise ValueError(f"unsupported call target in {insn.raw}")
+            lines.append(f"\tARM64_SIM_A64_CALL({self.isa.label(target)}, 0x{next_addr:x}ULL);")
+            return
+        if op == "adr":
+            lines.append(f"\tARM64_SIM_A64_ADR({self.isa.reg_const(insn.operands[0])}, 0x{self.isa.branch_target(insn.operands[1]):x}ULL);")
+            return
+        if op in {"br", "blr"}:
+            self.append_indirect(lines, insn, targets or frozenset(), next_addr)
+            return
+        if op == "ret":
+            register = self.isa.reg_const(insn.operands[0]) if insn.operands else "ARM64_X30"
+            lines.append(f"\tARM64_SIM_A64_RET_TO({register}, ARM64_SIM_RET_CASES_{insn.addr:x});")
+            return
+        if op == "orr" and insn.operands[2].startswith("#") and self.isa.reg_width(insn.operands[0]) == 4:
+            # Clear the immediate's bits before adding them: exactly the same OR,
+            # while the checker retains the incoming upper bound across the AND.
+            # The empty tied-register barrier keeps LLVM from folding it back.
+            mask = self.isa.parse_imm(insn.operands[2]) & 0xffffffff
+            lines.extend([
+                "\t{",
+                f"\t\t__u64 __a64_or = ARM64_SIM_L_READ_REG({self.isa.reg_const(insn.operands[1])}) & {0xffffffff ^ mask}ULL;",
+                "\t\tARM64_SIM_L_ADDRESS_OPACITY(__a64_or);",
+                f"\t\tARM64_SIM_L_WRITE_REG_WIDTH({self.isa.reg_const(insn.operands[0])}, __a64_or + {mask}ULL, ARM64_WIDTH_32);",
+                "\t}",
+            ])
+            return
+        enc = self.isa.encode(insn, rodata_idents, reloc_idents)
+        lines.append(
+            f"\tARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, "
+            f"{enc.width}, {enc.aux}, {enc.imm});"
+        )
+        # A recovered native read resumes at PC+4. The explicit edge also keeps
+        # that continuation when function/section layout differs from listing order.
+        if enc.op in {"ARM64_OP_LOAD", "ARM64_OP_LDRSB", "ARM64_OP_LDRSH",
+                      "ARM64_OP_LDRSW", "ARM64_OP_LDP", "ARM64_OP_LOAD_D0",
+                      "ARM64_OP_LOAD_Q0", "ARM64_OP_LDADD", "ARM64_OP_LDSET",
+                      "ARM64_OP_LDCLR"}:
+            lines.append(f"\tgoto {self.isa.label(insn.addr + 4)};")

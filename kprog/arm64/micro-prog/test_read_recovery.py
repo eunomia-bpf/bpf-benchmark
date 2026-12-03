@@ -45,7 +45,7 @@ def main():
             excluded.append(dict(assembly=insn.raw, diagnostic=str(error)))
             continue
         lines = []
-        gen.append_insn(lines, insn, {0x100, 0x104, 0x900}, 0x900, None, {}, {})
+        gen.calls.append_insn(lines, insn, {0x100, 0x104, 0x900}, 0x900, None, {}, {})
         assert lines[-1] == f"\tgoto {gen.label(0x104)};", lines
         assert sum("ARM64_SIM_RUN_KNOWN_OP3" in line for line in lines) == 1
         rows.append(dict(assembly=insn.raw, operation=enc.op,
