@@ -49,3 +49,35 @@ that new B once. If it gains, generate and load all six OTel requests,
 including `post-BxGDlf`, before landing. Start from
 `kprog/arm64/arm64_sim_local_bpf.h` at `ARM64_SIM_L_STACK_PTR_INTO`, the
 ascalar candidate4 patch, and the source identities recorded here.
+
+
+## aotelreg2 candidate load
+
+Base: `d815781d6ce6bc5882a4b7d4bb56de33e2795c8d`. Verification tool commit:
+`7af777daa2130dff6b77289e410a0e3e1cdbb473`. New generations: 1; stock-loader loads: 1.
+The candidate uses the existing C stack-pointer addition with the arena-base
+provenance barrier, exposing the offset to LLVM alongside the scalar cache.
+The tested patch also records root-relative source identity paths for shared
+libbpf headers. Both changes remain unlanded.
+
+| Application / requests | Retained accepted | New candidate accepted | New loads |
+| --- | ---: | ---: | ---: |
+| OTel / all six | 5/6 | not measured | 1 |
+| OTel / post-4PVpCs | 0/1 | 0/1 | 1 |
+
+`post-4PVpCs` was refused before instruction analysis: "number of funcs in
+func_info doesn't match number of subprogs". Processed instructions: 0;
+B instruction index: unavailable. The B instruction/range interaction remains
+open. This result does not classify the cause as P-side. The other five
+requests, including `post-BxGDlf`, were not loaded in this step.
+
+The sparse-worktree build attempts first stopped on absent wire/loader
+headers, absent libbpf headers, and the shared-header source identity path.
+Their records are retained in `candidate-aotelreg2-evidence.tar.gz` with
+the exact tested patch, B/proof hashes, generation log, and load log.
+Raw output: `/workspaces/kprog-raw/aotelreg/candidate-aotelreg2/`.
+
+Next: inspect B ELF subprogram records and `.BTF.ext` function metadata,
+repair generation metadata, then generate and load a new B once. Continue
+the stack-address/scalar-cache interaction and check the other five OTel
+requests before landing. `result-aotelreg2.md` names the exact start files.
