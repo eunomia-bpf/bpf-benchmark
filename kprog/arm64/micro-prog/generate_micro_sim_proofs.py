@@ -99,44 +99,25 @@ def rodata_bytes(obj: Path) -> bytes:
         return section.data() if section is not None else b""
 
 
-@dataclass(frozen=True)
-class NativeData:
-    data: bytes
-    writable: bool
-
-
-def load_rodata_blobs(obj: Path, native: Path | None = None) -> dict[str, bytes | NativeData]:
+def load_rodata_blobs(obj: Path) -> dict[str, bytes]:
     from elftools.elf.elffile import ELFFile
     data = rodata_bytes(obj)
     if not data:
         return {}
-    writable = set()
-    if native is not None:
-        with native.open("rb") as stream:
-            source = ELFFile(stream)
-            for index, section in enumerate(source.iter_sections()):
-                if section["sh_flags"] & 1:
-                    writable.add(f"__arm64_section_Some(SectionIndex({index}))")
-            symbols = source.get_section_by_name(".symtab")
-            for symbol in symbols.iter_symbols():
-                index = symbol["st_shndx"]
-                if isinstance(index, int) and source.get_section(index)["sh_flags"] & 1:
-                    writable.add(symbol.name)
     with obj.open("rb") as stream:
         elf = ELFFile(stream)
         symbols = elf.get_section_by_name(".symtab")
         if symbols is None:
             raise ValueError("native readonly section lacks its symbol table")
         index = elf.get_section_index(".native_link_rodata")
-        out: dict[str, bytes | NativeData] = {}
+        out: dict[str, bytes] = {}
         for symbol in symbols.iter_symbols():
             if symbol["st_shndx"] != index or symbol["st_info"]["type"] != "STT_OBJECT":
                 continue
             offset, size, name = symbol["st_value"], symbol["st_size"], symbol.name
             if size <= 0 or offset + size > len(data):
                 raise ValueError(f"native readonly extent exceeds its section: {name} offset={offset} size={size}")
-            value = data[offset:offset + size]
-            out[name] = NativeData(value, True) if name in writable else value
+            out[name] = data[offset:offset + size]
         return out
 
 
@@ -191,13 +172,12 @@ def parse_flat_instructions(text: str) -> list[NativeInsn]:
 def parse_native_linked_program(
     bench: Bench,
     proof_object_dir: Path,
-) -> tuple[OrderedDict[str, list[NativeInsn]], dict[str, bytes | NativeData | tuple[int, int]]]:
+) -> tuple[OrderedDict[str, list[NativeInsn]], dict[str, bytes | tuple[int, int]]]:
     symbol = bench.symbol
     proof_obj = proof_object_dir / f"{bench.name}.proof.o"
     if not proof_obj.is_file():
         raise RuntimeError(f"missing proof object for {bench.name}: {proof_obj}")
-    native = proof_object_dir / "request.native.o"
-    rodata16 = load_rodata_blobs(proof_obj, native if native.is_file() else None)
+    rodata16 = load_rodata_blobs(proof_obj)
     disasm = subprocess.run(
         ["aarch64-linux-gnu-objdump", "-dr", str(proof_obj)],
         cwd=REPO_ROOT, check=True, text=True, stdout=subprocess.PIPE,
@@ -376,7 +356,7 @@ def reg_or_imm(text: str) -> bool:
     return text.strip().startswith("#")
 
 
-def rodata_ident_map(rodata16: dict[str, bytes | NativeData | tuple[int, int]]) -> dict[str, str]:
+def rodata_ident_map(rodata16: dict[str, bytes | tuple[int, int]]) -> dict[str, str]:
     return {symbol: f"__arm64_rodata_{index}" for index, symbol in enumerate(rodata16)}
 
 
@@ -656,7 +636,7 @@ def target_register(reg: str) -> int | None:
 
 def render_program(name: str, symbol: str, functions: OrderedDict[str, list[NativeInsn]],
                    kind: str, prelude: str = "",
-                   rodata16: dict[str, bytes | NativeData | tuple[int, int]] | None = None,
+                   rodata16: dict[str, bytes | tuple[int, int]] | None = None,
                    linked_exit: bool = False, program_section: str | None = None,
                    original_source: Path | None = None,
                    original_symbols: set[str] | None = None,
@@ -771,18 +751,14 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
     rodata_objects = []
     for index, (symbol, ident) in enumerate(rodata_idents.items()):
         value = rodata16[symbol]
-        writable = isinstance(value, NativeData) and value.writable
-        if isinstance(value, NativeData):
-            value = value.data
         if not isinstance(value, bytes):
             lo, hi = value
             value = lo.to_bytes(8, "little") + hi.to_bytes(8, "little")
         if not value:
             raise ValueError(f"empty native readonly extent: {symbol}")
-        section_name = f".{'data' if writable else 'rodata'}.native.{index}"
-        qualifier = "" if writable else "const "
+        section_name = f".rodata.native.{index}"
         values = ", ".join(f"0x{byte:02x}" for byte in value)
-        lines.append(f'static {qualifier}__u8 {ident}[{len(value)}] SEC("{section_name}") __attribute__((aligned(16))) = {{{values}}};')
+        lines.append(f'static const __u8 {ident}[{len(value)}] SEC("{section_name}") __attribute__((aligned(16))) = {{{values}}};')
         rodata_objects.append(dict(proof_section=section_name, proof_symbol=ident,
                                    native_symbol=symbol, size=len(value)))
     if rodata_idents:
