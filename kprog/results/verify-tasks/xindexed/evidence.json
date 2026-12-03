@@ -1,0 +1,416 @@
+{
+  "task": "xindexed",
+  "inspection_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+  "verification_tool_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+  "draft_commit": "36c83f2e9a",
+  "draft_sha256": "0b2d631c5fad9ec540c786abd10d6238391f754814a6eed24a19d3b759b3b26d",
+  "new_generated_B": 2,
+  "new_stock_verifier_loads": 2,
+  "control_cases_passed": 10,
+  "production_lines_added": 0,
+  "production_lines_removed": 0,
+  "entries": [
+    {
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-fsr1yA",
+      "app": "tracee",
+      "entry": "trace_security_socket_accept",
+      "prog_type": 2,
+      "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-fsr1yA/generated/request.native.o",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "metadata_file": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-fsr1yA/metadata.json",
+      "metadata_sha256": "640301e5b399baf9f8785be70bf8ed8674746919c01852291a2921ba61551bc6",
+      "native_proof": "/workspaces/kprog-raw/xindexed/indexed3/gen/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/trusted_x86.proof.o",
+      "native_proof_sha256": "df103859982bae86c15029d525500a32b1d239c011b1e046db930d0c56d134c2",
+      "native_instructions": [
+        "     162:\t66 89 45 7c          \tmov    WORD PTR [rbp+0x7c],ax",
+        "     166:\te8 00 00 00 00       \tcall   16b <trace_security_socket_accept+0x16b>",
+        "\t\t\t167: R_X86_64_PLT32\tbpf_get_current_task-0x4",
+        "     16b:\t48 89 c3             \tmov    rbx,rax",
+        "     16e:\t48 83 c0 2c          \tadd    rax,0x2c",
+        "     172:\t48 85 c0             \ttest   rax,rax",
+        "     175:\t79 0f                \tjns    186 <trace_security_socket_accept+0x186>",
+        "     177:\t8b 08                \tmov    ecx,DWORD PTR [rax]",
+        "     179:\tb8 ff ff ff ff       \tmov    eax,0xffffffff",
+        "     17e:\tf7 c1 00 00 20 00    \ttest   ecx,0x200000"
+      ],
+      "classification": "P-side raw kernel dereference",
+      "instruction_analysis": "P calls legacy bpf_get_current_task at 0x166 (RET_INTEGER), adds 0x2c at 0x16e, tests its sign at 0x172/0x175 and directly reads four bytes at 0x177. No typed object or read helper is introduced on that path. The B load stops earlier at stack -520; the raw native read is an independently recorded P-side blocker.",
+      "native_stack_extent": 296,
+      "unknown_stack_reads": false,
+      "indexed_range_stack_reads": 0,
+      "native_index_bound_sites": [
+        "0x1164",
+        "0x126a",
+        "0x127f",
+        "0x1296"
+      ],
+      "before_status": "refused",
+      "before_generator_commit": "5703027559",
+      "before_verdict": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall20/readset/verdicts/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA.json",
+      "new_generation": {
+        "run": "x86_kvm_corpus_20261201_143829_608812",
+        "app": "tracee",
+        "post": "post-fsr1yA",
+        "entry": "trace_security_socket_accept",
+        "status": "generated",
+        "seconds": 60.7,
+        "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+        "source_diff": " 2 files changed, 96 insertions(+), 6 deletions(-)",
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+        "source_diff_end": " 2 files changed, 96 insertions(+), 6 deletions(-)",
+        "attempt": 1
+      },
+      "new_frame": {
+        "object": "/workspaces/kprog-raw/xindexed/indexed3/gen/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/trusted_x86.bpf.o",
+        "sha256": "0d17e2a290f66fb0340225fd5aa6a18a8a648ade5300a81db457e789cd61e782",
+        "instructions": 192827,
+        "direct_stack_accesses": 46722,
+        "maximum_direct_stack_offset": 552
+      },
+      "after_verdict": {
+        "key": "x86_kvm_corpus_20261201_143829_608812-post-fsr1yA",
+        "app": "tracee",
+        "entry": "trace_security_socket_accept",
+        "rc": 2,
+        "status": "refused"
+      },
+      "after_log": "/workspaces/kprog-raw/xindexed/indexed3/verdicts/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA.log.gz",
+      "after_log_sha256": "542f7e2334dda792a66fe0652c3c99ac630524552f43016757aa80e0c6e065a8",
+      "after_log_tail": [
+        "125: (bf) r2 = r8                     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) R8=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296)",
+        "126: (0f) r2 += r7                    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=220) R7=-76",
+        "127: (18) r1 = 0xffff8a9286dbda00     ; R1=map_ptr(map=event_data_map,ks=4,vs=32536)",
+        "129: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=7,map=event_data_map,ks=4,vs=32536)",
+        "130: (b7) r6 = 0                      ; R6=0",
+        "131: (7b) *(u64 *)(r10 -368) = r9     ; R9=scalar(id=8) R10=fp0 fp-368=scalar(id=8)",
+        "132: (7b) *(u64 *)(r10 -312) = r9     ; R9=scalar(id=8) R10=fp0 fp-312=scalar(id=8)",
+        "133: (7b) *(u64 *)(r10 -304) = r0     ; R0=map_value_or_null(id=7,map=event_data_map,ks=4,vs=32536) R10=fp0 fp-304=map_value_or_null(id=7,map=event_data_map,ks=4,vs=32536)",
+        "134: (15) if r0 == 0x0 goto pc+1      ; R0=map_value(map=event_data_map,ks=4,vs=32536)",
+        "135: (05) goto pc+1",
+        "137: (0f) r8 += r7                    ; R7=-76 R8=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=220)",
+        "138: (18) r1 = 0xffff8a928962f000     ; R1=map_ptr(map=config_map,ks=4,vs=272)",
+        "140: (bf) r2 = r8                     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=220) R8=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=220)",
+        "141: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=9,map=config_map,ks=4,vs=272)",
+        "142: (7b) *(u64 *)(r10 -320) = r0     ; R0=map_value_or_null(id=9,map=config_map,ks=4,vs=272) R10=fp0 fp-320=map_value_or_null(id=9,map=config_map,ks=4,vs=272)",
+        "143: (15) if r0 == 0x0 goto pc+1      ; R0=map_value(map=config_map,ks=4,vs=272)",
+        "144: (05) goto pc+1",
+        "146: (79) r7 = *(u64 *)(r10 -304)     ; R7=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536)",
+        "147: (bf) r1 = r7                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R7=map_value(map=event_data_map,ks=4,vs=32536)",
+        "148: (07) r1 += 32138                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138)",
+        "149: (7b) *(u64 *)(r10 -464) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-464=map_value(map=event_data_map,ks=4,vs=32536,off=32138)",
+        "150: (6b) *(u16 *)(r1 +0) = r6        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R6=0",
+        "151: (bf) r1 = r7                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R7=map_value(map=event_data_map,ks=4,vs=32536)",
+        "152: (07) r1 += 136                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=136)",
+        "153: (7b) *(u64 *)(r10 -520) = r1",
+        "invalid write to stack R10 off=-520 size=8",
+        "verification time 30050 usec",
+        "stack depth 464",
+        "processed 144 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",
+        ""
+      ],
+      "request_to_proof_byte_correspondence": [
+        {
+          "symbol_offset": 0,
+          "first_pc": "0x166",
+          "exclusive_last_pc": "0x179",
+          "native_bytes": "e8000000004889c34883c02c4885c0790f8b08",
+          "proof_bytes": "e8000000004889c34883c02c4885c0790f8b08"
+        }
+      ]
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-l8qdMM",
+      "app": "tracee",
+      "entry": "cgroup_bpf_run_filter_skb",
+      "prog_type": 2,
+      "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-l8qdMM/generated/request.native.o",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "metadata_file": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-l8qdMM/metadata.json",
+      "metadata_sha256": "950ed0c5c62623be6b14542f9e9308acd0b100a9c43c2760196b0e24a68b32eb",
+      "native_proof": "/workspaces/kprog-raw/xindexed/indexed3/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/trusted_x86.proof.o",
+      "native_proof_sha256": "d989f86340f993c085278d3dfc01ca9fe034feaa080aa8cc7429fc2a3282701c",
+      "native_instructions": [
+        "   0:\t55                   \tpush   rbp",
+        "   1:\t41 57                \tpush   r15",
+        "   3:\t41 56                \tpush   r14",
+        "   5:\t41 55                \tpush   r13",
+        "   7:\t41 54                \tpush   r12",
+        "   9:\t53                   \tpush   rbx",
+        "   a:\t48 81 ec 98 01 00 00 \tsub    rsp,0x198",
+        "  11:\t4c 8b 6f 70          \tmov    r13,QWORD PTR [rdi+0x70]",
+        "  15:\t31 c0                \txor    eax,eax",
+        "  17:\t4d 85 ed             \ttest   r13,r13",
+        "  1a:\t0f 84 11 08 00 00    \tje     831 <cgroup_bpf_run_filter_skb+0x831>",
+        "  20:\t48 8b 6f 68          \tmov    rbp,QWORD PTR [rdi+0x68]",
+        "  24:\t48 85 ed             \ttest   rbp,rbp",
+        "  27:\t0f 84 04 08 00 00    \tje     831 <cgroup_bpf_run_filter_skb+0x831>",
+        "  2d:\t8b 5f 60             \tmov    ebx,DWORD PTR [rdi+0x60]",
+        "  30:\t85 db                \ttest   ebx,ebx",
+        "  32:\t74 17                \tje     4b <cgroup_bpf_run_filter_skb+0x4b>",
+        "  34:\t83 fb 01             \tcmp    ebx,0x1",
+        "  37:\t0f 85 f4 07 00 00    \tjne    831 <cgroup_bpf_run_filter_skb+0x831>",
+        "  3d:\t48 8b 15 00 00 00 00 \tmov    rdx,QWORD PTR [rip+0x0]        # 44 <cgroup_bpf_run_filter_skb+0x44>",
+        "\t\t\t40: R_X86_64_REX_GOTPCRELX\tcgrpctxmap_eg-0x4",
+        "  44:\tbf 20 00 00 00       \tmov    edi,0x20",
+        "  49:\teb 0c                \tjmp    57 <cgroup_bpf_run_filter_skb+0x57>",
+        "  4b:\t48 8b 15 00 00 00 00 \tmov    rdx,QWORD PTR [rip+0x0]        # 52 <cgroup_bpf_run_filter_skb+0x52>",
+        "\t\t\t4e: R_X86_64_REX_GOTPCRELX\tcgrpctxmap_in-0x4",
+        "  52:\tbf 10 00 00 00       \tmov    edi,0x10",
+        "  57:\t49 8d 4d 10          \tlea    rcx,[r13+0x10]",
+        "  5b:\tb8 01 00 00 00       \tmov    eax,0x1",
+        "  60:\t48 85 c9             \ttest   rcx,rcx",
+        "  63:\t0f 89 c8 07 00 00    \tjns    831 <cgroup_bpf_run_filter_skb+0x831>",
+        "  69:\t0f b7 31             \tmovzx  esi,WORD PTR [rcx]",
+        "  6c:\t89 f1                \tmov    ecx,esi"
+      ],
+      "classification": "P-side raw kernel dereference",
+      "instruction_analysis": "P reads kprobe pt_regs+0x70 into r13 at 0x11, checks nonzero at 0x17/0x1a, computes r13+0x10 at 0x57, tests its sign at 0x60/0x63 and directly reads two bytes at 0x69. The kprobe context access supplies a scalar, and these tests establish no readable-object type. New B instruction 149 performs the same two-byte read and is refused as scalar.",
+      "native_stack_extent": 456,
+      "unknown_stack_reads": false,
+      "indexed_range_stack_reads": 0,
+      "native_index_bound_sites": [],
+      "before_status": "refused",
+      "before_generator_commit": "5703027559",
+      "before_verdict": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall20/readset/verdicts/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM.json",
+      "new_generation": {
+        "run": "x86_kvm_corpus_20261201_143829_608812",
+        "app": "tracee",
+        "post": "post-l8qdMM",
+        "entry": "cgroup_bpf_run_filter_skb",
+        "status": "generated",
+        "seconds": 14.7,
+        "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+        "source_diff": " 2 files changed, 96 insertions(+), 6 deletions(-)",
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+        "source_diff_end": " 2 files changed, 96 insertions(+), 6 deletions(-)",
+        "attempt": 1
+      },
+      "new_frame": {
+        "object": "/workspaces/kprog-raw/xindexed/indexed3/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/trusted_x86.bpf.o",
+        "sha256": "2d301558e03527ae390470e1c785d98860bf11d065344b9661ebe0826ef34f77",
+        "instructions": 48518,
+        "direct_stack_accesses": 5191,
+        "maximum_direct_stack_offset": 296
+      },
+      "after_verdict": {
+        "key": "x86_kvm_corpus_20261201_143829_608812-post-l8qdMM",
+        "app": "tracee",
+        "entry": "cgroup_bpf_run_filter_skb",
+        "rc": 2,
+        "status": "refused"
+      },
+      "after_log": "/workspaces/kprog-raw/xindexed/indexed3/verdicts/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM.log.gz",
+      "after_log_sha256": "2ad9f18f043d5b8b5fa2ade4dd5d9328cbfe198ad20375422adb965bab4e7630",
+      "after_log_tail": [
+        "117: (15) if r2 == 0x0 goto pc+1      ; R2=scalar(umin=1)",
+        "118: (05) goto pc+1",
+        "120: (61) r4 = *(u32 *)(r1 +96)       ; R1=ctx() R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "121: (bc) w4 = w4                     ; R4=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "122: (18) r1 = 0xffff8a92872b7800     ; R1=map_ptr(map=cgrpctxmap_eg,ks=48,vs=198)",
+        "124: (b7) r3 = 32                     ; R3=32",
+        "125: (7b) *(u64 *)(r10 -208) = r4     ; R4=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-208=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "126: (16) if w4 == 0x1 goto pc+7      ; R4=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-208=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "127: (79) r1 = *(u64 *)(r10 -208)     ; R1=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-208=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "128: (56) if w1 != 0x0 goto pc+1      ; R1=0 fp-208=0",
+        "129: (05) goto pc+1",
+        "131: (18) r1 = 0xffff8a9284df1c00     ; R1=map_ptr(map=cgrpctxmap_in,ks=48,vs=198)",
+        "133: (b7) r3 = 16                     ; R3=16",
+        "134: (bf) r4 = r5                     ; R4=scalar(id=10,umin=1) R5=scalar(id=10,umin=1)",
+        "135: (07) r4 += 16                    ; R4=scalar(id=10+16)",
+        "136: (b4) w0 = 1                      ; R0=1",
+        "137: (65) if r4 s> 0xffffffff goto pc+1       ; R4=scalar(id=10+16,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R5=scalar(id=10,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+        "138: (05) goto pc+1",
+        "140: (7b) *(u64 *)(r10 -216) = r5     ; R5=scalar(id=10,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef) R10=fp0 fp-216=scalar(id=10,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+        "141: (18) r5 = 0xffff8a9286ddef30     ; R5=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "143: (79) r5 = *(u64 *)(r5 +0)        ; R5=scalar()",
+        "144: (57) r5 &= 1                     ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        "145: (15) if r5 == 0x0 goto pc+2 148: R0=1 R1=map_ptr(map=cgrpctxmap_in,ks=48,vs=198) R2=scalar(umin=1) R3=16 R4=scalar(id=10+16,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R5=0 R6=0xffffffff0fffffff R7=0x990000000 R8=0x90000000 R9=map_value(map=.bss.kprog_stac,ks=4,vs=456) R10=fp0 fp-8=0 fp-16=0 fp-24=0x999999000 fp-32=0 fp-40=0 fp-48=0 fp-56=0 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=0 fp-112=0 fp-120=0 fp-128=0 fp-136=0 fp-144=scalar() fp-152=scalar() fp-160=scalar() fp-168=scalar() fp-176=scalar() fp-184=scalar() fp-192=scalar() fp-200=scalar() fp-208=0 fp-216=scalar(id=10,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef) fp-296=0",
+        "148: (55) if r5 != 0x0 goto pc+4      ; R5=0",
+        "149: (69) r4 = *(u16 *)(r4 +0)",
+        "R4 invalid mem access 'scalar'",
+        "verification time 30430 usec",
+        "stack depth 296",
+        "processed 7610 insns (limit 16777216) max_states_per_insn 1 total_states 886 peak_states 886 mark_read 0",
+        ""
+      ],
+      "request_to_proof_byte_correspondence": [
+        {
+          "symbol_offset": 0,
+          "first_pc": "0x11",
+          "exclusive_last_pc": "0x15",
+          "native_bytes": "4c8b6f70",
+          "proof_bytes": "4c8b6f70"
+        },
+        {
+          "symbol_offset": 0,
+          "first_pc": "0x57",
+          "exclusive_last_pc": "0x5b",
+          "native_bytes": "498d4d10",
+          "proof_bytes": "498d4d10"
+        },
+        {
+          "symbol_offset": 0,
+          "first_pc": "0x60",
+          "exclusive_last_pc": "0x63",
+          "native_bytes": "4885c9",
+          "proof_bytes": "4885c9"
+        },
+        {
+          "symbol_offset": 0,
+          "first_pc": "0x69",
+          "exclusive_last_pc": "0x6c",
+          "native_bytes": "0fb731",
+          "proof_bytes": "0fb731"
+        }
+      ]
+    }
+  ],
+  "kernel_source_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "kernel_rules": [
+    {
+      "path": "/workspaces/repository/vendor/linux-framework/kernel/trace/bpf_trace.c",
+      "sha256": "c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9",
+      "windows": [
+        {
+          "first_line": 755,
+          "last_line": 780,
+          "source": [
+            "BPF_CALL_0(bpf_get_current_task)",
+            "{",
+            "\treturn (long) current;",
+            "}",
+            "",
+            "const struct bpf_func_proto bpf_get_current_task_proto = {",
+            "\t.func\t\t= bpf_get_current_task,",
+            "\t.gpl_only\t= true,",
+            "\t.ret_type\t= RET_INTEGER,",
+            "};",
+            "",
+            "BPF_CALL_0(bpf_get_current_task_btf)",
+            "{",
+            "\treturn (unsigned long) current;",
+            "}",
+            "",
+            "const struct bpf_func_proto bpf_get_current_task_btf_proto = {",
+            "\t.func\t\t= bpf_get_current_task_btf,",
+            "\t.gpl_only\t= true,",
+            "\t.ret_type\t= RET_PTR_TO_BTF_ID_TRUSTED,",
+            "\t.ret_btf_id\t= &btf_tracing_ids[BTF_TRACING_TYPE_TASK],",
+            "};",
+            "",
+            "BPF_CALL_1(bpf_task_pt_regs, struct task_struct *, task)",
+            "{",
+            "\treturn (unsigned long) task_pt_regs(task);"
+          ]
+        },
+        {
+          "first_line": 1342,
+          "last_line": 1367,
+          "source": [
+            "/* bpf+kprobe programs can access fields of 'struct pt_regs' */",
+            "static bool kprobe_prog_is_valid_access(int off, int size, enum bpf_access_type type,",
+            "\t\t\t\t\tconst struct bpf_prog *prog,",
+            "\t\t\t\t\tstruct bpf_insn_access_aux *info)",
+            "{",
+            "\tif (off < 0 || off >= sizeof(struct pt_regs))",
+            "\t\treturn false;",
+            "\tif (off % size != 0)",
+            "\t\treturn false;",
+            "\t/*",
+            "\t * Assertion for 32 bit to make sure last 8 byte access",
+            "\t * (BPF_DW) to the last 4 byte member is disallowed.",
+            "\t */",
+            "\tif (off + size > sizeof(struct pt_regs))",
+            "\t\treturn false;",
+            "",
+            "\tif (type == BPF_WRITE)",
+            "\t\tprog->aux->kprobe_write_ctx = true;",
+            "",
+            "\treturn true;",
+            "}",
+            "",
+            "const struct bpf_verifier_ops kprobe_verifier_ops = {",
+            "\t.get_func_proto  = kprobe_prog_func_proto,",
+            "\t.is_valid_access = kprobe_prog_is_valid_access,",
+            "};"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspaces/repository/vendor/linux-framework/kernel/bpf/verifier.c",
+      "sha256": "4aa7ca7d0744a6ed29037731384151385007f4abda3f871f5112024e3acd02ca",
+      "windows": [
+        {
+          "first_line": 7928,
+          "last_line": 7935,
+          "source": [
+            "\t} else if (reg->type == PTR_TO_ARENA) {",
+            "\t\tif (t == BPF_READ && value_regno >= 0)",
+            "\t\t\tmark_reg_unknown(env, regs, value_regno);",
+            "\t} else {",
+            "\t\tverbose(env, \"R%d invalid mem access '%s'\\n\", regno,",
+            "\t\t\treg_type_str(env, reg->type));",
+            "\t\treturn -EACCES;",
+            "\t}"
+          ]
+        }
+      ]
+    }
+  ],
+  "kernel_image_sha256": "e7544773c1b4cbc7983f08c422b8de108ebc5070cfef43a8334a8cb41f84598a",
+  "guest_verification_script_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+  "worktree_verification_script_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+  "setup_generation_errors": [
+    {
+      "path": "/workspaces/kprog-raw/xindexed/draft/gen/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/gen.json",
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-fsr1yA",
+      "status": "error",
+      "error_head": "FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-xindexed/kinsn/module/include/native_lab_trusted_wire.h'"
+    },
+    {
+      "path": "/workspaces/kprog-raw/xindexed/draft/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/gen.json",
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-l8qdMM",
+      "status": "error",
+      "error_head": "FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-xindexed/kinsn/module/include/native_lab_trusted_wire.h'"
+    },
+    {
+      "path": "/workspaces/kprog-raw/xindexed/indexed/gen/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/gen.json",
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-fsr1yA",
+      "status": "error",
+      "error_head": "FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-xindexed/kprog/libnativeloader/src/native_loader.cpp'"
+    },
+    {
+      "path": "/workspaces/kprog-raw/xindexed/indexed/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/gen.json",
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-l8qdMM",
+      "status": "error",
+      "error_head": "FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-xindexed/kprog/libnativeloader/src/native_loader.cpp'"
+    },
+    {
+      "path": "/workspaces/kprog-raw/xindexed/indexed2/gen/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/gen.json",
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-fsr1yA",
+      "status": "error",
+      "error_head": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/x86/trusted_specializer.py\", line 128, in specialize\n    instructions, functions, exit_addr, rodata = gen.parse_native_linked_program(name, output_dir)\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/x86/micro-prog/generate_micro_sim_proofs.py\", line 356, in parse_native_linked_program\n    and not is_helper_symbol(insn.reloc_symbol)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/helper_abi.py\", line 69, in is_helper_symbol\n    return symbol in helper_prototypes()\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/helper_abi.py\", line 42, in helper_prototypes\n    \"vendor/libbpf/src/bpf_helper_defs.h\").read_text()\n                                           ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1029, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-xindexed/vendor/libbpf/src/bpf_helper_defs.h'\n\ncommands.jsonl:\n{\"command\": [\""
+    },
+    {
+      "path": "/workspaces/kprog-raw/xindexed/indexed2/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/gen.json",
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-l8qdMM",
+      "status": "error",
+      "error_head": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/x86/trusted_specializer.py\", line 128, in specialize\n    instructions, functions, exit_addr, rodata = gen.parse_native_linked_program(name, output_dir)\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/x86/micro-prog/generate_micro_sim_proofs.py\", line 356, in parse_native_linked_program\n    and not is_helper_symbol(insn.reloc_symbol)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/helper_abi.py\", line 69, in is_helper_symbol\n    return symbol in helper_prototypes()\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-xindexed/kprog/helper_abi.py\", line 42, in helper_prototypes\n    \"vendor/libbpf/src/bpf_helper_defs.h\").read_text()\n                                           ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1029, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-xindexed/vendor/libbpf/src/bpf_helper_defs.h'\n\ncommands.jsonl:\n{\"command\": [\""
+    }
+  ],
+  "full_application_census": {
+    "source": "kprog/results/verify-fix-20261202/vfsmall20/counts.tsv",
+    "source_generator_commit": "5703027559",
+    "tracee_accepted": 17,
+    "tracee_programs": 167,
+    "new_full_application_run": false
+  },
+  "tested_patch_path": "/workspaces/kprog-raw/xindexed/tested.patch",
+  "tested_patch_sha256": "85e184ca5f1346ebc5c2bc110d909426edfb1fc5bcfd98d7b22fe6740bfb0f25",
+  "disposition": "candidate saved and worktree dropped; results-only receipt"
+}
