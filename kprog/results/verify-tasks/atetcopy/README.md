@@ -282,3 +282,27 @@ carry the existing native bounds and relationships into B while preserving
 NZCV and branch semantics. Generate changed post-3zovZd and load that fresh
 B once. After resolving this refusal, cover the sixteen named requests.
 Application and full-corpus totals come from the coordinator census.
+
+
+## atetcopy11
+
+Static comparison of retained post-3zovZd B identifies scalar probe-read
+inlining in 7781c68d58 as a concrete structural difference to test next.
+The accepted B contains a 30-slot scalar-read subprogram and 23 call sites;
+continuation10 has no subprogram calls. Main B grows 8114 to 8436 slots,
+with 706 to 777 conditional tests and 0 to 8 gotol instructions. The native
+proof SHA-256 is unchanged. The reconstructed source does not match the
+byte-copy outlining pattern; the single MIR exit inversion maps to native
+P0xd28 RET dispatch. See continuation11-diagnosis.md and continuation11-comparison.json.
+
+This session records no new load. Named Tetragon baseline remains
+0 accepted / 16 refused; the retained candidate12 run remains
+16 accepted / 0 refused. Retained continuation10 remains
+0 accepted / 1 refused / 15 not loaded. Application-wide totals are provided
+by the coordinator census. No production change landed and no P-side
+classification is assigned. The worktree was saved and removed.
+
+Next: preserve constant-width scalar-read specialization across a B
+subprogram boundary, starting with continuation10-production.patch and
+continuation11-diagnosis.md; generate changed post-3zovZd and load it once.
+After acceptance, cover the other fifteen requests.
