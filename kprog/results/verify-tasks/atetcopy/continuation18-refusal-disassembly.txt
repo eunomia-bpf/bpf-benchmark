@@ -1,0 +1,30 @@
+
+/workspaces/kprog-raw/atetcopy17/gen/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+000000000000b4c8 <LBB0_796>:
+; LBB0_796():
+    5786:	r5 &= 0xff
+; /var/tmp/kprog-tmp/atetcopy17/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-8bf447fa1ea8267db4c5156d1454b11cb44cc2c1534a6092a1a20dea2cb7ee8f-pb40rcfy/generated/trusted_arm64.bpf.c:2337
+    5787:	r1 &= 0x3fff
+; /var/tmp/kprog-tmp/atetcopy17/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-8bf447fa1ea8267db4c5156d1454b11cb44cc2c1534a6092a1a20dea2cb7ee8f-pb40rcfy/generated/trusted_arm64.bpf.c:2343
+    5788:	r3 = *(u64 *)(r10 - 0x1c8)
+    5789:	r3 += r1
+; /var/tmp/kprog-tmp/atetcopy17/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-8bf447fa1ea8267db4c5156d1454b11cb44cc2c1534a6092a1a20dea2cb7ee8f-pb40rcfy/generated/trusted_arm64.bpf.c:2346
+    5790:	r1 = *(u64 *)(r10 - 0x78)
+    5791:	r1 += r5
+    5792:	*(u64 *)(r10 - 0x78) = r1
+    5793:	r1 = r3
+    5794:	r1 ^= -0x1
+    5795:	r1 >>= 0x3f
+    5796:	r4 = *(u64 *)(r10 - 0x40)
+    5797:	*(u64 *)(r10 - 0x40) = r4
+    5798:	*(u64 *)(r10 - 0x150) = r3
+; /var/tmp/kprog-tmp/atetcopy17/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-8bf447fa1ea8267db4c5156d1454b11cb44cc2c1534a6092a1a20dea2cb7ee8f-pb40rcfy/generated/trusted_arm64.bpf.c:2349
+    5799:	*(u64 *)(r10 - 0x1b0) = r5
+    5800:	if r1 != 0x0 goto +0x63 <LBB0_747>
+    5801:	if r3 s< 0x0 goto +0xb6 <LBB0_801>
+; /var/tmp/kprog-tmp/atetcopy17/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-8bf447fa1ea8267db4c5156d1454b11cb44cc2c1534a6092a1a20dea2cb7ee8f-pb40rcfy/generated/trusted_arm64.bpf.c:2374
+    5802:	r1 = *(u64 *)(r10 - 0x40)
+    5803:	if r1 == 0x0 goto +0xaf <LBB0_755>
