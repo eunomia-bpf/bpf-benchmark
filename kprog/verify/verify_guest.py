@@ -75,6 +75,9 @@ def one(row, gen, out, inner_dir):
     art = json.loads((g / 'artifacts.json').read_text())
     shapes_file = Path(inner_dir) / f'{key}.json'
     inner_shapes = json.loads(shapes_file.read_text()) if shapes_file.exists() else {}
+    for m in md['maps']:
+        if m['map_type'] in (12, 13) and m['name'] not in inner_shapes:
+            raise SystemExit(f'{key}: missing recorded inner shape for map {m["name"]}')
     fds, triples = [], []
     rec = dict(key=key, app=app, entry=entry)
     globals_ = dict(md.get('globals', {}))

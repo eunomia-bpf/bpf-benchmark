@@ -80,14 +80,17 @@ def main(req, out):
         shim = Path(native).parents[3]
         if run not in logs:
             logs[run] = [Log(p) for p in sorted(shim.glob('*.post_rejit.log'))]
-        log = next(l for l in logs[run] if post in l.verdict)
-        li, pid = log.prog_load(post)
+        try:
+            log = next(l for l in logs[run] if post in l.verdict)
+            li, pid = log.prog_load(post)
+        except (StopIteration, KeyError, IndexError):
+            raise SystemExit(f'{run}-{post}: missing recorded inner shape for map {outers[0]["name"]}') from None
         res = {}
         for m in outers:
             idx, creates = log.maps.get((pid, m['name'][:15], m['map_type'], m['key_size'], m['value_size'], m['max_entries']), ([], []))
             k = bisect.bisect_left(idx, li) - 1
             if k < 0 or creates[k]['inner'] is None:
-                raise SystemExit(f'{run}-{post}: outer map {m["name"]} has no create with an inner template before the BPF_PROG_LOAD in the shim log')
+                raise SystemExit(f'{run}-{post}: missing recorded inner shape for map {m["name"]}')
             res[m['name']] = shape(creates[k]['inner'])
             if m['name'] == 'vip_to_down_reals_map': res[m['name']]['map_flags'] = NO_PREALLOC
         (Path(out) / f'{run}-{post}.json').write_text(json.dumps(res, indent=1, sort_keys=True))

@@ -1,13 +1,18 @@
 #!/bin/sh
 # usage: [REQ=requests.tsv INNER=inner-shapes-dir VERIFY_B=arm64-binary CPUS=8-11 VCPUS=4 MEM=4G] run_guest_arm64.sh WORKERS GEN_DIR OUT_DIR
+# INNER defaults to OUT_DIR/inner, resolved from each request's recorded application maps.
 #   (arm64 guest of the kprog arm64 kernel under qemu-system-aarch64 TCG; root = .cache/qemu-arm64-root read-only over 9p,
 #    /workspaces shared read-write; several guests may run at once, each with its own OUT_DIR)
 # The guest init (/verify-init of the root) mounts the filesystems, loads the arm64 native-lab module and runs the job script written here.
 K=/workspaces/.agent-state/kprog-ck
 Q=/workspaces/repository/.cache/qemu-arm64-root
 V=/workspaces/kprog-raw/verify-arm64-20261202
-REQ=${REQ:-$V/requests.tsv}; INNER=${INNER:-$V/inner}; VERIFY_B=${VERIFY_B:-$V/bin/verify-b}
+REQ=${REQ:-$V/requests.tsv}; VERIFY_B=${VERIFY_B:-$V/bin/verify-b}
 GEN=$2; OUT=$3
+if [ -z "${INNER:-}" ]; then
+  INNER=$OUT/inner
+  python3 "$(dirname "$0")/inner_shapes.py" "$REQ" "$INNER" || exit 1
+fi
 JOB=$OUT.$(basename $REQ .tsv).job.sh
 cmp -s "$(dirname "$0")/verify-init-arm64" $Q/verify-init || install -m 755 "$(dirname "$0")/verify-init-arm64" $Q/verify-init
 install -d "$OUT"
