@@ -395,9 +395,6 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
         if type(aliases[31]) is int:
             stack_min = min(stack_min, aliases[31])
             stack_max = max(stack_max, aliases[31])
-        if stack_accesses is not None:
-            record = stack_accesses[active]
-            record['kills'] = definitions if 'kills' not in record else record['kills'] & definitions
         state = State(tuple(bits), tuple(aliases), flags, opaque, pointers, tuple(constants), tuple(ghost), frozenset(ghost_memory),tuple(maxima))
         next_pc = following.get(addr)
         if op in {'bl','blr'} or (op == 'br' and (decode.is_kfunc_symbol(insn.reloc_symbol) or any(k == 'scalar' for k,v in targets.get(addr,())))):
@@ -409,7 +406,9 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 raise ValueError(f'unresolved native ABI external call {insn.reloc_symbol} at {where}')
             if names:
                 effects=[]
+                helper_kills = None
                 for name in names:
+                    overwritten = set()
                     written,saved=dict(state.opaque),dict(state.pointers)
                     effect=(0,2) if name in {'memcpy','memset'} else HELPER_FULL_WRITES.get(name)
                     if effect is not None:
@@ -418,6 +417,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                         if type(start) is int and length is not None:
                             if name not in {'memcpy','memset'}: length &= 0xffffffff
                             end=start+length
+                            overwritten = set(range((start+7)//8*8, end//8*8, 8))
                             written={p:v for p,v in written.items() if not start<=p<end}
                             saved={p:v for p,v in saved.items() if not (p<end and p+8>start)}
                             source_arg=1 if name=='memcpy' else HELPER_COPY_SOURCES.get(name)
@@ -485,7 +485,9 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                                         if destination % 8 == 0:
                                             payload_slots.add(destination)
                                             ghost_memory.add(destination)
+                    helper_kills = overwritten if helper_kills is None else helper_kills & overwritten
                     effects.append(State(state.defined,state.aliases,state.flags,written,saved,state.constants,state.ghost,frozenset(ghost_memory),state.maxima))
+                definitions.update(helper_kills)
                 effect=effects[0]
                 for branch in effects[1:]: effect=joined(effect,branch)
                 opaque,pointers=effect.opaque,effect.pointers
@@ -541,6 +543,9 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             if op.startswith('b.') or op in {'cbz','cbnz','tbz','tbnz'}:
                 push(context,decode.branch_target(args[-1]),state)
             push(context,next_pc,state)
+        if stack_accesses is not None:
+            record = stack_accesses[active]
+            record['kills'] = definitions if 'kills' not in record else record['kills'] & definitions
     if stack_reads is not None:
         for pc, start, end in copy_reads:
             words = {position for position in set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
