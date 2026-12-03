@@ -1,0 +1,32 @@
+74361: (bc) w3 = w4                   ; R3=6 R4=6
+74362: (7b) *(u64 *)(r10 -304) = r2   ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536)
+74363: (63) *(u32 *)(r10 -312) = r3   ; R3=6 R10=fp0 fp-312=mmmm6
+74364: (05) goto pc+3
+74368: (7b) *(u64 *)(r10 -232) = r1   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-232=map_value(map=event_data_map,ks=4,vs=32536)
+74369: (79) r1 = *(u64 *)(r10 -256)   ; R1=scalar(id=313,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-256=scalar(id=313,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+74370: (67) r1 <<= 32                 ; R1=scalar(smin=smin32=0,smax=umax=0xffff00000000,smax32=umax32=0,var_off=(0x0; 0xffff00000000))
+74371: (77) r1 >>= 32                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+74372: (63) *(u32 *)(r10 -240) = r6   ; R6=6 R10=fp0 fp-240=????6
+74373: (79) r8 = *(u64 *)(r10 -272)   ; R8=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-272=map_value(map=event_data_map,ks=4,vs=32536)
+74374: (b4) w9 = 0                    ; R9=0
+74375: (25) if r1 > 0x7cfe goto pc+1084       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=31998,var_off=(0x0; 0x7fff))
+74376: (79) r1 = *(u64 *)(r10 -256)   ; R1=scalar(id=313,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-256=scalar(id=313,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+74377: (07) r1 += 138                 ; R1=scalar(id=313+138,smin=umin=smin32=umin32=138,smax=umax=smax32=umax32=0x10089,var_off=(0x0; 0x1ffff))
+74378: (bc) w3 = w6                   ; R3=6 R6=6
+74379: (54) w3 &= 255                 ; R3=6
+74380: (79) r4 = *(u64 *)(r10 -232)   ; R4=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-232=map_value(map=event_data_map,ks=4,vs=32536)
+74381: (56) if w3 != 0x4 goto pc+5    ; R3=6
+74387: (bf) r2 = r1                   ; R1=scalar(id=314,smin=umin=smin32=umin32=138,smax=umax=smax32=umax32=0x10089,var_off=(0x0; 0x1ffff)) R2=scalar(id=314,smin=umin=smin32=umin32=138,smax=umax=smax32=umax32=0x10089,var_off=(0x0; 0x1ffff))
+74388: (0f) r2 += r4                  ; R2=map_value(map=event_data_map,ks=4,vs=32536,smin=umin=smin32=umin32=138,smax=umax=smax32=umax32=0x10089,var_off=(0x0; 0x1ffff)) R4=map_value(map=event_data_map,ks=4,vs=32536)
+74389: (56) if w3 != 0x4 goto pc+207          ; R3=6
+74597: (bc) w3 = w6                   ; R3=6 R6=6
+74598: (54) w3 &= 255                 ; R3=6
+74599: (56) if w3 != 0x0 goto pc+117          ; R3=6
+74717: (79) r3 = *(u64 *)(r10 -376)   ; R3=0 R10=fp0 fp-376=0
+74718: (73) *(u8 *)(r2 +0) = r3
+invalid access to map value, value_size=32536 off=65673 size=1
+R2 max value is outside of the allowed memory range
+verification time 90255 usec
+stack depth 400
+processed 6592 insns (limit 16777216) max_states_per_insn 0 total_states 664 peak_states 664 mark_read 0
+

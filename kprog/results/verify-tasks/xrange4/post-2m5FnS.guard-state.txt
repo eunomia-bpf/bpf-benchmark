@@ -1,0 +1,34 @@
+40509: (63) *(u32 *)(r10 -320) = r2   ; R2=0 R10=fp0 fp-320=mmmm0
+40510: (61) r2 = *(u32 *)(r10 -368)   ; R2=0 R10=fp0 fp-368=????0
+40511: (16) if w1 == 0x9 goto pc+6    ; R1=6
+40512: (63) *(u32 *)(r10 -320) = r1   ; R1=6 R10=fp0 fp-320=mmmm6
+40513: (05) goto pc+4
+40518: (54) w2 &= 255                 ; R2=0
+40519: (79) r1 = *(u64 *)(r10 -352)   ; R1=scalar(id=269,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-352=scalar(id=269,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+40520: (56) if w2 != 0x4 goto pc+3    ; R2=0
+40524: (67) r1 <<= 32                 ; R1=scalar(smin=smin32=0,smax=umax=0xffff00000000,smax32=umax32=0,var_off=(0x0; 0xffff00000000))
+40525: (77) r1 >>= 32                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+40526: (25) if r1 > 0x7cfe goto pc+1116       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=31998,var_off=(0x0; 0x7fff))
+40527: (b7) r1 = 0                    ; R1=0
+40528: (b4) w3 = 0                    ; R3=0
+40529: (18) r2 = 0xffff8d93c65a7d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+40531: (79) r4 = *(u64 *)(r2 +120)    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232) R4=scalar()
+40532: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x6906600000000060 R10=fp0 fp-16=0x6906600000000060
+40533: (18) r5 = 0x1000000000000000   ; R5=0x1000000000000000
+40535: (ad) if r2 < r5 goto pc+6      ; R2=0x6906600000000060 R5=0x1000000000000000
+40536: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x6906600000000060 R10=fp0 fp-16=0x6906600000000060
+40537: (77) r2 >>= 60                 ; R2=6
+40538: (26) if w2 > 0x9 goto pc+3     ; R2=6
+40539: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6906600000000060 R10=fp0 fp-16=0x6906600000000060
+40540: (79) r1 = *(u64 *)(r10 -128)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-128=map_value(map=event_data_map,ks=4,vs=32536)
+40541: (77) r3 >>= 60                 ; R3=6
+40542: (16) if w3 == 0x0 goto pc+4    ; R3=6
+40543: (b4) w2 = 0                    ; R2=0
+40544: (16) if w3 == 0x9 goto pc+4    ; R3=6
+40545: (bc) w2 = w3                   ; R2=6 R3=6
+40546: (05) goto pc+2
+40549: (61) r4 = *(u32 *)(r10 -368)   ; R4=0 R10=fp0 fp-368=????0
+40550: (54) w4 &= 255                 ; R4=0
+40551: (79) r3 = *(u64 *)(r10 -352)   ; R3=scalar(id=270,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-352=scalar(id=270,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+40552: (56) if w4 != 0x4 goto pc+3    ; R4=0
+40556: (07) r3 += 138                 ; R3=scalar(id=270+138,smin=umin=smin32=umin32=138,smax=umax=smax32=umax32=0x10089,var_off=(0x0; 0x1ffff))

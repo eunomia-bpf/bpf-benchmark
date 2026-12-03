@@ -1,0 +1,65 @@
+    12a1:	31 ed                	xor    ebp,ebp
+    12a3:	e9 c1 00 00 00       	jmp    1369 <trace_execute_finished+0x1369>
+    12a8:	4a 8d 3c 28          	lea    rdi,[rax+r13*1]
+    12ac:	48 81 c7 8d 00 00 00 	add    rdi,0x8d
+    12b3:	48 85 d2             	test   rdx,rdx
+    12b6:	79 26                	jns    12de <trace_execute_finished+0x12de>
+    12b8:	48 85 d2             	test   rdx,rdx
+    12bb:	79 59                	jns    1316 <trace_execute_finished+0x1316>
+    12bd:	31 c9                	xor    ecx,ecx
+    12bf:	48 81 f9 ff 0f 00 00 	cmp    rcx,0xfff
+    12c6:	74 77                	je     133f <trace_execute_finished+0x133f>
+    12c8:	48 8d 41 01          	lea    rax,[rcx+0x1]
+    12cc:	0f b6 34 0a          	movzx  esi,BYTE PTR [rdx+rcx*1]
+    12d0:	40 88 34 0f          	mov    BYTE PTR [rdi+rcx*1],sil
+    12d4:	48 89 c1             	mov    rcx,rax
+    12d7:	40 84 f6             	test   sil,sil
+    12da:	75 e3                	jne    12bf <trace_execute_finished+0x12bf>
+    12dc:	eb 0a                	jmp    12e8 <trace_execute_finished+0x12e8>
+    12de:	be 00 10 00 00       	mov    esi,0x1000
+    12e3:	e8 00 00 00 00       	call   12e8 <trace_execute_finished+0x12e8>
+    12e8:	89 04 24             	mov    DWORD PTR [rsp],eax
+    12eb:	85 c0                	test   eax,eax
+    12ed:	7f 5e                	jg     134d <trace_execute_finished+0x134d>
+    12ef:	eb 6c                	jmp    135d <trace_execute_finished+0x135d>
+    12f1:	4a 8d 3c 28          	lea    rdi,[rax+r13*1]
+    12f5:	48 81 c7 89 00 00 00 	add    rdi,0x89
+    12fc:	48 89 e0             	mov    rax,rsp
+    12ff:	48 85 c0             	test   rax,rax
+    1302:	79 29                	jns    132d <trace_execute_finished+0x132d>
+    1304:	48 85 c0             	test   rax,rax
+    1307:	0f 89 c0 06 00 00    	jns    19cd <trace_execute_finished+0x19cd>
+    130d:	8b 00                	mov    eax,DWORD PTR [rax]
+    130f:	89 07                	mov    DWORD PTR [rdi],eax
+    1311:	e9 bd 06 00 00       	jmp    19d3 <trace_execute_finished+0x19d3>
+    1316:	31 ed                	xor    ebp,ebp
+    1318:	ba 00 10 00 00       	mov    edx,0x1000
+    131d:	31 f6                	xor    esi,esi
+    131f:	e8 00 00 00 00       	call   1324 <trace_execute_finished+0x1324>
+    1324:	c7 04 24 de ff ff ff 	mov    DWORD PTR [rsp],0xffffffde
+    132b:	eb 32                	jmp    135f <trace_execute_finished+0x135f>
+    132d:	48 89 e2             	mov    rdx,rsp
+    1330:	be 04 00 00 00       	mov    esi,0x4
+    1335:	e8 00 00 00 00       	call   133a <trace_execute_finished+0x133a>
+    133a:	e9 94 06 00 00       	jmp    19d3 <trace_execute_finished+0x19d3>
+    133f:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+    1346:	c7 04 24 00 10 00 00 	mov    DWORD PTR [rsp],0x1000
+    134d:	41 0f b7 07          	movzx  eax,WORD PTR [r15]
+    1351:	48 3d fc 7c 00 00    	cmp    rax,0x7cfc
+    1357:	0f 86 39 06 00 00    	jbe    1996 <trace_execute_finished+0x1996>
+    135d:	31 ed                	xor    ebp,ebp
+    135f:	4c 8b 74 24 10       	mov    r14,QWORD PTR [rsp+0x10]
+    1364:	4c 8b 6c 24 08       	mov    r13,QWORD PTR [rsp+0x8]
+    1369:	81 fb fe 7c 00 00    	cmp    ebx,0x7cfe
+    136f:	77 0f                	ja     1380 <trace_execute_finished+0x1380>
+    1371:	41 88 ac 1e 8a 00 00 	mov    BYTE PTR [r14+rbx*1+0x8a],bpl
+    1378:	00 
+    1379:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+    1380:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    1387:	00 
+    1388:	48 8b 40 50          	mov    rax,QWORD PTR [rax+0x50]
+    138c:	48 89 04 24          	mov    QWORD PTR [rsp],rax
+    1390:	41 0f b7 1f          	movzx  ebx,WORD PTR [r15]
+    1394:	48 81 fb ff 7c 00 00 	cmp    rbx,0x7cff
+    139b:	77 5e                	ja     13fb <trace_execute_finished+0x13fb>
+    139d:	41 c6 84 1e 89 00 00 	mov    BYTE PTR [r14+rbx*1+0x89],0xe

@@ -1,0 +1,46 @@
+     e90:	be 00 10 00 00       	mov    esi,0x1000
+     e95:	e8 00 00 00 00       	call   e9a <syscall__execveat_enter+0xe9a>
+     e9a:	89 44 24 04          	mov    DWORD PTR [rsp+0x4],eax
+     e9e:	85 c0                	test   eax,eax
+     ea0:	7f 69                	jg     f0b <syscall__execveat_enter+0xf0b>
+     ea2:	eb 76                	jmp    f1a <syscall__execveat_enter+0xf1a>
+     ea4:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+     ea9:	48 8d 3c 01          	lea    rdi,[rcx+rax*1]
+     ead:	48 81 c7 89 00 00 00 	add    rdi,0x89
+     eb4:	48 8d 44 24 04       	lea    rax,[rsp+0x4]
+     eb9:	48 85 c0             	test   rax,rax
+     ebc:	79 2a                	jns    ee8 <syscall__execveat_enter+0xee8>
+     ebe:	48 85 c0             	test   rax,rax
+     ec1:	0f 89 9d 06 00 00    	jns    1564 <syscall__execveat_enter+0x1564>
+     ec7:	8b 00                	mov    eax,DWORD PTR [rax]
+     ec9:	89 07                	mov    DWORD PTR [rdi],eax
+     ecb:	e9 9a 06 00 00       	jmp    156a <syscall__execveat_enter+0x156a>
+     ed0:	31 ed                	xor    ebp,ebp
+     ed2:	ba 00 10 00 00       	mov    edx,0x1000
+     ed7:	31 f6                	xor    esi,esi
+     ed9:	e8 00 00 00 00       	call   ede <syscall__execveat_enter+0xede>
+     ede:	c7 44 24 04 de ff ff 	mov    DWORD PTR [rsp+0x4],0xffffffde
+     ee5:	ff 
+     ee6:	eb 34                	jmp    f1c <syscall__execveat_enter+0xf1c>
+     ee8:	48 8d 54 24 04       	lea    rdx,[rsp+0x4]
+     eed:	be 04 00 00 00       	mov    esi,0x4
+     ef2:	e8 00 00 00 00       	call   ef7 <syscall__execveat_enter+0xef7>
+     ef7:	e9 6e 06 00 00       	jmp    156a <syscall__execveat_enter+0x156a>
+     efc:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+     f03:	c7 44 24 04 00 10 00 	mov    DWORD PTR [rsp+0x4],0x1000
+     f0a:	00 
+     f0b:	0f b7 03             	movzx  eax,WORD PTR [rbx]
+     f0e:	48 3d fc 7c 00 00    	cmp    rax,0x7cfc
+     f14:	0f 86 0a 06 00 00    	jbe    1524 <syscall__execveat_enter+0x1524>
+     f1a:	31 ed                	xor    ebp,ebp
+     f1c:	4c 8b 74 24 58       	mov    r14,QWORD PTR [rsp+0x58]
+     f21:	41 81 ff fe 7c 00 00 	cmp    r15d,0x7cfe
+     f28:	77 13                	ja     f3d <syscall__execveat_enter+0xf3d>
+     f2a:	48 8b 44 24 78       	mov    rax,QWORD PTR [rsp+0x78]
+     f2f:	42 88 ac 38 8a 00 00 	mov    BYTE PTR [rax+r15*1+0x8a],bpl
+     f36:	00 
+     f37:	fe 80 88 00 00 00    	inc    BYTE PTR [rax+0x88]
+     f3d:	0f b7 1b             	movzx  ebx,WORD PTR [rbx]
+     f40:	48 81 fb ff 7c 00 00 	cmp    rbx,0x7cff
+     f47:	48 8b 6c 24 78       	mov    rbp,QWORD PTR [rsp+0x78]
+     f4c:	48 8b 44 24 08       	mov    rax,QWORD PTR [rsp+0x8]

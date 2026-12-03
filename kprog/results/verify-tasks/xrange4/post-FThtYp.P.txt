@@ -1,0 +1,33 @@
+    2d16:	00 00 
+    2d18:	48 85 ed             	test   rbp,rbp
+    2d1b:	79 17                	jns    2d34 <trace_security_bprm_check+0x2d34>
+    2d1d:	48 89 e8             	mov    rax,rbp
+    2d20:	48 85 c0             	test   rax,rax
+    2d23:	79 3b                	jns    2d60 <trace_security_bprm_check+0x2d60>
+    2d25:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+    2d28:	48 89 54 24 20       	mov    QWORD PTR [rsp+0x20],rdx
+    2d2d:	48 85 d2             	test   rdx,rdx
+    2d30:	75 1e                	jne    2d50 <trace_security_bprm_check+0x2d50>
+    2d32:	eb 2c                	jmp    2d60 <trace_security_bprm_check+0x2d60>
+    2d34:	48 8d 7c 24 20       	lea    rdi,[rsp+0x20]
+    2d39:	be 08 00 00 00       	mov    esi,0x8
+    2d3e:	48 89 ea             	mov    rdx,rbp
+    2d41:	e8 00 00 00 00       	call   2d46 <trace_security_bprm_check+0x2d46>
+    2d46:	48 8b 54 24 20       	mov    rdx,QWORD PTR [rsp+0x20]
+    2d4b:	48 85 d2             	test   rdx,rdx
+    2d4e:	74 10                	je     2d60 <trace_security_bprm_check+0x2d60>
+    2d50:	41 0f b7 07          	movzx  eax,WORD PTR [r15]
+    2d54:	48 3d fc 6c 00 00    	cmp    rax,0x6cfc
+    2d5a:	0f 86 8f 06 00 00    	jbe    33ef <trace_security_bprm_check+0x33ef>
+    2d60:	45 31 e4             	xor    r12d,r12d
+    2d63:	81 fb fe 7c 00 00    	cmp    ebx,0x7cfe
+    2d69:	77 0f                	ja     2d7a <trace_security_bprm_check+0x2d7a>
+    2d6b:	45 88 a4 1e 8a 00 00 	mov    BYTE PTR [r14+rbx*1+0x8a],r12b
+    2d72:	00 
+    2d73:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+    2d7a:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2d81:	00 
+    2d82:	f6 40 04 01          	test   BYTE PTR [rax+0x4],0x1
+    2d86:	0f 84 9b 00 00 00    	je     2e27 <trace_security_bprm_check+0x2e27>
+    2d8c:	41 0f b7 07          	movzx  eax,WORD PTR [r15]
+    2d90:	48 3d ff 7c 00 00    	cmp    rax,0x7cff
