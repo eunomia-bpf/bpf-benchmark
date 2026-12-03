@@ -38,7 +38,7 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
 #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
 #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
-#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
+#define X86_SIM_L_SV_DECLARE(I) void *X86_SIM_L_SV_PTR(I)=0;
 #define X86_SIM_L_DECLARE_STACK_VALUES() \
     __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)

@@ -12,7 +12,7 @@
 #endif
 
 #ifdef X86_SIM_STACK_VALUE_WORDS
-struct x86_sim_inline_value { void *volatile *pointer; };
+struct x86_sim_inline_value { void **pointer; };
 #else
 struct x86_sim_inline_value { __u8 *tag; void **pointer; };
 #endif
