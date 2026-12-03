@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerSubZfSource
 open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 
-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) (current : CC.Mem) : CC.State :=
   .State handler .Sskip (X86ProducerSubCfStore.following binding k memory lhs cfBlock word)
     (allocation memory).1 ((X86ProducerSubCfSource.certificate binding k memory lhs cfBlock word).output.set
@@ -14,7 +14,7 @@ def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
 /-- Locate the next genuine SUB ZF header-pointer load using EXISTING Clight doStep. The
 certificate below independently checks the generic actual path in the kernel;
 this extraction adds no interpreter or trusted numerical semantics. -/
-def pointerLoad : CC.Stmt := by
+noncomputable def pointerLoad : CC.Stmt := by
   run_tac do
     let mut current ← Lean.Elab.Term.elabTerm (← `(start CC.Positive.xH .Kstop CC.Mem.empty (0#64) CC.Positive.xH (0#64) CC.Mem.empty)) none
     let world ← Lean.Elab.Term.elabTerm (← `(ge)) none
@@ -33,12 +33,12 @@ def pointerLoad : CC.Stmt := by
       let pair ← Lean.Meta.withTransparency .all (Lean.Meta.whnf next.getAppArgs[1]!)
       current := pair.getAppArgs[3]!
 
-def pointerTemp : CC.Ident := by
+noncomputable def pointerTemp : CC.Ident := by
   run_tac do
     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(pointerLoad)) none))
     Lean.Elab.Tactic.closeMainGoal `actual_sub_zf_pointer_temp stmt.getAppArgs[0]!
 
-def pointerExpr : CC.Expr := .Efield
+noncomputable def pointerExpr : CC.Expr := .Efield
   (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr X86ProducerHeaderSource.headerType))
     X86ProducerHeaderSource.headerType) X86_program_profile_bpf._zf (CC.tptr CC.tuchar)
 
@@ -55,7 +55,7 @@ structure Certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs 
 /-- The original post-CF skip/sequence rules execute to the real ZF header
 load on the actual current heap. No pointer read or successful ZF store is
 assumed; all source temporaries and the entire current heap are retained. -/
-def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) (current : CC.Mem) : Certificate binding k memory lhs cfBlock word current := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let goalType ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)

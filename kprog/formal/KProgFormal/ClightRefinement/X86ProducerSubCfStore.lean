@@ -7,7 +7,7 @@ open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 open X86ProducerSubCfSource (pointerLoad pointerTemp pointerExpr certificate)
 
-def assignment : CC.Stmt := by
+noncomputable def assignment : CC.Stmt := by
   run_tac do
     let cert ← Lean.Elab.Term.elabTerm (← `(certificate CC.Positive.xH .Kstop CC.Mem.empty (0#64) CC.Positive.xH (0#64))) none
     let cont ← Lean.Meta.mkAppM ``X86ProducerSubCfSource.Certificate.continuation #[cert]
@@ -15,14 +15,14 @@ def assignment : CC.Stmt := by
     unless node.isAppOfArity ``CC.Cont.Kseq 2 do throwError "actual SUB CF store missing"
     Lean.Elab.Tactic.closeMainGoal `actual_sub_cf_assignment node.getAppArgs[0]!
 
-def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
-def valueExpr : CC.Expr := .Ebinop .Olt
+noncomputable def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
+noncomputable def valueExpr : CC.Expr := .Ebinop .Olt
   (.Etempvar X86_program_profile_bpf.___x86_sub_a__1 CC.tulong)
   (.Etempvar X86_program_profile_bpf.___x86_sub_b__1 CC.tulong) CC.tint
 
 theorem source_store : assignment = .Sassign targetExpr valueExpr := rfl
 
-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) : CC.Cont := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let context ← Lean.getLCtx
@@ -46,7 +46,7 @@ private theorem cf_address (world : CC.CGenv)
     (bindingsLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
     (valueLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
     (block : CC.Block) :
-    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._cf (.Vptr block 0) = some (block,120,.Full) := by
+    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._cf (.Vptr block 0) = some (block,80,.Full) := by
   change CC.lvalOfField world (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) _ _ = _
   simp only [CC.lvalOfField,bindingsLayout,X86ShiftLeftCarry.cf_offset world.genv_cenv valueLayout]
   rfl
@@ -73,7 +73,7 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (left : le.get X86_program_profile_bpf.___x86_sub_a__1 = some (.Vlong lhs))
     (right : le.get X86_program_profile_bpf.___x86_sub_b__1 = some (.Vlong rhs))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 120 = some (.Vptr cfBlock 0))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 80 = some (.Vptr cfBlock 0))
     (stored : CC.Mem.store .Mint8unsigned memory cfBlock 0 (bit lhs rhs) = some after) :
     InternalRun ge 3 (.State handler pointerLoad (.Kseq assignment k) e le memory)
       (.State handler .Sskip k e (le.set pointerTemp (.Vptr cfBlock 0)) after) := by
@@ -81,10 +81,10 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
   have structAccess : CC.accessMode X86ProducerHeaderSource.headerType = .By_copy := rfl
   have ptrAccess : CC.accessMode (.Tpointer CC.tuchar CC.noattr) = .By_value CC.Mptr := rfl
   have charAccess : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
-  have unsigned120 : CC.Integers.Ptrofs.unsigned (120 : CC.Integers.Ptrofs) = 120 := rfl
+  have unsigned80 : CC.Integers.Ptrofs.unsigned (80 : CC.Integers.Ptrofs) = 80 := rfl
   have evaluated : CC.doEvalExpr ge e le memory pointerExpr = some (.Vptr cfBlock 0) := by
     simp only [pointerExpr,CC.doEvalExpr,CC.doDerefLoc,CC.typeof,CC.tptr,
-      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned120,header]
+      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned80,header]
   have target : CC.doEvalLvalue ge e (le.set pointerTemp (.Vptr cfBlock 0)) memory targetExpr =
       some (cfBlock,0,.Full) := by
     simp only [targetExpr,CC.doEvalLvalue,CC.doEvalExpr,CC.PTree.gss]
