@@ -1,0 +1,27 @@
+
+/workspaces/kprog-raw/atrrange20/gen/arm64_qemu_corpus_19700101_000002_713901-post-BaOvv0/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000020f78 <LBB_END0_1449>:
+   16881:	*(u64 *)(r10 - 0xd8) = r1
+   16882:	*(u64 *)(r10 - 0x1f0) = r0
+   16883:	*(u64 *)(r10 - 0x1c8) = r4
+   16884:	r6 = r2
+   16885:	r6 &= 0x3fff
+   16886:	r1 = *(u64 *)(r10 - 0xf0)
+   16887:	r6 += r1
+   16888:	w1 = 0x0
+   16889:	*(u32 *)(r10 - 0x208) = r1
+   16890:	r2 = *(u32 *)(r10 - 0x200)
+   16891:	w2 &= 0xff
+   16892:	if w2 == 0xa goto +0x8 <LBB_END0_1452>
+
+0000000000020fe8 <LBB_END0_1450>:
+   16893:	r1 = *(u64 *)(r10 - 0x1f8)
+   16894:	if w2 != 0x4 goto +0x9 <LBB_END0_1453>
+
+0000000000020ff8 <LBB_END0_1451>:
+   16895:	r1 = *(u64 *)(r10 - 0x100)
+   16896:	r2 = *(u64 *)(r10 - 0x1f8)
+   16897:	r1 += r2
