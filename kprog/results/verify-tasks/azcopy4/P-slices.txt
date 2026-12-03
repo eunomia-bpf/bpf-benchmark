@@ -1,0 +1,50 @@
+ELF addresses 0xe54-0xe68 (P base 0xe30)
+     e54: 90000000     	adrp	x0, 0x0 <data_event_str>
+		0000000000000e54:  R_AARCH64_ADR_GOT_PAGE	execve_msg_heap_map
+     e58: 910023e1     	add	x1, sp, #0x8
+     e5c: f9400000     	ldr	x0, [x0]
+		0000000000000e5c:  R_AARCH64_LD64_GOT_LO12_NC	execve_msg_heap_map
+     e60: 94000000     	bl	0xe60 <execve_send+0x30>
+		0000000000000e60:  R_AARCH64_CALL26	bpf_map_lookup_elem
+     e64: b40089c0     	cbz	x0, 0x1f9c <execve_send+0x116c>
+ELF addresses 0xed8-0xee8 (P base 0xe30)
+     ed8: 52820008     	mov	w8, #0x1000             // =4096
+     edc: aa0003f7     	mov	x23, x0
+     ee0: b9184288     	str	w8, [x20, #0x1840]
+     ee4: 94000000     	bl	0xee4 <execve_send+0xb4>
+		0000000000000ee4:  R_AARCH64_CALL26	bpf_get_current_task
+ELF addresses 0xfe0-0x1010 (P base 0xe30)
+     fe0: aa1f03e8     	mov	x8, xzr
+     fe4: eb1803ff     	cmp	xzr, x24
+     fe8: 54000220     	b.eq	0x102c <execve_send+0x1fc>
+     fec: b9584288     	ldr	w8, [x20, #0x1840]
+     ff0: 51002918     	sub	w24, w8, #0xa
+     ff4: 7100251f     	cmp	w8, #0x9
+     ff8: b9184298     	str	w24, [x20, #0x1840]
+     ffc: 540000ac     	b.gt	0x1010 <execve_send+0x1e0>
+    1000: 12800468     	mov	w8, #-0x24              // =-36
+    1004: aa1903f7     	mov	x23, x25
+    1008: b9184688     	str	w8, [x20, #0x1844]
+    100c: 1400013b     	b	0x14f8 <execve_send+0x6c8>
+ELF addresses 0x14ec-0x1518 (P base 0xe30)
+    14ec: 2a1f03f8     	mov	w24, wzr
+    14f0: f90c229f     	str	xzr, [x20, #0x1840]
+    14f4: aa1903f7     	mov	x23, x25
+    14f8: 7101ff08     	subs	w8, w24, #0x7f
+    14fc: 52800fe9     	mov	w9, #0x7f               // =127
+    1500: 1a893316     	csel	w22, w24, w9, lo
+    1504: 1a8833f9     	csel	w25, wzr, w8, lo
+    1508: 7103ff1f     	cmp	w24, #0xff
+    150c: 52801fe8     	mov	w8, #0xff               // =255
+    1510: 1a883302     	csel	w2, w24, w8, lo
+    1514: b9184282     	str	w2, [x20, #0x1840]
+ELF addresses 0x15e0-0x1604 (P base 0xe30)
+    15e0: 371005e2     	tbnz	w2, #0x2, 0x169c <execve_send+0x86c>
+    15e4: 37080642     	tbnz	w2, #0x1, 0x16ac <execve_send+0x87c>
+    15e8: 36000062     	tbz	w2, #0x0, 0x15f4 <execve_send+0x7c4>
+    15ec: 38694908     	ldrb	w8, [x8, w9, uxtw]
+    15f0: 38294aa8     	strb	w8, [x21, w9, uxtw]
+    15f4: 5282f808     	mov	w8, #0x17c0             // =6080
+    15f8: ab1902e2     	adds	x2, x23, x25
+    15fc: 8b080280     	add	x0, x20, x8
+    1600: 540000c5     	b.pl	0x1618 <execve_send+0x7e8>

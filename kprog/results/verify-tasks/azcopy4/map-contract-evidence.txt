@@ -1,0 +1,118 @@
+vendor/bpf/tetragon/bpf/lib/process.h:355-360
+355: struct {
+356: 	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
+357: 	__uint(max_entries, 1);
+358: 	__type(key, __u32);
+359: 	__type(value, struct msg_execve_event);
+360: } execve_msg_heap_map SEC(".maps");
+
+kprog/verify/verify_guest.py:29-43
+29: def create(m, name, globals_=None, inner_shapes=None):
+30:     inner = 0
+31:     if m['map_type'] in (12, 13):
+32:         inner = create(inner_shapes[name], 'inner')
+33:     attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\0')
+34:     fd = bpf(0, attr)
+35:     if inner: os.close(inner)
+36:     # recorded constants: the symbol's global written at its value offset; maps with BPF_F_RDONLY_PROG are frozen as the application's were
+37:     off, hexval = m.get('value_offset'), (globals_ or {}).get(name)
+38:     if m['map_type'] == 2 and off is not None and hexval is not None:
+39:         value = bytearray(m['value_size']); raw = bytes.fromhex(hexval); value[off:off + len(raw)] = raw
+40:         key, val = c.create_string_buffer(4), c.create_string_buffer(bytes(value), len(value))
+41:         bpf(2, u32s(fd, 0) + c.addressof(key).to_bytes(8, 'little') + c.addressof(val).to_bytes(8, 'little') + (0).to_bytes(8, 'little'))
+42:     if m['map_type'] == 2 and m['map_flags'] & 0x80: bpf(22, u32s(fd))
+43:     return fd
+
+vendor/linux-framework/kernel/bpf/arraymap.c:402-448
+402: int bpf_percpu_array_update(struct bpf_map *map, void *key, void *value,
+403: 			    u64 map_flags)
+404: {
+405: 	struct bpf_array *array = container_of(map, struct bpf_array, map);
+406: 	u32 index = *(u32 *)key;
+407: 	void __percpu *pptr;
+408: 	void *ptr, *val;
+409: 	u32 size;
+410: 	int cpu;
+411: 
+412: 	if (unlikely((map_flags & BPF_F_LOCK) || (u32)map_flags > BPF_F_ALL_CPUS))
+413: 		/* unknown flags */
+414: 		return -EINVAL;
+415: 
+416: 	if (unlikely(index >= array->map.max_entries))
+417: 		/* all elements were pre-allocated, cannot insert a new one */
+418: 		return -E2BIG;
+419: 
+420: 	if (unlikely(map_flags == BPF_NOEXIST))
+421: 		/* all elements already exist */
+422: 		return -EEXIST;
+423: 
+424: 	/* the user space will provide round_up(value_size, 8) bytes that
+425: 	 * will be copied into per-cpu area. bpf programs can only access
+426: 	 * value_size of it. During lookup the same extra bytes will be
+427: 	 * returned or zeros which were zero-filled by percpu_alloc,
+428: 	 * so no kernel data leaks possible
+429: 	 */
+430: 	size = array->elem_size;
+431: 	rcu_read_lock();
+432: 	pptr = array->pptrs[index & array->index_mask];
+433: 	if (map_flags & BPF_F_CPU) {
+434: 		cpu = map_flags >> 32;
+435: 		ptr = per_cpu_ptr(pptr, cpu);
+436: 		copy_map_value(map, ptr, value);
+437: 		bpf_obj_free_fields(array->map.record, ptr);
+438: 		goto unlock;
+439: 	}
+440: 	for_each_possible_cpu(cpu) {
+441: 		ptr = per_cpu_ptr(pptr, cpu);
+442: 		val = (map_flags & BPF_F_ALL_CPUS) ? value : value + size * cpu;
+443: 		copy_map_value(map, ptr, val);
+444: 		bpf_obj_free_fields(array->map.record, ptr);
+445: 	}
+446: unlock:
+447: 	rcu_read_unlock();
+448: 	return 0;
+
+vendor/linux-framework/kernel/bpf/syscall.c:153-166
+153: static void maybe_wait_bpf_programs(struct bpf_map *map)
+154: {
+155: 	/* Wait for any running non-sleepable BPF programs to complete so that
+156: 	 * userspace, when we return to it, knows that all non-sleepable
+157: 	 * programs that could be running use the new map value. For sleepable
+158: 	 * BPF programs, synchronize_rcu_tasks_trace() should be used to wait
+159: 	 * for the completions of these programs, but considering the waiting
+160: 	 * time can be very long and userspace may think it will hang forever,
+161: 	 * so don't handle sleepable BPF programs now.
+162: 	 */
+163: 	if (map->map_type == BPF_MAP_TYPE_HASH_OF_MAPS ||
+164: 	    map->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
+165: 		synchronize_rcu_expedited();
+166: }
+
+vendor/linux-framework/kernel/bpf/syscall.c:990-999
+990: static fmode_t map_get_sys_perms(struct bpf_map *map, struct fd f)
+991: {
+992: 	fmode_t mode = fd_file(f)->f_mode;
+993: 
+994: 	/* Our file permissions may have been overridden by global
+995: 	 * map permissions facing syscall side.
+996: 	 */
+997: 	if (READ_ONCE(map->frozen))
+998: 		mode &= ~FMODE_CAN_WRITE;
+999: 	return mode;
+
+vendor/linux-framework/kernel/bpf/syscall.c:1786-1794
+1786: 	CLASS(fd, f)(attr->map_fd);
+1787: 	map = __bpf_map_get(f);
+1788: 	if (IS_ERR(map))
+1789: 		return PTR_ERR(map);
+1790: 	bpf_map_write_active_inc(map);
+1791: 	if (!(map_get_sys_perms(map, f) & FMODE_CAN_WRITE)) {
+1792: 		err = -EPERM;
+1793: 		goto err_put;
+1794: 	}
+
+vendor/linux-framework/kernel/bpf/syscall.c:1813-1815
+1813: 	err = bpf_map_update_value(map, fd_file(f), key, value, attr->flags);
+1814: 	if (!err)
+1815: 		maybe_wait_bpf_programs(map);
+
