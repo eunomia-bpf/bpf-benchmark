@@ -495,8 +495,8 @@ noncomputable def loadCont (k : CC.Cont) : CC.Cont := .Kloop1 loadBody loadExit 
 
 noncomputable def loadTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)
     (value : CC.Val) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'170 (.Vptr block offset)).set
-    X86_program_profile_bpf._t'171 value).set
+  ((le.set X86_program_profile_bpf._t'168 (.Vptr block offset)).set
+    X86_program_profile_bpf._t'169 value).set
     X86_program_profile_bpf.___x86_write_old_sp__5 value
 
 /-- The original casts retain every actual pointer-valued old SP. -/
@@ -585,11 +585,11 @@ theorem load_prefix (ge : CC.CGenv)
 every other temporary keeps its incoming value. -/
 theorem load_temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)
     (value : CC.Val) :
-    (loadTemps le block offset value).get X86_program_profile_bpf._t'170 =
+    (loadTemps le block offset value).get X86_program_profile_bpf._t'168 =
       some (.Vptr block offset) ∧
-    (loadTemps le block offset value).get X86_program_profile_bpf._t'171 = some value ∧
+    (loadTemps le block offset value).get X86_program_profile_bpf._t'169 = some value ∧
     (loadTemps le block offset value).get X86_program_profile_bpf.___x86_write_old_sp__5 = some value ∧
-    ∀ id, id ≠ X86_program_profile_bpf._t'170 → id ≠ X86_program_profile_bpf._t'171 →
+    ∀ id, id ≠ X86_program_profile_bpf._t'168 → id ≠ X86_program_profile_bpf._t'169 →
       id ≠ X86_program_profile_bpf.___x86_write_old_sp__5 →
       (loadTemps le block offset value).get id = le.get id := by
   refine ⟨by simp +decide [loadTemps, CC.PTree.gso], by simp +decide [loadTemps, CC.PTree.gso],
@@ -916,8 +916,8 @@ theorem cell_source : cellWriter =
 
 noncomputable def cellReadTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)
     (value : CC.Val) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'168 (.Vptr block offset)).set
-    X86_program_profile_bpf._t'169 value).set X86_program_profile_bpf._t'106 value
+  ((le.set X86_program_profile_bpf._t'166 (.Vptr block offset)).set
+    X86_program_profile_bpf._t'167 value).set X86_program_profile_bpf._t'106 value
 
 /-- Seven actual source transitions read every architectural destination slot
 and preserve the entire heap and caller continuation. -/
@@ -938,7 +938,7 @@ theorem cell_read (ge : CC.CGenv)
     (destination : le.get X86_program_profile_bpf._dst =
       some (.Vint ((registerByte index).setWidth 32))) :
     InternalRun ge 7
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_103 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104 k e le m)
       (.State function .Sskip k e (cellReadTemps le cellsBlock cellsOffset value) m) := by
   have addZero (offset : CC.Integers.Ptrofs) :
       CC.Integers.Ptrofs.add offset (CC.Integers.Ptrofs.repr 0) = offset := by
@@ -989,13 +989,13 @@ theorem cell_read (ge : CC.CGenv)
   have unsigned0 : CC.Integers.Ptrofs.unsigned (0 : CC.Integers.Ptrofs) = 0 := rfl
   have wordCast : CC.Cop.semCast value (.Tpointer CC.tvoid CC.noattr)
       (.Tpointer CC.tvoid CC.noattr) m = some value := word
-  have keptDestination : (le.set X86_program_profile_bpf._t'168 (.Vptr cellsBlock cellsOffset)).get
+  have keptDestination : (le.set X86_program_profile_bpf._t'166 (.Vptr cellsBlock cellsOffset)).get
       X86_program_profile_bpf._dst = some (.Vint ((registerByte index).setWidth 32)) := by
     simp +decide [CC.PTree.gso, destination]
   apply internalRun_of_steps
   all_goals
     simp only [steps, InternalPath, InternalState,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_103, cellReadTemps,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104, cellReadTemps,
       CC.doStep, CC.doEvalExpr, CC.doDerefLoc, CC.typeof, CC.tptr,
       CC.PTree.gss, structAccess, unionAccess, ptrAccess, tableAddress, valueAddress,
       pointerAddress, cellAdd, binding, keptDestination, indexCast, wordCast,
@@ -1005,11 +1005,11 @@ theorem cell_read (ge : CC.CGenv)
 every other temporary retains its incoming value. -/
 theorem cell_read_temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)
     (value : CC.Val) :
-    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'168 =
+    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'166 =
       some (.Vptr block offset) ∧
-    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'169 = some value ∧
+    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'167 = some value ∧
     (cellReadTemps le block offset value).get X86_program_profile_bpf._t'106 = some value ∧
-    ∀ id, id ≠ X86_program_profile_bpf._t'168 → id ≠ X86_program_profile_bpf._t'169 →
+    ∀ id, id ≠ X86_program_profile_bpf._t'166 → id ≠ X86_program_profile_bpf._t'167 →
       id ≠ X86_program_profile_bpf._t'106 →
       (cellReadTemps le block offset value).get id = le.get id := by
   refine ⟨by simp +decide [cellReadTemps, CC.PTree.gso],
@@ -1023,8 +1023,8 @@ private noncomputable def cellTest : CC.Expr := by
     | .Sifthenelse test _ _ => test | _ => .Econst_int (0#32) CC.tint))
 
 private theorem cell_choice_source : cellChoice =
-    .Sifthenelse cellTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_103
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104 := rfl
+    .Sifthenelse cellTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_105 := rfl
 
 private theorem register_long : ∀ index : Fin 16,
     CC.Cop.castIntLong .Unsigned ((registerByte index).setWidth 32) =
@@ -1037,7 +1037,7 @@ theorem cell_select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (destination : le.get X86_program_profile_bpf._dst =
       some (.Vint ((registerByte index).setWidth 32))) :
     InternalRun ge 3 (.State function cellWriter k e le m)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_103
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104
         (.Kseq cellInitialize (.Kseq tagWriter k)) e le m) := by
   have bound64 : index.val < 2 ^ 64 := by have bound := index.isLt; omega
   have indexNat : (BitVec.ofNat 64 index.val).toNat = index.val := Nat.mod_eq_of_lt bound64
@@ -1218,8 +1218,8 @@ theorem narrow_initialized (ge : CC.CGenv) {code : BitVec 32}
 
 
 private noncomputable def tagLoop : CC.Stmt :=
-  .Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_105
-    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+  .Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107
 
 noncomputable def widthDispatch : CC.Stmt := by
   run_tac cachePart (← `(match tagWriter with
@@ -1236,8 +1236,8 @@ noncomputable def tagRegTemps (le : CC.TempEnv) (index : Fin 16) : CC.TempEnv :=
 
 noncomputable def tagReadTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)
     (tag : BitVec 8) : CC.TempEnv :=
-  (((le.set X86_program_profile_bpf._t'166 (.Vptr block offset)).set
-    X86_program_profile_bpf._t'167 (.Vint (tag.setWidth 32))).set
+  (((le.set X86_program_profile_bpf._t'164 (.Vptr block offset)).set
+    X86_program_profile_bpf._t'165 (.Vint (tag.setWidth 32))).set
     X86_program_profile_bpf._t'107 (.Vint (tag.setWidth 32))).set
     X86_program_profile_bpf.___x86_wr_cell_tag__2 (.Vint (tag.setWidth 32))
 
@@ -1246,20 +1246,20 @@ noncomputable def tagTemps (le : CC.TempEnv) (index : Fin 16) (block : CC.Block)
   tagReadTemps (tagRegTemps le index) block offset tag
 
 private noncomputable def tagTest : CC.Expr := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 with
     | .Ssequence (.Sifthenelse test _ _) _ => test | _ => .Econst_int (0#32) CC.tint))
 
 private noncomputable def tagValid : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 with
     | .Ssequence (.Sifthenelse _ active _) _ => active | _ => .Sskip))
 private noncomputable def tagInvalid : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 with
     | .Ssequence (.Sifthenelse _ _ inactive) _ => inactive | _ => .Sskip))
 private noncomputable def tagAssignment : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 with
     | .Ssequence _ assignment => assignment | _ => .Sskip))
 
-private theorem tag_body_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 =
+private theorem tag_body_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 =
     .Ssequence (.Sifthenelse tagTest tagValid tagInvalid) tagAssignment := rfl
 
 private theorem register_back : ∀ index : Fin 16,
@@ -1274,13 +1274,13 @@ theorem tag_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (destination : le.get X86_program_profile_bpf._dst =
       some (.Vint ((registerByte index).setWidth 32))) :
     InternalRun ge 5 (.State function tagWriter k e le m)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107
         (tagCont k) e (tagRegTemps le index) m) := by
   rw [tag_source]
   apply internalRun_of_steps
   all_goals
     simp only [steps, InternalPath, InternalState, tagLoop, tagCont, tagRegTemps,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_105, CC.doStep,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106, CC.doStep,
       CC.doEvalExpr, CC.typeof, destination, CC.Cop.semCast, CC.Cop.classifyCast, CC.tuchar, CC.tulong,
       register_long, CC.Eapp, CC.E0, List.nil_append, true_and]
 
@@ -1314,7 +1314,7 @@ theorem tag_body (ge : CC.CGenv)
     (indexValue : le.get X86_program_profile_bpf.___x86_tag_reg__2 =
       some (.Vlong (BitVec.ofNat 64 index.val))) :
     InternalRun ge 11
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 k e le m)
       (.State function .Sskip k e (tagReadTemps le cellsBlock cellsOffset tag) m) := by
   have addZero (offset : CC.Integers.Ptrofs) :
       CC.Integers.Ptrofs.add offset (CC.Integers.Ptrofs.repr 0) = offset := by
@@ -1375,7 +1375,7 @@ theorem tag_body (ge : CC.CGenv)
   have ptrAccess (ty : CC.Ty) : CC.accessMode (.Tpointer ty CC.noattr) = .By_value CC.Mptr := rfl
   have charAccess : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
   have unsigned0 : CC.Integers.Ptrofs.unsigned (0 : CC.Integers.Ptrofs) = 0 := rfl
-  have keptIndex : (le.set X86_program_profile_bpf._t'166 (.Vptr cellsBlock cellsOffset)).get
+  have keptIndex : (le.set X86_program_profile_bpf._t'164 (.Vptr cellsBlock cellsOffset)).get
       X86_program_profile_bpf.___x86_tag_reg__2 = some (.Vlong (BitVec.ofNat 64 index.val)) := by
     simp +decide [CC.PTree.gso, indexValue]
   rw [tag_body_source]
@@ -1423,16 +1423,16 @@ theorem tag_temps (le : CC.TempEnv) (index : Fin 16) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (tag : BitVec 8) :
     (tagTemps le index block offset tag).get X86_program_profile_bpf.___x86_tag_reg__2 =
       some (.Vlong (BitVec.ofNat 64 index.val)) ∧
-    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'166 =
+    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'164 =
       some (.Vptr block offset) ∧
-    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'167 =
+    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'165 =
       some (.Vint (tag.setWidth 32)) ∧
     (tagTemps le index block offset tag).get X86_program_profile_bpf._t'107 =
       some (.Vint (tag.setWidth 32)) ∧
     (tagTemps le index block offset tag).get X86_program_profile_bpf.___x86_wr_cell_tag__2 =
       some (.Vint (tag.setWidth 32)) ∧
     ∀ id, id ≠ X86_program_profile_bpf.___x86_tag_reg__2 →
-      id ≠ X86_program_profile_bpf._t'166 → id ≠ X86_program_profile_bpf._t'167 →
+      id ≠ X86_program_profile_bpf._t'164 → id ≠ X86_program_profile_bpf._t'165 →
       id ≠ X86_program_profile_bpf._t'107 → id ≠ X86_program_profile_bpf.___x86_wr_cell_tag__2 →
       (tagTemps le index block offset tag).get id = le.get id := by
   refine ⟨by simp +decide [tagTemps, tagReadTemps, tagRegTemps, CC.PTree.gso],
@@ -1533,7 +1533,7 @@ noncomputable def storageTail : CC.Stmt := by
     | .Ssequence _ rest => rest | _ => .Sskip))
 
 theorem width_dispatch_source : widthDispatch =
-    .Ssequence (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107
+    .Ssequence (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108
       widthBranch) storageTail := rfl
 
 def widthClass (size : X86.Size) : BitVec 32 :=
@@ -1550,12 +1550,12 @@ theorem width_classify (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =
       some (X86ShiftLeft.argument size)) :
     InternalRun ge (classifyLength size)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 k e le m)
       (.State function .Sskip k e (classTemps le size) m) := by
   cases size <;> apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState, classifyLength,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108,
       classTemps, widthClass, CC.doStep, CC.doEvalExpr, CC.typeof,
       width, X86ShiftLeft.argument, X86.Size.bytes,
       CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
@@ -1580,8 +1580,8 @@ theorem class_temps (le : CC.TempEnv) (size : X86.Size) :
 
 noncomputable def storageArm (size : X86.Size) : CC.Stmt :=
   match size with
-  | .b => X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108
-  | _ => X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
+  | .b => X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
+  | _ => X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
 
 theorem width_dispatch (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (size : X86.Size)
@@ -1593,9 +1593,9 @@ theorem width_dispatch (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
   rw [width_dispatch_source]
   have entered : InternalRun ge 2
       (.State function
-        (.Ssequence (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107
+        (.Ssequence (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108
           widthBranch) storageTail) k e le m)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108
         (.Kseq widthBranch (.Kseq storageTail k)) e le m) := by
     apply internalRun_of_steps <;>
       simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.Eapp, CC.E0]
@@ -1689,11 +1689,11 @@ theorem narrow_storage (ge : CC.CGenv) {code : BitVec 32}
 
 
 private noncomputable def bytePrelude : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with
     | .Ssequence prelude _ => prelude | _ => .Sskip))
 
 private noncomputable def byteBody : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with
     | .Ssequence _ (.Sloop body _) => body | _ => .Sskip))
 
 private noncomputable def byteLane : CC.Stmt := by
@@ -1710,7 +1710,7 @@ private noncomputable def byteTag : CC.Stmt := by
 private noncomputable def byteScalar : CC.Stmt := by
   run_tac cachePart (← `(match byteChoice with | .Sifthenelse _ scalar _ => scalar | _ => .Sskip))
 
-theorem byte_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 =
+theorem byte_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 =
     .Ssequence bytePrelude (.Sloop (.Ssequence byteLane (.Ssequence byteChoice byteTag)) .Sbreak) := rfl
 
 noncomputable def byteCont (k : CC.Cont) : CC.Cont := .Kloop1 byteBody .Sbreak k
@@ -1730,7 +1730,7 @@ theorem byte_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))
     (value : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong next)) :
     InternalRun ge 10
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le m)
       (.State function byteScalar (.Kseq byteTag (byteCont k)) e (byteLaneTemps le next) m) := by
   rw [byte_source]
   apply internalRun_of_steps
@@ -1883,7 +1883,7 @@ theorem byte_internal (ge : CC.CGenv)
     (stored : CC.Mem.store .Mint8unsigned m localBlock
       (CC.Integers.Ptrofs.unsigned (byteOffset shift)) (.Vint (byteValue next)) = some after) :
     InternalRun ge 16
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le m)
       (.State function .Sskip k e (byteTemps le next) after) := by
   have entered := byte_enter ge function e le k m dst next destination ordinary tag value
   have keptShift : (byteLaneTemps le next).get X86_program_profile_bpf.___x86_wr_shift__2 =
@@ -2006,20 +2006,20 @@ theorem byte_writer (ge : CC.CGenv) {code : BitVec 32}
 
 
 theorem storage_tail_source : storageTail =
-    .Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 := rfl
+    .Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 := rfl
 
 theorem storage_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (dst : BitVec 8)
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (dst.setWidth 32)))
     (ordinary : dst.setWidth 32 ≠ (4#32)) :
     InternalRun ge 4 (.State function .Sskip (.Kseq storageTail k) e le m)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le m) := by
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le m) := by
   rw [storage_tail_source]
   apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111,
       CC.doStep, CC.doEvalExpr, CC.typeof, destination, ordinary,
       CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
       CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
@@ -2031,7 +2031,7 @@ theorem storage_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
       CC.Eapp, CC.E0]
 
 private noncomputable def tableParts : CC.Stmt × CC.Stmt × CC.Stmt × CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 with
     | .Ssequence ptr (.Ssequence tag (.Ssequence (.Sloop body _) release)) =>
       (ptr, tag, body, release)
     | _ => (.Sskip, .Sskip, .Sskip, .Sskip)))
@@ -2050,7 +2050,7 @@ private noncomputable def tableChoice : CC.Stmt := by
 noncomputable def tableStores : CC.Stmt := by
   run_tac cachePart (← `(match tableChoice with | .Sifthenelse _ stores _ => stores | _ => .Sskip))
 
-theorem table_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 =
+theorem table_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 =
     .Ssequence tablePtr (.Ssequence tableTag
       (.Ssequence (.Sloop (.Ssequence tableIndex tableChoice) .Sbreak) tableRelease)) := rfl
 
@@ -2116,7 +2116,7 @@ theorem table_prepare (ge : CC.CGenv)
     (observedTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 =
       some (.Vint (tag.setWidth 32))) :
     InternalRun ge 7
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le m)
       (.State function (.Sloop tableBody .Sbreak) (.Kseq tableRelease k) e
         (tableLoadTemps le value tag) m) := by
   have localAddress : CC.lvalOfVar ge e X86_program_profile_bpf.___x86_wr_cell__2
@@ -2302,7 +2302,7 @@ theorem table_internal (ge : CC.CGenv)
         CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))
       (.Vint (tag.setWidth 32)) = some final) :
     InternalRun ge 29
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le m)
       (.State function .Sskip k e (tableTemps le value tag index cellsBlock cellsOffset) final) := by
   have prepared := table_prepare ge gprLayout function e le k m localBlock value tag
     declared current observedTag
