@@ -1,0 +1,48 @@
+
+/workspaces/kprog-raw/atrrange14/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section raw_tracepoint/trusted:
+
+00000000000423d8 <LBB_END0_8835>:
+; LBB_END0_8835():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/cache/.build-8d9e117f0a69de4f5bfaaf1c37ad71eb5c7135e2364ac424bc0b31faa6f91c1b-61miabqc/generated/trusted_arm64.bpf.c:13613
+   33917:	7b 3a 40 ff 00 00 00 00	*(u64 *)(r10 - 0xc0) = r3
+
+00000000000423f0 <LBB_END0_8836>:
+; LBB0_8837():
+   33918:	79 a1 40 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0xc0)
+   33919:	5d 71 01 00 00 00 00 00	if r1 != r7 goto +0x1 <LBB_END0_8837>
+   33920:	05 00 41 00 00 00 00 00	goto +0x41 <LBB_END0_8856>
+
+0000000000042408 <LBB_END0_8837>:
+; LBB_END0_8837():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/cache/.build-8d9e117f0a69de4f5bfaaf1c37ad71eb5c7135e2364ac424bc0b31faa6f91c1b-61miabqc/generated/trusted_arm64.bpf.c:13647
+   33921:	61 a2 18 ff 00 00 00 00	r2 = *(u32 *)(r10 - 0xe8)
+   33922:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+   33923:	16 02 11 00 04 00 00 00	if w2 == 0x4 goto +0x11 <LBB_END0_8844>
+
+0000000000042420 <LBB_END0_8838>:
+; LBB0_8839():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/cache/.build-8d9e117f0a69de4f5bfaaf1c37ad71eb5c7135e2364ac424bc0b31faa6f91c1b-61miabqc/generated/trusted_arm64.bpf.c:13647
+   33924:	16 02 10 00 07 00 00 00	if w2 == 0x7 goto +0x10 <LBB_END0_8844>
+
+0000000000042428 <LBB_END0_8839>:
+; LBB0_8840():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/cache/.build-8d9e117f0a69de4f5bfaaf1c37ad71eb5c7135e2364ac424bc0b31faa6f91c1b-61miabqc/generated/trusted_arm64.bpf.c:13647
+   33925:	56 02 04 00 06 00 00 00	if w2 != 0x6 goto +0x4 <LBB_END0_8841>
+
+0000000000042430 <LBB_END0_8840>:
+; LBB0_8841():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/cache/.build-8d9e117f0a69de4f5bfaaf1c37ad71eb5c7135e2364ac424bc0b31faa6f91c1b-61miabqc/generated/trusted_arm64.bpf.c:13647
+   33926:	bf 92 00 00 00 00 00 00	r2 = r9
+   33927:	b7 01 00 00 00 00 00 00	r1 = 0x0
+   33928:	15 02 2d 00 00 00 00 00	if r2 == 0x0 goto +0x2d <LBB_END0_8852>
+   33929:	05 00 0c 00 00 00 00 00	goto +0xc <LBB_END0_8845>
+
+0000000000042450 <LBB_END0_8841>:
+; LBB_END0_8841():
+   33930:	b7 01 00 00 00 00 00 00	r1 = 0x0
+   33931:	61 a3 18 ff 00 00 00 00	r3 = *(u32 *)(r10 - 0xe8)
+   33932:	54 03 00 00 ff 00 00 00	w3 &= 0xff
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/cache/.build-8d9e117f0a69de4f5bfaaf1c37ad71eb5c7135e2364ac424bc0b31faa6f91c1b-61miabqc/generated/trusted_arm64.bpf.c:13647
+   33933:	56 03 03 00 00 00 00 00	if w3 != 0x0 goto +0x3 <LBB_END0_8843>
