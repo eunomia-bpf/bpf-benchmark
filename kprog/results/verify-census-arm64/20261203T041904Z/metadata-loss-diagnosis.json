@@ -1,0 +1,221 @@
+[
+  {
+    "post": "post-tLHZKn",
+    "key": "arm64_qemu_corpus_19700101_000003_665543-post-tLHZKn",
+    "artifact": "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000003_665543-post-tLHZKn/trusted_arm64.bpf.o",
+    "B_sha256": "d51c7c9b5363e1b7b8fc25297cc88f958b5abba1f110a75a1117125eeac5cfce",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000003_665543",
+      "app": "tetragon",
+      "post": "post-tLHZKn",
+      "entry": "event_exit_acct_process",
+      "status": "generated",
+      "seconds": 2.5,
+      "source_commit": "e7e8cebd13c4c917829af641be7e147a7c5556b7",
+      "source_diff": "",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e7e8cebd13c4c917829af641be7e147a7c5556b7",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+    "load_phase": "batch054",
+    "sections": [
+      {
+        "index": 2,
+        "name": ".text",
+        "instructions": 42,
+        "functions": [
+          {
+            "name": "arm64_sim_bpf_copy_scalar8",
+            "offset": 0,
+            "bytes": 336
+          }
+        ],
+        "calls": [],
+        "function_addresses": []
+      },
+      {
+        "index": 4,
+        "name": "kprobe/trusted",
+        "instructions": 643,
+        "functions": [
+          {
+            "name": "trusted_arm64_arm64_sim_xdp",
+            "offset": 0,
+            "bytes": 5144
+          }
+        ],
+        "calls": [],
+        "function_addresses": []
+      }
+    ],
+    "func_info": [
+      {
+        "section": ".text",
+        "records": [
+          {
+            "offset": 0,
+            "type_id": 10
+          }
+        ]
+      },
+      {
+        "section": "kprobe/trusted",
+        "records": [
+          {
+            "offset": 0,
+            "type_id": 15
+          }
+        ]
+      }
+    ],
+    "extra_function_references": [
+      {
+        "section": ".debug_addr",
+        "allocated": false,
+        "symbol": "",
+        "offset": 96
+      },
+      {
+        "section": ".debug_addr",
+        "allocated": false,
+        "symbol": "",
+        "offset": 104
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 44
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 80
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 96
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 112
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 128
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 144
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 160
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 176
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 192
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 208
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 224
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 240
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 256
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 272
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 288
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 304
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 320
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 336
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 352
+      },
+      {
+        "section": ".BTF.ext",
+        "allocated": false,
+        "symbol": "",
+        "offset": 368
+      },
+      {
+        "section": ".debug_frame",
+        "allocated": false,
+        "symbol": "",
+        "offset": 24
+      },
+      {
+        "section": ".debug_line",
+        "allocated": false,
+        "symbol": "",
+        "offset": 222
+      }
+    ]
+  }
+]
