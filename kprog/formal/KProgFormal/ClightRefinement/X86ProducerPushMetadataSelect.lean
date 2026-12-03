@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.X86ProducerPushMetadataSource
 import KProgFormal.ClightRefinement.X86ProducerPushStackWidth
 import KProgFormal.ClightRefinement.InternalPrefixBuilder
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataSelect
 open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler allocation)
