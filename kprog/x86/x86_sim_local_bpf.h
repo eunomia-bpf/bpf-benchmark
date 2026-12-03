@@ -1475,11 +1475,11 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 			__x86_l_value = X86_SIM_L_STACK_READ(             \
 				(__s64)(long)__x86_l_base_ptr + __x86_l_disp,\
 				__x86_l_read_mem_width);                  \
-			if (__x86_l_read_mem_width != X86_WIDTH_64) {     \
+			{                                                \
 				struct x86_sim_stack_value __x86_l_rd_saved = X86_SIM_L_STACK_VALUES_READ( \
 					X86_SIM_L_STACK_INDEX((__s64)(long)__x86_l_base_ptr + __x86_l_rd_meta_disp), \
 					__x86_l_read_mem_width);          \
-				X86_SIM_L_SAVED_NARROW_INTO(__x86_l_value, __x86_l_rd_saved, X86_OP_MOV_LOAD, __x86_l_read_mem_width); \
+				X86_SIM_L_SAVED_READ_INTO(__x86_l_value, __x86_l_rd_saved, __x86_l_read_mem_width); \
 			}                                                \
 			break;                                           \
 		case KPROG_X86_MEM_SRC_ABI_PTR_LOAD:                     \
@@ -1501,12 +1501,11 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 				X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__x86_l_value,  \
 					__x86_l_base_ptr, __x86_l_disp,       \
 					__x86_l_read_mem_width, X86_SIM_L_REG_TAG(BASE_REG));          \
-			if (X86_SIM_L_REG_TAG(BASE_REG) == X86_SIM_TAG_STACK && \
-			    __x86_l_read_mem_width != X86_WIDTH_64) {     \
+			if (X86_SIM_L_REG_TAG(BASE_REG) == X86_SIM_TAG_STACK) {     \
 				struct x86_sim_stack_value __x86_l_rd_alias = X86_SIM_L_STACK_VALUES_READ( \
 					(__u64)(long)__x86_l_addr-(__u64)(long)&__x86_stack_mem.b[0], \
 					__x86_l_read_mem_width);          \
-				X86_SIM_L_SAVED_NARROW_INTO(__x86_l_value, __x86_l_rd_alias, X86_OP_MOV_LOAD, __x86_l_read_mem_width); \
+				X86_SIM_L_SAVED_READ_INTO(__x86_l_value, __x86_l_rd_alias, __x86_l_read_mem_width); \
 			}                                                \
 			break;                                           \
 		}

@@ -111,6 +111,13 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
     do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8) { \
              (VALUE)=(__u64)(long)(SAVED).pointer; \
              if ((OP)==X86_OP_MOVSX_LOAD) (VALUE)=x86_sign_extend((VALUE), (WIDTH)); } } while (0)
+/* Full-width value reads share MOV's saved representative, including its
+ * native stack-address bits. Narrow reads retain the written-width rule. */
+#define X86_SIM_L_SAVED_READ_INTO(VALUE, SAVED, WIDTH) \
+    do { if ((WIDTH)==X86_WIDTH_64 && (SAVED).tag!=X86_SIM_TAG_SCALAR) { \
+             (VALUE)=(__u64)(long)(SAVED).pointer; \
+             if ((SAVED).tag==X86_SIM_TAG_STACK) X86_SIM_L_STACK_ADD_NATIVE_BASE(VALUE); \
+         } else X86_SIM_L_SAVED_NARROW_INTO(VALUE, SAVED, X86_OP_MOV_LOAD, WIDTH); } while (0)
 #define X86_SIM_L_STACK_VALUES_READ(INDEX, WIDTH) \
     ({ X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
        __x86_sv_result; })

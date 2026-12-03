@@ -888,6 +888,126 @@ static unsigned reuse_packet_data_values(Module &module) {
   }
   return count;
 }
+// A packet address with one unknown scalar bit denotes exactly two offsets.
+// Keep P's selection on the read, so each selected access retains the packet
+// base's established range. Exactly one read occurs, at the original address.
+static unsigned split_finite_packet_reads(Module &module) {
+  // LLVM cannot infer the bits carried through the interpreter's tied
+  // register templates. Transfer those bits at their original widths; keep
+  // freeze and other operations under LLVM's ordinary analysis.
+  DenseMap<Value *,KnownBits> known;
+  std::function<KnownBits(Value *)> scalar_bits=[&](Value *value) {
+    if (auto found=known.find(value);found!=known.end()) return found->second;
+    KnownBits bits=computeKnownBits(value,module.getDataLayout());
+    known.insert({value,KnownBits(bits.getBitWidth())});
+    if (auto *call=dyn_cast<CallInst>(value)) {
+      auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+      if (assembly && !assembly->isAlignStack() && !assembly->canThrow() &&
+          (tied_identity(call,assembly) ||
+           (assembly->getAsmString()=="$0 = $0" &&
+            assembly->getConstraintString()=="=w,0" && call->arg_size()==1 &&
+            call->getType()->isIntegerTy(32) &&
+            call->getType()==call->getArgOperand(0)->getType())))
+        bits=scalar_bits(call->getArgOperand(0));
+    } else if (auto *cast=dyn_cast<CastInst>(value)) {
+      if (isa<ZExtInst>(cast))
+        bits=scalar_bits(cast->getOperand(0)).zext(bits.getBitWidth());
+      else if (isa<TruncInst>(cast))
+        bits=scalar_bits(cast->getOperand(0)).trunc(bits.getBitWidth());
+    } else if (auto *phi=dyn_cast<PHINode>(value)) {
+      bits=scalar_bits(phi->getIncomingValue(0));
+      for (unsigned i=1;i<phi->getNumIncomingValues();++i) {
+        auto incoming=scalar_bits(phi->getIncomingValue(i));
+        bits.Zero&=incoming.Zero;bits.One&=incoming.One;
+      }
+    } else if (auto *binary=dyn_cast<BinaryOperator>(value)) {
+      if (binary->getOpcode()==Instruction::And)
+        bits=scalar_bits(binary->getOperand(0))&scalar_bits(binary->getOperand(1));
+      else if (binary->getOpcode()==Instruction::Xor)
+        bits=scalar_bits(binary->getOperand(0))^scalar_bits(binary->getOperand(1));
+      else if (binary->getOpcode()==Instruction::Or)
+        bits=scalar_bits(binary->getOperand(0))|scalar_bits(binary->getOperand(1));
+      else if (binary->getOpcode()==Instruction::Shl)
+        bits=KnownBits::shl(scalar_bits(binary->getOperand(0)),
+                            scalar_bits(binary->getOperand(1)));
+    }
+    known[value]=bits;return bits;
+  };
+  SmallVector<CallInst *,16> reads;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *call=dyn_cast<CallInst>(&instruction);
+    auto *assembly=call?dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
+    if (!assembly || call->arg_size()!=1 || !call->getType()->isIntegerTy(64) ||
+        assembly->getConstraintString()!="=r,r,~{memory}" ||
+        assembly->isAlignStack() || assembly->canThrow()) continue;
+    for (unsigned width:{8,16,32,64})
+      if (assembly->getAsmString()=="$0 = *(u"+std::to_string(width)+" *)($1 + 0)")
+        reads.push_back(call);
+  }
+  unsigned count=0;
+  for (auto *read:reads) {
+    auto &function=*read->getFunction();
+    if (function.arg_empty()) continue;
+    auto section=function.getSection();int64_t data;
+    if (section=="xdp" || section.starts_with("xdp/")) data=offsetof(xdp_md,data);
+    else if (section=="tc" || section=="classifier" || section.starts_with("tc/") ||
+             section.starts_with("cgroup_skb/")) data=offsetof(__sk_buff,data);
+    else continue;
+    Value *base=nullptr,*choice=nullptr;
+    APInt fixed(64,0),low(64,0),high(64,0);
+    std::function<bool(Value *)> parts=[&](Value *value) {
+      if (value->getType()->isIntegerTy(64) && field(value,function,data)) {
+        if (base) return false;
+        base=value;return true;
+      }
+      if (auto *call=dyn_cast<CallInst>(value))
+        if (auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
+          if (tied_identity(call,assembly) && !assembly->isAlignStack() &&
+              !assembly->canThrow()) return parts(call->getArgOperand(0));
+      if (auto *cast=dyn_cast<CastInst>(value))
+        if (isa<IntToPtrInst,PtrToIntInst>(cast)) return parts(cast->getOperand(0));
+      if (auto *constant=dyn_cast<ConstantInt>(value)) {
+        fixed+=constant->getValue().zextOrTrunc(64);return true;
+      }
+      if (auto *add=dyn_cast<BinaryOperator>(value))
+        if (add->getOpcode()==Instruction::Add)
+          return parts(add->getOperand(0)) && parts(add->getOperand(1));
+      if (auto *call=dyn_cast<CallInst>(value)) {
+        auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+        if (assembly && assembly->getAsmString()=="$0 += $1" &&
+            assembly->getConstraintString()=="=r,r,0" && call->arg_size()==2 &&
+            !assembly->isAlignStack() && !assembly->canThrow() &&
+            call->getType()->isIntegerTy(64) &&
+            call->getArgOperand(0)->getType()->isIntegerTy(64) &&
+            call->getArgOperand(1)->getType()->isIntegerTy(64))
+          return parts(call->getArgOperand(0)) && parts(call->getArgOperand(1));
+      }
+      if (choice || !value->getType()->isIntegerTy() ||
+          value->getType()->getIntegerBitWidth()>64) return false;
+      auto bits=scalar_bits(value);
+      if ((bits.Zero|bits.One).popcount()!=bits.getBitWidth()-1) return false;
+      choice=value;low=bits.getMinValue().zextOrTrunc(64);
+      high=bits.getMaxValue().zextOrTrunc(64);return true;
+    };
+    if (!parts(read->getArgOperand(0)) || !base || !choice) continue;
+    low+=fixed;high+=fixed;
+    if (!low.isSignedIntN(16) || !high.isSignedIntN(16)) continue;
+    IRBuilder<> builder(read);builder.SetCurrentDebugLocation(read->getDebugLoc());
+    auto *wide=builder.getInt64Ty();
+    auto *signature=FunctionType::get(wide,{wide,wide,wide,wide,wide},false);
+    auto *original=cast<InlineAsm>(read->getCalledOperand());
+    auto text=original->getAsmString();
+    auto width=text.substr(8,text.find(" *)")-8);
+    auto *operation=InlineAsm::get(signature,
+        "if $2 == $3 goto +2\n$0 = *(u"+width+" *)($1 + $5)\ngoto +1\n$0 = *(u"+width+" *)($1 + $4)",
+        "=&r,r,r,i,i,i,~{memory}",true);
+    auto *selected=builder.CreateCall(operation,{base,builder.CreateZExtOrTrunc(choice,wide),
+        ConstantInt::get(wide,low-fixed),ConstantInt::get(wide,low),ConstantInt::get(wide,high)},
+        "finite_packet_read");
+    read->replaceAllUsesWith(selected);read->eraseFromParent();++count;
+  }
+  return count;
+}
 // Private unknown choices have no observable read effect. Dropping an unused
 // choice projects the same possible observable states; live reads stay distinct.
 static unsigned remove_unused_private_inputs(Module &module) {
@@ -1388,6 +1508,7 @@ static int shape_program(Module &program) {
   auto &context=program.getContext();
   unsigned externs=memory_access_typing::restore_map_extern_debug_info(*module);
   unsigned constants=fold_constant_identities(*module);
+  unsigned finite_reads=split_finite_packet_reads(*module);
   unsigned live_identities=normalize_live_integer_identities(*module);
   unsigned memory_barriers=memory_access_typing::remove_empty_memory_barriers(*module);
   unsigned helper_memory=memory_access_typing::describe_helper_memory(*module);
@@ -1509,6 +1630,7 @@ static int shape_program(Module &program) {
   errs()<<"native SKB packet endpoints canonicalized="<<packet_ends<<'\n';
   errs()<<"packet length predicates lowered="<<count<<'\n';
   errs()<<"head length predicates with intervening writes="<<stale_headlen<<'\n';
+  errs()<<"finite packet reads split="<<finite_reads<<'\n';
   errs()<<"packet data reload values unified="<<packet_values<<'\n';
   errs()<<"TC class stores canonicalized="<<class_stores<<'\n';
   errs()<<"map extern debug declarations restored="<<externs<<'\n';
