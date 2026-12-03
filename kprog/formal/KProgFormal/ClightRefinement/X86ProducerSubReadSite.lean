@@ -7,26 +7,26 @@ open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 open X86ProducerSubSetup (readCall)
 
-def resultName : CC.Ident := by
+noncomputable def resultName : CC.Ident := by
   run_tac do
     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(readCall)) none))
     let result ← Lean.Meta.withTransparency .all (Lean.Meta.whnf stmt.getAppArgs[0]!)
     unless result.isAppOfArity ``Option.some 2 do throwError "actual RSP reader result missing"
     Lean.Elab.Tactic.closeMainGoal `actual_sub_reader_result result.getAppArgs[1]!
 
-def argumentTypes : List CC.Ty := [CC.tptr X86ProducerHeaderSource.headerType,CC.tulong,CC.tulong,CC.tulong]
-def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_sim_inline_read_reg
+noncomputable def argumentTypes : List CC.Ty := [CC.tptr X86ProducerHeaderSource.headerType,CC.tulong,CC.tulong,CC.tulong]
+noncomputable def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_sim_inline_read_reg
   (.Tfunction argumentTypes CC.tulong CC.cc_default)
-def argumentExpressions : List CC.Expr := by
+noncomputable def argumentExpressions : List CC.Expr := by
   run_tac do
     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(readCall)) none))
     Lean.Elab.Tactic.closeMainGoal `actual_sub_reader_arguments stmt.getAppArgs[2]!
 
-def values (binding : CC.Block) : List CC.Val := [.Vptr binding 0,.Vlong (4#64),.Vlong (8#64),.Vlong 0]
+noncomputable def values (binding : CC.Block) : List CC.Val := [.Vptr binding 0,.Vlong (4#64),.Vlong (8#64),.Vlong 0]
 
 theorem source_read : readCall = .Scall (some resultName) expression argumentExpressions := by rfl
 
-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
+noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
   .State handler .Sskip (X86ProducerSubSetup.certificate binding k memory).continuation
     (allocation memory).1 (X86ProducerSubSetup.temps binding k memory) (allocation memory).2
 
@@ -39,7 +39,7 @@ structure Certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) where
 
 /-- The original post-width return, casts, auxiliary decode and shift
 selection reach the genuine RSP read call without replacing any statement. -/
-def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : Certificate binding k memory := by
+noncomputable def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : Certificate binding k memory := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let goalType ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
     let parameters := goalType.getAppArgs
@@ -63,7 +63,7 @@ theorem arguments (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
     CC.doEvalExprlist ge (allocation memory).1 (certificate binding k memory).output (allocation memory).2
       argumentExpressions argumentTypes = some (values binding) := by rfl
 
-def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
+noncomputable def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
   .Kcall (some resultName) handler (allocation memory).1 (certificate binding k memory).output
     (certificate binding k memory).continuation
 
