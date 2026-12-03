@@ -7,7 +7,7 @@ private theorem ordinary_code : ∀ index : Fin 16, index ≠ 4 →
     (BitVec.ofNat 8 index.val).setWidth 32 ≠ (4#32) := by decide +kernel
 
 /-- The original table writer loads its real local word/tag, stores the
-selected row and exits in26 Clight transitions. Initial table permissions
+selected row and exits in29 Clight transitions. Initial table permissions
 construct both actual stores and the final native GPR view; other block
 loads, access map and allocation frontier are preserved. -/
 theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
@@ -33,8 +33,8 @@ theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))
       .Writable = true) :
     ∃ middle final,
-      InternalRun ge 26
-        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 k e le memory)
+      InternalRun ge 29
+        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le memory)
         (.State function .Sskip k e
           (X86ShiftWriteback.tableTemps le (.Vlong (X86FullWidthStorage.result narrow value))
             (0#8) index cellsBlock base) final) ∧
@@ -59,7 +59,7 @@ theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   exact ⟨middle, final, run, wordStored, tagStored, registers, access, next, kept⟩
 
 /-- Actual32/64-bit storage, ordinary-destination selection, table writes and
-writer-loop exit compose in68/65 transitions. All intermediate observations,
+writer-loop exit compose in71/68 transitions. All intermediate observations,
 permissions and stores derive from the initial memory and source inputs. -/
 theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
@@ -86,8 +86,8 @@ theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))
       .Writable = true) :
     let ready := X86FullWidthStorage.temps (X86FullWidthStorage.selectionTemps le narrow) narrow value
-    ∃ final, InternalRun ge (26 + (if narrow then 10 else 7) + 4 + 26 + 2)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+    ∃ final, InternalRun ge (26 + (if narrow then 10 else 7) + 4 + 29 + 2)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)
       (.State function .Sskip k e
         (X86ShiftWriteback.tableTemps ready (.Vlong (X86FullWidthStorage.result narrow value))

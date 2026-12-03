@@ -25,8 +25,8 @@ theorem execute_readback (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout g
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :
-    ∃ final, InternalRun ge 22
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 k e le memory)
+    ∃ final, InternalRun ge 25
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le memory)
       (.State function .Sskip (X86ShiftWriteback.tableCont k) e
         (X86ShiftWriteback.tableTemps le (.Vlong (value - origins.stack)) (0#8) 4
           cellsBlock cellsOffset) final) ∧
@@ -91,8 +91,8 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :
-    ∃ final, InternalRun ge 22
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 k e le memory)
+    ∃ final, InternalRun ge 25
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le memory)
       (.State function .Sskip (X86ShiftWriteback.tableCont k) e
         (X86ShiftWriteback.tableTemps le (.Vlong (value - origins.stack)) (0#8) 4
           cellsBlock cellsOffset) final) ∧

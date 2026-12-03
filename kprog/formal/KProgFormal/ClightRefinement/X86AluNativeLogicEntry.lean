@@ -53,7 +53,7 @@ theorem from_call (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
         some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 caller baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack)) :
     let initial := X86RegisterView.writerInitialTemps (.Vptr bindingBlock (0 : CC.Integers.Ptrofs)) op

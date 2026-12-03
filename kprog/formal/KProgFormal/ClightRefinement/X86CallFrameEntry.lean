@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance
 
 namespace KProgFormal.ClightRefinement.X86CallFrameEntry
 
-def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_call_frame_values
+noncomputable def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_call_frame_values
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source (some (← Lean.Elab.Tactic.getMainTarget))
@@ -10,21 +10,21 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_call_frame_entry_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def loopBody : CC.Stmt := by
+private noncomputable def loopBody : CC.Stmt := by
   run_tac cachePart (← `(match handler.fn_body with | .Sloop body _ => body | _ => .Sskip))
-private def reads : CC.Stmt := by
+private noncomputable def reads : CC.Stmt := by
   run_tac cachePart (← `(match loopBody with | .Ssequence reads _ => reads | _ => .Sskip))
-def afterSp : CC.Stmt := by
+noncomputable def afterSp : CC.Stmt := by
   run_tac cachePart (← `(match loopBody with | .Ssequence _ rest => rest | _ => .Sskip))
 
-def continuation (k : CC.Cont) : CC.Cont := .Kloop1 loopBody .Sbreak k
+noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 loopBody .Sbreak k
 
-def initialTemps (binding : CC.Val) : CC.TempEnv :=
+noncomputable def initialTemps (binding : CC.Val) : CC.TempEnv :=
   (CC.createUndefTemps handler.fn_temps).set X86_program_profile_bpf.___x86_bind binding
 
-def temps (le : CC.TempEnv) (cells : CC.Block) (base : CC.Integers.Ptrofs) (sp : BitVec 64) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'13 (.Vptr cells base)).set
-    X86_program_profile_bpf._t'14 (.Vlong sp)).set X86_program_profile_bpf.___x86_sv_sp (.Vlong sp)
+noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) (base : CC.Integers.Ptrofs) (sp : BitVec 64) : CC.TempEnv :=
+  ((le.set X86_program_profile_bpf._t'25 (.Vptr cells base)).set
+    X86_program_profile_bpf._t'26 (.Vlong sp)).set X86_program_profile_bpf.___x86_sv_sp (.Vlong sp)
 
 private theorem declarations : CC.listNorepet (CC.varNames handler.fn_vars) ∧
     CC.listNorepet (CC.varNames handler.fn_params) ∧

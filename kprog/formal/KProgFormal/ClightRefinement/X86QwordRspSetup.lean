@@ -53,7 +53,7 @@ theorem to_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (localPermission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true) :
     ∃ copied reached, InternalRun ge 191
       (.State function X86ShiftWriteback.writer k e le memory)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e reached copied) ∧
     CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong old) = some copied ∧
     RegistersRepresent addresses origins copied cellsBlock base cpu ∧ Ready reached bindingBlock value old := by

@@ -45,7 +45,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))
       .Writable = true) :
-    ∃ final finalTemps, InternalRun ge 181
+    ∃ final finalTemps, InternalRun ge 184
       (.State function X86ShiftWriteback.writer k e le memory)
       (.State function .Sskip k e finalTemps final) ∧
       RegistersRepresent addresses origins final cellsBlock base

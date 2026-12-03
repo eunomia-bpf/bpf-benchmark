@@ -38,8 +38,8 @@ theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))
       .Writable = true) :
     ∃ middle final,
-      InternalRun ge 26
-        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 k e le memory)
+      InternalRun ge 29
+        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le memory)
         (.State function .Sskip k e
           (X86ShiftWriteback.tableTemps le (.Vlong (X86.Value.writeView .w old next))
             (0#8) index cellsBlock base) final) ∧
@@ -64,7 +64,7 @@ theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   exact ⟨middle, final, executed, wordStored, tagStored, registers, access, frontier, kept⟩
 
 /-- Original low16 selection/store, destination route, actual table stores and
-writer-loop exit compose in56 transitions. The local initialization supplies
+writer-loop exit compose in59 transitions. The local initialization supplies
 partial-store rights; every intermediate observation follows from source inputs. -/
 theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
@@ -97,8 +97,8 @@ theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))
       .Writable = true) :
     let ready := X86WordStorage.temps (X86WordStorage.selectionTemps le) next
-    ∃ final, InternalRun ge 56
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+    ∃ final, InternalRun ge 59
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)
       (.State function .Sskip k e
         (X86ShiftWriteback.tableTemps ready (.Vlong (X86.Value.writeView .w old next))

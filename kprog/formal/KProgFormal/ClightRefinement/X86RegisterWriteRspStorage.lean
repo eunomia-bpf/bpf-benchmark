@@ -20,7 +20,7 @@ theorem execute_readback (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout g
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (permission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true)
@@ -33,7 +33,7 @@ theorem execute_readback (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout g
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :
-    ∃ final, InternalRun ge 36
+    ∃ final, InternalRun ge 39
       (.State function .Sskip (.Kseq X86ShiftWriteback.storageTail k) e le memory)
       (.State function .Sskip (X86ShiftWriteback.tableCont k) e
         (X86ShiftWriteback.tableTemps
@@ -91,7 +91,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (permission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true)
@@ -104,7 +104,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :
-    ∃ final, InternalRun ge 36
+    ∃ final, InternalRun ge 39
       (.State function .Sskip (.Kseq X86ShiftWriteback.storageTail k) e le memory)
       (.State function .Sskip (X86ShiftWriteback.tableCont k) e
         (X86ShiftWriteback.tableTemps

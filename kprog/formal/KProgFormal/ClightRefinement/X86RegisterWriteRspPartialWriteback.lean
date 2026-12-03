@@ -27,7 +27,7 @@ theorem from_leaf (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue
     (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))
     (rspRead : CC.Mem.load CC.Mptr memory cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong old))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (bindingSeparate : bindingBlock ≠ cellsBlock)
     (localSeparate : bindingBlock ≠ localBlock ∧ cellsBlock ≠ localBlock ∧ baseBlock ≠ localBlock)
     (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)
@@ -41,7 +41,7 @@ theorem from_leaf (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :
-    ∃ final finalTemps, InternalRun ge ((13 + (if isWord then 11 else 12)) + 56 + 2)
+    ∃ final finalTemps, InternalRun ge ((13 + (if isWord then 11 else 12)) + 59 + 2)
       (.State function (X86RegisterWriteRspPartial.leaf isWord)
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)
       (.State function .Sskip k e finalTemps final) ∧
@@ -88,7 +88,7 @@ theorem from_leaf (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue
     X86RegisterWriteRspStable.execute ge layout valueLayout function e reached (X86ShiftWriteback.loadCont k)
       middle bindingBlock localBlock baseBlock cellsBlock baseOffset cellsOffset result old addresses origins cpu
       declared keptBinding keptDestination currentWord
-      ((frame CC.Mptr bindingBlock 112 localSeparate.1).trans header)
+      ((frame CC.Mptr bindingBlock 72 localSeparate.1).trans header)
       ((frame .Mint64 baseBlock _ localSeparate.2.2).trans nativeBase)
       ((permissions CC.Mptr localBlock 0).trans localPermission)
       ⟨Ne.symm localSeparate.1, Ne.symm localSeparate.2.1⟩ bindingSeparate

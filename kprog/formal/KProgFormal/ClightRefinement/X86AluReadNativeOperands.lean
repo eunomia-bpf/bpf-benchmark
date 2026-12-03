@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86AluReadNativeOperands
 def length (dst src : Fin 16) (size : X86.Size) : Nat :=
   13 + X86AluReadNativeTail.length dst src size
 
-def temps (le : CC.TempEnv) (left right : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (left right : BitVec 64) : CC.TempEnv :=
   X86AluReadNativeTail.temps (X86AluReadSite.selectedTemps le) left right
 
 /-- The original non-XOR operand selector executes both real reader calls,
@@ -59,7 +59,7 @@ theorem read (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned m cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
         some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack)) :
     InternalRun ge (length dst src size) (.State function X86AluDecode.operandReads k e le m)

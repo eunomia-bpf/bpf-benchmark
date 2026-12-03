@@ -40,7 +40,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
       (CC.Integers.Ptrofs.unsigned (base + 64)) = some (.Vlong old))
     (scalar : CC.Mem.load .Mint8unsigned memory cellsBlock
       (CC.Integers.Ptrofs.unsigned ((base + 64) + 8)) = some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (nativeBase : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (nonIncreasing : CC.Integers.Int64.cmp .Cgt
@@ -51,7 +51,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8))
       .Writable = true) :
-    ∃ final finalTemps, InternalRun ge (if isWord then 216 else 204)
+    ∃ final finalTemps, InternalRun ge (if isWord then 219 else 207)
       (.State function X86ShiftWriteback.writer k e le memory)
       (.State function .Sskip k e finalTemps final) ∧
       RegistersRepresent addresses origins final cellsBlock base
@@ -149,7 +149,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
       ((CC.Mem.validAccess_store_eq copiedStore _ _ _ .Writable).trans localPermission)
       ((CC.Mem.validAccess_store_eq copiedStore _ _ _ .Writable).trans wordPermission)
       ((CC.Mem.validAccess_store_eq copiedStore _ _ _ .Writable).trans tagPermission)
-  have run : InternalRun ge (if isWord then 216 else 204)
+  have run : InternalRun ge (if isWord then 219 else 207)
       (.State function X86ShiftWriteback.writer k e le memory)
       (.State function .Sskip k e finalTemps final) := by
     have composed := entryRun.trans tailRun

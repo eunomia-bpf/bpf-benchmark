@@ -63,7 +63,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
     (scalar : CC.Mem.load .Mint8unsigned m cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (nonIncreasing : CC.Integers.Int64.cmp .Cgt (X86.Value.writeView (if isWord then .w else .b) (oldRsp + origins.stack) value - origins.stack) oldRsp = false)
@@ -80,7 +80,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
       places.overflow.1 ≠ baseBlock ∧ places.pf.1 ≠ baseBlock)
     (permissions : X86LogicFlagWritable.Writable m places)
     (boundary : CC.isCallCont k = true) :
-    ∃ final, InternalRun ge (X86LogicFlagStage.length (if isWord then .w else .b) + (if isWord then 216 else 204) + 5)
+    ∃ final, InternalRun ge (X86LogicFlagStage.length (if isWord then .w else .b) + (if isWord then 219 else 207) + 5)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86ShiftLeftRoute.flags
         (X86AluEntry.continuation k) (writerAllocation ge.genv_cenv caller).1 le m)
       (.Returnstate .Vundef k final) ∧
@@ -146,7 +146,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
       bindingSeparate addresses origins cpu
       afterRegisters ((frame CC.Mptr cellsBlock _ outsideCells).trans rspRead)
       ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalar)
-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
+      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) nonIncreasing baseOld bindingOld cellsOld (flagsAccess.trans access) cellWritable tagWritable
   have flags : X86LogicFlagMemory.FlagsRepresent written places
       (X86.Flags.logic (if isWord then .w else .b) (X86.Value.trunc (if isWord then .w else .b) value) af cpu.flags) :=

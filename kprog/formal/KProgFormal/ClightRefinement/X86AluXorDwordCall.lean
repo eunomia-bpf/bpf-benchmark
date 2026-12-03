@@ -86,7 +86,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     let value := X86RegisterReadLanes.result left .d ((aux >>> 8).setWidth 8) ^^^
       X86RegisterReadLanes.result right .d ((aux >>> 16).setWidth 8)
     ∃ final, InternalRun ge ((37 + X86AluReadOperands.length .d + 29) +
-      (X86LogicFlagStage.length .d + 197 + 5))
+      (X86LogicFlagStage.length .d + 200 + 5))
       (.Callstate (.Internal X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG)
         [.Vptr bindingBlock 0, op, X86Width.argument (X86RegisterReadValue.registerByte dst),
           X86Width.argument (X86RegisterReadValue.registerByte src), X86Width.argument flags,

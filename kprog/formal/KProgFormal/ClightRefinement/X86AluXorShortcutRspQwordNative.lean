@@ -36,7 +36,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (leftTag : CC.Mem.load .Mint8unsigned caller cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8)) =
         some (X86Width.argument (0#8)))
-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
       some X86ShiftLeftCarry.valueRecord)
     (applyBlock bitsBlock : CC.Block)
@@ -82,7 +82,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (boundary : CC.isCallCont k = true) :
     let native := Reference.X86.step (.logic .w64 .xor (.register (.low 4)) (.register (.low 4)) nextPc) state
     ∃ final, InternalRun ge (77 +
-      (X86LogicFlagStage.length .q + 282 + 5))
+      (X86LogicFlagStage.length .q + 285 + 5))
       (.Callstate (.Internal X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG)
         [.Vptr bindingBlock 0, op, X86Width.argument (X86RegisterReadValue.registerByte (4 : Fin 16)),
           X86Width.argument (X86RegisterReadValue.registerByte (4 : Fin 16)), X86Width.argument flags,

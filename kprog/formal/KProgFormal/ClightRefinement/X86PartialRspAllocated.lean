@@ -34,7 +34,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
       (CC.Integers.Ptrofs.unsigned (base + 64)) = some (.Vlong old))
     (scalar : CC.Mem.load .Mint8unsigned memory cellsBlock
       (CC.Integers.Ptrofs.unsigned ((base + 64) + 8)) = some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (nativeBase : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (nonIncreasing : CC.Integers.Int64.cmp .Cgt
@@ -48,7 +48,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (tagPermission : CC.Mem.validAccess caller .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8))
       .Writable = true) :
-    ∃ final finalTemps, InternalRun ge (if isWord then 216 else 204)
+    ∃ final finalTemps, InternalRun ge (if isWord then 219 else 207)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86ShiftWriteback.writer k
         (writerAllocation ge.genv_cenv caller).1 le memory)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG .Sskip k

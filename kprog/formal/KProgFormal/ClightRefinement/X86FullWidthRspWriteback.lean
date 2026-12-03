@@ -23,7 +23,7 @@ theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))
     (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (bindingSeparate : bindingBlock ≠ cellsBlock)
     (localSeparate : bindingBlock ≠ localBlock ∧ cellsBlock ≠ localBlock ∧ baseBlock ≠ localBlock)
     (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)
@@ -37,8 +37,8 @@ theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :
-    ∃ final finalTemps, InternalRun ge (26 + (if narrow then 10 else 7) + 56 + 2)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
+    ∃ final finalTemps, InternalRun ge (26 + (if narrow then 10 else 7) + 59 + 2)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)
       (.State function .Sskip k e finalTemps final) ∧
       RegistersRepresent addresses origins final cellsBlock cellsOffset
@@ -71,7 +71,7 @@ theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     X86RegisterWriteRspStable.execute ge layout valueLayout function e reached
       (X86ShiftWriteback.loadCont k) middle bindingBlock localBlock baseBlock cellsBlock baseOffset cellsOffset
       (X86FullWidthStorage.result narrow value) old addresses origins cpu declared keptBinding keptDestination
-      current ((frame CC.Mptr bindingBlock 112 localSeparate.1).trans header)
+      current ((frame CC.Mptr bindingBlock 72 localSeparate.1).trans header)
       ((frame .Mint64 baseBlock _ localSeparate.2.2).trans nativeBase)
       ((CC.Mem.validAccess_store_eq stored _ _ _ .Writable).trans localPermission)
       ⟨Ne.symm localSeparate.1, Ne.symm localSeparate.2.1⟩ bindingSeparate

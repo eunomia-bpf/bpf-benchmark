@@ -45,7 +45,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)
     (rspRead : CC.Mem.load CC.Mptr memory cellsBlock
       (CC.Integers.Ptrofs.unsigned (base + 64)) = some (.Vlong old))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (nativeBase : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (nonIncreasing : CC.Integers.Int64.cmp .Cgt (value - origins.stack) old = false)
@@ -55,7 +55,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8))
       .Writable = true) :
-    ∃ final finalTemps, InternalRun ge 282
+    ∃ final finalTemps, InternalRun ge 285
       (.State function X86ShiftWriteback.writer k e le memory)
       (.State function .Sskip k e finalTemps final) ∧
       RegistersRepresent addresses origins final cellsBlock base

@@ -3,7 +3,7 @@ import KProgFormal.ClightRefinement.X86AluXorInputs
 
 namespace KProgFormal.ClightRefinement.X86AluNativeXorInputs
 
-def temps (binding op imm : CC.Val) (dst src : Fin 16) (flags width : BitVec 8)
+noncomputable def temps (binding op imm : CC.Val) (dst src : Fin 16) (flags width : BitVec 8)
     (aux : BitVec 32) (size : X86.Size) (cpu : X86.Cpu) (highDst highSrc : Bool) : CC.TempEnv :=
   let initial := X86RegisterView.writerInitialTemps binding op
     (X86Width.argument (X86RegisterReadValue.registerByte dst))
@@ -96,7 +96,7 @@ theorem entry (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
         some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 caller baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack)) :
     let value := (fun a b => a ^^^ b)

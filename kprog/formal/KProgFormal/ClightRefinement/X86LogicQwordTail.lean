@@ -93,7 +93,7 @@ theorem execute (ge : CC.CGenv)
       places.overflow.1 ≠ cellsBlock ∧ places.pf.1 ≠ cellsBlock)
     (permissions : X86LogicFlagWritable.Writable m places)
     (boundary : CC.isCallCont k = true) :
-    ∃ final, InternalRun ge (X86LogicFlagStage.length .q + 252 + 5)
+    ∃ final, InternalRun ge (X86LogicFlagStage.length .q + 255 + 5)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86ShiftLeftRoute.flags
         (X86AluEntry.continuation k) (writerAllocation ge.genv_cenv caller).1 le m)
       (.Returnstate .Vundef k final) ∧

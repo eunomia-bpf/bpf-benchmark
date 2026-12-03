@@ -61,7 +61,7 @@ theorem execute (ge : CC.CGenv)
     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (nonIncreasing : CC.Integers.Int64.cmp .Cgt (X86FullWidthStorage.result true value - origins.stack) oldRsp = false)
@@ -78,7 +78,7 @@ theorem execute (ge : CC.CGenv)
       places.overflow.1 ≠ baseBlock ∧ places.pf.1 ≠ baseBlock)
     (permissions : X86LogicFlagWritable.Writable m places)
     (boundary : CC.isCallCont k = true) :
-    ∃ final, InternalRun ge (X86LogicFlagStage.length .d + 223 + 5)
+    ∃ final, InternalRun ge (X86LogicFlagStage.length .d + 226 + 5)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86ShiftLeftRoute.flags
         (X86AluEntry.continuation k) (writerAllocation ge.genv_cenv caller).1 le m)
       (.Returnstate .Vundef k final) ∧
@@ -143,7 +143,7 @@ theorem execute (ge : CC.CGenv)
       ((frame CC.Mptr bindingBlock 0 outsideHeader).trans cells)
       bindingSeparate addresses origins cpu
       afterRegisters ((frame CC.Mptr cellsBlock _ outsideCells).trans rspRead)
-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
+      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) nonIncreasing baseOld bindingOld cellsOld (flagsAccess.trans access) cellWritable tagWritable
   have flags : X86LogicFlagMemory.FlagsRepresent written places
       (X86.Flags.logic .d (X86.Value.trunc .d value) af cpu.flags) :=

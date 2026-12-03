@@ -15,14 +15,14 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong nativeBase))
     (permission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true) :
     ∃ after, CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value - nativeBase)) = some after ∧
     InternalRun ge 14
       (.State function .Sskip (.Kseq X86ShiftWriteback.storageTail k) e le memory)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 k e
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e
         (X86RegisterWriteRsp.temps le baseBlock baseOffset value nativeBase) after) ∧
       CC.Mem.load CC.Mptr after localBlock 0 = some (.Vlong (value - nativeBase)) ∧
       after.access = memory.access ∧ after.nextblock = memory.nextblock ∧

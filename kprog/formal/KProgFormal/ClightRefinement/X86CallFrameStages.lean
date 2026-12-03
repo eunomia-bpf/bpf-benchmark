@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86CallFrameStages
 private structure Part where
   test : CC.Expr
   clear : CC.Stmt
-private def parts : List Part := by
+private noncomputable def parts : List Part := by
   run_tac do
     let norm (e : Lean.Expr) := Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
     let mut rest ← Lean.Elab.Term.elabTerm (← `(X86CallFrameEntry.afterSp)) none
@@ -24,18 +24,18 @@ private def parts : List Part := by
       rows := rows.push (← Lean.Meta.mkAppM ``Part.mk #[branch.getAppArgs[0]!, branch.getAppArgs[1]!])
     Lean.Elab.Tactic.closeMainGoal `original_frame_stages (← Lean.Meta.mkListLit (Lean.mkConst ``Part) rows.toList)
 private theorem six : parts.length = 6 := rfl
-private def part (slot : Fin 6) : Part := parts[slot.val]'(by rw [six]; exact slot.isLt)
+private noncomputable def part (slot : Fin 6) : Part := parts[slot.val]'(by rw [six]; exact slot.isLt)
 
-def clear (slot : Fin 6) : CC.Stmt := (part slot).clear
-private def branch (slot : Fin 6) : CC.Stmt := .Sifthenelse (part slot).test (clear slot) .Sskip
-def stage (slot : Fin 6) : CC.Stmt := .Sloop (branch slot) .Sbreak
+noncomputable def clear (slot : Fin 6) : CC.Stmt := (part slot).clear
+private noncomputable def branch (slot : Fin 6) : CC.Stmt := .Sifthenelse (part slot).test (clear slot) .Sskip
+noncomputable def stage (slot : Fin 6) : CC.Stmt := .Sloop (branch slot) .Sbreak
 
-def continuation (slot : Fin 6) (k : CC.Cont) : CC.Cont := .Kloop1 (branch slot) .Sbreak k
+noncomputable def continuation (slot : Fin 6) (k : CC.Cont) : CC.Cont := .Kloop1 (branch slot) .Sbreak k
 
 def selected (slot : Fin 6) (sp : BitVec 64) : Bool :=
   CC.Integers.Int64.cmp .Clt (X86RegisterWriteRspReleaseSelect.offset slot) sp
 
-def arm (slot : Fin 6) (sp : BitVec 64) : CC.Stmt := if selected slot sp then clear slot else .Sskip
+noncomputable def arm (slot : Fin 6) (sp : BitVec 64) : CC.Stmt := if selected slot sp then clear slot else .Sskip
 
 /-- The six original guarded slot loops, in exactly their exported order. -/
 theorem source : X86CallFrameEntry.afterSp =
