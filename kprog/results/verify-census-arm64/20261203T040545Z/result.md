@@ -1,0 +1,11 @@
+Production changes: 0. This step completes the diagnosis of the two new Tetragon metadata-count refusals and records a census continuation checkpoint.
+
+Counts baseline accepted/P -> retained accepted/loaded: BCC 22/23 -> 23/23; Cilium 10/27 -> 17/27; Katran 1/1 -> 1/1; OTel 4/6 -> 4/5; Tetragon 49/114 -> 45/101; Tracee 62/154 -> 46/57. Total 148/325 baseline; 136/214 retained accepted, 78 refused, 108 pending, 3 generation errors. Gains 11; losses 8. Each request keeps its source commit.
+
+post-Zt2wdi and post-j2sAMn contain an unreferenced 42-instruction arm64_sim_bpf_copy_scalar8 and a second BTF function record, with no call or allocated reference to that extra function. The source definition first appears in 7781c68d58. The loader appends the extra section and its record; the checker rejects the function/subprogram count at 0 processed instructions. Historical transition attribution still needs parent/commit loads. Start from metadata-loss-diagnosis.json, inspect-metadata.py and metadata-loss-artifacts.tar.gz; compare kprog/results/verify-tasks/aotelreg/README-aotelreg3.md and relocate_trusted_proof at kprog/libnativeloader/src/native_loader_trusted.cpp:2620.
+
+Exact next step: inspect /workspaces/kprog-raw/acensus2/acensus4-status.json and running retained generation processes, then collect newly completed batches with acensus4-index.py. schedule-v2.py and jobs.json retain dispatch. Refresh the receipt with acensus5-report.py, preserving captured input-records. Complete the 108 pending generations/loads and diagnose the 3 LLVM Branch target out of insn range failures (post-fSeJSO, post-j41zMw, post-jOBI7f).
+
+Continue historical attribution for post-Zt2wdi, post-j2sAMn, post-72bGZy, post-bbLKpz, post-lqCV6u and post-VZF03L from bisect-lqcv/. All 8 losses still need a fresh master result recorded separately from retained census history; the landed acilreg receipt already preserves accepted repaired translations of post-Z1F4cY and post-jWjzAG. Existing generation, historical-generation, scheduler and Spark worker processes remain running.
+
+Blockers: generation failures and task memory-resource events; 6 losses lack exact historical load attribution; pending translations prevent census completion. No new generation or load was started in this step.
