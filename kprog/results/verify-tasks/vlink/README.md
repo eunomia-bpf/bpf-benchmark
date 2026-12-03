@@ -371,7 +371,7 @@ The shared stage now has all five pass owners:
 
 | Pass | Existing representations now owned by the stage | Former copies removed |
 |---|---|---|
-| 1 memory access typing | `memory_map_bindings`, `memory_map_declarations`, `readonly_load_declarations`, `fault_recovered_load`, `memory_access_typing`; `formal/c/VerifierMemoryShaping.h` native recovered-read runtime | ISA backend orchestration, map/readonly rendering, x86 recovery selection and runtime copies |
+| 1 memory access typing | `memory_map_bindings`, `memory_map_declarations`, `readonly_load_declarations`, `fault_recovered_load`, `memory_access_typing`; `x86/verifier_shaping.h` native recovered-read runtime | ISA backend orchestration, map/readonly rendering, x86 recovery selection and runtime copies |
 | 2 ranges and provenance | `Arm64RangeProvenance`; `verifier_range_shaping.h` scalar-stack/tag, ALU32 and comparison representations; shared LLVM bounds implementation through `memory_access_typing` | Arm64 range analyses and rendering blocks; both ISA scalar-stack and arm64 comparison macro copies |
 | 3 frame allocation | `color_stack_words`, `frame_allocation`, MIR spill packing, dead-address/storage layout | `arm64_abi.color_stack_words`, `x86/whole_word_spills.py`, former adapter backend orchestration |
 | 4 bounded loops and copies | `append_bounded_copy`, `annotated_fixed_count_ops`, MIR loop-exit ordering; `formal/c/VerifierLoopShaping.h` byte copies, REP and libc representations | Arm64 bounded-copy rendering; x86 count analysis; both ISA copy runtime copies |
@@ -379,7 +379,7 @@ The shared stage now has all five pass owners:
 
 The arm64 static outlined-copy linkage from e2acbd78ac already moved with pass 4, preserving consistent func_info emission. e844148e79 whole-word tag writes remain in the moved packed-tag runtime and shared scalar-invalidation representation. LLVM bounds transformations remain in the common `x86/packet_bounds_ir.cpp` implementation reached by both architectures. ISA decoding and faithful instruction semantics retain their ISA adapters. The stage changes B's representation; native P, the timing path, trusted service, loader and stock checker retain their code.
 
-Pass-5 production line count: +781/-758, net +23; existing test call +1/-1; freeze authorization +2. Cumulative named migration/integration commits: +2858/-2622, net +236 production lines, with exact commits and exclusions in calls-vlink11-migration-line-counts.json. Receipts, documentation, test paths and freeze rows are excluded from that production total. No test suite or mode is added.
+Pass-5 production line count: +781/-758, net +23; existing test call +1/-1; freeze authorization +2. Cumulative named migration/integration commits: +3097/-2845, net +252 production lines, with exact commits and exclusions in calls-vlink11-migration-line-counts.json. Receipts, documentation, test paths and freeze rows are excluded from that production total. No test suite or mode is added.
 
 Hooks, whitespace, source audits, twenty canonical B comparisons, recovery forms, landing, push and final source hashes passed. The task worktree was removed by wt.sh. Raw output, original errors, scripts, objects and logs: `/workspaces/kprog-raw/vlink/pass5-vlink11-20261203/`. Two generation workers used CPUs 10-11 with a 6 GiB virtual-memory limit each and a private copy of the existing packet-bounds executable.
 
