@@ -1,0 +1,23 @@
+# x86 per-program census refresh
+
+Snapshot 2026-12-03T22:50:23.140633+00:00. Generation source: 7f9a0ad9e883338a86037bd914f8a893b7a87c45. Predecessor generated B keep their own source 40a2a9f26fa0c5937e1352c1abcd7f71e82f3fa4. Each row names the generated B source, the loaded B source, the verification utility commit, and its task receipt.
+
+| Application | 12-02 accepted | 1140Z accepted | 2231Z accepted | Accepted/loaded | Refresh complete/selected | Pending generation | Pending first load |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bcc | 19 | 24 | 25 | 25/25 | 1/1 | 0 | 0 |
+| cilium | 33 | 57 | 59 | 59/64 | 7/7 | 0 | 0 |
+| katran | 0 | 1 | 1 | 1/1 | 0/0 | 0 | 0 |
+| otel | 2 | 12 | 12 | 12/14 | 2/2 | 0 | 0 |
+| tetragon | 17 | 50 | 50 | 50/116 | 54/66 | 10 | 2 |
+| tracee | 17 | 39 | 41 | 41/167 | 0/126 | 126 | 0 |
+| Total | 88 | 183 | 188 | 188/387 | 64/202 | 136 | 2 |
+
+New first-load attempts: 41; outcomes: {'refused': 41}. Every candidate is compared with the newest retained B and all indexed retained B for its request using bsame.py. A matching B keeps its recorded verdict. The append-only canonical attempt ledger prevents a second load. Retained index: 1786 object/verdict pairs; source-specific accepted ledger: 229 requests.
+
+This is a source-specific snapshot. Pending refresh rows keep their preceding verdict and its source; refresh_state and refresh_gen_json identify the new attempt separately. task-accepted-ledger.tsv records prior accepted B separately from the new refresh.
+
+Both BCC regressions, post-12BpXc and post-hrK7nx: introduced by 5703027559f9294c387e51a8d321792429d81815; fixed by 9f8266388d7db0ea95c1b0c9b70ae99e2932c2a3. kprog/results/verify-tasks/xcensus6/README.md and points.jsonl retain the bisection and the all-25 BCC fix batch. Their accepted 1140Z verdicts remain recorded.
+
+post-JnVyYp generation cause: the 1140Z attempt at 10bc606d7d8e499568df55f2004dc3906a2ffda0 timed out after 7200.1 seconds. The earlier 0600Z attempt exceeded the configured 4096-byte BPF compiler stack limit in llc-18 packed-MIR emission. These generation records remain in the earlier census receipts. It is outside this refresh of the 202 checker-refused requests.
+
+transitions.md lists gains and losses against 12-02, 1140Z and 2231Z. groups.md lists every first refusal by application. vlog-summary.tsv contains one-line verdict, B index and processed-instruction summaries. generation.jsonl preserves every generation record, including the 138 missing-source failures from the predecessor worktree. loader-records.jsonl preserves each selected loader record. load-tools records identify verification source and before/after hashes. Production changes: zero.
