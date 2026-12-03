@@ -1,0 +1,88 @@
+
+post-GGEWu5: last B46446, mapped (46446, 3970)
+3966: 	/* 0x1087: jmp    10b6 <trace_set_fs_pwd+0x10b6> */
+3967: 	X86_SIM_X86_JMP(0x1087, 0x10b6, x86_l_10b6);
+3968: x86_l_1089:
+3969: 	/* 0x1089: mov    BYTE PTR [rdi+r10*1],0x0 */
+3970: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);
+3971: x86_l_108e:
+3972: 	/* 0x108e: cmp    r8d,0x2 */
+3973: 	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, 0, 2ULL);
+P window:
+P+0x1078: mov    rdx,rcx
+P+0x107b: test   rdx,rdx
+P+0x107e: jns    1085 <trace_set_fs_pwd+0x1085>
+P+0x1080: mov    rdx,QWORD PTR [rdx]
+P+0x1083: jmp    10b6 <trace_set_fs_pwd+0x10b6>
+P+0x1085: xor    edx,edx
+P+0x1087: jmp    10b6 <trace_set_fs_pwd+0x10b6>
+P+0x1089: mov    BYTE PTR [rdi+r10*1],0x0
+P+0x108e: cmp    r8d,0x2
+P+0x1092: mov    r12,QWORD PTR [rsp+0x8]
+P+0x1097: jl     158b <trace_set_fs_pwd+0x158b>
+
+post-LfbSoQ: last B197477, mapped (197477, 11962)
+11958: 	/* 0x32ef: mov    rcx,r14 */
+11959: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R14, X86_WIDTH_64, 0, 0);
+11960: x86_l_32f2:
+11961: 	/* 0x32f2: call   32f7 <trace_security_sb_mount+0x32f7> */
+11962: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_perf_event_output);
+11963: x86_l_32f7:
+11964: 	/* 0x32f7: add    rsp,0xb8 */
+11965: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 184ULL);
+P window:
+P+0x32e0: mov    rsi,QWORD PTR [rip+0x0]
+P+0x32e7: mov    edx,0xffffffff
+P+0x32ec: mov    rdi,rbx
+P+0x32ef: mov    rcx,r14
+P+0x32f2: call   32f7 <trace_security_sb_mount+0x32f7>
+P+0x32f7: add    rsp,0xb8
+P+0x32fe: pop    rbx
+P+0x32ff: pop    r12
+P+0x3301: pop    r13
+P+0x3303: pop    r14
+P+0x3305: pop    r15
+
+post-O6Ccyo: last B94755, mapped (94755, 3602)
+3598: 	/* 0xf61: mov    rbx,rax */
+3599: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RBX, X86_RAX, X86_WIDTH_64, 0, 0);
+3600: x86_l_f64:
+3601: 	/* 0xf64: call   f69 <trace_security_inode_unlink+0xf69> */
+3602: 	X86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);
+3603: x86_l_f69:
+3604: 	/* 0xf69: mov    rax,rbx */
+3605: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RBX, X86_WIDTH_64, 0, 0);
+P window:
+P+0xf52: test   rcx,rcx
+P+0xf55: js     ff0 <trace_security_inode_unlink+0xff0>
+P+0xf5b: jmp    f28 <trace_security_inode_unlink+0xf28>
+P+0xf5d: mov    edx,esi
+P+0xf5f: xor    esi,esi
+P+0xf61: mov    rbx,rax
+P+0xf64: call   f69 <trace_security_inode_unlink+0xf69>
+P+0xf69: mov    rax,rbx
+P+0xf6c: mov    rcx,rbp
+P+0xf6f: cmp    r15d,0x4000
+P+0xf76: jne    ec7 <trace_security_inode_unlink+0xec7>
+
+post-q5UtGl: last B31770, mapped (31764, 3121)
+3117: 	/* 0xcfc: cmp    ecx,0x14 */
+3118: 	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, 0, 20ULL);
+3119: x86_l_cff:
+3120: 	/* 0xcff: je     e20 <trace___debugfs_create_file+0xe20> */
+3121: 	X86_SIM_X86_JCC(X86_CC_E, 0xcff, 0xe20, x86_l_e20);
+3122: x86_l_d05:
+3123: 	/* 0xd05: lea    rax,[r12+0x18] */
+3124: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RAX, X86_R12, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 24ULL);
+P window:
+P+0xcf0: mov    BYTE PTR [rbx+rsi*1],0x2f
+P+0xcf4: sub    r15d,edx
+P+0xcf7: inc    ecx
+P+0xcf9: mov    r12,rax
+P+0xcfc: cmp    ecx,0x14
+P+0xcff: je     e20 <trace___debugfs_create_file+0xe20>
+P+0xd05: lea    rax,[r12+0x18]
+P+0xd0a: test   rax,rax
+P+0xd0d: jns    d19 <trace___debugfs_create_file+0xd19>
+P+0xd0f: mov    rax,QWORD PTR [rax]
+P+0xd12: cmp    r12,rax
