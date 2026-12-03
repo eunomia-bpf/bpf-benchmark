@@ -1,0 +1,22 @@
+# xframe7 allocator lower bound
+
+Analysis source: e7e4d13cfc plus the complete xframe6/candidate.patch (4 production files, 186 additions and 25 deletions). Verification-tool commit: c6db3ef927932077af2c9cbe7b9507c483d222f9; tree: 4bab618b8750593eaf1f2ca06a03853834558849. Raw outputs: /workspaces/kprog-raw/xframe7/. The worktree was dropped to /workspaces/kprog-raw/worktrees-saved/kprog-xframe7-20261203T072612Z/. Production changes landed: 0. New B generated: 0. New verifier loads: 0.
+
+| Application | Named | Before accepted | Before refused | Before generation errors | After accepted on master | After refused on master | After generation errors on master |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tetragon | 51 | 0 | 50 | 1 | 0 | 50 | 1 |
+| tracee | 9 | 0 | 9 | 0 | 0 | 9 | 0 |
+
+These are retained cohort census outcomes. The 60 requests are in /workspaces/kprog-raw/xframe/requests.tsv and await a frame-reducing candidate. The prescribed summarizer reports retained post-039emL as refused at B1, invalid write to stack R10 off=-552 size=8, processed 2 instructions. refusal-excerpt.txt preserves its register state and refusing instruction. That B was not loaded again.
+
+The existing allocator in x86_abi.py already computes backward liveness to a fixed point, adds pairwise edges among simultaneously live cells and conflicts from representative writes, then colors that graph. inspect-allocator.py intercepted its actual input while rendering post-039emL with the inherited candidate. The input has 3589 native CFG nodes and 29 logical words. Actual peak liveness is 29 at 295 nodes. The interference graph is K29: 29 vertices, 406 edges, degree 28 at every vertex. The existing coloring uses 29 cells and therefore meets the exact lower bound. Changing its ordering or replacing the coloring algorithm cannot reduce this input to 23 cells.
+
+The task prompt's 23-cell number belongs to the predecessor's diagnostic omission of all three unknown reads and the unknown write. Its peak live count was 20. The predecessor's conservative analysis reported 29 cells and peak 29; omitting only the unknown reads produced 25 cells and peak 20. Those omissions were never production inputs.
+
+The complete-graph witness is direct: each indexed BYTE load at request-local PCs 0x2593, 0x2815 and 0x395b has None in its read set. color_stack_words.mask expands None to all 29 words, and connect(before, before) adds every edge. allocator.json records all three exact read sets, instructions and live masks.
+
+The simulator's SV_READ_ONE consults a saved narrow representative only when its tag matches the load width. The actual input has seven narrow representative-write sites: five DWORD stores, the BYTE store of 4 to word -360 at 0x3026, and the indexed BYTE store of 0 at 0x3979. CFG reachability shows 0x3026 can reach only 0x395b among the three unknown reads, while 0x3979 reaches none. Every auxiliary read reachable after 0x3979 is DWORD, QWORD or a saved-register pop; allocator.json records that set. These are observations of this request's existing CFG, not a change to its dependencies.
+
+Next step: create a task worktree, apply xframe6/candidate.patch and adapt inspect-allocator.py's task-root path. Start at remember_stack_read/read_alias/store in x86_abi.py and SV_READ_ONE/STACK_VALUES_SAVE_IMM in x86_sim_local_bpf.h. Carry access width and reaching saved-width tags into auxiliary read effects, preserving conservative aliases and call contexts. The three unknown BYTE loads must retain every reachable matching BYTE representative, rather than every full-width or DWORD representative. Account for the indexed BYTE store's lack of reachable matching reads. If a write is removed from interference because its representative is dead, also eliminate that emitted auxiliary representative write; retain the native raw store and tag invalidation. Merely deleting the write edge could let that store overwrite another live representative in a shared physical cell. Recompute actual layout with the allocator unchanged; after a genuine frame reduction generate/load post-039emL once, then the remaining 59 once each.
+
+Validation: diagnostic syntax and source whitespace passed. Assertions verify the complete graph and actual 29-cell coloring. The diagnostic renders C in memory for analysis and produces no B. The blocker to the assigned allocator-only reduction is the exact 29-color lower bound of its conservative input. This receipt changes only result files.
