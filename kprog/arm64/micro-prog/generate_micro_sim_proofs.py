@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "kprog"))
 from arm64_abi import collect_layout
 from verifier_shaping import Arm64CallReturnShaping
-from verifier_shaping import (Arm64RangeProvenance, append_bounded_copy, color_stack_words,
+from verifier_shaping import (arm64_stack_aliases_excluded, Arm64RangeProvenance, append_bounded_copy, color_stack_words,
                               memory_map_bindings, memory_map_declarations)
 calls = Arm64CallReturnShaping(sys.modules[__name__])
 OUT_DIR = Path(__file__).resolve().parent
@@ -690,30 +690,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
             "cgroup_skb": ('SEC("cgroup_skb/egress")', "struct __sk_buff *", "ARM64_SIM_ENTRY_SKB(ctx);"),
         }[kind]
     lines: list[str] = []
-    # Each call in this set returns a scalar or external kernel/map storage.
-    # Its output-buffer writes retain the destination-aware tag transfer.
-    # Other helpers keep conservative invalidation for opaque stack aliases.
-    nonalias_calls = {
-        "bpf_map_lookup_elem", "bpf_map_lookup_percpu_elem", "bpf_map_update_elem",
-        "bpf_map_delete_elem", "bpf_tail_call", "bpf_get_current_pid_tgid",
-        "bpf_get_current_uid_gid", "bpf_get_current_comm", "bpf_get_current_task",
-        "bpf_get_current_task_btf", "bpf_get_prandom_u32", "bpf_get_smp_processor_id",
-        "bpf_ktime_get_ns", "bpf_ktime_get_boot_ns", "bpf_probe_read",
-        "bpf_probe_read_user", "bpf_probe_read_kernel", "bpf_probe_read_str",
-        "bpf_probe_read_user_str", "bpf_probe_read_kernel_str", "bpf_get_stackid",
-        "bpf_get_stack", "bpf_send_signal", "bpf_perf_event_output",
-        "bpf_ringbuf_output", "bpf_ringbuf_reserve", "bpf_ringbuf_submit",
-        "bpf_ringbuf_discard", "bpf_trace_printk", "bpf_trace_vprintk",
-        "bpf_sk_lookup_udp", "bpf_sk_fullsock", "bpf_skc_lookup_tcp",
-        "bpf_this_cpu_ptr", "bpf_get_current_cgroup_id", "bpf_copy_from_user",
-        # The scalar result cannot alias the arena; the callback wrapper
-        # invalidates saved scalar values after callback writes.
-        "bpf_loop",
-    }
-    called_helpers = {i.reloc_symbol for i in all_insns if is_helper_symbol(i.reloc_symbol)}
-    called_helpers.update(HELPER_IDENTS[target] for targets in targets_by_addr.values()
-                          for kind, target in targets if kind == "scalar")
-    if called_helpers <= nonalias_calls:
+    if arm64_stack_aliases_excluded(all_insns, targets_by_addr, isa=sys.modules[__name__]):
         lines.append("#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1")
     for addr, targets in sorted(returns_by_addr.items()):
         cases = ' '.join(f'case 0x{target:x}ULL: goto {label(target)};' for target in sorted(targets))
