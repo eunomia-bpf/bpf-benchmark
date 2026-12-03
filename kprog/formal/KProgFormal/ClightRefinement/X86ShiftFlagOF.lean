@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ShiftFlagCF
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ShiftFlagOF
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -21,14 +23,14 @@ theorem source : X86ShiftFlagCF.overflow = .Sifthenelse gate body .Sskip := rfl
 private def fieldMembers : List CC.Member := by
   run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
 
-/-- The actual source member list places the OF pointer at byte offset 144. -/
+/-- The actual source member list places the OF pointer at byte offset 104. -/
 theorem of_offset (ce : CC.CompositeEnv)
     (valueLayout : ce.get X86_program_profile_bpf._x86_sim_inline_value =
       some X86ShiftLeftCarry.valueRecord) :
     CC.fieldOffset ce X86_program_profile_bpf._of X86ShiftLeftCarry.bindingsRecord.co_members =
-      .OK (144, .Full) := by
-  change CC.fieldOffset ce X86_program_profile_bpf._of fieldMembers = .OK (144, .Full)
-  have size : X86ShiftLeftCarry.valueRecord.co_sizeof = 16 := rfl
+      .OK (104, .Full) := by
+  change CC.fieldOffset ce X86_program_profile_bpf._of fieldMembers = .OK (104, .Full)
+  have size : X86ShiftLeftCarry.valueRecord.co_sizeof = 8 := rfl
   have align : X86ShiftLeftCarry.valueRecord.co_alignof = 8 := rfl
   simp +decide [fieldMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField,
     CC.nextField, CC.bitalignof, CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr, CC.Ty.attr,
@@ -62,9 +64,9 @@ theorem body_internal (ge : CC.CGenv)
     (m after : CC.Mem) (bindingBlock ofBlock sfBlock cfBlock : CC.Block)
     (ofOffset sfOffset cfOffset : CC.Integers.Ptrofs) (sf cf : Bool)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (ofPointer : CC.Mem.load CC.Mptr m bindingBlock 144 = some (.Vptr ofBlock ofOffset))
-    (sfPointer : CC.Mem.load CC.Mptr m bindingBlock 136 = some (.Vptr sfBlock sfOffset))
-    (cfPointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock cfOffset))
+    (ofPointer : CC.Mem.load CC.Mptr m bindingBlock 104 = some (.Vptr ofBlock ofOffset))
+    (sfPointer : CC.Mem.load CC.Mptr m bindingBlock 96 = some (.Vptr sfBlock sfOffset))
+    (cfPointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock cfOffset))
     (sfByte : CC.Mem.load .Mint8unsigned m sfBlock (CC.Integers.Ptrofs.unsigned sfOffset) = some (flag sf))
     (cfByte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned cfOffset) = some (flag cf))
     (stored : CC.Mem.store .Mint8unsigned m ofBlock (CC.Integers.Ptrofs.unsigned ofOffset)
@@ -74,26 +76,26 @@ theorem body_internal (ge : CC.CGenv)
         (.Vptr ofBlock ofOffset) (.Vptr sfBlock sfOffset) (.Vptr cfBlock cfOffset) sf cf) after) := by
   have ofAddress : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-      X86_program_profile_bpf._of (.Vptr bindingBlock 0) = some (bindingBlock, 144, .Full) := by
+      X86_program_profile_bpf._of (.Vptr bindingBlock 0) = some (bindingBlock, 104, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, of_offset ge.genv_cenv valueLayout]
     rfl
   have sfAddress : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-      X86_program_profile_bpf._sf (.Vptr bindingBlock 0) = some (bindingBlock, 136, .Full) := by
+      X86_program_profile_bpf._sf (.Vptr bindingBlock 0) = some (bindingBlock, 96, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, X86ShiftFlagSF.sf_offset ge.genv_cenv valueLayout]
     rfl
   have cfAddress : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-      X86_program_profile_bpf._cf (.Vptr bindingBlock 0) = some (bindingBlock, 120, .Full) := by
+      X86_program_profile_bpf._cf (.Vptr bindingBlock 0) = some (bindingBlock, 80, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, X86ShiftLeftCarry.cf_offset ge.genv_cenv valueLayout]
     rfl
   have structAccess : CC.accessMode
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) = .By_copy := rfl
   have ptrAccess : CC.accessMode (.Tpointer CC.tuchar CC.noattr) = .By_value CC.Mptr := rfl
   have charAccess : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
-  have unsigned144 : CC.Integers.Ptrofs.unsigned (144 : CC.Integers.Ptrofs) = 144 := rfl
-  have unsigned136 : CC.Integers.Ptrofs.unsigned (136 : CC.Integers.Ptrofs) = 136 := rfl
-  have unsigned120 : CC.Integers.Ptrofs.unsigned (120 : CC.Integers.Ptrofs) = 120 := rfl
+  have unsigned104 : CC.Integers.Ptrofs.unsigned (104 : CC.Integers.Ptrofs) = 104 := rfl
+  have unsigned96 : CC.Integers.Ptrofs.unsigned (96 : CC.Integers.Ptrofs) = 96 := rfl
+  have unsigned80 : CC.Integers.Ptrofs.unsigned (80 : CC.Integers.Ptrofs) = 80 := rfl
   have xor : CC.Cop.semBinaryOperation ge.genv_cenv .Oxor (flag sf) CC.tuchar
       (flag cf) CC.tuchar m = some (xorValue sf cf) := by cases sf <;> cases cf <;> rfl
   have cast : CC.Cop.semCast (xorValue sf cf) CC.tint CC.tuchar m =
@@ -142,7 +144,7 @@ theorem body_internal (ge : CC.CGenv)
     simp only [steps, InternalPath, InternalState, body, afterTemps, CC.doStep,
       CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc, CC.typeof, CC.tptr, CC.PTree.gss,
       structAccess, ptrAccess, charAccess, CC.Mem.loadv, binding,
-      ofAddress, sfAddress, cfAddress, unsigned144, unsigned136, unsigned120,
+      ofAddress, sfAddress, cfAddress, unsigned104, unsigned96, unsigned80,
       ofPointer, sfPointer, cfPointer, sfByte, cfByte, xor, cast, assignment,
       kept0, kept1, kept2, kept3, kept4, kept5, kept6, kept7, kept8,
       CC.Eapp, CC.E0, List.nil_append, true_and]
@@ -203,9 +205,9 @@ theorem one_internal (ge : CC.CGenv)
     (m after : CC.Mem) (bindingBlock ofBlock sfBlock cfBlock : CC.Block)
     (ofOffset sfOffset cfOffset : CC.Integers.Ptrofs) (sf cf : Bool)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (ofPointer : CC.Mem.load CC.Mptr m bindingBlock 144 = some (.Vptr ofBlock ofOffset))
-    (sfPointer : CC.Mem.load CC.Mptr m bindingBlock 136 = some (.Vptr sfBlock sfOffset))
-    (cfPointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock cfOffset))
+    (ofPointer : CC.Mem.load CC.Mptr m bindingBlock 104 = some (.Vptr ofBlock ofOffset))
+    (sfPointer : CC.Mem.load CC.Mptr m bindingBlock 96 = some (.Vptr sfBlock sfOffset))
+    (cfPointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock cfOffset))
     (sfByte : CC.Mem.load .Mint8unsigned m sfBlock (CC.Integers.Ptrofs.unsigned sfOffset) = some (flag sf))
     (cfByte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned cfOffset) = some (flag cf))
     (stored : CC.Mem.store .Mint8unsigned m ofBlock (CC.Integers.Ptrofs.unsigned ofOffset)
@@ -229,9 +231,9 @@ theorem one_returns (ge : CC.CGenv)
     (m after : CC.Mem) (bindingBlock ofBlock sfBlock cfBlock : CC.Block)
     (ofOffset sfOffset cfOffset : CC.Integers.Ptrofs) (sf cf : Bool)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (ofPointer : CC.Mem.load CC.Mptr m bindingBlock 144 = some (.Vptr ofBlock ofOffset))
-    (sfPointer : CC.Mem.load CC.Mptr m bindingBlock 136 = some (.Vptr sfBlock sfOffset))
-    (cfPointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock cfOffset))
+    (ofPointer : CC.Mem.load CC.Mptr m bindingBlock 104 = some (.Vptr ofBlock ofOffset))
+    (sfPointer : CC.Mem.load CC.Mptr m bindingBlock 96 = some (.Vptr sfBlock sfOffset))
+    (cfPointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock cfOffset))
     (sfByte : CC.Mem.load .Mint8unsigned m sfBlock (CC.Integers.Ptrofs.unsigned sfOffset) = some (flag sf))
     (cfByte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned cfOffset) = some (flag cf))
     (stored : CC.Mem.store .Mint8unsigned m ofBlock (CC.Integers.Ptrofs.unsigned ofOffset)
@@ -299,7 +301,7 @@ theorem route_through_overflow (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block)
       some X86ShiftLeftCarry.valueRecord)
     (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8)
     (heapBinding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (pointer : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr cfBlock offset))
+    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))
     (byte : CC.Mem.load .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset) =
       some (.Vint (old.setWidth 32)))
     (effectiveBlock bitsBlock maskBlock : CC.Block)
@@ -321,27 +323,27 @@ theorem route_through_overflow (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block)
     (countUnshadowed : e.get X86_program_profile_bpf._x86_shift_count = none)
     (nonzero : X86.Flags.shiftCount size (rhs.setWidth 8) ≠ 0)
     (zfBlock : CC.Block) (zfOffset : CC.Integers.Ptrofs) (middle : CC.Mem)
-    (zfPointer : CC.Mem.load CC.Mptr m bindingBlock 128 = some (.Vptr zfBlock zfOffset))
+    (zfPointer : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr zfBlock zfOffset))
     (zfStored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned zfOffset)
       (X86ShiftFlagZF.bit (X86.Value.trunc size ((X86.Value.trunc size lhs) <<<
           X86.Flags.shiftCount size (rhs.setWidth 8)))) = some middle)
     (sfBlock : CC.Block) (sfOffset : CC.Integers.Ptrofs) (sfHeap : CC.Mem)
-    (sfPointer : CC.Mem.load CC.Mptr middle bindingBlock 136 = some (.Vptr sfBlock sfOffset))
+    (sfPointer : CC.Mem.load CC.Mptr middle bindingBlock 96 = some (.Vptr sfBlock sfOffset))
     (sfStored : CC.Mem.store .Mint8unsigned middle sfBlock (CC.Integers.Ptrofs.unsigned sfOffset)
       (X86ShiftFlagSF.bit (X86.Value.trunc size ((X86.Value.trunc size lhs) <<<
           X86.Flags.shiftCount size (rhs.setWidth 8))) ((1#64) <<< (size.bits - 1))) = some sfHeap)
     (writeBlock : CC.Block) (writeOffset : CC.Integers.Ptrofs) (cfHeap : CC.Mem)
-    (cfPointer : CC.Mem.load CC.Mptr sfHeap bindingBlock 120 = some (.Vptr writeBlock writeOffset))
+    (cfPointer : CC.Mem.load CC.Mptr sfHeap bindingBlock 80 = some (.Vptr writeBlock writeOffset))
     (cfStored : CC.Mem.store .Mint8unsigned sfHeap writeBlock (CC.Integers.Ptrofs.unsigned writeOffset)
       (X86ShiftFlagCF.byte (X86ShiftFlagCF.payload (X86.Value.trunc size lhs) size.bits (X86.Flags.shiftCount size (rhs.setWidth 8)))) = some cfHeap)
     (ofBlock readSFBlock readCFBlock : CC.Block)
     (ofOffset readSFOffset readCFOffset : CC.Integers.Ptrofs) (sf cf : Bool) (after : CC.Mem)
     (ofPointer : X86.Flags.shiftCount size (rhs.setWidth 8) = 1 →
-      CC.Mem.load CC.Mptr cfHeap bindingBlock 144 = some (.Vptr ofBlock ofOffset))
+      CC.Mem.load CC.Mptr cfHeap bindingBlock 104 = some (.Vptr ofBlock ofOffset))
     (readSFPointer : X86.Flags.shiftCount size (rhs.setWidth 8) = 1 →
-      CC.Mem.load CC.Mptr cfHeap bindingBlock 136 = some (.Vptr readSFBlock readSFOffset))
+      CC.Mem.load CC.Mptr cfHeap bindingBlock 96 = some (.Vptr readSFBlock readSFOffset))
     (readCFPointer : X86.Flags.shiftCount size (rhs.setWidth 8) = 1 →
-      CC.Mem.load CC.Mptr cfHeap bindingBlock 120 = some (.Vptr readCFBlock readCFOffset))
+      CC.Mem.load CC.Mptr cfHeap bindingBlock 80 = some (.Vptr readCFBlock readCFOffset))
     (readSFByte : X86.Flags.shiftCount size (rhs.setWidth 8) = 1 →
       CC.Mem.load .Mint8unsigned cfHeap readSFBlock (CC.Integers.Ptrofs.unsigned readSFOffset) = some (flag sf))
     (readCFByte : X86.Flags.shiftCount size (rhs.setWidth 8) = 1 →
