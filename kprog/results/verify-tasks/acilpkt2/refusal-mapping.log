@@ -1,0 +1,21 @@
+     151:	r0 &= r6
+     152:	if r0 != 0x0 goto +0x71 <LBB0_29>
+     153:	r3 = 0x0
+; /var/tmp/kprog-tmp/acilpkt2/arm64_qemu_corpus_19700101_000003_297251-post-p6yvsV/cache/.build-569ae021aa56ec3ba09ac922f685752720741667edd10909f6b8459b29a3c04b-u5ddas3d/generated/trusted_arm64.bpf.c:114
+     154:	r1 = 0x0 ll
+     156:	r2 = *(u64 *)(r1 + 0x0)
+     157:	r4 = 0x0
+     158:	if r2 != 0x0 goto +0x3 <LBB0_5>
+     159:	r4 = *(u32 *)(r1 + 0x1a)
+     160:	r4 <<= 0x20
+     161:	r4 >>= 0x20
+
+0000000000000510 <LBB0_5>:
+C mapping 114 
+111: 	ARM64_SIM_A64_TBNZ(ARM64_X0, 31, 0x64, 0xf4, arm64_l_f4);
+112: arm64_l_68:
+113: 	/* 0x68: ldur w22, [x20, #26] */
+114: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X22, ARM64_X20, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 26ULL);
+115: 	goto arm64_l_6c;
+116: arm64_l_6c:
+117: 	/* 0x6c: ldur w23, [x20, #30] */

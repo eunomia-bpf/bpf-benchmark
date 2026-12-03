@@ -1,0 +1,134 @@
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 312a9a023e..bb139fb4f5 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -929,6 +929,7 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+     comparison = None
+     guard = None
+     success = None
++    data_register = None
+     by_addr = {i.addr: n for n, i in enumerate(insns)}
+     index, path = start, []
+     while index < len(insns):
+@@ -948,10 +949,20 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+                     return None
+                 index = by_addr[branch_target(args[0])]
+                 continue
+-        if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo"}:
++        if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo", "b.hi", "b.ne"}:
+             if comparison is None or (not joined and branch_target(args[0]) <= insn.addr):
+                 return None
+-            at_least = op in {"b.cs", "b.hs"}
++            if op in {"b.hi", "b.ne"} and (data_register is None or not isinstance(comparison, int)):
++                return None
++            if isinstance(comparison, str) and (index < 2 or insns[index - 2].mnemonic != "cmp"):
++                return None
++            at_least = op in {"b.cs", "b.hs", "b.hi"}
++            if op == "b.hi":
++                comparison += 1
++            if data_register is not None:
++                if index < 2 or insns[index - 2].mnemonic != "cmp":
++                    return None
++                return (insn.addr, comparison, at_least, insn.addr, data_register, ()) if joined else None
+             success = branch_target(args[0]) if at_least else insn.addr + 4
+             # Neither a branch/return nor failure-path fallthrough may enter
+             # the successful path without executing the native length guard.
+@@ -968,19 +979,24 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+                 index = by_addr[success]
+             continue
+         if op not in {"adr", "adrp", "mov", "movk", "add", "sub", "cmp",
+-                      "ldr", "ldur", "ldp", "str", "stur", "stp"}:
++                      "ldr", "ldrb", "ldur", "ldp", "str", "strh", "stur", "stp", "and", "cbz", "cbnz"}:
+             return None
+         memory = next((parse_mem(args, n) for n, a in enumerate(args) if a.startswith("[")), None)
+         if memory is not None:
+             if memory.flags:
+                 return None
+-            if op in {"str", "stur", "stp"}:
+-                width = 8 if args[0].startswith("x") else 4
++            if op in {"str", "strh", "stur", "stp"}:
++                width = 2 if op == "strh" else 8 if args[0].startswith("x") else 4
+                 width *= 2 if op == "stp" else 1
+                 if memory.index != "ARM64_REG_NONE" or not (
+                         memory.base == "ARM64_SP" or
+-                        memory.base in contexts and 48 <= memory.offset and memory.offset + width <= 68):
++                        memory.base in contexts and (48 <= memory.offset and memory.offset + width <= 68
++                                                    or memory.offset == 134 and width == 2)):
+                     return None
++            if (guard is None and op == "ldr" and args[0].startswith("x") and
++                    memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
++                               for base in contexts}):
++                data_register = reg_const(args[0])
+             if (guard is not None and op == "ldr" and args[0].startswith("x") and
+                     memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+                                for base in contexts}):
+@@ -997,13 +1013,15 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+             result = ("headlen",)
+         elif op == "cmp":
+             comparison = (parse_imm(args[1]) if len(args) == 2 and
+-                          values.get(args[0]) == "headlen" and args[1].startswith("#") else None)
+-            if comparison is not None and not 0 < comparison < 2**32:
++                          values.get(args[0]) == "headlen" and args[1].startswith("#") else
++                          f"(__u32)ARM64_SIM_L_READ_REG({reg_const(args[1])})" if
++                          len(args) == 2 and values.get(args[0]) == "headlen" and args[1].startswith("w") else None)
++            if isinstance(comparison, int) and not 0 < comparison < 2**32:
+                 return None
+         copied_context = (op == "mov" and len(args) == 2 and
+                           args[0].startswith("x") and args[1].startswith("x") and
+                           reg_const(args[1]) in contexts)
+-        if op not in {"str", "stur", "stp", "cmp"}:
++        if op not in {"str", "strh", "stur", "stp", "cmp", "cbz", "cbnz"}:
+             writes = args[:2] if op == "ldp" else args[:1]
+             for register in writes:
+                 if register in {"sp", "wsp"} and not (
+@@ -1011,6 +1029,10 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+                         args[2].startswith("#") and parse_imm(args[2]) >= 0):
+                     return None
+                 if re.fullmatch(r"[xw](?:[0-9]|[12][0-9]|30)", register):
++                    if data_register == reg_const(register) and not (
++                            op == "ldr" and register.startswith("x") and
++                            memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0) for base in contexts}):
++                        data_register = None
+                     contexts.discard(reg_const(register))
+                     values.pop("w" + register[1:], None)
+             if copied_context:
+@@ -1085,6 +1107,15 @@ def skb_headlen_guards(insns, incoming, indirect):
+         guard = entry_skb_headlen_branch(insns, entries, contexts[i.addr], joined=True, start=n)
+         if guard is not None:
+             candidates.append(guard)
++            branch = by_addr[guard[0]]
++            following_branch = by_addr.get(following.get(branch.addr))
++            # HI falls through with headlen <= N. The following NE leaves
++            # exactly N bytes on its fallthrough, using the same NZCV flags.
++            if (guard[0] == guard[3] and branch.mnemonic == "b.hi" and
++                    following_branch is not None and following_branch.mnemonic == "b.ne" and
++                    not incoming.get(following_branch.addr)):
++                candidates.append((following_branch.addr, guard[1] - 1, False,
++                                   following_branch.addr, guard[4], ()))
+     # A shared data reload may have multiple guarded predecessors. Remove a
+     # candidate if any edge into its suffix has no matching successful guard.
+     # Repeat because removing one path can uncover an unchecked join entry.
+@@ -1303,6 +1334,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+             if insn.addr in branches:
+                 guard = branches[insn.addr]
+                 size, at_least = guard[1:3]
++                bound = f"{size}ULL" if isinstance(size, int) else f"({size})"
++                preloaded = guard[0] == guard[3]
+                 data = f"__a64_guard_data_{guard[3]:x}"
+                 # Keep the bounded pointer until the native data load, while
+                 # emitting every intervening native instruction in order.
+@@ -1314,10 +1347,12 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                     "\t/* Existing native headlen guard and its successful data load. */",
+                     "\t{",
+                     "\t\t__u64 __a64_guard_end;",
+-                    f"\t\tARM64_SIM_L_SKB_FIELD_INTO({data}, ctx, data);",
++                    (f"\t\t{data} = (__u64)(long)ARM64_SIM_L_READ_REG_PTR({guard[4]});" if preloaded else
++                    f"\t\tARM64_SIM_L_SKB_FIELD_INTO({data}, ctx, data);"),
+                     "\t\tARM64_SIM_L_SKB_FIELD_INTO(__a64_guard_end, ctx, data_end);",
+-                    f"\t\tif ({failed} || {data} + {size}ULL > __a64_guard_end) "
++                    f"\t\tif ({failed} || {data} + {bound} > __a64_guard_end) "
+                     f"goto {label(failed_addr)};",
++                    *([f"\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({guard[4]}, (void *)(long){data}, ARM64_SIM_TAG_PACKET);"] if preloaded else []),
+                     f"\t\tgoto {label(success_addr)};",
+                     "\t}",
+                 ])
