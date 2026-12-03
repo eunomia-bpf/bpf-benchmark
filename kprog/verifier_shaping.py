@@ -825,7 +825,7 @@ class Arm64RangeProvenance:
     """Pass 2 source facts and their existing arm64 representation, in order."""
 
     def __init__(self, isa, insns, incoming, headlen_incoming, targets_by_addr,
-                 all_addrs, next_by_addr, rodata_idents, reloc_idents, *, packet, bindings):
+                 all_addrs, next_by_addr, rodata_idents, reloc_idents, *, packet, bindings, source_states=None):
         self.isa = isa
         self.insns, self.incoming = insns, incoming
         self.headlen_incoming = headlen_incoming
@@ -839,6 +839,133 @@ class Arm64RangeProvenance:
         self.branches = {g[0]: g for g in guards}
         self.loads = {g[3]: g for g in guards}
         self.intervals = self.map_value_intervals(insns, bindings, targets_by_addr)
+        self.zero_tails = self.stack_string_zero_tails(source_states or {})
+
+    def stack_string_zero_tails(self, source_states):
+        """Pass 2: propagate native terminating-zero facts into byte-copy values.
+
+        A fact says some byte in a fixed private interval is zero. Joins require
+        it on every path; overlapping stores and unknown aliases erase it. At
+        the last byte of a zero-based copy, earlier bytes were nonzero, so the
+        original read's value is zero. No path or memory bound is added.
+        """
+        isa, insns = self.isa, self.insns
+        if not source_states or any(context for context, _ in source_states):
+            return {}
+        states = {pc: value for (_, pc), value in source_states.items()}
+        if any(i.mnemonic in {'br', 'blr'} or
+               i.mnemonic == 'bl' and not i.reloc_symbol for i in insns):
+            return {}
+        by = {i.addr: i for i in insns}
+        edges, parents = {}, {i.addr: set() for i in insns}
+        for i in insns:
+            successors = [] if i.mnemonic in {'ret', 'b'} else [i.addr + 4]
+            if i.mnemonic == 'b' or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                successors.append(isa.branch_target(i.operands[-1]))
+            edges[i.addr] = [pc for pc in successors if pc in by]
+            for pc in edges[i.addr]: parents[pc].add(i.addr)
+
+        def location(i):
+            state = states.get(i.addr)
+            n = next((n for n, a in enumerate(i.operands) if a.startswith('[')), None)
+            if state is None or n is None: return None
+            mem = isa.parse_mem(i.operands, n)
+            r = 31 if mem.base == 'ARM64_SP' else int(mem.base.removeprefix('ARM64_X'))
+            origin = state.aliases[r]
+            if origin is False: return None if state.ghost[r] else False
+            if type(origin) is not int or mem.index != 'ARM64_REG_NONE': return None
+            return origin + (0 if mem.flags & 2 else mem.offset)
+
+        def width(i):
+            if i.mnemonic in {'strb', 'sturb'}: return 1
+            if i.mnemonic in {'strh', 'sturh'}: return 2
+            return {'q': 16, 'd': 8, 's': 4, 'h': 2, 'b': 1}.get(i.operands[0][0],
+                    8 if i.operands[0].startswith('x') else 4)
+
+        folds = {}
+        for n in range(1, len(insns) - 7):
+            w = insns[n-1:n+8]
+            if [i.mnemonic for i in w] != ['mov', 'cmp', 'b.eq', 'add', 'ldrb', 'tst', 'strb', 'mov', 'b.ne']:
+                continue
+            init, cmp, exit, step, load, test, store, advance, back = w
+            counter = cmp.operands[0]
+            if ([len(i.operands) for i in w] != [2, 2, 1, 3, 2, 2, 2, 2, 1]
+                    or not counter.startswith('x') or not step.operands[0].startswith('x')
+                    or len({isa.reg_const(r) for r in (counter, step.operands[0], load.operands[0])}) != 3
+                    or any(i.addr != init.addr+4*j for j, i in enumerate(w))
+                    or isa.branch_target(exit.operands[0]) in {i.addr for i in w}):
+                continue
+            if not (len(cmp.operands) == 2 and cmp.operands[1].startswith('#')
+                    and init.operands == (counter, 'xzr')
+                    and step.operands[1:] == (counter, '#0x1')
+                    and advance.operands == (counter, step.operands[0])
+                    and test.operands == (load.operands[0], '#0xff')
+                    and store.operands[0] == load.operands[0]
+                    and isa.branch_target(back.operands[0]) == cmp.addr
+                    and parents[cmp.addr] == {init.addr, back.addr}
+                    and all(parents[b.addr] == {a.addr} for a, b in zip(w[1:], w[2:]))
+                    and load.operands[1].endswith(', '+counter+']')
+                    and store.operands[1].endswith(', '+counter+']')):
+                continue
+            state = states.get(load.addr)
+            if state is None: continue
+            mem = isa.parse_mem(load.operands, 1)
+            source = state.aliases[int(mem.base.removeprefix('ARM64_X'))]
+            if type(source) is not int: continue
+            dst = isa.parse_mem(store.operands, 1).base
+            dr = int(dst.removeprefix('ARM64_X'))
+            if state.aliases[dr] is not False or state.ghost[dr]: continue
+            # Candidate lengths come from P's literal byte-zero stores.
+            lasts = sorted({location(i)-source for i in insns
+                            if i.mnemonic == 'strb' and i.operands[0] == 'wzr'
+                            and type(location(i)) is int and 0 <= location(i)-source < isa.parse_imm(cmp.operands[1])})
+            for last in lasts:
+                if type(state.aliases[31]) is not int or not state.aliases[31] <= source <= source+last < 0:
+                    continue
+                def overlaps(at, size):
+                    return at is None or type(at) is not bool and at <= source+last and at+size > source
+                def transfer(i, fact):
+                    if i.mnemonic in {'bl', 'blr'}:
+                        if i.reloc_symbol in {'bpf_map_lookup_elem', 'bpf_map_delete_elem', 'bpf_perf_event_output'}:
+                            return fact
+                        if i.reloc_symbol in {'bpf_probe_read', 'bpf_probe_read_user', 'bpf_probe_read_kernel',
+                                              'bpf_probe_read_str', 'bpf_probe_read_user_str', 'bpf_probe_read_kernel_str'}:
+                            st = states.get(i.addr)
+                            return fact and st is not None and st.aliases[0] is False and not st.ghost[0]
+                        return False
+                    if any(a in {'sp', 'wsp'} for a in i.operands[:1]) and i.mnemonic not in {'cmp', 'cmn'}:
+                        return False
+                    memory = any(a.startswith('[') for a in i.operands)
+                    if not memory or i.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
+                                                      'ldur', 'ldurb', 'ldurh', 'ldursb', 'ldursh', 'ldursw', 'ldp'}: return fact
+                    if i.mnemonic not in {'str', 'strb', 'strh', 'stur', 'sturb', 'sturh', 'stp'}: return False
+                    at, size = location(i), width(i)
+                    pair = i.mnemonic == 'stp'
+                    if overlaps(at, size*(2 if pair else 1)): fact = False
+                    if type(at) is int:
+                        for j in range(2 if pair else 1):
+                            if i.operands[j] in {'xzr', 'wzr'} and overlaps(at+j*size, size): fact = True
+                    return fact
+                facts = {insns[0].addr: False}; queue = deque(facts)
+                while queue:
+                    pc = queue.popleft(); i = by[pc]; out = transfer(i, facts[pc])
+                    for dest in edges[pc]:
+                        value = out
+                        # LDRB/TST/STRB/BEQ stores the tested zero on the taken edge.
+                        if i.mnemonic == 'b.eq' and dest == isa.branch_target(i.operands[0]):
+                            prev = by.get(pc-4); tst = by.get(pc-8)
+                            if (prev and tst and prev.mnemonic == 'strb' and tst.mnemonic == 'tst'
+                                    and tst.operands == (prev.operands[0], '#0xff')
+                                    and parents[pc] == {pc-4} and parents[pc-4] == {pc-8}
+                                    and type(location(prev)) is int and overlaps(location(prev), 1)):
+                                value = True
+                        merged = value if dest not in facts else facts[dest] and value
+                        if dest not in facts or merged != facts[dest]: facts[dest] = merged; queue.append(dest)
+
+                if facts.get(load.addr):
+                    folds[load.addr] = (counter, load.operands[0], last)
+                    break
+        return folds
 
     def csel_signed_min(self, insns: list[self.isa.NativeInsn], index: int, incoming: set[int]):
         """Recover an unchanged W comparison feeding a scalar LT select."""
@@ -1260,6 +1387,17 @@ class Arm64RangeProvenance:
 
     def append_access_range(self, lines, index, fused):
         insn = self.insns[index]
+        if insn.addr in self.zero_tails:
+            counter, byte, last = self.zero_tails[insn.addr]
+            lines.extend([
+                f"	/* 0x{insn.addr:x}: preceding nonzero bytes leave P's final zero. */",
+                f"	if (ARM64_SIM_L_READ_REG({self.isa.reg_const(counter)}) == {last}ULL) {{",
+                f"		ARM64_SIM_L_WRITE_REG_WIDTH({self.isa.reg_const(byte)}, 0ULL, ARM64_WIDTH_32);",
+                f"		goto {self.isa.label(insn.addr + 4)};", "	}",
+            ])
+            self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
+                        self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
+            return True
         state = self.intervals.get(insn.addr, {})
         if insn.mnemonic == "adds" and len(insn.operands) == 3 and insn.operands[2].startswith("#"):
             dst, src = map(self.isa.reg_const, insn.operands[:2])

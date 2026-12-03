@@ -34,7 +34,7 @@ class State:
     maxima: tuple[int | None, ...]
 
 
-def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None):
+def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None, source_states=None):
     def ri(operand):
         operand = operand.lower()
         if operand in {'sp', 'wsp'}:
@@ -559,4 +559,6 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             stack_reads.update(words)
             if stack_accesses is not None:
                 stack_accesses[pc]['reads'].update(words)
+    if source_states is not None:
+        source_states.update(states)
     return stack_min, stack_max, None if layout_unknown else sorted(payload_slots)

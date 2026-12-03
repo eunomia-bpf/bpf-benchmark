@@ -671,7 +671,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
     targets_by_addr = calls.indirect_targets(all_insns)
     stack_reads = set()
     stack_accesses = {}
-    stack_min, stack_max, payload_offsets = collect_layout(all_insns, targets_by_addr, sys.modules[__name__], stack_reads=stack_reads, stack_accesses=stack_accesses)
+    source_states = {}
+    stack_min, stack_max, payload_offsets = collect_layout(all_insns, targets_by_addr, sys.modules[__name__], stack_reads=stack_reads, stack_accesses=stack_accesses, source_states=source_states)
     returns_by_addr = calls.return_targets(all_insns, targets_by_addr)
     return_addrs = sorted(next_by_addr[insn.addr] for insn in all_insns
                           if insn.mnemonic in {"bl", "blr"})
@@ -801,7 +802,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
             sys.modules[__name__], insns, incoming, headlen_incoming, targets_by_addr,
             all_addrs, next_by_addr, rodata_idents, reloc_idents,
             packet=kind in {"tc", "cgroup_skb"} and insns is entry_insns,
-            bindings=trusted_map_bindings)
+            bindings=trusted_map_bindings, source_states=source_states)
         for addr in sorted(ranges.loads):
             lines.append(f"\t__u64 __a64_guard_data_{addr:x};")
         fused = set()
