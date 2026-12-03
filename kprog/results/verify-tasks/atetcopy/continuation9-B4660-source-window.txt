@@ -1,0 +1,21 @@
+0000000000009168 <LBB0_867>:
+; LBB0_867():
+    4653:	07 01 00 00 fc 3f 00 00	r1 += 0x3ffc
+    4654:	57 06 00 00 ff 00 00 00	r6 &= 0xff
+; /var/tmp/kprog-tmp/atetcopy9/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-bf5ba1f6dfca378519149ddcae4a55601fdac767a85581f44bd568585a27102d-4znf39o8/generated/trusted_arm64.bpf.c:2337
+    4655:	57 01 00 00 ff 3f 00 00	r1 &= 0x3fff
+; /var/tmp/kprog-tmp/atetcopy9/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-bf5ba1f6dfca378519149ddcae4a55601fdac767a85581f44bd568585a27102d-4znf39o8/generated/trusted_arm64.bpf.c:2343
+    4656:	79 a4 60 ff 00 00 00 00	r4 = *(u64 *)(r10 - 0xa0)
+    4657:	0f 14 00 00 00 00 00 00	r4 += r1
+; /var/tmp/kprog-tmp/atetcopy9/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-bf5ba1f6dfca378519149ddcae4a55601fdac767a85581f44bd568585a27102d-4znf39o8/generated/trusted_arm64.bpf.c:2346
+    4658:	0f 60 00 00 00 00 00 00	r0 += r6
+    4659:	bf 41 00 00 00 00 00 00	r1 = r4
+    4660:	a7 01 00 00 ff ff ff ff	r1 ^= -0x1
+    4661:	77 01 00 00 3f 00 00 00	r1 >>= 0x3f
+    4662:	7b 0a 90 ff 00 00 00 00	*(u64 *)(r10 - 0x70) = r0
+; /var/tmp/kprog-tmp/atetcopy9/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-bf5ba1f6dfca378519149ddcae4a55601fdac767a85581f44bd568585a27102d-4znf39o8/generated/trusted_arm64.bpf.c:2349
+    4663:	7b 6a 68 ff 00 00 00 00	*(u64 *)(r10 - 0x98) = r6
+    4664:	15 01 01 00 00 00 00 00	if r1 == 0x0 goto +0x1 <LBB0_867+0x68>
+    4665:	06 00 00 00 e8 01 00 00	gotol +0x1e8 <LBB0_809>
+    4666:	c5 04 5e 00 00 00 00 00	if r4 s< 0x0 goto +0x5e <LBB0_872>
+    4667:	79 a6 80 ff 00 00 00 00	r6 = *(u64 *)(r10 - 0x80)

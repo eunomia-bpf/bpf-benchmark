@@ -188,3 +188,55 @@ through the ADDS NZCV and PL/TBZ lowering. Preserve the native branch semantics
 and pointer type in B. Generate the changed post-3zovZd once, then cover the
 sixteen named requests after that cause is resolved. The coordinator census
 provides application-wide and all-program counts after a landing.
+
+
+## atetcopy9
+
+Candidate 847a6f39a198c612fa80af051938255a436d8466 integrates the preceding
+comparison-range patch and expresses the generic dispatcher's 64-bit ADDS
+N flag with a signed comparison in B. Two production files changed,
+117 lines added and 9 removed. Python syntax, diff and source-identity
+checks passed. The candidate remains saved and unlanded.
+
+Fresh post-3zovZd generated and was loaded once. It refuses at B4660:
+`R1 bitwise operator ^= on pointer prohibited`; 19,029 instructions
+processed, stack depth 344. This run records 0 accepted / 1 refused /
+15 not loaded against the named Tetragon baseline of 0 accepted / 16 refused.
+The other named requests retain their earlier records. The separate
+candidate12 result remains 16 accepted / 0 refused in its retained run.
+
+At B4655 the scalar offset is 0..16383. B4656-B4657 form the map-value
+pointer with fixed offset 144 and that bounded offset. B4659 copies it;
+B4660 complements it and B4661 shifts it by 63. B4664-B4665 use the
+result for P0xb18's PL branch, and B4666 is the following sign branch.
+The native proof object retains P0xb10 ADDS, P0xb18 PL, and P0xb1c TBZ.
+
+The generated known-op path dispatches ADDS_IMM through
+ARM64_SIM_DIRECT_BODY_12 in kprog/arm64/arm64_sim_direct.h, which calls
+KPROG_ARM64_EXEC_ARITH_WRITEBACK and writes the register without the
+candidate's N materialization. The candidate changed the separate
+ARM64_SIM_L_EXEC dispatcher in arm64_sim_local_bpf.h. The active direct
+handler therefore retains the original sign lowering at this site.
+This is an unresolved B-side representation issue; no P-side classification
+is assigned.
+
+The load used kprog/verify commit
+7af777daa2130dff6b77289e410a0e3e1cdbb473 and kernel 7.0.0-rc2+.
+The task's generation completed and its Spark guest powered down.
+The inherited guest remains running. Raw artifacts, verifier logs,
+guest log, digests and source evidence are in
+/workspaces/kprog-raw/atetcopy/continuation9/.
+wt.sh saved the worktree at
+/workspaces/kprog-raw/worktrees-saved/kprog-atetcopy9-20261203T044326Z
+and removed it. No production change landed.
+
+Next: create a fresh task worktree and start from continuation9-production.patch,
+continuation9-direct-adds-window.txt, continuation9-refusal-window.txt and
+continuation9-B4660-source-window.txt. Carry the exact ADDS N predicate into
+the known-op direct handler, preserving all NZCV semantics; the candidate's
+local macro is in arm64_sim_local_bpf.h, and the active handler is
+ARM64_SIM_DIRECT_BODY_12 in arm64_sim_direct.h. Generate changed post-3zovZd
+and load its fresh B once. The sign lowering remains untested on that
+active path. After resolving it, cover the sixteen named requests and land
+only on gain without any accepted program lost among them. Application-wide
+counts come from the coordinator census.

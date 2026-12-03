@@ -1,0 +1,12 @@
+     b04: f94007ea     	ldr	x10, [sp, #0x8]
+     b08: 92403508     	and	x8, x8, #0x3fff
+     b0c: 8b080268     	add	x8, x19, x8
+     b10: b1024102     	adds	x2, x8, #0x90
+     b14: 8b190140     	add	x0, x10, x25
+     b18: 54fff745     	b.pl	0xa00 <do_action+0x8b8>
+     b1c: b6f800a2     	tbz	x2, #0x3f, 0xb30 <do_action+0x9e8>
+     b20: 7100213f     	cmp	w9, #0x8
+     b24: 540000e2     	b.hs	0xb40 <do_action+0x9f8>
+     b28: 2a1f03e8     	mov	w8, wzr
+     b2c: 1400000d     	b	0xb60 <do_action+0xa18>
+     b30: 2a1f03e1     	mov	w1, wzr

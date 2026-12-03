@@ -1,0 +1,55 @@
+4594: (79) r2 = *(u64 *)(r10 -80)     ; R2=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-80=map_value(map=process_call_he,ks=4,vs=25632)
+4595: (0f) r3 += r2                   ; R2=map_value(map=process_call_he,ks=4,vs=25632) R3=map_value(map=process_call_he,ks=4,vs=25632,off=8)
+4596: (b7) r2 = 0                     ; R2=0
+4597: (bf) r4 = r3                    ; R3=map_value(map=process_call_he,ks=4,vs=25632,off=8) R4=map_value(map=process_call_he,ks=4,vs=25632,off=8)
+4598: (15) if r4 == 0x0 goto pc+3     ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=8)
+4599: (61) r2 = *(u32 *)(r3 +24184)   ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=map_value(map=process_call_he,ks=4,vs=25632,off=8)
+4600: (67) r2 <<= 32                  ; R2=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+4601: (77) r2 >>= 32                  ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4602: (1f) r2 -= r1                   ; R1=scalar() R2=scalar()
+4603: (05) goto pc+13
+4617: (bf) r3 = r6                    ; R3=0 R6=0
+4618: (c6) if w2 s< 0x1 goto pc+528   ; R2=scalar(smin=0x8000000000000001,smax=0x7fffffff7fffffff,umin=smin32=umin32=1,umax=0xffffffff7fffffff,umax32=0x7fffffff,var_off=(0x0; 0xffffffff7fffffff))
+4619: (b7) r3 = 40                    ; R3=40
+4620: (7b) *(u64 *)(r10 -128) = r3    ; R3=40 R10=fp0 fp-128=40
+4621: (26) if w2 > 0x27 goto pc+3     ; R2=scalar(smin=0x8000000000000001,smax=0x7fffffff00000027,umin=smin32=umin32=1,umax=0xffffffff00000027,smax32=umax32=39,var_off=(0x0; 0xffffffff0000003f))
+4622: (bc) w3 = w2                    ; R2=scalar(smin=0x8000000000000001,smax=0x7fffffff00000027,umin=smin32=umin32=1,umax=0xffffffff00000027,smax32=umax32=39,var_off=(0x0; 0xffffffff0000003f)) R3=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=39,var_off=(0x0; 0x3f))
+4623: (bc) w3 = w3                    ; R3=scalar(id=1110,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=39,var_off=(0x0; 0x3f))
+4624: (7b) *(u64 *)(r10 -128) = r3    ; R3=scalar(id=1110,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=39,var_off=(0x0; 0x3f)) R10=fp0 fp-128=scalar(id=1110,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=39,var_off=(0x0; 0x3f))
+4625: (79) r0 = *(u64 *)(r9 +8)       ; R0=scalar() R9=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+4626: (79) r3 = *(u64 *)(r10 -40)     ; R3=0xb00060b R10=fp0 fp-40=0xb00060b
+4627: (bf) r4 = r3                    ; R3=0xb00060b R4=0xb00060b
+4628: (57) r4 &= 65280                ; R4=1536
+4629: (15) if r4 == 0xb00 goto pc+8   ; R4=1536
+4630: (74) w3 >>= 8                   ; R3=0xb0006
+4631: (54) w3 &= 255                  ; R3=6
+4632: (26) if w3 > 0x9 goto pc+6      ; R3=6
+4633: (b4) w4 = 1                     ; R4=1
+4634: (6c) w4 <<= w3                  ; R3=6 R4=64
+4635: (54) w4 &= 622                  ; R4=64
+4636: (56) if w4 != 0x0 goto pc+1     ; R4=64
+4638: (79) r0 = *(u64 *)(r10 -168)    ; R0=map_value(map=ratelimit_heap,ks=4,vs=352,off=24) R10=fp0 fp-168=map_value(map=ratelimit_heap,ks=4,vs=352,off=24)
+4639: (79) r8 = *(u64 *)(r10 -40)     ; R8=0xb00060b R10=fp0 fp-40=0xb00060b
+4640: (bf) r4 = r8                    ; R4=0xb00060b R8=0xb00060b
+4641: (57) r4 &= 65280                ; R4=1536
+4642: (77) r8 >>= 8                   ; R8=0xb0006
+4643: (b4) w3 = 0                     ; R3=0
+4644: (15) if r4 == 0xb00 goto pc+1   ; R4=1536
+4645: (bc) w3 = w8                    ; R3=0xb0006 R8=0xb0006
+4646: (54) w3 &= 255                  ; R3=6
+4647: (16) if w3 == 0x0 goto pc+4     ; R3=6
+4648: (16) if w3 == 0xa goto pc+1     ; R3=6
+4649: (56) if w3 != 0x4 goto pc+3     ; R3=6
+4653: (07) r1 += 16380                ; R1=scalar()
+4654: (57) r6 &= 255                  ; R6=0
+4655: (57) r1 &= 16383                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+4656: (79) r4 = *(u64 *)(r10 -160)    ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=144) R10=fp0 fp-160=map_value(map=process_call_he,ks=4,vs=25632,off=144)
+4657: (0f) r4 += r1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+4658: (0f) r0 += r6                   ; R0=map_value(map=ratelimit_heap,ks=4,vs=352,off=24) R6=0
+4659: (bf) r1 = r4                    ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+4660: (a7) r1 ^= -1
+R1 bitwise operator ^= on pointer prohibited
+verification time 22523 usec
+stack depth 344
+processed 19029 insns (limit 16777216) max_states_per_insn 4 total_states 427 peak_states 344 mark_read 0
+
