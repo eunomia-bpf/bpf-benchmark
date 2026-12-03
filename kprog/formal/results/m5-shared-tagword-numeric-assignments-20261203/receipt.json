@@ -1,0 +1,145 @@
+{
+  "before_head": "f86f7acc24fc6815504d8294ae95c88fd5c3fed1",
+  "proof_commit": "0139d876c7887b699512c4221641488087b41c91",
+  "observed_head": "0139d876c7887b699512c4221641488087b41c91",
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "library_proof_lines": {
+    "added": 76,
+    "removed": 0
+  },
+  "new_public_theorems": 3,
+  "new_library_modules": 0,
+  "step": "All-six-slot source-specific numeric assignment transitions, with exact four-bit mask and zero insertion",
+  "complete_task": false,
+  "new_library_scan": false,
+  "public_queries": 10,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "imported_semantic_axioms": [
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem"
+  ],
+  "compiler": {
+    "start_head": "c947535d72f4b357c4a16df450b3fe9e01395248",
+    "source_hashes": {
+      "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean": "ef2e5218fa5f9b9b27acc11dd1e4a6984ff7e1e5c8d93a9b493625cc18022f86"
+    },
+    "source_patch_sha256": "bad9da55d2f4d895d48ff7464a71e20e17a5dfb8fcab8a2fe641bfe6004dee77",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "-o",
+      "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameClearWord.olean",
+      "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1840765,
+    "memory_cutoff": false,
+    "seconds": 2.7747554779052734,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "c947535d72f4b357c4a16df450b3fe9e01395248"
+  },
+  "query_compiler": {
+    "start_head": "c947535d72f4b357c4a16df450b3fe9e01395248",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal21/PublicQueries.lean": "3152824f7325b5c2a15e02b1ffc4a509a043e397d2e1908e93a4b9706fe912a1"
+    },
+    "source_patch_sha256": "bad9da55d2f4d895d48ff7464a71e20e17a5dfb8fcab8a2fe641bfe6004dee77",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal21/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1773495,
+    "memory_cutoff": false,
+    "seconds": 0.9704301357269287,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "c947535d72f4b357c4a16df450b3fe9e01395248"
+  },
+  "source_sha256": "ef2e5218fa5f9b9b27acc11dd1e4a6984ff7e1e5c8d93a9b493625cc18022f86",
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "retained_library_public_queries": 1317,
+  "retained_library_queries_rerun": false,
+  "retained_library_queries_receipt": "kprog/formal/results/m5-config-byte-name-segments-20261203/receipt.json",
+  "retained_full_scan": {
+    "modules": 2166,
+    "successful_builds": 7,
+    "reused": 1804,
+    "failed": 2,
+    "blocked": 353,
+    "receipt": "kprog/formal/results/m5-full-library-migration-20261203/receipt.json"
+  },
+  "next": "Prove source assignments 0/5 reading the shared tag-word pointer at binding offset 64 and assignment 7 reading the selected pointer at binding offset 16 + 8*slot. Compose these with X86CallFrameClearWord load_step/copyWord_step/maskWord_step/insertZero_step/store_step/clearPointer_step through both original nested loops to replace X86CallFrameClear.execute/selected/stable_temps. Then thread the numeric shared word through X86CallFrameComplete, migrate the 41 formal16 retained drafts and run the full dependency scan.",
+  "blockers": []
+}

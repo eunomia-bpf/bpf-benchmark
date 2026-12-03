@@ -1,0 +1,45 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:146:17: error: unexpected token '='; expected ':=', 'where' or '|'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:145:20: error: Function expected at
+  CC.Stmt.Sset (valueIdent slot) (CC.Expr.Etempvar (wordIdent slot) (CC.tvolatile CC.tulong))
+but this term has type
+  CC.Stmt
+
+Note: Expected a function because this term is being applied to the argument
+  ?maskWord
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:163:86: error: unsolved goals
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+slot : Fin 6
+word : BitVec 64
+read : CC.PTree.get (wordIdent slot) le = some (CC.Val.Vlong word)
+⊢ InternalRun ge 1 (CC.State.State function (copyWord slot) k e le memory)
+    (CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent slot) (CC.Val.Vlong word) le) memory)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:174:105: error: unsolved goals
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+slot : Fin 6
+word : BitVec 64
+read : CC.PTree.get (valueIdent slot) le = some (CC.Val.Vlong word)
+⊢ InternalRun ge 1 (CC.State.State function (maskWord slot) k e le memory)
+    (CC.State.State function CC.Stmt.Sskip k e
+      (CC.PTree.set (valueIdent slot) (CC.Val.Vlong (clearedWord slot word)) le) memory)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:192:86: error: unsolved goals
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+slot : Fin 6
+word : BitVec 64
+read : CC.PTree.get (valueIdent slot) le = some (CC.Val.Vlong word)
+⊢ InternalRun ge 1 (CC.State.State function (insertZero slot) k e le memory)
+    (CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent slot) (CC.Val.Vlong word) le) memory)

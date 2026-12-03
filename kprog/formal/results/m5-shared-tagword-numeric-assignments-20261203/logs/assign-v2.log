@@ -1,0 +1,517 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:185:12: error: Tactic `rfl` failed: The left-hand side
+  fun (_ : Unit) => False
+is not definitionally equal to the right-hand side
+  fun (fst : CC.Trace) mid => True
+
+case inl.path
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+word : BitVec 64
+read : CC.PTree.get (valueIdent 0) le = some (CC.Val.Vlong word)
+⊢ match
+    match
+      match some (CC.Val.Vlong word),
+        match
+          CC.Cop.semShift (fun x n1 n2 => n1.shl n2) (fun x n1 n2 => n1.shl n2)
+            (CC.Val.Vlong (CC.Integers.Int64.repr 15)) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr)
+            (CC.Val.Vint (((CC.Integers.Int.repr 0).and (CC.Integers.Int.repr 15)).mul (CC.Integers.Int.repr 4)))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned CC.noattr) with
+        | some v1 =>
+          match v1 with
+          | CC.Val.Vlong n => some (CC.Val.Vlong n.not)
+          | x => none
+        | none => none with
+      | some v1, some v2 =>
+        match
+          match v1 with
+          | CC.Val.Vptr b ofs => some v1
+          | CC.Val.Vint n => none
+          | CC.Val.Vlong n => some v1
+          | x => none with
+        | none => none
+        | some v1' =>
+          match
+            match v2 with
+            | CC.Val.Vptr b ofs => some v2
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v2
+            | x => none with
+          | none => none
+          | some v2' =>
+            match v1', v2' with
+            | CC.Val.Vlong n1, CC.Val.Vlong n2 => some (CC.Val.Vlong (n1.and n2))
+            | x, x_1 => none
+      | x, x_1 => none with
+    | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent 0) v le) memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) => True
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:185:12: error: Tactic `rfl` failed: The left-hand side
+  fun (_ : Unit) => False
+is not definitionally equal to the right-hand side
+  fun (fst : CC.Trace) mid => True
+
+case inr.inl.path
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+word : BitVec 64
+read : CC.PTree.get (valueIdent 1) le = some (CC.Val.Vlong word)
+⊢ match
+    match
+      match some (CC.Val.Vlong word),
+        match
+          CC.Cop.semShift (fun x n1 n2 => n1.shl n2) (fun x n1 n2 => n1.shl n2)
+            (CC.Val.Vlong (CC.Integers.Int64.repr 15)) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr)
+            (CC.Val.Vint (((CC.Integers.Int.repr 1).and (CC.Integers.Int.repr 15)).mul (CC.Integers.Int.repr 4)))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned CC.noattr) with
+        | some v1 =>
+          match v1 with
+          | CC.Val.Vlong n => some (CC.Val.Vlong n.not)
+          | x => none
+        | none => none with
+      | some v1, some v2 =>
+        match
+          match v1 with
+          | CC.Val.Vptr b ofs => some v1
+          | CC.Val.Vint n => none
+          | CC.Val.Vlong n => some v1
+          | x => none with
+        | none => none
+        | some v1' =>
+          match
+            match v2 with
+            | CC.Val.Vptr b ofs => some v2
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v2
+            | x => none with
+          | none => none
+          | some v2' =>
+            match v1', v2' with
+            | CC.Val.Vlong n1, CC.Val.Vlong n2 => some (CC.Val.Vlong (n1.and n2))
+            | x, x_1 => none
+      | x, x_1 => none with
+    | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent 1) v le) memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) => True
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:185:12: error: Tactic `rfl` failed: The left-hand side
+  fun (_ : Unit) => False
+is not definitionally equal to the right-hand side
+  fun (fst : CC.Trace) mid => True
+
+case inr.inr.inl.path
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+word : BitVec 64
+read : CC.PTree.get (valueIdent 2) le = some (CC.Val.Vlong word)
+⊢ match
+    match
+      match some (CC.Val.Vlong word),
+        match
+          CC.Cop.semShift (fun x n1 n2 => n1.shl n2) (fun x n1 n2 => n1.shl n2)
+            (CC.Val.Vlong (CC.Integers.Int64.repr 15)) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr)
+            (CC.Val.Vint (((CC.Integers.Int.repr 2).and (CC.Integers.Int.repr 15)).mul (CC.Integers.Int.repr 4)))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned CC.noattr) with
+        | some v1 =>
+          match v1 with
+          | CC.Val.Vlong n => some (CC.Val.Vlong n.not)
+          | x => none
+        | none => none with
+      | some v1, some v2 =>
+        match
+          match v1 with
+          | CC.Val.Vptr b ofs => some v1
+          | CC.Val.Vint n => none
+          | CC.Val.Vlong n => some v1
+          | x => none with
+        | none => none
+        | some v1' =>
+          match
+            match v2 with
+            | CC.Val.Vptr b ofs => some v2
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v2
+            | x => none with
+          | none => none
+          | some v2' =>
+            match v1', v2' with
+            | CC.Val.Vlong n1, CC.Val.Vlong n2 => some (CC.Val.Vlong (n1.and n2))
+            | x, x_1 => none
+      | x, x_1 => none with
+    | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent 2) v le) memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) => True
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:185:12: error: Tactic `rfl` failed: The left-hand side
+  fun (_ : Unit) => False
+is not definitionally equal to the right-hand side
+  fun (fst : CC.Trace) mid => True
+
+case inr.inr.inr.inl.path
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+word : BitVec 64
+read : CC.PTree.get (valueIdent 3) le = some (CC.Val.Vlong word)
+⊢ match
+    match
+      match some (CC.Val.Vlong word),
+        match
+          CC.Cop.semShift (fun x n1 n2 => n1.shl n2) (fun x n1 n2 => n1.shl n2)
+            (CC.Val.Vlong (CC.Integers.Int64.repr 15)) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr)
+            (CC.Val.Vint (((CC.Integers.Int.repr ↑↑3).and (CC.Integers.Int.repr 15)).mul (CC.Integers.Int.repr 4)))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned CC.noattr) with
+        | some v1 =>
+          match v1 with
+          | CC.Val.Vlong n => some (CC.Val.Vlong n.not)
+          | x => none
+        | none => none with
+      | some v1, some v2 =>
+        match
+          match v1 with
+          | CC.Val.Vptr b ofs => some v1
+          | CC.Val.Vint n => none
+          | CC.Val.Vlong n => some v1
+          | x => none with
+        | none => none
+        | some v1' =>
+          match
+            match v2 with
+            | CC.Val.Vptr b ofs => some v2
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v2
+            | x => none with
+          | none => none
+          | some v2' =>
+            match v1', v2' with
+            | CC.Val.Vlong n1, CC.Val.Vlong n2 => some (CC.Val.Vlong (n1.and n2))
+            | x, x_1 => none
+      | x, x_1 => none with
+    | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent 3) v le) memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) => True
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:185:12: error: Tactic `rfl` failed: The left-hand side
+  fun (_ : Unit) => False
+is not definitionally equal to the right-hand side
+  fun (fst : CC.Trace) mid => True
+
+case inr.inr.inr.inr.inl.path
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+word : BitVec 64
+read : CC.PTree.get (valueIdent 4) le = some (CC.Val.Vlong word)
+⊢ match
+    match
+      match some (CC.Val.Vlong word),
+        match
+          CC.Cop.semShift (fun x n1 n2 => n1.shl n2) (fun x n1 n2 => n1.shl n2)
+            (CC.Val.Vlong (CC.Integers.Int64.repr 15)) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr)
+            (CC.Val.Vint (((CC.Integers.Int.repr ↑↑4).and (CC.Integers.Int.repr 15)).mul (CC.Integers.Int.repr 4)))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned CC.noattr) with
+        | some v1 =>
+          match v1 with
+          | CC.Val.Vlong n => some (CC.Val.Vlong n.not)
+          | x => none
+        | none => none with
+      | some v1, some v2 =>
+        match
+          match v1 with
+          | CC.Val.Vptr b ofs => some v1
+          | CC.Val.Vint n => none
+          | CC.Val.Vlong n => some v1
+          | x => none with
+        | none => none
+        | some v1' =>
+          match
+            match v2 with
+            | CC.Val.Vptr b ofs => some v2
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v2
+            | x => none with
+          | none => none
+          | some v2' =>
+            match v1', v2' with
+            | CC.Val.Vlong n1, CC.Val.Vlong n2 => some (CC.Val.Vlong (n1.and n2))
+            | x, x_1 => none
+      | x, x_1 => none with
+    | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent 4) v le) memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) => True
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:185:12: error: Tactic `rfl` failed: The left-hand side
+  fun (_ : Unit) => False
+is not definitionally equal to the right-hand side
+  fun (fst : CC.Trace) mid => True
+
+case inr.inr.inr.inr.inr.path
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+word : BitVec 64
+read : CC.PTree.get (valueIdent 5) le = some (CC.Val.Vlong word)
+⊢ match
+    match
+      match some (CC.Val.Vlong word),
+        match
+          CC.Cop.semShift (fun x n1 n2 => n1.shl n2) (fun x n1 n2 => n1.shl n2)
+            (CC.Val.Vlong (CC.Integers.Int64.repr 15)) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr)
+            (CC.Val.Vint (((CC.Integers.Int.repr ↑↑5).and (CC.Integers.Int.repr 15)).mul (CC.Integers.Int.repr 4)))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned CC.noattr) with
+        | some v1 =>
+          match v1 with
+          | CC.Val.Vlong n => some (CC.Val.Vlong n.not)
+          | x => none
+        | none => none with
+      | some v1, some v2 =>
+        match
+          match v1 with
+          | CC.Val.Vptr b ofs => some v1
+          | CC.Val.Vint n => none
+          | CC.Val.Vlong n => some v1
+          | x => none with
+        | none => none
+        | some v1' =>
+          match
+            match v2 with
+            | CC.Val.Vptr b ofs => some v2
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v2
+            | x => none with
+          | none => none
+          | some v2' =>
+            match v1', v2' with
+            | CC.Val.Vlong n1, CC.Val.Vlong n2 => some (CC.Val.Vlong (n1.and n2))
+            | x, x_1 => none
+      | x, x_1 => none with
+    | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (valueIdent 5) v le) memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) => True
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:181:67: warning: This simp argument is unused:
+  CC.Cop.classifyShift
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    clearedWord, CC.Cop.semBinaryOperation, CC.Cop.semUnaryOperation, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul,
+    CC.Cop.semNotint, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyNotint,
+    CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.tint, CC.tuint, CC.tlong, CC.tulong, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:183:4: warning: This simp argument is unused:
+  CC.Cop.castIntLong
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    clearedWord, CC.Cop.semBinaryOperation, CC.Cop.semUnaryOperation, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul,
+    CC.Cop.semNotint, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift,
+    CC.Cop.classifyNotint, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.typeconv, CC.removeAttributes,
+    CC.tattr, CC.tint, CC.tuint, CC.tlong, CC.tulong, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:183:23: warning: This simp argument is unused:
+  CC.typeconv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    clearedWord, CC.Cop.semBinaryOperation, CC.Cop.semUnaryOperation, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul,
+    CC.Cop.semNotint, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift,
+    CC.Cop.classifyNotint, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong,
+    CC.removeAttributes, CC.tattr, CC.tint, CC.tuint, CC.tlong, CC.tulong, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:183:35: warning: This simp argument is unused:
+  CC.removeAttributes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    clearedWord, CC.Cop.semBinaryOperation, CC.Cop.semUnaryOperation, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul,
+    CC.Cop.semNotint, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift,
+    CC.Cop.classifyNotint, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong, CC.typeconv,
+    CC.tattr, CC.tint, CC.tuint, CC.tlong, CC.tulong, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:183:55: warning: This simp argument is unused:
+  CC.tattr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    clearedWord, CC.Cop.semBinaryOperation, CC.Cop.semUnaryOperation, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul,
+    CC.Cop.semNotint, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift,
+    CC.Cop.classifyNotint, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong, CC.typeconv,
+    CC.removeAttributes, CC.tint, CC.tuint, CC.tlong, CC.tulong, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:184:21: warning: This simp argument is unused:
+  CC.tlong
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    clearedWord, CC.Cop.semBinaryOperation, CC.Cop.semUnaryOperation, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul,
+    CC.Cop.semNotint, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift,
+    CC.Cop.classifyNotint, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong, CC.typeconv,
+    CC.removeAttributes, CC.tattr, CC.tint, CC.tuint, CC.tulong, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:203:48: error: Function expected at
+  BitVec.or_zero
+but this term has type
+  ?m.181 ||| 0#?m.180 = ?m.181
+
+Note: Expected a function because this term is being applied to the argument
+  word
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:198:67: warning: This simp argument is unused:
+  CC.Cop.classifyShift
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    CC.Cop.semBinaryOperation, CC.Cop.semOr, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Cop.castIntLong, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tint, CC.tuint, CC.tlong, CC.tulong,
+    CC.Integers.Int64.or, CC.Integers.MI.or, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:200:4: warning: This simp argument is unused:
+  CC.typeconv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    CC.Cop.semBinaryOperation, CC.Cop.semOr, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Cop.castIntLong, CC.removeAttributes, CC.tattr, CC.tint, CC.tuint, CC.tlong, CC.tulong,
+    CC.Integers.Int64.or, CC.Integers.MI.or, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:200:16: warning: This simp argument is unused:
+  CC.removeAttributes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    CC.Cop.semBinaryOperation, CC.Cop.semOr, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Cop.castIntLong, CC.typeconv, CC.tattr, CC.tint, CC.tuint, CC.tlong, CC.tulong,
+    CC.Integers.Int64.or, CC.Integers.MI.or, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:200:36: warning: This simp argument is unused:
+  CC.tattr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    CC.Cop.semBinaryOperation, CC.Cop.semOr, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Cop.castIntLong, CC.typeconv, CC.removeAttributes, CC.tint, CC.tuint, CC.tlong, CC.tulong,
+    CC.Integers.Int64.or, CC.Integers.MI.or, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:200:62: warning: This simp argument is unused:
+  CC.tlong
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doEvalExpr, CC.typeof, read, shiftExpr,
+    CC.Cop.semBinaryOperation, CC.Cop.semOr, CC.Cop.semAnd, CC.Cop.semShl, CC.Cop.semMul, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.classifyShift, CC.Cop.semCast, CC.Cop.classifyCast,
+    CC.Cop.castIntInt, CC.Cop.castIntLong, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tint, CC.tuint, CC.tulong,
+    CC.Integers.Int64.or, CC.Integers.MI.or, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
