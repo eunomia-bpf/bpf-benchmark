@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerEntry
 import KProgFormal.ClightRefinement.X86ProducerLayout
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerAbiSource
 open X86ProducerHeaderSource (producer)
 
