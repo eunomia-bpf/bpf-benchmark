@@ -1492,6 +1492,33 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
     return False
 
 
+def x86_countdown_branches(insns, *, isa, incoming=()):
+    """Pass 4: test the written countdown value after its width conversion."""
+    targets = set(incoming)
+    targets.update(i.reloc_target if i.reloc_target is not None else
+                   isa.branch_target(i.operands[0]) for i in insns
+                   if i.operands and (i.mnemonic in isa.CC_AUX or
+                                      i.mnemonic in {'jmp', 'call'})
+                   and isa.has_direct_branch_target(i.operands[0]))
+    branches = {}
+    addresses = {i.addr for i in insns}
+    for step, branch in zip(insns, insns[1:]):
+        if (step.mnemonic != 'dec' or len(step.operands) != 1
+                or branch.mnemonic not in {'je', 'jne'} or branch.addr in targets):
+            continue
+        register = isa.reg_info(step.operands[0])
+        if register is None or register[1] not in {32, 64}:
+            continue
+        reg, width, _ = register
+        value = f'(__u{width})X86_SIM_L_READ_REG({reg})'
+        test = '==' if branch.mnemonic == 'je' else '!='
+        target = branch.reloc_target if branch.reloc_target is not None else isa.branch_target(branch.operands[0])
+        if target not in addresses:
+            continue
+        branches[branch.addr] = f'\tif ({value} {test} 0) goto x86_l_{target:x};'
+    return branches
+
+
 def annotated_fixed_count_ops(insns, *, isa):
     """Pass 4: retain fixed copy/fill counts from native definitions."""
     values: dict[str, int] = {}
