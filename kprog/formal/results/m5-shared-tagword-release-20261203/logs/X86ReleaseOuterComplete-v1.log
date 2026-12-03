@@ -1,0 +1,22 @@
+KProgFormal/ClightRefinement/X86ReleaseOuterComplete.lean:69:79: error: Application type mismatch: The argument
+  run
+has type
+  CC.Star (CC.Step2 ge)
+    (CC.State.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 k e ready memory) trace
+    (CC.State.State function CC.Stmt.Sskip k e finalTemps after)
+but is expected to have type
+  CC.Star (CC.Step2 ge)
+    (CC.State.State function
+      (if false = true then X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113
+      else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114)
+      k e (X86RegisterWriteRspReleaseSelect.temps le slot old next) memory)
+    ?m.198 ?m.197
+in the application
+  star_trans (InternalRun.sound chosen) run
+KProgFormal/ClightRefinement/X86ReleaseOuterComplete.lean:64:63: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X86RegisterWriteRspReleaseSelect.arm, decision] at chosen
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
