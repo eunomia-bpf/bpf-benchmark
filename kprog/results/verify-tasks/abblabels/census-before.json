@@ -1,0 +1,66 @@
+{
+  "snapshot_source": "/workspaces/kprog-raw/acensus2/load-index.json",
+  "counts": {
+    "tetragon": {
+      "accepted": 45,
+      "refused": 58
+    },
+    "katran": {
+      "accepted": 1
+    },
+    "bcc": {
+      "accepted": 23
+    },
+    "tracee": {
+      "accepted": 46,
+      "refused": 11
+    },
+    "cilium": {
+      "accepted": 17,
+      "refused": 10
+    },
+    "otel": {
+      "accepted": 4,
+      "refused": 1
+    }
+  },
+  "selected": {
+    "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "phase": "batch001",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000003_665543",
+        "app": "tetragon",
+        "post": "post-5sOQk2",
+        "entry": "generic_kprobe_process_filter",
+        "status": "generated",
+        "seconds": 125.4,
+        "source_commit": "8f816259560619373dba3ce4df5dc5f9eceea8ed",
+        "source_diff": "",
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "4cdb1eaf2e8f60889ec91e3160ad411bafca52b9",
+        "source_diff_end": "",
+        "attempt": 2
+      },
+      "cache": {
+        "key": "fcb044e1ca8a22a2fabb71d1b384ee802ce603f79186d7e746b01c5cf06959d2",
+        "cache": "miss",
+        "error": ""
+      },
+      "B_sha256": "677765e049d3d549177fa8e2056a8ccb5eedd44aaf62adeeb2e81a78975fd805",
+      "proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "native_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f",
+      "metadata_sha256": "c431094e489a86f7cd1dade8a81f84408e379978b05b5e01f6b165f4f191b0c6",
+      "inner_sha256": "22c79d75fd5ff788489c1c49ce744d33f464b2ce0c1efdce74e2b925887bc935",
+      "records_dir": "/workspaces/kprog-raw/acensus2/input-records/batch001/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "verdict": {
+        "key": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+        "app": "tetragon",
+        "entry": "generic_kprobe_process_filter",
+        "rc": 2,
+        "status": "refused"
+      }
+    }
+  }
+}

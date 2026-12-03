@@ -1,0 +1,71 @@
+{
+  "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "input_sha256": "859e60748eb6822444b50603cee6a8246930cbb700f6f20a44b24b42daf598f1",
+  "records": [
+    {
+      "request": "post-5sOQk2",
+      "app": "tetragon",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000003_665543",
+        "app": "tetragon",
+        "post": "post-5sOQk2",
+        "entry": "generic_kprobe_process_filter",
+        "status": "generated",
+        "seconds": 118.5,
+        "source_commit": "f86f7acc24fc6815504d8294ae95c88fd5c3fed1",
+        "source_diff": " 1 file changed, 2 insertions(+), 1 deletion(-)",
+        "tool_sha256": {
+          "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+          "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+        },
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "f86f7acc24fc6815504d8294ae95c88fd5c3fed1",
+        "source_diff_end": " 1 file changed, 2 insertions(+), 1 deletion(-)",
+        "attempt": 1
+      }
+    },
+    {
+      "request": "post-1Pr8DN",
+      "app": "tracee",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000002_713901",
+        "app": "tracee",
+        "post": "post-1Pr8DN",
+        "entry": "uprobe_mem_dump_trigger",
+        "status": "generated",
+        "seconds": 85.4,
+        "source_commit": "f86f7acc24fc6815504d8294ae95c88fd5c3fed1",
+        "source_diff": " 1 file changed, 2 insertions(+), 1 deletion(-)",
+        "tool_sha256": {
+          "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+          "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+        },
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "f86f7acc24fc6815504d8294ae95c88fd5c3fed1",
+        "source_diff_end": " 1 file changed, 2 insertions(+), 1 deletion(-)",
+        "attempt": 1
+      }
+    }
+  ],
+  "files_sha256": {
+    "/workspaces/kprog-raw/abblabels/requests.tsv": "fed0f9cf817cc09fc22b96549105464f6276c9befff2e7206dc622043b85ccd1",
+    "/workspaces/repository/kprog/verify/verify_guest.py": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+    "/workspaces/kprog-raw/verify-arm64-20261202/bin/verify-b": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+    "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-5sOQk2/generated/request.native.o": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f",
+    "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-5sOQk2/metadata.json": "c431094e489a86f7cd1dade8a81f84408e379978b05b5e01f6b165f4f191b0c6",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/gen.json": "26f7b06695f5f62007888274f3a64bfdd7cb900ab12f8767247eea6542e4597a",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/artifacts.json": "e27f3ea0a6c6f9e25fc9f5d8dd3247cbc546d904e3ec1a14857a9fc9fe9f3326",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.bpf.o": "1bd58d830f160eb87b5effc10584e00e5dcbe2afaf24923c97abfedfaa3b266e",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.proof.o": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+    "/workspaces/kprog-raw/verify-arm64-20261202/inner/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.json": "22c79d75fd5ff788489c1c49ce744d33f464b2ce0c1efdce74e2b925887bc935",
+    "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-1Pr8DN/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+    "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-1Pr8DN/metadata.json": "daaee5dc94dd35d47ea393cad39d5eb0174c82c1608b8fc644cf9fdaead0cf6b",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/gen.json": "a027a1f50a8f7dfaba28abd38d744bd051653f606f81c3a8053df226dac93383",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/artifacts.json": "1e191bbc232c6d96cbc200da05638f042ea24ddc1c8ad1c744923d9f12741334",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/trusted_arm64.bpf.o": "c1cdf6218bedc04573711a452d6fb9f84b478134ec1f11406c87243ebe3cde79",
+    "/workspaces/kprog-raw/amircrash/gen-candidate4/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/trusted_arm64.proof.o": "206713378ac0df00693e4410868911d777c94df2076fc6d5640eaa6bccc90cad",
+    "/workspaces/kprog-raw/verify-arm64-20261202/inner/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN.json": "405df3cc8fb97c1eab23a4cc7adb72aebea11f7060be275fcf3ebf1263bd8e4a"
+  }
+}
