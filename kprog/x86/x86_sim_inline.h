@@ -545,7 +545,8 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
     __u8 dst, __u8 base, __u8 memory_width, __u8 write_width, __u8 shift,
     __u8 sign_extend, __u32 aux, __s64 displacement)
 {
-    if (!KPROG_X86_REG_PRESENT(base) || X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR)
+    if (base == X86_RSP || !KPROG_X86_REG_PRESENT(base) ||
+        X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR)
         return 0;
     __u64 address = KPROG_X86_REG_PRESENT(base) ? X86_SIM_L_READ_REG(base) : 0;
     address += (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement);
