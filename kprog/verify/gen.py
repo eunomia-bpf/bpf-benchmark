@@ -5,7 +5,7 @@ usage: [ARCH=arm64 KERNEL_BTF=file] gen.py REQUESTS.tsv OUT_DIR SCRATCH_DIR WORK
 ARCH=arm64: the arm64 specializer with the arm64 root's native-link and sysroot (.cache/qemu-arm64-root, run by binfmt qemu-user),
 the host's llvm-18 clang, and KERNEL_BTF (the BTF of the arm64 kernel) as the target BTF.
 Per request OUT_DIR/<run>-<post>/ keeps trusted_x86.bpf.o, artifacts.json, generation.log, cache.json and gen.json
-(status, seconds, error line, source_commit and the uncommitted generator diff at the request). Compiler intermediates live in SCRATCH_DIR and are removed per request.
+(status, seconds, error line, source_commit, the uncommitted generator diff and the sha256 of native-link and packet-bounds at the request). Compiler intermediates live in SCRATCH_DIR and are removed per request.
 """
 import json, os, shutil, subprocess, sys, time
 import concurrent.futures as cf
@@ -38,6 +38,14 @@ def one(row, out, scratch):
         for f in list((Path(out) / key).iterdir()):
             if not f.name.startswith('attempt-'): shutil.move(str(f), str(keep / f.name))
 
+def tool_digests():
+    import hashlib
+    out = {}
+    for name, path in (('native-link', LINK), ('packet-bounds', ROOT / 'runner/build-llvmbpf/native_loader/packet-bounds')):
+        try: out[name] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+        except OSError: out[name] = ''
+    return out
+
 def source_identity():
     head = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     diff = subprocess.run(['git', '-C', str(ROOT), 'diff', '--stat', 'HEAD', '--', 'kprog/x86', 'kprog/arm64', 'kprog/stock-path', 'kprog/verify', 'kprog/trusted_service.py', 'runner'],
@@ -54,6 +62,7 @@ def one_unlocked(row, out, scratch):
     shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
     dst.mkdir(parents=True, exist_ok=True)
     head, diff, _ = source_identity()
+    tools = tool_digests()
     t0 = time.monotonic()
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', **ARM_ENV)
     try:
@@ -82,7 +91,7 @@ def one_unlocked(row, out, scratch):
         art['simulator_object'] = str(dst / ('trusted_arm64.bpf.o' if ARM else 'trusted_x86.bpf.o'))
         (dst / 'artifacts.json').write_text(json.dumps(art))
     err = error.strip().splitlines()
-    (dst / 'gen.json').write_text(json.dumps(dict(run=run, app=app, post=post, entry=entry, status=status, seconds=round(seconds, 1), source_commit=head, source_diff=diff,
+    (dst / 'gen.json').write_text(json.dumps(dict(run=run, app=app, post=post, entry=entry, status=status, seconds=round(seconds, 1), source_commit=head, source_diff=diff, tool_sha256=tools,
                                                    error=(err[-1] if err else '')[:400], error_head=error[:2000])))
     shutil.rmtree(work, ignore_errors=True)
     return key, status
