@@ -56,6 +56,48 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
 
 #if defined(X86_SIM_LOCAL_BPF_H) && !defined(KPROG_X86_LOOP_SHAPING_H)
 #define KPROG_X86_LOOP_SHAPING_H
+#if defined(__bpf__) || defined(__BPF__)
+struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
+/* Pass 2 proves the native count; each byte uses the same recovered load.
+ * The helper clears the byte on error. Keep the native first-zero exit and
+ * the stock numeric iterator with the same native induction values. */
+static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+    struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
+{
+    __u32 limit = (__u32)bound & 4095U, completed = 0;
+    __u8 value = 0;
+    int position;
+    bpf_for(position, 0, limit) {
+        __u32 cursor = (__u32)position;
+        asm volatile("" : "+r"(cursor));
+        /* Native positions are below a bound of at most 4095. */
+        cursor %= 4095U;
+        (void)bpf_probe_read_kernel(&value, sizeof(value),
+            (const void *)(long)(source + cursor));
+        ((volatile __u8 *)dest->byte)[cursor] = value;
+        completed = cursor + 1U;
+        if (!value) break;
+    }
+    return ((__u64)completed << 8) | value;
+}
+#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+    do { \
+        __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
+        int __x86_copy_contract = \
+            X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR && \
+            X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
+        (HANDLED) = 0; \
+        if (__x86_copy_contract) { \
+            (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
+                X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
+            (HANDLED) = 1; \
+        } \
+    } while (0)
+#else
+#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+    do { (HANDLED) = 0; } while (0)
+#endif
+
 /* REP STOS in the native ABI's clear-DF profile uses the full RCX count. */
 #define X86_SIM_L_EXEC_REP_STOS(WIDTH)                                    \
     do {                                                                 \

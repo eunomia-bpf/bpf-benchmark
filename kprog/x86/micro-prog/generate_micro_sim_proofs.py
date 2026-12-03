@@ -21,7 +21,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
 from x86_abi import check_definedness
 import kfunc_codegen
 from verifier_shaping import X86CallReturnShaping
-from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls
+from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls, x86_scalar_copy_loops, append_x86_scalar_copy, x86_component_remainders, append_x86_component_sub, x86_unsigned_caps, append_x86_unsigned_cap, x86_dead_copy_flags
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
                               readonly_load_declarations, fault_recovered_load,
                               x86_address_provenance_declarations)
@@ -1543,9 +1543,37 @@ def render_program(name: str, insns: list[NativeInsn],
         incoming=loop_incoming)
     countdown_branches.update(x86_bounded_fill_calls(all_insns,
         isa=sys.modules[__name__], incoming=loop_incoming))
+    copies = x86_scalar_copy_loops(insns, isa=sys.modules[__name__]) if not subfunctions else {}
+    dead_copy_flags = x86_dead_copy_flags(insns, copies, isa=sys.modules[__name__])
+    components = x86_component_remainders(insns, copies, isa=sys.modules[__name__])
+    captures = {fact['copy']: fact for fact in components.values()}
+    caps = x86_unsigned_caps(insns, isa=sys.modules[__name__]) if not subfunctions else {}
+    cap_skips = {addr for cap in caps.values() for addr in cap[:2]}
+    for pc in captures:
+        lines.append(f"	__u32 __x86_component_{pc:x}_space = 0, __x86_component_{pc:x}_request = 0;")
     for insn in insns:
+        if insn.addr in captures:
+            fact = captures[insn.addr]
+            name = f"__x86_component_{insn.addr:x}"
+            lines.extend([
+                f"	{name}_request = (__u32)X86_SIM_L_READ_REG({fact['bound']}) + 1U;",
+                (f"	{name}_space = {fact['initial']}U - {name}_request;" if 'initial' in fact else
+                 f"	{name}_space = (__u32)X86_SIM_L_READ_REG({fact['remaining']}) - {name}_request;"),
+                f'	asm volatile("" : "+r"({name}_space));',
+            ])
+        if insn.addr in copies:
+            append_x86_scalar_copy(lines, copies[insn.addr], isa=sys.modules[__name__], dead_flags=dead_copy_flags[insn.addr])
+        if insn.addr in cap_skips:
+            continue
         label = f"x86_l_{insn.addr:x}"
         lines.append(f"{label}:")
+        if insn.addr in caps:
+            append_x86_unsigned_cap(lines, insn, caps[insn.addr], isa=sys.modules[__name__],
+                                    rodata_idents=rodata_idents)
+            continue
+        if insn.addr in components:
+            append_x86_component_sub(lines, components[insn.addr])
+            continue
         if insn.addr in countdown_branches:
             lines.append(countdown_branches[insn.addr])
             continue
