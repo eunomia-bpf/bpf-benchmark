@@ -1,0 +1,30 @@
+
+/workspaces/kprog-raw/atrlimit21/gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_write_tail>:
+    4cb0: aa1f03e9     	mov	x9, xzr
+    4cb4: d360fd08     	lsr	x8, x8, #32
+    4cb8: 11000508     	add	w8, w8, #0x1
+    4cbc: 12002d0d     	and	w13, w8, #0xfff
+    4cc0: 6b0d02c8     	subs	w8, w22, w13
+    4cc4: 540019e2     	b.hs	0x5000 <trace_ret_vfs_write_tail+0x5000>
+    4cc8: f94017fb     	ldr	x27, [sp, #0x28]
+    4ccc: aa1703e0     	mov	x0, x23
+    4cd0: 510006c8     	sub	w8, w22, #0x1
+    4cd4: 528005ea     	mov	w10, #0x2f              // =47
+    4cd8: 92403909     	and	x9, x8, #0x7fff
+    4cdc: 71401d1f     	cmp	w8, #0x7, lsl #12       // =0x7000
+    4ce0: 3829680a     	strb	w10, [x0, x9]
+    4ce4: 5287ffe9     	mov	w9, #0x3fff             // =16383
+    4ce8: 3829681f     	strb	wzr, [x0, x9]
+    4cec: 54000662     	b.hs	0x4db8 <trace_ret_vfs_write_tail+0x4db8>
+    4cf0: 92403508     	and	x8, x8, #0x3fff
+    4cf4: 910123e1     	add	x1, sp, #0x48
+    4cf8: aa1f03e3     	mov	x3, xzr
+    4cfc: 8b080016     	add	x22, x0, x8
+    4d00: 90000000     	adrp	x0, 0x4000 <trace_ret_vfs_write_tail+0x4000>
+    4d04: f9400000     	ldr	x0, [x0]
+    4d08: aa1603e2     	mov	x2, x22
+    4d0c: 94000000     	bl	0x4d0c <trace_ret_vfs_write_tail+0x4d0c>
