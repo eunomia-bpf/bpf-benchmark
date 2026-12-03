@@ -21,8 +21,8 @@ from generated_arm64_helper_idents import HELPER_IDENTS
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "kprog"))
-from arm64_abi import color_stack_words, collect_layout
-from verifier_shaping import memory_map_bindings, memory_map_declarations
+from arm64_abi import collect_layout
+from verifier_shaping import color_stack_words, memory_map_bindings, memory_map_declarations
 OUT_DIR = Path(__file__).resolve().parent
 MICRO_PROGRAMS = REPO_ROOT / "micro" / "programs"
 STAGE2_PROGRAMS = REPO_ROOT / "kprog" / "test"
