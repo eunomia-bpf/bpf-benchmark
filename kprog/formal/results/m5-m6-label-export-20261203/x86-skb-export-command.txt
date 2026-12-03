@@ -1,0 +1,2 @@
+external/clean/clightgen -lean -normalize -fstruct-passing -DKPROG_X86_PROGRAM_EXPORT=1 -include c/ProgramSections.h -I../../vendor/libbpf/include/uapi -I../../vendor/libbpf/src -MD -MP -MF build/clight-X86ContextSkb.d -MT KProgFormal/Clight/X86ContextSkb.lean -o build/X86ContextSkb.lean build/x86_context_skb.bpf.c
+python3 tools/package_clight_export.py build/X86ContextSkb.lean KProgFormal/Clight/X86ContextSkb.lean build/clight-package-X86ContextSkb.json

@@ -1,0 +1,19 @@
+{
+  "source": "kprog/x86/x86_sim_inline.h:387",
+  "preprocessed_bytes": 2772719,
+  "function_bytes": 10281,
+  "statement_expressions": [
+    {
+      "offset": 622,
+      "context": "; if (x86_sim_inline_reg_tag(__x86_bind, (base)) != 1U) ((void)(__x86_l_disp)); if (((__u8)(((base) != 0xffU) ? 1 : 0))) __x86_l_base_ptr = ({ void *__x86_materialized=((__u64)(base) < 16U ? (__x86_bind->cells)[((__u8)((base)))].value.ptr : (void *)0); if ((base)!=4U && x86_sim_inline_reg_tag(__x86_bind, (base))==4U) { __s64 __x86_offset=(__s64)(long)__x86_materialized; ((void)(__x86_offset)); __x86_materialized=((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*__x86_bind->stack).b[0]) + (__u64)(((__u64)((__x86_offset)) + (__u64)(48U)))))); } __x86_materialized; }); __u64 __x86_l_value; void *__x86_l_addr = ((__u8)(((base) != 0xffU) ? 1 : 0)) ? ((__u8 *)(unsigned long)((__u64)(unsigned long)(__x86_l_base_ptr) + (__u64)(__x86_l_disp))) : (void *)(unsigned long)__x86_l_di"
+    },
+    {
+      "offset": 2714,
+      "context": "sim_inline_reg_tag(__x86_bind, (base)) == 1U) do { __u8 __x86_sr_width=(__x86_l_read_mem_width); __s64 __x86_sr_off = ((__s64)((__u64)(long)({ void *__x86_materialized=((__u64)(((base))) < 16U ? (__x86_bind->cells)[((__u8)((((base)))))].value.ptr : (void *)0); if ((((base)))!=4U && x86_sim_inline_reg_tag(__x86_bind, (((base))))==4U) { __s64 __x86_offset=(__s64)(long)__x86_materialized; ((void)(__x86_offset)); __x86_materialized=((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*__x86_bind->stack).b[0]) + (__u64)(((__u64)((__x86_offset)) + (__u64)(48U)))))); } __x86_materialized; }) - (__u64)(long)(__x86_bind->sim_helper_abi_base) + (__u64)((__x86_l_disp)))); struct __sk_buff *__x86_sr_ctx = (__x86_bind->sim_helper_ctx); __u64 __x86_sr_value; if (((__x86_sr_off >= 0xd0LL "
+    },
+    {
+      "offset": 5710,
+      "context": "(__x86_sr_off-(168))*8),(__x86_sr_width)); else do { (__x86_sr_value)=kprog_x86_mem_load(((((__u8 *)(unsigned long)((__u64)(unsigned long)((({ void *__x86_materialized=((__u64)((base)) < 16U ? (__x86_bind->cells)[((__u8)(((base))))].value.ptr : (void *)0); if (((base))!=4U && x86_sim_inline_reg_tag(__x86_bind, ((base)))==4U) { __s64 __x86_offset=(__s64)(long)__x86_materialized; ((void)(__x86_offset)); __x86_materialized=((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*__x86_bind->stack).b[0]) + (__u64)(((__u64)((__x86_offset)) + (__u64)(48U)))))); } __x86_materialized; }))) + (__u64)(((__x86_l_disp))))))), ((((__x86_l_read_mem_width))))); } while (0);; (__x86_l_value)=__x86_sr_value; } while (0); else switch (x86_sim_inline_mem_read_src(__x86_bind, (base), (__x86_l_rea"
+    }
+  ]
+}
