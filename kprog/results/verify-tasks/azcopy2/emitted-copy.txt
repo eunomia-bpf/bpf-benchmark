@@ -1,0 +1,32 @@
+/
+	ARM64_SIM_A64_TBZ(ARM64_X2, 63, 0x55c, 0x588, arm64_l_588);
+arm64_l_560:
+    {
+        int __a64_copy_handled;
+        __u64 __a64_copy_value;
+        __u64 __a64_copy_length = ARM64_SIM_L_READ_REG(ARM64_X8);
+        ARM64_SIM_L_COPY_SCALAR255_INTO(__a64_copy_handled, __a64_copy_value);
+        if (__a64_copy_handled) {
+            if (__a64_copy_length >= 8) {
+                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X11, __a64_copy_length & 248ULL, ARM64_WIDTH_64);
+                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X12, (__a64_copy_length & 248ULL) + 8, ARM64_WIDTH_64);
+            }
+            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X10, __a64_copy_length & 254ULL, ARM64_WIDTH_32);
+            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8, __a64_copy_value, ARM64_WIDTH_32);
+            goto arm64_l_5d4;
+        }
+    }
+	/* 0x560: cmp w8, #0x8 */
+	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 8ULL);
+arm64_l_564:
+	/* 0x564: b.cs 5a4 <execve_send+0x5a4> */
+	ARM64_SIM_A64_JCC(ARM64_COND_CS, 0x564, 0x5a4, arm64_l_5a4);
+arm64_l_568:
+	/* 0x568: mov w10, wzr */
+	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X10, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);
+arm64_l_56c:
+	/* 0x56c: b 5c8 <execve_send+0x5c8> */
+	ARM64_SIM_A64_JMP(0x56c, 0x5c8, arm64_l_5c8);
+arm64_l_570:
+	/* 0x570: mov w1, w8 */
+	A

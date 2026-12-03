@@ -1,0 +1,54 @@
+/* Canonical simulator C. Edit directly; export the Lean AST with clightgen. */
+#ifndef KPROG_FORMAL_GENERATED_ARM64_CSEL_PTR_H
+#define KPROG_FORMAL_GENERATED_ARM64_CSEL_PTR_H
+/*
+ * The pointer-path decision shared by the eight AArch64 conditional-select
+ * opcodes: whether the destination is written by the tag-copy register write
+ * (which carries the selected source register's provenance) or by a
+ * width-narrowed scalar write (which drops it). Only the plain CSEL at
+ * doubleword width preserves provenance. An opcode outside the family reaches
+ * the caller-supplied unsupported arm.
+ */
+#include "arm64_width.h"
+_Static_assert(ARM64_OP_CSEL == 28U, "arm64 csel-ptr code drift");
+_Static_assert(ARM64_OP_CINC == 29U, "arm64 csel-ptr code drift");
+_Static_assert(ARM64_OP_CSET == 30U, "arm64 csel-ptr code drift");
+_Static_assert(ARM64_OP_CINV == 52U, "arm64 csel-ptr code drift");
+_Static_assert(ARM64_OP_CSINV == 61U, "arm64 csel-ptr code drift");
+#define KPROG_ARM64_CSEL_PTR_TAG_PATH_DECL(NAME, OP, WIDTH, UNSUPPORTED) \
+		const __u64 __kprog_a64_cp_op = (OP); \
+		const __u64 __kprog_a64_cp_width = (WIDTH); \
+		__u64 NAME = 0; \
+ \
+		switch (__kprog_a64_cp_op) { \
+		case 28U: \
+			NAME = (__kprog_a64_cp_width == ARM64_WIDTH_64); \
+			break; \
+		case 29U: \
+			NAME = 0; \
+			break; \
+		case 30U: \
+			NAME = 0; \
+			break; \
+				__a64_l_lhs, __a64_l_rhs, __a64_l_width,    \
+				ARM64_SIM_L_UNSUPPORTED_OPCODE());           \
+		} else if (KPROG_ARM64_CSEL_HANDLED(OP)) {                   \
+			int __a64_l_taken = ARM64_SIM_L_EVAL_COND(AUX) ? 1 : 0;\
+			if (KPROG_ARM64_CSEL_PTR_TAG_PATH((OP), __a64_l_width, ARM64_SIM_L_UNSUPPORTED_OPCODE())) {\
+				if (__a64_l_taken)                        \
+					ARM64_SIM_L_WRITE_REG_PTR_TAG((DST),\
+						ARM64_SIM_L_READ_REG_PTR(SRC),\
+						ARM64_SIM_L_REG_TAG(SRC));\
+				else                                      \
+					ARM64_SIM_L_WRITE_REG_PTR_TAG((DST),\
+						ARM64_SIM_L_READ_REG_PTR(SRC2),\
+						ARM64_SIM_L_REG_TAG(SRC2));\
+			} else {                                          \
+				ARM64_SIM_L_VALUE(__u64, __a64_l_result, ARM64_SIM_L_CSEL_VALUE, (OP), (SRC), (SRC2), __a64_l_taken);\
+				ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width);\
+			}                                                 \
+		} else if (KPROG_ARM64_DISP_LOAD_HANDLED(OP)) { \
+            ARM64_SIM_L_LOAD_STEP((OP), (DST), (SRC), (SRC2), (AUX), (IMM), __a64_l_width); \
+        } else if (KPROG_ARM64_LDRSX_HANDLED(OP)) { \
+            ARM64_SIM_L_LDRSX_STEP((OP), (DST), (SRC), (SRC2), (AUX), (IMM), __a64_l_width); \
+        } else if (KPROG_ARM64_DISP_STORE_HANDLED(OP)) { \

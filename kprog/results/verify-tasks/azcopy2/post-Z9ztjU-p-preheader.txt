@@ -1,0 +1,10 @@
+     548: 8b0c015d     	add	x29, x10, x12
+     54c: 8b0b0102     	add	x2, x8, x11
+     550: 12001d28     	and	w8, w9, #0xff
+     554: 9a9d97a0     	cinc	x0, x29, hi
+     558: b6f800c2     	tbz	x2, #0x3f, 0x570 <execve_send+0x570>
+     55c: b6f80162     	tbz	x2, #0x3f, 0x588 <execve_send+0x588>
+     560: 7100211f     	cmp	w8, #0x8
+     564: 54000202     	b.hs	0x5a4 <execve_send+0x5a4>
+     568: 2a1f03ea     	mov	w10, wzr
+     56c: 14000017     	b	0x5c8 <execve_send+0x5c8>
