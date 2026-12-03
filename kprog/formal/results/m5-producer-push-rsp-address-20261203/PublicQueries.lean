@@ -1,0 +1,20 @@
+import KProgFormal.ClightRefinement.X86ProducerPushPrefix
+import KProgFormal.ClightRefinement.X86ProducerPushReadPrefix
+import KProgFormal.ClightRefinement.X86ProducerPushRspAddress
+
+#check KProgFormal.ClightRefinement.X86ProducerPushPrefix.from_ready
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushPrefix.from_ready
+#check KProgFormal.ClightRefinement.X86ProducerPushPrefix.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushPrefix.from_call
+#check KProgFormal.ClightRefinement.X86ProducerPushReadPrefix.from_ready
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadPrefix.from_ready
+#check KProgFormal.ClightRefinement.X86ProducerPushReadPrefix.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadPrefix.from_call
+#check KProgFormal.ClightRefinement.X86ProducerPushRspAddress.original
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspAddress.original
+#check KProgFormal.ClightRefinement.X86ProducerPushRspAddress.header_value
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspAddress.header_value
+#check KProgFormal.ClightRefinement.X86ProducerPushRspAddress.pointer_address
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspAddress.pointer_address
+#check KProgFormal.ClightRefinement.X86ProducerPushRspAddress.current_value
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspAddress.current_value

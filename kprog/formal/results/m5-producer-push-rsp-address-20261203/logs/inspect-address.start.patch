@@ -1,0 +1,18 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushPrefix.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushPrefix.lean
+index 15e0994da2..528e0c7dc0 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushPrefix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushPrefix.lean
+@@ -5,11 +5,11 @@ open X86ProducerHeaderSource (producer)
+ open X86ProducerCacheAllocation (allocation)
+ open X86ProducerLayout (ge)
+ 
+-def wrapperCont {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
++noncomputable def wrapperCont {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
+     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset k) : CC.Cont :=
+   X86ProducerPushCall.continuation (allocation ge.genv_cenv before).1 ready.output k
+ 
+-def bodyCont {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
++noncomputable def bodyCont {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
+     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset k) : CC.Cont :=
+   X86ProducerPushBody.continuation ready.entry.block (wrapperCont ready) ready.after
+ 
