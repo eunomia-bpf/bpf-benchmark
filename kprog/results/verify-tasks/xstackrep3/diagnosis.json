@@ -1,0 +1,194 @@
+{
+  "task": "xstackrep3",
+  "inspection_master": "6442b0e3f35ce5088cb7438cdcb347ebffa93f49",
+  "worktree_base": "3a177f6177",
+  "production_lines": 0,
+  "new_generations": 0,
+  "new_loads": 0,
+  "source_artifacts": [
+    {
+      "path": "kprog/results/verify-baseline-20261202/verdicts.tsv",
+      "sha256": "730379c58b61293eaab3f979793a63acd570ba06ef37fcaa9a8082a238a325e8",
+      "git_blob": "8b65dcc8852b030233e5299c9c89a70d0c8900f2"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xscalar/native-classification.tsv",
+      "sha256": "caa4b113f22fd59be860b882e65365194805da7f36ee8814fc6fb22abc443eb3",
+      "git_blob": "71eaa2ba3a5c44e0fc566479ec0cb56f3031dea8"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xscalar/native-evidence.json.gz",
+      "sha256": "0741d36d45aa9141a9259ea26e16b192d178197820b5966f6e0233bfdccd27bf",
+      "git_blob": "5d15ad8e6ce2fc77bac376a6eb267fbde8e9f934"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xumin/programs.json",
+      "sha256": "8e1168cb5441b0de38ac5b0e41f20abb6422c1991e505dce71c3f47e4827a2ec",
+      "git_blob": "61a3e538011444612cf2d34a7eb963fa0ae8b6f1"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xumin5/programs.tsv",
+      "sha256": "d0835ea853b2d31b6dd6c08bec95b3d4868ff9b8cbc0921ccde2a5f4234805e8",
+      "git_blob": "65ddbf287ad8106239766ef032d5e1b75a38eed4"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xptrdiff/programs.tsv",
+      "sha256": "9deaa130052077d064bea574a5ee4c04243e19bdd5df867717ef7b3768924959",
+      "git_blob": "04fc445e3c7eae68877581dc81d51d32a690f9f1"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xargtype/verdicts.tsv",
+      "sha256": "d31b73a55d80a80c0bf5e9ffe0dd22e85765237b90bfee616160573080eee8bd",
+      "git_blob": "4a283ec1c8ab764823b938714bdafc1cd83169a2"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xmeta/programs.tsv",
+      "sha256": "11dee0570529546300aa5b2a1dc9429931351b9ee733e33a2863fe7375f362fb",
+      "git_blob": "9d166d17239eb8b9154b6b9f4b9e93c415fbcbb1"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xgolabels/verdicts.tsv",
+      "sha256": "b01b9819f9d3a653cc7ea56fa94ddc5c1840153d0c23d3360bd9fc9184ddc0cb",
+      "git_blob": "d53ca379ff293e13ec9094fbdba300496499fd27"
+    },
+    {
+      "path": "kprog/results/verify-tasks/xstackrep/diagnosis.json",
+      "sha256": "4d1c989062ed2c43191702cf3e0cce507469479f1bf7c413734efe815be487b0",
+      "git_blob": "596c21bec6f54a26c6065446708225d1e21f2050"
+    }
+  ],
+  "historical_scalar_group": {
+    "requests": 162,
+    "P_side": 158,
+    "other_cases": 4
+  },
+  "additional_xumin_scalar_requests": 44,
+  "additional_xumin_mapped": 44,
+  "candidates": [
+    "post-9DzzgJ",
+    "post-AbkoOn"
+  ],
+  "admission_status": "Typed pointer save and scalar-address first refusal established. Recorded independent P reads are later. Absence of every other earlier P-side read and the first metadata invalidation remain to audit.",
+  "candidate_correspondence": [
+    {
+      "request": "post-9DzzgJ",
+      "app": "tracee",
+      "generation_commit": "c44616c3546439a569a4f9fc50bf92744dd3d2c9",
+      "verification_tool": {
+        "receipt": "/workspaces/kprog-raw/xumin/ready-load-receipt.json",
+        "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+        "verify_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "verify_sha256_after": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "run_guest_sha256": "d110b7989eca3ff65d21ca0feb208ddb7eb8818350cebdf15b95a284449fc2cc",
+        "rc": 0
+      },
+      "proof_sha256": "b784a53d0ad950fa0d384b9e81bf62fc3dd5429c7a6581ece657079d620310ed",
+      "B_sha256": "46a5c974ee319df8b507601faae16ccb25daf69a47ce750c208c40a838ad139e",
+      "log": "/workspaces/kprog-raw/xumin/verdicts-after/x86_kvm_corpus_20261201_143829_608812-post-9DzzgJ.log.gz",
+      "log_sha256": "42894d3c2b1d4a5786f52e5f2eb8a41f04f32fb635dd9ccbe1d83ab00328b7b5",
+      "verdict": "refused",
+      "first_error": "R2 invalid mem access 'scalar'",
+      "first_B": 27202,
+      "processed": 8698,
+      "reload_P": "0xbd8",
+      "reload_B_mapping": [
+        {
+          "B": 26839,
+          "opcode": "18",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26841,
+          "opcode": "79",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26842,
+          "opcode": "79",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26843,
+          "opcode": "18",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26845,
+          "opcode": "ad",
+          "source_line": 2227,
+          "P": "0xbd8"
+        },
+        {
+          "B": 26852,
+          "opcode": "16",
+          "source_line": 2227,
+          "P": "0xbd8"
+        }
+      ]
+    },
+    {
+      "request": "post-AbkoOn",
+      "app": "tracee",
+      "generation_commit": "c44616c3546439a569a4f9fc50bf92744dd3d2c9",
+      "verification_tool": {
+        "receipt": "/workspaces/kprog-raw/xumin/ready-load-receipt.json",
+        "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+        "verify_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "verify_sha256_after": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+        "run_guest_sha256": "d110b7989eca3ff65d21ca0feb208ddb7eb8818350cebdf15b95a284449fc2cc",
+        "rc": 0
+      },
+      "proof_sha256": "92d2bfb0b032de36996e12c3f55c3af6afdf4efe37cef5e7e0e58eb0fa77be12",
+      "B_sha256": "1922f20d87d3215e9436071a1eb4f08c61cdebe4cf1e3f9373ce90a38a98f3b5",
+      "log": "/workspaces/kprog-raw/xumin/verdicts-after/x86_kvm_corpus_20261201_143829_608812-post-AbkoOn.log.gz",
+      "log_sha256": "bf07adba06792ef3decb4ed8b8888d9766de551bd607f56acaca7feba1992928",
+      "verdict": "refused",
+      "first_error": "R2 invalid mem access 'scalar'",
+      "first_B": 22529,
+      "processed": 8729,
+      "reload_P": "0xc6f",
+      "reload_B_mapping": [
+        {
+          "B": 22179,
+          "opcode": "18",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22181,
+          "opcode": "79",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22182,
+          "opcode": "79",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22183,
+          "opcode": "57",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22184,
+          "opcode": "15",
+          "source_line": 2299,
+          "P": "0xc6f"
+        },
+        {
+          "B": 22191,
+          "opcode": "16",
+          "source_line": 2299,
+          "P": "0xc6f"
+        }
+      ]
+    }
+  ]
+}
