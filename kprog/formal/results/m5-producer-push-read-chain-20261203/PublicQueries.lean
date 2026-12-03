@@ -1,0 +1,22 @@
+import KProgFormal.ClightRefinement.X86ProducerPushReadValue
+import KProgFormal.ClightRefinement.X86ProducerPushRead
+import KProgFormal.ClightRefinement.X86ProducerPushReadReturn
+
+#check KProgFormal.ClightRefinement.X86ProducerPushReadValue.layout
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadValue.layout
+#check KProgFormal.ClightRefinement.X86ProducerPushReadValue.call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadValue.call
+#check KProgFormal.ClightRefinement.X86ProducerPushRead.reader_binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRead.reader_binding
+#check KProgFormal.ClightRefinement.X86ProducerPushRead.call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRead.call
+#check KProgFormal.ClightRefinement.X86ProducerPushRead.from_body
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRead.from_body
+#check KProgFormal.ClightRefinement.X86ProducerPushReadReturn.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadReturn.source
+#check KProgFormal.ClightRefinement.X86ProducerPushReadReturn.resume
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadReturn.resume
+#check KProgFormal.ClightRefinement.X86ProducerPushReadReturn.saved
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadReturn.saved
+#check KProgFormal.ClightRefinement.X86ProducerPushReadReturn.from_body
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushReadReturn.from_body

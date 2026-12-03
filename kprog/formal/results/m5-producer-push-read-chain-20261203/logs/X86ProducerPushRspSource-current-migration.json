@@ -1,0 +1,55 @@
+{
+  "module": "KProgFormal.ClightRefinement.X86ProducerPushRspSource",
+  "before_sha256": "30cefab1d5251780e771fe70c69db5e3ff55ad98e8e84d93939e521c576ffbd6",
+  "after_sha256": "81ed32d186500289893c0d0342a24f83cce9bfa61573a47411baa00539cf6dc7",
+  "changes": [
+    {
+      "line": 7,
+      "declaration": "def update : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3"
+    },
+    {
+      "line": 8,
+      "declaration": "def stackLoop : CC.Stmt := .Sloop X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_27"
+    },
+    {
+      "line": 20,
+      "declaration": "private def parts : Parts := by"
+    },
+    {
+      "line": 37,
+      "declaration": "def first : CC.Stmt := parts.first"
+    },
+    {
+      "line": 38,
+      "declaration": "def second : CC.Stmt := parts.second"
+    },
+    {
+      "line": 39,
+      "declaration": "def third : CC.Stmt := parts.third"
+    },
+    {
+      "line": 40,
+      "declaration": "def store : CC.Stmt := parts.store"
+    },
+    {
+      "line": 41,
+      "declaration": "def headerRead : CC.Expr := parts.headerRead"
+    },
+    {
+      "line": 42,
+      "declaration": "def currentRead : CC.Expr := parts.currentRead"
+    },
+    {
+      "line": 43,
+      "declaration": "def target : CC.Expr := parts.target"
+    },
+    {
+      "line": 44,
+      "declaration": "def rhs : CC.Expr := parts.rhs"
+    },
+    {
+      "line": 52,
+      "declaration": "def control (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by"
+    }
+  ]
+}

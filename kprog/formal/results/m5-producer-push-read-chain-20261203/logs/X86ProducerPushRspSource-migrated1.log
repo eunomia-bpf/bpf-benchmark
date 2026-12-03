@@ -1,0 +1,31 @@
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:50:17: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.27 = ?m.27
+but is expected to have type
+  third = CC.Stmt.Sset X86_program_profile_bpf._t'230 currentRead
+in the application
+  And.intro rfl
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:52:27: warning: Variable name `binding` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _binding
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:52:62: warning: Variable name `memory` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _memory
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:65:72: error: Type mismatch
+  rfl
+has type
+  ?m.5 = ?m.5
+but is expected to have type
+  X86ProducerPushReadReturn.following binding k memory =
+    CC.Cont.Kseq (update.Ssequence stackLoop) (control binding k memory)
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:63:8: error: Not a definitional equality: the left-hand side
+  X86ProducerPushReadReturn.following binding k memory
+is not definitionally equal to the right-hand side
+  CC.Cont.Kseq (update.Ssequence stackLoop) (control binding k memory)

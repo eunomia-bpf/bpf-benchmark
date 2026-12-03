@@ -1,0 +1,39 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRead.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRead.lean
+index 9806658137..65d5529cf1 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRead.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRead.lean
+@@ -33,7 +33,7 @@ theorem reader_binding :
+     goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
+     Lean.Elab.Tactic.replaceMainGoal []
+ 
+-def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
++noncomputable def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
+   .Kcall (some X86_program_profile_bpf._t'10) handler (allocation memory).1
+     (X86ProducerPushOperand.certificate binding k memory).output
+     (X86ProducerPushOperand.certificate binding k memory).continuation
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushReadReturn.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushReadReturn.lean
+index 188431b1a4..6788e1bf01 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushReadReturn.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushReadReturn.lean
+@@ -4,10 +4,10 @@ namespace KProgFormal.ClightRefinement.X86ProducerPushReadReturn
+ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler allocation)
+ 
+-def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_pp_value
++noncomputable def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_pp_value
+   (.Etempvar X86_program_profile_bpf._t'10 CC.tulong)
+ 
+-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
++noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let context ← Lean.getLCtx
+     let arguments ← #[`binding,`k,`memory].mapM fun name => do
+@@ -22,7 +22,7 @@ def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
+ theorem source (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
+     (X86ProducerPushOperand.certificate binding k memory).continuation = .Kseq save (following binding k memory) := rfl
+ 
+-def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) : CC.TempEnv :=
++noncomputable def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) : CC.TempEnv :=
+   ((X86ProducerPushOperand.certificate binding k memory).output.set X86_program_profile_bpf._t'10 (.Vlong value)).set
+     X86_program_profile_bpf.___x86_l_pp_value (.Vlong value)
+ 

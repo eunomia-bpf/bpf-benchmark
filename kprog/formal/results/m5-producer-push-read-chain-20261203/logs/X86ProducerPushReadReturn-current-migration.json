@@ -1,0 +1,19 @@
+{
+  "module": "KProgFormal.ClightRefinement.X86ProducerPushReadReturn",
+  "before_sha256": "3e3aa45e7b5dcf4b41f0bb794a5ecc9d76887bfe7d50ec8297f9b667c271d08c",
+  "after_sha256": "5b0075245ba7d035777353d1bd840eba8c89e9ffbd20aee1e4747a371c856af8",
+  "changes": [
+    {
+      "line": 7,
+      "declaration": "def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_pp_value"
+    },
+    {
+      "line": 10,
+      "declaration": "def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by"
+    },
+    {
+      "line": 25,
+      "declaration": "def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) : CC.TempEnv :="
+    }
+  ]
+}

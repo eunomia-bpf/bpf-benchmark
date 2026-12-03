@@ -1,0 +1,31 @@
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:7:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:8:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_27', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:20:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'254', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:37:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:38:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:39:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:40:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:41:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:42:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:43:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:44:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:50:17: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.27 = ?m.27
+but is expected to have type
+  third = CC.Stmt.Sset X86_program_profile_bpf._t'230 currentRead
+in the application
+  And.intro rfl
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:52:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'4', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:65:72: error: Type mismatch
+  rfl
+has type
+  ?m.5 = ?m.5
+but is expected to have type
+  X86ProducerPushReadReturn.following binding k memory =
+    CC.Cont.Kseq (update.Ssequence stackLoop) (control binding k memory)
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:63:8: error: Not a definitional equality: the left-hand side
+  X86ProducerPushReadReturn.following binding k memory
+is not definitionally equal to the right-hand side
+  CC.Cont.Kseq (update.Ssequence stackLoop) (control binding k memory)

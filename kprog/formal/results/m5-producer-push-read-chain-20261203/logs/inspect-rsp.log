@@ -1,0 +1,742 @@
+RSP third statement: CC.Stmt.Sset X86_program_profile_bpf._t'256
+  ((((CC.Expr.Ebinop CC.Binop.Oadd
+                (CC.Expr.Etempvar X86_program_profile_bpf._t'255
+                  (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr))).Ederef
+            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)).Efield
+        X86_program_profile_bpf._value (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+    X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))
+/workspaces/repository/kprog/formal/results/m5-producer-push-read-chain-20261203/InspectRsp.lean:6:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat CC.Block 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  CC.Block
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Reader following continuation: CC.Cont.Kseq
+  (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3.Ssequence
+    (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_47.Sloop
+      X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_48))
+  (CC.Cont.Kloop1
+    (((CC.Stmt.Sset X86_program_profile_bpf._t'4 (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint)).Ssequence
+          (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'4 CC.tint) CC.Stmt.Sbreak
+            CC.Stmt.Sskip)).Ssequence
+      (((CC.Stmt.Sset X86_program_profile_bpf._t'6
+                ((CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint).Ecast CC.tuint)).Ssequence
+            (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_dir
+              ((CC.Expr.Etempvar X86_program_profile_bpf._t'6 CC.tuint).Ecast CC.tuchar))).Ssequence
+        (((CC.Stmt.Sifthenelse
+                  (CC.Expr.Ebinop CC.Binop.Oeq (CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar)
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
+                  (CC.Stmt.Sset X86_program_profile_bpf._t'7
+                    ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                  (CC.Stmt.Sset X86_program_profile_bpf._t'7
+                    ((CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint).Ecast CC.tuint))).Ssequence
+              (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_flags_width
+                ((CC.Expr.Etempvar X86_program_profile_bpf._t'7 CC.tuint).Ecast CC.tuchar))).Ssequence
+          (((CC.Stmt.Sifthenelse
+                    (CC.Expr.Ebinop CC.Binop.Oeq
+                      (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_flags_width CC.tuchar)
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                    (CC.Stmt.Sset X86_program_profile_bpf._t'8
+                      ((CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint).Ecast CC.tuint))
+                    (CC.Stmt.Sset X86_program_profile_bpf._t'8
+                      ((CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar).Ecast CC.tuint))).Ssequence
+                (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_width
+                  ((CC.Expr.Etempvar X86_program_profile_bpf._t'8 CC.tuint).Ecast CC.tuchar))).Ssequence
+            (((CC.Stmt.Sifthenelse
+                      (CC.Expr.Ebinop CC.Binop.Oeq
+                        (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar)
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                      (CC.Stmt.Sset X86_program_profile_bpf._t'9
+                        ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                      (CC.Stmt.Sifthenelse
+                        (CC.Expr.Ebinop CC.Binop.Oeq
+                          (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar)
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint)
+                        X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_0
+                        X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_1)).Ssequence
+                  (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_step
+                    ((CC.Expr.Etempvar X86_program_profile_bpf._t'9 CC.tuint).Ecast CC.tulong))).Ssequence
+              (CC.Stmt.Sifthenelse
+                (CC.Expr.Ebinop CC.Binop.Oeq (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_dir CC.tuchar)
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
+                ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_2.Ssequence
+                      (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_value
+                        (CC.Expr.Etempvar X86_program_profile_bpf._t'10 CC.tulong))).Ssequence
+                  (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3.Ssequence
+                    (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_47.Sloop
+                      X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_48)))
+                ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_49.Ssequence
+                      (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_value__1
+                        (CC.Expr.Etempvar X86_program_profile_bpf._t'63 CC.tulong))).Ssequence
+                  (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_50.Ssequence
+                    X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_79))))))))
+    CC.Stmt.Sbreak
+    (CC.Cont.Kloop1
+      (((CC.Stmt.Sifthenelse
+                (CC.Expr.Ebinop CC.Binop.Oeq
+                  (CC.Expr.Ebinop CC.Binop.Oand
+                    (CC.Expr.Ebinop CC.Binop.Oshr
+                      ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint)
+                (((CC.Stmt.Scall (some X86_program_profile_bpf._t'2)
+                          (CC.Expr.Evar X86_program_profile_bpf._x86_simm
+                            (CC.Ty.Tfunction [CC.tulong] CC.tlong CC.cc_default))
+                          [CC.Expr.Etempvar X86_program_profile_bpf._imm CC.tulong]).Ssequence
+                      (CC.Stmt.Scall (some X86_program_profile_bpf._t'3)
+                        (CC.Expr.Evar X86_program_profile_bpf._x86_sim_inline_read_recovery_mem
+                          (CC.Ty.Tfunction
+                            [CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr),
+                              CC.tulong, CC.tulong, CC.tulong, CC.tlong]
+                            CC.tint CC.cc_default))
+                        [CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                            (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)),
+                          CC.Expr.Etempvar X86_program_profile_bpf._src CC.tuchar,
+                          CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint,
+                          CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint,
+                          CC.Expr.Etempvar X86_program_profile_bpf._t'2 CC.tlong])).Ssequence
+                  (CC.Stmt.Sset X86_program_profile_bpf._t'1
+                    ((CC.Expr.Etempvar X86_program_profile_bpf._t'3 CC.tint).Ecast CC.tbool)))
+                (CC.Stmt.Sset X86_program_profile_bpf._t'1
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint))).Ssequence
+            (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'1 CC.tint) CC.Stmt.Sbreak
+              CC.Stmt.Sskip)).Ssequence
+        ((CC.Stmt.Sifthenelse
+              (CC.Expr.Ebinop CC.Binop.One
+                (CC.Expr.Ebinop CC.Binop.Oand
+                  (CC.Expr.Ebinop CC.Binop.Oshr
+                    ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+              (CC.Stmt.Sset X86_program_profile_bpf._t'140
+                ((CC.Expr.Ebinop CC.Binop.One
+                      (CC.Expr.Ebinop CC.Binop.Oand
+                        (CC.Expr.Ebinop CC.Binop.Oshr
+                          ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint).Ecast
+                  CC.tbool))
+              (CC.Stmt.Sset X86_program_profile_bpf._t'140
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint))).Ssequence
+          (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'140 CC.tint)
+            ((((CC.Stmt.Sset X86_program_profile_bpf._t'4
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint)).Ssequence
+                      (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'4 CC.tint) CC.Stmt.Sbreak
+                        CC.Stmt.Sskip)).Ssequence
+                  (((CC.Stmt.Sset X86_program_profile_bpf._t'6
+                            ((CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint).Ecast CC.tuint)).Ssequence
+                        (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_dir
+                          ((CC.Expr.Etempvar X86_program_profile_bpf._t'6 CC.tuint).Ecast CC.tuchar))).Ssequence
+                    (((CC.Stmt.Sifthenelse
+                              (CC.Expr.Ebinop CC.Binop.Oeq (CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar)
+                                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
+                              (CC.Stmt.Sset X86_program_profile_bpf._t'7
+                                ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                              (CC.Stmt.Sset X86_program_profile_bpf._t'7
+                                ((CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint).Ecast CC.tuint))).Ssequence
+                          (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_flags_width
+                            ((CC.Expr.Etempvar X86_program_profile_bpf._t'7 CC.tuint).Ecast CC.tuchar))).Ssequence
+                      (((CC.Stmt.Sifthenelse
+                                (CC.Expr.Ebinop CC.Binop.Oeq
+                                  (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_flags_width CC.tuchar)
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                                (CC.Stmt.Sset X86_program_profile_bpf._t'8
+                                  ((CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint).Ecast CC.tuint))
+                                (CC.Stmt.Sset X86_program_profile_bpf._t'8
+                                  ((CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar).Ecast
+                                    CC.tuint))).Ssequence
+                            (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_width
+                              ((CC.Expr.Etempvar X86_program_profile_bpf._t'8 CC.tuint).Ecast CC.tuchar))).Ssequence
+                        (((CC.Stmt.Sifthenelse
+                                  (CC.Expr.Ebinop CC.Binop.Oeq
+                                    (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar)
+                                    (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                                  (CC.Stmt.Sset X86_program_profile_bpf._t'9
+                                    ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                                  (CC.Stmt.Sifthenelse
+                                    (CC.Expr.Ebinop CC.Binop.Oeq
+                                      (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar)
+                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint)
+                                    X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_0
+                                    X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_1)).Ssequence
+                              (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_step
+                                ((CC.Expr.Etempvar X86_program_profile_bpf._t'9 CC.tuint).Ecast CC.tulong))).Ssequence
+                          (CC.Stmt.Sifthenelse
+                            (CC.Expr.Ebinop CC.Binop.Oeq
+                              (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_dir CC.tuchar)
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
+                            ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_2.Ssequence
+                                  (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_value
+                                    (CC.Expr.Etempvar X86_program_profile_bpf._t'10 CC.tulong))).Ssequence
+                              (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3.Ssequence
+                                (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_47.Sloop
+                                  X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_48)))
+                            ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_49.Ssequence
+                                  (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_value__1
+                                    (CC.Expr.Etempvar X86_program_profile_bpf._t'63 CC.tulong))).Ssequence
+                              (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_50.Ssequence
+                                X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_79)))))))).Sloop
+              CC.Stmt.Sbreak)
+            (((CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar)
+                      (CC.Stmt.Sset X86_program_profile_bpf._t'84
+                        ((CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar).Ecast CC.tuint))
+                      (CC.Stmt.Sset X86_program_profile_bpf._t'84
+                        ((CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint).Ecast CC.tuint))).Ssequence
+                  (CC.Stmt.Sset X86_program_profile_bpf.___x86_pp_width
+                    ((CC.Expr.Etempvar X86_program_profile_bpf._t'84 CC.tuint).Ecast CC.tuchar))).Ssequence
+              (((CC.Stmt.Sifthenelse
+                        (CC.Expr.Ebinop CC.Binop.Oeq
+                          (CC.Expr.Ebinop CC.Binop.Oand
+                            (CC.Expr.Ebinop CC.Binop.Oshr
+                              ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                        (CC.Stmt.Sset X86_program_profile_bpf._t'85
+                          (((CC.Expr.Etempvar X86_program_profile_bpf._imm CC.tulong).Ecast CC.tulong).Ecast CC.tulong))
+                        ((CC.Stmt.Scall (some X86_program_profile_bpf._t'86)
+                              (CC.Expr.Evar X86_program_profile_bpf._x86_sim_inline_read_mem_value
+                                (CC.Ty.Tfunction
+                                  [CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr),
+                                    CC.tulong, CC.tulong, CC.tulong, CC.tulong, CC.tulong]
+                                  CC.tulong CC.cc_default))
+                              [CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                  (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)),
+                                CC.Expr.Etempvar X86_program_profile_bpf._src CC.tuchar,
+                                CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint,
+                                CC.Expr.Etempvar X86_program_profile_bpf._imm CC.tulong,
+                                CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar,
+                                CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint]).Ssequence
+                          (CC.Stmt.Sset X86_program_profile_bpf._t'85
+                            ((CC.Expr.Etempvar X86_program_profile_bpf._t'86 CC.tulong).Ecast CC.tulong)))).Ssequence
+                    (CC.Stmt.Sset X86_program_profile_bpf.___x86_pp_value
+                      (CC.Expr.Etempvar X86_program_profile_bpf._t'85 CC.tulong))).Ssequence
+                (((CC.Stmt.Sifthenelse
+                          (CC.Expr.Ebinop CC.Binop.Oeq
+                            (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar)
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                          (CC.Stmt.Sset X86_program_profile_bpf._t'87
+                            ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                          (CC.Stmt.Sifthenelse
+                            (CC.Expr.Ebinop CC.Binop.Oeq
+                              (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar)
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint)
+                            ((CC.Stmt.Sset X86_program_profile_bpf._t'87
+                                  ((CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint).Ecast CC.tuint)).Ssequence
+                              (CC.Stmt.Sset X86_program_profile_bpf._t'87
+                                ((CC.Expr.Etempvar X86_program_profile_bpf._t'87 CC.tuint).Ecast CC.tuint)))
+                            (CC.Stmt.Sifthenelse
+                              (CC.Expr.Ebinop CC.Binop.Oeq
+                                (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar)
+                                (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)
+                              X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_80
+                              X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_81))).Ssequence
+                      ((CC.Stmt.Sset X86_program_profile_bpf._t'175
+                            (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                      (CC.tptr
+                                        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                          CC.noattr))).Ederef
+                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+                              X86_program_profile_bpf._cells
+                              (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))).Ssequence
+                        ((CC.Stmt.Sset X86_program_profile_bpf._t'176
+                              (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                        (CC.tptr
+                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                            CC.noattr))).Ederef
+                                    (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+                                X86_program_profile_bpf._cells
+                                (CC.tptr
+                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))).Ssequence
+                          ((CC.Stmt.Sset X86_program_profile_bpf._t'177
+                                ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                              (CC.Expr.Etempvar X86_program_profile_bpf._t'176
+                                                (CC.tptr
+                                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+                                              (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                              (CC.tptr
+                                                (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                  CC.noattr))).Ederef
+                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)).Efield
+                                      X86_program_profile_bpf._value
+                                      (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+                                  X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))).Ssequence
+                            (CC.Stmt.Sassign
+                              ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                            (CC.Expr.Etempvar X86_program_profile_bpf._t'175
+                                              (CC.tptr
+                                                (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+                                            (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                            (CC.tptr
+                                              (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                CC.noattr))).Ederef
+                                        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)).Efield
+                                    X86_program_profile_bpf._value
+                                    (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+                                X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))
+                              (((CC.Expr.Ebinop CC.Binop.Oadd
+                                        (((CC.Expr.Etempvar X86_program_profile_bpf._t'177 (CC.tptr CC.tvoid)).Ecast
+                                              CC.tulong).Ecast
+                                          CC.tulong)
+                                        ((CC.Expr.Eunop CC.Unop.Oneg
+                                              ((CC.Expr.Etempvar X86_program_profile_bpf._t'87 CC.tuint).Ecast
+                                                CC.tulong)
+                                              CC.tulong).Ecast
+                                          CC.tulong)
+                                        CC.tulong).Ecast
+                                    CC.tulong).Ecast
+                                (CC.tptr CC.tuchar))))))).Ssequence
+                  ((((((CC.Stmt.Sset X86_program_profile_bpf._t'173
+                                        (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                                  (CC.tptr
+                                                    (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                      CC.noattr))).Ederef
+                                              (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                CC.noattr)).Efield
+                                          X86_program_profile_bpf._cells
+                                          (CC.tptr
+                                            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                              CC.noattr)))).Ssequence
+                                    ((CC.Stmt.Sset X86_program_profile_bpf._t'174
+                                          ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                                        (CC.Expr.Etempvar X86_program_profile_bpf._t'173
+                                                          (CC.tptr
+                                                            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                              CC.noattr)))
+                                                        (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                                        (CC.tptr
+                                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                            CC.noattr))).Ederef
+                                                    (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                      CC.noattr)).Efield
+                                                X86_program_profile_bpf._value
+                                                (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+                                            X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))).Ssequence
+                                      (CC.Stmt.Sset X86_program_profile_bpf.___x86_sv_index__1
+                                        ((CC.Expr.Ebinop CC.Binop.Oadd
+                                              ((((CC.Expr.Etempvar X86_program_profile_bpf._t'174
+                                                            (CC.tptr CC.tvoid)).Ecast
+                                                        CC.tlong).Ecast
+                                                    CC.tlong).Ecast
+                                                CC.tulong)
+                                              ((CC.Expr.Econst_int (CC.Integers.Int.repr 48) CC.tuint).Ecast CC.tulong)
+                                              CC.tulong).Ecast
+                                          CC.tlong)))).Ssequence
+                                (((CC.Stmt.Scall (some X86_program_profile_bpf._t'88)
+                                          (CC.Expr.Evar X86_program_profile_bpf._x86_width_effective
+                                            (CC.Ty.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+                                          [CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width
+                                              CC.tuchar]).Ssequence
+                                      (CC.Stmt.Sset X86_program_profile_bpf.___x86_sv_width__1
+                                        ((CC.Expr.Etempvar X86_program_profile_bpf._t'88 CC.tuchar).Ecast
+                                          CC.tulong))).Ssequence
+                                  ((CC.Stmt.Sset X86_program_profile_bpf.___x86_sv_first__1
+                                        (CC.Expr.Ebinop CC.Binop.Oshr
+                                          (CC.Expr.Etempvar X86_program_profile_bpf.___x86_sv_index__1 CC.tlong)
+                                          (CC.Expr.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tlong)).Ssequence
+                                    (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_82.Ssequence
+                                      X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_83)))).Sloop
+                            CC.Stmt.Sbreak).Ssequence
+                        ((((CC.Stmt.Sset X86_program_profile_bpf._t'153
+                                      (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                                (CC.tptr
+                                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                    CC.noattr))).Ederef
+                                            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                              CC.noattr)).Efield
+                                        X86_program_profile_bpf._cells
+                                        (CC.tptr
+                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                            CC.noattr)))).Ssequence
+                                  ((CC.Stmt.Sset X86_program_profile_bpf._t'154
+                                        ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                                      (CC.Expr.Etempvar X86_program_profile_bpf._t'153
+                                                        (CC.tptr
+                                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                            CC.noattr)))
+                                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                                      (CC.tptr
+                                                        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                          CC.noattr))).Ederef
+                                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                    CC.noattr)).Efield
+                                              X86_program_profile_bpf._value
+                                              (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+                                          X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))).Ssequence
+                                    (CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_off__1
+                                      (((CC.Expr.Etempvar X86_program_profile_bpf._t'154 (CC.tptr CC.tvoid)).Ecast
+                                            CC.tlong).Ecast
+                                        CC.tlong)))).Ssequence
+                              (((CC.Stmt.Scall (some X86_program_profile_bpf._t'102)
+                                        (CC.Expr.Evar X86_program_profile_bpf._x86_width_effective
+                                          (CC.Ty.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+                                        [CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar]).Ssequence
+                                    (CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_width__1
+                                      ((CC.Expr.Etempvar X86_program_profile_bpf._t'102 CC.tuchar).Ecast
+                                        CC.tuchar))).Ssequence
+                                ((CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_value__1
+                                      (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_value CC.tulong)).Ssequence
+                                  ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_95.Sloop
+                                        X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_96).Ssequence
+                                    X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_112)))).Sloop
+                          CC.Stmt.Sbreak)).Sloop
+                    CC.Stmt.Sbreak)))))))
+      CC.Stmt.Sbreak
+      (CC.Cont.Kloop1
+        ((CC.Stmt.Sset X86_program_profile_bpf.___x86_l_width
+              ((CC.Expr.Etempvar X86_program_profile_bpf._width CC.tuchar).Ecast CC.tuchar)).Ssequence
+          ((((CC.Stmt.Sifthenelse
+                        (CC.Expr.Ebinop CC.Binop.Oeq
+                          (CC.Expr.Ebinop CC.Binop.Oand
+                            (CC.Expr.Ebinop CC.Binop.Oshr
+                              ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint)
+                        (((CC.Stmt.Scall (some X86_program_profile_bpf._t'2)
+                                  (CC.Expr.Evar X86_program_profile_bpf._x86_simm
+                                    (CC.Ty.Tfunction [CC.tulong] CC.tlong CC.cc_default))
+                                  [CC.Expr.Etempvar X86_program_profile_bpf._imm CC.tulong]).Ssequence
+                              (CC.Stmt.Scall (some X86_program_profile_bpf._t'3)
+                                (CC.Expr.Evar X86_program_profile_bpf._x86_sim_inline_read_recovery_mem
+                                  (CC.Ty.Tfunction
+                                    [CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr),
+                                      CC.tulong, CC.tulong, CC.tulong, CC.tlong]
+                                    CC.tint CC.cc_default))
+                                [CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                    (CC.tptr
+                                      (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)),
+                                  CC.Expr.Etempvar X86_program_profile_bpf._src CC.tuchar,
+                                  CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint,
+                                  CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint,
+                                  CC.Expr.Etempvar X86_program_profile_bpf._t'2 CC.tlong])).Ssequence
+                          (CC.Stmt.Sset X86_program_profile_bpf._t'1
+                            ((CC.Expr.Etempvar X86_program_profile_bpf._t'3 CC.tint).Ecast CC.tbool)))
+                        (CC.Stmt.Sset X86_program_profile_bpf._t'1
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint))).Ssequence
+                    (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'1 CC.tint) CC.Stmt.Sbreak
+                      CC.Stmt.Sskip)).Ssequence
+                ((CC.Stmt.Sifthenelse
+                      (CC.Expr.Ebinop CC.Binop.One
+                        (CC.Expr.Ebinop CC.Binop.Oand
+                          (CC.Expr.Ebinop CC.Binop.Oshr
+                            ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                      (CC.Stmt.Sset X86_program_profile_bpf._t'140
+                        ((CC.Expr.Ebinop CC.Binop.One
+                              (CC.Expr.Ebinop CC.Binop.Oand
+                                (CC.Expr.Ebinop CC.Binop.Oshr
+                                  ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                                (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint).Ecast
+                          CC.tbool))
+                      (CC.Stmt.Sset X86_program_profile_bpf._t'140
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint))).Ssequence
+                  (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'140 CC.tint)
+                    ((((CC.Stmt.Sset X86_program_profile_bpf._t'4
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint)).Ssequence
+                              (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'4 CC.tint)
+                                CC.Stmt.Sbreak CC.Stmt.Sskip)).Ssequence
+                          (((CC.Stmt.Sset X86_program_profile_bpf._t'6
+                                    ((CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint).Ecast CC.tuint)).Ssequence
+                                (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_dir
+                                  ((CC.Expr.Etempvar X86_program_profile_bpf._t'6 CC.tuint).Ecast CC.tuchar))).Ssequence
+                            (((CC.Stmt.Sifthenelse
+                                      (CC.Expr.Ebinop CC.Binop.Oeq
+                                        (CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar)
+                                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
+                                      (CC.Stmt.Sset X86_program_profile_bpf._t'7
+                                        ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                                      (CC.Stmt.Sset X86_program_profile_bpf._t'7
+                                        ((CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint).Ecast
+                                          CC.tuint))).Ssequence
+                                  (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_flags_width
+                                    ((CC.Expr.Etempvar X86_program_profile_bpf._t'7 CC.tuint).Ecast
+                                      CC.tuchar))).Ssequence
+                              (((CC.Stmt.Sifthenelse
+                                        (CC.Expr.Ebinop CC.Binop.Oeq
+                                          (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_flags_width CC.tuchar)
+                                          (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                                        (CC.Stmt.Sset X86_program_profile_bpf._t'8
+                                          ((CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint).Ecast CC.tuint))
+                                        (CC.Stmt.Sset X86_program_profile_bpf._t'8
+                                          ((CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar).Ecast
+                                            CC.tuint))).Ssequence
+                                    (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_width
+                                      ((CC.Expr.Etempvar X86_program_profile_bpf._t'8 CC.tuint).Ecast
+                                        CC.tuchar))).Ssequence
+                                (((CC.Stmt.Sifthenelse
+                                          (CC.Expr.Ebinop CC.Binop.Oeq
+                                            (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar)
+                                            (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                                          (CC.Stmt.Sset X86_program_profile_bpf._t'9
+                                            ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                                          (CC.Stmt.Sifthenelse
+                                            (CC.Expr.Ebinop CC.Binop.Oeq
+                                              (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar)
+                                              (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint)
+                                            X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_0
+                                            X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_1)).Ssequence
+                                      (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_step
+                                        ((CC.Expr.Etempvar X86_program_profile_bpf._t'9 CC.tuint).Ecast
+                                          CC.tulong))).Ssequence
+                                  (CC.Stmt.Sifthenelse
+                                    (CC.Expr.Ebinop CC.Binop.Oeq
+                                      (CC.Expr.Etempvar X86_program_profile_bpf.___x86_l_pp_dir CC.tuchar)
+                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
+                                    ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_2.Ssequence
+                                          (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_value
+                                            (CC.Expr.Etempvar X86_program_profile_bpf._t'10 CC.tulong))).Ssequence
+                                      (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3.Ssequence
+                                        (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_47.Sloop
+                                          X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_48)))
+                                    ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_49.Ssequence
+                                          (CC.Stmt.Sset X86_program_profile_bpf.___x86_l_pp_value__1
+                                            (CC.Expr.Etempvar X86_program_profile_bpf._t'63 CC.tulong))).Ssequence
+                                      (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_50.Ssequence
+                                        X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_79)))))))).Sloop
+                      CC.Stmt.Sbreak)
+                    (((CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar)
+                              (CC.Stmt.Sset X86_program_profile_bpf._t'84
+                                ((CC.Expr.Etempvar X86_program_profile_bpf._flags CC.tuchar).Ecast CC.tuint))
+                              (CC.Stmt.Sset X86_program_profile_bpf._t'84
+                                ((CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint).Ecast CC.tuint))).Ssequence
+                          (CC.Stmt.Sset X86_program_profile_bpf.___x86_pp_width
+                            ((CC.Expr.Etempvar X86_program_profile_bpf._t'84 CC.tuint).Ecast CC.tuchar))).Ssequence
+                      (((CC.Stmt.Sifthenelse
+                                (CC.Expr.Ebinop CC.Binop.Oeq
+                                  (CC.Expr.Ebinop CC.Binop.Oand
+                                    (CC.Expr.Ebinop CC.Binop.Oshr
+                                      ((CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint).Ecast CC.tuint)
+                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 24) CC.tint) CC.tuint)
+                                    (CC.Expr.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tuint)
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                                (CC.Stmt.Sset X86_program_profile_bpf._t'85
+                                  (((CC.Expr.Etempvar X86_program_profile_bpf._imm CC.tulong).Ecast CC.tulong).Ecast
+                                    CC.tulong))
+                                ((CC.Stmt.Scall (some X86_program_profile_bpf._t'86)
+                                      (CC.Expr.Evar X86_program_profile_bpf._x86_sim_inline_read_mem_value
+                                        (CC.Ty.Tfunction
+                                          [CC.tptr
+                                              (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                CC.noattr),
+                                            CC.tulong, CC.tulong, CC.tulong, CC.tulong, CC.tulong]
+                                          CC.tulong CC.cc_default))
+                                      [CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                          (CC.tptr
+                                            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)),
+                                        CC.Expr.Etempvar X86_program_profile_bpf._src CC.tuchar,
+                                        CC.Expr.Etempvar X86_program_profile_bpf._aux CC.tuint,
+                                        CC.Expr.Etempvar X86_program_profile_bpf._imm CC.tulong,
+                                        CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar,
+                                        CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint]).Ssequence
+                                  (CC.Stmt.Sset X86_program_profile_bpf._t'85
+                                    ((CC.Expr.Etempvar X86_program_profile_bpf._t'86 CC.tulong).Ecast
+                                      CC.tulong)))).Ssequence
+                            (CC.Stmt.Sset X86_program_profile_bpf.___x86_pp_value
+                              (CC.Expr.Etempvar X86_program_profile_bpf._t'85 CC.tulong))).Ssequence
+                        (((CC.Stmt.Sifthenelse
+                                  (CC.Expr.Ebinop CC.Binop.Oeq
+                                    (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar)
+                                    (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
+                                  (CC.Stmt.Sset X86_program_profile_bpf._t'87
+                                    ((CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint).Ecast CC.tuint))
+                                  (CC.Stmt.Sifthenelse
+                                    (CC.Expr.Ebinop CC.Binop.Oeq
+                                      (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar)
+                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint)
+                                    ((CC.Stmt.Sset X86_program_profile_bpf._t'87
+                                          ((CC.Expr.Econst_int (CC.Integers.Int.repr 2) CC.tuint).Ecast
+                                            CC.tuint)).Ssequence
+                                      (CC.Stmt.Sset X86_program_profile_bpf._t'87
+                                        ((CC.Expr.Etempvar X86_program_profile_bpf._t'87 CC.tuint).Ecast CC.tuint)))
+                                    (CC.Stmt.Sifthenelse
+                                      (CC.Expr.Ebinop CC.Binop.Oeq
+                                        (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width CC.tuchar)
+                                        (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)
+                                      X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_80
+                                      X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_81))).Ssequence
+                              ((CC.Stmt.Sset X86_program_profile_bpf._t'175
+                                    (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                              (CC.tptr
+                                                (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                  CC.noattr))).Ederef
+                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                            CC.noattr)).Efield
+                                      X86_program_profile_bpf._cells
+                                      (CC.tptr
+                                        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))).Ssequence
+                                ((CC.Stmt.Sset X86_program_profile_bpf._t'176
+                                      (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                                (CC.tptr
+                                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                    CC.noattr))).Ederef
+                                            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                              CC.noattr)).Efield
+                                        X86_program_profile_bpf._cells
+                                        (CC.tptr
+                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                            CC.noattr)))).Ssequence
+                                  ((CC.Stmt.Sset X86_program_profile_bpf._t'177
+                                        ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                                      (CC.Expr.Etempvar X86_program_profile_bpf._t'176
+                                                        (CC.tptr
+                                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                            CC.noattr)))
+                                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                                      (CC.tptr
+                                                        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                          CC.noattr))).Ederef
+                                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                    CC.noattr)).Efield
+                                              X86_program_profile_bpf._value
+                                              (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+                                          X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))).Ssequence
+                                    (CC.Stmt.Sassign
+                                      ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                                    (CC.Expr.Etempvar X86_program_profile_bpf._t'175
+                                                      (CC.tptr
+                                                        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                          CC.noattr)))
+                                                    (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                                    (CC.tptr
+                                                      (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                        CC.noattr))).Ederef
+                                                (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                  CC.noattr)).Efield
+                                            X86_program_profile_bpf._value
+                                            (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+                                        X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))
+                                      (((CC.Expr.Ebinop CC.Binop.Oadd
+                                                (((CC.Expr.Etempvar X86_program_profile_bpf._t'177
+                                                          (CC.tptr CC.tvoid)).Ecast
+                                                      CC.tulong).Ecast
+                                                  CC.tulong)
+                                                ((CC.Expr.Eunop CC.Unop.Oneg
+                                                      ((CC.Expr.Etempvar X86_program_profile_bpf._t'87 CC.tuint).Ecast
+                                                        CC.tulong)
+                                                      CC.tulong).Ecast
+                                                  CC.tulong)
+                                                CC.tulong).Ecast
+                                            CC.tulong).Ecast
+                                        (CC.tptr CC.tuchar))))))).Ssequence
+                          ((((((CC.Stmt.Sset X86_program_profile_bpf._t'173
+                                                (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                                          (CC.tptr
+                                                            (CC.Ty.Tstruct
+                                                              X86_program_profile_bpf._x86_sim_inline_bindings
+                                                              CC.noattr))).Ederef
+                                                      (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                        CC.noattr)).Efield
+                                                  X86_program_profile_bpf._cells
+                                                  (CC.tptr
+                                                    (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                      CC.noattr)))).Ssequence
+                                            ((CC.Stmt.Sset X86_program_profile_bpf._t'174
+                                                  ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                                                (CC.Expr.Etempvar X86_program_profile_bpf._t'173
+                                                                  (CC.tptr
+                                                                    (CC.Ty.Tstruct
+                                                                      X86_program_profile_bpf._x86_sim_gpr_cell
+                                                                      CC.noattr)))
+                                                                (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                                                (CC.tptr
+                                                                  (CC.Ty.Tstruct
+                                                                    X86_program_profile_bpf._x86_sim_gpr_cell
+                                                                    CC.noattr))).Ederef
+                                                            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                              CC.noattr)).Efield
+                                                        X86_program_profile_bpf._value
+                                                        (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr
+                                                          CC.noattr)).Efield
+                                                    X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))).Ssequence
+                                              (CC.Stmt.Sset X86_program_profile_bpf.___x86_sv_index__1
+                                                ((CC.Expr.Ebinop CC.Binop.Oadd
+                                                      ((((CC.Expr.Etempvar X86_program_profile_bpf._t'174
+                                                                    (CC.tptr CC.tvoid)).Ecast
+                                                                CC.tlong).Ecast
+                                                            CC.tlong).Ecast
+                                                        CC.tulong)
+                                                      ((CC.Expr.Econst_int (CC.Integers.Int.repr 48) CC.tuint).Ecast
+                                                        CC.tulong)
+                                                      CC.tulong).Ecast
+                                                  CC.tlong)))).Ssequence
+                                        (((CC.Stmt.Scall (some X86_program_profile_bpf._t'88)
+                                                  (CC.Expr.Evar X86_program_profile_bpf._x86_width_effective
+                                                    (CC.Ty.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+                                                  [CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width
+                                                      CC.tuchar]).Ssequence
+                                              (CC.Stmt.Sset X86_program_profile_bpf.___x86_sv_width__1
+                                                ((CC.Expr.Etempvar X86_program_profile_bpf._t'88 CC.tuchar).Ecast
+                                                  CC.tulong))).Ssequence
+                                          ((CC.Stmt.Sset X86_program_profile_bpf.___x86_sv_first__1
+                                                (CC.Expr.Ebinop CC.Binop.Oshr
+                                                  (CC.Expr.Etempvar X86_program_profile_bpf.___x86_sv_index__1 CC.tlong)
+                                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 3) CC.tint)
+                                                  CC.tlong)).Ssequence
+                                            (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_82.Ssequence
+                                              X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_83)))).Sloop
+                                    CC.Stmt.Sbreak).Ssequence
+                                ((((CC.Stmt.Sset X86_program_profile_bpf._t'153
+                                              (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                                                        (CC.tptr
+                                                          (CC.Ty.Tstruct
+                                                            X86_program_profile_bpf._x86_sim_inline_bindings
+                                                            CC.noattr))).Ederef
+                                                    (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings
+                                                      CC.noattr)).Efield
+                                                X86_program_profile_bpf._cells
+                                                (CC.tptr
+                                                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                    CC.noattr)))).Ssequence
+                                          ((CC.Stmt.Sset X86_program_profile_bpf._t'154
+                                                ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                                              (CC.Expr.Etempvar X86_program_profile_bpf._t'153
+                                                                (CC.tptr
+                                                                  (CC.Ty.Tstruct
+                                                                    X86_program_profile_bpf._x86_sim_gpr_cell
+                                                                    CC.noattr)))
+                                                              (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                                                              (CC.tptr
+                                                                (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                                  CC.noattr))).Ederef
+                                                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell
+                                                            CC.noattr)).Efield
+                                                      X86_program_profile_bpf._value
+                                                      (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr
+                                                        CC.noattr)).Efield
+                                                  X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))).Ssequence
+                                            (CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_off__1
+                                              (((CC.Expr.Etempvar X86_program_profile_bpf._t'154
+                                                        (CC.tptr CC.tvoid)).Ecast
+                                                    CC.tlong).Ecast
+                                                CC.tlong)))).Ssequence
+                                      (((CC.Stmt.Scall (some X86_program_profile_bpf._t'102)
+                                                (CC.Expr.Evar X86_program_profile_bpf._x86_width_effective
+                                                  (CC.Ty.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+                                                [CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_width
+                                                    CC.tuchar]).Ssequence
+                                            (CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_width__1
+                                              ((CC.Expr.Etempvar X86_program_profile_bpf._t'102 CC.tuchar).Ecast
+                                                CC.tuchar))).Ssequence
+                                        ((CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_value__1
+                                              (CC.Expr.Etempvar X86_program_profile_bpf.___x86_pp_value
+                                                CC.tulong)).Ssequence
+                                          ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_95.Sloop
+                                                X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_96).Ssequence
+                                            X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_112)))).Sloop
+                                  CC.Stmt.Sbreak)).Sloop
+                            CC.Stmt.Sbreak))))))).Sloop
+            CC.Stmt.Sbreak))
+        CC.Stmt.Sbreak CC.Cont.Kstop)))
+Retained stack loop: X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_27.Sloop
+  X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_28
