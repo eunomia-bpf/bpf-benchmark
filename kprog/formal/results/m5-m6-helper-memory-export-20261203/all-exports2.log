@@ -1,0 +1,29 @@
+make KProgFormal/Clight/Arm64CiliumCaller.lean KProgFormal/Clight/Arm64Access.lean KProgFormal/Clight/Arm64Address.lean KProgFormal/Clight/Arm64Addressing.lean KProgFormal/Clight/Arm64Entry.lean KProgFormal/Clight/Arm64Numeric.lean KProgFormal/Clight/Arm64PayloadProfile.lean KProgFormal/Clight/Arm64Program.lean KProgFormal/Clight/Arm64ProgramContext.lean KProgFormal/Clight/Arm64ProgramFixture.lean KProgFormal/Clight/Arm64Stack.lean KProgFormal/Clight/X86Context.lean KProgFormal/Clight/X86ContextSkb.lean KProgFormal/Clight/X86ContextXdp.lean KProgFormal/Clight/X86Helpers.lean KProgFormal/Clight/X86Inline.lean KProgFormal/Clight/X86Memory.lean KProgFormal/Clight/X86Numeric.lean KProgFormal/Clight/X86Pointer.lean KProgFormal/Clight/X86ProgramProfile.lean KProgFormal/Clight/X86ReadonlyProfile.lean KProgFormal/Clight/X86StackProfile200.lean KProgFormal/Clight/X86StackProfile376.lean KProgFormal/Clight/X86TetragonWake.lean
+make[1]: Entering directory '/workspaces/repository/kprog/formal'
+make[1]: 'KProgFormal/Clight/Arm64CiliumCaller.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Access.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Address.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Addressing.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Entry.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Numeric.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64PayloadProfile.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Program.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64ProgramContext.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64ProgramFixture.lean' is up to date.
+make[1]: 'KProgFormal/Clight/Arm64Stack.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Context.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ContextSkb.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86ContextXdp.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Helpers.lean' is up to date.
+make[1]: 'KProgFormal/Clight/X86Inline.lean' is up to date.
+external/clean/clightgen -lean -normalize  -I../../vendor/libbpf/include/uapi -I../../vendor/libbpf/src -MD -MP -MF build/clight-X86Memory.d -MT KProgFormal/Clight/X86Memory.lean -o KProgFormal/Clight/X86Memory.lean c/X86Memory.c
+c/X86Memory.c:72:5079: syntax error after '(' and before '{'.
+Ill-formed expression.
+An opening parenthesis '(' has just been recognized.
+At this point, one of the following is expected:
+  a type name,   if this is a type cast or a compound literal; or
+  an expression, if this is a parenthesized expression.
+Fatal error; compilation aborted.
+make[1]: *** [Makefile:401: KProgFormal/Clight/X86Memory.lean] Error 2
+make[1]: Leaving directory '/workspaces/repository/kprog/formal'
+make: *** [Makefile:416: clight-sources] Error 2

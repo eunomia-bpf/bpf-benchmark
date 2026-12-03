@@ -1,0 +1,10 @@
+Package the complete Arm64Program Clight export into sequential modules
+
+Use the existing byte-exact packaging route after Arm64Program's 12377700-byte
+monolithic export reaches the 8 GiB build guard. Its 17063 declarations remain
+in order across 17 modules; reconstruction equals the original export byte
+for byte. The package build compiles the first part within the same memory cap.
+All 24 source-export targets regenerate successfully.
+
+Design: kprog/docs/design.md:71 requires a faithful target-ISA interpreter.
+Only the formal export's module packaging changes; its source AST is retained.

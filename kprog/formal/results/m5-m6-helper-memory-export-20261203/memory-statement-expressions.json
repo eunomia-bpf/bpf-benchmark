@@ -1,0 +1,42 @@
+[
+  {
+    "line": 7373,
+    "column": 5078,
+    "context": "g_x86_stack_read(state,arena,capacity,((__s64)(long)__x86_l_base_ptr + __x86_l_disp),(__x86_l_read_mem_width)); { struct x86_sim_stack_value __x86_l_rd_saved = ({ struct x86_sim_stack_value __x86_sv_result={0}; __u64 __x86_sv_at=(((__u64)((__s64)(long)__x86_l_base_ptr + __x86_l_rd_meta_disp) + (__u64)(capacity))); __u8 __x86_sv_narrow=((x86_width_effective((__x86_l_read_mem_width)))==1U ? 10U : (x86_width_effective((__x86_l_read_mem_width)))==2U ? 11U : (x86_width_effective((__x86_l_read_mem_width)))==4U ? 12U : 0U"
+  },
+  {
+    "line": 7377,
+    "column": 3233,
+    "context": "read_mem_width))); } } while(0); (__x86_l_value)=__x86_data_observed; } while(0); if (tag_of(state,base) == 4U) { struct x86_sim_stack_value __x86_l_rd_alias = ({ struct x86_sim_stack_value __x86_sv_result={0}; __u64 __x86_sv_at=((__u64)(long)__x86_l_addr-(__u64)(long)&(*arena).b[0]); __u8 __x86_sv_narrow=((x86_width_effective((__x86_l_read_mem_width)))==1U ? 10U : (x86_width_effective((__x86_l_read_mem_width)))==2U ? 11U : (x86_width_effective((__x86_l_read_mem_width)))==4U ? 12U : 0U); if ((__s64)__x86_sv_at-(__s"
+  },
+  {
+    "line": 7443,
+    "column": 3102,
+    "context": "st_width=(8U),__x86_st_tag=(tag_of(state,dst)); __u64 __x86_st_value=((__x86_state->xmm0_lo)); if (__x86_st_tag==4U) do { __s64 __x86_sv_index=(__s64)(((__u64)(({ __s64 __x86_alias_result; do { __u64 __x86_alias_delta = (__u64)(long)(__x86_l_addr) - (__u64)(long)((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*arena).b[0]) + (__u64)(((__u64)((0)) + (__u64)(capacity)))))); ((void)(__x86_alias_delta)); (__x86_alias_result) = (__s64)__x86_alias_delta; } while (0); __x86_alias_result; })) + (__u64)(capacity)"
+  },
+  {
+    "line": 7451,
+    "column": 338,
+    "context": "; } while(0); } } while(0); kprog_x86_mem_store((__x86_st_addr), (__x86_st_width), (__x86_st_value)); if (__x86_st_tag==4U) { __s64 __x86_st_off; __x86_st_off=(({ __s64 __x86_alias_result; do { __u64 __x86_alias_delta = (__u64)(long)(__x86_l_addr) - (__u64)(long)((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*arena).b[0]) + (__u64)(((__u64)((0)) + (__u64)(capacity)))))); ((void)(__x86_alias_delta)); (__x86_alias_result) = (__s64)__x86_alias_delta; } while (0); __x86_alias_result; })); if (__x86_st_off<("
+  },
+  {
+    "line": 7455,
+    "column": 574,
+    "context": "st_width=(8U),__x86_st_tag=(tag_of(state,dst)); __u64 __x86_st_value=((__x86_state->xmm0_hi)); if (__x86_st_tag==4U) do { __s64 __x86_sv_index=(__s64)(((__u64)(({ __s64 __x86_alias_result; do { __u64 __x86_alias_delta = (__u64)(long)(((__u8 *)(unsigned long)((__u64)(unsigned long)((__x86_l_addr)) + (__u64)(((((1) == 0U) ? 0U : 8U)))))) - (__u64)(long)((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*arena).b[0]) + (__u64)(((__u64)((0)) + (__u64)(capacity)))))); ((void)(__x86_alias_delta)); (__x86_alias_re"
+  },
+  {
+    "line": 7463,
+    "column": 338,
+    "context": "; } while(0); } } while(0); kprog_x86_mem_store((__x86_st_addr), (__x86_st_width), (__x86_st_value)); if (__x86_st_tag==4U) { __s64 __x86_st_off; __x86_st_off=(({ __s64 __x86_alias_result; do { __u64 __x86_alias_delta = (__u64)(long)(((__u8 *)(unsigned long)((__u64)(unsigned long)((__x86_l_addr)) + (__u64)(((((1) == 0U) ? 0U : 8U)))))) - (__u64)(long)((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*arena).b[0]) + (__u64)(((__u64)((0)) + (__u64)(capacity)))))); ((void)(__x86_alias_delta)); (__x86_alias_re"
+  },
+  {
+    "line": 7677,
+    "column": 2974,
+    "context": "_x86_st_width=(1U),__x86_st_tag=(tag_of(state,dst)); __u64 __x86_st_value=(__x86_l_scm_value); if (__x86_st_tag==4U) do { __s64 __x86_sv_index=(__s64)(((__u64)(({ __s64 __x86_alias_result; do { __u64 __x86_alias_delta = (__u64)(long)(((__u8 *)(unsigned long)((__u64)(unsigned long)((__x86_l_scm_base)) + (__u64)((__x86_l_scm_disp))))) - (__u64)(long)((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*arena).b[0]) + (__u64)(((__u64)((0)) + (__u64)(capacity)))))); ((void)(__x86_alias_delta)); (__x86_alias_resul"
+  },
+  {
+    "line": 7685,
+    "column": 338,
+    "context": "; } while(0); } } while(0); kprog_x86_mem_store((__x86_st_addr), (__x86_st_width), (__x86_st_value)); if (__x86_st_tag==4U) { __s64 __x86_st_off; __x86_st_off=(({ __s64 __x86_alias_result; do { __u64 __x86_alias_delta = (__u64)(long)(((__u8 *)(unsigned long)((__u64)(unsigned long)((__x86_l_scm_base)) + (__u64)((__x86_l_scm_disp))))) - (__u64)(long)((void *)((__u8 *)(unsigned long)((__u64)(unsigned long)(&(*arena).b[0]) + (__u64)(((__u64)((0)) + (__u64)(capacity)))))); ((void)(__x86_alias_delta)); (__x86_alias_resul"
+  }
+]

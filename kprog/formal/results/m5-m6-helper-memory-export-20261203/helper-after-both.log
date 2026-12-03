@@ -1,0 +1,76 @@
+c/X86Pointer.c: In function 'kprog_x86_stack_read_owned':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:188:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  188 |         X86_SIM_L_STACK_READ_OWNED_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c: In function 'kprog_x86_stack_read':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:841:17: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  841 |     __u64 NAME; X86_SIM_L_STACK_READ_OWNED_INTO(NAME, (OFF), (WIDTH))
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:843:5: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO'
+  843 |     READ(NAME, OFF, WIDTH); \
+      |     ^~~~
+c/../../x86/x86_sim_local_bpf.h:846:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_DECL'
+  846 |     do { X86_SIM_L_STACK_READ_DECL(__x86_observed, OFF, WIDTH, X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:197:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_INTO'
+  197 |         X86_SIM_L_STACK_READ_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+after adapter=0
+x86 helper binding mismatch at case 5832
+after adapter=0 exit=1
+c/X86Pointer.c: In function 'kprog_x86_stack_read_owned':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:188:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  188 |         X86_SIM_L_STACK_READ_OWNED_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c: In function 'kprog_x86_stack_read':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:841:17: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  841 |     __u64 NAME; X86_SIM_L_STACK_READ_OWNED_INTO(NAME, (OFF), (WIDTH))
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:843:5: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO'
+  843 |     READ(NAME, OFF, WIDTH); \
+      |     ^~~~
+c/../../x86/x86_sim_local_bpf.h:846:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_DECL'
+  846 |     do { X86_SIM_L_STACK_READ_DECL(__x86_observed, OFF, WIDTH, X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:197:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_INTO'
+  197 |         X86_SIM_L_STACK_READ_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+after adapter=1
+x86 helper binding mismatch at case 5832
+after adapter=1 exit=1

@@ -1,0 +1,15 @@
+Export x86 memory reads with their caller-owned pointer facts
+
+Bind pointer materialization, saved stack values and alias offsets through
+the shared statement bodies and existing X86Pointer exports. Thread the
+facts parameter through the memory-read API and its callers. Enable the
+existing struct-passing extraction option for the saved-value return.
+Update the host oracle to supply the caller-owned facts on that API.
+
+All 24 Clight export targets generate. The exported X86Memory and X86Helpers
+modules compile with Lean. The existing memory oracle reaches its old
+STACK-tagged physical-address fixture; its input representation migration
+continues separately from the exported-source dependency build.
+
+Design: kprog/docs/design.md:71 requires a faithful target-ISA interpreter.
+These formal extraction bindings execute its existing source bodies.

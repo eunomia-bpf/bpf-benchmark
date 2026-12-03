@@ -1,0 +1,15 @@
+Migrate inline and memory oracles to native stack-relative values
+
+Supply relative STACK register values and live scalar/pointer fact references.
+Keep invalid tags absent from saved full-width values and retain narrow-read
+fact observations. Expected memory reads include fixed and indexed released
+aliases and saved STACK representatives expressed with the native entry base.
+Fault fixtures keep their original physical fault addresses through live arenas.
+
+Both inline modes pass 580608 register/profile/frame cases, 48384 memory-source
+cases and 4296 stack/fact cases. Native and adapter memory modes pass 51520
+reads, 4060 MOVBE frames, 896 stores, 1848 XMM frames and the conditional and
+fault-prefix groups. Existing expected address, writeback and frame checks stay.
+
+Design: kprog/docs/design.md:71 requires a faithful target-ISA interpreter.
+These formal oracles use its existing value representation and memory effects.

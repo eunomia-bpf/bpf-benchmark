@@ -1,0 +1,9 @@
+Supply stack offsets to the helper alias oracle
+
+STACK register values use native stack-relative offsets. Encode the existing
+arena-start and arena-start-plus-four inputs as -376 and 4-376. Both native
+and adapter modes pass 5832 paired helper comparisons and 20 alias/refusal
+executions with the existing expected arguments, state and memory checks.
+
+Design: kprog/docs/design.md:71 requires a faithful target-ISA interpreter;
+this aligns the formal oracle's input representation with that interpreter.

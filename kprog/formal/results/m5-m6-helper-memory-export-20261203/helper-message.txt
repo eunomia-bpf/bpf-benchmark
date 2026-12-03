@@ -1,0 +1,9 @@
+Export the x86 helper pointer facade through its shared statement body
+
+Use READ_REG_PTR_INTO with the existing state, arena and capacity binding.
+The STACK arm retains lazy address materialization. X86Helpers Clight export
+succeeds. Native and adapter helper oracles reach the same pre-existing alias
+fixture failure at case 5832 on the original and exported bindings.
+
+Design: kprog/docs/design.md:71 calls for a faithful target-ISA interpreter.
+This changes its formal extraction binding and leaves the interpreter intact.

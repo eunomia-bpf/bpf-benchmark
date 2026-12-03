@@ -1,0 +1,388 @@
+c/X86Pointer.c: In function 'kprog_x86_stack_read_owned':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:188:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  188 |         X86_SIM_L_STACK_READ_OWNED_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c: In function 'kprog_x86_stack_read':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:841:17: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  841 |     __u64 NAME; X86_SIM_L_STACK_READ_OWNED_INTO(NAME, (OFF), (WIDTH))
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:843:5: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO'
+  843 |     READ(NAME, OFF, WIDTH); \
+      |     ^~~~
+c/../../x86/x86_sim_local_bpf.h:846:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_DECL'
+  846 |     do { X86_SIM_L_STACK_READ_DECL(__x86_observed, OFF, WIDTH, X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:197:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_INTO'
+  197 |         X86_SIM_L_STACK_READ_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from c/X86Pointer.h:8,
+                 from c/X86Memory.h:3,
+                 from c/X86Memory.c:5:
+c/X86Memory.c: In function 'kprog_x86_store_xmm0':
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:775:7: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  775 |       X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off,__x86_loss_width,__x86_loss_value); \
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1871:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1871 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:779:13: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  779 |             X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off+__x86_loss_i,1U,X86_SIM_L_UNSPECIFIED()); \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1871:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1871 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:775:7: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  775 |       X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off,__x86_loss_width,__x86_loss_value); \
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1874:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1874 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:779:13: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  779 |             X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off+__x86_loss_i,1U,X86_SIM_L_UNSPECIFIED()); \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1874:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1874 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c: In function 'kprog_x86_setcc_mem':
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:775:7: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  775 |       X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off,__x86_loss_width,__x86_loss_value); \
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:2857:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 2857 |                         X86_SIM_L_STACK_WRITE(                              \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:183:5: note: in expansion of macro 'X86_SIM_L_EXEC_SETCC_MEM'
+  183 |     X86_SIM_L_EXEC_SETCC_MEM(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:779:13: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  779 |             X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off+__x86_loss_i,1U,X86_SIM_L_UNSPECIFIED()); \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:2857:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 2857 |                         X86_SIM_L_STACK_WRITE(                              \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:183:5: note: in expansion of macro 'X86_SIM_L_EXEC_SETCC_MEM'
+  183 |     X86_SIM_L_EXEC_SETCC_MEM(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+memory adapter=0
+memory reads=4868 handlers=0: fixed/indexed/disp/released-alias value
+memory adapter=0 exit=1
+c/X86Pointer.c: In function 'kprog_x86_stack_read_owned':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:188:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  188 |         X86_SIM_L_STACK_READ_OWNED_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c: In function 'kprog_x86_stack_read':
+c/X86Pointer.c:12:25: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 | #define __x86_stack_mem (*arena)
+      |                         ^
+c/../../x86/x86_sim_local_bpf.h:870:49: note: in expansion of macro '__x86_stack_mem'
+  870 |                         __u8 *__x86_str_bytes = __x86_stack_mem.b; \
+      |                                                 ^~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:905:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECL'
+  905 |     do { X86_SIM_L_STACK_READ_OWNED_DECL(OFF, WIDTH) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:841:17: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_INTO'
+  841 |     __u64 NAME; X86_SIM_L_STACK_READ_OWNED_INTO(NAME, (OFF), (WIDTH))
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:843:5: note: in expansion of macro 'X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO'
+  843 |     READ(NAME, OFF, WIDTH); \
+      |     ^~~~
+c/../../x86/x86_sim_local_bpf.h:846:10: note: in expansion of macro 'X86_SIM_L_STACK_READ_DECL'
+  846 |     do { X86_SIM_L_STACK_READ_DECL(__x86_observed, OFF, WIDTH, X86_SIM_L_STACK_READ_OWNED_DECLARE_INTO); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Pointer.c:197:9: note: in expansion of macro 'X86_SIM_L_STACK_READ_INTO'
+  197 |         X86_SIM_L_STACK_READ_INTO(value, offset, width);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from c/X86Pointer.h:8,
+                 from c/X86Memory.h:3,
+                 from c/X86Memory.c:5:
+c/X86Memory.c: In function 'kprog_x86_read_mem_value':
+c/../../x86/x86_sim_local_bpf.h:1273:52: warning: passing argument 1 of 'kprog_c_context_pointer' discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1273 |     ((__u64)(unsigned long)kprog_c_context_pointer((CTX), KPROG_ABI_KIND_XDP, __builtin_offsetof(struct xdp_md, FIELD)))
+      |                                                    ^~~~~
+c/../../x86/x86_sim_local_bpf.h:1284:34: note: in expansion of macro 'X86_SIM_L_XDP_POINTER_FIELD'
+ 1284 |                         RESULT = X86_SIM_L_XDP_POINTER_FIELD(__x86_xdp_ctx, data);                      \
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1294:10: note: in expansion of macro 'X86_SIM_L_XDP_READ_DECL'
+ 1294 |     do { X86_SIM_L_XDP_READ_DECL(__x86_captured_xdp_value, BASE, OFF, WIDTH); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1470:25: note: in expansion of macro 'X86_SIM_L_XDP_READ_INTO'
+ 1470 |                         X86_SIM_L_XDP_READ_INTO(__x86_l_value,               \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1518:10: note: in expansion of macro 'X86_SIM_L_READ_MEM_VALUE_DECL'
+ 1518 |     do { X86_SIM_L_READ_MEM_VALUE_DECL(BASE_REG, AUX, IMM, WIDTH, STORE_DISP) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:85:5: note: in expansion of macro 'X86_SIM_L_READ_MEM_VALUE_INTO'
+   85 |     X86_SIM_L_READ_MEM_VALUE_INTO(value,base,aux,imm,width,store_disp);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from c/../../x86/x86_sim_local_bpf.h:7:
+c/../../x86/../formal/c/Platform.h:82:50: note: expected 'const void *' but argument is of type 'volatile struct xdp_md *'
+   82 | extern void *kprog_c_context_pointer(const void *context, __u8 kind, __u32 offset);
+      |                                      ~~~~~~~~~~~~^~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1273:52: warning: passing argument 1 of 'kprog_c_context_pointer' discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1273 |     ((__u64)(unsigned long)kprog_c_context_pointer((CTX), KPROG_ABI_KIND_XDP, __builtin_offsetof(struct xdp_md, FIELD)))
+      |                                                    ^~~~~
+c/../../x86/x86_sim_local_bpf.h:1287:34: note: in expansion of macro 'X86_SIM_L_XDP_POINTER_FIELD'
+ 1287 |                         RESULT = X86_SIM_L_XDP_POINTER_FIELD(__x86_xdp_ctx, data_end);                  \
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1294:10: note: in expansion of macro 'X86_SIM_L_XDP_READ_DECL'
+ 1294 |     do { X86_SIM_L_XDP_READ_DECL(__x86_captured_xdp_value, BASE, OFF, WIDTH); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1470:25: note: in expansion of macro 'X86_SIM_L_XDP_READ_INTO'
+ 1470 |                         X86_SIM_L_XDP_READ_INTO(__x86_l_value,               \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1518:10: note: in expansion of macro 'X86_SIM_L_READ_MEM_VALUE_DECL'
+ 1518 |     do { X86_SIM_L_READ_MEM_VALUE_DECL(BASE_REG, AUX, IMM, WIDTH, STORE_DISP) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:85:5: note: in expansion of macro 'X86_SIM_L_READ_MEM_VALUE_INTO'
+   85 |     X86_SIM_L_READ_MEM_VALUE_INTO(value,base,aux,imm,width,store_disp);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/../formal/c/Platform.h:82:50: note: expected 'const void *' but argument is of type 'volatile struct xdp_md *'
+   82 | extern void *kprog_c_context_pointer(const void *context, __u8 kind, __u32 offset);
+      |                                      ~~~~~~~~~~~~^~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1273:52: warning: passing argument 1 of 'kprog_c_context_pointer' discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1273 |     ((__u64)(unsigned long)kprog_c_context_pointer((CTX), KPROG_ABI_KIND_XDP, __builtin_offsetof(struct xdp_md, FIELD)))
+      |                                                    ^~~~~
+c/../../x86/x86_sim_local_bpf.h:1289:34: note: in expansion of macro 'X86_SIM_L_XDP_POINTER_FIELD'
+ 1289 |                         RESULT = X86_SIM_L_XDP_POINTER_FIELD(__x86_xdp_ctx, data_meta);                 \
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1294:10: note: in expansion of macro 'X86_SIM_L_XDP_READ_DECL'
+ 1294 |     do { X86_SIM_L_XDP_READ_DECL(__x86_captured_xdp_value, BASE, OFF, WIDTH); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1470:25: note: in expansion of macro 'X86_SIM_L_XDP_READ_INTO'
+ 1470 |                         X86_SIM_L_XDP_READ_INTO(__x86_l_value,               \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1518:10: note: in expansion of macro 'X86_SIM_L_READ_MEM_VALUE_DECL'
+ 1518 |     do { X86_SIM_L_READ_MEM_VALUE_DECL(BASE_REG, AUX, IMM, WIDTH, STORE_DISP) \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:85:5: note: in expansion of macro 'X86_SIM_L_READ_MEM_VALUE_INTO'
+   85 |     X86_SIM_L_READ_MEM_VALUE_INTO(value,base,aux,imm,width,store_disp);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/../formal/c/Platform.h:82:50: note: expected 'const void *' but argument is of type 'volatile struct xdp_md *'
+   82 | extern void *kprog_c_context_pointer(const void *context, __u8 kind, __u32 offset);
+      |                                      ~~~~~~~~~~~~^~~~~~~
+c/X86Memory.c: In function 'kprog_x86_store_xmm0':
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:775:7: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  775 |       X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off,__x86_loss_width,__x86_loss_value); \
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1871:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1871 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:779:13: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  779 |             X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off+__x86_loss_i,1U,X86_SIM_L_UNSPECIFIED()); \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1871:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1871 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:775:7: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  775 |       X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off,__x86_loss_width,__x86_loss_value); \
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1874:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1874 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:779:13: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  779 |             X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off+__x86_loss_i,1U,X86_SIM_L_UNSPECIFIED()); \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:1874:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 1874 |                         X86_SIM_L_STACK_WRITE(                            \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:128:5: note: in expansion of macro 'X86_SIM_L_EXEC_STORE_XMM0'
+  128 |     X86_SIM_L_EXEC_STORE_XMM0(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c: In function 'kprog_x86_setcc_mem':
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:775:7: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  775 |       X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off,__x86_loss_width,__x86_loss_value); \
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:2857:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 2857 |                         X86_SIM_L_STACK_WRITE(                              \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:183:5: note: in expansion of macro 'X86_SIM_L_EXEC_SETCC_MEM'
+  183 |     X86_SIM_L_EXEC_SETCC_MEM(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:735:49: warning: initialization discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  735 |                         __u8 *__x86_stw_bytes = (ADDR); \
+      |                                                 ^
+c/../../x86/x86_sim_local_bpf.h:801:25: note: in expansion of macro 'X86_SIM_L_PRIVATE_BYTE_STORE'
+  801 |                         X86_SIM_L_PRIVATE_BYTE_STORE(                    \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:779:13: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_OWNED'
+  779 |             X86_SIM_L_STACK_WRITE_OWNED(__x86_loss_off+__x86_loss_i,1U,X86_SIM_L_UNSPECIFIED()); \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:809:10: note: in expansion of macro 'X86_SIM_L_STACK_WRITE_RAW'
+  809 |          X86_SIM_L_STACK_WRITE_RAW((OFF),(WIDTH),(VALUE)); } while(0)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+c/../../x86/x86_sim_local_bpf.h:2857:25: note: in expansion of macro 'X86_SIM_L_STACK_WRITE'
+ 2857 |                         X86_SIM_L_STACK_WRITE(                              \
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+c/X86Memory.c:183:5: note: in expansion of macro 'X86_SIM_L_EXEC_SETCC_MEM'
+  183 |     X86_SIM_L_EXEC_SETCC_MEM(dst,aux,imm);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from oracles/../c/../../x86/x86_sim_local_bpf.h:27,
+                 from oracles/../c/X86Pointer.h:8,
+                 from oracles/../c/X86Memory.h:3,
+                 from oracles/test_x86_memory_read_host.c:14:
+oracles/../c/../../x86/../formal/generated/x86_mem_access.h: In function 'kprog_x86_mem_load':
+oracles/../c/../../x86/../formal/generated/x86_mem_access.h:20:10: warning: implicit declaration of function '__builtin_memcpy_aligned'; did you mean '__builtin_assume_aligned'? [-Wimplicit-function-declaration]
+   20 |          __builtin_memcpy_aligned((void *)&observed,address,sizeof(TYPE),1); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+oracles/../c/../../x86/../formal/generated/x86_mem_access.h:35:9: note: in expansion of macro 'KPROG_X86_CLIGHT_LOAD_RETURN'
+   35 |         KPROG_X86_CLIGHT_LOAD_RETURN(__u8);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+oracles/test_x86_memory_read_host.c: At top level:
+oracles/test_x86_memory_read_host.c:35:6: warning: conflicting types for '__builtin_memcpy_aligned'; have 'void(void *, const void *, size_t,  size_t)' {aka 'void(void *, const void *, long unsigned int,  long unsigned int)'}
+   35 | void __builtin_memcpy_aligned(void *dst,const void *src,size_t size,size_t alignment)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+oracles/../c/../../x86/../formal/generated/x86_mem_access.h:20:10: note: previous implicit declaration of '__builtin_memcpy_aligned' with type 'void(void *, const void *, size_t,  size_t)' {aka 'void(void *, const void *, long unsigned int,  long unsigned int)'}
+   20 |          __builtin_memcpy_aligned((void *)&observed,address,sizeof(TYPE),1); \
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+oracles/../c/../../x86/../formal/generated/x86_mem_access.h:35:9: note: in expansion of macro 'KPROG_X86_CLIGHT_LOAD_RETURN'
+   35 |         KPROG_X86_CLIGHT_LOAD_RETURN(__u8);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+memory adapter=1
+memory reads=4868 handlers=0: fixed/indexed/disp/released-alias value
+memory adapter=1 exit=1

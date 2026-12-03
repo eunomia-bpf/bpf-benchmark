@@ -1,0 +1,145 @@
+diff --git a/kprog/formal/oracles/test_x86_inline_binding_host.c b/kprog/formal/oracles/test_x86_inline_binding_host.c
+index e27d591b57..48043c5563 100644
+--- a/kprog/formal/oracles/test_x86_inline_binding_host.c
++++ b/kprog/formal/oracles/test_x86_inline_binding_host.c
+@@ -49,7 +49,7 @@ int main(void)
+ 		for (unsigned i=0;i<16;i++) {
+ 			state.gpr_cells[i].value.ptr = (void *)(uintptr_t)(0x1020304050607080ULL ^ ((__u64)i*0x11223344556677ULL));
+ 			state.gpr_cells[i].tag = t;
+-			if (t==4) state.gpr_cells[i].value.ptr = (void *)&state.stack_mem.b[(i*7U)%X86_SIM_STACK_BYTES];
++			if (t==4) state.gpr_cells[i].value.ptr = (void *)(intptr_t)((__s64)((i*7U)%X86_SIM_STACK_BYTES)-X86_SIM_STACK_BYTES);
+ 		}
+ 		state.rsp.ptr = (void *)(intptr_t)-16;
+ 		state.native_stack_base = origins[oi];
+@@ -115,13 +115,14 @@ int main(void)
+ 		if (released) expected=0xfedcba9876543210ULL & (n==8?~0ULL:(1ULL<<(n*8))-1);
+ 		check(x86_sim_inline_stack_read(&binding,(__s64)index-64,width)==expected && stack_draws==released,"inline stack view/release binding");
+ 		__u8 tag=stack_tags[t]; void *pointer=(void *)(uintptr_t)0xfedcba9876543200ULL;
+-		int selected=!released && code==8 && !(index&7);
++		int selected=!released && (code==1 || code==2 || code==4 || code==8) && !(index&7);
++		int saved=selected && code==8 && tag!=X86_SIM_TAG_SCALAR && tag<X86_SIM_TAG_SPILLED_U8;
+ 		if (selected) {
+ 			binding.values[index/8].tag=&tag;
+-			binding.values[index/8].pointer=tag==4 ? &pointer : NULL;
++			binding.values[index/8].pointer=saved ? &pointer : NULL;
+ 		}
+ 		struct x86_sim_stack_value value=x86_sim_inline_stack_values_read(&binding,index,width);
+-		check(value.tag==(selected?tag:0) && value.pointer==(selected && tag==4?pointer:NULL),"inline lazy ghost references");
++		check(value.tag==(saved?tag:0) && value.pointer==(saved?pointer:NULL),"inline lazy ghost references");
+ 		check(tag==stack_tags[t] && pointer==(void *)(uintptr_t)0xfedcba9876543200ULL && !memcmp(&state,&before,sizeof(state)),"inline stack/fact full frame");
+ 		stack_cases++;
+ 	}
+diff --git a/kprog/formal/oracles/test_x86_memory_read_host.c b/kprog/formal/oracles/test_x86_memory_read_host.c
+index 5a7426cb0f..bebe36c45d 100644
+--- a/kprog/formal/oracles/test_x86_memory_read_host.c
++++ b/kprog/formal/oracles/test_x86_memory_read_host.c
+@@ -89,7 +89,9 @@ static void read_cases(void)
+         unsigned n=code; if (at+n>capacity) continue;
+         __s64 off=(__s64)at-capacity;
+         memset(&state,0x6b,sizeof(state));state.is_xdp=0;state.abi_kind=X86_SIM_ABI_KIND_RAW;
+-        state.gpr_cells[7].value.ptr=memory+256+at-3;state.gpr_cells[7].tag=tags[t];
++        state.gpr_cells[7].value.ptr=tags[t]==X86_SIM_TAG_STACK ?
++            (void *)(intptr_t)(off-3) : (void *)(memory+256+at-3);
++        state.gpr_cells[7].tag=tags[t];
+         state.gpr_cells[2].value.ptr=(void *)(intptr_t)1;state.gpr_cells[2].tag=0;
+         state.rsp.ptr=(void *)(intptr_t)(off+released);
+         __u64 aux=X86_MEM_AUX(indexed?2:X86_REG_NONE,indexed?1:0);
+@@ -97,7 +99,7 @@ static void read_cases(void)
+         memcpy(&initial,&state,sizeof(state));expected_source=memory+256+at;expected_size=n;
+         for (unsigned v=0;v<3;v++) {
+             choice=v==0?0:v==1?~0ULL:0xa1b2c3d4e5f60718ULL;reset();
+-            int replaced=indexed && tags[t]==4 && released;
++            int replaced=tags[t]==X86_SIM_TAG_STACK && released;
+             __u64 expected=replaced?choice & (n==8?~0ULL:(1ULL<<(8*n))-1):little(expected_source,n);
+             __u64 result=kprog_x86_read_mem_value(&state,tags[t]==4?&arena:NULL,facts,capacity,7,aux,imm,widths[wi],store);
+             check(result==expected && draws==(unsigned)replaced,"fixed/indexed/disp/released-alias value");
+@@ -127,7 +129,9 @@ static void handler_cases(void)
+         initial.rsp.ptr=(void *)(intptr_t)-64;
+         for (unsigned i=0;i<96;i++) bytes[i]=(__u8)(i*29+0x51);
+         for (unsigned i=0;i<8;i++) { fact_tags[i]=(i%3)?4:1;pointers[i]=bytes+8*i; }
+-        initial.gpr_cells[src].value.ptr=bytes+8;initial.gpr_cells[src].tag=tags[ti];
++        initial.gpr_cells[src].value.ptr=tags[ti]==X86_SIM_TAG_STACK ?
++            (void *)(intptr_t)(8-64) : (void *)(bytes+8);
++        initial.gpr_cells[src].tag=tags[ti];
+         initial.gpr_cells[2].value.ptr=(void *)(intptr_t)1;initial.gpr_cells[2].tag=0;
+         memcpy(initial_bytes,bytes,sizeof(bytes));memcpy(saved_tags,fact_tags,sizeof(fact_tags));memcpy(saved_pointers,pointers,sizeof(pointers));
+         unsigned n=widths[wi]?widths[wi]:8,reg=dst==16?255:dst;
+@@ -173,7 +177,7 @@ static void guarded(void)
+     if (!pid) {
+         struct sigaction a={0};a.sa_sigaction=fault;a.sa_flags=SA_SIGINFO;
+         if (sigemptyset(&a.sa_mask) || sigaction(SIGSEGV,&a,NULL)) _exit(2);
+-        state.gpr_cells[7].tag=4;state.gpr_cells[7].value.ptr=(void *)fault_address;
++        state.gpr_cells[7].tag=4;state.gpr_cells[7].value.ptr=(void *)(intptr_t)-64;
+         struct kprog_x86_arena arena={.b=(void *)fault_address};state.rsp.ptr=0;
+         expected_source=fault_address;expected_size=8;reset();
+         (void)kprog_x86_read_mem_value(&state,&arena,NULL,64,7,X86_MEM_AUX(2,0),~0ULL,8,0);_exit(3);
+@@ -266,7 +270,9 @@ static void xmm_cases(void)
+         state.gpr_cells[2].value.ptr=(void *)(intptr_t)1;state.gpr_cells[2].tag=0;
+         if (route==0) imm=(__u64)(off-sp-index);
+         else if (route==1) {
+-            state.gpr_cells[6].value.ptr=bytes+64+at-3;state.gpr_cells[6].tag=tags[ti];imm=3-index;
++            state.gpr_cells[6].value.ptr=tags[ti]==X86_SIM_TAG_STACK ?
++                (void *)(intptr_t)(off-3) : (void *)(bytes+64+at-3);
++            state.gpr_cells[6].tag=tags[ti];imm=3-index;
+         } else if (!store) imm=(__u64)(uintptr_t)(bytes+64+at-index);
+         else { imm=3;state.gpr_cells[2].value.ptr=(void *)((uintptr_t)(bytes+64+at)-3); }
+         state.xmm0_lo=0x81a2b3c4d5e6f708ULL;state.xmm0_hi=0x192a3b4c5d6e7f80ULL;
+@@ -328,7 +334,7 @@ static void xmm_faults(void)
+     check(p!=MAP_FAILED && mem!=MAP_FAILED && !mprotect(mem+page,page,PROT_NONE),"XMM prefix mappings");
+     for (unsigned store=0;store<2;store++) {
+         memset(p,0,sizeof(*p));memset(mem+page-8,0x35,8);
+-        p->state.abi_kind=X86_SIM_ABI_KIND_RAW;p->state.gpr_cells[6].value.ptr=mem+page-8;
++        p->state.abi_kind=X86_SIM_ABI_KIND_RAW;p->state.gpr_cells[6].value.ptr=(void *)(intptr_t)-16;
+         p->state.gpr_cells[6].tag=X86_SIM_TAG_STACK;
+         p->state.xmm0_lo=0x123456789abcdef0ULL;p->state.xmm0_hi=0xa1b2c3d4e5f60718ULL;
+         for (unsigned i=0;i<2;i++) { p->tags[i]=4;p->pointers[i]=mem; }
+@@ -385,7 +391,9 @@ static void conditional_cases(void)
+         state.cf=f&1;state.zf=(f>>1)&1;state.sf=(f>>2)&1;state.of=(f>>3)&1;state.pf=(f>>4)&1;
+         if (f>=32) { state.of=2;state.sf=255;state.pf=f==32?2:255;state.cf=255;state.zf=0; }
+         state.native_stack_base=0x100000;state.rsp.ptr=(void *)(intptr_t)sp;
+-        state.gpr_cells[6].value.ptr=bytes+64+at-disp-indexed;state.gpr_cells[6].tag=tag;
++        state.gpr_cells[6].value.ptr=tag==X86_SIM_TAG_STACK ?
++            (void *)(intptr_t)(off-disp-indexed) : (void *)(bytes+64+at-disp-indexed);
++        state.gpr_cells[6].tag=tag;
+         state.gpr_cells[2].value.ptr=(void *)(uintptr_t)(route==2?(uintptr_t)(bytes+64+at)-disp:1);state.gpr_cells[2].tag=0;
+         __u32 aux=op==0?cc:op==2?cc|(shifts[ci%4]<<8):
+             X86_MEM_AUX(indexed?2:X86_REG_NONE,0)|(n<<16)|((cc&255)<<24);
+@@ -396,16 +404,17 @@ static void conditional_cases(void)
+         if (rejected && dst==4) continue; /* Nonreturn probe below. */
+         choice=(f&1)?0x8192a3b4c5d6e7f9ULL:0x8192a3b4c5d6e7f8ULL;
+         for (unsigned i=0;i<512;i++) bytes[i]=(__u8)(i*29+0x57);
+-        for (unsigned i=0;i<47;i++) { ft[i]=4;fp[i]=bytes+i; }
++        for (unsigned i=0;i<47;i++) { ft[i]=4;fp[i]=(void *)(intptr_t)((__s64)i*8-capacity); }
+         memcpy(saved,bytes,sizeof(bytes));memcpy(saved_ft,ft,sizeof(ft));memcpy(saved_fp,fp,sizeof(fp));
+         memcpy(&initial,&state,sizeof(state));memcpy(&expected,&state,sizeof(state));reset();
+         __u64 truth=condition(cc,&state),value=0;unsigned physical=0;
+         if (op==0) value=kprog_x86_read_reg(&state,&arena,capacity,src,8,0);
+         if (op==1 && !rejected) {
+             value=little(bytes+64+at,n);physical=route!=0;
+-            if ((route==0 || (route==1 && tag==4 && indexed)) && off<sp) {
++            if ((route==0 || (route==1 && tag==4)) && off<sp) {
+                 value=choice & (n==8?~0ULL:(1ULL<<(8*n))-1);draws++;
+-            }
++            } else if ((route==0 || (route==1 && tag==4)) && n==8 && !(at%8))
++                value=state.native_stack_base+(__u64)off;
+         }
+         if (recovery) draws++;
+         if (op<2) {
+@@ -455,14 +464,15 @@ static void conditional_faults(void)
+     check(mem!=MAP_FAILED && s!=MAP_FAILED,"conditional guard mappings");
+     for (unsigned indexed=0;indexed<2;indexed++) {
+         memset(s,0x5a,sizeof(*s));s->abi_kind=X86_SIM_ABI_KIND_RAW;s->is_xdp=0;
+-        s->gpr_cells[6].tag=4;s->gpr_cells[6].value.ptr=(void *)((uintptr_t)mem-indexed);
++        s->gpr_cells[6].tag=4;s->gpr_cells[6].value.ptr=(void *)(intptr_t)-(__s64)indexed;
+         s->gpr_cells[2].tag=0;s->gpr_cells[2].value.ptr=(void *)1;memcpy(&initial,s,sizeof(initial));
+         pid_t pid=fork();check(pid>=0,"false CMOV fork");
+         if (!pid) {
+             struct sigaction a={0};a.sa_sigaction=fault;a.sa_flags=SA_SIGINFO;
+             if (sigemptyset(&a.sa_mask) || sigaction(SIGSEGV,&a,NULL)) _exit(2);
+             fault_address=expected_source=mem;expected_size=4;fault_draws=0;reset();
+-            kprog_x86_cmov_mem(s,NULL,NULL,0,0,6,4,X86_MEM_AUX(indexed?2:X86_REG_NONE,0)|(16U<<24),0);_exit(3);
++            struct kprog_x86_arena arena={.b=mem};
++            kprog_x86_cmov_mem(s,&arena,NULL,0,0,6,4,X86_MEM_AUX(indexed?2:X86_REG_NONE,0)|(16U<<24),0);_exit(3);
+         }
+         int status;check(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status),"false CMOV physical fault before release/condition");
+         check(!memcmp(s,&initial,sizeof(initial)),"false CMOV fault precedes 32-bit zero extension");

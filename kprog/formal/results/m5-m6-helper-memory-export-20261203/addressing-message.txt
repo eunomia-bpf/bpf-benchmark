@@ -1,0 +1,9 @@
+Package the complete Arm64Addressing Clight export within the build cap
+
+Route the 22844484-byte Arm64Addressing export through the existing sequential
+module packager after its monolithic build reaches the 8 GiB guard. The
+packaging receipt verifies reconstruction of all original declarations byte
+for byte. The C bodies, AST declarations and memory cap stay unchanged.
+
+Design: kprog/docs/design.md:71 requires a faithful target-ISA interpreter.
+The existing formal module packaging preserves the complete exported source AST.
