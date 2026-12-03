@@ -1,0 +1,137 @@
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index a41d18a0b0..b375d3b68b 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -112,17 +112,6 @@ static unsigned describe_helper_memory(Module &module) {
+                 id==BPF_FUNC_probe_read_user_str || id==BPF_FUNC_probe_read_kernel_str) &&
+                call->arg_size()==3 && call->getArgOperand(0)->getType()->isPointerTy() &&
+                call->getArgOperand(2)->getType()->isPointerTy()) {
+-      // A probe-read length is u32 in a 64-bit BPF argument register.
+-      // Widen its call operand explicitly so upper register bits are zero.
+-      if (call->getArgOperand(1)->getType()->isIntegerTy(32)) {
+-        IRBuilder<> builder(call);
+-        auto *length=builder.CreateZExt(call->getArgOperand(1),builder.getInt64Ty());
+-        SmallVector<Type *,3> arguments;
+-        for (auto &argument:call->args()) arguments.push_back(argument->getType());
+-        arguments[1]=length->getType();
+-        call->mutateFunctionType(FunctionType::get(call->getType(),arguments,false));
+-        call->setArgOperand(1,length);
+-      }
+       call->setMemoryEffects(MemoryEffects::inaccessibleOrArgMemOnly());
+       call->addParamAttr(0,Attribute::WriteOnly);
+       call->addParamAttr(0,Attribute::NoCapture);
+@@ -357,47 +346,6 @@ static unsigned widen_high_mask_compares(Module &module) {
+   }
+   return compares.size();
+ }
+-// The high-word test (a | b) < 2^32 bounds each operand separately.
+-// Keep that exact predicate as two scalar comparisons: the stock verifier
+-// propagates each comparison to its operand, whereas a comparison on the OR
+-// result only narrows the result. The empty high-word arm then retains the
+-// native nonzero divisor's range when its low word is used by a DIV32.
+-static unsigned split_or_high_word_predicates(Module &module) {
+-  SmallVector<ICmpInst *,16> compares;
+-  for (auto &function:module) for (auto &instruction:instructions(function)) {
+-    auto *compare=dyn_cast<ICmpInst>(&instruction);
+-    if (!compare || !compare->getOperand(0)->getType()->isIntegerTy(64)) continue;
+-    auto predicate=compare->getPredicate();
+-    if (predicate!=ICmpInst::ICMP_ULT && predicate!=ICmpInst::ICMP_UGE &&
+-        predicate!=ICmpInst::ICMP_ULE && predicate!=ICmpInst::ICMP_UGT) continue;
+-    auto *limit=dyn_cast<ConstantInt>(compare->getOperand(1));
+-    auto *joined=dyn_cast<BinaryOperator>(compare->getOperand(0));
+-    bool inclusive=predicate==ICmpInst::ICMP_ULE || predicate==ICmpInst::ICMP_UGT;
+-    if (!limit || limit->getZExtValue() != ((1ULL << 32) - inclusive) ||
+-        !joined || joined->getOpcode()!=Instruction::Or) continue;
+-    compares.push_back(compare);
+-  }
+-  for (auto *compare:compares) {
+-    auto *joined=cast<BinaryOperator>(compare->getOperand(0));
+-    auto *type=compare->getOperand(0)->getType();
+-    auto *signature=FunctionType::get(type,{type,type,type},false);
+-    // This scalar expression has the same value for every pair of input
+-    // words. Keeping the comparisons in one template prevents LLVM from
+-    // combining their equivalent conditions back into the OR comparison.
+-    auto *operation=InlineAsm::get(signature,
+-        "$0 = 0\nif $1 >= $3 goto +2\nif $2 >= $3 goto +1\n$0 = 1",
+-        "=&r,r,r,r",false);
+-    IRBuilder<> builder(compare);builder.SetCurrentDebugLocation(compare->getDebugLoc());
+-    auto *result=builder.CreateCall(operation,{joined->getOperand(0),
+-        joined->getOperand(1),ConstantInt::get(type,1ULL << 32)},"or_high_word_test");
+-    bool inverted=compare->getPredicate()==ICmpInst::ICMP_UGE ||
+-        compare->getPredicate()==ICmpInst::ICMP_UGT;
+-    compare->replaceAllUsesWith(builder.CreateICmp(inverted?ICmpInst::ICMP_EQ:ICmpInst::ICMP_NE,
+-        result,ConstantInt::get(type,0)));
+-    compare->eraseFromParent();
+-  }
+-  return compares.size();
+-}
+ // A PTR_TO_STACK operand cannot take part in any subtraction, in either
+ // position, and bounding the partner scalar does not help: the stock verifier
+ // refuses "scalar - stack_ptr", "stack_ptr - scalar" and "0 - stack_ptr"
+@@ -1370,7 +1318,6 @@ int main(int argc,char **argv) {
+   unsigned packet_values=reuse_packet_data_values(*module);
+   unsigned pointer_differences=anchor_pointer_differences(*module);
+   unsigned high_masks=widen_high_mask_compares(*module);
+-  unsigned or_high_words=split_or_high_word_predicates(*module);
+   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
+   if (verifyModule(*module,&errs())) return 1;
+   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
+@@ -1397,5 +1344,4 @@ int main(int argc,char **argv) {
+   errs()<<"stack pointer subtractions eliminated="<<stack_pointer_subtractions<<'\n';
+   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
+   errs()<<"high-mask compares widened="<<high_masks<<'\n';
+-  errs()<<"OR high-word predicates split="<<or_high_words<<'\n';
+ }
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 97e1779768..a8aaf89b36 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -774,8 +774,7 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
+ 			if ((REG) == X86_RSP) __x86_wr_cell.ptr = (void *)(long)((__u64)(long)__x86_wr_cell.ptr + __x86_native_stack_base); \
+ 			else if (__x86_wr_cell_tag == X86_SIM_TAG_STACK) { \
+ 				__u64 __x86_wr_stack_bits; \
+-				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr; \
+-				X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_wr_stack_bits); \
++				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr+__x86_native_stack_base; \
+ 				__x86_wr_cell.ptr = (void *)(long)__x86_wr_stack_bits; \
+ 			} \
+ 			KPROG_X86_WRITE_REG8(__x86_wr_cell, __x86_wr_cell_tag, \
+@@ -785,8 +784,7 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
+ 			if ((REG) == X86_RSP) __x86_wr_cell.ptr = (void *)(long)((__u64)(long)__x86_wr_cell.ptr + __x86_native_stack_base); \
+ 			else if (__x86_wr_cell_tag == X86_SIM_TAG_STACK) { \
+ 				__u64 __x86_wr_stack_bits; \
+-				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr; \
+-				X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_wr_stack_bits); \
++				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr+__x86_native_stack_base; \
+ 				__x86_wr_cell.ptr = (void *)(long)__x86_wr_stack_bits; \
+ 			} \
+ 			KPROG_X86_WRITE_REG16(__x86_wr_cell, __x86_wr_cell_tag, \
+@@ -1602,8 +1600,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+ 					__x86_l_base_ptr, (STORE_DISP) ?   \
+ 					x86_store_imm_disp(IMM) : x86_simm(IMM), \
+ 					__x86_l_read_mem_width, X86_SIM_TAG_ABI); \
+-			else __x86_l_value = X86_SIM_L_FIXED_LOAD_RAW( \
+-				__x86_l_base_ptr, __x86_l_disp, __x86_l_read_mem_width, X86_SIM_TAG_ABI); \
++			else __x86_l_value = (__u64)(long)X86_SIM_L_LOAD_PTR_ADDR(__x86_l_addr); \
+ 			break;                                           \
+ 		default:                                                 \
+ 			if (X86_MEM_AUX_INDEX(AUX) == X86_REG_NONE)       \
+@@ -1776,8 +1773,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+ 			if (X86_MEM_AUX_INDEX(AUX) == X86_REG_NONE)          \
+ 				__x86_l_ptr_value = (void *)(long)X86_SIM_L_FIXED_LOAD_RAW( \
+ 					__x86_l_base_ptr, x86_simm(IMM), __x86_l_mem_width, X86_SIM_TAG_ABI); \
+-			else __x86_l_ptr_value = (void *)(long)X86_SIM_L_FIXED_LOAD_RAW( \
+-				__x86_l_base_ptr, __x86_l_disp, __x86_l_mem_width, X86_SIM_TAG_ABI); \
++			else __x86_l_ptr_value = X86_SIM_L_LOAD_PTR_ADDR(__x86_l_addr); \
+ 			__x86_l_value = (__u64)(long)__x86_l_ptr_value; \
+ 			__x86_l_write_width = X86_WIDTH_64;              \
+ 			__x86_mv_write_pointer = (DST) != X86_RSP;       \
+@@ -3815,7 +3811,7 @@ x86_sim_divmod128(__u64 high, __u64 low, __u64 divisor)
+                 X86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_l_dividend % __x86_l_div, X86_WIDTH_16); \
+             } else if (KPROG_X86_DIV_ARM(__x86_l_width) == KPROG_X86_DIV_ARM_B32) { \
+                 __u64 __x86_l_dividend = ((__u64)(__u32)__x86_l_rdx << 32) | (__u32)__x86_l_rax; \
+-                __u32 __x86_l_div = X86_SIM_L_TRUNC32(__x86_l_divisor); \
++                __u32 __x86_l_div = (__u32)__x86_l_divisor; \
+                 if (__x86_l_div == 0 || (__u32)__x86_l_rdx >= __x86_l_div) \
+                     X86_SIM_L_DIVIDE_FAULT(); \
+                 X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_l_dividend / __x86_l_div, X86_WIDTH_32); \
