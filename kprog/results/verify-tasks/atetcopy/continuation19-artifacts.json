@@ -1,0 +1,28 @@
+{
+  "task": "atetcopy19",
+  "request": "post-3zovZd",
+  "application": "tetragon",
+  "source_commit": "2c9d2c9dc3a568742cf4d827bb38084b6af121cb",
+  "verify_tool_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "candidate_patch_sha256": "8d90af2073d63e74b37f70c60f3897702615e71fcff3c41edd3555c9738c3403",
+  "B_sha256": "d49be1bacf5191bb04b59ea0195da3920928026fd0b8b57c3eb4167ee8ca4e58",
+  "P_sha256": "036a4d7f10fec9af354797f2daf68c7847db5f3171723b63cb532a9a812f8c06",
+  "native_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f",
+  "metadata_sha256": "05ceccf6da6bdaa2fe9fd5bd8b70e124688fa7115e531785593cd0032c4d52cf",
+  "refusal": "R1 bitwise operator ^= on pointer prohibited",
+  "B_index": 4142,
+  "processed_instructions": 17209,
+  "stack_depth": 392,
+  "counts": {
+    "baseline": {
+      "accepted": 0,
+      "refused": 16
+    },
+    "this_step": {
+      "accepted": 0,
+      "refused": 1,
+      "not_loaded": 15
+    }
+  },
+  "classification": "unresolved faithful pointer-sign translation"
+}

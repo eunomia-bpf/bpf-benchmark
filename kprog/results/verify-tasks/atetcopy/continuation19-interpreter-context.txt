@@ -1,0 +1,54 @@
+kprog/arm64/arm64_sim_local_bpf.h
+2215: 		} else if (KPROG_ARM64_ADDS_HANDLED(OP)) {                          \
+2216: 			__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC);      \
+2217: 			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM),\
+2218: 				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width));\
+2219: 			__u64 __a64_l_result = 0;                         \
+2220: 			KPROG_ARM64_EXEC_ARITH_WRITEBACK(                 \
+2221: 				KPROG_ARM64_ARITH_FAMILY_ADD, __a64_l_result,\
+2222: 				__a64_n, __a64_z, __a64_c, __a64_v,         \
+2223: 				__a64_l_lhs, __a64_l_rhs, __a64_l_width,    \
+2224: 				ARM64_SIM_L_UNSUPPORTED_OPCODE());           \
+2225: 			ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width);\
+
+kprog/formal/generated/arm64_flag_handler.h
+8: #define KPROG_ARM64_EXEC_ARITH_WRITEBACK(FAMILY, RESULT, C_N, C_Z, C_C, C_V, LHS, RHS, WIDTH, UNSUPPORTED) \
+9: 	do { \
+10: 		switch (FAMILY) { \
+11: 		case KPROG_ARM64_ARITH_FAMILY_ADD: \
+12: 			(RESULT) = KPROG_ALU64_RESULT(ARM64_ALU_ADD, (LHS), (RHS), UNSUPPORTED); \
+13: 			KPROG_ARM64_SET_ADD_FLAGS((C_N), (C_Z), (C_C), (C_V), (LHS), (RHS), (WIDTH)); \
+14: 			break; \
+15: 		case KPROG_ARM64_ARITH_FAMILY_SUB: \
+
+kprog/formal/generated/arm64_flags.h
+4: #define KPROG_ARM64_SET_ADD_FLAGS(C_N, C_Z, C_C, C_V, LHS, RHS, WIDTH)   \
+5: 	do {                                                                \
+6: 		__u64 __kprog_a64_add_mask = KPROG_ARM64_WIDTH_MASK(WIDTH);  \
+7: 		__u64 __kprog_a64_add_sign = KPROG_ARM64_WIDTH_SIGN_MASK(WIDTH);\
+8: 		__u64 __kprog_a64_add_lhs = (LHS) & __kprog_a64_add_mask;    \
+9: 		__u64 __kprog_a64_add_rhs = (RHS) & __kprog_a64_add_mask;    \
+10: 		__u64 __kprog_a64_add_res =                              \
+11: 			(__kprog_a64_add_lhs + __kprog_a64_add_rhs) &       \
+12: 			__kprog_a64_add_mask;                                \
+13: 		(C_Z) = __kprog_a64_add_res == 0;                            \
+14: 		(C_N) = (__kprog_a64_add_res & __kprog_a64_add_sign) != 0;   \
+15: 		(C_C) = __kprog_a64_add_lhs >                                  \
+16: 			__kprog_a64_add_mask - __kprog_a64_add_rhs;          \
+17: 		(C_V) = (~(__kprog_a64_add_lhs ^ __kprog_a64_add_rhs) &      \
+18: 			 (__kprog_a64_add_lhs ^ __kprog_a64_add_res) &       \
+19: 			 __kprog_a64_add_sign) != 0;                         \
+20: 	} while (0)
+21: #define KPROG_ARM64_SET_SUB_FLAGS(C_N, C_Z, C_C, C_V, LHS, RHS, WIDTH)   \
+
+kprog/formal/generated/arm64_cond.h
+21: #define KPROG_ARM64_EVAL_COND_DECL(NAME, COND, N, Z, C, V, UNSUPPORTED) \
+22:     int NAME; \
+23:     if ((COND) == ARM64_COND_EQ) NAME=(Z); \
+24:     else if ((COND) == ARM64_COND_NE) NAME=(!(Z)); \
+25:     else if ((COND) == ARM64_COND_CS) NAME=(C); \
+26:     else if ((COND) == ARM64_COND_CC) NAME=(!(C)); \
+27:     else if ((COND) == ARM64_COND_MI) NAME=(N); \
+28:     else if ((COND) == ARM64_COND_PL) NAME=(!(N)); \
+29:     else if ((COND) == ARM64_COND_VS) NAME=(V); \
+30:     else if ((COND) == ARM64_COND_VC) NAME=(!(V)); \

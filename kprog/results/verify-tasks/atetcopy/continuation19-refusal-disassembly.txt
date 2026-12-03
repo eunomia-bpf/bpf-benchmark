@@ -1,0 +1,42 @@
+    4129:	b7 00 00 00 00 00 00 00	r0 = 0x0
+    4130:	05 00 02 00 00 00 00 00	goto +0x2 <LBB_END0_605>
+
+0000000000008118 <LBB_END0_604>:
+; LBB_END0_604():
+    4131:	b4 03 00 00 00 00 00 00	w3 = 0x0
+    4132:	7b 3a f8 fe 00 00 00 00	*(u64 *)(r10 - 0x108) = r3
+
+0000000000008128 <LBB_END0_605>:
+; LBB_END0_605():
+    4133:	07 01 00 00 fc 3f 00 00	r1 += 0x3ffc
+    4134:	57 07 00 00 ff 00 00 00	r7 &= 0xff
+; /var/tmp/kprog-tmp/atetcopy19/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-1f6bc88aa721ee87d71bb0cb9c8953e00e1f0f93d9cf192a57ee76a89d16f544-q31q2rgw/generated/trusted_arm64.bpf.c:2302
+    4135:	57 01 00 00 ff 3f 00 00	r1 &= 0x3fff
+; /var/tmp/kprog-tmp/atetcopy19/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-1f6bc88aa721ee87d71bb0cb9c8953e00e1f0f93d9cf192a57ee76a89d16f544-q31q2rgw/generated/trusted_arm64.bpf.c:2308
+    4136:	79 a4 c8 fe 00 00 00 00	r4 = *(u64 *)(r10 - 0x138)
+    4137:	0f 14 00 00 00 00 00 00	r4 += r1
+    4138:	7b 7a d0 fe 00 00 00 00	*(u64 *)(r10 - 0x130) = r7
+; /var/tmp/kprog-tmp/atetcopy19/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-1f6bc88aa721ee87d71bb0cb9c8953e00e1f0f93d9cf192a57ee76a89d16f544-q31q2rgw/generated/trusted_arm64.bpf.c:2311
+    4139:	0f 70 00 00 00 00 00 00	r0 += r7
+    4140:	bf 07 00 00 00 00 00 00	r7 = r0
+    4141:	bf 41 00 00 00 00 00 00	r1 = r4
+    4142:	a7 01 00 00 ff ff ff ff	r1 ^= -0x1
+    4143:	77 01 00 00 3f 00 00 00	r1 >>= 0x3f
+; /var/tmp/kprog-tmp/atetcopy19/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-1f6bc88aa721ee87d71bb0cb9c8953e00e1f0f93d9cf192a57ee76a89d16f544-q31q2rgw/generated/trusted_arm64.bpf.c:2314
+    4144:	15 01 01 00 00 00 00 00	if r1 == 0x0 goto +0x1 <LBB_END0_606>
+    4145:	06 00 00 00 e9 01 00 00	gotol +0x1e9 <LBB_END0_657>
+
+0000000000008190 <LBB_END0_606>:
+; LBB0_607():
+    4146:	c5 04 5c 00 00 00 00 00	if r4 s< 0x0 goto +0x5c <LBB_END0_619>
+
+0000000000008198 <LBB_END0_607>:
+; LBB0_608():
+; /var/tmp/kprog-tmp/atetcopy19/arm64_qemu_corpus_19700101_000003_665543-post-3zovZd/cache/.build-1f6bc88aa721ee87d71bb0cb9c8953e00e1f0f93d9cf192a57ee76a89d16f544-q31q2rgw/generated/trusted_arm64.bpf.c:2339
+    4147:	15 06 e4 01 00 00 00 00	if r6 == 0x0 goto +0x1e4 <LBB_END0_656>
+
+00000000000081a0 <LBB_END0_608>:
+; LBB0_609():
+    4148:	b7 01 00 00 00 00 00 00	r1 = 0x0
+    4149:	05 00 07 00 00 00 00 00	goto +0x7 <LBB_END0_610>
+

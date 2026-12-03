@@ -1,0 +1,40 @@
+4105: (79) r0 = *(u64 *)(r5 +8)       ; R0=scalar() R5=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+4106: (79) r3 = *(u64 *)(r10 -200)    ; R3=scalar(id=1153,smin=0,smax=umax=0xffffffffffffff,var_off=(0x0; 0xffffffffffffff)) R10=fp0 fp-200=scalar(id=1153,smin=0,smax=umax=0xffffffffffffff,var_off=(0x0; 0xffffffffffffff))
+4107: (bf) r4 = r3                    ; R3=scalar(id=1153,smin=0,smax=umax=0xffffffffffffff,var_off=(0x0; 0xffffffffffffff)) R4=scalar(id=1153,smin=0,smax=umax=0xffffffffffffff,var_off=(0x0; 0xffffffffffffff))
+4108: (77) r4 >>= 8                   ; R4=scalar(smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff))
+4109: (7b) *(u64 *)(r10 -264) = r4    ; R4=scalar(id=1154,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff)) R10=fp0 fp-264=scalar(id=1154,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff))
+4110: (57) r3 &= 65280                ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+4111: (15) if r3 == 0xb00 goto pc+8   ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+4112: (79) r4 = *(u64 *)(r10 -264)    ; R4=scalar(id=1154,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff)) R10=fp0 fp-264=scalar(id=1154,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff))
+4113: (54) w4 &= 255                  ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+4114: (26) if w4 > 0x9 goto pc+6      ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+4115: (b4) w5 = 1                     ; R5=1
+4116: (6c) w5 <<= w4                  ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R5=scalar()
+4117: (54) w5 &= 622                  ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=622,var_off=(0x0; 0x26e))
+4118: (56) if w5 != 0x0 goto pc+1     ; R5=0
+4119: (05) goto pc+1
+4121: (b4) w4 = 0                     ; R4=0
+4122: (15) if r3 == 0xb00 goto pc+2   ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+4123: (79) r3 = *(u64 *)(r10 -264)    ; R3=scalar(id=1155,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff)) R10=fp0 fp-264=scalar(id=1155,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff))
+4124: (bc) w4 = w3                    ; R3=scalar(id=1155,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4125: (54) w4 &= 255                  ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+4126: (16) if w4 == 0x0 goto pc+4     ; R4=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+4127: (16) if w4 == 0xa goto pc+1     ; R4=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+4128: (56) if w4 != 0x4 goto pc+4     ; R4=4
+4129: (b7) r0 = 0                     ; R0=0
+4130: (05) goto pc+2
+4133: (07) r1 += 16380                ; R1=scalar()
+4134: (57) r7 &= 255                  ; R7=0
+4135: (57) r1 &= 16383                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+4136: (79) r4 = *(u64 *)(r10 -312)    ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=144) R10=fp0 fp-312=map_value(map=process_call_he,ks=4,vs=25632,off=144)
+4137: (0f) r4 += r1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+4138: (7b) *(u64 *)(r10 -304) = r7    ; R7=0 R10=fp0 fp-304=0
+4139: (0f) r0 += r7                   ; R0=0 R7=0
+4140: (bf) r7 = r0                    ; R0=0 R7=0
+4141: (bf) r1 = r4                    ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+4142: (a7) r1 ^= -1
+R1 bitwise operator ^= on pointer prohibited
+verification time 20848 usec
+stack depth 392
+processed 17209 insns (limit 16777216) max_states_per_insn 4 total_states 349 peak_states 311 mark_read 0
+

@@ -600,3 +600,12 @@ refusal. Otherwise carry the original type through that translation and
 load only newly generated B. Cover all sixteen named requests before
 landing production changes. This session ends at one completed candidate
 and load. No external blocker remains.
+
+
+## atetcopy19
+
+Candidate12 was integrated with master 2c9d2c9dc3, preserving current comparison and copy handling. Fresh post-3zovZd generated once and loaded once in a separate Spark1 KVM guest. It refuses at B4142: R1 bitwise operator ^= on pointer prohibited, processed 17,209 instructions, stack 392. B4135 retains offset 0..16383. P0xb10 ADDS sets N; P0xb18 PL consumes !N; the interpreter add-flags and condition macros produce the sign calculation on the typed pointer. The continuation19 files retain native, interpreter, generated-source and refusing-state windows. No P-side classification is assigned.
+
+The named Tetragon baseline is 0 accepted / 16 refused. This step is 0 accepted / 1 refused / 15 not loaded. Verification-tool commit c6db3ef927932077af2c9cbe7b9507c483d222f9. All four generation source hashes pass. P proof SHA-256 remains 036a4d7f10fec9af354797f2daf68c7847db5f3171723b63cb532a9a812f8c06. The task guest powered down after load.status=0. Production changes landed: 0; test lines added: 0. The candidate was saved and the task worktree dropped through wt.sh. Raw output: /workspaces/kprog-raw/atetcopy19/.
+
+Next: use continuation19-candidate.patch, continuation19-generated-source-context.txt, continuation19-interpreter-context.txt, continuation19-native-context.txt and continuation19-refusal-disassembly.txt to preserve the native pointer sign/N/PL semantics within stock pointer rules. Generate a new B after that change; if post-3zovZd accepts, generate/load the other fifteen once each and land on cohort gain. Application/all-program master totals remain the coordinator census's responsibility.

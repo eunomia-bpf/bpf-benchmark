@@ -1,0 +1,29 @@
+     ad0: 528bcf08     	mov	w8, #0x5e78             // =24184
+     ad4: f8686ba8     	ldr	x8, [x29, x8]
+     ad8: b9400669     	ldr	w9, [x19, #0x4]
+     adc: 4b080129     	sub	w9, w9, w8
+     ae0: 11001129     	add	w9, w9, #0x4
+     ae4: 7100053f     	cmp	w9, #0x1
+     ae8: 54fff92b     	b.lt	0xa0c <do_action+0x8c4>
+     aec: 5287ff8a     	mov	w10, #0x3ffc            // =16380
+     af0: 7100a13f     	cmp	w9, #0x28
+     af4: 12001f39     	and	w25, w25, #0xff
+     af8: 0b0a0108     	add	w8, w8, w10
+     afc: 5280050a     	mov	w10, #0x28              // =40
+     b00: 1a8ab13d     	csel	w29, w9, w10, lt
+     b04: f94007ea     	ldr	x10, [sp, #0x8]
+     b08: 92403508     	and	x8, x8, #0x3fff
+     b0c: 8b080268     	add	x8, x19, x8
+     b10: b1024102     	adds	x2, x8, #0x90
+     b14: 8b190140     	add	x0, x10, x25
+     b18: 54fff745     	b.pl	0xa00 <do_action+0x8b8>
+     b1c: b6f800a2     	tbz	x2, #0x3f, 0xb30 <do_action+0x9e8>
+     b20: 7100213f     	cmp	w9, #0x8
+     b24: 540000e2     	b.hs	0xb40 <do_action+0x9f8>
+     b28: 2a1f03e8     	mov	w8, wzr
+     b2c: 1400000d     	b	0xb60 <do_action+0xa18>
+     b30: 2a1f03e1     	mov	w1, wzr
+     b34: aa1d03e2     	mov	x2, x29
+     b38: 94000000     	bl	0xb38 <do_action+0x9f0>
+     b3c: 17ffffb3     	b	0xa08 <do_action+0x8c0>
+     b40: 2a1f03e9     	mov	w9, wzr
