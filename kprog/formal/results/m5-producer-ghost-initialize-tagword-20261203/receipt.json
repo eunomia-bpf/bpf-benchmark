@@ -1,0 +1,132 @@
+{
+  "before_head": "09f79c8180737d8c62f662742718bef28bffb971",
+  "proof_commit": "52291414708d238a6781e6cfc2f7d6684c6e468e",
+  "production_commit": null,
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_lines": {
+    "added": 27,
+    "removed": 12
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations; not full-build counts",
+  "compiler_receipt": {
+    "start_head": "09f79c8180737d8c62f662742718bef28bffb971",
+    "source_hashes": {
+      "KProgFormal/ClightRefinement/X86ProducerGhostInitialize.lean": "acb9993a398c777863f29447cd99685dbbc63b5d5deb3074729ad5312081162e"
+    },
+    "source_patch_sha256": "3274b70c12265bacb4bebd937e79cdbd9be96fcee60242a087dd7ddee61c40c2",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "-o",
+      "/var/tmp/kprog-tmp/formal39/lean/KProgFormal/ClightRefinement/X86ProducerGhostInitialize.olean",
+      "KProgFormal/ClightRefinement/X86ProducerGhostInitialize.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1795219,
+    "memory_cutoff": false,
+    "seconds": 3.557445764541626,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "09f79c8180737d8c62f662742718bef28bffb971"
+  },
+  "queries": {
+    "start_head": "09f79c8180737d8c62f662742718bef28bffb971",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal39/PublicQueries.lean": "01c3e7c9d7528cc21162f28f59164e1253ccb82ef67f8b8ea969fdac60086d20"
+    },
+    "source_patch_sha256": "3274b70c12265bacb4bebd937e79cdbd9be96fcee60242a087dd7ddee61c40c2",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal39/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1789808,
+    "memory_cutoff": false,
+    "seconds": 3.4776663780212402,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "09f79c8180737d8c62f662742718bef28bffb971"
+  },
+  "closure_query_count": 22,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "completed_step": "seven-store ghost initializer composition and derived shared tag-word read",
+  "complete_task": false,
+  "next": "Start from kprog/formal/KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean. Its from_call theorem still uses InternalRun ge 613 and Fin 12: migrate it to the Step2 closure with star_trans abiRun.sound setupRun and seven ghost names, retaining ABI readbacks and all frame/access/frontier guarantees. Use X86ProducerGhostInitialize.tag_word_read with ghostReads 0 to obtain the shared numeric tag-word read for any allocated row-8 source. Carry that fact through the provider/setup consumers into X86ProducerHeaderViews and X86ProducerHeaderComplete. Then migrate remaining downstream drafts, run the full dependency scan and retained 1,317-query suite. Pointer-valued unsigned-long ADD remains at its imported boundary. Start with the formal39 artifact overlay at /var/tmp/kprog-tmp/formal39/lean and the formal39 run.py LEAN_PATH; raw scripts and logs are in this receipt directory.",
+  "boundary": "The relation is the imported Clight Step2 closure, which admits the original volatile builtins; InternalRun and InternalState are unchanged. The seven stores have 21 explicit transitions and surrounding context has 6+9; the closure carries no step-count index. The retained HeaderComplete prerequisites in the overlay are unchanged build artifacts. No complete dependency scan or full-suite result is claimed.",
+  "external_blockers": [],
+  "build_overlay": "/var/tmp/kprog-tmp/formal39/lean",
+  "prerequisite_artifacts": "resolved links to retained formal37/formal38 artifacts; GhostInitialize freshly compiled",
+  "failed_attempts": "v1 located Lean package-root overlay resolution; v2 initializer compiled after resolving prerequisite links; v3 added tag_word_read and compiled",
+  "diff_review": "Proof diff reviewed: one module, +27/-12; production +0/-0. List induction composes the actual store certificates and preserves earlier readbacks using derived local separation. Existing prefix/suffix InternalRun certificates are converted with their sound theorem. The tag read introduces no independent initialized-memory assumption: its premise is the row-zero read already returned by initialization. No new axiom, runtime check, source transformation or verifier change."
+}
