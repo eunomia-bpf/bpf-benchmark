@@ -1,0 +1,11 @@
+bpf_map__name b'x86_aux'
+bpf_map__type 2
+bpf_map__max_entries 256
+bpf_map__key_size 4
+bpf_map__value_size 8
+bpf_map__is_internal 0
+map ELF section: .maps SHT_PROGBITS flags 3
+This is a libbpf map-layout probe, not a generated request B or a kernel load.
+Frozen source requires: internal map; ARRAY; key_size=4; max_entries=1; .bss.kprog_stack scratch or readonly data.
+Probe has: non-internal ARRAY; key_size=4; max_entries=256; .maps SHT_PROGBITS with writable SHF_ALLOC.
+Source-path result: writable .maps does not satisfy the data-section gate, before the single-entry gate.
