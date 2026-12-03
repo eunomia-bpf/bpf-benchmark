@@ -1,0 +1,43 @@
+/workspaces/repository/kprog/formal/results/m5-shared-tagword-clear-boundary-20261203/ClearBoundary.lean:36:115: error: unsolved goals
+ce : CC.CompositeEnv
+⊢ Int.fdiv
+      (Int.fdiv
+          (Int.fdiv
+                    (128 +
+                        CC.alignof ce
+                            (CC.tarray
+                              (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value
+                                { attr_volatile := false, attr_alignas := none })
+                              6) *
+                          8 -
+                      1)
+                    (CC.alignof ce
+                        (CC.tarray
+                          (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value
+                            { attr_volatile := false, attr_alignas := none })
+                          6) *
+                      8) *
+                  (CC.alignof ce
+                      (CC.tarray
+                        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value
+                          { attr_volatile := false, attr_alignas := none })
+                        6) *
+                    8) +
+                CC.sizeof ce
+                    (CC.tarray
+                      (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value
+                        { attr_volatile := false, attr_alignas := none })
+                      6) *
+                  8 +
+              64 -
+            1)
+          64 *
+        64)
+      8 =
+    8
+'SharedTagWordClearBoundary.all_slot_primitives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTagWordClearBoundary.value_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTagWordClearBoundary.value_members' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTagWordClearBoundary.tagword_offset' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SharedTagWordClearBoundary.pointer_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTagWordClearBoundary.values_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
