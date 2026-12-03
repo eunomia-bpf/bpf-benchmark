@@ -388,13 +388,13 @@ private def countTest : CC.Expr :=
     (.Econst_int (0#32) CC.tint) CC.tint
 
 private def activeFlags : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_88 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_89 with
     | .Sifthenelse _ active _ => active | _ => .Sskip))
 
 /-- The original flag stage retains its active-count arm and parity continuation. -/
 theorem flags_source : flags =
     .Ssequence (.Sloop (.Sifthenelse countTest activeFlags .Sskip) .Sbreak)
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90 := rfl
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 := rfl
 
 /-- Zero effective count traverses the original flag loop and parity short circuit,
 preserving every byte of the caller heap and recording the real short-circuit write. -/
@@ -408,7 +408,7 @@ theorem zero_count_internal (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   all_goals
     simp +decide [steps, InternalPath, InternalState, CC.doStep,
        CC.typeof,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91,
       CC.doEvalExpr, countTest, zero, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
       CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
       CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.boolVal, CC.Cop.classifyBool,

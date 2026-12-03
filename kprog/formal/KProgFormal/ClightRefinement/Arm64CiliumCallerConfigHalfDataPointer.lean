@@ -43,11 +43,11 @@ theorem source : Arm64CiliumCallerConfigHalfDataSelect.fallback =
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq setResult (.Kloop1 body .Sbreak (.Kseq .Sbreak k))
 private noncomputable def pointerEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
-  let a := le.set ___a64_l_reg__209 (.Vlong (9#64))
-  let b := a.set _t'13038 (.Vptr cell 0)
-  let c := b.set _t'13039 (.Vptr src 0)
-  let d := c.set _t'1389 (.Vptr src 0)
-  (d.set _t'1389 (.Vptr src 0)).set ___a64_mrd_pointer__27 (.Vptr src 0)
+  let a := le.set ___a64_l_reg__214 (.Vlong (9#64))
+  let b := a.set _t'13222 (.Vptr cell 0)
+  let c := b.set _t'13223 (.Vptr src 0)
+  let d := c.set _t'1397 (.Vptr src 0)
+  (d.set _t'1397 (.Vptr src 0)).set ___a64_mrd_pointer__27 (.Vptr src 0)
 noncomputable def resultEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
   ((pointerEnv le cell src).set ___kprog_a64_lb_addr__20 (.Vptr src 0)).set ___kprog_a64_lb_width__20 (.Vint (2#32))
 
@@ -61,15 +61,15 @@ theorem source_cell : Arm64CiliumCallerUnit.prog.prog_comp_env.get _arm64_sim_gp
 private theorem pointer_layout : CC.unionFieldOffset world.genv_cenv _ptr cellComposite.co_members = .OK (0,.Full) := by rfl
 private noncomputable abbrev tableExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_cells (CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
-    (.Ecast (.Etempvar ___a64_l_reg__209 CC.tulong) CC.tuchar)
+    (.Ecast (.Etempvar ___a64_l_reg__214 CC.tulong) CC.tuchar)
     (CC.tptr (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))) (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr))
 private noncomputable abbrev valueExpr : CC.Expr := .Efield
-  (.Ederef (.Etempvar _t'13038 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+  (.Ederef (.Etempvar _t'13222 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
     (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)
 private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 72 = some (.Vptr cell 0))
-    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__209 = some (.Vlong (9#64))) :
+    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__214 = some (.Vlong (9#64))) :
     CC.doEvalExpr world e le memory tableExpr = some (.Vptr cell 0) := by
   simp only [tableExpr,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,reg]
   change CC.Mem.load .Mint64 memory table 72 = _
@@ -77,7 +77,7 @@ private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bloc
 private theorem pointer_value
     (cell_lookup : world.genv_cenv.get _arm64_sim_gpr = some cellComposite) (e : CC.Env) (memory : CC.Mem) (cell src : CC.Block)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr src 0))
-    (le : CC.TempEnv) (read : le.get _t'13038 = some (.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'13222 = some (.Vptr cell 0)) :
     CC.doEvalExpr world e le memory valueExpr = some (.Vptr src 0) := by
   simp only [valueExpr,CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -86,13 +86,13 @@ private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr world e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 9) CC.tuint) CC.tulong) =
       some (.Vlong (9#64)) := rfl
 private theorem eq_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__209 = some (.Vlong (9#64))) :
-    CC.doEvalExpr world e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__209 CC.tulong)
+    (read : le.get ___a64_l_reg__214 = some (.Vlong (9#64))) :
+    CC.doEvalExpr world e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__214 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]; rfl
 private theorem lt_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__209 = some (.Vlong (9#64))) :
-    CC.doEvalExpr world e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__209 CC.tulong)
+    (read : le.get ___a64_l_reg__214 = some (.Vlong (9#64))) :
+    CC.doEvalExpr world e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__214 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint) = some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,read]; rfl
 private theorem cast_pointer (src : CC.Block) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident)

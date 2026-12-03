@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Deallocation
 import KProgFormal.ClightRefinement.StepEquations
 import KProgFormal.ClightRefinement.InternalExecution
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 def ge : CC.CGenv := Binding.ge
@@ -301,3 +303,5 @@ theorem initialize_caches (m before : CC.Mem) (k : CC.Cont) (le : CC.TempEnv)
   initialize_caches_bound ge m before k le access
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end
