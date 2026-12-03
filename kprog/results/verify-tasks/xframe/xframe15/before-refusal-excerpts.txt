@@ -1,0 +1,54 @@
+post-EFJCpH
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=283
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -744) = r0
+invalid write to stack R10 off=-744 size=8
+verification time 145112 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+post-Gx6qG2
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=285
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -1216) = r0
+invalid write to stack R10 off=-1216 size=8
+verification time 101419 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+post-MtIuQx
+216: (15) if r7 == 0x0 goto pc+1      ; R7=map_value(map=event_data_map,ks=4,vs=32536)
+217: (05) goto pc+1
+219: (18) r6 = 0xffff8af10698fd30     ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=360)
+221: (18) r2 = 0xffff8af10698fd30     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=360)
+223: (07) r2 += 360                   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=360,off=360)
+224: (0f) r2 += r8                    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=360,off=52) R8=-308
+225: (18) r1 = 0xffff8af1069f4800     ; R1=map_ptr(map=config_map,ks=4,vs=272)
+227: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=13,map=config_map,ks=4,vs=272)
+228: (7b) *(u64 *)(r10 -520) = r0
+invalid write to stack R10 off=-520 size=8
+verification time 213869 usec
+stack depth 504
+processed 203 insns (limit 16777216) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+
+post-cFmuAG
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=282
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -544) = r0
+invalid write to stack R10 off=-544 size=8
+verification time 94614 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

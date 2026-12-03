@@ -64,3 +64,9 @@ representation is specified, generate the five named pilots from
 `/workspaces/kprog-raw/xframe14/pilots.tsv`, compare changed B with retained B,
 and perform each changed B's first stock-checker load. Pilot gains unlock the
 60-request cohort. Raw evidence: `/workspaces/kprog-raw/xframe14/`.
+
+
+## Single-entry per-CPU auxiliary storage (xframe15)
+
+The [progress receipt](xframe15/result.md) records the per-CPU layout, the first
+changed-B load, and the continuing pilot generation and load PIDs.

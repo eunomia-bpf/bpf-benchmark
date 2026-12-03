@@ -1,0 +1,61 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 8504cbbce3..1248316e3d 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -20,6 +20,32 @@
+  * layout lets the compiler scalarize each ghost cell before lowering loops. */
+ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #ifdef X86_SIM_STACK_VALUE_WORDS
++#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
++#define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
++    do { __u64 __x86_nb_w = (WORD); \
++         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
++         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
++         (WORD) = __x86_nb_w; } while (0)
++#if defined(__bpf__) && !defined(X86_SIM_USE_STATE_STRUCT)
++/* Each possible CPU owns a slot in the loader's single internal ARRAY.
++ * The target x86 verification kernel config supplies the slot count. */
++#define X86_SIM_MAX_CPUS 8192U
++#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
++#define X86_SIM_L_SV_FIELD(I) void *pointer_##I;
++struct x86_sim_aux_slot {
++    X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_FIELD)
++    __u64 tagwords[X86_SIM_L_SV_TAGWORDS];
++};
++static struct x86_sim_aux_slot __x86_sim_aux_arena[X86_SIM_MAX_CPUS]
++    SEC(".bss.kprog_stack");
++#define X86_SIM_L_SV_PTR(I) (__x86_stack_aux->pointer_##I)
++#define __x86_stack_value_tagw (__x86_stack_aux->tagwords)
++#define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
++#define X86_SIM_L_DECLARE_STACK_VALUES() \
++    __u32 __x86_aux_cpu = bpf_get_smp_processor_id() & (X86_SIM_MAX_CPUS - 1U); \
++    struct x86_sim_aux_slot *__x86_stack_aux = &__x86_sim_aux_arena[__x86_aux_cpu]; \
++    __builtin_memset(__x86_stack_aux, 0, sizeof(*__x86_stack_aux))
++#else
+ #define X86_SIM_L_SV_PTR_NAME_(I) __x86_stack_value_ptr_##I
+ #define X86_SIM_L_SV_PTR(I) X86_SIM_L_SV_PTR_NAME_(I)
+ /* The B frame is 512 bytes. A cell keeps its pointer in one frame slot (a
+@@ -28,20 +54,15 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+  * with copies at every join. Tag words are written whole. */
+ /* Tags are below 16: a word holds sixteen of them. A tag word is updated
+  * whole, so a tag known on a path stays a known verifier value. */
+-#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
+-#define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
+-    do { __u64 __x86_nb_w = (WORD); \
+-         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
+-         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
+-         (WORD) = __x86_nb_w; } while (0)
+ #define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+-#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+-#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+ #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+     __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
++#endif
++#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
++#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+ #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
+ #else
+ #define X86_SIM_L_SV_TAG(I) __x86_stack_value_tags[(I)]

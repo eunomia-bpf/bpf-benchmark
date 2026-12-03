@@ -1,0 +1,51 @@
+Loader source revision: 99c2e2efcbefc20248dc87b8a0ad4e619f5a29bc
+2747:                 const bool scratch = data_name && !std::strcmp(data_name, ".bss.kprog_stack");
+2748:                 if (data_section.sh_type != (scratch ? SHT_NOBITS : SHT_PROGBITS) ||
+2749:                     (data_section.sh_flags & (SHF_ALLOC | SHF_WRITE | SHF_EXECINSTR)) !=
+2750:                         (scratch ? SHF_ALLOC | SHF_WRITE : SHF_ALLOC))
+2751:                     fail("defined source proof relocation is not readonly data or private stack scratch");
+2752:                 bpf_map *data_map = nullptr, *candidate;
+2753:                 btf *types = bpf_object__btf(object);
+2754:                 if (!types) fail("readonly source proof lacks BTF");
+2755:                 bpf_object__for_each_map(candidate, object) {
+2756:                     const auto *type = btf__type_by_id(types, bpf_map__btf_value_type_id(candidate));
+2757:                     if (!type || btf_kind(type) != BTF_KIND_DATASEC) continue;
+2758:                     const char *map_section = btf__name_by_offset(types, type->name_off);
+2759:                     if (!data_name || !map_section || std::strcmp(data_name, map_section)) continue;
+2760:                     if (data_map) fail("ambiguous readonly proof section");
+2761:                     data_map = candidate;
+2762:                 }
+2763:                 if (!data_map || !bpf_map__is_internal(data_map) ||
+2764:                     !!(bpf_map__map_flags(data_map) & BPF_F_RDONLY_PROG) != !scratch ||
+2765:                     bpf_map__type(data_map) != BPF_MAP_TYPE_ARRAY ||
+2766:                     bpf_map__key_size(data_map) != sizeof(uint32_t) || bpf_map__max_entries(data_map) != 1)
+2767:                     fail("defined proof relocation lacks a readonly single-value map");
+2768:                 if (!data_fds.contains(symbol.st_shndx)) {
+2769:                     size_t length = 0;
+2770:                     const void *initial = bpf_map__initial_value(data_map, &length);
+2771:                     if ((!scratch && !initial) || length != data_section.sh_size || length != bpf_map__value_size(data_map))
+2772:                         fail("readonly proof map extent differs from ELF section");
+2773:                     if (btf__fd(types) < 0) {
+2774:                         const int err = btf__load_into_kernel(types);
+2775:                         if (err) fail("load readonly proof BTF: " + libbpf_error_string(err));
+2776:                     }
+2777:                     bpf_map_create_opts opts{}; opts.sz = sizeof(opts);
+2778:                     opts.map_flags = bpf_map__map_flags(data_map); opts.btf_fd = btf__fd(types);
+2779:                     opts.btf_key_type_id = bpf_map__btf_key_type_id(data_map);
+2780:                     opts.btf_value_type_id = bpf_map__btf_value_type_id(data_map);
+2781:                     auto fd = std::make_unique<ScopedFd>(bpf_map_create(BPF_MAP_TYPE_ARRAY,
+2782:                         bpf_map__name(data_map), sizeof(uint32_t), length, 1, &opts));
+2783:                     if (fd->get() < 0) fail("create readonly source proof map: " + std::string(std::strerror(errno)));
+
+ARRAY map value_size check (kernel/bpf/arraymap.c):
+74: 	/* avoid overflow on round_up(map->value_size) */
+75: 	if (attr->value_size > INT_MAX)
+76: 		return -E2BIG;
+77: 	/* percpu map value size is bound by PCPU_MIN_UNIT_SIZE */
+78: 	if (percpu && round_up(attr->value_size, 8) > PCPU_MIN_UNIT_SIZE)
+79: 		return -E2BIG;
+80: 
+81: 	return 0;
+
+Target kernel config sha256: 0b75fe318542db6698950f2b2ce5163e867118317fe61c538c4e7de7a1357163
+CONFIG_NR_CPUS=8192
