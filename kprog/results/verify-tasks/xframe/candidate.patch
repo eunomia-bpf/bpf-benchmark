@@ -1,0 +1,18 @@
+diff --git a/kprog/x86/trusted_specializer.py b/kprog/x86/trusted_specializer.py
+index 166a7c0d32..22fb459acc 100644
+--- a/kprog/x86/trusted_specializer.py
++++ b/kprog/x86/trusted_specializer.py
+@@ -28,10 +28,10 @@ _SPEC.loader.exec_module(gen)
+ # Generated functions can exhaust memory in Clang's warning CFG analysis
+ # before code generation. -w skips that diagnostic-only analysis; syntax
+ # errors and the optimization/code-generation flags remain unchanged.
+-# B is analyzed, never executed. O1 avoids the superlinear O3/GVN compile on
+-# large dispatchers. Keep -g: g0/line-tables omit the BTF map extern types that
++# B is analyzed, never executed. O2 shortens auxiliary lifetimes before BPF
++# frame allocation. Keep -g: g0/line-tables omit the BTF map extern types that
+ # libbpf needs to open B. Final native LTO has its independent O3 below.
+-COMPILE_FLAGS = ["-w", "-g", "-O1", "-mcpu=v4", "-target", "bpf",
++COMPILE_FLAGS = ["-w", "-g", "-O2", "-mcpu=v4", "-target", "bpf",
+                  "-mllvm", "-bpf-stack-size=4096", "-D__TARGET_ARCH_x86",
+                  "-I", ROOT / "vendor/libbpf/include/uapi", "-I", ROOT / "vendor/libbpf/src",
+                  "-I", "/usr/include/x86_64-linux-gnu"]

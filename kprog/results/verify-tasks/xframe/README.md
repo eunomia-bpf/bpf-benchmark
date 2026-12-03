@@ -1,0 +1,17 @@
+# xframe first candidate
+
+Generation source: `e0c678616dc8a1dcefbd5347e945d01896bc792e` plus `candidate.patch` (one production file, 3 additions and 3 deletions). Verification tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`. Raw run: `/workspaces/kprog-raw/xframe/candidate1/`. The candidate changes verification-side Clang from O1 to O2. It follows `kprog/docs/design.md`: "simulator 在编译期针对这份数据做特化。"
+
+| Application | Named | Before accepted | Before refused | Before generation errors | Fresh generated | Fresh accepted | Fresh refused | Remaining |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| tetragon | 51 | 0 | 50 | 1 | 0 | 0 | 0 | 51 |
+| tracee | 9 | 0 | 9 | 0 | 1 | 0 | 1 | 8 |
+| Total | 60 | 0 | 59 | 1 | 1 | 0 | 1 | 59 |
+
+`post-039emL`: before, refused at B1, `invalid write to stack R10 off=-552 size=8`, 2 processed instructions. Fresh O2 B: refused at B2, `invalid write to stack R10 off=-560 size=8`, 3 processed instructions, reported stack depth 496. Generation completed in 140.4 seconds. `programs.tsv` records all named requests and distinguishes the 59 remaining requests from the one newly loaded B.
+
+The first guest attempt stopped during map creation with `KeyError: binary_filter_version`; it reached no verifier load. The completed attempt used `/workspaces/kprog-raw/verify-baseline-20261202/inner/`, the retained application inner-map shapes. Its loader JSON records `refused`; guest exit 0 records completion of the loader harness. `vlog-summary.tsv` was read before the register/instruction excerpt in `refusal-excerpt.txt`.
+
+The O2-only candidate supplies no acceptance gain and is saved rather than landed. Master production code and its application counts remain unchanged by this task. No performance run was performed.
+
+Next: create a new xframe task worktree at master and port the auxiliary-cell liveness reduction from `db3677492b` to the x86 generator. Start from the current `kprog/x86/micro-prog/x86_abi.py` read/write/CFG analysis, `kprog/x86/micro-prog/generate_micro_sim_proofs.py` stack-value enumeration, and `kprog/x86/x86_sim_local_bpf.h` saved-value declarations and tag updates. Preserve unknown-alias coverage and native bytes. Use `/workspaces/kprog-raw/xframe/requests.tsv` for the 60 named requests and `/workspaces/kprog-raw/xframe/before.tsv` plus `before-vlog.tsv` for retained baselines. Generate fresh B after the source change and load each once. Land only with gains and no accepted loss among the named programs.
