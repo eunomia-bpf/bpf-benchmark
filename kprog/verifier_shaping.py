@@ -1444,6 +1444,20 @@ class Arm64RangeProvenance:
                                   f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({self.isa.reg_const(dst)}, __a64_select_value, ARM64_WIDTH_32);',
                                   '\t}'])
                     return True
+        # Plain full-width ADD is commutative. Carry a pointer held in
+        # the second source through the same existing pointer-add operation.
+        if (insn.mnemonic == 'add' and len(insn.operands) == 3
+                and all(r.startswith('x') and r[1:].isdigit() for r in insn.operands)):
+            dst, lhs, rhs = map(self.isa.reg_const, insn.operands)
+            lines.extend([
+                f'	/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
+                f'	if (ARM64_SIM_L_REG_TAG({lhs}) == ARM64_SIM_TAG_SCALAR &&',
+                f'	    ARM64_SIM_L_REG_TAG({rhs}) != ARM64_SIM_TAG_SCALAR)',
+                f'		ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, {dst}, {rhs}, {lhs}, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);',
+                '	else',
+                f'		ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, {dst}, {lhs}, {rhs}, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);',
+            ])
+            return True
         return False
 
 
