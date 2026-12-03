@@ -1,0 +1,9 @@
+# Next step
+
+Create the next xhelparg task worktree with coordinator/wt.sh. Start from kprog/x86/x86_sim_inline.h:x86_sim_inline_fault_load and kprog/x86/x86_sim_local_bpf.h:X86_SIM_L_DECLARE_REG, X86_SIM_L_READ_REG_WIDTH_SHIFT_INTO, X86_SIM_L_MEM_READ_SRC, and X86_SIM_L_READ_RECOVERY_AT_INTO. Preserve the existing RSP-specific private-stack route by making fault_load return 0 when base==X86_RSP, alongside its existing typed-route exclusions. Follow design.md's faithful interpreter specialization and explicit fault-behavior lowering. Inspect aliases separately if the new logs expose them.
+
+The selected 62 requests are ready at /workspaces/kprog-raw/xhelparg/requests.tsv. Generate fresh B from the changed worktree with kprog/verify/gen.py; use a new output directory so retained gen.json files cannot suppress generation. Perform the assigned per-program stock-verifier batch once per new B (six concurrent loads, one 3G guest), preserving every verdict. Record the exact candidate and verification-tool commit. Land through wt.sh only after gains with none accepted among this problem's programs lost. Census supplies application-wide totals.
+
+Start evidence: programs.tsv and post-13aOPX-helper-context.txt / post-13aOPX-native-context.txt here; /workspaces/kprog-raw/xhelparg/diagnosis.json contains all request identities and reconstructed source excerpts. Tracee post-0s5bPG reaches a key pointer of 52 at B3629; post-p5bwh4 reloads its key through a probe read at B1037 before B1043; post-MbcWYu computes its probe-read destination from R7=0 at B27298. Keep these distinct paths visible when assessing the candidate.
+
+No infrastructure blocker was observed. This session ends at the requested diagnosis boundary; production changes and all 62 candidate loads remain for the next session.

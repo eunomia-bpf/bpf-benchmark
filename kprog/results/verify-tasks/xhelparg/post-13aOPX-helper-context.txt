@@ -1,0 +1,41 @@
+3587: (bc) w1 = w1                    ; R1=0xffffff81
+3588: (b4) w3 = 127                   ; R3=127
+3589: (26) if w2 > 0x7e goto pc+2     ; R2=0
+3590: (bc) w3 = w5                    ; R3=0 R5=0
+3591: (bc) w3 = w3                    ; R3=0
+3592: (b4) w4 = 0                     ; R4=0
+3593: (a6) if w2 < 0x7f goto pc+2     ; R2=0
+3596: (bc) w1 = w5                    ; R1=0 R5=0
+3597: (bc) w1 = w1                    ; R1=0
+3598: (bf) r2 = r5                    ; R2=0 R5=0
+3599: (67) r2 <<= 32                  ; R2=0
+3600: (77) r2 >>= 32                  ; R2=0
+3601: (b4) w6 = 255                   ; R6=255
+3602: (25) if r2 > 0xfe goto pc+1     ; R2=0
+3603: (bc) w6 = w1                    ; R1=0 R6=0
+3604: (7b) *(u64 *)(r10 -360) = r4    ; R4=0 R10=fp0 fp-360=0
+3605: (7b) *(u64 *)(r10 -328) = r3    ; R3=0 R10=fp0 fp-328=0
+3606: (79) r1 = *(u64 *)(r10 -336)    ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R10=fp0 fp-336=map_value(map=process_call_he,ks=4,vs=25632,off=25616)
+3607: (63) *(u32 *)(r1 +0) = r6       ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R6=0
+3608: (7b) *(u64 *)(r10 -312) = r7    ; R7=0 R10=fp0 fp-312=0
+3609: (7b) *(u64 *)(r10 -368) = r5    ; R5=0 R10=fp0 fp-368=0
+3610: (65) if r7 s> 0xffffffff goto pc+29     ; R7=0
+3640: (b7) r3 = -280                  ; R3=-280
+3641: (0f) r3 += r8                   ; R3=scalar() R8=scalar(id=49)
+3642: (07) r3 += 16                   ; R3=scalar()
+3643: (7a) *(u64 *)(r10 -8) = 0       ; R10=fp0 fp-8=0
+3644: (bf) r1 = r10                   ; R1=fp0 R10=fp0
+3645: (07) r1 += -8                   ; R1=fp-8
+3646: (b7) r2 = 8                     ; R2=8
+3647: (85) call bpf_probe_read_kernel#113     ; R0=scalar() fp-8=mmmmmmmm
+3648: (79) r1 = *(u64 *)(r10 -8)      ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+3649: (15) if r0 == 0x0 goto pc+1     ; R0=scalar(umin=1)
+3650: (b7) r1 = 0                     ; R1=0
+3651: (bf) r2 = r6                    ; R2=0 R6=0
+3652: (bf) r3 = r7                    ; R3=0 R7=0
+3653: (85) call bpf_probe_read_user#112
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 20381 usec
+stack depth 400
+processed 4937 insns (limit 16777216) max_states_per_insn 4 total_states 93 peak_states 93 mark_read 0
+
