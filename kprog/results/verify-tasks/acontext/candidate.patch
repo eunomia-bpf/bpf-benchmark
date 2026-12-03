@@ -1,0 +1,35 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 594b40fec8..e24a48ae93 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -1357,6 +1357,21 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+     ({ __u64 __a64_context_result; \
+        ARM64_SIM_L_SKB_READ_INTO(__a64_context_result, (BASE), (OFF), (WIDTH)); \
+        __a64_context_result; })
++#if defined(__bpf__) || defined(__BPF__)
++/* Target arm64 sk_buff.mark/u32 and tc_index/u16 use the matching public
++ * context stores. The native-width value has already been truncated. */
++#define ARM64_SIM_L_SKB_NATIVE_STORE(ADDR, CTX_OFF, WIDTH, VALUE) \
++ do { if (__builtin_constant_p(CTX_OFF) && (CTX_OFF) == 168 && (WIDTH) == 4) \
++       ARM64_SIM_L_SKB_STORE_ACCESS(32, __a64_sim_helper_ctx, \
++           __builtin_offsetof(struct __sk_buff, mark), (VALUE)); \
++      else if (__builtin_constant_p(CTX_OFF) && (CTX_OFF) == 134 && (WIDTH) == 2) \
++       ARM64_SIM_L_SKB_STORE_ACCESS(32, __a64_sim_helper_ctx, \
++           __builtin_offsetof(struct __sk_buff, tc_index), (VALUE)); \
++      else ARM64_SIM_L_STORE_ADDR((ADDR), (WIDTH), (VALUE)); } while (0)
++#else
++#define ARM64_SIM_L_SKB_NATIVE_STORE(ADDR, CTX_OFF, WIDTH, VALUE) \
++    ARM64_SIM_L_STORE_ADDR((ADDR), (WIDTH), (VALUE))
++#endif
+ #define ARM64_SIM_L_SKB_WRITE(BASE, OFF, WIDTH, VALUE) \
+  do { __s64 __a64_sw_off; ARM64_SIM_L_SKB_OFFSET_INTO(__a64_sw_off, (BASE), (OFF)); \
+       __u64 __a64_sw_value=KPROG_ARM64_APPLY_WIDTH((VALUE),(WIDTH)); \
+@@ -1364,7 +1379,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+        __s64 __a64_sw_ctx_off=__a64_sw_off-ARM64_SKB_CB_OFF+__builtin_offsetof(struct __sk_buff,cb); \
+        ARM64_SIM_L_SKB_CB_WRITE(__a64_sim_helper_ctx,__a64_sw_ctx_off,(WIDTH),__a64_sw_value); \
+       } else { void *__a64_sw_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_sw_pointer, (BASE)); \
+-          ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_sw_pointer+(OFF),(WIDTH),__a64_sw_value); } \
++          ARM64_SIM_L_SKB_NATIVE_STORE((__u8 *)__a64_sw_pointer+(OFF),__a64_sw_off,(WIDTH),__a64_sw_value); } \
+  } while (0)
+ 
+ /* The generic memory dispatch retains stack observation, typed pointer loads,
