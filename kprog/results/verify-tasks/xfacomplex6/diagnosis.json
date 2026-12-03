@@ -1,0 +1,70 @@
+{
+  "source_commit": "e06492dec0cb44c3bc581aa007588af2bf3fbecf",
+  "verify_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "generation_source_commit": "36814bb768ecde6ea6aa2e63eb3e4a1ded8027de",
+  "generation_verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "candidate_patch": "/workspaces/kprog-raw/xfacomplex4/candidate3.patch",
+  "candidate_patch_sha256": "c2d5d15aa33561b7624d20c17471c738d4f91b64d56135204b591be327e52326",
+  "guest_memory": "16G",
+  "workers": 1,
+  "vcpus": 2,
+  "host_cpus": "8-19",
+  "started": "2026-12-03T06:28:53Z",
+  "ended": "2026-12-03T06:29:44Z",
+  "guest_exit_code": 0,
+  "oom_lines": [],
+  "records": [
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-0s9h2j",
+      "app": "tetragon",
+      "entry": "generic_retkprobe_filter_arg",
+      "rc": 2,
+      "status": "refused",
+      "request_id": "post-0s9h2j",
+      "summary": [
+        "verification time 23319435 usec",
+        "stack depth 344",
+        "processed 16777217 insns (limit 16777216) max_states_per_insn 129 total_states 648171 peak_states 365817 mark_read 0"
+      ],
+      "refusal": "BPF program is too large. Processed 16777217 insn",
+      "last_B_index": 13433,
+      "max_states_per_insn": 129,
+      "total_states": 648171,
+      "peak_states": 365817,
+      "processed_instructions": 16777217,
+      "P_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+      "B_path": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+      "B_sha256": "f231b62635bf802ce1d2c61a4a81370d1c35a0964c44c833f23287285d1a8fd2",
+      "proof_path": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o",
+      "proof_sha256": "2b52ae2047873cf1684257a857ecbc037343482d50d7c679b6ce53524c05ef6a",
+      "log_path": "/workspaces/kprog-raw/xfacomplex6/verdicts16g/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+      "log_sha256": "1857985b96c887f0a1396be129409a8d8dbb24378eb5d8422e4e2eecc4ff9847"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-5K7kE9",
+      "app": "tetragon",
+      "entry": "generic_kprobe_filter_arg",
+      "rc": 2,
+      "status": "refused",
+      "request_id": "post-5K7kE9",
+      "summary": [
+        "verification time 22760735 usec",
+        "stack depth 328",
+        "processed 16777217 insns (limit 16777216) max_states_per_insn 129 total_states 655765 peak_states 372053 mark_read 0"
+      ],
+      "refusal": "BPF program is too large. Processed 16777217 insn",
+      "last_B_index": 13402,
+      "max_states_per_insn": 129,
+      "total_states": 655765,
+      "peak_states": 372053,
+      "processed_instructions": 16777217,
+      "P_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+      "B_path": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/trusted_x86.bpf.o",
+      "B_sha256": "2b0a97ecadee434950fa25cb1ba0044c8c34a34bc3859b933904cd965bec3563",
+      "proof_path": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/trusted_x86.proof.o",
+      "proof_sha256": "f4f4bb4521c7755832cd2749e0bc710bb6d6b76cf1edf567caad1e7645688602",
+      "log_path": "/workspaces/kprog-raw/xfacomplex6/verdicts16g/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9.log.gz",
+      "log_sha256": "4e77164a630c41502c23e3f9ca2a5684d03a4bb4d08a8c04c225478409f4c97b"
+    }
+  ]
+}
