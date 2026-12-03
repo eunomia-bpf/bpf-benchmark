@@ -1,0 +1,48 @@
+1513:                                       '\t\t} else {',
+1514:                                       f'\t\t\t__a64_select_value = {second};',
+1515:                                       '\t\t}',
+1516:                                       f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(dst)}, __a64_select_value, ARM64_WIDTH_32);',
+1517:                                       '\t}'])
+1518:                         continue
+1519:             # A zero-based unit-stride byte copy reaches equality before
+1520:             # its counter can exceed the fixed W bound. Expose that bound.
+1521:             window = insns[index - 2:index + 8] if index >= 2 else []
+1522:             if ([i.mnemonic for i in window] ==
+1523:                     ['mov', 'sub', 'cmp', 'b.eq', 'add', 'ldrb', 'tst', 'strb', 'mov', 'b.ne']
+1524:                     and [len(i.operands) for i in window] == [2, 3, 2, 1, 3, 2, 2, 2, 2, 1]):
+1525:                 init, limit, compare, branch, step, load, test, store, advance, back = window
+1526:                 bound, counter = compare.operands
+1527:                 next_reg, byte = step.operands[0], load.operands[0]
+1528:                 if (all(r.startswith('x') for r in (bound, counter, next_reg))
+1529:                         and limit.operands[0].startswith('w')
+1530:                         and reg_const(limit.operands[0]) == reg_const(bound)
+1531:                         and limit.operands[2].startswith('#') and parse_imm(limit.operands[2]) == 1
+1532:                         and init.operands == (counter, 'xzr')
+1533:                         and step.operands[1] == counter and step.operands[2].startswith('#')
+1534:                         and parse_imm(step.operands[2]) == 1
+1535:                         and test.operands[0] == byte and store.operands[0] == byte
+1536:                         and load.operands[1].endswith(', ' + counter + ']')
+1537:                         and store.operands[1].endswith(', ' + counter + ']')
+1538:                         and advance.operands == (counter, next_reg)
+1539:                         and len({reg_const(r) for r in (bound, counter, next_reg, byte)}) == 4
+1540:                         and branch_target(back.operands[0]) == compare.addr
+1541:                         and branch_target(branch.operands[0]) not in {i.addr for i in window}
+1542:                         and headlen_incoming.get(compare.addr) == {back.addr}
+1543:                         and all(i.addr not in incoming for i in window[1:] if i is not compare)
+1544:                         and all(i.addr == init.addr + 4 * j for j, i in enumerate(window))):
+1545:                     if (test.operands[1].startswith('#') and parse_imm(test.operands[1]) == 255
+1546:                             and back.addr + 4 in all_addrs
+1547:                             and all(reg_const(split_operands(i.operands[1][1:-1])[0]) not in
+1548:                                     {reg_const(r) for r in (counter, next_reg, byte)}
+1549:                                     for i in (load, store))):
+1550:                         src_base = split_operands(load.operands[1][1:-1])[0]
+1551:                         dst_base = split_operands(store.operands[1][1:-1])[0]
+1552:                         lines.extend(['    {', '        int __a64_copy_handled;',
+1553:                                       '        __u64 __a64_copy_result;',
+1554:                                       f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {reg_const(bound)}, {reg_const(src_base)}, {reg_const(dst_base)});',
+1555:                                       '        if (__a64_copy_handled) {',
+1556:                                       '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
+1557:                                       '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+1558:                                       f'            ARM64_SIM_L_WRITE_REG_WIDTH({reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+1559:                                       '            if (__a64_copy_count) {',
+1560:                                       f'                ARM64_SIM_L_WRITE_REG_WIDTH({reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
