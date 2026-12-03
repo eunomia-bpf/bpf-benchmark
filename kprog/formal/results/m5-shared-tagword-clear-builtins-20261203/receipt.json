@@ -1,0 +1,138 @@
+{
+  "before_head": "ee0483c7ffe7997f1996bc8024706ab76996b9ff",
+  "proof_commit": "6b548e0cb85bd48a7303e0a61a9fcc5a5e76e1cf",
+  "observed_head": "09963760f8583d1d1718897c305b0d68d3a85901",
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "library_proof_lines": {
+    "added": 129,
+    "removed": 0
+  },
+  "step": "Exact source decomposition and volatile shared-tag-word and pointer builtin transitions for all six clearing slots",
+  "complete_task": false,
+  "new_library_scan": false,
+  "public_queries": 7,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "compiler": {
+    "start_head": "d30b94638069744297efea74d65e89a84f517770",
+    "source_hashes": {
+      "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean": "50e75dc1940883b584cd939e667c28671e5dadf7110b55445fc284ba8e3a3716"
+    },
+    "source_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "-o",
+      "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameClearWord.olean",
+      "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1796185,
+    "memory_cutoff": false,
+    "seconds": 1.5591001510620117,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "d30b94638069744297efea74d65e89a84f517770"
+  },
+  "query_compiler": {
+    "start_head": "d30b94638069744297efea74d65e89a84f517770",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal20/PublicQueries.lean": "1b995dcc1faa492369f40a67bd0d9b4a67e59accae93c539bb000f70712af87b"
+    },
+    "source_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal20/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1756337,
+    "memory_cutoff": false,
+    "seconds": 0.9292454719543457,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "d30b94638069744297efea74d65e89a84f517770"
+  },
+  "retained_library_public_queries": 1317,
+  "retained_library_queries_receipt": "kprog/formal/results/m5-config-byte-name-segments-20261203/receipt.json",
+  "source_sha256": "50e75dc1940883b584cd939e667c28671e5dadf7110b55445fc284ba8e3a3716",
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "retained_full_scan": {
+    "modules": 2166,
+    "successful_builds": 7,
+    "reused": 1804,
+    "failed": 2,
+    "blocked": 353,
+    "receipt": "kprog/formal/results/m5-full-library-migration-20261203/receipt.json"
+  },
+  "next": "Use X86CallFrameClearWord source/load_step/store_step/clearPointer_step to migrate X86CallFrameClear.execute: evaluate the six assignments, clear the selected 4-bit tag nibble in one numeric word, compose both loops, and preserve the other nibbles. Then migrate X86CallFrameComplete View/Separated/stage_run and the 41 formal16 downstream drafts before the full dependency scan.",
+  "blockers": []
+}

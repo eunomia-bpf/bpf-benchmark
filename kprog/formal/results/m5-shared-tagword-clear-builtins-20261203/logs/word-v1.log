@@ -1,0 +1,95 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:14:3: error: unknown tactic
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:12:68: error: unsolved goals
+n : Nat
+h : n < 6
+⊢ (commands ⟨n, h⟩).length = 9
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:20:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat CC.Ident 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  CC.Ident
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:57:64: error: Tactic `rfl` failed: The left-hand side
+  store 1
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+    [wordAddress 1 (writeIdent 1), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+
+case inr.inl
+⊢ store 1 =
+    CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+      [wordAddress 1 (writeIdent 1), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:57:64: error: Tactic `rfl` failed: The left-hand side
+  store 2
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+    [wordAddress 2 (writeIdent 2), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+
+case inr.inr.inl
+⊢ store 2 =
+    CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+      [wordAddress 2 (writeIdent 2), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:57:64: error: Tactic `rfl` failed: The left-hand side
+  store 3
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+    [wordAddress 3 (writeIdent 3), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+
+case inr.inr.inr.inl
+⊢ store 3 =
+    CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+      [wordAddress 3 (writeIdent 3), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:57:64: error: Tactic `rfl` failed: The left-hand side
+  store 4
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+    [wordAddress 4 (writeIdent 4), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+
+case inr.inr.inr.inr.inl
+⊢ store 4 =
+    CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+      [wordAddress 4 (writeIdent 4), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:57:64: error: Tactic `rfl` failed: The left-hand side
+  store 5
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+    [wordAddress 5 (writeIdent 5), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+
+case inr.inr.inr.inr.inr
+⊢ store 5 =
+    CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) [wordTy, CC.tvolatile CC.tulong]
+      [wordAddress 5 (writeIdent 5), CC.Expr.Etempvar X86_program_profile_bpf.___x86_nb_w CC.tulong]
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:70:25: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.Vptr` could not be determined
+
+Hint: Using `CC.Val.Vptr would be unambiguous:
+  [apply] `CC.Val.Vptr`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:70:25: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.Vptr` could not be determined
+
+Hint: Using `CC.Val.Vptr would be unambiguous:
+  [apply] `CC.Val.Vptr`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:70:25: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.Vptr` could not be determined
+
+Hint: Using `CC.Val.Vptr would be unambiguous:
+  [apply] `CC.Val.Vptr`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:70:25: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.Vptr` could not be determined
+
+Hint: Using `CC.Val.Vptr would be unambiguous:
+  [apply] `CC.Val.Vptr`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:70:25: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.Vptr` could not be determined
+
+Hint: Using `CC.Val.Vptr would be unambiguous:
+  [apply] `CC.Val.Vptr`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:70:25: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.Vptr` could not be determined
+
+Hint: Using `CC.Val.Vptr would be unambiguous:
+  [apply] `CC.Val.Vptr`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:77:22: error(lean.invalidField): Invalid field `toSenv`: The environment does not contain `CC.CGenv.toSenv`, so it is not possible to project the field `toSenv` from an expression
+  ge
+of type `CC.CGenv`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:93:22: error(lean.invalidField): Invalid field `toSenv`: The environment does not contain `CC.CGenv.toSenv`, so it is not possible to project the field `toSenv` from an expression
+  ge
+of type `CC.CGenv`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:109:22: error(lean.invalidField): Invalid field `toSenv`: The environment does not contain `CC.CGenv.toSenv`, so it is not possible to project the field `toSenv` from an expression
+  ge
+of type `CC.CGenv`
