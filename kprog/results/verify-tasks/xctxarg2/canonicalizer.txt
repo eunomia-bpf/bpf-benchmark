@@ -1,0 +1,32 @@
+1058: static Value *context_origin(Value *value) {
+1059:   while (auto *call=dyn_cast<CallInst>(value)) {
+1060:     auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+1061:     if (!assembly || !tied_identity(call,assembly)) break;
+1062:     value=call->getArgOperand(0);
+1063:   }
+1064:   return value;
+1065: }
+1066: // Tracing contexts contain scalar register values. Keep the original context
+1067: // operand and put a proven constant displacement in the memory instruction.
+1068: // An opaque identity used by the simulator can otherwise make LLVM allocate
+1069: // ctx+K as a separate pointer, which the stock verifier treats differently.
+1070: static unsigned canonical_context_loads(Module &module) {
+1071:   unsigned count=0;
+1072:   for (auto &function:module) {
+1073:     if (function.isDeclaration() || function.arg_empty() ||
+1074:         !function.getArg(0)->getType()->isPointerTy()) continue;
+1075:     auto section=function.getSection();
+1076:     if (section!="kprobe" && !section.starts_with("kprobe/")) continue;
+1077:     SmallVector<LoadInst *,16> loads;
+1078:     for (auto &instruction:instructions(function))
+1079:       if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
+1080:     for (auto *load:loads) {
+1081:       if (load->isAtomic() || !load->getType()->isIntegerTy()) continue;
+1082:       unsigned width=load->getType()->getIntegerBitWidth();
+1083:       if (width!=8 && width!=16 && width!=32 && width!=64) continue;
+1084:       int64_t offset=0;
+1085:       auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
+1086:           offset,module.getDataLayout());
+1087:       if (context_origin(base)!=function.getArg(0) || offset < -32768 || offset > 32767) continue;
+1088:       std::string displacement=offset<0?" - "+std::to_string(-offset):" + "+std::to_string(offset);
+1089:       std::string assembly="$0 = *(u"+std::to_string(width)+" *)($1"+displacement+")";
