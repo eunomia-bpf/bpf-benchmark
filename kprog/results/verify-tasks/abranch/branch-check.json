@@ -1,0 +1,29 @@
+{
+  "request": "post-fSeJSO",
+  "gotol_count": 444,
+  "long_edge_samples": [
+    "00000000000004f8 <LBB0_21275>:\n     159:\t06 00 00 00 ac 7d 01 00\tgotol +0x17dac <LBB0_20960>",
+    "0000000000000558 <LBB0_21277>:\n     171:\t06 00 00 00 a0 7d 01 00\tgotol +0x17da0 <LBB0_20960>",
+    "     189:\t15 01 01 00 00 00 00 00\tif r1 == 0x0 goto +0x1 <LBB0_12+0x28>\n     190:\t06 00 00 00 07 00 00 00\tgotol +0x7 <LBB0_15>"
+  ],
+  "first_instructions": [
+    "",
+    "/workspaces/kprog-raw/abranch/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.bpf.o:\tfile format elf64-bpf",
+    "",
+    "Disassembly of section kprobe/trusted:",
+    "",
+    "0000000000000000 <trusted_arm64_arm64_sim_xdp>:",
+    "       0:\t7b 1a 48 fd 00 00 00 00\t*(u64 *)(r10 - 0x2b8) = r1",
+    "       1:\t18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00\tr9 = 0x0 ll",
+    "       3:\t79 91 00 00 00 00 00 00\tr1 = *(u64 *)(r9 + 0x0)",
+    "       4:\t7b 1a a8 fd 00 00 00 00\t*(u64 *)(r10 - 0x258) = r1",
+    "       5:\t79 91 00 00 00 00 00 00\tr1 = *(u64 *)(r9 + 0x0)",
+    "       6:\t7b 1a b0 fd 00 00 00 00\t*(u64 *)(r10 - 0x250) = r1",
+    "       7:\t79 91 00 00 00 00 00 00\tr1 = *(u64 *)(r9 + 0x0)",
+    "       8:\t7b 1a b8 fd 00 00 00 00\t*(u64 *)(r10 - 0x248) = r1",
+    "       9:\t79 91 00 00 00 00 00 00\tr1 = *(u64 *)(r9 + 0x0)",
+    "      10:\t7b 1a c0 fd 00 00 00 00\t*(u64 *)(r10 - 0x240) = r1",
+    "      11:\t79 96 00 00 00 00 00 00\tr6 = *(u64 *)(r9 + 0x0)",
+    "      12:\t79 90 00 00 00 00 00 00\tr0 = *(u64 *)(r9 + 0x0)"
+  ]
+}
