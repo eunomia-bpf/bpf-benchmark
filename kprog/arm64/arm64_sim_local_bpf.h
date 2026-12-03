@@ -2852,7 +2852,7 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
 		if (KPROG_ARM64_BRANCH_BACKWARD((CURRENT), (TARGET))) {                                \
 			ARM64_SIM_A64_JCC_BACKWARD((COND), LABEL, ID);     \
 		} else {                  \
-			ARM64_SIM_A64_JCC_BACKWARD((COND), LABEL, ID);     \
+			ARM64_SIM_A64_JCC_BACKWARD((COND), LABEL, ARM64_SIM_CONCAT(ID, _forward));     \
 		}                                                          \
 	} while (0)
 
