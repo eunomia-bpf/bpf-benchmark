@@ -19,7 +19,7 @@ private theorem call_source : Arm64MemcpyTransferSource.clobbers = .Scall none
       (.Tfunction [CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr)] CC.tvoid CC.cc_default))
     [.Etempvar Arm64Program._entry (CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr))] := rfl
 
-def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none Arm64MemcpySource.handler (Arm64MemcpySource.allocation before).1 le k
 
 /-- The original memcpy continuation calls the actual linked C helper, keeping

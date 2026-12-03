@@ -47,7 +47,7 @@ theorem source : Arm64MemcpyReadIndex.postRead = .Ssequence head result ∧
     head = .Ssequence root rest ∧ rest = .Ssequence read guard ∧
     result = .Sset Arm64Program.___a64_mrd_value (.Etempvar Arm64Program.___a64_observed CC.tulong) := ⟨rfl,rfl,rfl,rfl⟩
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

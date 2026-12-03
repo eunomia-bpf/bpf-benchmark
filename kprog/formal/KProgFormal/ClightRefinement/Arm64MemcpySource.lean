@@ -49,7 +49,7 @@ def initialTemps (entry : CC.Block) : CC.TempEnv := undefTemps.set Arm64Program.
 def lengthTemps (entry : CC.Block) (length : BitVec 64) : CC.TempEnv :=
   ((initialTemps entry).set Arm64Program._t'1 (.Vlong length)).set Arm64Program.___a64_lib_len (.Vlong length)
 
-def allocation (before : CC.Mem) : CC.Env × CC.Mem :=
+noncomputable def allocation (before : CC.Mem) : CC.Env × CC.Mem :=
   CC.doAllocVariables world.genv_cenv CC.emptyEnv before handler.fn_vars
 
 theorem locals_source : handler.fn_vars = Arm64MemsetSource.handler.fn_vars := rfl

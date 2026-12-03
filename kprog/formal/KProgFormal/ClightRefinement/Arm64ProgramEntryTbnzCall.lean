@@ -21,7 +21,7 @@ theorem native_other (s : Reference.AArch64.State) (raw : BitVec 64) (field : St
     (other : field ≠ .GPR (4#5)) : r field (native s raw).machine = r field s.machine :=
   r_of_w_different other
 
-private def symbol : CC.Block :=
+private noncomputable def symbol : CC.Block :=
   (CC.Genv.findSymbol world.genv_genv Arm64ProgramFixture._kprog_arm64_branch_test).get (by decide +kernel)
 private theorem binding :
     CC.Genv.findSymbol world.genv_genv Arm64ProgramFixture._kprog_arm64_branch_test = some symbol ∧

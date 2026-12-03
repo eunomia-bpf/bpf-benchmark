@@ -89,7 +89,7 @@ def continuation (k : CC.Cont) : CC.Cont := .Kseq destinationGuard (.Kseq alignm
 private def initTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program.___a64_mt_tag (.Vint 0)
 def temps (le : CC.TempEnv) : CC.TempEnv :=
   ((initTemps le).set Arm64Program._t'78 (.Vint 4)).set Arm64Program._t'77 (.Vint 1)
-private def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some Arm64Program._t'78) handler (Arm64MemcpySource.allocation before).1 (initTemps le)
     (.Kseq testSet (.Kseq sourceGuard (continuation k)))
 

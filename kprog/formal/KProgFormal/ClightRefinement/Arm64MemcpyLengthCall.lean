@@ -15,7 +15,7 @@ theorem source : Arm64ProgramEntryPointerWrites.afterThird =
     .Ssequence (Arm64ProgramEntryOrdinaryMoves.call 2) Arm64ProgramEntryOrdinaryMoves.afterThird :=
   Arm64ProgramEntryOrdinaryMoves.third_source
 
-def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none Arm64ProgramFixture.f_arm64_execute_compile (Arm64ProgramEntryAllocation.allocation initial).1 le
     (.Kseq Arm64ProgramEntryOrdinaryMoves.afterThird k)
 
@@ -83,7 +83,7 @@ variable {initial beforeMem written finalMem : CC.Mem} {entry : HeaderLocal init
     (bound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ beforeMem.nextblock.toNat)
 include result bound
 
-def Result.storage : Storage initial finalMem entry :=
+noncomputable def Result.storage : Storage initial finalMem entry :=
   Arm64RegisterStorageFrontier.storage_frame result.effect.storage beforeMem.nextblock bound result.frame
 
 /-- The current result of the actual store and real free is R2=16/tag0. -/

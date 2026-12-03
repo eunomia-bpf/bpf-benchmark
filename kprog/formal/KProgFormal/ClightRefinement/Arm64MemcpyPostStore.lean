@@ -35,7 +35,7 @@ private def guard : CC.Stmt := by run_tac cachePart (← `(parts.guard))
 theorem source : Arm64MemcpyStoreIndex.post = .Ssequence root rest ∧ rest = .Ssequence read guard := ⟨rfl,rfl⟩
 def temps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv :=
   (le.set Arm64Program._t'105 (.Vptr sp 0)).set Arm64Program._t'106 (.Vlong (-32#64))
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

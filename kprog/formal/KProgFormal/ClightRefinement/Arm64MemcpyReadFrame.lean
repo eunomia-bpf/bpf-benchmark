@@ -41,7 +41,7 @@ def transport {initial seed calleeBefore before after : CC.Mem} {entry : Arm64Pr
 
 /-- The actual reader allocation retains the original current memcpy
 packet and its eight local ranges below the caller's real frontier. -/
-def at_entry {initial seed calleeBefore before : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
+noncomputable def at_entry {initial seed calleeBefore before : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : Arm64Producer.TailLocal initial 6} {byte : BitVec 8}
     {gprs : Fin 18 → BitVec 64} {flags : Fin 4 → BitVec 64} {values : Fin 64 → BitVec 64}
     {n : Nat} {le : CC.TempEnv}

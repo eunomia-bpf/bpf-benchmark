@@ -62,7 +62,7 @@ private def pointerTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._
 private def biasTemps (le : CC.TempEnv) : CC.TempEnv := (pointerTemps le).set Arm64Program._t'94 (.Vlong 96)
 def temps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv := (biasTemps le).set Arm64Program.___a64_mt_src (.Vlong (position i))
 def continuation (k : CC.Cont) : CC.Cont := .Kseq payload (Arm64MemcpyTransferCopyGates.continuation k)
-private def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some Arm64Program._t'73) handler (Arm64MemcpySource.allocation before).1 le
     (.Kseq rest (.Kseq guard (Arm64MemcpyTransferCopyGates.continuation k)))
 
@@ -91,7 +91,7 @@ private theorem call_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEn
       CC.Integers.MI.eq,CC.Integers.MI.zero] using binding.2
   · rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout : world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧
     CC.fieldOffset world.genv_cenv Arm64Program._bias entryComposite.co_members = .OK (672,.Full) := by

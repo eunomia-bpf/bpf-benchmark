@@ -50,7 +50,7 @@ def initialTemps (entry : CC.Block) (extra : BitVec 64) : CC.TempEnv :=
     Arm64Program._imm (.Vlong 0)).set Arm64Program._extra (.Vlong extra)).set
     Arm64Program._width (.Vint 1))
 
-def allocation (before : CC.Mem) : CC.Env × CC.Mem :=
+noncomputable def allocation (before : CC.Mem) : CC.Env × CC.Mem :=
   CC.doAllocVariables world.genv_cenv CC.emptyEnv before reader.fn_vars
 
 theorem allocated (before : CC.Mem) :

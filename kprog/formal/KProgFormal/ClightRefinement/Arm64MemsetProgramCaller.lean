@@ -34,7 +34,7 @@ theorem binding : CC.Genv.findSymbol world.genv_genv Arm64ProgramFixture._kprog_
     CC.Genv.findFunctPtr world.genv_genv symbol = some (.Internal Arm64MemsetSource.handler) := by
   constructor <;> run_tac Arm64ProgramEntryLinked.sourceEquality
 
-def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none Arm64ProgramFixture.f_arm64_execute_compile (Arm64ProgramEntryAllocation.allocation initial).1 le (.Kseq next k)
 
 theorem ready {initial : CC.Mem} (entry : HeaderLocal initial) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :

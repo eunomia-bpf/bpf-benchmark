@@ -9,7 +9,7 @@ namespace KProgFormal.ClightRefinement.Arm64ProgramEntryCmpModifiedCall
 open Arm64ProgramEntryAllocation (world allocation)
 open Arm64ProgramEntryCmpBranch
 
-private def symbol : CC.Block :=
+private noncomputable def symbol : CC.Block :=
   (CC.Genv.findSymbol world.genv_genv Arm64ProgramFixture._kprog_arm64_program_modified).get (by decide +kernel)
 private theorem binding :
     CC.Genv.findSymbol world.genv_genv Arm64ProgramFixture._kprog_arm64_program_modified = some symbol ∧

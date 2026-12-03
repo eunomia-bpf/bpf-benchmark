@@ -58,7 +58,7 @@ private def pointerTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._
 private def headerTemps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv := (pointerTemps le).set Arm64Program._t'95 (.Vptr sp 0)
 private def readTemps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv := (headerTemps le sp).set Arm64Program._t'96 (.Vlong (-32#64))
 def temps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv := (readTemps le sp).set Arm64Program._t'81 (.Vint 1)
-private def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some Arm64Program._t'82) handler (Arm64MemcpySource.allocation before).1 le (.Kseq rest k)
 
 private theorem call_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEnv) (k : CC.Cont)
@@ -86,7 +86,7 @@ private theorem call_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEn
       CC.Integers.MI.eq,CC.Integers.MI.zero] using binding.2
   · rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout : world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧
     CC.fieldOffset world.genv_cenv Arm64Program._sp entryComposite.co_members = .OK (40,.Full) := by

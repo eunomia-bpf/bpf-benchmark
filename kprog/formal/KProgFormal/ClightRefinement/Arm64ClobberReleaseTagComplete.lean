@@ -55,7 +55,7 @@ private def advanced {initial seed m : CC.Mem} {entry : HeaderLocal initial}
   apply retime prior _ (i.val + 1)
   all_goals simp +decide only [CC.PTree.gss,CC.PTree.gso,successor]
 
-private def written {initial seed before after : CC.Mem} {entry : HeaderLocal initial}
+private noncomputable def written {initial seed before after : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {calleeBefore : CC.Mem} {rawR0 : BitVec 64} {copiedN : Nat} {cell : TailLocal initial 5} {flagValue : BitVec 8}
     {outerLe le : CC.TempEnv} {n : Nat} (prior : Invariant base abi byte calleeBefore rawR0 copiedN cell flagValue outerLe n before le) (i : Fin 8)

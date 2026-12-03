@@ -49,7 +49,7 @@ def Inputs {initial seed : CC.Mem} {entry : HeaderLocal initial}
         [.Vint (6#32)] m trace (.Vlong value) supplied ∧
       Arm64ProgramEntryCacheFrame.Frame initial false m supplied
 
-private def supplied {initial seed before after : CC.Mem} {entry : HeaderLocal initial}
+private noncomputable def supplied {initial seed before after : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {calleeBefore : CC.Mem} {rawR0 : BitVec 64} {copiedN : Nat} {cell : TailLocal initial 5} {flagValue : BitVec 8}
     {outerLe le : CC.TempEnv} {n : Nat} {values : Fin 18 → BitVec 64}
@@ -66,7 +66,7 @@ private def supplied {initial seed before after : CC.Mem} {entry : HeaderLocal i
 def updated (values : Fin 18 → BitVec 64) (i : Fin 18) (value : BitVec 64) : Fin 18 → BitVec 64 :=
   fun j => if j = i then value else values j
 
-private def written {initial seed before after : CC.Mem} {entry : HeaderLocal initial}
+private noncomputable def written {initial seed before after : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {calleeBefore : CC.Mem} {rawR0 : BitVec 64} {copiedN : Nat} {cell : TailLocal initial 5} {flagValue : BitVec 8}
     {outerLe le : CC.TempEnv} {values : Fin 18 → BitVec 64} (i : Fin 18)

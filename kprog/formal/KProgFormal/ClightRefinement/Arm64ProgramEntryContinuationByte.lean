@@ -24,7 +24,7 @@ theorem read_source : read = .Sset Arm64ProgramFixture._t'158
 theorem update_source : update = .Sset Arm64ProgramFixture._result
     (.Ebinop .Oxor (.Etempvar Arm64ProgramFixture._result CC.tulong)
       (.Etempvar Arm64ProgramFixture._t'158 CC.tuchar) CC.tulong) := rfl
-private def composite : CC.Composite :=
+private noncomputable def composite : CC.Composite :=
   (world.genv_cenv.get Arm64ProgramFixture.__5185).get (by decide +kernel)
 private theorem layout : world.genv_cenv.get Arm64ProgramFixture.__5185 = some composite ∧
     CC.unionFieldOffset world.genv_cenv Arm64ProgramFixture._b composite.co_members = .OK (0,.Full) := by

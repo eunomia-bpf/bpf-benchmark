@@ -24,7 +24,7 @@ structure Prepared (initial before : CC.Mem) (entry : HeaderLocal initial) (abi 
 
 /-- Derive every true helper-entry observation from the SAME before-call
 heap and imported allocation frame; no after-allocation readback is a premise. -/
-def prepare {initial before : CC.Mem} {entry : HeaderLocal initial}
+noncomputable def prepare {initial before : CC.Mem} {entry : HeaderLocal initial}
     (view : Arm64MemsetHeaderView.View initial before entry)
     (resources : Arm64ProgramEntryResources.Resources initial before entry) (storage : Storage initial before entry)
     (bound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)

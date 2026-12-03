@@ -44,7 +44,7 @@ theorem source : statement = .Ssequence header store := rfl
 private theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint8unsigned)
     [CC.tptr (CC.tvolatile CC.tuchar),CC.tvolatile CC.tuchar] arguments := rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

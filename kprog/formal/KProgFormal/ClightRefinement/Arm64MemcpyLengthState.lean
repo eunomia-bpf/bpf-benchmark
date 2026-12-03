@@ -84,7 +84,7 @@ theorem storage_sp : (result.storage bound).spValue = old.spValue := by
 
 /-- Reuse the complete same packet, updating only R2's raw-word observation
 from the actual source store. Data, tags, other words and rights survive free. -/
-def transport {seed : CC.Mem} {base : Arm64MemsetHeaderView.View initial seed entry}
+noncomputable def transport {seed : CC.Mem} {base : Arm64MemsetHeaderView.View initial seed entry}
     {abi : TailLocal initial 6} {byte : BitVec 8}
     {gprs : Fin 18 → BitVec 64} {flags : Fin 4 → BitVec 64} {values : Fin 64 → BitVec 64}
     (prior : Arm64MemsetPointerState.Packet base abi byte gprs flags values beforeMem)

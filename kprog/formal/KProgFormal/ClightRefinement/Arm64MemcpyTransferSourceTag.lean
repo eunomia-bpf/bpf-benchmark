@@ -109,7 +109,7 @@ private theorem index_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
     CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,CC.Integers.Int.ltu,CC.Integers.MI.ltu,
     CC.Integers.Int64.shru,CC.Integers.MI.shru,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned]
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout : world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧
     CC.fieldOffset world.genv_cenv Arm64Program._stack_tags entryComposite.co_members = .OK (648,.Full) := by

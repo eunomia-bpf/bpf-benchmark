@@ -73,7 +73,7 @@ private theorem rootRest_source : rootRest = .Ssequence slot slotRest := rfl
 private theorem slotRest_source : slotRest = .Ssequence byte widen := rfl
 private def cont (k : CC.Cont) : CC.Cont := .Kseq tagCopy (.Kloop1 tagBody .Sbreak (.Kseq afterTag k))
 def selectedTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program.___a64_l_reg (.Vlong 1)
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

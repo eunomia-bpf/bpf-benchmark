@@ -60,7 +60,7 @@ theorem source : bytes = .Ssequence byteHead remaining ∧
 private theorem load_source : load = .Sbuiltin (some Arm64Program._t'48) (.EF_vload .Mint8unsigned)
     [CC.tptr (CC.tvolatile CC.tuchar)] arguments := rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

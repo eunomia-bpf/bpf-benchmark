@@ -59,7 +59,7 @@ theorem source : Arm64MemcpyReadDispatch.read = .Ssequence outer caseBreak ∧
 def continuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 innerBody .Sbreak (.Kseq postRead (.Kloop1 outerBody .Sbreak (.Kseq caseBreak k)))
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

@@ -96,7 +96,7 @@ theorem write {initial before : CC.Mem} {entry : HeaderLocal initial}
     _ _ _ _ bound localBound (Ne.symm different)
   exact CC.Mem.load_store_other stored chunk target ofs (.inl (Ne.symm separate))
 
-private def composite : CC.Composite :=
+private noncomputable def composite : CC.Composite :=
   (world.genv_cenv.get Arm64ProgramFixture._arm64_sim_gpr).get (by decide +kernel)
 private theorem layout : world.genv_cenv.get Arm64ProgramFixture._arm64_sim_gpr = some composite ∧
     CC.unionFieldOffset world.genv_cenv Arm64ProgramFixture._x composite.co_members = .OK (0,.Full) := by

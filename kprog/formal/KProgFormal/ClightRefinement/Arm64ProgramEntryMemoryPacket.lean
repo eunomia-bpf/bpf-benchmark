@@ -22,7 +22,7 @@ private theorem ordinary_sp {initial before written after : CC.Mem} {entry : Hea
 /-- The SAME actual pointer write, repeated MOV and constant MOV derive all
 memset-entry observations and permissions from the preceding reached heap.
 Both ordinary calls retain their real allocations, two stores and frees. -/
-def prepare {initial before pointerWritten markWritten markAfter constantWritten constantAfter : CC.Mem}
+noncomputable def prepare {initial before pointerWritten markWritten markAfter constantWritten constantAfter : CC.Mem}
     {entry : HeaderLocal initial} {storage : Storage initial before entry}
     {addresses : Arm64Registers.PointerOrigins} {origins : Reference.Provenance.AArch64.Origins}
     {prior next : Reference.AArch64.State} {priorK nextK : CC.Cont} {mark : BitVec 32}
