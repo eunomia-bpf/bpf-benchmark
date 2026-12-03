@@ -90,7 +90,7 @@ private def tailTemps (le : CC.TempEnv) (i : Fin 16) (byte : BitVec 8) : CC.Temp
 
 def preparedTemps (le : CC.TempEnv) (i : Fin 16) (byte : BitVec 8) : CC.TempEnv := tailTemps (biasTemps le) i byte
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

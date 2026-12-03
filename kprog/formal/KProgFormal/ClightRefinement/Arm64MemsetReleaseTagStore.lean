@@ -112,7 +112,7 @@ private theorem math_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Con
   refine .step trivial (CC.doStep_sound _ _ _ _ (shift_step e le m _ i)) ?_
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

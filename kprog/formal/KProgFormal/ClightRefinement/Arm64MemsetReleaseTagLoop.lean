@@ -106,7 +106,7 @@ private theorem index_less : ∀ i : Fin 20, (index i).ult (20#32) = true := by 
 private theorem first_data : ∀ i : Fin 20, CC.Integers.MI.lt (low i) (-32#64) = active i := by decide +kernel
 private theorem second_data : ∀ i : Fin 20, CC.Integers.MI.lt (-96#64) (high i) = true := by decide +kernel
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

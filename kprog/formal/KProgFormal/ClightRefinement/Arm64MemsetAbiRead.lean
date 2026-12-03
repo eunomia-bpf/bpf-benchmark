@@ -51,7 +51,7 @@ private theorem head_source : Arm64Program.s_kprog_arm64_program_memset_15 = .Ss
 private theorem rest_source : rest = .Ssequence byte guard := rfl
 private theorem guard_source : guard = .Sifthenelse condition yes no := rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

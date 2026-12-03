@@ -84,10 +84,10 @@ private theorem remainder_source : remainder = .Ssequence lenSet initialized := 
 private theorem initialized_source : initialized = .Ssequence iSet loop := rfl
 
 def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (.Kseq clobbers k)
-private def tagCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def tagCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some Arm64Program._t'80) handler (Arm64MemsetSource.allocation before).1 le (.Kseq guard (continuation k))
 private def tagTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'80 (.Vint 4)
-private def pointerCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def pointerCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some Arm64Program._t'68) handler (Arm64MemsetSource.allocation before).1 (tagTemps le)
     (.Kseq pointerTail (.Kseq remainder (continuation k)))
 
@@ -193,7 +193,7 @@ private theorem after_tag (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEn
     simpa +decide only [tagTemps,CC.PTree.gso] using hentry
   exact .step trivial (pointer_step before m entry (tagTemps le) _ carried) (.refl _)
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

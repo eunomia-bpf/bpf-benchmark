@@ -99,7 +99,7 @@ private theorem cast_index : ∀ i : Fin 160,
 private theorem lower_data : ∀ i : Fin 160, CC.Integers.MI.lt (offset i) (-96#64) = false := by decide +kernel
 private theorem upper_data : ∀ i : Fin 160, CC.Integers.MI.lt (offset i) (-32#64) = active i := by decide +kernel
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

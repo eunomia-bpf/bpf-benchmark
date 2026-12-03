@@ -101,9 +101,9 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
       CC.Integers.Int.signed,CC.Integers.MI.signed]
     exact ⟨rfl,rfl,rfl⟩
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
-private def unionComposite : CC.Composite :=
+private noncomputable def unionComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._arm64_sim_gpr).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

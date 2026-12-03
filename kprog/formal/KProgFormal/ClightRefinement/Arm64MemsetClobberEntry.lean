@@ -125,7 +125,7 @@ private theorem call_source : Arm64MemsetTagTransfer.clobbers = .Scall none
       (.Tfunction [CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr)] CC.tvoid CC.cc_default))
     [.Etempvar Arm64Program._entry (CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr))] := rfl
 
-def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none Arm64MemsetSource.handler (Arm64MemsetSource.allocation before).1 le k
 
 /-- The original memset continuation calls the actual linked C helper, keeping
@@ -152,7 +152,7 @@ theorem call_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEnv) (k : 
       CC.Integers.MI.eq,CC.Integers.MI.zero] using binding.2
   · rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

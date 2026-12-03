@@ -73,7 +73,7 @@ theorem ready (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
       CC.Integers.MI.eq,CC.Integers.MI.zero] using Arm64ProgramEntryCall.input_binding.2
   · rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

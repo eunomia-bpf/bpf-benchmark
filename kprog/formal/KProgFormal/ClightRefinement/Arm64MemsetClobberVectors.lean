@@ -126,7 +126,7 @@ theorem ready (i : Fin 64) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     simpa only [tailCont,hn] using pair_ready i le m k
 
-private def composite : CC.Composite :=
+private noncomputable def composite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout : world.genv_cenv.get Arm64Program._kprog_arm64_entry = some composite ∧
     ∀ high : Bool, CC.fieldOffset world.genv_cenv (field high) composite.co_members =

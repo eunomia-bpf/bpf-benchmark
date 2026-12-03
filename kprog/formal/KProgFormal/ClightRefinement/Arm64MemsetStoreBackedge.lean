@@ -63,7 +63,7 @@ def temps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv :=
   (((le.set Arm64Program._t'98 (.Vptr sp 0)).set Arm64Program._t'99 (.Vlong 0)).set
     Arm64Program.___a64_loss_i (.Vint 0))
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧
