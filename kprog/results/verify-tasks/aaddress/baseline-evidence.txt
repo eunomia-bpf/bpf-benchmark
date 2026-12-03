@@ -1,0 +1,52 @@
+arm64_qemu_corpus_19700101_000003_297251-post-5OzNAT
+3131: (6c) w2 <<= w1                  ; R1=5 R2=32
+3132: (54) w2 &= 620                  ; R2=32
+3133: (56) if w2 != 0x0 goto pc+1     ; R2=32
+3135: (79) r3 = *(u64 *)(r10 -128)    ; R3=map_ptr(map=cilium_ct_any4_,ks=14,vs=56) R10=fp0 fp-128=map_ptr(map=cilium_ct_any4_,ks=14,vs=56)
+3136: (79) r4 = *(u64 *)(r10 -16)     ; R4=0x500000000 R10=fp0 fp-16=0x500000000
+3137: (77) r4 >>= 32                  ; R4=5
+3138: (bc) w1 = w4                    ; R1=5 R4=5
+3139: (54) w1 &= 255                  ; R1=5
+3140: (16) if w1 == 0xa goto pc+1     ; R1=5
+3141: (56) if w1 != 0x4 goto pc+1     ; R1=5
+3143: (b7) r6 = 0                     ; R6=0
+3144: (18) r1 = 0xffff000005151f30    ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+3146: (79) r1 = *(u64 *)(r1 +0)       ; R1=scalar()
+3147: (55) if r1 != 0x0 goto pc+2     ; R1=0
+3148: (69) r6 = *(u16 *)(r8 +6)       ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R8=map_value(map=cilium_lb4_serv,ks=12,vs=12)
+3149: (57) r6 &= 65535                ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+3150: (18) r2 = 0xffff000005148930    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+3152: (bf) r1 = r3                    ; R1=map_ptr(map=cilium_ct_any4_,ks=14,vs=56) R3=map_ptr(map=cilium_ct_any4_,ks=14,vs=56)
+3153: (0f) r1 += r2
+R1 pointer += pointer prohibited
+verification time 481153 usec
+stack depth 144
+processed 903 insns (limit 16777216) max_states_per_insn 0 total_states 50 peak_states 50 mark_read 0
+
+
+arm64_qemu_corpus_19700101_000003_251076-post-4PVpCs
+5750: (bc) w2 = w7                    ; R2=0 R7=0
+5751: (54) w2 &= 255                  ; R2=0
+5752: (16) if w2 == 0xa goto pc+1     ; R2=0
+5753: (56) if w2 != 0x4 goto pc+141   ; R2=0
+5895: (56) if w1 != 0x0 goto pc+204   ; R1=0
+5896: (b7) r8 = 0                     ; R8=0
+5897: (18) r1 = 0xffff00000529f930    ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+5899: (79) r1 = *(u64 *)(r1 +0)       ; R1=scalar()
+5900: (55) if r1 != 0x0 goto pc+3     ; R1=0
+5901: (61) r8 = *(u32 *)(r9 +0)       ; R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=map_value(map=go_labels_procs,ks=4,vs=28)
+5902: (67) r8 <<= 32                  ; R8=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+5903: (77) r8 >>= 32                  ; R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5904: (0f) r8 += r4                   ; R4=scalar() R8=scalar()
+5905: (54) w7 &= 255                  ; R7=0
+5906: (bf) r6 = r8                    ; R6=scalar(id=23) R8=scalar(id=23)
+5907: (07) r6 += 208                  ; R6=scalar(id=23+208)
+5908: (18) r1 = 0xffff00000529ff30    ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=208)
+5910: (18) r3 = 0xffff00000529ff30    ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=208)
+5912: (0f) r3 += r6
+math between map_value pointer and register with unbounded min value is not allowed
+verification time 634661 usec
+stack depth 120+0
+processed 1129 insns (limit 16777216) max_states_per_insn 0 total_states 45 peak_states 45 mark_read 0
+
+
