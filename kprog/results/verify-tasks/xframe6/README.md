@@ -1,0 +1,24 @@
+# xframe6 representative-write and invalidation effects
+
+Source base: 7b7d0be3640204db28009954953cb01f2e05dde4 plus candidate.patch (4 production files, 186 additions and 25 deletions, including the retained xframe5 candidate). No production change landed. Verification tool commit: c6db3ef927932077af2c9cbe7b9507c483d222f9; tree: 4bab618b8750593eaf1f2ca06a03853834558849. Raw outputs: /workspaces/kprog-raw/xframe6/. The task worktree was dropped and saved to /workspaces/kprog-raw/worktrees-saved/kprog-xframe6-20261203T071454Z.
+
+| Application | Named | Before accepted | Before refused | Before generation errors | After accepted on master | After refused on master | After generation errors on master |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tetragon | 51 | 0 | 50 | 1 | 0 | 50 | 1 |
+| tracee | 9 | 0 | 9 | 0 | 0 | 9 | 0 |
+
+These are the retained cohort census outcomes. This step generated zero B and performed zero stock-verifier loads. All 60 requests remain pending a frame-reducing candidate. Full cohort: /workspaces/kprog-raw/xframe/requests.tsv. The retained post-039emL log was summarized with the prescribed log summarizer: refused at B1, invalid write to stack R10 off=-552 size=8, processed 2 instructions. Its two-instruction register/path excerpt is in the xframe3 receipt. It was not loaded again.
+
+The candidate distinguishes actual auxiliary representative writes from tag invalidation. MOV register stores save representatives at width 64; immediate MOV stores save narrow constants. Other stores invalidate tags without writing representative storage. Definite MOV, MOVABS and MOVBE stores end the prior representative lifetime for every touched word, including partial and unaligned stores. At request-local PC 0x1573, the WORD store invalidates word -360 and writes no representative.
+
+Helpers and kernel functions consume raw memory through HELPER_ARG_PTR or their pointer arguments; this does not read auxiliary representative storage. Their modeled raw memory effects remain in the existing definedness and pointer analysis. The simulator's memcpy source retains conservative auxiliary read effects because its tagged byte loads can consult narrow values; memcpy and memset stores invalidate tags without saving representatives. Ordinary helper calls no longer create fictitious representative reads or writes in the allocation analysis.
+
+The actual conservative layout still allocates 29 physical cells for 29 logical words over 3589 CFG nodes. Unknown reads decrease from 15 to 3 and unknown representative writes from 19 to 1. There are 131 nodes with definite tag kills. The simultaneous-liveness peak remains 29, at 295 nodes. No fresh machine-frame size is claimed.
+
+The three remaining unknown reads are indexed BYTE loads at request-local PCs 0x2593, 0x2815 and 0x395b. The remaining unknown representative write is the indexed immediate BYTE store at 0x3979. remaining-sites.json retains their neighboring native instructions and access effects. Diagnostic allocation with the three unknown reads omitted needs 25 cells (peak live 20); additionally omitting the unknown write needs 23 cells. These diagnostic omissions are not used for B generation.
+
+All six entry-saved registers are modified by P. callee-saves.json records matching 64-bit destination sites and witnesses: rbx 72, r12 71, r13 39, r14 2, r15 51 and rbp 68. For example, r14 is assigned at 0x3c and incremented at 0x350f. The proposed unchanged-register reason does not eliminate any of the six slots. These counts match explicit full-register destination operands, not every subregister write.
+
+Python syntax and whitespace checks passed. Three focused allocation checks passed for lifetime termination, representative-write interference and conservative unknown reads. An actual partial-store access assertion passed. checks.json records them. candidate.patch preserves the complete candidate; the worktree was removed after the diagnosis.
+
+Next: create the next task worktree and apply candidate.patch. Update inspect-layout.py's task path, then start at x86_abi.py remember_stack_read/read_alias/store and x86_sim_local_bpf.h STACK_VALUES_READ_DECL/SV_READ_ONE/SAVE_IMM. Model the width and reaching tag of auxiliary reads: the three remaining reads are BYTE loads and can consult only matching narrow saved values, whereas the current analysis treats them as readers of every full-width representative. Trace the indexed immediate-byte store at 0x3979 through subsequent calls and CFG edges before pruning any dependency. Use remaining-sites.json, raw accesses.json, layout.json and the request metadata named by requests.tsv. Retain conservative effects for genuinely unknown reachable narrow values. Recompute the actual layout, then generate and load a newly changed post-039emL once when the frame is at most 512 bytes; follow with the other 59 requests. The current blocker is the unchanged 29-cell allocation.

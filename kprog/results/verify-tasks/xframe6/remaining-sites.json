@@ -1,0 +1,621 @@
+[
+  {
+    "site": {
+      "pc": "0x2593",
+      "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "helper": null,
+      "reads": [
+        -264,
+        null
+      ],
+      "writes": [],
+      "successors": [
+        9623
+      ],
+      "kills": [],
+      "live_before": [
+        -384,
+        -368,
+        -360,
+        -352,
+        -280,
+        -264,
+        -136,
+        -120,
+        -104,
+        -96,
+        -48,
+        -40,
+        -32,
+        -24,
+        -16,
+        -8
+      ]
+    },
+    "nearby": [
+      {
+        "pc": "0x2575",
+        "instruction": "jns    25b0 <trace_security_bpf+0x25b0>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2577",
+        "instruction": "lea    rcx,[rsp+0x80]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x257f",
+        "instruction": "test   rcx,rcx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2582",
+        "instruction": "jns    25cb <trace_security_bpf+0x25cb>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2584",
+        "instruction": "xor    edx,edx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2586",
+        "instruction": "cmp    rdx,0xfff",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x258d",
+        "instruction": "je     25f6 <trace_security_bpf+0x25f6>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x258f",
+        "instruction": "lea    rax,[rdx+0x1]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2593",
+        "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+        "helper": null,
+        "reads": [
+          -264,
+          null
+        ],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2597",
+        "instruction": "mov    BYTE PTR [rdi+rdx*1],sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x259b",
+        "instruction": "mov    rdx,rax",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x259e",
+        "instruction": "test   sil,sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x25a1",
+        "instruction": "jne    2586 <trace_security_bpf+0x2586>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x25a3",
+        "instruction": "jmp    25c2 <trace_security_bpf+0x25c2>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x25a5",
+        "instruction": "mov    DWORD PTR [rdi],0x0",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      }
+    ]
+  },
+  {
+    "site": {
+      "pc": "0x2815",
+      "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "helper": null,
+      "reads": [
+        -232,
+        null
+      ],
+      "writes": [],
+      "successors": [
+        10265
+      ],
+      "kills": [],
+      "live_before": [
+        -384,
+        -368,
+        -360,
+        -352,
+        -280,
+        -136,
+        -120,
+        -104,
+        -48,
+        -40,
+        -32,
+        -24,
+        -16,
+        -8
+      ]
+    },
+    "nearby": [
+      {
+        "pc": "0x27f7",
+        "instruction": "jns    2827 <trace_security_bpf+0x2827>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x27f9",
+        "instruction": "lea    rcx,[rsp+0xa0]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2801",
+        "instruction": "test   rcx,rcx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2804",
+        "instruction": "jns    2842 <trace_security_bpf+0x2842>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2806",
+        "instruction": "xor    edx,edx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2808",
+        "instruction": "cmp    rdx,0xfff",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x280f",
+        "instruction": "je     2850 <trace_security_bpf+0x2850>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2811",
+        "instruction": "lea    rax,[rdx+0x1]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2815",
+        "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+        "helper": null,
+        "reads": [
+          -232,
+          null
+        ],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2819",
+        "instruction": "mov    BYTE PTR [rdi+rdx*1],sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x281d",
+        "instruction": "mov    rdx,rax",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2820",
+        "instruction": "test   sil,sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2823",
+        "instruction": "jne    2808 <trace_security_bpf+0x2808>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2825",
+        "instruction": "jmp    2839 <trace_security_bpf+0x2839>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x2827",
+        "instruction": "lea    rdx,[rsp+0xa0]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      }
+    ]
+  },
+  {
+    "site": {
+      "pc": "0x395b",
+      "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "helper": null,
+      "reads": [
+        -232,
+        null
+      ],
+      "writes": [],
+      "successors": [
+        14687
+      ],
+      "kills": [],
+      "live_before": [
+        -360,
+        -352,
+        -304,
+        -264,
+        -96,
+        -48,
+        -40,
+        -32,
+        -24,
+        -16,
+        -8
+      ]
+    },
+    "nearby": [
+      {
+        "pc": "0x3940",
+        "instruction": "lea    rdi,[rsp+0x21]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3945",
+        "instruction": "lea    rcx,[rsp+0xa0]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x394d",
+        "instruction": "test   rcx,rcx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3950",
+        "instruction": "jns    396e <trace_security_bpf+0x396e>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3952",
+        "instruction": "dec    eax",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3954",
+        "instruction": "xor    edx,edx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3956",
+        "instruction": "cmp    rax,rdx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3959",
+        "instruction": "je     3979 <trace_security_bpf+0x3979>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x395b",
+        "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+        "helper": null,
+        "reads": [
+          -232,
+          null
+        ],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x395f",
+        "instruction": "mov    BYTE PTR [rsp+rdx*1+0x21],sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3964",
+        "instruction": "inc    rdx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3967",
+        "instruction": "test   sil,sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x396a",
+        "instruction": "jne    3956 <trace_security_bpf+0x3956>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x396c",
+        "instruction": "jmp    397e <trace_security_bpf+0x397e>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x396e",
+        "instruction": "mov    edx,eax",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      }
+    ]
+  },
+  {
+    "site": {
+      "pc": "0x3979",
+      "instruction": "mov    BYTE PTR [rsp+rax*1+0x21],0x0",
+      "helper": null,
+      "reads": [],
+      "writes": [
+        null
+      ],
+      "successors": [
+        14718
+      ],
+      "kills": [],
+      "live_before": [
+        -360,
+        -352,
+        -304,
+        -264,
+        -96,
+        -48,
+        -40,
+        -32,
+        -24,
+        -16,
+        -8
+      ]
+    },
+    "nearby": [
+      {
+        "pc": "0x395b",
+        "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+        "helper": null,
+        "reads": [
+          -232,
+          null
+        ],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x395f",
+        "instruction": "mov    BYTE PTR [rsp+rdx*1+0x21],sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3964",
+        "instruction": "inc    rdx",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3967",
+        "instruction": "test   sil,sil",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x396a",
+        "instruction": "jne    3956 <trace_security_bpf+0x3956>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x396c",
+        "instruction": "jmp    397e <trace_security_bpf+0x397e>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x396e",
+        "instruction": "mov    edx,eax",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3970",
+        "instruction": "xor    esi,esi",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3972",
+        "instruction": "call   3977 <trace_security_bpf+0x3977>",
+        "helper": "memset",
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3977",
+        "instruction": "jmp    397e <trace_security_bpf+0x397e>",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3979",
+        "instruction": "mov    BYTE PTR [rsp+rax*1+0x21],0x0",
+        "helper": null,
+        "reads": [],
+        "writes": [
+          null
+        ],
+        "kills": []
+      },
+      {
+        "pc": "0x397e",
+        "instruction": "call   3983 <trace_security_bpf+0x3983>",
+        "helper": "bpf_get_prandom_u32",
+        "reads": [],
+        "writes": [],
+        "kills": []
+      },
+      {
+        "pc": "0x3983",
+        "instruction": "mov    DWORD PTR [rsp+0x100],eax",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": [
+          -136
+        ]
+      },
+      {
+        "pc": "0x398a",
+        "instruction": "lea    rcx,[rsp+0x100]",
+        "helper": null,
+        "reads": [],
+        "writes": [],
+        "kills": []
+      }
+    ]
+  }
+]
