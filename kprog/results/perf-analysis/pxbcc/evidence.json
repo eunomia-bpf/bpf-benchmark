@@ -1,0 +1,991 @@
+{
+  "run": "x86_kvm_corpus_20261129_133456_574900",
+  "source_revision": "28feb136382d5b97af858b1d2269099839d4034f",
+  "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+  "metadata_summary": {
+    "bpf_stats": true,
+    "samples": 3,
+    "workload_seconds": 180.0,
+    "status": "completed"
+  },
+  "totals": {
+    "baseline": {
+      "records": 25,
+      "selected": 17,
+      "run_cnt_delta": 6636242376,
+      "run_time_ns_delta": 769050160479,
+      "ns_per_call": 115.8863882458955
+    },
+    "post_rejit": {
+      "records": 25,
+      "selected": 15,
+      "run_cnt_delta": 7117618132,
+      "run_time_ns_delta": 767314392095,
+      "ns_per_call": 107.80493949868453
+    }
+  },
+  "syscount": {
+    "baseline": {
+      "call_share_percent": 89.1398497046094,
+      "time_share_percent": 71.346666830971
+    },
+    "post_rejit": {
+      "call_share_percent": 88.39848320483064,
+      "time_share_percent": 70.96845682943739
+    }
+  },
+  "ratio": 1.0749636221196486,
+  "arithmetic_target": {
+    "target_ratio": 1.2,
+    "native_ns": 96.57199020491292,
+    "required_reduction_ns": 11.232949293771611,
+    "scope": "Arithmetic target only, not a measured gain or a wrapper-cost estimate."
+  },
+  "code_capture": {
+    "run": "x86_kvm_corpus_20261129_100756_897932",
+    "image": "sha256:d295375384910f503169365c437ed045f2bd2dd7503d681090b233ff304b4c30",
+    "scope": "Static code and map snapshots from a prior check on the same image. No performance numbers from that check are used. The timed run retained counters/logs, not its JIT bytes or PMU samples.",
+    "programs": [
+      {
+        "program": "sys_enter",
+        "arm": "baseline",
+        "capture_id": 67,
+        "timed_id": 51,
+        "original_tag": "b384d88950b7bbb9",
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-67-sys_enter.jited.bin",
+        "bytes": 108,
+        "disassembly": [
+          "+0x0: nopl 0x0(%rax,%rax,1)",
+          "+0x5: nopl (%rax)",
+          "+0x8: push %rbp",
+          "+0x9: mov %rsp,%rbp",
+          "+0xc: sub $0x10,%rsp",
+          "+0x13: push %rbx",
+          "+0x14: call 0xffffffff9c4b8d60<bpf_get_current_pid_tgid>",
+          "+0x19: mov %rax,%rbx",
+          "+0x1c: mov %ebx,-0x4(%rbp)",
+          "+0x1f: movabs $0xffffcf9100222000,%rdi",
+          "+0x29: movzbq 0x0(%rdi),%rdi",
+          "+0x2e: movabs $0xffffcf9100222008,%rdi",
+          "+0x38: mov 0x0(%rdi),%esi",
+          "+0x3b: call 0xffffffff9c4b8e50<bpf_ktime_get_ns>",
+          "+0x40: mov %rax,-0x10(%rbp)",
+          "+0x44: mov %rbp,%rsi",
+          "+0x47: add $0xfffffffffffffffc,%rsi",
+          "+0x4b: mov %rbp,%rdx",
+          "+0x4e: add $0xfffffffffffffff0,%rdx",
+          "+0x52: movabs $0xffff8dd100d0e400,%rdi",
+          "+0x5c: xor %ecx,%ecx",
+          "+0x5e: call 0xffffffff9c4c92f0<htab_map_update_elem>",
+          "+0x63: xor %eax,%eax",
+          "+0x65: pop %rbx",
+          "+0x66: leave ",
+          "+0x67: jmp 0xffffffff9d0138a0<its_return_thunk>"
+        ],
+        "calls": [
+          {
+            "offset": 20,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 59,
+            "target": "0xffffffff9c4b8e50<bpf_ktime_get_ns>"
+          },
+          {
+            "offset": 94,
+            "target": "0xffffffff9c4c92f0<htab_map_update_elem>"
+          }
+        ]
+      },
+      {
+        "program": "sys_enter",
+        "arm": "post_rejit",
+        "capture_id": 137,
+        "timed_id": 159,
+        "original_tag": "b384d88950b7bbb9",
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-137-sys_enter.jited.bin",
+        "bytes": 74,
+        "disassembly": [
+          "+0x0: nopl 0x0(%rax,%rax,1)",
+          "+0x5: nopl (%rax)",
+          "+0x8: push %rbp",
+          "+0x9: mov %rsp,%rbp",
+          "+0xc: sub $0x18,%rsp",
+          "+0x10: call 0xffffffff9c4b8d60<bpf_get_current_pid_tgid>",
+          "+0x15: mov %eax,0xc(%rsp)",
+          "+0x19: call 0xffffffff9c3b93b0<ktime_get_mono_fast_ns>",
+          "+0x1e: mov %rax,0x10(%rsp)",
+          "+0x23: movabs $0xffff8dd1066cd800,%rdi",
+          "+0x2d: lea 0xc(%rsp),%rsi",
+          "+0x32: lea 0x10(%rsp),%rdx",
+          "+0x37: xor %ecx,%ecx",
+          "+0x39: call 0xffffffff9c4b8a50<bpf_map_update_elem>",
+          "+0x3e: xor %eax,%eax",
+          "+0x40: add $0x18,%rsp",
+          "+0x44: leave ",
+          "+0x45: jmp 0xffffffff9d0138a0<its_return_thunk>"
+        ],
+        "calls": [
+          {
+            "offset": 16,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 25,
+            "target": "0xffffffff9c3b93b0<ktime_get_mono_fast_ns>"
+          },
+          {
+            "offset": 57,
+            "target": "0xffffffff9c4b8a50<bpf_map_update_elem>"
+          }
+        ]
+      },
+      {
+        "program": "sys_exit",
+        "arm": "baseline",
+        "capture_id": 76,
+        "timed_id": 68,
+        "original_tag": "9a38fb8da7b8b8f7",
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-76-sys_exit.jited.bin",
+        "bytes": 406,
+        "disassembly": [
+          "+0x0: nopl 0x0(%rax,%rax,1)",
+          "+0x5: nopl (%rax)",
+          "+0x8: push %rbp",
+          "+0x9: mov %rsp,%rbp",
+          "+0xc: sub $0x10,%rsp",
+          "+0x13: push %rbx",
+          "+0x14: push %r13",
+          "+0x16: push %r14",
+          "+0x18: push %r15",
+          "+0x1a: mov %rdi,%r13",
+          "+0x1d: movabs $0xffffcf9100222000,%rdi",
+          "+0x27: movzbq 0x0(%rdi),%rdi",
+          "+0x2c: call 0xffffffff9c4b8d60<bpf_get_current_pid_tgid>",
+          "+0x31: mov %eax,-0xc(%rbp)",
+          "+0x34: mov 0x8(%r13),%rdi",
+          "+0x38: cmp $0xffffffffffffffff,%rdi",
+          "+0x3c: je self+0x187",
+          "+0x42: movabs $0xffffcf9100222008,%rdi",
+          "+0x4c: mov 0x0(%rdi),%esi",
+          "+0x4f: movabs $0xffffcf9100222003,%rdi",
+          "+0x59: movzbq 0x0(%rdi),%rdi",
+          "+0x5e: movabs $0xffffcf9100222004,%rdi",
+          "+0x68: mov 0x0(%rdi),%esi",
+          "+0x6b: xor %ebx,%ebx",
+          "+0x6d: movabs $0xffffcf9100222002,%rdi",
+          "+0x77: movzbq 0x0(%rdi),%rdi",
+          "+0x7c: test %rdi,%rdi",
+          "+0x7f: je self+0xc1",
+          "+0x81: mov %rbp,%rsi",
+          "+0x84: add $0xfffffffffffffff4,%rsi",
+          "+0x88: movabs $0xffff8dd100d0e400,%rdi",
+          "+0x92: mov %rax,%r15",
+          "+0x95: call 0xffffffff9c4c69f0<__htab_map_lookup_elem>",
+          "+0x9a: test %rax,%rax",
+          "+0x9d: je self+0xa3",
+          "+0x9f: add $0x38,%rax",
+          "+0xa3: mov %rax,%r14",
+          "+0xa6: test %r14,%r14",
+          "+0xa9: je self+0x187",
+          "+0xaf: call 0xffffffff9c4b8e50<bpf_ktime_get_ns>",
+          "+0xb4: mov %rax,%rbx",
+          "+0xb7: mov %r15,%rax",
+          "+0xba: mov 0x0(%r14),%rdi",
+          "+0xbe: sub %rdi,%rbx",
+          "+0xc1: movabs $0xffffcf9100222001,%rdi",
+          "+0xcb: movzbq 0x0(%rdi),%rdi",
+          "+0xd0: mov 0x8(%r13),%rax",
+          "+0xd4: mov %eax,-0x10(%rbp)",
+          "+0xd7: mov %rbp,%rsi",
+          "+0xda: add $0xfffffffffffffff0,%rsi",
+          "+0xde: movabs $0xffff8dd109a8c400,%rdi",
+          "+0xe8: call 0xffffffff9c4c69f0<__htab_map_lookup_elem>",
+          "+0xed: test %rax,%rax",
+          "+0xf0: je self+0xf6",
+          "+0xf2: add $0x38,%rax",
+          "+0xf6: mov %rax,%r13",
+          "+0xf9: test %r13,%r13",
+          "+0xfc: jne self+0x155",
+          "+0xfe: mov %rbp,%rsi",
+          "+0x101: add $0xfffffffffffffff0,%rsi",
+          "+0x105: movabs $0xffff8dd109a8c400,%rdi",
+          "+0x10f: movabs $0xffffcf9100222010,%rdx",
+          "+0x119: mov $0x1,%ecx",
+          "+0x11e: call 0xffffffff9c4c92f0<htab_map_update_elem>",
+          "+0x123: test %rax,%rax",
+          "+0x126: je self+0x12e",
+          "+0x128: cmp $0xffffffffffffffef,%rax",
+          "+0x12c: jne self+0x187",
+          "+0x12e: mov %rbp,%rsi",
+          "+0x131: add $0xfffffffffffffff0,%rsi",
+          "+0x135: movabs $0xffff8dd109a8c400,%rdi",
+          "+0x13f: call 0xffffffff9c4c69f0<__htab_map_lookup_elem>",
+          "+0x144: test %rax,%rax",
+          "+0x147: je self+0x14d",
+          "+0x149: add $0x38,%rax",
+          "+0x14d: mov %rax,%r13",
+          "+0x150: test %r13,%r13",
+          "+0x153: je self+0x187",
+          "+0x155: mov $0x1,%edi",
+          "+0x15a: lock add %rdi,0x0(%r13)",
+          "+0x15f: movabs $0xffffcf9100222001,%rdi",
+          "+0x169: movzbq 0x0(%rdi),%rdi",
+          "+0x16e: movabs $0xffffcf9100222002,%rdi",
+          "+0x178: movzbq 0x0(%rdi),%rdi",
+          "+0x17d: test %rdi,%rdi",
+          "+0x180: je self+0x187",
+          "+0x182: lock add %rbx,0x8(%r13)",
+          "+0x187: xor %eax,%eax",
+          "+0x189: pop %r15",
+          "+0x18b: pop %r14",
+          "+0x18d: pop %r13",
+          "+0x18f: pop %rbx",
+          "+0x190: leave ",
+          "+0x191: jmp 0xffffffff9d0138a0<its_return_thunk>"
+        ],
+        "calls": [
+          {
+            "offset": 44,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 149,
+            "target": "0xffffffff9c4c69f0<__htab_map_lookup_elem>"
+          },
+          {
+            "offset": 175,
+            "target": "0xffffffff9c4b8e50<bpf_ktime_get_ns>"
+          },
+          {
+            "offset": 232,
+            "target": "0xffffffff9c4c69f0<__htab_map_lookup_elem>"
+          },
+          {
+            "offset": 286,
+            "target": "0xffffffff9c4c92f0<htab_map_update_elem>"
+          },
+          {
+            "offset": 319,
+            "target": "0xffffffff9c4c69f0<__htab_map_lookup_elem>"
+          }
+        ]
+      },
+      {
+        "program": "sys_exit",
+        "arm": "post_rejit",
+        "capture_id": 155,
+        "timed_id": 172,
+        "original_tag": "9a38fb8da7b8b8f7",
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-155-sys_exit.jited.bin",
+        "bytes": 272,
+        "disassembly": [
+          "+0x0: nopl 0x0(%rax,%rax,1)",
+          "+0x5: nopl (%rax)",
+          "+0x8: push %rbp",
+          "+0x9: mov %rsp,%rbp",
+          "+0xc: push %rbx",
+          "+0xd: push %r14",
+          "+0xf: push %r15",
+          "+0x11: sub $0x10,%rsp",
+          "+0x15: mov %rdi,%r14",
+          "+0x18: call 0xffffffff9c4b8d60<bpf_get_current_pid_tgid>",
+          "+0x1d: mov %eax,0xc(%rsp)",
+          "+0x21: cmpq $0xffffffffffffffff,0x8(%r14)",
+          "+0x26: je self+0x8b",
+          "+0x28: movabs $0xffff8dd1066cd800,%rdi",
+          "+0x32: lea 0xc(%rsp),%rsi",
+          "+0x37: call 0xffffffffc0380280<kprog_htab_elem_k4>",
+          "+0x3c: test %rax,%rax",
+          "+0x3f: je self+0x45",
+          "+0x41: add $0x38,%rax",
+          "+0x45: test %rax,%rax",
+          "+0x48: je self+0x8b",
+          "+0x4a: mov %rax,%r15",
+          "+0x4d: call 0xffffffff9c3b93b0<ktime_get_mono_fast_ns>",
+          "+0x52: mov %rax,%rbx",
+          "+0x55: sub (%r15),%rbx",
+          "+0x58: mov 0x8(%r14),%eax",
+          "+0x5c: mov %eax,0x8(%rsp)",
+          "+0x60: movabs $0xffff8dd109a8fc00,%rdi",
+          "+0x6a: lea 0x8(%rsp),%rsi",
+          "+0x6f: call 0xffffffffc0380280<kprog_htab_elem_k4>",
+          "+0x74: test %rax,%rax",
+          "+0x77: je self+0x7d",
+          "+0x79: add $0x38,%rax",
+          "+0x7d: test %rax,%rax",
+          "+0x80: je self+0x96",
+          "+0x82: lock incq (%rax)",
+          "+0x86: lock add %rbx,0x8(%rax)",
+          "+0x8b: xor %eax,%eax",
+          "+0x8d: add $0x10,%rsp",
+          "+0x91: jmp self+0x105",
+          "+0x96: movabs $0xffff8dd109a8fc00,%rdi",
+          "+0xa0: lea 0x3e(%rip),%rdx        # self+0xe5",
+          "+0xa7: lea 0x8(%rsp),%rsi",
+          "+0xac: mov $0x1,%ecx",
+          "+0xb1: call 0xffffffff9c4b8a50<bpf_map_update_elem>",
+          "+0xb6: test %rax,%rax",
+          "+0xb9: je self+0xc1",
+          "+0xbb: cmp $0xffffffffffffffef,%rax",
+          "+0xbf: jne self+0x8b",
+          "+0xc1: movabs $0xffff8dd109a8fc00,%rdi",
+          "+0xcb: lea 0x8(%rsp),%rsi",
+          "+0xd0: call 0xffffffffc0380280<kprog_htab_elem_k4>",
+          "+0xd5: test %rax,%rax",
+          "+0xd8: je self+0xde",
+          "+0xda: add $0x38,%rax",
+          "+0xde: test %rax,%rax",
+          "+0xe1: jne self+0x82",
+          "+0xe3: jmp self+0x8b",
+          "+0x105: pop %r15",
+          "+0x107: pop %r14",
+          "+0x109: pop %rbx",
+          "+0x10a: leave ",
+          "+0x10b: jmp 0xffffffff9d0138a0<its_return_thunk>"
+        ],
+        "calls": [
+          {
+            "offset": 24,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 55,
+            "target": "0xffffffffc0380280<kprog_htab_elem_k4>"
+          },
+          {
+            "offset": 77,
+            "target": "0xffffffff9c3b93b0<ktime_get_mono_fast_ns>"
+          },
+          {
+            "offset": 111,
+            "target": "0xffffffffc0380280<kprog_htab_elem_k4>"
+          },
+          {
+            "offset": 177,
+            "target": "0xffffffff9c4b8a50<bpf_map_update_elem>"
+          },
+          {
+            "offset": 208,
+            "target": "0xffffffffc0380280<kprog_htab_elem_k4>"
+          }
+        ]
+      }
+    ],
+    "secondary_helper_calls": [
+      {
+        "label": "opensnoop sys_exit_openat",
+        "arm": "baseline",
+        "capture_id": 49,
+        "bytes": 602,
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-49-tracepoint__sys.jited.bin",
+        "calls": [
+          {
+            "offset": 268,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 304,
+            "target": "0xffffffff9c4c69f0<__htab_map_lookup_elem>"
+          },
+          {
+            "offset": 353,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 373,
+            "target": "0xffffffff9c4b8f30<bpf_get_current_uid_gid>"
+          },
+          {
+            "offset": 404,
+            "target": "0xffffffff9c4b8fa0<bpf_get_current_comm>"
+          },
+          {
+            "offset": 432,
+            "target": "0xffffffff9c463950<bpf_probe_read_user_str>"
+          },
+          {
+            "offset": 482,
+            "target": "0xffffffff9c464390<bpf_get_stack_tp>"
+          },
+          {
+            "offset": 553,
+            "target": "0xffffffff9c465ac0<bpf_perf_event_output_tp>"
+          },
+          {
+            "offset": 582,
+            "target": "0xffffffff9c4c88b0<htab_map_delete_elem>"
+          }
+        ]
+      },
+      {
+        "label": "opensnoop sys_exit_openat",
+        "arm": "post_rejit",
+        "capture_id": 170,
+        "bytes": 283,
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-170-tracepoint__sys.jited.bin",
+        "calls": [
+          {
+            "offset": 39,
+            "target": "0xffffffff9d0052a0<__pi_memset>"
+          },
+          {
+            "offset": 44,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 68,
+            "target": "0xffffffffc0380280<kprog_htab_elem_k4>"
+          },
+          {
+            "offset": 98,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 111,
+            "target": "0xffffffff9c4b8f30<bpf_get_current_uid_gid>"
+          },
+          {
+            "offset": 130,
+            "target": "0xffffffff9c4b8fa0<bpf_get_current_comm>"
+          },
+          {
+            "offset": 148,
+            "target": "0xffffffff9c463950<bpf_probe_read_user_str>"
+          },
+          {
+            "offset": 184,
+            "target": "0xffffffff9c464390<bpf_get_stack_tp>"
+          },
+          {
+            "offset": 238,
+            "target": "0xffffffff9c465ac0<bpf_perf_event_output_tp>"
+          },
+          {
+            "offset": 258,
+            "target": "0xffffffff9c4b8a80<bpf_map_delete_elem>"
+          }
+        ]
+      },
+      {
+        "label": "capable cap_capable return",
+        "arm": "baseline",
+        "capture_id": 62,
+        "bytes": 383,
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-62-kprobe__cap_cap.jited.bin",
+        "calls": [
+          {
+            "offset": 39,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 69,
+            "target": "0xffffffff9c4c69f0<__htab_map_lookup_elem>"
+          },
+          {
+            "offset": 116,
+            "target": "0xffffffff9c4c88b0<htab_map_delete_elem>"
+          },
+          {
+            "offset": 179,
+            "target": "0xffffffff9c4b8f30<bpf_get_current_uid_gid>"
+          },
+          {
+            "offset": 204,
+            "target": "0xffffffff9c4b8fa0<bpf_get_current_comm>"
+          },
+          {
+            "offset": 365,
+            "target": "0xffffffff9c4658d0<bpf_perf_event_output>"
+          }
+        ]
+      },
+      {
+        "label": "capable cap_capable return",
+        "arm": "post_rejit",
+        "capture_id": 164,
+        "bytes": 281,
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-164-kprobe__cap_cap.jited.bin",
+        "calls": [
+          {
+            "offset": 22,
+            "target": "0xffffffff9c4b8d60<bpf_get_current_pid_tgid>"
+          },
+          {
+            "offset": 44,
+            "target": "0xffffffffc0380610<kprog_htab_elem_k8>"
+          },
+          {
+            "offset": 83,
+            "target": "0xffffffff9c4b8a80<bpf_map_delete_elem>"
+          },
+          {
+            "offset": 149,
+            "target": "0xffffffff9c4b8f30<bpf_get_current_uid_gid>"
+          },
+          {
+            "offset": 168,
+            "target": "0xffffffff9c4b8fa0<bpf_get_current_comm>"
+          },
+          {
+            "offset": 261,
+            "target": "0xffffffff9c4658d0<bpf_perf_event_output>"
+          }
+        ]
+      }
+    ],
+    "link_plans": [
+      {
+        "program": "sys_enter",
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/7a0df0efadc3400a.tmp.2007.2007.link-plan.json",
+        "update_sites": [
+          {
+            "kind": "call",
+            "target_addr": 18446744072036780624,
+            "max_entries": 0,
+            "elem_size": 0,
+            "value_size": 0,
+            "value_offset": 0,
+            "percpu_base_addr": 0,
+            "symbol": "bpf_map_update_elem"
+          }
+        ],
+        "helper_bindings_with_map_suffix": [],
+        "const_values": [
+          {
+            "name": "count_by_process",
+            "hex": "00"
+          },
+          {
+            "name": "filter_cg",
+            "hex": "00"
+          },
+          {
+            "name": "filter_errno",
+            "hex": "00000000"
+          },
+          {
+            "name": "filter_failed",
+            "hex": "00"
+          },
+          {
+            "name": "filter_pid",
+            "hex": "00000000"
+          },
+          {
+            "name": "measure_latency",
+            "hex": "01"
+          },
+          {
+            "name": "sys_exit.zero",
+            "hex": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "map_patches": "start\t25\n",
+        "proof_symbols": [
+          "0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND",
+          "1: 0000000000000000   114 FUNC    GLOBAL HIDDEN     1 sys_enter",
+          "2: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_get_current_pid_tgid",
+          "3: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND filter_cg",
+          "4: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND cgroup_map",
+          "5: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_current_task_under_cgroup",
+          "6: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND filter_pid",
+          "7: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND ktime_get_mono_fast_ns",
+          "8: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND start",
+          "9: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_map_update_elem"
+        ]
+      },
+      {
+        "program": "sys_exit",
+        "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/a3d5ebbf759d7be4.tmp.2007.2007.link-plan.json",
+        "update_sites": [
+          {
+            "kind": "call",
+            "target_addr": 18446744072036780624,
+            "max_entries": 0,
+            "elem_size": 0,
+            "value_size": 0,
+            "value_offset": 0,
+            "percpu_base_addr": 0,
+            "symbol": "bpf_map_update_elem"
+          }
+        ],
+        "helper_bindings_with_map_suffix": [],
+        "const_values": [
+          {
+            "name": "count_by_process",
+            "hex": "00"
+          },
+          {
+            "name": "filter_cg",
+            "hex": "00"
+          },
+          {
+            "name": "filter_errno",
+            "hex": "00000000"
+          },
+          {
+            "name": "filter_failed",
+            "hex": "00"
+          },
+          {
+            "name": "filter_pid",
+            "hex": "00000000"
+          },
+          {
+            "name": "measure_latency",
+            "hex": "01"
+          },
+          {
+            "name": "sys_exit.zero",
+            "hex": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "map_patches": "start\t25\ndata\t81\ndata\t135\ndata\t178\n",
+        "proof_symbols": [
+          "0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND",
+          "1: 0000000000000000   646 FUNC    GLOBAL HIDDEN     1 sys_exit",
+          "3: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND filter_cg",
+          "4: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND cgroup_map",
+          "5: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_current_task_under_cgroup",
+          "6: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_get_current_pid_tgid",
+          "7: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND filter_pid",
+          "8: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND filter_failed",
+          "9: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND filter_errno",
+          "10: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND measure_latency",
+          "11: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND start",
+          "12: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_map_lookup_elem",
+          "13: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND ktime_get_mono_fast_ns",
+          "14: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND count_by_process",
+          "15: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND data",
+          "16: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_get_current_task",
+          "17: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN   UND bpf_map_update_elem"
+        ]
+      }
+    ],
+    "maps": [
+      {
+        "phase": "baseline-start",
+        "maps": [
+          {
+            "id": 45,
+            "name": "start",
+            "type": 1,
+            "key_size": 4,
+            "value_size": 8,
+            "max_entries": 8192,
+            "flags": 0,
+            "queries": [],
+            "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+          },
+          {
+            "id": 49,
+            "name": "data",
+            "type": 1,
+            "key_size": 4,
+            "value_size": 32,
+            "max_entries": 8192,
+            "flags": 0,
+            "queries": [],
+            "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+          },
+          {
+            "id": 57,
+            "name": "syscount.rodata",
+            "type": 2,
+            "key_size": 4,
+            "value_size": 48,
+            "max_entries": 1,
+            "flags": 1152,
+            "queries": [
+              {
+                "key": 0,
+                "returncode": 0,
+                "errno": 0,
+                "value": "000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+          }
+        ]
+      },
+      {
+        "phase": "post_rejit-start",
+        "maps": [
+          {
+            "id": 94,
+            "name": "start",
+            "type": 1,
+            "key_size": 4,
+            "value_size": 8,
+            "max_entries": 8192,
+            "flags": 0,
+            "queries": [],
+            "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+          },
+          {
+            "id": 101,
+            "name": "data",
+            "type": 1,
+            "key_size": 4,
+            "value_size": 32,
+            "max_entries": 8192,
+            "flags": 0,
+            "queries": [],
+            "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+          },
+          {
+            "id": 109,
+            "name": "syscount.rodata",
+            "type": 2,
+            "key_size": 4,
+            "value_size": 48,
+            "max_entries": 1,
+            "flags": 1152,
+            "queries": [
+              {
+                "key": 0,
+                "returncode": 0,
+                "errno": 0,
+                "value": "000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "observation": "Metadata for every map; first8 array/prog-array entries only, not a complete map census or equality verdict."
+          }
+        ]
+      }
+    ],
+    "relevant_kernel_symbols": {
+      "ktime_get_mono_fast_ns": "0xffffffff9c3b93b0",
+      "bpf_map_update_elem": "0xffffffff9c4b8a50",
+      "bpf_get_current_pid_tgid": "0xffffffff9c4b8d60",
+      "bpf_ktime_get_ns": "0xffffffff9c4b8e50",
+      "htab_map_delete_elem": "0xffffffff9c4c88b0",
+      "htab_map_update_elem": "0xffffffff9c4c92f0"
+    }
+  },
+  "source_provenance": [
+    {
+      "commit": "28feb136382d5b97af858b1d2269099839d4034f",
+      "path": "kprog/libnativeloader/src/native_loader.cpp",
+      "sha256": "434778d2498af808ae0c077e8670f3672c25d1c45e2ded774db0646a7c434a6b"
+    },
+    {
+      "commit": "28feb136382d5b97af858b1d2269099839d4034f",
+      "path": "kprog/libnativeloader/src/native_loader_link_schema.hpp",
+      "sha256": "e0ad2fb050be1579cd6a26211cbf67bcec54606512eff357be7c4c8718b6bd81"
+    },
+    {
+      "commit": "28feb136382d5b97af858b1d2269099839d4034f",
+      "path": "kprog/x86/native_lab/native_link/src/main.rs",
+      "sha256": "012043810144f28df7a8e5b77ed10866c4ff1cbdec599fc564efd5c3b08eb5d0"
+    },
+    {
+      "commit": "28feb136382d5b97af858b1d2269099839d4034f",
+      "path": "runner/libs/app_runners/bcc_set.py",
+      "sha256": "4bccbc500828e05a0e97c117990c15d31d9182a65a39ed456e5fd8a26382c837"
+    },
+    {
+      "commit": "28feb136382d5b97af858b1d2269099839d4034f",
+      "path": "vendor/bpf/bcc/libbpf-tools/syscount.bpf.c",
+      "sha256": "64c7af7ac28b2732f1710b1c52b664c6f170b29631a0e04d6b4066da9f43f4c2"
+    }
+  ],
+  "kernel_source": {
+    "commit": "83e0fabe355d6cf682ba9ce2bb575f1ee1214a16",
+    "path": "kernel/bpf/helpers.c",
+    "sha256": "90d8518feeceea841636f98719889d8afe55fe595009bb873d8b832b39200c0d"
+  },
+  "inputs": [
+    {
+      "path": "corpus/results/x86_kvm_corpus_20261129_133456_574900/details/apps/bcc__set.json",
+      "bytes": 31202,
+      "sha256": "b6e3fbf3dc783c4d562434ad7cf362f9ed3549f0113252241ca2390e45f26e29"
+    },
+    {
+      "path": "corpus/results/x86_kvm_corpus_20261129_133456_574900/metadata.json",
+      "bytes": 986,
+      "sha256": "1e8b3f3121e893bd6c7f77e4410431780556d0eb795003d587098015cb556562"
+    },
+    {
+      "path": "corpus/results/x86_kvm_corpus_20261129_100756_897932/details/apps/bcc__set.json",
+      "bytes": 18074,
+      "sha256": "aed4798df0738ebe763a7901282ddfa4a48566655dcf7497ee7e1d7640235a5e"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129-controller.json",
+      "bytes": 186711,
+      "sha256": "1e1dda5e651855edde7ccba161f022158863a8d977a5db60880baaecc5e4b26a"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/image-x86-map-identity-20261129-controller.json",
+      "bytes": 5819,
+      "sha256": "81d9f12abf5f805bb1b355dbba939205fb7434a7df4a757199b8a5b27ef99e37"
+    },
+    {
+      "path": "kprog/docs/archive/native_eval_20260529.py",
+      "bytes": 18199,
+      "sha256": "8b3cd99572449d333000e6f05d1a73ad328a2e740721d369a48d87cad9599157"
+    },
+    {
+      "path": "kprog/results/x86-rotate-20261129-d295/summary.tsv",
+      "bytes": 2120,
+      "sha256": "26b8bbaea87bba0f747de4242fd04d28522ec96a2547d3a42afd8259a5fa8ac6"
+    },
+    {
+      "path": "kprog/results/run-ledger-20261201/x86-reference.md",
+      "bytes": 1575,
+      "sha256": "9d45fb1065a1af5e9a910abeceb134e7c271b03d0ad41cb5f4cf82b2b24bc2b3"
+    },
+    {
+      "path": "corpus/results/x86_kvm_corpus_20261129_133456_574900/details/shim-logs/bcc__set.baseline.log",
+      "bytes": 62944,
+      "sha256": "e150522dbc08c9e7d4d985a72ebc283b815a041b9699c929c2028077ae4d328e"
+    },
+    {
+      "path": "corpus/results/x86_kvm_corpus_20261129_133456_574900/details/shim-logs/bcc__set.post_rejit.log",
+      "bytes": 83750,
+      "sha256": "b9cf959505d3c3047a73f4473320b6912e5c2e7ac658bb1a7451b4f76509f905"
+    },
+    {
+      "path": "corpus/results/x86_kvm_corpus_20261129_100756_897932/details/shim-logs/bcc__set.post_rejit.log",
+      "bytes": 83627,
+      "sha256": "b00fee59acbbfdd5a931a900bf1caf5f81b9029a43c6f478fa61cf2f8503b1db"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/kallsyms.txt",
+      "bytes": 9732136,
+      "sha256": "02dfd2807f6002df53d990c887b2ad319d7fb0f4d071610a7f186b0019d5a5ec"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-67-sys_enter.jited.bin",
+      "bytes": 108,
+      "sha256": "2fd970f48625a81a66375588419182251a82951be03c606ae4315f7b895ecd88"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-67-sys_enter.funcs.txt",
+      "bytes": 21,
+      "sha256": "f5b09cb4fcf85617bf7b1f48f8722b1a144a84dac20b16ad5677cd7dd3d1bd33"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-137-sys_enter.jited.bin",
+      "bytes": 74,
+      "sha256": "3cf8f209613a4099743503e807db20fbfef3fb54f1d16ad1eafc601db5e036f0"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-137-sys_enter.funcs.txt",
+      "bytes": 20,
+      "sha256": "1846a1fbb081841d46a0759bdee3c9d428d4276f471d3828a451b22a0e310e72"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-76-sys_exit.jited.bin",
+      "bytes": 406,
+      "sha256": "e05fc8ce3eb1b36ce1f047ad778d3dc5068ad97aa27c8637ea033efa4937c0b5"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-76-sys_exit.funcs.txt",
+      "bytes": 21,
+      "sha256": "d0b7c9c91ccd0dcddbf4b8fd3f5afb611c288419cbc8aae2c22ff6df29d2c174"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-155-sys_exit.jited.bin",
+      "bytes": 272,
+      "sha256": "95769231462b2c87113eb4f40f071ee0d94cc03dd2621233f9f485a456f21aa7"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-155-sys_exit.funcs.txt",
+      "bytes": 21,
+      "sha256": "c371603bc13baf76eaf54f8c5b0c3796081ceed85a368afc849efd379a5193e1"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/7a0df0efadc3400a.tmp.2007.2007.link-plan.json",
+      "bytes": 9957,
+      "sha256": "aca9655d476c8f94368f91f3e4e18dcb5c2fc383a402e11065aa03b6b8e19782"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/7a0df0efadc3400a.map-patches.tsv",
+      "bytes": 9,
+      "sha256": "51f627123a8313dd91c90889d821c76df5fbb7d891ec7ce4462f1b152d57104f"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/7a0df0efadc3400a.proof.o",
+      "bytes": 873688,
+      "sha256": "833f4d6760ca3276efc74a3e6143c9e674174869f079f07f956f2909b780df60"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/a3d5ebbf759d7be4.tmp.2007.2007.link-plan.json",
+      "bytes": 10461,
+      "sha256": "dfba8448bf7af43e8d3710f360478b697f6482bba017901062c8d6c2b126926d"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/a3d5ebbf759d7be4.map-patches.tsv",
+      "bytes": 35,
+      "sha256": "1c7b1e48b1ecbd200af1b9392a612d52d9a207b286765732fb29db319c2c111d"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/linkcache/94a164128495/a3d5ebbf759d7be4.proof.o",
+      "bytes": 891976,
+      "sha256": "5e2200d3a28b49794ff207cbdc1b8301f2c8dfff60a180dc6b1b9cebe3e9e6f7"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/maps/snapshot.json",
+      "bytes": 26638,
+      "sha256": "810c208f916fcdad5026c4ea96fc5f8f5d933afa53d0e45d187ad52a485f9afa"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/maps/snapshot.json",
+      "bytes": 30433,
+      "sha256": "66d6ce28f4fd30b8a0567b58883785737b4f867034ea80abaffa80249bdb5446"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-49-tracepoint__sys.jited.bin",
+      "bytes": 602,
+      "sha256": "c8388245995c6dfe8d9ec10a221753c9ffdb3ba6c06cfe33e0e561e309cd3796"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-49-tracepoint__sys.funcs.txt",
+      "bytes": 21,
+      "sha256": "0f689a96dd61122f2a1ac2afe716c044acdff85f00179c3ab2177006a9e11c8a"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-170-tracepoint__sys.jited.bin",
+      "bytes": 283,
+      "sha256": "edb33bb31ab72bc378647bb1934c8eb47535fb39e907f909b6fc804bc40029e9"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-170-tracepoint__sys.funcs.txt",
+      "bytes": 21,
+      "sha256": "37f654f8b0ce32367b70dd71d31f94f75392570fbbccd8be74299ac60208599a"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-62-kprobe__cap_cap.jited.bin",
+      "bytes": 383,
+      "sha256": "0ad85143228b283dd7f0d9d2d046a8eeed2a7607469e0e425f09e06d35b59d92"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/baseline-start/progs/prog-62-kprobe__cap_cap.funcs.txt",
+      "bytes": 21,
+      "sha256": "8bc26a63d419a6e5aa5c5c8b279b0467ba5f0b9a456b286202d78dd2d2bd366e"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-164-kprobe__cap_cap.jited.bin",
+      "bytes": 281,
+      "sha256": "11429e8a267106273a7213edb0044da1811187f44ff1586159a7997ca3491a8a"
+    },
+    {
+      "path": "kprog/results/core-header-route-20261128/x86-check-map-identity-20261129/observations/x86_kvm_corpus_20261129_100756_897932/post_rejit-start/progs/prog-164-kprobe__cap_cap.funcs.txt",
+      "bytes": 21,
+      "sha256": "527f1c85979e7c2b793a00c88840d12774f5cb49ef6172f94b641a2173003a65"
+    },
+    {
+      "path": "/workspaces/kprog-raw/pxbcc/analyze.py",
+      "bytes": 10957,
+      "sha256": "f17782c2b721bcc7f6017f829c74f04056996de8518343485e86242987c478e4"
+    }
+  ],
+  "reader": {
+    "path": "/workspaces/kprog-raw/pxbcc/analyze.py",
+    "bytes": 10957,
+    "sha256": "f17782c2b721bcc7f6017f829c74f04056996de8518343485e86242987c478e4"
+  }
+}
