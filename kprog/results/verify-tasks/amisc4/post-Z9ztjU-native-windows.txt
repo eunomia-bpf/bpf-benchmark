@@ -1,0 +1,68 @@
+entry=execve_send base=0xe30
+
+0000:      	sub	sp, sp, #0xe0
+0004:      	str	x29, [sp, #0x80]
+0008:      	stp	x30, x28, [sp, #0x90]
+000c:      	stp	x27, x25, [sp, #0xa0]
+0010:      	stp	x24, x23, [sp, #0xb0]
+0014:      	stp	x22, x21, [sp, #0xc0]
+0018:      	stp	x20, x19, [sp, #0xd0]
+001c:      	mov	x19, x0
+0020:      	str	wzr, [sp, #0x8]
+0024:      	adrp	x0, 0x0 <data_event_str>
+0024:  R_AARCH64_ADR_GOT_PAGE	execve_msg_heap_map
+0028:      	add	x1, sp, #0x8
+002c:      	ldr	x0, [x0]
+002c:  R_AARCH64_LD64_GOT_LO12_NC	execve_msg_heap_map
+0030:      	bl	0xe60 <execve_send+0x30>
+0030:  R_AARCH64_CALL26	bpf_map_lookup_elem
+0034:      	cbz	x0, 0x1f9c <execve_send+0x116c>
+0038:      	mov	x20, x0
+
+00a8:      	mov	w8, #0x1000             // =4096
+00ac:      	mov	x23, x0
+00b0:      	str	w8, [x20, #0x1840]
+00b4:      	bl	0xee4 <execve_send+0xb4>
+00b4:  R_AARCH64_CALL26	bpf_get_current_task
+00b8:      	adds	x2, x0, #0xb30
+00bc:      	b.pl	0xf0c <execve_send+0xdc>
+00c0:      	tbz	x2, #0x3f, 0xf44 <execve_send+0x114>
+00c4:      	ldr	x28, [x2]
+00c8:      	str	x28, [sp, #0x10]
+00cc:      	add	x25, x23, #0x1, lsl #12 // =0x1000
+00d0:      	adds	x22, x27, #0x48
+
+01bc:      	ldr	w8, [x20, #0x1840]
+01c0:      	sub	w24, w8, #0xa
+01c4:      	cmp	w8, #0x9
+01c8:      	str	w24, [x20, #0x1840]
+01cc:      	b.gt	0x1010 <execve_send+0x1e0>
+01d0:      	mov	w8, #-0x24              // =-36
+01d4:      	mov	x23, x25
+01d8:      	str	w8, [x20, #0x1844]
+01dc:      	b	0x14f8 <execve_send+0x6c8>
+
+06c8:      	subs	w8, w24, #0x7f
+06cc:      	mov	w9, #0x7f               // =127
+06d0:      	csel	w22, w24, w9, lo
+06d4:      	csel	w25, wzr, w8, lo
+06d8:      	cmp	w24, #0xff
+06dc:      	mov	w8, #0xff               // =255
+06e0:      	csel	w2, w24, w8, lo
+06e4:      	str	w2, [x20, #0x1840]
+06e8:      	tbz	x23, #0x3f, 0x1534 <execve_send+0x704>
+06ec:      	mov	x8, x23
+06f0:      	tbz	x8, #0x3f, 0x154c <execve_send+0x71c>
+06f4:      	cmp	w24, #0x8
+06f8:      	b.hs	0x15c0 <execve_send+0x790>
+
+07c4:      	mov	w8, #0x17c0             // =6080
+07c8:      	adds	x2, x23, x25
+07cc:      	add	x0, x20, x8
+07d0:      	b.pl	0x1618 <execve_send+0x7e8>
+07d4:      	tbz	x2, #0x3f, 0x1628 <execve_send+0x7f8>
+07d8:      	cmp	w24, #0x8
+07dc:      	b.hs	0x16c0 <execve_send+0x890>
+07e0:      	mov	w8, wzr
+07e4:      	b	0x16dc <execve_send+0x8ac>
+07e8:      	mov	w1, w22

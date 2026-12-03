@@ -1,0 +1,23 @@
+All instruction addresses below are relative to the native entry.
+Both requests share the same arithmetic; the destination W register is W19
+for post-5sOQk2 and W25 for post-Z9ztjU.
+
+Observed map field admitted by the writable-map contract: u32 9.
+SUB W24,W8,#10: W24 = (9-10) mod 2^32 = 0xffffffff.
+CMP W8,#9: 9-9 gives NZCV=0,1,1,0. Signed GT requires Z=0 and N=V,
+so the native B.GT is false and the error path reaches the suffix copy.
+SUBS W8,W24,#127: 0xffffffff-127 = 0xffffff80; NZCV=1,0,1,0.
+CSEL W21/W22,W24,W9,LO selects 127 because C=1 (LO false).
+CSEL W19/W25,WZR,W8,LO selects W8 because C=1 (LO false).
+Writing a W register zeros its upper X-register half:
+X19/X25 = 0x00000000ffffff80 = 4294967168.
+This is not sign-extended -128 (0xffffffffffffff80).
+CMP W24,#255 also has C=1; the first-copy CSEL selects 255.
+That copy bounds its own length, not the independent suffix source offset.
+X23 is buffer_heap_map+4096 on this error path.
+ADDS X2,X23,X19/X25 therefore forms buffer_heap_map+4294971264.
+buffer_heap_map has value_size=4352, so this address is outside the value.
+The following B.PL and TBZ inspect result sign/address domain, not map size;
+there is no intervening range guard that bounds this offset to the map.
+The stock checker refuses the pointer addition itself; no native execution
+or concurrent map update was performed to demonstrate a memory failure.
