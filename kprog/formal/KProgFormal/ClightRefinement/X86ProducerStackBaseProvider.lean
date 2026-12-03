@@ -1,7 +1,9 @@
 import KProgFormal.ClightRefinement.X86ProducerStackBaseReturn
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerStackBaseProvider
-open X86ProducerHeaderSource (producer)
+open X86ProducerHeaderSource (producer localName)
 open X86ProducerHeaderLocals (SourceLocal)
 open X86ProducerCacheAllocation (allocation)
 open X86ProducerLayout (ge)
@@ -26,7 +28,7 @@ def Inputs (before : CC.Mem) : Prop := ∀ memory,
   ∃ cache : SourceLocal ge.genv_cenv before 1, Nonempty (Outcome cache.block memory)
 
 structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (base : SourceLocal ge.genv_cenv before 14) (cache : SourceLocal ge.genv_cenv before 1) where
+    (base : SourceLocal ge.genv_cenv before 9) (cache : SourceLocal ge.genv_cenv before 1) where
   outcome : Outcome cache.block memory
   after : CC.Mem
   run : CC.Star (CC.Step2 ge)
@@ -37,6 +39,8 @@ structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
   stored : CC.Mem.store .Mint64 outcome.supplied base.block 0 (.Vlong outcome.value) = some after
   read : CC.Mem.load .Mint64 after base.block 0 = some (.Vlong outcome.value)
   outside : ∀ c b ofs, b ≠ base.block → b ≠ cache.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs
+  shared_word : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
+    CC.Mem.load .Mint64 after source.block 0 = CC.Mem.load .Mint64 memory source.block 0
   post_frame : FrameBelow before.nextblock outcome.supplied after
   access : after.access = memory.access
   frontier : after.nextblock = memory.nextblock
@@ -45,7 +49,7 @@ structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
 outcome/return/base store preserves protected typed observations. The raw
 frame starts at the complete supplied heap, not before the provider. -/
 theorem execute (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (base : SourceLocal ge.genv_cenv before 14) (cache : SourceLocal ge.genv_cenv before 1)
+    (base : SourceLocal ge.genv_cenv before 9) (cache : SourceLocal ge.genv_cenv before 1)
     (inputs : Inputs before)
     (access : memory.access = (allocation ge.genv_cenv before).2.access)
     (frontier : memory.nextblock = (allocation ge.genv_cenv before).2.nextblock) :
@@ -63,8 +67,14 @@ theorem execute (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
   obtain ⟨after, run, stored, read, outside, postFrame, rights, next⟩ :=
     X86ProducerStackBaseReturn.execute before memory actual.supplied le k actual.value actual.trace base
       actual.call (actual.access.trans access)
-  refine ⟨⟨actual, after, run, stored, read, ?_, postFrame, rights.trans actual.access, next.trans actual.frontier⟩⟩
-  intro c b ofs notBase notCache
-  exact (outside c b ofs notBase).trans (actual.frame c b ofs notCache)
+  refine ⟨⟨actual, after, run, stored, read, ?_, ?_, postFrame, rights.trans actual.access, next.trans actual.frontier⟩⟩
+  · intro c b ofs notBase notCache
+    exact (outside c b ofs notBase).trans (actual.frame c b ofs notCache)
+  · intro source
+    have names : localName (8 : Fin 19) ≠ localName (9 : Fin 19) ∧
+        localName (8 : Fin 19) ≠ localName (1 : Fin 19) := by decide +kernel
+    have notBase := X86ProducerGprStage.local_separate before source base names.1
+    have notCache := X86ProducerGprStage.local_separate before source cache names.2
+    exact (outside .Mint64 source.block 0 notBase).trans (actual.frame .Mint64 source.block 0 notCache)
 
 end KProgFormal.ClightRefinement.X86ProducerStackBaseProvider

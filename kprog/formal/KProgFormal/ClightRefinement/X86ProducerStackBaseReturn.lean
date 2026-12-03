@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerStackBaseSource
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerStackBaseReturn
 open X86ProducerStackBaseSource
 open X86ProducerHeaderSource (producer)
@@ -21,7 +23,7 @@ theorem returned (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) 
 /-- Actual original native-base local rights construct the full-word store,
 readback and post-provider frame, not a successful-store premise. -/
 theorem stored (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (word : BitVec 64)
-    (base : SourceLocal ge.genv_cenv before 14) (read : le.get resultName = some (.Vlong word))
+    (base : SourceLocal ge.genv_cenv before 9) (read : le.get resultName = some (.Vlong word))
     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
     ∃ after, InternalRun ge 2
       (.State producer assignment (.Kseq finalSetup k) (allocation ge.genv_cenv before).1 le memory)
@@ -40,7 +42,7 @@ theorem stored (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (word : 
 and store reach the original final-context setup. Permission preservation of
 the supplied heap remains explicit; no kind6 ABI or outcome is substituted. -/
 theorem execute (before memory supplied : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (word : BitVec 64) (trace : CC.Trace) (base : SourceLocal ge.genv_cenv before 14)
+    (word : BitVec 64) (trace : CC.Trace) (base : SourceLocal ge.genv_cenv before 9)
     (provider : CC.externalCall inputEF (CC.Genv.toSenv ge.genv_genv) [.Vint (1#32)] memory trace (.Vlong word) supplied)
     (access : supplied.access = (allocation ge.genv_cenv before).2.access) :
     ∃ after, CC.Star (CC.Step2 ge)
