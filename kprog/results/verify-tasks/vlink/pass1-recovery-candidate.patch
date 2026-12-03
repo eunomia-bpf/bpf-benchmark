@@ -1,0 +1,144 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index c8c8e5f5bc..d5ea6ef114 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -249,3 +249,4 @@ kprog/verify/verify-init-arm64	2026-12-03	per-program verification of arm64 B in
+ kprog/x86/whole_word_spills.py	2026-12-02	Authorized per-program compiler verification task: vfsmall17/rotate, faithful loop branch inversion, all 388 generated B checked; kprog/docs/design.md compilation step 2. Native P and stock checker unchanged.	verification task 2026-12-02
+ kprog/verifier_shaping.py	2026-12-03	Authorized vlink shared B shaping entry, pass 1 and pass 3 routing; /workspaces/kprog-raw/vlink byte comparison; design Boundary Rules faithful eBPF representation.	vlink
+ kprog/arm64/trusted_specializer.py	2026-12-03	Authorized vlink shared B shaping entry, pass 1 and pass 3 routing; /workspaces/kprog-raw/vlink byte comparison; design Boundary Rules faithful eBPF representation.	vlink
++kprog/x86/verifier_shaping.h	2026-12-03	Authorized vlink4 pass-1 migration of landed 0dfb182f74 and f1204c09b0; twenty-request B parity in /workspaces/kprog-raw/vlink/pass1-recovery-20261203; design Boundary Rules faithful fault behavior.	vlink4
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 195a7bfd14..274a99b376 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -106,6 +106,28 @@ def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
+ 
+ 
+ 
++def fault_recovered_load(insn, indent, *, isa):
++    """Render the existing x86 native-link recovery entry from decoded P facts.
++
++    The ISA adapter supplies register lanes and addressing expressions. The
++    shaping header preserves typed and stack reads and the native fault result.
++    """
++    # native_link/src/x86.rs:x86_load_sites marks every memory-to-GPR
++    # read except a destination in the RSP family. Reconstruct that rule
++    # for MOV reads from the decoded P, including its partial-register lane.
++    if (insn.mnemonic in {"mov", "movabs", "movzx", "movsx", "movsxd"} and
++            len(insn.operands) == 2 and isa.reg_info(insn.operands[0]) is not None and
++            isa.reg_info(insn.operands[0])[0] != "X86_RSP" and isa.is_mem(insn.operands[1])):
++        dst, width, shift = isa.reg_info(insn.operands[0])
++        memory = insn.operands[1]
++        signed = int(insn.mnemonic in {"movsx", "movsxd"})
++        return (f"{indent}if (!x86_sim_inline_fault_load(&__x86_inline_bindings, "
++                     f"{dst}, {isa.mem_base_reg(memory)}, {isa.WIDTH_CONST[isa.operand_width(memory)]}, "
++                     f"{isa.WIDTH_CONST[width]}, {shift}, {signed}, {isa.mem_aux(memory)}, "
++                     f"x86_simm({isa.c_u64(isa.mem_disp(memory))}))) {{")
++    return None
++
++
+ def memory_access_typing(frontend, lowered, run, *, arch, bounds_compiler=None):
+     command = [bounds_compiler or packet_bounds_compiler(), frontend, '-o', lowered]
+     if arch == 'arm64':
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index 08682a84b4..f4fede3566 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -21,7 +21,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
+ from x86_abi import check_definedness
+ import kfunc_codegen
+ from verifier_shaping import (memory_map_bindings, memory_map_declarations,
+-                              readonly_load_declarations)
++                              readonly_load_declarations, fault_recovered_load)
+ from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
+                                  readonly_relocations, lower_relative_tables)
+ from x86_map_tables import lower_map_tables
+@@ -1455,19 +1455,9 @@ def append_step(lines: list[str], insn: NativeInsn, indent: str = "\t",
+         return
+     encoded = encode(insn, rodata_idents or {})
+     lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
+-    # native_link/src/x86.rs:x86_load_sites marks every memory-to-GPR
+-    # read except a destination in the RSP family. Reconstruct that rule
+-    # for MOV reads from the decoded P, including its partial-register lane.
+-    if (insn.mnemonic in {"mov", "movabs", "movzx", "movsx", "movsxd"} and
+-            len(insn.operands) == 2 and reg_info(insn.operands[0]) is not None and
+-            reg_info(insn.operands[0])[0] != "X86_RSP" and is_mem(insn.operands[1])):
+-        dst, width, shift = reg_info(insn.operands[0])
+-        memory = insn.operands[1]
+-        signed = int(insn.mnemonic in {"movsx", "movsxd"})
+-        lines.append(f"{indent}if (!x86_sim_inline_fault_load(&__x86_inline_bindings, "
+-                     f"{dst}, {mem_base_reg(memory)}, {WIDTH_CONST[operand_width(memory)]}, "
+-                     f"{WIDTH_CONST[width]}, {shift}, {signed}, {mem_aux(memory)}, "
+-                     f"x86_simm({c_u64(mem_disp(memory))}))) {{")
++    recovery = fault_recovered_load(insn, indent, isa=sys.modules[__name__])
++    if recovery is not None:
++        lines.append(recovery)
+         append_encoded_step(lines, encoded, indent + "\t", step_macro)
+         lines.append(f"{indent}}}")
+         return
+diff --git a/kprog/x86/verifier_shaping.h b/kprog/x86/verifier_shaping.h
+new file mode 100644
+index 0000000000..2d785680dc
+--- /dev/null
++++ b/kprog/x86/verifier_shaping.h
+@@ -0,0 +1,25 @@
++/* Verifier-shaping memory lowering in the x86 inline binding scope. */
++/* Called only for a decoded load carrying the linker's GPR recovery entry.
++ * Preserve typed reads; a scalar read has the same zero-on-fault helper result.
++ * A fault clears the entire destination, including for partial-register MOVs. */
++static __always_inline __attribute__((nodebug)) int
++x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
++    __u8 dst, __u8 base, __u8 memory_width, __u8 write_width, __u8 shift,
++    __u8 sign_extend, __u32 aux, __s64 displacement)
++{
++    if (base == X86_RSP || !KPROG_X86_REG_PRESENT(base) ||
++        X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR)
++        return 0;
++    __u64 address = KPROG_X86_REG_PRESENT(base) ? X86_SIM_L_READ_REG(base) : 0;
++    address += (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement);
++    __u64 value = 0;
++    long error = bpf_probe_read_kernel(&value, memory_width, (const void *)address);
++    if (error) {
++        X86_SIM_L_WRITE_REG_WIDTH(dst, 0, X86_WIDTH_64);
++    } else {
++        if (sign_extend) value = x86_sign_extend(value, memory_width);
++        X86_SIM_L_WRITE_REG_WIDTH_SHIFT(dst, value, write_width, shift);
++    }
++    return 1;
++}
++
+diff --git a/kprog/x86/x86_sim_inline.h b/kprog/x86/x86_sim_inline.h
+index 64c1a96cb1..d97b9c17e1 100644
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -537,29 +537,7 @@ x86_sim_inline_recover(const struct x86_sim_inline_bindings *__x86_bind,
+     __u8 base, __u8 dst, __u32 aux, __s64 displacement)
+ { return X86_SIM_L_READ_RECOVERY_MEM(base, dst, aux, displacement); }
+ 
+-/* Called only for a decoded load carrying the linker's GPR recovery entry.
+- * Preserve typed reads; a scalar read has the same zero-on-fault helper result.
+- * A fault clears the entire destination, including for partial-register MOVs. */
+-static __always_inline __attribute__((nodebug)) int
+-x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
+-    __u8 dst, __u8 base, __u8 memory_width, __u8 write_width, __u8 shift,
+-    __u8 sign_extend, __u32 aux, __s64 displacement)
+-{
+-    if (base == X86_RSP || !KPROG_X86_REG_PRESENT(base) ||
+-        X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR)
+-        return 0;
+-    __u64 address = KPROG_X86_REG_PRESENT(base) ? X86_SIM_L_READ_REG(base) : 0;
+-    address += (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement);
+-    __u64 value = 0;
+-    long error = bpf_probe_read_kernel(&value, memory_width, (const void *)address);
+-    if (error) {
+-        X86_SIM_L_WRITE_REG_WIDTH(dst, 0, X86_WIDTH_64);
+-    } else {
+-        if (sign_extend) value = x86_sign_extend(value, memory_width);
+-        X86_SIM_L_WRITE_REG_WIDTH_SHIFT(dst, value, write_width, shift);
+-    }
+-    return 1;
+-}
++#include "verifier_shaping.h"
+ 
+ #pragma pop_macro("X86_SIM_L_HELPER_REGISTER_CLOBBERS")
+ #pragma pop_macro("X86_SIM_L_STACK_VALUES_CALL_FRAME")
