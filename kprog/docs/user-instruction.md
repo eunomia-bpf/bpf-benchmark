@@ -528,3 +528,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-03T02:2xZ (operator, quoting the coordinator's 02:30Z line "内容过滤：这一小时仍在不断把任务停下，每次都在原来的 worktree 和原始输出上续跑。"): "不是说过滤之后就开心的吗"
 
 - 2026-12-03T06:3xZ (operator): "你在干嘛? 你打算怎么解决 verifier 问题? 能解决多少了? 有么有更好的办法?"
+
+- 2026-12-03T06:4xZ (operator): "我们是不是有一个通用的 linker 一样的东西, 去把 natove 改写成能过 ebpf 验证器的形态? 有么有这个? 我觉得需要有"
