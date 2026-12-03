@@ -52,7 +52,7 @@ for i in range(2):p.with_name(p.stem+"-"+str(i)+".tsv").write_text("".join(rows[
 }
 for phase in affected application remaining; do
  echo "$phase-generation" > "$R/phase"
- taskset -c 8-15 python3 kprog/verify/gen.py "$R/$phase.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar18 2 < /dev/null
+ taskset -c 8-15 python3 kprog/verify/gen.py "$R/$phase.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar18 2 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
  echo "$phase-load" > "$R/phase"
  loadstage "$phase"
  python3 kprog/results/verify-fix-20261202/vfscalar16/check.py "$phase" < /dev/null

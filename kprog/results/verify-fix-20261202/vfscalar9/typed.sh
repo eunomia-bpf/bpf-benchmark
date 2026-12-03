@@ -43,7 +43,7 @@ git diff -- kprog/x86/micro-prog/generate_micro_sim_proofs.py kprog/libnativeloa
 taskset -c 8-15 cmake --build runner/build-llvmbpf --target native_loader -j2 > "$R/build-loader.log" 2>&1
 taskset -c 8-15 g++ -std=c++20 -O2 -I kprog -I runner/build-llvmbpf/vendor/libbpf/prefix/include -I vendor/libbpf/include -I vendor/libbpf/include/uapi kprog/verify/verify_b.cpp runner/build-llvmbpf/native_loader/libnative_loader.a runner/build-llvmbpf/vendor/libbpf/pic-obj/libbpf.a -lelf -lz -ldl -o /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b >> "$R/build-loader.log" 2>&1
 sha256sum runner/build-llvmbpf/native_loader/libnative_loader.a /workspaces/kprog-raw/verify-separate-20261201/bin/verify-b >> "$R/compiler-sha256.txt"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9-typed 1 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9-typed 1 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
 mkdir -p "$R/affected-verdicts"
 REQ="$R/affected.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 2 "$R/gen" "$R/affected-verdicts" > "$R/affected-guest.log" 2>&1 < /dev/null
 python3 - <<'PY'
@@ -71,7 +71,7 @@ r.joinpath('unique.tsv').write_text('\n'.join(unique)+'\n')
 r.joinpath('aliases.json').write_text(json.dumps(aliases,indent=2)+'\n')
 print('requests',len(rows),'distinct inputs',len(unique),flush=True)
 PY
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9-typed 2 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar9-typed 2 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
 python3 - <<'PY'
 from pathlib import Path
 import json,os

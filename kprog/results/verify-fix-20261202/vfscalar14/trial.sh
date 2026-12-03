@@ -31,7 +31,7 @@ git diff --check -- "${paths[@]}"
 if [ "${CONTEXT:-0}" = 1 ]; then taskset -c 8-15 make -C runner/build-llvmbpf -f native_loader/CMakeFiles/native_loader_packet_bounds.dir/build.make native_loader/packet-bounds -j2 > "$R/candidate-build.log" 2>&1; sha256sum runner/build-llvmbpf/native_loader/packet-bounds > "$R/candidate-compiler-sha256.txt"; fi
 cp "${REQUESTS:-kprog/results/verify-fix-20261202/vfsleep/requests-sleep-probe.tsv}" "$R/affected.tsv"
 echo affected-generation > "$R/phase"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar14 1 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar14 1 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
 mkdir -p "$R/verdicts"
 echo affected-load > "$R/phase"
 REQ="$R/affected.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 2 "$R/gen" "$R/verdicts" > "$R/guest.log" 2>&1 < /dev/null

@@ -4,11 +4,13 @@
 usage: [ARCH=arm64 KERNEL_BTF=file] gen.py REQUESTS.tsv OUT_DIR SCRATCH_DIR WORKERS
 ARCH=arm64: the arm64 specializer with the arm64 root's native-link and sysroot (.cache/qemu-arm64-root, run by binfmt qemu-user),
 the host's llvm-18 clang, and KERNEL_BTF (the BTF of the arm64 kernel) as the target BTF.
+Exit status is 1 when any request has status error; the final line reports counts for each status.
 Per request OUT_DIR/<run>-<post>/ keeps trusted_x86.bpf.o, artifacts.json, generation.log, cache.json and gen.json
 (status, seconds, error line, source_commit, the uncommitted generator diff and the sha256 of native-link and packet-bounds at the request). Compiler intermediates live in SCRATCH_DIR and are removed per request.
 """
 import json, os, shutil, subprocess, sys, time
 import concurrent.futures as cf
+from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]  # /workspaces/repository or a task worktree
 ARM = os.environ.get('ARCH') == 'arm64'
@@ -102,6 +104,10 @@ if __name__ == '__main__':
     rows = [r for r in rows if r[3]]
     Path(out).mkdir(parents=True, exist_ok=True)
     done = 0
+    counts = Counter(generated=0, error=0)
     with cf.ThreadPoolExecutor(int(workers)) as pool:
         for key, status in pool.map(lambda r: one(r, out, scratch), rows):
+            counts[status] += 1
             done += 1; print(done, len(rows), key, status, flush=True)
+    print("status counts:", json.dumps(counts, sort_keys=True), flush=True)
+    sys.exit(1 if counts["error"] else 0)

@@ -13,7 +13,7 @@ build)
     sha256sum kprog/x86/x86_sim_local_bpf.h "$S/kprog/x86/x86_sim_local_bpf.h" > "$R/header-sha256.txt"
     ;;
 generate)
-    taskset -c 8-15 python3 "$S/kprog/verify/gen.py" "$2" "$R/$3" "/var/tmp/kprog-tmp/vfscalar4/$3" 1 < /dev/null
+    taskset -c 8-15 python3 "$S/kprog/verify/gen.py" "$2" "$R/$3" "/var/tmp/kprog-tmp/vfscalar4/$3" 1 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
     ;;
 verify)
     mkdir -p "$R/$4"

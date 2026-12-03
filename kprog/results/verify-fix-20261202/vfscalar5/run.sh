@@ -17,7 +17,7 @@ generate)
   git rev-parse HEAD > "$R/generation-commit.txt"
   git ls-files kprog/x86 kprog/stock-path kprog/trusted_service.py kprog/trusted_generation.py | xargs sha256sum > "$R/source-sha256.txt"
   taskset -c 8-15 python3 kprog/results/verify-fix-20261202/vfscalar5/requests.py prepare
-  taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar5 2 < /dev/null
+  taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar5 2 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
   python3 kprog/results/verify-fix-20261202/vfscalar5/requests.py expand
   ;;
 verify)

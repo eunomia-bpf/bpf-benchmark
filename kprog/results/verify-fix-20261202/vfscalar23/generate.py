@@ -1,5 +1,6 @@
 """Generate identical requests once and identify source inside each request lock."""
 from pathlib import Path
+from collections import Counter
 import concurrent.futures as cf
 import hashlib,importlib.util,json,os,subprocess,sys
 spec=importlib.util.spec_from_file_location('gen','kprog/verify/gen.py')
@@ -40,7 +41,10 @@ def one(item):
   if (src/'artifacts.json').exists():
    art=json.loads((src/'artifacts.json').read_text());art.update(simulator_object=str(dst/'trusted_x86.bpf.o'),native_proof_object=str(dst/'trusted_x86.proof.o'))
    (dst/'artifacts.json').write_text(json.dumps(art)+'\n')
- return key,status
+ return key,status,len(group)
+counts=Counter(generated=0,error=0)
 with cf.ThreadPoolExecutor(int(workers)) as pool:
  for i,future in enumerate(cf.as_completed([pool.submit(one,item) for item in groups.items()]),1):
-  key,status=future.result();print(i,len(groups),key,status,flush=True)
+  key,status,size=future.result();counts[status]+=size;print(i,len(groups),key,status,flush=True)
+print("status counts:",json.dumps(counts,sort_keys=True),flush=True)
+sys.exit(1 if counts["error"] else 0)

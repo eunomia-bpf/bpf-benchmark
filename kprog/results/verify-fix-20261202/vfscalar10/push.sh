@@ -42,7 +42,7 @@ trap rollback EXIT
 python3 kprog/results/verify-fix-20261202/vfscalar10/push-edit.py
 changed=1
 git diff -- kprog/x86/micro-prog/x86_abi.py kprog/x86/x86_sim_local_bpf.h > "$R/push.patch"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar10 1 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar10 1 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
 mkdir -p "$R/affected-verdicts"
 REQ="$R/affected.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 2 "$R/gen" "$R/affected-verdicts" > "$R/affected-guest.log" 2>&1 < /dev/null
 python3 - <<'PY'
@@ -56,7 +56,7 @@ for v in vs: print(v['key'],v['status'],flush=True)
 assert next(v for v in vs if v['key'].endswith('post-0s9h2j'))['status']=='accepted','Pointer-bearing PUSH trial retains filter refusal; remove its hunk'
 PY
 awk -F '	' '$2=="tetragon"' "$R/requests.tsv" > "$R/application.tsv"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/application.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar10 1 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/application.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar10 1 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
 mkdir -p "$R/application-verdicts"
 REQ="$R/application.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 3 "$R/gen" "$R/application-verdicts" > "$R/application-guest.log" 2>&1 < /dev/null
 python3 - <<'CHECK'
@@ -84,7 +84,7 @@ r.joinpath('unique.tsv').write_text('\n'.join(unique)+'\n')
 r.joinpath('aliases.json').write_text(json.dumps(aliases,indent=2)+'\n')
 print('requests',len(rows),'distinct inputs',len(unique),flush=True)
 PY
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar10 1 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/unique.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar10 1 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
 python3 - <<'PY'
 from pathlib import Path
 import json,os

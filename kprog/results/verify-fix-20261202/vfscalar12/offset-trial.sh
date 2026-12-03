@@ -34,7 +34,7 @@ git diff --check -- "${paths[@]}"
 git diff -- "${paths[@]}" > "$R/candidate.patch"
 cp kprog/results/verify-fix-20261202/vfsleep/requests-sleep-probe.tsv "$R/affected.tsv"
 printf '%s\n' affected-generation > "$R/phase"
-taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar12 1 < /dev/null
+taskset -c 8-15 python3 kprog/verify/gen.py "$R/affected.tsv" "$R/gen" /var/tmp/kprog-tmp/vfscalar12 1 < /dev/null || { rc=$?; echo "generation exit $rc; loading completed requests" >&2; [ "$rc" -eq 1 ] || exit "$rc"; }
 mkdir -p "$R/verdicts"
 printf '%s\n' affected-load > "$R/phase"
 REQ="$R/affected.tsv" INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner CPUS=8-15 VCPUS=2 MEM=3G sh kprog/verify/run_guest.sh 2 "$R/gen" "$R/verdicts" > "$R/affected-guest.log" 2>&1 < /dev/null
