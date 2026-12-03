@@ -30,15 +30,21 @@ private def cacheChunk (source base : Lean.Syntax) : Lean.Elab.Tactic.TacticM Un
     tree ← normalize tree
   Lean.Elab.Tactic.closeMainGoal `exact_original_sub_undefined_temporaries tree
 
--- The four declarations are the original export's four source chunks.
+-- The seven declarations are the current export's source chunks.
+private def chunk6 : CC.TempEnv := by
+  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_6)) (← `((CC.PTree.empty : CC.TempEnv)))
+private def chunk5 : CC.TempEnv := by
+  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_5)) (← `(chunk6))
+private def chunk4 : CC.TempEnv := by
+  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_4)) (← `(chunk5))
 private def chunk3 : CC.TempEnv := by
-  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_3)) (← `((CC.PTree.empty : CC.TempEnv)))
+  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_3)) (← `(chunk4))
 private def chunk2 : CC.TempEnv := by
   run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_2)) (← `(chunk3))
 private def chunk1 : CC.TempEnv := by
   run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_1)) (← `(chunk2))
 /-- Exact original undefined-temporary map, normalized at the export's own
-four declaration boundaries. The equality below is checked by the kernel. -/
+seven declaration boundaries. The equality below is checked by the kernel. -/
 def undefined : CC.TempEnv := by
   run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_0)) (← `(chunk1))
 
@@ -50,7 +56,7 @@ theorem undefined_exact : undefined = CC.createUndefTemps handler.fn_temps := by
     goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
     Lean.Elab.Tactic.replaceMainGoal []
 
-def cached (binding : CC.Block) : CC.TempEnv := by
+noncomputable def cached (binding : CC.Block) : CC.TempEnv := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let target ← Lean.Elab.Tactic.getMainTarget
     let context ← Lean.getLCtx
