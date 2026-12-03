@@ -1,0 +1,22 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCall.lean
+index a692da6b84..82ab4c76c2 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCall.lean
+@@ -1,5 +1,6 @@
+ import KProgFormal.ClightRefinement.X86ProducerEntryReady
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerPushCall
+ open X86ProducerHeaderSource (producer headerType)
+ open X86ProducerHeaderLocals (HeaderLocal)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCall.lean
+index 99d312244d..83d7c8d17f 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCall.lean
+@@ -1,5 +1,6 @@
+ import KProgFormal.ClightRefinement.X86ProducerEntryReady
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerSubCall
+ open X86ProducerHeaderSource (producer headerType)
+ open X86ProducerHeaderLocals (HeaderLocal)

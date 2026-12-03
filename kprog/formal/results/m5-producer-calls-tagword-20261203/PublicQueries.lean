@@ -1,0 +1,25 @@
+import KProgFormal.ClightRefinement.X86ProducerPushCall
+import KProgFormal.ClightRefinement.X86ProducerSubCall
+
+#check KProgFormal.ClightRefinement.X86ProducerPushCall.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushCall.source_call
+#check KProgFormal.ClightRefinement.X86ProducerPushCall.handler_binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushCall.handler_binding
+#check KProgFormal.ClightRefinement.X86ProducerPushCall.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushCall.arguments
+#check KProgFormal.ClightRefinement.X86ProducerPushCall.call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushCall.call
+#check KProgFormal.ClightRefinement.X86ProducerPushCall.entry
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushCall.entry
+#check KProgFormal.ClightRefinement.X86ProducerSubCall.source_site
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCall.source_site
+#check KProgFormal.ClightRefinement.X86ProducerSubCall.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCall.source_call
+#check KProgFormal.ClightRefinement.X86ProducerSubCall.handler_binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCall.handler_binding
+#check KProgFormal.ClightRefinement.X86ProducerSubCall.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCall.arguments
+#check KProgFormal.ClightRefinement.X86ProducerSubCall.call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCall.call
+#check KProgFormal.ClightRefinement.X86ProducerSubCall.entry
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCall.entry

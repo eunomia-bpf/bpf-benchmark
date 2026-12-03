@@ -1,0 +1,64 @@
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:13:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_instruction_X86_OP_ALU_IMM', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:23:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'site', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:24:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'site', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:30:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.f___x86_instruction_X86_OP_ALU_IMM', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:32:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'headerType', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:33:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_instruction_X86_OP_ALU_IMM', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:35:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_inline_bindings', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:42:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'producer', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:82:13: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerSubCall.argumentExpressions' first
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:82:34: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerSubCall.argumentTypes' first
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:84:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:82:57: warning: This simp argument is unused:
+  CC.doEvalExprlist
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [argumentExpressions, argumentTypes, values, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfVar,
+    entry.binding, CC.typeof]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:82:76: warning: This simp argument is unused:
+  CC.doEvalExpr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [argumentExpressions, argumentTypes, values, CC.doEvalExprlist, CC.doEvalLvalue, CC.lvalOfVar,
+    entry.binding, CC.typeof]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:83:4: warning: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [argumentExpressions, argumentTypes, values, CC.doEvalExprlist, CC.doEvalExpr, CC.lvalOfVar,
+    entry.binding, CC.typeof]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:83:21: warning: This simp argument is unused:
+  CC.lvalOfVar
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [argumentExpressions, argumentTypes, values, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue,
+    entry.binding, CC.typeof]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:83:35: warning: This simp argument is unused:
+  entry.binding
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [argumentExpressions, argumentTypes, values, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfVar, CC.typeof]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:83:50: warning: This simp argument is unused:
+  CC.typeof
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [argumentExpressions, argumentTypes, values, CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue,
+    CC.lvalOfVar, entry.binding]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:98:15: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerSubCall.expression' first
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:98:4: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerSubCall.lean:110:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._imm', which is 'noncomputable'
