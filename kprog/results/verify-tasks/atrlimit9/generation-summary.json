@@ -1,0 +1,40 @@
+[
+  {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-BYpc61",
+    "entry": "trace_ret_vfs_write_tail",
+    "status": "error",
+    "seconds": 168.5,
+    "source_commit": "08e52a5a54b5d7d475ef9697425cbedddba98b71",
+    "source_diff": "",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    },
+    "error": "{\"command\": [\"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/stock-path/bin/clang\", \"-w\", \"-g\", \"-O2\", \"-mcpu=v4\", \"-target\", \"bpf\", \"-mllvm\", \"-bpf-stack-size=4096\", \"-D__TARGET_ARCH_arm64\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/include/uapi\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/src\", \"--sysroot=/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu",
+    "error_head": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/arm64/trusted_specializer.py\", line 115, in specialize\n    run(frontend_command)\n  File \"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/arm64/trusted_specializer.py\", line 96, in run\n    result.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/stock-path/bin/clang', '-w', '-g', '-O2', '-mcpu=v4', '-target', 'bpf', '-mllvm', '-bpf-stack-size=4096', '-D__TARGET_ARCH_arm64', '-I', '/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/include/uapi', '-I', '/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/src', '--sysroot=/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu-arm64-root', '-I', '/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu', '-emit-llvm', '-c', '/var/tmp/kprog-tmp/atrlimit9/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-92db11d66446f88101048965b400eca61a25237536c80a8ac294aec1e1a2be6e-5g2iw7fk/generated/trusted_arm64.bpf.c', '-o', '/var/tmp/kprog-tmp/atrlimit9/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-92db11d66446f88101048965b400eca61a25237536c80a8ac294aec1e1a2be6e-5g2iw7fk/generated/trusted_arm64.bpf.frontend.bc']' returned non-zero exit status 1.\n\ncommands.jsonl:\n{\"command\": [\"/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu-arm64-root/usr/local/bin/native-link\", \"--input\", \"/var/tmp/kprog-tmp/atrlimit9/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-92db11d66446f88101048965b400eca61a25237536c80a8ac294aec1e1a2be6e-5g2iw7fk/generated/request.native.o\", \"--symbol\", \"trace_ret_vfs_w",
+    "source_commit_end": "08e52a5a54b5d7d475ef9697425cbedddba98b71",
+    "source_diff_end": "",
+    "attempt": 1
+  },
+  {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-JKA8lH",
+    "entry": "trace_ret_kernel_write_tail",
+    "status": "error",
+    "seconds": 167.3,
+    "source_commit": "08e52a5a54b5d7d475ef9697425cbedddba98b71",
+    "source_diff": "",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    },
+    "error": "{\"command\": [\"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/stock-path/bin/clang\", \"-w\", \"-g\", \"-O2\", \"-mcpu=v4\", \"-target\", \"bpf\", \"-mllvm\", \"-bpf-stack-size=4096\", \"-D__TARGET_ARCH_arm64\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/include/uapi\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/src\", \"--sysroot=/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu",
+    "error_head": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/arm64/trusted_specializer.py\", line 115, in specialize\n    run(frontend_command)\n  File \"/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/arm64/trusted_specializer.py\", line 96, in run\n    result.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['/var/tmp/kprog-worktrees/kprog-atrlimit9/kprog/stock-path/bin/clang', '-w', '-g', '-O2', '-mcpu=v4', '-target', 'bpf', '-mllvm', '-bpf-stack-size=4096', '-D__TARGET_ARCH_arm64', '-I', '/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/include/uapi', '-I', '/var/tmp/kprog-worktrees/kprog-atrlimit9/vendor/libbpf/src', '--sysroot=/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu-arm64-root', '-I', '/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu', '-emit-llvm', '-c', '/var/tmp/kprog-tmp/atrlimit9/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/cache/.build-986a9658eeff08b436287b7986908d1bf25b693eb9f97640ebe20761bc101cbc-9ssx8x_i/generated/trusted_arm64.bpf.c', '-o', '/var/tmp/kprog-tmp/atrlimit9/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/cache/.build-986a9658eeff08b436287b7986908d1bf25b693eb9f97640ebe20761bc101cbc-9ssx8x_i/generated/trusted_arm64.bpf.frontend.bc']' returned non-zero exit status 1.\n\ncommands.jsonl:\n{\"command\": [\"/var/tmp/kprog-worktrees/kprog-atrlimit9/.cache/qemu-arm64-root/usr/local/bin/native-link\", \"--input\", \"/var/tmp/kprog-tmp/atrlimit9/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/cache/.build-986a9658eeff08b436287b7986908d1bf25b693eb9f97640ebe20761bc101cbc-9ssx8x_i/generated/request.native.o\", \"--symbol\", \"trace_ret_kerne",
+    "source_commit_end": "08e52a5a54b5d7d475ef9697425cbedddba98b71",
+    "source_diff_end": "",
+    "attempt": 1
+  }
+]
