@@ -1602,7 +1602,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 					__x86_l_base_ptr, (STORE_DISP) ?   \
 					x86_store_imm_disp(IMM) : x86_simm(IMM), \
 					__x86_l_read_mem_width, X86_SIM_TAG_ABI); \
-			else __x86_l_value = (__u64)(long)X86_SIM_L_LOAD_PTR_ADDR(__x86_l_addr); \
+			else __x86_l_value = X86_SIM_L_FIXED_LOAD_RAW( \
+				__x86_l_base_ptr, __x86_l_disp, __x86_l_read_mem_width, X86_SIM_TAG_ABI); \
 			break;                                           \
 		default:                                                 \
 			if (X86_MEM_AUX_INDEX(AUX) == X86_REG_NONE)       \
@@ -1775,7 +1776,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 			if (X86_MEM_AUX_INDEX(AUX) == X86_REG_NONE)          \
 				__x86_l_ptr_value = (void *)(long)X86_SIM_L_FIXED_LOAD_RAW( \
 					__x86_l_base_ptr, x86_simm(IMM), __x86_l_mem_width, X86_SIM_TAG_ABI); \
-			else __x86_l_ptr_value = X86_SIM_L_LOAD_PTR_ADDR(__x86_l_addr); \
+			else __x86_l_ptr_value = (void *)(long)X86_SIM_L_FIXED_LOAD_RAW( \
+				__x86_l_base_ptr, __x86_l_disp, __x86_l_mem_width, X86_SIM_TAG_ABI); \
 			__x86_l_value = (__u64)(long)__x86_l_ptr_value; \
 			__x86_l_write_width = X86_WIDTH_64;              \
 			__x86_mv_write_pointer = (DST) != X86_RSP;       \
