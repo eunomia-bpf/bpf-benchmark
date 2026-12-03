@@ -4,23 +4,23 @@ namespace KProgFormal.ClightRefinement.X86ProducerPushRspAddress
 open X86ProducerLayout (ge)
 open X86ProducerPushReadValue (layout)
 
-def cellType : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr
-def gprType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr
-def headerType : CC.Ty := X86ProducerHeaderSource.headerType
+noncomputable def cellType : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr
+noncomputable def gprType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr
+noncomputable def headerType : CC.Ty := X86ProducerHeaderSource.headerType
 
-def header : CC.Expr := .Efield (.Ederef
+noncomputable def header : CC.Expr := .Efield (.Ederef
   (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr headerType)) headerType)
   X86_program_profile_bpf._cells (CC.tptr cellType)
-def cell (temporary : CC.Ident) : CC.Expr := .Ebinop .Oadd
+noncomputable def cell (temporary : CC.Ident) : CC.Expr := .Ebinop .Oadd
   (.Etempvar temporary (CC.tptr cellType)) (.Econst_int (CC.Integers.Int.repr 4) CC.tint) (CC.tptr cellType)
-def unionValue (temporary : CC.Ident) : CC.Expr := .Efield (.Ederef (cell temporary) cellType)
+noncomputable def unionValue (temporary : CC.Ident) : CC.Expr := .Efield (.Ederef (cell temporary) cellType)
   X86_program_profile_bpf._value gprType
-def pointer (temporary : CC.Ident) : CC.Expr := .Efield (unionValue temporary)
+noncomputable def pointer (temporary : CC.Ident) : CC.Expr := .Efield (unionValue temporary)
   X86_program_profile_bpf._ptr (CC.tptr CC.tvoid)
 
 theorem original : X86ProducerPushRspSource.headerRead = header ∧
-    X86ProducerPushRspSource.currentRead = pointer X86_program_profile_bpf._t'229 ∧
-    X86ProducerPushRspSource.target = pointer X86_program_profile_bpf._t'228 := ⟨rfl,rfl,rfl⟩
+    X86ProducerPushRspSource.currentRead = pointer X86_program_profile_bpf._t'255 ∧
+    X86ProducerPushRspSource.target = pointer X86_program_profile_bpf._t'254 := ⟨rfl,rfl,rfl⟩
 
 theorem header_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (binding cells : CC.Block)
     (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
@@ -47,7 +47,7 @@ theorem pointer_address (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (cells 
   exact X86RegisterReadValue.pointer_address ge layout cells (64#64)
 
 theorem current_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (cells : CC.Block)
-    (read : le.get X86_program_profile_bpf._t'229 = some (.Vptr cells 0))
+    (read : le.get X86_program_profile_bpf._t'255 = some (.Vptr cells 0))
     (rsp : CC.Mem.load CC.Mptr memory cells 64 = some (.Vlong 0)) :
     CC.doEvalExpr ge e le memory X86ProducerPushRspSource.currentRead = some (.Vlong 0) := by
   rw [original.2.1, pointer, CC.doEvalExpr, union_value e le memory cells _ read]
