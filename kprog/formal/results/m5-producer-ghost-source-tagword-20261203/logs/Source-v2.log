@@ -1,0 +1,78 @@
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:32:4: error: (kernel) unknown constant 'X86_program_profile_bpf.___x86_stack_value_tag_0'
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:35:4: error: (kernel) unknown constant 'X86_program_profile_bpf.___x86_stack_value_tag_4'
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:38:4: error: (kernel) unknown constant 'X86_program_profile_bpf.___x86_stack_value_tag_5'
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:50:102: error: Tactic `rfl` failed: The left-hand side
+  ghostStart
+is not definitionally equal to the right-hand side
+  List.foldr CC.Stmt.Ssequence afterGhosts (List.ofFn assignment)
+
+⊢ ghostStart = List.foldr CC.Stmt.Ssequence afterGhosts (List.ofFn assignment)
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:53:8: error: (kernel) unknown constant 'X86_program_profile_bpf.___x86_stack_value_tag_0'
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:70:13: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState ?m.27
+in the application
+  InternalRun.step trivial
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:71:15: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState ?m.38
+in the application
+  InternalRun.step trivial
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:72:17: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState ?m.49
+in the application
+  InternalRun.step trivial
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:73:19: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState ?m.60
+in the application
+  InternalRun.step trivial
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:74:21: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState ?m.71
+in the application
+  InternalRun.step trivial
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:75:23: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState ?m.82
+in the application
+  InternalRun.step trivial
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:76:25: error: Application type mismatch: The argument
+  trivial
+has type
+  True
+but is expected to have type
+  InternalState ?m.93
+in the application
+  InternalRun.step trivial
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:76:59: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.100 = ?m.100
+but is expected to have type
+  CC.doStep ge ?m.96 = some (CC.E0, CC.State.State producer beforeProvider k e (finalTemps le) memory)
+in the application
+  CC.doStep_sound ge ?m.96 CC.E0 (CC.State.State producer beforeProvider k e (finalTemps le) memory) rfl
+KProgFormal/ClightRefinement/X86ProducerGhostSource.lean:79:0: error: Unexpected name `KProgFormal.ClightRefinement.X86ProducerGhostSource` after `end`: The current section is unnamed
+
+Hint: Delete the name `KProgFormal.ClightRefinement.X86ProducerGhostSource` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵K̵P̵r̵o̵g̵F̵o̵r̵m̵a̵l̵.̵C̵l̵i̵g̵h̵t̵R̵e̵f̵i̵n̵e̵m̵e̵n̵t̵.̵X̵8̵6̵P̵r̵o̵d̵u̵c̵e̵r̵G̵h̵o̵s̵t̵S̵o̵u̵r̵c̵e̵
