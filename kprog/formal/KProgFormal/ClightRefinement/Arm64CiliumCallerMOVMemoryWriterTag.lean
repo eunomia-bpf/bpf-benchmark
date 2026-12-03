@@ -74,19 +74,30 @@ noncomputable def loadEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (o
 noncomputable def resultEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
   (loadEnv header le original).set ___tv (.Vlong original)
 
+private theorem pointer_step_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_stack_tag = some (block,CC.tarray CC.tuchar 8))
+    (le : CC.TempEnv) (before : CC.Mem) (index : le.get ___ti = some (.Vlong (0#64)))
+    (k : CC.Cont) :
+    CC.doStep ge (.State procedure pointer k e le before) =
+      some (CC.E0,.State procedure .Sskip k e (le.set ___tp (.Vptr block 0)) before) := by
+  simp only [pointer_source,pointerExpr,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,index,ite_true]
+  rfl
+
 theorem pointer_step {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (index : le.get ___ti = some (.Vlong (0#64))) (k : CC.Cont) :
     CC.doStep ge (.State procedure pointer k (allocation m).1 le before) =
       some (CC.E0,.State procedure .Sskip k (allocation m).1 (pointerEnv header le) before) := by
-  have binding : (allocation m).1.get ___a64_stack_tag =
-      some (header.block 2,CC.tarray CC.tuchar 8) := header.binding 2
-  simp only [pointer_source,pointerExpr,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,index,ite_true]
-  rfl
+  exact pointer_step_at (allocation m).1 (header.block 2) (header.binding 2) le before index k
+
+private theorem address_value_at (e : CC.Env) (block : CC.Block) (le : CC.TempEnv) (before : CC.Mem)
+    (ptr : le.get ___tp = some (.Vptr (block) 0)) :
+    CC.doEvalExpr ge e le before address = some (.Vptr (block) 0) := by
+  simp only [address,CC.doEvalExpr,CC.doEvalLvalue,ptr]
 
 private theorem address_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (ptr : le.get ___tp = some (.Vptr (header.block 2) 0)) :
-    CC.doEvalExpr ge (allocation m).1 le before address = some (.Vptr (header.block 2) 0) := by
-  simp only [address,CC.doEvalExpr,CC.doEvalLvalue,ptr]
+    CC.doEvalExpr ge (allocation m).1 le before address = some (.Vptr (header.block 2) 0) :=
+  address_value_at (allocation m).1 (header.block 2) le before ptr
 
 theorem load_builtin {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64)
@@ -104,6 +115,16 @@ theorem load_builtin {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
   · exact CC.VolatileLoadSem.intro _ _ _ _ _ _
       (.nonvol _ _ _ _ _ (Arm64CiliumCallerMOVMemoryWriterPayload.nonvolatile (header.block 2)) read)
 
+private theorem store_arguments_at (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
+    (block : CC.Block) (original : BitVec 64)
+    (ptr : le.get ___tp = some (.Vptr block 0)) (sh : le.get ___ts = some (.Vint (0#32)))
+    (tg : le.get ___a64_store_tag = some (.Vint (10#32)))
+    (value : le.get ___tv = some (.Vlong original)) :
+    CC.doEvalExprlist ge e le before [address,updateExpr] [pointerTy,CC.tvolatile CC.tulong] =
+      some [.Vptr block 0,.Vlong (updated original)] := by
+  simp only [CC.doEvalExprlist,address_value_at e block le before ptr,updateExpr,CC.doEvalExpr,sh,tg,value]
+  rfl
+
 theorem store_arguments {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (original : BitVec 64) (shift : le.get ___ts = some (.Vint (0#32)))
     (tag : le.get ___a64_store_tag = some (.Vint (10#32))) :
@@ -117,8 +138,8 @@ theorem store_arguments {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (bef
   have tg : (resultEnv header le original).get ___a64_store_tag = some (.Vint (10#32)) := by
     simpa +decide only [resultEnv,loadEnv,pointerEnv,CC.PTree.gso] using tag
   have value : (resultEnv header le original).get ___tv = some (.Vlong original) := CC.PTree.gss _ _ _
-  simp only [CC.doEvalExprlist,address_value header _ before ptr,updateExpr,CC.doEvalExpr,sh,tg,value]
-  rfl
+  exact store_arguments_at (allocation m).1 (resultEnv header le original) before
+    (header.block 2) original ptr sh tg value
 
 theorem write {m before : CC.Mem} (header : Storage m) (original : BitVec 64)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true) :

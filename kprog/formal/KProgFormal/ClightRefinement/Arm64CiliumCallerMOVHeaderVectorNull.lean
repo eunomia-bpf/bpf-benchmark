@@ -41,15 +41,22 @@ theorem allocation_range {m : CC.Mem} (header : Header m) :
     (CC.Mem.rangePerm_perm _ _ _ _ _ _ owned.2.2 o lo hi)
     (by decide : CC.permOrder .Freeable .Writable = true)
 
+private theorem array_values_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_entry = some (block,headerType)) (le : CC.TempEnv) (before : CC.Mem) :
+    ∀ i : Fin 64,CC.doEvalExpr ge e le before (arrayExpr i) =
+      some (.Vptr block
+        (CC.Integers.Ptrofs.add CC.Integers.Ptrofs.zero (CC.Integers.Ptrofs.repr (baseOffset i)))) := by
+  intro i
+  have bound : e.get ___a64_entry =
+      some (block,.Tstruct _kprog_arm64_entry CC.noattr) := binding
+  simp [arrayExpr,headerType,arrayType,pointerType,CC.tarray,CC.doEvalExpr,CC.lvalOfVar,bound,
+    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2.1 i]
+
 theorem array_values {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (before : CC.Mem) :
     ∀ i : Fin 64,CC.doEvalExpr ge (allocation m).1 le before (arrayExpr i) =
       some (.Vptr header.block
         (CC.Integers.Ptrofs.add CC.Integers.Ptrofs.zero (CC.Integers.Ptrofs.repr (baseOffset i)))) := by
-  intro i
-  have bound : (allocation m).1.get ___a64_entry =
-      some (header.block,.Tstruct _kprog_arm64_entry CC.noattr) := header.binding
-  simp [arrayExpr,headerType,arrayType,pointerType,CC.tarray,CC.doEvalExpr,CC.lvalOfVar,bound,
-    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2.1 i]
+  exact array_values_at (allocation m).1 header.block header.binding le before
 
 private theorem add_array_address (g : CC.CGenv) (env : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
     (a : CC.Expr) (n : BitVec 32) (b : CC.Block) (ofs : CC.Integers.Ptrofs)
@@ -63,17 +70,23 @@ private theorem add_array_address (g : CC.CGenv) (env : CC.Env) (le : CC.TempEnv
   rw [typed]
   rfl
 
+private theorem target_locations_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_entry = some (block,headerType)) (le : CC.TempEnv) (before : CC.Mem) :
+    ∀ i : Fin 64,CC.doEvalLvalue ge e le before (lhs i) =
+      some (block,pointerOffset i,.Full) := by
+  intro i
+  have binary : CC.doEvalExpr ge e le before
+      (.Ebinop .Oadd (arrayExpr i) (.Econst_int (CC.Integers.Int.repr (lane i)) CC.tint)
+        (CC.tptr pointerType)) = some (.Vptr block (pointerOffset i)) :=
+    add_array_address ge e le before (arrayExpr i)
+      (CC.Integers.Int.repr (lane i)) block _
+      (array_values_at e block binding le before i) rfl
+  simp only [lhs,CC.doEvalLvalue,binary]
+
 theorem target_locations {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (before : CC.Mem) :
     ∀ i : Fin 64,CC.doEvalLvalue ge (allocation m).1 le before (lhs i) =
       some (header.block,pointerOffset i,.Full) := by
-  intro i
-  have binary : CC.doEvalExpr ge (allocation m).1 le before
-      (.Ebinop .Oadd (arrayExpr i) (.Econst_int (CC.Integers.Int.repr (lane i)) CC.tint)
-        (CC.tptr pointerType)) = some (.Vptr header.block (pointerOffset i)) :=
-    add_array_address ge (allocation m).1 le before (arrayExpr i)
-      (CC.Integers.Int.repr (lane i)) header.block _
-      (array_values header le before i) rfl
-  simp only [lhs,CC.doEvalLvalue,binary]
+  exact target_locations_at (allocation m).1 header.block header.binding le before
 
 theorem rhs_value (before : CC.Mem) (env : CC.Env) (le : CC.TempEnv) :
     CC.doEvalExpr ge env le before rhs = some (.Vlong (0#64)) := rfl

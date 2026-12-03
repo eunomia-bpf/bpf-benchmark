@@ -70,27 +70,40 @@ theorem loss_offset {m : CC.Mem} (header : Storage m)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
   exact (Arm64CiliumCallerMemoryWriterAddress.values _ delta base).1
 
+private theorem read_step_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_sp = some (block,CC.tlong))
+    (le : CC.TempEnv) (before : CC.Mem)
+    (read : CC.Mem.load .Mint64 before (block) 0 = some (.Vlong delta)) (k : CC.Cont) :
+    CC.doStep ge (.State procedure readStmt k e le before) =
+      some (CC.E0,.State procedure .Sskip k e (resultEnv le) before) := by
+  simp only [readStmt,CC.doStep,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
+  change (match CC.Mem.load .Mint64 before (block) 0 with
+    | some v => some (CC.E0,CC.State.State procedure .Sskip k e (le.set _t'13897 v) before)
+    | none => none) = _
+  rw [read]
+  rfl
+
 private theorem read_step {m : CC.Mem} (scalars : Arm64CiliumCallerEntryScalars.Locals m)
     (le : CC.TempEnv) (before : CC.Mem)
     (read : CC.Mem.load .Mint64 before (scalars.block 0) 0 = some (.Vlong delta)) (k : CC.Cont) :
     CC.doStep ge (.State procedure readStmt k (allocation m).1 le before) =
       some (CC.E0,.State procedure .Sskip k (allocation m).1 (resultEnv le) before) := by
-  have binding : (allocation m).1.get ___a64_sp = some (scalars.block 0,CC.tlong) := scalars.binding 0
-  simp only [readStmt,CC.doStep,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
-  change (match CC.Mem.load .Mint64 before (scalars.block 0) 0 with
-    | some v => some (CC.E0,CC.State.State procedure .Sskip k (allocation m).1 (le.set _t'13897 v) before)
-    | none => none) = _
-  rw [read]
-  rfl
+  exact read_step_at (allocation m).1 (scalars.block 0) (scalars.binding 0) le before read k
+
+private theorem guard_step_at (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
+    (offset : le.get ___a64_loss_off = some (.Vlong delta)) (k : CC.Cont) :
+    CC.doStep ge (.State procedure guardStmt k e (resultEnv le) before) =
+      some (CC.E0,.State procedure .Sskip k e (resultEnv le) before) := by
+  have off : (resultEnv le).get ___a64_loss_off = some (.Vlong delta) := by
+    simpa +decide only [resultEnv,CC.PTree.gso] using offset
+  have sp : (resultEnv le).get _t'13897 = some (.Vlong delta) := CC.PTree.gss _ _ _
+  simp only [guardStmt,CC.doStep,CC.doEvalExpr,off,sp] <;> rfl
 
 private theorem guard_step {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem)
     (offset : le.get ___a64_loss_off = some (.Vlong delta)) (k : CC.Cont) :
     CC.doStep ge (.State procedure guardStmt k (allocation m).1 (resultEnv le) before) =
       some (CC.E0,.State procedure .Sskip k (allocation m).1 (resultEnv le) before) := by
-  have off : (resultEnv le).get ___a64_loss_off = some (.Vlong delta) := by
-    simpa +decide only [resultEnv,CC.PTree.gso] using offset
-  have sp : (resultEnv le).get _t'13897 = some (.Vlong delta) := CC.PTree.gss _ _ _
-  simp only [guardStmt,CC.doStep,CC.doEvalExpr,off,sp] <;> rfl
+  exact guard_step_at (allocation m).1 le before offset k
 
 /-- Consume the actual SP read and loss_off=SP comparison, skip its original
 cold branch and exit the three original writer loops to the original rest. -/
