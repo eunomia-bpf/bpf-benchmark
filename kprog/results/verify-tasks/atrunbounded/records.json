@@ -1,0 +1,212 @@
+{
+  "task": "atrunbounded",
+  "date_utc": "2026-12-03",
+  "application": "tracee",
+  "run": "arm64_qemu_corpus_19700101_000002_713901",
+  "generator_base_commit": "da15e797e861f086984514c587125f904ca66017",
+  "verification_tool_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+  "verify_guest_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "named_program_accepted_before": 0,
+  "named_program_accepted_after": 0,
+  "named_program_count": 7,
+  "production_change_landed": false,
+  "p_side_common": {
+    "classification": "P-side bounds defect",
+    "table_size": 88,
+    "task_info_map_value_size": 200,
+    "source_slot_offset": 152,
+    "first_outside_word_offset": 48,
+    "first_outside_map_offset": 200,
+    "read_width": 8,
+    "native_instruction_window": {
+      "1da4": "ldr x8, [x20, #0x7de0]",
+      "1dac": "ubfx x8, x8, #40, #8",
+      "1dbc": "ldr w25, [x19, x8, lsl #2]",
+      "1dc8": "add x24, x21, #0x98",
+      "1dd0": "tst x9, x10",
+      "1dd4": "b.eq 0x1ddc",
+      "1de0": "tst x9, x10",
+      "1de4": "b.eq 0x1e44",
+      "1de8": "sub w8, w25, #0x6f",
+      "1dec": "cmn w8, #0x6e",
+      "1df0": "b.lo 0x2064",
+      "1e2c": "tbz x24, #0x3f, 0x1ee4",
+      "1e30": "tbz x24, #0x3f, 0x1f04",
+      "1e34": "cmp w25, #0x8",
+      "1e38": "b.hs 0x1f74",
+      "1e44": "cmp w8, #0xb",
+      "1e48": "b.eq 0x1e78",
+      "1e4c": "cmp w8, #0xf",
+      "1e50": "b.eq 0x1f5c",
+      "1e54": "cmp w8, #0xd",
+      "1e58": "b.ne 0x1de8",
+      "1f80": "ldr x8, [x24, w9, uxtw]",
+      "1f88": "add w8, w9, #0x8",
+      "1f8c": "add w9, w9, #0x10",
+      "1f90": "cmp w9, w25",
+      "1f94": "mov w9, w8",
+      "1f98": "b.ls 0x1f80"
+    },
+    "source_lines": {
+      "type_enum": "vendor/bpf/tracee/pkg/ebpf/c/types.h:224",
+      "type_size_table": "vendor/bpf/tracee/pkg/ebpf/c/common/buffer.h:574",
+      "source_selection": "vendor/bpf/tracee/pkg/ebpf/c/common/buffer.h:622",
+      "native_length_guard": "0x1de8..0x1df0",
+      "native_source_slot": "0x1dc8",
+      "native_read": "0x1f80"
+    }
+  },
+  "programs": [
+    {
+      "post": "post-5BycZy",
+      "before": "refused",
+      "after": "refused",
+      "baseline_diagnostic": "unbounded memory access",
+      "classification": "P-side bounds defect",
+      "evidence": "p_side_common",
+      "verification": "static audit of each retained P and its metadata",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "metadata_sha256": "d03705b8da6ed28d7fca18b342c5fd13ab56a7881e7d00cb63e133d1f27cf16c",
+      "disassembly_sha256": "788917e84d498e8bda0d2a8fd46112c299d40b4996c3893d11cf26c6e173a65d"
+    },
+    {
+      "post": "post-7Qnv2s",
+      "before": "refused",
+      "after": "refused",
+      "baseline_diagnostic": "unbounded memory access",
+      "classification": "P-side bounds defect",
+      "evidence": "p_side_common",
+      "verification": "static audit of each retained P and its metadata",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "metadata_sha256": "d03705b8da6ed28d7fca18b342c5fd13ab56a7881e7d00cb63e133d1f27cf16c",
+      "disassembly_sha256": "64c512b0f0c50bd75692f1c661b474473b5eb60d4246c2e682c87e81ea705203"
+    },
+    {
+      "post": "post-DdXTqg",
+      "before": "refused",
+      "after": "refused",
+      "baseline_diagnostic": "unbounded memory access",
+      "classification": "B generation range-loss fix reaches stock-verifier complexity ceiling",
+      "verification": "new B loaded once per changed candidate",
+      "next_problem": "reduce B state expansion while preserving P instruction semantics"
+    },
+    {
+      "post": "post-Fa3tiZ",
+      "before": "refused",
+      "after": "refused",
+      "baseline_diagnostic": "unbounded memory access",
+      "classification": "P-side bounds defect",
+      "evidence": "p_side_common",
+      "verification": "static audit of each retained P and its metadata",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "metadata_sha256": "d03705b8da6ed28d7fca18b342c5fd13ab56a7881e7d00cb63e133d1f27cf16c",
+      "disassembly_sha256": "546b6680c366c47a177bcb6a49b213a8610a099c21dfce6ca1e2526a8758cbb6"
+    },
+    {
+      "post": "post-NgKbN3",
+      "before": "refused",
+      "after": "refused",
+      "baseline_diagnostic": "unbounded memory access",
+      "classification": "P-side bounds defect",
+      "evidence": "p_side_common",
+      "verification": "static audit of each retained P and its metadata",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "metadata_sha256": "d03705b8da6ed28d7fca18b342c5fd13ab56a7881e7d00cb63e133d1f27cf16c",
+      "disassembly_sha256": "61550f5075ae8d8d0220cfa87e76515e977f35de8cad79c95ad2199fdbd11621"
+    },
+    {
+      "post": "post-XNsb6b",
+      "before": "refused",
+      "after": "refused",
+      "baseline_diagnostic": "unbounded memory access",
+      "classification": "P-side bounds defect",
+      "evidence": "p_side_common",
+      "verification": "static audit of each retained P and its metadata",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "metadata_sha256": "d03705b8da6ed28d7fca18b342c5fd13ab56a7881e7d00cb63e133d1f27cf16c",
+      "disassembly_sha256": "72f8a0eff0bae00a753cfae8c2fd303cfbc261d5d7eb50170b907dfb6414d43e"
+    },
+    {
+      "post": "post-hy9rXv",
+      "before": "refused",
+      "after": "refused",
+      "baseline_diagnostic": "unbounded memory access",
+      "classification": "P-side bounds defect",
+      "evidence": "p_side_common",
+      "verification": "static audit of each retained P and its metadata",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "metadata_sha256": "d03705b8da6ed28d7fca18b342c5fd13ab56a7881e7d00cb63e133d1f27cf16c",
+      "disassembly_sha256": "39d3eeb0c9773146d9155158f99e904c45f4ecae6fbf3ab7091da5480d2944d4"
+    }
+  ],
+  "new_loads": [
+    {
+      "post": "post-DdXTqg",
+      "candidate": "candidate8",
+      "status": "refused",
+      "rc": 2,
+      "diagnostic": "The sequence of 65537 jumps is too complex.",
+      "source_diff": " 2 files changed, 85 insertions(+), 1 deletion(-)",
+      "source_diff_end": " 2 files changed, 85 insertions(+), 1 deletion(-)",
+      "source_patch": "/workspaces/kprog-raw/atrunbounded/candidate8-complete.patch",
+      "source_patch_sha256": "315ce67b37a33ef167bd2e9e608c639743782329f7e8ac8a829f176c03089c00",
+      "B_sha256": "6a5868c86f93bf5d3b32d24a69da7954ecfa596f9a1d87682efd54e24a00d97e",
+      "log": "candidate8-post-DdXTqg.log.gz",
+      "log_sha256": "019e1028bd5d68be1d04d7cebfba21eb92fa11e755e8d23ca9268902b3a39eec",
+      "kernel": {
+        "kernel_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+        "phase": "wide"
+      },
+      "processed_insns": 694699
+    },
+    {
+      "post": "post-DdXTqg",
+      "candidate": "candidate9",
+      "status": "refused",
+      "rc": 2,
+      "diagnostic": "The sequence of 65537 jumps is too complex.",
+      "source_diff": " 1 file changed, 42 insertions(+)",
+      "source_diff_end": " 1 file changed, 42 insertions(+)",
+      "source_patch": "/workspaces/kprog-raw/atrunbounded/candidate9.patch",
+      "source_patch_sha256": "1e94a50017e74557d4d6e00a7a0102b5bd2d1d68036457d4c4df1126dd60c097",
+      "B_sha256": "d3b0e9696cadc0ac6d00ae8e8182c87b58ea1f3ef2450ed5141e7a4b173f3606",
+      "log": "candidate9-post-DdXTqg.log.gz",
+      "log_sha256": "724abf00d274d00972b1a45ebbc681cfb9aadf812fc6a09bc16c44009f6b2911",
+      "kernel": {
+        "kernel_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+        "phase": "small"
+      },
+      "processed_insns": 694699
+    },
+    {
+      "post": "post-DdXTqg",
+      "candidate": "candidate11",
+      "status": "refused",
+      "rc": 2,
+      "diagnostic": "The sequence of 65537 jumps is too complex.",
+      "source_diff": " 1 file changed, 40 insertions(+)",
+      "source_diff_end": " 1 file changed, 40 insertions(+)",
+      "source_patch": "/workspaces/kprog-raw/atrunbounded/final-candidate.patch",
+      "source_patch_sha256": "41a6734485fed6c40367a3dc79d062a25dbbc6a3c1e5cbd397464d4f4e3ab161",
+      "B_sha256": "7b523c74396ee51ff2e2c6d588480c415d125612eb052d3e31be5595190da139",
+      "log": "candidate11-post-DdXTqg.log.gz",
+      "log_sha256": "28e22ce845367a2d0b413ec7afbd50c601e9184993d9e59ca2739998ca68696b",
+      "kernel": {
+        "kernel_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+        "phase": "compact"
+      },
+      "processed_insns": 699437
+    }
+  ],
+  "representative_P_side_load": {
+    "post": "post-5BycZy",
+    "status": "refused",
+    "log": "earlier-post-5BycZy.log.gz",
+    "diagnostic": "invalid access to map value, value_size=200 off=200 size=1",
+    "kernel": {
+      "kernel_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+      "phase": "dup"
+    }
+  }
+}
