@@ -1,0 +1,223 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:267:76: error: unsolved goals
+ge : CC.CGenv
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+binding block : CC.Block
+offset : CC.Integers.Ptrofs
+bindings :
+  CC.PTree.get X86_program_profile_bpf._x86_sim_inline_bindings ge.genv_cenv = some X86ShiftLeftCarry.bindingsRecord
+values : CC.PTree.get X86_program_profile_bpf._x86_sim_inline_value ge.genv_cenv = some X86ShiftLeftCarry.valueRecord
+bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+read : CC.Mem.load CC.Mptr memory binding 64 = some (CC.Val.Vptr block offset)
+address :
+  CC.lvalOfField ge bindingsTy X86_program_profile_bpf._tagw (CC.Val.Vptr binding 0) =
+    some (binding, 64, CC.Bitfield.Full)
+⊢ (match
+      CC.lvalOfField ge (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
+        X86_program_profile_bpf._tagw (CC.Val.Vptr binding 0) with
+    | some (loc, ofs, bf) =>
+      match bf with
+      | CC.Bitfield.Full => CC.Mem.loadv CC.Mptr memory (CC.Val.Vptr loc ofs)
+      | CC.Bitfield.Bits sz sg pos width => none
+    | none => none) =
+    some (CC.Val.Vptr block offset)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:272:51: warning: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tagwordExpr, bindingExpr, CC.doEvalExpr, bindingRead, address, CC.doDerefLoc, CC.typeof,
+    bindingsTy, wordTy, CC.tptr, CC.accessMode, read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:272:79: warning: This simp argument is unused:
+  address
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tagwordExpr, bindingExpr, CC.doEvalExpr, CC.doEvalLvalue, bindingRead, CC.doDerefLoc, CC.typeof,
+    bindingsTy, wordTy, CC.tptr, CC.accessMode, read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:273:68: warning: This simp argument is unused:
+  read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tagwordExpr, bindingExpr, CC.doEvalExpr, CC.doEvalLvalue, bindingRead, address, CC.doDerefLoc,
+    CC.typeof, bindingsTy, wordTy, CC.tptr, CC.accessMode]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:341:12: error: 'change' tactic failed, pattern
+  ?m.78 = ?m.80
+is not definitionally equal to target
+  match
+    match
+      match
+        match
+          match
+            match
+              CC.lvalOfField ge (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
+                X86_program_profile_bpf._values (CC.Val.Vptr binding 0) with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+              | CC.Bitfield.Bits sz sg pos width => none
+            | none => none,
+            some (CC.Val.Vint (CC.Integers.Int.repr ↑↑slot)) with
+          | some v1, some v2 =>
+            match v1, v2 with
+            | CC.Val.Vptr b1 ofs1, CC.Val.Vint n2 =>
+              some
+                (CC.Val.Vptr b1
+                  (ofs1.add
+                    ((CC.Integers.Ptrofs.repr X86ShiftLeftCarry.valueRecord.co_sizeof).mul
+                      (CC.Integers.Ptrofs.of_ints n2))))
+            | CC.Val.Vint n1, CC.Val.Vint n2 =>
+              if CC.Archi.ptr64 = true then none
+              else some (CC.Val.Vint (n1.add ((CC.Integers.Int.repr X86ShiftLeftCarry.valueRecord.co_sizeof).mul n2)))
+            | CC.Val.Vlong n1, CC.Val.Vint n2 =>
+              if CC.Archi.ptr64 = true then
+                some
+                  (CC.Val.Vlong
+                    (n1.add
+                      ((CC.Integers.Int64.repr X86ShiftLeftCarry.valueRecord.co_sizeof).mul
+                        (CC.Cop.castIntLong CC.Signedness.Signed n2))))
+              else none
+            | x, x_1 => none
+          | x, x_1 => none with
+        | some (CC.Val.Vptr l ofs) => some (CC.Val.Vptr l ofs)
+        | x => none with
+      | some v =>
+        match
+          CC.lvalOfField ge (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr)
+            X86_program_profile_bpf._pointer v with
+        | some (loc, ofs, bf) =>
+          match bf with
+          | CC.Bitfield.Full => CC.Mem.load CC.Mptr memory loc ofs.unsigned
+          | CC.Bitfield.Bits sz sg pos width => none
+        | none => none
+      | none => none with
+    | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (pointerIdent slot) v le) memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) => True
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:324:95: error: unsolved goals
+case exec
+ge : CC.CGenv
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+slot : Fin 6
+binding block : CC.Block
+offset : CC.Integers.Ptrofs
+bindings :
+  CC.PTree.get X86_program_profile_bpf._x86_sim_inline_bindings ge.genv_cenv = some X86ShiftLeftCarry.bindingsRecord
+values : CC.PTree.get X86_program_profile_bpf._x86_sim_inline_value ge.genv_cenv = some X86ShiftLeftCarry.valueRecord
+bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+read : CC.Mem.load CC.Mptr memory binding (pointerOffset slot).unsigned = some (CC.Val.Vptr block offset)
+valuesField :
+  CC.lvalOfField ge bindingsTy X86_program_profile_bpf._values (CC.Val.Vptr binding 0) =
+    some (binding, 16, CC.Bitfield.Full)
+pointerField :
+  CC.lvalOfField ge valueTy X86_program_profile_bpf._pointer (CC.Val.Vptr binding (pointerOffset slot)) =
+    some (binding, pointerOffset slot, CC.Bitfield.Full)
+⊢ (match
+      match
+        match
+          match
+            match
+              match
+                CC.lvalOfField ge (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
+                  X86_program_profile_bpf._values (CC.Val.Vptr binding 0) with
+              | some (loc, ofs, bf) =>
+                match bf with
+                | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+                | CC.Bitfield.Bits sz sg pos width => none
+              | none => none,
+              some (CC.Val.Vint (CC.Integers.Int.repr ↑↑slot)) with
+            | some v1, some v2 =>
+              match v1, v2 with
+              | CC.Val.Vptr b1 ofs1, CC.Val.Vint n2 =>
+                some
+                  (CC.Val.Vptr b1
+                    (ofs1.add
+                      ((CC.Integers.Ptrofs.repr X86ShiftLeftCarry.valueRecord.co_sizeof).mul
+                        (CC.Integers.Ptrofs.of_ints n2))))
+              | CC.Val.Vint n1, CC.Val.Vint n2 =>
+                if CC.Archi.ptr64 = true then none
+                else some (CC.Val.Vint (n1.add ((CC.Integers.Int.repr X86ShiftLeftCarry.valueRecord.co_sizeof).mul n2)))
+              | CC.Val.Vlong n1, CC.Val.Vint n2 =>
+                if CC.Archi.ptr64 = true then
+                  some
+                    (CC.Val.Vlong
+                      (n1.add
+                        ((CC.Integers.Int64.repr X86ShiftLeftCarry.valueRecord.co_sizeof).mul
+                          (CC.Cop.castIntLong CC.Signedness.Signed n2))))
+                else none
+              | x, x_1 => none
+            | x, x_1 => none with
+          | some (CC.Val.Vptr l ofs) => some (CC.Val.Vptr l ofs)
+          | x => none with
+        | some v =>
+          match
+            CC.lvalOfField ge (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr)
+              X86_program_profile_bpf._pointer v with
+          | some (loc, ofs, bf) =>
+            match bf with
+            | CC.Bitfield.Full => CC.Mem.load CC.Mptr memory loc ofs.unsigned
+            | CC.Bitfield.Bits sz sg pos width => none
+          | none => none
+        | none => none with
+      | some v => some ([], CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (pointerIdent slot) v le) memory)
+      | none => none with
+    | none => none
+    | some (t, mid) => some (t ++ [], mid)) =
+    some
+      ([],
+        CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set (pointerIdent slot) (CC.Val.Vptr block offset) le)
+          memory)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:336:18: warning: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, pointerExpr, bindingExpr, CC.doEvalExpr,
+    CC.doDerefLoc, CC.typeof, bindingRead, valuesField, pointerField, bindingsTy, valueTy, pointerTy, CC.accessMode,
+    CC.Mem.loadv, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt,
+    CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tarray, CC.tint, CC.sizeof, values, CC.E0, CC.Eapp,
+    true_and, List.nil_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:337:4: warning: This simp argument is unused:
+  valuesField
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, pointerExpr, bindingExpr, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.doDerefLoc, CC.typeof, bindingRead, pointerField, bindingsTy, valueTy, pointerTy, CC.accessMode,
+    CC.Mem.loadv, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt,
+    CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tarray, CC.tint, CC.sizeof, values, CC.E0, CC.Eapp,
+    true_and, List.nil_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:337:16: warning: This simp argument is unused:
+  pointerField
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, pointerExpr, bindingExpr, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.doDerefLoc, CC.typeof, bindingRead, valuesField, bindingsTy, valueTy, pointerTy, CC.accessMode,
+    CC.Mem.loadv, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt,
+    CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tarray, CC.tint, CC.sizeof, values, CC.E0, CC.Eapp,
+    true_and, List.nil_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:340:27: warning: This simp argument is unused:
+  List.nil_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, pointerExpr, bindingExpr, CC.doEvalExpr,
+    CC.doEvalLvalue, CC.doDerefLoc, CC.typeof, bindingRead, valuesField, pointerField, bindingsTy, valueTy, pointerTy,
+    CC.accessMode, CC.Mem.loadv, CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrInt,
+    CC.Cop.ptrofsOfInt, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tptr, CC.tarray, CC.tint, CC.sizeof, values,
+    CC.E0, CC.Eapp, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

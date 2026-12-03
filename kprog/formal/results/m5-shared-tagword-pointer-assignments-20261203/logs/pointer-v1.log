@@ -1,0 +1,107 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:246:6: error(lean.unknownIdentifier): Unknown identifier `value_members`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:245:115: error: unsolved goals
+ce : CC.CompositeEnv
+⊢ CC.fieldOffset ce X86_program_profile_bpf._pointer X86ShiftLeftCarry.valueRecord.co_members =
+    CC.Res.OK (0, CC.Bitfield.Full)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:266:76: error: unsolved goals
+ge : CC.CGenv
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+binding block : CC.Block
+offset : CC.Integers.Ptrofs
+bindings :
+  CC.PTree.get X86_program_profile_bpf._x86_sim_inline_bindings ge.genv_cenv = some X86ShiftLeftCarry.bindingsRecord
+values : CC.PTree.get X86_program_profile_bpf._x86_sim_inline_value ge.genv_cenv = some X86ShiftLeftCarry.valueRecord
+bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+read : CC.Mem.load CC.Mptr memory binding 64 = some (CC.Val.Vptr block offset)
+address :
+  CC.lvalOfField ge bindingsTy X86_program_profile_bpf._tagw (CC.Val.Vptr binding 0) =
+    some (binding, 64, CC.Bitfield.Full)
+⊢ (match
+      match
+        match bindingsTy with
+        | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint8signed
+        | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint8unsigned
+        | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint16signed
+        | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint16unsigned
+        | CC.Ty.Tint CC.IntSize.I32 sg a => CC.AccessMode.By_value CC.Chunk.Mint32
+        | CC.Ty.Tint CC.IntSize.IBool sg a => CC.AccessMode.By_value CC.Chunk.Mbool
+        | CC.Ty.Tlong sg a => CC.AccessMode.By_value CC.Chunk.Mint64
+        | CC.Ty.Tfloat CC.FloatSize.F32 a => CC.AccessMode.By_value CC.Chunk.Mfloat32
+        | CC.Ty.Tfloat CC.FloatSize.F64 a => CC.AccessMode.By_value CC.Chunk.Mfloat64
+        | CC.Ty.Tvoid => CC.AccessMode.By_nothing
+        | t.Tpointer a => CC.AccessMode.By_value CC.Mptr
+        | t.Tarray sz a => CC.AccessMode.By_reference
+        | CC.Ty.Tfunction targs tres cc => CC.AccessMode.By_reference
+        | CC.Ty.Tstruct id a => CC.AccessMode.By_copy
+        | CC.Ty.Tunion id a => CC.AccessMode.By_copy with
+      | CC.AccessMode.By_value chunk => CC.Mem.load chunk memory binding (CC.Integers.Ptrofs.unsigned 0)
+      | CC.AccessMode.By_reference => some (CC.Val.Vptr binding 0)
+      | CC.AccessMode.By_copy => some (CC.Val.Vptr binding 0)
+      | CC.AccessMode.By_nothing => none with
+    | some v =>
+      match
+        CC.lvalOfField ge
+          (CC.typeof ((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr bindingsTy)).Ederef bindingsTy))
+          X86_program_profile_bpf._tagw v with
+      | some (loc, ofs, bf) =>
+        match bf with
+        | CC.Bitfield.Full =>
+          match
+            match CC.tptr (CC.tvolatile CC.tulong) with
+            | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint8signed
+            | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint8unsigned
+            | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint16signed
+            | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint16unsigned
+            | CC.Ty.Tint CC.IntSize.I32 sg a => CC.AccessMode.By_value CC.Chunk.Mint32
+            | CC.Ty.Tint CC.IntSize.IBool sg a => CC.AccessMode.By_value CC.Chunk.Mbool
+            | CC.Ty.Tlong sg a => CC.AccessMode.By_value CC.Chunk.Mint64
+            | CC.Ty.Tfloat CC.FloatSize.F32 a => CC.AccessMode.By_value CC.Chunk.Mfloat32
+            | CC.Ty.Tfloat CC.FloatSize.F64 a => CC.AccessMode.By_value CC.Chunk.Mfloat64
+            | CC.Ty.Tvoid => CC.AccessMode.By_nothing
+            | t.Tpointer a => CC.AccessMode.By_value CC.Mptr
+            | t.Tarray sz a => CC.AccessMode.By_reference
+            | CC.Ty.Tfunction targs tres cc => CC.AccessMode.By_reference
+            | CC.Ty.Tstruct id a => CC.AccessMode.By_copy
+            | CC.Ty.Tunion id a => CC.AccessMode.By_copy with
+          | CC.AccessMode.By_value chunk => CC.Mem.load chunk memory loc ofs.unsigned
+          | CC.AccessMode.By_reference => some (CC.Val.Vptr loc ofs)
+          | CC.AccessMode.By_copy => some (CC.Val.Vptr loc ofs)
+          | CC.AccessMode.By_nothing => none
+        | CC.Bitfield.Bits sz sg pos width =>
+          match CC.tptr (CC.tvolatile CC.tulong) with
+          | CC.Ty.Tint sz' sg1 a =>
+            if CC.bitfieldOk sz' sg1 sz sg pos width then
+              match CC.Mem.load (CC.Cop.chunkForCarrier sz) memory loc ofs.unsigned with
+              | some (CC.Val.Vint c) => some (CC.Val.Vint (CC.Cop.bitfieldExtract sz sg pos width c))
+              | x => none
+            else none
+          | x => none
+      | none => none
+    | none => none) =
+    some (CC.Val.Vptr block offset)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:271:51: warning: This simp argument is unused:
+  CC.doEvalLvalue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tagwordExpr, bindingExpr, CC.doEvalExpr, bindingRead, address, CC.doDerefLoc, wordTy,
+    CC.accessMode, CC.Mem.loadv, read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:271:79: warning: This simp argument is unused:
+  address
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tagwordExpr, bindingExpr, CC.doEvalExpr, CC.doEvalLvalue, bindingRead, CC.doDerefLoc, wordTy,
+    CC.accessMode, CC.Mem.loadv, read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean:272:52: warning: This simp argument is unused:
+  read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tagwordExpr, bindingExpr, CC.doEvalExpr, CC.doEvalLvalue, bindingRead, address, CC.doDerefLoc,
+    wordTy, CC.accessMode, CC.Mem.loadv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

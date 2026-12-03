@@ -1,0 +1,153 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
+index 702940ac90..12eac30863 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
+@@ -202,4 +202,148 @@ theorem insertZero_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (l
+   all_goals change le.set _ (.Vlong (word ||| (0#64))) = _
+   all_goals rw [BitVec.or_zero]
+ 
++/-- Original pointer-reading assignments retain their source-specific temporary names. -/
++def readWordPointer (slot : Fin 6) : CC.Stmt := command slot 0
++def writeWordPointer (slot : Fin 6) : CC.Stmt := command slot 5
++def readPointer (slot : Fin 6) : CC.Stmt := command slot 7
++
++private def bindingsTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr
++private def valueTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr
++private def bindingExpr : CC.Expr :=
++  .Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr bindingsTy)) bindingsTy
++private def tagwordExpr : CC.Expr := .Efield bindingExpr X86_program_profile_bpf._tagw wordTy
++private def pointerExpr (slot : Fin 6) : CC.Expr :=
++  .Efield (.Ederef (.Ebinop .Oadd
++    (.Efield bindingExpr X86_program_profile_bpf._values (CC.tarray valueTy 6))
++    (.Econst_int (CC.Integers.Int.repr slot.val) CC.tint) (CC.tptr valueTy)) valueTy)
++    X86_program_profile_bpf._pointer pointerTy
++
++private theorem pointer_source (slot : Fin 6) :
++    readWordPointer slot = .Sset (readIdent slot) tagwordExpr ∧
++    writeWordPointer slot = .Sset (writeIdent slot) tagwordExpr ∧
++    readPointer slot = .Sset (pointerIdent slot) (pointerExpr slot) := by
++  rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> exact ⟨rfl,rfl,rfl⟩
++
++private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
++  let term ← Lean.Elab.Term.elabTerm source (some (← Lean.Elab.Tactic.getMainTarget))
++  Lean.Elab.Term.synthesizeSyntheticMVarsNoPostponing
++  Lean.Elab.Tactic.closeMainGoal `clear_boundary_part
++    (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
++private def bindingMembers : List CC.Member := by
++  run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
++
++theorem tagword_offset (ce : CC.CompositeEnv)
++    (layout : ce.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord) :
++    CC.fieldOffset ce X86_program_profile_bpf._tagw X86ShiftLeftCarry.bindingsRecord.co_members = .OK (64,.Full) := by
++  have aligned : X86ShiftLeftCarry.valueRecord.co_alignof = 8 := rfl
++  change CC.fieldOffset ce X86_program_profile_bpf._tagw bindingMembers = _
++  simp +decide [bindingMembers,CC.fieldOffset,CC.fieldOffsetRec,CC.layoutField,
++    CC.nextField,CC.bitalignof,CC.bitsizeof,CC.alignof,CC.sizeof,CC.alignAttr,
++    CC.Ty.attr,CC.align,CC.zdiv,CC.tptr,CC.tarray,CC.noattr,layout,aligned]
++
++theorem pointer_offset (ce : CC.CompositeEnv) :
++    CC.fieldOffset ce X86_program_profile_bpf._pointer X86ShiftLeftCarry.valueRecord.co_members = .OK (0,.Full) := by
++  change CC.fieldOffset ce X86_program_profile_bpf._pointer
++    [.Member_plain X86_program_profile_bpf._pointer (CC.tptr (CC.tvolatile (CC.tptr CC.tvoid)))] = _
++  simp +decide [CC.fieldOffset,CC.fieldOffsetRec,CC.layoutField,CC.bitalignof,
++    CC.alignof,CC.alignAttr,CC.Ty.attr,CC.align,CC.zdiv,CC.tptr,CC.noattr]
++
++theorem values_offset (ce : CC.CompositeEnv)
++    (layout : ce.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord) :
++    CC.fieldOffset ce X86_program_profile_bpf._values X86ShiftLeftCarry.bindingsRecord.co_members = .OK (16,.Full) := by
++  have aligned : X86ShiftLeftCarry.valueRecord.co_alignof = 8 := rfl
++  change CC.fieldOffset ce X86_program_profile_bpf._values bindingMembers = _
++  simp +decide [bindingMembers,CC.fieldOffset,CC.fieldOffsetRec,CC.layoutField,
++    CC.nextField,CC.bitalignof,CC.bitsizeof,CC.alignof,CC.sizeof,CC.alignAttr,
++    CC.Ty.attr,CC.align,CC.zdiv,CC.tptr,CC.tarray,CC.noattr,layout,aligned]
++
++
++private theorem tagword_eval (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
++    (binding block : CC.Block) (offset : CC.Integers.Ptrofs)
++    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
++    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
++    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
++    (read : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset)) :
++    CC.doEvalExpr ge e le memory tagwordExpr = some (.Vptr block offset) := by
++  have address : CC.lvalOfField ge bindingsTy X86_program_profile_bpf._tagw (.Vptr binding 0) =
++      some (binding,64,.Full) := by
++    simp only [bindingsTy,CC.lvalOfField,bindings,tagword_offset _ values]
++    rfl
++  dsimp only [bindingsTy] at address
++  simp only [tagwordExpr,bindingExpr,CC.doEvalExpr,bindingRead,address,
++    CC.doDerefLoc,CC.typeof,bindingsTy,wordTy,CC.tptr,CC.accessMode,CC.Mem.loadv]
++  exact read
++
++/-- The source reads the shared tag-word pointer at binding byte 64 before loading it. -/
++theorem readWordPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
++    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (binding block : CC.Block) (offset : CC.Integers.Ptrofs)
++    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
++    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
++    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
++    (read : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset)) :
++    InternalRun ge 1 (.State function (readWordPointer slot) k e le memory)
++      (.State function .Sskip k e (le.set (readIdent slot) (.Vptr block offset)) memory) := by
++  rw [(pointer_source slot).1]
++  have evaluated := tagword_eval ge e le memory binding block offset bindings values bindingRead read
++  apply internalRun_of_steps
++  all_goals simp only [steps,InternalPath,InternalState,CC.doStep,evaluated,
++    CC.E0,CC.Eapp,true_and,List.nil_append]
++
++/-- The source rereads the same binding field before the shared word store. -/
++theorem writeWordPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
++    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (binding block : CC.Block) (offset : CC.Integers.Ptrofs)
++    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
++    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
++    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
++    (read : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset)) :
++    InternalRun ge 1 (.State function (writeWordPointer slot) k e le memory)
++      (.State function .Sskip k e (le.set (writeIdent slot) (.Vptr block offset)) memory) := by
++  rw [(pointer_source slot).2.1]
++  have evaluated := tagword_eval ge e le memory binding block offset bindings values bindingRead read
++  apply internalRun_of_steps
++  all_goals simp only [steps,InternalPath,InternalState,CC.doStep,evaluated,
++    CC.E0,CC.Eapp,true_and,List.nil_append]
++
++
++/-- Byte address of the selected pointer in the six-entry binding array. -/
++def pointerOffset (slot : Fin 6) : CC.Integers.Ptrofs :=
++  CC.Integers.Ptrofs.add (16#64)
++    (CC.Integers.Ptrofs.mul (CC.Integers.Ptrofs.repr 8)
++      (CC.Integers.Ptrofs.of_ints (CC.Integers.Int.repr slot.val)))
++
++theorem pointer_offset_exact : ∀ slot : Fin 6,
++    pointerOffset slot = CC.Integers.Ptrofs.repr (16 + 8 * (slot.val : Int)) := by decide +kernel
++
++/-- The source reads the selected pointer field at byte 16 + 8*slot. -/
++theorem readPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
++    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (binding block : CC.Block) (offset : CC.Integers.Ptrofs)
++    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
++    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
++    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
++    (read : CC.Mem.load CC.Mptr memory binding (CC.Integers.Ptrofs.unsigned (pointerOffset slot)) =
++      some (.Vptr block offset)) :
++    InternalRun ge 1 (.State function (readPointer slot) k e le memory)
++      (.State function .Sskip k e (le.set (pointerIdent slot) (.Vptr block offset)) memory) := by
++  have valuesField : CC.lvalOfField ge bindingsTy X86_program_profile_bpf._values (.Vptr binding 0) =
++      some (binding,16,.Full) := by
++    simp only [bindingsTy,CC.lvalOfField,bindings,values_offset _ values]
++    rfl
++  have pointerField : CC.lvalOfField ge valueTy X86_program_profile_bpf._pointer (.Vptr binding (pointerOffset slot)) =
++      some (binding,pointerOffset slot,.Full) := by
++    simp only [valueTy,CC.lvalOfField,values,pointer_offset]
++    exact congrArg (fun n => some (binding,n,CC.Bitfield.Full)) (BitVec.add_zero (pointerOffset slot))
++  dsimp only [bindingsTy] at valuesField
++  dsimp only [valueTy,pointerOffset] at pointerField
++  have size : X86ShiftLeftCarry.valueRecord.co_sizeof = 8 := rfl
++  dsimp only [pointerOffset] at read
++  rw [(pointer_source slot).2.2]
++  apply internalRun_of_steps
++  all_goals simp only [steps,InternalPath,InternalState,CC.doStep,pointerExpr,bindingExpr,
++    CC.doEvalExpr,CC.doDerefLoc,CC.typeof,bindingRead,
++    valuesField,pointerField,bindingsTy,valueTy,pointerTy,CC.accessMode,CC.Mem.loadv,read,size,
++    CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
++    CC.typeconv,CC.removeAttributes,CC.tattr,CC.tptr,CC.tarray,CC.tint,CC.sizeof,values,
++    CC.E0,CC.Eapp,true_and,List.nil_append]
++  all_goals rfl
++
+ end KProgFormal.ClightRefinement.X86CallFrameClearWord
