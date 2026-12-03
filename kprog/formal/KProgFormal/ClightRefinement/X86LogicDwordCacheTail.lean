@@ -61,7 +61,7 @@ theorem execute (ge : CC.CGenv)
     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack))
     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
@@ -88,6 +88,8 @@ theorem execute (ge : CC.CGenv)
     (cacheOld : stack.toNat < caller.nextblock.toNat)
     (cacheGhost : X86CallFrameComplete.Outside ghostPlaces stack)
     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
+    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
+    (metadataOld : ∀ slot, (ghostPlaces.tag slot).1.toNat < caller.nextblock.toNat)
     (available : X86ReleaseByteCompleteFrame.PreservingInputs ge bindingBlock stack cacheOffset
       (X86.Value.trunc .d value - origins.stack))
     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
@@ -155,7 +157,7 @@ theorem execute (ge : CC.CGenv)
     X86ReleaseProvider.access_rights m after flagsAccess chunk block offset permission
   have afterView : X86ReleaseOuterComplete.View after bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces oldRsp := by
     refine ⟨⟨(frame CC.Mptr bindingBlock 8 outsideHeader).trans releaseView.cache.header, ?_, ?_⟩,
-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
+      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
       (frame CC.Mptr cellsBlock _ outsideCells).trans releaseView.rawSp⟩
     · intro slot lane
       exact (rights _ _ _ _).trans (releaseView.cache.bytes slot lane)
@@ -169,6 +171,15 @@ theorem execute (ge : CC.CGenv)
       exact (rights _ _ _ _).trans (releaseView.metadata.tag_rights slot)
     · intro slot
       exact (rights _ _ _ _).trans (releaseView.metadata.pointer_rights slot)
+    · intro slot
+      obtain ⟨word, read⟩ := releaseView.metadata.words slot
+      have safe : (ghostPlaces.tag slot).1 ≠ places.cf.1 ∧
+          (ghostPlaces.tag slot).1 ≠ places.zf.1 ∧ (ghostPlaces.tag slot).1 ≠ places.sf.1 ∧
+          (ghostPlaces.tag slot).1 ≠ places.overflow.1 ∧ (ghostPlaces.tag slot).1 ≠ places.pf.1 :=
+        ⟨Ne.symm (flagsGhost.1.2 slot).1, Ne.symm (flagsGhost.2.1.2 slot).1,
+          Ne.symm (flagsGhost.2.2.1.2 slot).1, Ne.symm (flagsGhost.2.2.2.1.2 slot).1,
+          Ne.symm (flagsGhost.2.2.2.2.2 slot).1⟩
+      exact ⟨word, (frame .Mint64 (ghostPlaces.tag slot).1 _ safe).trans read⟩
   have wordRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
     CC.Mptr (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) .Writable).trans cellWritable
   have tagRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
@@ -181,9 +192,9 @@ theorem execute (ge : CC.CGenv)
       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
       (inputs.2.2.2.2.1.trans word) effectiveBinding
-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
+      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate available cellsGhost flagsGhost outside
+      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate quiet metadataOld available cellsGhost flagsGhost outside
       baseOld cacheOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
   refine ⟨trace, final, ?_, registers, flagBytes, frontier.trans flagsNext, released, ?_, ?_⟩
   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans flagsRun.1.sound writerRun

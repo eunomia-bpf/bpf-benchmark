@@ -41,13 +41,13 @@ theorem rhs_value (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Me
 private theorem target_access : ∀ i : Fin 5,
     CC.accessMode (CC.typeof (target i)) = .By_value (chunk i) := by decide +kernel
 private theorem field_bounds : ∀ i : Fin 5,
-    0 ≤ offset i ∧ offset i + CC.sizeChunk (chunk i) ≤ 224 ∧
+    0 ≤ offset i ∧ offset i + CC.sizeChunk (chunk i) ≤ 184 ∧
     offset i % CC.alignChunk (chunk i) = 0 ∧
     CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.repr (offset i)) = offset i := by decide +kernel
 private theorem neighboring : ∀ i j : Fin 5, j ≠ i →
     offset j + CC.sizeChunk (chunk j) ≤ offset i ∨
     offset i + CC.sizeChunk (chunk i) ≤ offset j := by decide +kernel
-private theorem context_start : ∀ i : Fin 5, 192 ≤ offset i := by decide +kernel
+private theorem context_start : ∀ i : Fin 5, 152 ≤ offset i := by decide +kernel
 
 /-- Construct each of the five actual stores from the allocated header rights,
 execute its three genuine transitions, and retain both old pointer-header reads
@@ -67,12 +67,12 @@ theorem write (ge : CC.CGenv)
     CC.Mem.load (chunk i) after entry.block (offset i) = some (values i) ∧
     (∀ j : Fin 5, j ≠ i → CC.Mem.load (chunk j) after entry.block (offset j) =
       CC.Mem.load (chunk j) memory entry.block (offset j)) ∧
-    (∀ c ofs, ofs + CC.sizeChunk c ≤ 192 → CC.Mem.load c after entry.block ofs =
+    (∀ c ofs, ofs + CC.sizeChunk c ≤ 152 → CC.Mem.load c after entry.block ofs =
       CC.Mem.load c memory entry.block ofs) ∧
     (∀ c b ofs, b ≠ entry.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
   have bounds := field_bounds i
-  have headerSize : CC.sizeof ge.genv_cenv headerType = 224 := by
+  have headerSize : CC.sizeof ge.genv_cenv headerType = 184 := by
     simp only [headerType, CC.sizeof, bindingsLayout]
     rfl
   have rangeWritable := CC.Mem.rangePerm_implies entry.range
