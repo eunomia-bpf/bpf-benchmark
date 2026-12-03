@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64Producer
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64GlobalMemory
 
 open Arm64Producer
@@ -329,3 +331,5 @@ theorem local_global_disjoint (id : CC.Ident) (ty : CC.Ty)
   omega
 
 end KProgFormal.ClightRefinement.Arm64GlobalMemory
+
+end
