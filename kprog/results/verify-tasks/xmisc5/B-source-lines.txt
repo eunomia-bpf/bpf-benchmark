@@ -1,0 +1,28 @@
+   38184:	79 a2 e8 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x18)
+   38185:	5f 12 00 00 00 00 00 00	r2 &= r1
+   38186:	18 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r3 = 0x0 ll
+   38188:	7b 43 b8 00 00 00 00 00	*(u64 *)(r3 + 0xb8) = r4
+; /var/tmp/kprog-tmp/xmisc5/inspect/x86_kvm_corpus_20261201_172035_497709-post-3K6LOf/cache/.build-9e453a10f99636bb0c70f57ca9dd403940e87e0e717fc0eeaa851812cf1402a4-xy2hwdfc/generated/trusted_x86.bpf.c:5310
+   38189:	7b 03 a8 00 00 00 00 00	*(u64 *)(r3 + 0xa8) = r0
+; /var/tmp/kprog-tmp/xmisc5/inspect/x86_kvm_corpus_20261201_172035_497709-post-3K6LOf/cache/.build-9e453a10f99636bb0c70f57ca9dd403940e87e0e717fc0eeaa851812cf1402a4-xy2hwdfc/generated/trusted_x86.bpf.c:5307
+   39501:	b4 06 00 00 00 00 00 00	w6 = 0x0
+; /var/tmp/kprog-tmp/xmisc5/inspect/x86_kvm_corpus_20261201_172035_497709-post-3K6LOf/cache/.build-9e453a10f99636bb0c70f57ca9dd403940e87e0e717fc0eeaa851812cf1402a4-xy2hwdfc/generated/trusted_x86.bpf.c:5663
+   39502:	56 06 e1 05 00 00 00 00	if w6 != 0x0 goto +0x5e1 <LBB0_13666>
+   39503:	79 81 b8 00 00 00 00 00	r1 = *(u64 *)(r8 + 0xb8)
+; /var/tmp/kprog-tmp/xmisc5/inspect/x86_kvm_corpus_20261201_172035_497709-post-3K6LOf/cache/.build-9e453a10f99636bb0c70f57ca9dd403940e87e0e717fc0eeaa851812cf1402a4-xy2hwdfc/generated/trusted_x86.bpf.c:5663
+   39504:	15 01 df 05 00 00 00 00	if r1 == 0x0 goto +0x5df <LBB0_13666>
+; /var/tmp/kprog-tmp/xmisc5/inspect/x86_kvm_corpus_20261201_172035_497709-post-3K6LOf/cache/.build-9e453a10f99636bb0c70f57ca9dd403940e87e0e717fc0eeaa851812cf1402a4-xy2hwdfc/generated/trusted_x86.bpf.c:5648
+   40044:	79 a4 e8 ff 00 00 00 00	r4 = *(u64 *)(r10 - 0x18)
+   40045:	26 04 03 00 ff ff ff 9f	if w4 > -0x60000001 goto +0x3 <LBB0_13373>
+   40046:	79 a5 e8 ff 00 00 00 00	r5 = *(u64 *)(r10 - 0x18)
+   40047:	79 a2 70 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x90)
+   40048:	74 05 00 00 1c 00 00 00	w5 >>= 0x1c
+
+000000000004e388 <LBB0_13373>:
+   40095:	bf 57 00 00 00 00 00 00	r7 = r5
+   40096:	07 07 00 00 04 00 00 00	r7 += 0x4
+; /var/tmp/kprog-worktrees/kprog-xmisc5/kprog/x86/../formal/generated/x86_mem_access.h:50
+   40097:	61 72 00 00 00 00 00 00	r2 = *(u32 *)(r7 + 0x0)
+; /var/tmp/kprog-tmp/xmisc5/inspect/x86_kvm_corpus_20261201_172035_497709-post-3K6LOf/cache/.build-9e453a10f99636bb0c70f57ca9dd403940e87e0e717fc0eeaa851812cf1402a4-xy2hwdfc/generated/trusted_x86.bpf.c:5687
+   40098:	56 09 08 00 04 00 00 00	if w9 != 0x4 goto +0x8 <LBB0_13390>
+   40099:	18 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r9 = 0x0 ll

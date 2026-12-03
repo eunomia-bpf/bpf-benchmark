@@ -1,0 +1,60 @@
+38177: (18) r1 = 0xffffffff0fffffff   ; R1=0xffffffff0fffffff
+38179: (79) r2 = *(u64 *)(r10 -24)    ; R2=0x9900000999 R10=fp0 fp-24=0x9900000999
+38180: (5f) r2 &= r1                  ; R1=0xffffffff0fffffff R2=0x9900000999
+38181: (7b) *(u64 *)(r10 -24) = r2    ; R2=0x9900000999 R10=fp0 fp-24=0x9900000999
+38182: (7a) *(u64 *)(r10 -144) = 0    ; R10=fp0 fp-144=0
+38183: (7b) *(u64 *)(r10 -144) = r4   ; R4=0 R10=fp0 fp-144=0
+38184: (79) r2 = *(u64 *)(r10 -24)    ; R2=0x9900000999 R10=fp0 fp-24=0x9900000999
+38185: (5f) r2 &= r1                  ; R1=0xffffffff0fffffff R2=0x9900000999
+38186: (18) r3 = 0xffff8dc2c6c51530   ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=312)
+38188: (7b) *(u64 *)(r3 +184) = r4    ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=312) R4=0
+38189: (7b) *(u64 *)(r3 +168) = r0    ; R0=map_value(map=cilium_policy_v,ks=12,vs=12) R3=map_value(map=.bss.kprog_stac,ks=4,vs=312)
+38190: (47) r2 |= 1610612736          ; R2=0x9960000999
+38191: (7b) *(u64 *)(r10 -24) = r2    ; R2=0x9960000999 R10=fp0 fp-24=0x9960000999
+39499: (18) r8 = 0xffff8dc2c6c51530   ; R8=map_value(map=.bss.kprog_stac,ks=4,vs=312)
+39501: (b4) w6 = 0                    ; R6=0
+39502: (56) if w6 != 0x0 goto pc+1505         ; R6=0
+39503: (79) r1 = *(u64 *)(r8 +184)    ; R1=scalar() R8=map_value(map=.bss.kprog_stac,ks=4,vs=312)
+39504: (15) if r1 == 0x0 goto pc+1503         ; R1=scalar(umin=1)
+39505: (54) w9 &= 255                 ; R9=0
+39506: (56) if w9 != 0x4 goto pc+4    ; R9=0
+39511: (79) r1 = *(u64 *)(r10 -312)   ; R1=scalar(id=737,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-312=scalar(id=737,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+39512: (57) r1 &= 32768               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x8000,var_off=(0x0; 0x8000))
+39513: (55) if r1 != 0x0 goto pc+1494         ; R1=0
+39514: (b7) r3 = 0                    ; R3=0
+40031: (79) r0 = *(u64 *)(r10 -328)   ; R0=map_value(map=cilium_tail_cal,ks=4,vs=60) R10=fp0 fp-328=map_value(map=cilium_tail_cal,ks=4,vs=60)
+40032: (bc) w3 = w3                   ; R3=scalar(id=740,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+40033: (b4) w1 = 0                    ; R1=0
+40034: (18) r2 = 0xf0000000           ; R2=0xf0000000
+40036: (79) r4 = *(u64 *)(r10 -24)    ; R4=0x9969600999 R10=fp0 fp-24=0x9969600999
+40037: (5f) r4 &= r2                  ; R2=0xf0000000 R4=0x60000000
+40038: (b7) r2 = 0                    ; R2=0
+40039: (b4) w5 = 0                    ; R5=0
+40040: (18) r7 = 0xffff8dc2c6c51530   ; R7=map_value(map=.bss.kprog_stac,ks=4,vs=312)
+40042: (79) r7 = *(u64 *)(r7 +184)    ; R7=scalar()
+40043: (15) if r4 == 0x0 goto pc+5    ; R4=0x60000000
+40044: (79) r4 = *(u64 *)(r10 -24)    ; R4=0x9969600999 R10=fp0 fp-24=0x9969600999
+40045: (26) if w4 > 0x9fffffff goto pc+3      ; R4=0x9969600999
+40046: (79) r5 = *(u64 *)(r10 -24)    ; R5=0x9969600999 R10=fp0 fp-24=0x9969600999
+40047: (79) r2 = *(u64 *)(r10 -144)   ; R2=0 R10=fp0 fp-144=0
+40048: (74) w5 >>= 28                 ; R5=6
+40049: (16) if w5 == 0x0 goto pc+4    ; R5=6
+40050: (b4) w4 = 0                    ; R4=0
+40051: (16) if w5 == 0x9 goto pc+4    ; R5=6
+40052: (bc) w4 = w5                   ; R4=6 R5=6
+40053: (05) goto pc+2
+40056: (bc) w7 = w4                   ; R4=6 R7=6
+40057: (54) w7 &= 255                 ; R7=6
+40058: (56) if w7 != 0x0 goto pc+11   ; R7=6
+40070: (bf) r5 = r2                   ; R2=0 R5=0
+40071: (56) if w7 != 0x4 goto pc+4    ; R7=6
+40076: (bc) w9 = w4                   ; R4=6 R9=6
+40077: (54) w9 &= 255                 ; R9=6
+40078: (56) if w9 != 0x1 goto pc+16   ; R9=6
+40095: (bf) r7 = r5                   ; R5=0 R7=0
+40096: (07) r7 += 4                   ; R7=4
+40097: (61) r2 = *(u32 *)(r7 +0)
+R7 invalid mem access 'scalar'
+verification time 43345 usec
+stack depth 408
+processed 23648 insns (limit 16777216) max_states_per_insn 7 total_states 1926 peak_states 1800 mark_read 0

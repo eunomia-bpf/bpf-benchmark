@@ -1,0 +1,19 @@
+# Cilium saved-pointer null-comparison correlation
+
+Completed one diagnosis step for post-3K6LOf and the shared refusal of post-lPt6tY. The retained checker logs both report B40097, R7 invalid mem access 'scalar', processed 23648, stack 408. This session generated post-3K6LOf with xmisc4/candidate.patch at source-commit.txt. bsame.py returned same 5f8729202bd4a2edf33683c783e9f372845b15e88e161896194fc07b380d4716 against xmisc4's retained B. Its retained verdict was reused. New unique B loads: zero; repeated loads: zero. post-lPt6tY was neither regenerated nor loaded in this session. The kprog/verify source commit is c6db3ef927932077af2c9cbe7b9507c483d222f9. Production commits: zero.
+
+## Located cause
+
+P's proof instruction 0x1df8 compares the saved 64-bit value at rsp+0xb8 with zero, and 0x1e01 exits on equality. P 0x1e13 reloads that same saved value; 0x1e1b reads its offset four (input P 0x74a3, cmpl %eax, 0x4(%rcx)).
+
+B38183 saves R4=0 to its typed-shadow slot fp-144. B38188 saves the same R4=0 to raw private-frame map .bss.kprog_stac at offset 184. B39503 implements the original null comparison by loading that raw map cell: the checker gives R1=scalar(), and B39504's nonzero successor has R1=scalar(umin=1). The subsequent pointer reload B40047 instead reads the typed-shadow slot fp-144, which the checker still knows equals zero. The tag nibble is 6 (map value). B40070 copies zero to R5; B40095 copies it to R7; B40096 adds four; B40097 attempts the read. correlation-refusal.txt gives the path's register states. B-source-lines.txt connects these instructions to the generated source locations.
+
+The frontend expresses the same split: null-check.ll shows raw arena q[23] flowing through %57407/%57449/%57454 into %57457, the zero comparison. reload.ll shows the pointer/tag metadata path through %58226/%58228/%58229 into %58238, selected separately from the raw bytes. kprog/x86/x86_sim_local_bpf.h:X86_SIM_L_READ_MEM_VALUE_DECL consults saved metadata only for non-64-bit memory-value reads; its full-width compare reads the raw frame. The later MOV_LOAD restores full-width pointer metadata. The raw map cell and typed-shadow frame slot therefore carry the same native value through two checker representations; the zero comparison constrains only the raw map read. This is a B-side loss of correlation. This record identifies no P-side fault.
+
+## Counts and next step
+
+counts.tsv preserves the xmisc4 application overlay of the 1140Z census, with this session's zero new loads: BCC 24/25, Cilium 57/64, Katran 1/1, OTel 12/14, Tetragon 50/116, Tracee 39/167; total 183/387 before and after. Named Cilium pair: 0/2 before and after. No census ran.
+
+Next session: create a task worktree, apply kprog/results/verify-tasks/xmisc4/candidate.patch, and preserve the saved-pointer/null-comparison relation in the ranges-and-provenance pass of kprog/verifier_shaping.py and its existing header bindings. Start from null-check.ll, reload.ll, correlation-refusal.txt, B-source-lines.txt, the P excerpts and records.jsonl here, plus xmisc4's candidate.patch. The key operation is the existing P full-width memory comparison against zero using the same value as the subsequent typed reload. Keep its native flags, byte-store invalidation and frame lifetime semantics. Review the inherited finite-read patch before landing. Generate both requests, compare each B with its retained B using bsame.py, and load each changed B once. Land only on a gain with no accepted named program lost. The jump-sequence pair and post-xphN8u remain open.
+
+Raw outputs: /workspaces/kprog-raw/xmisc5/. The task worktree was dropped with its inherited candidate saved at /workspaces/kprog-raw/worktrees-saved/kprog-xmisc5-20261203T131418Z. No external blocker. This session ends at the completed diagnosis boundary.
