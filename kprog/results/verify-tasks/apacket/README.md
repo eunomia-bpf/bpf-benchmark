@@ -36,3 +36,11 @@ Worktree save: `/workspaces/kprog-raw/worktrees-saved/kprog-apacket-20261203T005
 The `apacket` worktree was saved and removed at 00:51:59 UTC, within its three-hour TTL.
 
 Next: provide a worktree-compatible commit path, land the saved candidate, and continue the three recorded compiler refusals and the coordinator's master census.
+
+## Continuation apacket3, 2026-12-03T01:13Z
+
+At master `b246c22b65`, the retained patch applies cleanly and the generator's baseline blob remains `83db2143501ad95ef4e55588c4fe143df621cdee`. The patch digest remains `4c24b32f315b7ac10189b2c312b3d4c0b1edd5ced6215cf6bb50bac3fa90ad58`. The existing application result is 10/27 accepted before and 11/27 with the retained candidate; the four named requests are 0/4 before and 1/4 with that candidate. These are the retained gen-v4 results.
+
+The current direct instruction permits commits only through `csub/commit.sh`. That helper changes directory to the shared repository and updates `refs/heads/master`, while the current task contract requires production changes and commits only inside its isolated worktree. Production landing remains blocked on a permitted worktree commit path. The inspected worktree had no tracked edits and was saved and removed at 01:13:12 UTC, within its three-hour lifetime. The candidate and all recorded B objects and verdicts remain under the raw-data path above. No additional generation or loading run was performed in this continuation.
+
+Next: enable the isolated-worktree commit path, land the retained entry-guard correction, and assign the remaining stack-slot, later packet-guard and SKB-field translation diagnoses by request id: `post-1L7O9v`, `post-BBum6c` and `post-tPFH2B`. The existing evidence establishes compiler diagnoses for those requests; their P-side cause has not been established.
