@@ -29,4 +29,4 @@ Raw run: `/workspaces/kprog-raw/acontext/`. The first tail_handle_ipv4_cont gene
 
 Production landing is blocked by the required commit wrapper: `/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh` fixes its working directory to `/workspaces/repository` and its reference to `refs/heads/master`, while this task must commit only in its detached worktree. The checked production patch has 16 additions and one removal. The pre-commit hook passed.
 
-The task worktree was removed after preserving its diff at `/workspaces/kprog-raw/worktrees-saved/kprog-acontext-20261203T004936Z/uncommitted.patch`. The same production diff is retained as `candidate.patch`. This receipt records the checked candidate; the production change is awaiting landing.
+The task worktree was removed after preserving the production diff as `candidate.patch` and `/workspaces/kprog-raw/acontext/candidate.patch`. That patch contains only the arm64 context-store change. This receipt records the checked candidate; the production change is awaiting landing.
