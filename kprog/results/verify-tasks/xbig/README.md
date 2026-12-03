@@ -1,6 +1,8 @@
 # Tracee per-request compiler shaping
 
-Tested, unlanded candidate cohort: Tracee **0/2 -> 1/2 accepted**, zero accepted requests lost. These counts cover the two named requests; application totals come from the coordinator census.
+Current landed result: Tracee named cohort **0/2 -> 1/2 accepted**, zero losses, production head `9625c72d61`. The recovery section below records the source and each verdict.
+
+Earlier tested, unlanded candidate cohort: Tracee **0/2 -> 1/2 accepted**, zero accepted requests lost. These counts cover the two named requests; application totals come from the coordinator census.
 
 | Request | Before | After | Processed instructions | Stack |
 |---|---|---|---:|---:|
@@ -18,3 +20,26 @@ The candidate was rebased onto 958b9cca08 for final comparisons. The worktree wa
 Validation: native operand and external-entry matcher checks; 288 copy cases covering bytes, count, final byte, read count, early zero, faults and aliasing; 44 recovered-read cases; 169 packed-tag invalidation combinations. Production changes touch only verifier-facing compiler representation.
 
 Raw retained run data: /workspaces/kprog-raw/xbig/. Generation intermediates: /var/tmp/kprog-tmp/xbig/.
+
+## Recovery and landing on 2026-12-03
+
+Tracee named cohort: **0/2 -> 1/2 accepted**, zero losses. Production landed at `9625c72d618057d9e5222f7e50ccc4d889cc62fd`. Application totals remain the coordinator census records. `xbig7-programs.json` records each generation and the exact load retained for it.
+
+| Candidate | Request | Verdict | B index | Processed instructions | Stack |
+|---|---|---|---|---:|---:|
+| recovered | post-rPCXXl | accepted | B- | 993813 | 472 |
+| recovered | post-lWi6aF | refused | B1367672 | 9519 | 400 |
+| stack | post-rPCXXl | accepted | B- | 1017513 | 488 |
+| stack | post-lWi6aF | refused | B1357232 | 9088 | 392 |
+| store | post-rPCXXl | accepted | B- | 1017513 | 488 |
+| store | post-lWi6aF | refused | B1357232 | 9088 | 392 |
+
+The recovered commits preserve newer scalar-fact and component-range code. The pass-2 stack-byte load keeps its native scalar offset and retains the physical read and allocation-lifetime observation. The final accepted post-rPCXXl B has 69,641 slots against the retained 74,457-slot baseline. Its final tested verdict processed 1,017,513 instructions with a 488-byte stack.
+
+The stack-offset post-lWi6aF refusal is B1357232, native P0x2e54 (`mov BYTE PTR [rdx+0x58],cl`), after a direct arena byte read at offset 60. The checker shows an event_data_map value of size 32,536 at offset 88 and refuses precision backtracking at the subsequent tag dispatch. This remains a B-side problem. `xbig7-stack-post-lWi6aF-instruction-map.json` and the raw stack/lWi6aF-refusal-context.txt retain the instruction and register evidence.
+
+The store-arm candidate was retained as a separate generation. Its source override was removed from the final compiler because it did not gain a named request. The final generator source matches tested commit 27bf76c37b byte for byte.
+
+Validation: operand and external-entry matcher checks; 288 byte-copy cases; 44 recovered-read cases; 169 packed-tag invalidation combinations; 128 recovery/stack-offset cases; 468 tagged-store order cases. Each distinct B was loaded once; canonical equality retained the existing verdict. Loads use kprog/verify commit 2bd897813666ac8b475ef08c9d874681cc8c03e8, with shared loader hashes retained in the raw run directory. Native-object hashes agree across candidates.
+
+Raw data: /workspaces/kprog-raw/xbig/xbig7/. No generation or load remains running.

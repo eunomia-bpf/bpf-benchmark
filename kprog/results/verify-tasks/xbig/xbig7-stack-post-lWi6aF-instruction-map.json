@@ -1,0 +1,171 @@
+{
+  "stage": "stack",
+  "post": "post-lWi6aF",
+  "slots": 1392050,
+  "by_file": {
+    "trusted_x86.bpf.c": 1383781,
+    "x86_sim.h": 2937,
+    "x86_shift_result.h": 31,
+    "verifier_shaping.h": 822,
+    "VerifierLoopShaping.h": 113,
+    "x86_mem_access.h": 4356,
+    "x86_signed.h": 10
+  },
+  "top_regions": [
+    [
+      "x86_l_ac02:",
+      3153
+    ],
+    [
+      "x86_l_ac0b:",
+      3049
+    ],
+    [
+      "x86_l_ac03:",
+      2934
+    ],
+    [
+      "x86_l_ac09:",
+      2928
+    ],
+    [
+      "x86_l_ac07:",
+      2927
+    ],
+    [
+      "x86_l_ac05:",
+      2920
+    ],
+    [
+      "x86_l_1ed2:",
+      2130
+    ],
+    [
+      "x86_l_a518:",
+      2067
+    ],
+    [
+      "x86_l_3381:",
+      1929
+    ],
+    [
+      "x86_l_6d97:",
+      1925
+    ],
+    [
+      "x86_l_8a8f:",
+      1925
+    ],
+    [
+      "x86_l_7c12:",
+      1924
+    ]
+  ],
+  "refusing_B": 1357232,
+  "nearby": [
+    {
+      "B": 1357218,
+      "end": 1357229,
+      "line": 12102,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 88ULL);",
+      "P": "x86_l_2e54:",
+      "context": [
+        "x86_l_2e54:",
+        "\t/* 0x2e54: mov    BYTE PTR [rdx+0x58],cl */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 88ULL);",
+        "x86_l_2e57:"
+      ]
+    },
+    {
+      "B": 1357230,
+      "end": 1357232,
+      "line": 11948,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 77ULL);",
+      "P": "x86_l_2dc7:",
+      "context": [
+        "x86_l_2dc7:",
+        "\t/* 0x2dc7: mov    BYTE PTR [rdx+0x4d],cl */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 77ULL);",
+        "x86_l_2dca:"
+      ]
+    },
+    {
+      "B": 1357232,
+      "end": 1357239,
+      "line": 12102,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 88ULL);",
+      "P": "x86_l_2e54:",
+      "context": [
+        "x86_l_2e54:",
+        "\t/* 0x2e54: mov    BYTE PTR [rdx+0x58],cl */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 88ULL);",
+        "x86_l_2e57:"
+      ]
+    },
+    {
+      "B": 1357239,
+      "end": 1357242,
+      "line": 12105,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RCX, X86_RCX, X86_WIDTH_8, 0, 0);",
+      "P": "x86_l_2e57:",
+      "context": [
+        "x86_l_2e57:",
+        "\t/* 0x2e57: test   cl,cl */",
+        "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RCX, X86_RCX, X86_WIDTH_8, 0, 0);",
+        "x86_l_2e59:"
+      ]
+    },
+    {
+      "B": 1357242,
+      "end": 1357245,
+      "line": 12108,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x2e59, 0x2e8a, x86_l_2e8a);",
+      "P": "x86_l_2e59:",
+      "context": [
+        "x86_l_2e59:",
+        "\t/* 0x2e59: je     2e8a <tracepoint__exec_test+0x2e8a> */",
+        "\tX86_SIM_X86_JCC(X86_CC_E, 0x2e59, 0x2e8a, x86_l_2e8a);",
+        "x86_l_2e5b:"
+      ]
+    },
+    {
+      "B": 1357245,
+      "end": 1357249,
+      "line": 12111,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(13ULL))) {",
+      "P": "x86_l_2e5b:",
+      "context": [
+        "x86_l_2e5b:",
+        "\t/* 0x2e5b: movzx  ecx,BYTE PTR [rax+0xd] */",
+        "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(13ULL))) {",
+        "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8), 13ULL);"
+      ]
+    },
+    {
+      "B": 1357249,
+      "end": 1357251,
+      "line": 11948,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 77ULL);",
+      "P": "x86_l_2dc7:",
+      "context": [
+        "x86_l_2dc7:",
+        "\t/* 0x2dc7: mov    BYTE PTR [rdx+0x4d],cl */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 77ULL);",
+        "x86_l_2dca:"
+      ]
+    },
+    {
+      "B": 1357251,
+      "end": 1357475,
+      "line": 12116,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 89ULL);",
+      "P": "x86_l_2e5f:",
+      "context": [
+        "x86_l_2e5f:",
+        "\t/* 0x2e5f: mov    BYTE PTR [rdx+0x59],cl */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 89ULL);",
+        "x86_l_2e62:"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "stage": "stack",
+  "post": "post-rPCXXl",
+  "slots": 69641,
+  "by_file": {
+    "trusted_x86.bpf.c": 66336,
+    "x86_mem_access.h": 1029,
+    "x86_shift_result.h": 7,
+    "x86_sim.h": 347,
+    "x86_signed.h": 1,
+    "VerifierLoopShaping.h": 1021,
+    "verifier_shaping.h": 900
+  },
+  "top_regions": [
+    [
+      "x86_l_2a4b:",
+      2532
+    ],
+    [
+      "x86_l_2a54:",
+      2437
+    ],
+    [
+      "x86_l_2a50:",
+      2346
+    ],
+    [
+      "x86_l_2a4c:",
+      2339
+    ],
+    [
+      "x86_l_2a4e:",
+      2337
+    ],
+    [
+      "x86_l_2a52:",
+      2335
+    ],
+    [
+      "x86_l_2adc:",
+      309
+    ],
+    [
+      "x86_l_f48:",
+      276
+    ],
+    [
+      "x86_l_106a:",
+      268
+    ],
+    [
+      "x86_l_11a5:",
+      268
+    ],
+    [
+      "x86_l_17ae:",
+      265
+    ],
+    [
+      "x86_l_28a7:",
+      263
+    ]
+  ],
+  "refusing_B": 0,
+  "nearby": [
+    {
+      "B": 0,
+      "end": 3,
+      "line": 384,
+      "source": "int trusted_x86_x86_sim_xdp(void *ctx)",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 3,
+      "end": 4,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 4,
+      "end": 5,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 5,
+      "end": 6,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 6,
+      "end": 7,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 7,
+      "end": 8,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 8,
+      "end": 9,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 9,
+      "end": 10,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 10,
+      "end": 11,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 11,
+      "end": 12,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 12,
+      "end": 13,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 13,
+      "end": 14,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 14,
+      "end": 15,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 15,
+      "end": 16,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 16,
+      "end": 17,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 17,
+      "end": 18,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 18,
+      "end": 21,
+      "line": 387,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 21,
+      "end": 22,
+      "line": 386,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 22,
+      "end": 23,
+      "line": 387,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 23,
+      "end": 24,
+      "line": 390,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    },
+    {
+      "B": 24,
+      "end": 25,
+      "line": 390,
+      "source": "\tX86_SIM_ENTRY_RAW(ctx);",
+      "P": "preamble",
+      "context": [
+        "#define X86_SIM_ENABLE_STACK 1",
+        "#define X86_SIM_STACK_BYTES 216U",
+        "#define X86_SIM_STACK_VALUE_WORDS(M) M(0) M(2) M(4) M(5) M(14) M(15) M(18) M(19) M(20) M(21) M(22) M(23) M(24) M(25) M(26)"
+      ]
+    }
+  ]
+}
