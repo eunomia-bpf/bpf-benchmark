@@ -1,5 +1,6 @@
 import KProgFormal.ClightRefinement.X86ProducerEntryReady
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerSubCall
 open X86ProducerHeaderSource (producer headerType)
 open X86ProducerHeaderLocals (HeaderLocal)
