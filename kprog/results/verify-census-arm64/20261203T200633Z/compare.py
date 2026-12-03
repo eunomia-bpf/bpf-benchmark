@@ -4,7 +4,7 @@ R=Path('/workspaces/kprog-raw/acensus2/acensus23');P=R.parent/'acensus22';TOOL='
 def load(p):return json.loads(p.read_text())
 known=load(R/'known.json');issues=load(R/'known-issues.json');state=load(R/'comparisons.json') if (R/'comparisons.json').exists() else {};selected=load(P/'before.json')['selected']
 for k in selected:
- if k in state and state[k]['state'] in ['same','different','packaged','loaded']:continue
+ if k in state and state[k]['state'] in ['same','same-cross-request','different','packaged','loaded']:continue
  d=P/'gen'/k;gp=d/'gen.json'
  if not gp.exists():continue
  try:g=load(gp)

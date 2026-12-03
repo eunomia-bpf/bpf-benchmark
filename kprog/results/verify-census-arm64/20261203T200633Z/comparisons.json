@@ -3802,5 +3802,587 @@
     "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
     "timestamp": 1796328428.3598888,
     "phase": "acensus23-004"
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-7iw23e": {
+    "state": "packaged",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-7iw23e",
+      "entry": "trace_security_socket_connect",
+      "status": "generated",
+      "seconds": 152.5,
+      "source_commit": "0ba4932e01455361f081e88a3e92568edd001a6a",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "0ba4932e01455361f081e88a3e92568edd001a6a",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "new_B_sha256": "5c4d024d146a18ef91a52b1a3d623ea87b6b3781c7cd783ab3185ccb01eb35a8",
+    "comparisons": [
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/acensus2/acensus23/retained-artifacts/aptr/aptr6c-input/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-7iw23e",
+            "entry": "trace_security_socket_connect",
+            "status": "generated",
+            "seconds": 126.7,
+            "source_commit": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+            "source_diff": "",
+            "tool_sha256": {
+              "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+              "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+            },
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+            "source_diff_end": "",
+            "attempt": 1
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/aptr/aptr6c-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.log.gz",
+          "origin": "/workspaces/kprog-raw/aptr/aptr6c-input.tar.gz",
+          "mtime": 1796326252.0211415,
+          "B_sha256": "8654e4952c3f5b99e5dca7441db4d19d278547bb86c14c4f8335401333feced7"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      },
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/aptr/aptr4-tail/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-7iw23e",
+            "entry": "trace_security_socket_connect",
+            "status": "generated",
+            "seconds": 118.4,
+            "source_commit": "0bc844738014c53374ec10c49027b04aaabfe749",
+            "source_diff": "",
+            "tool_sha256": {
+              "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+              "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+            },
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "0bc844738014c53374ec10c49027b04aaabfe749",
+            "source_diff_end": "",
+            "attempt": 1
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/aptr/cohort6-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.log.gz",
+          "origin": "/workspaces/repository/kprog/results/verify-tasks/aptr/README.md",
+          "mtime": 1796311980.0045826,
+          "B_sha256": "4d2e457d2dd5cb659e40537a790eb3132ce52fc68715c5a65151e6b9daacc4db"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      },
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-7iw23e",
+            "entry": "trace_security_socket_connect",
+            "status": "generated",
+            "seconds": 158.7,
+            "source_commit": "0139d876c7887b699512c4221641488087b41c91",
+            "source_diff": "",
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "169652af3cfe1eeeada10bcfdb2c430a6ebdbf41",
+            "source_diff_end": "",
+            "attempt": 2
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/acensus2/input-records/batch067/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/load.log.gz",
+          "origin": "census",
+          "mtime": 1796277082.1123376,
+          "B_sha256": "88d97cc590de46ea302fcc18f70ad332f49405c3f39351f72a0ed43f1bf1fa37"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      }
+    ],
+    "retained": {
+      "obj": "/workspaces/kprog-raw/acensus2/acensus23/retained-artifacts/aptr/aptr6c-input/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000002_713901",
+        "app": "tracee",
+        "post": "post-7iw23e",
+        "entry": "trace_security_socket_connect",
+        "status": "generated",
+        "seconds": 126.7,
+        "source_commit": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+        "source_diff": "",
+        "tool_sha256": {
+          "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+          "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+        },
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "status": "refused",
+      "log": "/workspaces/kprog-raw/aptr/aptr6c-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.log.gz",
+      "origin": "/workspaces/kprog-raw/aptr/aptr6c-input.tar.gz",
+      "mtime": 1796326252.0211415,
+      "B_sha256": "8654e4952c3f5b99e5dca7441db4d19d278547bb86c14c4f8335401333feced7"
+    },
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "timestamp": 1796328461.5999937,
+    "phase": "acensus23-005"
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-Rs1pDZ": {
+    "state": "same",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-Rs1pDZ",
+      "entry": "cgroup_bpf_run_filter_skb",
+      "status": "generated",
+      "seconds": 65.3,
+      "source_commit": "0ba4932e01455361f081e88a3e92568edd001a6a",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "0ba4932e01455361f081e88a3e92568edd001a6a",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "new_B_sha256": "b7efb9c215b77236a94f98874aff792010e42bb1b0d1c78c0e207f76487120fc",
+    "comparisons": [
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/aframe22/gen-entry/arm64_qemu_corpus_19700101_000002_713901-post-Rs1pDZ/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-Rs1pDZ",
+            "entry": "cgroup_bpf_run_filter_skb",
+            "status": "generated",
+            "seconds": 74.6,
+            "source_commit": "ceea4aa9c5baf37fa9f22b8bc4a642dfc8cdaba8",
+            "source_diff": "",
+            "tool_sha256": {
+              "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+              "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+            },
+            "error": "",
+            "error_head": ""
+          },
+          "status": "accepted",
+          "log": "/workspaces/kprog-raw/aframe22/aframe25-records/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Rs1pDZ.log.gz",
+          "origin": "raw-aframe22",
+          "mtime": 1796325475.468527,
+          "B_sha256": "79560cee92cf1ee0ac505184e478cbba061d4adb01da298acea46bce7ec8a04f"
+        },
+        "comparison": "same 906b5ef2ef9d5f2ffadd6844ecd6ecc7272a438bc6720cb5c4ce6f830fd44a74"
+      }
+    ],
+    "retained": {
+      "obj": "/workspaces/kprog-raw/aframe22/gen-entry/arm64_qemu_corpus_19700101_000002_713901-post-Rs1pDZ/trusted_arm64.bpf.o",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000002_713901",
+        "app": "tracee",
+        "post": "post-Rs1pDZ",
+        "entry": "cgroup_bpf_run_filter_skb",
+        "status": "generated",
+        "seconds": 74.6,
+        "source_commit": "ceea4aa9c5baf37fa9f22b8bc4a642dfc8cdaba8",
+        "source_diff": "",
+        "tool_sha256": {
+          "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+          "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+        },
+        "error": "",
+        "error_head": ""
+      },
+      "status": "accepted",
+      "log": "/workspaces/kprog-raw/aframe22/aframe25-records/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Rs1pDZ.log.gz",
+      "origin": "raw-aframe22",
+      "mtime": 1796325475.468527,
+      "B_sha256": "79560cee92cf1ee0ac505184e478cbba061d4adb01da298acea46bce7ec8a04f"
+    },
+    "comparison": "same 906b5ef2ef9d5f2ffadd6844ecd6ecc7272a438bc6720cb5c4ce6f830fd44a74",
+    "timestamp": 1796328461.6565475
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-LZV15h": {
+    "state": "packaged",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-LZV15h",
+      "entry": "sched_process_exec_event_submit_tail",
+      "status": "generated",
+      "seconds": 180.7,
+      "source_commit": "a89e4e7f2ec4d46fd3023c2ab23db95dac3b203a",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "a89e4e7f2ec4d46fd3023c2ab23db95dac3b203a",
+      "source_diff_end": "",
+      "attempt": 2
+    },
+    "new_B_sha256": "1a5684b8545fdd51962a3b464a63b6822f60bfd04954318c9d5fe065b139da64",
+    "comparisons": [
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/arange/current/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-LZV15h",
+            "entry": "sched_process_exec_event_submit_tail",
+            "status": "generated",
+            "seconds": 203.6,
+            "source_commit": "958b9cca080f96e43ed7847e0b514c3155013c21",
+            "source_diff": "",
+            "tool_sha256": {
+              "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+              "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+            },
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "958b9cca080f96e43ed7847e0b514c3155013c21",
+            "source_diff_end": "",
+            "attempt": 1
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/arange/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.log.gz",
+          "origin": "/workspaces/repository/kprog/results/verify-tasks/arange/README.md",
+          "mtime": 1796324903.6971135,
+          "B_sha256": "cc17308da7f99c0d4ccc7bb96b0a485f215919c1575e159eb52a3752404be98f"
+        },
+        "comparison": "different: btf rel .rel.text rel .relraw_tracepoint/trusted sec .text sec raw_tracepoint/trusted"
+      },
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-LZV15h",
+            "entry": "sched_process_exec_event_submit_tail",
+            "status": "generated",
+            "seconds": 171.9,
+            "source_commit": "e06492dec0cb44c3bc581aa007588af2bf3fbecf",
+            "source_diff": "",
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "0e4cb890dc332e0e649a385c5fa6d743aaf4d903",
+            "source_diff_end": "",
+            "attempt": 2
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/acensus2/input-records/batch089/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/load.log.gz",
+          "origin": "census",
+          "mtime": 1796279649.8348475,
+          "B_sha256": "23d938487d8d293c07323a7954688767368c1f01bbfb95ce923d81f0851df270"
+        },
+        "comparison": "different: btf rel .rel.text rel .relraw_tracepoint/trusted sec .text sec raw_tracepoint/trusted"
+      }
+    ],
+    "retained": {
+      "obj": "/workspaces/kprog-raw/arange/current/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000002_713901",
+        "app": "tracee",
+        "post": "post-LZV15h",
+        "entry": "sched_process_exec_event_submit_tail",
+        "status": "generated",
+        "seconds": 203.6,
+        "source_commit": "958b9cca080f96e43ed7847e0b514c3155013c21",
+        "source_diff": "",
+        "tool_sha256": {
+          "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+          "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+        },
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "958b9cca080f96e43ed7847e0b514c3155013c21",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "status": "refused",
+      "log": "/workspaces/kprog-raw/arange/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.log.gz",
+      "origin": "/workspaces/repository/kprog/results/verify-tasks/arange/README.md",
+      "mtime": 1796324903.6971135,
+      "B_sha256": "cc17308da7f99c0d4ccc7bb96b0a485f215919c1575e159eb52a3752404be98f"
+    },
+    "comparison": "different: btf rel .rel.text rel .relraw_tracepoint/trusted sec .text sec raw_tracepoint/trusted",
+    "timestamp": 1796328828.0503173,
+    "phase": "acensus23-006"
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg": {
+    "state": "packaged",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-3rjXmg",
+      "entry": "trace_security_bpf_prog",
+      "status": "generated",
+      "seconds": 178.5,
+      "source_commit": "a89e4e7f2ec4d46fd3023c2ab23db95dac3b203a",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "a89e4e7f2ec4d46fd3023c2ab23db95dac3b203a",
+      "source_diff_end": "",
+      "attempt": 2
+    },
+    "new_B_sha256": "e9440849b9c2aeff6c8134aec5836c5458ba3ceb01a11eb52080d830546f64c4",
+    "comparisons": [
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/acensus2/acensus23/retained-artifacts/aptr/aptr6b-input/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-3rjXmg",
+            "entry": "trace_security_bpf_prog",
+            "status": "generated",
+            "seconds": 127.9,
+            "source_commit": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+            "source_diff": "",
+            "tool_sha256": {
+              "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+              "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+            },
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+            "source_diff_end": "",
+            "attempt": 1
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/aptr/aptr6b-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg.log.gz",
+          "origin": "/workspaces/kprog-raw/aptr/aptr6b-input.tar.gz",
+          "mtime": 1796326138.715115,
+          "B_sha256": "c4c328c3145b443bca670df4937c11294bf52f134e20e8076480222f7e7d72c3"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      },
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/aptr/iterator/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-3rjXmg",
+            "entry": "trace_security_bpf_prog",
+            "status": "generated",
+            "seconds": 159.3,
+            "source_commit": "d5a6cd0b64f5094a9980fba5c4a14eae47cf4710",
+            "source_diff": "",
+            "tool_sha256": {
+              "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+              "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+            },
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "d5a6cd0b64f5094a9980fba5c4a14eae47cf4710",
+            "source_diff_end": "",
+            "attempt": 1
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/aptr/cohort4-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg.log.gz",
+          "origin": "/workspaces/repository/kprog/results/verify-tasks/aptr/README.md",
+          "mtime": 1796311572.8361342,
+          "B_sha256": "59e9c8529cba2a65373ce2818e80d2e4e91b9eb0c6f52497301841dbb299c9f1"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      },
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-3rjXmg",
+            "entry": "trace_security_bpf_prog",
+            "status": "generated",
+            "seconds": 174.3,
+            "source_commit": "ee0483c7ffe7997f1996bc8024706ab76996b9ff",
+            "source_diff": "",
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "ee0483c7ffe7997f1996bc8024706ab76996b9ff",
+            "source_diff_end": "",
+            "attempt": 2
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/acensus2/input-records/batch061/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg/load.log.gz",
+          "origin": "census",
+          "mtime": 1796277082.1090024,
+          "B_sha256": "435777ce68376e5f5ebed3d2e09e6716a7c5e431a61d97e3a4ef45992cfd984e"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      }
+    ],
+    "retained": {
+      "obj": "/workspaces/kprog-raw/acensus2/acensus23/retained-artifacts/aptr/aptr6b-input/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg/trusted_arm64.bpf.o",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000002_713901",
+        "app": "tracee",
+        "post": "post-3rjXmg",
+        "entry": "trace_security_bpf_prog",
+        "status": "generated",
+        "seconds": 127.9,
+        "source_commit": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+        "source_diff": "",
+        "tool_sha256": {
+          "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+          "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+        },
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "93d31ded92d1c651da4c57750fae9bcf0e0f41f7",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "status": "refused",
+      "log": "/workspaces/kprog-raw/aptr/aptr6b-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-3rjXmg.log.gz",
+      "origin": "/workspaces/kprog-raw/aptr/aptr6b-input.tar.gz",
+      "mtime": 1796326138.715115,
+      "B_sha256": "c4c328c3145b443bca670df4937c11294bf52f134e20e8076480222f7e7d72c3"
+    },
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "timestamp": 1796328828.2681859,
+    "phase": "acensus23-006"
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ": {
+    "state": "packaged",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-Fa3tiZ",
+      "entry": "trace_ret_process_vm_writev",
+      "status": "generated",
+      "seconds": 221.5,
+      "source_commit": "a89e4e7f2ec4d46fd3023c2ab23db95dac3b203a",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9406987b193208d9b745a90214444c58529dd6f",
+      "source_diff_end": "",
+      "attempt": 2
+    },
+    "new_B_sha256": "55d24115dba9d432012ea9de9052165c778fbc1024a4ca253e0d5508522f593a",
+    "comparisons": [
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/asubptr/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-Fa3tiZ",
+            "entry": "trace_ret_process_vm_writev",
+            "status": "generated",
+            "seconds": 231.6,
+            "source_commit": "290685531a3d1c69472be80c7936d3b53983325e",
+            "source_diff": "",
+            "tool_sha256": {
+              "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+              "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+            },
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "290685531a3d1c69472be80c7936d3b53983325e",
+            "source_diff_end": "",
+            "attempt": 1
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/asubptr/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.log.gz",
+          "origin": "raw-asubptr",
+          "mtime": 1796314909.9459615,
+          "B_sha256": "b2d243ef7416491ac988e623e784c97febb37d855a5a079a7f2745917c5b7798"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      },
+      {
+        "old": {
+          "obj": "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+          "generation": {
+            "run": "arm64_qemu_corpus_19700101_000002_713901",
+            "app": "tracee",
+            "post": "post-Fa3tiZ",
+            "entry": "trace_ret_process_vm_writev",
+            "status": "generated",
+            "seconds": 182.3,
+            "source_commit": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+            "source_diff": "",
+            "error": "",
+            "error_head": "",
+            "source_commit_end": "05870ef016d85e64beef279cb4fad6088c00d822",
+            "source_diff_end": "",
+            "attempt": 2
+          },
+          "status": "refused",
+          "log": "/workspaces/kprog-raw/acensus2/input-records/batch081/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/load.log.gz",
+          "origin": "census",
+          "mtime": 1796278526.1478019,
+          "B_sha256": "9085984bdb010a483637b53bc708ff1ecccdb1016b11bb89656a335530828367"
+        },
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+      }
+    ],
+    "retained": {
+      "obj": "/workspaces/kprog-raw/asubptr/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+      "generation": {
+        "run": "arm64_qemu_corpus_19700101_000002_713901",
+        "app": "tracee",
+        "post": "post-Fa3tiZ",
+        "entry": "trace_ret_process_vm_writev",
+        "status": "generated",
+        "seconds": 231.6,
+        "source_commit": "290685531a3d1c69472be80c7936d3b53983325e",
+        "source_diff": "",
+        "tool_sha256": {
+          "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+          "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+        },
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "290685531a3d1c69472be80c7936d3b53983325e",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "status": "refused",
+      "log": "/workspaces/kprog-raw/asubptr/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.log.gz",
+      "origin": "raw-asubptr",
+      "mtime": 1796314909.9459615,
+      "B_sha256": "b2d243ef7416491ac988e623e784c97febb37d855a5a079a7f2745917c5b7798"
+    },
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "timestamp": 1796328892.4881647,
+    "phase": "acensus23-007"
   }
 }

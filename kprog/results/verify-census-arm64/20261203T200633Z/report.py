@@ -6,11 +6,11 @@ if (R/'receipt-path.txt').exists():D=ROOT/(R/'receipt-path.txt').read_text().str
 else:D=ROOT/'kprog/results/verify-census-arm64'/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');(R/'receipt-path.txt').write_text(str(D.relative_to(ROOT))+'\n')
 D.mkdir(parents=True,exist_ok=True);logs=[];imports=[];loaded=[];identities={};raw_evidence=[]
 for k,s in S.items():
- if s['state']!='same':continue
- r=by[k];v=s['retained'];g=v['generation'];logs.append(v['log'])
+ if s['state'] not in ['same','same-cross-request']:continue
+ r=by[k];v=dict(s['retained']);g=s['generation'] if s['state']=='same-cross-request' else v['generation'];v['B_sha256']=s['new_B_sha256'] if s['state']=='same-cross-request' else v['B_sha256'];logs.append(v['log'])
  if r['B_sha256']!=v['B_sha256'] or r['status']!=v['status']:
   imports.append(k);r.update(previous_status=r['status'],previous_phase=r['phase'],previous_log=r['log'],previous_verify_commit=r['verify_commit'],status=v['status'],B_sha256=v['B_sha256'],source_commit=g['source_commit'],source_commit_end=g.get('source_commit_end',''),source_diff=g.get('source_diff',''),source_diff_end=g.get('source_diff_end',''),phase='reused-task-verdict',verify_commit='',verify_b_source_commit='',verify_b_sha256='',log=v['log'],generation_error='')
- r['retained_B']=v['obj'];r['task_receipt']=v['origin'];r['verdict_reuse']='same verifier-relevant B'
+ r['verdict_origin_request']=s.get('cross_request',k);r['retained_B']=str(R/'gen'/k/'trusted_arm64.bpf.o') if s['state']=='same-cross-request' else v['obj'];r['task_receipt']=v['origin'];r['verdict_reuse']='same verifier-relevant B'
 for j in jobs:
  phase=j['phase'];a=R/(phase+'-result.tar.gz')
  if not a.exists():continue
@@ -45,14 +45,14 @@ table('verdicts.tsv',rows,cols);table('refresh.tsv',refresh);table('new-verdicts
 counts=[]
 for app in sorted({r['app'] for r in rows}):
  rs=[r for r in rows if r['app']==app];bs=[r for r in old if r['app']==app]
- counts.append(dict(app=app,with_P=len(rs),baseline_accepted=sum(r['baseline']=='accepted' for r in rs),before_accepted=sum(r['status']=='accepted' for r in bs),accepted=sum(r['status']=='accepted' for r in rs),refused=sum(r['status']=='refused' for r in rs),gained=sum(r['baseline']=='refused' and r['status']=='accepted' for r in rs),lost=sum(r['baseline']=='accepted' and r['status']=='refused' for r in rs),new_loads=sum(r['key'] in loaded for r in rs),same=sum(r['app']==app and r['refresh_status']=='same' for r in refresh),remaining=sum(r['app']==app and not(r['refresh_status']=='same' or r['refresh_status'].startswith('loaded-')) for r in refresh)))
+ counts.append(dict(app=app,with_P=len(rs),baseline_accepted=sum(r['baseline']=='accepted' for r in rs),before_accepted=sum(r['status']=='accepted' for r in bs),accepted=sum(r['status']=='accepted' for r in rs),refused=sum(r['status']=='refused' for r in rs),gained=sum(r['baseline']=='refused' and r['status']=='accepted' for r in rs),lost=sum(r['baseline']=='accepted' and r['status']=='refused' for r in rs),new_loads=sum(r['key'] in loaded for r in rs),same=sum(r['app']==app and r['refresh_status'].startswith('same') for r in refresh),remaining=sum(r['app']==app and not(r['refresh_status'].startswith('same') or r['refresh_status'].startswith('loaded-')) for r in refresh)))
 counts.append(dict(app='total',**{k:sum(r[k] for r in counts) for k in counts[0] if k!='app'}));assert len(rows)==325 and len(by)==325;table('counts.tsv',counts)
 trans=[dict(direction='refused-to-accepted' if r['status']=='accepted' else 'accepted-to-refused',**r,introducing_commit='') for r in rows if r['baseline']!=r['status']];table('transitions.tsv',trans,['direction',*cols,'introducing_commit'])
 summary=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),snapshot_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),selected=len(selected),refresh_status=dict(collections.Counter(r['refresh_status'] for r in refresh)),new_loads=len(loaded),imports=imports,remaining=counts[-1]['remaining'],identities=identities);(D/'audit.json').write_text(json.dumps(summary,indent=2)+'\n')
-for name in ['catalog.py','known.py','compare.py','package.py','report.py','continue.sh','load.py','server.py','comparisons.json','known-issues.json','latest-vlog.tsv']:
+for name in ['catalog.py','cross.py','cross_index.py','associate.py','known.py','compare.py','package.py','report.py','continue.sh','load.py','server.py','comparisons.json','known-issues.json','latest-vlog.tsv']:
  shutil.copyfile(R/name,D/name)
 with tarfile.open(D/'evidence.tar.gz','w:gz') as t:
- for p in [R/'known.json',*raw_evidence]:t.add(p,arcname=str(p.relative_to(R)),recursive=False)
+ for p in [R/'known.json',R/'cross-index.json',R/'before.json',*raw_evidence]:t.add(p,arcname=str(p.relative_to(R)),recursive=False)
  for k,s in S.items():
   p=P/'gen'/k/'gen.json'
   if p.exists():t.add(p,arcname='generation/'+k+'/gen.json',recursive=False)

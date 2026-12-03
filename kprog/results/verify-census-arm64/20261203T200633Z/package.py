@@ -15,6 +15,8 @@ for k,s in state.items():
   if out.startswith('same '):matched.append(g['path'])
  if matched:s['state']='pending-existing-identical-B';s['unbound_identical_B']=matched;print('hold',k,matched,flush=True)
  else:waiting.append(k)
+from cross import filter_waiting
+waiting=filter_waiting(waiting,state,jobs)
 for i in range(0,len(waiting),8):
  keys=waiting[i:i+8];phase='acensus23-%03d'%len(jobs);files={};phasepath=R/(phase+'.tsv');phasepath.write_text(''.join(req[k]+'\n' for k in keys));files[str(phasepath.relative_to('/workspaces'))]=(phasepath.read_bytes(),0o644)
  for k in keys:

@@ -1,8 +1,8 @@
 # arm64 census refresh with retained task verdicts
 
-Snapshot 2026-12-03T20:07:21.275979+00:00; master 0ba4932e01455361f081e88a3e92568edd001a6a. Predecessor: kprog/results/verify-census-arm64/20261203T193154Z/. Each request keeps its B source commit and source interval.
+Snapshot 2026-12-03T20:16:12.542877+00:00; master b5f9475f23290e9989757045ed8313394c9a4222. Predecessor: kprog/results/verify-census-arm64/20261203T193154Z/. Each request keeps its B source commit and source interval.
 
-All 325 requests with P have a retained verdict: 198 accepted, 127 refused. This session selected 134 older refusals for refresh; 29 identical B reuse their recorded verdict, 9 different B received one load each, and 96 refreshes remain.
+All 325 requests with P have a retained verdict: 199 accepted, 126 refused. This session selected 134 older refusals for refresh; 30 identical B reuse their recorded verdict, 14 different B received one load each, and 90 refreshes remain.
 
 | Application | Before | After | 12-02 baseline |
 |---|---:|---:|---:|
@@ -11,10 +11,10 @@ All 325 requests with P have a retained verdict: 198 accepted, 127 refused. This
 | katran | 1/1 | 1/1 | 1/1 |
 | otel | 6/6 | 6/6 | 4/6 |
 | tetragon | 66/114 | 66/114 | 49/114 |
-| tracee | 74/154 | 76/154 | 62/154 |
-| total | 196/325 | 198/325 | 148/325 |
+| tracee | 74/154 | 77/154 | 62/154 |
+| total | 196/325 | 199/325 | 148/325 |
 
-Against the baseline: 50 refused-to-accepted and 0 accepted-to-refused transitions. transitions.tsv names every request. Every accepted-to-refused request needs an introducing-commit attribution and a separate problem task.
+Against the baseline: 51 refused-to-accepted and 0 accepted-to-refused transitions. transitions.tsv names every request. Every accepted-to-refused request needs an introducing-commit attribution and a separate problem task.
 
 Before a new load, comparisons cover the census B, associated task-result B, and other discovered task generations for that request. An identical B keeps its recorded verdict. A match to a generation without an associated result is held for association. refresh.tsv links task receipts. known.json in evidence.tar.gz retains each comparison input B path, generation identity, verdict log and origin. Extracted original inputs remain under raw acensus23/retained-artifacts/.
 
