@@ -1,0 +1,237 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 32c330e993..8f853da352 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -690,7 +690,7 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+ 
+ def shape_program(clang, source, frontend, obj, run, *, arch, flags,
+                   bounds_compiler=None, compiler_state=None):
+-    """Run memory typing followed by the existing ISA frame representation."""
++    """Run memory typing and finite loop shaping before ISA frame allocation."""
+     if arch not in {'x86', 'arm64'}:
+         raise ValueError(f'unknown simulator architecture: {arch}')
+     lowered = source.with_suffix('.bounds.bc')
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index 449c130d8c..a3ffce4659 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1,4 +1,9 @@
+ #include "llvm/Transforms/Utils/BasicBlockUtils.h"
++#include "llvm/Analysis/AssumptionCache.h"
++#include "llvm/Analysis/LoopInfo.h"
++#include "llvm/Analysis/ScalarEvolution.h"
++#include "llvm/Analysis/ScalarEvolutionExpressions.h"
++#include "llvm/Analysis/TargetLibraryInfo.h"
+ // Shared verifier-shaping IR stage for the x86 and arm64 specializations.
+ // Memory typing and range operations preserve the existing native predicates.
+ #include "llvm/Analysis/ValueTracking.h"
+@@ -116,26 +121,188 @@ static unsigned fold_constant_identities(Module &module) {
+   }
+   return identities;
+ }
++// Follow defined integer producers past the local value-tracking recursion
++// limit. Cycles and operations that can introduce poison keep their freeze.
++static bool defined_integer_bits(Value *value,SmallPtrSetImpl<Value *> &active) {
++  if (isGuaranteedNotToBeUndefOrPoison(value)) return true;
++  if (!value->getType()->isIntegerTy() ||
++      !isa<BinaryOperator,CastInst,ICmpInst,PHINode,SelectInst>(value) ||
++      canCreateUndefOrPoison(cast<Operator>(value)) || !active.insert(value).second)
++    return false;
++  bool defined=true;
++  for (auto &operand:cast<Instruction>(value)->operands())
++    if (!defined_integer_bits(operand,active)) { defined=false;break; }
++  active.erase(value);
++  return defined;
++}
+ // A tied empty register template returns its input bits. Freeze also models
+ // a concrete register value when LLVM represents the incoming value as undef
+ // or poison, while retaining defined input bits. Pointer and memory-clobber
+ // templates retain their existing treatment.
+ static unsigned normalize_live_integer_identities(Module &module) {
++  // Redundant no-wrap flags otherwise make LLVM conservatively retain a
++  // freeze over an affine expression. Remove flags only after proving their
++  // condition from the operands' known bits; poison operands still propagate.
++  for (auto &function:module) for (auto &instruction:instructions(function)) {
++    auto *operation=dyn_cast<BinaryOperator>(&instruction);
++    if (!operation || !operation->getType()->isIntegerTy() ||
++        (operation->getOpcode()!=Instruction::Add &&
++         operation->getOpcode()!=Instruction::Shl)) continue;
++    auto lhs=computeKnownBits(operation->getOperand(0),module.getDataLayout());
++    bool unsigned_safe=false,signed_safe=false;
++    if (operation->getOpcode()==Instruction::Add) {
++      auto rhs=computeKnownBits(operation->getOperand(1),module.getDataLayout());
++      bool overflow=false;(void)lhs.getMaxValue().uadd_ov(rhs.getMaxValue(),overflow);
++      unsigned_safe=!overflow;
++      bool min_overflow=false,max_overflow=false;
++      (void)lhs.getSignedMinValue().sadd_ov(rhs.getSignedMinValue(),min_overflow);
++      (void)lhs.getSignedMaxValue().sadd_ov(rhs.getSignedMaxValue(),max_overflow);
++      signed_safe=!min_overflow && !max_overflow;
++    } else if (auto *shift=dyn_cast<ConstantInt>(operation->getOperand(1))) {
++      auto amount=shift->getValue().getLimitedValue(lhs.getBitWidth());
++      unsigned_safe=amount<lhs.getBitWidth() && lhs.countMinLeadingZeros()>=amount;
++      signed_safe=unsigned_safe && lhs.countMinLeadingZeros()>amount;
++    }
++    if (unsigned_safe) operation->setHasNoUnsignedWrap(false);
++    if (signed_safe) operation->setHasNoSignedWrap(false);
++  }
+   SmallVector<CallInst *,16> calls;
+   for (auto &function:module) for (auto &instruction:instructions(function)) {
+     auto *call=dyn_cast<CallInst>(&instruction);
+     if (!call || !call->getType()->isIntegerTy()) continue;
+     auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+-    if (assembly && tied_identity(call,assembly) && !assembly->isAlignStack() &&
+-        !assembly->canThrow()) calls.push_back(call);
++    // An ALU32 self move is an identity on its i32 result. Its consumers
++    // already express architectural zero extension in their IR types.
++    bool alu32=assembly && assembly->getAsmString()=="$0 = $0" &&
++        assembly->getConstraintString()=="=w,0" && call->arg_size()==1 &&
++        call->getType()->isIntegerTy(32) &&
++        call->getArgOperand(0)->getType()==call->getType();
++    if (assembly && (tied_identity(call,assembly) || alu32) &&
++        !assembly->isAlignStack() && !assembly->canThrow()) calls.push_back(call);
+   }
+   for (auto *call:calls) {
+     IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+-    auto *value=builder.CreateFreeze(call->getArgOperand(0),"register_bits");
++    auto *input=call->getArgOperand(0);
++    SmallPtrSet<Value *,32> active;
++    auto *value=defined_integer_bits(input,active)?input:
++        builder.CreateFreeze(input,"register_bits");
+     call->replaceAllUsesWith(value);call->eraseFromParent();
+   }
+   return calls.size();
+ }
++// Recover an unsigned cap already selected by a two-edge native branch.
++// The original PHI chooses x below the cap and K above it; umin carries
++// that identical finite range into the affine expression and loop analysis.
++static unsigned expose_unsigned_caps(Module &module) {
++  unsigned count=0;
++  for (auto &function:module) for (auto &block:function) {
++    SmallVector<PHINode *,8> phis;
++    for (auto &phi:block.phis()) if (phi.getType()->isIntegerTy() &&
++        phi.getNumIncomingValues()==2) phis.push_back(&phi);
++    for (auto *phi:phis) for (unsigned arm=0;arm<2;++arm) {
++      auto *cap=dyn_cast<ConstantInt>(phi->getIncomingValue(1-arm));
++      auto *incoming=phi->getIncomingBlock(arm);
++      auto *guard=dyn_cast<BranchInst>(incoming->getTerminator());
++      if (!cap || !guard || !guard->isConditional() ||
++          guard->getSuccessor(0)==guard->getSuccessor(1)) continue;
++      unsigned edge=guard->getSuccessor(0)==&block?0:1;
++      auto *other=phi->getIncomingBlock(1-arm);
++      auto *merge=dyn_cast<BranchInst>(other->getTerminator());
++      if (guard->getSuccessor(edge)!=&block ||
++          guard->getSuccessor(1-edge)!=other || other->getSinglePredecessor()!=incoming ||
++          !merge || !merge->isUnconditional() || merge->getSuccessor(0)!=&block) continue;
++      auto *compare=dyn_cast<ICmpInst>(guard->getCondition());
++      if (!compare || !compare->isUnsigned()) continue;
++      auto *value=phi->getIncomingValue(arm);
++      auto predicate=compare->getPredicate();
++      unsigned side=compare->getOperand(0)==value?0:1;
++      if (compare->getOperand(side)!=value) continue;
++      auto *threshold=dyn_cast<ConstantInt>(compare->getOperand(1-side));
++      if (!threshold) continue;
++      if (side) predicate=ICmpInst::getSwappedPredicate(predicate);
++      if (edge) predicate=ICmpInst::getInversePredicate(predicate);
++      auto region=ConstantRange::makeExactICmpRegion(predicate,threshold->getValue());
++      auto opposite=region.inverse();
++      if (region.isEmptySet() || opposite.isEmptySet() ||
++          !region.getUnsignedMin().isZero() ||
++          region.getUnsignedMax().ugt(cap->getValue()) ||
++          opposite.getUnsignedMin().ult(cap->getValue())) continue;
++      IRBuilder<> builder(&*block.getFirstInsertionPt());
++      builder.SetCurrentDebugLocation(phi->getDebugLoc());
++      auto *bounded=builder.CreateBinaryIntrinsic(Intrinsic::umin,value,cap,nullptr,"finite_cap");
++      phi->replaceAllUsesWith(bounded);phi->eraseFromParent();++count;break;
++    }
++  }
++  return count;
++}
++// Pass 4: an aligned positive affine induction reaches its invariant bound
++// before it can exceed it. Only a test on every backedge is interchangeable
++// with the ordered exit; preserve any other users of the native equality.
++static unsigned shape_finite_equality_loops(Module &module) {
++  unsigned count=0;
++  TargetLibraryInfoImpl library;
++  TargetLibraryInfo target(library);
++  for (auto &function:module) {
++    if (function.isDeclaration()) continue;
++    DominatorTree dominators(function);
++    LoopInfo loops(dominators);
++    AssumptionCache assumptions(function);
++    ScalarEvolution evolution(function,target,assumptions,dominators,loops);
++    for (auto *loop:loops.getLoopsInPreorder()) {
++      auto *latch=loop->getLoopLatch();
++      if (!latch) continue;
++      SmallVector<BasicBlock *,8> exits;loop->getExitingBlocks(exits);
++      for (auto *block:exits) {
++        auto *branch=dyn_cast<BranchInst>(block->getTerminator());
++        auto *compare=branch && branch->isConditional()?
++            dyn_cast<ICmpInst>(branch->getCondition()):nullptr;
++        if (!compare || !compare->isEquality() ||
++            !dominators.dominates(block,latch)) continue;
++        bool equal_exits=compare->getPredicate()==ICmpInst::ICMP_EQ;
++        if (loop->contains(branch->getSuccessor(equal_exits?0:1)) ||
++            !loop->contains(branch->getSuccessor(equal_exits?1:0))) continue;
++        for (unsigned side=0;side<2;++side) {
++          auto *index=compare->getOperand(side);
++          auto *bound=compare->getOperand(1-side);
++          if (!index->getType()->isIntegerTy() || !loop->isLoopInvariant(bound)) continue;
++          auto *recurrence=dyn_cast<SCEVAddRecExpr>(evolution.getSCEV(index));
++          if (!recurrence || recurrence->getLoop()!=loop || !recurrence->isAffine()) continue;
++          auto *start=dyn_cast<SCEVConstant>(recurrence->getStart());
++          auto *step=dyn_cast<SCEVConstant>(recurrence->getStepRecurrence(evolution));
++          if (!start || !step) continue;
++          const APInt &stride=step->getAPInt(), &first=start->getAPInt();
++          if (!stride.isPowerOf2() || stride.isNegative()) continue;
++          unsigned alignment=stride.logBase2();
++          if (first.countTrailingZeros()<alignment ||
++              computeKnownBits(bound,module.getDataLayout()).countMinTrailingZeros()<alignment)
++            continue;
++          auto range=evolution.getUnsignedRange(evolution.getSCEV(bound));
++          // No wrap on the path to equality, and the first test cannot skip it.
++          if (first.ugt(range.getUnsignedMin()) ||
++              range.getUnsignedMax().ugt(APInt::getMaxValue(stride.getBitWidth())-stride))
++            continue;
++          if (index->getType()->getIntegerBitWidth()>64) continue;
++          IRBuilder<> builder(branch);builder.SetCurrentDebugLocation(compare->getDebugLoc());
++          auto *bits=builder.getInt64Ty();
++          auto *predicate=InlineAsm::get(
++              FunctionType::get(builder.getVoidTy(),{bits,bits},false),
++              "if $0 < $1 goto ${2:l}","r,r,!i",true);
++          // The two original successors carry the proved ordered relation
++          // directly, without materializing and merging a boolean result.
++          builder.CreateCallBr(predicate,branch->getSuccessor(equal_exits?0:1),
++              {branch->getSuccessor(equal_exits?1:0)},
++              {builder.CreateZExtOrTrunc(index,bits),
++               builder.CreateZExtOrTrunc(bound,bits)});
++          branch->eraseFromParent();
++          ++count;break;
++        }
++      }
++
++    }
++  }
++  return count;
++}
++
+ // Whether a value's bits originate in a pointer: a ptrtoint, a register's
+ // frozen concrete bits, or any constant add/sub on top of one. The simulator
+ // keeps a lane as "ptrtoint + scaled register bits" (%2795 = add i64
+@@ -1905,6 +2072,8 @@ static int shape_program(Module &program) {
+   unsigned high_masks=widen_high_mask_compares(*module);
+   unsigned or_high_words=split_or_high_word_predicates(*module);
+   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
++  unsigned finite_caps=expose_unsigned_caps(*module);
++  unsigned finite_loops=shape_finite_equality_loops(*module);
+   if (verifyModule(*module,&errs())) return 1;
+   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
+   if (ec) { errs()<<ec.message()<<'\n';return 1; }
+@@ -1933,6 +2102,8 @@ static int shape_program(Module &program) {
+   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
+   errs()<<"high-mask compares widened="<<high_masks<<'\n';
+   errs()<<"OR high-word predicates split="<<or_high_words<<'\n';
++  errs()<<"finite unsigned caps exposed="<<finite_caps<<char(10);
++  errs()<<"finite equality loops ordered="<<finite_loops<<char(10);
+   return 0;
+ }
+ } // namespace verifier_shaping

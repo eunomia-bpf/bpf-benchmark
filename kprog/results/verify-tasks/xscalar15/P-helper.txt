@@ -1,0 +1,21 @@
+	X86_SIM_X86_JCC(X86_CC_E, 0x1d7a, 0x1d1f, x86_l_1d1f);
+x86_l_1d7c:
+	/* 0x1d7c: mov    rdi,QWORD PTR [rip+0x4dc1] */
+	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(19905ULL))) {
+		X86_SIM_RUN_OP(X86_OP_MOV_LOAD_MAP_PTR, X86_RDI, X86_REG_NONE, X86_WIDTH_64, 0, ((__u64)(long)execve_map));
+	}
+x86_l_1d83:
+	/* 0x1d83: mov    rsi,QWORD PTR [rsp+0xd8] */
+	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(216ULL))) {
+		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 216ULL);
+	}
+x86_l_1d8b:
+	/* 0x1d8b: call   6b51 <cwd_read_v61+0x4229> */
+	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_map_lookup_elem);
+x86_l_1d90:
+	/* 0x1d90: test   rax,rax */
+	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);
+x86_l_1d93:
+	/* 0x1d93: je     20fb <generic_kprobe_process_filter+0x20fb> */
+	X86_SIM_X86_JCC(X86_CC_E, 0x1d93, 0x20fb, x86_l_20fb);
+x86_l_1d99:
