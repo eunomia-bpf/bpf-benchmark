@@ -1,0 +1,162 @@
+post-5BycZy refused B61857 invalid write to stack R10 off=-520 size=4
+BTF (61757, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);', 3782)
+30796: (07) r1 += 137                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+30797: (bc) w4 = w5                   ; R4=6 R5=6
+30798: (54) w4 &= 255                 ; R4=6
+30799: (bc) w7 = w5                   ; R5=6 R7=6
+30800: (16) if w4 == 0x4 goto pc+7    ; R4=6
+30801: (16) if w4 == 0xa goto pc+2    ; R4=6
+30802: (65) if r3 s> 0xffffffff goto pc+35    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152)
+30803: (05) goto pc+7
+30811: (18) r5 = 0xfffffff8           ; R5=0xfffffff8
+30813: (bf) r4 = r2                   ; R2=28 R4=28
+30814: (5f) r4 &= r5                  ; R4=24 R5=0xfffffff8
+30815: (b4) w2 = 1                    ; R2=1
+30816: (55) if r4 != 0x0 goto pc+1    ; R4=24
+30818: (b7) r9 = 0                    ; R9=0
+30819: (7b) *(u64 *)(r10 -496) = r6   ; R6=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R10=fp0 fp-496=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))
+30820: (15) if r2 == 0x0 goto pc+1    ; R2=1
+30821: (06) gotol pc+31030
+61852: (7b) *(u64 *)(r10 -504) = r1   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff)) R10=fp0 fp-504=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+61853: (7b) *(u64 *)(r10 -512) = r3   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-512=map_value(map=task_info_map,ks=4,vs=200,off=152)
+61854: (bc) w1 = w7                   ; R1=6 R7=6
+61855: (54) w1 &= 255                 ; R1=6
+61856: (b4) w2 = 3                    ; R2=3
+61857: (63) *(u32 *)(r10 -520) = r2
+invalid write to stack R10 off=-520 size=4
+
+post-7Qnv2s refused B61857 invalid write to stack R10 off=-520 size=4
+BTF (61757, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);', 3782)
+30796: (07) r1 += 137                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+30797: (bc) w4 = w5                   ; R4=6 R5=6
+30798: (54) w4 &= 255                 ; R4=6
+30799: (bc) w7 = w5                   ; R5=6 R7=6
+30800: (16) if w4 == 0x4 goto pc+7    ; R4=6
+30801: (16) if w4 == 0xa goto pc+2    ; R4=6
+30802: (65) if r3 s> 0xffffffff goto pc+35    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152)
+30803: (05) goto pc+7
+30811: (18) r5 = 0xfffffff8           ; R5=0xfffffff8
+30813: (bf) r4 = r2                   ; R2=28 R4=28
+30814: (5f) r4 &= r5                  ; R4=24 R5=0xfffffff8
+30815: (b4) w2 = 1                    ; R2=1
+30816: (55) if r4 != 0x0 goto pc+1    ; R4=24
+30818: (b7) r9 = 0                    ; R9=0
+30819: (7b) *(u64 *)(r10 -496) = r6   ; R6=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R10=fp0 fp-496=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))
+30820: (15) if r2 == 0x0 goto pc+1    ; R2=1
+30821: (06) gotol pc+31030
+61852: (7b) *(u64 *)(r10 -504) = r1   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff)) R10=fp0 fp-504=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+61853: (7b) *(u64 *)(r10 -512) = r3   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-512=map_value(map=task_info_map,ks=4,vs=200,off=152)
+61854: (bc) w1 = w7                   ; R1=6 R7=6
+61855: (54) w1 &= 255                 ; R1=6
+61856: (b4) w2 = 3                    ; R2=3
+61857: (63) *(u32 *)(r10 -520) = r2
+invalid write to stack R10 off=-520 size=4
+
+post-Fa3tiZ refused B61857 invalid write to stack R10 off=-520 size=4
+BTF (61757, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);', 3782)
+30796: (07) r1 += 137                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+30797: (bc) w4 = w5                   ; R4=6 R5=6
+30798: (54) w4 &= 255                 ; R4=6
+30799: (bc) w7 = w5                   ; R5=6 R7=6
+30800: (16) if w4 == 0x4 goto pc+7    ; R4=6
+30801: (16) if w4 == 0xa goto pc+2    ; R4=6
+30802: (65) if r3 s> 0xffffffff goto pc+35    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152)
+30803: (05) goto pc+7
+30811: (18) r5 = 0xfffffff8           ; R5=0xfffffff8
+30813: (bf) r4 = r2                   ; R2=28 R4=28
+30814: (5f) r4 &= r5                  ; R4=24 R5=0xfffffff8
+30815: (b4) w2 = 1                    ; R2=1
+30816: (55) if r4 != 0x0 goto pc+1    ; R4=24
+30818: (b7) r9 = 0                    ; R9=0
+30819: (7b) *(u64 *)(r10 -496) = r6   ; R6=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R10=fp0 fp-496=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))
+30820: (15) if r2 == 0x0 goto pc+1    ; R2=1
+30821: (06) gotol pc+31030
+61852: (7b) *(u64 *)(r10 -504) = r1   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff)) R10=fp0 fp-504=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+61853: (7b) *(u64 *)(r10 -512) = r3   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-512=map_value(map=task_info_map,ks=4,vs=200,off=152)
+61854: (bc) w1 = w7                   ; R1=6 R7=6
+61855: (54) w1 &= 255                 ; R1=6
+61856: (b4) w2 = 3                    ; R2=3
+61857: (63) *(u32 *)(r10 -520) = r2
+invalid write to stack R10 off=-520 size=4
+
+post-NgKbN3 refused B61857 invalid write to stack R10 off=-520 size=4
+BTF (61757, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);', 3782)
+30796: (07) r1 += 137                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+30797: (bc) w4 = w5                   ; R4=6 R5=6
+30798: (54) w4 &= 255                 ; R4=6
+30799: (bc) w7 = w5                   ; R5=6 R7=6
+30800: (16) if w4 == 0x4 goto pc+7    ; R4=6
+30801: (16) if w4 == 0xa goto pc+2    ; R4=6
+30802: (65) if r3 s> 0xffffffff goto pc+35    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152)
+30803: (05) goto pc+7
+30811: (18) r5 = 0xfffffff8           ; R5=0xfffffff8
+30813: (bf) r4 = r2                   ; R2=28 R4=28
+30814: (5f) r4 &= r5                  ; R4=24 R5=0xfffffff8
+30815: (b4) w2 = 1                    ; R2=1
+30816: (55) if r4 != 0x0 goto pc+1    ; R4=24
+30818: (b7) r9 = 0                    ; R9=0
+30819: (7b) *(u64 *)(r10 -496) = r6   ; R6=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R10=fp0 fp-496=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))
+30820: (15) if r2 == 0x0 goto pc+1    ; R2=1
+30821: (06) gotol pc+31030
+61852: (7b) *(u64 *)(r10 -504) = r1   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff)) R10=fp0 fp-504=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+61853: (7b) *(u64 *)(r10 -512) = r3   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-512=map_value(map=task_info_map,ks=4,vs=200,off=152)
+61854: (bc) w1 = w7                   ; R1=6 R7=6
+61855: (54) w1 &= 255                 ; R1=6
+61856: (b4) w2 = 3                    ; R2=3
+61857: (63) *(u32 *)(r10 -520) = r2
+invalid write to stack R10 off=-520 size=4
+
+post-XNsb6b refused B61857 invalid write to stack R10 off=-520 size=4
+BTF (61757, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);', 3782)
+30796: (07) r1 += 137                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+30797: (bc) w4 = w5                   ; R4=6 R5=6
+30798: (54) w4 &= 255                 ; R4=6
+30799: (bc) w7 = w5                   ; R5=6 R7=6
+30800: (16) if w4 == 0x4 goto pc+7    ; R4=6
+30801: (16) if w4 == 0xa goto pc+2    ; R4=6
+30802: (65) if r3 s> 0xffffffff goto pc+35    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152)
+30803: (05) goto pc+7
+30811: (18) r5 = 0xfffffff8           ; R5=0xfffffff8
+30813: (bf) r4 = r2                   ; R2=28 R4=28
+30814: (5f) r4 &= r5                  ; R4=24 R5=0xfffffff8
+30815: (b4) w2 = 1                    ; R2=1
+30816: (55) if r4 != 0x0 goto pc+1    ; R4=24
+30818: (b7) r9 = 0                    ; R9=0
+30819: (7b) *(u64 *)(r10 -496) = r6   ; R6=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R10=fp0 fp-496=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))
+30820: (15) if r2 == 0x0 goto pc+1    ; R2=1
+30821: (06) gotol pc+31030
+61852: (7b) *(u64 *)(r10 -504) = r1   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff)) R10=fp0 fp-504=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+61853: (7b) *(u64 *)(r10 -512) = r3   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-512=map_value(map=task_info_map,ks=4,vs=200,off=152)
+61854: (bc) w1 = w7                   ; R1=6 R7=6
+61855: (54) w1 &= 255                 ; R1=6
+61856: (b4) w2 = 3                    ; R2=3
+61857: (63) *(u32 *)(r10 -520) = r2
+invalid write to stack R10 off=-520 size=4
+
+post-hy9rXv refused B61857 invalid write to stack R10 off=-520 size=4
+BTF (61757, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);', 3782)
+30796: (07) r1 += 137                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+30797: (bc) w4 = w5                   ; R4=6 R5=6
+30798: (54) w4 &= 255                 ; R4=6
+30799: (bc) w7 = w5                   ; R5=6 R7=6
+30800: (16) if w4 == 0x4 goto pc+7    ; R4=6
+30801: (16) if w4 == 0xa goto pc+2    ; R4=6
+30802: (65) if r3 s> 0xffffffff goto pc+35    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152)
+30803: (05) goto pc+7
+30811: (18) r5 = 0xfffffff8           ; R5=0xfffffff8
+30813: (bf) r4 = r2                   ; R2=28 R4=28
+30814: (5f) r4 &= r5                  ; R4=24 R5=0xfffffff8
+30815: (b4) w2 = 1                    ; R2=1
+30816: (55) if r4 != 0x0 goto pc+1    ; R4=24
+30818: (b7) r9 = 0                    ; R9=0
+30819: (7b) *(u64 *)(r10 -496) = r6   ; R6=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R10=fp0 fp-496=scalar(id=341,smin=umin=smin32=umin32=29,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))
+30820: (15) if r2 == 0x0 goto pc+1    ; R2=1
+30821: (06) gotol pc+31030
+61852: (7b) *(u64 *)(r10 -504) = r1   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff)) R10=fp0 fp-504=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=31972,var_off=(0x0; 0x7fff))
+61853: (7b) *(u64 *)(r10 -512) = r3   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-512=map_value(map=task_info_map,ks=4,vs=200,off=152)
+61854: (bc) w1 = w7                   ; R1=6 R7=6
+61855: (54) w1 &= 255                 ; R1=6
+61856: (b4) w2 = 3                    ; R2=3
+61857: (63) *(u32 *)(r10 -520) = r2
+invalid write to stack R10 off=-520 size=4
+

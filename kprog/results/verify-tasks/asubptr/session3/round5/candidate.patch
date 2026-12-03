@@ -1,0 +1,54 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 3581913a60..52e137d6b5 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1418,6 +1418,49 @@ class Arm64RangeProvenance:
+ 
+     def append_compare_range(self, lines, index, fused):
+         insn = self.insns[index]
++        zero_source = None
++        if (insn.mnemonic in {"cbz", "cbnz"} and insn.operands[0].startswith("x")
++                and insn.addr not in self.incoming):
++            register = self.isa.reg_const(insn.operands[0])
++            for previous in reversed(self.insns[:index]):
++                if (previous.mnemonic not in self.isa.GPR_WRITE_OPS
++                        or self.isa.reg_const(previous.operands[0]) != register):
++                    continue
++                # A self-load can select the loaded value or the address
++                # formed on the branch that skips it.
++                if (previous.mnemonic == "ldr"
++                        and previous.operands[1] == f"[{insn.operands[0]}]"
++                        and previous.addr + 4 in self.incoming):
++                    continue
++                zero_source = previous
++                break
++        if (zero_source is not None and zero_source.mnemonic in {"add", "sub"}
++                and len(zero_source.operands) == 3
++                and zero_source.operands[0].startswith("x")
++                and zero_source.operands[2].startswith("#")):
++            # Keep the full address as the operand of P's zero branch.
++            # A direct edge prevents scalar-minus-pointer reassociation.
++            register = self.isa.reg_const(insn.operands[0])
++            target = self.isa.branch_target(insn.operands[1])
++            skip = "!=" if insn.mnemonic == "cbz" else "=="
++            branch_text = json.dumps(f"if %0 {skip} 0 goto +1" + chr(10) + chr(9) + "gotol %l1")
++            lines.extend([
++                f"	/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */",
++                '#if defined(__bpf__) || defined(__BPF__)',
++                f"\tif (ARM64_SIM_L_REG_TAG({register}) == ARM64_SIM_TAG_STACK ||",
++                f"\t    ARM64_SIM_L_REG_TAG({register}) == ARM64_SIM_TAG_RETURN) {{",
++                f"\t\tARM64_SIM_A64_{insn.mnemonic.upper()}({register}, "
++                f"0x{insn.addr:x}, 0x{target:x}, {self.isa.label(target)});",
++                "\t} else {",
++                f"\t\tasm goto({branch_text}",
++                f'\t\t         : : "r"(ARM64_SIM_L_READ_REG_RAW({register})) : : {self.isa.label(target)});',
++                "\t}",
++                '#else',
++                f"	ARM64_SIM_A64_{insn.mnemonic.upper()}({register}, "
++                f"0x{insn.addr:x}, 0x{target:x}, {self.isa.label(target)});",
++                '#endif',
++            ])
++            return True
+         # Recognized headlen guards must emit their bounded data pointer.
+         if (insn.mnemonic == 'cmp' and index + 1 < len(self.insns)
+                 and self.insns[index + 1].addr not in self.branches):
