@@ -1,0 +1,25 @@
+{
+  "request": "post-1Pr8DN",
+  "failed_commands": [
+    {
+      "command": [
+        "/usr/bin/llc-18",
+        "-O2",
+        "-march=bpf",
+        "-mcpu=v4",
+        "-bpf-stack-size=4096",
+        "-start-before=prologepilog",
+        "-filetype=obj",
+        "/var/tmp/kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.ordered.mir",
+        "-o",
+        "/var/tmp/kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.o"
+      ],
+      "returncode": -11,
+      "stdout": "",
+      "stderr": "PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.\nStack dump:\n0.\tProgram arguments: /usr/bin/llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.ordered.mir -o /var/tmp/kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.o\nStack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):\n0  libLLVM.so.18.1 0x000072a42cef33bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 63\n1  libLLVM.so.18.1 0x000072a42cef14f9 llvm::sys::RunSignalHandlers() + 89\n2  libLLVM.so.18.1 0x000072a42cef3b00\n3  libc.so.6       0x000072a42bcfc330\n4  libLLVM.so.18.1 0x000072a42f4e51d4\n5  libLLVM.so.18.1 0x000072a42e562170\n6  libLLVM.so.18.1 0x000072a42e579aff llvm::MCAssembler::layout(llvm::MCAsmLayout&) + 1231\n7  libLLVM.so.18.1 0x000072a42e579def llvm::MCAssembler::Finish() + 63\n8  libLLVM.so.18.1 0x000072a42e5992ea llvm::MCELFStreamer::finishImpl() + 202\n9  libLLVM.so.18.1 0x000072a42d7ea8de llvm::AsmPrinter::doFinalization(llvm::Module&) + 6046\n10 libLLVM.so.18.1 0x000072a42d04a3d1 llvm::FPPassManager::doFinalization(llvm::Module&) + 65\n11 libLLVM.so.18.1 0x000072a42d044f92 llvm::legacy::PassManagerImpl::run(llvm::Module&) + 1314\n12 llc-18          0x00005e6f3818027f main + 8543\n13 libc.so.6       0x000072a42bce11ca\n14 libc.so.6       0x000072a42bce128b __libc_start_main + 139\n15 llc-18          0x00005e6f3817ad95 _start + 37\n"
+    }
+  ],
+  "before_sha256": "4a9470af345fcc3e9e9051685630966b0c2d87103019b5fb3809a8e4ff8a34c0",
+  "ordered_sha256": "4a9470af345fcc3e9e9051685630966b0c2d87103019b5fb3809a8e4ff8a34c0",
+  "ordering_changed_MIR": false
+}

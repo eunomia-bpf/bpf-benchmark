@@ -1,0 +1,65 @@
+{
+  "recorded_utc": "2026-12-03T04:55:37.039841+00:00",
+  "source_commit": "08e52a5a54b5d7d475ef9697425cbedddba98b71",
+  "verify_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "production_lines_changed": 0,
+  "new_verifier_loads": 0,
+  "retained_census_index": "/workspaces/kprog-raw/acensus2/load-index.json",
+  "retained_census_sha256": "1bf44de4aedc36244774cdef2f5dbd6d3a011c7fffad6c75b34f10c72f0a5cd9",
+  "retained_census_counts": {
+    "tetragon": {
+      "accepted": 45,
+      "refused": 58
+    },
+    "katran": {
+      "accepted": 1
+    },
+    "bcc": {
+      "accepted": 23
+    },
+    "tracee": {
+      "accepted": 46,
+      "refused": 11
+    },
+    "cilium": {
+      "accepted": 17,
+      "refused": 10
+    },
+    "otel": {
+      "accepted": 4,
+      "refused": 1
+    }
+  },
+  "generation_census": {
+    "inspected": 237,
+    "SIGSEGV": 1,
+    "other_errors": 9
+  },
+  "named_programs": {
+    "post-RWetOk": {
+      "app": "tracee",
+      "baseline_object": "generated",
+      "range_candidate_object": "generated",
+      "baseline_seconds": 146.1,
+      "candidate_seconds": 148.2,
+      "loads": 0
+    },
+    "post-1Pr8DN": {
+      "app": "tracee",
+      "generation": "SIGSEGV",
+      "seconds": 84.8,
+      "source_diff": "50-line inherited halfword-range candidate applied",
+      "MIR_ordering_changed": false,
+      "assembly_emission_rc": 0,
+      "undefined_long_edge_targets": [
+        "LBB0_3316",
+        "LBB0_3506"
+      ],
+      "loads": 0
+    },
+    "post-NseALb": {
+      "app": "tetragon",
+      "status": "historical failure named in assignment; no new generation or load in this step"
+    }
+  }
+}

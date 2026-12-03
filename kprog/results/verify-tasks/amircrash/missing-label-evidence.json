@@ -1,0 +1,306 @@
+{
+  "3316": {
+    "assembly": [
+      {
+        "line": 144854,
+        "text": "\t#DEBUG_LABEL: trusted_arm64_arm64_sim_xdp:arm64_l_fb4"
+      },
+      {
+        "line": 144855,
+        "text": "\t.loc\t2 3285 2 is_stmt 1              # kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.c:3285:2"
+      },
+      {
+        "line": 144856,
+        "text": ".Ltmp67529:"
+      },
+      {
+        "line": 144857,
+        "text": "\t#APP"
+      },
+      {
+        "line": 144858,
+        "text": "\tif r2 == 0 goto +1"
+      },
+      {
+        "line": 144859,
+        "text": "\tgotol LBB0_3316"
+      },
+      {
+        "line": 144860,
+        "text": "\t#NO_APP"
+      },
+      {
+        "line": 144861,
+        "text": "\tgoto LBB0_3433"
+      },
+      {
+        "line": 144862,
+        "text": ".Ltmp67530:"
+      },
+      {
+        "line": 144863,
+        "text": ".Ltmp67531:"
+      },
+      {
+        "line": 144864,
+        "text": "# %bb.3316:                             # Block address taken"
+      },
+      {
+        "line": 144865,
+        "text": "\t#DEBUG_LABEL: trusted_arm64_arm64_sim_xdp:arm64_l_42c"
+      },
+      {
+        "line": 144866,
+        "text": "\t.loc\t2 924 2                         # kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.c:924:2"
+      },
+      {
+        "line": 144867,
+        "text": ".Ltmp67532:"
+      },
+      {
+        "line": 144868,
+        "text": "\tr2 = __a64_stack ll"
+      },
+      {
+        "line": 144869,
+        "text": "\tw3 = *(u8 *)(r2 + 40)"
+      },
+      {
+        "line": 144870,
+        "text": ".Ltmp67533:"
+      },
+      {
+        "line": 144871,
+        "text": "\t.loc\t2 924 2 is_stmt 0               # kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.c:924:2"
+      },
+      {
+        "line": 144872,
+        "text": ".Ltmp67534:"
+      },
+      {
+        "line": 144873,
+        "text": ".Ltmp67535:"
+      }
+    ],
+    "mir": [
+      {
+        "line": 359657,
+        "text": "    JMP %bb.3317, debug-location !221065"
+      },
+      {
+        "line": 359658,
+        "text": "  "
+      },
+      {
+        "line": 359659,
+        "text": "  bb.3316 (%ir-block.11934, machine-block-address-taken, inlineasm-br-indirect-target):"
+      },
+      {
+        "line": 359660,
+        "text": "    successors: %bb.3318(0x80000000)"
+      },
+      {
+        "line": 359661,
+        "text": "    liveins: $r6"
+      },
+      {
+        "line": 359662,
+        "text": "  "
+      },
+      {
+        "line": 359663,
+        "text": "    DBG_LABEL !57046, debug-location !221066"
+      },
+      {
+        "line": 359664,
+        "text": "    $r2 = LD_imm64 @__a64_stack, debug-location !221067"
+      },
+      {
+        "line": 359665,
+        "text": "    $w3 = LDB32 $r2, 40, implicit-def $r3, debug-location !221067 :: (volatile dereferenceable load (s8) from `ptr getelementptr inbounds (%union.anon, ptr @__a64_stack, i64 0, i32 0, i64 5)`, align 8, !tbaa !219522)"
+      },
+      {
+        "line": 359666,
+        "text": "    $w1 = LDB32 $r2, 41, implicit-def $r1, debug-location !221069 :: (volatile dereferenceable load (s8) from `ptr getelementptr inbounds ([208 x i8], ptr @__a64_stack, i64 0, i64 41)`, !tbaa !219522)"
+      },
+      {
+        "line": 454581,
+        "text": "    $r7 = MOV_ri 0"
+      },
+      {
+        "line": 454582,
+        "text": "    DBG_LABEL !196397, debug-location !225596"
+      },
+      {
+        "line": 454583,
+        "text": "    INLINEASM_BR &\"if $0 == 0 goto +1\\0A\\09gotol ${1:l}\", 1 /* sideeffect attdialect */, 131081 /* reguse:GPR */, killed $r2, 13 /* imm */, %bb.3316, !225598, debug-location !225597"
+      },
+      {
+        "line": 454584,
+        "text": "    JMP %bb.3433, debug-location !225597"
+      },
+      {
+        "line": 454585,
+        "text": "  "
+      },
+      {
+        "line": 454586,
+        "text": "  bb.13324 (%ir-block.47544):"
+      },
+      {
+        "line": 454587,
+        "text": "    successors: %bb.13325(0x30000000), %bb.13326(0x50000000)"
+      },
+      {
+        "line": 454588,
+        "text": "    liveins: $r3, $r4, $r6, $r8, $r9"
+      },
+      {
+        "line": 454589,
+        "text": "  "
+      },
+      {
+        "line": 454590,
+        "text": "    DBG_LABEL !196595, debug-location !225599"
+      }
+    ]
+  },
+  "3506": {
+    "assembly": [
+      {
+        "line": 148444,
+        "text": "\t#DEBUG_LABEL: trusted_arm64_arm64_sim_xdp:arm64_l_484"
+      },
+      {
+        "line": 148445,
+        "text": "\t.loc\t2 998 2 is_stmt 1               # kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.c:998:2"
+      },
+      {
+        "line": 148446,
+        "text": ".Ltmp69407:"
+      },
+      {
+        "line": 148447,
+        "text": "\t#APP"
+      },
+      {
+        "line": 148448,
+        "text": "\tif r4 == 0 goto +1"
+      },
+      {
+        "line": 148449,
+        "text": "\tgotol LBB0_3506"
+      },
+      {
+        "line": 148450,
+        "text": "\t#NO_APP"
+      },
+      {
+        "line": 148451,
+        "text": "\tgoto LBB0_3659"
+      },
+      {
+        "line": 148452,
+        "text": ".Ltmp69408:"
+      },
+      {
+        "line": 148453,
+        "text": ".Ltmp69409:"
+      },
+      {
+        "line": 148454,
+        "text": "# %bb.3506:                             # Block address taken"
+      },
+      {
+        "line": 148455,
+        "text": "\t.loc\t2 0 2 is_stmt 0                 # kprog-tmp/amircrash-crash/arm64_qemu_corpus_19700101_000002_713901-post-1Pr8DN/cache/.build-a07f776f83e13375cac42df0606800dc523521bfc58f29da02c945af55234e00-1f1gu09m/generated/trusted_arm64.bpf.c:0:2"
+      },
+      {
+        "line": 148456,
+        "text": "\t*(u64 *)(r10 - 216) = r6"
+      },
+      {
+        "line": 148457,
+        "text": "\t*(u64 *)(r10 - 392) = r2"
+      },
+      {
+        "line": 148458,
+        "text": "\t*(u64 *)(r10 - 384) = r1"
+      },
+      {
+        "line": 148459,
+        "text": "\t*(u64 *)(r10 - 408) = r3"
+      },
+      {
+        "line": 148460,
+        "text": "\tw1 = w9"
+      },
+      {
+        "line": 148461,
+        "text": "\tw1 &= 255"
+      },
+      {
+        "line": 148462,
+        "text": "\tw2 = 3"
+      },
+      {
+        "line": 148463,
+        "text": "\t*(u32 *)(r10 - 416) = w2"
+      }
+    ],
+    "mir": [
+      {
+        "line": 361909,
+        "text": "    $r8 = MOV_ri 0"
+      },
+      {
+        "line": 361910,
+        "text": "    DBG_LABEL !64271, debug-location !221237"
+      },
+      {
+        "line": 361911,
+        "text": "    INLINEASM_BR &\"if $0 == 0 goto +1\\0A\\09gotol ${1:l}\", 1 /* sideeffect attdialect */, 131081 /* reguse:GPR */, killed $r4, 13 /* imm */, %bb.3506, !221239, debug-location !221238"
+      },
+      {
+        "line": 361912,
+        "text": "    JMP %bb.3659, debug-location !221238"
+      },
+      {
+        "line": 361913,
+        "text": "  "
+      },
+      {
+        "line": 361914,
+        "text": "  bb.3506 (%ir-block.13042, machine-block-address-taken, inlineasm-br-indirect-target):"
+      },
+      {
+        "line": 361915,
+        "text": "    successors: %bb.3507(0x40000000), %bb.3508(0x40000000)"
+      },
+      {
+        "line": 361916,
+        "text": "    liveins: $r1, $r2, $r3, $r6, $r7, $r9"
+      },
+      {
+        "line": 361917,
+        "text": "  "
+      },
+      {
+        "line": 361918,
+        "text": "    STD killed $r6, %stack.118, 0"
+      },
+      {
+        "line": 361919,
+        "text": "    STD killed $r2, %stack.140, 0"
+      },
+      {
+        "line": 361920,
+        "text": "    STD killed $r1, %stack.139, 0"
+      },
+      {
+        "line": 361921,
+        "text": "    STD killed $r3, %stack.142, 0"
+      }
+    ]
+  }
+}
