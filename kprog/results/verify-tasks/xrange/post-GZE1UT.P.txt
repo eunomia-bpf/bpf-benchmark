@@ -1,0 +1,45 @@
+
+/workspaces/kprog-raw/xhelparg2/gen/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001c35 <trace_ret_process_vm_writev+0x1c35>:
+    1c35:	8d 43 91             	lea    eax,[rbx-0x6f]
+    1c38:	83 f8 92             	cmp    eax,0xffffff92
+    1c3b:	0f 82 96 02 00 00    	jb     1ed7 <trace_ret_process_vm_writev+0x1ed7>
+    1c41:	41 0f b7 8e 8a 7d 00 	movzx  ecx,WORD PTR [r14+0x7d8a]
+    1c48:	00 
+    1c49:	81 f9 ff 7c 00 00    	cmp    ecx,0x7cff
+    1c4f:	0f 87 82 02 00 00    	ja     1ed7 <trace_ret_process_vm_writev+0x1ed7>
+    1c55:	48 8d 41 01          	lea    rax,[rcx+0x1]
+    1c59:	89 c9                	mov    ecx,ecx
+    1c5b:	41 c6 84 0e 89 00 00 	mov    BYTE PTR [r14+rcx*1+0x89],0x5
+    1c62:	00 05 
+    1c64:	44 8d 3c 03          	lea    r15d,[rbx+rax*1]
+    1c68:	41 81 ff 00 7d 00 00 	cmp    r15d,0x7d00
+    1c6f:	0f 87 62 02 00 00    	ja     1ed7 <trace_ret_process_vm_writev+0x1ed7>
+    1c75:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+    1c7a:	48 8d 3c 01          	lea    rdi,[rcx+rax*1]
+    1c7e:	48 81 c7 89 00 00 00 	add    rdi,0x89
+    1c85:	48 85 ed             	test   rbp,rbp
+    1c88:	0f 89 10 01 00 00    	jns    1d9e <trace_ret_process_vm_writev+0x1d9e>
+    1c8e:	48 85 ed             	test   rbp,rbp
+    1c91:	0f 89 30 01 00 00    	jns    1dc7 <trace_ret_process_vm_writev+0x1dc7>
+    1c97:	31 c0                	xor    eax,eax
+    1c99:	83 fb 08             	cmp    ebx,0x8
+    1c9c:	72 19                	jb     1cb7 <trace_ret_process_vm_writev+0x1cb7>
+    1c9e:	31 c9                	xor    ecx,ecx
+    1ca0:	89 c8                	mov    eax,ecx
+    1ca2:	48 8b 54 05 00       	mov    rdx,QWORD PTR [rbp+rax*1+0x0]
+    1ca7:	48 89 14 07          	mov    QWORD PTR [rdi+rax*1],rdx
+    1cab:	8d 41 08             	lea    eax,[rcx+0x8]
+    1cae:	83 c1 10             	add    ecx,0x10
+    1cb1:	39 d9                	cmp    ecx,ebx
+    1cb3:	89 c1                	mov    ecx,eax
+    1cb5:	76 e9                	jbe    1ca0 <trace_ret_process_vm_writev+0x1ca0>
+    1cb7:	f6 c3 04             	test   bl,0x4
+    1cba:	0f 85 4b 01 00 00    	jne    1e0b <trace_ret_process_vm_writev+0x1e0b>
+    1cc0:	f6 c3 02             	test   bl,0x2
+    1cc3:	0f                   	.byte 0xf
+    1cc4:	85 57 01             	test   DWORD PTR [rdi+0x1],edx
