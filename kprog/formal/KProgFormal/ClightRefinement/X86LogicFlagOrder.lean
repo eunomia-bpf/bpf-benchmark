@@ -12,11 +12,11 @@ structure Locations where
 
 /-- Actual initial pointer loads from the binding header. -/
 structure HeaderLoads (m : CC.Mem) (bindingBlock : CC.Block) (places : Locations) : Prop where
-  cf : CC.Mem.load CC.Mptr m bindingBlock 120 = some (.Vptr places.cf.1 places.cf.2)
-  zf : CC.Mem.load CC.Mptr m bindingBlock 128 = some (.Vptr places.zf.1 places.zf.2)
-  sf : CC.Mem.load CC.Mptr m bindingBlock 136 = some (.Vptr places.sf.1 places.sf.2)
-  overflow : CC.Mem.load CC.Mptr m bindingBlock 144 = some (.Vptr places.overflow.1 places.overflow.2)
-  pf : CC.Mem.load CC.Mptr m bindingBlock 152 = some (.Vptr places.pf.1 places.pf.2)
+  cf : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr places.cf.1 places.cf.2)
+  zf : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr places.zf.1 places.zf.2)
+  sf : CC.Mem.load CC.Mptr m bindingBlock 96 = some (.Vptr places.sf.1 places.sf.2)
+  overflow : CC.Mem.load CC.Mptr m bindingBlock 104 = some (.Vptr places.overflow.1 places.overflow.2)
+  pf : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr places.pf.1 places.pf.2)
 
 private theorem header_store {m after : CC.Mem} {bindingBlock target : CC.Block}
     {places : Locations} {offset : CC.Integers.Ptrofs} {byte : CC.Val}
@@ -24,19 +24,19 @@ private theorem header_store {m after : CC.Mem} {bindingBlock target : CC.Block}
     (separate : target ≠ bindingBlock)
     (stored : CC.Mem.store .Mint8unsigned m target (CC.Integers.Ptrofs.unsigned offset) byte = some after) :
     HeaderLoads after bindingBlock places := by
-  exact ⟨(CC.Mem.load_store_other stored CC.Mptr bindingBlock 120 (.inl separate.symm)).trans headers.cf,
-    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 128 (.inl separate.symm)).trans headers.zf,
-    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 136 (.inl separate.symm)).trans headers.sf,
-    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 144 (.inl separate.symm)).trans headers.overflow,
-    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 152 (.inl separate.symm)).trans headers.pf⟩
+  exact ⟨(CC.Mem.load_store_other stored CC.Mptr bindingBlock 80 (.inl separate.symm)).trans headers.cf,
+    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 88 (.inl separate.symm)).trans headers.zf,
+    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 96 (.inl separate.symm)).trans headers.sf,
+    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 104 (.inl separate.symm)).trans headers.overflow,
+    (CC.Mem.load_store_other stored CC.Mptr bindingBlock 112 (.inl separate.symm)).trans headers.pf⟩
 
-private def body : CC.Stmt := .Ssequence cf (.Ssequence zf (.Ssequence sf ofStmt))
+private noncomputable def body : CC.Stmt := .Ssequence cf (.Ssequence zf (.Ssequence sf ofStmt))
 
 theorem source : X86LogicFlagWidths.rest = .Ssequence (.Sloop body .Sbreak) parity := rfl
 
-def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (.Kseq parity k)
+noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (.Kseq parity k)
 
-def temps (le : CC.TempEnv) (places : Locations) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (places : Locations) : CC.TempEnv :=
   ((((le.set X86_program_profile_bpf._t'206 (.Vptr places.cf.1 places.cf.2)).set
     X86_program_profile_bpf._t'205 (.Vptr places.zf.1 places.zf.2)).set
     X86_program_profile_bpf._t'204 (.Vptr places.sf.1 places.sf.2)).set
