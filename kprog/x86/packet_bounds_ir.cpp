@@ -1254,6 +1254,85 @@ static Value *context_origin(Value *value) {
   }
   return value;
 }
+// A tag-one guard identifies the context member of the simulator's paired
+// pointer/tag PHIs. Resolve only matching incoming edges; every remaining
+// edge must denote the same displacement from the original context.
+static bool tagged_context_offset(Value *value,Value *tag,Value *context,
+    const DataLayout &layout,SmallPtrSetImpl<Value *> &active,int64_t &offset) {
+  value=context_origin(value);tag=context_origin(tag);
+  if (auto *constant=dyn_cast<ConstantInt>(tag))
+    if (!constant->equalsInt(1)) return false;
+  if (value==context) {offset=0;return true;}
+  if (!active.insert(value).second) return false;
+  bool resolved=false;
+  if (auto *phi=dyn_cast<PHINode>(value)) {
+    auto *tags=dyn_cast<PHINode>(tag);
+    // A later tag merge can add scalar alternatives without changing the
+    // earlier pointer. Under tag==1, its sole surviving tag is also one.
+    SmallPtrSet<Value *,8> tag_chain;
+    while (tags && tags->getParent()!=phi->getParent() && tag_chain.insert(tags).second) {
+      Value *surviving=nullptr;
+      bool unique=true;
+      for (auto &incoming:tags->incoming_values()) {
+        auto *candidate=context_origin(incoming.get());
+        if (auto *constant=dyn_cast<ConstantInt>(candidate))
+          if (!constant->equalsInt(1)) continue;
+        if (surviving && surviving!=candidate) {unique=false;break;}
+        surviving=candidate;
+      }
+      if (!unique || !surviving || surviving==tag) break;
+      tag=surviving;tags=dyn_cast<PHINode>(tag);
+    }
+    bool paired=tags && tags->getParent()==phi->getParent();
+    bool any=false,valid=true;
+    for (unsigned i=0;i<phi->getNumIncomingValues();++i) {
+      Value *incoming_tag=paired?tags->getIncomingValueForBlock(phi->getIncomingBlock(i)):tag;
+      if (!incoming_tag) {valid=false;break;}
+      if (auto *constant=dyn_cast<ConstantInt>(context_origin(incoming_tag)))
+        if (!constant->equalsInt(1)) continue;
+      int64_t incoming_offset=0;
+      if (!tagged_context_offset(phi->getIncomingValue(i),incoming_tag,context,
+          layout,active,incoming_offset) || (any && incoming_offset!=offset)) {
+        valid=false;break;
+      }
+      offset=incoming_offset;any=true;
+    }
+    resolved=valid && any;
+  } else if (auto *cast=dyn_cast<CastInst>(value)) {
+    if (isa<IntToPtrInst>(cast) || isa<PtrToIntInst>(cast) || isa<BitCastInst>(cast))
+      if (layout.getTypeSizeInBits(cast->getSrcTy())==layout.getTypeSizeInBits(cast->getDestTy()))
+        resolved=tagged_context_offset(cast->getOperand(0),tag,context,layout,active,offset);
+  } else if (auto *add=dyn_cast<BinaryOperator>(value)) {
+    if (add->getOpcode()==Instruction::Add && add->getType()->isIntegerTy(64)) {
+      for (unsigned i=0;i<2 && !resolved;++i)
+        if (auto *constant=dyn_cast<ConstantInt>(context_origin(add->getOperand(i)))) {
+          int64_t base=0;
+          resolved=tagged_context_offset(add->getOperand(1-i),tag,context,layout,active,base) &&
+              !__builtin_add_overflow(base,constant->getSExtValue(),&offset);
+        }
+    }
+  } else if (value->getType()->isPointerTy()) {
+    int64_t displacement=0,base_offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(value,displacement,layout);
+    if (base!=value)
+      resolved=tagged_context_offset(base,tag,context,layout,active,base_offset) &&
+          !__builtin_add_overflow(base_offset,displacement,&offset);
+  }
+  active.erase(value);return resolved;
+}
+static Value *guarded_context_tag(LoadInst *load) {
+  auto *predecessor=load->getParent()->getSinglePredecessor();
+  auto *branch=predecessor?dyn_cast<BranchInst>(predecessor->getTerminator()):nullptr;
+  if (!branch || !branch->isConditional() || branch->getSuccessor(0)==branch->getSuccessor(1)) return nullptr;
+  auto *compare=dyn_cast<ICmpInst>(branch->getCondition());
+  if (!compare) return nullptr;
+  bool equal_edge=branch->getSuccessor(0)==load->getParent();
+  if (compare->getPredicate()!=(equal_edge?ICmpInst::ICMP_EQ:ICmpInst::ICMP_NE)) return nullptr;
+  for (unsigned i=0;i<2;++i)
+    if (auto *constant=dyn_cast<ConstantInt>(compare->getOperand(i)))
+      if (constant->getType()->isIntegerTy(8) && constant->equalsInt(1)) return compare->getOperand(1-i);
+  return nullptr;
+}
 // Tracing contexts contain scalar register values. Keep the original context
 // operand and put a proven constant displacement in the memory instruction.
 // An opaque identity used by the simulator can otherwise make LLVM allocate
@@ -1275,7 +1354,13 @@ static unsigned canonical_context_loads(Module &module) {
       int64_t offset=0;
       auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
           offset,module.getDataLayout());
-      if (context_origin(base)!=function.getArg(0) || offset < -32768 || offset > 32767) continue;
+      if (context_origin(base)!=function.getArg(0)) {
+        auto *tag=guarded_context_tag(load);
+        SmallPtrSet<Value *,32> active;
+        if (!tag || !tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
+            module.getDataLayout(),active,offset)) continue;
+      }
+      if (offset < -32768 || offset > 32767) continue;
       std::string displacement=offset<0?" - "+std::to_string(-offset):" + "+std::to_string(offset);
       std::string assembly="$0 = *(u"+std::to_string(width)+" *)($1"+displacement+")";
       auto *wide=Type::getInt64Ty(module.getContext());
