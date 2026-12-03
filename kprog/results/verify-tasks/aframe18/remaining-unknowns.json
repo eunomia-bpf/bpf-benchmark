@@ -1,0 +1,51 @@
+{
+  "source_commit": "8b729a416e34808a5619e911e331715d8b99d237",
+  "proof": "/var/tmp/kprog-tmp/aframe13/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d31cc3df4daf789b6c353903c39095b3569155b21854c2612e50cdd30146b92a-yrewgvqo/generated/trusted_arm64.proof.o",
+  "proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071",
+  "events": [
+    {
+      "kind": "reads_unknown",
+      "addr": "0x7b8",
+      "asm": "ldr x8, [x2]",
+      "context": [],
+      "locals": {
+        "location": "None",
+        "width": "64"
+      },
+      "incoming": {
+        "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, None, False, PointerAlternatives(offsets=frozenset({-248}), external=True), False, None, False, False, False, False, -320, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "ghost": "(False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False)",
+        "ghost_memory": "frozenset({-80, -88})",
+        "pointers": "{-64: None, -128: False, -56: None, -248: False, -48: None, -240: False, -304: False, -264: False, -112: False, -40: None, -296: False, -8: None, -96: None, -32: None, -288: False, -224: False, -24: None, -280: False, -88: PointerAlternatives(offsets=frozenset({-240}), external=True), -216: None, -80: False, -16: None, -208: False, -72: None}",
+        "constants": "(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "maxima": "(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)"
+      }
+    },
+    {
+      "kind": "payload_unknown",
+      "addr": "0x998",
+      "asm": "bl 0 <bpf_probe_read_user>",
+      "context": [],
+      "locals": {
+        "source": "None",
+        "mem": "MemRef(base='ARM64_SP', index='ARM64_REG_NONE', mod='ARM64_MOD_NONE', shift=0, offset=168, flags=0)",
+        "location": "-152",
+        "width": "32",
+        "operand": "'w8'",
+        "pointer": "False",
+        "may_payload": "False",
+        "name": "'bpf_probe_read_user'",
+        "start": "-144",
+        "length": "8"
+      },
+      "incoming": {
+        "aliases": "(-144, False, None, None, None, None, None, None, False, False, None, None, None, None, None, None, None, None, None, False, False, None, False, -208, PointerAlternatives(offsets=frozenset({-248}), external=True), None, None, False, False, False, False, -320, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "ghost": "(True, False, True, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, True, False, True, True, True, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False)",
+        "ghost_memory": "frozenset({-88, -184, -80, -144, -112, -176, -168, -200})",
+        "pointers": "{-64: None, -128: False, -192: False, -56: None, -248: False, -184: None, -48: None, -240: False, -304: False, -176: None, -112: None, -200: False, -72: None, -40: None, -296: False, -8: None, -168: None, -96: None, -32: None, -288: False, -224: False, -160: False, -24: None, -88: PointerAlternatives(offsets=frozenset({-240}), external=True), -216: None, -280: False, -80: False, -16: None, -208: False, -144: None, -264: False}",
+        "constants": "(None, 8, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "maxima": "(None, 8, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)"
+      }
+    }
+  ]
+}

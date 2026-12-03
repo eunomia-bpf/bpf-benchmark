@@ -1,0 +1,97 @@
+[
+  {
+    "pc": "0x768",
+    "asm": "adds x8, x24, #0x8",
+    "x24": {
+      "alias": "-248",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_before": {
+      "alias": "None",
+      "ghost": false,
+      "constant": null
+    },
+    "x8_after": {
+      "alias": "-240",
+      "ghost": true,
+      "constant": null
+    }
+  },
+  {
+    "pc": "0x768",
+    "asm": "adds x8, x24, #0x8",
+    "x24": {
+      "alias": "PointerAlternatives(offsets=frozenset({-248}), external=True)",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_before": {
+      "alias": "None",
+      "ghost": false,
+      "constant": null
+    },
+    "x8_after": {
+      "alias": "PointerAlternatives(offsets=frozenset({-240}), external=True)",
+      "ghost": true,
+      "constant": null
+    }
+  },
+  {
+    "pc": "0x77c",
+    "asm": "ldr x22, [x8]",
+    "x24": {
+      "alias": "-248",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_before": {
+      "alias": "-240",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_after": {
+      "alias": "-240",
+      "ghost": true,
+      "constant": null
+    }
+  },
+  {
+    "pc": "0x794",
+    "asm": "bl 0 <bpf_probe_read_user>",
+    "x24": {
+      "alias": "-248",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_before": {
+      "alias": "-240",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_after": {
+      "alias": "-240",
+      "ghost": true,
+      "constant": null
+    }
+  },
+  {
+    "pc": "0x77c",
+    "asm": "ldr x22, [x8]",
+    "x24": {
+      "alias": "PointerAlternatives(offsets=frozenset({-248}), external=True)",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_before": {
+      "alias": "PointerAlternatives(offsets=frozenset({-240}), external=True)",
+      "ghost": true,
+      "constant": null
+    },
+    "x8_after": {
+      "alias": "PointerAlternatives(offsets=frozenset({-240}), external=True)",
+      "ghost": true,
+      "constant": null
+    }
+  }
+]

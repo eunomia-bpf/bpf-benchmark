@@ -1,0 +1,42 @@
+P+7b8
+     78c:	52800101 	mov	w1, #0x8                   	// #8
+     790:	aa0803e2 	mov	x2, x8
+     794:	94000000 	bl	0 <bpf_probe_read_user>
+			794: R_AARCH64_CALL26	bpf_probe_read_user
+     798:	f94037f6 	ldr	x22, [sp, #104]
+     79c:	14000003 	b	7a8 <generic_kprobe_process_event+0x7a8>
+     7a0:	aa1f03f6 	mov	x22, xzr
+     7a4:	f90037ff 	str	xzr, [sp, #104]
+     7a8:	910062bb 	add	x27, x21, #0x18
+     7ac:	b10042c2 	adds	x2, x22, #0x10
+     7b0:	54000085 	b.pl	7c0 <generic_kprobe_process_event+0x7c0>  // b.nfrst
+     7b4:	b6f80102 	tbz	x2, #63, 7d4 <generic_kprobe_process_event+0x7d4>
+     7b8:	f9400048 	ldr	x8, [x2]
+     7bc:	14000005 	b	7d0 <generic_kprobe_process_event+0x7d0>
+     7c0:	9101c3e0 	add	x0, sp, #0x70
+     7c4:	52800101 	mov	w1, #0x8                   	// #8
+     7c8:	94000000 	bl	0 <bpf_probe_read_user>
+			7c8: R_AARCH64_CALL26	bpf_probe_read_user
+     7cc:	f9403be8 	ldr	x8, [sp, #112]
+     7d0:	b50002e8 	cbnz	x8, 82c <generic_kprobe_process_event+0x82c>
+P+998
+     968:	fa490040 	ccmp	x2, x9, #0x0, eq	// eq = none
+     96c:	54001680 	b.eq	c3c <generic_kprobe_process_event+0xc3c>  // b.none
+     970:	f9404ff5 	ldr	x21, [sp, #152]
+     974:	b6f800e2 	tbz	x2, #63, 990 <generic_kprobe_process_event+0x990>
+     978:	b6f801a2 	tbz	x2, #63, 9ac <generic_kprobe_process_event+0x9ac>
+     97c:	f9400048 	ldr	x8, [x2]
+     980:	f9005be8 	str	x8, [sp, #176]
+     984:	eb08033f 	cmp	x25, x8
+     988:	540001a1 	b.ne	9bc <generic_kprobe_process_event+0x9bc>  // b.any
+     98c:	14000027 	b	a28 <generic_kprobe_process_event+0xa28>
+     990:	9102c3e0 	add	x0, sp, #0xb0
+     994:	52800101 	mov	w1, #0x8                   	// #8
+     998:	94000000 	bl	0 <bpf_probe_read_user>
+			998: R_AARCH64_CALL26	bpf_probe_read_user
+     99c:	f9405be8 	ldr	x8, [sp, #176]
+     9a0:	eb08033f 	cmp	x25, x8
+     9a4:	540000c1 	b.ne	9bc <generic_kprobe_process_event+0x9bc>  // b.any
+     9a8:	14000020 	b	a28 <generic_kprobe_process_event+0xa28>
+     9ac:	aa1f03e8 	mov	x8, xzr
+     9b0:	f9005bff 	str	xzr, [sp, #176]
