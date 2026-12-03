@@ -87,19 +87,23 @@ private noncomputable def shiftExpr : CC.Expr :=
     (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong
 private noncomputable def addressExpr : CC.Expr := .Ebinop .Oadd fieldExpr shiftExpr (CC.tptr CC.tulong)
 
-private theorem field_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem) :
-    CC.doEvalExpr ge (allocation m).1 le before fieldExpr = some (.Vptr (header.block 0) 0) := by
-  have binding : (allocation m).1.get ___a64_stack = some (header.block 0,stackTy) := header.binding 0
-  have stackValue : CC.doEvalExpr ge (allocation m).1 le before (.Evar ___a64_stack stackTy) =
-      some (.Vptr (header.block 0) 0) := by
+private theorem field_value_bound (e : CC.Env) (block : CC.Block) (le : CC.TempEnv) (before : CC.Mem)
+    (binding : e.get ___a64_stack = some (block,stackTy)) :
+    CC.doEvalExpr ge e le before fieldExpr = some (.Vptr block 0) := by
+  have stackValue : CC.doEvalExpr ge e le before (.Evar ___a64_stack stackTy) =
+      some (.Vptr block 0) := by
     simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
     rfl
-  have fieldLoc : CC.lvalOfField ge stackTy _q (.Vptr (header.block 0) 0) =
-      some (header.block 0,0,.Full) := by
+  have fieldLoc : CC.lvalOfField ge stackTy _q (.Vptr block 0) =
+      some (block,0,.Full) := by
     simp only [stackTy,CC.lvalOfField,CC.tvolatile,CC.tattr,stack_lookup,field_offset]
     rfl
   rw [fieldExpr,CC.doEvalExpr,stackValue]
   simp only [CC.typeof,fieldLoc] <;> rfl
+
+private theorem field_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem) :
+    CC.doEvalExpr ge (allocation m).1 le before fieldExpr = some (.Vptr (header.block 0) 0) :=
+  field_value_bound (allocation m).1 (header.block 0) le before (header.binding 0)
 
 private theorem shift_value (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
     (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) :

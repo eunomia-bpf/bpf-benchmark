@@ -61,33 +61,46 @@ theorem reader_source : body = .Ssequence
           selected parts.otherBranch))
       (.Sset ___a64_mwg_tag (.Ecast (.Etempvar _t'475 CC.tuint) CC.tuchar))) := rfl
 
-private theorem address_value {m memory : CC.Mem} (tags : Table true m)
+private theorem address_value_bound (e : CC.Env) (memory : CC.Mem) (table : CC.Block)
+    (binding : e.get ___a64_tag_cells = some (table,tableTy))
     (le : CC.TempEnv) (read : le.get ___a64_l_reg__60 = some (.Vlong (20#64))) :
-    CC.doEvalExpr ge (allocation m).1 le memory address =
-      some (.Vptr tags.block (CC.Integers.Ptrofs.repr 160)) := by
-  have binding : (allocation m).1.get ___a64_tag_cells = some (tags.block,tableTy) := tags.binding
+    CC.doEvalExpr ge e le memory address = some (.Vptr table (CC.Integers.Ptrofs.repr 160)) := by
   simp only [address,reg,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,read]
   rfl
+
+private theorem pointer_value_bound (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
+    (binding : e.get ___a64_tag_cells = some (table,tableTy))
+    (slot : CC.Mem.load .Mint64 memory table 160 = some (.Vptr cell 0))
+    (le : CC.TempEnv) (read : le.get ___a64_l_reg__60 = some (.Vlong (20#64))) :
+    CC.doEvalExpr ge e le memory pointerExpr = some (.Vptr cell 0) := by
+  unfold pointerExpr
+  rw [CC.doEvalExpr,address_value_bound e memory table binding le read]
+  change CC.Mem.load .Mint64 memory table 160 = _
+  exact slot
 
 /-- The original tag table expression loads the actual slot20 pointer. -/
 theorem pointer_value {m memory : CC.Mem} (tags : Table true m) (tagCells : Cells true m)
     (slot : CC.Mem.load .Mint64 memory tags.block 160 = some (.Vptr (tagCells.block ⟨20,by decide⟩) 0))
     (le : CC.TempEnv) (read : le.get ___a64_l_reg__60 = some (.Vlong (20#64))) :
     CC.doEvalExpr ge (allocation m).1 le memory pointerExpr =
-      some (.Vptr (tagCells.block ⟨20,by decide⟩) 0) := by
-  unfold pointerExpr
-  rw [CC.doEvalExpr,address_value tags le read]
-  change CC.Mem.load .Mint64 memory tags.block 160 = _
-  exact slot
+      some (.Vptr (tagCells.block ⟨20,by decide⟩) 0) :=
+  pointer_value_bound (allocation m).1 memory tags.block (tagCells.block ⟨20,by decide⟩)
+    tags.binding slot le read
+
+private theorem tag_value_bound (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
+    (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (.Vint (tag.setWidth 32)))
+    (le : CC.TempEnv) (read : le.get _t'13679 = some (.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory tagExpr = some (.Vint (tag.setWidth 32)) := by
+  simp only [tagExpr,CC.doEvalExpr,read]
+  change CC.Mem.load .Mint8unsigned memory cell 0 = _
+  exact stored
 
 /-- The original byte dereference reads the arbitrary actual byte from the same selected cell. -/
 theorem tag_value {m memory : CC.Mem} (tagCells : Cells true m)
     (stored : CC.Mem.load .Mint8unsigned memory (tagCells.block ⟨20,by decide⟩) 0 = some (.Vint (tag.setWidth 32)))
     (le : CC.TempEnv) (read : le.get _t'13679 = some (.Vptr (tagCells.block ⟨20,by decide⟩) 0)) :
-    CC.doEvalExpr ge (allocation m).1 le memory tagExpr = some (.Vint (tag.setWidth 32)) := by
-  simp only [tagExpr,CC.doEvalExpr,read]
-  change CC.Mem.load .Mint8unsigned memory (tagCells.block ⟨20,by decide⟩) 0 = _
-  exact stored
+    CC.doEvalExpr ge (allocation m).1 le memory tagExpr = some (.Vint (tag.setWidth 32)) :=
+  tag_value_bound (allocation m).1 memory (tagCells.block ⟨20,by decide⟩) stored le read
 
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory
@@ -132,13 +145,31 @@ private theorem bools (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false ∧
     CC.Cop.boolVal (.Vint (1#32)) CC.tint memory = some true := ⟨rfl,rfl⟩
 
-noncomputable def resultEnv {m : CC.Mem} (tagCells : Cells true m) (tag : BitVec 8) (le : CC.TempEnv) : CC.TempEnv :=
+private noncomputable def resultTemps (cell : CC.Block) (tag : BitVec 8) (le : CC.TempEnv) : CC.TempEnv :=
   CC.PTree.set ___a64_mwg_tag (CC.Val.Vint (tag.setWidth 32))
     (CC.PTree.set _t'475 (CC.Val.Vint (tag.setWidth 32))
       (CC.PTree.set _t'475 (CC.Val.Vint (tag.setWidth 32))
         (CC.PTree.set _t'13680 (CC.Val.Vint (tag.setWidth 32))
-          (CC.PTree.set _t'13679 (CC.Val.Vptr (tagCells.block ⟨20,by decide⟩) 0)
+          (CC.PTree.set _t'13679 (CC.Val.Vptr cell 0)
             (CC.PTree.set ___a64_l_reg__60 (CC.Val.Vlong (20#64)) le)))))
+
+noncomputable def resultEnv {m : CC.Mem} (tagCells : Cells true m) (tag : BitVec 8) (le : CC.TempEnv) : CC.TempEnv :=
+  resultTemps (tagCells.block ⟨20,by decide⟩) tag le
+
+private theorem execute_bound (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
+    (binding : e.get ___a64_tag_cells = some (table,tableTy))
+    (slot : CC.Mem.load .Mint64 memory table 160 = some (.Vptr cell 0))
+    (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (.Vint (tag.setWidth 32)))
+    (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 21 (.State procedure reader k e le memory)
+      (.State procedure .Sskip k e (resultTemps cell tag le) memory) := by
+  apply internalRun_of_steps
+  all_goals
+    simp only [reader,reader_source,selected,steps,InternalPath,InternalState,CC.doStep,
+      reg_value,eq_value,lt_value,pointer_value_bound e memory table cell binding slot,tag_value_bound e memory cell stored,
+      cast_byte (tag := tag),cast_uint (tag := tag),cast_tag (tag := tag),temp_value,binop_type,(bools memory).1,(bools memory).2,
+      CC.PTree.gss,resultTemps,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
+      CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 /-- Original selected tag reader consumes the actual slot20 pointer and arbitrary actual byte. -/
 theorem execute {m memory : CC.Mem} (tags : Table true m) (tagCells : Cells true m)
@@ -146,21 +177,16 @@ theorem execute {m memory : CC.Mem} (tags : Table true m) (tagCells : Cells true
     (stored : CC.Mem.load .Mint8unsigned memory (tagCells.block ⟨20,by decide⟩) 0 = some (.Vint (tag.setWidth 32)))
     (le : CC.TempEnv) (k : CC.Cont) :
     InternalRun ge 21 (.State procedure reader k (allocation m).1 le memory)
-      (.State procedure .Sskip k (allocation m).1 (resultEnv tagCells tag le) memory) := by
-  apply internalRun_of_steps
-  all_goals
-    simp only [reader,reader_source,selected,steps,InternalPath,InternalState,CC.doStep,
-      reg_value,eq_value,lt_value,pointer_value tags tagCells slot,tag_value tagCells stored,
-      cast_byte (tag := tag),cast_uint (tag := tag),cast_tag (tag := tag),temp_value,binop_type,(bools memory).1,(bools memory).2,
-      CC.PTree.gss,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
-      CC.E0,CC.Eapp,List.nil_append] <;> trivial
+      (.State procedure .Sskip k (allocation m).1 (resultEnv tagCells tag le) memory) :=
+  execute_bound (allocation m).1 memory tags.block (tagCells.block ⟨20,by decide⟩)
+    tags.binding slot stored le k
 
 /-- Exactly five actual temporary names change; the original _t475 is assigned twice. -/
 theorem temp_frame {m : CC.Mem} (tagCells : Cells true m) (tag : BitVec 8) (le : CC.TempEnv) (id : CC.Ident)
     (h0 : id ≠ ___a64_l_reg__60) (h1 : id ≠ _t'13679) (h2 : id ≠ _t'13680)
     (h3 : id ≠ _t'475) (h4 : id ≠ ___a64_mwg_tag) :
     (resultEnv tagCells tag le).get id = le.get id := by
-  unfold resultEnv
+  unfold resultEnv resultTemps
   rw [CC.PTree.gso ___a64_mwg_tag id _ _ (Ne.symm h4),
     CC.PTree.gso _t'475 id _ _ (Ne.symm h3),CC.PTree.gso _t'475 id _ _ (Ne.symm h3),
     CC.PTree.gso _t'13680 id _ _ (Ne.symm h2),CC.PTree.gso _t'13679 id _ _ (Ne.symm h1),
@@ -173,7 +199,7 @@ theorem values {m : CC.Mem} (tagCells : Cells true m) (tag : BitVec 8) (le : CC.
   constructor
   · exact (temp_frame tagCells tag le ___a64_mwg_value (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans word
-  · unfold resultEnv
+  · unfold resultEnv resultTemps
     exact CC.PTree.gss _ _ _
 
 /-- Original source-value tag re-read entry/read/leave preserves the entire current heap and caller continuation. -/

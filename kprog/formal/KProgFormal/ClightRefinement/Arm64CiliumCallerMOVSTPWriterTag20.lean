@@ -78,14 +78,19 @@ noncomputable def loadEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (o
 noncomputable def resultEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
   (loadEnv header le original).set ___tv__6 (.Vlong original)
 
+private theorem pointer_step_bound (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_stack_tag = some (block,CC.tarray CC.tuchar 8)) (le : CC.TempEnv) (before : CC.Mem)
+    (index : le.get ___ti__10 = some (.Vlong (2#64))) (k : CC.Cont) :
+    CC.doStep ge (.State procedure pointer k e le before) =
+      some (CC.E0,.State procedure .Sskip k e (le.set ___tp__6 (.Vptr block 0)) before) := by
+  simp only [pointer_source,pointerExpr,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,index,ite_true]
+  rfl
+
 theorem pointer_step {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (index : le.get ___ti__10 = some (.Vlong (2#64))) (k : CC.Cont) :
     CC.doStep ge (.State procedure pointer k (allocation m).1 le before) =
-      some (CC.E0,.State procedure .Sskip k (allocation m).1 (pointerEnv header le) before) := by
-  have binding : (allocation m).1.get ___a64_stack_tag =
-      some (header.block 2,CC.tarray CC.tuchar 8) := header.binding 2
-  simp only [pointer_source,pointerExpr,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,index,ite_true]
-  rfl
+      some (CC.E0,.State procedure .Sskip k (allocation m).1 (pointerEnv header le) before) :=
+  pointer_step_bound (allocation m).1 (header.block 2) (header.binding 2) le before index k
 
 private theorem address_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (ptr : le.get ___tp__6 = some (.Vptr (header.block 2) 0)) :
