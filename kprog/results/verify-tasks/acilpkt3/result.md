@@ -1,0 +1,9 @@
+# Next step
+
+Production 2bc8da847927b5f8f30b016ba40145f1b8386309 is on master and pushed; its task worktree was removed. It lands the exact acilpkt2 candidate after reviewing post-JtM20y against P. The named Cilium requests are 0/2 -> 1/2 accepted; the full-application retained baseline is 25/27 and the coordinator's master census provides the updated count. Existing actual loads used kprog/verify revision 7af777daa2130dff6b77289e410a0e3e1cdbb473; no retained B was reloaded.
+
+Create the next task worktree from master. Start at kprog/arm64/micro-prog/generate_micro_sim_proofs.py, render_program's generic CMP/branch fusion near its `if insn.mnemonic == 'cmp'` block. Keep `branch.addr in branches` out of that generic fusion so recognized native guards execute at their labels with CMP flags intact. Check every __a64_guard_data local has a dominating definition. post-p6yvsV has the first missing initialization at P 0x30 before the data load at P 0x34; its later native guard pair is HI at P 0xa8 and NE at P 0xac. Its recorded refusal maps B159 through generated C line 114 to P 0x68: ldur w22, [x20, #26], map value_size=8, offset=26, size=4.
+
+Read /workspaces/kprog-raw/acilpkt/acilpkt2/{refusal-mapping.log,post-p6yvsV.registers.txt,post-p6yvsV.render.txt,requests.tsv}. The generator candidate is already landed: do not reapply candidate.patch. Generate new B with the new worktree's kprog/verify/gen.py and load both named requests once in a Spark KVM guest. Land the rendering fix if it gains with nothing accepted lost among these two requests. Application counts come from the coordinator census.
+
+This step's fidelity review, provenance checks, digest checks, source digest and landing log are retained in /workspaces/kprog-raw/acilpkt/acilpkt3/ and evidence.tar.gz. No infrastructure blocker occurred. The next implementation step remains open; this short session completed the first requested landing.
