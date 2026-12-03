@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerSubCall
 import KProgFormal.ClightRefinement.X86ProducerPushWidth
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerSubWidth
 open X86ProducerSubCall (handler initialTemps values)
 open X86ProducerLayout (ge)
