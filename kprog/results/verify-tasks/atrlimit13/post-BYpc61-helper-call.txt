@@ -1,0 +1,15 @@
+   befa4:      	add	x8, x0, #0x34
+   befa8:      	tbz	x8, #0x3f, 0xbefb4 <trace_ret_vfs_write_tail+0x134>
+   befac:      	ldr	w8, [x8]
+   befb0:      	tbnz	w8, #0x15, 0xbf00c <trace_ret_vfs_write_tail+0x18c>
+   befb4:      	bl	0xbefb4 <trace_ret_vfs_write_tail+0x134>
+		00000000000befb4:  R_AARCH64_CALL26	bpf_get_current_task_btf
+   befb8:      	bl	0xbefb8 <trace_ret_vfs_write_tail+0x138>
+		00000000000befb8:  R_AARCH64_CALL26	bpf_task_pt_regs
+   befbc:      	add	x8, x0, #0x118
+   befc0:      	tbz	x8, #0x3f, 0xbefd4 <trace_ret_vfs_write_tail+0x154>
+   befc4:      	ldr	w8, [x8]
+   befc8:      	str	w8, [sp, #0x48]
+   befcc:      	tbnz	x24, #0x3f, 0xbefe0 <trace_ret_vfs_write_tail+0x160>
+   befd0:      	b	0xbefe8 <trace_ret_vfs_write_tail+0x168>
+   befd4:      	mov	w8, wzr
