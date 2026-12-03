@@ -1,0 +1,9 @@
+Mark exported-program proof definitions noncomputable after Clight packaging
+
+Six reached modules depend on the packaged Arm64Program or Addressing
+declarations. Mark their existing definitions noncomputable without changing
+any theorem statement or proof body. The focused dependency build continues
+on CPUs 16-19 under the existing 8 GiB guard.
+
+This proof-only change follows the design's exported C/Clight refinement
+boundary; production C and the frozen benchmark sources are unchanged.

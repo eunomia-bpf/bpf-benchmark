@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-03T22:35:04.324765+00:00",
+  "processes": [
+    "3015148       1 Ss         05:10 bash /workspaces/kprog-raw/formal74/build.sh",
+    "3015151 3015148 S          05:10 python3 /workspaces/kprog-raw/formal74/monitor.py focused lake build KProgFormal.ClightRefinement.Arm64Nop KProgFormal.ClightRefinement.Arm64NopDeclarations KProgFormal.ClightRefinement.Arm64EntryMemory KProgFormal.ClightRefinement.Arm64MemcpyLinkProgram KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfScalarStore KProgFormal.ClightRefinement.Arm64LinkedProgramSource",
+    "3015152 3015151 Ssl        05:10 lake build KProgFormal.ClightRefinement.Arm64Nop KProgFormal.ClightRefinement.Arm64NopDeclarations KProgFormal.ClightRefinement.Arm64EntryMemory KProgFormal.ClightRefinement.Arm64MemcpyLinkProgram KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfScalarStore KProgFormal.ClightRefinement.Arm64LinkedProgramSource",
+    "3015229 3015152 Sl         05:09 /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean -DElab.async=false -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64NopDeclarations.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64NopDeclarations.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64NopDeclarations.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64NopDeclarations.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64NopDeclarations.setup.json --json",
+    "3015231 3015152 S          05:09 /bin/bash /workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64Nop.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64Nop.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64Nop.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64Nop.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64Nop.setup.json --json",
+    "3015234 3015231 S          05:09 flock -x 8"
+  ],
+  "expected_finish": "2026-12-03 23:00Z, estimate from the prior declaration check; dependent modules can extend it.",
+  "raw": "/workspaces/kprog-raw/formal74",
+  "next_result": "focused.json"
+}
