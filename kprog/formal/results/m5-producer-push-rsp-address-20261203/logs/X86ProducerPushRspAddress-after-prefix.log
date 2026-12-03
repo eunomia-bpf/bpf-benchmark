@@ -1,0 +1,35 @@
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:7:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._x86_sim_gpr_cell', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:8:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._x86_sim_gpr', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:9:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86ProducerHeaderSource.headerType', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:11:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_bind', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:14:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'cellType', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'cell', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:18:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'unionValue', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:23:89: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.14 = ?m.14
+but is expected to have type
+  X86ProducerPushRspSource.target = pointer X86_program_profile_bpf._t'228
+in the application
+  ⟨?m.12, rfl⟩
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:30:13: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspAddress.header' first
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:30:73: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspAddress.headerType' first
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:30:2: error: `simp` made no progress
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:38:13: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspAddress.unionValue' first
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:38:40: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspAddress.cell' first
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:39:4: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspAddress.cellType' first
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:38:2: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    64#64
+  has type
+    BitVec 64
+  but is expected to have type
+    CC.Integers.Ptrofs
+  in the application
+    CC.Val.Vptr cells 64#64
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:46:6: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspAddress.pointer' first
+KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean:53:20: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspAddress.pointer' first
