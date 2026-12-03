@@ -1,0 +1,997 @@
+{
+  "kernel_revision": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "kernel_source_hashes": {
+    "kernel/bpf/helpers.c": "90d8518feeceea841636f98719889d8afe55fe595009bb873d8b832b39200c0d",
+    "kernel/bpf/hashtab.c": "dc977a5295b65f1c457127d09344343bb1fe7ab4264c3f0610e64b39ea5a9fc4"
+  },
+  "run": "arm64_qemu_corpus_19700101_000002_178698",
+  "source_commit": "5aac302f8b5727f564252445d048fffe06724447",
+  "inputs": [
+    {
+      "path": ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/kprog-perf-context-lto",
+      "sha256": "342290b79f02073725528ddb17ef4c8a67afa8e2b7206eac41ac8f63ded22c42"
+    },
+    {
+      "path": ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/katran/manifest.json",
+      "sha256": "c089a79823d0cca636878c64c290cbf3b36413927a05afc5c9e69066e3437f4e"
+    },
+    {
+      "path": ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/katran/healthchecking.native.o",
+      "sha256": "965595b730498a2e253aedbe63378c577121095b03fa4883c0f46c022d5a2f4c"
+    },
+    {
+      "path": ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/katran/healthchecking_ipip.native.o",
+      "sha256": "3711f35a05fd18dab0df19fe096e17e63f188136be707a505401e3044d1926e7"
+    },
+    {
+      "path": ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/katran/balancer.native.o",
+      "sha256": "1606bb6f036869afb4e30e413bc7d4e2cca84df8323af68e66cbbf1da97966a3"
+    },
+    {
+      "path": ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/katran/xdp_root.native.o",
+      "sha256": "98311b7f4948e9e2b53f6a0d7f12921d330d9ba285805378397dba3ea20e0bc9"
+    },
+    {
+      "path": ".cache/qemu-arm64-root/usr/local/bin/native-link",
+      "sha256": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d"
+    },
+    {
+      "path": ".cache/qemu-arm64-root/usr/local/lib/bpfrejit/libnative_loader.so",
+      "sha256": "691b851b2ffe94fa36a243387b01454c71aa88c1db7155790c6e80ada5fd1715"
+    },
+    {
+      "path": "kprog/results/arm64-slow-attribution-20261202/raw/arm64_qemu_corpus_19700101_000002_178698/details/apps/katran.json",
+      "sha256": "e9350b7d6cbc06a100e44eaf06d738b775f1973465efead8a7b1a61cd72fc1ff"
+    },
+    {
+      "path": "kprog/results/arm64-slow-attribution-20261202/raw/arm64_qemu_corpus_19700101_000002_178698/details/shim-logs/katran.post_rejit.log",
+      "sha256": "86c5e922f1929a5d2de82d4e310724f8b454d3fe5de6cc7d13d5c25faa7f71d5"
+    }
+  ],
+  "sources": {
+    "kprog/x86/native_lab/native_link/src/main.rs": {
+      "sha256": "c95ef8b3492d5de063faad9533a9918b5126593b76161d5263efa76023f7fe0b",
+      "anchors": {
+        "fn arm64_helper_call_sequence(": [
+          1445
+        ],
+        "fn build_arm64_array_lookup(": [
+          1515
+        ],
+        "fn build_arm64_lookup_call_postprocess(": [
+          1570
+        ],
+        "let lookup_site = if reloc.target_name": [
+          2437
+        ],
+        "let specialized = frozen_ir::specialize(": [
+          437
+        ],
+        "fn arm64_map_facts(": [
+          2025
+        ],
+        "fn arm64_mov_imm64_sequence(": [
+          1400
+        ]
+      }
+    },
+    "kprog/x86/native_lab/native_link/src/frozen_ir.rs": {
+      "sha256": "0850c790ca18855fa05810fb739935838d2a668346f3d07346323567152eb585",
+      "anchors": {
+        "pub(super) fn specialize(": [
+          23
+        ],
+        "prog_type != 6": [
+          37
+        ],
+        "LookupKind::LpmTrie": [
+          33,
+          209
+        ],
+        "frozen.proof.o": [
+          118
+        ]
+      }
+    },
+    "kprog/x86/perf_context_lto.cpp": {
+      "sha256": "7d55b0d2d06ef86b02e9fc310ccd777477fa61524a52ec994118d344268844cd",
+      "anchors": {
+        "auto Arrays = lowerMapLookups": [
+          573
+        ],
+        "if (ProgType == BPF_PROG_TYPE_XDP)": [
+          535
+        ]
+      }
+    },
+    "kprog/libnativeloader/src/native_loader.cpp": {
+      "sha256": "af9fb603c2f780bba557178e1d6925928522034b458c5809660dd1d76cf8d6a9",
+      "anchors": {
+        "constexpr const char *kNativeLinkCacheDir": [
+          451
+        ],
+        "LinkerOutput invoke_native_link(": [
+          3100
+        ],
+        "LinkedBlob load_or_link_native_blob(": [
+          3176
+        ],
+        "LoadedProgram load_from_fd(": [
+          3419
+        ],
+        "bool configure_lookup_site_for_shape(": [
+          2566
+        ],
+        ".relocs_path_fmt = nullptr": [
+          256
+        ]
+      }
+    },
+    "kprog/libnativeloader/src/native_loader_trusted.cpp": {
+      "sha256": "f45334d765b0a785b0983a183ea48f3d28747ec41bbbc93e7d69f16b30c73f03",
+      "anchors": {
+        "const auto optimized = native_context_lto_object": [
+          3253
+        ],
+        "#if defined(__x86_64__)": [
+          592,
+          1655,
+          1688,
+          2060,
+          2142,
+          3218
+        ]
+      }
+    },
+    "kprog/libnativeloader/src/native_loader_link_schema.hpp": {
+      "sha256": "e0ad2fb050be1579cd6a26211cbf67bcec54606512eff357be7c4c8718b6bd81",
+      "anchors": {
+        "out.lookup_maps.push_back(NativeLinkArgs::LookupMap{kv.first, link_site});": [
+          226
+        ]
+      }
+    },
+    "kprog/libnativeloader/src/native_loader_link_plan.hpp": {
+      "sha256": "066c196ae632936b4c06f4bdfb0008826818cde5393566a6c3e04aec4062dd70",
+      "anchors": {
+        "inline std::filesystem::path write_native_link_plan(": [
+          124
+        ]
+      }
+    },
+    "kprog/perf/one-image-arm64/Makefile": {
+      "sha256": "68fbf37a8272ea9ffb59f447f1042c1a2048b4a88a451eb0da3fd959180d925c",
+      "anchors": {
+        "mount -t tmpfs tmpfs /tmp": [
+          93
+        ],
+        "unset BPFREJIT_NATIVE_LOADER_REQUIRE_BOUND_PROOF": [
+          95
+        ]
+      }
+    },
+    "vendor/bpf/katran/katran/lib/bpf/balancer.c": {
+      "sha256": "4009c04a4cfa727545a2973d069cf3bed65691f4e9b6873869e561d9ce4128c9",
+      "anchors": {
+        "void* lru_map = bpf_map_lookup_elem(&lru_mapping": [
+          839
+        ],
+        "lru_map = &fallback_cache": [
+          841
+        ],
+        "connection_table_lookup(&dst, &pckt, lru_map": [
+          984
+        ]
+      }
+    },
+    "vendor/bpf/katran/katran/lib/bpf/balancer_maps.h": {
+      "sha256": "5227b02d42f165f55591e4263d4aca49ed6df74eee4b1cc95153948263bd2d0b",
+      "anchors": {
+        "} fallback_cache SEC": [
+          47
+        ],
+        "} lru_mapping SEC": [
+          64
+        ]
+      }
+    },
+    "vendor/bpf/Makefile": {
+      "sha256": "7005187c76aaa2951b56dd530578a52b29bfcd976141f1b7904e1034e5113397",
+      "anchors": {
+        "-march=armv8-a+lse -mtune=neoverse-n1": [
+          59
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "phases": {
+    "baseline": {
+      "all_programs": 1,
+      "eligible_programs": 1,
+      "calls": 1342536591,
+      "time_ns": 217908309888,
+      "ns_per_call": 162.3108907040583,
+      "programs": [
+        {
+          "bytes_jited": 14456,
+          "bytes_xlated": 23808,
+          "id": 9,
+          "name": "balancer_ingres",
+          "run_cnt_delta": 1342536591,
+          "run_time_ns_delta": 217908309888,
+          "type": "xdp"
+        }
+      ]
+    },
+    "post_rejit": {
+      "all_programs": 1,
+      "eligible_programs": 1,
+      "calls": 1370803601,
+      "time_ns": 226713847840,
+      "ns_per_call": 165.3875490804171,
+      "programs": [
+        {
+          "bytes_jited": 9952,
+          "bytes_xlated": 16,
+          "id": 16,
+          "name": "balancer_ingres",
+          "run_cnt_delta": 1370803601,
+          "run_time_ns_delta": 226713847840,
+          "type": "xdp"
+        }
+      ]
+    }
+  },
+  "ratio": 0.9813972793389494,
+  "native_installations": 1,
+  "native_replacements": 1,
+  "map_create_records": [
+    {
+      "type": 9,
+      "key_size": 40,
+      "value_size": 16,
+      "max_entries": 1024,
+      "name": "katran_lru0"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 16,
+      "max_entries": 1024,
+      "name": "stats"
+    },
+    {
+      "type": 2,
+      "key_size": 4,
+      "value_size": 8,
+      "max_entries": 16,
+      "name": "ctl_array"
+    },
+    {
+      "type": 1,
+      "key_size": 20,
+      "value_size": 8,
+      "max_entries": 512,
+      "name": "vip_map"
+    },
+    {
+      "type": 9,
+      "key_size": 40,
+      "value_size": 16,
+      "max_entries": 1000,
+      "name": "fallback_cache"
+    },
+    {
+      "type": 12,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 128,
+      "name": "lru_mapping"
+    },
+    {
+      "type": 2,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 33554944,
+      "name": "ch_rings"
+    },
+    {
+      "type": 2,
+      "key_size": 4,
+      "value_size": 20,
+      "max_entries": 4096,
+      "name": "reals"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 16,
+      "max_entries": 4096,
+      "name": "reals_stats"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 4096,
+      "name": "lru_miss_stats"
+    },
+    {
+      "type": 2,
+      "key_size": 4,
+      "value_size": 20,
+      "max_entries": 1,
+      "name": "vip_miss_stats"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 104,
+      "max_entries": 1,
+      "name": "quic_stats_map"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 40,
+      "max_entries": 1,
+      "name": "stable_rt_stats"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 16,
+      "max_entries": 512,
+      "name": "decap_vip_stats"
+    },
+    {
+      "type": 2,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 16777214,
+      "name": "server_id_map"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 32,
+      "max_entries": 1,
+      "name": "tpr_stats_map"
+    },
+    {
+      "type": 6,
+      "key_size": 4,
+      "value_size": 16,
+      "max_entries": 512,
+      "name": "server_id_stats"
+    },
+    {
+      "type": 1,
+      "key_size": 4,
+      "value_size": 1,
+      "max_entries": 4096,
+      "name": "vip_to_down_rea"
+    },
+    {
+      "type": 13,
+      "key_size": 20,
+      "value_size": 4,
+      "max_entries": 512,
+      "name": "vip_to_down_rea"
+    }
+  ],
+  "entry_bytes": 7108,
+  "entry_sha256": "b1803aa016d9065520bf987f1c75f1d389fa00d27a04ebeb8bbfc7bcd70ed830",
+  "kernel_stage_xdp_ir_reemission": true,
+  "ir_map_type_filter": "LPM only at frozen_ir::specialize",
+  "entry_scope": "Retained P before kernel-stage frozen IR re-emission",
+  "frontend_ir_sha256": "3ab293d3c3d5689c760b23823ff941eb104ed0aa86e61d7d8ed9bfb57a49207e",
+  "frontend_ir_bytes": 105748,
+  "entry_instructions": 1777,
+  "external_call_histogram": {
+    "bpf_map_lookup_elem": 66,
+    "bpf_get_smp_processor_id": 2,
+    "bpf_ktime_get_ns": 8,
+    "bpf_xdp_adjust_head": 4,
+    "bpf_map_update_elem": 4
+  },
+  "call26_sites": [
+    {
+      "offset": "0x44",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x43c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x468",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x494",
+      "target": "bpf_get_smp_processor_id",
+      "local": false
+    },
+    {
+      "offset": "0x4a8",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x4c8",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x504",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x5f4",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x680",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x704",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x774",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x7a0",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x7cc",
+      "target": "bpf_get_smp_processor_id",
+      "local": false
+    },
+    {
+      "offset": "0x7e0",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x800",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x83c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x8fc",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x980",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x9bc",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xa60",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xab4",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xb18",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xb54",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xc1c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xc34",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0xc80",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xc8c",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0xcdc",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xcec",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xd08",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xd3c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xd60",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xd78",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xda8",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xddc",
+      "target": "bpf_xdp_adjust_head",
+      "local": false
+    },
+    {
+      "offset": "0xe7c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xeb4",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xec0",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0xf34",
+      "target": "",
+      "local": true
+    },
+    {
+      "offset": "0xf3c",
+      "target": "",
+      "local": true
+    },
+    {
+      "offset": "0xf70",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xf94",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0xfe0",
+      "target": "bpf_map_update_elem",
+      "local": false
+    },
+    {
+      "offset": "0xff4",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1048",
+      "target": "bpf_xdp_adjust_head",
+      "local": false
+    },
+    {
+      "offset": "0x1124",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x117c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x11a0",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x11b4",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x129c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x12a8",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0x12f0",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1338",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x135c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1370",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x13dc",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x13f4",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0x1440",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x144c",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0x149c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x14ac",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x14c8",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x14fc",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1520",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1538",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1564",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1594",
+      "target": "bpf_xdp_adjust_head",
+      "local": false
+    },
+    {
+      "offset": "0x15d0",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1608",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1614",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0x1694",
+      "target": "",
+      "local": true
+    },
+    {
+      "offset": "0x16c8",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x16ec",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1738",
+      "target": "bpf_map_update_elem",
+      "local": false
+    },
+    {
+      "offset": "0x174c",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1794",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x17e4",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1804",
+      "target": "bpf_xdp_adjust_head",
+      "local": false
+    },
+    {
+      "offset": "0x1820",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1860",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x18a4",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x18dc",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1ac0",
+      "target": "bpf_map_update_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1afc",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1b08",
+      "target": "bpf_ktime_get_ns",
+      "local": false
+    },
+    {
+      "offset": "0x1b50",
+      "target": "bpf_map_lookup_elem",
+      "local": false
+    },
+    {
+      "offset": "0x1ba0",
+      "target": "bpf_map_update_elem",
+      "local": false
+    }
+  ],
+  "map_got_load_histogram": {
+    "ch_rings": 2,
+    "ctl_array": 2,
+    "fallback_cache": 2,
+    "lru_mapping": 2,
+    "lru_miss_stats": 2,
+    "quic_stats_map": 2,
+    "reals": 6,
+    "reals_stats": 2,
+    "server_id_map": 2,
+    "server_id_stats": 4,
+    "stats": 28,
+    "vip_map": 4,
+    "vip_miss_stats": 2,
+    "vip_to_down_reals_map": 2
+  },
+  "stack_accesses": 215,
+  "atomic_sites": 0,
+  "embedded_compiler_arguments": [
+    "-cc1",
+    "-triple",
+    "aarch64-unknown-linux-gnu",
+    "-emit-obj",
+    "-disable-free",
+    "-clear-ast-before-backend",
+    "-disable-llvm-verifier",
+    "-discard-value-names",
+    "-main-file-name",
+    "balancer.c",
+    "-mrelocation-model",
+    "pic",
+    "-pic-level",
+    "2",
+    "-fhalf-no-semantic-interposition",
+    "-fno-jump-tables",
+    "-mframe-pointer=none",
+    "-fno-optimize-sibling-calls",
+    "-fmath-errno",
+    "-ffp-contract=on",
+    "-fno-rounding-math",
+    "-mconstructor-aliases",
+    "-target-cpu",
+    "generic",
+    "-target-feature",
+    "+v8a",
+    "-target-feature",
+    "-fp-armv8",
+    "-target-feature",
+    "+lse",
+    "-target-feature",
+    "-neon",
+    "-target-feature",
+    "+reserve-x26",
+    "-target-abi",
+    "aapcs",
+    "-tune-cpu",
+    "neoverse-n1",
+    "-debug-info-kind=constructor",
+    "-dwarf-version=5",
+    "-debugger-tuning=gdb",
+    "-fdebug-compilation-dir=/workspaces/repository/vendor/bpf",
+    "-fcoverage-compilation-dir=/workspaces/repository/vendor/bpf",
+    "-resource-dir",
+    "/usr/lib/llvm-18/lib/clang/18",
+    "-include",
+    "/workspaces/repository/vendor/bpf/katran-helpers.h",
+    "-idirafter",
+    "/usr/include",
+    "-include",
+    "/workspaces/repository/vendor/bpf/core-compat.h",
+    "-D",
+    "MICRO_NATIVE",
+    "-I",
+    "/workspaces/repository/vendor/bpf/katran",
+    "-I",
+    "/workspaces/repository/vendor/bpf/katran/katran/lib/linux_includes",
+    "-D",
+    "__KPROG_CORE_ANSWERS=\"/workspaces/repository/vendor/build/native-bpf/arm64/7.0.0-rc2+/native/katran/balancer.native.o.core.h\"",
+    "-internal-isystem",
+    "/usr/lib/llvm-18/lib/clang/18/include",
+    "-internal-isystem",
+    "/usr/local/include",
+    "-internal-isystem",
+    "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/include",
+    "-internal-externc-isystem",
+    "/usr/include/aarch64-linux-gnu",
+    "-internal-externc-isystem",
+    "/include",
+    "-internal-externc-isystem",
+    "/usr/include",
+    "-O3",
+    "-ferror-limit",
+    "19",
+    "-fno-signed-char",
+    "-fgnuc-version=4.2.1",
+    "-fskip-odr-check-in-gmf",
+    "-vectorize-loops",
+    "-vectorize-slp",
+    "-fembed-bitcode=all",
+    "-mllvm",
+    "-switch-to-lookup=false",
+    "-target-feature",
+    "-outline-atomics",
+    "-target-feature",
+    "-fmv",
+    "-faddrsig",
+    "-D",
+    "__GCC_HAVE_DWARF2_CFI_ASM=1"
+  ],
+  "dynamic_lru_instruction_sites": {
+    "0x5fc": {
+      "entry_offset": "0x4ac",
+      "word": "0xaa0003f4",
+      "instruction": "mov x20,x0"
+    },
+    "0x600": {
+      "entry_offset": "0x4b0",
+      "word": "0xb50001a0",
+      "instruction": "cbnz x0,0x634"
+    },
+    "0x630": {
+      "entry_offset": "0x4e0",
+      "word": "0xf9400294",
+      "instruction": "ldr x20,[x20]"
+    },
+    "0x634": {
+      "entry_offset": "0x4e4",
+      "word": "0x394002a8",
+      "instruction": "join"
+    },
+    "0xd68": {
+      "entry_offset": "0xc18",
+      "word": "0xaa1403e0",
+      "instruction": "mov x0,x20"
+    },
+    "0xd6c": {
+      "entry_offset": "0xc1c",
+      "word": "0x94000000",
+      "instruction": "lookup call"
+    },
+    "0x1124": {
+      "entry_offset": "0xfd4",
+      "word": "0xaa1403e0",
+      "instruction": "mov x0,x20"
+    },
+    "0x1130": {
+      "entry_offset": "0xfe0",
+      "word": "0x94000000",
+      "instruction": "update call"
+    }
+  },
+  "known_key_example": {
+    "entry_relative_call": "0x44",
+    "map": "stats",
+    "key": 528,
+    "logged_max_entries": 1024,
+    "logged_value_size": 16
+  },
+  "new_timing_runs": 0,
+  "new_verifier_loads": 0,
+  "production_lines_changed": 0
+}
