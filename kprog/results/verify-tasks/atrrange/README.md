@@ -142,3 +142,24 @@ The diagnostic assembly contains 38 gotol edges. The assembly parser located thr
 The retained atrrange7 refusal remains B65012, 1044313 processed instructions. The worktree was dropped. The candidate, generation and branch diagnostics, validation and mapping scripts are retained in this receipt. Raw logs stay at /workspaces/kprog-raw/atrrange/atrrange10/. Assembly and reconstructed C intermediates were removed after mapping. Timing remained frozen.
 
 Next: Start from atrrange10-candidate.patch and atrrange10-branches.json in a fresh worktree. Give the existing ARM64_SIM_A64_JCC edges at P 0x1bcc, 0x1bdc and 0x1bec a long-distance encoding while preserving their predicates and NZCV; they all target the block corresponding to P 0x18c. The implementation starts in kprog/arm64/arm64_sim_local_bpf.h and kprog/arm64/micro-prog/generate_micro_sim_proofs.py. Generate fresh post-RWetOk B with that worktree kprog/verify/gen.py and load it once if generation succeeds. Populate kinsn/module/include, kprog/libnativeloader and kprog/formal sparse paths first. Application totals remain the coordinator census responsibility.
+
+
+## atrrange11: generated long conditional edges and first load
+
+Run: atrrange11, 2026-12-03 UTC. Source base: 8d0c74a4433d1d2a57719a73529568315b580c69. Per-program verification utility source: 7af777daa2130dff6b77289e410a0e3e1cdbb473. Production changes landed: 0 lines.
+
+The saved candidate extends atrrange10 by encoding ARM64_SIM_A64_JCC with an inverted short branch over gotol. Both native forward and backward JCC edges retain their predicate, fallthrough and NZCV. The existing joined-halfword translation remains in the candidate. The design sentence followed is the faithful target-ISA interpreter, a pure translator that inserts no checks. The candidate contains 54 added and 4 removed production lines; its incremental header change contains 4 added and 4 removed lines.
+
+Validation passed 196608 predicate/address cases and seven renderer cases. Fresh post-RWetOk generation succeeded in 96.1 seconds. The resulting B object is 3292112 bytes and contains 100 gotol instructions. Disassembly records the short condition skipping exactly one long-jump instruction. The ELF defines arm64_sim_bpf_copy_scalar8 and trusted_arm64_arm64_sim_xdp.
+
+One stock-verifier load ran on spark-9773 in the task's KVM guest. The checker refused before instruction analysis: `number of funcs in func_info doesn't match number of subprogs`; processed instructions 0, stack depth 0, B index unavailable. The load returned rc 2. The source-object, input and tool hashes are in atrrange11-manifest.json. Each retained verdict keeps its own run.
+
+| Application / scope | Before | This step |
+|---|---|---|
+| Tracee historical application baseline | 62 accepted / 154 with P; 92 refused; 15 no P | Application after count unmeasured |
+| Tracee named range group | 0 accepted / 21 | Group after count unmeasured |
+| Tracee post-RWetOk | atrrange7 refused at B65012, processed 1044313 | atrrange11 refused before instruction analysis, processed 0 |
+
+No acceptance gain was measured. The task worktree was dropped and the candidate saved. Raw generated B, inputs, generation records and guest logs remain under /workspaces/kprog-raw/atrrange/atrrange11/. Application totals remain the coordinator census responsibility. Timing remained frozen.
+
+Next: Start from atrrange11-candidate.patch, atrrange11-load.json, atrrange11-manifest.json and the retained generated B under /workspaces/kprog-raw/atrrange/atrrange11/gen/. Diagnose the func_info/subprogram-count mismatch from the ELF .BTF.ext, relocations and the instruction/func_info arrays submitted by kprog/verify/verify_b.cpp and its loader dependencies. Compare against the retained atrrange7 object without loading it again. The changed translation sources are kprog/arm64/arm64_sim_local_bpf.h and kprog/arm64/micro-prog/generate_micro_sim_proofs.py. Preserve stock-checker requirements and all P semantics; generate a revised post-RWetOk B and load once after a concrete correction. Populate kinsn/module/include, kprog/libnativeloader and kprog/formal sparse paths before generation. Use the Windows OpenSSH client for spark1.
