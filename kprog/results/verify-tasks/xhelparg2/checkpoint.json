@@ -1,0 +1,38 @@
+{
+  "batch_done": false,
+  "counts": {
+    "cilium": {
+      "after_generated": 2,
+      "before_refused": 2,
+      "total": 2
+    },
+    "katran": {
+      "after_pending": 1,
+      "before_refused": 1,
+      "total": 1
+    },
+    "otel": {
+      "after_pending": 4,
+      "before_refused": 4,
+      "total": 4
+    },
+    "tetragon": {
+      "after_generated": 14,
+      "before_refused": 14,
+      "total": 14
+    },
+    "tracee": {
+      "after_generated": 2,
+      "after_pending": 44,
+      "before_refused": 46,
+      "total": 46
+    }
+  },
+  "generation_pid": 1639879,
+  "generation_rc": null,
+  "processes": "    PID    PPID     ELAPSED   RSS COMMAND\n1639877       1       13:26  3516 bash /workspaces/kprog-raw/xhelparg2/run.sh\n1639879 1639877       13:26 24576 python3 kprog/verify/gen.py /workspaces/kprog-raw/xhelparg2/requests.tsv /workspaces/kprog-raw/xhelparg2/gen /var/tmp/kprog-tmp/xhelparg2 2\n",
+  "run_pid": 1639877,
+  "source_commit": "8057f7356d2db4a8a41edbfcddecb10fa30836e2",
+  "time_utc": "2026-12-03T08:41:21.707461+00:00",
+  "verification_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9"
+}
