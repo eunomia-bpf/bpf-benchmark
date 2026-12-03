@@ -1,0 +1,20 @@
+# xframe9 cohort generation in progress
+
+Snapshot: 2026-12-03T08:18:12.854592+00:00. Raw output: /workspaces/kprog-raw/xframe9/. Source base: a5d382f1244ec902d57b476759a0b2533cb57068, plus candidate.patch (four production files, 269 additions and 30 deletions). The candidate is applied in /var/tmp/kprog-worktrees/kprog-xframe9; production commits and landings this session: 0. Its import context is adapted to the current verifier_shaping import; all four files retain the predecessor candidate's changes.
+
+Design sentence followed (kprog/docs/design.md): "simulator 是语义规格说明;verifier 看到的产物是它针对单个程序 P 的特化(被分析对象)。" The candidate matches auxiliary reads to reaching saved widths and colors disjoint representative lifetimes. Unobserved narrow auxiliary saves retain native stores and tag erasure. Python syntax, whitespace, five reaching-width cases, and the compiled host shared-cell store/erasure check passed. The host compile reported a stringop-overflow warning from the existing unspecified-byte store expansion.
+
+| Application | Cohort | Before accepted | Before refused | Before generation errors | Master accepted after | Master refused after | Master generation errors after | Fresh B generated | Fresh generation errors | Fresh checker loads | Retained candidate refusals | Pending checker results |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tetragon | 51 | 0 | 50 | 1 | 0 | 50 | 1 | 1 | 0 | 0 | 0 | 51 |
+| tracee | 9 | 0 | 9 | 0 | 0 | 9 | 0 | 8 | 0 | 0 | 1 | 8 |
+
+post-039emL keeps xframe8's single candidate load: refused at B3860, R2 type=scalar expected pointer, processed 2093, stack 464. Its retained baseline refused at B1, invalid write to stack R10 off=-552 size=8, processed 2. No B is loaded again for this receipt. before-vlog.tsv is the first view of all 59 retained baseline checker logs; post-JnVyYp's baseline is a generation error.
+
+The 59 remaining rows are generating once each with six workers on CPUs 8-19, from this worktree's kprog/verify/gen.py. Generation verification-tool commit: c6db3ef927932077af2c9cbe7b9507c483d222f9; tree: 4bab618b8750593eaf1f2ca06a03853834558849. Every gen.json records source and compiler identities. The parent shell is PID 1606684, generator PID 1606687. load.sh, PID 1608725, waits for generation.exit, records the shared verification-tool identity at loading, then starts one 3G, two-vCPU guest with two load workers and INNER=/workspaces/kprog-raw/verify-baseline-20261202/inner. It records load.exit. No new checker load has run at this snapshot.
+
+The completed emitted-frame sample, in bytes: post-FTyIru 504; post-MtIuQx 496; post-NJvQpp 496; post-cFmuAG 520; post-fsr1yA 488. These are object-disassembly maximum r10 offsets; checker verdicts remain pending.
+
+Next session: keep the existing generation and load watcher running. Poll generation.log, generation.exit, guest.log and load.exit under the raw directory; count gen/*/gen.json and verdicts/*.json directly because the generator's printed progress waits for input order. After loading, run python3 /workspaces/kprog-raw/xframe9/summarize.py, which first runs vlog.py on the fresh logs. Use a few dozen register/branch lines around each refusal when needed, and record every next first error by request id. Keep post-039emL's existing load. Do not edit or commit the worktree while generation is running: gen.py observes source identity changes and starts a second attempt. The worktree was created at 08:06:31Z; its three-hour TTL ends at 11:06:31Z.
+
+When the cohort gains with no accepted loss, commit the four production paths with plain git commit (including the design sentence) and use wt.sh land xframe9. Otherwise save the candidate with wt.sh drop xframe9 and commit the completed receipt with csub/commit.sh. Update the application counts from all sixty named requests. There is no external runtime blocker at this snapshot; cohort generation, first loads, and the landing decision remain. This session ends at the short-session handoff with its running jobs and worktree preserved.
