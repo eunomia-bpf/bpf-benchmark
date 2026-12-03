@@ -1,0 +1,32 @@
+14256: (63) *(u32 *)(r10 -48) = r1    ; R1=6 R10=fp0 fp-48=mmmm6
+14257: (18) r1 = 0xfffffff8           ; R1=0xfffffff8
+14259: (79) r2 = *(u64 *)(r10 -424)   ; R2=scalar(id=101,smin=umin=umin32=255,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-424=scalar(id=101,smin=umin=umin32=255,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+14260: (5f) r2 &= r1                  ; R1=0xfffffff8 R2=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8))
+14261: (b7) r8 = 0                    ; R8=0
+14262: (79) r3 = *(u64 *)(r10 -80)    ; R3=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-80=map_value(map=process_call_he,ks=4,vs=25632)
+14263: (15) if r2 == 0x0 goto pc+6274         ; R2=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8))
+14264: (b7) r7 = 0                    ; R7=0
+14265: (18) r1 = 0xffff8c67c638d930   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280)
+14267: (07) r1 += 280                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)
+14268: (7b) *(u64 *)(r10 -96) = r1    ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280) R10=fp0 fp-96=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)
+14269: (79) r0 = *(u64 *)(r10 -168)   ; R0=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=umin=umin32=128,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff)) R10=fp0 fp-168=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=umin=umin32=128,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))
+14270: (05) goto pc+15
+14286: (61) r9 = *(u32 *)(r10 -136)   ; R9=6 R10=fp0 fp-136=mmmm6
+14287: (54) w9 &= 255                 ; R9=6
+14288: (bf) r8 = r7                   ; R7=0 R8=0
+14289: (56) if w9 != 0x0 goto pc+11   ; R9=6
+14301: (b4) w1 = 0                    ; R1=0
+14302: (16) if w9 == 0x0 goto pc+467          ; R9=6
+14303: (61) r2 = *(u32 *)(r10 -136)   ; R2=6 R10=fp0 fp-136=mmmm6
+14304: (54) w2 &= 255                 ; R2=6
+14305: (bf) r5 = r0                   ; R0=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=umin=umin32=128,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff)) R5=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=umin=umin32=128,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))
+14306: (56) if w2 != 0x4 goto pc+2    ; R2=6
+14309: (0f) r5 += r8                  ; R5=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=umin=umin32=128,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff)) R8=0
+14310: (79) r9 = *(u64 *)(r10 -152)   ; R9=0 R10=fp0 fp-152=0
+14311: (56) if w2 != 0x1 goto pc+5    ; R2=6
+14317: (79) r2 = *(u64 *)(r5 +0)
+R5 unbounded memory access, make sure to bounds check any such access
+verification time 17485 usec
+stack depth 432
+processed 2976 insns (limit 16777216) max_states_per_insn 4 total_states 133 peak_states 133 mark_read 0
+
