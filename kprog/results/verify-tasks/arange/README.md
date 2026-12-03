@@ -76,3 +76,60 @@ objects before any load. Do not reload the accepted post-7wxpvs and
 post-tPFH2B objects. Trace the Tetragon count definition before classifying
 its arithmetic. Route the two complexity refusals and post-j1Jnx6 with
 their retained evidence. The ten aptr5 requests remain under that task's owner.
+
+## arange2 continuation, 2026-12-03
+
+Session entry was 2/31 accepted; session exit is 2/31 accepted.
+Cilium remains 1/1, Tetragon remains 0/13, and Tracee remains 1/17.
+BCC, Katran and OTel have no named requests in this group.
+Application-wide counts remain with the coordinator census.
+
+Candidate `300a651425e0073f084cc74b7520df18fbb10698` changes pass 2 by +23/-9 lines in
+`kprog/verifier_shaping.py`. It carries the masked halfword tested by
+UBFX/CMP through a uniquely entered taken B.LS edge to its UXTH address,
+including the joins before post-nlZ2UW P 0x2ac0 and post-rBe7PB P 0x1204.
+The equivalent branch, CMP operands and address calculations matched for
+262144 native W inputs. The matcher retained generic lowering at an
+alternate branch entry, a fallthrough entry and an indirect entry.
+
+Four newly generated B objects differed from their latest retained objects
+and each received one first load in a Spark1 KVM guest. post-7wxpvs remained
+accepted (133499 processed, stack 312); post-tPFH2B remained accepted
+(20109 processed, stack 256). post-nlZ2UW now reaches B25955 with
+16777217 processed (stack 416); post-rBe7PB now reaches B14778 with
+16777217 processed (stack 352). Both are processed-instruction-limit
+refusals. A second source representation computing CMP flags from the same
+halfword generated two executable-identical B objects; bsame retained their
+verdicts with zero additional loads. The two accepted programs' generated
+source was identical between these representations.
+
+The candidate gained no accepted request and was saved with `wt.sh drop`.
+Its saved path and hashes are in arange2-manifest.json. The verification
+tool revision was 2bd897813666ac8b475ef08c9d874681cc8c03e8. Both guests
+reported ACENSUS2_GUEST_STATUS:0 and powered down; their kernel Image MD5
+was 065adde5e59bd2c7e5849a33265ac514 on spark-9773. No job remains running.
+The source patches are retained beside the per-generation identities because
+the generation records' source_diff field did not include the shared shaping file.
+
+All 13 Tetragon requests have the same native count instruction windows.
+P 0x3e0 stores 4096 to process_call_heap + 0x550; P 0x4ec reloads the
+mutable map field. Its recorded map shape is type 6, flags 0. The stock
+checker treats the reload as an unconstrained u32 and reaches value 9 at
+B1524. P 0x4f0 subtracts 10 in W arithmetic, producing 0xffffffff.
+P 0x4fc takes the signed error path for 9; P 0x50c still branches to
+0x9f8. The unsigned select at P 0xa04 retains 0xffffff80, and P 0xaf8
+adds that zero-extended count to the buffer_heap_map pointer. B5192 refuses
+this addition after 6862 processed instructions. This is P-side native
+arithmetic for a map reload value admitted by the standard memory model;
+no bound on that reload is established by P's error path. Each request's
+native object hash and instruction evidence are retained in the manifest.
+P and the stock checker remain unchanged. The earlier post-leyAZW P-side
+receipt and the ten aptr5-owned requests keep their retained results.
+
+Next: create a separate complexity task for post-nlZ2UW and post-rBe7PB,
+starting from raw arange/iteration2/gen, iteration2/verdicts, the saved
+candidate, and arange2-evidence.txt.gz. Inspect the repeated string-copy
+paths preceding the instruction-limit locations and their register/tag
+updates. These B objects already have a first verdict; compare any new B
+with bsame before a load. Tetragon's native count evidence is complete;
+its frozen P keeps the recorded refusal.
