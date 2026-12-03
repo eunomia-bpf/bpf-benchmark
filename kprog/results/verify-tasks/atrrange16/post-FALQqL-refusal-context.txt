@@ -1,0 +1,43 @@
+63218: (79) r2 = *(u64 *)(r10 -16)    ; R2=0 R10=fp0 fp-16=0
+63219: (57) r2 &= 16711680            ; R2=0
+63220: (55) if r2 != 0xb0000 goto pc+3        ; R2=0
+63224: (18) r2 = 0xff000000           ; R2=0xff000000
+63226: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+63227: (5f) r3 &= r2                  ; R2=0xff000000 R3=0
+63228: (55) if r3 != 0xb000000 goto pc+5      ; R3=0
+63234: (18) r2 = 0xff00000000         ; R2=0xff00000000
+63236: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+63237: (5f) r3 &= r2                  ; R2=0xff00000000 R3=0
+63238: (18) r2 = 0xb00000000          ; R2=0xb00000000
+63240: (5d) if r3 != r2 goto pc+5     ; R2=0xb00000000 R3=0
+63246: (18) r2 = 0xff0000000000       ; R2=0xff0000000000
+63248: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+63249: (5f) r3 &= r2                  ; R2=0xff0000000000 R3=0
+63250: (18) r2 = 0xb0000000000        ; R2=0xb0000000000
+63252: (5d) if r3 != r2 goto pc+5     ; R2=0xb0000000000 R3=0
+63258: (18) r2 = 0xff000000000000     ; R2=0xff000000000000
+63260: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+63261: (5f) r3 &= r2                  ; R2=0xff000000000000 R3=0
+63262: (18) r2 = 0xb000000000000      ; R2=0xb000000000000
+63264: (5d) if r3 != r2 goto pc+5     ; R2=0xb000000000000 R3=0
+63270: (18) r2 = 0xff00000000000000   ; R2=0xff00000000000000
+63272: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+63273: (5f) r3 &= r2                  ; R2=0xff00000000000000 R3=0
+63274: (18) r2 = 0xb00000000000000    ; R2=0xb00000000000000
+63276: (5d) if r3 != r2 goto pc+5     ; R2=0xb00000000000000 R3=0
+63282: (b4) w2 = 1                    ; R2=1
+63283: (15) if r1 == 0x0 goto pc+1    ; R1=scalar(umin=1)
+63284: (b4) w2 = 0                    ; R2=0
+63285: (b7) r7 = 0                    ; R7=0
+63286: (79) r1 = *(u64 *)(r10 -64)    ; R1=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-64=map_value(map=task_info_map,ks=4,vs=200)
+63287: (79) r3 = *(u64 *)(r10 -104)   ; R3=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-104=map_value(map=config_map,ks=4,vs=272)
+63288: (79) r5 = *(u64 *)(r10 -432)   ; R5=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-432=map_value(map=task_info_map,ks=4,vs=200)
+63289: (7b) *(u64 *)(r10 -64) = r5    ; R5=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-64=map_value(map=task_info_map,ks=4,vs=200)
+63290: (7b) *(u64 *)(r10 -104) = r4   ; R4=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-104=map_value(map=config_map,ks=4,vs=272)
+63291: (15) if r2 == 0x0 goto pc+1    ; R2=0
+63293: (7b) *(u64 *)(r10 -664) = r1
+invalid write to stack R10 off=-664 size=8
+verification time 23334 usec
+stack depth 440
+processed 11769 insns (limit 16777216) max_states_per_insn 0 total_states 1108 peak_states 1108 mark_read 0
+

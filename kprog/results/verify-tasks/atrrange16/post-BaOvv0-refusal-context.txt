@@ -1,0 +1,43 @@
+63530: (63) *(u32 *)(r10 -456) = r1   ; R1=0 R10=fp0 fp-456=????0
+63531: (18) r1 = 0xffff0000060d5f30   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+63533: (79) r2 = *(u64 *)(r1 +0)      ; R1=map_value(map=kprog_unspec,ks=4,vs=8) R2=scalar()
+63534: (b4) w1 = 1                    ; R1=1
+63535: (55) if r2 != 0x0 goto pc+42   ; R2=0
+63536: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+63537: (07) r1 += -48                 ; R1=fp-48
+63538: (b7) r2 = 8                    ; R2=8
+63539: (79) r3 = *(u64 *)(r10 -480)   ; R3=scalar(id=147,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-480=scalar(id=147,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+63540: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-48=mmmmmmmm
+63541: (79) r3 = *(u64 *)(r10 -48)    ; R3=scalar() R10=fp0 fp-48=mmmmmmmm
+63542: (07) r3 += 64                  ; R3=scalar()
+63543: (b4) w1 = 1                    ; R1=1
+63544: (65) if r3 s> 0xffffffff goto pc+33    ; R3=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+63545: (18) r1 = 0xffff0000060d5f30   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+63547: (79) r2 = *(u64 *)(r1 +0)      ; R1=map_value(map=kprog_unspec,ks=4,vs=8) R2=scalar()
+63548: (b4) w1 = 1                    ; R1=1
+63549: (55) if r2 != 0x0 goto pc+28   ; R2=0
+63550: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+63551: (07) r1 += -48                 ; R1=fp-48
+63552: (b7) r2 = 8                    ; R2=8
+63553: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-48=mmmmmmmm
+63554: (b4) w1 = 0                    ; R1=0
+63555: (63) *(u32 *)(r10 -456) = r1   ; R1=0 R10=fp0 fp-456=????0
+63556: (79) r9 = *(u64 *)(r10 -48)    ; R9=scalar() R10=fp0 fp-48=mmmmmmmm
+63557: (b4) w8 = 1                    ; R8=1
+63558: (05) goto pc+19
+63578: (18) r2 = 0xffff000005edb930   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=256)
+63580: (7b) *(u64 *)(r2 +72) = r9     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=256) R9=scalar()
+63581: (56) if w1 != 0x0 goto pc+7    ; R1=0
+63582: (b7) r2 = 0                    ; R2=0
+63583: (26) if w8 > 0x9 goto pc+6     ; R8=1
+63584: (b4) w1 = 1                    ; R1=1
+63585: (6c) w1 <<= w8                 ; R1=2 R8=1
+63586: (54) w1 &= 522                 ; R1=2
+63587: (56) if w1 != 0x0 goto pc+1    ; R1=2
+63589: (bf) r2 = r9                   ; R2=scalar(id=148) R9=scalar(id=148)
+63590: (7b) *(u64 *)(r10 -640) = r2
+invalid write to stack R10 off=-640 size=8
+verification time 28380 usec
+stack depth 480
+processed 11832 insns (limit 16777216) max_states_per_insn 0 total_states 1106 peak_states 1106 mark_read 0
+
