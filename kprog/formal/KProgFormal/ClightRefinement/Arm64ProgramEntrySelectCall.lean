@@ -134,7 +134,7 @@ private theorem args_eval {initial : CC.Mem} (entry : HeaderLocal initial) (le :
     Arm64ProgramEntryAllocation.local_binding initial _ _ _ entry.binding
   exact args_eval_bound _ le m entry.block header
 
-def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none Arm64ProgramFixture.f_arm64_execute_compile
     (Arm64ProgramEntryAllocation.allocation initial).1 le (.Kseq afterSelect k)
 

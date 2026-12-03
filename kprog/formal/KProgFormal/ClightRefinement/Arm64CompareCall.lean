@@ -49,7 +49,7 @@ open Arm64ProgramEntryAllocation (world)
 open Arm64ProgramEntryCompareCall (arguments initialTemps entry_valid)
 
 /-- Actual generic function allocation, retaining the same producer storage. -/
-def allocatedStorage {initial before : CC.Mem} {entry : HeaderLocal initial}
+noncomputable def allocatedStorage {initial before : CC.Mem} {entry : HeaderLocal initial}
     (storage : Storage initial before entry) : Storage initial (Arm64Nop.allocation world before).2 entry :=
   storage.frame (Arm64Nop.entry_frame world before)
 
