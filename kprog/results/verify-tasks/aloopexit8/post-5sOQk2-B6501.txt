@@ -1,0 +1,97 @@
+
+/workspaces/kprog-raw/aloopexit8/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+000000000000ca58 <LBB_END0_1625>:
+; LBB_END0_1625():
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2500
+    6476:	0f 21 00 00 00 00 00 00	r1 += r2
+    6477:	69 11 00 00 00 00 00 00	r1 = *(u16 *)(r1 + 0x0)
+
+000000000000ca70 <LBB_END0_1626>:
+; LBB_END0_1626():
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2500
+    6478:	57 01 00 00 ff ff 00 00	r1 &= 0xffff
+
+000000000000ca78 <LBB_END0_1627>:
+; LBB_END0_1627():
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2504
+    6479:	67 08 00 00 20 00 00 00	r8 <<= 0x20
+    6480:	77 08 00 00 20 00 00 00	r8 >>= 0x20
+    6481:	79 a2 68 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x98)
+    6482:	0f 82 00 00 00 00 00 00	r2 += r8
+    6483:	6b 12 00 00 00 00 00 00	*(u16 *)(r2 + 0x0) = r1
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2507
+    6484:	04 07 00 00 02 00 00 00	w7 += 0x2
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2510
+    6485:	57 04 00 00 01 00 00 00	r4 &= 0x1
+    6486:	79 a8 58 ff 00 00 00 00	r8 = *(u64 *)(r10 - 0xa8)
+    6487:	15 04 01 00 00 00 00 00	if r4 == 0x0 goto +0x1 <LBB_END0_1628>
+    6488:	05 00 dd fe 00 00 00 00	goto -0x123 <LBB_END0_1566>
+
+000000000000cac8 <LBB_END0_1628>:
+; LBB_END0_1628():
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2186
+    6489:	54 05 00 00 ff 00 00 00	w5 &= 0xff
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2359
+    6490:	56 05 05 00 04 00 00 00	if w5 != 0x4 goto +0x5 <LBB_END0_1630>
+
+000000000000cad8 <LBB_END0_1629>:
+; LBB0_1630():
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2359
+    6491:	79 a1 48 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0xb8)
+    6492:	0f 61 00 00 00 00 00 00	r1 += r6
+    6493:	bf 16 00 00 00 00 00 00	r6 = r1
+    6494:	79 a2 c0 fe 00 00 00 00	r2 = *(u64 *)(r10 - 0x140)
+    6495:	05 00 05 00 00 00 00 00	goto +0x5 <LBB_END0_1632>
+
+000000000000cb00 <LBB_END0_1630>:
+; LBB_END0_1630():
+    6496:	79 a2 c0 fe 00 00 00 00	r2 = *(u64 *)(r10 - 0x140)
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2359
+    6497:	56 05 03 00 0a 00 00 00	if w5 != 0xa goto +0x3 <LBB_END0_1632>
+
+000000000000cb10 <LBB_END0_1631>:
+; LBB0_1632():
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2359
+    6498:	79 a1 40 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0xc0)
+    6499:	0f 61 00 00 00 00 00 00	r1 += r6
+    6500:	bf 16 00 00 00 00 00 00	r6 = r1
+
+000000000000cb28 <LBB_END0_1632>:
+; LBB_END0_1632():
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2359
+    6501:	0f 26 00 00 00 00 00 00	r6 += r2
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2362
+    6502:	bf 87 00 00 00 00 00 00	r7 = r8
+    6503:	07 07 00 00 90 63 00 00	r7 += 0x6390
+    6504:	bf 61 00 00 00 00 00 00	r1 = r6
+    6505:	a7 01 00 00 ff ff ff ff	r1 ^= -0x1
+    6506:	77 01 00 00 3f 00 00 00	r1 >>= 0x3f
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2365
+    6507:	15 01 01 00 00 00 00 00	if r1 == 0x0 goto +0x1 <LBB_END0_1633>
+    6508:	06 00 00 00 db 0f 00 00	gotol +0xfdb <LBB_END0_2574>
+
+000000000000cb68 <LBB_END0_1633>:
+; LBB0_1634():
+    6509:	c5 06 5d 00 00 00 00 00	if r6 s< 0x0 goto +0x5d <LBB_END0_1650>
+
+000000000000cb70 <LBB_END0_1634>:
+; LBB0_1635():
+    6510:	b7 00 00 00 de ff ff ff	r0 = -0x22
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2403
+    6511:	15 09 0b 00 00 00 00 00	if r9 == 0x0 goto +0xb <LBB_END0_1638>
+
+000000000000cb80 <LBB_END0_1635>:
+; LBB0_1636():
+    6512:	b7 03 00 00 01 00 00 00	r3 = 0x1
+    6513:	b7 01 00 00 00 00 00 00	r1 = 0x0
+
+000000000000cb90 <LBB_END0_1636>:
+; LBB0_1637():
+    6514:	bf 32 00 00 00 00 00 00	r2 = r3
+; /var/tmp/kprog-tmp/aloopexit8/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-30e9430a7308f3b8b825e51a8c7650606f666ca92365486fe4b633391462b81c-u6hyqqam/generated/trusted_arm64.bpf.c:2403
+    6515:	bf 73 00 00 00 00 00 00	r3 = r7
+    6516:	0f 23 00 00 00 00 00 00	r3 += r2
+    6517:	07 03 00 00 ff ff ff ff	r3 += -0x1

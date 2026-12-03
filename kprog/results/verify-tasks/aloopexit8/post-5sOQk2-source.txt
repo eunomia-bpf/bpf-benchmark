@@ -1,0 +1,37 @@
+2338: arm64_l_ae0:
+2339: 	/* 0xae0: tbnz w2, #2, b9c <generic_kprobe_process_filter+0xb9c> */
+2340: 	ARM64_SIM_A64_TBNZ(ARM64_X2, 2, 0xae0, 0xb9c, arm64_l_b9c);
+2341: arm64_l_ae4:
+2342: 	/* 0xae4: tbnz w2, #1, bac <generic_kprobe_process_filter+0xbac> */
+2343: 	ARM64_SIM_A64_TBNZ(ARM64_X2, 1, 0xae4, 0xbac, arm64_l_bac);
+2344: arm64_l_ae8:
+2345: 	/* 0xae8: tbz w2, #0, af4 <generic_kprobe_process_filter+0xaf4> */
+2346: 	ARM64_SIM_A64_TBZ(ARM64_X2, 0, 0xae8, 0xaf4, arm64_l_af4);
+2347: arm64_l_aec:
+2348: 	/* 0xaec: ldrb w8, [x8, w9, uxtw] */
+2349: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);
+2350: 	goto arm64_l_af0;
+2351: arm64_l_af0:
+2352: 	/* 0xaf0: strb w8, [x22, w9, uxtw] */
+2353: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X22, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);
+2354: arm64_l_af4:
+2355: 	/* 0xaf4: mov w8, #0x6390 */
+2356: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 25488ULL);
+2357: arm64_l_af8:
+2358: 	/* 0xaf8: adds x2, x23, x19 */
+2359: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);
+2360: arm64_l_afc:
+2361: 	/* 0xafc: add x0, x20, x8 */
+2362: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X0, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);
+2363: arm64_l_b00:
+2364: 	/* 0xb00: b.pl b18 <generic_kprobe_process_filter+0xb18> */
+2365: 	ARM64_SIM_A64_JCC(ARM64_COND_PL, 0xb00, 0xb18, arm64_l_b18);
+2366: arm64_l_b04:
+2367: 	/* 0xb04: tbz x2, #63, b28 <generic_kprobe_process_filter+0xb28> */
+2368: 	ARM64_SIM_A64_TBZ(ARM64_X2, 63, 0xb04, 0xb28, arm64_l_b28);
+2369: arm64_l_b08:
+2370: 	/* 0xb08: cmp w24, #0x8 */
+2371: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_IMM, ARM64_X24, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 8ULL);
+2372: arm64_l_b0c:
+2373: 	/* 0xb0c: b.cs bc0 <generic_kprobe_process_filter+0xbc0> */
+2374: 	ARM64_SIM_A64_JCC(ARM64_COND_CS, 0xb0c, 0xbc0, arm64_l_bc0);
