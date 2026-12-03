@@ -22,7 +22,7 @@ TIMEOUT = 7200
 def one(row, out, scratch):
     # No lock and no queue: each task changes the generator in its own worktree and generates there; the shared tree
     # changes only when a task lands its commit. A request whose generator source changed while it ran is generated
-    # once more; gen.json names the source at its start and end.
+    # once more; the first attempt's files stay in attempt-1/ and gen.json names the source at its start and end.
     if os.environ.get('GEN_LOCK_HELD') == '1': return one_unlocked(row, out, scratch)
     for attempt in (1, 2):
         before = source_identity()
@@ -33,7 +33,10 @@ def one(row, out, scratch):
             g = json.loads(gj.read_text()); g.update(source_commit_end=after[0], source_diff_end=after[1], attempt=attempt)
             gj.write_text(json.dumps(g))
         if after == before or attempt == 2: return key, status
-        gj.unlink(missing_ok=True)
+        keep = Path(out) / key / f'attempt-{attempt}'
+        keep.mkdir(exist_ok=True)
+        for f in list((Path(out) / key).iterdir()):
+            if not f.name.startswith('attempt-'): shutil.move(str(f), str(keep / f.name))
 
 def source_identity():
     head = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
