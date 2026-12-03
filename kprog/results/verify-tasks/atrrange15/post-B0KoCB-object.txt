@@ -1,0 +1,38 @@
+
+/workspaces/kprog-raw/atrrange14/gen/arm64_qemu_corpus_19700101_000002_713901-post-B0KoCB/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+000000000007fa48 <LBB_END0_13985>:
+; LBB_END0_13985():
+   65354:	b4 04 00 00 00 00 00 00	w4 = 0x0
+   65355:	c5 01 01 00 00 00 00 00	if r1 s< 0x0 goto +0x1 <LBB_END0_13987>
+
+000000000007fa60 <LBB_END0_13986>:
+; LBB0_13987():
+   65356:	05 00 01 00 00 00 00 00	goto +0x1 <LBB_END0_13988>
+
+000000000007fa68 <LBB_END0_13987>:
+; LBB_END0_13987():
+   65357:	06 00 00 00 a4 c9 00 00	gotol +0xc9a4 <LBB_END0_24752>
+
+000000000007fa70 <LBB_END0_13988>:
+; LBB_END0_13988():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-B0KoCB/cache/.build-94e1bf64fc513b6ba3fff23230a4a06e5c0f6be86983947dc6c2c5788392d661-1zwt153y/generated/trusted_arm64.bpf.c:2680
+   65358:	bf 83 00 00 00 00 00 00	r3 = r8
+   65359:	07 03 00 00 18 00 00 00	r3 += 0x18
+   65360:	bc 62 00 00 00 00 00 00	w2 = w6
+   65361:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+   65362:	7b 4a d8 fd 00 00 00 00	*(u64 *)(r10 - 0x228) = r4
+   65363:	16 02 05 00 0a 00 00 00	if w2 == 0xa goto +0x5 <LBB_END0_13991>
+
+000000000007faa0 <LBB_END0_13989>:
+; LBB0_13990():
+   65364:	bf 31 00 00 00 00 00 00	r1 = r3
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-B0KoCB/cache/.build-94e1bf64fc513b6ba3fff23230a4a06e5c0f6be86983947dc6c2c5788392d661-1zwt153y/generated/trusted_arm64.bpf.c:2680
+   65365:	56 02 06 00 04 00 00 00	if w2 != 0x4 goto +0x6 <LBB_END0_13993>
+
+000000000007fab0 <LBB_END0_13990>:
+; LBB0_13991():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-B0KoCB/cache/.build-94e1bf64fc513b6ba3fff23230a4a06e5c0f6be86983947dc6c2c5788392d661-1zwt153y/generated/trusted_arm64.bpf.c:2683
+   65366:	bf 31 00 00 00 00 00 00	r1 = r3
