@@ -1,0 +1,82 @@
+Native proof P at the rejected B operation:
+    161d:	8b 03                	mov    (%rbx),%eax
+    161f:	a8 02                	test   $0x2,%al
+    1621:	74 05                	je     1628 <trace_security_socket_listen+0x1628>
+    1623:	41 80 4e 5c 02       	orb    $0x2,0x5c(%r14)
+    1628:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    162d:	48 8d 78 3c          	lea    0x3c(%rax),%rdi
+    1631:	49 c7 46 44 00 00 00 	movq   $0x0,0x44(%r14)
+    1638:	00
+    1639:	49 c7 46 3c 00 00 00 	movq   $0x0,0x3c(%r14)
+    1640:	00
+    1641:	be 10 00 00 00       	mov    $0x10,%esi
+    1646:	e8 00 00 00 00       	call   164b <trace_security_socket_listen+0x164b>
+			1647: R_X86_64_PLT32	bpf_get_current_comm-0x4
+    164b:	4d 85 ed             	test   %r13,%r13
+    164e:	79 06                	jns    1656 <trace_security_socket_listen+0x1656>
+    1650:	49 8b 45 00          	mov    0x0(%r13),%rax
+    1654:	eb 02                	jmp    1658 <trace_security_socket_listen+0x1658>
+    1656:	31 c0                	xor    %eax,%eax
+    1658:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    165d:	48 8b 3c 24          	mov    (%rsp),%rdi
+Task-address producer:
+      c4:	ff ff ff ff
+      c8:	49 c7 86 c4 7d 00 00 	movq   $0xffffffffffffffff,0x7dc4(%r14)
+      cf:	ff ff ff ff
+      d3:	e8 00 00 00 00       	call   d8 <trace_security_socket_listen+0xd8>
+			d4: R_X86_64_PLT32	bpf_get_current_task-0x4
+      d8:	49 89 86 d0 7d 00 00 	mov    %rax,0x7dd0(%r14)
+      df:	49 c7 46 08 00 00 00 	movq   $0x0,0x8(%r14)
+      e6:	00
+      e7:	49 c7 46 10 00 00 00 	movq   $0x0,0x10(%r14)
+Task-address producer:
+     168:	e8 00 00 00 00       	call   16d <trace_security_socket_listen+0x16d>
+			169: R_X86_64_PLT32	bpf_get_smp_processor_id-0x4
+     16d:	66 41 89 46 7c       	mov    %ax,0x7c(%r14)
+     172:	e8 00 00 00 00       	call   177 <trace_security_socket_listen+0x177>
+			173: R_X86_64_PLT32	bpf_get_current_task-0x4
+     177:	48 89 c3             	mov    %rax,%rbx
+     17a:	48 83 c0 2c          	add    $0x2c,%rax
+     17e:	48 85 c0             	test   %rax,%rax
+     181:	79 0f                	jns    192 <trace_security_socket_listen+0x192>
+Task-address producer:
+     185:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+     18a:	f7 c1 00 00 20 00    	test   $0x200000,%ecx
+     190:	75 38                	jne    1ca <trace_security_socket_listen+0x1ca>
+     192:	e8 00 00 00 00       	call   197 <trace_security_socket_listen+0x197>
+			193: R_X86_64_PLT32	bpf_get_current_task_btf-0x4
+     197:	48 89 c7             	mov    %rax,%rdi
+     19a:	e8 00 00 00 00       	call   19f <trace_security_socket_listen+0x19f>
+			19b: R_X86_64_PLT32	bpf_task_pt_regs-0x4
+     19f:	48 83 c0 78          	add    $0x78,%rax
+Task-address producer:
+    156d:	8b 0a                	mov    (%rdx),%ecx
+    156f:	41 89 4e 20          	mov    %ecx,0x20(%r14)
+    1573:	4c 89 6c 24 10       	mov    %r13,0x10(%rsp)
+    1578:	41 89 46 38          	mov    %eax,0x38(%r14)
+    157c:	4c 8d ab 70 0d 00 00 	lea    0xd70(%rbx),%r13
+    1583:	4c 89 e8             	mov    %r13,%rax
+    1586:	48 85 c0             	test   %rax,%rax
+    1589:	79 05                	jns    1590 <trace_security_socket_listen+0x1590>
+    158b:	48 8b 08             	mov    (%rax),%rcx
+Last RBX definitions before the direct read:
+    12e9:	48 c7 07 00 00 00 00 	movq   $0x0,(%rdi)
+    12f0:	41 0f b7 9e 8a 7d 00 	movzwl 0x7d8a(%r14),%ebx
+    12f7:	00
+    12f8:	48 81 fb ff 7c 00 00 	cmp    $0x7cff,%rbx
+    12ff:	77 64                	ja     1365 <trace_security_socket_listen+0x1365>
+    1356:	41 fe 86 88 00 00 00 	incb   0x88(%r14)
+    135d:	eb 06                	jmp    1365 <trace_security_socket_listen+0x1365>
+    135f:	c7 07 00 00 00 00    	movl   $0x0,(%rdi)
+    1365:	49 8b 9e d0 7d 00 00 	mov    0x7dd0(%r14),%rbx
+    136c:	48 8d 8b 30 0b 00 00 	lea    0xb30(%rbx),%rcx
+    160c:	eb 02                	jmp    1610 <trace_security_socket_listen+0x1610>
+    160e:	31 c0                	xor    %eax,%eax
+    1610:	49 89 46 68          	mov    %rax,0x68(%r14)
+    1614:	48 83 c3 10          	add    $0x10,%rbx
+    1618:	48 85 db             	test   %rbx,%rbx
+    160e:	31 c0                	xor    %eax,%eax
+    1610:	49 89 46 68          	mov    %rax,0x68(%r14)
+    1614:	48 83 c3 10          	add    $0x10,%rbx
+    1618:	48 85 db             	test   %rbx,%rbx
+    161b:	79 0b                	jns    1628 <trace_security_socket_listen+0x1628>

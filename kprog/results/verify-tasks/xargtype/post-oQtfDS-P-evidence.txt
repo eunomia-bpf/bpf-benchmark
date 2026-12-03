@@ -1,0 +1,34 @@
+Native proof P at the rejected B operation:
+     c55:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+     c5c:	00
+     c5d:	48 8b 41 70          	mov    0x70(%rcx),%rax
+     c61:	48 83 c0 18          	add    $0x18,%rax
+     c65:	31 db                	xor    %ebx,%ebx
+     c67:	48 85 c0             	test   %rax,%rax
+     c6a:	79 05                	jns    c71 <trace_security_socket_bind+0xc71>
+     c6c:	4c 8b 20             	mov    (%rax),%r12
+     c6f:	eb 03                	jmp    c74 <trace_security_socket_bind+0xc74>
+     c71:	45 31 e4             	xor    %r12d,%r12d
+     c74:	48 8b 69 68          	mov    0x68(%rcx),%rbp
+     c78:	48 89 e8             	mov    %rbp,%rax
+     c7b:	48 85 c0             	test   %rax,%rax
+     c7e:	0f 89 21 0d 00 00    	jns    19a5 <trace_security_socket_bind+0x19a5>
+     c84:	48 8b 49 60          	mov    0x60(%rcx),%rcx
+     c88:	44 0f b7 28          	movzwl (%rax),%r13d
+     c8c:	66 41 83 fd 0a       	cmp    $0xa,%r13w
+     c91:	0f 87 0e 0d 00 00    	ja     19a5 <trace_security_socket_bind+0x19a5>
+     c97:	48 89 4c 24 18       	mov    %rcx,0x18(%rsp)
+     c9c:	45 0f b7 fd          	movzwl %r13w,%r15d
+P obtains raw arguments from the kprobe register context:
+     c55:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+     c5c:	00
+     c5d:	48 8b 41 70          	mov    0x70(%rcx),%rax
+     c61:	48 83 c0 18          	add    $0x18,%rax
+     c65:	31 db                	xor    %ebx,%ebx
+     c67:	48 85 c0             	test   %rax,%rax
+     c6f:	eb 03                	jmp    c74 <trace_security_socket_bind+0xc74>
+     c71:	45 31 e4             	xor    %r12d,%r12d
+     c74:	48 8b 69 68          	mov    0x68(%rcx),%rbp
+     c78:	48 89 e8             	mov    %rbp,%rax
+     c7b:	48 85 c0             	test   %rax,%rax
+     c7e:	0f 89 21 0d 00 00    	jns    19a5 <trace_security_socket_bind+0x19a5>

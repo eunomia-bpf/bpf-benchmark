@@ -1,0 +1,5 @@
+Original frozen native instruction:
+    178b:	49 8b 45 00          	mov    0x0(%r13),%rax
+Proof-linked instruction:
+    1787:	49 8b 45 00          	mov    0x0(%r13),%rax
+P stores bpf_get_current_task result at event_data_map+0x7dd0, reloads it, adds 0xd70, then directly reads it after a sign test.

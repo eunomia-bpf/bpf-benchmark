@@ -1,0 +1,5 @@
+Original frozen native instruction:
+     c9e:	0f b7 00             	movzwl (%rax),%eax
+Proof-linked instruction:
+     c9e:	0f b7 00             	movzwl (%rax),%eax
+P reads argument from kprobe context+0x70, adds 4, then directly reads 16 bits after a sign test.

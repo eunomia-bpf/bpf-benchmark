@@ -1,0 +1,35 @@
+   60694:	w4 = 0x0
+
+00000000000768b8 <LBB0_3267>:
+; LBB0_3267():
+; /var/tmp/kprog-tmp/xargtype/x86_kvm_corpus_20261201_143829_608812-post-lMhRCh/cache/.build-008628b3748a174d28265171f9ce92b7357290c9ed5283fb1145f8646da3ce22-ieajj51u/generated/trusted_x86.bpf.c:2407
+   60695:	if w4 == 0x0 goto +0x1b8 <LBB0_3405>
+   60696:	w4 = w2
+   60697:	w4 &= 0xff
+   60698:	r5 = r3
+   60699:	if w4 != 0x4 goto +0x4 <LBB0_3270>
+   60700:	r5 = 0x0 ll
+   60702:	r5 += 0x108
+   60703:	r5 += r3
+
+0000000000076900 <LBB0_3270>:
+; LBB0_3270():
+; /var/tmp/kprog-tmp/xargtype/x86_kvm_corpus_20261201_143829_608812-post-lMhRCh/cache/.build-008628b3748a174d28265171f9ce92b7357290c9ed5283fb1145f8646da3ce22-ieajj51u/generated/trusted_x86.bpf.c:2407
+   60704:	if w4 != 0x1 goto +0x2 <LBB0_3272>
+   60705:	r4 = *(u16 *)(r5 + 0x0)
+   60706:	goto +0x2 <LBB0_3273>
+
+0000000000076918 <LBB0_3272>:
+; LBB0_3272():
+; /var/tmp/kprog-worktrees/kprog-xargtype/kprog/x86/../formal/generated/x86_mem_access.h:41
+   60707:	r4 = *(u16 *)(r5 + 0x0)
+; /var/tmp/kprog-worktrees/kprog-xargtype/kprog/x86/../formal/generated/x86_mem_access.h:42
+   60708:	r4 &= 0xffff
+
+2404: 	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 96ULL);
+2405: x86_l_c9e:
+2406: 	/* 0xc9e: movzx  eax,WORD PTR [rax] */
+2407: 	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);
+2408: x86_l_ca1:
+2409: 	/* 0xca1: movsx  ecx,ax */
+2410: 	X86_SIM_RUN_OP(X86_OP_MOVSX_REG, X86_RCX, X86_RAX, X86_WIDTH_32, X86_WIDTH_16, 0);

@@ -1,0 +1,5 @@
+Original frozen native instruction:
+     c84:	44 0f b7 28          	movzwl (%rax),%r13d
+Proof-linked instruction:
+     c88:	44 0f b7 28          	movzwl (%rax),%r13d
+P reads argument from kprobe context+0x68, then directly reads 16 bits after a sign test.

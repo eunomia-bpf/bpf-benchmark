@@ -1,0 +1,49 @@
+   92035:	*(u64 *)(r10 - 0x20) = r1
+   92036:	*(u64 *)(r10 - 0x110) = 0x0
+
+00000000000b3c28 <LBB0_27413>:
+; LBB0_27413():
+; /var/tmp/kprog-tmp/xargtype/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/cache/.build-0903cb22a8fc760970030e314f254c77b466d7adc35953623b089251023782f8-x3sb3xrs/generated/trusted_x86.bpf.c:4257
+   92037:	r1 = 0x0 ll
+   92039:	r5 = *(u64 *)(r1 + 0x0)
+   92040:	r2 = 0x0
+   92041:	r3 = *(u64 *)(r10 - 0x150)
+; /var/tmp/kprog-tmp/xargtype/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/cache/.build-0903cb22a8fc760970030e314f254c77b466d7adc35953623b089251023782f8-x3sb3xrs/generated/trusted_x86.bpf.c:4263
+   92042:	if r3 s> -0x1 goto +0x7 <LBB0_27418>
+; /var/tmp/kprog-tmp/xargtype/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/cache/.build-0903cb22a8fc760970030e314f254c77b466d7adc35953623b089251023782f8-x3sb3xrs/generated/trusted_x86.bpf.c:4266
+   92043:	r1 = *(u64 *)(r1 + 0x0)
+   92044:	r1 &= 0x1
+   92045:	r2 = r0
+   92046:	if r1 == 0x0 goto +0x1 <LBB0_27416>
+   92047:	r2 = 0x0
+
+00000000000b3c80 <LBB0_27416>:
+; LBB0_27416():
+; /var/tmp/kprog-tmp/xargtype/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/cache/.build-0903cb22a8fc760970030e314f254c77b466d7adc35953623b089251023782f8-x3sb3xrs/generated/trusted_x86.bpf.c:4266
+   92048:	if r1 != 0x0 goto +0x1 <LBB0_27418>
+; /var/tmp/kprog-worktrees/kprog-xargtype/kprog/x86/../formal/generated/x86_mem_access.h:59
+   92049:	r2 = *(u64 *)(r3 + 0x0)
+
+00000000000b3c90 <LBB0_27418>:
+; LBB0_27418():
+4254: 	X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, 0, 16ULL);
+4255: x86_l_1646:
+4256: 	/* 0x1646: call   164b <trace_security_socket_listen+0x164b> */
+4257: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_comm);
+4258: x86_l_164b:
+4259: 	/* 0x164b: test   r13,r13 */
+4260: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_64, 0, 0);
+4260: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_64, 0, 0);
+4261: x86_l_164e:
+4262: 	/* 0x164e: jns    1656 <trace_security_socket_listen+0x1656> */
+4263: 	X86_SIM_X86_JCC(X86_CC_NS, 0x164e, 0x1656, x86_l_1656);
+4264: x86_l_1650:
+4265: 	/* 0x1650: mov    rax,QWORD PTR [r13+0x0] */
+4266: 	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);
+4263: 	X86_SIM_X86_JCC(X86_CC_NS, 0x164e, 0x1656, x86_l_1656);
+4264: x86_l_1650:
+4265: 	/* 0x1650: mov    rax,QWORD PTR [r13+0x0] */
+4266: 	X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);
+4267: x86_l_1654:
+4268: 	/* 0x1654: jmp    1658 <trace_security_socket_listen+0x1658> */
+4269: 	X86_SIM_X86_JMP(0x1654, 0x1658, x86_l_1658);

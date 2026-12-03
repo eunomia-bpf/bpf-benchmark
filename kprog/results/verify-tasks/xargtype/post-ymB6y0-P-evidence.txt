@@ -1,0 +1,92 @@
+Native proof P at the rejected B operation:
+    1754:	8b 03                	mov    (%rbx),%eax
+    1756:	a8 02                	test   $0x2,%al
+    1758:	74 05                	je     175f <trace_security_socket_setsockopt+0x175f>
+    175a:	41 80 4e 5c 02       	orb    $0x2,0x5c(%r14)
+    175f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    1764:	48 8d 78 3c          	lea    0x3c(%rax),%rdi
+    1768:	49 c7 46 44 00 00 00 	movq   $0x0,0x44(%r14)
+    176f:	00
+    1770:	49 c7 46 3c 00 00 00 	movq   $0x0,0x3c(%r14)
+    1777:	00
+    1778:	be 10 00 00 00       	mov    $0x10,%esi
+    177d:	e8 00 00 00 00       	call   1782 <trace_security_socket_setsockopt+0x1782>
+			177e: R_X86_64_PLT32	bpf_get_current_comm-0x4
+    1782:	4d 85 ed             	test   %r13,%r13
+    1785:	79 06                	jns    178d <trace_security_socket_setsockopt+0x178d>
+    1787:	49 8b 45 00          	mov    0x0(%r13),%rax
+    178b:	eb 02                	jmp    178f <trace_security_socket_setsockopt+0x178f>
+    178d:	31 c0                	xor    %eax,%eax
+    178f:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    1794:	48 83 c0 08          	add    $0x8,%rax
+Task-address producer:
+      bb:	ff ff ff ff
+      bf:	49 c7 86 c4 7d 00 00 	movq   $0xffffffffffffffff,0x7dc4(%r14)
+      c6:	ff ff ff ff
+      ca:	e8 00 00 00 00       	call   cf <trace_security_socket_setsockopt+0xcf>
+			cb: R_X86_64_PLT32	bpf_get_current_task-0x4
+      cf:	49 89 86 d0 7d 00 00 	mov    %rax,0x7dd0(%r14)
+      d6:	49 c7 46 08 00 00 00 	movq   $0x0,0x8(%r14)
+      dd:	00
+      de:	49 c7 46 10 00 00 00 	movq   $0x0,0x10(%r14)
+Task-address producer:
+     15f:	e8 00 00 00 00       	call   164 <trace_security_socket_setsockopt+0x164>
+			160: R_X86_64_PLT32	bpf_get_smp_processor_id-0x4
+     164:	66 41 89 46 7c       	mov    %ax,0x7c(%r14)
+     169:	e8 00 00 00 00       	call   16e <trace_security_socket_setsockopt+0x16e>
+			16a: R_X86_64_PLT32	bpf_get_current_task-0x4
+     16e:	48 89 c3             	mov    %rax,%rbx
+     171:	48 83 c0 2c          	add    $0x2c,%rax
+     175:	48 85 c0             	test   %rax,%rax
+     178:	79 0f                	jns    189 <trace_security_socket_setsockopt+0x189>
+Task-address producer:
+     17c:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+     181:	f7 c1 00 00 20 00    	test   $0x200000,%ecx
+     187:	75 38                	jne    1c1 <trace_security_socket_setsockopt+0x1c1>
+     189:	e8 00 00 00 00       	call   18e <trace_security_socket_setsockopt+0x18e>
+			18a: R_X86_64_PLT32	bpf_get_current_task_btf-0x4
+     18e:	48 89 c7             	mov    %rax,%rdi
+     191:	e8 00 00 00 00       	call   196 <trace_security_socket_setsockopt+0x196>
+			192: R_X86_64_PLT32	bpf_task_pt_regs-0x4
+     196:	48 83 c0 78          	add    $0x78,%rax
+Task-address producer:
+     c6c:	89 44 24 14          	mov    %eax,0x14(%rsp)
+     c70:	8b 41 60             	mov    0x60(%rcx),%eax
+     c73:	89 44 24 1c          	mov    %eax,0x1c(%rsp)
+     c77:	e8 00 00 00 00       	call   c7c <trace_security_socket_setsockopt+0xc7c>
+			c78: R_X86_64_PLT32	bpf_get_current_task_btf-0x4
+     c7c:	48 89 c7             	mov    %rax,%rdi
+     c7f:	e8 00 00 00 00       	call   c84 <trace_security_socket_setsockopt+0xc84>
+			c80: R_X86_64_PLT32	bpf_task_pt_regs-0x4
+     c84:	41 8b 4e 74          	mov    0x74(%r14),%ecx
+Task-address producer:
+    16a2:	79 02                	jns    16a6 <trace_security_socket_setsockopt+0x16a6>
+    16a4:	8b 0a                	mov    (%rdx),%ecx
+    16a6:	41 89 4e 20          	mov    %ecx,0x20(%r14)
+    16aa:	41 89 46 38          	mov    %eax,0x38(%r14)
+    16ae:	4c 8d ab 70 0d 00 00 	lea    0xd70(%rbx),%r13
+    16b5:	4c 89 e8             	mov    %r13,%rax
+    16b8:	48 85 c0             	test   %rax,%rax
+    16bb:	79 05                	jns    16c2 <trace_security_socket_setsockopt+0x16c2>
+    16bd:	48 8b 08             	mov    (%rax),%rcx
+Last RBX definitions before the direct read:
+    134f:	00
+    1350:	41 0f b7 9e 8a 7d 00 	movzwl 0x7d8a(%r14),%ebx
+    1357:	00
+    1358:	48 81 fb ff 7c 00 00 	cmp    $0x7cff,%rbx
+    135f:	0f 87 37 01 00 00    	ja     149c <trace_security_socket_setsockopt+0x149c>
+    148d:	48 c7 47 08 00 00 00 	movq   $0x0,0x8(%rdi)
+    1494:	00
+    1495:	48 c7 07 00 00 00 00 	movq   $0x0,(%rdi)
+    149c:	49 8b 9e d0 7d 00 00 	mov    0x7dd0(%r14),%rbx
+    14a3:	48 8d 8b 30 0b 00 00 	lea    0xb30(%rbx),%rcx
+    1740:	31 c0                	xor    %eax,%eax
+    1742:	4c 8b 7c 24 08       	mov    0x8(%rsp),%r15
+    1747:	49 89 46 68          	mov    %rax,0x68(%r14)
+    174b:	48 83 c3 10          	add    $0x10,%rbx
+    174f:	48 85 db             	test   %rbx,%rbx
+    1742:	4c 8b 7c 24 08       	mov    0x8(%rsp),%r15
+    1747:	49 89 46 68          	mov    %rax,0x68(%r14)
+    174b:	48 83 c3 10          	add    $0x10,%rbx
+    174f:	48 85 db             	test   %rbx,%rbx
+    1752:	79 0b                	jns    175f <trace_security_socket_setsockopt+0x175f>
