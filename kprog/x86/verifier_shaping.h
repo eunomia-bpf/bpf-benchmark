@@ -7,6 +7,18 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
     __u8 dst, __u8 base, __u8 memory_width, __u8 write_width, __u8 shift,
     __u8 sign_extend, __u32 aux, __s64 displacement)
 {
+    /* Pass 2: a STACK register already carries its native arena offset.
+     * Keep that scalar through the existing read and lifetime observation. */
+    if (base != X86_RSP && KPROG_X86_REG_PRESENT(base) &&
+        X86_SIM_L_REG_TAG(base) == X86_SIM_TAG_STACK &&
+        memory_width == X86_WIDTH_8 && write_width == X86_WIDTH_32 &&
+        !shift && !sign_extend) {
+        __s64 offset = (__s64)((__u64)(long)X86_SIM_L_REG_VALUE(base) +
+            (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement));
+        __u64 value = X86_SIM_L_STACK_READ(offset, X86_WIDTH_8);
+        X86_SIM_L_WRITE_REG_WIDTH(dst, value, X86_WIDTH_32);
+        return 1;
+    }
     if (base == X86_RSP || !KPROG_X86_REG_PRESENT(base) ||
         X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR)
         return 0;
