@@ -1,0 +1,41 @@
+{
+  "reason": "Arm64 definitions identical after rebase; finish additional checks on the seven accepted candidates before task-worktree TTL.",
+  "processes": [
+    {
+      "pid": 2599726,
+      "ppid": 1,
+      "state": "S",
+      "command": "bash /workspaces/kprog-raw/aptr/generate-rebased5.sh "
+    },
+    {
+      "pid": 2599728,
+      "ppid": 2599726,
+      "state": "S",
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/aptr/rebased5.tsv /workspaces/kprog-raw/aptr/rebased5 /var/tmp/kprog-tmp/aptr/rebased5 2 "
+    },
+    {
+      "pid": 2613798,
+      "ppid": 2599728,
+      "state": "S",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-aptr/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-BGQq50/generated/request.native.o trace_ret_kernel_write /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-BGQq50/metadata.json /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/generated /var/tmp/kprog-worktrees/kprog-aptr/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache "
+    },
+    {
+      "pid": 2613896,
+      "ppid": 2613798,
+      "state": "R",
+      "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-aptr/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /var/tmp/kprog-worktrees/kprog-aptr/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-aptr/vendor/libbpf/src --sysroot=/var/tmp/kprog-worktrees/kprog-aptr/.cache/qemu-arm64-root -I /var/tmp/kprog-worktrees/kprog-aptr/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-5ee384652dc329621bb8435ac4a51d93b84a22900fa93dc8d150fc6453afbfcc-yaisze23/generated/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-5ee384652dc329621bb8435ac4a51d93b84a22900fa93dc8d150fc6453afbfcc-yaisze23/generated/trusted_arm64.bpf.frontend.bc "
+    },
+    {
+      "pid": 2615900,
+      "ppid": 2599728,
+      "state": "S",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-aptr/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-BiOXhs/generated/request.native.o tracepoint__sched__sched_process_fork /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-BiOXhs/metadata.json /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BiOXhs/generated /var/tmp/kprog-worktrees/kprog-aptr/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BiOXhs/cache "
+    },
+    {
+      "pid": 2615936,
+      "ppid": 2615900,
+      "state": "R",
+      "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-aptr/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /var/tmp/kprog-worktrees/kprog-aptr/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-aptr/vendor/libbpf/src --sysroot=/var/tmp/kprog-worktrees/kprog-aptr/.cache/qemu-arm64-root -I /var/tmp/kprog-worktrees/kprog-aptr/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BiOXhs/cache/.build-d52cf3d99cf84875e857dad4239a834ce2a9ea5d3b64863448a754488f719745-sj43y05f/generated/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/aptr/rebased5/arm64_qemu_corpus_19700101_000002_713901-post-BiOXhs/cache/.build-d52cf3d99cf84875e857dad4239a834ce2a9ea5d3b64863448a754488f719745-sj43y05f/generated/trusted_arm64.bpf.frontend.bc "
+    }
+  ]
+}
