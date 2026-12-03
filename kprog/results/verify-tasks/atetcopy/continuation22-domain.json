@@ -1,0 +1,75 @@
+{
+  "task": "atetcopy22",
+  "request": "post-3zovZd",
+  "application": "tetragon",
+  "source_commit": "aebe041db10f8677a5a3a132cdb2032ecc9f23b4",
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "build_config_sha256": "29ec41dbd9a2c91e46dfd8b2fd5ad649fa0710fcafa80c67593ed406ba64e680",
+  "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "spark1_Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "spark1_Image_path": "/home/yunwei37/kprog-arm64/Image",
+  "live_image_check": "read-only SHA-256 comparison",
+  "config": {
+    "VA_BITS": 48,
+    "page_shift": 12,
+    "KASAN": false,
+    "SMP": true
+  },
+  "map_shape": {
+    "map_type": 6,
+    "key_size": 4,
+    "value_size": 25632,
+    "max_entries": 1
+  },
+  "allocation_path": [
+    "percpu_array_map_lookup_elem: this_cpu_ptr(array->pptrs[index])",
+    "bpf_array_alloc_percpu -> bpf_map_alloc_percpu -> __alloc_percpu_gfp",
+    "embedded first chunk: memblock virtual linear map",
+    "dynamic chunk: pcpu_get_vm_areas, VMALLOC_START..VMALLOC_END"
+  ],
+  "domain": {
+    "base_min": "0xffff000000000000",
+    "base_max": "0xffffffffbfffffff",
+    "base_max_reason": "linear PAGE_END is -2^47; VMALLOC_END is below VMEMMAP_END=-1GiB",
+    "offset_min": 0,
+    "offset_max": 16383,
+    "adds_immediate": 144,
+    "result_min": "0xffff000000000090",
+    "result_max": "0xffffffffc000408e",
+    "NZCV": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "PL": false,
+    "TBZ_bit63_taken": false
+  },
+  "domain_scope": "target nonnull allocated map-value base plus this bounded offset; not every value carrying MAP_VALUE after arbitrary arithmetic",
+  "P_sha256": "036a4d7f10fec9af354797f2daf68c7847db5f3171723b63cb532a9a812f8c06",
+  "native_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f",
+  "metadata_sha256": "05ceccf6da6bdaa2fe9fd5bd8b70e124688fa7115e531785593cd0032c4d52cf",
+  "retained_load_verification_tool_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "current_verification_tool_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "retained_refusal": {
+    "B_index": 4142,
+    "processed": 17209,
+    "stack": 392,
+    "refusal": "R1 bitwise operator ^= on pointer prohibited"
+  },
+  "new_generations": 0,
+  "new_loads": 0,
+  "counts_before": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 16
+    }
+  },
+  "counts_after": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 16
+    }
+  },
+  "classification": "translation limitation; no P-side safety classification"
+}

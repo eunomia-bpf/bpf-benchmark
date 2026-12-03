@@ -1,0 +1,181 @@
+arch/arm64/include/asm/memory.h
+37:  * PAGE_OFFSET - the virtual address of the start of the linear map, at the
+38:  *               start of the TTBR1 address space.
+39:  * PAGE_END - the end of the linear map, where all other kernel mappings begin.
+40:  * KIMAGE_VADDR - the virtual address of the start of the kernel image.
+41:  * VA_BITS - the maximum number of bits for virtual addresses.
+42:  */
+43: #define VA_BITS			(CONFIG_ARM64_VA_BITS)
+44: #define _PAGE_OFFSET(va)	(-(UL(1) << (va)))
+45: #define PAGE_OFFSET		(_PAGE_OFFSET(VA_BITS))
+46: #define KIMAGE_VADDR		(MODULES_END)
+47: #define MODULES_END		(MODULES_VADDR + MODULES_VSIZE)
+48: #define MODULES_VADDR		(_PAGE_END(VA_BITS_MIN))
+49: #define MODULES_VSIZE		(SZ_2G)
+50: #define VMEMMAP_START		(VMEMMAP_END - VMEMMAP_SIZE)
+51: #define VMEMMAP_END		(-UL(SZ_1G))
+52: #define PCI_IO_START		(VMEMMAP_END + SZ_8M)
+53: #define PCI_IO_END		(PCI_IO_START + PCI_IO_SIZE)
+54: #define FIXADDR_TOP		(-UL(SZ_8M))
+55: 
+56: #if VA_BITS > 48
+57: #ifdef CONFIG_ARM64_16K_PAGES
+58: #define VA_BITS_MIN		(47)
+59: #else
+60: #define VA_BITS_MIN		(48)
+61: #endif
+62: #else
+63: #define VA_BITS_MIN		(VA_BITS)
+64: #endif
+65: 
+66: #define _PAGE_END(va)		(-(UL(1) << ((va) - 1)))
+
+arch/arm64/include/asm/pgtable.h
+18:  * VMALLOC range.
+19:  *
+20:  * VMALLOC_START: beginning of the kernel vmalloc space
+21:  * VMALLOC_END: extends to the available space below vmemmap
+22:  */
+23: #define VMALLOC_START		(MODULES_END)
+24: #if VA_BITS == VA_BITS_MIN
+25: #define VMALLOC_END		(VMEMMAP_START - SZ_8M)
+26: #else
+27: #define VMEMMAP_UNUSED_NPAGES	((_PAGE_OFFSET(vabits_actual) - PAGE_OFFSET) >> PAGE_SHIFT)
+28: #define VMALLOC_END		(VMEMMAP_START + VMEMMAP_UNUSED_NPAGES * sizeof(struct page) - SZ_8M)
+29: #endif
+
+kernel/bpf/arraymap.c
+31: }
+32: 
+33: static int bpf_array_alloc_percpu(struct bpf_array *array)
+34: {
+35: 	void __percpu *ptr;
+36: 	int i;
+37: 
+38: 	for (i = 0; i < array->map.max_entries; i++) {
+39: 		ptr = bpf_map_alloc_percpu(&array->map, array->elem_size, 8,
+40: 					   GFP_USER | __GFP_NOWARN);
+41: 		if (!ptr) {
+42: 			bpf_array_free_percpu(array);
+43: 			return -ENOMEM;
+44: 		}
+45: 		array->pptrs[i] = ptr;
+46: 		cond_resched();
+47: 	}
+48: 
+
+kernel/bpf/arraymap.c
+253: static void *percpu_array_map_lookup_elem(struct bpf_map *map, void *key)
+254: {
+255: 	struct bpf_array *array = container_of(map, struct bpf_array, map);
+256: 	u32 index = *(u32 *)key;
+257: 
+258: 	if (unlikely(index >= array->map.max_entries))
+259: 		return NULL;
+260: 
+261: 	return this_cpu_ptr(array->pptrs[index & array->index_mask]);
+262: }
+
+kernel/bpf/syscall.c
+577: void __percpu *bpf_map_alloc_percpu(const struct bpf_map *map, size_t size,
+578: 				    size_t align, gfp_t flags)
+579: {
+580: 	struct mem_cgroup *memcg, *old_memcg;
+581: 	void __percpu *ptr;
+582: 
+583: 	bpf_map_memcg_enter(map, &old_memcg, &memcg);
+584: 	ptr = __alloc_percpu_gfp(size, align, flags | __GFP_ACCOUNT);
+585: 	bpf_map_memcg_exit(old_memcg, memcg);
+586: 
+587: 	return ptr;
+588: }
+
+mm/percpu-vm.c
+333: static struct pcpu_chunk *pcpu_create_chunk(gfp_t gfp)
+334: {
+335: 	struct pcpu_chunk *chunk;
+336: 	struct vm_struct **vms;
+337: 
+338: 	chunk = pcpu_alloc_chunk(gfp);
+339: 	if (!chunk)
+340: 		return NULL;
+341: 
+342: 	vms = pcpu_get_vm_areas(pcpu_group_offsets, pcpu_group_sizes,
+343: 				pcpu_nr_groups, pcpu_atom_size);
+344: 	if (!vms) {
+345: 		pcpu_free_chunk(chunk);
+346: 		return NULL;
+347: 	}
+348: 
+349: 	chunk->data = vms;
+350: 	chunk->base_addr = vms[0]->addr - pcpu_group_offsets[0];
+351: 
+
+mm/percpu.c
+2947: static void * __init pcpu_fc_alloc(unsigned int cpu, size_t size, size_t align,
+2948: 				   pcpu_fc_cpu_to_node_fn_t cpu_to_nd_fn)
+2949: {
+2950: 	const unsigned long goal = __pa(MAX_DMA_ADDRESS);
+2951: #ifdef CONFIG_NUMA
+2952: 	int node = NUMA_NO_NODE;
+2953: 	void *ptr;
+2954: 
+2955: 	if (cpu_to_nd_fn)
+2956: 		node = cpu_to_nd_fn(cpu);
+2957: 
+2958: 	if (node == NUMA_NO_NODE || !node_online(node) || !NODE_DATA(node)) {
+2959: 		ptr = memblock_alloc_from(size, align, goal);
+2960: 		pr_info("cpu %d has no node %d or node-local memory\n",
+2961: 			cpu, node);
+2962: 		pr_debug("per cpu data for cpu%d %zu bytes at 0x%llx\n",
+2963: 			 cpu, size, (u64)__pa(ptr));
+2964: 	} else {
+2965: 		ptr = memblock_alloc_try_nid(size, align, goal,
+2966: 					     MEMBLOCK_ALLOC_ACCESSIBLE,
+2967: 					     node);
+2968: 
+2969: 		pr_debug("per cpu data for cpu%d %zu bytes on node%d at 0x%llx\n",
+2970: 			 cpu, size, node, (u64)__pa(ptr));
+2971: 	}
+2972: 	return ptr;
+2973: #else
+2974: 	return memblock_alloc_from(size, align, goal);
+2975: #endif
+
+mm/percpu.c
+3304: void __init setup_per_cpu_areas(void)
+3305: {
+3306: 	unsigned long delta;
+3307: 	unsigned int cpu;
+3308: 	int rc;
+3309: 
+3310: 	/*
+3311: 	 * Always reserve area for module percpu variables.  That's
+3312: 	 * what the legacy allocator did.
+3313: 	 */
+3314: 	rc = pcpu_embed_first_chunk(PERCPU_MODULE_RESERVE, PERCPU_DYNAMIC_RESERVE,
+3315: 				    PAGE_SIZE, NULL, NULL);
+3316: 	if (rc < 0)
+3317: 		panic("Failed to initialize percpu areas.");
+3318: 
+3319: 	delta = (unsigned long)pcpu_base_addr - (unsigned long)__per_cpu_start;
+3320: 	for_each_possible_cpu(cpu)
+3321: 		__per_cpu_offset[cpu] = delta + pcpu_unit_offsets[cpu];
+3322: }
+3323: #endif	/* CONFIG_HAVE_SETUP_PER_CPU_AREA */
+
+kprog/arm64/arm64_sim_local_bpf.h
+1944: 		__u8 __a64_alu_src_tag = ARM64_SIM_L_REG_TAG(SRC);        \
+1945: 		ARM64_SIM_L_VALUE(__u64, __a64_alu_result, KPROG_ALU64_RESULT, __a64_alu_op, __a64_alu_lhs,   \
+
+kprog/arm64/arm64_sim_local_bpf.h
+1969: 		else \
+1970: 		if (KPROG_ARM64_ALU_USE_POINTER(__a64_alu_width,           \
+1971: 			__a64_alu_op, (DST) == ARM64_SP,                    \
+1972: 			__a64_alu_src_tag == ARM64_SIM_TAG_SCALAR))         \
+1973: 			ARM64_SIM_L_WRITE_REG_PTR_TAG((DST),              \
+1974: 				KPROG_PTR_ADD64_BITS(                      \
+1975: 					ARM64_SIM_L_READ_REG_PTR(SRC),       \
+1976: 					__a64_alu_rhs),                     \
+1977: 				KPROG_PTR_ADD64_TAG(__a64_alu_src_tag));   \
+1978: 		else                                                       \
