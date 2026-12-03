@@ -1,0 +1,118 @@
+{
+  "inspection_commit": "ffbb5e90d4e54ed7c13395bc8c5909494592c578",
+  "btf_path": "/workspaces/kprog-raw/verify-arm64-20261202/inputs/arm64-kernel-btf.bin",
+  "btf_sha256": "7480b3e2929d56059186bf117aa5121861354abd0e8d2f1f4253d19498566338",
+  "physical_sk_offset": 24,
+  "physical_offset_168": {
+    "kind": "union",
+    "size": 4,
+    "members": [
+      "mark",
+      "reserved_tailroom"
+    ]
+  },
+  "public_offsets": {
+    "family": 88,
+    "sk": 168
+  },
+  "programs": [
+    {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "post": "post-Xpuai5",
+      "entry": "cgroup_skb_egress",
+      "native": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-Xpuai5/generated/request.native.o",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "baseline_log": "/workspaces/repository/kprog/results/verify-baseline-arm64-20261202/head/raw/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+      "baseline_log_sha256": "9bbd553d5bdfd9beec2f28566f387a497c6846c20e25f29c1955cf536fcd10bb",
+      "diagnostic": [
+        "78: (7b) *(u64 *)(r10 -16) = r3       ; R3=0 R10=fp0 fp-16=0",
+        "79: (79) r1 = *(u64 *)(r0 +168)",
+        "access beyond struct (anon) at off 0 size 8",
+        "verification time 57546 usec",
+        "stack depth 80",
+        "processed 71 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",
+        ""
+      ],
+      "instruction_window": [
+        "0000000000172e50 <cgroup_skb_egress>:",
+        "  172e50: b9405808     \tldr\tw8, [x0, #0x58]",
+        "  172e54: 321d0108     \torr\tw8, w8, #0x8",
+        "  172e58: 7100291f     \tcmp\tw8, #0xa",
+        "  172e5c: 540002e1     \tb.ne\t0x172eb8 <cgroup_skb_egress+0x68>",
+        "  172e60: d103c3ff     \tsub\tsp, sp, #0xf0",
+        "  172e64: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]",
+        "  172e68: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]",
+        "  172e6c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]",
+        "  172e70: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]",
+        "  172e74: aa0003f3     \tmov\tx19, x0",
+        "  172e78: f9405400     \tldr\tx0, [x0, #0xa8]",
+        "  172e7c: b4000220     \tcbz\tx0, 0x172ec0 <cgroup_skb_egress+0x70>",
+        "  172e80: 94000000     \tbl\t0x172e80 <cgroup_skb_egress+0x30>",
+        "  172e84: b4000f40     \tcbz\tx0, 0x17306c <cgroup_skb_egress+0x21c>",
+        "  172e88: b9405a74     \tldr\tw20, [x19, #0x58]",
+        "  172e8c: a907ffff     \tstp\txzr, xzr, [sp, #0x78]"
+      ],
+      "load_identity": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5",
+        "app": "tracee",
+        "control_verify_guest_revision": "444e260b4c",
+        "head_verify_guest_revision": "8991e944c9c63730bac0b60e84d43ad8ffc7a415",
+        "control_json_sha256": "c7b8fe1fba70b70a895851e29b1645ec943de7eabc4d6a942b10eff6a2a89d02",
+        "head_json_sha256": "c7b8fe1fba70b70a895851e29b1645ec943de7eabc4d6a942b10eff6a2a89d02"
+      },
+      "baseline_B_sha256": "01bca3cf5ad0009c98f15c6188d567c4795bd12444387eda7d76fbb92a8a71df",
+      "classification": "P-side entry-layout access",
+      "before": "refused",
+      "after": "refused"
+    },
+    {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "post": "post-l4q9XW",
+      "entry": "cgroup_skb_ingress",
+      "native": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-l4q9XW/generated/request.native.o",
+      "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+      "baseline_log": "/workspaces/repository/kprog/results/verify-baseline-arm64-20261202/head/raw/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+      "baseline_log_sha256": "5520960ded55e989c4bd54108394c76ba103c4dd1510972a7f304962696be85f",
+      "diagnostic": [
+        "78: (7b) *(u64 *)(r10 -16) = r3       ; R3=0 R10=fp0 fp-16=0",
+        "79: (79) r1 = *(u64 *)(r0 +168)",
+        "access beyond struct (anon) at off 0 size 8",
+        "verification time 78314 usec",
+        "stack depth 80",
+        "processed 71 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",
+        ""
+      ],
+      "instruction_window": [
+        "0000000000171ad0 <cgroup_skb_ingress>:",
+        "  171ad0: b9405808     \tldr\tw8, [x0, #0x58]",
+        "  171ad4: 321d0108     \torr\tw8, w8, #0x8",
+        "  171ad8: 7100291f     \tcmp\tw8, #0xa",
+        "  171adc: 540002e1     \tb.ne\t0x171b38 <cgroup_skb_ingress+0x68>",
+        "  171ae0: d103c3ff     \tsub\tsp, sp, #0xf0",
+        "  171ae4: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]",
+        "  171ae8: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]",
+        "  171aec: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]",
+        "  171af0: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]",
+        "  171af4: aa0003f3     \tmov\tx19, x0",
+        "  171af8: f9405400     \tldr\tx0, [x0, #0xa8]",
+        "  171afc: b4000220     \tcbz\tx0, 0x171b40 <cgroup_skb_ingress+0x70>",
+        "  171b00: 94000000     \tbl\t0x171b00 <cgroup_skb_ingress+0x30>",
+        "  171b04: b4000f40     \tcbz\tx0, 0x171cec <cgroup_skb_ingress+0x21c>",
+        "  171b08: b9405a74     \tldr\tw20, [x19, #0x58]",
+        "  171b0c: a907ffff     \tstp\txzr, xzr, [sp, #0x78]"
+      ],
+      "load_identity": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW",
+        "app": "tracee",
+        "control_verify_guest_revision": "444e260b4c",
+        "head_verify_guest_revision": "8991e944c9c63730bac0b60e84d43ad8ffc7a415",
+        "control_json_sha256": "d58601056fc8afdb89640e919f6ef99e16cd6d1459cb78c1b39f1d9a828b9a35",
+        "head_json_sha256": "d58601056fc8afdb89640e919f6ef99e16cd6d1459cb78c1b39f1d9a828b9a35"
+      },
+      "baseline_B_sha256": "cdf7147728c42e0c424f22d4164266f40b4750305e43503544678a17ffd65a39",
+      "classification": "P-side entry-layout access",
+      "before": "refused",
+      "after": "refused"
+    }
+  ]
+}
