@@ -1,0 +1,23 @@
+Target: [18954, '/var/tmp/kprog-tmp/acensus16-extra/arm64_qemu_corpus_19700101_000002_713901-post-tOqwks/cache/.build-f33bd80070d06cfaff105df7e37587768b9ca16ea36f91ca01780e9634391577-6m536fb3/generated/trusted_arm64.bpf.c', 3120, '\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0xee0, 0xec4, arm64_l_ec4);']
+Before anchor: [(3107, 3792, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X23, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);')]
+After anchor: [(3202, 3920, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X9, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2320ULL);')]
+Resolved PCs: [{'line': 3125, 'P': '0xee0', 'source': '\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0xee0, 0xec4, arm64_l_ec4);'}]
+
+Pee0:
+ec0: mov x9, xzr
+ec4: cmp x9, #0xfff
+ec8: b.eq f34 <trace_security_inode_symlink+0xf34>
+ecc: add x0, x9, #0x1
+ed0: ldrb w10, [x23, x9]
+ed4: tst w10, #0xff
+ed8: strb w10, [x8, x9]
+edc: mov x9, x0
+ee0: b.ne ec4 <trace_security_inode_symlink+0xec4>
+ee4: b e58 <trace_security_inode_symlink+0xe58>
+ee8: mov x2, xzr
+eec: strb wzr, [x0, #4095]
+ef0: ldrh w8, [x29, #3466]
+ef4: ubfx x9, x8, #8, #24
+ef8: cmp w9, #0x7c
+efc: b.ls c70 <trace_security_inode_symlink+0xc70>
+f00: b f4c <trace_security_inode_symlink+0xf4c>

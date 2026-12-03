@@ -1,0 +1,23 @@
+Target: [33342, '/var/tmp/kprog-tmp/acensus16-extra/arm64_qemu_corpus_19700101_000002_713901-post-zL9Ezm/cache/.build-69ec5bacdcb9c70477e0c73c3aef34b8693008887f7defb70ae194a76ad1fb9b-gcy274et/generated/trusted_arm64.bpf.c', 9261, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);']
+Before anchor: [(9254, 11216, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);')]
+After anchor: [(9267, 11232, '\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x2be0, 0x2bc4, arm64_l_2bc4);')]
+Resolved PCs: [{'line': 9273, 'P': '0x2bd8', 'source': '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);'}]
+
+P2bd8:
+2bb8: tbz x2, #63, 2bf8 <trace_ret_file_update_time+0x2bf8>
+2bbc: tbz x2, #63, 2c10 <trace_ret_file_update_time+0x2c10>
+2bc0: mov x9, xzr
+2bc4: cmp x9, #0xfff
+2bc8: b.eq 2c24 <trace_ret_file_update_time+0x2c24>
+2bcc: add x0, x9, #0x1
+2bd0: ldrb w10, [x2, x9]
+2bd4: tst w10, #0xff
+2bd8: strb w10, [x8, x9]
+2bdc: mov x9, x0
+2be0: b.ne 2bc4 <trace_ret_file_update_time+0x2bc4>
+2be4: b 2c04 <trace_ret_file_update_time+0x2c04>
+2be8: mov x9, xzr
+2bec: mov x10, x8
+2bf0: tbnz x10, #63, 2b00 <trace_ret_file_update_time+0x2b00>
+2bf4: b 2ab4 <trace_ret_file_update_time+0x2ab4>
+2bf8: mov x0, x8

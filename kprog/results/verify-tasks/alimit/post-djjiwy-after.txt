@@ -1,0 +1,48 @@
+28421: (4f) r9 |= r1                  ; R1=0 R9=0
+28422: (a7) r9 ^= -1                  ; R9=-1
+28423: (5f) r0 &= r9                  ; R0=0 R9=-1
+28424: (7b) *(u64 *)(r10 -168) = r0   ; R0=0 R10=fp0 fp-168=0
+28425: (07) r5 += 1                   ; R5=2823
+28426: (ad) if r5 < r7 goto pc-70 28357: R0=0 R1=0 R2=0x7f7f7f7f7f7f7f7f R3=0xb0b0b0b0b0b0b0b R4=0x8080808080808080 R5=2823 R6=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16360,var_off=(0x2000; 0x1fff)) R7=scalar(smin=umin=smin32=umin32=2824,smax=umax=smax32=umax32=4095,var_off=(0x800; 0x7ff)) R8=0 R9=-1 R10=fp0 fp-8=scalar() fp-16=map_value(map=event_data_map,ks=4,vs=32536,off=36) fp-24=map_value(map=config_map,ks=4,vs=272) fp-32=map_value(map=event_data_map,ks=4,vs=32536,off=32140) fp-40=map_value(map=proc_info_map,ks=4,vs=368) fp-48=map_value(map=task_info_map,ks=4,vs=200) fp-56=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-64=scalar() fp-72=scalar() fp-80=0 fp-88=scalar() fp-96=scalar() fp-104=scalar() fp-112=scalar() fp-120=scalar() fp-128=scalar() fp-136=scalar() fp-144=scalar() fp-152=scalar() fp-160=0 fp-168=0 fp-176=0xa00000000 fp-184=0 fp-192=0x6060606060600 fp-200=mmmmmmmm fp-208=map_value(map=event_data_map,ks=4,vs=32536) fp-216=0x606060606 fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-232=map_value(map=config_map,ks=4,vs=272) fp-240=6 fp-248=map_value(map=event_data_map,ks=4,vs=32536,off=28672) fp-256=map_value(map=bufs,ks=4,vs=32768) fp-264=scalar(smin=0x80000000000000a8,smax=167) fp-272=ctx() fp-280=scalar() fp-288=mmmm1 fp-296=map_value(map=event_data_map,ks=4,vs=32536,off=56) fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=48) fp-312=map_value(map=event_data_map,ks=4,vs=32536,off=104) fp-320=map_value(map=event_data_map,ks=4,vs=32536,off=96) fp-328=map_value(map=event_data_map,ks=4,vs=32536,off=24) fp-336=16360 fp-344=map_value(map=event_data_map,ks=4,vs=32536,off=88) fp-352=map_value(map=event_data_map,ks=4,vs=32536,off=80) fp-360=map_value(map=event_data_map,ks=4,vs=32536,off=32) fp-368=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-376=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-384=scalar(id=4546,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-392=2 fp-400=scalar(id=4546,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-408=????1 fp-416=mmmm0 fp-424=????12 fp-432=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-440=0 fp-448=0
+28357: (bf) r0 = r6                   ; R0=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16360,var_off=(0x2000; 0x1fff)) R6=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16360,var_off=(0x2000; 0x1fff))
+28358: (0f) r0 += r5                  ; R0=map_value(map=bufs,ks=4,vs=32768,off=2823,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16360,var_off=(0x2000; 0x1fff)) R5=2823
+28359: (b7) r1 = 0                    ; R1=0
+28360: (73) *(u8 *)(r0 +0) = r1       ; R0=map_value(map=bufs,ks=4,vs=32768,off=2823,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16360,var_off=(0x2000; 0x1fff)) R1=0
+28361: (79) r0 = *(u64 *)(r10 -192)   ; R0=0x6060606060600 R10=fp0 fp-192=0x6060606060600
+28362: (bf) r9 = r0                   ; R0=0x6060606060600 R9=0x6060606060600
+28363: (5f) r9 &= r2                  ; R2=0x7f7f7f7f7f7f7f7f R9=0x6060606060600
+28364: (af) r9 ^= r3                  ; R3=0xb0b0b0b0b0b0b0b R9=0xb0d0d0d0d0d0d0b
+28365: (0f) r9 += r2                  ; R2=0x7f7f7f7f7f7f7f7f R9=0x8a8c8c8c8c8c8c8a
+28366: (4f) r9 |= r0                  ; R0=0x6060606060600 R9=0x8a8e8e8e8e8e8e8a
+28367: (a7) r9 ^= -1                  ; R9=0x7571717171717175
+28368: (5f) r9 &= r4                  ; R4=0x8080808080808080 R9=0
+28369: (bf) r1 = r9                   ; R1=0 R9=0
+28370: (77) r1 >>= 7                  ; R1=0
+28371: (bf) r8 = r9                   ; R8=0 R9=0
+28372: (1f) r8 -= r1                  ; R1=0 R8=0
+28373: (4f) r8 |= r9                  ; R8=0 R9=0
+28374: (a7) r8 ^= -1                  ; R8=-1
+28375: (5f) r0 &= r8                  ; R0=0x6060606060600 R8=-1
+28376: (7b) *(u64 *)(r10 -192) = r0   ; R0=0x6060606060600 R10=fp0 fp-192=0x6060606060600
+28377: (79) r0 = *(u64 *)(r10 -184)   ; R0=0 R10=fp0 fp-184=0
+28378: (bf) r1 = r0                   ; R0=0 R1=0
+28379: (5f) r1 &= r2                  ; R1=0 R2=0x7f7f7f7f7f7f7f7f
+28380: (af) r1 ^= r3                  ; R1=0xb0b0b0b0b0b0b0b R3=0xb0b0b0b0b0b0b0b
+28381: (0f) r1 += r2                  ; R1=0x8a8a8a8a8a8a8a8a R2=0x7f7f7f7f7f7f7f7f
+28382: (4f) r1 |= r0                  ; R0=0 R1=0x8a8a8a8a8a8a8a8a
+28383: (a7) r1 ^= -1                  ; R1=0x7575757575757575
+28384: (5f) r1 &= r4                  ; R1=0 R4=0x8080808080808080
+28385: (bf) r8 = r1                   ; R1=0 R8=0
+28386: (77) r8 >>= 7                  ; R8=0
+28387: (bf) r9 = r1                   ; R1=0 R9=0
+28388: (1f) r9 -= r8                  ; R8=0 R9=0
+28389: (4f) r9 |= r1                  ; R1=0 R9=0
+28390: (a7) r9 ^= -1                  ; R9=-1
+28391: (5f) r0 &= r9                  ; R0=0 R9=-1
+28392: (7b) *(u64 *)(r10 -184) = r0   ; R0=0 R10=fp0 fp-184=0
+28393: (79) r0 = *(u64 *)(r10 -176)
+BPF program is too large. Processed 16777217 insn
+verification time 10605243 usec
+stack depth 448
+processed 16777217 insns (limit 16777216) max_states_per_insn 13 total_states 130888 peak_states 8899 mark_read 0
+

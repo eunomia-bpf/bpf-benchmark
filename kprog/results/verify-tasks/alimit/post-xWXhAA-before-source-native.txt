@@ -1,0 +1,23 @@
+Target: [30102, '/var/tmp/kprog-tmp/acensus16-extra/arm64_qemu_corpus_19700101_000002_713901-post-xWXhAA/cache/.build-754eac5bb6a0d9b44066276a2c24e484f2383128b771b4239282da4b51bebf27-o28b61pt/generated/trusted_arm64.bpf.c', 8251, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);']
+Before anchor: [(8235, 9956, '\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x26e4, 0x26f0, arm64_l_26f0);')]
+After anchor: [(8276, 10012, '\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x271c, 0x2728, arm64_l_2728);')]
+Resolved PCs: [{'line': 8263, 'P': '0x26f8', 'source': '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);'}]
+
+P26f8:
+26d8: mov x9, xzr
+26dc: add x10, x9, #0x10
+26e0: mov x8, x10
+26e4: tbz x8, #63, 26f0 <trace_filp_close+0x26f0>
+26e8: ldr x11, [x8]
+26ec: b 2718 <trace_filp_close+0x2718>
+26f0: mov x11, xzr
+26f4: b 2718 <trace_filp_close+0x2718>
+26f8: strb wzr, [x8, x15]
+26fc: cmp w13, #0x2
+2700: b.lt ca0 <trace_filp_close+0xca0>
+2704: sub w8, w21, #0x1
+2708: mov w14, #0x2f
+270c: sub w21, w21, w13
+2710: and x8, x8, #0x7fff
+2714: strb w14, [x22, x8]
+2718: mov x8, x10

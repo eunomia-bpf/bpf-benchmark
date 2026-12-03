@@ -1,0 +1,48 @@
+18263: (bf) r8 = r7                   ; R7=0 R8=0
+18264: (77) r8 >>= 7                  ; R8=0
+18265: (bf) r9 = r7                   ; R7=0 R9=0
+18266: (1f) r9 -= r8                  ; R8=0 R9=0
+18267: (4f) r9 |= r7                  ; R7=0 R9=0
+18268: (a7) r9 ^= -1                  ; R9=-1
+18269: (5f) r6 &= r9                  ; R6=0xa00000000 R9=-1
+18270: (7b) *(u64 *)(r10 -168) = r6   ; R6=0xa00000000 R10=fp0 fp-168=0xa00000000
+18271: (79) r6 = *(u64 *)(r10 -160)   ; R6=0 R10=fp0 fp-160=0
+18272: (bf) r7 = r6                   ; R6=0 R7=0
+18273: (5f) r7 &= r3                  ; R3=0x7f7f7f7f7f7f7f7f R7=0
+18274: (af) r7 ^= r4                  ; R4=0xb0b0b0b0b0b0b0b R7=0xb0b0b0b0b0b0b0b
+18275: (0f) r7 += r3                  ; R3=0x7f7f7f7f7f7f7f7f R7=0x8a8a8a8a8a8a8a8a
+18276: (4f) r7 |= r6                  ; R6=0 R7=0x8a8a8a8a8a8a8a8a
+18277: (a7) r7 ^= -1                  ; R7=0x7575757575757575
+18278: (5f) r7 &= r5                  ; R5=0x8080808080808080 R7=0
+18279: (bf) r3 = r7                   ; R3=0 R7=0
+18280: (77) r3 >>= 7                  ; R3=0
+18281: (bf) r4 = r7                   ; R4=0 R7=0
+18282: (1f) r4 -= r3                  ; R3=0 R4=0
+18283: (4f) r4 |= r7                  ; R4=0 R7=0
+18284: (a7) r4 ^= -1                  ; R4=-1
+18285: (5f) r6 &= r4                  ; R4=-1 R6=0
+18286: (7b) *(u64 *)(r10 -160) = r6   ; R6=0 R10=fp0 fp-160=0
+18287: (79) r9 = *(u64 *)(r10 -200)   ; R9=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-200=map_value(map=event_data_map,ks=4,vs=32536)
+18288: (79) r8 = *(u64 *)(r10 -280)   ; R8=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R10=fp0 fp-280=map_value(map=event_data_map,ks=4,vs=32536,off=28672)
+18289: (79) r3 = *(u64 *)(r10 -440)   ; R3=scalar(id=88334,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-440=scalar(id=88334,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+18290: (15) if r2 == 0x0 goto pc+1    ; R2=1
+18291: (06) gotol pc-106
+18186: (55) if r0 != 0xfff goto pc+1          ; R0=2664
+18188: (b7) r4 = 0                    ; R4=0
+18189: (79) r2 = *(u64 *)(r10 -416)   ; R2=0 R10=fp0 fp-416=0
+18190: (15) if r2 == 0x0 goto pc+3    ; R2=0
+18194: (18) r2 = 0xffff0000054e7130   ; R2=map_value(map=kprog_unspec,ks=4,vs=8)
+18196: (79) r2 = *(u64 *)(r2 +0)      ; R2=scalar()
+18197: (55) if r2 != 0x0 goto pc+12   ; R2=0
+18198: (0f) r3 += r0                  ; R0=2664 R3=scalar(id=88334+2664,smin=0x8000000000000a68,smax=2663)
+18199: (bf) r2 = r10                  ; R2=fp0 R10=fp0
+18200: (07) r2 += -192                ; R2=fp-192
+18201: (bf) r6 = r1                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+18202: (bf) r1 = r2                   ; R1=fp-192 R2=fp-192
+18203: (b7) r2 = 1                    ; R2=1
+18204: (bf) r7 = r0
+BPF program is too large. Processed 16777217 insn
+verification time 10314539 usec
+stack depth 456
+processed 16777217 insns (limit 16777216) max_states_per_insn 15 total_states 176799 peak_states 6719 mark_read 0
+

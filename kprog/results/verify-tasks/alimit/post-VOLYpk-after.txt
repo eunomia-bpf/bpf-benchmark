@@ -1,0 +1,48 @@
+11525: (15) if r6 == 0x0 goto pc+62   ; R6=map_ptr(ks=4,vs=16)
+11526: (b7) r1 = 128                  ; R1=128
+11527: (18) r2 = 0xffff0000059a3d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+11529: (0f) r2 += r1                  ; R1=128 R2=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=128)
+11530: (bf) r1 = r6                   ; R1=map_ptr(ks=4,vs=16) R6=map_ptr(ks=4,vs=16)
+11531: (85) call bpf_map_lookup_elem#1        ; R0=map_value_or_null(id=41,ks=4,vs=16)
+11532: (15) if r0 == 0x0 goto pc+55   ; R0=map_value(ks=4,vs=16)
+11533: (bf) r2 = r0                   ; R0=map_value(ks=4,vs=16) R2=map_value(ks=4,vs=16)
+11534: (b7) r1 = 0                    ; R1=0
+11535: (b7) r9 = 0                    ; R9=0
+11536: (15) if r2 == 0x0 goto pc+2    ; R2=map_value(ks=4,vs=16)
+11537: (79) r9 = *(u64 *)(r0 +0)      ; R0=map_value(ks=4,vs=16) R9=scalar()
+11538: (79) r1 = *(u64 *)(r0 +8)      ; R0=map_value(ks=4,vs=16) R1=scalar()
+11539: (18) r2 = 0xffff0000059a3d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+11541: (79) r3 = *(u64 *)(r2 +128)    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384) R3=scalar()
+11542: (bf) r2 = r8                   ; R2=11 R8=11
+11543: (57) r2 &= 255                 ; R2=11
+11544: (79) r5 = *(u64 *)(r10 -360)   ; R5=scalar(id=42) R10=fp0 fp-360=scalar(id=42)
+11545: (55) if r2 != 0xb goto pc+1    ; R2=11
+11546: (79) r3 = *(u64 *)(r10 -8)     ; R3=scalar(id=43,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=scalar(id=43,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+11547: (07) r5 += -1                  ; R5=scalar(id=42-1)
+11548: (b4) w2 = 1                    ; R2=1
+11549: (3d) if r5 >= r3 goto pc+1     ; R3=scalar(id=43,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=scalar(id=42-1,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) fp-8=scalar(id=43,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-360=scalar(id=42,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+11550: (b4) w2 = 0                    ; R2=0
+11551: (a7) r1 ^= -1                  ; R1=scalar()
+11552: (57) r8 &= 255                 ; R8=11
+11553: (79) r7 = *(u64 *)(r10 -320)   ; R7=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-320=map_value(map=event_data_map,ks=4,vs=32536)
+11554: (15) if r2 == 0x0 goto pc+1    ; R2=0
+11556: (05) goto pc+1797
+13354: (bf) r2 = r7                   ; R2=map_value(map=event_data_map,ks=4,vs=32536) R7=map_value(map=event_data_map,ks=4,vs=32536)
+13355: (b7) r1 = 0                    ; R1=0
+13356: (15) if r2 == 0x0 goto pc+3    ; R2=map_value(map=event_data_map,ks=4,vs=32536)
+13357: (61) r1 = *(u32 *)(r7 +40)     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=map_value(map=event_data_map,ks=4,vs=32536)
+13358: (67) r1 <<= 32                 ; R1=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+13359: (77) r1 >>= 32                 ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+13360: (18) r7 = 0xffff0000059a3d30   ; R7=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+13362: (7b) *(u64 *)(r7 +128) = r1    ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+13363: (7b) *(u64 *)(r10 -8) = r1     ; R1=scalar(id=44,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=scalar(id=44,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+13364: (79) r8 = *(u64 *)(r10 -288)   ; R8=11 R10=fp0 fp-288=11
+13365: (57) r8 &= -256                ; R8=0
+13366: (47) r8 |= 11                  ; R8=11
+13367: (7b) *(u64 *)(r10 -288) = r8   ; R8=11 R10=fp0 fp-288=11
+13368: (7b) *(u64 *)(r10 -520) = r9
+invalid write to stack R10 off=-520 size=8
+verification time 13357 usec
+stack depth 504
+processed 6329 insns (limit 16777216) max_states_per_insn 0 total_states 68 peak_states 68 mark_read 0
+

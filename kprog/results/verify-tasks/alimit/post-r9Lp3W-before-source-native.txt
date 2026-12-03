@@ -1,0 +1,23 @@
+Target: [28335, '/var/tmp/kprog-tmp/acensus16-extra/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/cache/.build-d19943449a8413bad4aeb8de5896414aa083fda2f6b12cd413cecf096ce8a4f8-od9k2e34/generated/trusted_arm64.bpf.c', 4175, '\tARM64_SIM_LIBC_MEMSET();']
+Before anchor: [(4150, 5280, '\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x14a0, 0x1484, arm64_l_1484);')]
+After anchor: [(4191, 5332, '\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x14d4, 0x44e4, arm64_l_44e4);')]
+Resolved PCs: [{'line': 4175, 'P': '0x14c0', 'source': '\tARM64_SIM_LIBC_MEMSET();'}]
+
+P14c0:
+14a0: b.ne 1484 <sched_process_exec_signal+0x1484>
+14a4: mov w13, w17
+14a8: b 15b8 <sched_process_exec_signal+0x15b8>
+14ac: mov w22, #0x4000
+14b0: str x0, [sp, #8]
+14b4: mov w2, w13
+14b8: mov x0, x8
+14bc: mov w1, wzr
+14c0: bl 0 <memset>
+14c4: mov x12, x29
+14c8: ldr x0, [sp, #8]
+14cc: cmp w22, #0x4, lsl #12
+14d0: mov x29, x12
+14d4: b.ne 44e4 <sched_process_exec_signal+0x44e4>
+14d8: b 15e0 <sched_process_exec_signal+0x15e0>
+14dc: mov x12, xzr
+14e0: tbz x10, #63, 13d0 <sched_process_exec_signal+0x13d0>

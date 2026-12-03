@@ -1,0 +1,23 @@
+Target: [40470, '/var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-VOLYpk/cache/.build-2948869c26bc3bc074f685480dfb687a5bdca69f36940e9ad95d4370dd3f5807-wcj7q49g/generated/trusted_arm64.bpf.c', 4465, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 137ULL);']
+Before anchor: [(4335, 5304, '\tARM64_SIM_A64_JCC(ARM64_COND_PL, 0x14b8, 0x1518, arm64_l_1518);')]
+After anchor: [(4477, 5484, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMN_IMM, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 48ULL);')]
+Resolved PCs: [{'line': 4477, 'P': '0x1558', 'source': '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 137ULL);'}]
+
+P1558:
+1538: add w8, w8, #0x1
+153c: strb w8, [x20, #136]
+1540: ldrh w19, [x20, x21]
+1544: lsr w8, w19, #8
+1548: cmp w8, #0x7c
+154c: b.hi 1660 <trace_commit_creds+0x1660>
+1550: add x8, x20, x19
+1554: mov w9, #0x1
+1558: strb w9, [x8, #137]
+155c: lsr w8, w19, #4
+1560: cmp w8, #0x7ca
+1564: b.hi 1660 <trace_commit_creds+0x1660>
+1568: add x8, x19, x20
+156c: cmn sp, #0x30
+1570: b.pl 15d0 <trace_commit_creds+0x15d0>
+1574: add x9, sp, #0x30
+1578: tbz x9, #63, 1638 <trace_commit_creds+0x1638>

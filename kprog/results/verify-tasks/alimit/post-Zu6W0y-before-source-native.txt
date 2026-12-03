@@ -1,0 +1,42 @@
+Target: [64704, '/var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-Zu6W0y/cache/.build-8abb9502b33a0de64cea5828053c6c80ff8adfd70f6ff50a2bd4cdeb01890e0d-n1vkmrdi/generated/trusted_arm64.bpf.c', 6355, '\tARM64_SIM_LIBC_MEMSET();']
+Before anchor: [(6320, 7752, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 126ULL);')]
+After anchor: [(6361, 7804, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_IMM, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 16384ULL);')]
+Resolved PCs: [{'line': 6336, 'P': '0x1e5c', 'source': '\tARM64_SIM_LIBC_MEMSET();'}, {'line': 6355, 'P': '0x1e74', 'source': '\tARM64_SIM_LIBC_MEMSET();'}]
+
+P1e5c:
+1e3c: ldr x8, [x8, #248]
+1e40: str x8, [x20, #32528]
+1e44: ldrh w8, [x29, #14]
+1e48: strh w8, [x20, #126]
+1e4c: b 7b8 <trace_mmap_alert+0x7b8>
+1e50: mov x0, x23
+1e54: mov w1, wzr
+1e58: mov w2, #0x1000
+1e5c: bl 0 <memset>
+1e60: mov x8, xzr
+1e64: b 3454 <trace_mmap_alert+0x3454>
+1e68: mov w25, #0x4000
+1e6c: mov w2, w12
+1e70: mov w1, wzr
+1e74: bl 0 <memset>
+1e78: mov x11, x29
+1e7c: cmp w25, #0x4, lsl #12
+
+P1e74:
+1e54: mov w1, wzr
+1e58: mov w2, #0x1000
+1e5c: bl 0 <memset>
+1e60: mov x8, xzr
+1e64: b 3454 <trace_mmap_alert+0x3454>
+1e68: mov w25, #0x4000
+1e6c: mov w2, w12
+1e70: mov w1, wzr
+1e74: bl 0 <memset>
+1e78: mov x11, x29
+1e7c: cmp w25, #0x4, lsl #12
+1e80: mov x29, x11
+1e84: b.ne 343c <trace_mmap_alert+0x343c>
+1e88: b 1f40 <trace_mmap_alert+0x1f40>
+1e8c: mov x11, xzr
+1e90: tbz x9, #63, 1e9c <trace_mmap_alert+0x1e9c>
+1e94: ldr x8, [x9]

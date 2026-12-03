@@ -1,0 +1,23 @@
+Target: [18170, '/var/tmp/kprog-tmp/acensus16-extra/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-225789af37b164909b4f245debb38948ea4fb7639c245a55ec8020ae9772a38a-h1ior1yp/generated/trusted_arm64.bpf.c', 2768, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);']
+Before anchor: [(2761, 3340, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X23, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);')]
+After anchor: [(2774, 3356, '\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0xd1c, 0xd00, arm64_l_d00);')]
+Resolved PCs: [{'line': 2773, 'P': '0xd14', 'source': '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);'}]
+
+Pd14:
+cf4: tbz x23, #63, e20 <trace_debugfs_create_dir+0xe20>
+cf8: mov x9, xzr
+cfc: nop
+d00: cmp x9, #0xfff
+d04: b.eq f28 <trace_debugfs_create_dir+0xf28>
+d08: add x0, x9, #0x1
+d0c: ldrb w10, [x23, x9]
+d10: tst w10, #0xff
+d14: strb w10, [x8, x9]
+d18: mov x9, x0
+d1c: b.ne d00 <trace_debugfs_create_dir+0xd00>
+d20: b cb0 <trace_debugfs_create_dir+0xcb0>
+d24: mov w1, wzr
+d28: mov w2, #0x1000
+d2c: bl 0 <memset>
+d30: mov x24, xzr
+d34: ldrh w8, [x29, #3466]

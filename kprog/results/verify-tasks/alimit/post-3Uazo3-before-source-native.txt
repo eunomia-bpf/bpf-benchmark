@@ -1,0 +1,23 @@
+Target: [34433, '/var/tmp/kprog-tmp/acensus19/arm64_qemu_corpus_19700101_000002_713901-post-3Uazo3/cache/.build-2df8f4476263eb4092090b24e69ea378058e75494b3f2f2b2efe7db037c655f0-aodavoa0/generated/trusted_arm64.bpf.c', 8376, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X24, ARM64_X14, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_NONE, 0, 0), 0ULL);']
+Before anchor: [(8237, 9964, '\tARM64_SIM_A64_JCC(ARM64_COND_CC, 0x26ec, 0x2a64, arm64_l_2a64);')]
+After anchor: [(8475, 10248, '\tARM64_SIM_A64_JCC(ARM64_COND_CC, 0x2808, 0x2a64, arm64_l_2a64);')]
+Resolved PCs: [{'line': 8376, 'P': '0x2780', 'source': '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X24, ARM64_X14, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_NONE, 0, 0), 0ULL);'}]
+
+P2780:
+2760: b 2784 <sys_enter_submit+0x2784>
+2764: strb wzr, [x8, x15]
+2768: cmp w13, #0x2
+276c: b.lt 29dc <sys_enter_submit+0x29dc>
+2770: sub w8, w23, #0x1
+2774: mov w14, #0x2f
+2778: sub w23, w23, w13
+277c: and x8, x8, #0x7fff
+2780: strb w14, [x24, x8]
+2784: mov x8, x10
+2788: tbz x8, #63, 2794 <sys_enter_submit+0x2794>
+278c: ldr x8, [x8]
+2790: b 2798 <sys_enter_submit+0x2798>
+2794: mov x8, xzr
+2798: add x13, x12, #0x18
+279c: tbz x13, #63, 27a8 <sys_enter_submit+0x27a8>
+27a0: ldr x25, [x13]

@@ -1,0 +1,23 @@
+Target: [72626, '/var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-XJuVim/cache/.build-f83b8159289fa8f1fc0064ee7586dc6005ee227ec8482be712f78aa82306f10d-0ek_8icy/generated/trusted_arm64.bpf.c', 7050, '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X0, ARM64_X17, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);']
+Before anchor: [(7003, 8440, '\tARM64_SIM_A64_TBZ(ARM64_X13, 63, 0x20f8, 0x237c, arm64_l_237c);')]
+After anchor: [(7056, 8480, '\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x2120, 0x2104, arm64_l_2104);')]
+Resolved PCs: [{'line': 7062, 'P': '0x2118', 'source': '\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X0, ARM64_X17, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);'}]
+
+P2118:
+20f8: tbz x13, #63, 237c <trace_ret_vfs_readv_tail+0x237c>
+20fc: mov x15, xzr
+2100: sub w14, w12, #0x1
+2104: cmp x14, x15
+2108: b.eq 2160 <trace_ret_vfs_readv_tail+0x2160>
+210c: add x16, x15, #0x1
+2110: ldrb w17, [x13, x15]
+2114: tst w17, #0xff
+2118: strb w17, [x0, x15]
+211c: mov x15, x16
+2120: b.ne 2104 <trace_ret_vfs_readv_tail+0x2104>
+2124: mov w12, w16
+2128: b 2164 <trace_ret_vfs_readv_tail+0x2164>
+212c: mov x23, xzr
+2130: add x8, x8, #0x10
+2134: tbz x8, #63, 2140 <trace_ret_vfs_readv_tail+0x2140>
+2138: ldr x8, [x8]
