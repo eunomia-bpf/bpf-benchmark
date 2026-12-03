@@ -1,0 +1,20 @@
+commit cc828d9778cad38877a74d970fa0a9d7740f018d
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Thu Dec 3 06:38:45 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Thu Dec 3 06:39:14 2026 +0000
+
+    Preserve arm64 halfword slice bounds through address generation
+    
+    Design kprog/docs/design.md:134: specialize the faithful interpreter I
+    to P and compile its simulation C into B for the stock verifier.
+    
+    Express the existing UBFX/CMP/B.HI guard on the same low-halfword value
+    used by the following UXTH address. Preserve the source register and
+    CMP flags, and restrict fusion to the contiguous original control flow.
+    
+    Tracee post-OS7OZf: refused in the baseline, accepted after fresh
+    generation at 54e63940a6 plus this change (201674 processed, stack 144).
+
+ .../arm64/micro-prog/generate_micro_sim_proofs.py  | 50 ++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
