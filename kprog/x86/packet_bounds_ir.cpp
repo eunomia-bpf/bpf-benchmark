@@ -1,5 +1,5 @@
-// Express the simulator's existing packet length predicates as pointer bounds
-// for the stock BPF backend/verifier. This changes no application predicate.
+// Shared verifier-shaping IR stage for the x86 and arm64 specializations.
+// Memory typing and range operations preserve the existing native predicates.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/InstructionSimplify.h"
 #include "llvm/Analysis/ConstantFolding.h"
@@ -43,135 +43,10 @@ static const std::set<std::string> &arenaNames() {
   }();
   return names;
 }
-// Clang can leave an asm-named extern's debug declaration detached from its
-// actual LLVM global. BTF then omits the VAR and libbpf cannot open B. Rendered
-// map bindings are zero-length byte arrays; describe that exact IR declaration
-// under its linker name, without guessing which orphan C alias belongs to it.
-static unsigned restore_map_extern_debug_info(Module &module) {
-  auto *units=module.getNamedMetadata("llvm.dbg.cu");
-  if (!units || !units->getNumOperands()) return 0;
-  auto *unit=cast<DICompileUnit>(units->getOperand(0));
-  DIBuilder builder(module,true,unit);
-  unsigned count=0;
-  for (auto &global:module.globals()) {
-    auto *array=dyn_cast<ArrayType>(global.getValueType());
-    if (!global.isDeclaration() || global.getSection()!=".ksyms" ||
-        global.getMetadata(LLVMContext::MD_dbg) || !array ||
-        array->getNumElements()!=0 || !array->getElementType()->isIntegerTy(8)) continue;
-    auto *byte=builder.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
-    auto *type=builder.createArrayType(0,8,byte,
-        builder.getOrCreateArray({builder.getOrCreateSubrange(0,int64_t{0})}));
-    global.addDebugInfo(builder.createGlobalVariableExpression(unit,global.getName(),
-        global.getName(),unit->getFile(),0,type,false,false));
-    ++count;
-  }
-  builder.finalize();
-  return count;
-}
+namespace verifier_shaping {
 static bool tied_identity(CallBase *call,InlineAsm *assembly) {
   return assembly->getAsmString().empty() && assembly->getConstraintString()=="=r,0" &&
       call->arg_size()==1 && call->getType()==call->getArgOperand(0)->getType();
-}
-// Empty memory-only templates are compiler barriers, with no architectural
-// operation. Real helper/memory asm keeps its clobbers and ordering effects.
-static unsigned remove_empty_memory_barriers(Module &module) {
-  SmallVector<CallInst *,16> barriers;
-  for (auto &function:module) for (auto &instruction:instructions(function)) {
-    auto *call=dyn_cast<CallInst>(&instruction);
-    if (!call || !call->getType()->isVoidTy() || call->arg_size()!=0) continue;
-    auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
-    if (assembly && assembly->getAsmString().empty() &&
-        assembly->getConstraintString()=="~{memory}" &&
-        !assembly->isAlignStack() && !assembly->canThrow()) barriers.push_back(call);
-  }
-  for (auto *barrier:barriers) barrier->eraseFromParent();
-  return barriers.size();
-}
-// The kernel lookup reads its key without retaining it; probe reads copy from
-// source to destination (including zeroing destination on error). Keep map
-// mutation and kernel-internal effects, and never promise disjoint arguments.
-static unsigned describe_helper_memory(Module &module) {
-  unsigned count=0;
-  for (auto &function:module) for (auto &instruction:instructions(function)) {
-    auto *call=dyn_cast<CallInst>(&instruction);
-    if (!call) continue;
-    auto *target=dyn_cast<ConstantExpr>(call->getCalledOperand());
-    if (!target || target->getOpcode()!=Instruction::IntToPtr) continue;
-    auto *number=dyn_cast<ConstantInt>(target->getOperand(0));
-    if (!number || number->getValue().getActiveBits()>32) continue;
-    unsigned id=number->getZExtValue();
-    if (id==BPF_FUNC_map_lookup_elem && call->arg_size()==2 &&
-        call->getArgOperand(0)->getType()->isPointerTy() &&
-        call->getArgOperand(1)->getType()->isPointerTy()) {
-      call->setMemoryEffects(MemoryEffects::inaccessibleOrArgMemOnly());
-      call->addParamAttr(1,Attribute::ReadOnly);
-      call->addParamAttr(1,Attribute::NoCapture);
-      ++count;
-    } else if ((id==BPF_FUNC_probe_read || id==BPF_FUNC_probe_read_str ||
-                id==BPF_FUNC_probe_read_user || id==BPF_FUNC_probe_read_kernel ||
-                id==BPF_FUNC_probe_read_user_str || id==BPF_FUNC_probe_read_kernel_str) &&
-               call->arg_size()==3 && call->getArgOperand(0)->getType()->isPointerTy() &&
-               call->getArgOperand(2)->getType()->isPointerTy()) {
-      // A probe-read length is u32 in a 64-bit BPF argument register.
-      // Widen its call operand explicitly so upper register bits are zero.
-      if (call->getArgOperand(1)->getType()->isIntegerTy(32)) {
-        IRBuilder<> builder(call);
-        auto *length=builder.CreateZExt(call->getArgOperand(1),builder.getInt64Ty());
-        SmallVector<Type *,3> arguments;
-        for (auto &argument:call->args()) arguments.push_back(argument->getType());
-        arguments[1]=length->getType();
-        call->mutateFunctionType(FunctionType::get(call->getType(),arguments,false));
-        call->setArgOperand(1,length);
-      }
-      call->setMemoryEffects(MemoryEffects::inaccessibleOrArgMemOnly());
-      call->addParamAttr(0,Attribute::WriteOnly);
-      call->addParamAttr(0,Attribute::NoCapture);
-      call->addParamAttr(2,Attribute::ReadOnly);
-      call->addParamAttr(2,Attribute::NoCapture);
-      ++count;
-    }
-  }
-  return count;
-}
-// An unchanged Linux map lookup is null or a negative kernel address.
-// LLVM may retain its sign comparison as an integer or fold ptrtoint into
-// a pointer comparison. Both spellings express the same null predicate.
-static unsigned canonical_map_lookup_sign_tests(Module &module) {
-  unsigned count=0;
-  for (auto &function:module) for (auto &instruction:instructions(function)) {
-    auto *compare=dyn_cast<ICmpInst>(&instruction);
-    if (!compare) continue;
-    bool pointer=compare->getOperand(0)->getType()->isPointerTy();
-    if (!pointer && !compare->getOperand(0)->getType()->isIntegerTy(64)) continue;
-    Value *value=compare->getOperand(0);
-    auto *boundary=dyn_cast<Constant>(compare->getOperand(1));
-    auto predicate=compare->getPredicate();
-    if (!boundary) {
-      boundary=dyn_cast<Constant>(value);
-      value=compare->getOperand(1);predicate=compare->getSwappedPredicate();
-    }
-    if (!boundary) continue;
-    auto *integer=dyn_cast<ConstantInt>(pointer ?
-        ConstantExpr::getPtrToInt(boundary,Type::getInt64Ty(module.getContext())) : boundary);
-    if (!integer) continue;
-    bool negative=(predicate==ICmpInst::ICMP_SLT && integer->isZero()) ||
-                  (predicate==ICmpInst::ICMP_SLE && integer->isMinusOne());
-    bool nonnegative=(predicate==ICmpInst::ICMP_SGE && integer->isZero()) ||
-                     (predicate==ICmpInst::ICMP_SGT && integer->isMinusOne());
-    if (!negative && !nonnegative) continue;
-    auto *bits=dyn_cast<PtrToIntInst>(value);
-    auto *lookup=dyn_cast_or_null<CallInst>(pointer?value:bits?bits->getPointerOperand():nullptr);
-    if (!lookup || lookup->arg_size()!=2) continue;
-    auto *target=dyn_cast<ConstantExpr>(lookup->getCalledOperand());
-    if (!target || target->getOpcode()!=Instruction::IntToPtr) continue;
-    auto *number=dyn_cast<ConstantInt>(target->getOperand(0));
-    if (!number || number->getValue()!=BPF_FUNC_map_lookup_elem) continue;
-    compare->setPredicate(negative?ICmpInst::ICMP_NE:ICmpInst::ICMP_EQ);
-    compare->setOperand(0,lookup);
-    compare->setOperand(1,ConstantPointerNull::get(cast<PointerType>(lookup->getType())));
-    ++count;
-  }
-  return count;
 }
 // The interpreter's private arena is a local memory block. Clight volatile
 // accesses to this block have ordinary Mem load/store semantics and trace E0;
@@ -1013,91 +888,6 @@ static unsigned reuse_packet_data_values(Module &module) {
   }
   return count;
 }
-// The frozen TC converter maps public tc_classid/u32 and queue_mapping/u32
-// to physical sk_buff fields (qdisc_skb_cb.tc_classid at cb40+6, and
-// sk_buff.queue_mapping, u16 at 124) with u16 stores. Use those public
-// accessors for B; P's original physical stores are untouched.
-static unsigned canonical_tc_class_stores(Module &module) {
-  unsigned count=0;
-  for (auto &function:module) {
-    if (function.isDeclaration() || function.arg_empty() ||
-        !function.getArg(0)->getType()->isPointerTy()) continue;
-    auto section=function.getSection();
-    if (section!="classifier" && section!="tc" && !section.starts_with("tc/")) continue;
-    SmallVector<std::pair<CallInst *,int64_t>,4> stores;
-    for (auto &instruction:instructions(function)) {
-      auto *call=dyn_cast<CallInst>(&instruction);
-      if (!call || !call->getType()->isVoidTy() || call->arg_size()!=2 ||
-          !call->getArgOperand(0)->getType()->isPointerTy() ||
-          !call->getArgOperand(1)->getType()->isIntegerTy(64)) continue;
-      auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
-      if (!assembly || assembly->getAsmString()!="*(u16 *)($0 + 0) = $1" ||
-          assembly->getConstraintString()!="r,r,~{memory}" ||
-          !assembly->hasSideEffects() || assembly->isAlignStack() || assembly->canThrow()) continue;
-      int64_t offset=0;
-      auto *base=origin(GetPointerBaseWithConstantOffset(origin(call->getArgOperand(0)),
-          offset,module.getDataLayout()));
-      auto *cast=dyn_cast<CallInst>(base);
-      if (!cast || !kernel_context_cast(cast) ||
-          origin(cast->getArgOperand(0))!=function.getArg(0)) continue;
-      if (offset==46) stores.push_back({call,offsetof(__sk_buff,tc_classid)});
-      else if (offset==124) stores.push_back({call,offsetof(__sk_buff,queue_mapping)});
-    }
-    for (auto [store,public_offset]:stores) {
-      auto *signature=FunctionType::get(store->getType(),
-          {function.getArg(0)->getType(),store->getArgOperand(1)->getType()},false);
-      auto *operation=InlineAsm::get(signature,"*(u32 *)($0 + "+
-          std::to_string(public_offset)+") = $1","r,r,~{memory}",true);
-      IRBuilder<> builder(store);builder.SetCurrentDebugLocation(store->getDebugLoc());
-      builder.CreateCall(operation,{function.getArg(0),store->getArgOperand(1)});
-      store->eraseFromParent();++count;
-    }
-  }
-  return count;
-}
-static Value *context_origin(Value *value) {
-  while (auto *call=dyn_cast<CallInst>(value)) {
-    auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
-    if (!assembly || !tied_identity(call,assembly)) break;
-    value=call->getArgOperand(0);
-  }
-  return value;
-}
-// Tracing contexts contain scalar register values. Keep the original context
-// operand and put a proven constant displacement in the memory instruction.
-// An opaque identity used by the simulator can otherwise make LLVM allocate
-// ctx+K as a separate pointer, which the stock verifier treats differently.
-static unsigned canonical_context_loads(Module &module) {
-  unsigned count=0;
-  for (auto &function:module) {
-    if (function.isDeclaration() || function.arg_empty() ||
-        !function.getArg(0)->getType()->isPointerTy()) continue;
-    auto section=function.getSection();
-    if (section!="kprobe" && !section.starts_with("kprobe/")) continue;
-    SmallVector<LoadInst *,16> loads;
-    for (auto &instruction:instructions(function))
-      if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
-    for (auto *load:loads) {
-      if (load->isAtomic() || !load->getType()->isIntegerTy()) continue;
-      unsigned width=load->getType()->getIntegerBitWidth();
-      if (width!=8 && width!=16 && width!=32 && width!=64) continue;
-      int64_t offset=0;
-      auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
-          offset,module.getDataLayout());
-      if (context_origin(base)!=function.getArg(0) || offset < -32768 || offset > 32767) continue;
-      std::string displacement=offset<0?" - "+std::to_string(-offset):" + "+std::to_string(offset);
-      std::string assembly="$0 = *(u"+std::to_string(width)+" *)($1"+displacement+")";
-      auto *wide=Type::getInt64Ty(module.getContext());
-      auto *signature=FunctionType::get(wide,{function.getArg(0)->getType()},false);
-      auto *operation=InlineAsm::get(signature,assembly,"=r,r,~{memory}",load->isVolatile());
-      IRBuilder<> builder(load);builder.SetCurrentDebugLocation(load->getDebugLoc());
-      Value *result=builder.CreateCall(operation,{function.getArg(0)},"ctx_load");
-      if (width!=64) result=builder.CreateTrunc(result,load->getType());
-      load->replaceAllUsesWith(result);load->eraseFromParent();++count;
-    }
-  }
-  return count;
-}
 // Private unknown choices have no observable read effect. Dropping an unused
 // choice projects the same possible observable states; live reads stay distinct.
 static unsigned remove_unused_private_inputs(Module &module) {
@@ -1285,23 +1075,240 @@ static ICmpInst::Predicate ordered_boundary(ICmpInst *compare,DominatorTree &tre
   }
   return predicate;
 }
-int main(int argc,char **argv) {
-  cl::ParseCommandLineOptions(argc,argv);
-  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(Input,error,context);
-  if (!module) { error.print(argv[0],errs());return 1; }
-  unsigned externs=restore_map_extern_debug_info(*module);
+// Memory access typing uses the provenance exposed by scalar normalization.
+// Keep these shared implementations together; both ISA frontends call this stage.
+namespace memory_access_typing {
+// Clang can leave an asm-named extern's debug declaration detached from its
+// actual LLVM global. BTF then omits the VAR and libbpf cannot open B. Rendered
+// map bindings are zero-length byte arrays; describe that exact IR declaration
+// under its linker name, without guessing which orphan C alias belongs to it.
+static unsigned restore_map_extern_debug_info(Module &module) {
+  auto *units=module.getNamedMetadata("llvm.dbg.cu");
+  if (!units || !units->getNumOperands()) return 0;
+  auto *unit=cast<DICompileUnit>(units->getOperand(0));
+  DIBuilder builder(module,true,unit);
+  unsigned count=0;
+  for (auto &global:module.globals()) {
+    auto *array=dyn_cast<ArrayType>(global.getValueType());
+    if (!global.isDeclaration() || global.getSection()!=".ksyms" ||
+        global.getMetadata(LLVMContext::MD_dbg) || !array ||
+        array->getNumElements()!=0 || !array->getElementType()->isIntegerTy(8)) continue;
+    auto *byte=builder.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
+    auto *type=builder.createArrayType(0,8,byte,
+        builder.getOrCreateArray({builder.getOrCreateSubrange(0,int64_t{0})}));
+    global.addDebugInfo(builder.createGlobalVariableExpression(unit,global.getName(),
+        global.getName(),unit->getFile(),0,type,false,false));
+    ++count;
+  }
+  builder.finalize();
+  return count;
+}
+// Empty memory-only templates are compiler barriers, with no architectural
+// operation. Real helper/memory asm keeps its clobbers and ordering effects.
+static unsigned remove_empty_memory_barriers(Module &module) {
+  SmallVector<CallInst *,16> barriers;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *call=dyn_cast<CallInst>(&instruction);
+    if (!call || !call->getType()->isVoidTy() || call->arg_size()!=0) continue;
+    auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+    if (assembly && assembly->getAsmString().empty() &&
+        assembly->getConstraintString()=="~{memory}" &&
+        !assembly->isAlignStack() && !assembly->canThrow()) barriers.push_back(call);
+  }
+  for (auto *barrier:barriers) barrier->eraseFromParent();
+  return barriers.size();
+}
+// The kernel lookup reads its key without retaining it; probe reads copy from
+// source to destination (including zeroing destination on error). Keep map
+// mutation and kernel-internal effects, and never promise disjoint arguments.
+static unsigned describe_helper_memory(Module &module) {
+  unsigned count=0;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *call=dyn_cast<CallInst>(&instruction);
+    if (!call) continue;
+    auto *target=dyn_cast<ConstantExpr>(call->getCalledOperand());
+    if (!target || target->getOpcode()!=Instruction::IntToPtr) continue;
+    auto *number=dyn_cast<ConstantInt>(target->getOperand(0));
+    if (!number || number->getValue().getActiveBits()>32) continue;
+    unsigned id=number->getZExtValue();
+    if (id==BPF_FUNC_map_lookup_elem && call->arg_size()==2 &&
+        call->getArgOperand(0)->getType()->isPointerTy() &&
+        call->getArgOperand(1)->getType()->isPointerTy()) {
+      call->setMemoryEffects(MemoryEffects::inaccessibleOrArgMemOnly());
+      call->addParamAttr(1,Attribute::ReadOnly);
+      call->addParamAttr(1,Attribute::NoCapture);
+      ++count;
+    } else if ((id==BPF_FUNC_probe_read || id==BPF_FUNC_probe_read_str ||
+                id==BPF_FUNC_probe_read_user || id==BPF_FUNC_probe_read_kernel ||
+                id==BPF_FUNC_probe_read_user_str || id==BPF_FUNC_probe_read_kernel_str) &&
+               call->arg_size()==3 && call->getArgOperand(0)->getType()->isPointerTy() &&
+               call->getArgOperand(2)->getType()->isPointerTy()) {
+      // A probe-read length is u32 in a 64-bit BPF argument register.
+      // Widen its call operand explicitly so upper register bits are zero.
+      if (call->getArgOperand(1)->getType()->isIntegerTy(32)) {
+        IRBuilder<> builder(call);
+        auto *length=builder.CreateZExt(call->getArgOperand(1),builder.getInt64Ty());
+        SmallVector<Type *,3> arguments;
+        for (auto &argument:call->args()) arguments.push_back(argument->getType());
+        arguments[1]=length->getType();
+        call->mutateFunctionType(FunctionType::get(call->getType(),arguments,false));
+        call->setArgOperand(1,length);
+      }
+      call->setMemoryEffects(MemoryEffects::inaccessibleOrArgMemOnly());
+      call->addParamAttr(0,Attribute::WriteOnly);
+      call->addParamAttr(0,Attribute::NoCapture);
+      call->addParamAttr(2,Attribute::ReadOnly);
+      call->addParamAttr(2,Attribute::NoCapture);
+      ++count;
+    }
+  }
+  return count;
+}
+// An unchanged Linux map lookup is null or a negative kernel address.
+// LLVM may retain its sign comparison as an integer or fold ptrtoint into
+// a pointer comparison. Both spellings express the same null predicate.
+static unsigned canonical_map_lookup_sign_tests(Module &module) {
+  unsigned count=0;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *compare=dyn_cast<ICmpInst>(&instruction);
+    if (!compare) continue;
+    bool pointer=compare->getOperand(0)->getType()->isPointerTy();
+    if (!pointer && !compare->getOperand(0)->getType()->isIntegerTy(64)) continue;
+    Value *value=compare->getOperand(0);
+    auto *boundary=dyn_cast<Constant>(compare->getOperand(1));
+    auto predicate=compare->getPredicate();
+    if (!boundary) {
+      boundary=dyn_cast<Constant>(value);
+      value=compare->getOperand(1);predicate=compare->getSwappedPredicate();
+    }
+    if (!boundary) continue;
+    auto *integer=dyn_cast<ConstantInt>(pointer ?
+        ConstantExpr::getPtrToInt(boundary,Type::getInt64Ty(module.getContext())) : boundary);
+    if (!integer) continue;
+    bool negative=(predicate==ICmpInst::ICMP_SLT && integer->isZero()) ||
+                  (predicate==ICmpInst::ICMP_SLE && integer->isMinusOne());
+    bool nonnegative=(predicate==ICmpInst::ICMP_SGE && integer->isZero()) ||
+                     (predicate==ICmpInst::ICMP_SGT && integer->isMinusOne());
+    if (!negative && !nonnegative) continue;
+    auto *bits=dyn_cast<PtrToIntInst>(value);
+    auto *lookup=dyn_cast_or_null<CallInst>(pointer?value:bits?bits->getPointerOperand():nullptr);
+    if (!lookup || lookup->arg_size()!=2) continue;
+    auto *target=dyn_cast<ConstantExpr>(lookup->getCalledOperand());
+    if (!target || target->getOpcode()!=Instruction::IntToPtr) continue;
+    auto *number=dyn_cast<ConstantInt>(target->getOperand(0));
+    if (!number || number->getValue()!=BPF_FUNC_map_lookup_elem) continue;
+    compare->setPredicate(negative?ICmpInst::ICMP_NE:ICmpInst::ICMP_EQ);
+    compare->setOperand(0,lookup);
+    compare->setOperand(1,ConstantPointerNull::get(cast<PointerType>(lookup->getType())));
+    ++count;
+  }
+  return count;
+}
+// The frozen TC converter maps public tc_classid/u32 and queue_mapping/u32
+// to physical sk_buff fields (qdisc_skb_cb.tc_classid at cb40+6, and
+// sk_buff.queue_mapping, u16 at 124) with u16 stores. Use those public
+// accessors for B; P's original physical stores are untouched.
+static unsigned canonical_tc_class_stores(Module &module) {
+  unsigned count=0;
+  for (auto &function:module) {
+    if (function.isDeclaration() || function.arg_empty() ||
+        !function.getArg(0)->getType()->isPointerTy()) continue;
+    auto section=function.getSection();
+    if (section!="classifier" && section!="tc" && !section.starts_with("tc/")) continue;
+    SmallVector<std::pair<CallInst *,int64_t>,4> stores;
+    for (auto &instruction:instructions(function)) {
+      auto *call=dyn_cast<CallInst>(&instruction);
+      if (!call || !call->getType()->isVoidTy() || call->arg_size()!=2 ||
+          !call->getArgOperand(0)->getType()->isPointerTy() ||
+          !call->getArgOperand(1)->getType()->isIntegerTy(64)) continue;
+      auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+      if (!assembly || assembly->getAsmString()!="*(u16 *)($0 + 0) = $1" ||
+          assembly->getConstraintString()!="r,r,~{memory}" ||
+          !assembly->hasSideEffects() || assembly->isAlignStack() || assembly->canThrow()) continue;
+      int64_t offset=0;
+      auto *base=origin(GetPointerBaseWithConstantOffset(origin(call->getArgOperand(0)),
+          offset,module.getDataLayout()));
+      auto *cast=dyn_cast<CallInst>(base);
+      if (!cast || !kernel_context_cast(cast) ||
+          origin(cast->getArgOperand(0))!=function.getArg(0)) continue;
+      if (offset==46) stores.push_back({call,offsetof(__sk_buff,tc_classid)});
+      else if (offset==124) stores.push_back({call,offsetof(__sk_buff,queue_mapping)});
+    }
+    for (auto [store,public_offset]:stores) {
+      auto *signature=FunctionType::get(store->getType(),
+          {function.getArg(0)->getType(),store->getArgOperand(1)->getType()},false);
+      auto *operation=InlineAsm::get(signature,"*(u32 *)($0 + "+
+          std::to_string(public_offset)+") = $1","r,r,~{memory}",true);
+      IRBuilder<> builder(store);builder.SetCurrentDebugLocation(store->getDebugLoc());
+      builder.CreateCall(operation,{function.getArg(0),store->getArgOperand(1)});
+      store->eraseFromParent();++count;
+    }
+  }
+  return count;
+}
+static Value *context_origin(Value *value) {
+  while (auto *call=dyn_cast<CallInst>(value)) {
+    auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+    if (!assembly || !tied_identity(call,assembly)) break;
+    value=call->getArgOperand(0);
+  }
+  return value;
+}
+// Tracing contexts contain scalar register values. Keep the original context
+// operand and put a proven constant displacement in the memory instruction.
+// An opaque identity used by the simulator can otherwise make LLVM allocate
+// ctx+K as a separate pointer, which the stock verifier treats differently.
+static unsigned canonical_context_loads(Module &module) {
+  unsigned count=0;
+  for (auto &function:module) {
+    if (function.isDeclaration() || function.arg_empty() ||
+        !function.getArg(0)->getType()->isPointerTy()) continue;
+    auto section=function.getSection();
+    if (section!="kprobe" && !section.starts_with("kprobe/")) continue;
+    SmallVector<LoadInst *,16> loads;
+    for (auto &instruction:instructions(function))
+      if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
+    for (auto *load:loads) {
+      if (load->isAtomic() || !load->getType()->isIntegerTy()) continue;
+      unsigned width=load->getType()->getIntegerBitWidth();
+      if (width!=8 && width!=16 && width!=32 && width!=64) continue;
+      int64_t offset=0;
+      auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
+          offset,module.getDataLayout());
+      if (context_origin(base)!=function.getArg(0) || offset < -32768 || offset > 32767) continue;
+      std::string displacement=offset<0?" - "+std::to_string(-offset):" + "+std::to_string(offset);
+      std::string assembly="$0 = *(u"+std::to_string(width)+" *)($1"+displacement+")";
+      auto *wide=Type::getInt64Ty(module.getContext());
+      auto *signature=FunctionType::get(wide,{function.getArg(0)->getType()},false);
+      auto *operation=InlineAsm::get(signature,assembly,"=r,r,~{memory}",load->isVolatile());
+      IRBuilder<> builder(load);builder.SetCurrentDebugLocation(load->getDebugLoc());
+      Value *result=builder.CreateCall(operation,{function.getArg(0)},"ctx_load");
+      if (width!=64) result=builder.CreateTrunc(result,load->getType());
+      load->replaceAllUsesWith(result);load->eraseFromParent();++count;
+    }
+  }
+  return count;
+}
+} // namespace memory_access_typing
+
+// Preserve the established operation order: scalar normalization exposes
+// memory provenance, and context normalization precedes packet range shaping.
+static int shape_program(Module &program) {
+  auto *module=&program;
+  auto &context=program.getContext();
+  unsigned externs=memory_access_typing::restore_map_extern_debug_info(*module);
   unsigned constants=fold_constant_identities(*module);
   unsigned live_identities=normalize_live_integer_identities(*module);
-  unsigned memory_barriers=remove_empty_memory_barriers(*module);
-  unsigned helper_memory=describe_helper_memory(*module);
-  unsigned map_signs=canonical_map_lookup_sign_tests(*module);
+  unsigned memory_barriers=memory_access_typing::remove_empty_memory_barriers(*module);
+  unsigned helper_memory=memory_access_typing::describe_helper_memory(*module);
+  unsigned map_signs=memory_access_typing::canonical_map_lookup_sign_tests(*module);
   unsigned private_stack=normalize_private_stack_accesses(*module);
   unsigned unused=remove_unused_private_inputs(*module);
-  unsigned contexts=canonical_context_loads(*module);
+  unsigned contexts=memory_access_typing::canonical_context_loads(*module);
   unsigned debug_variables=remove_debug_variable_intrinsics(*module);
   unsigned equality_edges=fold_equality_edges(*module);
   unsigned guard_projections=carry_guard_projections(*module);
-  unsigned class_stores=canonical_tc_class_stores(*module);
+  unsigned class_stores=memory_access_typing::canonical_tc_class_stores(*module);
   unsigned packet_ends=canonical_skb_packet_ends(*module);
   unsigned count=0,stale_headlen=0;
   for (auto &function:*module) {
@@ -1429,4 +1436,13 @@ int main(int argc,char **argv) {
   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
   errs()<<"high-mask compares widened="<<high_masks<<'\n';
   errs()<<"OR high-word predicates split="<<or_high_words<<'\n';
+  return 0;
+}
+} // namespace verifier_shaping
+
+int main(int argc,char **argv) {
+  cl::ParseCommandLineOptions(argc,argv);
+  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(Input,error,context);
+  if (!module) { error.print(argv[0],errs());return 1; }
+  return verifier_shaping::shape_program(*module);
 }
