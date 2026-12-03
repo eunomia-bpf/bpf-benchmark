@@ -1,0 +1,166 @@
+{
+  "before_head": "32f081453e761f18d623a249a1b0be2cd61ee870",
+  "proof_commits": [
+    "9547e5f8ade18741bc551b10987cb84c3d88fa1b"
+  ],
+  "proof_lines": {
+    "added": 38,
+    "removed": 13
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "runs": {
+    "store-v2": {
+      "start_head": "32f081453e761f18d623a249a1b0be2cd61ee870",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerGprStore.lean": "1f7bd30c8ed6ffd9b1177bda5ab153a6944cec782a9d4eb020b4f7629e31eea4"
+      },
+      "source_patch_sha256": "8d2ffda474ba65c72242440ea247ee013054069875bd5ed36cc4357f40751bc6",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal45/lean/KProgFormal/ClightRefinement/X86ProducerGprStore.olean",
+        "KProgFormal/ClightRefinement/X86ProducerGprStore.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1838830,
+      "memory_cutoff": false,
+      "seconds": 4.881144762039185,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "32f081453e761f18d623a249a1b0be2cd61ee870"
+    },
+    "rax": {
+      "start_head": "32f081453e761f18d623a249a1b0be2cd61ee870",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerRaxReturn.lean": "02834b09568eb3359fd23097d6e29fc2b3c24bbf2ba9a24fc3370122a7c6261e"
+      },
+      "source_patch_sha256": "8d2ffda474ba65c72242440ea247ee013054069875bd5ed36cc4357f40751bc6",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal45/lean/KProgFormal/ClightRefinement/X86ProducerRaxReturn.olean",
+        "KProgFormal/ClightRefinement/X86ProducerRaxReturn.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1796078,
+      "memory_cutoff": false,
+      "seconds": 3.770040988922119,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "32f081453e761f18d623a249a1b0be2cd61ee870"
+    },
+    "closure": {
+      "start_head": "32f081453e761f18d623a249a1b0be2cd61ee870",
+      "source_hashes": {
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal45/PublicQueries.lean": "36e9793e06951770403c1ea0bbbe89f706a9cc30b05be928732d8dbbf4d88721"
+      },
+      "source_patch_sha256": "8d2ffda474ba65c72242440ea247ee013054069875bd5ed36cc4357f40751bc6",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal45/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1790872,
+      "memory_cutoff": false,
+      "seconds": 3.7416136264801025,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "32f081453e761f18d623a249a1b0be2cd61ee870"
+    }
+  },
+  "closure_query_count": 42,
+  "fresh_query_count": 4,
+  "retained_query_count": 38,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "complete_task": false,
+  "completed_step": "Actual producer RAX one-shot tag loop and twelve-transition return proof",
+  "build_overlay": "/var/tmp/kprog-tmp/formal45/lean",
+  "retained_overlay": "/var/tmp/kprog-tmp/formal43/lean",
+  "diff_review": "Proof review: two library modules, +38/-13; production +0/-0. The permission-derived single assignment now accepts any continuation and retains every store/readback/frame property. The existing two-step write theorem is derived with the original type. RAX return uses the actual array-tag source loop: sequence entry, loop entry, assignment, skip to break, break exit and sequence exit. Four return/cast steps, two value-store steps and six tag-loop steps total twelve. No premise or axiom is added.",
+  "boundary": "This focused check rebuilds X86ProducerGprStore and X86ProducerRaxReturn. Four axiom queries cover their freshly built theorems; thirty-eight use retained dependency artifacts. This step does not establish downstream source compilation. RaxPrefix and GprPrefix migration, the full dependency scan including the 353 previously blocked modules, and the retained 1,317-query suite remain pending. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "next": "Start from KProgFormal/ClightRefinement/X86ProducerRaxPrefix.lean, then X86ProducerGprPrefix.lean. Review /workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/pending-rax-consumers.patch as an unvalidated draft. Consume the added tagWord tuple member, compose the prefix Star directly instead of prefixRun.sound, migrate Fin 12 ghosts to Fin 7 and Fin 24 source rows to Fin 19, and thread/preserve shared-word row-eight reads through Outcome.frame and actual store frames. The twelve-step RaxReturn proof is now compiled. Use this receipt run.py with /var/tmp/kprog-tmp/formal45/lean and its retained formal43 overlay; rebuild downstream source modules before the full scan and query suite.",
+  "external_blockers": [],
+  "failed_attempts": "The first store attempt rejected malformed angle-bracket syntax in the wrapper. The corrected store-v2, rax and closure checks pass. All attempt logs and source patches are retained."
+}
