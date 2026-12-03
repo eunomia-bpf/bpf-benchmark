@@ -23,15 +23,15 @@ All 662 manifest-listed retired paths absent; all 1240 frozen hashes match.
 
 lake build: pending; see active-processes.json and the raw driver log
 make check: pending; see active-processes.json and the raw driver log
-explicit root: pending; see active-processes.json and the raw driver log
+Full-root coverage is included by the existing KProgFormal.* library glob.
 
-Exact next step: Continue the existing pack-addressing.sh process, which runs lake build, make check and lake build +KProgFormal:olean in sequence. Preserve its logs and completed module artifacts. Resolve the first reached current-source proof binding in root-addressed.log, then complete the O1/O2/O4 operation-to-certificate census. Start from the failed module named by that log and its imported KProgFormal/Clight profile; helper and memory extraction plus both large-export packaging steps are pushed.
+Exact next step: Continue the existing /workspaces/kprog-raw/formal73/pack-addressing.sh full-library build and its scheduled make check. At 20:20Z the current compiler is PID 2914352 on kprog/formal/KProgFormal/ClightRefinement/Arm64NopDeclarations.lean (915 lines, vars/params and temps_0 through temps_127 declaration facts); the complete default lake build already includes the root and every submodule. Inspect /workspaces/kprog-raw/formal73/lake-addressed.log and its eventual lake-addressed.json before starting a new invocation. If the compiler reports a binding or memory boundary, start from that named theorem/module and its imported KProgFormal/Clight/Arm64Program export. After the complete library/check results, finish the operation-to-certificate census from mature-step-candidate-scopes.json and candidate-scope-review.json. The x86 helper/memory extraction, host-oracle migrations and both large-export packaging changes are pushed.
 Start from /workspaces/kprog-raw/formal73/pack-addressing.sh and the current
-kprog/formal/KProgFormal/Clight exports; inspect the first reached root binding
-error in /workspaces/kprog-raw/formal73/root-addressed.log. The receipt is
+kprog/formal/KProgFormal/Clight exports; inspect the first reached binding
+error in /workspaces/kprog-raw/formal73/lake-addressed.log. The receipt is
 kprog/formal/results/m5-m6-helper-memory-export-20261203/README.md.
 
-Active processes at 2026-12-03T19:55:04.138229+00:00:
+Active processes at 2026-12-03T20:21:17.173667+00:00:
 PID 2872898: lake build
 PID 2866498: bash /workspaces/kprog-raw/formal73/pack-addressing.sh
-Expected finish: Estimated 2026-12-03 20:45Z for the export-library build and functional check; the explicit proof-root scan follows and its finish depends on reached bindings. This is an estimate from current module throughput.
+Expected finish: Full proof-library build and make check estimated around 2026-12-03 21:00Z, based on the continuing dependency-graph expansion; the finish depends on reached proof bindings. This is an estimate, not a timeout.

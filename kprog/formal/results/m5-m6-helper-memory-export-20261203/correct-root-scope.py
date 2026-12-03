@@ -1,0 +1,16 @@
+from pathlib import Path
+import hashlib,json
+D=Path('/workspaces/kprog-raw/formal73')
+p=D/'pack-addressing.sh';t=p.read_text();a='python3 "$R/monitor.py" root-addressed lake build +KProgFormal:olean\n';assert t.count(a)==1;p.write_text(t.replace(a,''))
+p=D/'write-receipt.py';t=p.read_text()
+t=t.replace("['lake-addressed','check-addressed','root-addressed']", "['lake-addressed','check-addressed']")
+t=t.replace('Default lake build covers the library\nexport targets; the explicit root-module command checks the refinement imports.', 'The local Lake Glob implementation maps KProgFormal.* to Glob.andSubmodules,\nincluding the root and every submodule. Default lake build checks the full\nrefinement library; the queued duplicate explicit root command was removed.')
+t=t.replace("- `lake build +KProgFormal:olean`: {result('root-addressed')}.\n",'- Root and submodule closure is included in the default `lake build` above.\n')
+t=t.replace('until the explicit root and requested checks pass.', 'until the default full-root library build and requested check pass.')
+t=t.replace("explicit root: {result('root-addressed')}\n",'Full-root coverage is included by the existing KProgFormal.* library glob.\n')
+t=t.replace('and the current\nkprog/formal/KProgFormal/Clight exports; inspect the first reached root binding\nerror in /workspaces/kprog-raw/formal73/root-addressed.log.', 'and the current\nkprog/formal/KProgFormal/Clight exports; inspect the first reached binding\nerror in /workspaces/kprog-raw/formal73/lake-addressed.log.')
+p.write_text(t)
+p=Path('/root/.elan/toolchains/leanprover--lean4---v4.35.0/src/lean/lake/Lake/Config/Glob.lean');lines=p.read_text().splitlines()
+(D/'root-target-scope.json').write_text(json.dumps(dict(source=str(p),source_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),lines_18_37=lines[17:37],lines_48_59=lines[47:59],library_glob='KProgFormal.*',meaning='Glob.andSubmodules; includes the root and every submodule.',queued_duplicate_explicit_root_command_removed=True),indent=2)+'\n')
+(D/'next-step.txt').write_text('Continue the existing pack-addressing.sh process, which runs the complete default lake build (KProgFormal.* includes the root and all submodules) followed by make check. Preserve the active build and its module artifacts. Inspect the first reached current-source binding failure in /workspaces/kprog-raw/formal73/lake-addressed.log; start from the named KProgFormal/ClightRefinement module and its imported Clight export. Then finish the O1/O2/O4 operation-to-certificate census using mature-step-candidate-scopes.json and candidate-scope-review.json. The x86 helper/memory extraction, host-oracle migration and both large-export packaging steps are pushed.\n')
+(D/'expected-finish.txt').write_text('Full proof-library build and make check estimated around 2026-12-03 21:00Z, based on the continuing dependency-graph expansion; the finish depends on reached proof bindings. This is an estimate, not a timeout.\n')

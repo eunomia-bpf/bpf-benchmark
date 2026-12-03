@@ -1,0 +1,58 @@
+{
+  "basis": "Source signature inventory and direct signature inspection. Current-source root-module compilation is recorded separately. These are representative scopes, not a complete operation census.",
+  "candidate_filter": {
+    "reference_step_signatures": 309,
+    "also_containing_clight_transition": 204,
+    "scope": "Unindented theorem signatures, including private declarations, ending in := by and containing Reference.X86.step, Reference.AArch64.step or Native.reference_step; other signature spellings and term proofs are outside this filter."
+  },
+  "historical_operation_table": "kprog/docs/archive/todo-history-20261122.md:2031-2042",
+  "representative_scopes": [
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64AddImmediateNativeCallRights.lean",
+      "declaration": "KProgFormal.ClightRefinement.Arm64AddImmediate.CallRights.corresponds",
+      "source_sha256": "133eed2fbaf782a1cdcb3a97a1e300ab914647673aca8c529b37e183df5b97db",
+      "observed_signature_scope": "Complete actual generic ADD-from-SP call, mature fetched ADD-immediate step and post-call GPR representation; explicit initial storage, pointer origins, cache, fetch/decoding and permissions.",
+      "remaining_composition": "ADD-from-SP domain only; the signature does not quantify all ADD_IMM operand origins/forms."
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/X86AluXorDwordAll.lean",
+      "declaration": "KProgFormal.ClightRefinement.X86AluXorDwordAll.execute",
+      "source_sha256": "4961541c840d6e454b04d7b0e0e381d02621859daf64a72eba3d46128d70924a",
+      "observed_signature_scope": "Complete actual ALU_REG call, same canonical XOR step, post-call GPR/flags, silent native events, memory fields and released caller-frame effects. Both equal-register and distinct-register routes compose.",
+      "remaining_composition": "Scalar tag-zero ordinary GPRs, low lanes and 32-bit XOR; other ALU kinds, widths, pointer tags and RSP remain other source contracts."
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64MovImmediateNative.lean",
+      "declaration": "KProgFormal.ClightRefinement.Arm64MovImmediate.Movz.call_corresponds",
+      "source_sha256": "18550264b0356571d2d58d56d334d60664e4373ac88438e295d53088eb3b7aae",
+      "observed_signature_scope": "Complete Clight MOV_IMM call to the checked native MOVZ result, GPR representation, native events and fault result.",
+      "remaining_composition": "Fin 31 destination, MOVZ zero-shift encoding, supplied producer storage and source-operand binding; other forms have separate source modules."
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/X86NopNative.lean",
+      "declaration": "KProgFormal.ClightRefinement.X86NopNative.execute",
+      "source_sha256": "3910642ef86ffa7a2629b8e9e7f4955f9491f0b048f282252e11a0254b5de600",
+      "observed_signature_scope": "Complete original NOP call, unchanged heap, GPR/flag representations and canonical NOP output.",
+      "remaining_composition": "Native NOP/next-PC are supplied; dispatcher and input-program binding are separate."
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/X86NopDispatch.lean",
+      "declaration": "KProgFormal.ClightRefinement.X86NopDispatch.refines",
+      "source_sha256": "7e1f8d4fb3760f974bfc5673e96f946cf0f48969b0c4481179628f268a8039b6",
+      "observed_signature_scope": "NOP selection through the actual generic dispatcher and canonical native NOP output.",
+      "remaining_composition": "NOP case, with width/handler symbol binding premises; the signature is not an all-operation dispatcher statement."
+    },
+    {
+      "file": "KProgFormal/NativeLinkSourceRefinement.lean",
+      "declaration": "KProgFormal.NativeLinkSourceRefinement.source_wire",
+      "source_sha256": "932b692b2d5eaf95b2d26e7714e3a6e1ad8528b72875227193c3af9eb658c139",
+      "observed_signature_scope": "Source-extracted record serialization equals the reference wire representation.",
+      "remaining_composition": "The scope does not include final executable-image correctness, the compiler/LTO, platform memory or the whole native program."
+    }
+  ],
+  "new_complete_obligations": {
+    "O1": 0,
+    "O2": 0,
+    "O4": 0
+  }
+}

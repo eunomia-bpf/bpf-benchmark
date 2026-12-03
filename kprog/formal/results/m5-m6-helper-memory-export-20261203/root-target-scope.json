@@ -1,0 +1,43 @@
+{
+  "source": "/root/.elan/toolchains/leanprover--lean4---v4.35.0/src/lean/lake/Lake/Config/Glob.lean",
+  "source_sha256": "2b6e32b01a286c7be5763e0a76bd026b955f8b2f78405b0650479a1a41bc6e7d",
+  "lines_18_37": [
+    "/-- A specification of a set of module names. -/",
+    "public inductive Glob",
+    "  /-- Selects just the specified module name. -/",
+    "  | one : Name \u2192 Glob",
+    "  /-- Selects all submodules of the specified module, but not the module itself. -/",
+    "  | submodules : Name \u2192 Glob",
+    "  /-- Selects the specified module and all submodules. -/",
+    "  | andSubmodules : Name \u2192 Glob",
+    "deriving Inhabited, Repr, DecidableEq",
+    "",
+    "public instance : Coe Name Glob := \u27e8Glob.one\u27e9",
+    "public instance : Coe Glob (Array Glob) := \u27e8Array.singleton\u27e9",
+    "",
+    "/-- A name glob which matches all names with the prefix, including itself. -/",
+    "scoped macro:max n:name noWs \".*\" : term =>",
+    "  ``(Glob.andSubmodules $(\u27e8Lean.mkNode `Lean.Parser.Term.quotedName #[n]\u27e9))",
+    "",
+    "/-- A name glob which matches all names with the prefix, but not the prefix itself. -/",
+    "scoped macro:max n:name noWs \".+\" : term =>",
+    "  ``(Glob.submodules $(\u27e8Lean.mkNode `Lean.Parser.Term.quotedName #[n]\u27e9))"
+  ],
+  "lines_48_59": [
+    "public def \u00abmatches\u00bb (m : Name) : (self : Glob) \u2192 Bool",
+    "| one n => n == m",
+    "| submodules n => n.isPrefixOf m && n != m",
+    "| andSubmodules n => n.isPrefixOf m",
+    "",
+    "@[inline] public nonrec def forEachModuleIn [Monad m] [MonadLiftT IO m]",
+    "(dir : FilePath) (f : Name \u2192 m PUnit) : (self : Glob) \u2192 m PUnit",
+    "| one n => f n",
+    "| submodules n =>",
+    "  Lean.forEachModuleInDir (Lean.modToFilePath dir n \"\") (f <| n ++ \u00b7)",
+    "| andSubmodules n =>",
+    "  f n *> Lean.forEachModuleInDir (Lean.modToFilePath dir n \"\") (f <| n ++ \u00b7)"
+  ],
+  "library_glob": "KProgFormal.*",
+  "meaning": "Glob.andSubmodules; includes the root and every submodule.",
+  "queued_duplicate_explicit_root_command_removed": true
+}

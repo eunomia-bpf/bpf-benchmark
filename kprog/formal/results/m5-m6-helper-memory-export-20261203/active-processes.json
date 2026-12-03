@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-12-03T19:55:04.138229+00:00",
+  "observed_at": "2026-12-03T20:21:17.173667+00:00",
   "processes": [
     {
       "pid_file": "lake-addressed.pid",
@@ -14,5 +14,26 @@
       "state": "S"
     }
   ],
-  "expected_finish": "Estimated 2026-12-03 20:45Z for the export-library build and functional check; the explicit proof-root scan follows and its finish depends on reached bindings. This is an estimate from current module throughput."
+  "expected_finish": "Full proof-library build and make check estimated around 2026-12-03 21:00Z, based on the continuing dependency-graph expansion; the finish depends on reached proof bindings. This is an estimate, not a timeout.",
+  "phase_records": {
+    "lake-addressed": {
+      "terminal": null,
+      "tail": [
+        "",
+        "Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "warning: KProgFormal/NativeLinkProducer.lean:124:49: This simp argument is unused:",
+        "  bounded",
+        "",
+        "Hint: Omit it from the simp argument list.",
+        "  [apply] simp [show 32 + i < 64 by omega, show \u00ac32 + i < 32 by omega, Nat.add_sub_cancel_left, show i < 64 by omega]",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "\u2714 [458/698] Built KProgFormal.Clight.X86TetragonWakeParts.Part042 (11s)"
+      ]
+    },
+    "check-addressed": {
+      "terminal": null,
+      "tail": []
+    }
+  }
 }

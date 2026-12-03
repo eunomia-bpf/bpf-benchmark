@@ -16,4 +16,3 @@ if python3 -c 'import json,sys;sys.exit(not json.load(open("/workspaces/kprog-ra
   exit 1
 fi
 python3 "$R/monitor.py" check-addressed make check
-python3 "$R/monitor.py" root-addressed lake build +KProgFormal:olean
