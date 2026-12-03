@@ -1,0 +1,121 @@
+# Shared verifier-shaping stage inventory
+
+Inventory source: `9f8266388d`, before this session's refactor. Line numbers below refer to that commit. Passes: **1** memory access typing, **2** source ranges/provenance, **3** private frames/tags, **4** bounded loops, **5** calls/returns. A piece can serve several passes. The programs column names retained refusal examples or the applicable request population; it does not attribute an acceptance change to an individual piece.
+
+The stage's entry is `kprog/verifier_shaping.py:shape_program`. Both ISA specializers route their completed frontend through the same memory-typing and frame-allocation entry. The native compiler continues to consume its original frontend. This first step moves orchestration; the implementations inventoried below remain at their named locations for subsequent pass migrations. The two former ISA-specific backend orchestration functions are removed.
+
+## Existing shaping pieces
+
+All paths in the first column are relative to `kprog/`.
+
+| File:line and piece | Representation and checker refusal served | Pass | ISA | Request population / retained examples |
+|---|---|---|---|---|
+| x86/micro-prog/generate_micro_sim_proofs.py:306,332,515 | Normalize linked entry exits; encode native memory/operand widths and relocation-backed addresses rather than inferred scalar addresses | 1,5 | x86 | All x86 requests; scalar-address cohort in xexload |
+| x86/micro-prog/generate_micro_sim_proofs.py:1119,1159,1441,1474 | Select the contract's specialized opcode/helper body with the decoded constant operands | 1,2,5 | x86 | All x86 requests |
+| x86/micro-prog/generate_micro_sim_proofs.py:1203 | Fixed-point indirect-target provenance over registers and exact stack copies, with frame/call invalidation | 2,5 | x86 | Indirect calls, code/return tags; xframe3 cohort |
+| x86/micro-prog/generate_micro_sim_proofs.py:1402 | Recover existing fixed-count operations for specialized statements | 2,4 | x86 | Fixed-count copy/scan instructions |
+| x86/micro-prog/generate_micro_sim_proofs.py:1483,1517,1703 | Emit typed indirect dispatch, linked branches, call/return transfers and subroutine bodies | 5 | x86 | Code-tag/callee programs; return-tag regressions named in prompt |
+| x86/micro-prog/generate_micro_sim_proofs.py:1729 | Read immutable relocated data using its actual bytes, offset and width | 1,2 | x86 | Read-only data/table users |
+| x86/micro-prog/generate_micro_sim_proofs.py:1785,1826 | Bind native map/data symbols to their exact existing addresses and section/context | 1 | x86 | Map/ctx requests; post-nviD7W |
+| x86/micro-prog/generate_micro_sim_proofs.py:1878,1940 | Use check_definedness stack extent, read set and return sites to declare only needed pointer cells and storage | 3,5 | x86 | Frame cohort xframe3, post-039emL |
+| arm64/micro-prog/generate_micro_sim_proofs.py:367,402 | Normalize native aliases and encode memory widths, indexed modes, relocations, and condition operations | 1,2 | arm64 | All arm64 requests |
+| arm64/micro-prog/generate_micro_sim_proofs.py:633,777,818,838 | Propagate direct/indirect targets and return contexts; render legal target dispatch | 2,5 | arm64 | afuncm2 and indirect/callee requests |
+| arm64/micro-prog/generate_micro_sim_proofs.py:919,1045 | Recover entry and joined SKB head-length predicates with data provenance and predecessor coverage | 2 | arm64 | Packet range cohorts; atrrange20 |
+| arm64/micro-prog/generate_micro_sim_proofs.py:1217,1240 | Bind section, native map/data identities and direct-value offsets exactly once | 1 | arm64 | All arm64 requests; post-eXO3yL |
+| arm64/micro-prog/generate_micro_sim_proofs.py:1261,1282,1310 | collect_layout plus color_stack_words, helper-alias classification, read-set pruning and dense payload cells | 3,5 | arm64 | aframe15; return/MAP_VALUE tag cohorts |
+| arm64/micro-prog/generate_micro_sim_proofs.py:1415 | Emit the existing successful headlen guard on the same packet value used by the later read | 2 | arm64 | TC/cgroup packet programs |
+| arm64/micro-prog/generate_micro_sim_proofs.py:1499 | Express halfword slice comparison as its equivalent bound on the UXTH address operand | 2 | arm64 | atrrange20 halfword/map-offset class |
+| arm64/micro-prog/generate_micro_sim_proofs.py:1554 | Preserve conditional select's existing scalar comparison/range | 2 | arm64 | CSEL/CINC cohort; azcopy3 post-Z9ztjU and post-EeZd6b |
+| arm64/micro-prog/generate_micro_sim_proofs.py:1570,1604,1620 | Render bounded byte copies with the original counter, bound, helper path and exit flags | 4 | arm64 | atrlimit15 post-BYpc61/post-JKA8lH; atetcopy20 |
+| x86/whole_word_spills.py:13,17,35,48 | Physical MIR use/def and successor liveness; remove dead pure frame-address computations | 3 | both (x86 full policy) | Large private-frame requests |
+| x86/whole_word_spills.py:78,82 | Pack eligible scalar u32 spill pairs into whole words, preserve live scratch, initialize private storage | 3 | x86 | Frame and partial-spill refusal class |
+| x86/whole_word_spills.py:201,250 | Prove local zero upper halves before narrowing scalar storage | 3 | x86 | Scalar spill/frame requests |
+| x86/whole_word_spills.py:286 | Invert a loop-exit branch and swap its jump destinations using the same predicate | 4 | both | Loop-analysis class; post-FxkVRC, post-VDKo39 |
+| x86/whole_word_spills.py:345 | Apply layout, dead-address removal, scalar narrowing and scalar-pair packing in existing order, with report | 3,4 | x86 | All x86 backend requests |
+| arm64/trusted_specializer.py:32,48,118 | Compile optimized frontend, shared packet IR, pre-PEI MIR, loop layout and stock llc; broker records outputs | 1,3,4 | arm64 | All arm64 requests; post-80LhYn/post-qTbiH5 sample |
+| x86/trusted_specializer.py:80,88,96 | Compile completed frontend through packet IR and physical MIR packing before llc | 1,3 | x86 | All x86 requests; post-I3MIQ9/post-YMlBT1 sample |
+| x86/packet_bounds_ir.cpp:37,50 | Select actual private-arena type; restore extern map debug types for BTF opening | 1,3 | both | Map/stack users; map metadata opening class |
+| x86/packet_bounds_ir.cpp:71,77,93 | Recognize tied identities, remove empty memory-only barriers and describe known helper memory effects | 1,3,5 | both | Map key/probe-read/private-frame users |
+| x86/packet_bounds_ir.cpp:139 | Canonicalize null/sign tests of unchanged Linux map lookup results | 1,2 | both | Map lookup null/provenance class |
+| x86/packet_bounds_ir.cpp:180 | Normalize only the interpreter-private volatile arena for ordinary scalar replacement | 3 | both | Frame-pressure class |
+| x86/packet_bounds_ir.cpp:210,247 | Propagate constant identities and retain concrete live integer identity bits | 2,3 | both | Scalar/range and private-state users |
+| x86/packet_bounds_ir.cpp:269,293 | Track pointer-derived bits; keep differences on their original CFG path and recover identical-base offsets | 1,2 | both | aptradd arena-address class; OTel stack/scalar arithmetic |
+| x86/packet_bounds_ir.cpp:351 | Expand contiguous high-mask comparisons to equivalent bounds on the consumed low-bit window | 2 | both | Halfword/masked map offsets |
+| x86/packet_bounds_ir.cpp:396 | Expose each operand's existing high-word predicate from an OR comparison | 2 | both | Cilium division/high-word class |
+| x86/packet_bounds_ir.cpp:461 | Existing stack-pointer subtraction representation and nested scalar arithmetic normalization | 1,2 | both | OTel stack/scalar subtraction; inspect source contract during migration |
+| x86/packet_bounds_ir.cpp:700,719,724 | Trace identity/freeze/context origins and exact field offsets | 1,2 | both | Context and packet endpoint recognition |
+| x86/packet_bounds_ir.cpp:779,815,846 | Recognize CB stores/reads and prove no intervening mutation before reusing captured headlen | 1,2 | both | SKB packet class |
+| x86/packet_bounds_ir.cpp:927,952 | Recognize masked headlen and canonicalize fresh data+headlen to packet end | 2 | both | Packet-end/range class |
+| x86/packet_bounds_ir.cpp:985 | Reuse equal packet data values while retaining actual reads and intervening-write rules | 1,2 | both | Lost packet-register bound class |
+| x86/packet_bounds_ir.cpp:1020,1058,1070 | Express physical TC class/queue fields through public accessors and preserve fixed ctx displacement | 1 | both | Modified ctx/invalid context field class; post-hA2pHC/post-MYuEid |
+| x86/packet_bounds_ir.cpp:1103,1125 | Drop unused private choices and debug-variable updates while retaining actual instruction/type metadata | 3 | both | Large specialized frontends |
+| x86/packet_bounds_ir.cpp:1140,1174,1185,1197 | Fold equality-edge values and carry exact scalar guard projections across opaque identities | 2 | both | Lost scalar range/conditional path class |
+| x86/packet_bounds_ir.cpp:1259,1288 | Order original branch guards and expose implied packet pointer bounds, then canonicalize pointers/masks | 2 | both | Packet/map ranges; original predicate and effects remain represented |
+| x86/compile_sim_ir.cpp:41 | Translate the simulator's known memory assembly templates into native operations | boundary with 1 | both | Checked-native compilation, after B acceptance |
+| x86/compile_sim_ir.cpp:111,121,152 | Native private-stack normalization and freezing unspecified input values | boundary with 3 | both | Checked-native compilation; original frontend input |
+| x86/compile_sim_ir.cpp:172 | Resolve actual helper names/map capability calls, native target layout and helper list | boundary with 5 | both | Checked-native LTO; stays downstream of verification |
+| x86/bpf_callee_ir.cpp:17 | Canonical BPF callee lowering: five incoming ABI arguments, preoptimization entry setup, unaligned accesses, LLVM metadata | 1,5 | both native compilation consumers | BPF subprogram/helper bodies |
+| x86/x86_sim_local_bpf.h:179,338,350,356,405,421 | Separate bytes/pointer representatives; nibble-packed tags updated by whole-word stores; typed cell save/read/erase | 1,3 | x86 | MAP_VALUE/CODE tags, partial spills, xframe3 |
+| x86/x86_sim_local_bpf.h:441,449,603,616,633,648 | Call-frame cell rules, register tags, exact XDP/SKB/raw entry context and stack representative | 1,3,5 | x86 | Context/return/frame classes |
+| x86/x86_sim_local_bpf.h:881,916,927,951,961 | Private stack byte access, release/lifetime observations and saved scalar/pointer recovery | 1,3 | x86 | Stack lifetime, scalar restoration, frame class |
+| x86/x86_sim_local_bpf.h:1028,1040,1065,1097,1103 | Helper ctx pointers, tagged memory classes, fixed-offset context access, kernel-read lowering | 1 | x86 | xexload scalar-address group; 210 retained refusals, 168 memory-to-GPR reads |
+| x86/x86_sim_local_bpf.h:1350,1381,1437,1446,1502,1518,1561 | Memory source/destination selection, XDP/SKB data fields, bytewise CB access and tag-aware memory dispatch | 1,2 | x86 | Packet, ctx, map-value and scalar-address classes |
+| x86/x86_sim_local_bpf.h:2706 | Specialized copy/memory call path with actual operands and bounds | 4,5 | x86 | Copy/call users; xfacomplex8 post-0s9h2j/post-5K7kE9 remain refused |
+| x86/x86_sim_local_bpf.h:4082,4132,4139,4398 | Helper argument/result classes and existing constant helper dispatch | 1,5 | x86 | Scalar/pointer-result and helper ctx classes |
+| x86/x86_sim_local_bpf.h:4618,4630,4632,4634,4641 | Exit, whole-word return payload/tag stack updates, native call/return dispatch | 3,5 | x86 | Return-tag and callee-frame users |
+| arm64/arm64_sim_local_bpf.h:131,155,162,165 | Distinct ABI/packet/stack/map/return tags and width-aware load/pair-load routing | 1,5 | arm64 | RETURN/MAP_VALUE preservation, afuncm2 |
+| arm64/arm64_sim_local_bpf.h:197,209,227,249 | Native read-fault outcomes and bounded byte-copy subprogram with destination extent | 1,4 | arm64 | Scalar kernel-read/copy class; azcopy3/atetcopy20 |
+| arm64/arm64_sim_local_bpf.h:304,321,334,339,343,356,382 | Whole-word tag updates; separate architectural bytes, colored pointer representatives and compact payload | 1,3 | arm64 | aframe15 and db3677492b return/map-value cohort |
+| arm64/arm64_sim_local_bpf.h:425,448,464,480,494,508,529 | Exact entry ctx and stable stack/return coordinate materialization | 1,5 | arm64 | ctx, arena arithmetic and return class; aptradd |
+| arm64/arm64_sim_local_bpf.h:550,604,621,624,644 | Raw/typed register reads and width-specific writes preserving pointer kind | 1,2 | arm64 | ALU pointer provenance and masked slice class |
+| arm64/arm64_sim_local_bpf.h:933,986,1009,1106,1121 | Stack load/tag restoration and helper pointer/context arguments | 1,3,5 | arm64 | Scalar/ctx helper and callee-frame class |
+| arm64/arm64_sim_local_bpf.h:1171,1177,1218,1245,1467,1543,1559,1580,1636,1654,1680 | Native addressing/pre-post updates; typed memory dispatch; read tags/payload; matching store metadata | 1,2 | arm64 | Packet/map/stack/kernel memory; aptradd |
+| arm64/arm64_sim_local_bpf.h:1719,1819,2095 | Vector/pair/load instruction representations and width/tag preservation | 1,3 | arm64 | Pair-copy and pointer-spill class |
+| arm64/arm64_sim_local_bpf.h:2388,2470,2578,2585,2853 | Copy/helper memory-tag transfer, caller clobbers, typed results and bpf_loop boundary | 1,4,5 | arm64 | Copy/loop/helper cohorts |
+| arm64/arm64_sim_local_bpf.h:2953,3127,3133,3139 | Exit, link register RETURN tag, direct call and tag-aware return cases | 3,5 | arm64 | afuncm2 and return metadata class |
+
+The stack analyses imported by the generators remain ISA frontends: x86 `x86_abi.check_definedness`, arm64 `arm64_abi.collect_layout` and `arm64_abi.color_stack_words`. Their results must be carried to the common stage before their corresponding source rendering can be deleted. `compile_sim_ir.cpp` consumes the unshaped frontend only after stock acceptance; it is a downstream semantic boundary, not a second B shaping path.
+
+## Migration order
+
+1. **This step:** one common entry for the existing IR memory pipeline and pre-PEI frame pipeline, retaining exact ISA flags, pass order, broker transport, intermediate names and reports. Compare 10 x86 and 10 arm64 complete B objects before further transformation changes.
+2. **Pass 1 implementation:** extract memory-class operations and map/context/helper provenance from the shared IR tool, with the corresponding ISA header operations feeding the same provenance. Reconcile xexload's recorded native fault-recovery evidence before changing a kernel-memory read. Unknown or nonrepresentable accesses retain their real refusal. Delete each moved implementation in the same change.
+3. **Pass 3 implementation:** move the existing whole-word MIR logic and then the frontend liveness/layout facts into the common frame pass; retain architecture-specific logical stack offsets and return identities. Include the RETURN/MAP_VALUE regression cohorts along with aframe15/xframe3 when moving cell/tag logic. Preserve the stock 512-byte check and actual refusals.
+4. **Pass 2:** move shared range canonicalization, followed by arm64 headlen, halfword and CSEL/CINC source facts. Each emitted range must follow P's own compare/mask and current data provenance. Include atrrange20 and aptradd.
+5. **Pass 4:** move loop-exit layout and native-bounded copy/scan shaping; reconcile azcopy3, atrlimit15, atetcopy20 and xfacomplex8 dispositions. Retain the source bound and the actual analysis-limit refusals where no sufficient native bound exists.
+6. **Pass 5:** move helper/callee ABI adaptation and return metadata with its frontend return-target facts; include afuncm2 and return-tag cohorts. Keep post-verification native linking downstream and unchanged in scope.
+
+For each subsequent migration, use newly generated B from the task worktree, load each selected request once, and retain its refusal/acceptance receipt. Land changed representations only when the named refusal cohort gains and no previously accepted request in its census sample is lost. Application-wide acceptance numbers remain the census's measurement.
+
+## This step's generation and byte comparison
+
+Production commit: `4f5d3f461ed3bd84e105f6a0ef2f79b5fd26102c`. Baseline source: `9f8266388d7db0ea95c1b0c9b70ae99e2932c2a3`. The verification tool's latest modifying commit at that source is `c6db3ef927932077af2c9cbe7b9507c483d222f9`; the tool itself is unchanged. Each gen.json names source start/end, the tracked candidate diff summary and tool binary SHA-256. The complete candidate source is the production commit and `production.patch` in the raw directory.
+
+Twenty requests were chosen from the x86 and arm64 census request lists, covering all six applications on each ISA: one smallest recorded P per application, then the four smallest remaining P objects per ISA. `requests-x86.tsv` and `requests-arm64.tsv` retain the exact request identities and inputs. Each was generated once before and once after the routing refactor, with kprog/verify/gen.py from the vlink worktree. Both rounds generated 20/20 B, with zero generation errors; every gen.json records attempt 1. Two generation workers ran on CPUs 8-9, with the task's 6 GiB per-process virtual-memory ceiling. There were zero stock-verifier loads in this representation-preserving step.
+
+| ISA | Application | Before generated | After generated | Byte-identical B instruction sections |
+|---|---|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 |
+| arm64 | tetragon | 1 | 1 | 1 |
+| arm64 | tracee | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 |
+| x86 | otel | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 |
+| x86 | tracee | 1 | 1 | 1 |
+
+All executable sections, relocations, symbols, map data, BTF.ext and other sections are byte-identical in all 20 pairs. Complete ELF hashes differ: only `.BTF`, `.debug_str` and `.debug_line_str` contain changed build-cache source paths. Replacing the same-length `/.build-<64 hex>-<8 temporary characters>/` component in those paths makes each entire ELF pair byte-identical. Original objects remain intact. `comparison.tsv` records both original ELF SHA-256 values and changed sections; `section-comparison.json` records executable section byte counts/digests; `metadata-comparison.json` records the normalized complete-ELF digests and exact normalization. This normalization is an offline comparison operation, not a change to generated B or its loader.
+
+The retained verifier summaries were read first using vlog.py: post-FxkVRC refused at B49 with 720924 processed instructions (jump complexity), and post-nviD7W refused at B7749 with 1840 processed instructions (scalar memory access), in the named historical baseline run. They are retained evidence, not loads of this candidate. This step supplies generation/parity counts and no new application acceptance counts. Accepted/refused census numbers remain attributed to their original run receipts.
+
+Python compilation of the three changed modules and git diff --check passed. A focused diff review checked unchanged compiler argv/order, pre-PEI placement, arm64 broker behavior, return reports, and the original frontend consumed by checked-native compilation. Production code is +77/-48 lines; freeze authorization is +2 lines. No test framework or fixture was added. The former x86 and arm64 backend orchestration bodies were deleted in this change. The underlying MIR and IR implementation modules remain at the locations inventoried above.
+
+Raw data: `/workspaces/kprog-raw/vlink/{before-x86,before-arm64,after-x86,after-arm64}/`; generation logs `before.log` and `after.log`, each with rc `0 0`. The two comparison scripts, exact source patch and message, and tool-commit record are in the same directory. Compiler intermediates were removed by gen.py after each request.
+
+## Exact next step
+
+Start from this README's pass-1 rows, `kprog/verifier_shaping.py`, `kprog/x86/packet_bounds_ir.cpp:50`, and the recorded xexload native fault-recovery inventory. Extract the existing memory typing implementation into the shared stage while preserving each source access's actual provenance, fault behavior and refusal. Delete the moved old implementations in the same change. Use the same sample manifests as controls and extend the cohort with the named memory-typing requests, generate fresh B and load each selected request once. Then migrate the private-cell/frame implementation using the pass-3 rows and the existing RETURN/MAP_VALUE regression receipts. Passes 2, 4 and 5 remain later steps in the order above. There is no runtime blocker for this completed routing step.
