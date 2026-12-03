@@ -1,6 +1,6 @@
 # aframe16: arm64 frame value groups and live MIR allocations
 
-Checkpoint: 2026-12-03T07:16:24.559504+00:00. Production changes: zero. New verifier loads: zero.
+Checkpoint: 2026-12-03T07:16:53.990082+00:00. Production changes: zero. New verifier loads: zero.
 Verification-tool commit for the inherited generation: c6db3ef927932077af2c9cbe7b9507c483d222f9.
 The retained named counts are Tetragon 0/33 -> 0/33 and Tracee 1/16 -> 1/16.
 The accepted predecessor request is Tracee post-NseALb. Application-wide counts
