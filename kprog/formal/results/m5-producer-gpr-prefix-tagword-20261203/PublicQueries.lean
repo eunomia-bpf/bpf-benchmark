@@ -1,0 +1,20 @@
+import KProgFormal.ClightRefinement.X86ProducerGprPrefix
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprSites.source_route
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprSites.source_stores
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprSites.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprSites.source_saved
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprSites.source_first
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprEnter.enter
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprEnter.returned
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprEnter.rsp
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprPair.written
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprExecute.ordinary
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprExecute.rsp
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprStage.local_separate
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprStage.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprChain.cursor_at
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprChain.cursor_next
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprChain.initialized_prefix
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprChain.complete
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprPrefix.from_call

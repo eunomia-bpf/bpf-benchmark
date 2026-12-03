@@ -1,0 +1,205 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprChain.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprChain.lean
+index 4795f84eea..8707fbadfc 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprChain.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprChain.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprStage
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprChain
+ open X86ProducerGprSites
+ open X86ProducerHeaderSource (producer)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprEnter.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprEnter.lean
+index ee4aa73029..41203a91c1 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprEnter.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprEnter.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprSites
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprEnter
+ open X86ProducerGprSites
+ open X86ProducerHeaderSource (producer)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprExecute.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprExecute.lean
+index 6d69d48ab0..fcad6e6550 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprExecute.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprExecute.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprPair
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprExecute
+ open X86ProducerGprSites
+ open X86ProducerHeaderSource (producer)
+@@ -42,12 +44,12 @@ theorem ordinary (before memory supplied : CC.Mem) (le : CC.TempEnv) (k : CC.Con
+   simpa only [CC.E0, CC.Eapp, List.nil_append, List.append_nil] using
+     star_trans (star_trans entered.sound call) (returned.trans written).sound
+ 
+-/-- The genuine RSP branch stores its raw zero pointer and tag0 in10 internal
++/-- The genuine RSP branch stores its raw zero pointer and tag0 in13 internal
+ transitions, with no external outcome or invented provider call. -/
+ theorem rsp (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+     (gprs : SourceLocal ge.genv_cenv before 0)
+     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+-    ∃ after, InternalRun ge 10
++    ∃ after, InternalRun ge 13
+       (.State producer (site 4).whole k (allocation ge.genv_cenv before).1 le memory)
+       (.State producer (site 4).following k (allocation ge.genv_cenv before).1
+         (le.set (site 4).savedName (.Vlong 0)) after) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPair.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPair.lean
+index 1493f78d34..4dfe16aeab 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPair.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPair.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprEnter
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprPair
+ open X86ProducerGprSites
+ open X86ProducerHeaderSource (producer)
+@@ -11,7 +13,7 @@ private theorem rows : ∀ i : Fin 16,
+     X86ProducerGprStore.register (valueRow i) = i ∧ (valueRow i).val % 2 ≠ 1 ∧
+     X86ProducerGprStore.register (tagRow i) = i ∧ (tagRow i).val % 2 = 1 := by decide +kernel
+ 
+-/-- Both genuine value/tag stores execute for every original GPR site in5
++/-- Both genuine value/tag stores execute for every original GPR site in8
+ transitions, including the sequence before the tag. Rights and successful
+ stores derive the SAME allocated object; all other typed rows/blocks and
+ post-provider raw caller frame follow the actual stores. -/
+@@ -19,7 +21,7 @@ theorem written (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (i : Fi
+     (word : BitVec 64) (gprs : SourceLocal ge.genv_cenv before 0)
+     (read : le.get (site i).savedName = some (.Vlong word))
+     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+-    ∃ middle after, InternalRun ge 5
++    ∃ middle after, InternalRun ge 8
+       (.State producer (site i).destination (.Kseq (X86ProducerGprEnter.tail i) k) (allocation ge.genv_cenv before).1 le memory)
+       (.State producer (site i).following k (allocation ge.genv_cenv before).1 le after) ∧
+     CC.Mem.store CC.Mptr memory gprs.block (16 * (i.val : Int)) (.Vlong word) = some middle ∧
+@@ -34,18 +36,25 @@ theorem written (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (i : Fi
+   obtain ⟨middle, valueRun, valueStored, valueRead, valueOther, valueOutside, valueFrame, valueAccess, valueNext⟩ :=
+     X86ProducerGprStore.write before memory le k (X86ProducerGprEnter.tail i) gprs (valueRow i) (site i).savedName word read access
+   obtain ⟨after, tagRun, tagStored, tagRead, tagOther, tagOutside, tagFrame, tagAccess, tagNext⟩ :=
+-    X86ProducerGprStore.write before middle le k (site i).following gprs (tagRow i) (site i).savedName word read (valueAccess.trans access)
++    X86ProducerGprStore.write_step before middle le
++      (.Kloop1 (X86ProducerGprStore.assignment (tagRow i) (site i).savedName) .Sbreak
++        (.Kseq (site i).following k)) gprs (tagRow i) (site i).savedName word read (valueAccess.trans access)
+   have originalValue : InternalRun ge 2
+       (.State producer (site i).destination (.Kseq (X86ProducerGprEnter.tail i) k) (allocation ge.genv_cenv before).1 le memory)
+       (.State producer (X86ProducerGprEnter.tail i) k (allocation ge.genv_cenv before).1 le middle) := by
+     rw [(source_stores i).1]
+     exact valueRun
+-  have originalTag : InternalRun ge 3
++  have originalTag : InternalRun ge 6
+       (.State producer (X86ProducerGprEnter.tail i) k (allocation ge.genv_cenv before).1 le middle)
+       (.State producer (site i).following k (allocation ge.genv_cenv before).1 le after) := by
+     unfold X86ProducerGprEnter.tail
+     rw [(source_stores i).2]
+-    exact .step trivial (CC.doStep_sound ge _ _ _ rfl) tagRun
++    exact .step trivial (CC.doStep_sound ge _ _ _ rfl)
++      (.step trivial (CC.doStep_sound ge _ _ _ rfl)
++        (tagRun.trans
++          (.step trivial (CC.doStep_sound ge _ _ _ rfl)
++            (.step trivial (CC.doStep_sound ge _ _ _ rfl)
++              (.step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _))))))
+   have different : valueRow i ≠ tagRow i := by
+     intro equal
+     have same := congrArg Fin.val equal
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPrefix.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPrefix.lean
+index 2751222417..f0a2e4bcb9 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPrefix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprPrefix.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprChain
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprPrefix
+ open X86ProducerHeaderSource (producer)
+ open X86ProducerHeaderLocals (Local SourceLocal)
+@@ -34,29 +36,31 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont)
+     result.values 4 = 0 ∧
+     (∀ i, CC.Mem.load (X86ProducerAbiSource.chunk i) result.after abi.block (X86ProducerAbiSource.offset i) = some (X86ProducerAbiSource.value i)) ∧
+     (∀ i, CC.Mem.load (X86ProducerGhostSource.chunk i) result.after (ghosts i).block 0 = some (X86ProducerGhostSource.value i)) ∧
++    (∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
++      CC.Mem.load .Mint64 result.after source.block 0 = some (.Vlong 0)) ∧
+     X86ProducerContextSource.Typed contextValues ∧
+     (∀ i, result.output.get (X86ProducerContextSource.tempName i) = some (contextValues i)) ∧
+     (∀ c b ofs, b.toNat < before.nextblock.toNat → CC.Mem.load c result.after b ofs = CC.Mem.load c before b ofs) ∧
+     FrameBelow before.nextblock before memory ∧
+     result.after.access = (allocation ge.genv_cenv before).2.access ∧
+     result.after.nextblock = (allocation ge.genv_cenv before).2.nextblock := by
+-  obtain ⟨abi, ghosts, memory, entryRun, abiReads, ghostReads, typed, contextReads, frame, access, frontier⟩ :=
++  obtain ⟨abi, ghosts, memory, entryRun, abiReads, ghostReads, tagWord, typed, contextReads, frame, access, frontier⟩ :=
+     X86ProducerInitialPrefix.from_call before ctx k
+   obtain ⟨gprs⟩ := X86ProducerHeaderLocals.source_local ge.genv_cenv before 0
+   obtain ⟨cache⟩ := X86ProducerHeaderLocals.source_local ge.genv_cenv before 1
+   obtain ⟨result⟩ := X86ProducerGprChain.complete before memory (initialTemps ctx) k gprs cache inputs access frontier
+   have abiGprs := X86ProducerGprStage.local_separate before abi gprs (by decide +kernel)
+   have abiCache := X86ProducerGprStage.local_separate before abi cache (by decide +kernel)
+-  have ghostNames : ∀ i : Fin 12,
+-      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (0 : Fin 24) ∧
+-      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (1 : Fin 24) := by decide +kernel
++  have ghostNames : ∀ i : Fin 7,
++      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (0 : Fin 19) ∧
++      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (1 : Fin 19) := by decide +kernel
+   have initialization : CC.Star (CC.Step2 ge)
+       (.State producer X86ProducerGhostSource.beforeProvider k (allocation ge.genv_cenv before).1 (initialTemps ctx) memory)
+       result.trace (.State producer X86ProducerGprChain.following k (allocation ge.genv_cenv before).1 result.output result.after) := by
+     exact result.run
+-  refine ⟨abi, ghosts, gprs, cache, memory, result, ?_, ?_, result.rsp (by omega), ?_, ?_, typed, ?_, ?_, frame,
++  refine ⟨abi, ghosts, gprs, cache, memory, result, ?_, ?_, result.rsp (by omega), ?_, ?_, ?_, typed, ?_, ?_, frame,
+     result.access.trans access, result.frontier.trans frontier⟩
+-  · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans entryRun.sound initialization
++  · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans entryRun initialization
+   · intro i
+     exact result.reads i i.isLt
+   · intro i
+@@ -65,6 +69,10 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont)
+     have notGpr := X86ProducerGprStage.local_separate before (ghosts i) gprs (ghostNames i).1
+     have notCache := X86ProducerGprStage.local_separate before (ghosts i) cache (ghostNames i).2
+     exact (result.outside _ _ _ notGpr notCache).trans (ghostReads i)
++  · intro source
++    have notGpr := X86ProducerGprStage.local_separate before source gprs (by decide +kernel)
++    have notCache := X86ProducerGprStage.local_separate before source cache (by decide +kernel)
++    exact (result.outside _ _ _ notGpr notCache).trans (tagWord source)
+   · intro j
+     exact (result.temporary _ (fun i => context_names i j)).trans (contextReads j)
+   · intro c b ofs below
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprSites.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprSites.lean
+index cfb57e1b87..6d83d14948 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprSites.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprSites.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprStore
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprSites
+ 
+ structure Site where
+@@ -59,7 +61,7 @@ theorem source_route (i : Fin 16) : (site i).whole =
+ 
+ theorem source_stores (i : Fin 16) :
+     (site i).destination = X86ProducerGprStore.assignment (valueRow i) (site i).savedName ∧
+-    (site i).tag = X86ProducerGprStore.assignment (tagRow i) (site i).savedName := by
++    (site i).tag = .Sloop (X86ProducerGprStore.assignment (tagRow i) (site i).savedName) .Sbreak := by
+   rcases cases16 i with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals constructor <;> rfl
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStage.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStage.lean
+index e7c450f090..1c10484965 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStage.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStage.lean
+@@ -1,6 +1,8 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprExecute
+ import KProgFormal.ClightRefinement.X86ProducerRaxPrefix
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprStage
+ open X86ProducerGprSites
+ open X86ProducerHeaderSource (producer)
