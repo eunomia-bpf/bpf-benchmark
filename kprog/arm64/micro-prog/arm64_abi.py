@@ -75,8 +75,12 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
 
     def shifted_pointer(value, offset):
         if type(value) is int: return value + offset
-        # Widen arithmetic on a joined pointer instead of growing loop offsets.
-        return None if offset and isinstance(value, PointerAlternatives) else value
+        # Preserve a stack displacement joined with external memory. Widen
+        # multiple displacements on arithmetic instead of growing loop offsets.
+        if isinstance(value, PointerAlternatives):
+            if offset and len(value.offsets) > 1: return None
+            return memory_offset(value, offset)
+        return value
 
     def joined(a, b):
         opaque = {p: a.opaque.get(p, 255) & b.opaque.get(p, 255)
@@ -382,11 +386,11 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             if op in {'cmp','cmn','adds','subs','ands','bics','tst','ccmp'}: flags = ALL_FLAGS
             if args and ri(args[0]) and op not in {'cmp','cmn','tst','ccmp'}:
                 write(args[0])
-                if op in {'add','sub'} and len(args)>2 and args[2].startswith('#'):
+                if op in {'add','sub','adds','subs'} and len(args)>2 and args[2].startswith('#'):
                     source = ri(args[1])
                     origin = incoming.aliases[source[0]] if source and source[0] is not None else False
                     delta = decode.parse_shifted_imm(args,2)
-                    aliases[ri(args[0])[0]] = shifted_pointer(origin, delta if op=='add' else -delta) if ri(args[0])[1] == 64 else False
+                    aliases[ri(args[0])[0]] = shifted_pointer(origin, delta if op in {'add','adds'} else -delta) if ri(args[0])[1] == 64 else False
 
         if type(aliases[31]) is int:
             stack_min = min(stack_min, aliases[31])
@@ -431,7 +435,20 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                                     origin = next(iter(origins))
                                     saved.update({start+p-origin:v for p,v in state.pointers.items() if origin<=p and p+8<=origin+length})
                                 elif origins:
-                                    for position in range(max(0, length-7)): saved[start+position] = None
+                                    # Join complete copied words; overlapping pointer fragments stay unknown.
+                                    for position in range(max(0, length-7)):
+                                        pointer_choices = [False] if source.external else []
+                                        for origin in origins:
+                                            at = origin + position
+                                            value = state.pointers.get(at, False)
+                                            if any(p != at and p < at+8 and p+8 > at and v is not False
+                                                   for p,v in state.pointers.items()):
+                                                value = None
+                                            pointer_choices.append(value)
+                                        value = pointer_choices[0]
+                                        for other in pointer_choices[1:]:
+                                            value = joined_pointer(value, other)
+                                        saved[start+position] = value
                     # Private copies carry pointer payloads into private storage.
                     # Unknown destinations/lengths retain the complete ghost layout.
                     source_arg = 1 if name == 'memcpy' else HELPER_COPY_SOURCES.get(name)
