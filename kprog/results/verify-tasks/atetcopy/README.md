@@ -627,3 +627,13 @@ The target allocation domain was derived from the current arm64 kernel sources a
 Tetragon named before/after: 0 accepted / 16 refused. New generations 0; new loads 0. Retained post-3zovZd refuses B4142, pointer XOR, processed 17,209, stack 392, verification-tool commit c6db3ef927932077af2c9cbe7b9507c483d222f9. Production changes landed 0; tests added 0. The inherited draft passed syntax and diff checks, was saved, and the task worktree was dropped. No P-side safety classification is assigned.
 
 Next: bind the derived target envelope to nonnull map-lookup provenance and propagate the bounded interval through the native transfers and ADD; preserve typed ADDS writeback and fold flag/bit tests only when that interval proves them. Start from continuation21-candidate.patch, continuation22-diagnosis.md and continuation22-domain.json, then the continuation19 native/source/refusal windows. Generate/load post-3zovZd after a semantic change; continue the other fifteen on acceptance and land only cohort gain without a loss. Application totals remain the coordinator census.
+
+## atetcopy24
+
+The retained post-3zovZd proof has one x19 definition reaching the copy pointer addition: P0x198 after the nonnull lookup. The lookup, null branch, assignment and P0xb08 mask dominate P0xb0c. The CFG audit follows 802 reachable instructions with AAPCS64 call preservation and includes the later error blocks. All sixteen metadata identities match their retained baseline; their relevant map shapes are identical, with two proof-object variants across the cohort.
+
+The renderer currently receives map symbol/value-offset bindings without map_type, and the generic MAP_VALUE tag also describes other pointer-returning helpers. The per-CPU allocation interval remains to be bound to the identified lookup origin and propagated through bounded arithmetic. See continuation24-diagnosis.md and continuation24-path-audit.json.
+
+Named Tetragon retained counts: 0 accepted / 16 refused before and after. New generations 0; new loads 0; production changes landed 0. The retained post-3zovZd refusal remains B4142, pointer XOR, processed 17,209, verification-tool c6db3ef927932077af2c9cbe7b9507c483d222f9. Per-request counts are in continuation24-counts.tsv. Other application counts remain census-owned.
+
+The inherited atetcopy23 draft was saved and its worktree dropped. Next: implement lookup-origin interval propagation in a fresh task worktree using continuation24-candidate.patch, continuation22-domain.json and the path audit; generate/load fresh B, first post-3zovZd and then the remaining fifteen on acceptance.

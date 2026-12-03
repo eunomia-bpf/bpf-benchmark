@@ -1,0 +1,109 @@
+0x148: sub sp, sp, #0xb0
+0x14c: str x29, [sp, #80]
+0x150: stp x30, x28, [sp, #96]
+0x154: stp x27, x25, [sp, #112]
+0x158: stp x24, x23, [sp, #128]
+0x15c: stp x22, x21, [sp, #144]
+0x160: stp x20, x19, [sp, #160]
+0x164: add x8, x2, w1, uxtw #2
+0x168: mov x22, x0
+0x16c: str wzr, [sp, #20]
+0x170: adrp x0, 0 <process_call_heap> [relocation]
+0x174: mov w20, w1
+0x178: ldrsw x28, [x8, #4]
+0x17c: ldr x0, [x0] [relocation]
+0x180: add x1, sp, #0x14
+0x184: mov w24, w4
+0x188: mov x23, x3
+0x18c: mov x21, x2
+0x190: bl 0 <bpf_map_lookup_elem> [relocation]
+0x194: cbz x0, d0c <do_action+0xbc4>
+0x198: mov x19, x0
+0x19c: cmp w28, #0x7
+0x1a0: b.gt 1c4 <do_action+0x7c>
+0x1a4: cmp w28, #0x3
+0x1a8: b.gt 208 <do_action+0xc0>
+0x1ac: cmp w28, #0x1
+0x1b0: b.gt 320 <do_action+0x1d8>
+0x0: sub sp, sp, #0x40
+0x4: str x30, [sp, #16]
+0x8: stp x22, x21, [sp, #32]
+0xc: stp x20, x19, [sp, #48]
+0x10: mov x19, x0
+0x14: str wzr, [sp, #12]
+0x18: adrp x0, 0 <process_call_heap> [relocation]
+0x1c: add x1, sp, #0xc
+0x20: ldr x0, [x0] [relocation]
+0x24: bl 0 <bpf_map_lookup_elem> [relocation]
+0x28: cbz x0, 130 <generic_kprobe_actions+0x130>
+0x2c: mov w8, #0x5f04
+0x30: ldr w21, [x0, x8]
+0x34: cmp w21, #0x2
+0x38: b.lt 130 <generic_kprobe_actions+0x130>
+0x3c: adrp x8, 0 <filter_map> [relocation]
+0x40: mov w9, #0x5ef8
+0x44: ldr x8, [x8] [relocation]
+0x48: add x1, x0, x9
+0x4c: mov x0, x8
+0x50: bl 0 <bpf_map_lookup_elem> [relocation]
+0x54: cbz x0, 130 <generic_kprobe_actions+0x130>
+0x58: and x8, x21, #0x7ff
+0x5c: mov x20, x0
+0x60: add x1, sp, #0x18
+0x64: ldr w8, [x0, x8]
+0x68: str wzr, [sp, #24]
+0x6c: adrp x0, 0 <policy_conf> [relocation]
+0x70: add w8, w8, w21
+0x74: mov w21, #0x1
+0x78: strb w21, [sp, #28]
+0x7c: and w22, w8, #0x7ff
+0x80: ldr x0, [x0] [relocation]
+0x84: bl 0 <bpf_map_lookup_elem> [relocation]
+0x88: cbz x0, 98 <generic_kprobe_actions+0x98>
+0x8c: ldrb w8, [x0]
+0x90: cmp w8, #0x0
+0x94: cset w21, eq
+0x98: ldr w8, [x20, x22]
+0x9c: cmp w8, #0x5
+0xa0: b.cc 114 <generic_kprobe_actions+0x114>
+0xa4: add x2, x20, x22
+0xa8: add x3, sp, #0x1c
+0xac: mov x0, x19
+0xb0: mov w1, wzr
+0xb4: mov w4, w21
+0xb8: bl 148 <do_action>
+0xbc: ldr w9, [x20, x22]
+0xc0: lsl w8, w0, #2
+0xc4: add w8, w8, #0x4
+0xc8: cmp w8, w9
+0xcc: b.cs 114 <generic_kprobe_actions+0x114>
+0xd0: mov w1, w0
+0xd4: add x2, x20, x22
+0xd8: add x3, sp, #0x1c
+0xdc: mov x0, x19
+0xe0: mov w4, w21
+0xe4: bl 148 <do_action>
+0xe8: ldr w9, [x20, x22]
+0xec: lsl w8, w0, #2
+0xf0: add w8, w8, #0x4
+0xf4: cmp w8, w9
+0xf8: b.cs 114 <generic_kprobe_actions+0x114>
+0xfc: mov w1, w0
+0x100: add x2, x20, x22
+0x104: add x3, sp, #0x1c
+0x108: mov x0, x19
+0x10c: mov w4, w21
+0x110: bl 148 <do_action>
+0x114: ldrb w8, [sp, #28]
+0x118: cbz w8, 130 <generic_kprobe_actions+0x130>
+0x11c: adrp x1, 0 <kprobe_calls> [relocation]
+0x120: mov x0, x19
+0x124: mov w2, #0x5
+0x128: ldr x1, [x1] [relocation]
+0x12c: bl 0 <bpf_tail_call> [relocation]
+0x130: ldp x20, x19, [sp, #48]
+0x134: mov w0, wzr
+0x138: ldr x30, [sp, #16]
+0x13c: ldp x22, x21, [sp, #32]
+0x140: add sp, sp, #0x40
+0x144: ret 
