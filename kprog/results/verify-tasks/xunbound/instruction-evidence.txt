@@ -1,0 +1,184 @@
+Original request P excerpt:
+    137d:      	addq	$0x140, %r15            # imm = 0x140
+    1384:      	movl	0x1848(%r14), %ecx
+    138b:      	movl	0x184c(%r14), %eax
+    1392:      	movl	%ecx, %esi
+    1394:      	cmpl	$0xfe, %ecx
+    139a:      	jb	0x13a1 <execve_send+0x1031>
+    139c:      	movl	$0xfe, %esi
+    13a1:      	leaq	0x270(%r13), %rdi
+    13a8:      	addq	%rax, %r15
+    13ab:      	movl	%esi, %ebx
+    13ad:      	jns	0x13fb <execve_send+0x108b>
+    13af:      	testq	%r15, %r15
+    13b2:      	jns	0x140d <execve_send+0x109d>
+    13b4:      	xorl	%eax, %eax
+    13b6:      	cmpl	$0x8, %ecx
+    13b9:      	jb	0x13d8 <execve_send+0x1068>
+    13bb:      	xorl	%eax, %eax
+    13bd:      	nopl	(%rax)
+    13c0:      	movq	%rax, %rcx
+    13c3:      	movq	(%r15,%rax), %rax
+    13c7:      	movq	%rax, (%rdi,%rcx)
+    13cb:      	leaq	0x8(%rcx), %rax
+    13cf:      	addq	$0x10, %rcx
+    13d3:      	cmpq	%rbx, %rcx
+    13d6:      	jbe	0x13c0 <execve_send+0x1050>
+
+Linked P excerpt:
+      2e:      	callq	0x3a3 <execve_send+0x3a3>
+      33:      	testq	%rax, %rax
+      36:      	je	0x13ad <execve_send+0x13ad>
+      3c:      	movq	%rax, %r15
+      70:      	movq	%r15, %r14
+      a1:      	movq	%r15, 0x70(%rsp)
+     a62:      	movq	0x70(%rsp), %r15
+     b05:      	movq	0x70(%rsp), %r15
+     f88:      	addq	$0x140, %r15            # imm = 0x140
+     f8f:      	movl	0x1848(%r14), %ecx
+     f96:      	movl	0x184c(%r14), %eax
+     f9d:      	movl	%ecx, %esi
+     f9f:      	cmpl	$0xfe, %ecx
+     fa5:      	jb	0xfac <execve_send+0xfac>
+     fa7:      	movl	$0xfe, %esi
+     fac:      	leaq	0x270(%r13), %rdi
+     fb3:      	addq	%rax, %r15
+     fb6:      	movl	%esi, %ebx
+     fb8:      	jns	0x1003 <execve_send+0x1003>
+     fba:      	testq	%r15, %r15
+     fbd:      	jns	0x1015 <execve_send+0x1015>
+     fbf:      	xorl	%eax, %eax
+     fc1:      	cmpl	$0x8, %ecx
+     fc4:      	jb	0xfe0 <execve_send+0xfe0>
+     fc6:      	xorl	%eax, %eax
+     fc8:      	movq	%rax, %rcx
+     fcb:      	movq	(%r15,%rax), %rax
+     fcf:      	movq	%rax, (%rdi,%rcx)
+     fd3:      	leaq	0x8(%rcx), %rax
+     fd7:      	addq	$0x10, %rcx
+     fdb:      	cmpq	%rbx, %rcx
+     fde:      	jbe	0xfc8 <execve_send+0xfc8>
+
+Tetragon source excerpt (lines 432-443):
+
+		// there's a null byte between each argv element, so we terminate with
+		// two of them to make it possible to identify the end of the buffer
+		curr->bin.args[len] = 0x00;
+		curr->bin.args[len + 1] = 0x00;
+#else
+		char *filename = (char *)ctx + (_(ctx->__data_loc_filename) & 0xFFFF);
+
+		curr->bin.path_length = probe_read_str(curr->bin.path, BINARY_PATH_MAX_LEN, (void *)filename);
+		if (curr->bin.path_length > 1) {
+			// don't include the NULL byte in the length
+			curr->bin.path_length--;
+
+Verifier excerpts:
+LOG /workspaces/kprog-raw/xcensus10/verdicts/x86_kvm_corpus_20261201_164031_677736-post-zoQSF2.log.gz
+23012: (bf) r1 = r2                   ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R2=map_value(map=execve_msg_heap,ks=4,vs=6224)
+23013: (07) r1 += 6216                ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6216)
+23014: (61) r7 = *(u32 *)(r1 +0)      ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6216) R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23015: (bc) w7 = w7                   ; R7=scalar(id=45,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23016: (bf) r1 = r2                   ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R2=map_value(map=execve_msg_heap,ks=4,vs=6224)
+23016: (bf) r1 = r2                   ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R2=map_value(map=execve_msg_heap,ks=4,vs=6224)
+23017: (07) r1 += 6220                ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6220)
+23018: (61) r1 = *(u32 *)(r1 +0)      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23019: (bc) w1 = w1                   ; R1=scalar(id=46,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23020: (bc) w2 = w7                   ; R2=scalar(id=45,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=45,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23037: (56) if w3 != 0x6 goto pc+3    ; R3=6
+23038: (0f) r5 += r1                  ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23039: (bf) r9 = r5                   ; R5=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23040: (bc) w4 = w0                   ; R0=6 R4=6
+23041: (79) r5 = *(u64 *)(r10 -224)   ; R5=map_value(map=execve_map,ks=4,vs=896) R10=fp0 fp-224=map_value(map=execve_map,ks=4,vs=896)
+23042: (07) r5 += 624                 ; R5=map_value(map=execve_map,ks=4,vs=896,off=624)
+23043: (bc) w0 = w2                   ; R0=254 R2=254
+23044: (bc) w0 = w0                   ; R0=254
+23045: (7b) *(u64 *)(r10 -256) = r0   ; R0=254 R10=fp0 fp-256=254
+23046: (65) if r6 s> 0xffffffff goto pc+18    ; R6=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23047: (bc) w3 = w4                   ; R3=6 R4=6
+23048: (54) w3 &= 255                 ; R3=6
+23049: (bf) r1 = r9                   ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23050: (56) if w3 != 0x4 goto pc+2    ; R3=6
+23053: (65) if r1 s> 0xffffffff goto pc+23    ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23054: (7b) *(u64 *)(r10 -304) = r2   ; R2=254 R10=fp0 fp-304=254
+23055: (b7) r8 = 0                    ; R8=0
+23056: (7b) *(u64 *)(r10 -272) = r5   ; R5=map_value(map=execve_map,ks=4,vs=896,off=624) R10=fp0 fp-272=map_value(map=execve_map,ks=4,vs=896,off=624)
+23057: (63) *(u32 *)(r10 -232) = r4   ; R4=6 R10=fp0 fp-232=mmmm6
+23058: (a6) if w7 < 0x8 goto pc+200   ; R7=scalar(smin=umin=umin32=254,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23059: (b7) r6 = 0                    ; R6=0
+23060: (18) r1 = 0xffff8c3446319530   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+23062: (07) r1 += 216                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216)
+23063: (7b) *(u64 *)(r10 -296) = r1   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216) R10=fp0 fp-296=map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216)
+23064: (05) goto pc+204
+23269: (bc) w8 = w4                   ; R4=6 R8=6
+23270: (54) w8 &= 255                 ; R8=6
+23271: (bf) r7 = r6                   ; R6=0 R7=0
+23272: (56) if w8 != 0x0 goto pc+13   ; R8=6
+23286: (b4) w1 = 0                    ; R1=0
+23287: (16) if w8 == 0x0 goto pc+349          ; R8=6
+23288: (bc) w2 = w4                   ; R2=6 R4=6
+23289: (54) w2 &= 255                 ; R2=6
+23290: (bf) r4 = r9                   ; R4=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+23291: (56) if w2 != 0x4 goto pc+2    ; R2=6
+23294: (0f) r4 += r7                  ; R4=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0
+23295: (56) if w2 != 0x1 goto pc+5    ; R2=6
+23301: (79) r2 = *(u64 *)(r4 +0)
+R4 unbounded memory access, make sure to bounds check any such access
+verification time 11500 usec
+stack depth 336
+processed 5000 insns (limit 16777216) max_states_per_insn 4 total_states 110 peak_states 110 mark_read 0
+
+LOG /workspaces/kprog-raw/xunbound/verdicts/x86_kvm_corpus_20261201_164031_677736-post-zoQSF2.log.gz
+20954: (bf) r1 = r4                   ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R4=map_value(map=execve_msg_heap,ks=4,vs=6224)
+20955: (07) r1 += 6216                ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6216)
+20956: (61) r6 = *(u32 *)(r1 +0)      ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6216) R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20957: (bc) w6 = w6                   ; R6=scalar(id=46,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20958: (bf) r1 = r4                   ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R4=map_value(map=execve_msg_heap,ks=4,vs=6224)
+20958: (bf) r1 = r4                   ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R4=map_value(map=execve_msg_heap,ks=4,vs=6224)
+20959: (07) r1 += 6220                ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6220)
+20960: (61) r1 = *(u32 *)(r1 +0)      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20961: (bc) w1 = w1                   ; R1=scalar(id=47,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20962: (bc) w2 = w6                   ; R2=scalar(id=46,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=46,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20980: (bf) r0 = r2                   ; R0=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20981: (56) if w3 != 0x6 goto pc+3    ; R3=6
+20982: (0f) r9 += r1                  ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20983: (bf) r0 = r9                   ; R0=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20984: (61) r4 = *(u32 *)(r10 -224)   ; R4=6 R10=fp0 fp-224=mmmm6
+20985: (bf) r5 = r7                   ; R5=map_value(map=execve_map,ks=4,vs=896) R7=map_value(map=execve_map,ks=4,vs=896)
+20986: (07) r5 += 624                 ; R5=map_value(map=execve_map,ks=4,vs=896,off=624)
+20987: (79) r9 = *(u64 *)(r10 -256)   ; R9=254 R10=fp0 fp-256=254
+20988: (bc) w9 = w9                   ; R9=254
+20989: (65) if r2 s> 0xffffffff goto pc+19    ; R2=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20990: (bc) w2 = w4                   ; R2=6 R4=6
+20991: (54) w2 &= 255                 ; R2=6
+20992: (bf) r1 = r0                   ; R0=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20993: (56) if w2 != 0x4 goto pc+3    ; R2=6
+20997: (65) if r1 s> 0xffffffff goto pc+24    ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20998: (b7) r8 = 0                    ; R8=0
+20999: (7b) *(u64 *)(r10 -280) = r5   ; R5=map_value(map=execve_map,ks=4,vs=896,off=624) R10=fp0 fp-280=map_value(map=execve_map,ks=4,vs=896,off=624)
+21000: (7b) *(u64 *)(r10 -288) = r0   ; R0=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-288=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21001: (63) *(u32 *)(r10 -224) = r4   ; R4=6 R10=fp0 fp-224=mmmm6
+21002: (a6) if w6 < 0x8 goto pc+1542          ; R6=scalar(smin=umin=umin32=254,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21003: (b7) r7 = 0                    ; R7=0
+21004: (18) r1 = 0xffff8d86c5baed30   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+21006: (07) r1 += 216                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216)
+21007: (7b) *(u64 *)(r10 -304) = r1   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216) R10=fp0 fp-304=map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216)
+21008: (05) goto pc+1549
+22558: (bc) w8 = w4                   ; R4=6 R8=6
+22559: (54) w8 &= 255                 ; R8=6
+22560: (bf) r6 = r7                   ; R6=0 R7=0
+22561: (56) if w8 != 0x0 goto pc+13   ; R8=6
+22575: (b4) w1 = 0                    ; R1=0
+22576: (16) if w8 == 0x0 goto pc+349          ; R8=6
+22577: (bc) w2 = w4                   ; R2=6 R4=6
+22578: (54) w2 &= 255                 ; R2=6
+22579: (bf) r4 = r0                   ; R0=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+22580: (56) if w2 != 0x4 goto pc+2    ; R2=6
+22583: (0f) r4 += r6                  ; R4=map_value(map=execve_msg_heap,ks=4,vs=6224,off=320,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=0
+22584: (56) if w2 != 0x1 goto pc+5    ; R2=6
+22590: (79) r2 = *(u64 *)(r4 +0)
+R4 unbounded memory access, make sure to bounds check any such access
+verification time 19869 usec
+stack depth 336
+processed 4891 insns (limit 16777216) max_states_per_insn 4 total_states 113 peak_states 113 mark_read 0
+
