@@ -1,0 +1,22 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 7706adc3e9..6a6617a465 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -309,7 +309,7 @@ typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
+     do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)(*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&7U)*8U)); } while (0)
+ #define ARM64_SIM_L_TAG_GET(INDEX) \
+     ({ __u8 __a64_tag_result; ARM64_SIM_L_TAG_GET_INTO(__a64_tag_result, (INDEX)); __a64_tag_result; })
+-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&7U)*8U; arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(255ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
++#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&7U)*8U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(255ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+ #ifndef ARM64_SIM_STACK_PAYLOAD_WORDS
+ #define ARM64_SIM_STACK_PAYLOAD_WORDS KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)
+ #endif
+@@ -2448,7 +2448,7 @@ do { \
+ #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
+     do { _Pragma("unroll") \
+          for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
+-             arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i); \
++             volatile arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i); \
+              __u64 __a64_sc_v = *__a64_sc_p; \
+              __u64 __a64_sc_x = __a64_sc_v ^ (0x0101010101010101ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
+              __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7f7f7f7f7f7f7f7fULL) + 0x7f7f7f7f7f7f7f7fULL) | __a64_sc_x | 0x7f7f7f7f7f7f7f7fULL); \
