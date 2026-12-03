@@ -212,7 +212,9 @@ static volatile union {
 #if (defined(__bpf__) || defined(__BPF__)) && defined(ARM64_SIM_ENABLE_STACK)
 /* Each byte high bit identifies exactly SAVED_SCALAR. Masked addition
  * cannot carry into adjacent bytes; expanding that bit clears only the
- * matching tag. Architectural bytes and representatives remain intact. */
+ * matching tag. Pass 4 expands each high bit within its byte with shifts,
+ * retaining independent byte ranges without subtraction borrows.
+ * Architectural bytes and representatives remain intact. */
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
     do { _Pragma("unroll") \
          for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
@@ -220,7 +222,10 @@ static volatile union {
              __u64 __a64_sc_v = *__a64_sc_p; \
              __u64 __a64_sc_x = __a64_sc_v ^ (0x0101010101010101ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
              __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7f7f7f7f7f7f7f7fULL) + 0x7f7f7f7f7f7f7f7fULL) | __a64_sc_x | 0x7f7f7f7f7f7f7f7fULL); \
-             *__a64_sc_p = __a64_sc_v & ~(__a64_sc_z | (__a64_sc_z - (__a64_sc_z >> 7))); \
+             __a64_sc_z |= __a64_sc_z >> 1; \
+             __a64_sc_z |= __a64_sc_z >> 2; \
+             __a64_sc_z |= __a64_sc_z >> 4; \
+             *__a64_sc_p = __a64_sc_v & ~__a64_sc_z; \
          } } while (0)
 #else
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)
