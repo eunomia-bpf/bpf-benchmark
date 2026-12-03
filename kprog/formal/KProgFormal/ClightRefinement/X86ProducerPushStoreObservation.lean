@@ -29,7 +29,7 @@ theorem source (cache : X86ProducerPushCachePrefix.Result metadata) :
     ∀ lane : Fin 8, CC.Mem.load .Mint8unsigned cache.after (ready.sources 1).block (40 + lane.val) =
       some (.Vint (((Reference.valueBytes (ready.values 3) 8)[lane.val]!).setWidth 32)) := by
   have inputs := X86ProducerPushStorageSelect.cache_inputs rsp (X86ProducerPushCachePrefix.control ready) metadata.after
-  have pointer : (X86ProducerPushCachePrefix.temps metadata).get X86_program_profile_bpf._t'211 =
+  have pointer : (X86ProducerPushCachePrefix.temps metadata).get X86_program_profile_bpf._t'231 =
       some (.Vptr (ready.sources 1).block 0) := CC.PTree.gss _ _ _
   have index : (X86ProducerPushCachePrefix.temps metadata).get X86_program_profile_bpf.___x86_stw_index = some (.Vlong (40#64)) := by
     simpa +decide [X86ProducerPushCachePrefix.temps,CC.PTree.gso] using inputs.2.1
