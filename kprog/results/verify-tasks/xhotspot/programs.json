@@ -1,0 +1,661 @@
+[
+  {
+    "entry": "tracepoint__sched_process_free",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-2rP3YO",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-2rP3YO",
+      "entry": "tracepoint__sched_process_free",
+      "status": "generated",
+      "seconds": 5.2,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-2rP3YO",
+      "app": "otel",
+      "entry": "tracepoint__sched_process_free",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-2rP3YO",
+      "app": "otel",
+      "entry": "tracepoint__sched_process_free",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "a0405e612fbe04ab29b789ff412473f4d28a6e83ec1f53df7b5b5c4635952064",
+      "trusted_x86.bpf.o": "b32c788d73dd425888a24472531cd095d300e82ebc358085f1988c8e6996474c"
+    },
+    "log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "verifier log capacity=536870912 required=44253",
+      "verification time 2734 usec",
+      "stack depth 40",
+      "processed 1053 insns (limit 16777216) max_states_per_insn 1 total_states 90 peak_states 90 mark_read 0"
+    ]
+  },
+  {
+    "entry": "perf_unwind_perl",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-4MUfKG",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-4MUfKG",
+      "entry": "perf_unwind_perl",
+      "status": "generated",
+      "seconds": 130.4,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-4MUfKG",
+      "app": "otel",
+      "entry": "perf_unwind_perl",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-4MUfKG",
+      "app": "otel",
+      "entry": "perf_unwind_perl",
+      "rc": 2,
+      "status": "refused"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "ea8b0be8ff5f72f6dc15bd33e79abfb77a4441b6e076406de922296b350c6fbe",
+      "trusted_x86.bpf.o": "080f419f93c80ad54caed9dd80df253851d9048b3e1740fe25e85c9da83541b6"
+    },
+    "log_tail": [
+      "23490: (15) if r2 == 0x0 goto pc+2 23493: R0=scalar() R1=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=0 R3=ctx() R6=map_value(map=per_cpu_records,ks=4,vs=5000,off=3896) R7=1 R8=map_value(map=per_cpu_records,ks=4,vs=5000) R9=map_value(map=kprog_unspec,ks=4,vs=8) R10=fp0 fp-24=0xc0000000c00 fp-32=0x999999000000000 fp-40=0 fp-48=0 fp-56=15 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=0 fp-112=0 fp-120=0 fp-128=0 fp-136=scalar() fp-144=scalar() fp-152=scalar() fp-160=scalar() fp-168=scalar() fp-176=scalar() fp-184=scalar() fp-192=ctx() fp-200=map_value(map=perl_procs,ks=4,vs=40) fp-232=map_value(map=per_cpu_records,ks=4,vs=5000) fp-248=0",
+      "23493: (79) r2 = *(u64 *)(r10 -200)   ; R2=map_value(map=perl_procs,ks=4,vs=40) R10=fp0 fp-200=map_value(map=perl_procs,ks=4,vs=40)",
+      "23494: (16) if w7 == 0x0 goto pc+2    ; R7=1",
+      "23495: (79) r3 = *(u64 *)(r1 +0)",
+      "R1 invalid mem access 'scalar'",
+      "verification time 631658 usec",
+      "stack depth 272",
+      "processed 153372 insns (limit 16777216) max_states_per_insn 14 total_states 12903 peak_states 7192 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "entry": "perf_unwind_php",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-JKbEHh",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-JKbEHh",
+      "entry": "perf_unwind_php",
+      "status": "generated",
+      "seconds": 89.5,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-JKbEHh",
+      "app": "otel",
+      "entry": "perf_unwind_php",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-JKbEHh",
+      "app": "otel",
+      "entry": "perf_unwind_php",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "d117577134435b35dcf10322c75f64c3b1c4847680cdb64d229ad3cb54392f44",
+      "trusted_x86.bpf.o": "c350793072c5e021cf434561e7a19a4c204353a716f945c9db06842608aa8db6"
+    },
+    "log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "verifier log capacity=536870912 required=644470",
+      "verification time 263899 usec",
+      "stack depth 184",
+      "processed 33392 insns (limit 16777216) max_states_per_insn 7 total_states 2540 peak_states 2285 mark_read 0"
+    ]
+  },
+  {
+    "entry": "perf_unwind_python",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-OFJ1eS",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-OFJ1eS",
+      "entry": "perf_unwind_python",
+      "status": "generated",
+      "seconds": 69.3,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-OFJ1eS",
+      "app": "otel",
+      "entry": "perf_unwind_python",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-OFJ1eS",
+      "app": "otel",
+      "entry": "perf_unwind_python",
+      "rc": 2,
+      "status": "refused"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "e3ad6e8bc49bcbddf105031148e11952b753aef7035bd164caa63d46e24f4537",
+      "trusted_x86.bpf.o": "cea0761763931134aea244e3e6b28c7d71486e0f1339c92c6638a2caf54c20a5"
+    },
+    "log_tail": [
+      "16388: (15) if r3 == 0x0 goto pc+3 16392: R0=scalar() R1=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=1 R3=0 R5=6 R6=map_value(map=with_debug_outp,ks=4,vs=44,off=40) R7=0 R8=map_value(map=per_cpu_records,ks=4,vs=5000,off=3928) R9=0xffffffff R10=fp0 fp-16=0xc600 fp-24=0x999999000 fp-32=0 fp-40=map_value(map=per_cpu_records,ks=4,vs=5000,off=3928) fp-48=21 fp-56=0 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=scalar() fp-104=scalar() fp-112=scalar() fp-120=scalar() fp-128=scalar() fp-136=scalar() fp-144=scalar() fp-152=map_value(map=per_cpu_records,ks=4,vs=5000) fp-160=ctx() fp-168=map_value(map=per_cpu_records,ks=4,vs=5000) fp-184=0 fp-200=map_value(map=py_procs,ks=4,vs=40)",
+      "16392: (79) r8 = *(u64 *)(r10 -200)   ; R8=map_value(map=py_procs,ks=4,vs=40) R10=fp0 fp-200=map_value(map=py_procs,ks=4,vs=40)",
+      "16393: (16) if w2 == 0x0 goto pc+2    ; R2=1",
+      "16394: (79) r6 = *(u64 *)(r1 +0)",
+      "R1 invalid mem access 'scalar'",
+      "verification time 803470 usec",
+      "stack depth 240",
+      "processed 51041 insns (limit 16777216) max_states_per_insn 6 total_states 4958 peak_states 4889 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "entry": "perf_unwind_ruby",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-Odott1",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-Odott1",
+      "entry": "perf_unwind_ruby",
+      "status": "generated",
+      "seconds": 45.1,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-Odott1",
+      "app": "otel",
+      "entry": "perf_unwind_ruby",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-Odott1",
+      "app": "otel",
+      "entry": "perf_unwind_ruby",
+      "rc": 2,
+      "status": "refused"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "30870a29e6acaf71aac96c88a5b4a0b41038eaefdb3ad4a00dc658913c0b82c1",
+      "trusted_x86.bpf.o": "0c5a041a7aaeb9485dbbfac1028244c0e04eb6afc56800ce575bd15e1b780066"
+    },
+    "log_tail": [
+      "16495: (ad) if r3 < r5 goto pc+4      ; R3=scalar(umin=0x100000000) R5=0x100000000",
+      "16496: (56) if w4 != 0x0 goto pc+7    ; R4=0",
+      "16497: (b7) r0 = 0                    ; R0=0",
+      "16498: (7b) *(u64 *)(r0 +0) = r0",
+      "R0 invalid mem access 'scalar'",
+      "verification time 10708 usec",
+      "stack depth 192",
+      "processed 4020 insns (limit 16777216) max_states_per_insn 1 total_states 420 peak_states 420 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "entry": "read_task_struct",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-PEKabK",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-PEKabK",
+      "entry": "read_task_struct",
+      "status": "generated",
+      "seconds": 2.5,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-PEKabK",
+      "app": "otel",
+      "entry": "read_task_struct",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-PEKabK",
+      "app": "otel",
+      "entry": "read_task_struct",
+      "rc": 2,
+      "status": "refused"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "90ed85d46ea4bcfa6c7924de3e85e95536ea25a364d3f38b51e7f8158cf5f5da",
+      "trusted_x86.bpf.o": "f8e2f280409bf64086ff3de203b35933fb880a7041b296d4b245ced5a22b5e87"
+    },
+    "log_tail": [
+      "344: (57) r4 &= 1                     ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+      "345: (15) if r4 == 0x0 goto pc+2 348: R0=scalar() R1=0 R2=1 R3=scalar(smin=0x8000000000000078,smax=-1,umin=0x8000000000000078,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R4=0 R5=1 R6=map_value(map=system_analysis,ks=4,vs=144,off=8) R7=map_value(map=system_analysis,ks=4,vs=144) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar() R10=fp0 fp-8=0x99990000000 fp-16=scalar() fp-24=scalar() fp-32=scalar() fp-40=scalar() fp-48=scalar()",
+      "348: (16) if w2 == 0x0 goto pc+1      ; R2=1",
+      "349: (79) r1 = *(u64 *)(r3 +0)",
+      "R3 invalid mem access 'scalar'",
+      "verification time 4645 usec",
+      "stack depth 48",
+      "processed 1266 insns (limit 16777216) max_states_per_insn 1 total_states 137 peak_states 137 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "entry": "perf_unwind_hotspot",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-PGLO7u",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-PGLO7u",
+      "entry": "perf_unwind_hotspot",
+      "status": "generated",
+      "seconds": 321.7,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 2
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-PGLO7u",
+      "app": "otel",
+      "entry": "perf_unwind_hotspot",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-PGLO7u",
+      "app": "otel",
+      "entry": "perf_unwind_hotspot",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "4e3f34ddc272436d1de6e2244506f28ebf993b81e6d9f7479ea9d781beec7109",
+      "trusted_x86.bpf.o": "272e6bb9cbce902fe7a66d9fb6ba1b855bbdf8aeb48a5148f148e620d8cc8a16"
+    },
+    "log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "verifier log capacity=536870912 required=544788",
+      "verification time 5146039 usec",
+      "stack depth 488",
+      "processed 108737 insns (limit 16777216) max_states_per_insn 13 total_states 8211 peak_states 5540 mark_read 0"
+    ]
+  },
+  {
+    "entry": "perf_go_labels",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-VDKo39",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-VDKo39",
+      "entry": "perf_go_labels",
+      "status": "generated",
+      "seconds": 8.0,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-VDKo39",
+      "app": "otel",
+      "entry": "perf_go_labels",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-VDKo39",
+      "app": "otel",
+      "entry": "perf_go_labels",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "793288de2ad7080e3856960891c9e94c6f952f98c1a4edeb30a460f8e2c04104",
+      "trusted_x86.bpf.o": "9fa0b18b7537d244f29f270d0757a7b0e0be6d8092b83dac5f8e1166e65ac5e1"
+    },
+    "log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "verifier log capacity=536870912 required=2351469",
+      "verification time 351480 usec",
+      "stack depth 208",
+      "processed 165763 insns (limit 16777216) max_states_per_insn 17 total_states 6308 peak_states 1046 mark_read 0"
+    ]
+  },
+  {
+    "entry": "perf_unwind_v8",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-dvpaJS",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-dvpaJS",
+      "entry": "perf_unwind_v8",
+      "status": "generated",
+      "seconds": 133.8,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-dvpaJS",
+      "app": "otel",
+      "entry": "perf_unwind_v8",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-dvpaJS",
+      "app": "otel",
+      "entry": "perf_unwind_v8",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "ac48e742e527cc92efaff81b611ae5fa986063fd509795ef7c9c3e1030583dc5",
+      "trusted_x86.bpf.o": "100adbadf771b57f20f499a914f09227c79e05a1398044749a22747a7bb394f4"
+    },
+    "log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "verifier log capacity=536870912 required=568197",
+      "verification time 1704937 usec",
+      "stack depth 336",
+      "processed 468910 insns (limit 16777216) max_states_per_insn 24 total_states 36448 peak_states 8622 mark_read 0"
+    ]
+  },
+  {
+    "entry": "perf_unwind_stop",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-kGVjUk",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-kGVjUk",
+      "entry": "perf_unwind_stop",
+      "status": "generated",
+      "seconds": 11.3,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-kGVjUk",
+      "app": "otel",
+      "entry": "perf_unwind_stop",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-kGVjUk",
+      "app": "otel",
+      "entry": "perf_unwind_stop",
+      "rc": 2,
+      "status": "refused"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "b76fdeb3355dded130f3d4d7a6a7a851741912dbc0e5529c6fafc38db0dbe008",
+      "trusted_x86.bpf.o": "5f3644f2f7f83fee62f760cc1a70770fd52af623a0a7397010f3c2014748e893"
+    },
+    "log_tail": [
+      "2137: (57) r3 &= 1                    ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+      "2138: (15) if r3 == 0x0 goto pc+3 2142: R0=scalar() R1=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=1 R3=0 R6=map_value(map=go_labels_procs,ks=4,vs=28) R7=0 R8=map_value(map=.bss.kprog_stac,ks=4,vs=200) R9=scalar(smax=0x7fffffffffffff00,umax=0xffffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0; 0xffffffffffffff00)) R10=fp0 fp-8=mmmmmmm0 fp-16=0x900000000000 fp-24=0x999999000 fp-32=0 fp-40=scalar() fp-48=0 fp-56=0 fp-64=scalar() fp-72=scalar() fp-80=scalar() fp-88=scalar() fp-96=scalar() fp-104=scalar() fp-112=scalar() fp-120=map_value(map=per_cpu_records,ks=4,vs=5000) fp-128=map_value(map=per_cpu_records,ks=4,vs=5000,off=704) fp-136=-200 fp-144=map_value(map=per_cpu_records,ks=4,vs=5000) fp-152=ctx() fp-160=map_value(map=per_cpu_records,ks=4,vs=5000,off=3884) fp-168=map_value(map=per_cpu_records,ks=4,vs=5000,off=3880)",
+      "2142: (16) if w2 == 0x0 goto pc+2     ; R2=1",
+      "2143: (79) r9 = *(u64 *)(r1 +0)",
+      "R1 invalid mem access 'scalar'",
+      "verification time 18001 usec",
+      "stack depth 168",
+      "processed 6707 insns (limit 16777216) max_states_per_insn 1 total_states 733 peak_states 733 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "entry": "native_tracer_entry",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-p6cqdZ",
+      "entry": "native_tracer_entry",
+      "status": "generated",
+      "seconds": 10.8,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ",
+      "app": "otel",
+      "entry": "native_tracer_entry",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ",
+      "app": "otel",
+      "entry": "native_tracer_entry",
+      "rc": 2,
+      "status": "refused"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "aae07bd72eff0f0ca83cb51f80dc57980012631568a635887e35256192576866",
+      "trusted_x86.bpf.o": "0b5ddafddbdf162a4c9ae94f832894268fa437804f4b4c23730d380001b6eb64"
+    },
+    "log_tail": [
+      "589: (79) r4 = *(u64 *)(r4 +0)        ; R4=scalar()",
+      "590: (57) r4 &= 1                     ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+      "591: (55) if r4 != 0x0 goto pc+3      ; R4=0",
+      "592: (79) r3 = *(u64 *)(r3 +0)",
+      "R3 invalid mem access 'scalar'",
+      "verification time 5893 usec",
+      "stack depth 192",
+      "processed 3627 insns (limit 16777216) max_states_per_insn 4 total_states 42 peak_states 42 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "entry": "custom__generic",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-rt7zhn",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-rt7zhn",
+      "entry": "custom__generic",
+      "status": "generated",
+      "seconds": 10.3,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-rt7zhn",
+      "app": "otel",
+      "entry": "custom__generic",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-rt7zhn",
+      "app": "otel",
+      "entry": "custom__generic",
+      "rc": 2,
+      "status": "refused"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "b24e31cade07e9de0a8c22d93abc6dc9c91dc6f5aeb777aef7c3b97a6707f6a2",
+      "trusted_x86.bpf.o": "c27972893a423f1e1d051c4f4002a4fb6d5a1b3172b7c4531adf76bb34930500"
+    },
+    "log_tail": [
+      "497: (57) r3 &= 1                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+      "498: (15) if r3 == 0x0 goto pc+2 501: R0=scalar(id=88+0,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R1=scalar(id=88+0,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=1 R3=0 R4=scalar() R5=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8) R7=map_value(map=per_cpu_records,ks=4,vs=5000) R8=scalar() R9=map_value(map=.bss.kprog_stac,ks=4,vs=168) R10=fp0 fp-8=0xc000000000 fp-16=0 fp-24=0 fp-32=52 fp-40=0 fp-48=0 fp-56=0 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=scalar() fp-112=ctx() fp-120=scalar(smin=0x8000000000000001,umin=0x100000001,umin32=1) fp-128=scalar() fp-136=scalar() fp-144=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-152=map_value(map=per_cpu_records,ks=4,vs=5000,off=3792) fp-160=map_value(map=per_cpu_records,ks=4,vs=5000,off=3888) fp-168=map_value(map=per_cpu_records,ks=4,vs=5000,off=3840) fp-176=map_value(map=per_cpu_records,ks=4,vs=5000,off=3808) fp-184=map_value(map=per_cpu_records,ks=4,vs=5000,off=3800) fp-192=map_value(map=per_cpu_records,ks=4,vs=5000,off=3880) fp-200=map_value(map=per_cpu_records,ks=4,vs=5000,off=4992) fp-208=scalar() fp-216=scalar()",
+      "501: (16) if w2 == 0x0 goto pc+1      ; R2=1",
+      "502: (79) r0 = *(u64 *)(r1 +0)",
+      "R1 invalid mem access 'scalar'",
+      "verification time 12379 usec",
+      "stack depth 216",
+      "processed 8132 insns (limit 16777216) max_states_per_insn 4 total_states 429 peak_states 429 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "entry": "perf_unwind_dotnet",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-xJn0TD",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-xJn0TD",
+      "entry": "perf_unwind_dotnet",
+      "status": "generated",
+      "seconds": 84.6,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-xJn0TD",
+      "app": "otel",
+      "entry": "perf_unwind_dotnet",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-xJn0TD",
+      "app": "otel",
+      "entry": "perf_unwind_dotnet",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "302f34bf9c8cc6eeae8bf235bdab63b9d73b450ed49a8620f80ded983c44752b",
+      "trusted_x86.bpf.o": "3cb6afd6f8e36f6e36e8efbd8fb047e9afd60ebf7d747fbeb67b4ff242d92a89"
+    },
+    "log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "libbpf: elf: skipping unrecognized data section(7) .native_lab.rodata",
+      "verifier log capacity=536870912 required=281439",
+      "verification time 172303 usec",
+      "stack depth 256",
+      "processed 23005 insns (limit 16777216) max_states_per_insn 4 total_states 1896 peak_states 1895 mark_read 0"
+    ]
+  },
+  {
+    "entry": "perf_unwind_native",
+    "key": "x86_kvm_corpus_20261201_143228_292165-post-zTl1tu",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-zTl1tu",
+      "entry": "perf_unwind_native",
+      "status": "generated",
+      "seconds": 86.8,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 1
+    },
+    "baseline": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-zTl1tu",
+      "app": "otel",
+      "entry": "perf_unwind_native",
+      "rc": 2,
+      "status": "refused"
+    },
+    "after": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-zTl1tu",
+      "app": "otel",
+      "entry": "perf_unwind_native",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "sha256": {
+      "trusted_x86.proof.o": "a62d587ee67e4be2b35161f680b7dea8f591f898e1eee8c8c70fbf90f247622f",
+      "trusted_x86.bpf.o": "415ee2d04a9bca103773bba63dcc96b67e432f360c153277f6390223e5f48293"
+    },
+    "log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "verifier log capacity=536870912 required=698898",
+      "verification time 2745695 usec",
+      "stack depth 408",
+      "processed 481638 insns (limit 16777216) max_states_per_insn 31 total_states 36641 peak_states 7150 mark_read 0"
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "before": {
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-PGLO7u",
+      "entry": "perf_unwind_hotspot",
+      "status": "generated",
+      "seconds": 281.2,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": "",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "verdict": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-PGLO7u",
+      "app": "otel",
+      "entry": "perf_unwind_hotspot",
+      "rc": 2,
+      "status": "refused"
+    },
+    "proof_sha256": "4e3f34ddc272436d1de6e2244506f28ebf993b81e6d9f7479ea9d781beec7109",
+    "b_sha256": "7b25a92af51a3495deab59a817b6005615f79e75dcf9cf6a53391c8b19309f4e",
+    "stock_log_tail": [
+      "79767: (79) r3 = *(u64 *)(r10 -296)   ; R3=scalar(id=8) R10=fp0 fp-296=scalar(id=8)",
+      "79768: (0f) r3 += r1",
+      "math between map_value pointer and register with unbounded min value is not allowed",
+      "verification time 258269 usec",
+      "stack depth 496",
+      "processed 14905 insns (limit 16777216) max_states_per_insn 6 total_states 1285 peak_states 1284 mark_read 0",
+      ""
+    ]
+  },
+  "after": {
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-PGLO7u",
+      "entry": "perf_unwind_hotspot",
+      "status": "generated",
+      "seconds": 321.7,
+      "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+      "source_diff_end": " 1 file changed, 4 insertions(+), 2 deletions(-)",
+      "attempt": 2
+    },
+    "verdict": {
+      "key": "x86_kvm_corpus_20261201_143228_292165-post-PGLO7u",
+      "app": "otel",
+      "entry": "perf_unwind_hotspot",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "proof_sha256": "4e3f34ddc272436d1de6e2244506f28ebf993b81e6d9f7479ea9d781beec7109",
+    "b_sha256": "272e6bb9cbce902fe7a66d9fb6ba1b855bbdf8aeb48a5148f148e620d8cc8a16",
+    "stock_log_tail": [
+      "--- stdout",
+      "accepted",
+      "--- stderr",
+      "verifier log capacity=536870912 required=544788",
+      "verification time 5146039 usec",
+      "stack depth 488",
+      "processed 108737 insns (limit 16777216) max_states_per_insn 13 total_states 8211 peak_states 5540 mark_read 0"
+    ]
+  }
+}

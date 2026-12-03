@@ -1,0 +1,27 @@
+
+/workspaces/kprog-raw/xhotspot/gen/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <perf_unwind_hotspot>:
+    88ae: 89 d1                        	mov	ecx, edx
+    88b0: 48 89 94 24 28 01 00 00      	mov	qword ptr [rsp + 0x128], rdx
+    88b8: 48 01 d0                     	add	rax, rdx
+    88bb: 49 39 c5                     	cmp	r13, rax
+    88be: 0f 82 cf 01 00 00            	jb	0x8a93 <perf_unwind_hotspot+0x8a93>
+    88c4: 49 29 c5                     	sub	r13, rax
+    88c7: 48 8b 05 00 00 00 00         	mov	rax, qword ptr [rip]    # 0x88ce <perf_unwind_hotspot+0x88ce>
+		00000000000088ca:  R_X86_64_REX_GOTPCRELX	with_debug_output-0x4
+    88ce: 83 38 00                     	cmp	dword ptr [rax], 0x0
+    88d1: 0f 85 d1 01 00 00            	jne	0x8aa8 <perf_unwind_hotspot+0x8aa8>
+    88d7: 49 81 fd ff ff 00 00         	cmp	r13, 0xffff
+    88de: 72 06                        	jb	0x88e6 <perf_unwind_hotspot+0x88e6>
+    88e0: 41 bd ff ff 00 00            	mov	r13d, 0xffff
+    88e6: 48 c1 ac 24 28 01 00 00 03   	shr	qword ptr [rsp + 0x128], 0x3
+    88ef: 31 db                        	xor	ebx, ebx
+    88f1: 41 bf 06 00 00 00            	mov	r15d, 0x6
+    88f7: b0 02                        	mov	al, 0x2
+    88f9: 89 84 24 b4 00 00 00         	mov	dword ptr [rsp + 0xb4], eax
+    8900: 4c 89 ac 24 d0 00 00 00      	mov	qword ptr [rsp + 0xd0], r13
+    8908: 48 8b 84 24 10 01 00 00      	mov	rax, qword ptr [rsp + 0x110]
+    8910: 48 89 84 24 c0 00 00 00      	mov	qword ptr [rsp + 0xc0], rax

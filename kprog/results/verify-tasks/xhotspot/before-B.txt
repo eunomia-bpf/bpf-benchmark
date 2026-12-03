@@ -1,0 +1,31 @@
+
+/workspaces/kprog-raw/xhotspot/gen/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/trusted_x86.bpf.o:	file format elf64-bpf
+
+Disassembly of section perf_event:
+
+000000000009bc78 <LBB0_21044>:
+		...
+; LBB0_21044():
+; /var/tmp/kprog-tmp/xhotspot/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/cache/.build-ea1591c8d8aa36fa50092c82bf44c6e3e7bfd7e7f95489103fc9657804a3ef5d-d2v6dce9/generated/trusted_x86.bpf.c:18679
+   79761:	79 34 28 01 00 00 00 00	r4 = *(u64 *)(r3 + 0x128)
+; /var/tmp/kprog-worktrees/kprog-xhotspot/kprog/x86/../formal/generated/x86_shift_result.h:20
+   79762:	77 04 00 00 03 00 00 00	r4 >>= 0x3
+; /var/tmp/kprog-tmp/xhotspot/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/cache/.build-ea1591c8d8aa36fa50092c82bf44c6e3e7bfd7e7f95489103fc9657804a3ef5d-d2v6dce9/generated/trusted_x86.bpf.c:18679
+   79763:	7b 43 28 01 00 00 00 00	*(u64 *)(r3 + 0x128) = r4
+   79764:	79 a3 e0 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x20)
+   79765:	57 03 00 00 ff ff 0f ff	r3 &= -0xf00001
+   79766:	7b 3a e0 ff 00 00 00 00	*(u64 *)(r10 - 0x20) = r3
+; /var/tmp/kprog-tmp/xhotspot/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/cache/.build-ea1591c8d8aa36fa50092c82bf44c6e3e7bfd7e7f95489103fc9657804a3ef5d-d2v6dce9/generated/trusted_x86.bpf.c:18688
+   79767:	79 a3 d8 fe 00 00 00 00	r3 = *(u64 *)(r10 - 0x128)
+   79768:	0f 13 00 00 00 00 00 00	r3 += r1
+   79769:	7b 3a d8 fe 00 00 00 00	*(u64 *)(r10 - 0x128) = r3
+   79770:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+   79771:	16 02 01 00 04 00 00 00	if w2 == 0x4 goto +0x1 <LBB0_21046>
+   79772:	7b 1a d8 fe 00 00 00 00	*(u64 *)(r10 - 0x128) = r1
+
+000000000009bce8 <LBB0_21046>:
+; LBB0_21046():
+; /var/tmp/kprog-tmp/xhotspot/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/cache/.build-ea1591c8d8aa36fa50092c82bf44c6e3e7bfd7e7f95489103fc9657804a3ef5d-d2v6dce9/generated/trusted_x86.bpf.c:18679
+   79773:	7a 0a 30 ff 00 00 00 00	*(u64 *)(r10 - 0xd0) = 0x0
+; /var/tmp/kprog-tmp/xhotspot/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/cache/.build-ea1591c8d8aa36fa50092c82bf44c6e3e7bfd7e7f95489103fc9657804a3ef5d-d2v6dce9/generated/trusted_x86.bpf.c:18688
+   79774:	16 02 05 00 00 00 00 00	if w2 == 0x0 goto +0x5 <LBB0_21048>
