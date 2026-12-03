@@ -20,6 +20,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
 
 from x86_abi import check_definedness
 import kfunc_codegen
+from verifier_shaping import annotated_fixed_count_ops
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
                               readonly_load_declarations, fault_recovered_load)
 from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
@@ -1401,44 +1402,6 @@ def indirect_targets(insns: list[NativeInsn], exit_addr: int | None = None,
     return targets
 
 
-def annotated_fixed_count_ops(insns: list[NativeInsn]) -> list[NativeInsn]:
-    values: dict[str, int] = {}
-    out: list[NativeInsn] = []
-    for insn in insns:
-        annotated = insn
-        if insn.mnemonic == "rep":
-            count = values.get("X86_RCX")
-            if count is not None:
-                annotated = replace(insn, sim_imm=count)
-        elif insn.mnemonic == "call" and insn.reloc_symbol in {"memcpy", "memset"}:
-            count = values.get("X86_RDX")
-            if count is not None:
-                annotated = replace(insn, sim_imm=count)
-        out.append(annotated)
-
-        if insn.mnemonic == "mov" and len(insn.operands) == 2:
-            dst = canonical_reg(insn.operands[0])
-            if dst is not None:
-                if is_int(insn.operands[1]):
-                    values[dst] = parse_int(insn.operands[1])
-                else:
-                    values.pop(dst, None)
-            continue
-        if insn.mnemonic == "xor" and len(insn.operands) == 2:
-            dst = canonical_reg(insn.operands[0])
-            src = canonical_reg(insn.operands[1])
-            if dst is not None:
-                if dst == src:
-                    values[dst] = 0
-                else:
-                    values.pop(dst, None)
-            continue
-        if insn.operands:
-            dst = canonical_reg(insn.operands[0])
-            if dst is not None:
-                values.pop(dst, None)
-    return out
-
 
 def append_step(lines: list[str], insn: NativeInsn, indent: str = "\t",
                 step_macro: str = "X86_SIM_RUN_OP",
@@ -1714,7 +1677,7 @@ def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
                           rodata_idents: dict[str, str] | None = None,
                           targets: dict[int, frozenset[tuple[str, int]]] | None = None,
                           all_addrs: set[int] | None = None) -> str:
-    insns = annotated_fixed_count_ops(insns)
+    insns = annotated_fixed_count_ops(insns, isa=sys.modules[__name__])
     addrs = all_addrs or {insn.addr for insn in insns}
     next_addrs = {
         insn.addr: insns[index + 1].addr
@@ -1756,9 +1719,9 @@ def render_program(name: str, insns: list[NativeInsn],
         trusted_map_bindings, arch='x86')
     rodata16 = {symbol:value for symbol,value in rodata16.items() if symbol not in trusted_names}
     ret_statement = "X86_SIM_X86_RET();"
-    insns = annotated_fixed_count_ops(insns)
+    insns = annotated_fixed_count_ops(insns, isa=sys.modules[__name__])
     subfunctions = {
-        symbol: annotated_fixed_count_ops(fn_insns)
+        symbol: annotated_fixed_count_ops(fn_insns, isa=sys.modules[__name__])
         for symbol, fn_insns in (subfunctions or {}).items()
     }
     all_insns = [*insns, *(i for fn in subfunctions.values() for i in fn)]

@@ -550,7 +550,7 @@ def narrow_scalar_storage(document):
 
 
 def prefer_loop_exit_fallthrough(document):
-    """Invert exit tests so the exiting path is visited before a continuation."""
+    """Pass 4: invert exit tests so the exit is visited before continuation."""
     head, body = document.split('body:             |', 1)
     blocks = machine_blocks(body)
     # Iterative Kosaraju keeps large generated control-flow graphs linear.
@@ -1412,3 +1412,106 @@ class Arm64RangeProvenance:
             ])
             return True
         return False
+
+
+def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
+    """Pass 4: preserve the native byte-copy bound, exits and flags."""
+    # A zero-based unit-stride byte copy reaches equality before
+    # its counter can exceed the fixed W bound. Expose that bound.
+    window = insns[index - 2:index + 8] if index >= 2 else []
+    if ([i.mnemonic for i in window] ==
+            ['mov', 'sub', 'cmp', 'b.eq', 'add', 'ldrb', 'tst', 'strb', 'mov', 'b.ne']
+            and [len(i.operands) for i in window] == [2, 3, 2, 1, 3, 2, 2, 2, 2, 1]):
+        init, limit, compare, branch, step, load, test, store, advance, back = window
+        bound, counter = compare.operands
+        next_reg, byte = step.operands[0], load.operands[0]
+        if (all(r.startswith('x') for r in (bound, counter, next_reg))
+                and limit.operands[0].startswith('w')
+                and isa.reg_const(limit.operands[0]) == isa.reg_const(bound)
+                and limit.operands[2].startswith('#') and isa.parse_imm(limit.operands[2]) == 1
+                and init.operands == (counter, 'xzr')
+                and step.operands[1] == counter and step.operands[2].startswith('#')
+                and isa.parse_imm(step.operands[2]) == 1
+                and test.operands[0] == byte and store.operands[0] == byte
+                and load.operands[1].endswith(', ' + counter + ']')
+                and store.operands[1].endswith(', ' + counter + ']')
+                and advance.operands == (counter, next_reg)
+                and len({isa.reg_const(r) for r in (bound, counter, next_reg, byte)}) == 4
+                and isa.branch_target(back.operands[0]) == compare.addr
+                and isa.branch_target(branch.operands[0]) not in {i.addr for i in window}
+                and headlen_incoming.get(compare.addr) == {back.addr}
+                and all(i.addr not in incoming for i in window[1:] if i is not compare)
+                and all(i.addr == init.addr + 4 * j for j, i in enumerate(window))):
+            if (test.operands[1].startswith('#') and isa.parse_imm(test.operands[1]) == 255
+                    and back.addr + 4 in all_addrs
+                    and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
+                            {isa.reg_const(r) for r in (counter, next_reg, byte)}
+                            for i in (load, store))):
+                src_base = isa.split_operands(load.operands[1][1:-1])[0]
+                dst_base = isa.split_operands(store.operands[1][1:-1])[0]
+                lines.extend(['    {', '        int __a64_copy_handled;',
+                              '        __u64 __a64_copy_result;',
+                              f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',
+                              '        if (__a64_copy_handled) {',
+                              '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
+                              '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+                              f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                              '            if (__a64_copy_count) {',
+                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
+                              '                if (!__a64_copy_byte) {',
+                              f'                    ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+                              f'                    goto {isa.label(back.addr + 4)};',
+                              '                }', '            }',
+                              f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), __a64_copy_count, ARM64_WIDTH_64);',
+                              f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                              '        }', '    }'])
+            lines.extend([f'{isa.label(branch.addr)}:', '    {',
+                          f'        __u64 __a64_copy_bound = ARM64_SIM_L_READ_REG({isa.reg_const(bound)});',
+                          f'        __u64 __a64_copy_index = ARM64_SIM_L_READ_REG({isa.reg_const(counter)});',
+                          '        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_bound, __a64_copy_index, ARM64_WIDTH_64);',
+                          f'        if (__a64_copy_index >= __a64_copy_bound) goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                          '    }'])
+            fused.add(branch.addr)
+            return True
+    return False
+
+
+def annotated_fixed_count_ops(insns, *, isa):
+    """Pass 4: retain fixed copy/fill counts from native definitions."""
+    values: dict[str, int] = {}
+    out = []
+    for insn in insns:
+        annotated = insn
+        if insn.mnemonic == "rep":
+            count = values.get("X86_RCX")
+            if count is not None:
+                annotated = isa.replace(insn, sim_imm=count)
+        elif insn.mnemonic == "call" and insn.reloc_symbol in {"memcpy", "memset"}:
+            count = values.get("X86_RDX")
+            if count is not None:
+                annotated = isa.replace(insn, sim_imm=count)
+        out.append(annotated)
+
+        if insn.mnemonic == "mov" and len(insn.operands) == 2:
+            dst = isa.canonical_reg(insn.operands[0])
+            if dst is not None:
+                if isa.is_int(insn.operands[1]):
+                    values[dst] = isa.parse_int(insn.operands[1])
+                else:
+                    values.pop(dst, None)
+            continue
+        if insn.mnemonic == "xor" and len(insn.operands) == 2:
+            dst = isa.canonical_reg(insn.operands[0])
+            src = isa.canonical_reg(insn.operands[1])
+            if dst is not None:
+                if dst == src:
+                    values[dst] = 0
+                else:
+                    values.pop(dst, None)
+            continue
+        if insn.operands:
+            dst = isa.canonical_reg(insn.operands[0])
+            if dst is not None:
+                values.pop(dst, None)
+    return out
