@@ -15,7 +15,7 @@ variable {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs
 observations through genuine PUSH stores, body allocation and local free. -/
 theorem loads (complete : X86ProducerPushComplete.Result cache)
     {name : CC.Ident} {type : CC.Ty} (object : Local ge.genv_cenv before name type)
-    (different : name ≠ localName 0 ∧ name ≠ localName 1 ∧ name ≠ localName 12 ∧ name ≠ localName 13)
+    (different : name ≠ localName 0 ∧ name ≠ localName 1 ∧ name ≠ localName 8 ∧ name ≠ localName 7)
     (chunk : CC.Chunk) (offset : Int) :
     CC.Mem.load chunk complete.after object.block offset = CC.Mem.load chunk ready.after object.block offset := by
   have old : object.block.toNat < ready.after.nextblock.toNat := by
@@ -23,8 +23,8 @@ theorem loads (complete : X86ProducerPushComplete.Result cache)
     exact object.owned
   have gprs := X86ProducerGprStage.local_separate before object ready.gprs different.1
   have stack := X86ProducerGprStage.local_separate before object (ready.sources 1) different.2.1
-  have tag := X86ProducerGprStage.local_separate before object (ready.sources 12) different.2.2.1
-  have pointer := X86ProducerGprStage.local_separate before object (ready.sources 13) different.2.2.2
+  have tag := X86ProducerGprStage.local_separate before object (ready.sources 8) different.2.2.1
+  have pointer := X86ProducerGprStage.local_separate before object (ready.sources 7) different.2.2.2
   exact (complete.old_frame.load _ _ _ old).trans
     ((CC.Mem.load_store_other cache.stored chunk object.block offset (.inl stack)).trans
       ((CC.Mem.load_store_other metadata.pointer_stored chunk object.block offset (.inl pointer)).trans
@@ -35,8 +35,8 @@ theorem loads (complete : X86ProducerPushComplete.Result cache)
 private theorem scalar_names : ∀ i : Fin 8,
     localName (X86ProducerScalarSource.row i) ≠ localName 0 ∧
     localName (X86ProducerScalarSource.row i) ≠ localName 1 ∧
-    localName (X86ProducerScalarSource.row i) ≠ localName 12 ∧
-    localName (X86ProducerScalarSource.row i) ≠ localName 13 := by decide +kernel
+    localName (X86ProducerScalarSource.row i) ≠ localName 8 ∧
+    localName (X86ProducerScalarSource.row i) ≠ localName 7 := by decide +kernel
 
 /-- All six real flag bytes and both real XMM words retain their actual
 initialized observations; no native input/oracle relation is inferred. -/

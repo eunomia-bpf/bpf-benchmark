@@ -22,9 +22,9 @@ theorem rsp_run {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers
 theorem metadata_run {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
     (metadata : X86ProducerPushMetadataPrefix.Result rsp) :
-    ∃ n, InternalRun ge n
+    CC.Star (CC.Step2 ge)
       (.State handler X86ProducerPushRspSource.stackLoop (X86ProducerPushMetadataPrefix.control ready)
-        (allocation ready.after).1 (X86ProducerPushRspPrefix.temps ready) rsp.after)
+        (allocation ready.after).1 (X86ProducerPushRspPrefix.temps ready) rsp.after) CC.E0
       (.State handler X86ProducerPushStackSource.storage (X86ProducerPushCachePrefix.control ready)
         (allocation ready.after).1 (X86ProducerPushStorageSetup.initialTemps rsp) metadata.after) := by
   obtain ⟨middle,after,tagStored,pointerStored,run,rest⟩ := X86ProducerPushMetadataExecute.from_rsp rsp (X86ProducerPushMetadataPrefix.control ready)
@@ -32,7 +32,7 @@ theorem metadata_run {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Int
   subst middle
   have same : after = metadata.after := Option.some.inj (pointerStored.symm.trans metadata.pointer_stored)
   subst after
-  exact ⟨_,run⟩
+  exact run
 
 theorem cache_run {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
@@ -54,9 +54,9 @@ theorem execute {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
     {metadata : X86ProducerPushMetadataPrefix.Result rsp} {cache : X86ProducerPushCachePrefix.Result metadata}
     (complete : X86ProducerPushComplete.Result cache) :
-    ∃ n, InternalRun ge n
+    CC.Star (CC.Step2 ge)
       (.State producer X86ProducerBindLoop.firstCall (.Kseq X86ProducerContextSource.followingCalls outer)
-        (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output ready.after)
+        (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output ready.after) CC.E0
       (.State producer X86ProducerContextSource.followingCalls outer (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output complete.after) := by
   have called := X86ProducerPushCall.call before ready.after ready.output outer ready.entry
   have width := X86ProducerPushWidth.from_call ready.after (X86ProducerPushPrefix.wrapperCont ready) ready.entry.block
@@ -65,15 +65,16 @@ theorem execute {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers
   have entered := X86ProducerPushBody.entry ready.after (X86ProducerPushPrefix.bodyCont ready) ready.entry.block
   have read := X86ProducerPushReadReturn.from_body ready (X86ProducerPushPrefix.bodyCont ready)
   have sp := rsp_run rsp
-  obtain ⟨nm,metaRun⟩ := metadata_run metadata
+  have metaRun := metadata_run metadata
   obtain ⟨nc,cacheRun⟩ := cache_run cache
   obtain ⟨after,returned,freed,rest⟩ := X86ProducerPushReturn.from_cache cache
   have same : after = complete.after := Option.some.inj (freed.symm.trans complete.freed)
   subst after
   have dispatched := ((called.trans width).trans selected).trans body
   have loaded := (dispatched.trans entered).trans read
-  have updated := (loaded.trans sp).trans metaRun
-  exact ⟨_,(updated.trans cacheRun).trans returned⟩
+  have updated := star_trans (loaded.trans sp).sound metaRun
+  simpa only [CC.E0, CC.Eapp, List.append_nil] using
+    star_trans (star_trans updated cacheRun.sound) returned.sound
 
 theorem silent {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
@@ -82,8 +83,6 @@ theorem silent {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.
     CC.Star (CC.Step2 ge)
       (.State producer X86ProducerBindLoop.firstCall (.Kseq X86ProducerContextSource.followingCalls outer)
         (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output ready.after) CC.E0
-      (.State producer X86ProducerContextSource.followingCalls outer (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output complete.after) := by
-  obtain ⟨n,run⟩ := execute complete
-  exact run.sound
+      (.State producer X86ProducerContextSource.followingCalls outer (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output complete.after) := execute complete
 
 end KProgFormal.ClightRefinement.X86ProducerPushLocal

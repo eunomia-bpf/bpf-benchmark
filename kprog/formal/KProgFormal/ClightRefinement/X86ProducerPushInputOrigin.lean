@@ -21,7 +21,7 @@ an independent origin/result equality or setting the native origin to zero. -/
 theorem base (complete : X86ProducerPushComplete.Result cache) (arena : BitVec 64) :
     CC.Mem.load .Mint64 ready.after ready.base.block 0 = some (.Vlong (origins ready arena).stack) ∧
     CC.Mem.load .Mint64 complete.after ready.base.block 0 = some (.Vlong (origins ready arena).stack) := by
-  have names : localName 14 ≠ localName 0 ∧ localName 14 ≠ localName 1 ∧ localName 14 ≠ localName 12 ∧ localName 14 ≠ localName 13 := by decide +kernel
+  have names : localName 9 ≠ localName 0 ∧ localName 9 ≠ localName 1 ∧ localName 9 ≠ localName 8 ∧ localName 9 ≠ localName 7 := by decide +kernel
   exact ⟨ready.base_read,(X86ProducerPushLocalFrame.loads complete ready.base names _ _).trans ready.base_read⟩
 
 /-- Relative source RSP zero represents the actual kind1 native stack input

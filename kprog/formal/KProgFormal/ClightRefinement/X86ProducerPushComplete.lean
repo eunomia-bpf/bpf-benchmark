@@ -24,8 +24,8 @@ structure Result {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
   word_read : CC.Mem.load .Mint64 after (ready.sources 1).block 40 = some (.Vlong (ready.values 3))
   rsp_read : CC.Mem.load CC.Mptr after ready.gprs.block 64 = some (.Vlong X86ProducerPushRspStore.nextRsp)
   rsp_tag : CC.Mem.load .Mint8unsigned after ready.gprs.block 72 = some (.Vint 0)
-  tag_read : CC.Mem.load .Mint8unsigned after (ready.sources 12).block 0 = some (.Vint 0)
-  pointer_read : CC.Mem.load CC.Mptr after (ready.sources 13).block 0 = some (.Vlong 0)
+  tag_read : CC.Mem.load .Mint64 after (ready.sources 8).block 0 = some (.Vlong (X86ProducerPushMetadataClear.clearedWord 0))
+  pointer_read : CC.Mem.load CC.Mptr after (ready.sources 7).block 0 = some (.Vlong 0)
   cells_read : CC.Mem.load CC.Mptr after ready.entry.block 0 = some (.Vptr ready.gprs.block 0)
   cache_view : X86ReleaseProvider.View after ready.entry.block (ready.sources 1).block 0
   ghost_view : X86CallFrameComplete.View after ready.entry.block (X86ProducerHeaderViews.ghosts ready.sources)

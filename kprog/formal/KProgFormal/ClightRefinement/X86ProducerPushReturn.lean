@@ -6,7 +6,7 @@ open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler allocation)
 open X86ProducerHeaderSource (producer)
 
-def finalTemps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+noncomputable def finalTemps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
     (metadata : X86ProducerPushMetadataPrefix.Result rsp) : CC.TempEnv :=
   X86ProducerPushLossCheck.temps (X86ProducerPushCachePrefix.temps metadata) ready.gprs.block
