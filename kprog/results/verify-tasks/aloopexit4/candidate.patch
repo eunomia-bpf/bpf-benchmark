@@ -1,0 +1,67 @@
+diff --git a/kprog/arm64/trusted_specializer.py b/kprog/arm64/trusted_specializer.py
+index ecfc25b2c3..bf92bc9c78 100644
+--- a/kprog/arm64/trusted_specializer.py
++++ b/kprog/arm64/trusted_specializer.py
+@@ -27,6 +27,7 @@ _SPEC.loader.exec_module(gen)
+ sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
+ from inline_scalar import pid_source
+ from inline_array import lookup_source, dynamic_lookup_source
++from x86.whole_word_spills import prefer_loop_exit_fallthrough
+ 
+ def b_flags(*, sysroot=None) -> list:
+     """The B compile flags shared by generation and the checked native leg."""
+@@ -43,6 +44,36 @@ def b_flags(*, sysroot=None) -> list:
+     return flags
+ 
+ 
++
++def compile_simulator_backend(clang, source, lowered, obj, run, compiler_state):
++    """Order B loop exits without changing predicates or control-flow edges."""
++    def tool(command, output):
++        if compiler_state is None:
++            run(command)
++        else:
++            run([sys.executable, ROOT / "kprog/trusted_compile.py", "exec",
++                 "--state", compiler_state, "--output", output, "--", *command])
++
++    before, ordered = source.with_suffix(".before.mir"), source.with_suffix(".ordered.mir")
++    tool([clang, *b_flags(), "-c", lowered, "-mllvm",
++          "-stop-before=prologepilog", "-o", before], before)
++    documents = before.read_text().split("\n---\n")
++    changes = []
++    for index, document in enumerate(documents):
++        if "body:             |" not in document:
++            continue
++        documents[index], layout = prefer_loop_exit_fallthrough(document)
++        if layout:
++            changes.append(dict(document=index, loop_exit_layout=layout))
++    ordered.write_text("\n---\n".join(documents))
++    llc = shutil.which("llc-18") or str(ROOT / "llc-18")
++    if compiler_state is not None:
++        llc = "llc-18"  # Resolved by the host broker.
++    tool([llc, "-O2", "-march=bpf", "-mcpu=v4", "-bpf-stack-size=4096",
++          "-start-before=prologepilog", "-filetype=obj", ordered, "-o", obj], obj)
++    return changes
++
++
+ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+                output_dir: Path, native_link: Path, *, bounds_compiler=None) -> dict:
+     """Generate fresh simulator source and objects in the worker job directory."""
+@@ -89,15 +120,11 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+     lowered = source.with_suffix(".bounds.bc")
+     run([bounds_compiler or packet_bounds_compiler(), frontend, "-o", lowered,
+          "--stack-arena", "union.anon"])
+-    if compiler_state is None:
+-        run([clang, *b_flags(), "-c", lowered, "-o", obj])
+-    else:
+-        run([sys.executable, ROOT / "kprog/trusted_compile.py", "submit",
+-             "--state", compiler_state, "--source", lowered, "--output", obj, "--arch", "arm64"])
++    layout = compile_simulator_backend(clang, source, lowered, obj, run, compiler_state)
+     result = dict(native_object=str(native), native_proof_object=str(native_proof),
+         simulator_object=str(obj), simulator_program=name + "_arm64_sim_xdp",
+         simulator_source=str(source), simulator_frontend=dict(path=str(frontend)),
+-        context_kind=kind, maps=metadata["maps"],
++        context_kind=kind, maps=metadata["maps"], simulator_loop_exit_layout=layout,
+         kernel_btf=str(os.environ.get("KPROG_KERNEL_BTF", "/sys/kernel/btf/vmlinux")),
+         symbol=entry_symbol, native_sha256=hashlib.sha256(native_bytes).hexdigest())
+     (output_dir / "artifacts.json").write_text(json.dumps(result, indent=2) + "\n")
