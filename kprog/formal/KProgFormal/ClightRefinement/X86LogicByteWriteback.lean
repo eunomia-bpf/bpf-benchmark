@@ -69,7 +69,7 @@ theorem from_writer (ge : CC.CGenv) {code : BitVec 32}
     (outside : places.cf.1 ≠ cellsBlock ∧ places.zf.1 ≠ cellsBlock ∧ places.sf.1 ≠ cellsBlock ∧
       places.overflow.1 ≠ cellsBlock ∧ places.pf.1 ≠ cellsBlock)
     (scalarCode : code ≠ (0#32) ∧ code ≠ (1#32) := by first | assumption | decide +kernel) :
-    ∃ final finalTemps, InternalRun ge 169
+    ∃ final finalTemps, InternalRun ge 172
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG writer k
         (writerAllocation ge.genv_cenv caller).1 le m)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG .Sskip k
@@ -183,7 +183,7 @@ theorem from_flags (ge : CC.CGenv)
       places.overflow.1.toNat < caller.nextblock.toNat ∧ places.pf.1.toNat < caller.nextblock.toNat)
     (outside : places.cf.1 ≠ cellsBlock ∧ places.zf.1 ≠ cellsBlock ∧ places.sf.1 ≠ cellsBlock ∧
       places.overflow.1 ≠ cellsBlock ∧ places.pf.1 ≠ cellsBlock) :
-    ∃ final finalTemps, InternalRun ge (X86LogicFlagStage.length .b + 169)
+    ∃ final finalTemps, InternalRun ge (X86LogicFlagStage.length .b + 172)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86ShiftLeftRoute.flags k
         (writerAllocation ge.genv_cenv caller).1 le m)
       (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG .Sskip k
