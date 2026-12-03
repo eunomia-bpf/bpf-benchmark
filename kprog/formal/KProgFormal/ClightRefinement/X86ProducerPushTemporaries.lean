@@ -50,7 +50,7 @@ theorem undefined_exact : undefined = CC.createUndefTemps handler.fn_temps := by
     goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
     Lean.Elab.Tactic.replaceMainGoal []
 
-def cached (binding : CC.Block) : CC.TempEnv := by
+noncomputable def cached (binding : CC.Block) : CC.TempEnv := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let target ← Lean.Elab.Tactic.getMainTarget
     let context ← Lean.getLCtx

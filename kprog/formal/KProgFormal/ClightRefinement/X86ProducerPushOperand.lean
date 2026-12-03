@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.X86ProducerPushResources
 import KProgFormal.ClightRefinement.InternalPrefixBuilder
 import KProgFormal.ClightRefinement.X86ProducerPushTemporaries
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerPushOperand
 open X86ProducerPushBody (handler allocation initialTemps)
 open X86ProducerLayout (ge)
