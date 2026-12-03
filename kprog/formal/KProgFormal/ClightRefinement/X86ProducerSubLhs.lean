@@ -6,9 +6,9 @@ open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 open X86ProducerSubReadSite (resultName)
 
-def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_lhs (.Etempvar resultName CC.tulong)
+noncomputable def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_lhs (.Etempvar resultName CC.tulong)
 
-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
+noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let context ← Lean.getLCtx
     let arguments ← #[`binding,`k,`memory].mapM fun name => do
@@ -23,7 +23,7 @@ def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := 
 theorem source (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
     (X86ProducerSubReadSite.certificate binding k memory).continuation = .Kseq save (following binding k memory) := rfl
 
-def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) : CC.TempEnv :=
   ((X86ProducerSubReadSite.certificate binding k memory).output.set resultName (.Vlong value)).set
     X86_program_profile_bpf.___x86_l_lhs (.Vlong value)
 
@@ -56,7 +56,7 @@ theorem from_body (complete : X86ProducerPushComplete.Result cache)
   (X86ProducerSubReadSite.from_body complete header k).trans
     (resume ready.entry.block k complete.after (ready.stackOutcome.value-(8#64)))
 
-def bodyCont (complete : X86ProducerPushComplete.Result cache) : CC.Cont :=
+noncomputable def bodyCont (complete : X86ProducerPushComplete.Result cache) : CC.Cont :=
   X86ProducerSubBody.continuation ready.entry.block (X86ProducerSubAllocated.caller ready) complete.after
 
 /-- SAME original first PUSH through actual SUB allocation/width/aux decode,
