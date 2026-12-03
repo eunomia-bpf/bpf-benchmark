@@ -1,0 +1,82 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 6a6617a465..74c1c01b8b 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -1101,7 +1101,7 @@ do { \
+ #if defined(__COMPCERT__)
+ #define ARM64_SIM_L_ADDRESS_OPACITY(VALUE) ((void)(VALUE))
+ #else
+-#define ARM64_SIM_L_ADDRESS_OPACITY(VALUE) asm volatile("" : "+r"(VALUE))
++#define ARM64_SIM_L_ADDRESS_OPACITY(VALUE) asm("" : "+r"(VALUE))
+ #endif
+ #define ARM64_SIM_L_HELPER_ARG_PTR_INTO(OUTPUT, REG) \
+     do { __u8 __a64_hap_tag; void *__a64_hap_ptr; \
+@@ -1171,6 +1171,11 @@ do { \
+ #define ARM64_SIM_L_LOAD_ADDR(ADDR, WIDTH)                                  \
+ 	KPROG_ARM64_LOAD_BYTES((ADDR), (WIDTH))
+ 
++/* Native reads leave private provenance metadata unchanged. Keep a local
++ * value copy across opaque assembly so its compiler memory effects do not
++ * discard facts about earlier native stack stores. */
++#define ARM64_SIM_L_LOAD_BYTES_OFFSET_INTO(OUTPUT, BASE, OFFSET, WIDTH)     do { __u8 __a64_read_tags[sizeof(__a64_stack_tag)];          __builtin_memcpy(__a64_read_tags, __a64_stack_tag, sizeof(__a64_read_tags));          KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), (BASE), (OFFSET), (WIDTH));          __builtin_memcpy(__a64_stack_tag, __a64_read_tags, sizeof(__a64_read_tags));     } while (0)
++
+ /* Preserve one native-width pointer read and literal context offsets in BPF.
+  * Host reads also permit unaligned words without alignment/effective-type UB. */
+ #ifdef __BPF__
+@@ -1330,7 +1335,7 @@ typedef void *arm64_sim_unaligned_ptr __attribute__((aligned(1), may_alias));
+             __a64_xdp_value = ARM64_SIM_L_XDP_NUMERIC(__a64_xdp_value); \
+             __a64_xdp_value = KPROG_ARM64_APPLY_WIDTH(__a64_xdp_value >> ((__a64_xdp_off & 7) * 8), (WIDTH)); \
+         } \
+-    } else KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_xdp_value, __a64_xdp_pointer, (OFF), (WIDTH)); \
++    } else ARM64_SIM_L_LOAD_BYTES_OFFSET_INTO(__a64_xdp_value, __a64_xdp_pointer, (OFF), (WIDTH)); \
+     (OUTPUT) = __a64_xdp_value; } while (0)
+ #define ARM64_SIM_L_XDP_READ(BASE, OFF, WIDTH) \
+     ({ __u64 __a64_context_result; \
+@@ -1431,7 +1436,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+     } else if (__a64_sr_off >= ARM64_SKB_CB_OFF && __a64_sr_off <= ARM64_SKB_CB_OFF + 20 - (WIDTH)) \
+       ARM64_SIM_L_SKB_CB_READ_INTO(__a64_sr_value,__a64_sr_ctx, __a64_sr_off-ARM64_SKB_CB_OFF+(__s64)__builtin_offsetof(struct __sk_buff,cb), (WIDTH)); \
+     else { void *__a64_sr_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_sr_pointer, (BASE)); \
+-         KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_sr_value,__a64_sr_pointer,(OFF),(WIDTH)); } \
++         ARM64_SIM_L_LOAD_BYTES_OFFSET_INTO(__a64_sr_value,__a64_sr_pointer,(OFF),(WIDTH)); } \
+     (OUTPUT) = __a64_sr_value; } while (0)
+ #define ARM64_SIM_L_SKB_READ(BASE, OFF, WIDTH) \
+     ({ __u64 __a64_context_result; \
+@@ -1492,7 +1497,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+         } \
+         default: { \
+             void *__a64_mrd_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mrd_pointer, (BASE)); \
+-            KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_mrd_value, __a64_mrd_pointer, (OFF), (WIDTH)); \
++            ARM64_SIM_L_LOAD_BYTES_OFFSET_INTO(__a64_mrd_value, __a64_mrd_pointer, (OFF), (WIDTH)); \
+             break; \
+         } \
+         } \
+@@ -1532,7 +1537,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
+ #else
+ #define ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) 0
+ #define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH) \
+-    KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), (BASE), (OFF), (WIDTH))
++    ARM64_SIM_L_LOAD_BYTES_OFFSET_INTO((OUTPUT), (BASE), (OFF), (WIDTH))
+ #endif
+ 
+ /* A known context displacement uses the entry base as the BPF instruction
+@@ -1549,7 +1554,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
+         __s64 __a64_mra_ctx_off = (__s64)((__u64)(long)__a64_mra_pointer - \
+             (__u64)(long)__a64_sim_helper_ctx + (__u64)(OFF)); \
+         if ((TAG) == ARM64_SIM_TAG_ABI && __builtin_constant_p(__a64_mra_ctx_off)) { \
+-            KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), __a64_sim_helper_ctx, __a64_mra_ctx_off, (WIDTH)); \
++            ARM64_SIM_L_LOAD_BYTES_OFFSET_INTO((OUTPUT), __a64_sim_helper_ctx, __a64_mra_ctx_off, (WIDTH)); \
+         } else if (((SOURCE) == KPROG_ARM64_MEM_SRC_NORMAL_LOAD || (SOURCE) == KPROG_ARM64_MEM_SRC_ABI_PTR_LOAD) && ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG)) { \
+             ARM64_SIM_L_KERNEL_LOAD_INTO((OUTPUT), __a64_mra_pointer, (OFF), (WIDTH)); \
+         } else ARM64_SIM_L_MEM_READ_DISPATCH_INTO((OUTPUT), (BASE), (OFF), (WIDTH), (SOURCE)); \
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index c405703fed..43e64ecc4a 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1287,6 +1287,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+         "bpf_ringbuf_discard", "bpf_trace_printk", "bpf_trace_vprintk",
+         "bpf_sk_lookup_udp", "bpf_sk_fullsock", "bpf_skc_lookup_tcp",
+         "bpf_this_cpu_ptr", "bpf_get_current_cgroup_id", "bpf_copy_from_user",
++        "bpf_task_pt_regs",
+         # The scalar result cannot alias the arena; the callback wrapper
+         # invalidates saved scalar values after callback writes.
+         "bpf_loop",
