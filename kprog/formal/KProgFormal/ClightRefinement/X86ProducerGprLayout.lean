@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerLayout
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerGprLayout
 open X86ProducerLayout (ge registersRecord)
 

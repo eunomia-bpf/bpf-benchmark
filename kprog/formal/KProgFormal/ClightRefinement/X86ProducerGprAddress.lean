@@ -1,6 +1,8 @@
 import KProgFormal.ClightRefinement.X86ProducerGprLayout
 import KProgFormal.ClightRefinement.X86ProducerInputReturn
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerGprAddress
 open X86ProducerGprLayout
 open X86ProducerLayout (ge)
@@ -16,6 +18,17 @@ def namedBase : CC.Expr := .Efield
 def pointerTarget (i : Fin 16) : CC.Expr :=
   .Efield (.Efield namedBase (fieldName i) gprType) X86_program_profile_bpf._ptr (CC.tptr CC.tvoid)
 def tagTarget (i : Fin 16) : CC.Expr := .Efield namedBase (tagName i) CC.tuchar
+
+/-- The actual tag update indexes the original GPR-cell array. -/
+def arrayTagTarget (i : Fin 16) : CC.Expr :=
+  .Efield (.Ederef (.Ebinop .Oadd
+    (.Efield (.Evar X86_program_profile_bpf.___x86_local_gprs registersType)
+      X86_program_profile_bpf._gpr_cells
+      (CC.tarray (.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16))
+    (.Ecast (.Econst_int (CC.Integers.Int.repr i.val) CC.tuint) CC.tuchar)
+    (CC.tptr (.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+    (.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr))
+    X86_program_profile_bpf._tag CC.tuchar
 
 private theorem named_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Block)
     (bound : e.get X86_program_profile_bpf.___x86_local_gprs = some (block, registersType)) :
@@ -72,7 +85,9 @@ def afterRax : CC.Stmt := by
     unless body.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original RAX tag successor changed"
     Lean.Elab.Tactic.closeMainGoal `original_x86_after_rax body.getAppArgs[1]!
 
+/-- The original RAX tag update retains its array lvalue and one-shot loop. -/
 theorem source_tag : X86ProducerInputReturn.following =
-    .Ssequence (.Sassign (tagTarget 0) (.Econst_int (CC.Integers.Int.repr 0) CC.tuint)) afterRax := by rfl
+    .Ssequence (.Sloop (.Sassign (arrayTagTarget 0)
+      (.Econst_int (CC.Integers.Int.repr 0) CC.tuint)) .Sbreak) afterRax := by rfl
 
 end KProgFormal.ClightRefinement.X86ProducerGprAddress
