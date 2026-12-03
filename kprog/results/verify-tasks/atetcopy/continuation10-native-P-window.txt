@@ -1,0 +1,32 @@
+     ae4:      	cmp	w9, #0x1
+     ae8:      	b.lt	0xa0c <do_action+0x8c4>
+     aec:      	mov	w10, #0x3ffc            // =16380
+     af0:      	cmp	w9, #0x28
+     af4:      	and	w25, w25, #0xff
+     af8:      	add	w8, w8, w10
+     afc:      	mov	w10, #0x28              // =40
+     b00:      	csel	w29, w9, w10, lt
+     b04:      	ldr	x10, [sp, #0x8]
+     b08:      	and	x8, x8, #0x3fff
+     b0c:      	add	x8, x19, x8
+     b10:      	adds	x2, x8, #0x90
+     b14:      	add	x0, x10, x25
+     b18:      	b.pl	0xa00 <do_action+0x8b8>
+     b1c:      	tbz	x2, #0x3f, 0xb30 <do_action+0x9e8>
+     b20:      	cmp	w9, #0x8
+     b24:      	b.hs	0xb40 <do_action+0x9f8>
+     b28:      	mov	w8, wzr
+     b2c:      	b	0xb60 <do_action+0xa18>
+     b30:      	mov	w1, wzr
+     b34:      	mov	x2, x29
+     b38:      	bl	0xb38 <do_action+0x9f0>
+     b3c:      	b	0xa08 <do_action+0x8c0>
+     b40:      	mov	w9, wzr
+     b44:      	ldr	x8, [x2, w9, uxtw]
+     b48:      	str	x8, [x0, w9, uxtw]
+     b4c:      	add	w8, w9, #0x8
+     b50:      	add	w9, w9, #0x10
+     b54:      	cmp	w9, w29
+     b58:      	mov	w9, w8
+     b5c:      	b.ls	0xb44 <do_action+0x9fc>
+     b60:      	tbnz	w29, #0x2, 0xb70 <do_action+0xa28>

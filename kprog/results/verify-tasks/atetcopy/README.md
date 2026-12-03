@@ -240,3 +240,45 @@ and load its fresh B once. The sign lowering remains untested on that
 active path. After resolving it, cover the sixteen named requests and land
 only on gain without any accepted program lost among them. Application-wide
 counts come from the coordinator census.
+
+
+## atetcopy10
+
+Candidate 86ed612898 applies the preceding comparison-range patch while
+preserving master's expanded comparison conditions and applies the exact
+64-bit ADDS N predicate in the active ARM64_SIM_DIRECT_BODY_12 handler.
+The three production files have 126 added and 20 removed lines; the
+freeze record adds one line. Generation and source identity checks passed.
+The candidate is saved and unlanded.
+
+Fresh post-3zovZd generated and was loaded once with kprog/verify commit
+7af777daa2130dff6b77289e410a0e3e1cdbb473 and kernel 7.0.0-rc2+.
+The checker refuses with `BPF program is too large. Processed 16777217 insn`.
+The last logged instruction is B6212, a jump; this is an analysis-budget
+refusal rather than a refusal of that individual instruction.
+The limit is 16,777,216, stack depth 344, max_states_per_insn 64,
+total_states 767255 and peak_states 1514. Verification time is 21648224 usec.
+
+The retained run contains 0 accepted / 1 refused / 15 not loaded against
+the named Tetragon baseline of 0 accepted / 16 refused. Each earlier run
+retains its own result. No P-side classification is assigned. Immediately
+before termination, B6210 reloads 102, B6211 adds it to a scalar bounded
+32..39 and obtains 134..141, and B6212 jumps forward 770 slots. B6035
+retains a map-value pointer at fixed offset 144 with variable offset
+0..16383; B6146-B6148 store at fixed map-value offset 162. The ending
+register and branch state is retained in continuation10-refusal-window.txt.
+
+The task's generation and Spark KVM guest completed. wt.sh saved the
+candidate at /workspaces/kprog-raw/worktrees-saved/kprog-atetcopy10-20261203T045338Z
+and removed the worktree. Raw artifacts remain at
+/workspaces/kprog-raw/atetcopy/continuation10/. No production change landed.
+
+Next: apply continuation10-production.patch in a fresh task worktree.
+Start from continuation10-refusal-window.txt, continuation10-B6212-window.txt,
+continuation10-sign-predicates.txt and continuation10-direct-adds-window.txt.
+Trace the native copy loop and its existing branch predicates to locate
+which loop or flag states keep the checker from merging equivalent states;
+carry the existing native bounds and relationships into B while preserving
+NZCV and branch semantics. Generate changed post-3zovZd and load that fresh
+B once. After resolving this refusal, cover the sixteen named requests.
+Application and full-corpus totals come from the coordinator census.

@@ -1,0 +1,17 @@
+#define ARM64_SIM_DIRECT_BODY_12(OP, DST, SRC, SRC2, SRC3, FLAGS, AUX, IMM) \
+do { \
+const __u8 __a64_l_width = ARM64_SIM_L_EFFECTIVE_WIDTH(FLAGS); \
+(void)__a64_l_width; \
+__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC); \
+			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM), \
+				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width)); \
+			__u64 __a64_l_result = 0; \
+			KPROG_ARM64_EXEC_ARITH_WRITEBACK( \
+				KPROG_ARM64_ARITH_FAMILY_ADD, __a64_l_result, \
+				__a64_n, __a64_z, __a64_c, __a64_v, \
+				__a64_l_lhs, __a64_l_rhs, __a64_l_width, \
+				ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+            if (__a64_l_width == ARM64_WIDTH_64) \
+                __a64_n = ARM64_SIM_L_SIGN64(__a64_l_result); \
+			ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width); \
+} while (0)
