@@ -50,8 +50,9 @@ source-bound state spanning additional possible counts.
 Generated C16913 offers ARM64_SIM_L_COPY_SCALAR8_INTO before the fallback
 loop. The macro in arm64_sim_local_bpf.h:227 requires a compile-time-true
 conjunction of bound <=4095, scalar source tag and map-value destination tag.
-Both retained objects contain only the main text function and no
-arm64_sim_bpf_copy_scalar8 symbol. The outlined route is absent in these B;
+Neither retained object contains an arm64_sim_bpf_copy_scalar8 symbol;
+each has only its entry as a global text symbol. Local block symbols remain
+in the complete gzip-compressed symbol listings. The outlined route is absent in these B;
 which conjunct prevented selection remains to be established. This step does
 not classify the exploration limit as P-side.
 
