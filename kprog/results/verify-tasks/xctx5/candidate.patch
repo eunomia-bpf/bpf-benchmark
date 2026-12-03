@@ -1,0 +1,32 @@
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index 362da6b205..1b55ea8c01 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1343,7 +1343,8 @@ static unsigned canonical_context_loads(Module &module) {
+     if (function.isDeclaration() || function.arg_empty() ||
+         !function.getArg(0)->getType()->isPointerTy()) continue;
+     auto section=function.getSection();
+-    if (section!="kprobe" && !section.starts_with("kprobe/")) continue;
++    if (section!="kprobe" && !section.starts_with("kprobe/") &&
++        section!="tracepoint" && !section.starts_with("tracepoint/")) continue;
+     SmallVector<LoadInst *,16> loads;
+     for (auto &instruction:instructions(function))
+       if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
+@@ -1355,10 +1356,14 @@ static unsigned canonical_context_loads(Module &module) {
+       auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
+           offset,module.getDataLayout());
+       if (context_origin(base)!=function.getArg(0)) {
+-        auto *tag=guarded_context_tag(load);
+         SmallPtrSet<Value *,32> active;
+-        if (!tag || !tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
+-            module.getDataLayout(),active,offset)) continue;
++        Value *tag=ConstantInt::get(Type::getInt8Ty(module.getContext()),1);
++        if (!tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
++            module.getDataLayout(),active,offset)) {
++          tag=guarded_context_tag(load);
++          if (!tag || !tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
++              module.getDataLayout(),active,offset)) continue;
++        }
+       }
+       if (offset < -32768 || offset > 32767) continue;
+       std::string displacement=offset<0?" - "+std::to_string(-offset):" + "+std::to_string(offset);

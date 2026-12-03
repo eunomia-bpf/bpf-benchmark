@@ -1,0 +1,83 @@
+post-AgV8jz; retained B120 corresponds to P+0xaa (movzwl (%rax), %eax).
+frontend excerpt:
+1891:   %991 = getelementptr inbounds [216 x i8], ptr @__x86_sim_stack_arena, i64 0, i64 %990, !dbg !1342
+1892:   %992 = load volatile i64, ptr @kprog_unspecified_input, align 8, !dbg !1342, !tbaa !1227
+1893:   %993 = trunc i64 %992 to i8, !dbg !1342
+1894:   store i8 %993, ptr %991, align 1, !dbg !1342, !tbaa !1283
+1895:   br label %994, !dbg !1342
+1896: 
+1897: 994:                                              ; preds = %987, %989, %940
+1898:   call void @llvm.dbg.label(metadata !485), !dbg !1343
+1899:   %995 = tail call i64 asm sideeffect "", "=r,0"(i64 30) #4, !dbg !1344, !srcloc !1345
+1900:   %996 = ptrtoint ptr %0 to i64, !dbg !1344
+1901:   %997 = add i64 %995, %996, !dbg !1344
+1902:   tail call void @llvm.dbg.value(metadata i64 %997, metadata !352, metadata !DIExpression(DW_OP_LLVM_fragment, 0, 64)), !dbg !1182
+1903:   tail call void @llvm.dbg.value(metadata i8 1, metadata !352, metadata !DIExpression(DW_OP_LLVM_fragment, 64, 8)), !dbg !1182
+1904:   call void @llvm.dbg.label(metadata !486), !dbg !1346
+1905:   tail call void @llvm.dbg.value(metadata i8 0, metadata !423, metadata !DIExpression()), !dbg !1182
+1906:   tail call void @llvm.dbg.value(metadata i64 %997, metadata !424, metadata !DIExpression(DW_OP_constu, 0, DW_OP_eq, DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value)), !dbg !1182
+1907:   tail call void @llvm.dbg.value(metadata i64 %997, metadata !425, metadata !DIExpression(DW_OP_constu, 63, DW_OP_shr, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value)), !dbg !1182
+1908:   tail call void @llvm.dbg.value(metadata i8 0, metadata !426, metadata !DIExpression()), !dbg !1182
+1909:   tail call void @llvm.dbg.value(metadata !DIArgList(i16 -27031, i64 %997, i64 %997), metadata !427, metadata !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_LLVM_arg, 2, DW_OP_constu, 4, DW_OP_shr, DW_OP_xor, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_LLVM_convert, 16, DW_ATE_unsigned, DW_OP_constu, 15, DW_OP_and, DW_OP_shr, DW_OP_LLVM_convert, 16, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_constu, 1, DW_OP_and, DW_OP_stack_value)), !dbg !1182
+1910:   call void @llvm.dbg.label(metadata !487), !dbg !1347
+1911:   %998 = icmp slt i64 %997, 0, !dbg !1348
+1912:   br i1 %998, label %999, label %5952, !dbg !1350
+1913: 
+1914: 999:                                              ; preds = %994
+1915:   %1000 = inttoptr i64 %997 to ptr, !dbg !1344
+1916:   tail call void @llvm.dbg.value(metadata ptr %1000, metadata !352, metadata !DIExpression(DW_OP_LLVM_fragment, 0, 64)), !dbg !1182
+1917:   tail call void asm sideeffect "", "~{memory}"() #4, !dbg !1351, !srcloc !1352
+1918:   call void @llvm.dbg.label(metadata !493), !dbg !1353
+1919:   tail call void @llvm.dbg.value(metadata i8 1, metadata !352, metadata !DIExpression(DW_OP_LLVM_fragment, 64, 8)), !dbg !1182
+shaped excerpt:
+1468:   call void @llvm.dbg.label(metadata !486), !dbg !1293
+1469:   call void @llvm.dbg.label(metadata !487), !dbg !1294
+1470:   %703 = icmp slt i64 %702, 0, !dbg !1295
+1471:   br i1 %703, label %704, label %4596, !dbg !1297
+1472: 
+1473: 704:                                              ; preds = %700
+1474:   %705 = inttoptr i64 %702 to ptr, !dbg !1292
+1475:   call void @llvm.dbg.label(metadata !493), !dbg !1298
+1476:   %706 = tail call i1 @llvm.bpf.passthrough.i1.i1(i32 25, i1 false), !dbg !1299
+1477:   %ctx_load = call i64 asm sideeffect "$0 = *(u16 *)($1 + 30)", "=r,r,~{memory}"(ptr %0), !dbg !1299
+1478:   %707 = trunc i64 %ctx_load to i16, !dbg !1299
+1479:   %708 = zext i16 %707 to i32, !dbg !1299
+1480:   %709 = tail call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %708) #4, !dbg !1299, !srcloc !1302
+1481:   call void @llvm.dbg.label(metadata !494), !dbg !1303
+1482:   %710 = and i32 %709, 65535, !dbg !1304
+1483:   %711 = icmp eq i32 %710, 6, !dbg !1304
+1484:   call void @llvm.dbg.label(metadata !495), !dbg !1305
+1485:   br i1 %711, label %712, label %4596, !dbg !1306
+1486: 
+1487: 712:                                              ; preds = %704
+1488:   call void @llvm.dbg.label(metadata !501), !dbg !1307
+1489:   %713 = add i64 28, %701, !dbg !1308
+1490:   call void @llvm.dbg.label(metadata !502), !dbg !1309
+1491:   call void @llvm.dbg.label(metadata !503), !dbg !1310
+1492:   %714 = icmp slt i64 %713, 0, !dbg !1311
+1493:   br i1 %714, label %715, label %730, !dbg !1313
+1494: 
+1495: 715:                                              ; preds = %712
+1496:   %716 = inttoptr i64 %713 to ptr, !dbg !1308
+Shaping diagnostics:
+map lookup sign predicates canonicalized=0
+native SKB packet endpoints canonicalized=0
+packet length predicates lowered=0
+head length predicates with intervening writes=0
+packet data reload values unified=0
+TC class stores canonicalized=0
+map extern debug declarations restored=0
+unused private inputs removed=223
+constant context loads canonicalized=15
+debug variable intrinsics removed=1776
+equality-edge PHI expressions folded=0
+tied integer constant identities folded=125
+guard projections carried onto PHI arms=0
+live integer identities normalized=42
+empty memory barriers removed=74
+helper memory contracts described=6
+private stack accesses normalized=0
+stack pointer subtractions eliminated=0
+pointer differences anchored=6
+high-mask compares widened=86
+OR high-word predicates split=0
