@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerFirstInputPrefix
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerInputReturn
 open X86ProducerHeaderSource (producer)
 
