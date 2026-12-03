@@ -1,0 +1,30 @@
+36195: (56) if w2 != 0x4 goto pc+3    ; R2=6
+36200: (bc) w3 = w2                   ; R2=6 R3=6
+36205: (56) if w2 != 0x6 goto pc+3    ; R2=6
+36211: (79) r2 = *(u64 *)(r10 -248)   ; R2=scalar(id=1462) R10=fp0 fp-248=scalar(id=1462)
+36230: (7b) *(u64 *)(r10 -248) = r2   ; R2=scalar(id=1462) R10=fp0 fp-248=scalar(id=1462)
+36232: (79) r2 = *(u64 *)(r10 -248)   ; R2=scalar(id=1462) R10=fp0 fp-248=scalar(id=1462)
+36233: (0f) r7 += r2                  ; R2=scalar(id=1462) R7=scalar()
+36236: (bc) w2 = w6                   ; R2=6 R6=6
+36237: (54) w2 &= 255                 ; R2=6
+36239: (56) if w2 != 0x4 goto pc+3    ; R2=6
+36261: (bc) w2 = w6                   ; R2=6 R6=6
+36262: (54) w2 &= 255                 ; R2=6
+36264: (56) if w2 != 0x4 goto pc+4    ; R2=6
+36269: (56) if w2 != 0x1 goto pc+1649         ; R2=6
+37919: (79) r2 = *(u64 *)(r1 +0)      ; R1=map_value(map=task_info_map,ks=4,vs=200,off=168) R2=scalar()
+38257: (7b) *(u64 *)(r10 -280) = r2   ; R2=scalar(id=1464) R10=fp0 fp-280=scalar(id=1464)
+38267: (bf) r2 = r7                   ; R2=scalar(id=1465) R7=scalar(id=1465)
+38567: (7b) *(u64 *)(r2 +0) = r3
+38561: (7b) *(u64 *)(r10 -24) = r4    ; R4=0 R10=fp0 fp-24=0
+38562: (7a) *(u64 *)(r10 -192) = 0    ; R10=fp0 fp-192=0
+38563: (79) r4 = *(u64 *)(r10 -24)    ; R4=0 R10=fp0 fp-24=0
+38564: (5f) r4 &= r1                  ; R1=0xfff0ffffffffffff R4=0
+38565: (7b) *(u64 *)(r10 -24) = r4    ; R4=0 R10=fp0 fp-24=0
+38566: (7a) *(u64 *)(r10 -200) = 0    ; R10=fp0 fp-200=0
+38567: (7b) *(u64 *)(r2 +0) = r3
+R2 invalid mem access 'scalar'
+verification time 149529 usec
+stack depth 424
+processed 42951 insns (limit 16777216) max_states_per_insn 10 total_states 3875 peak_states 2226 mark_read 0
+

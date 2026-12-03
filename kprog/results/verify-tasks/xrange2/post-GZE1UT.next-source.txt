@@ -1,0 +1,18 @@
+7658		X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_64, 0, 0);
+7659	x86_l_1f80:
+7660		/* 0x1f80: jns    1fb1 <trace_ret_process_vm_writev+0x1fb1> */
+7661		X86_SIM_X86_JCC(X86_CC_NS, 0x1f80, 0x1fb1, x86_l_1fb1);
+7662	x86_l_1f82:
+7663		/* 0x1f82: mov    rax,QWORD PTR [r13+0x0] */
+7664		if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R13, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {
+7665			X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);
+7666		}
+7667	x86_l_1f86:
+7668		/* 0x1f86: mov    QWORD PTR [rdi],rax */
+7669		X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);
+7670	x86_l_1f89:
+7671		/* 0x1f89: jmp    1f9d <trace_ret_process_vm_writev+0x1f9d> */
+7672		X86_SIM_X86_JMP(0x1f89, 0x1f9d, x86_l_1f9d);
+7673	x86_l_1f8b:
+7674		/* 0x1f8b: mov    esi,0x8 */
+7675		X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, 0, 8ULL);

@@ -1,0 +1,30 @@
+
+/workspaces/kprog-raw/xrange2/gen/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001f5c <trace_ret_process_vm_writev+0x1f5c>:
+    1f5c:	41 88 8c 1e 89 00 00 	mov    BYTE PTR [r14+rbx*1+0x89],cl
+    1f63:	00 
+    1f64:	81 fb f7 7c 00 00    	cmp    ebx,0x7cf7
+    1f6a:	77 4c                	ja     1fb8 <trace_ret_process_vm_writev+0x1fb8>
+    1f6c:	49 81 c5 a8 00 00 00 	add    r13,0xa8
+    1f73:	48 8d bc 2b 8a 00 00 	lea    rdi,[rbx+rbp*1+0x8a]
+    1f7a:	00 
+    1f7b:	79 0e                	jns    1f8b <trace_ret_process_vm_writev+0x1f8b>
+    1f7d:	4d 85 ed             	test   r13,r13
+    1f80:	79 2f                	jns    1fb1 <trace_ret_process_vm_writev+0x1fb1>
+    1f82:	49 8b 45 00          	mov    rax,QWORD PTR [r13+0x0]
+    1f86:	48 89 07             	mov    QWORD PTR [rdi],rax
+    1f89:	eb 12                	jmp    1f9d <trace_ret_process_vm_writev+0x1f9d>
+    1f8b:	be 08 00 00 00       	mov    esi,0x8
+    1f90:	4c 89 ea             	mov    rdx,r13
+    1f93:	e8 00 00 00 00       	call   1f98 <trace_ret_process_vm_writev+0x1f98>
+    1f98:	48 85 c0             	test   rax,rax
+    1f9b:	78 1b                	js     1fb8 <trace_ret_process_vm_writev+0x1fb8>
+    1f9d:	83 c3 09             	add    ebx,0x9
+    1fa0:	66 41 89 9e 8a 7d 00 	mov    WORD PTR [r14+0x7d8a],bx
+    1fa7:	00 
+    1fa8:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+    1faf:	eb 07                	jmp    1fb8 <trace_ret_process_vm_writev+0x1fb8>
