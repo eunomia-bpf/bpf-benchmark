@@ -1,0 +1,14 @@
+Share x86 pointer and stack alias reads with ordinary C exports
+
+The pointer-read statement body supplies the expression facade and the
+CompCert inline binding. The existing stack-alias statement body also
+supplies its CompCert binding, preserving lazy stack access.
+
+Design sentence, kprog/docs/design.md one-sentence summary:
+NativeBPF reuses the stock eBPF verifier as an off-the-shelf safety checker for
+native code: a once-verified, faithful ISA interpreter — specialized to the target
+program — turns "is P safe?" into an eBPF program that the verifier accepts or
+rejects via its ordinary abstract-interpretation analysis.
+
+The ordinary C exports use the same interpreter bodies; verification and
+LTO semantics remain unchanged.

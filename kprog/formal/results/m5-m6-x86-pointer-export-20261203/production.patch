@@ -1,0 +1,71 @@
+diff --git a/kprog/x86/x86_sim_inline.h b/kprog/x86/x86_sim_inline.h
+index d97b9c17e1..da6df67ce4 100644
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -282,6 +282,31 @@ x86_sim_inline_reg_tag(const struct x86_sim_inline_bindings *__x86_bind,
+ #undef X86_SIM_L_REG_TAG
+ #define X86_SIM_L_REG_TAG(REG) x86_sim_inline_reg_tag(__x86_bind, (REG))
+ 
++static __always_inline void *
++x86_sim_inline_read_reg_ptr(const struct x86_sim_inline_bindings *__x86_bind,
++    __u64 reg)
++{
++    void *value;
++    X86_SIM_L_READ_REG_PTR_INTO(value, reg);
++    return value;
++}
++#pragma push_macro("X86_SIM_L_READ_REG_PTR")
++#undef X86_SIM_L_READ_REG_PTR
++#define X86_SIM_L_READ_REG_PTR(REG) x86_sim_inline_read_reg_ptr(__x86_bind, (REG))
++
++static __always_inline __s64
++x86_sim_inline_stack_alias_offset(const struct x86_sim_inline_bindings *__x86_bind,
++    const void *address)
++{
++    __s64 offset;
++    X86_SIM_L_STACK_ALIAS_OFFSET_INTO(offset, address);
++    return offset;
++}
++#pragma push_macro("X86_SIM_L_STACK_ALIAS_OFFSET")
++#undef X86_SIM_L_STACK_ALIAS_OFFSET
++#define X86_SIM_L_STACK_ALIAS_OFFSET(ADDR) \
++    x86_sim_inline_stack_alias_offset(__x86_bind, (ADDR))
++
+ static __always_inline __u8
+ x86_sim_inline_mem_read_src(const struct x86_sim_inline_bindings *__x86_bind,
+     __u64 base, __u64 width)
+@@ -562,6 +587,8 @@ x86_sim_inline_recover(const struct x86_sim_inline_bindings *__x86_bind,
+ #pragma pop_macro("X86_SIM_L_STACK_VALUES_READ")
+ #pragma pop_macro("X86_SIM_L_STACK_READ")
+ #pragma pop_macro("X86_SIM_L_MEM_READ_SRC")
++#pragma pop_macro("X86_SIM_L_STACK_ALIAS_OFFSET")
++#pragma pop_macro("X86_SIM_L_READ_REG_PTR")
+ #pragma pop_macro("X86_SIM_L_REG_TAG")
+ #pragma pop_macro("X86_SIM_L_READ_REG_WIDTH_SHIFT")
+ #endif
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index a43fc6f5ba..0e18945ca7 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -539,13 +539,18 @@ _Static_assert(X86_SIM_ABI_KIND_RAW != KPROG_ABI_KIND_XDP &&
+ #define X86_SIM_L_STACK_MATERIALIZE(OFFSET) X86_SIM_L_STACK_PTR(OFFSET)
+ #endif
+ 
+-#define X86_SIM_L_READ_REG_PTR(REG) \
+-    ({ void *__x86_materialized=X86_SIM_L_REG_VALUE(REG); \
++#define X86_SIM_L_READ_REG_PTR_INTO(OUTPUT, REG) \
++    do { void *__x86_materialized=X86_SIM_L_REG_VALUE(REG); \
+        if ((REG)!=X86_RSP && X86_SIM_L_REG_TAG(REG)==X86_SIM_TAG_STACK) { \
+            __s64 __x86_offset=(__s64)(long)__x86_materialized; \
+            X86_SIM_L_BARRIER_VAR(__x86_offset); \
+            __x86_materialized=X86_SIM_L_STACK_MATERIALIZE(__x86_offset); \
+-       } __x86_materialized; })
++       } (OUTPUT)=__x86_materialized; } while (0)
++
++#define X86_SIM_L_READ_REG_PTR(REG) \
++    ({ void *__x86_reg_ptr_result; \
++       X86_SIM_L_READ_REG_PTR_INTO(__x86_reg_ptr_result, REG); \
++       __x86_reg_ptr_result; })
+ 
+ /* Pointer addressing uses the private arena; scalar reads expose native bits. */
+ /* Keep pointer subtraction ahead of scalar-base addition: reassociation to
