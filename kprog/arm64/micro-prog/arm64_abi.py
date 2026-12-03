@@ -487,7 +487,8 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                                             ghost_memory.add(destination)
                     helper_kills = overwritten if helper_kills is None else helper_kills & overwritten
                     effects.append(State(state.defined,state.aliases,state.flags,written,saved,state.constants,state.ghost,frozenset(ghost_memory),state.maxima))
-                definitions.update(helper_kills)
+                if not any(kind == "code" for kind, _ in choices):
+                    definitions.update(helper_kills)
                 effect=effects[0]
                 for branch in effects[1:]: effect=joined(effect,branch)
                 opaque,pointers=effect.opaque,effect.pointers
