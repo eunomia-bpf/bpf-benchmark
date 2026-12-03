@@ -1,0 +1,107 @@
+{
+  "program": {
+    "request": "post-M2bWTw",
+    "app": "tetragon",
+    "status": "refused",
+    "first_refusal": "invalid write to stack R10 off=-520 size=8",
+    "B_instruction": 8,
+    "processed_instructions": 9
+  },
+  "source": {
+    "source_commit": "7781c68d5869b526b48467520eb0ab2d18a4bc53",
+    "verify_tree": "321c65c8652e7ca75357c242defa7d0ee033c228",
+    "native_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+    "metadata_sha256": "5c894cc64312290a073420a9079e8667d84623ab11126906022070269298b477",
+    "request": "post-M2bWTw",
+    "started_utc": "2026-12-03T03:12:46Z"
+  },
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_164031_677736",
+    "app": "tetragon",
+    "post": "post-M2bWTw",
+    "entry": "generic_retkprobe_actions",
+    "status": "generated",
+    "seconds": 1228.1,
+    "source_commit": "7781c68d5869b526b48467520eb0ab2d18a4bc53",
+    "source_diff": "",
+    "tool_sha256": {
+      "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    },
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "7781c68d5869b526b48467520eb0ab2d18a4bc53",
+    "source_diff_end": "",
+    "attempt": 1
+  },
+  "load": {
+    "start": 1796267813.211031,
+    "generation_rc": 0,
+    "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+    "verify_tree": "321c65c8652e7ca75357c242defa7d0ee033c228",
+    "verify_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+    "run_guest_sha256": "d110b7989eca3ff65d21ca0feb208ddb7eb8818350cebdf15b95a284449fc2cc",
+    "load_rc": 0,
+    "verify_sha256_after": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+    "finish": 1796269058.4435935
+  },
+  "input_request": [
+    "x86_kvm_corpus_20261201_164031_677736",
+    "tetragon",
+    "post-M2bWTw",
+    "generic_retkprobe_actions",
+    "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-M2bWTw/generated/request.native.o",
+    "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-M2bWTw/metadata.json",
+    "0",
+    "",
+    ""
+  ],
+  "runtime_before": {
+    "verify_b": {
+      "path": "/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b",
+      "sha256": "e3621cf7fbba3d283f1e2fceb479b12c34260a30cc4ac09fb9223c9499d73c34"
+    },
+    "native_link": {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+      "sha256": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0"
+    },
+    "kernel_image": {
+      "path": "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage",
+      "sha256": "e7544773c1b4cbc7983f08c422b8de108ebc5070cfef43a8334a8cb41f84598a"
+    },
+    "module": {
+      "path": "/workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko",
+      "sha256": "bc0ea31f5a6b8d30dceb59b2f56a4bd0e635d31bb0d6f1b0737b47170d17fd8c"
+    },
+    "helper_defs": {
+      "path": "/workspaces/repository/vendor/libbpf/src/bpf_helper_defs.h",
+      "sha256": "05e718b9297813159527482b0174fcb5a3e705a4bea836cd46af206857fd3697"
+    },
+    "libbpf_commit": "caa25e0b72746fef7ea01497ece7db57187f132c"
+  },
+  "runtime_after": {
+    "verify_b": {
+      "path": "/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b",
+      "sha256": "e3621cf7fbba3d283f1e2fceb479b12c34260a30cc4ac09fb9223c9499d73c34"
+    },
+    "native_link": {
+      "path": "/workspaces/repository/kprog/x86/native_lab/native_link/target/release/native-link",
+      "sha256": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0"
+    },
+    "kernel_image": {
+      "path": "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage",
+      "sha256": "e7544773c1b4cbc7983f08c422b8de108ebc5070cfef43a8334a8cb41f84598a"
+    },
+    "module": {
+      "path": "/workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko",
+      "sha256": "bc0ea31f5a6b8d30dceb59b2f56a4bd0e635d31bb0d6f1b0737b47170d17fd8c"
+    },
+    "helper_defs": {
+      "path": "/workspaces/repository/vendor/libbpf/src/bpf_helper_defs.h",
+      "sha256": "05e718b9297813159527482b0174fcb5a3e705a4bea836cd46af206857fd3697"
+    }
+  },
+  "runtime_unchanged": true,
+  "bpf_sha256": "e8ed8c2d360d174c4677b4695d334ccabcdabc39f1cf3e7a1caa99646724c99c",
+  "proof_sha256": "4b2d170225f8e8f8ee31f632c8fd3ad5e94c9bb3db49c017235847135ac337a1"
+}
