@@ -1,0 +1,139 @@
+{
+  "before_head": "77180d0b4681293260d1828b38d9bfcd6bdbee91",
+  "proof_commits": [
+    "46385e0efdf931e8222f39159184c434ba44a46f"
+  ],
+  "proof_lines": {
+    "added": 7,
+    "removed": 5
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "runs": {
+    "store-v3": {
+      "start_head": "77180d0b4681293260d1828b38d9bfcd6bdbee91",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerGprStore.lean": "8e4f4c9f61539ad75f8be91fc082007685d5b80279790b73de7f124429290a3f"
+      },
+      "source_patch_sha256": "bf06ce3eb9ed55060eca6776ee1613a47243143a102e9f798996767f41513ae0",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal44/lean/KProgFormal/ClightRefinement/X86ProducerGprStore.olean",
+        "KProgFormal/ClightRefinement/X86ProducerGprStore.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1839643,
+      "memory_cutoff": false,
+      "seconds": 5.510566234588623,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "77180d0b4681293260d1828b38d9bfcd6bdbee91"
+    },
+    "closure": {
+      "start_head": "77180d0b4681293260d1828b38d9bfcd6bdbee91",
+      "source_hashes": {
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal44/PublicQueries.lean": "7946d8b7cdabe9bf4f651a48d264e976b997c6ef5716ed632323d8f32dac7e0e"
+      },
+      "source_patch_sha256": "bf06ce3eb9ed55060eca6776ee1613a47243143a102e9f798996767f41513ae0",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal44/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1790260,
+      "memory_cutoff": false,
+      "seconds": 3.5102274417877197,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "77180d0b4681293260d1828b38d9bfcd6bdbee91"
+    }
+  },
+  "closure_query_count": 39,
+  "fresh_query_count": 1,
+  "retained_query_count": 38,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "complete_task": false,
+  "completed_step": "GPR store migration to actual array-tag targets and source-local rows",
+  "build_overlay": "/var/tmp/kprog-tmp/formal44/lean",
+  "retained_overlay": "/var/tmp/kprog-tmp/formal43/lean",
+  "diff_review": "Proof review: one library module, +7/-5; production +0/-0. All sixteen tag-byte targets use the actual array-cell lvalue and its existing source-layout address theorem. Both localType annotations match Fin 19. A noncomputable section permits the source-extracted expression constants. The store theorem retains its existing permission, loadback, disjoint-row and frame contract; no premise or axiom is added.",
+  "boundary": "This focused check rebuilds X86ProducerGprStore and queries its write theorem against the new artifact. Thirty-eight other queries use retained dependency artifacts, including the predecessor array-address proof. These checks do not establish downstream source compilation. RaxReturn, RaxPrefix and GprPrefix migration, the full dependency scan including the 353 previously blocked modules, and the retained 1,317-query suite remain pending. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "next": "Start from KProgFormal/ClightRefinement/X86ProducerRaxReturn.lean and X86ProducerGprStore.lean. The store target now matches the source array lvalue, but returned still treats the original Sloop as a straight assignment. Support its assignment continuation under Kloop1, compose the actual Ssequence entry, Sloop entry, assignment, skip/backedge, Sbreak exit and outer sequence exit, and derive the transition count from that source execution. Compile RaxReturn using this run.py and /var/tmp/kprog-tmp/formal44/lean. Then migrate RaxPrefix and GprPrefix with the retained pending-rax-consumers.patch as an unvalidated draft, threading tagWord and row-eight reads through Outcome.frame. Rebuild downstream modules before the full scan and query suite.",
+  "external_blockers": [],
+  "failed_attempts": "store-v1 stopped before proof checking because the new overlay lacked imported artifacts. store-v2 reached proof checking and reported computability/realization errors for source-extracted targets. store-v3 uses the populated dependency overlay and a noncomputable section. All attempt logs and source patches are retained."
+}

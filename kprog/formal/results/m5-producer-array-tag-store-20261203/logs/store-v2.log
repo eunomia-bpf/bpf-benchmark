@@ -1,0 +1,322 @@
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:12:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86ProducerGprAddress.pointerTarget', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:17:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'target', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:35:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:35:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:35:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:35:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:35:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:35:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:37:12: error: Tactic `rfl` failed: The left-hand side
+  CC.Cop.semCast (CC.Val.Vint 0) CC.tuint
+    (match target row with
+    | CC.Expr.Econst_int n ty => ty
+    | CC.Expr.Econst_float n ty => ty
+    | CC.Expr.Econst_single n ty => ty
+    | CC.Expr.Econst_long n ty => ty
+    | CC.Expr.Evar id ty => ty
+    | CC.Expr.Etempvar id ty => ty
+    | a.Ederef ty => ty
+    | a.Eaddrof ty => ty
+    | CC.Expr.Eunop op a ty => ty
+    | CC.Expr.Ebinop op a1 a2 ty => ty
+    | a.Ecast ty => ty
+    | a.Efield f ty => ty
+    | CC.Expr.Esizeof t1 ty => ty
+    | CC.Expr.Ealignof t1 ty => ty)
+    memory
+is not definitionally equal to the right-hand side
+  some (CC.Val.Vint 0)
+
+case pos
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+row : Fin 32
+temporary : CC.Ident
+word : BitVec 64
+read : CC.PTree.get temporary le = some (CC.Val.Vlong word)
+tag : ↑row % 2 = 1
+⊢ CC.Cop.semCast (CC.Val.Vint 0) CC.tuint
+      (match target row with
+      | CC.Expr.Econst_int n ty => ty
+      | CC.Expr.Econst_float n ty => ty
+      | CC.Expr.Econst_single n ty => ty
+      | CC.Expr.Econst_long n ty => ty
+      | CC.Expr.Evar id ty => ty
+      | CC.Expr.Etempvar id ty => ty
+      | a.Ederef ty => ty
+      | a.Eaddrof ty => ty
+      | CC.Expr.Eunop op a ty => ty
+      | CC.Expr.Ebinop op a1 a2 ty => ty
+      | a.Ecast ty => ty
+      | a.Efield f ty => ty
+      | CC.Expr.Esizeof t1 ty => ty
+      | CC.Expr.Ealignof t1 ty => ty)
+      memory =
+    some (CC.Val.Vint 0)
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:37:12: error: Tactic `rfl` failed: The left-hand side
+  CC.Cop.semCast (CC.Val.Vlong word) (CC.tptr CC.tvoid)
+    (match target row with
+    | CC.Expr.Econst_int n ty => ty
+    | CC.Expr.Econst_float n ty => ty
+    | CC.Expr.Econst_single n ty => ty
+    | CC.Expr.Econst_long n ty => ty
+    | CC.Expr.Evar id ty => ty
+    | CC.Expr.Etempvar id ty => ty
+    | a.Ederef ty => ty
+    | a.Eaddrof ty => ty
+    | CC.Expr.Eunop op a ty => ty
+    | CC.Expr.Ebinop op a1 a2 ty => ty
+    | a.Ecast ty => ty
+    | a.Efield f ty => ty
+    | CC.Expr.Esizeof t1 ty => ty
+    | CC.Expr.Ealignof t1 ty => ty)
+    memory
+is not definitionally equal to the right-hand side
+  some (CC.Val.Vlong word)
+
+case neg
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+row : Fin 32
+temporary : CC.Ident
+word : BitVec 64
+read : CC.PTree.get temporary le = some (CC.Val.Vlong word)
+tag : ¬↑row % 2 = 1
+⊢ CC.Cop.semCast (CC.Val.Vlong word) (CC.tptr CC.tvoid)
+      (match target row with
+      | CC.Expr.Econst_int n ty => ty
+      | CC.Expr.Econst_float n ty => ty
+      | CC.Expr.Econst_single n ty => ty
+      | CC.Expr.Econst_long n ty => ty
+      | CC.Expr.Evar id ty => ty
+      | CC.Expr.Etempvar id ty => ty
+      | a.Ederef ty => ty
+      | a.Eaddrof ty => ty
+      | CC.Expr.Eunop op a ty => ty
+      | CC.Expr.Ebinop op a1 a2 ty => ty
+      | a.Ecast ty => ty
+      | a.Efield f ty => ty
+      | CC.Expr.Esizeof t1 ty => ty
+      | CC.Expr.Ealignof t1 ty => ty)
+      memory =
+    some (CC.Val.Vlong word)
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:36:15: warning: This simp argument is unused:
+  X86ProducerGprAddress.pointerTarget
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rhs, target, value, chunk, tag, ite_true, ite_false, CC.doEvalExpr, CC.typeof,
+    X86ProducerGprAddress.arrayTagTarget, read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:36:52: warning: This simp argument is unused:
+  X86ProducerGprAddress.arrayTagTarget
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rhs, target, value, chunk, tag, ite_true, ite_false, CC.doEvalExpr, CC.typeof,
+    X86ProducerGprAddress.pointerTarget, read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:80:18: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:80:6: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:82:18: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.target' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:82:6: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:88:15: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerGprStore.assignment' first
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:89:4: error: 'change' tactic failed, pattern
+  (match
+      CC.Mem.storev (chunk row) memory (CC.Val.Vptr gprs.block (CC.Integers.Ptrofs.repr (offset row)))
+        (value row word) with
+    | some heap =>
+      some
+        (CC.E0,
+          CC.State.State producer CC.Stmt.Sskip (CC.Cont.Kseq rest k) (allocation ge.genv_cenv before).fst le heap)
+    | none => none) =
+    ?m.309
+is not definitionally equal to target
+  (match
+      CC.State.State producer (assignment row temporary) (CC.Cont.Kseq rest k) (allocation ge.genv_cenv before).fst le
+        memory with
+    | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+      match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+      | some (loc, ofs, bf), some v2 =>
+        match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+        | some v =>
+          match
+            match bf with
+            | CC.Bitfield.Full =>
+              match CC.accessMode (CC.typeof a1) with
+              | CC.AccessMode.By_value chunk => CC.Mem.storev chunk m (CC.Val.Vptr loc ofs) v
+              | CC.AccessMode.By_copy =>
+                match v with
+                | CC.Val.Vptr b' ofs' =>
+                  if
+                      (decide
+                              (CC.sizeof ge.genv_cenv (CC.typeof a1) > 0 →
+                                ofs'.unsigned % CC.alignofBlockcopy ge.genv_cenv (CC.typeof a1) = 0) &&
+                            decide
+                              (CC.sizeof ge.genv_cenv (CC.typeof a1) > 0 →
+                                ofs.unsigned % CC.alignofBlockcopy ge.genv_cenv (CC.typeof a1) = 0) &&
+                          decide
+                            (b' ≠ loc ∨
+                              ofs'.unsigned = ofs.unsigned ∨
+                                ofs'.unsigned + CC.sizeof ge.genv_cenv (CC.typeof a1) ≤ ofs.unsigned ∨
+                                  ofs.unsigned + CC.sizeof ge.genv_cenv (CC.typeof a1) ≤ ofs'.unsigned)) =
+                        true then
+                    match m.loadbytes b' ofs'.unsigned (CC.sizeof ge.genv_cenv (CC.typeof a1)) with
+                    | some bytes => m.storebytes loc ofs.unsigned bytes
+                    | none => none
+                  else none
+                | x => none
+              | x => none
+            | CC.Bitfield.Bits sz sg pos width =>
+              match CC.typeof a1, v with
+              | CC.Ty.Tint sz' sg1 a, CC.Val.Vint n =>
+                if CC.bitfieldOk sz' sg1 sz sg pos width then
+                  match CC.Mem.loadv (CC.Cop.chunkForCarrier sz) m (CC.Val.Vptr loc ofs) with
+                  | some (CC.Val.Vint c) =>
+                    CC.Mem.storev (CC.Cop.chunkForCarrier sz) m (CC.Val.Vptr loc ofs)
+                      (CC.Val.Vint
+                        (CC.Integers.Int.bitfield_insert (Int.toNat (CC.Cop.firstBit sz pos width)) (Int.toNat width) c
+                          n))
+                  | x => none
+                else none
+              | x, x_1 => none with
+          | some m' => some (CC.E0, CC.State.State f CC.Stmt.Sskip k e le m')
+          | none => none
+        | none => none
+      | x, x_1 => none
+    | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v => some (CC.E0, CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+      | none => none
+    | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+      match CC.Cop.classifyFun (CC.typeof a) with
+      | CC.Cop.FunCase.f tyargs tyres cconv =>
+        match CC.doEvalExpr ge e le m a with
+        | some vf =>
+          match CC.doEvalExprlist ge e le m al tyargs with
+          | some vargs =>
+            match ge.genv_genv.findFunct vf with
+            | some fd =>
+              if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                some (CC.E0, CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+              else none
+            | none => none
+          | none => none
+        | none => none
+      | CC.Cop.FunCase.default => none
+    | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+      match CC.doEvalExprlist ge e le m al tyargs with
+      | some vargs =>
+        match CC.doExternalCall ef vargs m with
+        | some (t, vres, m') => some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+        | none => none
+      | none => none
+    | CC.State.State f (s1.Ssequence s2) k e le m => some (CC.E0, CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+    | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v1 =>
+        match CC.Cop.boolVal v1 (CC.typeof a) m with
+        | some b => some (CC.E0, CC.State.State f (if b = true then s1 else s2) k e le m)
+        | none => none
+      | none => none
+    | CC.State.State f (s1.Sloop s2) k e le m => some (CC.E0, CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+    | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+      match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+      | some m' => some (CC.E0, CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+      | none => none
+    | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v =>
+        match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+        | some v' =>
+          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+          | some m' => some (CC.E0, CC.State.Returnstate v' (CC.callCont k) m')
+          | none => none
+        | none => none
+      | none => none
+    | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v =>
+        match CC.Cop.semSwitchArg v (CC.typeof a) with
+        | some n => some (CC.E0, CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+        | none => none
+      | none => none
+    | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some (CC.E0, CC.State.State f s k e le m)
+    | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+      match CC.findLabel lbl f.fn_body (CC.callCont k) with
+      | some (s', k') => some (CC.E0, CC.State.State f s' k' e le m)
+      | none => none
+    | CC.State.State f CC.Stmt.Sskip k e le m =>
+      match k with
+      | CC.Cont.Kseq s k' => some (CC.E0, CC.State.State f s k' e le m)
+      | CC.Cont.Kloop1 s1 s2 k' => some (CC.E0, CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+      | CC.Cont.Kloop2 s1 s2 k' => some (CC.E0, CC.State.State f (s1.Sloop s2) k' e le m)
+      | k'.Kswitch => some (CC.E0, CC.State.State f CC.Stmt.Sskip k' e le m)
+      | CC.Cont.Kstop =>
+        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+        | some m' => some (CC.E0, CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+        | none => none
+      | CC.Cont.Kcall optid f' e' le' k' =>
+        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+        | some m' => some (CC.E0, CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+        | none => none
+    | CC.State.State f CC.Stmt.Sbreak k e le m =>
+      match k with
+      | CC.Cont.Kseq s k' => some (CC.E0, CC.State.State f CC.Stmt.Sbreak k' e le m)
+      | CC.Cont.Kloop1 s1 s2 k' => some (CC.E0, CC.State.State f CC.Stmt.Sskip k' e le m)
+      | CC.Cont.Kloop2 s1 s2 k' => some (CC.E0, CC.State.State f CC.Stmt.Sskip k' e le m)
+      | k'.Kswitch => some (CC.E0, CC.State.State f CC.Stmt.Sskip k' e le m)
+      | x => none
+    | CC.State.State f CC.Stmt.Scontinue k e le m =>
+      match k with
+      | CC.Cont.Kseq s k' => some (CC.E0, CC.State.State f CC.Stmt.Scontinue k' e le m)
+      | CC.Cont.Kloop1 s1 s2 k' => some (CC.E0, CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+      | k'.Kswitch => some (CC.E0, CC.State.State f CC.Stmt.Scontinue k' e le m)
+      | x => none
+    | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+      match CC.doFunctionEntry2 ge f vargs m with
+      | some (e, le, m1) => some (CC.E0, CC.State.State f f.fn_body k e le m1)
+      | none => none
+    | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+      match CC.doExternalCall ef vargs m with
+      | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+      | none => none
+    | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+      some (CC.E0, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+    | CC.State.Returnstate res k m => none) =
+    some
+      (CC.E0, CC.State.State producer CC.Stmt.Sskip (CC.Cont.Kseq rest k) (allocation ge.genv_cenv before).fst le after)
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:88:38: warning: This simp argument is unused:
+  address
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [assignment, CC.doStep, source.1, source.2.1, CC.doAssignLoc, target_access]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:88:47: warning: This simp argument is unused:
+  source.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [assignment, CC.doStep, address, source.2.1, CC.doAssignLoc, target_access]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:88:57: warning: This simp argument is unused:
+  source.2.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [assignment, CC.doStep, address, source.1, CC.doAssignLoc, target_access]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerGprStore.lean:88:85: warning: This simp argument is unused:
+  target_access
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [assignment, CC.doStep, address, source.1, source.2.1, CC.doAssignLoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

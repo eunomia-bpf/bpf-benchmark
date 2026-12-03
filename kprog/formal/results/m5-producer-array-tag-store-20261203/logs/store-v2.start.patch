@@ -1,0 +1,49 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean
+index 77b88bfbc1..763a1981bd 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean
+@@ -10,7 +10,7 @@ def register (row : Fin 32) : Fin 16 := ⟨row.val / 2, by omega⟩
+ def chunk (row : Fin 32) : CC.Chunk := if row.val % 2 = 1 then .Mint8unsigned else CC.Mptr
+ def offset (row : Fin 32) : Int := 16 * ((register row).val : Int) + (if row.val % 2 = 1 then 8 else 0)
+ def target (row : Fin 32) : CC.Expr := if row.val % 2 = 1 then
+-  X86ProducerGprAddress.tagTarget (register row) else X86ProducerGprAddress.pointerTarget (register row)
++  X86ProducerGprAddress.arrayTagTarget (register row) else X86ProducerGprAddress.pointerTarget (register row)
+ def rhs (row : Fin 32) (temporary : CC.Ident) : CC.Expr := if row.val % 2 = 1 then
+   .Econst_int (CC.Integers.Int.repr 0) CC.tuint else .Etempvar temporary (CC.tptr CC.tvoid)
+ def value (row : Fin 32) (word : BitVec 64) : CC.Val := if row.val % 2 = 1 then .Vint 0 else .Vlong word
+@@ -33,7 +33,7 @@ private theorem source_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (r
+   refine ⟨?_, ?_, ?_⟩
+   all_goals by_cases tag : row.val % 2 = 1
+   all_goals simp only [rhs, target, value, chunk, tag, ite_true, ite_false, CC.doEvalExpr,
+-    CC.typeof, X86ProducerGprAddress.pointerTarget, X86ProducerGprAddress.tagTarget, read]
++    CC.typeof, X86ProducerGprAddress.pointerTarget, X86ProducerGprAddress.arrayTagTarget, read]
+   all_goals rfl
+ 
+ /-- The real declared256-byte GPR object provides every typed initializer store.
+@@ -53,7 +53,7 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
+     (∀ c b ofs, b ≠ gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+   have rowBounds := bounds row
+-  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24)) = 256 := by
++  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19)) = 256 := by
+     change CC.sizeof ge.genv_cenv X86ProducerGprAddress.registersType = 256
+     simpa only [X86ProducerGprAddress.registersType, CC.sizeof, X86ProducerLayout.layouts.2.2.2]
+       using X86ProducerLayout.registers_layout.1
+@@ -65,7 +65,7 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
+     · apply CC.Mem.rangePerm_intro
+       intro ofs lower upper
+       have permission := CC.Mem.rangePerm_perm (allocation ge.genv_cenv before).2 gprs.block 0
+-        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24))) .Cur .Writable rangeWritable ofs
++        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19))) .Cur .Writable rangeWritable ofs
+           (by omega) (by rw [size]; omega)
+       simpa only [CC.Mem.perm, access] using permission
+     · simpa only [beq_iff_eq] using rowBounds.2.2.1
+@@ -78,7 +78,7 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
+       some (gprs.block, CC.Integers.Ptrofs.repr (offset row), .Full) := by
+     by_cases tag : row.val % 2 = 1
+     · simpa only [target, offset, tag, ite_true] using
+-        X86ProducerGprAddress.tag_address (allocation ge.genv_cenv before).1 le memory gprs.block (register row) gprs.binding
++        X86ProducerGprAddress.array_tag_address (allocation ge.genv_cenv before).1 le memory gprs.block (register row) gprs.binding
+     · simpa only [target, offset, tag, ite_false, Int.add_zero] using
+         X86ProducerGprAddress.pointer_address (allocation ge.genv_cenv before).1 le memory gprs.block (register row) gprs.binding
+   have source := source_value (allocation ge.genv_cenv before).1 le memory row temporary word read
