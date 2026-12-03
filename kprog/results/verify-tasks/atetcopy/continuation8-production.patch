@@ -1,0 +1,199 @@
+From d1f5760e876982b8493d34bcf2b0d039f308d925 Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Thu, 3 Dec 2026 04:28:39 +0000
+Subject: [PATCH] Preserve arm64 comparison ranges across copy-offset selection
+
+Carry CMP operands across a flag-preserving register MOV, retain signed
+W selection bounds with ALU32 materialization, and express immediate W OR
+as its exact disjoint-mask addition. Preserve existing CS comparisons.
+
+Follows kprog/docs/design.md: use a faithful interpreter, with no inserted
+checks, to express native P as eBPF for the stock verifier's normal analysis.
+
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 906eec2be1..1e88a4befb 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -592,6 +592,14 @@ do { \
+    ARM64_SIM_L_READ_REG_INTO(__a64_read_result, REG); \
+    __a64_read_result; })
+ 
++/* Materialize a W value with ALU32 so scalar bounds survive widening. */
++#if defined(__bpf__) && !defined(__COMPCERT__)
++#define ARM64_SIM_L_TRUNC32(VALUE) \
++    ({ __u32 __a64_word=(VALUE); asm volatile("%0 = %0" : "+w"(__a64_word)); (__u64)__a64_word; })
++#else
++#define ARM64_SIM_L_TRUNC32(VALUE) ((__u64)(__u32)(VALUE))
++#endif
++
+ #define ARM64_SIM_L_WRITE_REG_WIDTH(REG, VALUE, WIDTH) \
+ 	do { __s64 __a64_write_old_sp=__a64_sp;  const __u64 __a64_l_reg = (REG); \
+ 	     __u64 __a64_l_next = KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); \
+@@ -2982,6 +2990,10 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+ /* Adjacent CMP and conditional branch, with no intervening incoming edge.
+  * Preserve NZCV and compare the original operands so their ranges survive. */
+ #define ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL) \
++    ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, (void)0)
++
++/* Capture CMP before an intervening flag-preserving register assignment. */
++#define ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, EFFECT) \
+     do { \
+         const __u8 __a64_cmp_width = (WIDTH); \
+         __u64 __a64_cmp_lhs = ARM64_SIM_L_READ_REG(LHS); \
+@@ -2991,25 +3003,30 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+         ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
+         if (__a64_cmp_width == ARM64_WIDTH_32) { \
+             if ((COND) == ARM64_COND_HI) { \
+-                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) goto LABEL; \
++                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_CS) { \
+-                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) goto LABEL; \
++                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LS) { \
+-                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) goto LABEL; \
++                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++            } else if ((COND) == ARM64_COND_LT) { \
++                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else { \
+-                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) goto LABEL; \
++                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } \
+         } else if (__a64_cmp_width == ARM64_WIDTH_64) { \
+             if ((COND) == ARM64_COND_HI) { \
+-                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) goto LABEL; \
++                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_CS) { \
+-                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) goto LABEL; \
++                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LS) { \
+-                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) goto LABEL; \
++                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++            } else if ((COND) == ARM64_COND_LT) { \
++                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else { \
+-                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) goto LABEL; \
++                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } \
+         } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
++        EFFECT; \
+     } while (0)
+ 
+ /* The existing CMP tests a high-bit slice of a distinct source W register.
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 8858999f0f..b4ccf1f7cb 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -902,6 +902,19 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
+         register = reg_const(insn.operands[0]) if insn.operands else "ARM64_X30"
+         lines.append(f"\tARM64_SIM_A64_RET_TO({register}, ARM64_SIM_RET_CASES_{insn.addr:x});")
+         return
++    if op == "orr" and insn.operands[2].startswith("#") and reg_width(insn.operands[0]) == 4:
++        # Clear the immediate's bits before adding them: exactly the same OR,
++        # while the checker retains the incoming upper bound across the AND.
++        # The empty tied-register barrier keeps LLVM from folding it back.
++        mask = parse_imm(insn.operands[2]) & 0xffffffff
++        lines.extend([
++            "\t{",
++            f"\t\t__u64 __a64_or = ARM64_SIM_L_READ_REG({reg_const(insn.operands[1])}) & {0xffffffff ^ mask}ULL;",
++            "\t\tARM64_SIM_L_ADDRESS_OPACITY(__a64_or);",
++            f"\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(insn.operands[0])}, __a64_or + {mask}ULL, ARM64_WIDTH_32);",
++            "\t}",
++        ])
++        return
+     enc = encode(insn, rodata_idents, reloc_idents)
+     lines.append(
+         f"\tARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, "
+@@ -916,6 +929,33 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
+         lines.append(f"\tgoto {label(insn.addr + 4)};")
+ 
+ 
++
++def csel_signed_min(insns: list[NativeInsn], index: int, incoming: set[int]):
++    """Recover an unchanged W comparison feeding a scalar LT select."""
++    select = insns[index]
++    if (select.mnemonic != "csel" or select.operands[3] != "lt"
++            or reg_width(select.operands[0]) != 4
++            or reg_width(select.operands[1]) != 4):
++        return None
++    source = reg_const(select.operands[1])
++    for previous in reversed(insns[:index]):
++        if select.addr in incoming:
++            return None
++        if previous.mnemonic == "cmp":
++            args = previous.operands
++            if (reg_width(args[0]) == 4 and reg_const(args[0]) == source
++                    and len(args) == 2 and args[1].startswith("#")):
++                return parse_imm(args[1]) & 0xffffffff
++            return None
++        # These register-only operations preserve NZCV and have one destination.
++        if (previous.mnemonic not in {"mov", "movk", "and", "orr", "eor", "bic",
++                                     "add", "sub", "lsl", "lsr", "asr"}
++                or reg_const(previous.operands[0]) == source):
++            return None
++        select = previous
++    return None
++
++
+ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[int | None]],
+                              contexts=None, joined=False, start=0):
+     """Track an entry headlen guard through independent instructions.
+@@ -1446,6 +1486,28 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                   '    }'])
+                     fused.add(branch.addr)
+                     continue
++            if insn.mnemonic == 'cmp' and index + 2 < len(insns):
++                move, branch = insns[index + 1:index + 3]
++                if (move.mnemonic == 'mov' and not move.operands[1].startswith('#')
++                        and branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'}
++                        and move.addr not in incoming and branch.addr not in incoming):
++                    enc = encode(insn, rodata_idents, reloc_idents)
++                    effect = []
++                    append_insn(effect, move, all_addrs, next_by_addr.get(move.addr),
++                                targets_by_addr.get(move.addr), rodata_idents, reloc_idents)
++                    # A register MOV preserves NZCV. Capture both CMP operands
++                    # before emitting it, including when it overwrites either.
++                    lines.extend([
++                        f"\t/* 0x{insn.addr:x}: CMP across a flag-preserving MOV. */",
++                        f"\tARM64_SIM_A64_CMP_BRANCH_AFTER({enc.op}, {enc.dst}, {enc.src}, "
++                        f"{enc.width}, {enc.aux}, {enc.imm}, "
++                        f"{COND[branch.mnemonic[2:]]}, "
++                        f"{label(branch_target(branch.operands[0]))},",
++                        *effect,
++                        "\t);",
++                    ])
++                    fused.update((move.addr, branch.addr))
++                    continue
+             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
+                 branch = insns[index + 1]
+                 # Power-of-two CS bounds retain the existing flag lowering:
+@@ -1453,7 +1515,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                 cs_limit = (parse_imm(insn.operands[1])
+                             if branch.mnemonic in {'b.hs', 'b.cs'} and
+                             insn.operands[1].startswith('#') else 0)
+-                if (branch.mnemonic in {'b.gt', 'b.hi', 'b.ls'} or
++                if (branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'} or
+                         cs_limit > 0 and cs_limit & (cs_limit - 1)) and branch.addr not in incoming:
+                     enc = encode(insn, rodata_idents, reloc_idents)
+                     # Compare a high-bit slice by its equivalent bound on
+@@ -1491,6 +1553,21 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                   f'{label(branch_target(branch.operands[0]))});'])
+                     fused.add(branch.addr)
+                     continue
++            limit = csel_signed_min(insns, index, incoming)
++            if limit is not None:
++                dst, lhs, rhs = map(reg_const, insn.operands[:3])
++                lines.extend([
++                    f"\t/* 0x{insn.addr:x}: unchanged signed CMP operand and CSEL. */",
++                    "\t{",
++                    f"\t\t__u32 __a64_min = (__u32)ARM64_SIM_L_READ_REG({lhs});",
++                    f"\t\t__u32 __a64_other = (__u32)ARM64_SIM_L_READ_REG({rhs});",
++                    f"\t\tif ((__s32)__a64_min < (__s32){limit}U) {{",
++                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_TRUNC32(__a64_min), ARM64_WIDTH_32);",
++                    "\t\t} else",
++                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, __a64_other, ARM64_WIDTH_32);",
++                    "\t}",
++                ])
++                continue
+             append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
+                         targets_by_addr.get(insn.addr),
+                         rodata_idents, reloc_idents)

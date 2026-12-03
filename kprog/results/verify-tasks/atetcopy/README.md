@@ -144,3 +144,47 @@ Next: resolve the fresh func_info/subprog-count mismatch for post-namdQ3,
 starting from the object comparison, retained fresh B, verifier log and
 saved integration commit. After that change, generate and load the sixteen
 named requests from the integrated source and land on the cohort result.
+
+
+## atetcopy8
+
+The saved copy-offset candidate was applied cleanly to base ffdef03efa and
+committed as d1f5760e87 (two production files, 103 added / 9 removed lines).
+Seven named requests generated fresh B from this committed source; source
+identities matched at the end of generation. Python syntax and diff checks passed.
+
+Fresh post-3zovZd and post-Bf5yku each refuse at B5794:
+`R1 bitwise operator ^= on pointer prohibited`. Each processed 18,004
+instructions with stack depth 464. These loads reached instruction analysis.
+The named Tetragon baseline is 0 accepted / 16 refused; this run records
+0 accepted / 2 refused / 14 not loaded. The retained candidate12 result
+remains 16 accepted / 0 refused in its separate run.
+
+B5787 bounds the scalar offset to 0..16383; B5788-B5789 add it to a map-value
+pointer with fixed offset 144. B5793 copies that typed pointer to R1;
+B5794 complements it and B5795 shifts right by 63. The generated source
+window records P0xb10 `adds`, P0xb18 `b.pl`, and P0xb1c `tbz` of bit 63.
+The retained native proof object contains these same native instructions.
+The complement-and-shift implements a pointer sign test in B, and the
+stock checker refuses pointer XOR. The faithful representation of that
+native sign test is unresolved; no P-side classification is assigned here.
+
+The load used verification-tool commit
+7af777daa2130dff6b77289e410a0e3e1cdbb473 and kernel 7.0.0-rc2+.
+Per-request states, object digests, checker logs and instruction windows
+are retained in the continuation8 files. Raw output is
+/workspaces/kprog-raw/atetcopy/continuation8/.
+
+The task generation process group 1206283 was stopped at this diagnosis.
+The task guest received its finish marker for orderly shutdown. The task
+worktree was saved by wt.sh at
+/workspaces/kprog-raw/worktrees-saved/kprog-atetcopy8-20261203T043335Z.
+Production changes landed in this step: none.
+
+Next: start a fresh task worktree and apply continuation8-production.patch.
+Use continuation8-refusal-window.txt, continuation8-B5794-source-window.txt,
+and continuation8-native-P-window.txt to trace pointer sign materialization
+through the ADDS NZCV and PL/TBZ lowering. Preserve the native branch semantics
+and pointer type in B. Generate the changed post-3zovZd once, then cover the
+sixteen named requests after that cause is resolved. The coordinator census
+provides application-wide and all-program counts after a landing.
