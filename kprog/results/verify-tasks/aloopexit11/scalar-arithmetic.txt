@@ -1,0 +1,7 @@
+Static arithmetic comparison for the retained reload path; no program was executed.
+P0x4ec reload is an actual mutable-map memory observation.
+For reload=9: P0x4f0 W24=0xffffffff.
+P0x4fc signed GT is false; P0x50c reaches P0x9f8.
+P0x9f8 unsigned C=1; P0xa04 W19=0xffffff80; X19=4294967168.
+P0xaf8 adds X23,X19. Retained B6501 adds the same scalar to the map pointer.
+An intraprocedural reaching store alone does not exclude a different map observation.

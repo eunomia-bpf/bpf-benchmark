@@ -1,0 +1,141 @@
+Kernel 7647a62dea39f0515785a55c1afd64ba8b1456bf: vendor/linux-framework/kernel/bpf/arraymap.c:402-451
+402: int bpf_percpu_array_update(struct bpf_map *map, void *key, void *value,
+403: 			    u64 map_flags)
+404: {
+405: 	struct bpf_array *array = container_of(map, struct bpf_array, map);
+406: 	u32 index = *(u32 *)key;
+407: 	void __percpu *pptr;
+408: 	void *ptr, *val;
+409: 	u32 size;
+410: 	int cpu;
+411: 
+412: 	if (unlikely((map_flags & BPF_F_LOCK) || (u32)map_flags > BPF_F_ALL_CPUS))
+413: 		/* unknown flags */
+414: 		return -EINVAL;
+415: 
+416: 	if (unlikely(index >= array->map.max_entries))
+417: 		/* all elements were pre-allocated, cannot insert a new one */
+418: 		return -E2BIG;
+419: 
+420: 	if (unlikely(map_flags == BPF_NOEXIST))
+421: 		/* all elements already exist */
+422: 		return -EEXIST;
+423: 
+424: 	/* the user space will provide round_up(value_size, 8) bytes that
+425: 	 * will be copied into per-cpu area. bpf programs can only access
+426: 	 * value_size of it. During lookup the same extra bytes will be
+427: 	 * returned or zeros which were zero-filled by percpu_alloc,
+428: 	 * so no kernel data leaks possible
+429: 	 */
+430: 	size = array->elem_size;
+431: 	rcu_read_lock();
+432: 	pptr = array->pptrs[index & array->index_mask];
+433: 	if (map_flags & BPF_F_CPU) {
+434: 		cpu = map_flags >> 32;
+435: 		ptr = per_cpu_ptr(pptr, cpu);
+436: 		copy_map_value(map, ptr, value);
+437: 		bpf_obj_free_fields(array->map.record, ptr);
+438: 		goto unlock;
+439: 	}
+440: 	for_each_possible_cpu(cpu) {
+441: 		ptr = per_cpu_ptr(pptr, cpu);
+442: 		val = (map_flags & BPF_F_ALL_CPUS) ? value : value + size * cpu;
+443: 		copy_map_value(map, ptr, val);
+444: 		bpf_obj_free_fields(array->map.record, ptr);
+445: 	}
+446: unlock:
+447: 	rcu_read_unlock();
+448: 	return 0;
+449: }
+450: 
+451: /* Called from syscall or from eBPF program */
+
+Kernel dispatch: vendor/linux-framework/kernel/bpf/syscall.c:269-278
+269: 	}
+270: 
+271: 	bpf_disable_instrumentation();
+272: 	if (map->map_type == BPF_MAP_TYPE_PERCPU_HASH ||
+273: 	    map->map_type == BPF_MAP_TYPE_LRU_PERCPU_HASH) {
+274: 		err = bpf_percpu_hash_update(map, key, value, flags);
+275: 	} else if (map->map_type == BPF_MAP_TYPE_PERCPU_ARRAY) {
+276: 		err = bpf_percpu_array_update(map, key, value, flags);
+277: 	} else if (map->map_type == BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE) {
+278: 		err = bpf_percpu_cgroup_storage_update(map, key, value,
+
+Kernel update ordering: vendor/linux-framework/kernel/bpf/syscall.c:1774-1817
+1774: static int map_update_elem(union bpf_attr *attr, bpfptr_t uattr)
+1775: {
+1776: 	bpfptr_t ukey = make_bpfptr(attr->key, uattr.is_kernel);
+1777: 	bpfptr_t uvalue = make_bpfptr(attr->value, uattr.is_kernel);
+1778: 	struct bpf_map *map;
+1779: 	void *key, *value;
+1780: 	u32 value_size;
+1781: 	int err;
+1782: 
+1783: 	if (CHECK_ATTR(BPF_MAP_UPDATE_ELEM))
+1784: 		return -EINVAL;
+1785: 
+1786: 	CLASS(fd, f)(attr->map_fd);
+1787: 	map = __bpf_map_get(f);
+1788: 	if (IS_ERR(map))
+1789: 		return PTR_ERR(map);
+1790: 	bpf_map_write_active_inc(map);
+1791: 	if (!(map_get_sys_perms(map, f) & FMODE_CAN_WRITE)) {
+1792: 		err = -EPERM;
+1793: 		goto err_put;
+1794: 	}
+1795: 
+1796: 	err = bpf_map_check_op_flags(map, attr->flags, ~0);
+1797: 	if (err)
+1798: 		goto err_put;
+1799: 
+1800: 	key = ___bpf_copy_key(ukey, map->key_size);
+1801: 	if (IS_ERR(key)) {
+1802: 		err = PTR_ERR(key);
+1803: 		goto err_put;
+1804: 	}
+1805: 
+1806: 	value_size = bpf_map_value_size(map, attr->flags);
+1807: 	value = kvmemdup_bpfptr(uvalue, value_size);
+1808: 	if (IS_ERR(value)) {
+1809: 		err = PTR_ERR(value);
+1810: 		goto free_key;
+1811: 	}
+1812: 
+1813: 	err = bpf_map_update_value(map, fd_file(f), key, value, attr->flags);
+1814: 	if (!err)
+1815: 		maybe_wait_bpf_programs(map);
+1816: 
+1817: 	kvfree(value);
+
+Map fd permissions: vendor/linux-framework/kernel/bpf/syscall.c:1194-1203
+1194: int bpf_get_file_flag(int flags)
+1195: {
+1196: 	if ((flags & BPF_F_RDONLY) && (flags & BPF_F_WRONLY))
+1197: 		return -EINVAL;
+1198: 	if (flags & BPF_F_RDONLY)
+1199: 		return O_RDONLY;
+1200: 	if (flags & BPF_F_WRONLY)
+1201: 		return O_WRONLY;
+1202: 	return O_RDWR;
+1203: }
+
+Current loader: kprog/verify/verify_guest.py:29-43
+29: def create(m, name, globals_=None, inner_shapes=None):
+30:     inner = 0
+31:     if m['map_type'] in (12, 13):
+32:         inner = create(inner_shapes[name], 'inner')
+33:     attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\0')
+34:     fd = bpf(0, attr)
+35:     if inner: os.close(inner)
+36:     # recorded constants: the symbol's global written at its value offset; maps with BPF_F_RDONLY_PROG are frozen as the application's were
+37:     off, hexval = m.get('value_offset'), (globals_ or {}).get(name)
+38:     if m['map_type'] == 2 and off is not None and hexval is not None:
+39:         value = bytearray(m['value_size']); raw = bytes.fromhex(hexval); value[off:off + len(raw)] = raw
+40:         key, val = c.create_string_buffer(4), c.create_string_buffer(bytes(value), len(value))
+41:         bpf(2, u32s(fd, 0) + c.addressof(key).to_bytes(8, 'little') + c.addressof(val).to_bytes(8, 'little') + (0).to_bytes(8, 'little'))
+42:     if m['map_type'] == 2 and m['map_flags'] & 0x80: bpf(22, u32s(fd))
+43:     return fd
+
+Retained/current verify_guest.py byte-identical: True
+Current verify_guest.py sha256: 8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56
