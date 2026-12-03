@@ -118,6 +118,8 @@ Compiler runs use CPUs 16-19 and -j2 under the inherited 8 GiB process-PSS guard
 
 ## Exact next step
 
+The fresh scan found the old temporary 211 in X86ProducerPushStoreObservation. It now uses the actual cache temporary 231 and has a matching successful compiler receipt. X86ProducerPushBoundary now compiles. X86ProducerPushDecode and X86ProducerPushNextCall compile after marking the actual decode source definition noncomputable; driver-decode1.log retains their receipts. The current new boundary is X86ProducerSubTemporaries: its first noncomputable migration is retained uncommitted in pending-source.patch, and the retry log records the kernel declaration mismatch at undefined_exact (line 45), where the produced reflexivity proof does not identify the cached undefined value. Preserve that in-progress proof file and continue from its current contents.
+
 Monitor the existing finish-scan.sh process first: it waits for the active scan and invokes the 1317-query suite once. Read its completed receipts before starting another run. Then continue from {next_module}, starting with {next_log}, scan.py, run.py, compile.sh, FinalPublicQueries.lean and PublicQueries1317.lean in this directory. Inspect the active scan before starting another compiler for a module it owns. The scan artifact overlay is /var/tmp/kprog-tmp/formal68/lean; prepend a successor overlay and retain formal68 as its predecessor. Complete the dependency scan for all 2168 local modules, then run the 1317 type/axiom queries and ensure their closures contain neither sorryAx nor Lean.ofReduceBool.
 
 Current process/handoff state: {json.dumps(state,ensure_ascii=False)}.

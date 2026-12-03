@@ -1,19 +1,22 @@
 {
-  "timestamp": "2026-12-03T14:26:41.594567+00:00",
-  "running": [
+  "timestamp": "2026-12-03T14:33:36.056541+00:00",
+  "running": [],
+  "expected_finish_estimate_utc": null,
+  "latest_scan_report": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/topo-events-20261203T141805Z.json",
+  "unresolved": [
     {
-      "pid": 2254159,
-      "parent": 1,
-      "command": "bash kprog/formal/results/m5-producer-push-storage-chain-20261203/finish-scan.sh"
-    },
-    {
-      "pid": 2289912,
-      "parent": 2289911,
-      "command": "/usr/bin/python3 /workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/scan.py KProgFormal KProgFormal.Clight.Arm64Access KProgFormal.Clight.Arm64Address KProgFormal.Clight.Arm64Addressing KProgFormal.Clight.Ar"
+      "module": "KProgFormal.ClightRefinement.X86ProducerSubTemporaries",
+      "compiler_log": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/library-20261203T141805Z-KProgFormal_ClightRefinement_X86ProducerSubTemporaries-retry1.log",
+      "later_successful_receipts": []
     }
   ],
-  "expected_finish_estimate_utc": "2026-12-03T14:35:00Z",
-  "latest_scan_report": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/topo-events-20261203T141805Z.json",
-  "unresolved": [],
-  "subsequently_compiled": []
+  "subsequently_compiled": [
+    {
+      "module": "KProgFormal.ClightRefinement.X86ProducerPushStoreObservation",
+      "compiler_log": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/library-20261203T141805Z-KProgFormal_ClightRefinement_X86ProducerPushStoreObservation.log",
+      "later_successful_receipts": [
+        "X86ProducerPushStoreObservation-observation1.json"
+      ]
+    }
+  ]
 }

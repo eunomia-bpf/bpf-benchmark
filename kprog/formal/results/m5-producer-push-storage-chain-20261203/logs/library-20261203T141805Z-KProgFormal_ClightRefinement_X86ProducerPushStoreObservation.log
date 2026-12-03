@@ -1,0 +1,7 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStoreObservation.lean:33:48: error: Type mismatch
+  CC.PTree.gss ?m.174 ?m.175 ?m.176
+has type
+  CC.PTree.get ?m.174 (CC.PTree.set ?m.174 ?m.175 ?m.176) = some ?m.175
+but is expected to have type
+  CC.PTree.get X86_program_profile_bpf._t'211 (X86ProducerPushCachePrefix.temps metadata) =
+    some (CC.Val.Vptr (ready.sources 1).block 0)

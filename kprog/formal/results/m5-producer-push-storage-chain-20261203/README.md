@@ -1,8 +1,8 @@
 # PUSH storage and complete-library migration continuation
 
-Baseline: d5045d1facfba789ccad4c42b64c9b084a9b43ef. Receipt source head: 47aa8cd55776cde2c29ccf1e940046858db0c0ec.
-Runtime production changes: 0 lines. Proof changes: +680/-309.
-88 committed proof source files have matching successful current-source compiler receipts.
+Baseline: d5045d1facfba789ccad4c42b64c9b084a9b43ef. Receipt source head: d4c0994684c131011571884e1e3ad3c6b874f137.
+Runtime production changes: 0 lines. Proof changes: +682/-311.
+90 committed proof source files have matching successful current-source compiler receipts.
 
 ## Completed proof steps
 
@@ -33,6 +33,8 @@ AArch64 input, scalar writer, scalar reader and branch helper name exclusions us
 - e146369e7a20991b10808b345f27ac4ceecb9941 Keep producer layout definitions aligned with noncomputable source exports
 - bc705e846b2b51878b2823b368ff32e2ee832afa Reuse bounded helper exclusions in second byte half and LDP continuations
 - 91c24e76d0168d5eb682d7c527ed7ab6eb07cc28 Mark current producer ABI layout certificates noncomputable
+- 0d6e8ab327defa646c359cb2a1d2d77f2ae2e049 Align PUSH store observation with the current cache pointer temporary
+- d4c0994684c131011571884e1e3ad3c6b874f137 Align PUSH decode certificates with the current noncomputable source export
 
 ## Application source inventory
 
@@ -57,8 +59,10 @@ The inherited full scan recorded 353 blocked dependents. Each scan keeps its own
 | scan-summary-second.json | 2168 | 18 | 7 | 321 | 1829 |
 | scan-summary-third.json | 2168 | 12 | 10 | 303 | 1853 |
 | scan-summary-fourth.json | 2168 | 126 | 8 | 195 | 1847 |
+| scan-summary.json | 2168 | 121 | 3 | 34 | 2013 |
 
 - final-public-closure: exit 0, 141 printed axiom closures; forbidden closure axioms [].
+- public-1317: exit 0, 1317 printed axiom closures; forbidden closure axioms [].
 - public-closure-v2: exit 1, 0 printed axiom closures; forbidden closure axioms [].
 - public-closure-v3: exit 0, 49 printed axiom closures; forbidden closure axioms [].
 - public-closure: exit 1, 0 printed axiom closures; forbidden closure axioms [].
@@ -67,7 +71,9 @@ Compiler runs use CPUs 16-19 and -j2 under the inherited 8 GiB process-PSS guard
 
 ## Exact next step
 
-Monitor the existing finish-scan.sh process first: it waits for the active scan and invokes the 1317-query suite once. Read its completed receipts before starting another run. Then continue from the first failing provider recorded by the active dependency scan, starting with /workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/full-scan-v7.log, scan.py, run.py, compile.sh, FinalPublicQueries.lean and PublicQueries1317.lean in this directory. Inspect the active scan before starting another compiler for a module it owns. The scan artifact overlay is /var/tmp/kprog-tmp/formal68/lean; prepend a successor overlay and retain formal68 as its predecessor. Complete the dependency scan for all 2168 local modules, then run the 1317 type/axiom queries and ensure their closures contain neither sorryAx nor Lean.ofReduceBool.
+The fresh scan found the old temporary 211 in X86ProducerPushStoreObservation. It now uses the actual cache temporary 231 and has a matching successful compiler receipt. X86ProducerPushBoundary now compiles. X86ProducerPushDecode and X86ProducerPushNextCall compile after marking the actual decode source definition noncomputable; driver-decode1.log retains their receipts. The current new boundary is X86ProducerSubTemporaries: its first noncomputable migration is retained uncommitted in pending-source.patch, and the retry log records the kernel declaration mismatch at undefined_exact (line 45), where the produced reflexivity proof does not identify the cached undefined value. Preserve that in-progress proof file and continue from its current contents.
 
-Current process/handoff state: {"timestamp": "2026-12-03T14:26:41.594567+00:00", "running": [{"pid": 2254159, "parent": 1, "command": "bash kprog/formal/results/m5-producer-push-storage-chain-20261203/finish-scan.sh"}, {"pid": 2289912, "parent": 2289911, "command": "/usr/bin/python3 /workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/scan.py KProgFormal KProgFormal.Clight.Arm64Access KProgFormal.Clight.Arm64Address KProgFormal.Clight.Arm64Addressing KProgFormal.Clight.Ar"}], "expected_finish_estimate_utc": "2026-12-03T14:35:00Z", "latest_scan_report": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/topo-events-20261203T141805Z.json", "unresolved": [], "subsequently_compiled": []}.
+Monitor the existing finish-scan.sh process first: it waits for the active scan and invokes the 1317-query suite once. Read its completed receipts before starting another run. Then continue from KProgFormal.ClightRefinement.X86ProducerSubTemporaries, starting with /workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/library-20261203T141805Z-KProgFormal_ClightRefinement_X86ProducerSubTemporaries-retry1.log, scan.py, run.py, compile.sh, FinalPublicQueries.lean and PublicQueries1317.lean in this directory. Inspect the active scan before starting another compiler for a module it owns. The scan artifact overlay is /var/tmp/kprog-tmp/formal68/lean; prepend a successor overlay and retain formal68 as its predecessor. Complete the dependency scan for all 2168 local modules, then run the 1317 type/axiom queries and ensure their closures contain neither sorryAx nor Lean.ofReduceBool.
+
+Current process/handoff state: {"timestamp": "2026-12-03T14:33:36.056541+00:00", "running": [], "expected_finish_estimate_utc": null, "latest_scan_report": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/topo-events-20261203T141805Z.json", "unresolved": [{"module": "KProgFormal.ClightRefinement.X86ProducerSubTemporaries", "compiler_log": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/library-20261203T141805Z-KProgFormal_ClightRefinement_X86ProducerSubTemporaries-retry1.log", "later_successful_receipts": []}], "subsequently_compiled": [{"module": "KProgFormal.ClightRefinement.X86ProducerPushStoreObservation", "compiler_log": "/workspaces/repository/kprog/formal/results/m5-producer-push-storage-chain-20261203/logs/library-20261203T141805Z-KProgFormal_ClightRefinement_X86ProducerPushStoreObservation.log", "later_successful_receipts": ["X86ProducerPushStoreObservation-observation1.json"]}]}.
 No external blocker is recorded. Full-library completion is determined by the final dependency scan and 1317-query receipt.

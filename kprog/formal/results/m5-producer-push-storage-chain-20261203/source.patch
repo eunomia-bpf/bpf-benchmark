@@ -2955,6 +2955,19 @@ index fa17b41344..ad29f66c4a 100644
    cells_read : CC.Mem.load CC.Mptr after ready.entry.block 0 = some (.Vptr ready.gprs.block 0)
    cache_view : X86ReleaseProvider.View after ready.entry.block (ready.sources 1).block 0
    ghost_view : X86CallFrameComplete.View after ready.entry.block (X86ProducerHeaderViews.ghosts ready.sources)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDecode.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDecode.lean
+index 442e425d91..2abd66990c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDecode.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDecode.lean
+@@ -31,7 +31,7 @@ private structure Successor where
+   call : CC.Stmt
+   tail : CC.Stmt
+ 
+-private def successor : Successor := by
++private noncomputable def successor : Successor := by
+   run_tac do
+     let original ← Lean.Elab.Term.elabTerm (← `(X86ProducerContextSource.followingCalls)) none
+     let sequence ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
 diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushInputOrigin.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushInputOrigin.lean
 index 9c08e32f60..ec1e8f6a20 100644
 --- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushInputOrigin.lean
@@ -3264,6 +3277,19 @@ index 925c4429ea..6e0b4c48ab 100644
        (guard_inputs rsp k result.after).1
    rw [← guardSource] at secondCall
    exact ((((X86ProducerPushStorageSetup.from_metadata result k).trans firstCall).trans
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStoreObservation.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStoreObservation.lean
+index 406ade5c5e..eac63cd48e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStoreObservation.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStoreObservation.lean
+@@ -29,7 +29,7 @@ theorem source (cache : X86ProducerPushCachePrefix.Result metadata) :
+     ∀ lane : Fin 8, CC.Mem.load .Mint8unsigned cache.after (ready.sources 1).block (40 + lane.val) =
+       some (.Vint (((Reference.valueBytes (ready.values 3) 8)[lane.val]!).setWidth 32)) := by
+   have inputs := X86ProducerPushStorageSelect.cache_inputs rsp (X86ProducerPushCachePrefix.control ready) metadata.after
+-  have pointer : (X86ProducerPushCachePrefix.temps metadata).get X86_program_profile_bpf._t'211 =
++  have pointer : (X86ProducerPushCachePrefix.temps metadata).get X86_program_profile_bpf._t'231 =
+       some (.Vptr (ready.sources 1).block 0) := CC.PTree.gss _ _ _
+   have index : (X86ProducerPushCachePrefix.temps metadata).get X86_program_profile_bpf.___x86_stw_index = some (.Vlong (40#64)) := by
+     simpa +decide [X86ProducerPushCachePrefix.temps,CC.PTree.gso] using inputs.2.1
 diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean
 index 41df30775e..f6c52559cf 100644
 --- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean
