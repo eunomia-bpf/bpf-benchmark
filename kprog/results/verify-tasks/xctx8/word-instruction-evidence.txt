@@ -1,0 +1,40 @@
+Accepted helper neighborhoods: 0
+     f12:      	addq	$0x21c, %r12            # imm = 0x21C
+     f19:      	testq	%r12, %r12
+     f1c:      	js	0xe20 <trace_security_socket_bind+0xe20>
+     f22:      	xorl	%ebx, %ebx
+     f24:      	cmpw	$0x1, %r13w
+     f29:      	jne	0xe30 <trace_security_socket_bind+0xe30>
+     f2f:      	movq	0x18(%rsp), %rsi
+     f34:      	movl	%esi, %edx
+     f36:      	cmpl	$0x6e, %edx
+     f39:      	ja	0x1001 <trace_security_socket_bind+0x1001>
+     f3f:      	movq	$0x0, 0xb6(%rsp)
+     f4b:      	movq	$0x0, 0xb0(%rsp)
+     f57:      	movq	$0x0, 0xa8(%rsp)
+    193d:      	movq	$0x0, (%rax)
+    1944:      	movq	0xd0(%rsp), %rax
+    194c:      	testb	$0x8, 0x4(%rax)
+    1950:      	je	0x196e <trace_security_socket_bind+0x196e>
+    1952:      	movq	(%rip), %rsi            # 0x1959 <trace_security_socket_bind+0x1959>
+    1959:      	movl	$0x100, %edx            # imm = 0x100
+    195e:      	movq	%rbx, %rdi
+    1961:      	callq	0x1966 <trace_security_socket_bind+0x1966>
+    1966:      	testl	%eax, %eax
+    1968:      	js	0x196e <trace_security_socket_bind+0x196e>
+    196a:      	movl	%eax, 0x78(%r14)
+    196e:      	movzwl	0x7d8a(%r14), %eax
+    1976:      	cmpl	$0x7d00, %eax           # imm = 0x7D00
+    1944:      	movq	0xd0(%rsp), %rax
+    194c:      	testb	$0x8, 0x4(%rax)
+    1950:      	je	0x196e <trace_security_socket_bind+0x196e>
+    1952:      	movq	(%rip), %rsi            # 0x1959 <trace_security_socket_bind+0x1959>
+    1959:      	movl	$0x100, %edx            # imm = 0x100
+    195e:      	movq	%rbx, %rdi
+    1961:      	callq	0x1966 <trace_security_socket_bind+0x1966>
+    1966:      	testl	%eax, %eax
+    1968:      	js	0x196e <trace_security_socket_bind+0x196e>
+    196a:      	movl	%eax, 0x78(%r14)
+    196e:      	movzwl	0x7d8a(%r14), %eax
+    1976:      	cmpl	$0x7d00, %eax           # imm = 0x7D00
+    197b:      	jb	0x1982 <trace_security_socket_bind+0x1982>
