@@ -1,0 +1,72 @@
+{
+  "request": "post-fBBMk9",
+  "application": "Tracee",
+  "inspection_commit": "1b3787a2fe23a540fca87c61023eb2886fe7952f",
+  "production_lines": 0,
+  "new_generations": 0,
+  "new_loads": 0,
+  "retained_generation_commit": "dad080996b7148a44528342d3641919077621766",
+  "retained_verify_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "retained_verdict": "refused",
+  "first_refusal": "R2 invalid mem access 'scalar'",
+  "refusal_b_instruction": 363070,
+  "processed_instructions": 33635,
+  "source_line_correspondence_matches_predecessor": true,
+  "inspection_verify_tree": "321c65c8652e7ca75357c242defa7d0ee033c228",
+  "path_summary": {
+    "mapped_b_instruction_lines": 21870,
+    "p_location_transitions": 1494,
+    "distinct_p_locations": 803,
+    "clear_all_helper_sites": [
+      "0x30a8",
+      "0x531e"
+    ],
+    "clear_all_helper_sites_present_in_retained_path": [],
+    "writable_helper_sites_present_in_retained_path": [
+      "0xa0a"
+    ]
+  },
+  "limitations": [
+    "The line mapping summarizes retained log entries and is not a complete native execution trace.",
+    "The exact saved-cell invalidation is unresolved.",
+    "The writable-helper and scalar-address-store candidates require tag dataflow before any production change."
+  ],
+  "raw_artifacts": {
+    "trace-cell.py": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/trace-cell.py",
+      "sha256": "85542816351157e69e0e29466c794fb2cf8d50e02fb88456125cfca6ca5fe8cd"
+    },
+    "path-summary.py": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/path-summary.py",
+      "sha256": "0e6bcee4fe41efe083db7ee12ef0aac124e1bbeb54a56919603c6b8dc1656985"
+    },
+    "trace-definitions.py": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/trace-definitions.py",
+      "sha256": "83339a3b3ee65909b3736c116472b1675b94f4466e329b20ddb9778a3ad77634"
+    },
+    "macro-comparison.json": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/macro-comparison.json",
+      "sha256": "a0ba955b8ea7ef0226951c4d4bc0e0b02f0c73a774248ef37e78b1f634ca030c"
+    },
+    "executed-helper-effects.json": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/executed-helper-effects.json",
+      "sha256": "078f34040eb90218d82bfe72130cc9fc37d14fdb620485c283a224ba123e8964"
+    },
+    "native-path.json": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/native-path.json",
+      "sha256": "7ff51f698271b3c377b3f6622d161a9cae2b8a0b130b2a53b46cce9216234a5a"
+    },
+    "rbx-definitions.json": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/rbx-definitions.json",
+      "sha256": "52ac052b9ac06197e2c16c743a6b7b84fd9a9a18ace34267875e91d087a9c1f4"
+    },
+    "r13-definitions.json": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/r13-definitions.json",
+      "sha256": "dc4bd77d4860d434adb5efe9473c5007b0724e40e4df75b49ab97ed741063b45"
+    },
+    "retained-executed-locations.json": {
+      "path": "/workspaces/kprog-raw/xstackrep/xstackrep2/retained-executed-locations.json",
+      "sha256": "2c66332550bdf132e1a68d831f327a46cd400d8ec0d5584e3d657ac0fa7c0ee5"
+    }
+  }
+}
