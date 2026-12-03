@@ -1,0 +1,171 @@
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.load_step (ge : CC.CGenv) (function : CC.Function)
+  (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+  (word : BitVec 64) (ptr : CC.PTree.get X86_program_profile_bpf._t'236 le = some (CC.Val.Vptr block offset))
+  (nonvolatile : ge.genv_genv.toSenv.block_is_volatile block = false)
+  (read : CC.Mem.load CC.Chunk.Mint64 m block offset.unsigned = some (CC.Val.Vlong word)) :
+  CC.Step2 ge (CC.State.State function KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.load✝ k e le m)
+    CC.E0
+    (CC.State.State function CC.Stmt.Sskip k e (CC.PTree.set X86_program_profile_bpf._t'23 (CC.Val.Vlong word) le) m)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.load_step' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.store_step (ge : CC.CGenv) (function : CC.Function)
+  (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.Cont) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+  (word : BitVec 64) (ptr : CC.PTree.get X86_program_profile_bpf._t'235 le = some (CC.Val.Vptr block offset))
+  (value : CC.PTree.get X86_program_profile_bpf.___x86_nb_w__5 le = some (CC.Val.Vlong word))
+  (nonvolatile : ge.genv_genv.toSenv.block_is_volatile block = false)
+  (written : CC.Mem.store CC.Chunk.Mint64 before block offset.unsigned (CC.Val.Vlong word) = some after) :
+  CC.Step2 ge
+    (CC.State.State function KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.store✝ k e le before) CC.E0
+    (CC.State.State function CC.Stmt.Sskip k e le after)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.store_step' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearPointer_step (ge : CC.CGenv) (function : CC.Function)
+  (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.Cont) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+  (ptr : CC.PTree.get X86_program_profile_bpf._t'234 le = some (CC.Val.Vptr block offset))
+  (nonvolatile : ge.genv_genv.toSenv.block_is_volatile block = false)
+  (written : CC.Mem.store CC.Chunk.Mint64 before block offset.unsigned (CC.Val.Vlong 0#64) = some after) :
+  CC.Step2 ge
+    (CC.State.State function KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearPointer✝ k e le before)
+    CC.E0 (CC.State.State function CC.Stmt.Sskip k e le after)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearPointer_step' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.copyWord_step (ge : CC.CGenv) (function : CC.Function)
+  (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (word : BitVec 64)
+  (read : CC.PTree.get X86_program_profile_bpf._t'23 le = some (CC.Val.Vlong word)) :
+  KProgFormal.ClightRefinement.InternalRun ge 1
+    (CC.State.State function KProgFormal.ClightRefinement.X86ProducerPushMetadataClearSource.copyWord k e le memory)
+    (CC.State.State function CC.Stmt.Sskip k e
+      (CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong word) le) memory)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.copyWord_step' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.maskWord_step (ge : CC.CGenv) (function : CC.Function)
+  (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (word : BitVec 64)
+  (read : CC.PTree.get X86_program_profile_bpf.___x86_nb_w__5 le = some (CC.Val.Vlong word)) :
+  KProgFormal.ClightRefinement.InternalRun ge 1
+    (CC.State.State function KProgFormal.ClightRefinement.X86ProducerPushMetadataClearSource.maskWord k e le memory)
+    (CC.State.State function CC.Stmt.Sskip k e
+      (CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5
+        (CC.Val.Vlong (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearedWord word)) le)
+      memory)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.maskWord_step' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.insertZero_step (ge : CC.CGenv) (function : CC.Function)
+  (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (word : BitVec 64)
+  (read : CC.PTree.get X86_program_profile_bpf.___x86_nb_w__5 le = some (CC.Val.Vlong word)) :
+  KProgFormal.ClightRefinement.InternalRun ge 1
+    (CC.State.State function KProgFormal.ClightRefinement.X86ProducerPushMetadataClearSource.insertZero k e le memory)
+    (CC.State.State function CC.Stmt.Sskip k e
+      (CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong word) le) memory)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.insertZero_step' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.execute_stores (function : CC.Function) (e : CC.Env)
+  (le : CC.TempEnv) (before middle after : CC.Mem) (k : CC.Cont) (binding tagBlock pointerBlock : CC.Block)
+  (tagOffset pointerOffset : CC.Integers.Ptrofs) (word : BitVec 64)
+  (bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0))
+  (tagRead : CC.Mem.load CC.Mptr before binding 64 = some (CC.Val.Vptr tagBlock tagOffset))
+  (pointerRead : CC.Mem.load CC.Mptr before binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset))
+  (wordRead : CC.Mem.load CC.Chunk.Mint64 before tagBlock tagOffset.unsigned = some (CC.Val.Vlong word))
+  (notHeader : tagBlock ≠ binding)
+  (tagNonvolatile :
+    KProgFormal.ClightRefinement.X86ProducerLayout.ge.genv_genv.toSenv.block_is_volatile tagBlock = false)
+  (pointerNonvolatile :
+    KProgFormal.ClightRefinement.X86ProducerLayout.ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
+  (tagStored :
+    CC.Mem.store CC.Chunk.Mint64 before tagBlock tagOffset.unsigned
+        (CC.Val.Vlong (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearedWord word)) =
+      some middle)
+  (pointerStored :
+    CC.Mem.store CC.Chunk.Mint64 middle pointerBlock pointerOffset.unsigned (CC.Val.Vlong 0#64) = some after) :
+  CC.Star (CC.Step2 KProgFormal.ClightRefinement.X86ProducerLayout.ge)
+    (CC.State.State function (KProgFormal.ClightRefinement.X86ProducerPushMetadataSource.clear 5) k e le before) CC.E0
+    (CC.State.State function CC.Stmt.Sskip k e
+      (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.temps le tagBlock pointerBlock tagOffset
+        pointerOffset word)
+      after)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.execute_stores' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+  (memory : CC.Mem) (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)
+  (word : BitVec 64) (bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0))
+  (tagRead : CC.Mem.load CC.Mptr memory binding 64 = some (CC.Val.Vptr tagBlock tagOffset))
+  (pointerRead :
+    CC.Mem.load CC.Mptr memory binding (CC.Integers.Ptrofs.unsigned 56#64) =
+      some (CC.Val.Vptr pointerBlock pointerOffset))
+  (wordRead : CC.Mem.load CC.Chunk.Mint64 memory tagBlock tagOffset.unsigned = some (CC.Val.Vlong word))
+  (notHeader : tagBlock ≠ binding) (different : tagBlock ≠ pointerBlock)
+  (tagNonvolatile :
+    KProgFormal.ClightRefinement.X86ProducerLayout.ge.genv_genv.toSenv.block_is_volatile tagBlock = false)
+  (pointerNonvolatile :
+    KProgFormal.ClightRefinement.X86ProducerLayout.ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
+  (tagWritable : memory.validAccess CC.Chunk.Mint64 tagBlock tagOffset.unsigned CC.Permission.Writable = true)
+  (pointerWritable :
+    memory.validAccess CC.Chunk.Mint64 pointerBlock pointerOffset.unsigned CC.Permission.Writable = true) :
+  ∃ middle after,
+    CC.Mem.store CC.Chunk.Mint64 memory tagBlock tagOffset.unsigned
+          (CC.Val.Vlong (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearedWord word)) =
+        some middle ∧
+      CC.Mem.store CC.Chunk.Mint64 middle pointerBlock pointerOffset.unsigned (CC.Val.Vlong 0#64) = some after ∧
+        CC.Star (CC.Step2 KProgFormal.ClightRefinement.X86ProducerLayout.ge)
+            (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+              (KProgFormal.ClightRefinement.X86ProducerPushMetadataSource.clear 5) k e le memory)
+            CC.E0
+            (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler CC.Stmt.Sskip k e
+              (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.temps le tagBlock pointerBlock tagOffset
+                pointerOffset word)
+              after) ∧
+          CC.Mem.load CC.Chunk.Mint64 after tagBlock tagOffset.unsigned =
+              some (CC.Val.Vlong (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearedWord word)) ∧
+            CC.Mem.load CC.Chunk.Mint64 after pointerBlock pointerOffset.unsigned = some (CC.Val.Vlong 0#64) ∧
+              after.access = memory.access ∧
+                after.nextblock = memory.nextblock ∧
+                  ∀ (chunk : CC.Chunk) (other : CC.Block) (offset : CC.Z),
+                    other ≠ tagBlock →
+                      other ≠ pointerBlock →
+                        CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.stable (le : CC.TempEnv) (tagBlock pointerBlock : CC.Block)
+  (tagOffset pointerOffset : CC.Integers.Ptrofs) (word : BitVec 64) :
+  CC.PTree.get X86_program_profile_bpf.___x86_bind
+        (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.temps le tagBlock pointerBlock tagOffset
+          pointerOffset word) =
+      CC.PTree.get X86_program_profile_bpf.___x86_bind le ∧
+    CC.PTree.get X86_program_profile_bpf.___x86_sv_index
+          (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.temps le tagBlock pointerBlock tagOffset
+            pointerOffset word) =
+        CC.PTree.get X86_program_profile_bpf.___x86_sv_index le ∧
+      CC.PTree.get X86_program_profile_bpf.___x86_sv_width
+            (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.temps le tagBlock pointerBlock tagOffset
+              pointerOffset word) =
+          CC.PTree.get X86_program_profile_bpf.___x86_sv_width le ∧
+        CC.PTree.get X86_program_profile_bpf.___x86_l_pp_value
+            (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.temps le tagBlock pointerBlock tagOffset
+              pointerOffset word) =
+          CC.PTree.get X86_program_profile_bpf.___x86_l_pp_value le
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataClear.stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

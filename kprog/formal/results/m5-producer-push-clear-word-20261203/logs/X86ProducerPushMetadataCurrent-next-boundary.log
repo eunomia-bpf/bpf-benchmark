@@ -1,0 +1,25 @@
+KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean:31:56: error: Application type mismatch: The argument
+  safe.left
+has type
+  ((X86ProducerHeaderViews.ghosts ready.sources).tag 5).fst ≠ ready.entry.block
+but is expected to have type
+  (ready.sources 12).block ≠ ready.entry.block
+in the application
+  Ne.symm safe.left
+KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean:31:73: error: Application type mismatch: The argument
+  safe.right.left
+has type
+  ((X86ProducerHeaderViews.ghosts ready.sources).pointer 5).fst ≠ ready.entry.block
+but is expected to have type
+  (ready.sources 13).block ≠ ready.entry.block
+in the application
+  Ne.symm safe.right.left
+KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean:38:53: error: Application type mismatch: The argument
+  cache.left
+has type
+  (ready.sources 1).block ≠ ((X86ProducerHeaderViews.ghosts ready.sources).tag 5).fst
+but is expected to have type
+  (ready.sources 1).block ≠ (ready.sources 12).block
+in the application
+  frame c (ready.sources 1).block ofs cache.left
+KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean:44:10: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `KProgFormal.ClightRefinement.X86CallFrameComplete.View.mk` has 5 explicit field, but only 4 were provided

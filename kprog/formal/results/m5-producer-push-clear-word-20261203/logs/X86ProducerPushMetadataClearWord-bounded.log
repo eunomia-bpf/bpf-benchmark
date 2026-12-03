@@ -1,0 +1,123 @@
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClearWord.lean:216:53: error: unsolved goals
+case exec
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+before middle after : CC.Mem
+k : CC.Cont
+binding tagBlock pointerBlock : CC.Block
+tagOffset pointerOffset : CC.Integers.Ptrofs
+word : BitVec 64
+bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+tagRead : CC.Mem.load CC.Mptr before binding 64 = some (CC.Val.Vptr tagBlock tagOffset)
+pointerRead : CC.Mem.load CC.Mptr before binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset)
+wordRead : CC.Mem.load CC.Chunk.Mint64 before tagBlock tagOffset.unsigned = some (CC.Val.Vlong word)
+notHeader : tagBlock ≠ binding
+tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false
+pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false
+tagStored :
+  CC.Mem.store CC.Chunk.Mint64 before tagBlock tagOffset.unsigned (CC.Val.Vlong (clearedWord word)) = some middle
+pointerStored : CC.Mem.store CC.Chunk.Mint64 middle pointerBlock pointerOffset.unsigned (CC.Val.Vlong 0#64) = some after
+l0 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'236 (CC.Val.Vptr tagBlock tagOffset) le
+l1 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'23 (CC.Val.Vlong word) l0
+l2 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong word) l1
+l3 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong (clearedWord word)) l2
+l4 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong (clearedWord word)) l3
+l5 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'235 (CC.Val.Vptr tagBlock tagOffset) l4
+l6 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'234 (CC.Val.Vptr pointerBlock pointerOffset) l5
+binding4 : CC.PTree.get X86_program_profile_bpf.___x86_bind l4 = some (CC.Val.Vptr binding 0)
+binding5 : CC.PTree.get X86_program_profile_bpf.___x86_bind l5 = some (CC.Val.Vptr binding 0)
+keptPointer : CC.Mem.load CC.Mptr middle binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset)
+cont : CC.Cont
+eval : CC.doEvalExpr ge e le before tagExpression = some (CC.Val.Vptr tagBlock tagOffset)
+⊢ some
+      ([],
+        CC.State.State function CC.Stmt.Sskip cont e
+          (CC.PTree.set X86_program_profile_bpf._t'236 (CC.Val.Vptr tagBlock tagOffset) le) before) =
+    some ([], CC.State.State function CC.Stmt.Sskip cont e l0 before)
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClearWord.lean:238:53: error: unsolved goals
+case exec
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+before middle after : CC.Mem
+k : CC.Cont
+binding tagBlock pointerBlock : CC.Block
+tagOffset pointerOffset : CC.Integers.Ptrofs
+word : BitVec 64
+bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+tagRead : CC.Mem.load CC.Mptr before binding 64 = some (CC.Val.Vptr tagBlock tagOffset)
+pointerRead : CC.Mem.load CC.Mptr before binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset)
+wordRead : CC.Mem.load CC.Chunk.Mint64 before tagBlock tagOffset.unsigned = some (CC.Val.Vlong word)
+notHeader : tagBlock ≠ binding
+tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false
+pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false
+tagStored :
+  CC.Mem.store CC.Chunk.Mint64 before tagBlock tagOffset.unsigned (CC.Val.Vlong (clearedWord word)) = some middle
+pointerStored : CC.Mem.store CC.Chunk.Mint64 middle pointerBlock pointerOffset.unsigned (CC.Val.Vlong 0#64) = some after
+l0 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'236 (CC.Val.Vptr tagBlock tagOffset) le
+l1 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'23 (CC.Val.Vlong word) l0
+l2 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong word) l1
+l3 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong (clearedWord word)) l2
+l4 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong (clearedWord word)) l3
+l5 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'235 (CC.Val.Vptr tagBlock tagOffset) l4
+l6 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'234 (CC.Val.Vptr pointerBlock pointerOffset) l5
+binding4 : CC.PTree.get X86_program_profile_bpf.___x86_bind l4 = some (CC.Val.Vptr binding 0)
+binding5 : CC.PTree.get X86_program_profile_bpf.___x86_bind l5 = some (CC.Val.Vptr binding 0)
+keptPointer : CC.Mem.load CC.Mptr middle binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset)
+s0 : Runs ge function e (command 0) le before l0 before
+s1 : Runs ge function e (command 1) l0 before l1 before
+s2 : Runs ge function e (command 2) l1 before l2 before
+s3 : Runs ge function e (command 3) l2 before l3 before
+s4 : Runs ge function e (command 4) l3 before l4 before
+cont : CC.Cont
+eval : CC.doEvalExpr ge e l4 before tagExpression = some (CC.Val.Vptr tagBlock tagOffset)
+⊢ some
+      ([],
+        CC.State.State function CC.Stmt.Sskip cont e
+          (CC.PTree.set X86_program_profile_bpf._t'235 (CC.Val.Vptr tagBlock tagOffset) l4) before) =
+    some ([], CC.State.State function CC.Stmt.Sskip cont e l5 before)
+KProgFormal/ClightRefinement/X86ProducerPushMetadataClearWord.lean:253:53: error: unsolved goals
+case exec
+function : CC.Function
+e : CC.Env
+le : CC.TempEnv
+before middle after : CC.Mem
+k : CC.Cont
+binding tagBlock pointerBlock : CC.Block
+tagOffset pointerOffset : CC.Integers.Ptrofs
+word : BitVec 64
+bindingRead : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+tagRead : CC.Mem.load CC.Mptr before binding 64 = some (CC.Val.Vptr tagBlock tagOffset)
+pointerRead : CC.Mem.load CC.Mptr before binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset)
+wordRead : CC.Mem.load CC.Chunk.Mint64 before tagBlock tagOffset.unsigned = some (CC.Val.Vlong word)
+notHeader : tagBlock ≠ binding
+tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false
+pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false
+tagStored :
+  CC.Mem.store CC.Chunk.Mint64 before tagBlock tagOffset.unsigned (CC.Val.Vlong (clearedWord word)) = some middle
+pointerStored : CC.Mem.store CC.Chunk.Mint64 middle pointerBlock pointerOffset.unsigned (CC.Val.Vlong 0#64) = some after
+l0 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'236 (CC.Val.Vptr tagBlock tagOffset) le
+l1 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'23 (CC.Val.Vlong word) l0
+l2 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong word) l1
+l3 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong (clearedWord word)) l2
+l4 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf.___x86_nb_w__5 (CC.Val.Vlong (clearedWord word)) l3
+l5 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'235 (CC.Val.Vptr tagBlock tagOffset) l4
+l6 : CC.PTree CC.Val := CC.PTree.set X86_program_profile_bpf._t'234 (CC.Val.Vptr pointerBlock pointerOffset) l5
+binding4 : CC.PTree.get X86_program_profile_bpf.___x86_bind l4 = some (CC.Val.Vptr binding 0)
+binding5 : CC.PTree.get X86_program_profile_bpf.___x86_bind l5 = some (CC.Val.Vptr binding 0)
+keptPointer : CC.Mem.load CC.Mptr middle binding 56 = some (CC.Val.Vptr pointerBlock pointerOffset)
+s0 : Runs ge function e (command 0) le before l0 before
+s1 : Runs ge function e (command 1) l0 before l1 before
+s2 : Runs ge function e (command 2) l1 before l2 before
+s3 : Runs ge function e (command 3) l2 before l3 before
+s4 : Runs ge function e (command 4) l3 before l4 before
+s5 : Runs ge function e (command 5) l4 before l5 before
+s6 : Runs ge function e (command 6) l5 before l5 middle
+cont : CC.Cont
+eval : CC.doEvalExpr ge e l5 middle pointerExpression = some (CC.Val.Vptr pointerBlock pointerOffset)
+⊢ some
+      ([],
+        CC.State.State function CC.Stmt.Sskip cont e
+          (CC.PTree.set X86_program_profile_bpf._t'234 (CC.Val.Vptr pointerBlock pointerOffset) l5) middle) =
+    some ([], CC.State.State function CC.Stmt.Sskip cont e l6 middle)
