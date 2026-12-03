@@ -1,0 +1,170 @@
+{
+  "before": {
+    "head": "88e7f07cde33e39795ea2809984735972e0e1a7d",
+    "counts": {
+      "Cilium": {
+        "modules": 568,
+        "declarations": 4647
+      },
+      "BCC": {
+        "modules": 0,
+        "declarations": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "declarations": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "declarations": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "declarations": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "declarations": 0
+      }
+    }
+  },
+  "after_head": "efaf7b13c6834a229560057dfe7826b295f598f3",
+  "proof_commit": "622149c492cfa7d5ebe295a583a772e90d1e72f1",
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_support_lines": {
+    "added": 21,
+    "removed": 1
+  },
+  "changed_module": "KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePrefix",
+  "variable_names": 795,
+  "name_segments": 13,
+  "segment_maximum": 64,
+  "compiler_attempts": [
+    {
+      "receipt": "logs/config-chunks.json",
+      "start_head": "88e7f07cde33e39795ea2809984735972e0e1a7d",
+      "source_hashes": {
+        "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean": "b55355f9b655e7dc52915358a8e58928a76b0cf037a0c4bfaad949d724c7c7d5"
+      },
+      "source_patch_sha256": "175408b9009f8dbd2f4afb6e062df29e21b2b702f0c838bfb6faa2dff60821c7",
+      "command": [
+        "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean",
+        "-o",
+        "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.olean",
+        "-i",
+        "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.ilean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 5297321,
+      "memory_cutoff": false,
+      "seconds": 39.75568246841431,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "88e7f07cde33e39795ea2809984735972e0e1a7d"
+    },
+    {
+      "receipt": "logs/config-queries.json",
+      "start_head": "88e7f07cde33e39795ea2809984735972e0e1a7d",
+      "source_hashes": {
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal18/ConfigQueries.lean": "9b0ddbbccafb94072147039fec526ad4dd885ddf4dd928ba6f1b8d74a8330f15"
+      },
+      "source_patch_sha256": "175408b9009f8dbd2f4afb6e062df29e21b2b702f0c838bfb6faa2dff60821c7",
+      "command": [
+        "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal18/ConfigQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 2060103,
+      "memory_cutoff": false,
+      "seconds": 1.0525379180908203,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "622149c492cfa7d5ebe295a583a772e90d1e72f1"
+    },
+    {
+      "receipt": "logs/retained-queries.json",
+      "start_head": "30544c224eea982943d48bb89e15e25d6c4dcfdf",
+      "source_hashes": {
+        "/workspaces/repository/kprog/formal/results/m5-full-library-migration-20261203/PublicQueries.lean": "e2ef9e551fbd5ebadee2c39c72183a9c91442fdec6309d1c2113de1cb2fe9a6c"
+      },
+      "source_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "/workspaces/repository/kprog/formal/results/m5-full-library-migration-20261203/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 2609076,
+      "memory_cutoff": false,
+      "seconds": 4.849057912826538,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "28dd5ed81e4c7a5f5873aa78cd052c18c840820b"
+    }
+  ],
+  "public_queries": {
+    "retained_count": 1317,
+    "focused_count": 3,
+    "sorryAx": false,
+    "Lean.ofReduceBool": false
+  },
+  "full_library_scan": {
+    "status": "not run this session; predecessor full scan retained",
+    "predecessor_receipt": "../m5-full-library-migration-20261203/receipt.json",
+    "predecessor_modules": 2166,
+    "predecessor_failed": 2,
+    "predecessor_blocked": 353
+  },
+  "stock_verifier_loads": 0,
+  "timing_runs": 0
+}
