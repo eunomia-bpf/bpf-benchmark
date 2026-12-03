@@ -1,0 +1,259 @@
+{
+  "compact": {
+    "input": "/var/tmp/kprog-tmp/allctime/post-7d0EC6.ordered.mir",
+    "output": "/var/tmp/kprog-tmp/allctime3/post-7d0EC6.compact.mir",
+    "seconds": 3.6627838809945388,
+    "bytes_before": 115986839,
+    "bytes_after": 49298673,
+    "nodes_before": 677444,
+    "nodes_after": 14833
+  },
+  "emit": {
+    "command": [
+      "taskset",
+      "-c",
+      "18",
+      "llc-18",
+      "-O2",
+      "-march=bpf",
+      "-mcpu=v4",
+      "-bpf-stack-size=4096",
+      "-basic-block-sections=labels",
+      "-start-before=prologepilog",
+      "-filetype=obj",
+      "/var/tmp/kprog-tmp/allctime3/post-7d0EC6.compact.mir",
+      "-o",
+      "/var/tmp/kprog-tmp/allctime3/post-7d0EC6.o"
+    ],
+    "rc": 0,
+    "seconds": 144.12096242899133
+  },
+  "provenance-check": {
+    "source_sha256": "8f8813fa38aad513fc72d32c7906435f1b507e3a271348fffb25c93933607c8a",
+    "candidate_sha256": "01c9bf16734f5b259c5131a34bdef430b1c8a872cebb9c97969fbf5d2429dcae",
+    "nondefinition_text_with_resolved_locations_identical": true,
+    "asm_goto_target_counts": [
+      164,
+      164
+    ],
+    "blockaddress_counts": [
+      0,
+      0
+    ],
+    "machine_bodies_without_debug_location_ids_identical": true
+  },
+  "scope-check": {
+    "source_strings_preserved": true,
+    "discriminator_scope_preserved": true,
+    "source_file_scope_preserved": true,
+    "unused_local_removed": true,
+    "duplicate_location_interned": true,
+    "idempotent": true
+  },
+  "comparisons": [
+    {
+      "post": "post-80LhYn",
+      "generation_rc": 0,
+      "generation_seconds": 1.2596884070080705,
+      "baseline_rc": 0,
+      "baseline_seconds": 0.05217188299866393,
+      "comparison": "same dda71a97948f8aaf4052c31a25fc8e187c4430a7b9dc7f040a555412f1aa5a0d",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "func_records": 1,
+      "line_records": 4,
+      "retained_comparison": "different: btf rel .relfentry/trusted sec fentry/trusted",
+      "retained_object": "/workspaces/kprog-raw/verify-arm64-20261202/gen-head/arm64_qemu_corpus_19700101_000002_938509-post-80LhYn/trusted_arm64.bpf.o",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-80LhYn",
+        "app": "bcc",
+        "entry": "fentry_vfs_write",
+        "rc": 0,
+        "status": "accepted"
+      },
+      "line_source_text_explanation": "The service removes its cache source before standalone emission; standalone baseline and compact emission both have empty source-text fields.",
+      "generated_line_locations_identical": true
+    },
+    {
+      "post": "post-OgtDO4",
+      "generation_rc": 0,
+      "generation_seconds": 0.6916903810051735,
+      "baseline_rc": 0,
+      "baseline_seconds": 0.03177449900249485,
+      "comparison": "same f7ca011cd34de06eba04a36bd51b3c1e765983da1c47feb8399c198a00a8d993",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "func_records": 1,
+      "line_records": 4,
+      "retained_comparison": "different: btf rel .relfentry/trusted sec fentry/trusted",
+      "retained_object": "/workspaces/kprog-raw/verify-arm64-20261202/gen-head/arm64_qemu_corpus_19700101_000002_938509-post-OgtDO4/trusted_arm64.bpf.o",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-OgtDO4",
+        "app": "bcc",
+        "entry": "fentry_vfs_read",
+        "rc": 0,
+        "status": "accepted"
+      },
+      "line_source_text_explanation": "The service removes its cache source before standalone emission; standalone baseline and compact emission both have empty source-text fields.",
+      "generated_line_locations_identical": true
+    },
+    {
+      "post": "post-d5zFH7",
+      "generation_rc": 0,
+      "generation_seconds": 1.1065229400119279,
+      "baseline_rc": 0,
+      "baseline_seconds": 0.04838687300798483,
+      "comparison": "same f78b3e0752c7f39b4d14e79afb7e857044626542800b8883e4670dcda15887f4",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "func_records": 1,
+      "line_records": 4,
+      "retained_comparison": "different: btf rel .relfentry/trusted sec fentry/trusted",
+      "retained_object": "/workspaces/kprog-raw/verify-arm64-20261202/gen-head/arm64_qemu_corpus_19700101_000002_938509-post-d5zFH7/trusted_arm64.bpf.o",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-d5zFH7",
+        "app": "bcc",
+        "entry": "fentry_vfs_create",
+        "rc": 0,
+        "status": "accepted"
+      },
+      "line_source_text_explanation": "The service removes its cache source before standalone emission; standalone baseline and compact emission both have empty source-text fields.",
+      "generated_line_locations_identical": true
+    },
+    {
+      "post": "post-qyiA5g",
+      "generation_rc": 0,
+      "generation_seconds": 1.0281945790047757,
+      "baseline_rc": 0,
+      "baseline_seconds": 0.031240270007401705,
+      "comparison": "same 65a673b3caa1b5f9baf8ae0c71d18200c5b270ef8bbb1d708ff325a663d3174e",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "func_records": 1,
+      "line_records": 4,
+      "retained_comparison": "different: btf rel .relfentry/trusted sec fentry/trusted",
+      "retained_object": "/workspaces/kprog-raw/verify-arm64-20261202/gen-head/arm64_qemu_corpus_19700101_000002_938509-post-qyiA5g/trusted_arm64.bpf.o",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-qyiA5g",
+        "app": "bcc",
+        "entry": "fentry_vfs_open",
+        "rc": 0,
+        "status": "accepted"
+      },
+      "line_source_text_explanation": "The service removes its cache source before standalone emission; standalone baseline and compact emission both have empty source-text fields.",
+      "generated_line_locations_identical": true
+    },
+    {
+      "post": "post-xRmL2O",
+      "generation_rc": 0,
+      "generation_seconds": 0.9240765750000719,
+      "baseline_rc": 0,
+      "baseline_seconds": 0.034185935990535654,
+      "comparison": "same afd3634c79cd66bbce2b31646700b4b30ac623aa24b5b224ffda53cb0eb3b13d",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "func_records": 1,
+      "line_records": 4,
+      "retained_comparison": "different: btf rel .relfentry/trusted sec fentry/trusted",
+      "retained_object": "/workspaces/kprog-raw/verify-arm64-20261202/gen-head/arm64_qemu_corpus_19700101_000002_938509-post-xRmL2O/trusted_arm64.bpf.o",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-xRmL2O",
+        "app": "bcc",
+        "entry": "fentry_vfs_fsync",
+        "rc": 0,
+        "status": "accepted"
+      },
+      "line_source_text_explanation": "The service removes its cache source before standalone emission; standalone baseline and compact emission both have empty source-text fields.",
+      "generated_line_locations_identical": true
+    }
+  ],
+  "production_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+  "verification_tool_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+  "baseline_verification_tool_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "verify_guest_sha256": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "verdicts": [
+    {
+      "key": "arm64_qemu_corpus_19700101_000002_938509-post-80LhYn",
+      "app": "bcc",
+      "entry": "fentry_vfs_write",
+      "rc": 0,
+      "status": "accepted"
+    },
+    {
+      "key": "arm64_qemu_corpus_19700101_000002_938509-post-OgtDO4",
+      "app": "bcc",
+      "entry": "fentry_vfs_read",
+      "rc": 0,
+      "status": "accepted"
+    },
+    {
+      "key": "arm64_qemu_corpus_19700101_000002_938509-post-d5zFH7",
+      "app": "bcc",
+      "entry": "fentry_vfs_create",
+      "rc": 0,
+      "status": "accepted"
+    },
+    {
+      "key": "arm64_qemu_corpus_19700101_000002_938509-post-qyiA5g",
+      "app": "bcc",
+      "entry": "fentry_vfs_open",
+      "rc": 0,
+      "status": "accepted"
+    },
+    {
+      "key": "arm64_qemu_corpus_19700101_000002_938509-post-xRmL2O",
+      "app": "bcc",
+      "entry": "fentry_vfs_fsync",
+      "rc": 0,
+      "status": "accepted"
+    }
+  ],
+  "generation": [
+    {
+      "status": "generated",
+      "source_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+      "source_note": "Generated before commit from the identical production patch; five same-source baseline object comparisons retained."
+    },
+    {
+      "status": "generated",
+      "source_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+      "source_note": "Generated before commit from the identical production patch; five same-source baseline object comparisons retained."
+    },
+    {
+      "status": "generated",
+      "source_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+      "source_note": "Generated before commit from the identical production patch; five same-source baseline object comparisons retained."
+    },
+    {
+      "status": "generated",
+      "source_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+      "source_note": "Generated before commit from the identical production patch; five same-source baseline object comparisons retained."
+    },
+    {
+      "status": "generated",
+      "source_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+      "source_note": "Generated before commit from the identical production patch; five same-source baseline object comparisons retained."
+    }
+  ],
+  "compact_only_stop": {
+    "command": [
+      "taskset",
+      "-c",
+      "18",
+      "llc-18",
+      "-O2",
+      "-march=bpf",
+      "-mcpu=v4",
+      "-bpf-stack-size=4096",
+      "-basic-block-sections=labels",
+      "-start-before=prologepilog",
+      "-filetype=obj",
+      "/var/tmp/kprog-tmp/allctime3/post-7d0EC6.compact.mir",
+      "-o",
+      "/var/tmp/kprog-tmp/allctime3/post-7d0EC6.o"
+    ],
+    "rc": -15,
+    "seconds": 50.545136102999095
+  }
+}

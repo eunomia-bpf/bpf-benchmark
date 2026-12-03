@@ -1,0 +1,29 @@
+{
+  "time_utc": "2026-12-03T09:18:12.894452+00:00",
+  "generation_pid": 1719184,
+  "service_pid": 1719234,
+  "processes": "    PID    PPID STAT     ELAPSED     TIME   RSS COMMAND\n1719349 1719234 R          09:43 00:03:55 3764756 /usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-allctime3/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /var/tmp/kprog-worktrees/kprog-allctime3/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-allctime3/vendor/libbpf/src --sysroot=/var/tmp/kprog-worktrees/kprog-allctime3/.cache/qemu-arm64-root -I /var/tmp/kprog-worktrees/kprog-allctime3/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/allctime3/large/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-013d26ef95100fc6da18b112a328f1c2672eee42c30e9ecb0e533ac30223e755-8h2gmak0/generated/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/allctime3/large/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-013d26ef95100fc6da18b112a328f1c2672eee42c30e9ecb0e533ac30223e755-8h2gmak0/generated/trusted_arm64.bpf.frontend.bc\n",
+  "production_commit": "c48aec208e",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-allctime3",
+  "baseline_counts": {
+    "bcc": {
+      "accepted": 5,
+      "refused": 0
+    },
+    "tetragon": {
+      "accepted": 0,
+      "refused": 1
+    }
+  },
+  "new_load_counts": {
+    "bcc": {
+      "accepted": 5,
+      "refused": 0
+    },
+    "tetragon": {
+      "accepted": 0,
+      "refused": 0
+    }
+  },
+  "state": "Production candidate committed; full post-7d0EC6 generation active; pending load and land."
+}
