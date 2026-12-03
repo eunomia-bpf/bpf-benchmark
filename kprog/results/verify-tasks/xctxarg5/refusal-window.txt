@@ -1,0 +1,37 @@
+800: (56) if w1 != 0x0 goto pc+4      ; R1=1
+805: (79) r1 = *(u64 *)(r6 +0)        ; R1=scalar() R6=map_value(map=event_data_map,ks=4,vs=32536,off=177,smin=smin32=0,smax=umax=smax32=umax32=31936,var_off=(0x0; 0x7fff))
+806: (b4) w2 = 1                      ; R2=1
+807: (56) if w2 != 0x0 goto pc+56     ; R2=1
+864: (07) r1 += 16384                 ; R1=scalar()
+865: (7b) *(u64 *)(r6 +0) = r1        ; R1=scalar() R6=map_value(map=event_data_map,ks=4,vs=32536,off=177,smin=smin32=0,smax=umax=smax32=umax32=31936,var_off=(0x0; 0x7fff))
+866: (b7) r2 = 0                      ; R2=0
+867: (b4) w1 = 0                      ; R1=0
+868: (18) r3 = 0xffff8d4f84506130     ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=104)
+870: (79) r5 = *(u64 *)(r3 +24)       ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=104) R5=scalar()
+871: (79) r3 = *(u64 *)(r10 -16)      ; R3=0x99999999010c0 R10=fp0 fp-16=0x99999999010c0
+872: (57) r3 &= 61440                 ; R3=4096
+873: (15) if r3 == 0x0 goto pc+7      ; R3=4096
+874: (79) r3 = *(u64 *)(r10 -16)      ; R3=0x99999999010c0 R10=fp0 fp-16=0x99999999010c0
+875: (57) r3 &= 57344                 ; R3=0
+876: (25) if r3 > 0x9fff goto pc+4    ; R3=0
+877: (79) r1 = *(u64 *)(r10 -16)      ; R1=0x99999999010c0 R10=fp0 fp-16=0x99999999010c0
+878: (79) r2 = *(u64 *)(r10 -40)      ; R2=ctx() R10=fp0 fp-40=ctx()
+879: (74) w1 >>= 12                   ; R1=0x99901
+880: (54) w1 &= 15                    ; R1=1
+881: (16) if w1 == 0x0 goto pc+4      ; R1=1
+882: (b4) w3 = 0                      ; R3=0
+883: (16) if w1 == 0x9 goto pc+4      ; R1=1
+884: (bc) w3 = w1                     ; R1=1 R3=1
+885: (05) goto pc+2
+888: (bc) w1 = w3                     ; R1=1 R3=1
+889: (54) w1 &= 255                   ; R1=1
+890: (bf) r0 = r2                     ; R0=ctx() R2=ctx()
+891: (56) if w1 != 0x4 goto pc+4      ; R1=1
+896: (79) r5 = *(u64 *)(r10 -112)     ; R5=ctx() R10=fp0 fp-112=ctx()
+897: (bf) r1 = r5                     ; R1=ctx() R5=ctx()
+898: (1d) if r0 == r5 goto pc+1
+The sequence of 65537 jumps is too complex.
+verification time 7946088 usec
+stack depth 176
+processed 2842427 insns (limit 16777216) max_states_per_insn 10 total_states 43421 peak_states 42627 mark_read 0
+

@@ -1,0 +1,134 @@
+frontend 440-452:
+440:   %180 = load volatile i64, ptr @kprog_unspecified_input, align 8, !dbg !915, !tbaa !829
+441:   %181 = trunc i64 %180 to i8, !dbg !915
+442:   store i8 %181, ptr %179, align 1, !dbg !915, !tbaa !885
+443:   br label %182, !dbg !915
+444: 
+445: 182:                                              ; preds = %175, %177, %128
+446:   store volatile ptr %0, ptr %24, align 8, !dbg !915, !tbaa !792
+447:   %183 = load volatile i64, ptr %21, align 8, !dbg !915, !tbaa !829
+448:   %184 = and i64 %183, -61441, !dbg !915
+449:   %185 = or disjoint i64 %184, 4096, !dbg !915
+450:   store volatile i64 %185, ptr %21, align 8, !dbg !915, !tbaa !829
+451:   call void @llvm.dbg.label(metadata !464), !dbg !917
+452:   %186 = tail call i64 asm sideeffect "", "=r,0"(i64 36) #4, !dbg !918, !srcloc !916
+frontend 3678-3796:
+3678:   %1793 = shl nuw nsw i64 %1792, 16, !dbg !1484
+3679:   %1794 = or disjoint i64 %1789, %1793, !dbg !1484
+3680:   %1795 = getelementptr i8, ptr %1784, i64 3, !dbg !1484
+3681:   %1796 = load i8, ptr %1795, align 1, !dbg !1484, !tbaa !885
+3682:   %1797 = zext i8 %1796 to i64, !dbg !1484
+3683:   %1798 = shl nuw nsw i64 %1797, 24, !dbg !1484
+3684:   %1799 = or disjoint i64 %1794, %1798, !dbg !1484
+3685:   %1800 = getelementptr i8, ptr %1784, i64 4, !dbg !1484
+3686:   %1801 = load i8, ptr %1800, align 1, !dbg !1484, !tbaa !885
+3687:   %1802 = zext i8 %1801 to i64, !dbg !1484
+3688:   %1803 = shl nuw nsw i64 %1802, 32, !dbg !1484
+3689:   %1804 = or disjoint i64 %1799, %1803, !dbg !1484
+3690:   %1805 = getelementptr i8, ptr %1784, i64 5, !dbg !1484
+3691:   %1806 = load i8, ptr %1805, align 1, !dbg !1484, !tbaa !885
+3692:   %1807 = zext i8 %1806 to i64, !dbg !1484
+3693:   %1808 = shl nuw nsw i64 %1807, 40, !dbg !1484
+3694:   %1809 = or i64 %1804, %1808, !dbg !1484
+3695:   %1810 = getelementptr i8, ptr %1784, i64 6, !dbg !1484
+3696:   %1811 = load i8, ptr %1810, align 1, !dbg !1484, !tbaa !885
+3697:   %1812 = zext i8 %1811 to i64, !dbg !1484
+3698:   %1813 = shl nuw nsw i64 %1812, 48, !dbg !1484
+3699:   %1814 = or i64 %1809, %1813, !dbg !1484
+3700:   %1815 = getelementptr i8, ptr %1784, i64 7, !dbg !1484
+3701:   %1816 = load i8, ptr %1815, align 1, !dbg !1484, !tbaa !885
+3702:   %1817 = zext i8 %1816 to i64, !dbg !1484
+3703:   %1818 = shl nuw i64 %1817, 56, !dbg !1484
+3704:   %1819 = or i64 %1814, %1818, !dbg !1484
+3705:   br label %1820, !dbg !1484
+3706: 
+3707: 1820:                                             ; preds = %1780, %1776
+3708:   %1821 = phi i64 [ %1779, %1776 ], [ %1819, %1780 ], !dbg !1484
+3709:   %1822 = icmp ugt i64 %1773, -9223372036854775705, !dbg !1484
+3710:   br i1 %1822, label %1823, label %1825, !dbg !1484
+3711: 
+3712: 1823:                                             ; preds = %1820
+3713:   %1824 = load volatile i64, ptr @kprog_unspecified_input, align 8, !dbg !1484, !tbaa !829
+3714:   call void @llvm.dbg.value(metadata i64 %1824, metadata !929, metadata !DIExpression()), !dbg !1487
+3715:   call void @llvm.dbg.value(metadata i8 8, metadata !934, metadata !DIExpression()), !dbg !1487
+3716:   br label %1825, !dbg !1484
+3717: 
+3718: 1825:                                             ; preds = %1823, %1820
+3719:   %1826 = phi i64 [ %1824, %1823 ], [ %1821, %1820 ], !dbg !1484
+3720:   %1827 = load volatile i64, ptr %21, align 8, !dbg !1484, !tbaa !829
+3721:   %1828 = and i64 %1827, 61440, !dbg !1484
+3722:   %1829 = icmp eq i64 %1828, 0, !dbg !1484
+3723:   br i1 %1829, label %1840, label %1830, !dbg !1484
+3724: 
+3725: 1830:                                             ; preds = %1825
+3726:   %1831 = load volatile i64, ptr %21, align 8, !dbg !1484, !tbaa !829
+3727:   %1832 = and i64 %1831, 57344, !dbg !1484
+3728:   %1833 = icmp ult i64 %1832, 40960, !dbg !1484
+3729:   br i1 %1833, label %1834, label %1840, !dbg !1484
+3730: 
+3731: 1834:                                             ; preds = %1830
+3732:   %1835 = load volatile i64, ptr %21, align 8, !dbg !1484, !tbaa !829
+3733:   %1836 = lshr i64 %1835, 12, !dbg !1484
+3734:   %1837 = trunc i64 %1836 to i8, !dbg !1484
+3735:   %1838 = and i8 %1837, 15, !dbg !1484
+3736:   %1839 = load volatile ptr, ptr %24, align 8, !dbg !1484, !tbaa !792
+3737:   br label %1840, !dbg !1484
+3738: 
+3739: 1840:                                             ; preds = %1834, %1830, %1825
+3740:   %1841 = phi i8 [ %1838, %1834 ], [ 0, %1830 ], [ 0, %1825 ], !dbg !1484
+3741:   %1842 = phi ptr [ %1839, %1834 ], [ null, %1830 ], [ null, %1825 ], !dbg !1484
+3742:   %1843 = icmp eq i8 %1841, 0, !dbg !1484
+3743:   br i1 %1843, label %1847, label %1844, !dbg !1484
+3744: 
+3745: 1844:                                             ; preds = %1840
+3746:   %1845 = icmp eq i8 %1841, 9, !dbg !1484
+3747:   %1846 = select i1 %1845, i8 0, i8 %1841, !dbg !1484
+3748:   tail call void @llvm.dbg.value(metadata ptr %1842, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 896, 64)), !dbg !774
+3749:   tail call void @llvm.dbg.value(metadata i8 %1846, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 960, 8)), !dbg !774
+3750:   br label %1849, !dbg !1484
+3751: 
+3752: 1847:                                             ; preds = %1840
+3753:   %1848 = inttoptr i64 %1826 to ptr, !dbg !1484
+3754:   tail call void @llvm.dbg.value(metadata ptr %1848, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 896, 64)), !dbg !774
+3755:   tail call void @llvm.dbg.value(metadata i8 0, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 960, 8)), !dbg !774
+3756:   br label %1849, !dbg !1484
+3757: 
+3758: 1849:                                             ; preds = %1847, %1844
+3759:   %1850 = phi i8 [ 0, %1847 ], [ %1846, %1844 ], !dbg !1484
+3760:   %1851 = phi ptr [ %1848, %1847 ], [ %1842, %1844 ], !dbg !1484
+3761:   tail call void @llvm.dbg.value(metadata ptr %1851, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 896, 64)), !dbg !774
+3762:   tail call void @llvm.dbg.value(metadata i8 %1850, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 960, 8)), !dbg !774
+3763:   call void @llvm.dbg.label(metadata !633), !dbg !1489
+3764:   tail call void @llvm.dbg.value(metadata ptr @file_writes, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 768, 64)), !dbg !774
+3765:   tail call void @llvm.dbg.value(metadata i8 5, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 832, 8)), !dbg !774
+3766:   call void @llvm.dbg.label(metadata !634), !dbg !1490
+3767:   tail call void @llvm.dbg.value(metadata ptr %327, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 128, 64)), !dbg !774
+3768:   tail call void @llvm.dbg.value(metadata i8 6, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 192, 8)), !dbg !774
+3769:   call void @llvm.dbg.label(metadata !635), !dbg !1491
+3770:   %1852 = icmp ne i8 %1850, 4, !dbg !1492
+3771:   br i1 %1852, label %1857, label %1853, !dbg !1492
+3772: 
+3773: 1853:                                             ; preds = %1849
+3774:   %1854 = ptrtoint ptr %1851 to i64, !dbg !1492
+3775:   %1855 = call i64 asm sideeffect "", "=r,0"(i64 %1854) #4, !dbg !1492, !srcloc !1493
+3776:   %1856 = call ptr asm sideeffect "$0 += $1", "=r,r,0"(i64 %1855, ptr inttoptr (i64 add (i64 ptrtoint (ptr @__x86_sim_stack_arena to i64), i64 104) to ptr)) #4, !dbg !1492, !srcloc !1494
+3777:   br label %1857, !dbg !1492
+3778: 
+3779: 1857:                                             ; preds = %1853, %1849
+3780:   %1858 = phi ptr [ %1856, %1853 ], [ %1851, %1849 ], !dbg !1492
+3781:   %1859 = icmp eq ptr %1858, %0, !dbg !1492
+3782:   %1860 = or i1 %1852, %1859, !dbg !1492
+3783:   %1861 = select i1 %1859, ptr %0, ptr %1851, !dbg !1492
+3784:   br i1 %1860, label %1866, label %1862, !dbg !1492
+3785: 
+3786: 1862:                                             ; preds = %1857
+3787:   %1863 = ptrtoint ptr %1851 to i64, !dbg !1492
+3788:   %1864 = call i64 asm sideeffect "", "=r,0"(i64 %1863) #4, !dbg !1492, !srcloc !1495
+3789:   %1865 = call ptr asm sideeffect "$0 += $1", "=r,r,0"(i64 %1864, ptr inttoptr (i64 add (i64 ptrtoint (ptr @__x86_sim_stack_arena to i64), i64 104) to ptr)) #4, !dbg !1492, !srcloc !1496
+3790:   br label %1866, !dbg !1492
+3791: 
+3792: 1866:                                             ; preds = %1857, %1862
+3793:   %1867 = phi ptr [ %1865, %1862 ], [ %1861, %1857 ], !dbg !1492
+3794:   %1868 = call i64 inttoptr (i64 25 to ptr)(ptr noundef %1867, ptr noundef nonnull @file_writes, i64 noundef %1770, ptr noundef nonnull %327, i64 noundef %1772) #4, !dbg !1492
+3795:   tail call void @llvm.dbg.value(metadata i64 %1868, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 0, 64)), !dbg !774
+3796:   tail call void @llvm.dbg.value(metadata i8 0, metadata !342, metadata !DIExpression(DW_OP_LLVM_fragment, 64, 8)), !dbg !774
