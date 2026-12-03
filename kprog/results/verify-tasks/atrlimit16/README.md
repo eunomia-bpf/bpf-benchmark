@@ -72,8 +72,8 @@ is inferred from the shared local copy instructions.
 The missing compile-time contract conjunct remains unresolved; this step
 does not classify either exploration-limit refusal as P-side.
 Start from contract_ir.py, source-render.patch, extract_ir.py and both
-post-*-p-bound.txt files. Recreate a task worktree at the recorded source
-base plus the saved nonalias patch. Run the source-only marker compilation
+post-*-p-bound.txt files. Create a fresh task worktree at current master, compare its generator
+against the recorded source base, and apply the saved nonalias patch if needed. Run the source-only marker compilation
 on a resource assignment that can complete it, or use a lower-memory
 LLVM inspection pipeline. The immediate output to inspect is the
 copy_contract_5018 inline-assembly call and its bound/source-tag/dest-tag
