@@ -1,0 +1,478 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index d94b7d052d..1f77a8ef45 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -206,7 +206,7 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
+ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+ /* The caller proves the length contract and the checker checks the complete
+  * destination extent. Each byte retains its independent native fault choice. */
+-static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
++__attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+     __u64 source, __u64 bound)
+ {
+@@ -254,7 +254,6 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+             if (__a64_fault_tag == ARM64_SIM_TAG_MAP_VALUE) { \
+                 void *__a64_fault_pointer; \
+                 ARM64_SIM_L_READ_REG_PTR_INTO(__a64_fault_pointer, (BASE)); \
+-                ARM64_SIM_L_ADDRESS_OPACITY(__a64_fault_pointer); \
+                 __a64_fault_result = __a64_fault_pointer == (void *)0; \
+             } else if (__a64_fault_tag != ARM64_SIM_TAG_STACK && \
+                 __a64_fault_tag != ARM64_SIM_TAG_RELOC_ADDR && \
+@@ -592,6 +591,14 @@ do { \
+    ARM64_SIM_L_READ_REG_INTO(__a64_read_result, REG); \
+    __a64_read_result; })
+ 
++/* Materialize a W value with ALU32 so scalar bounds survive widening. */
++#if defined(__bpf__) && !defined(__COMPCERT__)
++#define ARM64_SIM_L_TRUNC32(VALUE) \
++    ({ __u32 __a64_word=(VALUE); asm volatile("%0 = %0" : "+w"(__a64_word)); (__u64)__a64_word; })
++#else
++#define ARM64_SIM_L_TRUNC32(VALUE) ((__u64)(__u32)(VALUE))
++#endif
++
+ #define ARM64_SIM_L_WRITE_REG_WIDTH(REG, VALUE, WIDTH) \
+ 	do { __s64 __a64_write_old_sp=__a64_sp;  const __u64 __a64_l_reg = (REG); \
+ 	     __u64 __a64_l_next = KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); \
+@@ -2947,11 +2954,11 @@ do { \
+ 		goto LABEL;                                                \
+ 	} while (0)
+ 
+-/* Keep the native condition and fallthrough with a long-distance BPF edge. */
++/* Preserve the native conditional backedge with its exit as fallthrough. */
+ #if defined(__bpf__) || defined(__BPF__)
+ #define ARM64_SIM_A64_JCC_BACKWARD(COND, LABEL, ID) \
+     do { \
+-        asm goto("if %0 == 0 goto +1\n\tgotol %l1" \
++        asm goto("if %0 != 0 goto %l1" \
+                  : : "r"((__u64)!!ARM64_SIM_L_EVAL_COND(COND)) : : LABEL); \
+     } while (0)
+ #else
+@@ -2971,8 +2978,8 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+ 	do {                                                               \
+ 		if (KPROG_ARM64_BRANCH_BACKWARD((CURRENT), (TARGET))) {                                \
+ 			ARM64_SIM_A64_JCC_BACKWARD((COND), LABEL, ID);     \
+-		} else {                  \
+-			ARM64_SIM_A64_JCC_BACKWARD((COND), LABEL, ID);     \
++		} else if (ARM64_SIM_L_EVAL_COND(COND)) {                  \
++			ARM64_SIM_A64_JMP((CURRENT), (TARGET), LABEL);     \
+ 		}                                                          \
+ 	} while (0)
+ 
+@@ -2982,6 +2989,10 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+ /* Adjacent CMP and conditional branch, with no intervening incoming edge.
+  * Preserve NZCV and compare the original operands so their ranges survive. */
+ #define ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL) \
++    ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, (void)0)
++
++/* Capture CMP before an intervening flag-preserving register assignment. */
++#define ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, EFFECT) \
+     do { \
+         const __u8 __a64_cmp_width = (WIDTH); \
+         __u64 __a64_cmp_lhs = ARM64_SIM_L_READ_REG(LHS); \
+@@ -2990,50 +3001,31 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+                 ARM64_SIM_L_SHIFT(AUX), __a64_cmp_width)); \
+         ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
+         if (__a64_cmp_width == ARM64_WIDTH_32) { \
+-            if ((COND) == ARM64_COND_EQ) { \
+-                if ((__u32)__a64_cmp_lhs == (__u32)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_NE) { \
+-                if ((__u32)__a64_cmp_lhs != (__u32)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_CC) { \
+-                if ((__u32)__a64_cmp_lhs < (__u32)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_GE) { \
+-                if ((__s32)__a64_cmp_lhs >= (__s32)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_LT) { \
+-                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_LE) { \
+-                if ((__s32)__a64_cmp_lhs <= (__s32)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_HI) { \
+-                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) goto LABEL; \
++            if ((COND) == ARM64_COND_HI) { \
++                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_CS) { \
+-                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) goto LABEL; \
++                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LS) { \
+-                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) goto LABEL; \
++                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++            } else if ((COND) == ARM64_COND_LT) { \
++                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else { \
+-                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) goto LABEL; \
++                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } \
+         } else if (__a64_cmp_width == ARM64_WIDTH_64) { \
+-            if ((COND) == ARM64_COND_EQ) { \
+-                if ((__u64)__a64_cmp_lhs == (__u64)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_NE) { \
+-                if ((__u64)__a64_cmp_lhs != (__u64)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_CC) { \
+-                if ((__u64)__a64_cmp_lhs < (__u64)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_GE) { \
+-                if ((__s64)__a64_cmp_lhs >= (__s64)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_LT) { \
+-                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_LE) { \
+-                if ((__s64)__a64_cmp_lhs <= (__s64)__a64_cmp_rhs) goto LABEL; \
+-            } else if ((COND) == ARM64_COND_HI) { \
+-                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) goto LABEL; \
++            if ((COND) == ARM64_COND_HI) { \
++                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_CS) { \
+-                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) goto LABEL; \
++                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LS) { \
+-                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) goto LABEL; \
++                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++            } else if ((COND) == ARM64_COND_LT) { \
++                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else { \
+-                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) goto LABEL; \
++                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } \
+         } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
++        EFFECT; \
+     } while (0)
+ 
+ /* The existing CMP tests a high-bit slice of a distinct source W register.
+@@ -3042,7 +3034,7 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+     do { \
+         ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(LHS), (IMM), ARM64_WIDTH_32); \
+         __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE); \
+-        if ((COND) == ARM64_COND_HI || (COND) == ARM64_COND_CS) { \
++        if ((COND) == ARM64_COND_HI) { \
+             if (__a64_cmp_original > (LIMIT)) goto LABEL; \
+         } else { \
+             if (__a64_cmp_original <= (LIMIT)) goto LABEL; \
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index bb139fb4f5..b4ccf1f7cb 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -902,6 +902,19 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
+         register = reg_const(insn.operands[0]) if insn.operands else "ARM64_X30"
+         lines.append(f"\tARM64_SIM_A64_RET_TO({register}, ARM64_SIM_RET_CASES_{insn.addr:x});")
+         return
++    if op == "orr" and insn.operands[2].startswith("#") and reg_width(insn.operands[0]) == 4:
++        # Clear the immediate's bits before adding them: exactly the same OR,
++        # while the checker retains the incoming upper bound across the AND.
++        # The empty tied-register barrier keeps LLVM from folding it back.
++        mask = parse_imm(insn.operands[2]) & 0xffffffff
++        lines.extend([
++            "\t{",
++            f"\t\t__u64 __a64_or = ARM64_SIM_L_READ_REG({reg_const(insn.operands[1])}) & {0xffffffff ^ mask}ULL;",
++            "\t\tARM64_SIM_L_ADDRESS_OPACITY(__a64_or);",
++            f"\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(insn.operands[0])}, __a64_or + {mask}ULL, ARM64_WIDTH_32);",
++            "\t}",
++        ])
++        return
+     enc = encode(insn, rodata_idents, reloc_idents)
+     lines.append(
+         f"\tARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, "
+@@ -916,6 +929,33 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
+         lines.append(f"\tgoto {label(insn.addr + 4)};")
+ 
+ 
++
++def csel_signed_min(insns: list[NativeInsn], index: int, incoming: set[int]):
++    """Recover an unchanged W comparison feeding a scalar LT select."""
++    select = insns[index]
++    if (select.mnemonic != "csel" or select.operands[3] != "lt"
++            or reg_width(select.operands[0]) != 4
++            or reg_width(select.operands[1]) != 4):
++        return None
++    source = reg_const(select.operands[1])
++    for previous in reversed(insns[:index]):
++        if select.addr in incoming:
++            return None
++        if previous.mnemonic == "cmp":
++            args = previous.operands
++            if (reg_width(args[0]) == 4 and reg_const(args[0]) == source
++                    and len(args) == 2 and args[1].startswith("#")):
++                return parse_imm(args[1]) & 0xffffffff
++            return None
++        # These register-only operations preserve NZCV and have one destination.
++        if (previous.mnemonic not in {"mov", "movk", "and", "orr", "eor", "bic",
++                                     "add", "sub", "lsl", "lsr", "asr"}
++                or reg_const(previous.operands[0]) == source):
++            return None
++        select = previous
++    return None
++
++
+ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[int | None]],
+                              contexts=None, joined=False, start=0):
+     """Track an entry headlen guard through independent instructions.
+@@ -929,7 +969,6 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+     comparison = None
+     guard = None
+     success = None
+-    data_register = None
+     by_addr = {i.addr: n for n, i in enumerate(insns)}
+     index, path = start, []
+     while index < len(insns):
+@@ -949,20 +988,10 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+                     return None
+                 index = by_addr[branch_target(args[0])]
+                 continue
+-        if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo", "b.hi", "b.ne"}:
++        if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo"}:
+             if comparison is None or (not joined and branch_target(args[0]) <= insn.addr):
+                 return None
+-            if op in {"b.hi", "b.ne"} and (data_register is None or not isinstance(comparison, int)):
+-                return None
+-            if isinstance(comparison, str) and (index < 2 or insns[index - 2].mnemonic != "cmp"):
+-                return None
+-            at_least = op in {"b.cs", "b.hs", "b.hi"}
+-            if op == "b.hi":
+-                comparison += 1
+-            if data_register is not None:
+-                if index < 2 or insns[index - 2].mnemonic != "cmp":
+-                    return None
+-                return (insn.addr, comparison, at_least, insn.addr, data_register, ()) if joined else None
++            at_least = op in {"b.cs", "b.hs"}
+             success = branch_target(args[0]) if at_least else insn.addr + 4
+             # Neither a branch/return nor failure-path fallthrough may enter
+             # the successful path without executing the native length guard.
+@@ -979,24 +1008,19 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+                 index = by_addr[success]
+             continue
+         if op not in {"adr", "adrp", "mov", "movk", "add", "sub", "cmp",
+-                      "ldr", "ldrb", "ldur", "ldp", "str", "strh", "stur", "stp", "and", "cbz", "cbnz"}:
++                      "ldr", "ldur", "ldp", "str", "stur", "stp"}:
+             return None
+         memory = next((parse_mem(args, n) for n, a in enumerate(args) if a.startswith("[")), None)
+         if memory is not None:
+             if memory.flags:
+                 return None
+-            if op in {"str", "strh", "stur", "stp"}:
+-                width = 2 if op == "strh" else 8 if args[0].startswith("x") else 4
++            if op in {"str", "stur", "stp"}:
++                width = 8 if args[0].startswith("x") else 4
+                 width *= 2 if op == "stp" else 1
+                 if memory.index != "ARM64_REG_NONE" or not (
+                         memory.base == "ARM64_SP" or
+-                        memory.base in contexts and (48 <= memory.offset and memory.offset + width <= 68
+-                                                    or memory.offset == 134 and width == 2)):
++                        memory.base in contexts and 48 <= memory.offset and memory.offset + width <= 68):
+                     return None
+-            if (guard is None and op == "ldr" and args[0].startswith("x") and
+-                    memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+-                               for base in contexts}):
+-                data_register = reg_const(args[0])
+             if (guard is not None and op == "ldr" and args[0].startswith("x") and
+                     memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+                                for base in contexts}):
+@@ -1013,15 +1037,13 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+             result = ("headlen",)
+         elif op == "cmp":
+             comparison = (parse_imm(args[1]) if len(args) == 2 and
+-                          values.get(args[0]) == "headlen" and args[1].startswith("#") else
+-                          f"(__u32)ARM64_SIM_L_READ_REG({reg_const(args[1])})" if
+-                          len(args) == 2 and values.get(args[0]) == "headlen" and args[1].startswith("w") else None)
+-            if isinstance(comparison, int) and not 0 < comparison < 2**32:
++                          values.get(args[0]) == "headlen" and args[1].startswith("#") else None)
++            if comparison is not None and not 0 < comparison < 2**32:
+                 return None
+         copied_context = (op == "mov" and len(args) == 2 and
+                           args[0].startswith("x") and args[1].startswith("x") and
+                           reg_const(args[1]) in contexts)
+-        if op not in {"str", "strh", "stur", "stp", "cmp", "cbz", "cbnz"}:
++        if op not in {"str", "stur", "stp", "cmp"}:
+             writes = args[:2] if op == "ldp" else args[:1]
+             for register in writes:
+                 if register in {"sp", "wsp"} and not (
+@@ -1029,10 +1051,6 @@ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[in
+                         args[2].startswith("#") and parse_imm(args[2]) >= 0):
+                     return None
+                 if re.fullmatch(r"[xw](?:[0-9]|[12][0-9]|30)", register):
+-                    if data_register == reg_const(register) and not (
+-                            op == "ldr" and register.startswith("x") and
+-                            memory in {MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0) for base in contexts}):
+-                        data_register = None
+                     contexts.discard(reg_const(register))
+                     values.pop("w" + register[1:], None)
+             if copied_context:
+@@ -1107,15 +1125,6 @@ def skb_headlen_guards(insns, incoming, indirect):
+         guard = entry_skb_headlen_branch(insns, entries, contexts[i.addr], joined=True, start=n)
+         if guard is not None:
+             candidates.append(guard)
+-            branch = by_addr[guard[0]]
+-            following_branch = by_addr.get(following.get(branch.addr))
+-            # HI falls through with headlen <= N. The following NE leaves
+-            # exactly N bytes on its fallthrough, using the same NZCV flags.
+-            if (guard[0] == guard[3] and branch.mnemonic == "b.hi" and
+-                    following_branch is not None and following_branch.mnemonic == "b.ne" and
+-                    not incoming.get(following_branch.addr)):
+-                candidates.append((following_branch.addr, guard[1] - 1, False,
+-                                   following_branch.addr, guard[4], ()))
+     # A shared data reload may have multiple guarded predecessors. Remove a
+     # candidate if any edge into its suffix has no matching successful guard.
+     # Repeat because removing one path can uncover an unchecked join entry.
+@@ -1334,8 +1343,6 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+             if insn.addr in branches:
+                 guard = branches[insn.addr]
+                 size, at_least = guard[1:3]
+-                bound = f"{size}ULL" if isinstance(size, int) else f"({size})"
+-                preloaded = guard[0] == guard[3]
+                 data = f"__a64_guard_data_{guard[3]:x}"
+                 # Keep the bounded pointer until the native data load, while
+                 # emitting every intervening native instruction in order.
+@@ -1347,12 +1354,10 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                     "\t/* Existing native headlen guard and its successful data load. */",
+                     "\t{",
+                     "\t\t__u64 __a64_guard_end;",
+-                    (f"\t\t{data} = (__u64)(long)ARM64_SIM_L_READ_REG_PTR({guard[4]});" if preloaded else
+-                    f"\t\tARM64_SIM_L_SKB_FIELD_INTO({data}, ctx, data);"),
++                    f"\t\tARM64_SIM_L_SKB_FIELD_INTO({data}, ctx, data);",
+                     "\t\tARM64_SIM_L_SKB_FIELD_INTO(__a64_guard_end, ctx, data_end);",
+-                    f"\t\tif ({failed} || {data} + {bound} > __a64_guard_end) "
++                    f"\t\tif ({failed} || {data} + {size}ULL > __a64_guard_end) "
+                     f"goto {label(failed_addr)};",
+-                    *([f"\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({guard[4]}, (void *)(long){data}, ARM64_SIM_TAG_PACKET);"] if preloaded else []),
+                     f"\t\tgoto {label(success_addr)};",
+                     "\t}",
+                 ])
+@@ -1481,6 +1486,28 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                   '    }'])
+                     fused.add(branch.addr)
+                     continue
++            if insn.mnemonic == 'cmp' and index + 2 < len(insns):
++                move, branch = insns[index + 1:index + 3]
++                if (move.mnemonic == 'mov' and not move.operands[1].startswith('#')
++                        and branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'}
++                        and move.addr not in incoming and branch.addr not in incoming):
++                    enc = encode(insn, rodata_idents, reloc_idents)
++                    effect = []
++                    append_insn(effect, move, all_addrs, next_by_addr.get(move.addr),
++                                targets_by_addr.get(move.addr), rodata_idents, reloc_idents)
++                    # A register MOV preserves NZCV. Capture both CMP operands
++                    # before emitting it, including when it overwrites either.
++                    lines.extend([
++                        f"\t/* 0x{insn.addr:x}: CMP across a flag-preserving MOV. */",
++                        f"\tARM64_SIM_A64_CMP_BRANCH_AFTER({enc.op}, {enc.dst}, {enc.src}, "
++                        f"{enc.width}, {enc.aux}, {enc.imm}, "
++                        f"{COND[branch.mnemonic[2:]]}, "
++                        f"{label(branch_target(branch.operands[0]))},",
++                        *effect,
++                        "\t);",
++                    ])
++                    fused.update((move.addr, branch.addr))
++                    continue
+             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
+                 branch = insns[index + 1]
+                 # Power-of-two CS bounds retain the existing flag lowering:
+@@ -1488,8 +1515,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                 cs_limit = (parse_imm(insn.operands[1])
+                             if branch.mnemonic in {'b.hs', 'b.cs'} and
+                             insn.operands[1].startswith('#') else 0)
+-                if (branch.mnemonic in {'b.eq', 'b.ne', 'b.cc', 'b.lo', 'b.hi', 'b.ls',
+-                                       'b.ge', 'b.lt', 'b.gt', 'b.le'} or
++                if (branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'} or
+                         cs_limit > 0 and cs_limit & (cs_limit - 1)) and branch.addr not in incoming:
+                     enc = encode(insn, rodata_idents, reloc_idents)
+                     # Compare a high-bit slice by its equivalent bound on
+@@ -1507,11 +1533,10 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                             if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
+                                     (shift.mnemonic == 'ubfx' and
+                                      parse_imm(shift.operands[3]) == 32 - amount)):
+-                                adjust = int(branch.mnemonic in {'b.hi', 'b.ls'})
+-                                limit = ((parse_imm(insn.operands[1]) + adjust) << amount) - 1
++                                limit = ((parse_imm(insn.operands[1]) + 1) << amount) - 1
+                                 if 0 < amount < 32 and 0 <= limit < (1 << 32):
+                                     range_source = (reg_const(shift.operands[1]), limit)
+-                    if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls', 'b.cs', 'b.hs', 'b.cc', 'b.lo'}:
++                    if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls'}:
+                         source, limit = range_source
+                         lines.extend([f'{label(branch.addr)}:',
+                                       f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
+@@ -1528,6 +1553,21 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                   f'{label(branch_target(branch.operands[0]))});'])
+                     fused.add(branch.addr)
+                     continue
++            limit = csel_signed_min(insns, index, incoming)
++            if limit is not None:
++                dst, lhs, rhs = map(reg_const, insn.operands[:3])
++                lines.extend([
++                    f"\t/* 0x{insn.addr:x}: unchanged signed CMP operand and CSEL. */",
++                    "\t{",
++                    f"\t\t__u32 __a64_min = (__u32)ARM64_SIM_L_READ_REG({lhs});",
++                    f"\t\t__u32 __a64_other = (__u32)ARM64_SIM_L_READ_REG({rhs});",
++                    f"\t\tif ((__s32)__a64_min < (__s32){limit}U) {{",
++                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_TRUNC32(__a64_min), ARM64_WIDTH_32);",
++                    "\t\t} else",
++                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, __a64_other, ARM64_WIDTH_32);",
++                    "\t}",
++                ])
++                continue
+             append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
+                         targets_by_addr.get(insn.addr),
+                         rodata_idents, reloc_idents)
+diff --git a/kprog/arm64/trusted_specializer.py b/kprog/arm64/trusted_specializer.py
+index 26e0be8e67..ecfc25b2c3 100644
+--- a/kprog/arm64/trusted_specializer.py
++++ b/kprog/arm64/trusted_specializer.py
+@@ -27,7 +27,6 @@ _SPEC.loader.exec_module(gen)
+ sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
+ from inline_scalar import pid_source
+ from inline_array import lookup_source, dynamic_lookup_source
+-from x86.whole_word_spills import prefer_loop_exit_fallthrough
+ 
+ def b_flags(*, sysroot=None) -> list:
+     """The B compile flags shared by generation and the checked native leg."""
+@@ -44,37 +43,6 @@ def b_flags(*, sysroot=None) -> list:
+     return flags
+ 
+ 
+-
+-def compile_simulator_backend(clang, source, lowered, obj, run, compiler_state):
+-    """Order B loop exits without changing predicates or control-flow edges."""
+-    def tool(command, output):
+-        if compiler_state is None:
+-            run(command)
+-        else:
+-            run([sys.executable, ROOT / "kprog/trusted_compile.py", "exec",
+-                 "--state", compiler_state, "--output", output, "--", *command])
+-
+-    before, ordered = source.with_suffix(".before.mir"), source.with_suffix(".ordered.mir")
+-    tool([clang, *b_flags(), "-c", lowered, "-mllvm",
+-          "-stop-before=prologepilog", "-o", before], before)
+-    documents = before.read_text().split("\n---\n")
+-    changes = []
+-    for index, document in enumerate(documents):
+-        if "body:             |" not in document:
+-            continue
+-        documents[index], layout = prefer_loop_exit_fallthrough(document)
+-        if layout:
+-            changes.append(dict(document=index, loop_exit_layout=layout))
+-    ordered.write_text("\n---\n".join(documents))
+-    llc = shutil.which("llc-18") or str(ROOT / "llc-18")
+-    if compiler_state is not None:
+-        llc = "llc-18"  # Resolved by the host broker.
+-    tool([llc, "-O2", "-march=bpf", "-mcpu=v4", "-bpf-stack-size=4096",
+-          "-basic-block-sections=labels", "-start-before=prologepilog",
+-          "-filetype=obj", ordered, "-o", obj], obj)
+-    return changes
+-
+-
+ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+                output_dir: Path, native_link: Path, *, bounds_compiler=None) -> dict:
+     """Generate fresh simulator source and objects in the worker job directory."""
+@@ -121,11 +89,15 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+     lowered = source.with_suffix(".bounds.bc")
+     run([bounds_compiler or packet_bounds_compiler(), frontend, "-o", lowered,
+          "--stack-arena", "union.anon"])
+-    layout = compile_simulator_backend(clang, source, lowered, obj, run, compiler_state)
++    if compiler_state is None:
++        run([clang, *b_flags(), "-c", lowered, "-o", obj])
++    else:
++        run([sys.executable, ROOT / "kprog/trusted_compile.py", "submit",
++             "--state", compiler_state, "--source", lowered, "--output", obj, "--arch", "arm64"])
+     result = dict(native_object=str(native), native_proof_object=str(native_proof),
+         simulator_object=str(obj), simulator_program=name + "_arm64_sim_xdp",
+         simulator_source=str(source), simulator_frontend=dict(path=str(frontend)),
+-        context_kind=kind, maps=metadata["maps"], simulator_loop_exit_layout=layout,
++        context_kind=kind, maps=metadata["maps"],
+         kernel_btf=str(os.environ.get("KPROG_KERNEL_BTF", "/sys/kernel/btf/vmlinux")),
+         symbol=entry_symbol, native_sha256=hashlib.sha256(native_bytes).hexdigest())
+     (output_dir / "artifacts.json").write_text(json.dumps(result, indent=2) + "\n")
