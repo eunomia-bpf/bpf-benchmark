@@ -88,3 +88,50 @@ while preserving the native-value read sets and lifetimes computed in
 verifier's eBPF pointer operations. Generate `aframe7-1.tsv` once with the new
 candidate, then load newly generated `post-NseALb` once. Continue the named
 44-program cohort after a gain.
+
+## aframe8: lifetime candidate compiles with long conditional branches
+
+Source commit: `e9525c29a56a53fb0bdc2f2440e37934c068417e`.
+Verification tool commit: `7af777daa2130dff6b77289e410a0e3e1cdbb473`;
+verification tree: `321c65c8652e7ca75357c242defa7d0ee033c228`.
+
+| Application | Named programs | Retained accepted before | Retained accepted after | New loads |
+| --- | ---: | ---: | ---: | ---: |
+| Tetragon | 33 | 0 | 0 | 0 |
+| Tracee | 11 | 0 | 0 | 1 |
+
+The saved lifetime candidate used the long conditional branch encoding from
+the atrrange11 candidate header. The range-specific generator change from
+that candidate was separate from this trial. Twelve read-set checks and
+seven lifetime checks passed. One newly generated `post-NseALb` B object
+completed in 109.0 seconds. The source diff was 170 additions and 21 deletions
+across three production files; it remains a saved draft.
+
+The retained baseline log reports `invalid write to stack R10 off=-728 size=8`
+at B22614, with 17,601 processed instructions. The new B's single stock-verifier
+load in the arm64 TCG guest refused with
+`number of funcs in func_info doesn't match number of subprogs`,
+zero processed instructions and zero reported stack depth. This result
+establishes the metadata refusal before instruction analysis. The frame
+outcome remains unmeasured. The other 43 named programs keep their retained
+verdicts; this session performed one Tracee load and zero Tetragon loads.
+
+The summary, exact request row and compressed load log accompany this record.
+Raw output is under `/workspaces/kprog-raw/aframe/aframe8-*` and
+`gen-aframe8-lifetime-longbranch/`. The candidate patch is
+`/workspaces/kprog-raw/aframe/aframe8-candidate.patch`; its checksum and the
+generated object checksums are in the summary. The worktree was dropped and
+the saved diff is also under
+`/workspaces/kprog-raw/worktrees-saved/kprog-aframe8-20261203T041019Z/`.
+No production change landed. Task compiler intermediates were removed;
+the generated B and proof object remain on the PVC.
+
+Next: coordinate with the atrrange continuation on the same metadata refusal.
+Start from the retained `trusted_arm64.bpf.o`, `aframe8-summary.json`,
+`aframe8-candidate.patch` and the atrrange11 metadata diagnostic. Inspect the
+ELF `.BTF.ext`, function symbols, pseudo-call targets and the instruction and
+func_info arrays submitted by `kprog/verify/verify_b.cpp` and its loader
+dependencies. Preserve the stock checker's metadata requirements. After a
+concrete correction, generate revised `post-NseALb` B and load it once.
+Resume the 44-program cohort after a gain. The lifetime representation follows
+the pointer-semantics mapping in `kprog/docs/design.md:526`.
