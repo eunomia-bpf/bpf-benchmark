@@ -119,3 +119,31 @@ Raw data: `/workspaces/kprog-raw/vlink/{before-x86,before-arm64,after-x86,after-
 ## Exact next step
 
 Start from this README's pass-1 rows, `kprog/verifier_shaping.py`, `kprog/x86/packet_bounds_ir.cpp:50`, and the recorded xexload native fault-recovery inventory. Extract the existing memory typing implementation into the shared stage while preserving each source access's actual provenance, fault behavior and refusal. Delete the moved old implementations in the same change. Use the same sample manifests as controls and extend the cohort with the named memory-typing requests, generate fresh B and load each selected request once. Then migrate the private-cell/frame implementation using the pass-3 rows and the existing RETURN/MAP_VALUE regression receipts. Passes 2, 4 and 5 remain later steps in the order above. There is no runtime blocker for this completed routing step.
+
+
+## Pass 1 continuation: map provenance and immutable native loads
+
+Production commit: `2345b1174dd80d65937e7192f6f29fe921c7aaf5`. Baseline source: `d05babcf1fcd88321628ea5456ecf4bba9e05ef9`. Verification-tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`. The shared stage now owns both ISA generators' native map identities, direct-value pointer coordinates and exact extern declarations. It also owns the existing x86 immutable-byte load rendering with the original width/offset cases and ordinary-memory branch for other accesses. The generator definitions and declaration loops moved in this change are removed. This is a source-organization step for pass 1; the IR memory implementation remains in `x86/packet_bounds_ir.cpp`.
+
+The same twenty requests were generated once before and once after this change in the vlink2 worktree. Both rounds generated 20/20 B with zero generation errors and attempt 1 for every request. All executable sections, relocations, symbols and maps are byte-identical in all twenty pairs. BTF types are byte-identical after source-cache path normalization, and BTF function/core information is exact. Thirteen complete ELF pairs are equal after the same path normalization. Seven arm64 renderings omit one nonexecuting native-subroutine comment formerly selected through the declaration loop variable; their BTF line numbers shift by one, and DWARF line records and source checksums reflect that source change. A read-only rendering comparison against the baseline proves that the removed comment is the only C text change in each of those seven requests. The BTF audit checks each instruction-to-source-line mapping, preserving source text, column and instruction offset while accounting for exactly that one-line shift. Original ELF files and SHA-256 values remain in the raw directory; render-audit.json records the affected requests.
+
+| ISA | Application | Before generated | After generated | Byte-identical B |
+|---|---|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 |
+| arm64 | tetragon | 1 | 1 | 1 |
+| arm64 | tracee | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 |
+| x86 | otel | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 |
+| x86 | tracee | 1 | 1 | 1 |
+
+There were zero new stock-verifier loads. Accepted/refused counts remain the census's measurements; this step reports generation and byte preservation. Two workers used CPUs 8-9 with a 3 GiB virtual-memory ceiling per process. No timing run was performed. Raw inputs, objects, gen.json receipts, logs, comparison.json and counts.tsv are in `/workspaces/kprog-raw/vlink/pass1-map-20261203/`.
+
+The remaining IR extraction has a concrete source-identity dependency: `trusted_service.py:source_identities` explicitly names `kprog/x86/packet_bounds_ir.cpp`; its globs include `kprog/*.py` and ISA headers but omit a common top-level C++ header or source. Moving the C++ implementation to a new shared file therefore requires that file in the manifest, and the task explicitly keeps `trusted_service.py` unchanged. `tools/freeze-check` also classifies that service file as a timing path which accepts deletions only. This step uses the already manifested Python module and leaves the C++ implementation at its existing source path.
+
+Next: resolve that source-manifest boundary before extracting the IR memory implementation; start from `trusted_service.py:source_identities`, `x86/packet_bounds_ir.cpp:50` and this inventory's pass-1 rows. Then move the existing IR memory operations with the old copies deleted, incorporate xexload2's fault-recovery lowering once it lands, and use a fresh twenty-request comparison. The full five-pass migration remains open.
