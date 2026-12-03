@@ -1,0 +1,185 @@
+{
+  "analysis_time_utc": "2026-12-03T01:14:12.325499+00:00",
+  "read_head": "6f06737c12831b7158a72b5bee222242fd51e6d4",
+  "root_i_source_commit": "5aac302f8b5727f564252445d048fffe06724447",
+  "raw_run": "arm64_qemu_corpus_19700101_000002_852634",
+  "objects": [
+    {
+      "version": "run17",
+      "path": ".cache/qemu-arm64-root/artifacts/user/native-bpf/arm64/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+      "object_bytes": 2547120,
+      "object_sha256": "ba3a0f1cd1543ba309a982a2ed495d8563d37f98b97ad4904c07b14f84f4e502",
+      "entry_address": "0x1a930",
+      "entry_bytes": 4340,
+      "entry_instructions": 1085,
+      "entry_sha256": "e829679ec96f23a36ac540200c78b430707741cba34a4e4825342ce00ea7653e",
+      "stack_frame_bytes": 160,
+      "stack_memory_instructions": 152,
+      "call26_sites_by_name": {
+        "bpf_get_current_comm": 2,
+        "bpf_get_current_pid_tgid": 1,
+        "bpf_get_current_task": 1,
+        "bpf_get_stackid": 2,
+        "bpf_ktime_get_ns": 3,
+        "bpf_map_lookup_elem": 20,
+        "bpf_map_update_elem": 3,
+        "bpf_perf_event_output": 1,
+        "bpf_tail_call": 2,
+        "bpf_trace_printk": 27,
+        "memset": 2
+      },
+      "blr_sites": 0,
+      "blr_nearest_immediate_id_counts": {},
+      "embedded_ir_bytes": 628040,
+      "embedded_ir_sha256": "87f1c9fabda2ed53273659f884c354b9bf6d4c1ec763feb824bb6ac24668407d",
+      "disassembly_equal_to_existing_receipt": true,
+      "existing_disassembly": "kprog/results/arm64-slow-attribution-20261202/disassembly/otelcol-ebpf-profiler-native_tracer_entry-run17.txt"
+    },
+    {
+      "version": "may-source-x26-rebuild",
+      "path": "/workspaces/kprog-raw/arm64-prev-version-x26-20261201/stage/otelcol-ebpf-profiler/otelcol-ebpf-profiler.native.o",
+      "object_bytes": 2269952,
+      "object_sha256": "1f7280f1245465d134eb1f645f2d8d4719aaf9ea981d302f9edd5369e5e2bf8c",
+      "entry_address": "0x1dac0",
+      "entry_bytes": 4780,
+      "entry_instructions": 1195,
+      "entry_sha256": "ed43d237642ab2092a235f013d28addf65f5f9f03f85e529cd39d680364ff73f",
+      "stack_frame_bytes": 496,
+      "stack_memory_instructions": 163,
+      "call26_sites_by_name": {
+        "memset": 2
+      },
+      "blr_sites": 65,
+      "blr_nearest_immediate_id_counts": {
+        "1": 18,
+        "2": 3,
+        "5": 3,
+        "6": 29,
+        "12": 3,
+        "14": 1,
+        "16": 2,
+        "25": 1,
+        "27": 2,
+        "35": 1,
+        "113": 2
+      },
+      "embedded_ir_bytes": 0,
+      "embedded_ir_sha256": null,
+      "disassembly_equal_to_existing_receipt": true,
+      "existing_disassembly": "kprog/results/arm64-slow-attribution-20261202/disassembly/otelcol-ebpf-profiler-native_tracer_entry-may-source.txt"
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "vendor/bpf/otel/support/ebpf/tracemgmt.h",
+      "sha256": "5db32bae74413904c7474c598981a45f7a9a11980ce393ac801f855e731706d9",
+      "equals_root_i_source": true
+    },
+    {
+      "path": "vendor/bpf/native-helpers.h",
+      "sha256": "5a7c6c823c5e20a326aa0033adcd4cfaee146cd704cfb7690e81f4eae6dd18ef",
+      "equals_root_i_source": true
+    },
+    {
+      "path": "kprog/x86/perf_context_lto.cpp",
+      "sha256": "7d55b0d2d06ef86b02e9fc310ccd777477fa61524a52ec994118d344268844cd",
+      "equals_root_i_source": true
+    },
+    {
+      "path": "kprog/libnativeloader/src/native_loader_context_lto.hpp",
+      "sha256": "8d6c667ea67c5197aaaa3edf125b3615edf3f14da444db9dbc79e8e5bd8e1d0b",
+      "equals_root_i_source": true
+    },
+    {
+      "path": "kprog/x86/native_lab/native_link/src/main.rs",
+      "sha256": "c95ef8b3492d5de063faad9533a9918b5126593b76161d5263efa76023f7fe0b",
+      "equals_root_i_source": true
+    },
+    {
+      "path": "kprog/libnativeloader/src/native_loader.cpp",
+      "sha256": "af9fb603c2f780bba557178e1d6925928522034b458c5809660dd1d76cf8d6a9",
+      "equals_root_i_source": true
+    },
+    {
+      "path": "kprog/x86/native_lab/native_link/src/frozen_ir.rs",
+      "sha256": "0850c790ca18855fa05810fb739935838d2a668346f3d07346323567152eb585",
+      "equals_root_i_source": true
+    }
+  ],
+  "raw_inputs": [
+    {
+      "path": "kprog/results/arm64-slow-attribution-20261202/raw/arm64_qemu_corpus_19700101_000002_852634/details/apps/otelcol-ebpf-profiler__profiling.json",
+      "sha256": "3ce2c1fc3f24844387bdead894f7e3fb34b97e1ef424679f4adb6f59f4fb3469"
+    },
+    {
+      "path": "kprog/results/arm64-slow-attribution-20261202/raw/arm64_qemu_corpus_19700101_000002_852634/details/shim-logs/otelcol-ebpf-profiler__profiling.post_rejit.log",
+      "sha256": "974286168b58a7fbd19e015a73545583f16d66226e57e8ffc38980c9766bb5b9"
+    }
+  ],
+  "run17": {
+    "phases": {
+      "baseline": {
+        "eligible_programs": 1,
+        "program_id": 16,
+        "calls": 217570218,
+        "time_ns": 56860889600,
+        "ns_per_call": 261.3450044895391,
+        "bytes_jited": 4112
+      },
+      "post_rejit": {
+        "eligible_programs": 1,
+        "program_id": 45,
+        "calls": 217966094,
+        "time_ns": 53805915824,
+        "ns_per_call": 246.8545214376324,
+        "bytes_jited": 2968
+      }
+    },
+    "ebpf_over_native": 1.0587004968250813,
+    "native_installations": 13,
+    "installation_records": [
+      {
+        "line": 260,
+        "text": "[743.869312 pid=699 tid=706] native-loader jit-info original fd=54 id=44 type=7 name=native_tracer_e tag=97fe0ea589356d49 jited_len=4112 xlated_len=6000 nr_jited_ksyms=1 ksym0=0xffff80008361f250 ksym1=0x0"
+      },
+      {
+        "line": 261,
+        "text": "[743.869460 pid=699 tid=706] native-loader jit-info native fd=117 id=45 type=7 name=native_tracer_e tag=acce632fa2867084 jited_len=2968 xlated_len=16 nr_jited_ksyms=1 ksym0=0xffff80008362035c ksym1=0x0"
+      }
+    ]
+  },
+  "context_pointer_sites": {
+    "run17": [
+      "0x1ab60",
+      "0x1ae28"
+    ],
+    "may_source_direct_pstate_sites": [
+      "0x1dd40",
+      "0x1dfc8"
+    ],
+    "pstate_offset": "0x108",
+    "fallback_pt_regs_bytes": 336,
+    "fallback_8byte_volatile_loads": 42
+  },
+  "raw_ir_attributes": "target-cpu=generic; tune-cpu=neoverse-n1; +lse,+reserve-x26,+v8a,-fmv,-fp-armv8,-neon,-outline-atomics",
+  "activities": {
+    "timing_runs": 0,
+    "guest_runs": 0,
+    "stock_verifier_loads": 0,
+    "native_object_builds": 0,
+    "production_lines_changed": 0
+  },
+  "native_link_binary": {
+    "path": ".cache/qemu-arm64-root/usr/local/bin/native-link",
+    "sha256": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+    "optimized_proof_suffix_present": true,
+    "matches_root_i_build": true
+  },
+  "context_lto_dispatch": {
+    "caller": "native_link/src/main.rs:437-445",
+    "implementation": "native_link/src/frozen_ir.rs:25-121",
+    "condition": "kernel link; embedded IR; frozen values or LPM map types or XDP program type 6",
+    "perf_event_prog_type": 7,
+    "optimized_proof_cache_suffix": ".frozen.proof.o"
+  }
+}
