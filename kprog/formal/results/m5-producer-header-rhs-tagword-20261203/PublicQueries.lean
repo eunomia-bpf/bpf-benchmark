@@ -1,0 +1,8 @@
+import KProgFormal.ClightRefinement.X86ProducerHeaderRhs
+#check KProgFormal.ClightRefinement.X86ProducerHeaderRhs.rhs_pointer
+#check KProgFormal.ClightRefinement.X86ProducerHeaderRhs.cast_pointer
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderSource.source_header
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderLocals.source_local
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderLocals.source_separate
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderRhs.rhs_pointer
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderRhs.cast_pointer

@@ -1,0 +1,150 @@
+{
+  "before_head": "4cd6e7ab30e36247146017da7d024775e191fff7",
+  "proof_commit": "c90b57db90e86323f9d858f8ee37b59f16748f38",
+  "production_commit": null,
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_lines": {
+    "added": 25,
+    "removed": 8
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations; full dependency scan pending",
+  "compiled_modules": [
+    "X86ProducerHeaderRhs"
+  ],
+  "compiler_receipts": {
+    "X86ProducerHeaderRhs": {
+      "start_head": "4cd6e7ab30e36247146017da7d024775e191fff7",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerHeaderRhs.lean": "6efd5688ca367522aff2fea362e678ee7cecd46a34e4f3830ccd2920ea7b6f17"
+      },
+      "source_patch_sha256": "979b611c0dedc7b306d17cada56f9dcacfc997caa0033db25d7357763619b105",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        "/var/tmp/kprog-tmp/formal32/lean/KProgFormal/ClightRefinement/X86ProducerHeaderRhs.olean",
+        "KProgFormal/ClightRefinement/X86ProducerHeaderRhs.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1970093,
+      "memory_cutoff": false,
+      "seconds": 4.3713202476501465,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "4cd6e7ab30e36247146017da7d024775e191fff7"
+    }
+  },
+  "queries": {
+    "start_head": "021283dc64743fd0a3db4e8f124c7c9cbabb1663",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal32/PublicQueries.lean": "19295042418ac585de6f37b74ae8a284af3d43da10c1b50df7777e412bd0c7cb"
+    },
+    "source_patch_sha256": "979b611c0dedc7b306d17cada56f9dcacfc997caa0033db25d7357763619b105",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal32/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1781542,
+    "memory_cutoff": false,
+    "seconds": 2.3743839263916016,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "021283dc64743fd0a3db4e8f124c7c9cbabb1663"
+  },
+  "closure_query_count": 5,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "closure_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "stock_verifier_loads": 0,
+  "verification_tool_commit_used": null,
+  "timing_runs": 0,
+  "full_scan_rerun": false,
+  "retained_1317_query_suite_rerun": false,
+  "complete_task": false,
+  "completed_step": "producer header RHS and pointer-cast migration",
+  "next": "Start with kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderStore.lean: migrate Fin 24 to Fin 19, update the actual header-size certificate and pointer-type access cases, and compile its 19 source assignment transitions against the migrated RHS and target proofs. Then migrate X86ProducerHeaderInitialize.lean and the HeaderViews/HeaderComplete consumers; derive the initialized numeric shared-word read from the preceding volatile source store. Continue the retained formal16 downstream drafts, full dependency scan and 1,317-query suite. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "external_blockers": [],
+  "remaining_proof_blockers": [
+    "HeaderStore/Initialize and downstream header proofs need shared-tagword migration"
+  ],
+  "work_mode": "shared formal tree, committed through the task-prescribed private-index helper",
+  "build_overlay": "/var/tmp/kprog-tmp/formal32/lean",
+  "prerequisite_artifacts": "complete symlink overlay from formal31; RHS module artifact freshly compiled from current source",
+  "target_proof_indices": {
+    "before": 24,
+    "after": 19
+  },
+  "parent_handoff": "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal31/result.md",
+  "diff_review": "proof-only scope; source expressions, allocation binding and existing layout premises retained; added case distinguishes actual array decay from address-of"
+}
