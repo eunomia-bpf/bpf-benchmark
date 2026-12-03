@@ -1,0 +1,3 @@
+from pathlib import Path
+import subprocess,json
+M=Path('/workspaces/repository');R=Path('/workspaces/kprog-raw/xcensus13');files=subprocess.check_output(['git','-C',str(M),'ls-files','kprog/results/verify-tasks','kprog/results/verify-census-x86'],text=True).splitlines();metadata=[f for f in files if Path(f).suffix in ('.md','.tsv','.json','.jsonl','.txt')];skipped=[dict(path=f,bytes=(M/f).stat().st_size) for f in metadata if (M/f).is_file() and (M/f).stat().st_size>12000000];d=dict(tracked_metadata_files=len(metadata),skipped_large_files=skipped,readable_metadata_files=sum((M/f).is_file() and (M/f).stat().st_size<=12000000 for f in metadata));(R/'index-scan.json').write_text(json.dumps(d,indent=2));print(json.dumps(d))
