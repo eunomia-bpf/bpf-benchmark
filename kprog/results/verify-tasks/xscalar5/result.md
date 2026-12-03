@@ -1,0 +1,5 @@
+Completed one four-program generation/load batch. All named requests are accepted: post-EN3R8x (26713 processed), post-IwWAfa (26281), post-MTQxi2 (26713), post-PyuQ7G (33010). Production correction f1204c09b0413a27c1fa8d799b6cd8852dec0db9 was already on master; this session adds receipts only. Clean generation source: 8057f7356d2db4a8a41edbfcddecb10fa30836e2. Verification tool: c6db3ef927932077af2c9cbe7b9507c483d222f9.
+
+Selected-68 accepted/refused: Cilium 3/14 -> 7/10; OTel 0/2 -> 0/2; Tracee 0/49 -> 0/49. Later-26 Cilium 3/9 -> 7/5; Tracee 0/14 unchanged. No timing run or production edit.
+
+Exact next step: generate and load post-RfQgIX, post-cMnunJ, post-ep3Uok, post-TztHQI, post-ZKqgCu once each from current master in the next task worktree. Start from kprog/results/verify-tasks/xscalar3/programs.tsv, kprog/results/verify-tasks/xscalar5/programs.tsv and native-store-evidence.txt; select requests from /workspaces/kprog-raw/verify-separate-20261201/requests.tsv. Raw files: /workspaces/kprog-raw/xscalar5/. No blocker or running task process remains.

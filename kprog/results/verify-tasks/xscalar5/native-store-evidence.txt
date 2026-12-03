@@ -1,0 +1,95 @@
+post-EN3R8x
+      23:	48 8b 3d 20 75 00 00 	mov    rdi,QWORD PTR [rip+0x7520]        # 754a <tail_ipv4_ct_egress+0x754a>	26: R_X86_64_REX_GOTPCRELX	cilium_tail_call_buffer4-0x4
+      2a:	48 8d 74 24 54       	lea    rsi,[rsp+0x54]
+      2f:	e8 20 75 00 00       	call   7554 <tail_ipv4_ct_egress+0x7554>	30: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      34:	48 85 c0             	test   rax,rax
+      37:	74 42                	je     7b <tail_ipv4_ct_egress+0x7b>
+      39:	44 8b 73 70          	mov    r14d,DWORD PTR [rbx+0x70]
+      b8:	48 89 c6             	mov    rsi,rax
+     151:	41 83 f9 11          	cmp    r9d,0x11
+     155:	48 89 74 24 10       	mov    QWORD PTR [rsp+0x10],rsi
+     15a:	0f 84 b9 00 00 00    	je     219 <tail_ipv4_ct_egress+0x219>
+     326:	48 8b 74 24 10       	mov    rsi,QWORD PTR [rsp+0x10]
+     32b:	79 45                	jns    372 <tail_ipv4_ct_egress+0x372>
+     32d:	41 bd 79 ff ff ff    	mov    r13d,0xffffff79
+     333:	eb 13                	jmp    348 <tail_ipv4_ct_egress+0x348>
+     335:	41 bd 79 ff ff ff    	mov    r13d,0xffffff79
+     33b:	48 8b 74 24 10       	mov    rsi,QWORD PTR [rsp+0x10]
+     340:	eb 06                	jmp    348 <tail_ipv4_ct_egress+0x348>
+     342:	41 bd 77 ff ff ff    	mov    r13d,0xffffff77
+     348:	49 bc 00 02 ff 01 02 00 00 00 	movabs r12,0x201ff0200
+     352:	44 89 6e 34          	mov    DWORD PTR [rsi+0x34],r13d
+     356:	e9 7d 10 00 00       	jmp    13d8 <tail_ipv4_ct_egress+0x13d8>
+
+post-IwWAfa
+     22e:	48 8b 3d 20 b9 00 00 	mov    rdi,QWORD PTR [rip+0xb920]        # bb55 <tail_ipv4_to_endpoint+0xbb55>	231: R_X86_64_REX_GOTPCRELX	cilium_tail_call_buffer4-0x4
+     235:	48 8d b4 24 bc 00 00 00 	lea    rsi,[rsp+0xbc]
+     23d:	e8 20 b9 00 00       	call   bb62 <tail_ipv4_to_endpoint+0xbb62>	23e: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+     242:	b9 48 ff ff ff       	mov    ecx,0xffffff48
+     247:	48 85 c0             	test   rax,rax
+     2f1:	0f b6 68 0d          	movzx  ebp,BYTE PTR [rax+0xd]
+     2f5:	80 78 0c 06          	cmp    BYTE PTR [rax+0xc],0x6
+     2f9:	75 35                	jne    330 <tail_ipv4_to_endpoint+0x330>
+     2fb:	49 89 f4             	mov    r12,rsi
+     2fe:	48 8b 3d 20 b9 00 00 	mov    rdi,QWORD PTR [rip+0xb920]        # bc25 <tail_ipv4_to_endpoint+0xbc25>	301: R_X86_64_REX_GOTPCRELX	cilium_ct4_global-0x4
+     305:	eb 33                	jmp    33a <tail_ipv4_to_endpoint+0x33a>
+     307:	0f b7 48 20          	movzx  ecx,WORD PTR [rax+0x20]
+     30b:	0f b7 50 22          	movzx  edx,WORD PTR [rax+0x22]
+     30f:	66 85 d2             	test   dx,dx
+     312:	0f 85 f3 0b 00 00    	jne    f0b <tail_ipv4_to_endpoint+0xf0b>
+     318:	66 85 c9             	test   cx,cx
+     31b:	0f 85 0e 0c 00 00    	jne    f2f <tail_ipv4_to_endpoint+0xf2f>
+     f0b:	48 89 74 24 18       	mov    QWORD PTR [rsp+0x18],rsi
+     f10:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+     f15:	41 f6 c6 01          	test   r14b,0x1
+     f19:	0f 94 c0             	sete   al
+     f1c:	66 85 c9             	test   cx,cx
+     f1f:	0f 84 4f 01 00 00    	je     1074 <tail_ipv4_to_endpoint+0x1074>
+     f25:	48 8b 54 24 30       	mov    rdx,QWORD PTR [rsp+0x30]
+     f2a:	8b 52 1c             	mov    edx,DWORD PTR [rdx+0x1c]
+     f2d:	eb 14                	jmp    f43 <tail_ipv4_to_endpoint+0xf43>
+     f2f:	48 89 74 24 18       	mov    QWORD PTR [rsp+0x18],rsi
+     f34:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+     f51:	48 8b 4c 24 30       	mov    rcx,QWORD PTR [rsp+0x30]
+     f56:	8b 71 04             	mov    esi,DWORD PTR [rcx+0x4]
+     f59:	89 74 24 20          	mov    DWORD PTR [rsp+0x20],esi
+     f5d:	48 8b 35 20 b9 00 00 	mov    rsi,QWORD PTR [rip+0xb920]        # c884 <tail_ipv4_to_endpoint+0xc884>	f60: R_X86_64_REX_GOTPCRELX	__config_debug_lb-0x4
+     f64:	0f b6 36             	movzx  esi,BYTE PTR [rsi]
+     f67:	89 51 04             	mov    DWORD PTR [rcx+0x4],edx
+
+post-MTQxi2
+      23:	48 8b 3d 20 75 00 00 	mov    rdi,QWORD PTR [rip+0x7520]        # 754a <tail_ipv4_ct_egress+0x754a>	26: R_X86_64_REX_GOTPCRELX	cilium_tail_call_buffer4-0x4
+      2a:	48 8d 74 24 54       	lea    rsi,[rsp+0x54]
+      2f:	e8 20 75 00 00       	call   7554 <tail_ipv4_ct_egress+0x7554>	30: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      34:	48 85 c0             	test   rax,rax
+      37:	74 42                	je     7b <tail_ipv4_ct_egress+0x7b>
+      39:	44 8b 73 70          	mov    r14d,DWORD PTR [rbx+0x70]
+      b8:	48 89 c6             	mov    rsi,rax
+     151:	41 83 f9 11          	cmp    r9d,0x11
+     155:	48 89 74 24 10       	mov    QWORD PTR [rsp+0x10],rsi
+     15a:	0f 84 b9 00 00 00    	je     219 <tail_ipv4_ct_egress+0x219>
+     326:	48 8b 74 24 10       	mov    rsi,QWORD PTR [rsp+0x10]
+     32b:	79 45                	jns    372 <tail_ipv4_ct_egress+0x372>
+     32d:	41 bd 79 ff ff ff    	mov    r13d,0xffffff79
+     333:	eb 13                	jmp    348 <tail_ipv4_ct_egress+0x348>
+     335:	41 bd 79 ff ff ff    	mov    r13d,0xffffff79
+     33b:	48 8b 74 24 10       	mov    rsi,QWORD PTR [rsp+0x10]
+     340:	eb 06                	jmp    348 <tail_ipv4_ct_egress+0x348>
+     342:	41 bd 77 ff ff ff    	mov    r13d,0xffffff77
+     348:	49 bc 00 02 ff 01 02 00 00 00 	movabs r12,0x201ff0200
+     352:	44 89 6e 34          	mov    DWORD PTR [rsi+0x34],r13d
+     356:	e9 7d 10 00 00       	jmp    13d8 <tail_ipv4_ct_egress+0x13d8>
+
+post-PyuQ7G
+     e4f:	48 8d 74 24 10       	lea    rsi,[rsp+0x10]
+     e54:	4c 89 e7             	mov    rdi,r12
+     e57:	e8 10 2d 00 00       	call   3b6c <cil_to_netdev+0x3b6c>	e58: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+     e5c:	48 85 c0             	test   rax,rax
+     e5f:	0f 84 2f 06 00 00    	je     1494 <cil_to_netdev+0x1494>
+     e84:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+     f3f:	8b 94 24 c4 00 00 00 	mov    edx,DWORD PTR [rsp+0xc4]
+     f46:	01 ca                	add    edx,ecx
+     f48:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+     f4d:	89 50 20             	mov    DWORD PTR [rax+0x20],edx
+     f50:	0f b6 50 2b          	movzx  edx,BYTE PTR [rax+0x2b]
+

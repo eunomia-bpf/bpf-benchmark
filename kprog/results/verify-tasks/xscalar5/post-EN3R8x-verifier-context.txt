@@ -1,0 +1,27 @@
+1124: (79) r1 = *(u64 *)(r10 -104)    ; R1=scalar(id=24) R10=fp0 fp-104=scalar(id=24)
+1125: (0f) r3 += r1                   ; R1=scalar(id=24) R3=scalar()
+1126: (07) r3 += 16                   ; R3=scalar()
+1127: (7a) *(u64 *)(r10 -8) = 0       ; R10=fp0 fp-8=0
+1128: (bf) r1 = r10                   ; R1=fp0 R10=fp0
+1129: (07) r1 += -8                   ; R1=fp-8
+1130: (b7) r2 = 8                     ; R2=8
+1131: (85) call bpf_probe_read_kernel#113     ; R0=scalar() fp-8=mmmmmmmm
+1132: (79) r6 = *(u64 *)(r10 -8)      ; R6=scalar() R10=fp0 fp-8=mmmmmmmm
+1133: (15) if r0 == 0x0 goto pc+1     ; R0=scalar(umin=1)
+1134: (b7) r6 = 0                     ; R6=0
+1135: (b4) w0 = 1                     ; R0=1
+1136: (07) r6 += 52                   ; R6=52
+1137: (16) if w0 == 0x0 goto pc+48    ; R0=1
+1138: (79) r1 = *(u64 *)(r10 -16)     ; R1=0x9999905000b00600 R10=fp0 fp-16=0x9999905000b00600
+1139: (57) r1 &= -3841                ; R1=0x9999905000b00000
+1140: (7b) *(u64 *)(r10 -16) = r1     ; R1=0x9999905000b00000 R10=fp0 fp-16=0x9999905000b00000
+...
+1182: (79) r1 = *(u64 *)(r10 -24)     ; R1=9 R10=fp0 fp-24=9
+1183: (57) r1 &= -16                  ; R1=0
+1184: (7b) *(u64 *)(r10 -24) = r1     ; R1=0 R10=fp0 fp-24=0
+1185: (7a) *(u64 *)(r10 -96) = 0      ; R10=fp0 fp-96=0
+1186: (63) *(u32 *)(r6 +0) = r9
+R6 invalid mem access 'scalar'
+verification time 4719 usec
+stack depth 168
+processed 2601 insns (limit 16777216) max_states_per_insn 0 total_states 265 peak_states 265 mark_read 0
