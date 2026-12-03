@@ -1,0 +1,58 @@
+Original batches151/156 verify-b SHA256: 9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e
+Current verify-b SHA256: 3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c
+original wrap symbols: []
+current wrap symbols: ['000000000000d044 T __wrap_bpf_prog_load']
+kprog/libnativeloader/src/native_loader_trusted.cpp:3002-3011
+    // The verify step also sets BPF_LOG_STATS (4), which adds the kernel's
+    // "verification time" and "stack depth" lines before "processed ...".
+    // The 4 KiB slack holds those lines, so every log that fit the 16 MiB
+    // buffer at level 1 still fits and the kernel's -ENOSPC on a full log
+    // keeps its old outcome.
+    constexpr size_t kVerifierLogBytes = 16 * 1024 * 1024;
+    constexpr size_t kVerifierStatsSlack = 4096;
+    std::vector<char> log(kVerifierLogBytes + (options.trusted_verify_only ? kVerifierStatsSlack : 0), '\0');
+    opts.log_buf = log.data(); opts.log_size = log.size();
+    opts.log_level = options.trusted_verify_only ? 1 | 4 /* BPF_LOG_LEVEL1 | BPF_LOG_STATS */ : 1;
+// Verify-only load of one generated B, without a kernel service request.
+//   verify-b NATIVE ENTRY PROOF_OBJ B_OBJ B_PROGRAM NATIVE_LINK PROG_TYPE [MAP_NAME MAP_ID VALUE_OFFSET|null]...
+// Calls the loader library's load_trusted_worker with trusted_verify_only and no service fd (the library skips
+// the service activation then): B is relocated against the given live maps and passed to bpf_prog_load; the
+// kernel's verdict is printed. VERIFY_B_EXPECTED_ATTACH and VERIFY_B_ATTACH_BTF_ID (tracing and LSM programs) give the
+// expected attach type and the attach target's BTF id the application used. Exit 0 accepted, 2 refused by the verifier, 1 other error.
+#include "libnativeloader/include/native_loader.hpp"
+#include <bpf/bpf.h>
+#include <algorithm>
+#include <cerrno>
+#include <vector>
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
+#include <string>
+
+namespace native_loader::trusted { LoadedProgram load_trusted_worker(const FdLoadOptions &options); }
+
+// The verification utility links with -Wl,--wrap=bpf_prog_load. Keep the
+// loader's flags and one stock load, with room for long bounded-loop logs.
+extern "C" int __real_bpf_prog_load(enum bpf_prog_type, const char *, const char *,
+    const struct bpf_insn *, size_t, struct bpf_prog_load_opts *);
+extern "C" int __wrap_bpf_prog_load(enum bpf_prog_type type, const char *name,
+    const char *license, const struct bpf_insn *insns, size_t count,
+    struct bpf_prog_load_opts *options) {
+    if (!options || !options->log_buf || !options->log_size)
+        return __real_bpf_prog_load(type, name, license, insns, count, options);
+    std::vector<char> log(512U * 1024 * 1024, 0);
+    auto expanded = *options;
+    expanded.log_buf = log.data(); expanded.log_size = log.size();
+    const int fd = __real_bpf_prog_load(type, name, license, insns, count, &expanded);
+    const int saved_errno = errno;
+    const size_t length = strnlen(log.data(), log.size());
+    const size_t copied = std::min(length, size_t(options->log_size - 1));
+    std::memcpy(options->log_buf, log.data() + length - copied, copied);
+    options->log_buf[copied] = 0;
+    options->log_true_size = expanded.log_true_size;
+    std::cerr << "verifier log capacity=" << log.size()
+              << " required=" << expanded.log_true_size << std::endl;
+    errno = saved_errno;
+    return fd;
+}
+
