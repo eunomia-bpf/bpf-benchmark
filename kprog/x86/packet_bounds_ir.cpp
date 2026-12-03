@@ -1132,6 +1132,95 @@ static unsigned carry_mask_equalities(Module &module) {
   }
   return count;
 }
+// Repeated materialization of the same scalar register can leave distinct
+// PHIs for its stack-tag and ordinary arms. Compare those exact diamonds;
+// the only opaque operation admitted here is their 64-bit modular addition.
+static bool same_scalar_diamond(Value *left,Value *right) {
+  left=origin(left);right=origin(right);
+  if (left==right) return true;
+  auto diamond=[](Value *value,Value *&condition,Value *&yes,Value *&no) {
+    auto *phi=dyn_cast<PHINode>(value);
+    if (!phi || phi->getNumIncomingValues()!=2) return false;
+    for (unsigned i=0;i<2;++i) {
+      auto *head=phi->getIncomingBlock(i);
+      auto *arm=phi->getIncomingBlock(1-i);
+      auto *branch=dyn_cast<BranchInst>(head->getTerminator());
+      if (!branch || !branch->isConditional() ||
+          branch->getSuccessor(0)==branch->getSuccessor(1) ||
+          arm->getSinglePredecessor()!=head ||
+          arm->getSingleSuccessor()!=phi->getParent()) continue;
+      if (branch->getSuccessor(0)==arm && branch->getSuccessor(1)==phi->getParent()) {
+        condition=branch->getCondition();yes=phi->getIncomingValue(1-i);no=phi->getIncomingValue(i);
+        return true;
+      }
+      if (branch->getSuccessor(1)==arm && branch->getSuccessor(0)==phi->getParent()) {
+        condition=branch->getCondition();yes=phi->getIncomingValue(i);no=phi->getIncomingValue(1-i);
+        return true;
+      }
+    }
+    return false;
+  };
+  auto same=[](Value *a,Value *b) {
+    if (a==b) return true;
+    auto *ac=dyn_cast<CallInst>(a),*bc=dyn_cast<CallInst>(b);
+    auto *aa=ac?dyn_cast<InlineAsm>(ac->getCalledOperand()):nullptr;
+    auto *ba=bc?dyn_cast<InlineAsm>(bc->getCalledOperand()):nullptr;
+    if (!aa || !ba || aa!=ba || aa->getAsmString()!="$0 += $1" ||
+        aa->getConstraintString()!="=r,r,0" || aa->isAlignStack() || aa->canThrow() ||
+        ac->arg_size()!=2 || bc->arg_size()!=2 || !ac->getType()->isIntegerTy(64) ||
+        ac->getType()!=bc->getType()) return false;
+    return origin(ac->getArgOperand(0))==origin(bc->getArgOperand(0)) &&
+           origin(ac->getArgOperand(1))==origin(bc->getArgOperand(1));
+  };
+  Value *lc,*ly,*ln,*rc,*ry,*rn;
+  return diamond(left,lc,ly,ln) && diamond(right,rc,ry,rn) &&
+      lc==rc && same(ly,ry) && same(ln,rn);
+}
+// Reuse a compared low word in dominated low-word views. Upper native bits
+// are preserved at every consumer that can observe them.
+static unsigned reuse_guarded_low_words(Module &module) {
+  unsigned count=0;
+  for (auto &function:module) {
+    if (function.isDeclaration()) continue;
+    DominatorTree dominators(function);
+    SmallVector<ICmpInst *,16> compares;
+    for (auto &instruction:instructions(function))
+      if (auto *compare=dyn_cast<ICmpInst>(&instruction))
+        if (compare->getOperand(0)->getType()->isIntegerTy(32) &&
+            isa<ConstantInt>(compare->getOperand(1))) compares.push_back(compare);
+    for (auto *compare:compares) {
+      auto *branch=dyn_cast<BranchInst>(compare->getParent()->getTerminator());
+      if (!branch || !branch->isConditional() || branch->getCondition()!=compare) continue;
+      auto *guarded=compare->getOperand(0);
+      auto *truncate=dyn_cast<TruncInst>(origin(guarded));
+      if (!truncate || !truncate->getSrcTy()->isIntegerTy(64)) continue;
+      auto *word=truncate->getOperand(0);
+      for (auto *edge:branch->successors()) {
+        if (edge->getSinglePredecessor()!=branch->getParent() ||
+            !dominators.isReachableFromEntry(branch->getParent())) continue;
+        SmallVector<Use *,16> uses;
+        for (auto &instruction:instructions(function)) {
+          if (!dominators.dominates(edge,instruction.getParent())) continue;
+          if (auto *view=dyn_cast<TruncInst>(&instruction)) {
+            if (view->getDestTy()->isIntegerTy(32) &&
+                same_scalar_diamond(view->getOperand(0),word)) uses.push_back(&view->getOperandUse(0));
+          } else if (auto *view=dyn_cast<BinaryOperator>(&instruction)) {
+            if (view->getOpcode()!=Instruction::And || !view->getType()->isIntegerTy(64)) continue;
+            auto *mask=dyn_cast<ConstantInt>(view->getOperand(1));
+            if (mask && mask->getValue().getActiveBits()<=32 &&
+                same_scalar_diamond(view->getOperand(0),word)) uses.push_back(&view->getOperandUse(0));
+          }
+        }
+        if (uses.empty()) continue;
+        IRBuilder<> builder(&*edge->getFirstInsertionPt());
+        auto *wide=builder.CreateZExt(guarded,word->getType(),"guarded_low_word");
+        for (auto *use:uses) use->set(wide);
+        ++count;
+      }
+    }
+  }
+  return count;
+}
 // A loop re-entry reloads a scalar from the map and tests a 32-bit
 // zero-extended copy of it against the iteration bound, while the merge PHI
 // carries the unprojected 64-bit value into the scaled access. The verifier
@@ -1641,6 +1730,7 @@ static int shape_program(Module &program) {
   unsigned equality_edges=fold_equality_edges(*module);
   unsigned guard_projections=carry_guard_projections(*module);
   unsigned mask_equalities=carry_mask_equalities(*module);
+  unsigned low_words=reuse_guarded_low_words(*module);
   unsigned class_stores=memory_access_typing::canonical_tc_class_stores(*module);
   unsigned packet_ends=canonical_skb_packet_ends(*module);
   unsigned count=0,stale_headlen=0;
