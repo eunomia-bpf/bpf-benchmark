@@ -6,14 +6,14 @@ open X86ProducerSubBody (handler allocation)
 
 /-- The next original flag compound, obtained from the genuine result
 continuation. Its source syntax does not depend on the dummy data arguments. -/
-def flags : CC.Stmt := by
+noncomputable def flags : CC.Stmt := by
   run_tac do
     let continuation ← Lean.Elab.Term.elabTerm (← `(X86ProducerSubResult.following CC.Positive.xH .Kstop CC.Mem.empty (0#64))) none
     let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf continuation)
     unless node.isAppOfArity ``CC.Cont.Kseq 2 do throwError "original flag compound missing"
     Lean.Elab.Tactic.closeMainGoal `actual_sub_flag_compound node.getAppArgs[0]!
 
-def pointerLoad : CC.Stmt := by
+noncomputable def pointerLoad : CC.Stmt := by
   run_tac do
     let mut todo := #[← Lean.Elab.Term.elabTerm (← `(flags)) none]
     while !todo.isEmpty do
@@ -33,18 +33,18 @@ def pointerLoad : CC.Stmt := by
         todo := todo.push stmt.getAppArgs[1]!
     throwError "original oldCF header read missing"
 
-def pointerTemp : CC.Ident := by
+noncomputable def pointerTemp : CC.Ident := by
   run_tac do
     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(pointerLoad)) none))
     Lean.Elab.Tactic.closeMainGoal `actual_sub_old_cf_pointer_temp stmt.getAppArgs[0]!
 
-def pointerExpr : CC.Expr := .Efield
+noncomputable def pointerExpr : CC.Expr := .Efield
   (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr X86ProducerHeaderSource.headerType))
     X86ProducerHeaderSource.headerType) X86_program_profile_bpf._cf (CC.tptr CC.tuchar)
 
 theorem pointer_source : pointerLoad = .Sset pointerTemp pointerExpr := by rfl
 
-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.State :=
+noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.State :=
   .State handler .Sskip (X86ProducerSubResult.following binding k memory lhs) (allocation memory).1
     (X86ProducerSubResult.temps binding k memory lhs) (allocation memory).2
 
@@ -57,7 +57,7 @@ structure Certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs 
 
 /-- Every actual result-to-flag sequence/loop reaches the original oldCF
 header load. No source memory read or flag statement is erased. -/
-def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : Certificate binding k memory lhs := by
+noncomputable def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : Certificate binding k memory lhs := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let goalType ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
     let parameters := goalType.getAppArgs
