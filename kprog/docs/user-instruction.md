@@ -530,3 +530,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-03T06:3xZ (operator): "你在干嘛? 你打算怎么解决 verifier 问题? 能解决多少了? 有么有更好的办法?"
 
 - 2026-12-03T06:4xZ (operator): "我们是不是有一个通用的 linker 一样的东西, 去把 natove 改写成能过 ebpf 验证器的形态? 有么有这个? 我觉得需要有"
+
+- 2026-12-03T23:2xZ (operator): "现在解决了多少? 速度怎样? 来得及吗?"
