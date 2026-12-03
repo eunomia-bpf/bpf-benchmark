@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerPushDispatch
 
 namespace KProgFormal.ClightRefinement.X86ProducerPushBody
+noncomputable section
 open X86ProducerLayout (ge)
 
 def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_DISP_PUSH
@@ -112,5 +113,7 @@ theorem local_storage (memory : CC.Mem) (i : Fin 3) : Nonempty (Local memory i) 
   obtain ⟨block, binding⟩ := allocated_local_binding (allocation_valid memory) declarations.1 (declared i)
   obtain ⟨fresh, owned, range⟩ := (allocated_local_storage (allocation_valid memory)).1 _ _ binding
   exact ⟨⟨block, binding, fresh, owned, range⟩⟩
+
+end
 
 end KProgFormal.ClightRefinement.X86ProducerPushBody

@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerSubDispatch
 
 namespace KProgFormal.ClightRefinement.X86ProducerSubBody
+noncomputable section
 open X86ProducerLayout (ge)
 
 def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_IMM
@@ -112,5 +113,7 @@ theorem local_storage (memory : CC.Mem) (i : Fin localCount) : Nonempty (Local m
   obtain ⟨block, binding⟩ := allocated_local_binding (allocation_valid memory) declarations.1 (declared i)
   obtain ⟨fresh, owned, range⟩ := (allocated_local_storage (allocation_valid memory)).1 _ _ binding
   exact ⟨⟨block, binding, fresh, owned, range⟩⟩
+
+end
 
 end KProgFormal.ClightRefinement.X86ProducerSubBody
