@@ -1,6 +1,8 @@
 import KProgFormal.Clight.Arm64Program
 import KProgFormal.ClightRefinement.Frame
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64EntryMemory
 
 /-- The actual exported composite environment, including the borrowed entry
@@ -199,3 +201,5 @@ theorem flags_frame {frontier : CC.Block} {before after : CC.Mem}
   simp only [flags, borrowed_frame h]
 
 end KProgFormal.ClightRefinement.Arm64EntryMemory
+
+end

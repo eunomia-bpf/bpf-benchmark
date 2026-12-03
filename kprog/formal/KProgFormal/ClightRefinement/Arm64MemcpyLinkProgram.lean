@@ -5,6 +5,8 @@ import Lean.Elab.Tactic
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyLinkProgram
 
 /-- The original source units link with the mature private-symbol renaming. -/
@@ -60,3 +62,5 @@ theorem abi :
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end KProgFormal.ClightRefinement.Arm64MemcpyLinkProgram
+
+end

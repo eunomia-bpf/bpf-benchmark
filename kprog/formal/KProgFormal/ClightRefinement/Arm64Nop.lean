@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64Width
 import KProgFormal.ClightRefinement.Globalenv
 import KProgFormal.Reference.AArch64
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Nop
 
 /-- The generic exported production handler, not a NOP-specific C fixture. -/
@@ -226,3 +228,5 @@ theorem corresponds (ge : CC.CGenv) (e : CC.Env) (binding : WidthBinding ge e)
   simp [atCursor, read_pc, write_pc, r_of_w_same, w_of_w_shadow]
 
 end KProgFormal.ClightRefinement.Arm64Nop
+
+end

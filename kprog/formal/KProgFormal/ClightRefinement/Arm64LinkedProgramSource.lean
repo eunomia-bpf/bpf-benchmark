@@ -6,6 +6,8 @@ import Lean
 set_option Elab.async false
 set_option maxRecDepth 4096
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64LinkedProgramSource
 
 /-- The complete composite merge comes from the imported linker. -/
@@ -39,3 +41,5 @@ theorem definitions : CC.Link.mergeDefs Arm64Program.prog.prog_defs Arm64Entry.p
     Arm64ProducerLinkMerge.seed_source all_rows).trans (congrArg some result_source)
 
 end KProgFormal.ClightRefinement.Arm64LinkedProgramSource
+
+end

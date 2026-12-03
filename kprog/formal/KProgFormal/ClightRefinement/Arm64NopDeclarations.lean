@@ -3,6 +3,8 @@ import KProgFormal.Clight.Arm64Program
 -- Check declaration facts sequentially within the lane's memory bound.
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64NopDeclarations
 
 /-- Name metadata from the actual export. Individual chunk facts keep the
@@ -913,3 +915,5 @@ theorem width_not_local : Arm64Program._arm64_width_effective ∉
   exact ⟨⟨width_not_local_0, width_not_local_1⟩, ⟨width_not_local_2, width_not_local_3⟩⟩
 
 end KProgFormal.ClightRefinement.Arm64NopDeclarations
+
+end

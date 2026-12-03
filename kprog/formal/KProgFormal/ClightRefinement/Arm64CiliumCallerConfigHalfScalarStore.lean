@@ -5,6 +5,8 @@ import KProgFormal.ClightRefinement.InternalExecution
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfScalarStore
 
 open Arm64Program
@@ -312,3 +314,5 @@ theorem execute_word (world : CC.CGenv) (layout : Layout world)
       unless done do throwError "actual width-eight writer did not reach its return"
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfScalarStore
+
+end
