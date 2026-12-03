@@ -31,30 +31,42 @@ private noncomputable def widthCont {m : CC.Mem} (le : CC.TempEnv) (k : CC.Cont)
 noncomputable def widthEnv (le : CC.TempEnv) : CC.TempEnv :=
   (le.set _t'213 (.Vint (8#32))).set ___a64_l_width__1 (.Vint (8#32))
 
-private theorem call_ready {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 6 (.State procedure Arm64CiliumCallerWidthPrefix.rest k (allocation m).1 le memory)
-      (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] (widthCont (m := m) le k) memory) := by
+private theorem call_ready_bound (e : CC.Env) (memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+    (unshadowed : e.get _arm64_width_effective = none) :
+    InternalRun ge 6 (.State procedure Arm64CiliumCallerWidthPrefix.rest k e le memory)
+      (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] (.Kcall (some _t'213) procedure e le (.Kseq setWidth (.Kseq next (continuation k)))) memory) := by
   obtain ⟨block,symbol,function⟩ := Arm64CiliumCallerMOVWidthPrefix.callee_lookup
   apply internalRun_of_steps
   all_goals
     simp [source,loop,body,widthCall,steps,InternalPath,InternalState,CC.doStep,
       CC.doEvalExpr,CC.doEvalExprlist,CC.typeof,CC.Cop.classifyFun,CC.lvalOfVar,
-      Arm64CiliumCallerMOVWidthPrefix.unshadowed m,symbol,function,CC.doDerefLoc,CC.accessMode,
-      CC.Genv.findFunct,widthCont,continuation,CC.typeOfFundef,CC.typeOfFunction,CC.typeOfParams,
+      unshadowed,symbol,function,CC.doDerefLoc,CC.accessMode,
+      CC.Genv.findFunct,continuation,CC.typeOfFundef,CC.typeOfFunction,CC.typeOfParams,
       CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,f_arm64_width_effective,
       CC.Integers.Ptrofs.eq,CC.Integers.Ptrofs.zero,CC.Integers.MI.eq,CC.Integers.MI.zero,
+      CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.tuchar,CC.tuint,CC.E0,CC.Eapp]
+
+private theorem call_ready {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 6 (.State procedure Arm64CiliumCallerWidthPrefix.rest k (allocation m).1 le memory)
+      (.Callstate (.Internal f_arm64_width_effective) [.Vint (8#32)] (widthCont (m := m) le k) memory) :=
+  call_ready_bound (allocation m).1 memory le k (Arm64CiliumCallerMOVWidthPrefix.unshadowed m)
+
+private theorem width_leave_bound (e : CC.Env) (memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) :
+    InternalRun ge 4
+      (.Returnstate (.Vint (8#32)) (.Kcall (some _t'213) procedure e le (.Kseq setWidth (.Kseq next (continuation k)))) memory)
+      (.State procedure next (continuation k) e (widthEnv le) memory) := by
+  apply internalRun_of_steps
+  all_goals
+    simp [steps,InternalPath,InternalState,CC.doStep,CC.callCont,
+      CC.setOpttemp,setWidth,widthEnv,CC.doEvalExpr,CC.typeof,CC.PTree.gss,
+      CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,
       CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.tuchar,CC.tuint,CC.E0,CC.Eapp]
 
 private theorem width_leave {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
     InternalRun ge 4
       (.Returnstate (.Vint (8#32)) (widthCont (m := m) le k) memory)
-      (.State procedure next (continuation k) (allocation m).1 (widthEnv le) memory) := by
-  apply internalRun_of_steps
-  all_goals
-    simp [steps,InternalPath,InternalState,CC.doStep,widthCont,CC.callCont,
-      CC.setOpttemp,setWidth,widthEnv,CC.doEvalExpr,CC.typeof,CC.PTree.gss,
-      CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,
-      CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.tuchar,CC.tuint,CC.E0,CC.Eapp]
+      (.State procedure next (continuation k) (allocation m).1 (widthEnv le) memory) :=
+  width_leave_bound (allocation m).1 memory le k
 
 /-- Execute the original label4 call and actual helper in the CURRENT world. -/
 theorem width {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
