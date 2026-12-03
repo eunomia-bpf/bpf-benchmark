@@ -1,0 +1,47 @@
+{
+  "diagnostic_generator_base": "7781c68d5869b526b48467520eb0ab2d18a4bc53",
+  "linkage_fix": "e2acbd78acb8d05738a83339ca1ffb90d021a663 (static linkage line only)",
+  "worktree_head": "54ca400e357875d022a7a5cfdf772ab063464de7",
+  "verify_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "guest_identity": "7.0.0-rc2+\nee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d  /usr/local/bin/native-link\n3fd5babfb56aca8bc2354eb7f16f02a1cb95264b6a2c04b55fd3a297150ef136  /artifacts/kinsn/bpf_arm64_native_lab.ko\n",
+  "generation": {
+    "run": "arm64_qemu_corpus_19700101_000003_665543",
+    "app": "tetragon",
+    "post": "post-3zovZd",
+    "status": "generated",
+    "seconds": 32.9,
+    "source_commit": "54ca400e357875d022a7a5cfdf772ab063464de7",
+    "source_diff": " 3 files changed, 130 insertions(+), 212 deletions(-)",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    },
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "54ca400e357875d022a7a5cfdf772ab063464de7",
+    "source_diff_end": " 3 files changed, 130 insertions(+), 212 deletions(-)",
+    "attempt": 1
+  },
+  "verdict": {
+    "key": "arm64_qemu_corpus_19700101_000003_665543-post-3zovZd",
+    "app": "tetragon",
+    "rc": 2,
+    "status": "refused"
+  },
+  "request": "post-3zovZd",
+  "application": "tetragon",
+  "native_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f",
+  "metadata_sha256": "05ceccf6da6bdaa2fe9fd5bd8b70e124688fa7115e531785593cd0032c4d52cf",
+  "B_sha256": "948e1a801db3beea7b083d7bc5f30f021ba3708309fd8c1d168e639a0ed37bf1",
+  "P_sha256": "036a4d7f10fec9af354797f2daf68c7847db5f3171723b63cb532a9a812f8c06",
+  "candidate_patch_sha256": "7c1fba1d4ce154a3bf4059a308aefd6cee04adae1d0560128771d10af91146fa",
+  "worktree_patch_sha256": "207b5f5e840df0cd1d5759a8a08920143de54521d55f1eb0c7d956fe71928e47",
+  "processed_instructions": 15896,
+  "stack_depth": "480",
+  "refusing_B_index": 3996,
+  "refusal": "R1 bitwise operator ^= on pointer prohibited",
+  "elf_global_function_counts": {
+    "B": 1,
+    "P_proof": 3
+  }
+}
