@@ -828,6 +828,7 @@ class Arm64RangeProvenance:
                  all_addrs, next_by_addr, rodata_idents, reloc_idents, *, packet, bindings):
         self.isa = isa
         self.insns, self.incoming = insns, incoming
+        self.headlen_incoming = headlen_incoming
         self.all_addrs, self.next_by_addr = all_addrs, next_by_addr
         self.targets_by_addr = targets_by_addr
         self.rodata_idents, self.reloc_idents = rodata_idents, reloc_idents
@@ -1360,19 +1361,29 @@ class Arm64RangeProvenance:
         if (insn.mnemonic == 'cmp' and index and index + 2 < len(self.insns)
                 and len(insn.operands) == 2 and insn.operands[0].startswith('w')
                 and insn.operands[1].startswith('#')):
-            extract, branch, address = self.insns[index - 1], self.insns[index + 1], self.insns[index + 2]
+            extract, branch = self.insns[index - 1], self.insns[index + 1]
+            taken = branch.mnemonic == 'b.ls'
+            address_index = index + 4 if taken else index + 2
+            if address_index >= len(self.insns):
+                return False
+            address = self.insns[address_index]
+            guarded_entry = (branch.mnemonic == 'b.hi' and address.addr not in self.incoming or
+                             taken and self.isa.branch_target(branch.operands[0]) == address.addr
+                             and self.headlen_incoming.get(address.addr) == {branch.addr}
+                             and self.insns[address_index - 1].mnemonic == 'b'
+                             and self.isa.branch_target(self.insns[address_index - 1].operands[0]) != address.addr)
             if (extract.mnemonic == 'ubfx' and len(extract.operands) == 4
                     and all(r.startswith('w') for r in extract.operands[:2])
                     and extract.operands[0] == insn.operands[0]
                     and extract.operands[0] != extract.operands[1]
-                    and branch.mnemonic == 'b.hi'
+                    and branch.mnemonic in {'b.hi', 'b.ls'} and guarded_entry
                     and address.mnemonic == 'add' and len(address.operands) == 4
                     and all(r.startswith('x') for r in address.operands[:2])
                     and address.operands[2] == extract.operands[1]
                     and address.operands[3] == 'uxth'
-                    and all(i.addr not in self.incoming for i in (insn, branch, address))
-                    and (extract.addr + 4, insn.addr + 4, branch.addr + 4)
-                        == (insn.addr, branch.addr, address.addr)):
+                    and all(i.addr not in self.incoming for i in (insn, branch))
+                    and (extract.addr + 4, insn.addr + 4) == (insn.addr, branch.addr)
+                    and address.addr == branch.addr + (12 if taken else 4)):
                 amount, bits = map(self.isa.parse_imm, extract.operands[2:])
                 bound = self.isa.parse_imm(insn.operands[1])
                 if 0 < amount < 16 and amount + bits == 16 and 0 <= bound < (1 << bits) - 1:
@@ -1380,6 +1391,7 @@ class Arm64RangeProvenance:
                     lhs = self.isa.reg_const(insn.operands[0])
                     dst, base = map(self.isa.reg_const, address.operands[:2])
                     limit = ((bound + 1) << amount) - 1
+                    failure = branch.addr + 4 if taken else self.isa.branch_target(branch.operands[0])
                     lines.extend([
                         '\t/* Existing halfword slice guard and its UXTH address. */',
                         '\t{',
@@ -1389,9 +1401,9 @@ class Arm64RangeProvenance:
                         f'{self.isa.label(branch.addr)}:',
                         f'\t\tif (__a64_halfword_offset > {limit}U) {{',
                         '#if defined(__bpf__) || defined(__BPF__)',
-                        f'\t\t\tasm goto("gotol %l0" : : : : {self.isa.label(self.isa.branch_target(branch.operands[0]))});',
+                        f'\t\t\tasm goto("gotol %l0" : : : : {self.isa.label(failure)});',
                         '#else',
-                        f'\t\t\tgoto {self.isa.label(self.isa.branch_target(branch.operands[0]))};',
+                        f'\t\t\tgoto {self.isa.label(failure)};',
                         '#endif',
                         '\t\t}',
                         f'{self.isa.label(address.addr)}:',
@@ -1400,6 +1412,7 @@ class Arm64RangeProvenance:
                         f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_halfword_offset), KPROG_PTR_ADD64_TAG(__a64_halfword_tag));',
                         '\t\telse',
                         f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_halfword_offset, ARM64_WIDTH_64);',
+                        *([f'\t\tgoto {self.isa.label(address.addr + 4)};'] if taken else []),
                         '\t}',
                     ])
                     fused.update((branch.addr, address.addr))
@@ -1499,19 +1512,17 @@ class Arm64RangeProvenance:
                             insn.operands[0].startswith('w') and
                             self.isa.reg_const(shift.operands[0]) != self.isa.reg_const(shift.operands[1])):
                         amount = self.isa.parse_imm(shift.operands[2])
-                        bits = (32 - amount if shift.mnemonic == 'lsr' else
-                                self.isa.parse_imm(shift.operands[3]))
                         if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
-                                (shift.mnemonic == 'ubfx' and 0 < bits <= 32 - amount)):
+                                (shift.mnemonic == 'ubfx' and
+                                 self.isa.parse_imm(shift.operands[3]) == 32 - amount)):
                             adjust = int(branch.mnemonic in {'b.hi', 'b.ls'})
                             limit = ((self.isa.parse_imm(insn.operands[1]) + adjust) << amount) - 1
                             if 0 < amount < 32 and 0 <= limit < (1 << 32):
-                                range_source = (self.isa.reg_const(shift.operands[1]), limit,
-                                                (1 << (amount + bits)) - 1)
+                                range_source = (self.isa.reg_const(shift.operands[1]), limit)
                 if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls', 'b.cs', 'b.hs', 'b.cc', 'b.lo'}:
-                    source, limit, mask = range_source
+                    source, limit = range_source
                     lines.extend([f'{self.isa.label(branch.addr)}:',
-                                  f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, {mask}U, '
+                                  f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
                                   f'{self.isa.COND[branch.mnemonic[2:]]}, '
                                   f'{self.isa.label(self.isa.branch_target(branch.operands[0]))});'])
                     fused.add(branch.addr)

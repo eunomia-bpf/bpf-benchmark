@@ -303,10 +303,10 @@ static volatile union {
 
 /* The existing CMP tests a high-bit slice of a distinct source W register.
  * Keep its flags and expose the identical bound on the original value. */
-#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, LIMIT, MASK, COND, LABEL) \
+#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, LIMIT, COND, LABEL) \
     do { \
         ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(LHS), (IMM), ARM64_WIDTH_32); \
-        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE) & (MASK); \
+        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE); \
         if ((COND) == ARM64_COND_HI || (COND) == ARM64_COND_CS) { \
             if (__a64_cmp_original > (LIMIT)) goto LABEL; \
         } else { \
