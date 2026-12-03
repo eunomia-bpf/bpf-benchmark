@@ -1,0 +1,27 @@
+  %45960 = trunc i64 %45855 to i32, !dbg !9795
+  %45961 = call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %45960) #4, !dbg !9795, !srcloc !7466
+  %45962 = zext i32 %45961 to i64, !dbg !9795
+  call void @llvm.dbg.label(metadata !3044), !dbg !9796
+  %45963 = shl nuw nsw i64 %45962, 2, !dbg !9797
+  %45964 = add nuw nsw i64 %45963, 4, !dbg !9797
+  %register_bits184 = freeze i64 %45964, !dbg !9797
+  call void @llvm.dbg.label(metadata !3045), !dbg !9798
+
+63242:                                            ; preds = %63237, %63235, %63216
+  call void @llvm.dbg.label(metadata !3737), !dbg !10961
+  %63243 = add i64 %63262, 4, !dbg !10962
+  call void @llvm.dbg.label(metadata !3738), !dbg !10964
+  %63244 = icmp eq i64 %register_bits184, %63243, !dbg !10965
+  call void @llvm.dbg.label(metadata !3739), !dbg !10966
+  br i1 %63244, label %.loopexit4, label %63245, !dbg !10967
+
+
+After the current memory-typing/identity stage:
+EXIT    %63228 = icmp eq i64 %register_bits184, %63227, !dbg !10965 count=***COULDNOTCOMPUTE***
+ operand %register_bits184 scev=%register_bits184 range=full-set known=????????????????????????????????????????????????????????????????
+ operand %63227 scev={4,+,4}<%63230> range=full-set known=??????????????????????????????????????????????????????????????00
+
+After loop-simplify and indvars:
+EXIT    %63244 = icmp eq i64 %register_bits184, %63243, !dbg !10965 count=***COULDNOTCOMPUTE***
+ operand %register_bits184 scev=%register_bits184
+ operand %63243 scev={4,+,4}<%63246>
