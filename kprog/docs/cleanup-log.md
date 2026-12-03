@@ -698,3 +698,10 @@ Removed the obsolete generated files kprog/formal/KProgFormal/Clight/X86Tetragon
 At 23:54Z, after the Workspace PVC reported 4 KiB free, removed 105 current-task .ilean IDE build products under kprog/formal/.lake/build/lib/lean (6,905,842 bytes) and the regenerated raw export kprog/formal/build/Arm64CiliumCaller.lean (26,675,487 bytes). The packaged export, kernel proof objects, compiler logs, checks and source patches remain on the PVC. Temporary single-file draft snapshots and the focused direct-context compiler input are retained as source patches with their base commits and hashes in the formal migration receipt.
 
 At 2026-12-03 00:44Z, removed the completed direct-context check build products (594,710 bytes): /var/tmp/kprog-tmp/formal15/X86Context.o, /var/tmp/kprog-tmp/formal15/context-direct-host, /var/tmp/formal15-X86Context.i. The check commands, source-input patch, compiler output and both interpretation results remain in the formal migration receipt.
+
+## 2026-12-03 ~01:3xZ, coordinator: build products of old runs (disk at 4.7 GB free)
+
+Operator 2026-11-30 (quote 537): "所有运行的历史记录数字都需要留下, 产物可以清理". /workspaces had 4.7 GB free and fell about 1.2 GB per hour with about 25 verification tasks writing raw output.
+Removed 3648 files (12.9 GiB apparent; 13 GB of filesystem space returned, 4.7 -> 18 GB free) with /workspaces/.agent-state/kprog-lanes/coordinator/tools/products_clean.py: ELF objects and executables, kernel modules, kernel images, disk images and cpio initramfs over 1 MiB, unchanged for 48 h, under /workspaces/kprog-raw and the stopped lane directories .agent-state/kprog-lanes/C, R, A (mostly native-only-runtime kernel module trees and design-only images).
+Kept: every file under 1 MiB; every json, jsonl, tsv, csv, log, txt, md, script, source and patch; every archive; paper-tree-untracked, verify-*, arm64-root-0529*, arm64-spark-objects* (timing-run objects), kinsn-rfc (waits for the operator), drafts, worktrees-saved, cleanup; and perf/20261113-context/run2-crash-filesystem.img (crash evidence).
+Manifest (path, bytes, mtime, file type): /workspaces/kprog-raw/cleanup/products-20261203T0125Z.tsv.gz.
