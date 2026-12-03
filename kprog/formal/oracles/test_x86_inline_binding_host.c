@@ -49,7 +49,7 @@ int main(void)
 		for (unsigned i=0;i<16;i++) {
 			state.gpr_cells[i].value.ptr = (void *)(uintptr_t)(0x1020304050607080ULL ^ ((__u64)i*0x11223344556677ULL));
 			state.gpr_cells[i].tag = t;
-			if (t==4) state.gpr_cells[i].value.ptr = (void *)&state.stack_mem.b[(i*7U)%X86_SIM_STACK_BYTES];
+			if (t==4) state.gpr_cells[i].value.ptr = (void *)(intptr_t)((__s64)((i*7U)%X86_SIM_STACK_BYTES)-X86_SIM_STACK_BYTES);
 		}
 		state.rsp.ptr = (void *)(intptr_t)-16;
 		state.native_stack_base = origins[oi];
@@ -115,13 +115,14 @@ int main(void)
 		if (released) expected=0xfedcba9876543210ULL & (n==8?~0ULL:(1ULL<<(n*8))-1);
 		check(x86_sim_inline_stack_read(&binding,(__s64)index-64,width)==expected && stack_draws==released,"inline stack view/release binding");
 		__u8 tag=stack_tags[t]; void *pointer=(void *)(uintptr_t)0xfedcba9876543200ULL;
-		int selected=!released && code==8 && !(index&7);
+		int selected=!released && (code==1 || code==2 || code==4 || code==8) && !(index&7);
+		int saved=selected && code==8 && tag!=X86_SIM_TAG_SCALAR && tag<X86_SIM_TAG_SPILLED_U8;
 		if (selected) {
 			binding.values[index/8].tag=&tag;
-			binding.values[index/8].pointer=tag==4 ? &pointer : NULL;
+			binding.values[index/8].pointer=saved ? &pointer : NULL;
 		}
 		struct x86_sim_stack_value value=x86_sim_inline_stack_values_read(&binding,index,width);
-		check(value.tag==(selected?tag:0) && value.pointer==(selected && tag==4?pointer:NULL),"inline lazy ghost references");
+		check(value.tag==(saved?tag:0) && value.pointer==(saved?pointer:NULL),"inline lazy ghost references");
 		check(tag==stack_tags[t] && pointer==(void *)(uintptr_t)0xfedcba9876543200ULL && !memcmp(&state,&before,sizeof(state)),"inline stack/fact full frame");
 		stack_cases++;
 	}
