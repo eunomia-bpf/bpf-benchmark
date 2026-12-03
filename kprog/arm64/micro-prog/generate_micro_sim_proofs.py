@@ -1632,8 +1632,19 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                     range_source = None
                     if (index and insn.addr not in incoming and len(insn.operands) == 2
                             and insn.operands[1].startswith('#')):
-                        shift = insns[index - 1]
+                        shift_index = index - 1
+                        while shift_index > 0:
+                            between = insns[shift_index]
+                            if (between.addr in incoming or between.mnemonic not in
+                                    {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw'} or
+                                    len(between.operands) != 2 or not between.operands[1].endswith(']')):
+                                break
+                            shift_index -= 1
+                        shift = insns[shift_index]
                         if (shift.mnemonic in {'lsr', 'ubfx'} and
+                                all(reg_const(i.operands[0]) not in
+                                    {reg_const(shift.operands[0]), reg_const(shift.operands[1])}
+                                    for i in insns[shift_index + 1:index]) and
                                 shift.operands[2].startswith('#') and
                                 reg_const(shift.operands[0]) == enc.dst and
                                 insn.operands[0].startswith('w') and
