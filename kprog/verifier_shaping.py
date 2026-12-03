@@ -1901,6 +1901,40 @@ def append_x86_component_sub(lines, fact):
         f'		X86_SIM_L_WRITE_REG_WIDTH({lhs}, __result, X86_WIDTH_32);', '	}'])
 
 
+def x86_copy_iterator_bound(insns, index, back, *, isa, targets):
+    """Pass 4: prove the native byte-copy count fits a numeric iterator."""
+    limit = insns[index]
+    base, extra, scale, displacement = isa.parse_mem_terms(limit.operands[1])
+    if extra != 'X86_REG_NONE' or scale or displacement != -1:
+        return None
+    nonzero = False
+    for n in range(index, -1, -1):
+        i = insns[n]
+        if n == index:
+            if i.addr in targets:
+                return None
+            continue
+        if i.mnemonic in {'call', 'ret', 'jmp'} or i.effects is None:
+            return None
+        if (i.mnemonic == 'je' and n > 0 and
+                insns[n - 1].mnemonic == 'test' and
+                insns[n - 1].operands[0] == insns[n - 1].operands[1] and
+                isa.reg_info(insns[n - 1].operands[0]) == (base, 32, 0) and
+                not insns[n - 1].addr <= isa.branch_target(i.operands[0]) < back.end_addr):
+            nonzero = True
+        if base in dict(i.effects.writes):
+            if (nonzero and i.mnemonic == 'and' and len(i.operands) == 2 and
+                    isa.reg_info(i.operands[0]) == (base, 32, 0) and
+                    isa.is_int(i.operands[1])):
+                mask = isa.parse_int(i.operands[1])
+                if 0 <= mask < 1 << 23:
+                    return max(0, mask - 1)
+            return None
+        if i.addr in targets:
+            return None
+    return None
+
+
 def x86_countdown_branches(insns, *, isa, incoming=()):
     """Pass 4: expose countdown values and zero-based byte-copy bounds."""
     targets = set(incoming)
@@ -1976,6 +2010,10 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         target = isa.branch_target(exit_.operands[0])
         branches[exit_.addr] = (f'	if (X86_SIM_L_READ_REG({counter[0]}) >= '
                                 f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
+        # The existing mask and nonzero branch prove a finite signed count.
+        # Other native loops retain their existing scalar loop representation.
+        iterator_bound = x86_copy_iterator_bound(insns, index, back, isa=isa, targets=targets)
+        copy_function = 'x86_sim_bpf_copy_scalar8' + ('_iter' if iterator_bound is not None else '')
         # Unswitch the existing type dispatch: these bases and tags are invariant.
         branches[init.addr] = '\n'.join([
             f'\tX86_SIM_RUN_OP(X86_OP_ALU_REG, {counter[0]}, {counter[0]}, X86_WIDTH_32, X86_ALU_XOR, 0);',
@@ -1984,7 +2022,7 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
             f'\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG({source[0]}) == X86_SIM_TAG_SCALAR && '
             f'X86_SIM_L_REG_TAG({destination[0]}) == X86_SIM_TAG_MAP_VALUE;',
             '\t\tif (__x86_copy_typed) {',
-            f'\t\t\t__u64 __x86_copy_result = x86_sim_bpf_copy_scalar8(X86_SIM_L_READ_REG_PTR({destination[0]}), '
+            f'\t\t\t__u64 __x86_copy_result = {copy_function}(X86_SIM_L_READ_REG_PTR({destination[0]}), '
             f'X86_SIM_L_READ_REG({source[0]}), (__u32)X86_SIM_L_READ_REG({bound[0]}));',
             '\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;',
             '\t\t\t__u64 __x86_copy_byte = __x86_copy_result & 255U;',

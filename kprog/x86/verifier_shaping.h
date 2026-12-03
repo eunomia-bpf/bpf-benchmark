@@ -44,4 +44,20 @@ x86_sim_bpf_copy_scalar8(void *destination, __u64 source, __u64 bound)
     }
     return (index << 8) | value;
 }
+/* Native mask and nonzero control flow establish the iterator's signed count.
+ * Each step preserves the recovered read, store, and early zero-byte exit. */
+static __always_inline __u64
+x86_sim_bpf_copy_scalar8_iter(void *destination, __u64 source, __u32 bound)
+{
+    __u64 count = 0;
+    __u8 value = 0;
+    int index;
+    bpf_for(index, 0, bound) {
+        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));
+        *(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;
+        count = (__u32)index + 1U;
+        if (!value) break;
+    }
+    return (count << 8) | value;
+}
 #endif
