@@ -1,0 +1,63 @@
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_write_tail>:
+    31f0: 387069d2     	ldrb	w18, [x14, x16]
+    31f4: 72001e5f     	tst	w18, #0xff
+    31f8: 38306912     	strb	w18, [x8, x16]
+    31fc: aa1103f0     	mov	x16, x17
+    3200: 54ffff21     	b.ne	0x31e4 <trace_ret_vfs_write_tail+0x31e4>
+    3204: 2a1103ed     	mov	w13, w17
+    3208: 14000055     	b	0x335c <trace_ret_vfs_write_tail+0x335c>
+    320c: aa0003f7     	mov	x23, x0
+    3210: 52880016     	mov	w22, #0x4000            // =16384
+    3214: 2a0d03e2     	mov	w2, w13
+    3218: aa0803e0     	mov	x0, x8
+    321c: 2a1f03e1     	mov	w1, wzr
+    3220: 94000000     	bl	0x3220 <trace_ret_vfs_write_tail+0x3220>
+		0000000000003220:  R_AARCH64_CALL26	memset
+    3224: aa1803ec     	mov	x12, x24
+    3228: aa1703e0     	mov	x0, x23
+    322c: 714012df     	cmp	w22, #0x4, lsl #12      // =0x4000
+    3230: aa0c03f8     	mov	x24, x12
+    3234: 5400d4e1     	b.ne	0x4cd0 <trace_ret_vfs_write_tail+0x4cd0>
+    3238: 14000054     	b	0x3388 <trace_ret_vfs_write_tail+0x3388>
+    323c: aa1f03ec     	mov	x12, xzr
+    3240: b6f8006a     	tbz	x10, #0x3f, 0x324c <trace_ret_vfs_write_tail+0x324c>
+    3244: f9400149     	ldr	x9, [x10]
+    3248: 14000002     	b	0x3250 <trace_ret_vfs_write_tail+0x3250>
+    324c: aa1f03e9     	mov	x9, xzr
+    3250: 9100412a     	add	x10, x9, #0x10
+    3254: aa0a03e8     	mov	x8, x10
+    3258: b6f80088     	tbz	x8, #0x3f, 0x3268 <trace_ret_vfs_write_tail+0x3268>
+    325c: f940010b     	ldr	x11, [x8]
+    3260: 52880016     	mov	w22, #0x4000            // =16384
+    3264: 14000045     	b	0x3378 <trace_ret_vfs_write_tail+0x3378>
+    3268: aa1f03eb     	mov	x11, xzr
+    326c: 52880016     	mov	w22, #0x4000            // =16384
+    3270: 14000042     	b	0x3378 <trace_ret_vfs_write_tail+0x3378>
+    3274: aa1f03e9     	mov	x9, xzr
+    3278: 5299400a     	mov	w10, #0xca00            // =51712
+    327c: 72a7734a     	movk	w10, #0x3b9a, lsl #16
+    3280: 9b0a2508     	madd	x8, x8, x10, x9
+    3284: f90053e8     	str	x8, [sp, #0xa0]
+    3288: aa1403e8     	mov	x8, x20
+    328c: b6f80068     	tbz	x8, #0x3f, 0x3298 <trace_ret_vfs_write_tail+0x3298>
+    3290: f9400108     	ldr	x8, [x8]
+    3294: 14000002     	b	0x329c <trace_ret_vfs_write_tail+0x329c>
+    3298: aa1f03e8     	mov	x8, xzr
+    329c: 9100a108     	add	x8, x8, #0x28
+    32a0: b6f80068     	tbz	x8, #0x3f, 0x32ac <trace_ret_vfs_write_tail+0x32ac>
+    32a4: f9400108     	ldr	x8, [x8]
+    32a8: 14000002     	b	0x32b0 <trace_ret_vfs_write_tail+0x32b0>
+    32ac: aa1f03e8     	mov	x8, xzr
+    32b0: 91004108     	add	x8, x8, #0x10
+    32b4: b6f80068     	tbz	x8, #0x3f, 0x32c0 <trace_ret_vfs_write_tail+0x32c0>
+    32b8: b9400108     	ldr	w8, [x8]
+    32bc: 14000002     	b	0x32c4 <trace_ret_vfs_write_tail+0x32c4>
+    32c0: 2a1f03e8     	mov	w8, wzr
+    32c4: b90093e8     	str	w8, [sp, #0x90]
+    32c8: b6f80074     	tbz	x20, #0x3f, 0x32d4 <trace_ret_vfs_write_tail+0x32d4>
+    32cc: f9400288     	ldr	x8, [x20]

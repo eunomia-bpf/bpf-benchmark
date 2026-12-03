@@ -1,0 +1,71 @@
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000000eacb8 <LBB_END0_40502>:
+; LBB0_40503():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16902
+  120215:	79 a1 e0 fe 00 00 00 00	r1 = *(u64 *)(r10 - 0x120)
+
+00000000000eacc0 <LBB_END0_40503>:
+; LBB_END0_40503():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16902
+  120216:	0f 91 00 00 00 00 00 00	r1 += r9
+
+00000000000eacc8 <LBB_END0_40504>:
+; LBB_END0_40504():
+  120217:	79 a2 b0 fe 00 00 00 00	r2 = *(u64 *)(r10 - 0x150)
+  120218:	0f 26 00 00 00 00 00 00	r6 += r2
+  120219:	65 01 55 00 ff ff ff ff	if r1 s> -0x1 goto +0x55 <LBB_END0_40536>
+
+00000000000eace0 <LBB_END0_40505>:
+; LBB0_40506():
+  120220:	b7 07 00 00 00 00 00 00	r7 = 0x0
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16908
+  120221:	79 a8 88 fe 00 00 00 00	r8 = *(u64 *)(r10 - 0x178)
+  120222:	04 08 00 00 ff ff ff ff	w8 += -0x1
+
+00000000000eacf8 <LBB_END0_40506>:
+; LBB0_40507():
+  120223:	5d 78 01 00 00 00 00 00	if r8 != r7 goto +0x1 <LBB_END0_40507>
+  120224:	05 00 79 00 00 00 00 00	goto +0x79 <LBB_END0_40548>
+
+00000000000ead08 <LBB_END0_40507>:
+; LBB_END0_40507():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16942
+  120225:	61 a2 f8 fe 00 00 00 00	r2 = *(u32 *)(r10 - 0x108)
+  120226:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+  120227:	16 02 11 00 04 00 00 00	if w2 == 0x4 goto +0x11 <LBB_END0_40514>
+
+00000000000ead20 <LBB_END0_40508>:
+; LBB0_40509():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16942
+  120228:	16 02 10 00 07 00 00 00	if w2 == 0x7 goto +0x10 <LBB_END0_40514>
+
+00000000000ead28 <LBB_END0_40509>:
+; LBB0_40510():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16942
+  120229:	56 02 04 00 06 00 00 00	if w2 != 0x6 goto +0x4 <LBB_END0_40511>
+
+00000000000ead30 <LBB_END0_40510>:
+; LBB0_40511():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16942
+  120230:	bf 92 00 00 00 00 00 00	r2 = r9
+  120231:	b7 01 00 00 00 00 00 00	r1 = 0x0
+  120232:	15 02 2d 00 00 00 00 00	if r2 == 0x0 goto +0x2d <LBB_END0_40522>
+  120233:	05 00 0c 00 00 00 00 00	goto +0xc <LBB_END0_40515>
+
+00000000000ead50 <LBB_END0_40511>:
+; LBB_END0_40511():
+  120234:	b7 01 00 00 00 00 00 00	r1 = 0x0
+  120235:	61 a3 f8 fe 00 00 00 00	r3 = *(u32 *)(r10 - 0x108)
+  120236:	54 03 00 00 ff 00 00 00	w3 &= 0xff
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16942
+  120237:	56 03 03 00 00 00 00 00	if w3 != 0x0 goto +0x3 <LBB_END0_40513>
+
+00000000000ead70 <LBB_END0_40512>:
+; LBB0_40513():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16942
+  120238:	bf 93 00 00 00 00 00 00	r3 = r9
+  120239:	0f 73 00 00 00 00 00 00	r3 += r7

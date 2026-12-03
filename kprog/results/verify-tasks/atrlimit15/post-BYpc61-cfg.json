@@ -1,0 +1,61 @@
+{
+  "request": "post-BYpc61",
+  "instruction_count": 5177,
+  "unmodeled_br": [],
+  "call_model": "Calls return to their native fallthrough; external call bodies are outside this object.",
+  "paths": {
+    "0x4c48->0x50d0": null,
+    "0x4c48->0x5018": null,
+    "0x504c->0x5018": null,
+    "0x5018->0x504c": null,
+    "0x5018->0x50d0": [
+      "0x5018",
+      "0x501c",
+      "0x50ac",
+      "0x50b0",
+      "0x50b4",
+      "0x50b8",
+      "0x50bc",
+      "0x50c0",
+      "0x50c4",
+      "0x50c8",
+      "0x50cc",
+      "0x50d0"
+    ]
+  },
+  "successors": {
+    "0x50d0": [
+      "0x4c48"
+    ],
+    "0x4c48": [
+      "0x4c4c"
+    ],
+    "0x4c4c": [
+      "0x322c"
+    ],
+    "0x322c": [
+      "0x3230"
+    ],
+    "0x3230": [
+      "0x3234"
+    ],
+    "0x3234": [
+      "0x3238",
+      "0x4cd0"
+    ],
+    "0x3238": [
+      "0x3388"
+    ],
+    "0x5018": [
+      "0x501c"
+    ],
+    "0x501c": [
+      "0x5020",
+      "0x50ac"
+    ],
+    "0x5034": [
+      "0x5038",
+      "0x5018"
+    ]
+  }
+}

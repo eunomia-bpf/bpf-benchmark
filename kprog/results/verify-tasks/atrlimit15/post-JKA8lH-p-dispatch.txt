@@ -1,0 +1,17 @@
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    503c: 1400001d     	b	0x50b0 <trace_ret_kernel_write_tail+0x50b0>
+    5040: aa1f03ec     	mov	x12, xzr
+    5044: 91004128     	add	x8, x9, #0x10
+    5048: b6f80068     	tbz	x8, #0x3f, 0x5054 <trace_ret_kernel_write_tail+0x5054>
+    504c: f9400108     	ldr	x8, [x8]
+    5050: 14000002     	b	0x5058 <trace_ret_kernel_write_tail+0x5058>
+    5054: aa1f03e8     	mov	x8, xzr
+    5058: 91004108     	add	x8, x8, #0x10
+    505c: b6ffdf48     	tbz	x8, #0x3f, 0x4c44 <trace_ret_kernel_write_tail+0x4c44>
+    5060: f9400108     	ldr	x8, [x8]
+    5064: 17fffef8     	b	0x4c44 <trace_ret_kernel_write_tail+0x4c44>

@@ -1,0 +1,176 @@
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000000ebae0 <LBB_END0_40678>:
+; LBB0_40679():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16989
+  120680:	7f 21 00 00 00 00 00 00	r1 >>= r2
+  120681:	bf 12 00 00 00 00 00 00	r2 = r1
+  120682:	57 02 00 00 ff 00 00 00	r2 &= 0xff
+  120683:	15 02 06 00 0b 00 00 00	if r2 == 0xb goto +0x6 <LBB_END0_40683>
+
+00000000000ebb60 <LBB_END0_40679>:
+; LBB0_40680():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16989
+  120684:	54 01 00 00 ff 00 00 00	w1 &= 0xff
+  120685:	16 01 01 00 0a 00 00 00	if w1 == 0xa goto +0x1 <LBB_END0_40681>
+
+00000000000ebb70 <LBB_END0_40680>:
+; LBB0_40681():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16989
+  120686:	56 01 03 00 04 00 00 00	if w1 != 0x4 goto +0x3 <LBB_END0_40683>
+
+00000000000ebb78 <LBB_END0_40681>:
+; LBB_END0_40681():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16989
+  120687:	57 07 00 00 f8 ff ff ff	r7 &= -0x8
+  120688:	55 07 01 00 c0 00 00 00	if r7 != 0xc0 goto +0x1 <LBB_END0_40683>
+
+00000000000ebb88 <LBB_END0_40682>:
+; LBB0_40683():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16989
+  120689:	79 a1 38 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0xc8)
+
+00000000000ebb90 <LBB_END0_40683>:
+; LBB_END0_40683():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120690:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+  120692:	79 11 28 00 00 00 00 00	r1 = *(u64 *)(r1 + 0x28)
+  120693:	7b 1a c0 fe 00 00 00 00	*(u64 *)(r10 - 0x140) = r1
+  120694:	18 02 00 00 00 00 00 00 00 00 00 00 00 ff 00 00	r2 = 0xff0000000000 ll
+  120696:	79 a3 10 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0xf0)
+  120697:	bf 31 00 00 00 00 00 00	r1 = r3
+  120698:	5f 21 00 00 00 00 00 00	r1 &= r2
+  120699:	77 03 00 00 28 00 00 00	r3 >>= 0x28
+  120700:	7b 3a c8 fe 00 00 00 00	*(u64 *)(r10 - 0x138) = r3
+  120701:	18 02 00 00 00 00 00 00 00 00 00 00 00 0b 00 00	r2 = 0xb0000000000 ll
+  120703:	1d 21 08 00 00 00 00 00	if r1 == r2 goto +0x8 <LBB_END0_40686>
+
+00000000000ebc00 <LBB_END0_40684>:
+; LBB0_40685():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120704:	79 a2 c8 fe 00 00 00 00	r2 = *(u64 *)(r10 - 0x138)
+  120705:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+  120706:	26 02 07 00 09 00 00 00	if w2 > 0x9 goto +0x7 <LBB_END0_40687>
+
+00000000000ebc18 <LBB_END0_40685>:
+; LBB0_40686():
+  120707:	b4 03 00 00 01 00 00 00	w3 = 0x1
+  120708:	6c 23 00 00 00 00 00 00	w3 <<= w2
+  120709:	54 03 00 00 6e 02 00 00	w3 &= 0x26e
+  120710:	56 03 01 00 00 00 00 00	if w3 != 0x0 goto +0x1 <LBB_END0_40686>
+  120711:	05 00 02 00 00 00 00 00	goto +0x2 <LBB_END0_40687>
+
+00000000000ebc40 <LBB_END0_40686>:
+; LBB_END0_40686():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120712:	79 a2 f0 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x10)
+  120713:	7b 2a c0 fe 00 00 00 00	*(u64 *)(r10 - 0x140) = r2
+
+00000000000ebc50 <LBB_END0_40687>:
+; LBB_END0_40687():
+  120714:	b4 02 00 00 00 00 00 00	w2 = 0x0
+  120715:	18 03 00 00 00 00 00 00 00 00 00 00 00 0b 00 00	r3 = 0xb0000000000 ll
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120717:	1d 31 02 00 00 00 00 00	if r1 == r3 goto +0x2 <LBB_END0_40689>
+
+00000000000ebc70 <LBB_END0_40688>:
+; LBB0_40689():
+  120718:	79 a1 c8 fe 00 00 00 00	r1 = *(u64 *)(r10 - 0x138)
+  120719:	bc 12 00 00 00 00 00 00	w2 = w1
+
+00000000000ebc80 <LBB_END0_40689>:
+; LBB_END0_40689():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120720:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+  120721:	16 02 05 00 00 00 00 00	if w2 == 0x0 goto +0x5 <LBB_END0_40693>
+
+00000000000ebc90 <LBB_END0_40690>:
+; LBB0_40691():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120722:	16 02 01 00 0a 00 00 00	if w2 == 0xa goto +0x1 <LBB_END0_40692>
+
+00000000000ebc98 <LBB_END0_40691>:
+; LBB0_40692():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120723:	56 02 05 00 04 00 00 00	if w2 != 0x4 goto +0x5 <LBB_END0_40694>
+
+00000000000ebca0 <LBB_END0_40692>:
+; LBB_END0_40692():
+  120724:	b7 01 00 00 00 00 00 00	r1 = 0x0
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:16157
+  120725:	7b 1a c0 fe 00 00 00 00	*(u64 *)(r10 - 0x140) = r1
+  120726:	05 00 02 00 00 00 00 00	goto +0x2 <LBB_END0_40694>
+
+00000000000ebcb8 <LBB_END0_40693>:
+; LBB_END0_40693():
+  120727:	b4 01 00 00 00 00 00 00	w1 = 0x0
+  120728:	7b 1a c8 fe 00 00 00 00	*(u64 *)(r10 - 0x138) = r1
+
+00000000000ebcc8 <LBB_END0_40694>:
+; LBB_END0_40694():
+  120729:	79 a5 98 fe 00 00 00 00	r5 = *(u64 *)(r10 - 0x168)
+  120730:	61 a0 90 fe 00 00 00 00	r0 = *(u32 *)(r10 - 0x170)
+  120731:	06 00 00 00 7f 37 ff ff	gotol -0xc881 <LBB_END0_22715>
+
+00000000000ebce0 <LBB_END0_40695>:
+; LBB0_40696():
+  120732:	bf a1 00 00 00 00 00 00	r1 = r10
+; /var/tmp/kprog-worktrees/kprog-atrlimit14/kprog/arm64/arm64_sim_local_bpf.h:1512
+  120733:	07 01 00 00 08 ff ff ff	r1 += -0xf8
+  120734:	b7 02 00 00 08 00 00 00	r2 = 0x8
+  120735:	85 00 00 00 71 00 00 00	call 0x71
+  120736:	b4 05 00 00 01 00 00 00	w5 = 0x1
+; /var/tmp/kprog-worktrees/kprog-atrlimit14/kprog/arm64/arm64_sim_local_bpf.h:1513
+  120737:	79 a1 08 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0xf8)
+  120738:	06 00 00 00 0c 31 ff ff	gotol -0xcef4 <LBB_END0_22251>
+
+00000000000ebd18 <LBB_END0_40696>:
+; LBB_END0_40696():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:10248
+  120739:	bc 61 00 00 00 00 00 00	w1 = w6
+  120740:	54 01 00 00 ff 00 00 00	w1 &= 0xff
+  120741:	66 01 34 00 05 00 00 00	if w1 s> 0x5 goto +0x34 <LBB_END0_40705>
+
+00000000000ebd30 <LBB_END0_40697>:
+; LBB0_40698():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:10248
+  120742:	16 01 39 00 00 00 00 00	if w1 == 0x0 goto +0x39 <LBB_END0_40708>
+
+00000000000ebd38 <LBB_END0_40698>:
+; LBB0_40699():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:10248
+  120743:	16 01 0d 00 04 00 00 00	if w1 == 0x4 goto +0xd <LBB_END0_40702>
+
+00000000000ebd40 <LBB_END0_40699>:
+; LBB0_40700():
+  120744:	b7 01 00 00 00 00 00 00	r1 = 0x0
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:10248
+  120745:	18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r2 = 0x0 ll
+  120747:	79 22 00 00 00 00 00 00	r2 = *(u64 *)(r2 + 0x0)
+  120748:	15 02 01 00 00 00 00 00	if r2 == 0x0 goto +0x1 <LBB_END0_40700>
+  120749:	05 00 51 00 00 00 00 00	goto +0x51 <LBB_END0_40716>
+
+00000000000ebd70 <LBB_END0_40700>:
+; LBB_END0_40700():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:10248
+  120750:	bc 61 00 00 00 00 00 00	w1 = w6
+  120751:	54 01 00 00 ff 00 00 00	w1 &= 0xff
+  120752:	16 01 ee 00 01 00 00 00	if w1 == 0x1 goto +0xee <LBB_END0_40765>
+
+00000000000ebd88 <LBB_END0_40701>:
+; LBB0_40702():
+  120753:	79 a9 e8 fe 00 00 00 00	r9 = *(u64 *)(r10 - 0x118)
+  120754:	79 a0 c8 fe 00 00 00 00	r0 = *(u64 *)(r10 - 0x138)
+  120755:	79 a5 f8 fe 00 00 00 00	r5 = *(u64 *)(r10 - 0x108)
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:10248
+  120756:	56 01 32 00 04 00 00 00	if w1 != 0x4 goto +0x32 <LBB_END0_40710>
+
+00000000000ebda8 <LBB_END0_40702>:
+; LBB_END0_40702():
+; /var/tmp/kprog-tmp/atrlimit14/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-be131f75b3dfcf23b5cc8c6bbb4db1d697126e06c7420c60150a3236deb570b0-7tz4oen0/generated/trusted_arm64.bpf.c:10248
+  120757:	bf 32 00 00 00 00 00 00	r2 = r3
+  120758:	07 02 00 00 10 01 00 00	r2 += 0x110
+  120759:	bf 34 00 00 00 00 00 00	r4 = r3

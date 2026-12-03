@@ -1,0 +1,61 @@
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index b16c0ce236..312e9d975f 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1476,6 +1476,56 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                   f'        ARM64_SIM_L_WRITE_REG_WIDTH({reg_const(insn.operands[0])}, __a64_masked_offset, ARM64_WIDTH_32);',
+                                   '    }'])
+                     continue
++            # Keep the low-halfword tested by UBFX/CMP as the operand of
++            # the following UXTH ADD, including joins at the UBFX itself.
++            # The original source register and the CMP flags remain intact.
++            if (insn.mnemonic == 'cmp' and index and index + 2 < len(insns)
++                    and len(insn.operands) == 2 and insn.operands[0].startswith('w')
++                    and insn.operands[1].startswith('#')):
++                extract, branch, address = insns[index - 1], insns[index + 1], insns[index + 2]
++                if (extract.mnemonic == 'ubfx' and len(extract.operands) == 4
++                        and all(r.startswith('w') for r in extract.operands[:2])
++                        and extract.operands[0] == insn.operands[0]
++                        and extract.operands[0] != extract.operands[1]
++                        and branch.mnemonic == 'b.hi'
++                        and address.mnemonic == 'add' and len(address.operands) == 4
++                        and all(r.startswith('x') for r in address.operands[:2])
++                        and address.operands[2] == extract.operands[1]
++                        and address.operands[3] == 'uxth'
++                        and all(i.addr not in incoming for i in (insn, branch, address))
++                        and (extract.addr + 4, insn.addr + 4, branch.addr + 4)
++                            == (insn.addr, branch.addr, address.addr)):
++                    amount, bits = map(parse_imm, extract.operands[2:])
++                    bound = parse_imm(insn.operands[1])
++                    if 0 < amount < 16 and amount + bits == 16 and 0 <= bound < (1 << bits) - 1:
++                        source = reg_const(extract.operands[1])
++                        lhs = reg_const(insn.operands[0])
++                        dst, base = map(reg_const, address.operands[:2])
++                        limit = ((bound + 1) << amount) - 1
++                        lines.extend([
++                            '\t/* Existing halfword slice guard and its UXTH address. */',
++                            '\t{',
++                            f'\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({lhs}), {bound}U, ARM64_WIDTH_32);',
++                            f'\t\t__u64 __a64_halfword_offset = ARM64_SIM_L_READ_REG({source}) & 65535U;',
++                            '\t\tasm volatile("" : "+r"(__a64_halfword_offset));',
++                            f'{label(branch.addr)}:',
++                            f'\t\tif (__a64_halfword_offset > {limit}U) {{',
++                            '#if defined(__bpf__) || defined(__BPF__)',
++                            f'\t\t\tasm goto("gotol %l0" : : : : {label(branch_target(branch.operands[0]))});',
++                            '#else',
++                            f'\t\t\tgoto {label(branch_target(branch.operands[0]))};',
++                            '#endif',
++                            '\t\t}',
++                            f'{label(address.addr)}:',
++                            f'\t\t__u8 __a64_halfword_tag = ARM64_SIM_L_REG_TAG({base});',
++                            '\t\tif (KPROG_ARM64_ALU_USE_POINTER(ARM64_WIDTH_64, ARM64_ALU_ADD, 0, __a64_halfword_tag == ARM64_SIM_TAG_SCALAR))',
++                            f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_halfword_offset), KPROG_PTR_ADD64_TAG(__a64_halfword_tag));',
++                            '\t\telse',
++                            f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_halfword_offset, ARM64_WIDTH_64);',
++                            '\t}',
++                        ])
++                        fused.update((branch.addr, address.addr))
++                        continue
+             # MOV and fixed SP stores leave NZCV and the compared register
+             # unchanged. Keep a following W CSEL's comparison on that value.
+             if (insn.mnemonic == 'csel' and len(insn.operands) == 4
