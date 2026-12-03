@@ -1,26 +1,27 @@
 import KProgFormal.ClightRefinement.X86ProducerHeaderInitialize
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerHeaderViews
 open X86ProducerHeaderSource X86ProducerHeaderLocals
 open X86ProducerCacheAllocation (allocation)
 
-def tagRow (slot : Fin 6) : Fin 24 := ⟨2 + 2 * slot.val, by omega⟩
-def pointerRow (slot : Fin 6) : Fin 24 := ⟨3 + 2 * slot.val, by omega⟩
+def tagRow (_slot : Fin 6) : Fin 19 := 8
+def pointerRow (slot : Fin 6) : Fin 19 := ⟨2 + slot.val, by omega⟩
 def ghosts {ce : CC.CompositeEnv} {before : CC.Mem}
-    (sources : (i : Fin 24) → SourceLocal ce before i) : X86CallFrameComplete.Places :=
+    (sources : (i : Fin 19) → SourceLocal ce before i) : X86CallFrameComplete.Places :=
   ⟨fun slot => ((sources (tagRow slot)).block, 0), fun slot => ((sources (pointerRow slot)).block, 0)⟩
 
 private theorem row_types : ∀ slot : Fin 6,
-    localType (tagRow slot) = CC.tuchar ∧ localType (pointerRow slot) = CC.tptr CC.tvoid := by decide +kernel
+    localType (tagRow slot) = CC.tarray (CC.tvolatile CC.tulong) 1 ∧
+    localType (pointerRow slot) = CC.tvolatile (CC.tptr CC.tvoid) := by decide +kernel
 private theorem source_names : ∀ slot : Fin 6,
     localName (tagRow slot) ≠ localName (pointerRow slot) ∧
-    localName (1 : Fin 24) ≠ localName (tagRow slot) ∧
-    localName (1 : Fin 24) ≠ localName (pointerRow slot) := by decide +kernel
+    localName (1 : Fin 19) ≠ localName (tagRow slot) ∧
+    localName (1 : Fin 19) ≠ localName (pointerRow slot) := by decide +kernel
 private theorem tag_offset : ∀ slot : Fin 6,
-    CC.Integers.Ptrofs.unsigned (X86CallFrameClear.headerOffset slot) = 8 * ((tagRow slot).val : Int) := by decide +kernel
+    (64 : Int) = 8 * ((tagRow slot).val : Int) := by decide +kernel
 private theorem pointer_offset : ∀ slot : Fin 6,
-    CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.add (X86CallFrameClear.headerOffset slot)
-      (CC.Integers.Ptrofs.repr 8)) = 8 * ((pointerRow slot).val : Int) := by decide +kernel
+    CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot) = 8 * ((pointerRow slot).val : Int) := by decide +kernel
 private theorem byte_offset : ∀ (slot : Fin 6) (lane : Fin 8),
     CC.Integers.Ptrofs.unsigned (X86RegisterWriteRspReleaseByteCall.address 0 slot lane) =
       8 * (slot.val : Int) + lane.val := by decide +kernel
@@ -60,8 +61,9 @@ private theorem block_live (memory : CC.Mem) (chunk : CC.Chunk) (block : CC.Bloc
 
 /-- The actual initializer constructs the same cache/ghost header views used
 by release proofs. Current rights and lifetime follow actual allocation and
-stores; no initialized view or post-execution frame is assumed. The preceding
-provider/setup prefix and later context-header tail remain separate. -/
+stores. The numeric shared-word read at this source cut is preserved by the
+header stores. The preceding provider/setup prefix and later context-header
+tail remain separate. -/
 theorem initialized_views_with_reads (ge : CC.CGenv)
     (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
@@ -70,10 +72,12 @@ theorem initialized_views_with_reads (ge : CC.CGenv)
     (registersLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_register_cells = some registers)
     (cellsOffset : CC.unionFieldOffset ge.genv_cenv X86_program_profile_bpf._gpr_cells registers.co_members = .OK (0, .Full))
     (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+    (access : memory.access = (allocation ge.genv_cenv before).2.access)
+    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
+      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
     ∃ entry : HeaderLocal ge.genv_cenv before,
-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
-    InternalRun ge 72 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
+    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
+    InternalRun ge 57 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
       (.State producer afterHeader k (allocation ge.genv_cenv before).1 le after) ∧
     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
     X86CallFrameComplete.View after entry.block (ghosts sources) ∧
@@ -85,7 +89,7 @@ theorem initialized_views_with_reads (ge : CC.CGenv)
       ((ghosts sources).pointer slot).1.toNat < after.nextblock.toNat) ∧
     (∀ chunk block offset, block ≠ entry.block → CC.Mem.load chunk after block offset = CC.Mem.load chunk memory block offset) ∧
     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock ∧
-    (∀ i : Fin 24, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
+    (∀ i : Fin 19, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
   obtain ⟨entry, sources, after, run, reads, outside, frame, finalAccess, frontier⟩ :=
     X86ProducerHeaderInitialize.header_initialized ge bindingsLayout valueLayout registers registersLayout cellsOffset
       before memory le k access
@@ -94,7 +98,7 @@ theorem initialized_views_with_reads (ge : CC.CGenv)
       (allocation ge.genv_cenv before).1 (allocation ge.genv_cenv before).2 :=
     CC.doAllocVariables_sound _ _ _ _ _ _ (Prod.eta (allocation ge.genv_cenv before)).symm
   have distinct := (allocated_local_storage allocated).2
-  have cacheSize : CC.sizeof ge.genv_cenv (localType (1 : Fin 24)) = 48 := by
+  have cacheSize : CC.sizeof ge.genv_cenv (localType (1 : Fin 19)) = 48 := by
     change CC.sizeof ge.genv_cenv (.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr) = 48
     simp only [CC.sizeof, stackLayout]
     rfl
@@ -129,19 +133,25 @@ theorem initialized_views_with_reads (ge : CC.CGenv)
   have ghostView : X86CallFrameComplete.View after entry.block (ghosts sources) := by
     constructor
     · intro slot
-      simpa only [ghosts, tag_offset] using reads (tagRow slot)
+      change CC.Mem.load CC.Mptr after entry.block 64 = some (.Vptr (sources (tagRow slot)).block 0)
+      rw [tag_offset slot]
+      exact reads (tagRow slot)
     · intro slot
       simpa only [ghosts, pointer_offset] using reads (pointerRow slot)
     · intro slot
-      have size : CC.sizeof ge.genv_cenv (localType (tagRow slot)) = CC.sizeChunk .Mint8unsigned := by
+      have size : CC.sizeof ge.genv_cenv (localType (tagRow slot)) = CC.sizeChunk .Mint64 := by
         rw [(row_types slot).1]
         rfl
-      exact zero_writable ge.genv_cenv before after _ _ (sources (tagRow slot)) sameAccess .Mint8unsigned size
+      exact zero_writable ge.genv_cenv before after _ _ (sources (tagRow slot)) sameAccess .Mint64 size
     · intro slot
       have size : CC.sizeof ge.genv_cenv (localType (pointerRow slot)) = CC.sizeChunk CC.Mptr := by
         rw [(row_types slot).2]
         rfl
       exact zero_writable ge.genv_cenv before after _ _ (sources (pointerRow slot)) sameAccess CC.Mptr size
+    · intro slot
+      obtain ⟨word, wordRead⟩ := tagWord (sources (tagRow slot))
+      exact ⟨word, (outside .Mint64 _ 0 (source_separate ge.genv_cenv before
+        (tagRow slot) entry (sources (tagRow slot)))).trans wordRead⟩
   have cacheZero : CC.Mem.validAccess after .Mint64 (sources 1).block 0 .Writable = true := by
     have writable := cacheView.words (0 : Fin 6)
     change CC.Mem.validAccess after .Mint64 (sources 1).block 0 .Writable = true at writable
@@ -157,10 +167,10 @@ theorem initialized_views_with_reads (ge : CC.CGenv)
       source_separate ge.genv_cenv before (pointerRow slot) entry (sources (pointerRow slot)),
       distinct _ _ _ _ (sources (tagRow slot)).binding (sources (pointerRow slot)).binding (source_names slot).1⟩
   · intro slot
-    exact ⟨block_live after .Mint8unsigned _ (by decide +kernel) (ghostView.tag_rights slot),
+    exact ⟨block_live after .Mint64 _ (by decide +kernel) (ghostView.tag_rights slot),
       block_live after CC.Mptr _ (by decide +kernel) (ghostView.pointer_rights slot)⟩
 
-/-- Compatibility interface: all original premises and conclusions are retained. -/
+/-- Header views at the actual source cut, with the initialized shared-word read explicit. -/
 theorem initialized_views (ge : CC.CGenv)
     (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
@@ -169,10 +179,12 @@ theorem initialized_views (ge : CC.CGenv)
     (registersLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_register_cells = some registers)
     (cellsOffset : CC.unionFieldOffset ge.genv_cenv X86_program_profile_bpf._gpr_cells registers.co_members = .OK (0, .Full))
     (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+    (access : memory.access = (allocation ge.genv_cenv before).2.access)
+    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
+      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
     ∃ entry : HeaderLocal ge.genv_cenv before,
-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
-    InternalRun ge 72 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
+    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
+    InternalRun ge 57 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
       (.State producer afterHeader k (allocation ge.genv_cenv before).1 le after) ∧
     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
     X86CallFrameComplete.View after entry.block (ghosts sources) ∧
@@ -185,7 +197,7 @@ theorem initialized_views (ge : CC.CGenv)
     (∀ chunk block offset, block ≠ entry.block → CC.Mem.load chunk after block offset = CC.Mem.load chunk memory block offset) ∧
     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
   obtain ⟨entry, sources, after, run, cacheView, ghostView, cells, bindingCache, outsideGhosts, separated, cacheLive, ghostsLive, outside, frame, finalAccess, frontier, headerReads⟩ :=
-    initialized_views_with_reads ge bindingsLayout valueLayout stackLayout registers registersLayout cellsOffset before memory le k access
+    initialized_views_with_reads ge bindingsLayout valueLayout stackLayout registers registersLayout cellsOffset before memory le k access tagWord
   exact ⟨entry, sources, after, run, cacheView, ghostView, cells, bindingCache, outsideGhosts, separated, cacheLive, ghostsLive, outside, frame, finalAccess, frontier⟩
 
 end KProgFormal.ClightRefinement.X86ProducerHeaderViews
