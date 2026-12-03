@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "kprog"))
 from trusted_generation import context_kind, declarations, validate_native, native_map_label, packet_bounds_compiler
 from kernel_function_abi import describe as kernel_functions
-from verifier_shaping import shape_program
+from verifier_shaping import shape_program, x86_affine_ranges, x86_range_identity_declarations
 sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
 from inline_array import lookup_source, dynamic_lookup_source
 from inline_scalar import pid_source
@@ -124,8 +124,11 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
         exit_addr=exit_addr, rodata16=rodata, program_section=metadata["section"],
         trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset")) for m in metadata["maps"]],
         kernel_functions=functions_abi)
+    text = x86_affine_ranges(text, [instructions, *functions.values()], isa=gen)
     text = text.replace('#include "../x86_sim_local_bpf.h"',
                         '#include ' + json.dumps(str(ROOT / "kprog/x86/x86_sim_local_bpf.h")))
+    marker = chr(10) + 'x86_l_'
+    text = text.replace(marker, chr(10) + chr(10).join(x86_range_identity_declarations()) + 'x86_l_', 1)
     source.write_text(text)
     obj = output_dir / (name + ".bpf.o")
     # The stock wrapper supplies the input representation used by B.

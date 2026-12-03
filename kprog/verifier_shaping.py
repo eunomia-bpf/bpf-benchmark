@@ -724,6 +724,73 @@ if __name__ == '__main__':
         scope='Compiler-private spill storage transformation; actual stock verification follows.'), indent=2) + '\n')
 
 
+def x86_range_identity_declarations():
+    """Pass 2: retain scalar identity through a native low-word read."""
+    return [
+        '#if defined(__bpf__) || defined(__BPF__)',
+        '#undef KPROG_X86_READ_REG_AT',
+        '#define KPROG_X86_READ_REG_AT(VALUE, WIDTH, BYTE_SHIFT) '
+        '((WIDTH) == X86_WIDTH_32 ? X86_SIM_L_TRUNC32(VALUE) : '
+        'KPROG_X86_APPLY_WIDTH((VALUE) >> ((WIDTH) == X86_WIDTH_8 ? (BYTE_SHIFT) : 0U), (WIDTH)))',
+        '#endif', '',
+    ]
+
+
+def x86_affine_ranges(text, bodies, *, isa):
+    """Pass 2: express an existing affine unsigned guard on its source value."""
+    insns = [insn for body in bodies for insn in body]
+    incoming = set()
+    for insn in insns:
+        if insn.mnemonic.startswith('j') or insn.mnemonic == 'call':
+            if insn.operands and isa.has_direct_branch_target(insn.operands[0]):
+                incoming.add(insn.reloc_target if insn.reloc_target is not None
+                             else isa.branch_target(insn.operands[0]))
+        if insn.code_table is not None:
+            incoming.update(target for _, target in insn.code_table)
+        address = isa.code_address(insn)
+        if address is not None:
+            incoming.add(address)
+    for body in bodies:
+        for lea, cmp, branch in zip(body, body[1:], body[2:]):
+            if (lea.mnemonic != 'lea' or len(lea.operands) != 2 or
+                    cmp.mnemonic != 'cmp' or len(cmp.operands) != 2 or
+                    branch.mnemonic != 'jb' or
+                    cmp.addr in incoming or branch.addr in incoming or
+                    lea.reloc_symbol is not None):
+                continue
+            dst = isa.reg_info(lea.operands[0])
+            if (dst is None or dst[1:] != (32, 0) or
+                    isa.reg_info(cmp.operands[0]) != dst or
+                    not isa.is_int(cmp.operands[1])):
+                continue
+            base, index, scale, offset = isa.parse_mem_terms(lea.operands[1])
+            if base in {'X86_REG_NONE', dst[0]} or index != 'X86_REG_NONE':
+                continue
+            # Unsigned (v+c) >= k is [k-c, UINT32_MAX-c] modulo 2^32.
+            # Represent its inverse only when this interval does not wrap.
+            mask = (1 << 32) - 1
+            limit = isa.parse_int(cmp.operands[1]) & mask
+            low, high = (limit - offset) & mask, (mask - offset) & mask
+            if limit == 0 or low > high:
+                continue
+            target = (branch.reloc_target if branch.reloc_target is not None
+                      else isa.branch_target(branch.operands[0]))
+            pattern = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\(X86_CC_B, '
+                       rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
+            replacement = '\n'.join([
+                '\t{',
+                f'\t\t__u32 __x86_affine = (__u32)X86_SIM_L_READ_REG({base});',
+                f'\t\tif (__x86_affine < {low}U) goto x86_l_{target:x};',
+                # Keep LLVM from folding two bounds back into v+c < k.
+                '\t\tasm volatile("" : : "r"(__x86_affine));',
+                f'\t\tif (__x86_affine > {high}U) goto x86_l_{target:x};',
+                '\t\tKPROG_C_MEMORY_BARRIER();',
+                '\t}',
+            ])
+            text = re.sub(pattern, lambda match: replacement, text)
+    return text
+
+
 class Arm64RangeProvenance:
     """Pass 2 source facts and their existing arm64 representation, in order."""
 

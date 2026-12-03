@@ -1239,6 +1239,32 @@ static bool low_word_mask(BinaryOperator *operation) {
   }
   return false;
 }
+// Use a native ALU32 move for the exact low-word projection. When the
+// source is already a word, the checker retains its scalar identity; shifts
+// discard that relation. Other values still receive the same low 32 bits.
+static unsigned carry_low_word_comparisons(Module &module) {
+  SmallPtrSet<BinaryOperator *,16> projections;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *compare=dyn_cast<ICmpInst>(&instruction);
+    if (!compare) continue;
+    for (auto &operand:compare->operands()) {
+      auto *operation=dyn_cast<BinaryOperator>(operand.get());
+      if (operation && operation->getType()->isIntegerTy(64) && low_word_mask(operation))
+        projections.insert(operation);
+    }
+  }
+  for (auto *projection:projections) {
+    auto *input=projection->getOperand(isa<ConstantInt>(projection->getOperand(0))?1:0);
+    IRBuilder<> builder(projection);builder.SetCurrentDebugLocation(projection->getDebugLoc());
+    auto *word=builder.getInt32Ty();
+    auto *signature=FunctionType::get(word,{word},false);
+    auto *move=InlineAsm::get(signature,"$0 = $0","=w,0",true);
+    auto *value=builder.CreateCall(move,{builder.CreateTrunc(input,word)},"guard_word");
+    projection->replaceAllUsesWith(builder.CreateZExt(value,projection->getType()));
+    projection->eraseFromParent();
+  }
+  return projections.size();
+}
 // A pointer-typed register PHI can carry only zero-extended scalar words.
 // Follow its PHI cycle to every external definition; actual pointer inputs
 // fail this test. Projecting these values to their low word is an identity.
@@ -1728,6 +1754,7 @@ static int shape_program(Module &program) {
   unsigned contexts=memory_access_typing::canonical_context_loads(*module);
   unsigned debug_variables=remove_debug_variable_intrinsics(*module);
   unsigned equality_edges=fold_equality_edges(*module);
+  unsigned low_words=carry_low_word_comparisons(*module);
   unsigned guard_projections=carry_guard_projections(*module);
   unsigned mask_equalities=carry_mask_equalities(*module);
   unsigned low_words=reuse_guarded_low_words(*module);
@@ -1851,6 +1878,7 @@ static int shape_program(Module &program) {
   errs()<<"debug variable intrinsics removed="<<debug_variables<<'\n';
   errs()<<"equality-edge PHI expressions folded="<<equality_edges<<'\n';
   errs()<<"tied integer constant identities folded="<<constants<<'\n';
+  errs()<<"low-word comparison identities="<<low_words<<char(10);
   errs()<<"guard projections carried onto PHI arms="<<guard_projections<<'\n';
   errs()<<"live integer identities normalized="<<live_identities<<'\n';
   errs()<<"empty memory barriers removed="<<memory_barriers<<'\n';
