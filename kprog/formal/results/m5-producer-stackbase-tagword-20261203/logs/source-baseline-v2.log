@@ -1,0 +1,29 @@
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:18:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_sim_ret_addr', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:35:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:36:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:37:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:38:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:39:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:40:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:41:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'assignment', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:42:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'resultName', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:72:64: error: Application type mismatch: The argument
+  ret
+has type
+  SourceLocal ge.genv_cenv before 23
+but is expected to have type
+  SourceLocal ge.genv_cenv before (X86ProducerScalarStore.row 9)
+in the application
+  X86ProducerScalarStore.write before memory le k afterZero 9 ret
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:90:31: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerStackBaseSource.continuation' first
+KProgFormal/ClightRefinement/X86ProducerStackBaseSource.lean:89:125: error: unsolved goals
+before memory : CC.Mem
+le : CC.TempEnv
+k : CC.Cont
+allocated :
+  CC.AllocVariables ge.genv_cenv CC.emptyEnv before X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars
+    (allocation ge.genv_cenv before).fst (allocation ge.genv_cenv before).snd
+absent : ¬X86_program_profile_bpf._native_lab_entry_input ∈ CC.varNames producer.fn_vars
+notLocal : CC.PTree.get X86_program_profile_bpf._native_lab_entry_input (allocation ge.genv_cenv before).fst = none
+⊢ CC.Cont.Kcall (some resultName) producer (allocation ge.genv_cenv before).fst le (callCont k) =
+    continuation (allocation ge.genv_cenv before).fst le k
