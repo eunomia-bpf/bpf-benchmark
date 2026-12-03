@@ -1,0 +1,35 @@
+191: (85) call bpf_map_delete_elem#3          ; R0=scalar()
+192: (18) r1 = 0xffff00ffffffffff     ; R1=0xffff00ffffffffff
+194: (79) r2 = *(u64 *)(r10 -408)     ; R2=0xb0a000b00000000 R10=fp0 fp-408=0xb0a000b00000000
+195: (5f) r2 &= r1                    ; R1=0xffff00ffffffffff R2=0xb0a000b00000000
+196: (7b) *(u64 *)(r10 -408) = r2     ; R2=0xb0a000b00000000 R10=fp0 fp-408=0xb0a000b00000000
+197: (72) *(u8 *)(r6 +300) = 0        ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+198: (72) *(u8 *)(r6 +301) = 0        ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+199: (72) *(u8 *)(r6 +302) = 0        ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+200: (72) *(u8 *)(r6 +303) = 0        ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+201: (b7) r8 = 300                    ; R8=300
+202: (18) r2 = 0xffff000005de8930     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+204: (0f) r2 += r8                    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=300) R8=300
+205: (18) r1 = 0xffff000005f74000     ; R1=map_ptr(map=event_data_map,ks=4,vs=32536)
+207: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=19,map=event_data_map,ks=4,vs=32536)
+208: (bf) r9 = r0                     ; R0=map_value_or_null(id=19,map=event_data_map,ks=4,vs=32536) R9=map_value_or_null(id=19,map=event_data_map,ks=4,vs=32536)
+209: (b7) r3 = 0                      ; R3=0
+210: (15) if r9 == 0x0 goto pc+1      ; R9=map_value(map=event_data_map,ks=4,vs=32536)
+211: (05) goto pc+1
+213: (0f) r6 += r8                    ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=300) R8=300
+214: (18) r1 = 0xffff0000063ecc00     ; R1=map_ptr(map=config_map,ks=4,vs=272)
+216: (bf) r2 = r6                     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=300) R6=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=300)
+217: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=20,map=config_map,ks=4,vs=272)
+218: (b7) r3 = 0                      ; R3=0
+219: (15) if r0 == 0x0 goto pc+1      ; R0=map_value(map=config_map,ks=4,vs=272)
+220: (05) goto pc+1
+222: (7b) *(u64 *)(r10 -464) = r0     ; R0=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-464=map_value(map=config_map,ks=4,vs=272)
+223: (bf) r1 = r9                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+224: (07) r1 += 136                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=136)
+225: (b7) r2 = 0                      ; R2=0
+226: (7b) *(u64 *)(r10 -592) = r1
+invalid write to stack R10 off=-592 size=8
+verification time 13024 usec
+stack depth 504
+processed 197 insns (limit 16777216) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+

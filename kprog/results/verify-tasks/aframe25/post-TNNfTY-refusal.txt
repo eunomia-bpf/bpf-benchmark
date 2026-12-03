@@ -1,0 +1,13 @@
+--- stdout
+--- stderr
+libbpf: elf: skipping section(5) .llvm_bb_addr_map (size 226099)
+libbpf: elf: skipping relo section(6) .rel.llvm_bb_addr_map for section(5) .llvm_bb_addr_map
+libbpf: elf: skipping unrecognized data section(8) .native_lab.rodata
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (7b) *(u64 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=8
+verification time 14207 usec
+stack depth 0
+processed 1 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+

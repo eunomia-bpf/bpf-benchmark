@@ -1,0 +1,32 @@
+{
+  "time": "2026-12-03T16:19:27.763285+00:00",
+  "reason": "Complete post-X3O2c5 before landing the old task worktree within its three-hour TTL; resume only unfinished requests from a fresh task worktree.",
+  "completed_generation": {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-X3O2c5",
+    "entry": "kernel_write_magic_return",
+    "status": "generated",
+    "seconds": 497.5,
+    "source_commit": "ceea4aa9c5baf37fa9f22b8bc4a642dfc8cdaba8",
+    "source_diff": "",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+    },
+    "error": "",
+    "error_head": ""
+  },
+  "processes": [
+    {
+      "pid": 2448084,
+      "ppid": 1,
+      "command": "python3 -u /workspaces/kprog-raw/aframe22/continue-unique24.py"
+    },
+    {
+      "pid": 2469743,
+      "ppid": 2448084,
+      "command": "python3 -u kprog/verify/gen.py /workspaces/kprog-raw/aframe22/unique24-requests.tsv /workspaces/kprog-raw/aframe22/gen-entry /var/tmp/kprog-tmp/aframe24-unique 1"
+    }
+  ]
+}
