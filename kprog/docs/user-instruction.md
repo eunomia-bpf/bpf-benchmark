@@ -534,3 +534,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-03T23:2xZ (operator): "现在解决了多少? 速度怎样? 来得及吗?"
 
 - 2026-12-03T23:4xZ (operator): "P 本身的问题（冻结，修不了）??? 为啥?? 说说? 编译器自己的寄存器溢出这个我们能不能想办法? 比如说重排之类的? 本质上我们要把它反向 jit 回 ebpf?"
+
+- 2026-12-03T23:4xZ (operator): "检查器跑到处理上限	两边合计约 40	拷贝循环那批已陆续通过一些	xhelparg、alimit 两条线 这个要改成用一些 helper?"
