@@ -109,15 +109,22 @@ theorem nonvolatile (b : CC.Block) : ge.genv_genv.toSenv.block_is_volatile b = f
     goal.assign proof
     Lean.Elab.Tactic.replaceMainGoal []
 
+private theorem arguments_value_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_stack_payload = some (block,payloadTy)) (le : CC.TempEnv) (before : CC.Mem)
+    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) :
+    CC.doEvalExprlist ge e le before arguments types =
+      some [.Vptr (block) 0,.Vlong (0#64)] := by
+  simp only [arguments,types,address,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,
+    CC.lvalOfVar,binding,index,payload,ite_true]
+  rfl
+
 theorem arguments_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) :
     CC.doEvalExprlist ge (allocation m).1 le before arguments types =
       some [.Vptr (header.block 1) 0,.Vlong (0#64)] := by
-  have binding : (allocation m).1.get ___a64_stack_payload = some (header.block 1,payloadTy) := header.binding 1
-  simp only [arguments,types,address,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,
-    CC.lvalOfVar,binding,index,payload,ite_true]
-  rfl
+  exact arguments_value_at (allocation m).1 (header.block 1) (header.binding 1) le before index payload
 
 theorem write {m before : CC.Mem} (header : Storage m)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 1) 0 .Writable = true) :

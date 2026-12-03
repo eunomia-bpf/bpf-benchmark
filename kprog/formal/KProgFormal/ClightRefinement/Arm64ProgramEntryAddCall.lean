@@ -84,7 +84,7 @@ private theorem args_eval {initial : CC.Mem} (entry : HeaderLocal initial) (le :
     BitVec.ofInt_natCast, BitVec.ofNat_toNat, CC.tptr, CC.tvoid, CC.tuint, CC.tint, CC.tulong, CC.tuchar, CC.Archi.ptr64]
   rfl
 
-def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none Arm64ProgramFixture.f_arm64_execute_compile
     (Arm64ProgramEntryAllocation.allocation initial).1 le (.Kseq afterAdd k)
 

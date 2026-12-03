@@ -692,3 +692,7 @@ Removed `/var/tmp/kprog-tmp/vfarm4/scratch` at 11:18:50Z after B generation comp
 ## 2026-12-02 formal export packaging
 
 Removed the obsolete generated files kprog/formal/KProgFormal/Clight/X86TetragonWakeParts/Part056.lean and kprog/formal/KProgFormal/Clight/X86StackProfile376Parts/Part054.lean at 12:23Z. The current complete exports contain 56 and 54 parts respectively. Their byte-exact reconstruction receipts remain in kprog/formal/results/m5-cilium-caller-half-write-20261202/export-packaging; the original export build inputs and all proof logs remain on the PVC.
+
+## 2026-12-02 formal proof build products
+
+At 23:54Z, after the Workspace PVC reported 4 KiB free, removed 105 current-task .ilean IDE build products under kprog/formal/.lake/build/lib/lean (6,905,842 bytes) and the regenerated raw export kprog/formal/build/Arm64CiliumCaller.lean (26,675,487 bytes). The packaged export, kernel proof objects, compiler logs, checks and source patches remain on the PVC. Temporary single-file draft snapshots and the focused direct-context compiler input are retained as source patches with their base commits and hashes in the formal migration receipt.

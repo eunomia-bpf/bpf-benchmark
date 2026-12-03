@@ -27,51 +27,46 @@ theorem layout :
       .OK (8*(i.val : Int),.Full)) ∧
     96 ≤ CC.sizeof ge.genv_cenv headerType := by decide +kernel
 
-private theorem allocated_names (m : CC.Mem) : CC.listNorepet (CC.varNames procedure.fn_vars) := by
-  cases Arm64CiliumCallerMOVAllocation.entry_valid m .Vundef with
-  | intro hn _ _ _ _ => exact hn
+theorem header_resources (m : CC.Mem) : Nonempty (Header m) :=
+  Arm64CiliumCallerHeaderSource.header_storage m
 
-theorem header_resources (m : CC.Mem) : Nonempty (Header m) := by
-  obtain ⟨block,binding⟩ := allocated_local_binding (Arm64CiliumCallerMOVAllocation.allocated m) (allocated_names m) Arm64CiliumCallerHeaderSource.declared.1
-  have owned := (Arm64CiliumCallerMOVAllocation.storage m).1 _ _ binding
-  refine ⟨⟨block,binding,owned.1,?_⟩⟩
-  apply CC.Mem.rangePerm_intro
-  intro o lower upper
-  have hi : o < CC.sizeof ge.genv_cenv headerType := by
-    have bound : (96 : Int) ≤ CC.sizeof ge.genv_cenv headerType := layout.2.2
-    omega
-  exact CC.Mem.perm_implies
-    (CC.Mem.rangePerm_perm _ _ _ _ _ _ owned.2.2 o lower hi)
-    (by decide : CC.permOrder .Freeable .Writable = true)
+theorem source_resources (m : CC.Mem) : Nonempty (Sources m) :=
+  Arm64CiliumCallerHeaderSource.source_storage m
 
-theorem source_resources (m : CC.Mem) : Nonempty (Sources m) := by
-  have witness : ∀ i,∃ block,(allocation m).1.get (declaration i).sourceName =
-      some (block,(declaration i).sourceType) :=
-    fun i => allocated_local_binding (Arm64CiliumCallerMOVAllocation.allocated m) (allocated_names m) (Arm64CiliumCallerHeaderSource.declared.2 i)
-  exact ⟨⟨fun i => Classical.choose (witness i),fun i => Classical.choose_spec (witness i)⟩⟩
-
-theorem source_values {m : CC.Mem} (sources : Sources m) (le : CC.TempEnv) (before : CC.Mem) :
-    ∀ i : Fin 12,CC.doEvalExpr ge (allocation m).1 le before (rhs i) =
-      some (.Vptr (sources.block i) 0) := by
+private theorem source_values_at (e : CC.Env) (blocks : Fin 12 → CC.Block)
+    (bindings : ∀ i,e.get (declaration i).sourceName = some (blocks i,(declaration i).sourceType)) (le : CC.TempEnv) (before : CC.Mem) :
+    ∀ i : Fin 12,CC.doEvalExpr ge e le before (rhs i) =
+      some (.Vptr (blocks i) 0) := by
   intro i
   unfold rhs
   cases address : (declaration i).address with
   | true =>
-    simp only [address,ite_true,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,sources.binding i,ite_true]
+    simp only [address,ite_true,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,bindings i,ite_true]
     rfl
   | false =>
     have mode := Arm64CiliumCallerHeaderSource.source_modes i address
-    simp only [address,Bool.false_eq_true,ite_false,CC.doEvalExpr,CC.lvalOfVar,sources.binding i,ite_true,CC.doDerefLoc,mode]
+    simp only [address,Bool.false_eq_true,ite_false,CC.doEvalExpr,CC.lvalOfVar,bindings i,ite_true,CC.doDerefLoc,mode]
     rfl
+
+theorem source_values {m : CC.Mem} (sources : Sources m) (le : CC.TempEnv) (before : CC.Mem) :
+    ∀ i : Fin 12,CC.doEvalExpr ge (allocation m).1 le before (rhs i) =
+      some (.Vptr (sources.block i) 0) := by
+  exact source_values_at (allocation m).1 sources.block sources.binding le before
+
+private theorem target_locations_at (e : CC.Env) (block : CC.Block)
+    (binding : e.get ___a64_entry = some (block,headerType)) (le : CC.TempEnv) (before : CC.Mem) :
+    ∀ i : Fin 12,CC.doEvalLvalue ge e le before (lhs i) =
+      some (block,pointerOffset i,.Full) := by
+  intro i
+  have bound : e.get ___a64_entry =
+      some (block,.Tstruct _kprog_arm64_entry CC.noattr) := binding
+  simp [lhs,headerType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,bound,
+    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2.1 i,pointerOffset]
 
 theorem target_locations {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (before : CC.Mem) :
     ∀ i : Fin 12,CC.doEvalLvalue ge (allocation m).1 le before (lhs i) =
       some (header.block,pointerOffset i,.Full) := by
-  intro i
-  have bound : (allocation m).1.get ___a64_entry =
-      some (header.block,.Tstruct _kprog_arm64_entry CC.noattr) := header.binding
-  simp [lhs,headerType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,bound,
-    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2.1 i,pointerOffset]
+  exact target_locations_at (allocation m).1 header.block header.binding le before
 
 theorem store {m supplied : CC.Mem} (header : Header m) (sources : Sources m) (i : Fin 12)
     (writable : CC.Mem.validAccess supplied .Mint64 header.block (8*(i.val : Int)) .Writable = true) :
