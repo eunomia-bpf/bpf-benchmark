@@ -27,6 +27,7 @@ extern "C" int __wrap_bpf_prog_load(enum bpf_prog_type type, const char *name,
         return __real_bpf_prog_load(type, name, license, insns, count, options);
     std::vector<char> log(512U * 1024 * 1024, 0);
     auto expanded = *options;
+    expanded.sz = sizeof(expanded);
     expanded.log_buf = log.data(); expanded.log_size = log.size();
     const int fd = __real_bpf_prog_load(type, name, license, insns, count, &expanded);
     const int saved_errno = errno;
