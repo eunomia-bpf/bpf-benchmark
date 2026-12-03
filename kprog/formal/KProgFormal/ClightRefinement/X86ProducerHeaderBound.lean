@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerLayout
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerHeaderBound
 open X86ProducerContextSource (Typed tempName followingCalls)
 open X86ProducerBindLoop (firstCall)
@@ -16,10 +18,12 @@ theorem to_first_call_with_reads
     (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
     (values : Fin 5 → CC.Val) (typed : Typed values)
     (inputs : ∀ i, le.get (tempName i) = some (values i))
-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+    (access : memory.access = (allocation ge.genv_cenv before).2.access)
+    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
+      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
     ∃ entry : HeaderLocal ge.genv_cenv before,
-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
-    InternalRun ge 94 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
+    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
+    InternalRun ge 79 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
       (.State producer firstCall (.Kseq followingCalls k) (allocation ge.genv_cenv before).1 le after) ∧
     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
     X86CallFrameComplete.View after entry.block (ghosts sources) ∧
@@ -32,21 +36,23 @@ theorem to_first_call_with_reads
       ((ghosts sources).pointer slot).1.toNat < after.nextblock.toNat) ∧
     (∀ c b ofs, b ≠ entry.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock ∧
-    (∀ i : Fin 24, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
+    (∀ i : Fin 19, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
   exact X86ProducerHeaderComplete.to_first_call_with_reads ge
     X86ProducerLayout.layouts.1 X86ProducerLayout.layouts.2.1 X86ProducerLayout.layouts.2.2.1
     X86ProducerLayout.registersRecord X86ProducerLayout.layouts.2.2.2 X86ProducerLayout.cells_offset
-    before memory le k values typed inputs access
+    before memory le k values typed inputs access tagWord
 
-/-- Original complete-world interface and all its premises are preserved. -/
+/-- Complete-world interface with the numeric shared-word source observation explicit. -/
 theorem to_first_call
     (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
     (values : Fin 5 → CC.Val) (typed : Typed values)
     (inputs : ∀ i, le.get (tempName i) = some (values i))
-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+    (access : memory.access = (allocation ge.genv_cenv before).2.access)
+    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
+      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
     ∃ entry : HeaderLocal ge.genv_cenv before,
-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
-    InternalRun ge 94 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
+    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
+    InternalRun ge 79 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
       (.State producer firstCall (.Kseq followingCalls k) (allocation ge.genv_cenv before).1 le after) ∧
     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
     X86CallFrameComplete.View after entry.block (ghosts sources) ∧
@@ -62,6 +68,6 @@ theorem to_first_call
   exact X86ProducerHeaderComplete.to_first_call ge
     X86ProducerLayout.layouts.1 X86ProducerLayout.layouts.2.1 X86ProducerLayout.layouts.2.2.1
     X86ProducerLayout.registersRecord X86ProducerLayout.layouts.2.2.2 X86ProducerLayout.cells_offset
-    before memory le k values typed inputs access
+    before memory le k values typed inputs access tagWord
 
 end KProgFormal.ClightRefinement.X86ProducerHeaderBound
