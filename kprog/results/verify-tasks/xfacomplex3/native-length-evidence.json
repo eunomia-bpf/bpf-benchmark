@@ -1,0 +1,1274 @@
+[
+  {
+    "post": "post-0s9h2j",
+    "run": "candidate10",
+    "proof_sha256": "2b52ae2047873cf1684257a857ecbc037343482d50d7c679b6ce53524c05ef6a",
+    "b_sha256": "fd6d8fc337a9e86a89647653e45b37d4b6a0efdc2497ebadf861c73d9d116fe3",
+    "native_input_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+    "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+    "call_context": [
+      794,
+      2615
+    ],
+    "native_length_load": "0x9ca",
+    "native_length_copy": "0x168b",
+    "native_scan_initialization": "0x16cb",
+    "native_scan_increment": "0x16cf",
+    "native_scan_length_compare": "0x16d5",
+    "b_refusal_index": 7658,
+    "retained_log": "/workspaces/kprog-raw/xfacomplex/verdicts10/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+    "retained_log_sha256": "3784658b0ef9ca7131715f5ccaad69c7dfb4d916d996d0243d9efb494410a2c3",
+    "scan_tests_in_retained_log": 3128,
+    "first_retained_scan_test": "7603: (1d) if r1 == r6 goto pc+76     ; R1=9970 R6=scalar(smin=umin=umin32=9971,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "last_retained_scan_test": "7603: (1d) if r1 == r6 goto pc+76     ; R1=13097 R6=scalar(smin=umin=umin32=13098,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "verifier_tail": "7602: (07) r1 += 1                    ; R1=13097\n7603: (1d) if r1 == r6 goto pc+76     ; R1=13097 R6=scalar(smin=umin=umin32=13098,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n7604: (bc) w8 = w4                    ; R4=6 R8=6\n7605: (b7) r4 = 0                     ; R4=0\n7606: (79) r9 = *(u64 *)(r10 -264)    ; R9=scalar(id=376838,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff)) R10=fp0 fp-264=scalar(id=376838,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7607: (05) goto pc+12\n7620: (bf) r2 = r1                    ; R1=13097 R2=13097\n7621: (0f) r2 += r4                   ; R2=13097 R4=0\n7622: (3d) if r2 >= r6 goto pc+42     ; R2=13097 R6=scalar(smin=umin=umin32=13098,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n7623: (bf) r2 = r0                    ; R0=map_value(map=substring_map,ks=4,vs=100) R2=map_value(map=substring_map,ks=4,vs=100)\n7624: (0f) r2 += r4                   ; R2=map_value(map=substring_map,ks=4,vs=100) R4=0\n7625: (71) r2 = *(u8 *)(r2 +0)        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))\n7626: (bc) w5 = (s8)w2                ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5=scalar(smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7627: (bc) w5 = w5                    ; R5=scalar(id=376841,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7628: (16) if w5 == 0x0 goto pc+48    ; R5=scalar(id=376841,smin=umin=umin32=1,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7629: (bc) w3 = w8                    ; R3=6 R8=6\n7630: (54) w3 &= 255                  ; R3=6\n7631: (56) if w3 != 0x0 goto pc+9     ; R3=6\n7641: (bf) r2 = r7                    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=13245,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R7=map_value(map=process_call_he,ks=4,vs=25632,off=13245,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))\n7642: (0f) r2 += r4                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=13245,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R4=0\n7643: (71) r9 = *(u8 *)(r2 +0)        ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=13245,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))\n7644: (56) if w3 != 0x4 goto pc+8     ; R3=6\n7653: (bc) w9 = (s8)w9                ; R9=scalar(smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7654: (bc) w9 = w9                    ; R9=scalar(id=376842,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7655: (bc) w2 = w9                    ; R2=scalar(id=376842,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff)) R9=scalar(id=376842,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7656: (04) w2 += -65                  ; R2=scalar(id=376842-65,smin=0,smax=umax=0xffffffff,smin32=-193,smax32=62,var_off=(0x0; 0xffffffff))\n7657: (bc) w2 = w2                    ; R2=scalar(id=376843,smin=0,smax=umax=0xffffffff,smin32=-193,smax32=62,var_off=(0x0; 0xffffffff))\n7658: (a6) if w2 < 0x1a goto pc-51\nThe sequence of 65537 jumps is too complex.\nverification time 14478233 usec\nstack depth 336\nprocessed 5912942 insns (limit 16777216) max_states_per_insn 22 total_states 335407 peak_states 15181 mark_read 0\n\n",
+    "native_instructions": [
+      {
+        "pc": "0x160",
+        "opcode": "mov",
+        "operands": "rax,QWORD PTR [r14+rax*8+0x5e78]"
+      },
+      {
+        "pc": "0x168",
+        "opcode": "and",
+        "operands": "eax,0x7ff"
+      },
+      {
+        "pc": "0x16d",
+        "opcode": "lea",
+        "operands": "rsi,[r14+rax*1]"
+      },
+      {
+        "pc": "0x171",
+        "opcode": "add",
+        "operands": "rsi,0x90"
+      },
+      {
+        "pc": "0x178",
+        "opcode": "mov",
+        "operands": "eax,DWORD PTR [rdi+0xc]"
+      },
+      {
+        "pc": "0x315",
+        "opcode": "mov",
+        "operands": "edx,0x8"
+      },
+      {
+        "pc": "0x31a",
+        "opcode": "call",
+        "operands": "0"
+      },
+      {
+        "pc": "0x31f",
+        "opcode": "jmp",
+        "operands": "32b"
+      },
+      {
+        "pc": "0x9c0",
+        "opcode": "push",
+        "operands": "rbx"
+      },
+      {
+        "pc": "0x9c1",
+        "opcode": "mov",
+        "operands": "rax,rsi"
+      },
+      {
+        "pc": "0x9c4",
+        "opcode": "mov",
+        "operands": "rbx,rdi"
+      },
+      {
+        "pc": "0x9c7",
+        "opcode": "movsxd",
+        "operands": "rcx,edx"
+      },
+      {
+        "pc": "0x9ca",
+        "opcode": "mov",
+        "operands": "edx,DWORD PTR [rsi+rcx*1-0x4]"
+      },
+      {
+        "pc": "0x9ce",
+        "opcode": "mov",
+        "operands": "esi,ecx"
+      },
+      {
+        "pc": "0x9d0",
+        "opcode": "add",
+        "operands": "rsi,rax"
+      },
+      {
+        "pc": "0x9d3",
+        "opcode": "mov",
+        "operands": "ecx,DWORD PTR [rdi+0x4]"
+      },
+      {
+        "pc": "0x9d6",
+        "opcode": "xor",
+        "operands": "eax,eax"
+      },
+      {
+        "pc": "0x9d8",
+        "opcode": "cmp",
+        "operands": "ecx,0x19"
+      },
+      {
+        "pc": "0x9db",
+        "opcode": "jg",
+        "operands": "9f1"
+      },
+      {
+        "pc": "0x9dd",
+        "opcode": "lea",
+        "operands": "edi,[rcx-0x3]"
+      },
+      {
+        "pc": "0x9e0",
+        "opcode": "cmp",
+        "operands": "edi,0x2"
+      },
+      {
+        "pc": "0x9e3",
+        "opcode": "jb",
+        "operands": "a28"
+      },
+      {
+        "pc": "0x9e5",
+        "opcode": "cmp",
+        "operands": "ecx,0x8"
+      },
+      {
+        "pc": "0x9e8",
+        "opcode": "je",
+        "operands": "a1e"
+      },
+      {
+        "pc": "0x9ea",
+        "opcode": "cmp",
+        "operands": "ecx,0x9"
+      },
+      {
+        "pc": "0x9ed",
+        "opcode": "je",
+        "operands": "a00"
+      },
+      {
+        "pc": "0x9ef",
+        "opcode": "jmp",
+        "operands": "a3f"
+      },
+      {
+        "pc": "0x9f1",
+        "opcode": "cmp",
+        "operands": "ecx,0x20"
+      },
+      {
+        "pc": "0x9f4",
+        "opcode": "jg",
+        "operands": "a0a"
+      },
+      {
+        "pc": "0x9f6",
+        "opcode": "cmp",
+        "operands": "ecx,0x1a"
+      },
+      {
+        "pc": "0x9f9",
+        "opcode": "je",
+        "operands": "a1e"
+      },
+      {
+        "pc": "0x9fb",
+        "opcode": "cmp",
+        "operands": "ecx,0x1b"
+      },
+      {
+        "pc": "0x9fe",
+        "opcode": "jne",
+        "operands": "a3f"
+      },
+      {
+        "pc": "0xa00",
+        "opcode": "mov",
+        "operands": "edi,DWORD PTR [rbx+0x10]"
+      },
+      {
+        "pc": "0xa03",
+        "opcode": "call",
+        "operands": "f2b"
+      },
+      {
+        "pc": "0xa08",
+        "opcode": "jmp",
+        "operands": "a3c"
+      },
+      {
+        "pc": "0xa0a",
+        "opcode": "cmp",
+        "operands": "ecx,0x21"
+      },
+      {
+        "pc": "0xa0d",
+        "opcode": "je",
+        "operands": "a32"
+      },
+      {
+        "pc": "0xa0f",
+        "opcode": "cmp",
+        "operands": "ecx,0x22"
+      },
+      {
+        "pc": "0xa12",
+        "opcode": "jne",
+        "operands": "a3f"
+      },
+      {
+        "pc": "0xa14",
+        "opcode": "mov",
+        "operands": "rdi,rbx"
+      },
+      {
+        "pc": "0xa17",
+        "opcode": "mov",
+        "operands": "ecx,0x1"
+      },
+      {
+        "pc": "0xa1c",
+        "opcode": "jmp",
+        "operands": "a37"
+      },
+      {
+        "pc": "0xa1e",
+        "opcode": "mov",
+        "operands": "edi,DWORD PTR [rbx+0x10]"
+      },
+      {
+        "pc": "0xa21",
+        "opcode": "call",
+        "operands": "106e"
+      },
+      {
+        "pc": "0xa26",
+        "opcode": "jmp",
+        "operands": "a3c"
+      },
+      {
+        "pc": "0xa28",
+        "opcode": "mov",
+        "operands": "rdi,rbx"
+      },
+      {
+        "pc": "0xa2b",
+        "opcode": "call",
+        "operands": "1191"
+      },
+      {
+        "pc": "0xa30",
+        "opcode": "jmp",
+        "operands": "a3c"
+      },
+      {
+        "pc": "0xa32",
+        "opcode": "mov",
+        "operands": "rdi,rbx"
+      },
+      {
+        "pc": "0xa35",
+        "opcode": "xor",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0xa37",
+        "opcode": "call",
+        "operands": "167a"
+      },
+      {
+        "pc": "0xa3c",
+        "opcode": "mov",
+        "operands": "ecx,DWORD PTR [rbx+0x4]"
+      },
+      {
+        "pc": "0x167a",
+        "opcode": "push",
+        "operands": "rbp"
+      },
+      {
+        "pc": "0x167b",
+        "opcode": "push",
+        "operands": "r15"
+      },
+      {
+        "pc": "0x167d",
+        "opcode": "push",
+        "operands": "r14"
+      },
+      {
+        "pc": "0x167f",
+        "opcode": "push",
+        "operands": "r13"
+      },
+      {
+        "pc": "0x1681",
+        "opcode": "push",
+        "operands": "r12"
+      },
+      {
+        "pc": "0x1683",
+        "opcode": "push",
+        "operands": "rbx"
+      },
+      {
+        "pc": "0x1684",
+        "opcode": "push",
+        "operands": "rax"
+      },
+      {
+        "pc": "0x1685",
+        "opcode": "mov",
+        "operands": "r15,rsi"
+      },
+      {
+        "pc": "0x1688",
+        "opcode": "mov",
+        "operands": "r14,rdi"
+      },
+      {
+        "pc": "0x168b",
+        "opcode": "mov",
+        "operands": "ebp,edx"
+      },
+      {
+        "pc": "0x168d",
+        "opcode": "test",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x168f",
+        "opcode": "je",
+        "operands": "175c"
+      },
+      {
+        "pc": "0x1695",
+        "opcode": "test",
+        "operands": "edx,edx"
+      },
+      {
+        "pc": "0x1697",
+        "opcode": "je",
+        "operands": "17f3"
+      },
+      {
+        "pc": "0x169d",
+        "opcode": "lea",
+        "operands": "r13,[rsp+0x4]"
+      },
+      {
+        "pc": "0x16a2",
+        "opcode": "xor",
+        "operands": "ebx,ebx"
+      },
+      {
+        "pc": "0x16a4",
+        "opcode": "xor",
+        "operands": "r12d,r12d"
+      },
+      {
+        "pc": "0x16a7",
+        "opcode": "mov",
+        "operands": "eax,DWORD PTR [r14+rbx*4+0x10]"
+      },
+      {
+        "pc": "0x16ac",
+        "opcode": "mov",
+        "operands": "DWORD PTR [rsp+0x4],eax"
+      },
+      {
+        "pc": "0x16b0",
+        "opcode": "mov",
+        "operands": "rdi,QWORD PTR [rip+0x2423]"
+      },
+      {
+        "pc": "0x16b7",
+        "opcode": "mov",
+        "operands": "rsi,r13"
+      },
+      {
+        "pc": "0x16ba",
+        "opcode": "call",
+        "operands": "3ae2"
+      },
+      {
+        "pc": "0x16bf",
+        "opcode": "test",
+        "operands": "rax,rax"
+      },
+      {
+        "pc": "0x16c2",
+        "opcode": "je",
+        "operands": "1873"
+      },
+      {
+        "pc": "0x16c8",
+        "opcode": "mov",
+        "operands": "rdx,r15"
+      },
+      {
+        "pc": "0x16cb",
+        "opcode": "xor",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x16cd",
+        "opcode": "jmp",
+        "operands": "16da"
+      },
+      {
+        "pc": "0x16cf",
+        "opcode": "inc",
+        "operands": "rcx"
+      },
+      {
+        "pc": "0x16d2",
+        "opcode": "inc",
+        "operands": "rdx"
+      },
+      {
+        "pc": "0x16d5",
+        "opcode": "cmp",
+        "operands": "rcx,rbp"
+      },
+      {
+        "pc": "0x16d8",
+        "opcode": "je",
+        "operands": "1737"
+      },
+      {
+        "pc": "0x16da",
+        "opcode": "xor",
+        "operands": "esi,esi"
+      },
+      {
+        "pc": "0x16dc",
+        "opcode": "lea",
+        "operands": "rdi,[rcx+rsi*1]"
+      },
+      {
+        "pc": "0x16e0",
+        "opcode": "cmp",
+        "operands": "rdi,rbp"
+      },
+      {
+        "pc": "0x16e3",
+        "opcode": "jae",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x16e5",
+        "opcode": "movsx",
+        "operands": "edi,BYTE PTR [rax+rsi*1]"
+      },
+      {
+        "pc": "0x16e9",
+        "opcode": "test",
+        "operands": "edi,edi"
+      },
+      {
+        "pc": "0x16eb",
+        "opcode": "je",
+        "operands": "172f"
+      },
+      {
+        "pc": "0x16ed",
+        "opcode": "movsx",
+        "operands": "r8d,BYTE PTR [rdx+rsi*1]"
+      },
+      {
+        "pc": "0x16f2",
+        "opcode": "lea",
+        "operands": "r9d,[r8-0x41]"
+      },
+      {
+        "pc": "0x16f6",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x16fa",
+        "opcode": "jb",
+        "operands": "170e"
+      },
+      {
+        "pc": "0x16fc",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x1700",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1704",
+        "opcode": "jb",
+        "operands": "171c"
+      },
+      {
+        "pc": "0x1706",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x170a",
+        "opcode": "jbe",
+        "operands": "1725"
+      },
+      {
+        "pc": "0x170c",
+        "opcode": "jmp",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x170e",
+        "opcode": "or",
+        "operands": "r8d,0x20"
+      },
+      {
+        "pc": "0x1712",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x1716",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x171a",
+        "opcode": "jae",
+        "operands": "1706"
+      },
+      {
+        "pc": "0x171c",
+        "opcode": "or",
+        "operands": "edi,0x20"
+      },
+      {
+        "pc": "0x171f",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x1723",
+        "opcode": "ja",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x1725",
+        "opcode": "inc",
+        "operands": "rsi"
+      },
+      {
+        "pc": "0x1728",
+        "opcode": "cmp",
+        "operands": "r8d,edi"
+      },
+      {
+        "pc": "0x172b",
+        "opcode": "je",
+        "operands": "16dc"
+      },
+      {
+        "pc": "0x172d",
+        "opcode": "jmp",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x172f",
+        "opcode": "test",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x1731",
+        "opcode": "jns",
+        "operands": "1884"
+      },
+      {
+        "pc": "0x1737",
+        "opcode": "lea",
+        "operands": "eax,[r12+0xc]"
+      },
+      {
+        "pc": "0x173c",
+        "opcode": "cmp",
+        "operands": "eax,DWORD PTR [r14+0x8]"
+      },
+      {
+        "pc": "0x1740",
+        "opcode": "jae",
+        "operands": "1873"
+      },
+      {
+        "pc": "0x1746",
+        "opcode": "add",
+        "operands": "r12d,0x4"
+      },
+      {
+        "pc": "0x174a",
+        "opcode": "inc",
+        "operands": "rbx"
+      },
+      {
+        "pc": "0x174d",
+        "opcode": "cmp",
+        "operands": "rbx,0x64"
+      },
+      {
+        "pc": "0x1751",
+        "opcode": "jne",
+        "operands": "16a7"
+      },
+      {
+        "pc": "0x1757",
+        "opcode": "jmp",
+        "operands": "1873"
+      }
+    ]
+  },
+  {
+    "post": "post-5K7kE9",
+    "run": "candidate10",
+    "proof_sha256": "f4f4bb4521c7755832cd2749e0bc710bb6d6b76cf1edf567caad1e7645688602",
+    "b_sha256": "cdc15afa0fd29add952978fb7577a75a6dd40f7c34b8df4643e6b511ec6f4a70",
+    "native_input_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+    "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+    "call_context": [
+      882,
+      2707
+    ],
+    "native_length_load": "0xa26",
+    "native_length_copy": "0x16e7",
+    "native_scan_initialization": "0x1727",
+    "native_scan_increment": "0x172b",
+    "native_scan_length_compare": "0x1731",
+    "b_refusal_index": 7869,
+    "retained_log": "/workspaces/kprog-raw/xfacomplex/verdicts10/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9.log.gz",
+    "retained_log_sha256": "1397e44d6ae1934f3b938c1bc344cff9bd474827d7651eac8aeadd05fcdaef9b",
+    "scan_tests_in_retained_log": 3128,
+    "first_retained_scan_test": "7814: (1d) if r1 == r6 goto pc+76     ; R1=9968 R6=scalar(smin=umin=umin32=9969,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "last_retained_scan_test": "7814: (1d) if r1 == r6 goto pc+76     ; R1=13095 R6=scalar(smin=umin=umin32=13096,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "verifier_tail": "7813: (07) r1 += 1                    ; R1=13095\n7814: (1d) if r1 == r6 goto pc+76     ; R1=13095 R6=scalar(smin=umin=umin32=13096,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n7815: (bc) w8 = w4                    ; R4=6 R8=6\n7816: (b7) r4 = 0                     ; R4=0\n7817: (79) r9 = *(u64 *)(r10 -248)    ; R9=scalar(id=419629,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff)) R10=fp0 fp-248=scalar(id=419629,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7818: (05) goto pc+12\n7831: (bf) r2 = r1                    ; R1=13095 R2=13095\n7832: (0f) r2 += r4                   ; R2=13095 R4=0\n7833: (3d) if r2 >= r6 goto pc+42     ; R2=13095 R6=scalar(smin=umin=umin32=13096,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n7834: (bf) r2 = r0                    ; R0=map_value(map=substring_map,ks=4,vs=100) R2=map_value(map=substring_map,ks=4,vs=100)\n7835: (0f) r2 += r4                   ; R2=map_value(map=substring_map,ks=4,vs=100) R4=0\n7836: (71) r2 = *(u8 *)(r2 +0)        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))\n7837: (bc) w5 = (s8)w2                ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5=scalar(smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7838: (bc) w5 = w5                    ; R5=scalar(id=419630,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7839: (16) if w5 == 0x0 goto pc+48    ; R5=scalar(id=419630,smin=umin=umin32=1,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7840: (bc) w3 = w8                    ; R3=6 R8=6\n7841: (54) w3 &= 255                  ; R3=6\n7842: (56) if w3 != 0x0 goto pc+9     ; R3=6\n7852: (bf) r2 = r7                    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=13243,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R7=map_value(map=process_call_he,ks=4,vs=25632,off=13243,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))\n7853: (0f) r2 += r4                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=13243,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R4=0\n7854: (71) r9 = *(u8 *)(r2 +0)        ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=13243,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))\n7855: (56) if w3 != 0x4 goto pc+8     ; R3=6\n7864: (bc) w9 = (s8)w9                ; R9=scalar(smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7865: (bc) w9 = w9                    ; R9=scalar(id=419631,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7866: (bc) w2 = w9                    ; R2=scalar(id=419631,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff)) R9=scalar(id=419631,smin=0,smax=umax=0xffffffff,smin32=-128,smax32=127,var_off=(0x0; 0xffffffff))\n7867: (04) w2 += -65                  ; R2=scalar(id=419631-65,smin=0,smax=umax=0xffffffff,smin32=-193,smax32=62,var_off=(0x0; 0xffffffff))\n7868: (bc) w2 = w2                    ; R2=scalar(id=419632,smin=0,smax=umax=0xffffffff,smin32=-193,smax32=62,var_off=(0x0; 0xffffffff))\n7869: (a6) if w2 < 0x1a goto pc-51\nThe sequence of 65537 jumps is too complex.\nverification time 14980687 usec\nstack depth 320\nprocessed 6159849 insns (limit 16777216) max_states_per_insn 25 total_states 345452 peak_states 15232 mark_read 0\n\n",
+    "native_instructions": [
+      {
+        "pc": "0x1b8",
+        "opcode": "mov",
+        "operands": "rax,QWORD PTR [r14+rax*8+0x5e78]"
+      },
+      {
+        "pc": "0x1c0",
+        "opcode": "and",
+        "operands": "eax,0x7ff"
+      },
+      {
+        "pc": "0x1c5",
+        "opcode": "lea",
+        "operands": "rsi,[r14+rax*1]"
+      },
+      {
+        "pc": "0x1c9",
+        "opcode": "add",
+        "operands": "rsi,0x90"
+      },
+      {
+        "pc": "0x1d0",
+        "opcode": "mov",
+        "operands": "eax,DWORD PTR [rdi+0xc]"
+      },
+      {
+        "pc": "0x36d",
+        "opcode": "mov",
+        "operands": "edx,0x8"
+      },
+      {
+        "pc": "0x372",
+        "opcode": "call",
+        "operands": "0"
+      },
+      {
+        "pc": "0x377",
+        "opcode": "jmp",
+        "operands": "383"
+      },
+      {
+        "pc": "0xa1c",
+        "opcode": "push",
+        "operands": "rbx"
+      },
+      {
+        "pc": "0xa1d",
+        "opcode": "mov",
+        "operands": "rax,rsi"
+      },
+      {
+        "pc": "0xa20",
+        "opcode": "mov",
+        "operands": "rbx,rdi"
+      },
+      {
+        "pc": "0xa23",
+        "opcode": "movsxd",
+        "operands": "rcx,edx"
+      },
+      {
+        "pc": "0xa26",
+        "opcode": "mov",
+        "operands": "edx,DWORD PTR [rsi+rcx*1-0x4]"
+      },
+      {
+        "pc": "0xa2a",
+        "opcode": "mov",
+        "operands": "esi,ecx"
+      },
+      {
+        "pc": "0xa2c",
+        "opcode": "add",
+        "operands": "rsi,rax"
+      },
+      {
+        "pc": "0xa2f",
+        "opcode": "mov",
+        "operands": "ecx,DWORD PTR [rdi+0x4]"
+      },
+      {
+        "pc": "0xa32",
+        "opcode": "xor",
+        "operands": "eax,eax"
+      },
+      {
+        "pc": "0xa34",
+        "opcode": "cmp",
+        "operands": "ecx,0x19"
+      },
+      {
+        "pc": "0xa37",
+        "opcode": "jg",
+        "operands": "a4d"
+      },
+      {
+        "pc": "0xa39",
+        "opcode": "lea",
+        "operands": "edi,[rcx-0x3]"
+      },
+      {
+        "pc": "0xa3c",
+        "opcode": "cmp",
+        "operands": "edi,0x2"
+      },
+      {
+        "pc": "0xa3f",
+        "opcode": "jb",
+        "operands": "a84"
+      },
+      {
+        "pc": "0xa41",
+        "opcode": "cmp",
+        "operands": "ecx,0x8"
+      },
+      {
+        "pc": "0xa44",
+        "opcode": "je",
+        "operands": "a7a"
+      },
+      {
+        "pc": "0xa46",
+        "opcode": "cmp",
+        "operands": "ecx,0x9"
+      },
+      {
+        "pc": "0xa49",
+        "opcode": "je",
+        "operands": "a5c"
+      },
+      {
+        "pc": "0xa4b",
+        "opcode": "jmp",
+        "operands": "a9b"
+      },
+      {
+        "pc": "0xa4d",
+        "opcode": "cmp",
+        "operands": "ecx,0x20"
+      },
+      {
+        "pc": "0xa50",
+        "opcode": "jg",
+        "operands": "a66"
+      },
+      {
+        "pc": "0xa52",
+        "opcode": "cmp",
+        "operands": "ecx,0x1a"
+      },
+      {
+        "pc": "0xa55",
+        "opcode": "je",
+        "operands": "a7a"
+      },
+      {
+        "pc": "0xa57",
+        "opcode": "cmp",
+        "operands": "ecx,0x1b"
+      },
+      {
+        "pc": "0xa5a",
+        "opcode": "jne",
+        "operands": "a9b"
+      },
+      {
+        "pc": "0xa5c",
+        "opcode": "mov",
+        "operands": "edi,DWORD PTR [rbx+0x10]"
+      },
+      {
+        "pc": "0xa5f",
+        "opcode": "call",
+        "operands": "f87"
+      },
+      {
+        "pc": "0xa64",
+        "opcode": "jmp",
+        "operands": "a98"
+      },
+      {
+        "pc": "0xa66",
+        "opcode": "cmp",
+        "operands": "ecx,0x21"
+      },
+      {
+        "pc": "0xa69",
+        "opcode": "je",
+        "operands": "a8e"
+      },
+      {
+        "pc": "0xa6b",
+        "opcode": "cmp",
+        "operands": "ecx,0x22"
+      },
+      {
+        "pc": "0xa6e",
+        "opcode": "jne",
+        "operands": "a9b"
+      },
+      {
+        "pc": "0xa70",
+        "opcode": "mov",
+        "operands": "rdi,rbx"
+      },
+      {
+        "pc": "0xa73",
+        "opcode": "mov",
+        "operands": "ecx,0x1"
+      },
+      {
+        "pc": "0xa78",
+        "opcode": "jmp",
+        "operands": "a93"
+      },
+      {
+        "pc": "0xa7a",
+        "opcode": "mov",
+        "operands": "edi,DWORD PTR [rbx+0x10]"
+      },
+      {
+        "pc": "0xa7d",
+        "opcode": "call",
+        "operands": "10ca"
+      },
+      {
+        "pc": "0xa82",
+        "opcode": "jmp",
+        "operands": "a98"
+      },
+      {
+        "pc": "0xa84",
+        "opcode": "mov",
+        "operands": "rdi,rbx"
+      },
+      {
+        "pc": "0xa87",
+        "opcode": "call",
+        "operands": "11ed"
+      },
+      {
+        "pc": "0xa8c",
+        "opcode": "jmp",
+        "operands": "a98"
+      },
+      {
+        "pc": "0xa8e",
+        "opcode": "mov",
+        "operands": "rdi,rbx"
+      },
+      {
+        "pc": "0xa91",
+        "opcode": "xor",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0xa93",
+        "opcode": "call",
+        "operands": "16d6"
+      },
+      {
+        "pc": "0xa98",
+        "opcode": "mov",
+        "operands": "ecx,DWORD PTR [rbx+0x4]"
+      },
+      {
+        "pc": "0x16d6",
+        "opcode": "push",
+        "operands": "rbp"
+      },
+      {
+        "pc": "0x16d7",
+        "opcode": "push",
+        "operands": "r15"
+      },
+      {
+        "pc": "0x16d9",
+        "opcode": "push",
+        "operands": "r14"
+      },
+      {
+        "pc": "0x16db",
+        "opcode": "push",
+        "operands": "r13"
+      },
+      {
+        "pc": "0x16dd",
+        "opcode": "push",
+        "operands": "r12"
+      },
+      {
+        "pc": "0x16df",
+        "opcode": "push",
+        "operands": "rbx"
+      },
+      {
+        "pc": "0x16e0",
+        "opcode": "push",
+        "operands": "rax"
+      },
+      {
+        "pc": "0x16e1",
+        "opcode": "mov",
+        "operands": "r15,rsi"
+      },
+      {
+        "pc": "0x16e4",
+        "opcode": "mov",
+        "operands": "r14,rdi"
+      },
+      {
+        "pc": "0x16e7",
+        "opcode": "mov",
+        "operands": "ebp,edx"
+      },
+      {
+        "pc": "0x16e9",
+        "opcode": "test",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x16eb",
+        "opcode": "je",
+        "operands": "17b8"
+      },
+      {
+        "pc": "0x16f1",
+        "opcode": "test",
+        "operands": "edx,edx"
+      },
+      {
+        "pc": "0x16f3",
+        "opcode": "je",
+        "operands": "184f"
+      },
+      {
+        "pc": "0x16f9",
+        "opcode": "lea",
+        "operands": "r13,[rsp+0x4]"
+      },
+      {
+        "pc": "0x16fe",
+        "opcode": "xor",
+        "operands": "ebx,ebx"
+      },
+      {
+        "pc": "0x1700",
+        "opcode": "xor",
+        "operands": "r12d,r12d"
+      },
+      {
+        "pc": "0x1703",
+        "opcode": "mov",
+        "operands": "eax,DWORD PTR [r14+rbx*4+0x10]"
+      },
+      {
+        "pc": "0x1708",
+        "opcode": "mov",
+        "operands": "DWORD PTR [rsp+0x4],eax"
+      },
+      {
+        "pc": "0x170c",
+        "opcode": "mov",
+        "operands": "rdi,QWORD PTR [rip+0x2a53]"
+      },
+      {
+        "pc": "0x1713",
+        "opcode": "mov",
+        "operands": "rsi,r13"
+      },
+      {
+        "pc": "0x1716",
+        "opcode": "call",
+        "operands": "416e"
+      },
+      {
+        "pc": "0x171b",
+        "opcode": "test",
+        "operands": "rax,rax"
+      },
+      {
+        "pc": "0x171e",
+        "opcode": "je",
+        "operands": "18cf"
+      },
+      {
+        "pc": "0x1724",
+        "opcode": "mov",
+        "operands": "rdx,r15"
+      },
+      {
+        "pc": "0x1727",
+        "opcode": "xor",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x1729",
+        "opcode": "jmp",
+        "operands": "1736"
+      },
+      {
+        "pc": "0x172b",
+        "opcode": "inc",
+        "operands": "rcx"
+      },
+      {
+        "pc": "0x172e",
+        "opcode": "inc",
+        "operands": "rdx"
+      },
+      {
+        "pc": "0x1731",
+        "opcode": "cmp",
+        "operands": "rcx,rbp"
+      },
+      {
+        "pc": "0x1734",
+        "opcode": "je",
+        "operands": "1793"
+      },
+      {
+        "pc": "0x1736",
+        "opcode": "xor",
+        "operands": "esi,esi"
+      },
+      {
+        "pc": "0x1738",
+        "opcode": "lea",
+        "operands": "rdi,[rcx+rsi*1]"
+      },
+      {
+        "pc": "0x173c",
+        "opcode": "cmp",
+        "operands": "rdi,rbp"
+      },
+      {
+        "pc": "0x173f",
+        "opcode": "jae",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x1741",
+        "opcode": "movsx",
+        "operands": "edi,BYTE PTR [rax+rsi*1]"
+      },
+      {
+        "pc": "0x1745",
+        "opcode": "test",
+        "operands": "edi,edi"
+      },
+      {
+        "pc": "0x1747",
+        "opcode": "je",
+        "operands": "178b"
+      },
+      {
+        "pc": "0x1749",
+        "opcode": "movsx",
+        "operands": "r8d,BYTE PTR [rdx+rsi*1]"
+      },
+      {
+        "pc": "0x174e",
+        "opcode": "lea",
+        "operands": "r9d,[r8-0x41]"
+      },
+      {
+        "pc": "0x1752",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1756",
+        "opcode": "jb",
+        "operands": "176a"
+      },
+      {
+        "pc": "0x1758",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x175c",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1760",
+        "opcode": "jb",
+        "operands": "1778"
+      },
+      {
+        "pc": "0x1762",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x1766",
+        "opcode": "jbe",
+        "operands": "1781"
+      },
+      {
+        "pc": "0x1768",
+        "opcode": "jmp",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x176a",
+        "opcode": "or",
+        "operands": "r8d,0x20"
+      },
+      {
+        "pc": "0x176e",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x1772",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1776",
+        "opcode": "jae",
+        "operands": "1762"
+      },
+      {
+        "pc": "0x1778",
+        "opcode": "or",
+        "operands": "edi,0x20"
+      },
+      {
+        "pc": "0x177b",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x177f",
+        "opcode": "ja",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x1781",
+        "opcode": "inc",
+        "operands": "rsi"
+      },
+      {
+        "pc": "0x1784",
+        "opcode": "cmp",
+        "operands": "r8d,edi"
+      },
+      {
+        "pc": "0x1787",
+        "opcode": "je",
+        "operands": "1738"
+      },
+      {
+        "pc": "0x1789",
+        "opcode": "jmp",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x178b",
+        "opcode": "test",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x178d",
+        "opcode": "jns",
+        "operands": "18e0"
+      },
+      {
+        "pc": "0x1793",
+        "opcode": "lea",
+        "operands": "eax,[r12+0xc]"
+      },
+      {
+        "pc": "0x1798",
+        "opcode": "cmp",
+        "operands": "eax,DWORD PTR [r14+0x8]"
+      },
+      {
+        "pc": "0x179c",
+        "opcode": "jae",
+        "operands": "18cf"
+      },
+      {
+        "pc": "0x17a2",
+        "opcode": "add",
+        "operands": "r12d,0x4"
+      },
+      {
+        "pc": "0x17a6",
+        "opcode": "inc",
+        "operands": "rbx"
+      },
+      {
+        "pc": "0x17a9",
+        "opcode": "cmp",
+        "operands": "rbx,0x64"
+      },
+      {
+        "pc": "0x17ad",
+        "opcode": "jne",
+        "operands": "1703"
+      },
+      {
+        "pc": "0x17b3",
+        "opcode": "jmp",
+        "operands": "18cf"
+      }
+    ]
+  }
+]
