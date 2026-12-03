@@ -1,0 +1,208 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 8504cbbce3..f76a3bc4f0 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -93,22 +93,40 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+     do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
+          if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && __x86_sv_tag!=X86_SIM_TAG_SCALAR) { \
+              void *__x86_sv_pointer=(void *)(long)((__u64)(VALUE) & (~0ULL >> (64U - 8U * (__u32)X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)))); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
+-/* A cell answers a read of the width it was written with: a narrow cell its own width, any other cell a 64-bit read. */
++/* Scalar cells answer contained little-endian lanes from the same saved value.
++ * Pointer cells answer only the original full-width read at the exact address. */
+ #define X86_SIM_L_SV_READ_ONE(I) \
+-    do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_L_SV_TAG_GET(I)!=X86_SIM_TAG_SCALAR && \
+-             (__x86_sv_narrow==X86_SIM_TAG_SCALAR ? X86_SIM_L_SV_TAG_GET(I)<X86_SIM_TAG_SPILLED_U8 : X86_SIM_L_SV_TAG_GET(I)==__x86_sv_narrow)) { \
+-         __x86_sv_result.tag=X86_SIM_L_SV_TAG_GET(I); \
+-         __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } while(0);
++    do { if (__x86_sv_at-(__u64)(I)*8U<8U) { \
++         __u8 __x86_sv_kind=X86_SIM_L_SV_TAG_GET(I); \
++         __u8 __x86_sv_bytes=__x86_sv_kind==X86_SIM_TAG_SPILLED_SCALAR ? 8U : \
++             __x86_sv_kind==X86_SIM_TAG_SPILLED_U8 ? 1U : \
++             __x86_sv_kind==X86_SIM_TAG_SPILLED_U16 ? 2U : \
++             __x86_sv_kind==X86_SIM_TAG_SPILLED_U32 ? 4U : 0U; \
++         __u64 __x86_sv_lane=__x86_sv_at-(__u64)(I)*8U; \
++         __u8 __x86_sv_read=__x86_sv_width; \
++         if (__x86_sv_bytes>=__x86_sv_read && __x86_sv_lane<=(__u64)(__x86_sv_bytes-__x86_sv_read)) { \
++             __u64 __x86_sv_bits=(__u64)(long)X86_SIM_L_SV_PTR(I); \
++             X86_SIM_L_BARRIER_VAR(__x86_sv_lane); \
++             __x86_sv_bits=(__x86_sv_bits>>(__x86_sv_lane*8U)) & x86_width_mask(__x86_sv_read); \
++             __x86_sv_result.pointer=(void *)(long)__x86_sv_bits; \
++             __x86_sv_result.tag=X86_SIM_TAG_SPILLED_SCALAR; \
++         } else if (__x86_sv_lane==0 && __x86_sv_read==X86_WIDTH_64 && \
++                    __x86_sv_kind!=X86_SIM_TAG_SCALAR && __x86_sv_kind<X86_SIM_TAG_SPILLED_SCALAR) { \
++             __x86_sv_result.tag=__x86_sv_kind; \
++             __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); \
++         } } } while(0);
+ #define X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
+     struct x86_sim_stack_value __x86_sv_result={0}; __u64 __x86_sv_at=(INDEX); \
++       __u8 __x86_sv_width=X86_SIM_L_EFFECTIVE_WIDTH(WIDTH); \
+        __u8 __x86_sv_narrow=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
++       X86_SIM_L_BARRIER_VAR(__x86_sv_at); \
+        if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && (X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64 || __x86_sv_narrow!=X86_SIM_TAG_SCALAR)) { X86_SIM_L_SV_EACH(X86_SIM_L_SV_READ_ONE) }
+ #define X86_SIM_L_STACK_VALUES_READ_INTO(OUTPUT, INDEX, WIDTH) \
+     do { X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
+          (OUTPUT)=__x86_sv_result; } while (0)
+-/* A narrow cell holds the constant the store wrote: the load returns it, extended as the load extends. */
++/* A scalar read returns its saved lane, extended as the native load extends. */
+ #define X86_SIM_L_SAVED_NARROW_INTO(VALUE, SAVED, OP, WIDTH) \
+-    do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8) { \
++    do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_SCALAR) { \
+              (VALUE)=(__u64)(long)(SAVED).pointer; \
+              if ((OP)==X86_OP_MOVSX_LOAD) (VALUE)=x86_sign_extend((VALUE), (WIDTH)); } } while (0)
+ /* Full-width value reads share MOV's saved representative, including its
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 3581913a60..f1fd0e43ed 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -754,7 +754,7 @@ def x86_affine_ranges(text, bodies, *, isa):
+         for lea, cmp, branch in zip(body, body[1:], body[2:]):
+             if (lea.mnemonic != 'lea' or len(lea.operands) != 2 or
+                     cmp.mnemonic != 'cmp' or len(cmp.operands) != 2 or
+-                    branch.mnemonic != 'jb' or
++                    branch.mnemonic not in {'jb', 'jae'} or
+                     cmp.addr in incoming or branch.addr in incoming or
+                     lea.reloc_symbol is not None):
+                 continue
+@@ -775,7 +775,8 @@ def x86_affine_ranges(text, bodies, *, isa):
+                 continue
+             target = (branch.reloc_target if branch.reloc_target is not None
+                       else isa.branch_target(branch.operands[0]))
+-            pattern = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\(X86_CC_B, '
++            condition = 'B' if branch.mnemonic == 'jb' else 'AE'
++            pattern = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\(X86_CC_{condition}, '
+                        rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
+             replacement = '\n'.join([
+                 '\t{',
+@@ -787,6 +788,20 @@ def x86_affine_ranges(text, bodies, *, isa):
+                 '\t\tKPROG_C_MEMORY_BARRIER();',
+                 '\t}',
+             ])
++            if branch.mnemonic == 'jae':
++                replacement = '\n'.join([
++                    '\t{',
++                    f'\t\t__u32 __x86_affine = (__u32)X86_SIM_L_READ_REG({base});',
++                    f'\t\tif (__x86_affine >= {low}U) {{',
++                    '\t\t\tasm volatile("" : : "r"(__x86_affine));',
++                    f'\t\t\tif (__x86_affine <= {high}U) {{',
++                    '\t\t\t\tKPROG_C_MEMORY_BARRIER();',
++                    f'\t\t\t\tgoto x86_l_{target:x};',
++                    '\t\t\t}',
++                    '\t\t}',
++                    '\t\tKPROG_C_MEMORY_BARRIER();',
++                    '\t}',
++                ])
+             text = re.sub(pattern, lambda match: replacement, text)
+     return text
+ 
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index 449c130d8c..f05afc109d 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1244,6 +1244,7 @@ static bool low_word_mask(BinaryOperator *operation) {
+ }
+ // Exact lane projections retain the checker's existing scalar facts:
+ // ALU32 moves preserve word identities; narrow ANDs retain upper bounds.
++static bool scalar_word_pointer(Value *value,SmallPtrSetImpl<Value *> &seen);
+ static unsigned carry_low_word_comparisons(Module &module) {
+   // Filling a mask's low zero bits leaves an unsigned comparison unchanged
+   // at an aligned boundary. Keep the lane itself on the guard, so a copy
+@@ -1253,8 +1254,27 @@ static unsigned carry_low_word_comparisons(Module &module) {
+     if (auto *compare=dyn_cast<ICmpInst>(&instruction))
+       if (compare->isUnsigned()) comparisons.push_back(compare);
+   for (auto *compare:comparisons) {
+-    auto *masked=dyn_cast<BinaryOperator>(compare->getOperand(0));
++    // If the native source already has zero high bits, its full register
++    // and low word compare identically. Keep the guard on that register.
++    auto *source_lane=dyn_cast<TruncInst>(origin(compare->getOperand(0)));
+     auto *limit=dyn_cast<ConstantInt>(compare->getOperand(1));
++    if (source_lane && source_lane->getDestTy()->isIntegerTy(32) &&
++        source_lane->getSrcTy()->isIntegerTy(64) && limit) {
++      Value *source=source_lane->getOperand(0);
++      bool word=computeKnownBits(source,module.getDataLayout()).getMaxValue().ule(0xffffffffu);
++      SmallPtrSet<Value *,8> seen;
++      if (auto *bits=dyn_cast<PtrToIntInst>(source))
++        word|=scalar_word_pointer(bits->getPointerOperand(),seen);
++      if (word) {
++        IRBuilder<> builder(compare);builder.SetCurrentDebugLocation(compare->getDebugLoc());
++        auto *signature=FunctionType::get(source->getType(),{source->getType()},false);
++        auto *identity=InlineAsm::get(signature,"","=r,0",true);
++        compare->setOperand(0,builder.CreateCall(identity,{source},"guard_source"));
++        compare->setOperand(1,ConstantInt::get(source->getType(),limit->getZExtValue()));
++      }
++    }
++    auto *masked=dyn_cast<BinaryOperator>(compare->getOperand(0));
++    limit=dyn_cast<ConstantInt>(compare->getOperand(1));
+     if (!masked || masked->getOpcode()!=Instruction::And || !limit) continue;
+     unsigned side=isa<ConstantInt>(masked->getOperand(0))?0:1;
+     auto *mask=dyn_cast<ConstantInt>(masked->getOperand(side));
+@@ -1331,21 +1351,28 @@ static unsigned carry_guard_projections(Module &module) {
+     auto *type=dyn_cast<IntegerType>(phi.getType());
+     bool scalar_pointer=phi.getType()->isPointerTy();
+     SmallPtrSet<Value *,8> seen;
+-    if (scalar_pointer ? !scalar_word_pointer(&phi,seen) :
+-        (!type || type->getBitWidth()<=32)) continue;
++    if (scalar_pointer ? !scalar_word_pointer(&phi,seen) : !type) continue;
++    unsigned observed=scalar_pointer ? 32 : 0;
+     bool narrow=true;
+     if (!scalar_pointer) for (auto &use:phi.uses()) {
+       auto *instruction=dyn_cast<Instruction>(use.getUser());
+       if (!instruction) { narrow=false;break; }
+       if (isa<DbgInfoIntrinsic>(instruction)) continue;
+       bool low=false;
+-      if (auto *truncate=dyn_cast<TruncInst>(instruction))
+-        low=truncate->getDestTy()->isIntegerTy(32);
+-      else if (auto *operation=dyn_cast<BinaryOperator>(instruction))
+-        low=low_word_mask(operation);
++      if (auto *truncate=dyn_cast<TruncInst>(instruction)) {
++        unsigned bits=truncate->getDestTy()->getIntegerBitWidth();
++        low=bits<=32;observed=std::max(observed,bits);
++      } else if (auto *operation=dyn_cast<BinaryOperator>(instruction)) {
++        if (operation->getOpcode()==Instruction::And)
++          for (unsigned side=0;side<2;++side)
++            if (auto *mask=dyn_cast<ConstantInt>(operation->getOperand(side))) {
++              unsigned bits=mask->getValue().getActiveBits();
++              low=bits<=32;observed=std::max(observed,bits);
++            }
++      }
+       if (!low) { narrow=false;break; }
+     }
+-    if (!narrow) continue;
++    if (!narrow || !observed) continue;
+     for (unsigned index=0;index<phi.getNumIncomingValues();++index) {
+       Value *arm=phi.getIncomingValue(index);
+       auto matches_arm=[&](Value *value) {
+@@ -1364,21 +1391,29 @@ static unsigned carry_guard_projections(Module &module) {
+         if (!isa<ConstantInt>(compare->getOperand(1-side))) continue;
+         auto *operand=compare->getOperand(side);
+         if (auto *operation=dyn_cast<BinaryOperator>(origin(operand))) {
+-          if (!low_word_mask(operation)) continue;
++          if (operation->getOpcode()!=Instruction::And) continue;
+           for (unsigned field_index=0;field_index<2;++field_index)
+-            if (matches_arm(operation->getOperand(field_index))) guarded=operand;
++            if (auto *mask=dyn_cast<ConstantInt>(operation->getOperand(1-field_index))) {
++              const auto &bits=mask->getValue();
++              if ((bits+1).isPowerOf2() && bits.getActiveBits()>=observed &&
++                  matches_arm(operation->getOperand(field_index))) guarded=operand;
++            }
+         } else if (auto *truncate=dyn_cast<TruncInst>(origin(operand))) {
+-          if (matches_arm(truncate->getOperand(0))) guarded=operand;
++          if (truncate->getDestTy()->getIntegerBitWidth()>=observed &&
++              matches_arm(truncate->getOperand(0))) guarded=operand;
+         }
+       }
+       // A pointer round trip adds no operation to the guarded 64-bit word.
+-      // Integer PHIs keep the same width as the compared register.
++      // Integer PHIs retain every bit that their consumers observe.
+       if (!guarded || guarded==arm) continue;
+       if (scalar_pointer) {
+         if (!guarded->getType()->isIntegerTy(64)) continue;
+         IRBuilder<> builder(incoming->getTerminator());
+         guarded=builder.CreateIntToPtr(guarded,phi.getType(),"guarded_word");
+-      } else if (guarded->getType()!=phi.getType()) continue;
++      } else if (guarded->getType()!=phi.getType()) {
++        IRBuilder<> builder(incoming->getTerminator());
++        guarded=builder.CreateZExtOrTrunc(guarded,phi.getType(),"guarded_lane");
++      }
+       phi.setIncomingValue(index,guarded);++count;
+     }
+   }

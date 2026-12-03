@@ -1,0 +1,25 @@
+
+/workspaces/kprog-raw/xrange12/baseline/gen/x86_kvm_corpus_20261201_143829_608812-post-ByqAD8/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_mmap_alert>:
+    12eb: 48 3d fb 6c 00 00            	cmpq	$0x6cfb, %rax           # imm = 0x6CFB
+    12f1: 0f 87 96 00 00 00            	ja	0x138d <trace_mmap_alert+0x138d>
+    12f7: 4a 8d 3c 28                  	leaq	(%rax,%r13), %rdi
+    12fb: 48 81 c7 8e 00 00 00         	addq	$0x8e, %rdi
+    1302: 48 85 d2                     	testq	%rdx, %rdx
+    1305: 79 26                        	jns	0x132d <trace_mmap_alert+0x132d>
+    1307: 48 85 d2                     	testq	%rdx, %rdx
+    130a: 79 34                        	jns	0x1340 <trace_mmap_alert+0x1340>
+    130c: 31 c9                        	xorl	%ecx, %ecx
+    130e: 48 81 f9 ff 0f 00 00         	cmpq	$0xfff, %rcx            # imm = 0xFFF
+    1315: 74 37                        	je	0x134e <trace_mmap_alert+0x134e>
+    1317: 48 8d 41 01                  	leaq	0x1(%rcx), %rax
+    131b: 0f b6 34 0a                  	movzbl	(%rdx,%rcx), %esi
+    131f: 40 88 34 0f                  	movb	%sil, (%rdi,%rcx)
+    1323: 48 89 c1                     	movq	%rax, %rcx
+    1326: 40 84 f6                     	testb	%sil, %sil
+    1329: 75 e3                        	jne	0x130e <trace_mmap_alert+0x130e>
+    132b: eb 0a                        	jmp	0x1337 <trace_mmap_alert+0x1337>
+    132d: be 00 10 00 00               	movl	$0x1000, %esi           # imm = 0x1000

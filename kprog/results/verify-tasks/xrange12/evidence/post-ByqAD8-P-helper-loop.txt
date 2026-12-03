@@ -1,0 +1,33 @@
+
+/workspaces/kprog-raw/xrange12/candidate-fixed/gen/x86_kvm_corpus_20261201_143829_608812-post-ByqAD8/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_mmap_alert>:
+    1167: 0f b7 9d 8a 7d 00 00         	movzwl	0x7d8a(%rbp), %ebx
+    116e: 48 81 fb ff 7c 00 00         	cmpq	$0x7cff, %rbx           # imm = 0x7CFF
+    1175: 77 65                        	ja	0x11dc <trace_mmap_alert+0x11dc>
+    1177: c6 84 1d 89 00 00 00 02      	movb	$0x2, 0x89(%rbp,%rbx)
+    117f: 81 fb f7 7c 00 00            	cmpl	$0x7cf7, %ebx           # imm = 0x7CF7
+    1185: 77 55                        	ja	0x11dc <trace_mmap_alert+0x11dc>
+    1187: 4a 8d 3c 2b                  	leaq	(%rbx,%r13), %rdi
+    118b: 48 81 c7 8a 00 00 00         	addq	$0x8a, %rdi
+    1192: 48 8d 84 24 98 00 00 00      	leaq	0x98(%rsp), %rax
+    119a: 48 85 c0                     	testq	%rax, %rax
+    119d: 79 0d                        	jns	0x11ac <trace_mmap_alert+0x11ac>
+    119f: 48 85 c0                     	testq	%rax, %rax
+    11a2: 79 31                        	jns	0x11d5 <trace_mmap_alert+0x11d5>
+    11a4: 48 8b 00                     	movq	(%rax), %rax
+    11a7: 48 89 07                     	movq	%rax, (%rdi)
+    11aa: eb 17                        	jmp	0x11c3 <trace_mmap_alert+0x11c3>
+    11ac: 48 8d 94 24 98 00 00 00      	leaq	0x98(%rsp), %rdx
+    11b4: be 08 00 00 00               	movl	$0x8, %esi
+    11b9: e8 00 00 00 00               	callq	0x11be <trace_mmap_alert+0x11be>
+    11be: 48 85 c0                     	testq	%rax, %rax
+    11c1: 78 19                        	js	0x11dc <trace_mmap_alert+0x11dc>
+    11c3: 83 c3 09                     	addl	$0x9, %ebx
+    11c6: 66 89 9d 8a 7d 00 00         	movw	%bx, 0x7d8a(%rbp)
+    11cd: fe 85 88 00 00 00            	incb	0x88(%rbp)
+    11d3: eb 07                        	jmp	0x11dc <trace_mmap_alert+0x11dc>
+    11d5: 48 c7 07 00 00 00 00         	movq	$0x0, (%rdi)
+    11dc: 0f b7 9d 8a 7d 00 00         	movzwl	0x7d8a(%rbp), %ebx
