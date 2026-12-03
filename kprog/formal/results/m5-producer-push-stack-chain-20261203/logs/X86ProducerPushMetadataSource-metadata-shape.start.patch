@@ -1,0 +1,279 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSource.lean
+index 57a3743c51..b6830ddb63 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataSource.lean
+@@ -7,10 +7,14 @@ private structure Part where
+   body : CC.Stmt
+   clear : CC.Stmt
+   flag : CC.Ident
+-private def parts : List Part := by
++private noncomputable def parts : List Part := by
+   run_tac do
+     let norm (e : Lean.Expr) := Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
+     let mut rest ← Lean.Elab.Term.elabTerm (← `(X86ProducerPushStackSource.stages)) none
++    for _ in [0:2] do
++      let node ← norm rest
++      unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original PUSH metadata preparation changed"
++      rest := node.getAppArgs[1]!
+     let mut rows : Array Lean.Expr := #[]
+     for i in [0:6] do
+       let node ← norm rest
+@@ -24,8 +28,7 @@ private def parts : List Part := by
+       let body ← norm loop.getAppArgs[0]!
+       unless body.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original PUSH metadata start/selector changed"
+       let following ← norm body.getAppArgs[1]!
+-      unless following.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original PUSH metadata selector/arm changed"
+-      let branch ← norm following.getAppArgs[1]!
++      let branch := following
+       unless branch.isAppOfArity ``CC.Stmt.Sifthenelse 3 do throwError "original PUSH metadata flag branch changed"
+       let condition ← norm branch.getAppArgs[0]!
+       unless condition.isAppOfArity ``CC.Expr.Etempvar 2 do throwError "original PUSH metadata flag read changed"
+@@ -33,25 +36,37 @@ private def parts : List Part := by
+     Lean.Elab.Tactic.closeMainGoal `original_x86_push_metadata_stages
+       (← Lean.Meta.mkListLit (Lean.mkConst ``Part) rows.toList)
+ private theorem six : parts.length = 6 := rfl
+-private def part (i : Fin 6) : Part := parts[i.val]'(by rw [six]; exact i.isLt)
++private noncomputable def part (i : Fin 6) : Part := parts[i.val]'(by rw [six]; exact i.isLt)
++
++noncomputable def stage (i : Fin 6) : CC.Stmt := (part i).stage
++noncomputable def body (i : Fin 6) : CC.Stmt := (part i).body
++noncomputable def clear (i : Fin 6) : CC.Stmt := (part i).clear
++noncomputable def flag (i : Fin 6) : CC.Ident := (part i).flag
++
++private noncomputable def preparation : CC.Stmt × CC.Stmt := by
++  run_tac do
++    let norm (e : Lean.Expr) := Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
++    let outer ← norm (← Lean.Elab.Term.elabTerm (← `(X86ProducerPushStackSource.stages)) none)
++    let inner ← norm outer.getAppArgs[1]!
++    Lean.Elab.Tactic.closeMainGoal `original_x86_push_metadata_preparation
++      (← Lean.Meta.mkAppM ``Prod.mk #[outer.getAppArgs[0]!, inner.getAppArgs[0]!])
+ 
+-def stage (i : Fin 6) : CC.Stmt := (part i).stage
+-def body (i : Fin 6) : CC.Stmt := (part i).body
+-def clear (i : Fin 6) : CC.Stmt := (part i).clear
+-def flag (i : Fin 6) : CC.Ident := (part i).flag
++noncomputable def firstSet : CC.Stmt := preparation.1
++noncomputable def endSetup : CC.Stmt := preparation.2
+ 
+-theorem source : X86ProducerPushStackSource.stages = .Ssequence (stage 0) (.Ssequence (stage 1)
+-    (.Ssequence (stage 2) (.Ssequence (stage 3) (.Ssequence (stage 4) (stage 5))))) := rfl
++theorem source : X86ProducerPushStackSource.stages = .Ssequence firstSet (.Ssequence endSetup
++    (.Ssequence (stage 0) (.Ssequence (stage 1)
++      (.Ssequence (stage 2) (.Ssequence (stage 3) (.Ssequence (stage 4) (stage 5))))))) := rfl
+ 
+-def continuation (i : Fin 6) (k : CC.Cont) : CC.Cont := .Kloop1 (body i) .Sbreak k
++noncomputable def continuation (i : Fin 6) (k : CC.Cont) : CC.Cont := .Kloop1 (body i) .Sbreak k
+ 
+ theorem stage_source : ∀ i : Fin 6, stage i = .Sloop (body i) .Sbreak := by
+   intro i
+   have cases : ∀ i : Fin 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide +kernel
+   rcases cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+ 
+-theorem flag_names : flag 0 = X86_program_profile_bpf._t'12 ∧ flag 1 = X86_program_profile_bpf._t'13 ∧
+-    flag 2 = X86_program_profile_bpf._t'14 ∧ flag 3 = X86_program_profile_bpf._t'15 ∧
+-    flag 4 = X86_program_profile_bpf._t'16 ∧ flag 5 = X86_program_profile_bpf._t'17 := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
++theorem flag_names : flag 0 = X86_program_profile_bpf._t'14 ∧ flag 1 = X86_program_profile_bpf._t'16 ∧
++    flag 2 = X86_program_profile_bpf._t'18 ∧ flag 3 = X86_program_profile_bpf._t'20 ∧
++    flag 4 = X86_program_profile_bpf._t'22 ∧ flag 5 = X86_program_profile_bpf._t'24 := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+ 
+ end KProgFormal.ClightRefinement.X86ProducerPushMetadataSource
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSetup.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSetup.lean
+index 498d04d585..dd8d537d6d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSetup.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSetup.lean
+@@ -6,18 +6,18 @@ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler)
+ open X86ProducerPushStackSource
+ 
+-def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'226 (.Vptr cells 0)
+-def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'227 (.Vlong X86ProducerPushRspStore.nextRsp)
+-def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf.___x86_sv_index (.Vlong (40#64))
++noncomputable def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'252 (.Vptr cells 0)
++noncomputable def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'253 (.Vlong X86ProducerPushRspStore.nextRsp)
++noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf.___x86_sv_index (.Vlong (40#64))
+ 
+-def indexValue : CC.Expr := .Ebinop .Oadd
+-  (.Ecast (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'227 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) CC.tulong)
++noncomputable def indexValue : CC.Expr := .Ebinop .Oadd
++  (.Ecast (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'253 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) CC.tulong)
+   (.Ecast (.Econst_int (CC.Integers.Int.repr 48) CC.tuint) CC.tulong) CC.tulong
+ 
+ theorem index_source : indexExpression = indexValue := rfl
+ 
+ theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+-    (current : le.get X86_program_profile_bpf._t'227 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
++    (current : le.get X86_program_profile_bpf._t'253 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
+     CC.doEvalExpr ge e le memory indexExpression = some (.Vlong (40#64)) := by
+   rw [index_source]
+   simp only [indexValue, CC.doEvalExpr, current]
+@@ -32,9 +32,9 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (
+     InternalRun ge 14 (.State handler X86ProducerPushRspSource.stackLoop k e le memory)
+       (.State handler widthCall (widthCont k) e (temps le cells) memory) := by
+   have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
+-  have cellRead : (firstTemps le cells).get X86_program_profile_bpf._t'226 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
++  have cellRead : (firstTemps le cells).get X86_program_profile_bpf._t'252 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
+   have h2 := X86ProducerPushPointerRead.scalar e (firstTemps le cells) memory cells _ _ cellRead rsp
+-  have wordRead : (secondTemps le cells).get X86_program_profile_bpf._t'227 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
++  have wordRead : (secondTemps le cells).get X86_program_profile_bpf._t'253 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
+   have h3 := index_value e (secondTemps le cells) memory wordRead
+   dsimp only [firstTemps, secondTemps] at h2 h3
+   apply internalRun_of_steps
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean
+index 4f96519666..b776bb98da 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean
+@@ -18,7 +18,7 @@ private def shape (expression : Lean.Expr) (constructor : Lean.Name) (arity : Na
+   unless result.isAppOfArity constructor arity do throwError "original PUSH stack preparation source changed"
+   return result
+ 
+-private def parts : Parts := by
++private noncomputable def parts : Parts := by
+   run_tac do
+     let loop ← shape (← Lean.Elab.Term.elabTerm (← `(X86ProducerPushRspSource.stackLoop)) none) ``CC.Stmt.Sloop 2
+     let body ← shape loop.getAppArgs[0]! ``CC.Stmt.Ssequence 2
+@@ -33,32 +33,32 @@ private def parts : Parts := by
+         setup.getAppArgs[0]!, pair.getAppArgs[0]!, pair.getAppArgs[1]!,
+         width.getAppArgs[0]!, width.getAppArgs[1]!, following.getAppArgs[1]!])
+ 
+-def body : CC.Stmt := parts.body
+-def prepare : CC.Stmt := parts.prepare
+-def storage : CC.Stmt := parts.storage
+-def first : CC.Stmt := parts.first
+-def second : CC.Stmt := parts.second
+-def indexSet : CC.Stmt := parts.indexSet
+-def widthCall : CC.Stmt := parts.widthCall
+-def widthSave : CC.Stmt := parts.widthSave
+-def stages : CC.Stmt := parts.stages
++noncomputable def body : CC.Stmt := parts.body
++noncomputable def prepare : CC.Stmt := parts.prepare
++noncomputable def storage : CC.Stmt := parts.storage
++noncomputable def first : CC.Stmt := parts.first
++noncomputable def second : CC.Stmt := parts.second
++noncomputable def indexSet : CC.Stmt := parts.indexSet
++noncomputable def widthCall : CC.Stmt := parts.widthCall
++noncomputable def widthSave : CC.Stmt := parts.widthSave
++noncomputable def stages : CC.Stmt := parts.stages
+ 
+-def indexExpression : CC.Expr := by
++noncomputable def indexExpression : CC.Expr := by
+   run_tac do
+     let statement ← shape (← Lean.Elab.Term.elabTerm (← `(indexSet)) none) ``CC.Stmt.Sset 2
+     Lean.Elab.Tactic.closeMainGoal `original_x86_push_stack_index statement.getAppArgs[1]!
+ 
+-def outerCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
+-def prepareCont (k : CC.Cont) : CC.Cont := .Kloop1 prepare .Sbreak (.Kseq storage (outerCont k))
+-def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSave (.Kseq stages (prepareCont k))
++noncomputable def outerCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
++noncomputable def prepareCont (k : CC.Cont) : CC.Cont := .Kloop1 prepare .Sbreak (.Kseq storage (outerCont k))
++noncomputable def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSave (.Kseq stages (prepareCont k))
+ 
+ theorem loop_source : X86ProducerPushRspSource.stackLoop = .Sloop body .Sbreak := rfl
+ theorem body_source : body = .Ssequence (.Sloop prepare .Sbreak) storage := rfl
+ theorem prepare_source : prepare = .Ssequence (.Ssequence first (.Ssequence second indexSet))
+     (.Ssequence (.Ssequence widthCall widthSave) stages) := rfl
+ 
+-theorem reads_source : first = .Sset X86_program_profile_bpf._t'226 X86ProducerPushRspSource.headerRead ∧
+-    second = .Sset X86_program_profile_bpf._t'227 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'226) ∧
++theorem reads_source : first = .Sset X86_program_profile_bpf._t'252 X86ProducerPushRspSource.headerRead ∧
++    second = .Sset X86_program_profile_bpf._t'253 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'252) ∧
+     indexSet = .Sset X86_program_profile_bpf.___x86_sv_index indexExpression := ⟨rfl,rfl,rfl⟩
+ 
+ theorem width_source : widthCall = .Scall (some X86_program_profile_bpf._t'11)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackWidth.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackWidth.lean
+index 0c3d8c3ffa..82ed37a1df 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackWidth.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackWidth.lean
+@@ -5,9 +5,9 @@ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler allocation)
+ open X86ProducerPushStackSource (widthCall widthSave widthCont stages prepareCont)
+ 
+-def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
++noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+   .Kcall (some X86_program_profile_bpf._t'11) handler e le (widthCont k)
+-def temps (le : CC.TempEnv) : CC.TempEnv :=
++noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set X86_program_profile_bpf._t'11 (.Vint (8#32))).set X86_program_profile_bpf.___x86_sv_width (.Vlong (8#64))
+ 
+ theorem call (frame memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStorageSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStorageSource.lean
+index 14ca7d9aba..a8c222e661 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStorageSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStorageSource.lean
+@@ -24,7 +24,7 @@ private def shape (expression : Lean.Expr) (constructor : Lean.Name) (arity : Na
+   let result ← Lean.Meta.withTransparency .all (Lean.Meta.whnf expression)
+   unless result.isAppOfArity constructor arity do throwError "original PUSH storage source changed"
+   return result
+-private def parts : Parts := by
++private noncomputable def parts : Parts := by
+   run_tac do
+     let loop ← shape (← Lean.Elab.Term.elabTerm (← `(X86ProducerPushStackSource.storage)) none) ``CC.Stmt.Sloop 2
+     let body ← shape loop.getAppArgs[0]! ``CC.Stmt.Ssequence 2
+@@ -47,26 +47,26 @@ private def parts : Parts := by
+         fast.getAppArgs[0]!,fastBody.getAppArgs[0]!,helper.getAppArgs[0]!,helper.getAppArgs[1]!,guards.getAppArgs[1]!,
+         guarded.getAppArgs[1]!,cached.getAppArgs[0]!,cached.getAppArgs[1]!])
+ 
+-def body : CC.Stmt := parts.body
+-def first : CC.Stmt := parts.first
+-def second : CC.Stmt := parts.second
+-def lossSet : CC.Stmt := parts.lossSet
+-def widthCall : CC.Stmt := parts.widthCall
+-def widthSave : CC.Stmt := parts.widthSave
+-def valueSet : CC.Stmt := parts.valueSet
+-def fastLoop : CC.Stmt := parts.fastLoop
+-def lossCheck : CC.Stmt := parts.lossCheck
+-def fastBody : CC.Stmt := parts.fastBody
+-def indexSet : CC.Stmt := parts.indexSet
+-def guardCall : CC.Stmt := parts.guardCall
+-def alignTest : CC.Stmt := parts.alignTest
+-def flagSet : CC.Stmt := parts.flagSet
+-def branch : CC.Stmt := parts.branch
+-def cacheRead : CC.Stmt := parts.cacheRead
+-def cacheStore : CC.Stmt := parts.cacheStore
++noncomputable def body : CC.Stmt := parts.body
++noncomputable def first : CC.Stmt := parts.first
++noncomputable def second : CC.Stmt := parts.second
++noncomputable def lossSet : CC.Stmt := parts.lossSet
++noncomputable def widthCall : CC.Stmt := parts.widthCall
++noncomputable def widthSave : CC.Stmt := parts.widthSave
++noncomputable def valueSet : CC.Stmt := parts.valueSet
++noncomputable def fastLoop : CC.Stmt := parts.fastLoop
++noncomputable def lossCheck : CC.Stmt := parts.lossCheck
++noncomputable def fastBody : CC.Stmt := parts.fastBody
++noncomputable def indexSet : CC.Stmt := parts.indexSet
++noncomputable def guardCall : CC.Stmt := parts.guardCall
++noncomputable def alignTest : CC.Stmt := parts.alignTest
++noncomputable def flagSet : CC.Stmt := parts.flagSet
++noncomputable def branch : CC.Stmt := parts.branch
++noncomputable def cacheRead : CC.Stmt := parts.cacheRead
++noncomputable def cacheStore : CC.Stmt := parts.cacheStore
+ 
+-def loopCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
+-def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSave (.Kseq (.Ssequence valueSet (.Ssequence fastLoop lossCheck)) (loopCont k))
++noncomputable def loopCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
++noncomputable def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSave (.Kseq (.Ssequence valueSet (.Ssequence fastLoop lossCheck)) (loopCont k))
+ 
+ theorem source : X86ProducerPushStackSource.storage = .Sloop body .Sbreak ∧
+     body = .Ssequence (.Ssequence first (.Ssequence second lossSet))
+@@ -74,16 +74,16 @@ theorem source : X86ProducerPushStackSource.storage = .Sloop body .Sbreak ∧
+     fastLoop = .Sloop fastBody .Sbreak ∧
+     fastBody = .Ssequence indexSet (.Ssequence (.Ssequence (.Ssequence guardCall alignTest) flagSet) branch) := ⟨rfl,rfl,rfl,rfl⟩
+ 
+-theorem inputs_source : first = .Sset X86_program_profile_bpf._t'212 X86ProducerPushRspSource.headerRead ∧
+-    second = .Sset X86_program_profile_bpf._t'213 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'212) ∧
++theorem inputs_source : first = .Sset X86_program_profile_bpf._t'232 X86ProducerPushRspSource.headerRead ∧
++    second = .Sset X86_program_profile_bpf._t'233 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'232) ∧
+     lossSet = .Sset X86_program_profile_bpf.___x86_loss_off
+-      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'213 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) := ⟨rfl,rfl,rfl⟩
++      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'233 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) := ⟨rfl,rfl,rfl⟩
+ 
+-theorem width_source : widthCall = .Scall (some X86_program_profile_bpf._t'18)
++theorem width_source : widthCall = .Scall (some X86_program_profile_bpf._t'25)
+     (.Evar X86_program_profile_bpf._x86_width_effective (.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+     [.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar] ∧
+-    widthSave = .Sset X86_program_profile_bpf.___x86_loss_width (.Ecast (.Etempvar X86_program_profile_bpf._t'18 CC.tuchar) CC.tuchar) ∧
+-    guardCall = .Scall (some X86_program_profile_bpf._t'32)
++    widthSave = .Sset X86_program_profile_bpf.___x86_loss_width (.Ecast (.Etempvar X86_program_profile_bpf._t'25 CC.tuchar) CC.tuchar) ∧
++    guardCall = .Scall (some X86_program_profile_bpf._t'39)
+       (.Evar X86_program_profile_bpf._x86_width_effective (.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+       [.Etempvar X86_program_profile_bpf.___x86_loss_width CC.tuchar] := ⟨rfl,rfl,rfl⟩
+ 
