@@ -1,0 +1,43 @@
+{
+  "source_commit": "34732ff8e8607bc77fe9f262a40c575eaab83032",
+  "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verify_tree": "321c65c8652e7ca75357c242defa7d0ee033c228",
+  "named_programs": {
+    "tetragon": 33,
+    "tracee": 11
+  },
+  "new_generated_B": 0,
+  "new_stock_loads": 0,
+  "candidate_sha256": "22f9a90d5fd74b21a3cd98089cdb45d51bf6d47a407ae4c5afa73396a849cc27",
+  "attempts": [
+    {
+      "post": "post-NseALb",
+      "status": "error",
+      "seconds": 0.1,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-aframe6/kinsn/module/include/native_lab_trusted_wire.h'",
+      "source_commit": "34732ff8e8607bc77fe9f262a40c575eaab83032",
+      "source_diff": " 3 files changed, 166 insertions(+), 17 deletions(-)"
+    },
+    {
+      "post": "post-NseALb",
+      "status": "error",
+      "seconds": 0.1,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-aframe6/kprog/libnativeloader/src/native_loader.cpp'",
+      "source_commit": "34732ff8e8607bc77fe9f262a40c575eaab83032",
+      "source_diff": " 3 files changed, 166 insertions(+), 17 deletions(-)"
+    },
+    {
+      "post": "post-NseALb",
+      "status": "error",
+      "seconds": 0.2,
+      "error": "ValueError: '/workspaces/repository/vendor/libbpf/include/asm/barrier.h' is not in the subpath of '/var/tmp/kprog-worktrees/kprog-aframe6'",
+      "source_commit": "34732ff8e8607bc77fe9f262a40c575eaab83032",
+      "source_diff": " 3 files changed, 166 insertions(+), 17 deletions(-)"
+    }
+  ],
+  "checks": {
+    "aframe6-check.json": 12,
+    "aframe6-lifetime-check.json": 7,
+    "existing_read_recovery_forms": 156
+  }
+}
