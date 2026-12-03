@@ -11,7 +11,7 @@ private structure Pieces where
   rhs : CC.Stmt
   rest : CC.Stmt
 
-private def pieces : Pieces :=
+private noncomputable def pieces : Pieces :=
   match X86AluEntry.afterWidth with
   | .Ssequence aux (.Ssequence operation (.Ssequence dstShift
       (.Ssequence srcShift (.Ssequence lhs (.Ssequence rhs rest))))) =>
@@ -24,13 +24,13 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_alu_decode_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def auxStatement : CC.Stmt := by run_tac cachePart (← `(pieces.aux))
-private def operation : CC.Stmt := by run_tac cachePart (← `(pieces.operation))
-private def dstShift : CC.Stmt := by run_tac cachePart (← `(pieces.dstShift))
-private def srcShift : CC.Stmt := by run_tac cachePart (← `(pieces.srcShift))
-private def lhs : CC.Stmt := by run_tac cachePart (← `(pieces.lhs))
-private def rhs : CC.Stmt := by run_tac cachePart (← `(pieces.rhs))
-def operandReads : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
+private noncomputable def auxStatement : CC.Stmt := by run_tac cachePart (← `(pieces.aux))
+private noncomputable def operation : CC.Stmt := by run_tac cachePart (← `(pieces.operation))
+private noncomputable def dstShift : CC.Stmt := by run_tac cachePart (← `(pieces.dstShift))
+private noncomputable def srcShift : CC.Stmt := by run_tac cachePart (← `(pieces.srcShift))
+private noncomputable def lhs : CC.Stmt := by run_tac cachePart (← `(pieces.lhs))
+private noncomputable def rhs : CC.Stmt := by run_tac cachePart (← `(pieces.rhs))
+noncomputable def operandReads : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
 
 /-- The six decoded-field/zero assignments are the real post-width source. -/
 theorem source : X86AluEntry.afterWidth =
@@ -40,7 +40,7 @@ theorem source : X86AluEntry.afterWidth =
 def field (aux : BitVec 32) (shift : Nat) : BitVec 32 :=
   (aux >>> shift) &&& (255#32)
 
-def temps (le : CC.TempEnv) (aux : BitVec 32) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (aux : BitVec 32) : CC.TempEnv :=
   (((((le.set X86_program_profile_bpf.___x86_l_aux (.Vint aux)).set
     X86_program_profile_bpf.___x86_l_alu (.Vint (field aux 0))).set
     X86_program_profile_bpf.___x86_l_dst_shift (.Vint (field aux 8))).set

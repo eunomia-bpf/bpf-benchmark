@@ -53,7 +53,7 @@ theorem branch_source : DestinationSite.branch = .Ssequence indexPrefix
 theorem body_source : DestinationSite.body = .Ssequence dirSet
     (.Ssequence (.Ssequence pointerSet vectorSet) (.Ssequence (.Ssequence readCall srcSet) tail)) := rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (Arm64ProgramEntryLinked.ge.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layouts :
     Arm64ProgramEntryLinked.ge.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

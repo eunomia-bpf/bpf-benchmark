@@ -11,7 +11,7 @@ open Arm64ProgramEntryAllocation (world)
 open Arm64ProgramEntrySelectCall (arguments initialTemps entry_valid)
 
 /-- Carry the original producer resource through the true generic allocation. -/
-def allocatedStorage {initial before : CC.Mem} {entry : HeaderLocal initial}
+noncomputable def allocatedStorage {initial before : CC.Mem} {entry : HeaderLocal initial}
     (storage : Storage initial before entry) : Storage initial (Arm64Nop.allocation world before).2 entry :=
   storage.frame (Arm64Nop.entry_frame world before)
 
