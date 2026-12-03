@@ -1,0 +1,79 @@
+{
+  "task": "atetcopy21",
+  "inherited_worktree": "atetcopy20",
+  "request": "post-3zovZd",
+  "application": "tetragon",
+  "worktree_base": "91594c824c2cf5005447f0d231e774d7395ae17d",
+  "master_observed": "4cd6e7ab30e36247146017da7d024775e191fff7",
+  "verification_tool_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "retained_load_verification_tool_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "P_sha256": "036a4d7f10fec9af354797f2daf68c7847db5f3171723b63cb532a9a812f8c06",
+  "native_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f",
+  "metadata_sha256": "05ceccf6da6bdaa2fe9fd5bd8b70e124688fa7115e531785593cd0032c4d52cf",
+  "candidate_patch_sha256": "a840b4028ca3dee86e4b21f4a42b96a112dc1bdef4141c67fe876848826aa82b",
+  "source_sha256": {
+    "kprog/arm64/arm64_sim_local_bpf.h": "690dccf6f32e9748512bce46e88b4c1444427da8be1997602ee39023111528ca",
+    "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "da535a4799523731facc7ebe42c6bc5e1202913619c7bc96d3a03b314d86748b"
+  },
+  "metadata_fields": [
+    "globals",
+    "kernel_kfunc_context",
+    "maps",
+    "prog_type",
+    "version"
+  ],
+  "map_record_fields": [
+    "key_size",
+    "map_flags",
+    "map_type",
+    "max_entries",
+    "name",
+    "value_offset",
+    "value_size"
+  ],
+  "matching_map_shapes": [
+    {
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 25632,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    }
+  ],
+  "arithmetic_examples": [
+    {
+      "base": "0x0000000000010000",
+      "offset": 16383,
+      "immediate": 144,
+      "result": "0x000000000001408f",
+      "N": 0,
+      "PL": 1
+    },
+    {
+      "base": "0xffff000000010000",
+      "offset": 16383,
+      "immediate": 144,
+      "result": "0xffff00000001408f",
+      "N": 1,
+      "PL": 0
+    }
+  ],
+  "example_domain": "64-bit arithmetic examples; neither is an observation of a kernel allocation",
+  "new_generations": 0,
+  "new_loads": 0,
+  "new_production_changes": 0,
+  "retained_verdict": {
+    "B_index": 4142,
+    "processed": 17209,
+    "stack": 392,
+    "refusal": "R1 bitwise operator ^= on pointer prohibited"
+  },
+  "classification": "unresolved pointer-sign translation; no P-side safety classification",
+  "validation": [
+    "inherited diff whitespace check",
+    "generator syntax parse",
+    "retained proof/native/metadata identity matches continuation19",
+    "two exact 64-bit sign calculations"
+  ]
+}

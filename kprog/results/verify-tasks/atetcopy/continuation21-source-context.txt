@@ -1,0 +1,63 @@
+kprog/arm64/arm64_sim_local_bpf.h
+1300: 		KPROG_ARM64_MEM_PREPOST_POST_DELTA((AUX), (IMM)))
+1301: 
+1302: /* Entry-selected XDP translation is erased by specialization. Bare state
+1303:  * declarations used by routing hosts do not establish a live context.
+1304:  * Native XDP pointer fields are 64-bit; BPF ctx access uses typed fields.
+1305:  * Other accesses retain their native address and width for verifier review. */
+1306: /* C sees an opaque 64-bit result even though BPF context fields use a
+1307:  * 32-bit access opcode; the verifier/JIT supplies the actual pointer width.
+1308:  * Partial native pointer-field reads scalarize those exact native bits before
+1309:  * the source-width shift/mask. Other accesses keep their native address/width.
+1310:  */
+1311: #if defined(__bpf__) || defined(__BPF__)
+1312: #define ARM64_SIM_L_XDP_NUMERIC(VALUE) NATIVE_LAB_NUMERIC(VALUE)
+1313: #elif defined(__COMPCERT__)
+1314: #define ARM64_SIM_L_XDP_NUMERIC(VALUE) kprog_c_pointer_bits((const void *)(unsigned long)(VALUE))
+1315: #else
+1316: #define ARM64_SIM_L_XDP_NUMERIC(VALUE) ((__u64)(VALUE))
+
+kprog/arm64/arm64_sim_local_bpf.h
+2215: 		} else if (KPROG_ARM64_ADDS_HANDLED(OP)) {                          \
+2216: 			__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC);      \
+2217: 			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM),\
+2218: 				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width));\
+2219: 			__u64 __a64_l_result = 0;                         \
+2220: 			KPROG_ARM64_EXEC_ARITH_WRITEBACK(                 \
+2221: 				KPROG_ARM64_ARITH_FAMILY_ADD, __a64_l_result,\
+2222: 				__a64_n, __a64_z, __a64_c, __a64_v,         \
+2223: 				__a64_l_lhs, __a64_l_rhs, __a64_l_width,    \
+2224: 				ARM64_SIM_L_UNSUPPORTED_OPCODE());           \
+2225: 			ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width);\
+
+kprog/formal/generated/arm64_flags.h
+4: #define KPROG_ARM64_SET_ADD_FLAGS(C_N, C_Z, C_C, C_V, LHS, RHS, WIDTH)   \
+5: 	do {                                                                \
+6: 		__u64 __kprog_a64_add_mask = KPROG_ARM64_WIDTH_MASK(WIDTH);  \
+7: 		__u64 __kprog_a64_add_sign = KPROG_ARM64_WIDTH_SIGN_MASK(WIDTH);\
+8: 		__u64 __kprog_a64_add_lhs = (LHS) & __kprog_a64_add_mask;    \
+9: 		__u64 __kprog_a64_add_rhs = (RHS) & __kprog_a64_add_mask;    \
+10: 		__u64 __kprog_a64_add_res =                              \
+11: 			(__kprog_a64_add_lhs + __kprog_a64_add_rhs) &       \
+12: 			__kprog_a64_add_mask;                                \
+13: 		(C_Z) = __kprog_a64_add_res == 0;                            \
+14: 		(C_N) = (__kprog_a64_add_res & __kprog_a64_add_sign) != 0;   \
+15: 		(C_C) = __kprog_a64_add_lhs >                                  \
+16: 			__kprog_a64_add_mask - __kprog_a64_add_rhs;          \
+17: 		(C_V) = (~(__kprog_a64_add_lhs ^ __kprog_a64_add_rhs) &      \
+18: 			 (__kprog_a64_add_lhs ^ __kprog_a64_add_res) &       \
+19: 			 __kprog_a64_add_sign) != 0;                         \
+20: 	} while (0)
+
+kprog/stock-path/include/stock_native_input.h
+18: #if defined(__bpf__)
+19: extern unsigned long long kprog_unspecified_input[] __attribute__((section(".ksyms")));
+20: #define KPROG_UNSPECIFIED_WORD() (*(volatile unsigned long long *)&kprog_unspecified_input[0])
+21: #define NATIVE_LAB_ENTRY_INPUT(kind) ({ (void)(kind); (unsigned long)KPROG_UNSPECIFIED_WORD(); })
+22: #define NATIVE_LAB_NUMERIC(value) ({ \
+23:   unsigned long __kprog_numeric_bits = (unsigned long)(value); \
+24:   unsigned long __kprog_numeric_scalar = (unsigned long)KPROG_UNSPECIFIED_WORD(); \
+25:   asm volatile("# kprog_numeric" : "+r"(__kprog_numeric_scalar) : "r"(__kprog_numeric_bits)); \
+26:   __kprog_numeric_scalar; \
+27: })
+28: #define NATIVE_LAB_EXCLUSIVE_FAILURE(site) ({ (void)(site); (unsigned long)(KPROG_UNSPECIFIED_WORD() & 1); })
