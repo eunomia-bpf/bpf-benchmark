@@ -1,0 +1,276 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index f78e5f27b9..ae1c96049e 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -2925,6 +2925,10 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+ /* Adjacent CMP and conditional branch, with no intervening incoming edge.
+  * Preserve NZCV and compare the original operands so their ranges survive. */
+ #define ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL) \
++    ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, (void)0)
++
++/* Capture CMP before an intervening flag-preserving register assignment. */
++#define ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, EFFECT) \
+     do { \
+         const __u8 __a64_cmp_width = (WIDTH); \
+         __u64 __a64_cmp_lhs = ARM64_SIM_L_READ_REG(LHS); \
+@@ -2934,21 +2938,26 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+         ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
+         if (__a64_cmp_width == ARM64_WIDTH_32) { \
+             if ((COND) == ARM64_COND_HI) { \
+-                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) goto LABEL; \
++                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LS) { \
+-                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) goto LABEL; \
++                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++            } else if ((COND) == ARM64_COND_LT) { \
++                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else { \
+-                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) goto LABEL; \
++                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } \
+         } else if (__a64_cmp_width == ARM64_WIDTH_64) { \
+             if ((COND) == ARM64_COND_HI) { \
+-                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) goto LABEL; \
++                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LS) { \
+-                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) goto LABEL; \
++                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++            } else if ((COND) == ARM64_COND_LT) { \
++                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else { \
+-                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) goto LABEL; \
++                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } \
+         } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
++        EFFECT; \
+     } while (0)
+ 
+ /* The existing CMP tests a high-bit slice of a distinct source W register.
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index c3e92e0560..939f2e5b63 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -902,6 +902,19 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
+         register = reg_const(insn.operands[0]) if insn.operands else "ARM64_X30"
+         lines.append(f"\tARM64_SIM_A64_RET_TO({register}, ARM64_SIM_RET_CASES_{insn.addr:x});")
+         return
++    if op == "orr" and insn.operands[2].startswith("#") and reg_width(insn.operands[0]) == 4:
++        # Clear the immediate's bits before adding them: exactly the same OR,
++        # while the checker retains the incoming upper bound across the AND.
++        # The empty tied-register barrier keeps LLVM from folding it back.
++        mask = parse_imm(insn.operands[2]) & 0xffffffff
++        lines.extend([
++            "\t{",
++            f"\t\t__u64 __a64_or = ARM64_SIM_L_READ_REG({reg_const(insn.operands[1])}) & {0xffffffff ^ mask}ULL;",
++            "\t\tARM64_SIM_L_ADDRESS_OPACITY(__a64_or);",
++            f"\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(insn.operands[0])}, __a64_or + {mask}ULL, ARM64_WIDTH_32);",
++            "\t}",
++        ])
++        return
+     enc = encode(insn, rodata_idents, reloc_idents)
+     lines.append(
+         f"\tARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, "
+@@ -916,6 +929,33 @@ def append_insn(lines: list[str], insn: NativeInsn, all_addrs: set[int],
+         lines.append(f"\tgoto {label(insn.addr + 4)};")
+ 
+ 
++
++def csel_signed_min(insns: list[NativeInsn], index: int, incoming: set[int]):
++    """Recover an unchanged W comparison feeding a scalar LT select."""
++    select = insns[index]
++    if (select.mnemonic != "csel" or select.operands[3] != "lt"
++            or reg_width(select.operands[0]) != 4
++            or reg_width(select.operands[1]) != 4):
++        return None
++    source = reg_const(select.operands[1])
++    for previous in reversed(insns[:index]):
++        if select.addr in incoming:
++            return None
++        if previous.mnemonic == "cmp":
++            args = previous.operands
++            if (reg_width(args[0]) == 4 and reg_const(args[0]) == source
++                    and len(args) == 2 and args[1].startswith("#")):
++                return parse_imm(args[1]) & 0xffffffff
++            return None
++        # These register-only operations preserve NZCV and have one destination.
++        if (previous.mnemonic not in {"mov", "movk", "and", "orr", "eor", "bic",
++                                     "add", "sub", "lsl", "lsr", "asr"}
++                or reg_const(previous.operands[0]) == source):
++            return None
++        select = previous
++    return None
++
++
+ def entry_skb_headlen_branch(insns: list[NativeInsn], incoming: dict[int, set[int | None]]):
+     """Track an entry headlen guard through independent instructions.
+ 
+@@ -1224,9 +1264,146 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                     f"\tgoto {label(insn.addr + 4)};",
+                 ])
+                 continue
++            if insn.mnemonic == 'cmp' and index + 2 < len(insns):
++                move, branch = insns[index + 1:index + 3]
++                if (move.mnemonic == 'mov' and not move.operands[1].startswith('#')
++                        and branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'}
++                        and move.addr not in incoming and branch.addr not in incoming):
++                    enc = encode(insn, rodata_idents, reloc_idents)
++                    effect = []
++                    append_insn(effect, move, all_addrs, next_by_addr.get(move.addr),
++                                targets_by_addr.get(move.addr), rodata_idents, reloc_idents)
++                    # The two preceding ADDs may give the moved index an
++                    # exact affine relation to the captured comparison operand.
++                    if index >= 2 and enc.width == "ARM64_WIDTH_32":
++                        first, second = insns[index - 2:index]
++                        if (first.mnemonic == second.mnemonic == "add"
++                                and len(first.operands) == len(second.operands) == 3
++                                and first.operands[2].startswith("#")
++                                and second.operands[2].startswith("#")
++                                and reg_width(first.operands[0]) == reg_width(second.operands[0]) == 4
++                                and first.operands[1] == second.operands[1]
++                                and first.operands[0] != first.operands[1]
++                                and reg_width(first.operands[1]) == reg_width(move.operands[0]) == 4
++                                and first.operands[0] == move.operands[1]
++                                and second.operands[0] == insn.operands[0]
++                                and second.addr not in incoming and insn.addr not in incoming):
++                            delta = (parse_imm(second.operands[2]) - parse_imm(first.operands[2])) & 0xffffffff
++                            effect = [
++                                "\t{ __u64 __a64_index = __a64_cmp_lhs;",
++                                "\tARM64_SIM_L_ADDRESS_OPACITY(__a64_index);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(first.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(move.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                "\t}",
++                            ]
++                    # The two preceding ADDs may give the moved index an
++                    # exact affine relation to the captured comparison operand.
++                    if index >= 2 and enc.width == "ARM64_WIDTH_32":
++                        first, second = insns[index - 2:index]
++                        if (first.mnemonic == second.mnemonic == "add"
++                                and len(first.operands) == len(second.operands) == 3
++                                and first.operands[2].startswith("#")
++                                and second.operands[2].startswith("#")
++                                and reg_width(first.operands[0]) == reg_width(second.operands[0]) == 4
++                                and first.operands[1] == second.operands[1]
++                                and first.operands[0] != first.operands[1]
++                                and reg_width(first.operands[1]) == reg_width(move.operands[0]) == 4
++                                and first.operands[0] == move.operands[1]
++                                and second.operands[0] == insn.operands[0]
++                                and second.addr not in incoming and insn.addr not in incoming):
++                            delta = (parse_imm(second.operands[2]) - parse_imm(first.operands[2])) & 0xffffffff
++                            effect = [
++                                "\t{ __u64 __a64_index = __a64_cmp_lhs;",
++                                "\tARM64_SIM_L_ADDRESS_OPACITY(__a64_index);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(first.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(move.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                "\t}",
++                            ]
++                    # The two preceding ADDs may give the moved index an
++                    # exact affine relation to the captured comparison operand.
++                    if index >= 2 and enc.width == "ARM64_WIDTH_32":
++                        first, second = insns[index - 2:index]
++                        if (first.mnemonic == second.mnemonic == "add"
++                                and len(first.operands) == len(second.operands) == 3
++                                and first.operands[2].startswith("#")
++                                and second.operands[2].startswith("#")
++                                and reg_width(first.operands[0]) == reg_width(second.operands[0]) == 4
++                                and first.operands[1] == second.operands[1]
++                                and first.operands[0] != first.operands[1]
++                                and reg_width(first.operands[1]) == reg_width(move.operands[0]) == 4
++                                and first.operands[0] == move.operands[1]
++                                and second.operands[0] == insn.operands[0]
++                                and second.addr not in incoming and insn.addr not in incoming):
++                            delta = (parse_imm(second.operands[2]) - parse_imm(first.operands[2])) & 0xffffffff
++                            effect = [
++                                "\t{ __u64 __a64_index = __a64_cmp_lhs;",
++                                "\tARM64_SIM_L_ADDRESS_OPACITY(__a64_index);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(first.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(move.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                "\t}",
++                            ]
++                    # The two preceding ADDs may give the moved index an
++                    # exact affine relation to the captured comparison operand.
++                    if index >= 2 and enc.width == "ARM64_WIDTH_32":
++                        first, second = insns[index - 2:index]
++                        if (first.mnemonic == second.mnemonic == "add"
++                                and len(first.operands) == len(second.operands) == 3
++                                and first.operands[2].startswith("#")
++                                and second.operands[2].startswith("#")
++                                and reg_width(first.operands[0]) == reg_width(second.operands[0]) == 4
++                                and first.operands[1] == second.operands[1]
++                                and first.operands[0] != first.operands[1]
++                                and reg_width(first.operands[1]) == reg_width(move.operands[0]) == 4
++                                and first.operands[0] == move.operands[1]
++                                and second.operands[0] == insn.operands[0]
++                                and second.addr not in incoming and insn.addr not in incoming):
++                            delta = (parse_imm(second.operands[2]) - parse_imm(first.operands[2])) & 0xffffffff
++                            effect = [
++                                "\t{ __u64 __a64_index = __a64_cmp_lhs;",
++                                "\tARM64_SIM_L_ADDRESS_OPACITY(__a64_index);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(first.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(move.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                "\t}",
++                            ]
++                    # The two preceding ADDs may give the moved index an
++                    # exact affine relation to the captured comparison operand.
++                    if index >= 2 and enc.width == "ARM64_WIDTH_32":
++                        first, second = insns[index - 2:index]
++                        if (first.mnemonic == second.mnemonic == "add"
++                                and len(first.operands) == len(second.operands) == 3
++                                and first.operands[2].startswith("#")
++                                and second.operands[2].startswith("#")
++                                and reg_width(first.operands[0]) == reg_width(second.operands[0]) == 4
++                                and first.operands[1] == second.operands[1]
++                                and first.operands[0] != first.operands[1]
++                                and reg_width(first.operands[1]) == reg_width(move.operands[0]) == 4
++                                and first.operands[0] == move.operands[1]
++                                and second.operands[0] == insn.operands[0]
++                                and second.addr not in incoming and insn.addr not in incoming):
++                            delta = (parse_imm(second.operands[2]) - parse_imm(first.operands[2])) & 0xffffffff
++                            effect = [
++                                "\t{ __u64 __a64_index = __a64_cmp_lhs;",
++                                "\tARM64_SIM_L_ADDRESS_OPACITY(__a64_index);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(first.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                f"\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(move.operands[0])}, (__u32)(__a64_index - {delta}ULL), ARM64_WIDTH_32);",
++                                "\t}",
++                            ]
++                    # A register MOV preserves NZCV. Capture both CMP operands
++                    # before emitting it, including when it overwrites either.
++                    lines.extend([
++                        f"\t/* 0x{insn.addr:x}: CMP across a flag-preserving MOV. */",
++                        f"\tARM64_SIM_A64_CMP_BRANCH_AFTER({enc.op}, {enc.dst}, {enc.src}, "
++                        f"{enc.width}, {enc.aux}, {enc.imm}, "
++                        f"{COND[branch.mnemonic[2:]]}, "
++                        f"{label(branch_target(branch.operands[0]))},",
++                        *effect,
++                        "\t);",
++                    ])
++                    fused.update((move.addr, branch.addr))
++                    continue
+             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
+                 branch = insns[index + 1]
+-                if branch.mnemonic in {'b.gt', 'b.hi', 'b.ls'} and branch.addr not in incoming:
++                if branch.mnemonic in {'b.gt', 'b.lt', 'b.hi', 'b.ls'} and branch.addr not in incoming:
+                     enc = encode(insn, rodata_idents, reloc_idents)
+                     # Compare a high-bit slice by its equivalent bound on
+                     # the original W value, preserving the slice and CMP flags.
+@@ -1263,6 +1440,21 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                   f'{label(branch_target(branch.operands[0]))});'])
+                     fused.add(branch.addr)
+                     continue
++            limit = csel_signed_min(insns, index, incoming)
++            if limit is not None:
++                dst, lhs, rhs = map(reg_const, insn.operands[:3])
++                lines.extend([
++                    f"\t/* 0x{insn.addr:x}: unchanged signed CMP operand and CSEL. */",
++                    "\t{",
++                    f"\t\t__u32 __a64_min = (__u32)ARM64_SIM_L_READ_REG({lhs});",
++                    f"\t\t__u32 __a64_other = (__u32)ARM64_SIM_L_READ_REG({rhs});",
++                    f"\t\tif ((__s32)__a64_min < (__s32){limit}U)",
++                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, __a64_min, ARM64_WIDTH_32);",
++                    "\t\telse",
++                    f"\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, __a64_other, ARM64_WIDTH_32);",
++                    "\t}",
++                ])
++                continue
+             append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
+                         targets_by_addr.get(insn.addr),
+                         rodata_idents, reloc_idents)

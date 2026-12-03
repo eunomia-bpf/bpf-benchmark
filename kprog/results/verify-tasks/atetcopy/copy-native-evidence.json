@@ -1,0 +1,786 @@
+[
+  {
+    "address": "0xa1c",
+    "operation": "adrp",
+    "operands": [
+      "x0",
+      "0"
+    ]
+  },
+  {
+    "address": "0xa20",
+    "operation": "add",
+    "operands": [
+      "x1",
+      "sp",
+      "#0x38"
+    ]
+  },
+  {
+    "address": "0xa24",
+    "operation": "ldr",
+    "operands": [
+      "x0",
+      "[x0]"
+    ]
+  },
+  {
+    "address": "0xa28",
+    "operation": "bl",
+    "operands": [
+      "0"
+    ]
+  },
+  {
+    "address": "0xa2c",
+    "operation": "cbz",
+    "operands": [
+      "x0",
+      "b9c"
+    ]
+  },
+  {
+    "address": "0xa30",
+    "operation": "mov",
+    "operands": [
+      "w8",
+      "#0x5ef8"
+    ]
+  },
+  {
+    "address": "0xa34",
+    "operation": "add",
+    "operands": [
+      "x1",
+      "x0",
+      "x8"
+    ]
+  },
+  {
+    "address": "0xa38",
+    "operation": "adrp",
+    "operands": [
+      "x0",
+      "0"
+    ]
+  },
+  {
+    "address": "0xa3c",
+    "operation": "ldr",
+    "operands": [
+      "x0",
+      "[x0]"
+    ]
+  },
+  {
+    "address": "0xa40",
+    "operation": "bl",
+    "operands": [
+      "0"
+    ]
+  },
+  {
+    "address": "0xa44",
+    "operation": "cbz",
+    "operands": [
+      "x0",
+      "b9c"
+    ]
+  },
+  {
+    "address": "0xa48",
+    "operation": "add",
+    "operands": [
+      "x8",
+      "x0",
+      "x27",
+      "lsl #2"
+    ]
+  },
+  {
+    "address": "0xa4c",
+    "operation": "ldr",
+    "operands": [
+      "w8",
+      "[x8, #64]"
+    ]
+  },
+  {
+    "address": "0xa50",
+    "operation": "cmn",
+    "operands": [
+      "w8",
+      "#0x1"
+    ]
+  },
+  {
+    "address": "0xa54",
+    "operation": "b.eq",
+    "operands": [
+      "b9c"
+    ]
+  },
+  {
+    "address": "0xa58",
+    "operation": "add",
+    "operands": [
+      "x29",
+      "x19",
+      "x27",
+      "lsl #3"
+    ]
+  },
+  {
+    "address": "0xa5c",
+    "operation": "ldr",
+    "operands": [
+      "w9",
+      "[x19, #4]"
+    ]
+  },
+  {
+    "address": "0xa60",
+    "operation": "ldr",
+    "operands": [
+      "x8",
+      "[x29, #24184]"
+    ]
+  },
+  {
+    "address": "0xa64",
+    "operation": "cmp",
+    "operands": [
+      "x8",
+      "x9"
+    ]
+  },
+  {
+    "address": "0xa68",
+    "operation": "b.ge",
+    "operands": [
+      "b9c"
+    ]
+  },
+  {
+    "address": "0xa6c",
+    "operation": "cmp",
+    "operands": [
+      "x27",
+      "#0x4"
+    ]
+  },
+  {
+    "address": "0xa70",
+    "operation": "b.eq",
+    "operands": [
+      "ad8"
+    ]
+  },
+  {
+    "address": "0xa74",
+    "operation": "str",
+    "operands": [
+      "wzr",
+      "[sp, #56]"
+    ]
+  },
+  {
+    "address": "0xa78",
+    "operation": "adrp",
+    "operands": [
+      "x0",
+      "0"
+    ]
+  },
+  {
+    "address": "0xa7c",
+    "operation": "add",
+    "operands": [
+      "x1",
+      "sp",
+      "#0x38"
+    ]
+  },
+  {
+    "address": "0xa80",
+    "operation": "ldr",
+    "operands": [
+      "x0",
+      "[x0]"
+    ]
+  },
+  {
+    "address": "0xa84",
+    "operation": "bl",
+    "operands": [
+      "0"
+    ]
+  },
+  {
+    "address": "0xa88",
+    "operation": "cbz",
+    "operands": [
+      "x0",
+      "ad0"
+    ]
+  },
+  {
+    "address": "0xa8c",
+    "operation": "mov",
+    "operands": [
+      "w8",
+      "#0x5ef8"
+    ]
+  },
+  {
+    "address": "0xa90",
+    "operation": "add",
+    "operands": [
+      "x1",
+      "x0",
+      "x8"
+    ]
+  },
+  {
+    "address": "0xa94",
+    "operation": "adrp",
+    "operands": [
+      "x0",
+      "0"
+    ]
+  },
+  {
+    "address": "0xa98",
+    "operation": "ldr",
+    "operands": [
+      "x0",
+      "[x0]"
+    ]
+  },
+  {
+    "address": "0xa9c",
+    "operation": "bl",
+    "operands": [
+      "0"
+    ]
+  },
+  {
+    "address": "0xaa0",
+    "operation": "cbz",
+    "operands": [
+      "x0",
+      "ad0"
+    ]
+  },
+  {
+    "address": "0xaa4",
+    "operation": "add",
+    "operands": [
+      "x9",
+      "x27",
+      "#0x1"
+    ]
+  },
+  {
+    "address": "0xaa8",
+    "operation": "mov",
+    "operands": [
+      "w11",
+      "#0x5e78"
+    ]
+  },
+  {
+    "address": "0xaac",
+    "operation": "add",
+    "operands": [
+      "x8",
+      "x0",
+      "x9",
+      "lsl #2"
+    ]
+  },
+  {
+    "address": "0xab0",
+    "operation": "ldr",
+    "operands": [
+      "w10",
+      "[x8, #64]"
+    ]
+  },
+  {
+    "address": "0xab4",
+    "operation": "ldr",
+    "operands": [
+      "x8",
+      "[x29, x11]"
+    ]
+  },
+  {
+    "address": "0xab8",
+    "operation": "cmn",
+    "operands": [
+      "w10",
+      "#0x1"
+    ]
+  },
+  {
+    "address": "0xabc",
+    "operation": "b.eq",
+    "operands": [
+      "ad8"
+    ]
+  },
+  {
+    "address": "0xac0",
+    "operation": "add",
+    "operands": [
+      "x9",
+      "x19",
+      "x9",
+      "lsl #3"
+    ]
+  },
+  {
+    "address": "0xac4",
+    "operation": "ldr",
+    "operands": [
+      "w9",
+      "[x9, x11]"
+    ]
+  },
+  {
+    "address": "0xac8",
+    "operation": "sub",
+    "operands": [
+      "w9",
+      "w9",
+      "w8"
+    ]
+  },
+  {
+    "address": "0xacc",
+    "operation": "b",
+    "operands": [
+      "ae4"
+    ]
+  },
+  {
+    "address": "0xad0",
+    "operation": "mov",
+    "operands": [
+      "w8",
+      "#0x5e78"
+    ]
+  },
+  {
+    "address": "0xad4",
+    "operation": "ldr",
+    "operands": [
+      "x8",
+      "[x29, x8]"
+    ]
+  },
+  {
+    "address": "0xad8",
+    "operation": "ldr",
+    "operands": [
+      "w9",
+      "[x19, #4]"
+    ]
+  },
+  {
+    "address": "0xadc",
+    "operation": "sub",
+    "operands": [
+      "w9",
+      "w9",
+      "w8"
+    ]
+  },
+  {
+    "address": "0xae0",
+    "operation": "add",
+    "operands": [
+      "w9",
+      "w9",
+      "#0x4"
+    ]
+  },
+  {
+    "address": "0xae4",
+    "operation": "cmp",
+    "operands": [
+      "w9",
+      "#0x1"
+    ]
+  },
+  {
+    "address": "0xae8",
+    "operation": "b.lt",
+    "operands": [
+      "a0c"
+    ]
+  },
+  {
+    "address": "0xaec",
+    "operation": "mov",
+    "operands": [
+      "w10",
+      "#0x3ffc"
+    ]
+  },
+  {
+    "address": "0xaf0",
+    "operation": "cmp",
+    "operands": [
+      "w9",
+      "#0x28"
+    ]
+  },
+  {
+    "address": "0xaf4",
+    "operation": "and",
+    "operands": [
+      "w25",
+      "w25",
+      "#0xff"
+    ]
+  },
+  {
+    "address": "0xaf8",
+    "operation": "add",
+    "operands": [
+      "w8",
+      "w8",
+      "w10"
+    ]
+  },
+  {
+    "address": "0xafc",
+    "operation": "mov",
+    "operands": [
+      "w10",
+      "#0x28"
+    ]
+  },
+  {
+    "address": "0xb00",
+    "operation": "csel",
+    "operands": [
+      "w29",
+      "w9",
+      "w10",
+      "lt"
+    ]
+  },
+  {
+    "address": "0xb04",
+    "operation": "ldr",
+    "operands": [
+      "x10",
+      "[sp, #8]"
+    ]
+  },
+  {
+    "address": "0xb08",
+    "operation": "and",
+    "operands": [
+      "x8",
+      "x8",
+      "#0x3fff"
+    ]
+  },
+  {
+    "address": "0xb0c",
+    "operation": "add",
+    "operands": [
+      "x8",
+      "x19",
+      "x8"
+    ]
+  },
+  {
+    "address": "0xb10",
+    "operation": "adds",
+    "operands": [
+      "x2",
+      "x8",
+      "#0x90"
+    ]
+  },
+  {
+    "address": "0xb14",
+    "operation": "add",
+    "operands": [
+      "x0",
+      "x10",
+      "x25"
+    ]
+  },
+  {
+    "address": "0xb18",
+    "operation": "b.pl",
+    "operands": [
+      "a00"
+    ]
+  },
+  {
+    "address": "0xb1c",
+    "operation": "tbz",
+    "operands": [
+      "x2",
+      "#63",
+      "b30"
+    ]
+  },
+  {
+    "address": "0xb20",
+    "operation": "cmp",
+    "operands": [
+      "w9",
+      "#0x8"
+    ]
+  },
+  {
+    "address": "0xb24",
+    "operation": "b.cs",
+    "operands": [
+      "b40"
+    ]
+  },
+  {
+    "address": "0xb28",
+    "operation": "mov",
+    "operands": [
+      "w8",
+      "wzr"
+    ]
+  },
+  {
+    "address": "0xb2c",
+    "operation": "b",
+    "operands": [
+      "b60"
+    ]
+  },
+  {
+    "address": "0xb30",
+    "operation": "mov",
+    "operands": [
+      "w1",
+      "wzr"
+    ]
+  },
+  {
+    "address": "0xb34",
+    "operation": "mov",
+    "operands": [
+      "x2",
+      "x29"
+    ]
+  },
+  {
+    "address": "0xb38",
+    "operation": "bl",
+    "operands": [
+      "0"
+    ]
+  },
+  {
+    "address": "0xb3c",
+    "operation": "b",
+    "operands": [
+      "a08"
+    ]
+  },
+  {
+    "address": "0xb40",
+    "operation": "mov",
+    "operands": [
+      "w9",
+      "wzr"
+    ]
+  },
+  {
+    "address": "0xb44",
+    "operation": "ldr",
+    "operands": [
+      "x8",
+      "[x2, w9, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb48",
+    "operation": "str",
+    "operands": [
+      "x8",
+      "[x0, w9, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb4c",
+    "operation": "add",
+    "operands": [
+      "w8",
+      "w9",
+      "#0x8"
+    ]
+  },
+  {
+    "address": "0xb50",
+    "operation": "add",
+    "operands": [
+      "w9",
+      "w9",
+      "#0x10"
+    ]
+  },
+  {
+    "address": "0xb54",
+    "operation": "cmp",
+    "operands": [
+      "w9",
+      "w29"
+    ]
+  },
+  {
+    "address": "0xb58",
+    "operation": "mov",
+    "operands": [
+      "w9",
+      "w8"
+    ]
+  },
+  {
+    "address": "0xb5c",
+    "operation": "b.ls",
+    "operands": [
+      "b44"
+    ]
+  },
+  {
+    "address": "0xb60",
+    "operation": "tbnz",
+    "operands": [
+      "w29",
+      "#2",
+      "b70"
+    ]
+  },
+  {
+    "address": "0xb64",
+    "operation": "tbnz",
+    "operands": [
+      "w29",
+      "#1",
+      "b80"
+    ]
+  },
+  {
+    "address": "0xb68",
+    "operation": "tbz",
+    "operands": [
+      "w29",
+      "#0",
+      "a08"
+    ]
+  },
+  {
+    "address": "0xb6c",
+    "operation": "b",
+    "operands": [
+      "b90"
+    ]
+  },
+  {
+    "address": "0xb70",
+    "operation": "ldr",
+    "operands": [
+      "w9",
+      "[x2, w8, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb74",
+    "operation": "str",
+    "operands": [
+      "w9",
+      "[x0, w8, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb78",
+    "operation": "orr",
+    "operands": [
+      "w8",
+      "w8",
+      "#0x4"
+    ]
+  },
+  {
+    "address": "0xb7c",
+    "operation": "tbz",
+    "operands": [
+      "w29",
+      "#1",
+      "b68"
+    ]
+  },
+  {
+    "address": "0xb80",
+    "operation": "ldrh",
+    "operands": [
+      "w9",
+      "[x2, w8, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb84",
+    "operation": "strh",
+    "operands": [
+      "w9",
+      "[x0, w8, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb88",
+    "operation": "add",
+    "operands": [
+      "w8",
+      "w8",
+      "#0x2"
+    ]
+  },
+  {
+    "address": "0xb8c",
+    "operation": "tbz",
+    "operands": [
+      "w29",
+      "#0",
+      "a08"
+    ]
+  },
+  {
+    "address": "0xb90",
+    "operation": "ldrb",
+    "operands": [
+      "w9",
+      "[x2, w8, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb94",
+    "operation": "strb",
+    "operands": [
+      "w9",
+      "[x0, w8, uxtw]"
+    ]
+  },
+  {
+    "address": "0xb98",
+    "operation": "b",
+    "operands": [
+      "a08"
+    ]
+  }
+]
