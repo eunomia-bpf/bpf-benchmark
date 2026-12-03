@@ -23,6 +23,19 @@ static __u8 tag_of(struct x86_sim_register_state *state, __u64 reg)
 }
 #undef X86_SIM_L_REG_TAG
 #define X86_SIM_L_REG_TAG(REG) tag_of(state, (REG))
+/* Share the production pointer materialization statement body. The stack
+ * address remains evaluated only in the STACK-tag arm of that body. */
+static void *read_reg_ptr(struct x86_sim_register_state *state,
+                          struct kprog_x86_arena *arena, __u32 capacity,
+                          __u64 reg)
+{
+    struct x86_sim_register_state *__x86_state = state;
+    void *pointer;
+    X86_SIM_L_READ_REG_PTR_INTO(pointer, reg);
+    return pointer;
+}
+#undef X86_SIM_L_READ_REG_PTR
+#define X86_SIM_L_READ_REG_PTR(REG) read_reg_ptr(state, arena, capacity, (REG))
 
 #define KPROG_X86_HELPER(ID, NAME, RESULT, ARGS) \
 void kprog_x86_helper_##NAME(struct x86_sim_register_state *state, \
