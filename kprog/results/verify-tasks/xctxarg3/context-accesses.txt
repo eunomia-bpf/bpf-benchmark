@@ -1,0 +1,7 @@
+  br label %9411, !dbg !1563
+
+9408:                                             ; preds = %9404
+  %9409 = call i1 @llvm.bpf.passthrough.i1.i1(i32 38, i1 false), !dbg !1563
+  %ctx_load21 = call i64 asm sideeffect "$0 = *(u64 *)($1 + 40)", "=r,r,~{memory}"(ptr %0), !dbg !1563
+  %9410 = inttoptr i64 %ctx_load21 to ptr, !dbg !1563
+  br label %9411, !dbg !1563
