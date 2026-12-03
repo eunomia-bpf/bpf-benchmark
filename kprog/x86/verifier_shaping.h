@@ -29,9 +29,9 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
 }
 
 #if defined(__bpf__) || defined(__BPF__)
-/* Pass 4: outline the scalar-to-map byte loop without changing its count,
+/* Pass 4: fuse the scalar-to-map byte loop without changing its count,
  * per-byte recovered read, write order, or zero-byte exit. */
-static __attribute__((noinline)) __u64
+static __always_inline __u64
 x86_sim_bpf_copy_scalar8(void *destination, __u64 source, __u64 bound)
 {
     __u64 index = 0;
