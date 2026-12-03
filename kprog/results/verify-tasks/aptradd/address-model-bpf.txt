@@ -1,0 +1,14 @@
+
+/var/tmp/kprog-tmp/aptradd/address-model/model.bpf.o:	file format elf64-bpf
+
+Disassembly of section socket:
+
+0000000000000000 <model>:
+       0:	bf 10 00 00 00 00 00 00	r0 = r1
+       1:	55 02 03 00 04 00 00 00	if r2 != 0x4 goto +0x3 <LBB0_2>
+       2:	18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r0 = 0x0 ll
+		0000000000000010:  R_BPF_64_64	.bss
+       4:	0f 30 00 00 00 00 00 00	r0 += r3
+
+0000000000000028 <LBB0_2>:
+       5:	95 00 00 00 00 00 00 00	exit

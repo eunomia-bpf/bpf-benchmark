@@ -1,0 +1,28 @@
+    5655:	79 a2 28 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0xd8)
+; /var/tmp/kprog-tmp/aptradd/gen/arm64_qemu_corpus_19700101_000002_713901-post-1P8iCQ/cache/.build-fe9b6a18c125e0254f1c78b0a325b5c33954ee8b4efcdb922fea8de027170b8c-6v2qxgk2/generated/trusted_arm64.bpf.c:3767
+    5656:	71 26 00 00 00 00 00 00	r6 = *(u8 *)(r2 + 0x0)
+    5657:	57 06 00 00 ff 00 00 00	r6 &= 0xff
+    5658:	bf 21 00 00 00 00 00 00	r1 = r2
+    5659:	bf 28 00 00 00 00 00 00	r8 = r2
+
+000000000000b0e0 <LBB0_1096>:
+; LBB0_1096():
+; /var/tmp/kprog-tmp/aptradd/gen/arm64_qemu_corpus_19700101_000002_713901-post-1P8iCQ/cache/.build-fe9b6a18c125e0254f1c78b0a325b5c33954ee8b4efcdb922fea8de027170b8c-6v2qxgk2/generated/trusted_arm64.bpf.c:3771
+    5660:	0f 01 00 00 00 00 00 00	r1 += r0
+; /var/tmp/kprog-tmp/aptradd/gen/arm64_qemu_corpus_19700101_000002_713901-post-1P8iCQ/cache/.build-fe9b6a18c125e0254f1c78b0a325b5c33954ee8b4efcdb922fea8de027170b8c-6v2qxgk2/generated/trusted_arm64.bpf.c:3774
+    5661:	07 01 00 00 02 00 00 00	r1 += 0x2
+    5662:	bf 72 00 00 00 00 00 00	r2 = r7
+    5663:	67 02 00 00 20 00 00 00	r2 <<= 0x20
+    5664:	77 02 00 00 20 00 00 00	r2 >>= 0x20
+    5665:	63 21 00 00 00 00 00 00	*(u32 *)(r1 + 0x0) = r2
+; /var/tmp/kprog-tmp/aptradd/gen/arm64_qemu_corpus_19700101_000002_713901-post-1P8iCQ/cache/.build-fe9b6a18c125e0254f1c78b0a325b5c33954ee8b4efcdb922fea8de027170b8c-6v2qxgk2/generated/trusted_arm64.bpf.c:3777
+    5666:	61 a1 88 ff 00 00 00 00	r1 = *(u32 *)(r10 - 0x78)
+    5667:	54 01 00 00 ff 00 00 00	w1 &= 0xff
+    5668:	61 a3 a0 fe 00 00 00 00	r3 = *(u32 *)(r10 - 0x160)
+    5669:	16 01 0b 00 07 00 00 00	if w1 == 0x7 goto +0xb <LBB0_1101>
+    5670:	16 01 0a 00 04 00 00 00	if w1 == 0x4 goto +0xa <LBB0_1101>
+    5671:	56 01 04 00 00 00 00 00	if w1 != 0x0 goto +0x4 <LBB0_1100>
+    5672:	b7 00 00 00 00 00 00 00	r0 = 0x0
+; /var/tmp/kprog-tmp/aptradd/gen/arm64_qemu_corpus_19700101_000002_713901-post-1P8iCQ/cache/.build-fe9b6a18c125e0254f1c78b0a325b5c33954ee8b4efcdb922fea8de027170b8c-6v2qxgk2/generated/trusted_arm64.bpf.c:3777
+    5673:	79 a1 58 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0xa8)
+    5674:	07 01 00 00 8a fd ff ff	r1 += -0x276

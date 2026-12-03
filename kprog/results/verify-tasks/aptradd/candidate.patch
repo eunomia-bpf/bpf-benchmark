@@ -1,0 +1,15 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 594b40fec8..e57d519539 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -1009,7 +1009,9 @@ do { \
+ 	do {                                                                 \
+ 		__s64 __a64_sp_ptr_index =                                 \
+ 			KPROG_ARM64_STACK_PTR_INDEX((OFF), ARM64_SIM_STACK_BIAS);\
+-		(OUTPUT) = (void *)&__a64_stack.b[__a64_sp_ptr_index];                \
++		void *__a64_sp_ptr_base = (void *)&__a64_stack.b[0]; \
++		ARM64_SIM_L_ADDRESS_OPACITY(__a64_sp_ptr_base); \
++		(OUTPUT) = (void *)((__u8 *)__a64_sp_ptr_base + __a64_sp_ptr_index);                \
+ 	} while (0)
+ 
+ #define ARM64_SIM_L_STACK_PTR(OFF) \

@@ -1,0 +1,22 @@
+5649: (18) r1 = 0xffff000005405f30    ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+5651: (79) r2 = *(u64 *)(r1 +0)       ; R1=map_value(map=kprog_unspec,ks=4,vs=8) R2=scalar()
+5652: (bf) r1 = r9                    ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+5653: (bf) r8 = r9                    ; R8=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+5654: (55) if r2 != 0x0 goto pc+5     ; R2=0
+5655: (79) r2 = *(u64 *)(r10 -216)    ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=136) R10=fp0 fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=136)
+5656: (71) r6 = *(u8 *)(r2 +0)        ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=136) R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+5657: (57) r6 &= 255                  ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+5658: (bf) r1 = r2                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=136) R2=map_value(map=event_data_map,ks=4,vs=32536,off=136)
+5659: (bf) r8 = r2                    ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=136) R8=map_value(map=event_data_map,ks=4,vs=32536,off=136)
+5660: (0f) r1 += r0                   ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R1=map_value(map=event_data_map,ks=4,vs=32536,off=136,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+5661: (07) r1 += 2                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=138,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+5662: (bf) r2 = r7                    ; R2=4096 R7=4096
+5663: (67) r2 <<= 32                  ; R2=0x100000000000
+5664: (77) r2 >>= 32                  ; R2=4096
+5665: (63) *(u32 *)(r1 +0) = r2
+invalid access to map value, value_size=32536 off=65673 size=4
+R1 max value is outside of the allowed memory range
+verification time 265572 usec
+stack depth 440+0
+processed 142600 insns (limit 16777216) max_states_per_insn 8 total_states 3204 peak_states 3122 mark_read 0
+

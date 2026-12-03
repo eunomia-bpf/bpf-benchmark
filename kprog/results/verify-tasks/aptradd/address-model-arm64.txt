@@ -1,0 +1,17 @@
+
+/var/tmp/kprog-tmp/aptradd/address-model/model.arm64.o:	file format elf64-littleaarch64
+
+Disassembly of section socket:
+
+0000000000000000 <model>:
+       0: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+       4: 910003fd     	mov	x29, sp
+       8: f100103f     	cmp	x1, #0x4
+       c: 54000081     	b.ne	0x1c <model+0x1c>
+      10: 90000008     	adrp	x8, 0x0 <model>
+		0000000000000010:  R_AARCH64_ADR_PREL_PG_HI21	.bss
+      14: 91000108     	add	x8, x8, #0x0
+		0000000000000014:  R_AARCH64_ADD_ABS_LO12_NC	.bss
+      18: 8b020100     	add	x0, x8, x2
+      1c: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+      20: d65f03c0     	ret

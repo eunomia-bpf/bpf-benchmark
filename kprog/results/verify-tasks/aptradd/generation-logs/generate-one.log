@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-aptradd/kprog/trusted_service.py", line 493, in <module>
+    generate_post(sys.argv[2:])
+  File "/var/tmp/kprog-worktrees/kprog-aptradd/kprog/trusted_service.py", line 468, in generate_post
+    identities = source_identities(int(arch), linker, None, packet_bounds_compiler())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-aptradd/kprog/trusted_service.py", line 216, in source_identities
+    identities[str(path.resolve().relative_to(ROOT.resolve()))] = file_digest(path)
+                                                                  ^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-aptradd/kprog/trusted_service.py", line 165, in file_digest
+    with Path(path).open('rb') as source:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-worktrees/kprog-aptradd/kinsn/module/include/native_lab_trusted_wire.h'
