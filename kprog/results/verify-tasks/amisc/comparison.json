@@ -1,0 +1,138 @@
+[
+  {
+    "post": "post-5sOQk2",
+    "key": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "app": "tetragon",
+    "old_B": "/workspaces/kprog-raw/aloopexit8/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/aloopexit8/first-verdicts/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "rc": 2,
+      "status": "refused"
+    },
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  },
+  {
+    "post": "post-EeZd6b",
+    "key": "arm64_qemu_corpus_19700101_000003_665543-post-EeZd6b",
+    "app": "tetragon",
+    "old_B": "/workspaces/kprog-raw/azcopy3/gen/arm64_qemu_corpus_19700101_000003_665543-post-EeZd6b/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000003_665543-post-EeZd6b/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/azcopy4/verdicts/arm64_qemu_corpus_19700101_000003_665543-post-EeZd6b.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-EeZd6b",
+      "app": "tetragon",
+      "entry": "execve_map_update",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "comparison": "different: rel .relsocket sec socket",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  },
+  {
+    "post": "post-Z9ztjU",
+    "key": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+    "app": "tetragon",
+    "old_B": "/workspaces/kprog-raw/azcopy3/gen/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/azcopy3/verdicts/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+      "app": "tetragon",
+      "entry": "execve_send",
+      "rc": 2,
+      "status": "refused"
+    },
+    "comparison": "different: rel .reltracepoint/trusted/trusted sec tracepoint/trusted/trusted",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  },
+  {
+    "post": "post-H1lcV9",
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9",
+    "app": "tracee",
+    "old_B": "/workspaces/kprog-raw/aptr/session6/gen/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/aptr/aptr6g-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9",
+      "app": "tracee",
+      "entry": "trace_fd_install",
+      "rc": 2,
+      "status": "refused"
+    },
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  },
+  {
+    "post": "post-Xpuai5",
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5",
+    "app": "tracee",
+    "old_B": "/workspaces/kprog-raw/atrrange/atrrange5/gen-v4/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/atrrange/atrrange5/batch53-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5",
+      "app": "tracee",
+      "entry": "cgroup_skb_egress",
+      "rc": 2,
+      "status": "refused"
+    },
+    "comparison": "different: rel .relcgroup_skb/egress sec cgroup_skb/egress",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  },
+  {
+    "post": "post-l4q9XW",
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW",
+    "app": "tracee",
+    "old_B": "/workspaces/kprog-raw/atrrange/atrrange5/gen-v4/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/atrrange/atrrange5/batch54-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW",
+      "app": "tracee",
+      "entry": "cgroup_skb_ingress",
+      "rc": 2,
+      "status": "refused"
+    },
+    "comparison": "different: rel .relcgroup_skb/egress sec cgroup_skb/egress",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  },
+  {
+    "post": "post-nYtus7",
+    "key": "arm64_qemu_corpus_19700101_000003_297251-post-nYtus7",
+    "app": "cilium",
+    "old_B": "/workspaces/kprog-raw/acilreg/gen6/arm64_qemu_corpus_19700101_000003_297251-post-nYtus7/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000003_297251-post-nYtus7/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/acilreg/verdicts6/arm64_qemu_corpus_19700101_000003_297251-post-nYtus7.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_297251-post-nYtus7",
+      "app": "cilium",
+      "entry": "cil_to_netdev",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "comparison": "different: btf rel .reltc sec .text sec tc",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  },
+  {
+    "post": "post-BxGDlf",
+    "key": "arm64_qemu_corpus_19700101_000003_251076-post-BxGDlf",
+    "app": "otel",
+    "old_B": "/workspaces/kprog-raw/aotelidx/candidate6/gen/arm64_qemu_corpus_19700101_000003_251076-post-BxGDlf/trusted_arm64.bpf.o",
+    "new_B": "/workspaces/kprog-raw/amisc/gen/arm64_qemu_corpus_19700101_000003_251076-post-BxGDlf/trusted_arm64.bpf.o",
+    "old_log": "/workspaces/kprog-raw/aotelidx/candidate6/verdicts/arm64_qemu_corpus_19700101_000003_251076-post-BxGDlf.log.gz",
+    "old_verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_251076-post-BxGDlf",
+      "app": "otel",
+      "entry": "perf_go_labels",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "comparison": "different: btf rel .relperf_event sec .text sec perf_event",
+    "source_commit": "4000c888722e6b9a8af2bd80b6d5c0c7d9a258f0"
+  }
+]
