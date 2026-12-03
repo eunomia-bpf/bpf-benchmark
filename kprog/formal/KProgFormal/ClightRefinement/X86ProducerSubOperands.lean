@@ -5,9 +5,9 @@ open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 open X86ProducerSubRhsSite (resultName)
 
-def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_rhs (.Etempvar resultName CC.tulong)
+noncomputable def save : CC.Stmt := .Sset X86_program_profile_bpf.___x86_l_rhs (.Etempvar resultName CC.tulong)
 
-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont := by
+noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let context ← Lean.getLCtx
     let arguments ← #[`binding,`k,`memory,`lhs].mapM fun name => do
@@ -22,7 +22,7 @@ def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec
 theorem source (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) :
     (X86ProducerSubRhsSite.certificate binding k memory lhs).continuation = .Kseq save (following binding k memory lhs) := rfl
 
-def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.TempEnv :=
   ((X86ProducerSubRhsSite.certificate binding k memory lhs).output.set resultName (.Vlong (32#64))).set
     X86_program_profile_bpf.___x86_l_rhs (.Vlong (32#64))
 
