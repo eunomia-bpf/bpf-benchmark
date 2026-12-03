@@ -10,7 +10,7 @@ def chain : List CC.Stmt → CC.Cont → CC.Cont
 
 /-- Cache only the original enclosing loop frames, stopping at the supplied
 actual caller continuation. A changed increment/continuation shape fails. -/
-def bodies (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : List CC.Stmt := by
+noncomputable def bodies (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : List CC.Stmt := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let context ← Lean.getLCtx
     let arguments ← #[`binding,`k,`memory].mapM fun name => do
