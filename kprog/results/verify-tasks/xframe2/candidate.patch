@@ -1,0 +1,257 @@
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index 62a6a0d184..b0e7105528 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -18,7 +18,7 @@ import yaml
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_idents, is_helper_symbol
+ 
+-from x86_abi import check_definedness
++from x86_abi import check_definedness, color_stack_words
+ import kfunc_codegen
+ from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
+                                  readonly_relocations, lower_relative_tables)
+@@ -1877,10 +1877,11 @@ def render_program(name: str, insns: list[NativeInsn],
+     return_sites_by_pc = {}
+     stack_value_offsets = set()
+     stack_value_reads = set()
++    stack_accesses = {}
+     stack_bytes = check_definedness(all_insns, targets, exit_addr,
+         sys.modules[__name__], return_sites=native_return_sites,
+         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
+-        packet_abi=kind != "raw", stack_value_reads=stack_value_reads)
++        packet_abi=kind != "raw", stack_value_reads=stack_value_reads, stack_accesses=stack_accesses)
+     if kind == "raw":
+         if not program_section:
+             raise ValueError("raw context requires its real BPF program section")
+@@ -1952,6 +1953,12 @@ def render_program(name: str, insns: list[NativeInsn],
+         stack_value_words = [i for i in stack_value_words if i * 8 - stack_storage in stack_value_reads]
+     lines.append('#define X86_SIM_STACK_VALUE_WORDS(M) ' +
+                  ' '.join(f'M({i})' for i in stack_value_words))
++    cells = color_stack_words(stack_accesses, [i * 8 - stack_storage for i in stack_value_words])
++    lines.append('#define X86_SIM_STACK_VALUE_CELLS(M) ' +
++                 ' '.join(f'M({i})' for i in sorted(set(cells.values()))))
++    for off, cell in cells.items():
++        lines.append(f'#define __x86_stack_value_ptr_{(off + stack_storage) // 8} __x86_stack_value_cell_{cell}')
++
+     if original_source is not None:
+         lines.extend(['#define LICENSE __x86_original_license',
+                       f'#include {json.dumps(str(original_source.resolve()))}',
+diff --git a/kprog/x86/micro-prog/x86_abi.py b/kprog/x86/micro-prog/x86_abi.py
+index 831fe02ec3..1dea89170f 100644
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -80,20 +80,20 @@ class CellTags:
+         return self.everything()
+ 
+ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
+-                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None):
++                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None, stack_accesses=None):
+     # The tags a stack cell may hold are a property of the whole program; rerun
+     # the dataflow until the tags stored anywhere stop growing.
+     stored = CellTags()
+     while True:
+         grown = CellTags(stored.by_offset, stored.unknown)
+         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
+-                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads)
++                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads, stack_accesses)
+         if grown.key() == stored.key():
+             return extent
+         stored = grown
+ 
+ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_out, return_sites, stack_value_offsets,
+-                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads):
++                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads, stack_accesses):
+     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
+     index = {reg: i for i, reg in enumerate(regs)}
+ 
+@@ -171,6 +171,11 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+ 
+     def push(context, addr, state, backedge=False):
+         nonlocal lowest_stack
++        if stack_accesses is not None:
++            record = stack_accesses[current_pc]
++            if addr != exit_addr:
++                record['successors'].add(addr)
++            record['kills'] = definitions.copy() if 'kills' not in record else record['kills'] & definitions
+         if cfg_edges is not None:
+             cfg_edges.add((current_pc, addr))
+         if type(state.aliases[rsp]) is int:
+@@ -195,10 +200,20 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     def remember_stack_read(location):
+         if stack_value_reads is None or location is False:
+             return
+-        if isinstance(location, PointerAlternatives):
+-            stack_value_reads.update(location.offsets)
+-        else:
+-            stack_value_reads.add(location)
++        locations = location.offsets if isinstance(location, PointerAlternatives) else {location}
++        stack_value_reads.update(locations)
++        if stack_accesses is not None:
++            stack_accesses[current_pc]['reads'].update(locations)
++
++    def remember_stack_write(location, width, definite=False):
++        if stack_accesses is None or location is False:
++            return
++        locations = location.offsets if isinstance(location, PointerAlternatives) else {location}
++        # Unknown writes conflict with all retained representatives.
++        words = {p for p in locations if p is None or p % 8 == 0}
++        stack_accesses[current_pc]['writes'].update(words)
++        if definite and type(location) is int and location % 8 == 0 and width >= 64:
++            definitions.add(location)
+ 
+     def return_from(state):
+         stack = state.aliases[rsp]
+@@ -225,6 +240,9 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     while queue:
+         context, addr = queue.popleft()
+         current_pc = addr
++        definitions = set()
++        if stack_accesses is not None:
++            stack_accesses.setdefault(addr, dict(reads=set(), writes=set(), successors=set()))
+         incoming = states[context, addr]
+         insn = by_addr[addr]
+         op, args = (insn.mnemonic, insn.operands)
+@@ -327,6 +345,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+ 
+         def store(operand, width, value=FULL, pointer=False, src_tags=None):
+             location = address(operand)
++            remember_stack_write(location, width, op in {'mov', 'movabs', 'movbe'})
+             if src_tags is None:
+                 # Arithmetic on memory leaves a value; every other store form
+                 # (xchg, xadd, string moves) may move a tagged value.
+@@ -426,6 +445,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+             offset = alias[rsp]
+             alias[rsp] = offset - size if type(offset) is int else None
+             at = alias[rsp] if type(alias[rsp]) is int else 0
++            remember_stack_write(alias[rsp], width, True)
+             for j in range(size):
+                 byte = value >> 8 * j & 255
+                 if byte != 255:
+@@ -734,6 +754,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+         if op == 'call' or (op == 'jmp' and decode.is_helper_symbol(insn.reloc_symbol)):
+             if insn.kernel_function is not None:
+                 function = insn.kernel_function
++                remember_stack_read(None)
++                remember_stack_write(None, 64)
+                 for arg, reg in zip(function.get('arguments', []), ('rdi', 'rsi', 'rdx', 'rcx', 'r8', 'r9')):
+                     if not arg['pointer']:
+                         continue
+@@ -768,6 +790,12 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                         if '*' not in param and any((t in param.split() for t in ('__u32', '__s32', 'int'))):
+                             reg = {'rdi': 'edi', 'rsi': 'esi', 'rdx': 'edx', 'rcx': 'ecx', 'r8': 'r8d'}[reg]
+             if names:
++                # Helpers and private copies can observe or overwrite stack
++                # memory through their pointer arguments.
++                for reg in ('rdi', 'rsi', 'rdx', 'rcx', 'r8'):
++                    if incoming.aliases[ri(reg)[0]] is not False:
++                        remember_stack_read(None)
++                        remember_stack_write(None, 64)
+                 effects = []
+                 arg_regs = ('rdi', 'rsi', 'rdx', 'rcx', 'r8')
+                 for name in names:
+@@ -848,6 +876,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                     child = context[:context.index(addr) + 1]
+                 at = alias[rsp]
+                 alias[rsp] = at - 8 if type(at) is int else None
++                remember_stack_write(alias[rsp], 64, True)
+                 if type(alias[rsp]) is int:
+                     if stack_value_offsets is not None:
+                         # The pushed return address keeps a CODE-tagged ghost cell.
+@@ -870,3 +899,60 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     if incoming_states is not None:
+         incoming_states.update(states)
+     return -lowest_stack
++
++
++def color_stack_words(accesses, words):
++    """Share auxiliary cells only when their native values cannot overlap.
++
++    Each possible write conflicts with every value live across that write and
++    with reads in the same instruction, including private memory copies.
++    Unknown aliases use every word. A definition kills a value only at a
++    fixed unconditional store, intersected across all call contexts.
++    """
++    words = sorted(words)
++    bits = {word: 1 << i for i, word in enumerate(words)}
++    full = (1 << len(words)) - 1
++    def mask(locations):
++        return full if None in locations else sum(bits.get(p, 0) for p in locations)
++    reads = {pc: mask(a['reads']) for pc, a in accesses.items()}
++    writes = {pc: mask(a['writes']) for pc, a in accesses.items()}
++    kills = {pc: mask(a.get('kills', set())) for pc, a in accesses.items()}
++    before = dict.fromkeys(accesses, 0)
++    after = dict(before)
++    parents = {pc: set() for pc in accesses}
++    for pc, a in accesses.items():
++        for target in a['successors']:
++            parents[target].add(pc)
++    queue = deque(accesses)
++    queued = set(queue)
++    while queue:
++        pc = queue.popleft()
++        queued.remove(pc)
++        live = 0
++        for target in accesses[pc]['successors']:
++            live |= before[target]
++        after[pc] = live
++        incoming = reads[pc] | (live & ~kills[pc])
++        if incoming != before[pc]:
++            before[pc] = incoming
++            for parent in parents[pc] - queued:
++                queue.append(parent)
++                queued.add(parent)
++    neighbors = [0] * len(words)
++    def connect(left, right):
++        while left:
++            bit = left & -left
++            left -= bit
++            neighbors[bit.bit_length()-1] |= right & ~bit
++    for pc in accesses:
++        connect(before[pc], before[pc])
++        connect(writes[pc], after[pc] | reads[pc])
++        connect(after[pc] | reads[pc], writes[pc])
++    colors = {}
++    for i in sorted(range(len(words)), key=lambda i: (-neighbors[i].bit_count(), i)):
++        used = {colors[j] for j in colors if neighbors[i] & (1 << j)}
++        color = 0
++        while color in used:
++            color += 1
++        colors[i] = color
++    return {word: colors[i] for i, word in enumerate(words)}
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 97e1779768..51a0affbb6 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -357,10 +357,16 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+ #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
++#ifdef X86_SIM_STACK_VALUE_CELLS
++#define X86_SIM_L_SV_DECLARE_CELL(I) void *volatile __x86_stack_value_cell_##I=0;
++#define X86_SIM_L_SV_DECLARATIONS() X86_SIM_STACK_VALUE_CELLS(X86_SIM_L_SV_DECLARE_CELL)
++#else
+ #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
++#define X86_SIM_L_SV_DECLARATIONS() X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
++#endif
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+     __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+-    X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
++    X86_SIM_L_SV_DECLARATIONS()
+ #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
+ #else
+ #define X86_SIM_L_SV_TAG(I) __x86_stack_value_tags[(I)]
+@@ -374,10 +380,10 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+     _Pragma("unroll") \
+     for (__u32 __x86_sv_i=0; __x86_sv_i<KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES); ++__x86_sv_i) { OP(__x86_sv_i) }
+ #endif
+-/* An invalidated fact no longer needs a pointer representative. Clearing
+- * both fields ends its compiler lifetime without touching native bytes. */
++/* An invalidated tag makes its representative unreadable. Representatives
++ * may share storage with disjoint native lifetimes; preserve that storage. */
+ #define X86_SIM_L_SV_CLEAR_ONE(I) \
+-    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } while(0);
++    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); } while(0);
+ #define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
+ /* The touched cells come from two scalars per site: the cell holding the
+  * first byte (index >> 3) and the end of the range. Each cell then compares
