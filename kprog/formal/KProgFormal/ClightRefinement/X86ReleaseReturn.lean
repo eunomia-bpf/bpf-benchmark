@@ -58,7 +58,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (helperGlobal : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal X86CallFrameEntry.handler))
     (helperNotLocal : (X86RegisterView.writerAllocation ge.genv_cenv caller).1.get X86_program_profile_bpf._x86_sim_inline_call_frame_values = none)
     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
-    (metadataSeparate : X86CallFrameComplete.Separated binding places) (available : Available ge binding stack base)
+    (tagSeparate : ∀ slot, (places.tag slot).1 ≠ stack)
+    (metadataSeparate : X86CallFrameComplete.Separated binding places)
+    (quiet : X86CallFrameComplete.Nonvolatile ge places) (available : Available ge binding stack base)
     (view : View memory binding stack cells base cellOffset places next)
     (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
@@ -93,7 +95,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG
       (X86RegisterView.writerAllocation ge.genv_cenv caller).1 le (X86AluEntry.continuation k) memory
       binding stack cells input helper base cellOffset places old next symbol global notLocal helperSymbol helperGlobal
-      helperNotLocal bindingSeparate cellsSeparate metadataSeparate available view bindingRead destination oldSp
+      helperNotLocal bindingSeparate cellsSeparate tagSeparate metadataSeparate quiet available view bindingRead destination oldSp
   have middleRegisters := registers addresses origins memory middle cells cellOffset cpu stack places frame cellsOutside represented
   have middleFlags := preserve_flags memory middle stack places flags cpu.flags frame flagsOutside flagValues
   obtain ⟨final, returned, callerFrame, contents, nextblock, released⟩ :=
@@ -120,7 +122,9 @@ theorem from_load (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (helperGlobal : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal X86CallFrameEntry.handler))
     (helperNotLocal : (X86RegisterView.writerAllocation ge.genv_cenv caller).1.get X86_program_profile_bpf._x86_sim_inline_call_frame_values = none)
     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
-    (metadataSeparate : X86CallFrameComplete.Separated binding places) (available : Available ge binding stack base)
+    (tagSeparate : ∀ slot, (places.tag slot).1 ≠ stack)
+    (metadataSeparate : X86CallFrameComplete.Separated binding places)
+    (quiet : X86CallFrameComplete.Nonvolatile ge places) (available : Available ge binding stack base)
     (view : View memory binding stack cells base cellOffset places next)
     (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
@@ -155,7 +159,7 @@ theorem from_load (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG
       (X86RegisterView.writerAllocation ge.genv_cenv caller).1 le (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)) memory
       binding stack cells input helper base cellOffset places old next symbol global notLocal helperSymbol helperGlobal
-      helperNotLocal bindingSeparate cellsSeparate metadataSeparate available view bindingRead destination oldSp
+      helperNotLocal bindingSeparate cellsSeparate tagSeparate metadataSeparate quiet available view bindingRead destination oldSp
   have middleRegisters := registers addresses origins memory middle cells cellOffset cpu stack places frame cellsOutside represented
   have middleFlags := preserve_flags memory middle stack places flags cpu.flags frame flagsOutside flagValues
   obtain ⟨final, returned, callerFrame, contents, nextblock, released⟩ :=
