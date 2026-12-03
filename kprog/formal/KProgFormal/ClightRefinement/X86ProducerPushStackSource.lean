@@ -18,7 +18,7 @@ private def shape (expression : Lean.Expr) (constructor : Lean.Name) (arity : Na
   unless result.isAppOfArity constructor arity do throwError "original PUSH stack preparation source changed"
   return result
 
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let loop ← shape (← Lean.Elab.Term.elabTerm (← `(X86ProducerPushRspSource.stackLoop)) none) ``CC.Stmt.Sloop 2
     let body ← shape loop.getAppArgs[0]! ``CC.Stmt.Ssequence 2
@@ -33,32 +33,32 @@ private def parts : Parts := by
         setup.getAppArgs[0]!, pair.getAppArgs[0]!, pair.getAppArgs[1]!,
         width.getAppArgs[0]!, width.getAppArgs[1]!, following.getAppArgs[1]!])
 
-def body : CC.Stmt := parts.body
-def prepare : CC.Stmt := parts.prepare
-def storage : CC.Stmt := parts.storage
-def first : CC.Stmt := parts.first
-def second : CC.Stmt := parts.second
-def indexSet : CC.Stmt := parts.indexSet
-def widthCall : CC.Stmt := parts.widthCall
-def widthSave : CC.Stmt := parts.widthSave
-def stages : CC.Stmt := parts.stages
+noncomputable def body : CC.Stmt := parts.body
+noncomputable def prepare : CC.Stmt := parts.prepare
+noncomputable def storage : CC.Stmt := parts.storage
+noncomputable def first : CC.Stmt := parts.first
+noncomputable def second : CC.Stmt := parts.second
+noncomputable def indexSet : CC.Stmt := parts.indexSet
+noncomputable def widthCall : CC.Stmt := parts.widthCall
+noncomputable def widthSave : CC.Stmt := parts.widthSave
+noncomputable def stages : CC.Stmt := parts.stages
 
-def indexExpression : CC.Expr := by
+noncomputable def indexExpression : CC.Expr := by
   run_tac do
     let statement ← shape (← Lean.Elab.Term.elabTerm (← `(indexSet)) none) ``CC.Stmt.Sset 2
     Lean.Elab.Tactic.closeMainGoal `original_x86_push_stack_index statement.getAppArgs[1]!
 
-def outerCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
-def prepareCont (k : CC.Cont) : CC.Cont := .Kloop1 prepare .Sbreak (.Kseq storage (outerCont k))
-def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSave (.Kseq stages (prepareCont k))
+noncomputable def outerCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
+noncomputable def prepareCont (k : CC.Cont) : CC.Cont := .Kloop1 prepare .Sbreak (.Kseq storage (outerCont k))
+noncomputable def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSave (.Kseq stages (prepareCont k))
 
 theorem loop_source : X86ProducerPushRspSource.stackLoop = .Sloop body .Sbreak := rfl
 theorem body_source : body = .Ssequence (.Sloop prepare .Sbreak) storage := rfl
 theorem prepare_source : prepare = .Ssequence (.Ssequence first (.Ssequence second indexSet))
     (.Ssequence (.Ssequence widthCall widthSave) stages) := rfl
 
-theorem reads_source : first = .Sset X86_program_profile_bpf._t'226 X86ProducerPushRspSource.headerRead ∧
-    second = .Sset X86_program_profile_bpf._t'227 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'226) ∧
+theorem reads_source : first = .Sset X86_program_profile_bpf._t'252 X86ProducerPushRspSource.headerRead ∧
+    second = .Sset X86_program_profile_bpf._t'253 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'252) ∧
     indexSet = .Sset X86_program_profile_bpf.___x86_sv_index indexExpression := ⟨rfl,rfl,rfl⟩
 
 theorem width_source : widthCall = .Scall (some X86_program_profile_bpf._t'11)

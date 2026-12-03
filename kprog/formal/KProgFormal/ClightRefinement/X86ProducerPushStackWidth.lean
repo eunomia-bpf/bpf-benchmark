@@ -5,9 +5,9 @@ open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler allocation)
 open X86ProducerPushStackSource (widthCall widthSave widthCont stages prepareCont)
 
-def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'11) handler e le (widthCont k)
-def temps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'11 (.Vint (8#32))).set X86_program_profile_bpf.___x86_sv_width (.Vlong (8#64))
 
 theorem call (frame memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)

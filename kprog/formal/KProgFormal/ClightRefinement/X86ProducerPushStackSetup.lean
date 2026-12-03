@@ -6,18 +6,18 @@ open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler)
 open X86ProducerPushStackSource
 
-def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'226 (.Vptr cells 0)
-def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'227 (.Vlong X86ProducerPushRspStore.nextRsp)
-def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf.___x86_sv_index (.Vlong (40#64))
+noncomputable def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'252 (.Vptr cells 0)
+noncomputable def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'253 (.Vlong X86ProducerPushRspStore.nextRsp)
+noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf.___x86_sv_index (.Vlong (40#64))
 
-def indexValue : CC.Expr := .Ebinop .Oadd
-  (.Ecast (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'227 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) CC.tulong)
-  (.Ecast (.Econst_int (CC.Integers.Int.repr 48) CC.tuint) CC.tulong) CC.tulong
+noncomputable def indexValue : CC.Expr := .Ecast (.Ebinop .Oadd
+  (.Ecast (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'253 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) CC.tulong)
+  (.Ecast (.Econst_int (CC.Integers.Int.repr 48) CC.tuint) CC.tulong) CC.tulong) CC.tlong
 
 theorem index_source : indexExpression = indexValue := rfl
 
 theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (current : le.get X86_program_profile_bpf._t'227 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
+    (current : le.get X86_program_profile_bpf._t'253 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
     CC.doEvalExpr ge e le memory indexExpression = some (.Vlong (40#64)) := by
   rw [index_source]
   simp only [indexValue, CC.doEvalExpr, current]
@@ -32,9 +32,9 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (
     InternalRun ge 14 (.State handler X86ProducerPushRspSource.stackLoop k e le memory)
       (.State handler widthCall (widthCont k) e (temps le cells) memory) := by
   have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
-  have cellRead : (firstTemps le cells).get X86_program_profile_bpf._t'226 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
+  have cellRead : (firstTemps le cells).get X86_program_profile_bpf._t'252 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
   have h2 := X86ProducerPushPointerRead.scalar e (firstTemps le cells) memory cells _ _ cellRead rsp
-  have wordRead : (secondTemps le cells).get X86_program_profile_bpf._t'227 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
+  have wordRead : (secondTemps le cells).get X86_program_profile_bpf._t'253 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
   have h3 := index_value e (secondTemps le cells) memory wordRead
   dsimp only [firstTemps, secondTemps] at h2 h3
   apply internalRun_of_steps
