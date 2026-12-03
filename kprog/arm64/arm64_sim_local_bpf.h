@@ -206,7 +206,7 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
 struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
 /* The caller proves the length contract and the checker checks the complete
  * destination extent. Each byte retains its independent native fault choice. */
-__attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
     __u64 source, __u64 bound)
 {
