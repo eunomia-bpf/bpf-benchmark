@@ -1,0 +1,60 @@
+28390: (af) r7 ^= r4                  ; R4=0xb0b0b0b0b0b0b0b R7=0xb0b0b0b0b0b0b0b
+28391: (0f) r7 += r3                  ; R3=0x7f7f7f7f7f7f7f7f R7=0x8a8a8a8a8a8a8a8a
+28392: (4f) r7 |= r6                  ; R6=0 R7=0x8a8a8a8a8a8a8a8a
+28393: (a7) r7 ^= -1                  ; R7=0x7575757575757575
+28394: (5f) r7 &= r5                  ; R5=0x8080808080808080 R7=0
+28395: (bf) r8 = r7                   ; R7=0 R8=0
+28396: (77) r8 >>= 7                  ; R8=0
+28397: (bf) r9 = r7                   ; R7=0 R9=0
+28398: (1f) r9 -= r8                  ; R8=0 R9=0
+28399: (4f) r9 |= r7                  ; R7=0 R9=0
+28400: (a7) r9 ^= -1                  ; R9=-1
+28401: (5f) r6 &= r9                  ; R6=0 R9=-1
+28402: (7b) *(u64 *)(r10 -104) = r6   ; R6=0 R10=fp0 fp-104=0
+28403: (79) r6 = *(u64 *)(r10 -96)    ; R6=0xa00000000 R10=fp0 fp-96=0xa00000000
+28404: (bf) r7 = r6                   ; R6=0xa00000000 R7=0xa00000000
+28405: (5f) r7 &= r3                  ; R3=0x7f7f7f7f7f7f7f7f R7=0xa00000000
+28406: (af) r7 ^= r4                  ; R4=0xb0b0b0b0b0b0b0b R7=0xb0b0b010b0b0b0b
+28407: (0f) r7 += r3                  ; R3=0x7f7f7f7f7f7f7f7f R7=0x8a8a8a808a8a8a8a
+28408: (4f) r7 |= r6                  ; R6=0xa00000000 R7=0x8a8a8a8a8a8a8a8a
+28409: (a7) r7 ^= -1                  ; R7=0x7575757575757575
+28410: (5f) r7 &= r5                  ; R5=0x8080808080808080 R7=0
+28411: (bf) r8 = r7                   ; R7=0 R8=0
+28412: (77) r8 >>= 7                  ; R8=0
+28413: (bf) r9 = r7                   ; R7=0 R9=0
+28414: (1f) r9 -= r8                  ; R8=0 R9=0
+28415: (4f) r9 |= r7                  ; R7=0 R9=0
+28416: (a7) r9 ^= -1                  ; R9=-1
+28417: (5f) r6 &= r9                  ; R6=0xa00000000 R9=-1
+28418: (7b) *(u64 *)(r10 -96) = r6    ; R6=0xa00000000 R10=fp0 fp-96=0xa00000000
+28419: (79) r6 = *(u64 *)(r10 -88)    ; R6=0 R10=fp0 fp-88=0
+28420: (bf) r7 = r6                   ; R6=0 R7=0
+28421: (5f) r7 &= r3                  ; R3=0x7f7f7f7f7f7f7f7f R7=0
+28422: (af) r7 ^= r4                  ; R4=0xb0b0b0b0b0b0b0b R7=0xb0b0b0b0b0b0b0b
+28423: (0f) r7 += r3                  ; R3=0x7f7f7f7f7f7f7f7f R7=0x8a8a8a8a8a8a8a8a
+28424: (4f) r7 |= r6                  ; R6=0 R7=0x8a8a8a8a8a8a8a8a
+28425: (a7) r7 ^= -1                  ; R7=0x7575757575757575
+28426: (5f) r7 &= r5                  ; R5=0x8080808080808080 R7=0
+28427: (bf) r3 = r7                   ; R3=0 R7=0
+28428: (77) r3 >>= 7                  ; R3=0
+28429: (bf) r4 = r7                   ; R4=0 R7=0
+28430: (1f) r4 -= r3                  ; R3=0 R4=0
+28431: (4f) r4 |= r7                  ; R4=0 R7=0
+28432: (a7) r4 ^= -1                  ; R4=-1
+28433: (5f) r6 &= r4                  ; R4=-1 R6=0
+28434: (7b) *(u64 *)(r10 -88) = r6    ; R6=0 R10=fp0 fp-88=0
+28435: (79) r8 = *(u64 *)(r10 -128)   ; R8=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-128=map_value(map=event_data_map,ks=4,vs=32536)
+28436: (79) r6 = *(u64 *)(r10 -208)   ; R6=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R10=fp0 fp-208=map_value(map=event_data_map,ks=4,vs=32536,off=28672)
+28437: (79) r3 = *(u64 *)(r10 -200)   ; R3=map_value(map=bufs,ks=4,vs=32768,off=16355) R10=fp0 fp-200=map_value(map=bufs,ks=4,vs=32768,off=16355)
+28438: (15) if r2 == 0x0 goto pc+1    ; R2=1
+28439: (06) gotol pc-120
+28320: (55) if r0 != 0xfff goto pc+1          ; R0=1040
+28322: (61) r5 = *(u32 *)(r10 -160)   ; R5=6 R10=fp0 fp-160=mmmm6
+28323: (16) if w5 == 0x0 goto pc+6    ; R5=6
+28324: (16) if w5 == 0x4 goto pc+14   ; R5=6
+28325: (56) if w5 != 0x6 goto pc+8    ; R5=6
+BPF program is too large. Processed 16777217 insn
+verification time 10655827 usec
+stack depth 360
+processed 16777217 insns (limit 16777216) max_states_per_insn 13 total_states 173818 peak_states 4888 mark_read 0
+

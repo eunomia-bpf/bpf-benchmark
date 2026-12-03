@@ -1,0 +1,103 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..fb758a2206 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -3,6 +3,34 @@
+ 
+ #if defined(ARM64_SIM_LOCAL_BPF_H) && !defined(KPROG_ARM64_LOOP_SHAPING_H)
+ #define KPROG_ARM64_LOOP_SHAPING_H
++#if defined(__bpf__) || defined(__BPF__)
++#define ARM64_SIM_L_CONST_COPY_FOR(INDEX, LIMIT) bpf_for(INDEX, 0, LIMIT)
++#else
++#define ARM64_SIM_L_CONST_COPY_FOR(INDEX, LIMIT) for ((INDEX) = 0; (INDEX) < (LIMIT); ++(INDEX))
++#endif
++
++/* A bounded map fill has no tag reads between its byte stores. Retire the
++ * idempotent alias facts once after the stores, then keep the libc clobbers. */
++#if defined(__bpf__) || defined(__BPF__)
++#define ARM64_SIM_LIBC_MEMSET_SHAPED() \
++    do { \
++        __u64 __a64_fill_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
++        int __a64_fill_contract = __a64_fill_len <= 4096ULL && \
++            ARM64_SIM_L_REG_TAG(ARM64_X0) == ARM64_SIM_TAG_MAP_VALUE; \
++        if (__builtin_constant_p(__a64_fill_contract) && __a64_fill_contract) { \
++            __u8 __a64_fill_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
++            void *__a64_fill_dest = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
++            int __a64_fill_index; \
++            bpf_for(__a64_fill_index, 0, __a64_fill_len) \
++                KPROG_ARM64_STORE_BYTES((__u8 *)__a64_fill_dest + ((__u32)__a64_fill_index & 4095U), ARM64_WIDTH_8, __a64_fill_byte); \
++            ARM64_SIM_L_MEMORY_TAG_TRANSFER((__s64)(long)__a64_fill_dest, ARM64_SIM_TAG_MAP_VALUE, 0, ARM64_SIM_TAG_SCALAR, __a64_fill_len, 0); \
++            ARM64_SIM_L_HELPER_CLOBBERS(); \
++        } else { ARM64_SIM_LIBC_MEMSET(); } \
++    } while (0)
++#else
++#define ARM64_SIM_LIBC_MEMSET_SHAPED() ARM64_SIM_LIBC_MEMSET()
++#endif
++
+ #ifndef ARM64_SIM_L_READ_FAULT
+ #if defined(__bpf__) || defined(__BPF__)
+ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 3581913a60..3600f9e166 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1535,6 +1535,49 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
+ 
+ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
+     """Pass 4: preserve the native byte-copy bound, exits and flags."""
++    fixed = insns[index - 1:index + 7] if index else []
++    if ([i.mnemonic for i in fixed] ==
++            ['mov', 'cmp', 'b.eq', 'ldrb', 'strb', 'add', 'tst', 'b.ne']
++            and [len(i.operands) for i in fixed] == [2, 2, 1, 2, 2, 3, 2, 1]):
++        init, compare, branch, load, store, advance, test, back = fixed
++        counter, immediate = compare.operands
++        byte = load.operands[0]
++        source = isa.split_operands(load.operands[1][1:-1])
++        dest = isa.split_operands(store.operands[1][1:-1])
++        if (counter.startswith('x') and immediate.startswith('#')
++                and 0 < isa.parse_imm(immediate) <= 4095
++                and init.operands == (counter, 'xzr')
++                and byte.startswith('w') and isa.reg_const(counter) != isa.reg_const(byte)
++                and store.operands[0] == byte and test.operands == (byte, '#0xff')
++                and advance.operands == (counter, counter, '#0x1')
++                and len(source) == len(dest) == 2 and source[1] == dest[1] == counter
++                and all(isa.target_register(r) is not None for r in (source[0], dest[0]))
++                and not {isa.reg_const(source[0]), isa.reg_const(dest[0])} &
++                        {isa.reg_const(counter), isa.reg_const(byte)}
++                and isa.branch_target(back.operands[0]) == compare.addr
++                and isa.branch_target(branch.operands[0]) not in {i.addr for i in fixed}
++                and headlen_incoming.get(compare.addr) == {back.addr}
++                and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
++                and all(i.addr == init.addr + 4 * j for j, i in enumerate(fixed))
++                and back.addr + 4 in all_addrs):
++            bound = isa.parse_imm(immediate)
++            reg = isa.reg_const(counter)
++            lines.extend(['    {', '        int __a64_const_position;',
++                          f'        ARM64_SIM_L_CONST_COPY_FOR(__a64_const_position, {bound}) {{',
++                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({reg}, (__u32)__a64_const_position & 4095U, ARM64_WIDTH_64);',
++                          f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({reg}), {bound}ULL, ARM64_WIDTH_64);'])
++            for step in (load, store, advance, test):
++                enc = isa.encode(step, {}, {})
++                lines.extend([f'            /* 0x{step.addr:x}: {isa.c_comment(step.raw)} */',
++                              f'            ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'])
++            lines.extend([f'            if (!(ARM64_SIM_L_READ_REG({isa.reg_const(byte)}) & 255ULL)) goto {isa.label(back.addr + 4)};',
++                          '        }',
++                          f'        ARM64_SIM_L_WRITE_REG_WIDTH({reg}, {bound}ULL, ARM64_WIDTH_64);',
++                          f'        ARM64_SIM_L_SET_SUB_FLAGS({bound}ULL, {bound}ULL, ARM64_WIDTH_64);',
++                          f'        goto {isa.label(isa.branch_target(branch.operands[0]))};',
++                          '    }'])
++            fused.update(i.addr for i in fixed[2:])
++            return True
+     # A zero-based unit-stride byte copy reaches equality before
+     # its counter can exceed the fixed W bound. Expose that bound.
+     window = insns[index - 2:index + 8] if index >= 2 else []
+@@ -2691,7 +2734,8 @@ class Arm64CallReturnShaping:
+         if op == "bl":
+             if insn.reloc_symbol in {"memcpy", "memset"}:
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+-                lines.append(f"\tARM64_SIM_LIBC_{insn.reloc_symbol.upper()}();")
++                macro = "MEMSET_SHAPED" if insn.reloc_symbol == "memset" else "MEMCPY"
++                lines.append(f"\tARM64_SIM_LIBC_{macro}();")
+                 return
+             if self.isa.is_kfunc_symbol(insn.reloc_symbol):
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
