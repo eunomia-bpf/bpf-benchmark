@@ -1,0 +1,199 @@
+## post-nviD7W
+/workspaces/kprog-raw/xcensus8/verdicts/x86_kvm_corpus_20261201_131259_535375-post-nviD7W.log.gz
+20065: (0f) r3 += r6                  ; R3=scalar() R6=scalar(id=60)
+20066: (07) r3 += 28                  ; R3=scalar()
+20067: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+20068: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+20069: (07) r1 += -8                  ; R1=fp-8
+20070: (b7) r2 = 2                    ; R2=2
+20071: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+20072: (b7) r1 = 0                    ; R1=0
+20073: (7b) *(u64 *)(r10 -256) = r1   ; R1=0 R10=fp0 fp-256=0
+20074: (55) if r0 != 0x0 goto pc+3    ; R0=0
+20075: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+20076: (bc) w1 = w1                   ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20077: (7b) *(u64 *)(r10 -256) = r1   ; R1=scalar(id=61,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-256=scalar(id=61,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20078: (0f) r7 += r6                  ; R6=scalar(id=60) R7=scalar()
+20079: (07) r7 += 80                  ; R7=scalar()
+20080: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+20081: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+20082: (07) r1 += -8                  ; R1=fp-8
+20083: (b7) r2 = 8                    ; R2=8
+20084: (bf) r3 = r7                   ; R3=scalar(id=62) R7=scalar(id=62)
+20085: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+20086: (79) r7 = *(u64 *)(r10 -8)     ; R7=scalar() R10=fp0 fp-8=mmmmmmmm
+20087: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+20088: (b7) r7 = 0                    ; R7=0
+20089: (b4) w6 = 0                    ; R6=0
+20090: (79) r5 = *(u64 *)(r10 -280)   ; R5=pkt(off=34,r=42) R10=fp0 fp-280=pkt(off=34,r=42)
+20091: (bf) r1 = r9                   ; R1=pkt(r=42) R9=pkt(r=42)
+20092: (07) r1 += 62                  ; R1=pkt(off=62,r=42)
+20093: (2d) if r1 > r7 goto pc-19179          ; R1=pkt(off=62,r=42) R7=0
+20094: (79) r1 = *(u64 *)(r10 -264)   ; R1=pkt(off=42,r=42) R10=fp0 fp-264=pkt(off=42,r=42)
+20095: (71) r1 = *(u8 *)(r1 +0)
+invalid access to packet, off=42 size=1, R1(id=0,off=42,r=42)
+R1 offset is outside of the packet
+verification time 17808 usec
+stack depth 280
+processed 4757 insns (limit 16777216) max_states_per_insn 1 total_states 488 peak_states 488 mark_read 0
+
+
+## post-VDKo39
+/workspaces/kprog-raw/xcensus8/verdicts/x86_kvm_corpus_20261201_143228_292165-post-VDKo39.log.gz
+19807: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+19808: (b7) r6 = 0                    ; R6=0
+19809: (07) r3 += 152                 ; R3=scalar()
+19810: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+19811: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+19812: (07) r1 += -8                  ; R1=fp-8
+19813: (b7) r2 = 8                    ; R2=8
+19814: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+19815: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+19816: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+19817: (b7) r1 = 0                    ; R1=0
+19818: (b4) w7 = 0                    ; R7=0
+19819: (b4) w8 = 1                    ; R8=1
+19820: (55) if r9 != 0x10 goto pc-609         ; R9=1
+19212: (5d) if r9 != r6 goto pc+1     ; R6=0 R9=1
+19214: (79) r2 = *(u64 *)(r10 -24)    ; R2=0x999999009996000 R10=fp0 fp-24=0x999999009996000
+19215: (57) r2 &= -15728641           ; R2=0x999999009096000
+19216: (7b) *(u64 *)(r10 -24) = r2    ; R2=0x999999009096000 R10=fp0 fp-24=0x999999009096000
+19217: (7a) *(u64 *)(r10 -64) = 0     ; R10=fp0 fp-64=0
+19218: (7b) *(u64 *)(r10 -64) = r9    ; R9=1 R10=fp0 fp-64=1
+19219: (79) r2 = *(u64 *)(r10 -24)    ; R2=0x999999009096000 R10=fp0 fp-24=0x999999009096000
+19220: (57) r2 &= -15728641           ; R2=0x999999009096000
+19221: (47) r2 |= 9437184             ; R2=0x999999009996000
+19222: (7b) *(u64 *)(r10 -24) = r2    ; R2=0x999999009996000 R10=fp0 fp-24=0x999999009996000
+19223: (18) r2 = 0xffff8e9381a77130   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+19225: (7b) *(u64 *)(r2 +168) = r9    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248) R9=1
+19226: (27) r9 *= 272                 ; R9=272
+19227: (79) r3 = *(u64 *)(r2 +192)    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248) R3=scalar()
+19228: (0f) r3 += r9                  ; R3=scalar() R9=272
+19229: (bf) r9 = r1                   ; R1=0 R9=0
+19230: (b7) r2 = 272                  ; R2=272
+19231: (85) call bpf_probe_read_user#112
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 23936 usec
+stack depth 192
+processed 6848 insns (limit 16777216) max_states_per_insn 5 total_states 584 peak_states 578 mark_read 0
+
+
+## post-dvpaJS
+/workspaces/kprog-raw/xcensus8/verdicts/x86_kvm_corpus_20261201_143228_292165-post-dvpaJS.log.gz
+536: (7a) *(u64 *)(r10 -80) = 68      ; R10=fp0 fp-80=68
+537: (79) r2 = *(u64 *)(r10 -16)      ; R2=0x1000000000c R10=fp0 fp-16=0x1000000000c
+538: (5f) r2 &= r1                    ; R1=0xf0ffffffffffffff R2=0x1000000000c
+539: (18) r1 = 0xc00000000000000      ; R1=0xc00000000000000
+541: (4f) r2 |= r1                    ; R1=0xc00000000000000 R2=0xc0001000000000c
+542: (7b) *(u64 *)(r10 -16) = r2      ; R2=0xc0001000000000c R10=fp0 fp-16=0xc0001000000000c
+543: (18) r2 = 0xffff8b6a05805930     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+545: (62) *(u32 *)(r2 +112) = 68      ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+546: (07) r2 += 248                   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=248)
+547: (b7) r1 = -136                   ; R1=-136
+548: (0f) r2 += r1                    ; R1=-136 R2=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=112)
+549: (18) r1 = 0xffff8b6a04e8a800     ; R1=map_ptr(map=metrics,ks=4,vs=8)
+551: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=18,map=metrics,ks=4,vs=8)
+552: (15) if r0 == 0x0 goto pc+5387   ; R0=map_value(map=metrics,ks=4,vs=8)
+553: (79) r1 = *(u64 *)(r0 +0)        ; R0=map_value(map=metrics,ks=4,vs=8) R1=scalar()
+554: (07) r1 += 1                     ; R1=scalar()
+555: (7b) *(u64 *)(r0 +0) = r1        ; R0=map_value(map=metrics,ks=4,vs=8) R1=scalar()
+556: (05) goto pc+5391
+5948: (71) r1 = *(u8 *)(r8 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(map=per_cpu_records,ks=4,vs=5000,off=4996)
+5949: (54) w1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+5950: (bc) w1 = w1                    ; R1=scalar(id=19,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+5951: (b4) w3 = 0                     ; R3=0
+5952: (18) r2 = 0xffffff00            ; R2=0xffffff00
+5954: (bf) r4 = r1                    ; R1=scalar(id=20,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=scalar(id=20,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+5955: (5f) r4 &= r2                   ; R2=0xffffff00 R4=0
+5956: (04) w1 += 1                    ; R1=scalar(id=20+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=256,var_off=(0x0; 0x1ff))
+5957: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+5958: (4f) r1 |= r4                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=0
+5959: (73) *(u8 *)(r8 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(map=per_cpu_records,ks=4,vs=5000,off=4996)
+5960: (79) r1 = *(u64 *)(r10 -192)    ; R1=0 R10=fp0 fp-192=0
+5961: (18) r2 = 0xffff8b6a05db4800    ; R2=map_ptr(map=perf_progs,ks=4,vs=4)
+5963: (85) call bpf_tail_call#12
+R1 type=scalar expected=ctx
+verification time 6184 usec
+stack depth 240
+processed 331 insns (limit 16777216) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0
+
+
+## post-xJn0TD
+/workspaces/kprog-raw/xcensus8/verdicts/x86_kvm_corpus_20261201_143228_292165-post-xJn0TD.log.gz
+15314: (7a) *(u64 *)(r10 -56) = 68    ; R10=fp0 fp-56=68
+15315: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x91000000000c00 R10=fp0 fp-16=0x91000000000c00
+15316: (5f) r2 &= r1                  ; R1=0xf0ffffffffffffff R2=0x91000000000c00
+15317: (18) r1 = 0xc00000000000000    ; R1=0xc00000000000000
+15319: (4f) r2 |= r1                  ; R1=0xc00000000000000 R2=0xc91000000000c00
+15320: (7b) *(u64 *)(r10 -16) = r2    ; R2=0xc91000000000c00 R10=fp0 fp-16=0xc91000000000c00
+15321: (18) r2 = 0xffff8b6a05000d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=200)
+15323: (62) *(u32 *)(r2 +112) = 68    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=200)
+15324: (07) r2 += 200                 ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=200,off=200)
+15325: (b7) r1 = -88                  ; R1=-88
+15326: (0f) r2 += r1                  ; R1=-88 R2=map_value(map=.bss.kprog_stac,ks=4,vs=200,off=112)
+15327: (18) r1 = 0xffff8b6a04e8c000   ; R1=map_ptr(map=metrics,ks=4,vs=8)
+15329: (85) call bpf_map_lookup_elem#1        ; R0=map_value_or_null(id=20,map=metrics,ks=4,vs=8)
+15330: (15) if r0 == 0x0 goto pc+51   ; R0=map_value(map=metrics,ks=4,vs=8)
+15331: (79) r1 = *(u64 *)(r0 +0)      ; R0=map_value(map=metrics,ks=4,vs=8) R1=scalar()
+15332: (07) r1 += 1                   ; R1=scalar()
+15333: (7b) *(u64 *)(r0 +0) = r1      ; R0=map_value(map=metrics,ks=4,vs=8) R1=scalar()
+15334: (05) goto pc+55
+15390: (71) r1 = *(u8 *)(r9 +0)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R9=map_value(map=per_cpu_records,ks=4,vs=5000,off=4996)
+15391: (54) w1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+15392: (bc) w1 = w1                   ; R1=scalar(id=21,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+15393: (b4) w3 = 0                    ; R3=0
+15394: (18) r2 = 0xffffff00           ; R2=0xffffff00
+15396: (bf) r4 = r1                   ; R1=scalar(id=22,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=scalar(id=22,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+15397: (5f) r4 &= r2                  ; R2=0xffffff00 R4=0
+15398: (04) w1 += 1                   ; R1=scalar(id=22+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=256,var_off=(0x0; 0x1ff))
+15399: (57) r1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+15400: (4f) r1 |= r4                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=0
+15401: (73) *(u8 *)(r9 +0) = r1       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R9=map_value(map=per_cpu_records,ks=4,vs=5000,off=4996)
+15402: (79) r1 = *(u64 *)(r10 -144)   ; R1=0 R10=fp0 fp-144=0
+15403: (18) r2 = 0xffff8b6a05db4200   ; R2=map_ptr(map=perf_progs,ks=4,vs=4)
+15405: (85) call bpf_tail_call#12
+R1 type=scalar expected=ctx
+verification time 45808 usec
+stack depth 184
+processed 358 insns (limit 16777216) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0
+
+
+## post-zTl1tu
+/workspaces/kprog-raw/xcensus8/verdicts/x86_kvm_corpus_20261201_143228_292165-post-zTl1tu.log.gz
+3874: (18) r0 = 0xfffff0ffffffffff    ; R0=0xfffff0ffffffffff
+3876: (79) r6 = *(u64 *)(r10 -32)     ; R6=0x9999990000000000 R10=fp0 fp-32=0x9999990000000000
+3877: (5f) r6 &= r0                   ; R0=0xfffff0ffffffffff R6=0x9999900000000000
+3878: (7b) *(u64 *)(r10 -32) = r6     ; R6=0x9999900000000000 R10=fp0 fp-32=0x9999900000000000
+3879: (7a) *(u64 *)(r10 -200) = 0     ; R10=fp0 fp-200=0
+3880: (79) r0 = *(u64 *)(r10 -32)     ; R0=0x9999900000000000 R10=fp0 fp-32=0x9999900000000000
+3881: (5f) r0 &= r1                   ; R0=0x9999000000000000 R1=0xffff0fffffffffff
+3882: (7b) *(u64 *)(r10 -32) = r0     ; R0=0x9999000000000000 R10=fp0 fp-32=0x9999000000000000
+3883: (7a) *(u64 *)(r10 -208) = 0     ; R10=fp0 fp-208=0
+3884: (79) r1 = *(u64 *)(r10 -32)     ; R1=0x9999000000000000 R10=fp0 fp-32=0x9999000000000000
+3885: (5f) r1 &= r2                   ; R1=0x9990000000000000 R2=0xfff0ffffffffffff
+3886: (7b) *(u64 *)(r10 -32) = r1     ; R1=0x9990000000000000 R10=fp0 fp-32=0x9990000000000000
+3887: (7a) *(u64 *)(r10 -216) = 0     ; R10=fp0 fp-216=0
+3888: (79) r1 = *(u64 *)(r10 -32)     ; R1=0x9990000000000000 R10=fp0 fp-32=0x9990000000000000
+3889: (5f) r1 &= r3                   ; R1=0x9900000000000000 R3=0xff0fffffffffffff
+3890: (7b) *(u64 *)(r10 -32) = r1     ; R1=0x9900000000000000 R10=fp0 fp-32=0x9900000000000000
+3891: (7a) *(u64 *)(r10 -224) = 0     ; R10=fp0 fp-224=0
+3892: (79) r1 = *(u64 *)(r10 -32)     ; R1=0x9900000000000000 R10=fp0 fp-32=0x9900000000000000
+3893: (5f) r1 &= r4                   ; R1=0x9000000000000000 R4=0xf0ffffffffffffff
+3894: (7b) *(u64 *)(r10 -32) = r1     ; R1=0x9000000000000000 R10=fp0 fp-32=0x9000000000000000
+3895: (7a) *(u64 *)(r10 -232) = 0     ; R10=fp0 fp-232=0
+3896: (79) r1 = *(u64 *)(r10 -32)     ; R1=0x9000000000000000 R10=fp0 fp-32=0x9000000000000000
+3897: (5f) r1 &= r5                   ; R1=0 R5=0xfffffffffffffff
+3898: (7b) *(u64 *)(r10 -32) = r1     ; R1=0 R10=fp0 fp-32=0
+3899: (7a) *(u64 *)(r10 -240) = 0     ; R10=fp0 fp-240=0
+3900: (79) r1 = *(u64 *)(r10 -40)     ; R1=9 R10=fp0 fp-40=9
+3901: (57) r1 &= -16                  ; R1=0
+3902: (7b) *(u64 *)(r10 -40) = r1     ; R1=0 R10=fp0 fp-40=0
+3903: (7a) *(u64 *)(r10 -248) = 0     ; R10=fp0 fp-248=0
+3904: (b7) r1 = 0                     ; R1=0
+3905: (79) r2 = *(u64 *)(r10 -296)    ; R2=0 R10=fp0 fp-296=0
+3906: (7b) *(u64 *)(r2 +0) = r1
+R2 invalid mem access 'scalar'
+verification time 15905 usec
+stack depth 400
+processed 7982 insns (limit 16777216) max_states_per_insn 0 total_states 823 peak_states 823 mark_read 0
+
