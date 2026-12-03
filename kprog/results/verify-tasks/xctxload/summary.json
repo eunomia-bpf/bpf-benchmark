@@ -1,0 +1,31 @@
+{
+  "application": "bcc",
+  "request": "post-pE4Jx8",
+  "baseline_record": "xscalar/current-verdicts",
+  "before": {
+    "status": "refused",
+    "B_instruction": 185,
+    "first_refusal": "R4 invalid mem access 'scalar'",
+    "processed_instructions": 572
+  },
+  "after": {
+    "status": "accepted",
+    "B_instruction": null,
+    "first_refusal": "",
+    "processed_instructions": 783
+  },
+  "production_commit": "3c28c162e45e88075165c8e21a5d2c775e0b4589",
+  "generation_base": "7781c68d5869b526b48467520eb0ab2d18a4bc53",
+  "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "load_shared_commit": "d815781d6ce6bc5882a4b7d4bb56de33e2795c8d",
+  "tool_hashes_stable": true,
+  "counts": {
+    "bcc": {
+      "named": 1,
+      "before_accepted": 0,
+      "after_accepted": 1,
+      "before_refused": 1,
+      "after_refused": 0
+    }
+  }
+}
