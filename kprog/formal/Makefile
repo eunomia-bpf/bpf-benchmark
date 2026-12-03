@@ -394,7 +394,7 @@ build/%.bpf.c: c/%.bpf.c | build
 external/clean/clightgen:
 	$(error Existing clightgen is required; toolchain builds are disabled)
 
-CLIGHT_PACKAGED := X86TetragonWake X86StackProfile200 X86StackProfile376 X86ReadonlyProfile X86ContextXdp X86ContextSkb X86ProgramProfile X86Inline
+CLIGHT_PACKAGED := Arm64Program X86TetragonWake X86StackProfile200 X86StackProfile376 X86ReadonlyProfile X86ContextXdp X86ContextSkb X86ProgramProfile X86Inline
 CLIGHT_PACKAGED_OUTPUTS := $(addprefix KProgFormal/Clight/,$(addsuffix .lean,$(CLIGHT_PACKAGED)))
 
 $(filter-out KProgFormal/Clight/Arm64CiliumCaller.lean $(CLIGHT_PACKAGED_OUTPUTS),$(CLIGHT_OUTPUTS)): Makefile external/clean/clightgen | build KProgFormal/Clight
