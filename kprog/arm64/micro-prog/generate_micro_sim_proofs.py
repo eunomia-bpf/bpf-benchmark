@@ -1051,6 +1051,7 @@ def skb_headlen_guards(insns, incoming, indirect):
     # Context provenance is a must fact. Unknown callees erase it; native BPF
     # helper calls preserve the AAPCS callee-saved registers.
     predecessors = {a: set(v) for a, v in incoming.items()}
+    successors_by_addr = {}
     while queue:
         addr = queue.popleft()
         i = by_addr[addr]
@@ -1088,6 +1089,7 @@ def skb_headlen_guards(insns, incoming, indirect):
                 successors.append(branch_target(args[-1]))
             if addr in following:
                 successors.append(following[addr])
+        successors_by_addr[addr] = successors
         for dest in successors:
             if dest not in by_addr:
                 continue
@@ -1097,7 +1099,89 @@ def skb_headlen_guards(insns, incoming, indirect):
             if old != merged:
                 contexts[dest] = set(merged)
                 queue.append(dest)
+    # Keep the paired length snapshot and its lower bound across native CFG
+    # edges. Packet-shape side effects erase the relation to the data pointer.
+    facts = {insns[0].addr: {}}
+    queue = deque(facts)
+    while queue:
+        addr = queue.popleft()
+        i = by_addr[addr]
+        op, args = i.mnemonic, i.operands
+        before, after = facts[addr], dict(facts[addr])
+        memory = next((parse_mem(args, n) for n, a in enumerate(args) if a.startswith("[")), None)
+        if op in GPR_WRITE_OPS or op == "adr":
+            written = args[:2] if op == "ldp" or op.startswith(("ldadd", "ldclr", "ldset")) else args[:1]
+            for r in written:
+                after.pop(reg_const(r), None)
+        if memory is not None and memory.flags:
+            after.pop(memory.base, None)
+        if op in {"bl", "blr"} or (memory is not None and op.startswith(("st", "ldadd", "ldclr", "ldset")) and not (
+                not op.startswith(("ldadd", "ldclr", "ldset", "stadd", "stclr", "stset")) and
+                (memory.base == "ARM64_SP" or memory.base in contexts.get(addr, ()) and
+                memory.index == "ARM64_REG_NONE" and not memory.flags and
+                (48 <= memory.offset <= 60 or memory.offset == 134 and op == "strh")))):
+            after.clear()
+        elif (op == "ldp" and args[0].startswith("w") and args[1].startswith("w") and
+              args[0] != args[1] and memory in {
+                  MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 112, 0)
+                  for base in contexts.get(addr, ())}):
+            after[reg_const(args[0])] = ("len", addr, 0)
+            after[reg_const(args[1])] = ("data_len", addr, 0)
+        elif (op == "ldr" and args[0].startswith("x") and memory in {
+                MemRef(base, "ARM64_REG_NONE", "ARM64_MOD_NONE", 0, 208, 0)
+                for base in contexts.get(addr, ())}):
+            after[reg_const(args[0])] = ("data", 0, 0)
+        elif op == "sub" and len(args) == 3 and all(a.startswith("w") for a in args):
+            left, right = (before.get(reg_const(r)) for r in args[1:])
+            if left and right and left[:2] == ("len", right[1]) and right[0] == "data_len":
+                after[reg_const(args[0])] = ("headlen", left[1], 0)
+        elif op == "mov" and len(args) == 2 and args[0][0] == args[1][0] and args[1][0] in "wx":
+            if reg_const(args[1]) in before:
+                after[reg_const(args[0])] = before[reg_const(args[1])]
+        compare = by_addr.get(addr - 4)
+        for dest in successors_by_addr.get(addr, ()):
+            edge = dict(after)
+            if (op in {"b.hi", "b.cs", "b.hs", "b.eq", "b.ne"} and not incoming.get(addr) and
+                    compare is not None and compare.mnemonic == "cmp" and
+                    len(compare.operands) == 2 and compare.operands[0].startswith("w") and
+                    compare.operands[1].startswith("#")):
+                reg = reg_const(compare.operands[0])
+                value = before.get(reg)
+                bound = parse_imm(compare.operands[1])
+                if value and value[0] == "headlen" and 0 <= bound < 2**32 - 1:
+                    taken = dest == branch_target(args[0])
+                    lower = value[2]
+                    if taken and op in {"b.hi", "b.cs", "b.hs"}:
+                        lower = max(lower, bound + (op == "b.hi"))
+                    elif op in {"b.eq", "b.ne"}:
+                        equal = taken == (op == "b.eq")
+                        lower = max(lower, bound if equal else bound + 1 if lower >= bound else lower)
+                    edge[reg] = (*value[:2], lower)
+            if dest not in by_addr:
+                continue
+            old = facts.get(dest)
+            merged = edge if old is None else {
+                r: (*v[:2], min(v[2], edge[r][2])) for r, v in old.items()
+                if r in edge and v[:2] == edge[r][:2]}
+            if old != merged:
+                facts[dest] = merged
+                queue.append(dest)
     candidates = []
+    for i in insns:
+        compare = by_addr.get(i.addr - 4)
+        if (i.mnemonic not in {"b.hi", "b.cs", "b.hs", "b.eq", "b.ne"} or incoming.get(i.addr) or
+                compare is None or compare.mnemonic != "cmp" or len(compare.operands) != 2 or
+                not compare.operands[0].startswith("w") or not compare.operands[1].startswith("#")):
+            continue
+        state = facts.get(i.addr, {})
+        value = state.get(reg_const(compare.operands[0]))
+        data = next((r for r, v in state.items() if v[0] == "data"), None)
+        bound = parse_imm(compare.operands[1])
+        if value and value[0] == "headlen" and data and 0 < bound < 2**32 - 1:
+            if i.mnemonic in {"b.hi", "b.cs", "b.hs"}:
+                candidates.append((i.addr, bound + (i.mnemonic == "b.hi"), True, i.addr, data, ()))
+            elif value[2] >= bound:
+                candidates.append((i.addr, bound + 1, i.mnemonic == "b.ne", i.addr, data, ()))
     for n, i in enumerate(insns):
         if i.mnemonic != "ldp" or not contexts.get(i.addr):
             continue
@@ -1481,7 +1565,9 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                                   '    }'])
                     fused.add(branch.addr)
                     continue
-            if insn.mnemonic == 'cmp' and index + 1 < len(insns):
+            # Recognized headlen guards must emit their bounded data pointer.
+            if (insn.mnemonic == 'cmp' and index + 1 < len(insns)
+                    and insns[index + 1].addr not in branches):
                 branch = insns[index + 1]
                 # Power-of-two CS bounds retain the existing flag lowering:
                 # LLVM can turn a direct comparison into a masked temporary.
