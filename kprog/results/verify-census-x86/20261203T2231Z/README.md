@@ -1,6 +1,6 @@
 # x86 per-program census refresh continuation
 
-Snapshot 2026-12-03T22:30:37.411595+00:00. This is a partial refresh of the 202 checker refusals in census 34201beeb3 (20261203T1140Z). Generation continues from /workspaces/kprog-raw/xcensus12 at source 40a2a9f26fa0c5937e1352c1abcd7f71e82f3fa4. New comparison records and this receipt are in /workspaces/kprog-raw/xcensus13.
+Snapshot 2026-12-03T22:34:35.690982+00:00. This is a partial refresh of the 202 checker refusals in census 34201beeb3 (20261203T1140Z). Generation records are in /workspaces/kprog-raw/xcensus12 at source 40a2a9f26fa0c5937e1352c1abcd7f71e82f3fa4. New comparison records and this receipt are in /workspaces/kprog-raw/xcensus13.
 
 | Application | 12-02 accepted | 1140Z accepted/loaded | Retained/new snapshot accepted/loaded | Refresh complete/selected | Pending generation | Generation failures | Pending first load |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -8,9 +8,9 @@ Snapshot 2026-12-03T22:30:37.411595+00:00. This is a partial refresh of the 202 
 | cilium | 33 | 57/64 | 59/64 | 7/7 | 0 | 0 | 0 |
 | katran | 0 | 1/1 | 1/1 | 0/0 | 0 | 0 | 0 |
 | otel | 2 | 12/14 | 12/14 | 2/2 | 0 | 0 | 0 |
-| tetragon | 17 | 50/116 | 50/116 | 13/66 | 12 | 11 | 41 |
+| tetragon | 17 | 50/116 | 50/116 | 13/66 | 12 | 12 | 41 |
 | tracee | 17 | 39/165 | 41/167 | 0/126 | 126 | 126 | 0 |
-| Total | 88 | 183/385 | 188/387 | 23/202 | 138 | 137 | 41 |
+| Total | 88 | 183/385 | 188/387 | 23/202 | 138 | 138 | 41 |
 
 Pending refreshes carry their preceding source-specific verdict and its generation/loader provenance. They are not outcomes for the new B. verdicts.tsv separates refresh_state, refresh_source_commit and refresh_gen_json from the object and source of the recorded verdict. The snapshot is not a completed census of current master.
 
