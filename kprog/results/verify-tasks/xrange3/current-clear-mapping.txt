@@ -1,0 +1,34 @@
+(48593, 7478, '\tX86_SIM_X86_JCC(X86_CC_G, 0x1e64, 0x1ea3, x86_l_1ea3);')
+(48601, 7520, '\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 32138ULL);')
+(48604, 7527, '\tX86_SIM_X86_JCC(X86_CC_A, 0x1eb2, 0x1ed7, x86_l_1ed7);')
+(48605, 7530, '\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_R14, 0), 138ULL);')
+48591: (b4) w2 = 0                    ; R2=0
+48592: (b4) w4 = 0                    ; R4=0
+48593: (16) if w0 == 0x0 goto pc-13402        ; R0=1
+48594: (18) r1 = 0x80000000           ; R1=0x80000000
+48596: (bf) r3 = r0                   ; R0=1 R3=1
+48597: (5f) r3 &= r1                  ; R1=0x80000000 R3=0
+48598: (55) if r3 != 0x0 goto pc-13407        ; R3=0
+48599: (79) r1 = *(u64 *)(r10 -296)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-296=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+48600: (69) r5 = *(u16 *)(r1 +0)      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+48601: (54) w5 &= 65535               ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+48602: (bc) w5 = w5                   ; R5=scalar(id=1452,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+48603: (b4) w2 = 0                    ; R2=0
+48604: (26) if w5 > 0x6cfb goto pc-13413      ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+48605: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x61060 R10=fp0 fp-16=0x61060
+48606: (57) r1 &= -241                ; R1=0x61000
+48607: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x61000 R10=fp0 fp-16=0x61000
+48608: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+48609: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x61000 R10=fp0 fp-16=0x61000
+48610: (57) r1 &= -61441              ; R1=0x60000
+48611: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x60000 R10=fp0 fp-16=0x60000
+48612: (7a) *(u64 *)(r10 -40) = 0     ; R10=fp0 fp-40=0
+48613: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x60000 R10=fp0 fp-16=0x60000
+48614: (57) r1 &= -983041             ; R1=0
+48615: (7b) *(u64 *)(r10 -16) = r1    ; R1=0 R10=fp0 fp-16=0
+48616: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+48617: (79) r1 = *(u64 *)(r10 -16)    ; R1=0 R10=fp0 fp-16=0
+48618: (57) r1 &= -251658241          ; R1=0
+48619: (7b) *(u64 *)(r10 -16) = r1    ; R1=0 R10=fp0 fp-16=0
+48620: (7a) *(u64 *)(r10 -56) = 0     ; R10=fp0 fp-56=0
+48621: (18) r1 = 0xffffffff0fffffff   ; R1=0xffffffff0fffffff

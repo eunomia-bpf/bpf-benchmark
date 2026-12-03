@@ -1,0 +1,101 @@
+From 1bc27b4b6a0082f5202d9d54cc9e63aad2b856d2 Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Thu, 3 Dec 2026 13:01:58 +0000
+Subject: [PATCH] Preserve x86 affine source intervals in generated checks
+
+Follow design.md compilation step 2: specialize the faithful interpreter to P and submit B to the stock verifier. Express LEA/CMP/JB as the equivalent unsigned source interval, preserving the existing LEA destination, CMP flags and native exits. Current caller-frame shaping retains saved pointer provenance across native memset.
+---
+ kprog/verifier_shaping.py        | 55 ++++++++++++++++++++++++++++++++
+ kprog/x86/trusted_specializer.py |  3 +-
+ 2 files changed, 57 insertions(+), 1 deletion(-)
+
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 0694ed1a7b..8cc8273d92 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -709,6 +709,61 @@ if __name__ == '__main__':
+         scope='Compiler-private spill storage transformation; actual stock verification follows.'), indent=2) + '\n')
+ 
+ 
++def x86_affine_ranges(text, bodies, *, isa):
++    """Pass 2: express an existing affine unsigned guard on its source value."""
++    insns = [insn for body in bodies for insn in body]
++    incoming = set()
++    for insn in insns:
++        if insn.mnemonic.startswith('j') or insn.mnemonic == 'call':
++            if insn.operands and isa.has_direct_branch_target(insn.operands[0]):
++                incoming.add(insn.reloc_target if insn.reloc_target is not None
++                             else isa.branch_target(insn.operands[0]))
++        if insn.code_table is not None:
++            incoming.update(target for _, target in insn.code_table)
++        address = isa.code_address(insn)
++        if address is not None:
++            incoming.add(address)
++    for body in bodies:
++        for lea, cmp, branch in zip(body, body[1:], body[2:]):
++            if (lea.mnemonic != 'lea' or len(lea.operands) != 2 or
++                    cmp.mnemonic != 'cmp' or len(cmp.operands) != 2 or
++                    branch.mnemonic != 'jb' or
++                    cmp.addr in incoming or branch.addr in incoming or
++                    lea.reloc_symbol is not None):
++                continue
++            dst = isa.reg_info(lea.operands[0])
++            if (dst is None or dst[1:] != (32, 0) or
++                    isa.reg_info(cmp.operands[0]) != dst or
++                    not isa.is_int(cmp.operands[1])):
++                continue
++            base, index, scale, offset = isa.parse_mem_terms(lea.operands[1])
++            if base in {'X86_REG_NONE', dst[0]} or index != 'X86_REG_NONE':
++                continue
++            # Unsigned (v+c) >= k is [k-c, UINT32_MAX-c] modulo 2^32.
++            # Represent its inverse only when this interval does not wrap.
++            mask = (1 << 32) - 1
++            limit = isa.parse_int(cmp.operands[1]) & mask
++            low, high = (limit - offset) & mask, (mask - offset) & mask
++            if limit == 0 or low > high:
++                continue
++            target = (branch.reloc_target if branch.reloc_target is not None
++                      else isa.branch_target(branch.operands[0]))
++            pattern = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\(X86_CC_B, '
++                       rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
++            replacement = '\n'.join([
++                '\t{',
++                f'\t\t__u32 __x86_affine = (__u32)X86_SIM_L_READ_REG({base});',
++                f'\t\tif (__x86_affine < {low}U) goto x86_l_{target:x};',
++                # Keep LLVM from folding two bounds back into v+c < k.
++                '\t\tasm volatile("" : : "r"(__x86_affine));',
++                f'\t\tif (__x86_affine > {high}U) goto x86_l_{target:x};',
++                '\t\tKPROG_C_MEMORY_BARRIER();',
++                '\t}',
++            ])
++            text = re.sub(pattern, lambda match: replacement, text)
++    return text
++
++
+ class Arm64RangeProvenance:
+     """Pass 2 source facts and their existing arm64 representation, in order."""
+ 
+diff --git a/kprog/x86/trusted_specializer.py b/kprog/x86/trusted_specializer.py
+index 4de9481718..bb28d7c21e 100644
+--- a/kprog/x86/trusted_specializer.py
++++ b/kprog/x86/trusted_specializer.py
+@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(ROOT / "kprog"))
+ from trusted_generation import context_kind, declarations, validate_native, native_map_label, packet_bounds_compiler
+ from kernel_function_abi import describe as kernel_functions
+-from verifier_shaping import shape_program
++from verifier_shaping import shape_program, x86_affine_ranges
+ sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
+ from inline_array import lookup_source, dynamic_lookup_source
+ from inline_scalar import pid_source
+@@ -124,6 +124,7 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+         exit_addr=exit_addr, rodata16=rodata, program_section=metadata["section"],
+         trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset")) for m in metadata["maps"]],
+         kernel_functions=functions_abi)
++    text = x86_affine_ranges(text, [instructions, *functions.values()], isa=gen)
+     text = text.replace('#include "../x86_sim_local_bpf.h"',
+                         '#include ' + json.dumps(str(ROOT / "kprog/x86/x86_sim_local_bpf.h")))
+     source.write_text(text)
+-- 
+2.51.1
+

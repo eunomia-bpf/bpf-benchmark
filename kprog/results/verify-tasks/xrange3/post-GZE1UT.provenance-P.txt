@@ -1,0 +1,44 @@
+      1f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 26 <trace_ret_process_vm_writev+0x26>
+			22: R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      26:	48 8d b4 24 a4 00 00 	lea    rsi,[rsp+0xa4]
+      2d:	00 
+      2e:	e8 00 00 00 00       	call   33 <trace_ret_process_vm_writev+0x33>
+			2f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      33:	48 85 c0             	test   rax,rax
+      36:	0f 84 29 25 00 00    	je     2565 <trace_ret_process_vm_writev+0x2565>
+      3c:	48 89 c5             	mov    rbp,rax
+      3f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 46 <trace_ret_process_vm_writev+0x46>
+			42: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      46:	48 8d b4 24 a4 00 00 	lea    rsi,[rsp+0xa4]
+     214:	48 85 c0             	test   rax,rax
+     217:	4c 89 7c 24 18       	mov    QWORD PTR [rsp+0x18],r15
+     21c:	4c 89 64 24 20       	mov    QWORD PTR [rsp+0x20],r12
+     221:	48 89 6c 24 08       	mov    QWORD PTR [rsp+0x8],rbp
+     226:	0f 84 d3 23 00 00    	je     25ff <trace_ret_process_vm_writev+0x25ff>
+     22c:	41 f6 44 24 04 20    	test   BYTE PTR [r12+0x4],0x20
+     232:	75 07                	jne    23b <trace_ret_process_vm_writev+0x23b>
+     234:	e8 00 00 00 00       	call   239 <trace_ret_process_vm_writev+0x239>
+    1ed0:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+    1ed7:	49 8b 86 e0 7d 00 00 	mov    rax,QWORD PTR [r14+0x7de0]
+    1ede:	48 8b 6c 24 08       	mov    rbp,QWORD PTR [rsp+0x8]
+    1ee3:	49 8b 8d a0 00 00 00 	mov    rcx,QWORD PTR [r13+0xa0]
+    1eea:	49 89 0e             	mov    QWORD PTR [r14],rcx
+    1eed:	41 0f b7 9e 8a 7d 00 	movzx  ebx,WORD PTR [r14+0x7d8a]
+    1ef4:	00 
+    1ef5:	48 81 fb ff 7c 00 00 	cmp    rbx,0x7cff
+    1f63:	00 
+    1f64:	81 fb f7 7c 00 00    	cmp    ebx,0x7cf7
+    1f6a:	77 4c                	ja     1fb8 <trace_ret_process_vm_writev+0x1fb8>
+    1f6c:	49 81 c5 a8 00 00 00 	add    r13,0xa8
+    1f73:	48 8d bc 2b 8a 00 00 	lea    rdi,[rbx+rbp*1+0x8a]
+    1f7a:	00 
+    1f7b:	79 0e                	jns    1f8b <trace_ret_process_vm_writev+0x1f8b>
+    1f7d:	4d 85 ed             	test   r13,r13
+    1f80:	79 2f                	jns    1fb1 <trace_ret_process_vm_writev+0x1fb1>
+    1f82:	49 8b 45 00          	mov    rax,QWORD PTR [r13+0x0]
+    1f86:	48 89 07             	mov    QWORD PTR [rdi],rax
+    1f89:	eb 12                	jmp    1f9d <trace_ret_process_vm_writev+0x1f9d>
+    1f8b:	be 08 00 00 00       	mov    esi,0x8
+    1f90:	4c 89 ea             	mov    rdx,r13
+    1f93:	e8 00 00 00 00       	call   1f98 <trace_ret_process_vm_writev+0x1f98>
+			1f94: R_X86_64_PLT32	bpf_probe_read_user-0x4
