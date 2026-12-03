@@ -1616,13 +1616,20 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
             # Resolve these invariant pointers once, retaining byte order and
             # the normal null-map read fault. Custom fault models use the
             # instruction-by-instruction representation below.
+            copy_loop = [f'            while (__a64_copy_count < {limit}ULL) {{']
+            if limit <= 1 << 23:
+                copy_loop = ['#if defined(__bpf__) || defined(__BPF__)',
+                             '            int __a64_copy_iter;',
+                             f'            bpf_for(__a64_copy_iter, 0, {limit}) {{',
+                             '                __a64_copy_count = (__u32)__a64_copy_iter;',
+                             '#else', *copy_loop, '#endif']
             lines.extend(['#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT', '    {',
                           f'        if (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_MAP_VALUE &&',
                           f'            ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
                           f'            void *__a64_copy_src = ARM64_SIM_L_READ_REG_PTR({isa.reg_const(src_base)});',
                           f'            void *__a64_copy_dst = ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)});',
                           '            __u64 __a64_copy_count = 0, __a64_copy_byte = 0;',
-                          f'            while (__a64_copy_count < {limit}ULL) {{',
+                          *copy_loop,
                           '                __a64_copy_byte = 0;',
                           '                if (__a64_copy_src)',
                           '                    KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_copy_byte, __a64_copy_src, __a64_copy_count, ARM64_WIDTH_8);',
