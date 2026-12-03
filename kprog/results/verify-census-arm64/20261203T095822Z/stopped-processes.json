@@ -1,0 +1,86 @@
+[
+  [
+    "619773",
+    "619769",
+    "S",
+    "15920",
+    "python3 kprog/verify/gen.py /workspaces/kprog-raw/acensus2/requests.tsv /workspaces/kprog-raw/acensus2/gen /var/tmp/kprog-tmp/acensus2 2"
+  ],
+  [
+    "1639179",
+    "1",
+    "S",
+    "3628",
+    "bash /workspaces/kprog-raw/acensus18/generate.sh"
+  ],
+  [
+    "1644359",
+    "1",
+    "S",
+    "15760",
+    "python3 /workspaces/kprog-raw/acensus18/publish.py"
+  ],
+  [
+    "1770711",
+    "619773",
+    "S",
+    "191732",
+    "python3 /workspaces/repository/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-dAr0f5/generated/request.native.o vfs_write_magic_return /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-dAr0f5/metadata.json /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dAr0f5/generated /workspaces/repository/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dAr0f5/cache"
+  ],
+  [
+    "1772631",
+    "1639179",
+    "S",
+    "21564",
+    "python3 kprog/verify/gen.py /workspaces/kprog-raw/acensus18/retry-requests.tsv /workspaces/kprog-raw/acensus18/gen /var/tmp/kprog-tmp/acensus18 2"
+  ],
+  [
+    "1772727",
+    "1772631",
+    "S",
+    "89460",
+    "python3 /workspaces/repository/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-j41zMw/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-j41zMw/metadata.json /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/generated /workspaces/repository/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/cache"
+  ],
+  [
+    "1772728",
+    "1772631",
+    "S",
+    "153276",
+    "python3 /workspaces/repository/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-fSeJSO/generated/request.native.o generic_retkprobe_event /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-fSeJSO/metadata.json /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/generated /workspaces/repository/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache"
+  ],
+  [
+    "1772779",
+    "1772727",
+    "R",
+    "3771700",
+    "/usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src --sysroot=/workspaces/repository/.cache/qemu-arm64-root -I /workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/cache/.build-55ddc79b566f65b6c0bc9c9a417cb7cbbf83317a183c55f27a966279bc322ecf-2rvogxok/generated/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/cache/.build-55ddc79b566f65b6c0bc9c9a417cb7cbbf83317a183c55f27a966279bc322ecf-2rvogxok/generated/trusted_arm64.bpf.frontend.bc"
+  ],
+  [
+    "1784372",
+    "1772728",
+    "R",
+    "395052",
+    "/usr/bin/llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-434e6bd5650b000664bd1e834578b719c9aa4d990acdb40f68d67c0a4a7c3df4-l4nkl0o8/generated/trusted_arm64.bpf.ordered.mir -o /var/tmp/kprog-tmp/acensus18/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-434e6bd5650b000664bd1e834578b719c9aa4d990acdb40f68d67c0a4a7c3df4-l4nkl0o8/generated/trusted_arm64.bpf.o"
+  ],
+  [
+    "1785492",
+    "1770711",
+    "R",
+    "446312",
+    "/usr/bin/llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dAr0f5/cache/.build-e2ab8a62297db15ed45d7d1ecc706672e7bb6aa121465156780d22ba41ab38fb-i9eyk1c8/generated/trusted_arm64.bpf.ordered.mir -o /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dAr0f5/cache/.build-e2ab8a62297db15ed45d7d1ecc706672e7bb6aa121465156780d22ba41ab38fb-i9eyk1c8/generated/trusted_arm64.bpf.o"
+  ],
+  [
+    "1789425",
+    "619773",
+    "S",
+    "73980",
+    "python3 /workspaces/repository/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-dO0ERA/generated/request.native.o trace_ret_do_splice /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-dO0ERA/metadata.json /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dO0ERA/generated /workspaces/repository/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dO0ERA/cache"
+  ],
+  [
+    "1789452",
+    "1789425",
+    "R",
+    "565760",
+    "/usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /workspaces/repository/vendor/libbpf/include/uapi -I /workspaces/repository/vendor/libbpf/src --sysroot=/workspaces/repository/.cache/qemu-arm64-root -I /workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dO0ERA/cache/.build-10f87bfe5a4fa07bf52d7088f8adfb1257010c1decbf2f82c0113ca0bf151ad0-gphziifk/generated/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/acensus2/arm64_qemu_corpus_19700101_000002_713901-post-dO0ERA/cache/.build-10f87bfe5a4fa07bf52d7088f8adfb1257010c1decbf2f82c0113ca0bf151ad0-gphziifk/generated/trusted_arm64.bpf.frontend.bc"
+  ]
+]
