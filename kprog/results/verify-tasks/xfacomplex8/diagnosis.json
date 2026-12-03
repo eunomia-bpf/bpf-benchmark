@@ -1,0 +1,88 @@
+[
+  {
+    "request_id": "post-0s9h2j",
+    "disposition": "P-side missing map-value bound on advancing scan dereferences",
+    "proof": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o",
+    "proof_sha256": "2b52ae2047873cf1684257a857ecbc037343482d50d7c679b6ce53524c05ef6a",
+    "native_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+    "retained_log": "/workspaces/kprog-raw/xfacomplex6/verdicts16g/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+    "retained_log_sha256": "1857985b96c887f0a1396be129409a8d8dbb24378eb5d8422e4e2eecc4ff9847",
+    "retained_verification_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+    "accepted_before": 0,
+    "accepted_after": 0,
+    "new_loads": 0,
+    "retained_B_refusal": 13433,
+    "processed_instructions": 16777217,
+    "map_value_size": 25632,
+    "checkpoint_line": 97173,
+    "checkpoint_fields": {
+      "R9": "map_value(map=process_call_he,ks=4,vs=25632,off=7834,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+      "fp-200": "scalar(smin=umin=umin32=7687,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "fp-216": "7686"
+    },
+    "masked_offset_range": [
+      0,
+      2047
+    ],
+    "payload_offset_argument": [
+      4,
+      8
+    ],
+    "access_formula": "map_base + 0x90 + masked_offset + payload_offset_argument + scan + matching_position",
+    "available_access_condition": "scan + matching_position < zero_extended_u32_length",
+    "required_map_condition": "0x90 + masked_offset + payload_offset_argument + scan + matching_position < 25632",
+    "case_insensitive_dereference": "0x16ed",
+    "case_sensitive_dereference": "0x17bf",
+    "case_insensitive_matching_position_range": [
+      0,
+      99
+    ],
+    "case_sensitive_matching_position_range": [
+      0,
+      98
+    ]
+  },
+  {
+    "request_id": "post-5K7kE9",
+    "disposition": "P-side missing map-value bound on advancing scan dereferences",
+    "proof": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/trusted_x86.proof.o",
+    "proof_sha256": "f4f4bb4521c7755832cd2749e0bc710bb6d6b76cf1edf567caad1e7645688602",
+    "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+    "retained_log": "/workspaces/kprog-raw/xfacomplex6/verdicts16g/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9.log.gz",
+    "retained_log_sha256": "4e77164a630c41502c23e3f9ca2a5684d03a4bb4d08a8c04c225478409f4c97b",
+    "retained_verification_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+    "accepted_before": 0,
+    "accepted_after": 0,
+    "new_loads": 0,
+    "retained_B_refusal": 13402,
+    "processed_instructions": 16777217,
+    "map_value_size": 25632,
+    "checkpoint_line": 98706,
+    "checkpoint_fields": {
+      "R9": "map_value(map=process_call_he,ks=4,vs=25632,off=9571,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+      "fp-200": "scalar(smin=umin=umin32=9424,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "fp-216": "9423"
+    },
+    "masked_offset_range": [
+      0,
+      2047
+    ],
+    "payload_offset_argument": [
+      4,
+      8
+    ],
+    "access_formula": "map_base + 0x90 + masked_offset + payload_offset_argument + scan + matching_position",
+    "available_access_condition": "scan + matching_position < zero_extended_u32_length",
+    "required_map_condition": "0x90 + masked_offset + payload_offset_argument + scan + matching_position < 25632",
+    "case_insensitive_dereference": "0x1749",
+    "case_sensitive_dereference": "0x181b",
+    "case_insensitive_matching_position_range": [
+      0,
+      99
+    ],
+    "case_sensitive_matching_position_range": [
+      0,
+      98
+    ]
+  }
+]

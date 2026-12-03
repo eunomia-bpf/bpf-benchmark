@@ -1,0 +1,266 @@
+post-0s9h2j
+P instructions from /workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o
+0x25 call 2a
+0x2a test rax,rax
+0x2d je 375
+0x33 mov r14,rax
+0x160 mov rax,QWORD PTR [r14+rax*8+0x5e78]
+0x168 and eax,0x7ff
+0x16d lea rsi,[r14+rax*1]
+0x171 add rsi,0x90
+0x2a2 mov edx,0x4
+0x2a7 jmp 31a
+0x315 mov edx,0x8
+0x31a call 0
+0x9c7 movsxd rcx,edx
+0x9ca mov edx,DWORD PTR [rsi+rcx*1-0x4]
+0x9ce mov esi,ecx
+0x9d0 add rsi,rax
+0x9d3 mov ecx,DWORD PTR [rdi+0x4]
+0xa0a cmp ecx,0x21
+0xa0d je a32
+0xa0f cmp ecx,0x22
+0xa12 jne a3f
+0xa14 mov rdi,rbx
+0xa17 mov ecx,0x1
+0xa1c jmp a37
+0xa1e mov edi,DWORD PTR [rbx+0x10]
+0xa21 call 106e
+0xa26 jmp a3c
+0xa28 mov rdi,rbx
+0xa2b call 1191
+0xa30 jmp a3c
+0xa32 mov rdi,rbx
+0xa35 xor ecx,ecx
+0xa37 call 167a
+0xa3c mov ecx,DWORD PTR [rbx+0x4]
+0x1685 mov r15,rsi
+0x1688 mov r14,rdi
+0x168b mov ebp,edx
+0x168d test ecx,ecx
+0x168f je 175c
+0x1695 test edx,edx
+0x1697 je 17f3
+0x16c8 mov rdx,r15
+0x16cb xor ecx,ecx
+0x16cd jmp 16da
+0x16cf inc rcx
+0x16d2 inc rdx
+0x16d5 cmp rcx,rbp
+0x16d8 je 1737
+0x16da xor esi,esi
+0x16dc lea rdi,[rcx+rsi*1]
+0x16e0 cmp rdi,rbp
+0x16e3 jae 16cf
+0x16e5 movsx edi,BYTE PTR [rax+rsi*1]
+0x16e9 test edi,edi
+0x16eb je 172f
+0x16ed movsx r8d,BYTE PTR [rdx+rsi*1]
+0x1706 cmp rsi,0x62
+0x170a jbe 1725
+0x170c jmp 16cf
+0x171f cmp rsi,0x62
+0x1723 ja 16cf
+0x1725 inc rsi
+0x1728 cmp r8d,edi
+0x172b je 16dc
+0x172d jmp 16cf
+0x174a inc rbx
+0x174d cmp rbx,0x64
+0x1751 jne 16a7
+0x178f mov rdx,r15
+0x1792 xor ecx,ecx
+0x1794 jmp 17a1
+0x1796 inc rcx
+0x1799 inc rdx
+0x179c cmp rcx,rbp
+0x179f je 17d2
+0x17a1 xor esi,esi
+0x17a3 lea rdi,[rcx+rsi*1]
+0x17a7 cmp rdi,rbp
+0x17aa jae 1796
+0x17ac movzx edi,BYTE PTR [rax+rsi*1]
+0x17b0 test dil,dil
+0x17b3 je 17ca
+0x17b5 cmp rsi,0x62
+0x17b9 ja 1796
+0x17bb lea r8,[rsi+0x1]
+0x17bf cmp BYTE PTR [rdx+rsi*1],dil
+0x17c3 mov rsi,r8
+0x17c6 je 17a3
+0x17c8 jmp 1796
+
+Retained log checkpoint line 97173:
+R9=map_value(map=process_call_he,ks=4,vs=25632,off=7834,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))
+fp-200=scalar(smin=umin=umin32=7687,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+fp-216=7686
+R9 fixed offset - scan = 148 = 0x94 = 0x90 + 4
+Retained refusal window:
+97635: 13402: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97636: 13403: (18) r2 = 0xe00000000000000    ; R2=0xe00000000000000
+97637: 13405: (5f) r3 &= r2                  ; R2=0xe00000000000000 R3=0x600000000000000
+97638: 13406: (b4) w2 = 0                    ; R2=0
+97639: 13407: (18) r4 = 0x9ffffffffffffff    ; R4=0x9ffffffffffffff
+97640: 13409: (2d) if r3 > r4 goto pc+4      ; R3=0x600000000000000 R4=0x9ffffffffffffff
+97641: 13410: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97642: 13411: (79) r1 = *(u64 *)(r10 -104)   ; R1=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-104=map_value(map=process_call_he,ks=4,vs=25632)
+97643: 13412: (77) r2 >>= 56                 ; R2=102
+97644: 13413: (54) w2 &= 15                  ; R2=6
+97645: 13414: (18) r3 = 0xffff8ae789af5d30   ; R3=map_value(map=kprog_unspec,ks=4,vs=8)
+97646: 13416: (79) r3 = *(u64 *)(r3 +0)      ; R3=scalar()
+97647: 13417: (7b) *(u64 *)(r0 +112) = r3    ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=248) R3=scalar()
+97648: 13418: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97649: 13419: (57) r3 &= -61441              ; R3=0x6600000000000000
+97650: 13420: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97651: 13421: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+97652: 13422: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97653: 13423: (57) r3 &= -983041             ; R3=0x6600000000000000
+97654: 13424: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97655: 13425: (7a) *(u64 *)(r10 -40) = 0     ; R10=fp0 fp-40=0
+97656: 13426: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97657: 13427: (57) r3 &= -15728641           ; R3=0x6600000000000000
+97658: 13428: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97659: 13429: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+97660: 13430: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97661: 13431: (57) r3 &= -251658241          ; R3=0x6600000000000000
+97662: 13432: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6600000000000000 R10=fp0 fp-16=0x6600000000000000
+97663: 13433: (7a) *(u64 *)(r10 -56) = 0
+97664: BPF program is too large. Processed 16777217 insn
+97665: verification time 23319435 usec
+97666: stack depth 344
+97667: processed 16777217 insns (limit 16777216) max_states_per_insn 129 total_states 648171 peak_states 365817 mark_read 0
+97668: 
+
+post-5K7kE9
+P instructions from /workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/trusted_x86.proof.o
+0x25 call 772a
+0x2a test rax,rax
+0x2d je 3d1
+0x33 mov r14,rax
+0x1b8 mov rax,QWORD PTR [r14+rax*8+0x5e78]
+0x1c0 and eax,0x7ff
+0x1c5 lea rsi,[r14+rax*1]
+0x1c9 add rsi,0x90
+0x2fa mov edx,0x4
+0x2ff jmp 372
+0x36d mov edx,0x8
+0x372 call 0
+0xa23 movsxd rcx,edx
+0xa26 mov edx,DWORD PTR [rsi+rcx*1-0x4]
+0xa2a mov esi,ecx
+0xa2c add rsi,rax
+0xa2f mov ecx,DWORD PTR [rdi+0x4]
+0xa66 cmp ecx,0x21
+0xa69 je a8e
+0xa6b cmp ecx,0x22
+0xa6e jne a9b
+0xa70 mov rdi,rbx
+0xa73 mov ecx,0x1
+0xa78 jmp a93
+0xa7a mov edi,DWORD PTR [rbx+0x10]
+0xa7d call 10ca
+0xa82 jmp a98
+0xa84 mov rdi,rbx
+0xa87 call 11ed
+0xa8c jmp a98
+0xa8e mov rdi,rbx
+0xa91 xor ecx,ecx
+0xa93 call 16d6
+0xa98 mov ecx,DWORD PTR [rbx+0x4]
+0x16e1 mov r15,rsi
+0x16e4 mov r14,rdi
+0x16e7 mov ebp,edx
+0x16e9 test ecx,ecx
+0x16eb je 17b8
+0x16f1 test edx,edx
+0x16f3 je 184f
+0x1724 mov rdx,r15
+0x1727 xor ecx,ecx
+0x1729 jmp 1736
+0x172b inc rcx
+0x172e inc rdx
+0x1731 cmp rcx,rbp
+0x1734 je 1793
+0x1736 xor esi,esi
+0x1738 lea rdi,[rcx+rsi*1]
+0x173c cmp rdi,rbp
+0x173f jae 172b
+0x1741 movsx edi,BYTE PTR [rax+rsi*1]
+0x1745 test edi,edi
+0x1747 je 178b
+0x1749 movsx r8d,BYTE PTR [rdx+rsi*1]
+0x1762 cmp rsi,0x62
+0x1766 jbe 1781
+0x1768 jmp 172b
+0x177b cmp rsi,0x62
+0x177f ja 172b
+0x1781 inc rsi
+0x1784 cmp r8d,edi
+0x1787 je 1738
+0x1789 jmp 172b
+0x17a6 inc rbx
+0x17a9 cmp rbx,0x64
+0x17ad jne 1703
+0x17eb mov rdx,r15
+0x17ee xor ecx,ecx
+0x17f0 jmp 17fd
+0x17f2 inc rcx
+0x17f5 inc rdx
+0x17f8 cmp rcx,rbp
+0x17fb je 182e
+0x17fd xor esi,esi
+0x17ff lea rdi,[rcx+rsi*1]
+0x1803 cmp rdi,rbp
+0x1806 jae 17f2
+0x1808 movzx edi,BYTE PTR [rax+rsi*1]
+0x180c test dil,dil
+0x180f je 1826
+0x1811 cmp rsi,0x62
+0x1815 ja 17f2
+0x1817 lea r8,[rsi+0x1]
+0x181b cmp BYTE PTR [rdx+rsi*1],dil
+0x181f mov rsi,r8
+0x1822 je 17ff
+0x1824 jmp 17f2
+
+Retained log checkpoint line 98706:
+R9=map_value(map=process_call_he,ks=4,vs=25632,off=9571,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))
+fp-200=scalar(smin=umin=umin32=9424,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+fp-216=9423
+R9 fixed offset - scan = 148 = 0x94 = 0x90 + 4
+Retained refusal window:
+99108: 13370: (57) r3 &= -15728641           ; R3=0x6690000000000000
+99109: 13371: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99110: 13372: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+99111: 13373: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99112: 13374: (57) r3 &= -251658241          ; R3=0x6690000000000000
+99113: 13375: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99114: 13376: (7a) *(u64 *)(r10 -56) = 0     ; R10=fp0 fp-56=0
+99115: 13377: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99116: 13378: (18) r4 = 0xffffff0fffffffff   ; R4=0xffffff0fffffffff
+99117: 13380: (5f) r3 &= r4                  ; R3=0x6690000000000000 R4=0xffffff0fffffffff
+99118: 13381: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99119: 13382: (7a) *(u64 *)(r10 -64) = 0     ; R10=fp0 fp-64=0
+99120: 13383: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99121: 13384: (18) r4 = 0xfffff0ffffffffff   ; R4=0xfffff0ffffffffff
+99122: 13386: (5f) r3 &= r4                  ; R3=0x6690000000000000 R4=0xfffff0ffffffffff
+99123: 13387: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99124: 13388: (7a) *(u64 *)(r10 -72) = 0     ; R10=fp0 fp-72=0
+99125: 13389: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99126: 13390: (18) r4 = 0xffff0fffffffffff   ; R4=0xffff0fffffffffff
+99127: 13392: (5f) r3 &= r4                  ; R3=0x6690000000000000 R4=0xffff0fffffffffff
+99128: 13393: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99129: 13394: (7a) *(u64 *)(r10 -80) = 0     ; R10=fp0 fp-80=0
+99130: 13395: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99131: 13396: (18) r4 = 0xfff0ffffffffffff   ; R4=0xfff0ffffffffffff
+99132: 13398: (5f) r3 &= r4                  ; R3=0x6690000000000000 R4=0xfff0ffffffffffff
+99133: 13399: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99134: 13400: (7a) *(u64 *)(r10 -88) = 0     ; R10=fp0 fp-88=0
+99135: 13401: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x6690000000000000 R10=fp0 fp-16=0x6690000000000000
+99136: 13402: (18) r4 = 0xff0fffffffffffff
+99137: BPF program is too large. Processed 16777217 insn
+99138: verification time 22760735 usec
+99139: stack depth 328
+99140: processed 16777217 insns (limit 16777216) max_states_per_insn 129 total_states 655765 peak_states 372053 mark_read 0
+99141: 
+
