@@ -1,0 +1,140 @@
+{
+  "before_head": "f1923b4161f763f6c581e5fef1f7e1d31e5a250b",
+  "proof_commits": [
+    "cfaa435c1ef99927b3e450d85256f166db01f552"
+  ],
+  "proof_lines": {
+    "added": 36,
+    "removed": 24
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "runs": {
+    "X86ProducerEntryReady": {
+      "start_head": "f1923b4161f763f6c581e5fef1f7e1d31e5a250b",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerEntryReady.lean": "bc5b45a32c8c9e95677b6b6aec0033a89e1ddd1ac14d50b31e4034cbe4640d19"
+      },
+      "source_patch_sha256": "90e8fb439f896d6ab7cde7933264d97b1f0a2bf91a486c21b9ab6f8bcd4500a7",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal52/lean/KProgFormal/ClightRefinement/X86ProducerEntryReady.olean",
+        "KProgFormal/ClightRefinement/X86ProducerEntryReady.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1927223,
+      "memory_cutoff": false,
+      "seconds": 4.97294807434082,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "f1923b4161f763f6c581e5fef1f7e1d31e5a250b"
+    },
+    "closure": {
+      "start_head": "f1923b4161f763f6c581e5fef1f7e1d31e5a250b",
+      "source_hashes": {
+        "/workspaces/repository/kprog/formal/results/m5-producer-ready-tagword-20261203/PublicQueries.lean": "b0357229ff56bf0c8f9a3f1b58e0468a88ca4b5b7dc755ee6aa61c6fab4626a7"
+      },
+      "source_patch_sha256": "90e8fb439f896d6ab7cde7933264d97b1f0a2bf91a486c21b9ab6f8bcd4500a7",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/repository/kprog/formal/results/m5-producer-ready-tagword-20261203/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1790548,
+      "memory_cutoff": false,
+      "seconds": 1.8536181449890137,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "f1923b4161f763f6c581e5fef1f7e1d31e5a250b"
+    }
+  },
+  "fresh_modules": [
+    "X86ProducerEntryReady"
+  ],
+  "closure_query_count": 2,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "complete_task": false,
+  "completed_step": "EntryReady shared tag-word derivation and preservation",
+  "build_overlay": "/var/tmp/kprog-tmp/formal52/lean",
+  "retained_overlay": "/var/tmp/kprog-tmp/formal51/lean",
+  "diff_review": "One proof module, +36/-24; runtime production +0/-0. EntryReady uses nineteen source locals, base row 9, return row 18 and seven ghost locals. The zero shared-word input of ContextSetup is derived from StackBasePrefix.tagWord and StackBaseProvider.shared_word. Original local separation and the combined setup/provider frame preserve this observation to the first PUSH. Result exposes shared_word. The kind6 and kind1 full-entry premises and all original readbacks, frames, access and frontier conclusions remain. No axiom is added.",
+  "boundary": "EntryReady builds from current source and both fresh public theorem axiom queries use its new artifact. Imports use the retained formal51 overlay and its predecessors. The full dependency scan, including the earlier 353 blocked modules, and the retained 1,317-query suite remain pending. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "next": "Compile the two direct EntryReady importers KProgFormal/ClightRefinement/X86ProducerPushCall.lean and X86ProducerSubCall.lean against /var/tmp/kprog-tmp/formal52/lean, then follow their downstream modules and resolve source failures before the full dependency scan and 1,317-query suite. These two source files still lack a noncomputable section. Start from this receipt run.py and compile.sh. The overlay links all retained formal51 artifacts; unlink only a target olean symlink before building its source. The original dependency scanner and query suite are coordinator/cx/formal16/topo-guarded.py and PublicQueries-final-source2.lean; adapt their import/output paths to the current overlay and keep raw logs on the PVC. Do not treat retained artifacts as a completed current-source scan.",
+  "external_blockers": [],
+  "failed_attempts": []
+}

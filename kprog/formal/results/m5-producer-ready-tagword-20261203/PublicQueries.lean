@@ -1,0 +1,6 @@
+import KProgFormal.ClightRefinement.X86ProducerEntryReady
+
+open KProgFormal.ClightRefinement
+
+#print axioms X86ProducerEntryReady.from_call_with_header
+#print axioms X86ProducerEntryReady.from_call
