@@ -1,0 +1,33 @@
+62: (79) r1 = *(u64 *)(r10 -56)       ; R1=2827 R10=fp0 fp-56=2827
+63: (57) r1 &= -16711681              ; R1=2827
+64: (47) r1 |= 720896                 ; R1=0xb0b0b
+65: (7b) *(u64 *)(r10 -56) = r1       ; R1=0xb0b0b R10=fp0 fp-56=0xb0b0b
+66: (79) r1 = *(u64 *)(r10 -104)      ; R1=scalar(id=3) R10=fp0 fp-104=scalar(id=3)
+67: (7b) *(u64 *)(r4 +216) = r1       ; R1=scalar(id=3) R4=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+68: (18) r1 = 0xffffffff00ffffff      ; R1=0xffffffff00ffffff
+70: (79) r2 = *(u64 *)(r10 -56)       ; R2=0xb0b0b R10=fp0 fp-56=0xb0b0b
+71: (5f) r2 &= r1                     ; R1=0xffffffff00ffffff R2=0xb0b0b
+72: (47) r2 |= 184549376              ; R2=0xb0b0b0b
+73: (7b) *(u64 *)(r10 -56) = r2       ; R2=0xb0b0b0b R10=fp0 fp-56=0xb0b0b0b
+74: (79) r1 = *(u64 *)(r10 -96)       ; R1=scalar(id=2) R10=fp0 fp-96=scalar(id=2)
+75: (7b) *(u64 *)(r4 +224) = r1       ; R1=scalar(id=2) R4=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+76: (18) r1 = 0xffffff00ffffffff      ; R1=0xffffff00ffffffff
+78: (79) r2 = *(u64 *)(r10 -56)       ; R2=0xb0b0b0b R10=fp0 fp-56=0xb0b0b0b
+79: (5f) r2 &= r1                     ; R1=0xffffff00ffffffff R2=0xb0b0b0b
+80: (18) r5 = 0xb00000000             ; R5=0xb00000000
+82: (4f) r2 |= r5                     ; R2=0xb0b0b0b0b R5=0xb00000000
+83: (7b) *(u64 *)(r10 -56) = r2       ; R2=0xb0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b
+84: (79) r1 = *(u64 *)(r10 -88)       ; R1=scalar(id=1) R10=fp0 fp-88=scalar(id=1)
+85: (7b) *(u64 *)(r4 +232) = r1       ; R1=scalar(id=1) R4=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+86: (18) r1 = 0xffff00ffffffffff      ; R1=0xffff00ffffffffff
+88: (79) r2 = *(u64 *)(r10 -56)       ; R2=0xb0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b
+89: (bf) r0 = r2                      ; R0=0xb0b0b0b0b R2=0xb0b0b0b0b
+90: (5f) r0 &= r1                     ; R0=0xb0b0b0b0b R1=0xffff00ffffffffff
+91: (18) r1 = 0xb0000000000           ; R1=0xb0000000000
+93: (4f) r0 |= r1                     ; R0=0xb0b0b0b0b0b R1=0xb0000000000
+94: (7b) *(u64 *)(r10 -56) = r0       ; R0=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b
+95: (79) r1 = *(u64 *)(r3 +168)
+access beyond struct (anon) at off 0 size 8
+verification time 1165 usec
+stack depth 128
+processed 85 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

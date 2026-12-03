@@ -1,0 +1,26 @@
+{
+  "post": "post-nYtus7",
+  "B": "B146",
+  "error": "R1 offset is outside of the packet",
+  "frames": "LBB0_8\n/var/tmp/kprog-tmp/amisc/arm64_qemu_corpus_19700101_000003_297251-post-nYtus7/cache/.build-dab49b234622cb9dfe36da531ed0389950ac5e29b9c4a97432f00fe38a8a3d05-tezgexro/generated/trusted_arm64.bpf.c:176\n",
+  "P": "/* 0x5c: ldrh w28, [x8, #12] */",
+  "source_line": 176
+}
+167: arm64_l_54:
+168: 	/* 0x54: ldrh w28, [x19, #180] */
+169: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X28, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 180ULL);
+170: 	goto arm64_l_58;
+171: arm64_l_58:
+172: 	/* 0x58: b 60 <cil_to_netdev+0x60> */
+173: 	ARM64_SIM_A64_JMP(0x58, 0x60, arm64_l_60);
+174: arm64_l_5c:
+175: 	/* 0x5c: ldrh w28, [x8, #12] */
+176: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X28, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 12ULL);
+177: 	goto arm64_l_60;
+178: arm64_l_60:
+179: 	/* 0x60: str wzr, [x19, #48] */
+180: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X19, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);
+181: arm64_l_64:
+182: 	/* 0x64: adrp x27, 0 <__config_tracing_ip_option_type> */
+183: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADRP_GOT, ARM64_X27, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, ((__u64)(long)__config_tracing_ip_option_type));
+184: arm64_l_68:

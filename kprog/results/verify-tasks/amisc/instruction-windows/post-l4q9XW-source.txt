@@ -1,0 +1,26 @@
+{
+  "post": "post-l4q9XW",
+  "B": "B95",
+  "error": "access beyond struct (anon) at off 0 size 8",
+  "frames": "LBB0_1\n/var/tmp/kprog-tmp/amisc/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/cache/.build-769b887b4efa9485c11638d09cb260b6cc19f764a0155d68bd6a904c1cade4a0-fyowb1co/generated/trusted_arm64.bpf.c:152\n",
+  "P": "/* 0x28: ldr x0, [x0, #168] */",
+  "source_line": 152
+}
+143: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 208ULL);
+144: arm64_l_20:
+145: 	/* 0x20: stp x20, x19, [sp, #224] */
+146: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X20, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 224ULL);
+147: arm64_l_24:
+148: 	/* 0x24: mov x19, x0 */
+149: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X19, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);
+150: arm64_l_28:
+151: 	/* 0x28: ldr x0, [x0, #168] */
+152: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X0, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 168ULL);
+153: 	goto arm64_l_2c;
+154: arm64_l_2c:
+155: 	/* 0x2c: cbz x0, 70 <cgroup_skb_ingress+0x70> */
+156: 	ARM64_SIM_A64_CBZ(ARM64_X0, 0x2c, 0x70, arm64_l_70);
+157: arm64_l_30:
+158: 	/* 0x30: bl 0 <bpf_sk_fullsock> */
+159: 	ARM64_SIM_A64_LINK(0x34ULL);
+160: 	ARM64_SIM_BPF_CALL_bpf_sk_fullsock();

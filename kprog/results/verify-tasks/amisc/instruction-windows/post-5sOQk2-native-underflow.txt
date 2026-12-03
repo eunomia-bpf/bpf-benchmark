@@ -1,0 +1,25 @@
+/* 0x4c0: b 52c <generic_kprobe_process_filter+0x52c> */
+/* 0x4c4: add x0, sp, #0x60 */
+/* 0x4c8: mov w1, #0x8 */
+/* 0x4cc: bl 0 <bpf_probe_read_user> */
+/* 0x4d0: ldr x8, [sp, #96] */
+/* 0x4d4: cmp x8, x24; 0x4d8: b.ne 4ec <generic_kprobe_process_filter+0x4ec> */
+/* 0x4dc: b 52c <generic_kprobe_process_filter+0x52c> */
+/* 0x4e0: mov x8, xzr */
+/* 0x4e4: cmp xzr, x24; 0x4e8: b.eq 52c <generic_kprobe_process_filter+0x52c> */
+/* 0x4ec: ldr w8, [x29, #1360] */
+/* 0x4f0: sub w24, w8, #0xa */
+/* 0x4f4: cmp w8, #0x9 */
+/* 0x4f8: str w24, [x29, #1360] */
+/* 0x4fc: b.gt 510 <generic_kprobe_process_filter+0x510> */
+/* 0x500: mov w8, #0xffffffdc */
+/* 0x504: mov x23, x25 */
+/* 0x508: str w8, [x29, #1364] */
+/* 0x50c: b 9f8 <generic_kprobe_process_filter+0x9f8> */
+/* 0x510: mov w8, #0x2964 */
+/* 0x514: add x25, x23, #0xff6 */
+/* 0x518: strh w8, [x23, #4094] */
+/* 0x51c: adrp x8, 0 <generic_kprobe_process_filter> */
+/* 0x520: add x8, x8, #0x0 */
+/* 0x524: ldr x8, [x8] */
+/* 0x528: str x8, [x25] */

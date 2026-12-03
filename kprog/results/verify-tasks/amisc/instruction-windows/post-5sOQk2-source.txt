@@ -1,0 +1,26 @@
+{
+  "post": "post-5sOQk2",
+  "B": "B5078",
+  "error": "math between map_value pointer and 4294967168 is not allowed",
+  "frames": "LBB_END0_1193\n/var/tmp/kprog-tmp/amisc/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-9b486c9bbd55b08c116147b6efa2fd6fd13cdc5cfbf2ef09005289b79092beaf-dueq2auq/generated/trusted_arm64.bpf.c:2368\n",
+  "P": "/* 0xaf8: adds x2, x23, x19 */",
+  "source_line": 2368
+}
+2359: 	goto arm64_l_af0;
+2360: arm64_l_af0:
+2361: 	/* 0xaf0: strb w8, [x22, w9, uxtw] */
+2362: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X22, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);
+2363: arm64_l_af4:
+2364: 	/* 0xaf4: mov w8, #0x6390 */
+2365: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 25488ULL);
+2366: arm64_l_af8:
+2367: 	/* 0xaf8: adds x2, x23, x19 */
+2368: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);
+2369: arm64_l_afc:
+2370: 	/* 0xafc: add x0, x20, x8 */
+2371: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X0, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);
+2372: arm64_l_b00:
+2373: 	/* 0xb00: b.pl b18 <generic_kprobe_process_filter+0xb18> */
+2374: 	ARM64_SIM_A64_JCC(ARM64_COND_PL, 0xb00, 0xb18, arm64_l_b18);
+2375: arm64_l_b04:
+2376: 	/* 0xb04: tbz x2, #63, b28 <generic_kprobe_process_filter+0xb28> */

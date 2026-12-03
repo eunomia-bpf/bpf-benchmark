@@ -1,0 +1,33 @@
+4548: (05) goto pc+11
+4560: (bf) r2 = r9                    ; R2=254 R9=254
+4561: (67) r2 <<= 32                  ; R2=0xfe00000000
+4562: (77) r2 >>= 32                  ; R2=254
+4563: (bc) w1 = w7                    ; R1=6 R7=6
+4564: (54) w1 &= 255                  ; R1=6
+4565: (16) if w1 == 0x4 goto pc+13    ; R1=6
+4566: (26) if w1 > 0x6 goto pc+4      ; R1=6
+4567: (b4) w3 = 1                     ; R3=1
+4568: (6c) w3 <<= w1                  ; R1=6 R3=64
+4569: (54) w3 &= 108                  ; R3=64
+4570: (56) if w3 != 0x0 goto pc+8     ; R3=64
+4579: (56) if w1 != 0x4 goto pc+12    ; R1=6
+4592: (bf) r1 = r8                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R8=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)
+4593: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254
+4594: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+4595: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+4596: (67) r9 <<= 32                  ; R9=0xfe00000000
+4597: (77) r9 >>= 32                  ; R9=254
+4598: (79) r2 = *(u64 *)(r10 -152)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-152=map_value(map=process_call_he,ks=4,vs=25632,off=25232)
+4599: (0f) r2 += r9                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R9=254
+4600: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)
+4601: (05) goto pc+462
+5064: (54) w7 &= 255                  ; R7=6
+5065: (56) if w7 != 0x4 goto pc+6     ; R7=6
+5072: (79) r2 = *(u64 *)(r10 -144)    ; R2=127 R10=fp0 fp-144=127
+5073: (79) r3 = *(u64 *)(r10 -160)    ; R3=0xffffff80 R10=fp0 fp-160=0xffffff80
+5074: (56) if w7 != 0xa goto pc+3     ; R7=6
+5078: (0f) r8 += r3
+math between map_value pointer and 4294967168 is not allowed
+verification time 6035 usec
+stack depth 272
+processed 6830 insns (limit 16777216) max_states_per_insn 4 total_states 182 peak_states 182 mark_read 0

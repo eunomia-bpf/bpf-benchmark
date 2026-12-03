@@ -1,0 +1,11 @@
+# Result
+
+Production: original commit 04df6cce8d, preserve preloaded packet data through entry head-length guards; 2 added / 1 deleted production lines. Receipt c785b0149e records the initial verdicts; this completion adds final comparisons, instruction evidence and candidate results. The task is ready for wt.sh land amisc.
+
+Fresh-original-master B accepted counts: Cilium 0/1 -> 1/1; OTel 1/1 -> 1/1; Tetragon 1/3 -> 1/3; Tracee 0/3 -> 0/3. Retained pre-task accepted counts stay 3/8. Final eight B objects all match previously checked retained objects; no final-generation load was repeated. Three accepted requests remain accepted.
+
+Tracee post-Xpuai5 and post-l4q9XW: P-side, 0x28 ldr x0,[x0,#168], eight bytes over a four-byte physical skb union. P remains frozen. Tetragon post-5sOQk2 and post-Z9ztjU: cause pending at P 0xaf8 and 0x7c8 adds; record pointer-plus-4294967168 refusal and trace native offset/flags next. Tracee post-H1lcV9: candidate still reaches the analysis instruction limit; the latest candidate refusal B42707 maps P 0x2a20 strb in its inline copy loop.
+
+Exact next step: implement a faithful shape for post-H1lcV9's inline copy loop P 0x2a0c-0x2a28, beginning with /workspaces/kprog-raw/amisc/post-H1lcV9-round3-source.txt, post-H1lcV9-round3-refusal.txt and deferred-loop-shaping.patch. Source entry points: kprog/formal/c/VerifierLoopShaping.h and kprog/arm64/arm64_sim_local_bpf.h. Generate with the next task worktree, compare to /workspaces/kprog-raw/amisc/fill-gen/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o, and load a different B once. Trace Tetragon separately from post-5sOQk2-source.txt, post-Z9ztjU-source.txt and the respective native-underflow.txt windows; do not infer a P-side classification from the earlier sub alone.
+
+Background generation and checker loads: none running after final generation and the round3-first guest shutdown. Existing task HTTP transfer servers PID 2904372 and 2919183 were inherited and left in place. All run artifacts and the deferred patch remain on the PVC. Task closure boundary: packet regression fixed; two frozen-P refusals classified; three unresolved requests handed off after transport interruptions. No timings, P changes or checker changes.

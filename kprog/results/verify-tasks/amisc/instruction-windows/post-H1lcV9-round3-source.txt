@@ -1,0 +1,26 @@
+{
+  "post": "post-H1lcV9",
+  "B": "B42707",
+  "error": "BPF program is too large. Processed 16777217 insn",
+  "frames": "LBB_END0_6245\n/var/tmp/kprog-tmp/amisc-fill/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-486ee1c50b05f467da93221679b0363951d581602442062f046c6cdda970c85c-rxn9agaf/generated/trusted_arm64.bpf.c:8970\n",
+  "P": "/* 0x2a20: strb w16, [x8, x11] */",
+  "source_line": 8970
+}
+8961: arm64_l_2a18:
+8962: 	/* 0x2a18: ldrb w16, [x9, x11] */
+8963: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X16, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);
+8964: 	goto arm64_l_2a1c;
+8965: arm64_l_2a1c:
+8966: 	/* 0x2a1c: tst w16, #0xff */
+8967: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);
+8968: arm64_l_2a20:
+8969: 	/* 0x2a20: strb w16, [x8, x11] */
+8970: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X16, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);
+8971: arm64_l_2a24:
+8972: 	/* 0x2a24: mov x11, x15 */
+8973: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X11, ARM64_X15, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);
+8974: arm64_l_2a28:
+8975: 	/* 0x2a28: b.ne 2a0c <trace_fd_install+0x2a0c> */
+8976: 	ARM64_SIM_A64_JCC(ARM64_COND_NE, 0x2a28, 0x2a0c, arm64_l_2a0c);
+8977: arm64_l_2a2c:
+8978: 	/* 0x2a2c: mov w13, w15 */

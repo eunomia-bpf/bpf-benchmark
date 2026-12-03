@@ -1,0 +1,25 @@
+/* 0x190: b 1fc <execve_send+0x1fc> */
+/* 0x194: add x0, sp, #0x20 */
+/* 0x198: mov w1, #0x8 */
+/* 0x19c: bl 0 <bpf_probe_read_user> */
+/* 0x1a0: ldr x8, [sp, #32] */
+/* 0x1a4: cmp x8, x24; 0x1a8: b.ne 1bc <execve_send+0x1bc> */
+/* 0x1ac: b 1fc <execve_send+0x1fc> */
+/* 0x1b0: mov x8, xzr */
+/* 0x1b4: cmp xzr, x24; 0x1b8: b.eq 1fc <execve_send+0x1fc> */
+/* 0x1bc: ldr w8, [x20, #6208] */
+/* 0x1c0: sub w24, w8, #0xa */
+/* 0x1c4: cmp w8, #0x9 */
+/* 0x1c8: str w24, [x20, #6208] */
+/* 0x1cc: b.gt 1e0 <execve_send+0x1e0> */
+/* 0x1d0: mov w8, #0xffffffdc */
+/* 0x1d4: mov x23, x25 */
+/* 0x1d8: str w8, [x20, #6212] */
+/* 0x1dc: b 6c8 <execve_send+0x6c8> */
+/* 0x1e0: mov w8, #0x2964 */
+/* 0x1e4: add x25, x23, #0xff6 */
+/* 0x1e8: strh w8, [x23, #4094] */
+/* 0x1ec: adrp x8, 0 <execve_send> */
+/* 0x1f0: add x8, x8, #0x0 */
+/* 0x1f4: ldr x8, [x8] */
+/* 0x1f8: str x8, [x25] */
