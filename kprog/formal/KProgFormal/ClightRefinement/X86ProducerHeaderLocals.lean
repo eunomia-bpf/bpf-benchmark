@@ -15,13 +15,13 @@ structure Local (ce : CC.CompositeEnv) (before : CC.Mem) (name : CC.Ident) (ty :
 
 abbrev HeaderLocal (ce : CC.CompositeEnv) (before : CC.Mem) :=
   Local ce before X86_program_profile_bpf.___x86_inline_bindings headerType
-abbrev SourceLocal (ce : CC.CompositeEnv) (before : CC.Mem) (i : Fin 24) :=
+abbrev SourceLocal (ce : CC.CompositeEnv) (before : CC.Mem) (i : Fin 19) :=
   Local ce before (localName i) (localType i)
 
 private theorem declarations :
     CC.listNorepet (CC.varNames producer.fn_vars) ∧
     (X86_program_profile_bpf.___x86_inline_bindings, headerType) ∈ producer.fn_vars ∧
-    ∀ i : Fin 24, (localName i, localType i) ∈ producer.fn_vars ∧
+    ∀ i : Fin 19, (localName i, localType i) ∈ producer.fn_vars ∧
       localName i ≠ X86_program_profile_bpf.___x86_inline_bindings := by decide +kernel
 
 private theorem local_storage (ce : CC.CompositeEnv) (before : CC.Mem) (name : CC.Ident) (ty : CC.Ty)
@@ -37,13 +37,13 @@ private theorem local_storage (ce : CC.CompositeEnv) (before : CC.Mem) (name : C
 theorem header_local (ce : CC.CompositeEnv) (before : CC.Mem) : Nonempty (HeaderLocal ce before) :=
   local_storage ce before _ _ declarations.2.1
 
-/-- Every actual source object for the 24 header-pointer stores is allocated
+/-- Every actual source object for the 19 header-pointer stores is allocated
 with its original type and full declared-range Freeable rights. -/
-theorem source_local (ce : CC.CompositeEnv) (before : CC.Mem) (i : Fin 24) : Nonempty (SourceLocal ce before i) :=
+theorem source_local (ce : CC.CompositeEnv) (before : CC.Mem) (i : Fin 19) : Nonempty (SourceLocal ce before i) :=
   local_storage ce before _ _ (declarations.2.2 i).1
 
 /-- Distinct original local names derive source/header block separation. -/
-theorem source_separate (ce : CC.CompositeEnv) (before : CC.Mem) (i : Fin 24)
+theorem source_separate (ce : CC.CompositeEnv) (before : CC.Mem) (i : Fin 19)
     (entry : HeaderLocal ce before) (source : SourceLocal ce before i) : source.block ≠ entry.block := by
   have allocated : CC.AllocVariables ce CC.emptyEnv before producer.fn_vars
       (allocation ce before).1 (allocation ce before).2 :=
