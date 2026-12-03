@@ -1,0 +1,23 @@
+P0x1467: test r10, r10
+P0x146a: jns 192d <trace_fd_install+0x192d>
+P0x1470: mov QWORD PTR [rsp+0x20], rcx
+P0x1475: mov rcx, rbx
+P0x1478: lea r11d, [r9-0x1]
+P0x147c: xor ebx, ebx
+P0x147e: cmp r11, rbx
+P0x1481: je 14eb <trace_fd_install+0x14eb>
+P0x1483: lea r12, [rbx+0x1]
+P0x1487: mov r15, rbp
+P0x148a: movzx ebp, BYTE PTR [r10+rbx*1]
+P0x148f: mov BYTE PTR [rdi+rbx*1], bpl
+P0x1493: mov rbx, r12
+P0x1496: test bpl, bpl
+P0x1499: mov rbp, r15
+P0x149c: jne 147e <trace_fd_install+0x147e>
+P0x149e: mov r9d, r12d
+P0x1bc1: mov rsi, QWORD PTR [rax]
+P0x1bc4: jmp 1bea <trace_fd_install+0x1bea>
+P0x1bc6: xor esi, esi
+P0x1bc8: jmp 1bea <trace_fd_install+0x1bea>
+P0x1bca: mov BYTE PTR [rdi+r10*1], 0x0
+P0x1bcf: cmp r9d, 0x2

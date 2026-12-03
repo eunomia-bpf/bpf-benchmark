@@ -1,0 +1,36 @@
+  127605:	r2 = *(u64 *)(r10 - 0x188)
+  127606:	r2 <<= 0x20
+  127607:	r2 >>= 0x20
+; /var/tmp/kprog-tmp/xmisc12/bounded-index/x86_kvm_corpus_20261201_143829_608812-post-xphN8u/cache/.build-9d54a1fb3c2ba5223df4831286b3a5b8237c58ce829954635c97aa2909e97c1e-jik_vb4l/generated/trusted_x86.bpf.c:10789
+  127608:	w2 &= 0xff
+  127609:	r1 = *(u64 *)(r10 - 0xf8)
+  127610:	if w2 != 0x4 goto +0x5 <LBB0_31195>
+  127611:	r1 = 0x0 ll
+  127613:	r1 += 0xd8
+  127614:	r3 = *(u64 *)(r10 - 0xf8)
+  127615:	r1 += r3
+
+00000000000f9400 <LBB0_31195>:
+; LBB0_31195():
+; /var/tmp/kprog-tmp/xmisc12/bounded-index/x86_kvm_corpus_20261201_143829_608812-post-xphN8u/cache/.build-9d54a1fb3c2ba5223df4831286b3a5b8237c58ce829954635c97aa2909e97c1e-jik_vb4l/generated/trusted_x86.bpf.c:10789
+  127616:	r1 += r4
+  127617:	if w2 != 0x4 goto +0xb3 <LBB0_31280>
+  127618:	r7 = r4
+; /var/tmp/kprog-tmp/xmisc12/bounded-index/x86_kvm_corpus_20261201_143829_608812-post-xphN8u/cache/.build-9d54a1fb3c2ba5223df4831286b3a5b8237c58ce829954635c97aa2909e97c1e-jik_vb4l/generated/trusted_x86.bpf.c:10789
+  127619:	r2 = r4
+  127620:	r3 = *(u64 *)(r10 - 0xf8)
+  127621:	r2 += r3
+  127622:	r3 = r2
+  127623:	r3 += 0xd9
+  127624:	r2 += 0xd8
+  127625:	r2 s>>= 0x3
+  127626:	if r2 == 0x1 goto +0x2 <LBB0_31199>
+  127627:	if r3 s< 0x9 goto +0x5 <LBB0_31200>
+  127628:	if r2 s> 0x0 goto +0x4 <LBB0_31200>
+
+00000000000f9468 <LBB0_31199>:
+; LBB0_31199():
+; /var/tmp/kprog-tmp/xmisc12/bounded-index/x86_kvm_corpus_20261201_143829_608812-post-xphN8u/cache/.build-9d54a1fb3c2ba5223df4831286b3a5b8237c58ce829954635c97aa2909e97c1e-jik_vb4l/generated/trusted_x86.bpf.c:10789
+  127629:	r4 = *(u64 *)(r10 - 0x18)
+  127630:	r4 &= -0xf1
+  127631:	*(u64 *)(r10 - 0x18) = r4
