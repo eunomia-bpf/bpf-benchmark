@@ -1,6 +1,6 @@
 # Tracee per-request compiler shaping
 
-Current landed result: Tracee named cohort **0/2 -> 1/2 accepted**, zero losses, production head `9625c72d61`. The recovery section below records the source and each verdict.
+Current landed result: Tracee named cohort **0/2 -> 2/2 accepted**, zero losses, production head `11d009c7e8`. The latest step advances **1/2 -> 2/2**. The sections below retain each source and verdict.
 
 Earlier tested, unlanded candidate cohort: Tracee **0/2 -> 1/2 accepted**, zero accepted requests lost. These counts cover the two named requests; application totals come from the coordinator census.
 
@@ -43,3 +43,20 @@ The store-arm candidate was retained as a separate generation. Its source overri
 Validation: operand and external-entry matcher checks; 288 byte-copy cases; 44 recovered-read cases; 169 packed-tag invalidation combinations; 128 recovery/stack-offset cases; 468 tagged-store order cases. Each distinct B was loaded once; canonical equality retained the existing verdict. Loads use kprog/verify commit 2bd897813666ac8b475ef08c9d874681cc8c03e8, with shared loader hashes retained in the raw run directory. Native-object hashes agree across candidates.
 
 Raw data: /workspaces/kprog-raw/xbig/xbig7/. No generation or load remains running.
+
+## Stack-fact invalidation compaction on 2026-12-03
+
+Tracee named cohort: **1/2 -> 2/2 accepted**, zero losses. Production `11d009c7e8` has +5/-5 lines in pass 2. Tested source: `871cdc446c`; landing also includes an independent arm64-only range fix. The changed header is byte-identical before and after landing.
+
+| Request | Before | After | B slots before | B slots after | Processed | Stack |
+|---|---|---|---:|---:|---:|---:|
+| post-rPCXXl | accepted | accepted | 69641 | 66777 | 1009521 | 480 |
+| post-lWi6aF | refused at B1357232 | accepted | 1392050 | 904548 | 13735398 | 432 |
+
+The retained refusal maps to native P0x2e54, `mov BYTE PTR [rdx+0x58],cl`, with event_data_map value size 32,536 and offset 88. B248877 jumps to B1357229, followed by the tag reload and dispatch at B1357230-B1357232. The checker predecessor-history field has 20 bits (`include/linux/bpf_verifier.h:351`); the retained B has 1,392,050 slots. The compacted B has 904,548 slots.
+
+Pass 2 assigns each invalidated private cell its empty tag and zero representative directly. Initialization, saves and invalidation maintain a zero representative for a scalar tag. The assignment preserves this invariant and removes the per-cell tag branch. This follows design.md verification: specialize the faithful interpreter to P before stock checking. Both native proof objects are byte-identical to their retained predecessors.
+
+Validation: 169 packed-tag combinations preserve invalidation, repeated clearing and adjacent cells. Both canonical comparisons differ; neither candidate matches the 30 retained objects examined. Each changed B was loaded once with kprog/verify commit `508fd438b1`. `xbig8/programs.json` records generation, comparison and load identities; the accepted logs are retained beside it.
+
+Raw output: `/workspaces/kprog-raw/xbig/xbig8/`. Generation and loads are complete. The worktree landed and was removed. The coordinator census can consume these task verdicts and start later comparisons from the B paths in `xbig8/programs.json`.

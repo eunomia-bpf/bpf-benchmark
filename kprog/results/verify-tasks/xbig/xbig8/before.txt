@@ -1,0 +1,8 @@
+Tracee named cohort before: 1/2 accepted, zero losses to preserve.
+post-rPCXXl: accepted, 1017513 processed, stack 488, 69641 B slots.
+post-lWi6aF: refused, B1357232, backtracking idx -1, 9088 processed, stack 392, 1392050 B slots.
+Retained source: 27bf76c37b, canonically identical final store-arm generation retained under xbig7/store.
+B1357229 is byte store; B1357230 loads u32 tag from fp-264; B1357231 masks 255; B1357232 dispatches tag !=4.
+B store maps to P0x2e54: mov BYTE PTR [rdx+0x58],cl. Checker map event_data_map value size 32536 offset 88.
+The generated program has 1392050 slots; predecessor history prev_idx in include/linux/bpf_verifier.h:351 has 20 bits.
+Candidate reduces private invalidation branching and preserves empty-cell values, native writes and the checker.
