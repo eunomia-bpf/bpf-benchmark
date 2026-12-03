@@ -1,0 +1,42 @@
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    4ab8: aa1f03e8     	mov	x8, xzr
+    4abc: 9100630c     	add	x12, x24, #0x18
+    4ac0: b6f8006c     	tbz	x12, #0x3f, 0x4acc <trace_ret_kernel_write_tail+0x4acc>
+    4ac4: f940018e     	ldr	x14, [x12]
+    4ac8: 14000002     	b	0x4ad0 <trace_ret_kernel_write_tail+0x4ad0>
+    4acc: aa1f03ee     	mov	x14, xzr
+    4ad0: eb08031f     	cmp	x24, x8
+    4ad4: 54000100     	b.eq	0x4af4 <trace_ret_kernel_write_tail+0x4af4>
+    4ad8: eb0e031f     	cmp	x24, x14
+    4adc: 540000c0     	b.eq	0x4af4 <trace_ret_kernel_write_tail+0x4af4>
+    4ae0: 9100830c     	add	x12, x24, #0x20
+    4ae4: b6f8018c     	tbz	x12, #0x3f, 0x4b14 <trace_ret_kernel_write_tail+0x4b14>
+    4ae8: f9400188     	ldr	x8, [x12]
+    4aec: f940058c     	ldr	x12, [x12, #0x8]
+    4af0: 1400000b     	b	0x4b1c <trace_ret_kernel_write_tail+0x4b1c>
+    4af4: eb08031f     	cmp	x24, x8
+    4af8: 54000a41     	b.ne	0x4c40 <trace_ret_kernel_write_tail+0x4c40>
+    4afc: eb0b013f     	cmp	x9, x11
+    4b00: 54000a00     	b.eq	0x4c40 <trace_ret_kernel_write_tail+0x4c40>
+    4b04: 91006128     	add	x8, x9, #0x18
+    4b08: b6f80388     	tbz	x8, #0x3f, 0x4b78 <trace_ret_kernel_write_tail+0x4b78>
+    4b0c: f940010e     	ldr	x14, [x8]
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    4c68: eb0801df     	cmp	x14, x8
+    4c6c: 54000100     	b.eq	0x4c8c <trace_ret_kernel_write_tail+0x4c8c>
+    4c70: eb0c01df     	cmp	x14, x12
+    4c74: 540000c0     	b.eq	0x4c8c <trace_ret_kernel_write_tail+0x4c8c>
+    4c78: 910081c9     	add	x9, x14, #0x20
+    4c7c: b6f80189     	tbz	x9, #0x3f, 0x4cac <trace_ret_kernel_write_tail+0x4cac>
+    4c80: f9400128     	ldr	x8, [x9]
+    4c84: f9400529     	ldr	x9, [x9, #0x8]

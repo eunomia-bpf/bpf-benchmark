@@ -1,0 +1,43 @@
+  br label %6483
+
+6483:                                             ; preds = %6479, %6245, %6241
+; 30429 = MemoryPhi({%6241,4248},{%6245,4249},{%6479,30374})
+  %6484 = phi i64 [ %6242, %6245 ], [ %6482, %6479 ], [ %6242, %6241 ]
+; 4301 = MemoryDef(30429)->30429 - clobbered by 30429 = MemoryPhi({%6241,4248},{%6245,4249},{%6479,30374})
+  %6485 = call ptr asm sideeffect "", "=r,0"(ptr %1029) #5, !srcloc !3898
+  %6486 = icmp eq ptr %6485, null
+  br i1 %6486, label %6490, label %6487
+
+6487:                                             ; preds = %6483
+  %6488 = call i1 @llvm.bpf.passthrough.i1.i1(i32 512, i1 true)
+; 4302 = MemoryDef(4301)->4301 - clobbered by 4301 = MemoryDef(30429)->30429
+  %6489 = call i64 asm sideeffect "$0 = *(u64 *)($1 + $2)", "=r,r,i,~{memory}"(ptr %1029, i64 32496) #5, !srcloc !3899
+  br label %6490
+
+6490:                                             ; preds = %6487, %6483
+; 30464 = MemoryPhi({%6483,4301},{%6487,4302})
+  %6491 = phi i64 [ %6489, %6487 ], [ 0, %6483 ]
+; 4303 = MemoryDef(30464)->30464 - clobbered by 30464 = MemoryPhi({%6483,4301},{%6487,4302})
+  %6492 = call ptr asm sideeffect "", "=r,0"(ptr %1029) #5, !srcloc !3900
+  %6493 = icmp eq ptr %6492, null
+  br i1 %6493, label %6497, label %6494
+
+6494:                                             ; preds = %6490
+  %6495 = call i1 @llvm.bpf.passthrough.i1.i1(i32 514, i1 true)
+; 4304 = MemoryDef(4303)->4303 - clobbered by 4303 = MemoryDef(30464)->30464
+  %6496 = call i64 asm sideeffect "$0 = *(u64 *)($1 + $2)", "=r,r,i,~{memory}"(ptr %1029, i64 128) #5, !srcloc !3901
+  br label %6497
+
+6497:                                             ; preds = %6494, %6490
+; 30447 = MemoryPhi({%6490,4303},{%6494,4304})
+  %6498 = phi i64 [ %6496, %6494 ], [ 0, %6490 ]
+  %6499 = and i64 %6491, %6484
+; 4305 = MemoryDef(30447)->30447 - clobbered by 30447 = MemoryPhi({%6490,4303},{%6494,4304})
+  %6500 = load volatile i64, ptr getelementptr inbounds (%union.anon, ptr @__a64_stack, i64 0, i32 0, i64 5), align 8, !tbaa !106
+; MemoryUse(30447) - clobbered by 30447 = MemoryPhi({%6490,4303},{%6494,4304})
+  %6501 = load i64, ptr %27, align 8, !tbaa !106
+  %6502 = and i64 %6501, 280375465082880
+  %6503 = icmp eq i64 %6502, 12094627905536
+  %6504 = call i1 @llvm.bpf.passthrough.i1.i1(i32 516, i1 %6503)
+  %6505 = freeze i1 %6504
+  %6506 = lshr i64 %6501, 40
