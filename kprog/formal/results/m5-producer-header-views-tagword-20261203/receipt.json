@@ -1,0 +1,150 @@
+{
+  "before_head": "573e3a5ed10469fcd49951b6ce97d4401b8d1f28",
+  "proof_commit": "0b1a0aeccec81c89ee66b09fa0c2299d80b33226",
+  "production_commit": null,
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_lines": {
+    "added": 37,
+    "removed": 25
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations; full dependency scan pending",
+  "compiled_modules": [
+    "X86ProducerHeaderViews"
+  ],
+  "compiler_receipts": {
+    "X86ProducerHeaderViews": {
+      "start_head": "573e3a5ed10469fcd49951b6ce97d4401b8d1f28",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean": "d1b42da02bee97eac6db04e90439f66f19689669747b8c22f06f036d22fafd18"
+      },
+      "source_patch_sha256": "ac23baabf08ebc7f66e280fd9b5753d10afa02a7ac87f9f5edb2ee8a8a1546c3",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        "/var/tmp/kprog-tmp/formal35/lean/KProgFormal/ClightRefinement/X86ProducerHeaderViews.olean",
+        "KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1893264,
+      "memory_cutoff": false,
+      "seconds": 3.0183658599853516,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "573e3a5ed10469fcd49951b6ce97d4401b8d1f28"
+    }
+  },
+  "queries": {
+    "start_head": "573e3a5ed10469fcd49951b6ce97d4401b8d1f28",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal35/PublicQueries.lean": "e3e663c0d16e45376d33d286aa1f477b23c3a69dda70036247c79334817302db"
+    },
+    "source_patch_sha256": "ac23baabf08ebc7f66e280fd9b5753d10afa02a7ac87f9f5edb2ee8a8a1546c3",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal35/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1782766,
+    "memory_cutoff": false,
+    "seconds": 2.433917284011841,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "573e3a5ed10469fcd49951b6ce97d4401b8d1f28"
+  },
+  "closure_query_count": 10,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "closure_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem"
+  ],
+  "new_axioms": 0,
+  "source_cut_boundary": "The numeric shared-word read is an explicit new source-cut premise in both exported view theorems. Their start memory is arbitrary except for access equality, so those 19 header-pointer stores cannot establish initialized numeric data. This step proves preservation of that read. Its derivation from the earlier volatile initializer and composition through the intervening prefix remain open. No whole-producer initialization theorem is claimed.",
+  "stock_verifier_loads": 0,
+  "verification_tool_commit_used": null,
+  "timing_runs": 0,
+  "full_scan_rerun": false,
+  "retained_1317_query_suite_rerun": false,
+  "complete_task": false,
+  "completed_step": "producer header views migration with explicit shared-word read at source cut",
+  "next": "Start at kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderComplete.lean: migrate Fin 24 to the actual Fin 19 source rows and the 72-transition header component to 57, pass the explicit tagWord source-cut premise into initialized_views_with_reads, preserve View.words across context stores using source/header separation, and use X86CallFrameClearWord.pointerOffset for the six pointer rows. Then derive this tagWord premise from the actual preceding volatile initializer by migrating X86ProducerGhostSource.lean, X86ProducerGhostStore.lean and X86ProducerGhostInitialize.lean and carrying its read across the provider/setup prefix. Continue downstream drafts, full dependency scan and the retained 1,317-query suite. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "external_blockers": [],
+  "remaining_proof_blockers": [
+    "HeaderComplete and downstream migration",
+    "derive numeric tag-word read from preceding volatile initialization and preserve it to headerStart"
+  ],
+  "build_overlay": "/var/tmp/kprog-tmp/formal35/lean",
+  "prerequisite_artifacts": "symlink overlay from formal34; HeaderViews freshly compiled from current source",
+  "parent_handoff": "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal34/result.md",
+  "diff_review": "proof-only scope; actual row types, offsets, transition count and allocation rights retained; numeric read premise explicit; no new declarations"
+}

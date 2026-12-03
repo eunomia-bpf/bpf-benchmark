@@ -1,0 +1,13 @@
+KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean:8:12: warning: Variable name `slot` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _slot
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean:136:6: error: Type mismatch: After simplification, term
+  reads (tagRow slot)
+ has type
+  @Eq (Option CC.Val) (CC.Mem.load CC.Mptr after entry.block (8 * ↑↑(tagRow slot)))
+    (some (CC.Val.Vptr (sources (tagRow slot)).block 0))
+but is expected to have type
+  @Eq (Option CC.Val) (CC.Mem.load CC.Mptr after entry.block 64) (some (CC.Val.Vptr (sources (tagRow slot)).block 0))
