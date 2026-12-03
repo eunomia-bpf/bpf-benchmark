@@ -1,0 +1,56 @@
+post-7bhy3x 0x11c1 test   BYTE PTR [rax+0x8],0x5
+Memory-first operand; x86_load_sites requires op0_kind Register and provides no recovery entry.
+
+post-JQno3I 0x11c1 test   BYTE PTR [rax+0x8],0x5
+Memory-first operand; x86_load_sites requires op0_kind Register and provides no recovery entry.
+
+post-lDNzGx 0x11c1 test   BYTE PTR [rax+0x8],0x5
+Memory-first operand; x86_load_sites requires op0_kind Register and provides no recovery entry.
+
+post-g3rXmG 0xac7 cmp    QWORD PTR [r14+0x7e18],0x0
+Memory-first operand; x86_load_sites requires op0_kind Register and provides no recovery entry.
+
+post-vEQ3SG 0x5d8 cmp    QWORD PTR [r14+0x7e18],0x0
+Memory-first operand; x86_load_sites requires op0_kind Register and provides no recovery entry.
+
+post-x5cCW4 0x66b cmp    QWORD PTR [rbp+0x7e18],0x0
+Memory-first operand; x86_load_sites requires op0_kind Register and provides no recovery entry.
+
+x86_load_sites source:
+/// Every instruction of P that reads memory into a general register is a load
+/// site: the kernel's exception table makes a faulting read yield 0 in that
+/// register and continue, as the JIT does for PROBE_MEM loads.
+fn x86_load_sites(blob: &[u8], ranges: &[(usize, usize)]) -> Vec<LoadSite> {
+    let mut sites = Vec::new();
+    let mut factory = InstructionInfoFactory::new();
+    for &(start, end) in ranges {
+        let end = end.min(blob.len());
+        if start >= end {
+            continue;
+        }
+        for insn in Decoder::with_ip(64, &blob[start..end], start as u64, DecoderOptions::NONE) {
+            let info = factory.info(&insn);
+            let reads = info.used_memory().iter().any(|m| {
+                matches!(m.access(), OpAccess::Read | OpAccess::CondRead | OpAccess::ReadWrite)
+            });
+            if !reads || insn.op_count() == 0 || insn.op0_kind() != OpKind::Register {
+                continue;
+            }
+            let Some(dst) = x86_gpr64_family(insn.op0_register()) else { continue };
+            if dst == Register::RSP {
+                continue;
+            }
+            sites.push(LoadSite {
+                offset: insn.ip() as u32,
+                insn_len: insn.len() as u16,
+                destination: (dst as u32 - Register::RAX as u32) as u16,
+            });
+        }
+    }
+    sites
+}
+fn x86_layout_insn_global_offset(layout: &SymbolLayout, local_patch_off: u64) -> Result<usize> {
+    let insn_idx = layout
+        .insn_local_ip
+        .iter()
+        .enumerate()

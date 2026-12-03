@@ -1,0 +1,10 @@
+     7f0:	48 8b 3d 40 53 00 00 	mov    rdi,QWORD PTR [rip+0x5340]        # 5b37 <tail_handle_snat_fwd_ipv4+0x5b37>	7f3: R_X86_64_REX_GOTPCRELX	cilium_lxc-0x4
+     7f7:	48 8d 74 24 58       	lea    rsi,[rsp+0x58]
+     7fc:	e8 40 53 00 00       	call   5b41 <tail_handle_snat_fwd_ipv4+0x5b41>	7fd: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+     801:	48 85 c0             	test   rax,rax
+     804:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+     809:	0f 84 6e 01 00 00    	je     97d <tail_handle_snat_fwd_ipv4+0x97d>
+     80f:	0f b6 44 24 2c       	movzx  eax,BYTE PTR [rsp+0x2c]
+    11bc:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    11c1:	f6 40 08 05          	test   BYTE PTR [rax+0x8],0x5
+    11c5:	74 1e                	je     11e5 <tail_handle_snat_fwd_ipv4+0x11e5>
