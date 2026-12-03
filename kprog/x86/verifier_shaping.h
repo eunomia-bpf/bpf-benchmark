@@ -14,7 +14,12 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
     address += (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement);
     __u64 value = 0;
     long error = bpf_probe_read_kernel(&value, memory_width, (const void *)address);
-    if (error) {
+    if (!shift && (write_width == X86_WIDTH_32 || write_width == X86_WIDTH_64)) {
+        /* The helper zeros its output on error. Both writes replace the
+         * complete register, so the output already has the recovered value. */
+        if (sign_extend) value = x86_sign_extend(value, memory_width);
+        X86_SIM_L_WRITE_REG_WIDTH(dst, value, write_width);
+    } else if (error) {
         X86_SIM_L_WRITE_REG_WIDTH(dst, 0, X86_WIDTH_64);
     } else {
         if (sign_extend) value = x86_sign_extend(value, memory_width);
