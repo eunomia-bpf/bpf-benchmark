@@ -1,0 +1,22 @@
+ac08	ldp	w8, w9, [x19, #0x70]
+ac0c	sub	w9, w8, w9
+ac10	cmp	w9, #0x22
+ac14	b.lo	0xa018
+ac18	adrp	x9, 0xa000
+ac1c	ldr	x8, [x19, #0xd0]
+ac20	ldr	x9, [x9]
+ac24	ldr	x9, [x9]
+ac28	str	x9, [sp, #0x60]
+ac2c	adrp	x9, 0xa000
+ac30	ldr	x9, [x9]
+ac34	ldr	x9, [x9]
+ac38	str	x9, [sp, #0xa0]
+ac3c	mov	w9, #0x200
+ac40	orr	w9, w9, w23, lsl #16
+ac44	str	w9, [x19, #0x30]
+ac48	ldrb	w2, [x8, #0x16]
+ace0	ldp	w8, w9, [x19, #0x70]
+ace4	sub	w9, w8, w9
+ace8	cmp	w9, #0x22
+acec	b.lo	0xa018
+acf0	b	0xac18
