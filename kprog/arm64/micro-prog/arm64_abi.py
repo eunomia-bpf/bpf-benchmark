@@ -103,6 +103,10 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
 
     by_addr = {i.addr: i for i in insns}
     following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+    entries = {value for choices in targets.values() for kind, value in choices if kind == 'code'}
+    for i in insns:
+        if i.mnemonic == 'b' or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz','cbnz','tbz','tbnz'}:
+            if not i.reloc_symbol: entries.add(decode.branch_target(i.operands[-1]))
     bits, aliases = [0] * 64, [None] * 64
     for register in [0, 30, 31]: bits[register] = FULL
     aliases[0], aliases[30], aliases[31] = False, False, 0
@@ -120,7 +124,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     active = None
     definitions = set()
 
-    def remember_read(location, width):
+    def remember_read(location, width, bounds=None):
         if stack_reads is None or location is False or width < 64:
             return
         if isinstance(location, PointerAlternatives):
@@ -132,7 +136,8 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             # store or complete helper write removes their provenance.
             unknown_read_words.setdefault(active, set()).update(
                 p for p in incoming.pointers if p % 8 == 0 and
-                any(incoming.opaque.get(p+j, 255) for j in range(8)))
+                any(incoming.opaque.get(p+j, 255) for j in range(8)) and
+                (bounds is None or bounds[0] <= p <= bounds[1]))
             if stack_accesses is not None:
                 stack_accesses[active]["reads"].add(None)
         elif location % 8 == 0:
@@ -213,7 +218,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 pointer = None if isinstance(incoming.aliases[register], PointerAlternatives) and constant is None else False
             aliases[register] = pointer if width == 64 else False
             constants[register] = constant & ((1 << width)-1) if constant is not None else None
-            maxima[register] = constants[register]
+            maxima[register] = constants[register] if constants[register] is not None else (1 << width)-1 if width < 64 else None
             ghost[register] = (any(incoming.ghost[q[0]] for arg in args[1:] if (q := ri(arg)) and q[0] is not None) if may_payload is None else may_payload) if width == 64 else False
 
         def address(mem):
@@ -234,7 +239,15 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             if (type(read_location) is int and width == 64 and
                     all(opaque.get(read_location+j, 255) == 0 for j in range(8))):
                 read_location = False
-            remember_read(read_location, width)
+            bounds = None
+            if read_location is None and raw(mem.index) is not None and mem.mod in {'ARM64_MOD_NONE', 'ARM64_MOD_UXTW'}:
+                origin = incoming.aliases[ri(raw(mem.base))[0]]
+                maximum = incoming.maxima[ri(raw(mem.index))[0]]
+                if mem.mod == 'ARM64_MOD_UXTW':
+                    maximum = min(maximum, 0xffffffff) if maximum is not None else 0xffffffff
+                if type(origin) is int and maximum is not None and maximum << mem.shift < (1 << 32):
+                    bounds = origin, origin + (maximum << mem.shift) + width//8
+            remember_read(read_location, width, bounds)
             if type(location) is int:
                 return (sum(opaque.get(location+j, 255) << (8*j) for j in range(width//8)),
                         pointers.get(location, False) if width == 64 else False)
@@ -393,6 +406,8 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             if op == 'orr' and width == 64 and immediate < 16:
                 pointer = origin | immediate if type(origin) is int else None if isinstance(origin, PointerAlternatives) else origin
             write(args[0], value, pointer)
+            if op in {'and', 'ands'} and ri(args[0])[0] is not None:
+                maxima[ri(args[0])[0]] = immediate
             if op in {'ands','bics'}:
                 # C and V are defined zero; Z needs every result bit, N only MSB.
                 flags = C | V
@@ -411,6 +426,11 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                     source = ri(args[1])
                     origin = incoming.aliases[source[0]] if source and source[0] is not None else False
                     delta = decode.parse_shifted_imm(args,2)
+                    maximum = incoming.maxima[source[0]] if source and source[0] is not None else None
+                    width = ri(args[0])[1]
+                    if maximum is not None and delta >= 0 and op in {'add', 'adds'} and maximum + delta < 1 << width:
+                        # Round upwards so induction bounds reach a fixed point quickly.
+                        maxima[ri(args[0])[0]] = (1 << (maximum + delta).bit_length()) - 1
                     aliases[ri(args[0])[0]] = shifted_pointer(origin, delta if op in {'add','adds'} else -delta) if ri(args[0])[1] == 64 else False
 
         if type(aliases[31]) is int:
@@ -483,7 +503,10 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                             if origins and length is None:
                                 remember_read(None, 64)
                             elif length is not None:
-                                copy_reads.extend((addr, origin, origin + length) for origin in origins)
+                                copy_reads.extend((addr, origin, origin + length, {
+                                    p for p in incoming.pointers if p % 8 == 0 and
+                                    any(incoming.opaque.get(p+j, 255) for j in range(8))})
+                                                  for origin in origins)
                         if source is not False or incoming.ghost[source_arg]:
                             start = incoming.aliases[effect[0]]
                             if start is False and incoming.ghost[effect[0]]:
@@ -562,15 +585,46 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 if kind == 'code': push(context,target,state)
         elif op == 'b': push(context,decode.branch_target(args[0]),state)
         else:
+            taken, fallthrough = state, state
+            previous = by_addr.get(addr-4)
+            if addr not in entries and op in {'b.cc', 'b.cs', 'b.ls', 'b.hi'} and previous is not None and previous.mnemonic == 'cmp':
+                lhs, rhs = previous.operands[:2]
+                left = ri(lhs)
+                right = ri(rhs)
+                bound = (decode.parse_shifted_imm(previous.operands, 1) if rhs.startswith('#') else
+                         incoming.maxima[right[0]] if right and right[0] is not None else None)
+                if (left and left[0] is not None and bound is not None and
+                        (left[1] == 64 or incoming.maxima[left[0]] is not None and incoming.maxima[left[0]] < 1 << 32)):
+                    limit = bound - (op in {'b.cc', 'b.cs'})
+                    values = list(state.maxima)
+                    old = values[left[0]]
+                    values[left[0]] = min(old, max(0, limit)) if old is not None else max(0, limit)
+                    # For ADD Wtmp,Windex,#n; CMP Wtmp,Wbound, retain
+                    # the full index bound only when the addition cannot wrap.
+                    step = by_addr.get(addr-8)
+                    if (step is not None and step.mnemonic == 'add' and step.operands[0] == lhs
+                            and previous.addr not in entries and lhs.startswith('w') and step.operands[1] != lhs
+                            and step.operands[2].startswith('#')
+                            and op in {'b.ls', 'b.hi'}):
+                        source = ri(step.operands[1])
+                        delta = decode.parse_shifted_imm(step.operands, 2)
+                        maximum = incoming.maxima[source[0]] if source and source[0] is not None else None
+                        if maximum is not None and delta >= 0 and maximum + delta < 1 << 32:
+                            values[source[0]] = min(maximum, max(0, bound-delta))
+                    refined = State(state.defined,state.aliases,state.flags,state.opaque,state.pointers,
+                                    state.constants,state.ghost,state.ghost_memory,tuple(values))
+                    if op in {'b.cc', 'b.ls'}: taken = refined
+                    else: fallthrough = refined
             if op.startswith('b.') or op in {'cbz','cbnz','tbz','tbnz'}:
-                push(context,decode.branch_target(args[-1]),state)
-            push(context,next_pc,state)
+                push(context,decode.branch_target(args[-1]),taken)
+            push(context,next_pc,fallthrough)
         if stack_accesses is not None:
             record = stack_accesses[active]
             record['kills'] = definitions if 'kills' not in record else record['kills'] & definitions
     if stack_reads is not None:
-        for pc, start, end in copy_reads:
-            words = {position for position in set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
+        for pc, start, end, available in copy_reads:
+            words = {position for position in (set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
+                                      if layout_unknown or None in representative_writes else available)
                      if start <= position and position + 8 <= end}
             stack_reads.update(words)
             if stack_accesses is not None:
