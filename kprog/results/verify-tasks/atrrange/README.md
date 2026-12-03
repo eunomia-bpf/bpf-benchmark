@@ -58,3 +58,24 @@ Generation failures include LLVM ERROR: out of memory under the inherited 429496
 Next: provide worktree-aware support in the mandated commit helper, restore the saved candidate in a fresh task worktree, address the truncated-slice offset in post-RWetOk, and continue newly generated per-program checks for the remaining refusals and the full application.
 
 Raw logs and manifests: /workspaces/kprog-raw/atrrange/. Each retained run keeps its own result. The baseline snapshot is baseline-verdicts.tsv; local branch/NZCV checks recorded 694566 observations and rendering checks recorded 11 cases. Timing remained frozen.
+
+## atrrange7: continued candidate load
+
+Run: atrrange7, 2026-12-03. The existing atrrange6/gen-v5 generation was completed before this load. Source base: 694de620c9bb314224566dbc63c79e61fa249477; observed candidate source hashes and saved patch are in atrrange7-source.json and atrrange7-candidate.patch. The per-program load utility source is 7af777daa2130dff6b77289e410a0e3e1cdbb473.
+
+One newly generated B was loaded once on spark-d5fe in a two-vCPU, 2 GiB KVM guest. Its object SHA-256 is 2a269baa9c7a565c0509058375c1c82b22e5fd4f99c416de0ffbd27b21994b5d. The earlier gen-v4 object has SHA-256 9b82d4b5ae222afac30404c1fcc6ac249587556d2f56506eea38dbd5107ff9a6.
+
+| Application / scope | Before | This step |
+|---|---|---|
+| Tracee historical application baseline | 62 accepted / 154 with P; 92 refused; 15 no P | Full application after count unmeasured |
+| Tracee historical named group | 0 accepted / 21 | Full group after count unmeasured |
+| Tracee post-RWetOk | refused | refused |
+| Tracee post-r9Lp3W | refused | generation error; no load |
+
+post-RWetOk: first stock-checker refusal `R1 max value is outside of the allowed memory range`, B instruction 65012, 1044313 processed instructions. The preceding gen-v4 result was a refusal at B instruction 65010 with 1040218 processed instructions; each run retains its own record. The loaded subset remains 0 accepted / 1, with zero accepted-to-refused transitions in that subset. The new candidate does not complete this range problem.
+
+post-r9Lp3W: generation stopped with `fatal error: 'bpf_helpers.h' file not found`. Its generation log is retained under /workspaces/kprog-raw/atrrange/atrrange6/gen-v5/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/.
+
+The task worktree was dropped without production changes. Prior task worktrees and their existing background jobs remain with their owners. The receipt contains source identity, candidate patch and instruction evidence. Raw load records, compressed logs and transfer manifests are under /workspaces/kprog-raw/atrrange/atrrange7/.
+
+Next: start from the saved atrrange7-candidate.patch and atrrange7-instruction-evidence.json; map the gen-v5 refusal at B65012 back to its P memory operation and determine which P bound its B address expression loses. Resolve the recorded header include failure before generating post-r9Lp3W again. Generation for any revised candidate belongs in its new task worktree; retained B are not loaded for reconfirmation. Application counts come from the coordinator census.

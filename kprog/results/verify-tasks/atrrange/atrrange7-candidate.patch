@@ -1,0 +1,74 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index f78e5f27b9..91a3208247 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -2951,12 +2951,17 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
+         } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
+     } while (0)
+ 
+-/* The existing CMP tests a high-bit slice of a distinct source W register.
+- * Keep its flags and expose the identical bound on the original value. */
+-#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, LIMIT, COND, LABEL) \
++/* The existing CMP tests a bit slice of a distinct source register.
++ * Keep its flags and expose the identical bound on the masked source value. */
++#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, MASK, LIMIT, COND, LABEL) \
+     do { \
+         ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(LHS), (IMM), ARM64_WIDTH_32); \
+-        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE); \
++        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE) & (MASK); \
++        if ((MASK) != 0xffffffffU) { \
++            /* The matched LDRH zero-extends every bit above MASK. */ \
++            asm volatile("%0 = %0" : "+w"(__a64_cmp_original)); \
++            ARM64_SIM_L_WRITE_REG_WIDTH(SOURCE, __a64_cmp_original, ARM64_WIDTH_32); \
++        } \
+         if ((COND) == ARM64_COND_HI) { \
+             if (__a64_cmp_original > (LIMIT)) goto LABEL; \
+         } else { \
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 5a49cad694..55d84f908b 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1334,8 +1334,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                 branch = insns[index + 1]
+                 if branch.mnemonic in {'b.gt', 'b.hi', 'b.ls'} and branch.addr not in incoming:
+                     enc = encode(insn, rodata_idents, reloc_idents)
+-                    # Compare a high-bit slice by its equivalent bound on
+-                    # the original W value, preserving the slice and CMP flags.
++                    # Compare a bit slice by its equivalent bound on the
++                    # low source bits, preserving the slice and CMP flags.
+                     range_source = None
+                     if (index and insn.addr not in incoming and len(insn.operands) == 2
+                             and insn.operands[1].startswith('#')):
+@@ -1346,16 +1346,25 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                 insn.operands[0].startswith('w') and
+                                 reg_const(shift.operands[0]) != reg_const(shift.operands[1])):
+                             amount = parse_imm(shift.operands[2])
+-                            if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
+-                                    (shift.mnemonic == 'ubfx' and
+-                                     parse_imm(shift.operands[3]) == 32 - amount)):
++                            bits = 32 - amount if shift.mnemonic == 'lsr' else parse_imm(shift.operands[3])
++                            if ((shift.mnemonic == 'ubfx' or shift.operands[0].startswith('w')) and
++                                    0 < amount < 32 and 0 < bits <= 32 - amount):
++                                mask = (1 << (amount + bits)) - 1
+                                 limit = ((parse_imm(insn.operands[1]) + 1) << amount) - 1
+-                                if 0 < amount < 32 and 0 <= limit < (1 << 32):
+-                                    range_source = (reg_const(shift.operands[1]), limit)
++                                # For a truncated slice, keep the original register
++                                # value only when its immediately preceding LDRH
++                                # has zero-extended every bit above the mask.
++                                narrow_source = (index >= 2 and shift.addr not in incoming and
++                                    insns[index - 2].mnemonic == 'ldrh' and
++                                    insns[index - 2].operands[0].startswith('w') and
++                                    reg_const(insns[index - 2].operands[0]) == reg_const(shift.operands[1]) and
++                                    amount + bits >= 16)
++                                if 0 <= limit < mask and (mask == 0xffffffff or narrow_source):
++                                    range_source = (reg_const(shift.operands[1]), mask, limit)
+                     if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls'}:
+-                        source, limit = range_source
++                        source, mask, limit = range_source
+                         lines.extend([f'{label(branch.addr)}:',
+-                                      f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
++                                      f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {mask}U, {limit}U, '
+                                       f'{COND[branch.mnemonic[2:]]}, '
+                                       f'{label(branch_target(branch.operands[0]))});'])
+                         fused.add(branch.addr)

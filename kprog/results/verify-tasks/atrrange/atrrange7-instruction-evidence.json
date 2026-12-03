@@ -1,0 +1,29 @@
+{
+  "post": "post-RWetOk",
+  "verifier_summary": {
+    "request": "post-RWetOk",
+    "status": "refused",
+    "first_refusal": "R1 max value is outside of the allowed memory range",
+    "B_instruction": "65012",
+    "processed_instructions": 1044313,
+    "load_record": "/workspaces/kprog-raw/atrrange/atrrange7/probe-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk.json",
+    "log": "/workspaces/kprog-raw/atrrange/atrrange7/probe-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk.log.gz"
+  },
+  "failing_B_instruction": "65012: (73) *(u8 *)(r1 +0) = r2",
+  "P_evidence_file": "/workspaces/kprog-raw/atrrange/P-instruction-evidence.json",
+  "source_identity_file": "/workspaces/kprog-raw/atrrange/atrrange7/source-identity.json",
+  "source_patch": "/workspaces/kprog-raw/atrrange/atrrange7/candidate-v5.patch",
+  "P_function_address": "00000000000aac00",
+  "P_ubfx_guard_windows": [
+    [
+      "   ab9ac:      \tstur\tw0, [x8, #0x2]",
+      "   aba14:      \tldrh\tw8, [x29, #0xd8a]",
+      "   aba18:      \tubfx\tw9, w8, #8, #8",
+      "   aba1c:      \tcmp\tw9, #0x7c",
+      "   aba20:      \tb.hi\t0xabb44",
+      "   aba24:      \tadd\tx8, x20, w8, uxth",
+      "   aba28:      \tmov\tw9, #0x1                // =1",
+      "   aba2c:      \tstrb\tw9, [x8, #0x89]"
+    ]
+  ]
+}

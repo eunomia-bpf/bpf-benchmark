@@ -1,0 +1,46 @@
+{
+  "run": "atrrange7",
+  "generation_run": "atrrange6/gen-v5",
+  "application": "tracee",
+  "historical_application_baseline": {
+    "accepted": 62,
+    "refused": 92,
+    "no_P": 15,
+    "with_P": 154
+  },
+  "historical_named_baseline": {
+    "accepted": 0,
+    "refused": 21
+  },
+  "this_load_before": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "this_load_after": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "this_step_generation_errors": 1,
+  "full_application_after": "not measured in this step",
+  "production_commit": null,
+  "verify_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verdict": {
+    "request": "post-RWetOk",
+    "status": "refused",
+    "first_refusal": "R1 max value is outside of the allowed memory range",
+    "B_instruction": "65012",
+    "processed_instructions": 1044313,
+    "load_record": "/workspaces/kprog-raw/atrrange/atrrange7/probe-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk.json",
+    "log": "/workspaces/kprog-raw/atrrange/atrrange7/probe-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk.log.gz"
+  },
+  "generation_failure": {
+    "request": "post-r9Lp3W",
+    "status": "generation-error",
+    "diagnostics": [
+      "fatal error: 'bpf_helpers.h' file not found"
+    ],
+    "log": "/workspaces/kprog-raw/atrrange/atrrange6/gen-v5/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/generation.log"
+  },
+  "raw": "/workspaces/kprog-raw/atrrange/atrrange7",
+  "candidate_patch_sha256": "f16296a169878f648c628a7e36b2c26bd523f87e8cb095584ef8fbdc81539d5b"
+}
