@@ -115,6 +115,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     payload_slots = set()
     layout_unknown = False
     copy_reads = []
+    representative_writes = set()
     active = None
     definitions = set()
 
@@ -137,6 +138,15 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     def remember_write(location, width):
         if stack_accesses is None or location is False or width < 64:
             return
+        # An unknown read only needs representatives that a full write can
+        # produce. Include aligned words inside unaligned private copies too.
+        destinations = location.offsets if isinstance(location, PointerAlternatives) else {location}
+        for destination in destinations:
+            if destination is None:
+                representative_writes.add(None)
+            elif type(destination) is int:
+                representative_writes.update(range((destination+7)//8*8,
+                                                   (destination+width//8)//8*8, 8))
         if isinstance(location, PointerAlternatives):
             words = {p + i for p in location.offsets if p % 8 == 0
                      for i in range(0, width // 8, 8)}
@@ -561,4 +571,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 stack_accesses[pc]['reads'].update(words)
     if source_states is not None:
         source_states.update(states)
+    if stack_reads is not None and stack_accesses is not None and None in stack_reads and None not in representative_writes:
+        stack_reads.remove(None)
+        stack_reads.update(representative_writes)
     return stack_min, stack_max, None if layout_unknown else sorted(payload_slots)
