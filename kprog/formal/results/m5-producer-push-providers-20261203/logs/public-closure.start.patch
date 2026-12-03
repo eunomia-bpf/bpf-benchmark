@@ -1,0 +1,26 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushOperand.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushOperand.lean
+index 9a07c351ce..345d799466 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushOperand.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushOperand.lean
+@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.X86ProducerPushResources
+ import KProgFormal.ClightRefinement.InternalPrefixBuilder
+ import KProgFormal.ClightRefinement.X86ProducerPushTemporaries
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerPushOperand
+ open X86ProducerPushBody (handler allocation initialTemps)
+ open X86ProducerLayout (ge)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushTemporaries.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushTemporaries.lean
+index e1df7ba91a..f50d97d511 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushTemporaries.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushTemporaries.lean
+@@ -50,7 +50,7 @@ theorem undefined_exact : undefined = CC.createUndefTemps handler.fn_temps := by
+     goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
+     Lean.Elab.Tactic.replaceMainGoal []
+ 
+-def cached (binding : CC.Block) : CC.TempEnv := by
++noncomputable def cached (binding : CC.Block) : CC.TempEnv := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let target ← Lean.Elab.Tactic.getMainTarget
+     let context ← Lean.getLCtx

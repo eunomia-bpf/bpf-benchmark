@@ -1,0 +1,19 @@
+import KProgFormal.ClightRefinement.X86ProducerPushTemporaries
+import KProgFormal.ClightRefinement.X86ProducerPushOperand
+
+#check KProgFormal.ClightRefinement.X86ProducerPushTemporaries.undefined_exact
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushTemporaries.undefined_exact
+#check KProgFormal.ClightRefinement.X86ProducerPushTemporaries.cached_binds
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushTemporaries.cached_binds
+#check KProgFormal.ClightRefinement.X86ProducerPushTemporaries.exact_initial
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushTemporaries.exact_initial
+#check KProgFormal.ClightRefinement.X86ProducerPushOperand.source_read
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushOperand.source_read
+#check KProgFormal.ClightRefinement.X86ProducerPushOperand.exact_start
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushOperand.exact_start
+#check KProgFormal.ClightRefinement.X86ProducerPushOperand.original_run
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushOperand.original_run
+#check KProgFormal.ClightRefinement.X86ProducerPushOperand.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushOperand.executes
+#check KProgFormal.ClightRefinement.X86ProducerPushOperand.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushOperand.arguments
