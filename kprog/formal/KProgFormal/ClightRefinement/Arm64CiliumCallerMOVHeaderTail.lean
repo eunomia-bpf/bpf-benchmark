@@ -42,14 +42,17 @@ theorem allocation_range {m : CC.Mem} (header : Header m) :
     (CC.Mem.rangePerm_perm _ _ _ _ _ _ owned.2.2 o lo hi)
     (by decide : CC.permOrder .Freeable .Writable = true)
 
-theorem target_locations {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (before : CC.Mem) :
-    ∀ i : Fin 16,CC.doEvalLvalue ge (allocation m).1 le before (lhs i) =
-      some (header.block,pointerOffset i,.Full) := by
-  intro i
-  have bound : (allocation m).1.get ___a64_entry =
-      some (header.block,.Tstruct _kprog_arm64_entry CC.noattr) := header.binding
+private theorem target_locations_bound (e : CC.Env) (block : CC.Block)
+    (bound : e.get ___a64_entry = some (block,.Tstruct _kprog_arm64_entry CC.noattr))
+    (le : CC.TempEnv) (before : CC.Mem) (i : Fin 16) :
+    CC.doEvalLvalue ge e le before (lhs i) = some (block,pointerOffset i,.Full) := by
   simp [lhs,headerType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,bound,
     CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,(layout.2.2 i).1,pointerOffset]
+
+theorem target_locations {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (before : CC.Mem) :
+    ∀ i : Fin 16,CC.doEvalLvalue ge (allocation m).1 le before (lhs i) =
+      some (header.block,pointerOffset i,.Full) :=
+  fun i => target_locations_bound (allocation m).1 header.block header.binding le before i
 
 private theorem bounds : ∀ i : Fin 16,
     608 ≤ offset i ∧ offset i+CC.sizeChunk (chunk i) ≤ 728 ∧
