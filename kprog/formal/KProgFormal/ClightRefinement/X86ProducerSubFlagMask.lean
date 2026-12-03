@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerSubFlagMask
 open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 
-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) : CC.State :=
   .State handler .Sskip (X86ProducerSubFlagRoute.certificate binding k memory lhs cfBlock word).continuation
     (allocation memory).1 (X86ProducerSubFlagWidth.temps binding k memory lhs cfBlock word) (allocation memory).2
@@ -13,7 +13,7 @@ def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
 /-- Locate the next genuine mask source call using EXISTING Clight doStep. The
 certificate below independently checks the generic actual path in the kernel;
 this extraction adds no interpreter or trusted numerical semantics. -/
-def maskCall : CC.Stmt := by
+noncomputable def maskCall : CC.Stmt := by
   run_tac do
     let mut current ← Lean.Elab.Term.elabTerm (← `(start CC.Positive.xH .Kstop CC.Mem.empty (0#64) CC.Positive.xH (0#64))) none
     let world ← Lean.Elab.Term.elabTerm (← `(ge)) none
@@ -33,16 +33,16 @@ def maskCall : CC.Stmt := by
       let pair ← Lean.Meta.withTransparency .all (Lean.Meta.whnf next.getAppArgs[1]!)
       current := pair.getAppArgs[3]!
 
-def resultName : CC.Ident := by
+noncomputable def resultName : CC.Ident := by
   run_tac do
     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(maskCall)) none))
     let result ← Lean.Meta.withTransparency .all (Lean.Meta.whnf stmt.getAppArgs[0]!)
     unless result.isAppOfArity ``Option.some 2 do throwError "actual SUB width result missing"
     Lean.Elab.Tactic.closeMainGoal `actual_sub_flag_width_result result.getAppArgs[1]!
 
-def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_width_mask
+noncomputable def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_width_mask
   (.Tfunction [CC.tuchar] CC.tulong CC.cc_default)
-def argumentExpressions : List CC.Expr := by
+noncomputable def argumentExpressions : List CC.Expr := by
   run_tac do
     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(maskCall)) none))
     Lean.Elab.Tactic.closeMainGoal `actual_sub_flag_width_arguments stmt.getAppArgs[2]!
@@ -59,7 +59,7 @@ structure Certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs 
 
 /-- Original SUB width return/cast/save and setup
 execute to their actual width call with all source state retained. -/
-def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) : Certificate binding k memory lhs cfBlock word := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let goalType ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)

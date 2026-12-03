@@ -5,12 +5,12 @@ open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 open X86ProducerSubFlagRoute (certificate widthCall)
 
-def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) : CC.Cont :=
   .Kcall (some X86ProducerSubFlagRoute.resultName) handler (allocation memory).1
     (certificate binding k memory lhs cfBlock word).output (certificate binding k memory lhs cfBlock word).continuation
 
-def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) : CC.TempEnv :=
   (certificate binding k memory lhs cfBlock word).output.set X86ProducerSubFlagRoute.resultName (.Vint (8#32))
 
