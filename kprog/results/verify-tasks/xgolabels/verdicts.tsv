@@ -1,0 +1,15 @@
+run	app	post	entry	prog_type	run_verdict	status	error	insn	register_state	load_error
+x86_kvm_corpus_20261201_143228_292165	otel	post-2rP3YO	tracepoint__sched_process_free	5	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-4MUfKG	perf_unwind_perl	7	0	refused	R1 invalid mem access 'scalar'	23495: (79) r3 = *(u64 *)(r1 +0)	R7=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-JKbEHh	perf_unwind_php	7	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-OFJ1eS	perf_unwind_python	7	0	refused	math between map_value pointer and register with unbounded min value is not allowed	12966: (0f) r5 += r2	R2=map_value(map=py_procs,ks=4,vs=40) R10=fp0 fp-256=map_value(map=py_procs,ks=4,vs=40)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143228_292165	otel	post-Odott1	perf_unwind_ruby	7	0	refused	R0 invalid mem access 'scalar'	16498: (7b) *(u64 *)(r0 +0) = r0	R0=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-PEKabK	read_task_struct	17	0	refused	R3 invalid mem access 'scalar'	349: (79) r1 = *(u64 *)(r3 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-PGLO7u	perf_unwind_hotspot	7	1	refused	math between map_value pointer and register with unbounded min value is not allowed	79768: (0f) r3 += r1	R3=scalar(id=8) R10=fp0 fp-296=scalar(id=8)	refused: service simulator verification failed before native compilation: Invalid argument
+x86_kvm_corpus_20261201_143228_292165	otel	post-VDKo39	perf_go_labels	7	0	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-dvpaJS	perf_unwind_v8	7	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-kGVjUk	perf_unwind_stop	7	0	refused	R1 invalid mem access 'scalar'	2143: (79) r9 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-p6cqdZ	native_tracer_entry	7	0	refused	R3 invalid mem access 'scalar'	592: (79) r3 = *(u64 *)(r3 +0)	R4=0	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-rt7zhn	custom__generic	2	0	refused	R1 invalid mem access 'scalar'	502: (79) r0 = *(u64 *)(r1 +0)	R2=1	refused: service simulator verification failed before native compilation: Permission denied
+x86_kvm_corpus_20261201_143228_292165	otel	post-xJn0TD	perf_unwind_dotnet	7	1	accepted				
+x86_kvm_corpus_20261201_143228_292165	otel	post-zTl1tu	perf_unwind_native	7	1	accepted				
