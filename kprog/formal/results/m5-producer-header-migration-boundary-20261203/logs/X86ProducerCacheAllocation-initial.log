@@ -1,0 +1,55 @@
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:8:9: error(lean.unknownIdentifier): Unknown identifier `X86_program_profile_bpf.___x86_stack_value_tag_0`
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:9:9: error(lean.unknownIdentifier): Unknown identifier `X86_program_profile_bpf.___x86_stack_value_tag_1`
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:10:9: error(lean.unknownIdentifier): Unknown identifier `X86_program_profile_bpf.___x86_stack_value_tag_2`
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:11:9: error(lean.unknownIdentifier): Unknown identifier `X86_program_profile_bpf.___x86_stack_value_tag_3`
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:12:9: error(lean.unknownIdentifier): Unknown identifier `X86_program_profile_bpf.___x86_stack_value_tag_4`
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:13:9: error(lean.unknownIdentifier): Unknown identifier `X86_program_profile_bpf.___x86_stack_value_tag_5`
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_stack_value_ptr_0', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:25:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:39:2: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide
+        (CC.listNorepet (CC.varNames X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars) ∧
+          (X86_program_profile_bpf.___x86_stack_mem,
+                CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr) ∈
+              X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+            (X86_program_profile_bpf.___x86_inline_bindings,
+                  CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∈
+                X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+              ∀ (slot : Fin 6),
+                (tagName slot, CC.tuchar) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+                  (pointerName slot, CC.tptr CC.tvoid) ∈
+                    X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars) =
+      true →
+    decide
+        (CC.listNorepet (CC.varNames X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars) ∧
+          (X86_program_profile_bpf.___x86_stack_mem,
+                CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr) ∈
+              X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+            (X86_program_profile_bpf.___x86_inline_bindings,
+                  CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∈
+                X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+              ∀ (slot : Fin 6),
+                (tagName slot, CC.tuchar) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+                  (pointerName slot, CC.tptr CC.tvoid) ∈
+                    X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars) =
+      true
+KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean:46:42: error: Tactic `decide` failed to reduce
+  @decide
+    (∀ (slot : Fin 6),
+      X86_program_profile_bpf.___x86_stack_mem ≠ tagName slot ∧
+        X86_program_profile_bpf.___x86_stack_mem ≠ pointerName slot ∧
+          tagName slot ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
+            pointerName slot ≠ X86_program_profile_bpf.___x86_inline_bindings ∧ tagName slot ≠ pointerName slot)
+    (Nat.decidableForallFin fun slot =>
+      X86_program_profile_bpf.___x86_stack_mem ≠ tagName slot ∧
+        X86_program_profile_bpf.___x86_stack_mem ≠ pointerName slot ∧
+          tagName slot ≠ X86_program_profile_bpf.___x86_inline_bindings ∧
+            pointerName slot ≠ X86_program_profile_bpf.___x86_inline_bindings ∧ tagName slot ≠ pointerName slot)
+to `true` or `false`.
+
+Reduction got stuck at
+  CC.instDecidableEqPositive.decEq X86_program_profile_bpf.___x86_stack_mem (tagName ⟨0, ⋯⟩)
