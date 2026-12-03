@@ -10,13 +10,13 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_logical_flag_continuation
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def widthBody : CC.Stmt := by
+private noncomputable def widthBody : CC.Stmt := by
   run_tac cachePart (← `(match X86LogicFlagWidths.continuation .Kstop with
     | .Kloop1 body _ _ => body | _ => .Sskip))
 private def widthTail : CC.Stmt := by
   run_tac cachePart (← `(match X86LogicFlagWidths.continuation .Kstop with
     | .Kloop1 _ _ (.Kseq _ (.Kseq tail _)) => tail | _ => .Sskip))
-private def flagBody : CC.Stmt := by
+private noncomputable def flagBody : CC.Stmt := by
   run_tac cachePart (← `(match X86ShiftLeftCarry.continuation .Kstop with
     | .Kloop1 body _ _ => body | _ => .Sskip))
 
@@ -36,10 +36,10 @@ theorem resume_writer (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
   exact X86ShiftWriteback.resume_loops ge function e le k m widthBody widthTail flagBody
     X86ShiftWriteback.writer
 
-def selectedTemps (le : CC.TempEnv) (places : Locations) (old : BitVec 8) : CC.TempEnv :=
+noncomputable def selectedTemps (le : CC.TempEnv) (places : Locations) (old : BitVec 8) : CC.TempEnv :=
   X86LogicFlagClassify.temps (X86ShiftLeftCarry.afterTemps le places.cf.1 places.cf.2 old)
 
-def temps (le : CC.TempEnv) (places : Locations) (old : BitVec 8)
+noncomputable def temps (le : CC.TempEnv) (places : Locations) (old : BitVec 8)
     (value : BitVec 64) (size : X86.Size) : CC.TempEnv :=
   X86LogicFlagOrder.temps
     (X86LogicFlagWidths.preparedTemps (selectedTemps le places old) value size) places

@@ -8,7 +8,7 @@ private structure Pieces where
   innerExit : CC.Stmt
   outerExit : CC.Stmt
 
-private def pieces : Pieces :=
+private noncomputable def pieces : Pieces :=
   match X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG.fn_body with
   | .Sloop (.Ssequence width (.Sloop innerBody innerExit)) outerExit =>
       ⟨width, innerBody, innerExit, outerExit⟩
@@ -20,14 +20,14 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_alu_entry_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-def innerBody : CC.Stmt := by run_tac cachePart (← `(pieces.innerBody))
+noncomputable def innerBody : CC.Stmt := by run_tac cachePart (← `(pieces.innerBody))
 private def innerExit : CC.Stmt := by run_tac cachePart (← `(pieces.innerExit))
 private def outerExit : CC.Stmt := by run_tac cachePart (← `(pieces.outerExit))
-private def widthStatement : CC.Stmt :=
+private noncomputable def widthStatement : CC.Stmt :=
   .Sset X86_program_profile_bpf.___x86_l_width
     (.Ecast (.Etempvar X86_program_profile_bpf._width CC.tuchar) CC.tuchar)
 
-def continuation (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 innerBody innerExit
     (.Kloop1 (.Ssequence widthStatement (.Sloop innerBody innerExit)) outerExit k)
 
@@ -63,25 +63,25 @@ theorem enter (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
       CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.typeof,
       CC.tuchar, byte_cast, CC.Eapp, CC.E0]
 
-private def widthCall : CC.Stmt := by
+private noncomputable def widthCall : CC.Stmt := by
   run_tac cachePart (← `(match innerBody with
     | .Ssequence (.Ssequence call _) _ => call | _ => .Sskip))
-private def widthSet : CC.Stmt := by
+private noncomputable def widthSet : CC.Stmt := by
   run_tac cachePart (← `(match innerBody with
     | .Ssequence (.Ssequence _ assign) _ => assign | _ => .Sskip))
-def afterWidth : CC.Stmt := by
+noncomputable def afterWidth : CC.Stmt := by
   run_tac cachePart (← `(match innerBody with
     | .Ssequence _ rest => rest | _ => .Sskip))
 
 theorem width_source : innerBody =
     .Ssequence (.Ssequence widthCall widthSet) afterWidth := rfl
 
-private def widthContinuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def widthContinuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'1)
     X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG e le
     (.Kseq widthSet (.Kseq afterWidth (continuation k)))
 
-def widthTemps (le : CC.TempEnv) (flags : BitVec 8) : CC.TempEnv :=
+noncomputable def widthTemps (le : CC.TempEnv) (flags : BitVec 8) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'1 (X86Width.result flags)).set
     X86_program_profile_bpf.___x86_l_width__1 (X86Width.result flags)
 

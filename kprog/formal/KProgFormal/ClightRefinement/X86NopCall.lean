@@ -2,9 +2,9 @@ import KProgFormal.ClightRefinement.X86RegisterView
 
 namespace KProgFormal.ClightRefinement.X86NopCall
 
-def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_DISP_NOP
+noncomputable def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_DISP_NOP
 
-def initialTemps (binding op dst src flags aux imm width : CC.Val) : CC.TempEnv :=
+noncomputable def initialTemps (binding op dst src flags aux imm width : CC.Val) : CC.TempEnv :=
   ((((((((CC.createUndefTemps handler.fn_temps).set
     X86_program_profile_bpf.___x86_bind binding).set X86_program_profile_bpf._op op).set
     X86_program_profile_bpf._dst dst).set X86_program_profile_bpf._src src).set
