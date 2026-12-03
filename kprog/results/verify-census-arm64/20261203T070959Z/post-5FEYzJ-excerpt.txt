@@ -1,0 +1,29 @@
+14957: (5f) r3 &= r1                  ; R1=0xffffff00ffffffff R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+14958: (7b) *(u64 *)(r10 -168) = r3   ; R3=scalar(id=175,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-168=scalar(id=175,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+14959: (77) r4 >>= 8                  ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+14960: (73) *(u8 *)(r2 +33) = r4      ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=272) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+14961: (bf) r1 = r9                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+14962: (bf) r3 = r9                   ; R3=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+14963: (b7) r9 = 0                    ; R9=0
+14964: (b7) r4 = 0                    ; R4=0
+14965: (15) if r1 == 0x0 goto pc+1    ; R1=map_value(map=event_data_map,ks=4,vs=32536)
+14966: (79) r4 = *(u64 *)(r3 +32488)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R4=scalar()
+14967: (7b) *(u64 *)(r10 -184) = r4   ; R4=scalar(id=176) R10=fp0 fp-184=scalar(id=176)
+14968: (b7) r1 = 32                   ; R1=32
+14969: (0f) r2 += r1                  ; R1=32 R2=map_value(map=.bss.kprog_stac,ks=4,vs=272,off=32)
+14970: (18) r1 = 0xffff000005fbfc00   ; R1=map_ptr(map=binary_filter_v,ks=2,vs=4)
+14972: (85) call bpf_map_lookup_elem#1        ; R0=map_value_or_null(id=177,map=binary_filter_v,ks=2,vs=4)
+14973: (bf) r6 = r0                   ; R0=map_value_or_null(id=177,map=binary_filter_v,ks=2,vs=4) R6=map_value_or_null(id=177,map=binary_filter_v,ks=2,vs=4)
+14974: (b7) r7 = -1                   ; R7=-1
+14975: (a7) r8 ^= -1                  ; R8=scalar()
+14976: (15) if r6 == 0x0 goto pc+35   ; R6=map_ptr(ks=260,vs=16)
+14977: (79) r1 = *(u64 *)(r10 -288)   ; R1=scalar(id=178,smin=0,smax=umax=0xffffffffff,var_off=(0x0; 0xffffffffff)) R10=fp0 fp-288=scalar(id=178,smin=0,smax=umax=0xffffffffff,var_off=(0x0; 0xffffffffff))
+14978: (54) w1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+14979: (16) if w1 == 0x4 goto pc+9    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+14980: (79) r2 = *(u64 *)(r10 -280)   ; R2=0 R10=fp0 fp-280=0
+14981: (07) r2 += 20                  ; R2=20
+14982: (bf) r1 = r6                   ; R1=map_ptr(ks=260,vs=16) R6=map_ptr(ks=260,vs=16)
+14983: (85) call bpf_map_lookup_elem#1
+R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 6543 usec
+stack depth 384

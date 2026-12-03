@@ -1,0 +1,29 @@
+22321: (b4) w3 = 1                    ; R3=1
+22322: (6c) w3 <<= w1                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R3=scalar()
+22323: (54) w3 &= 622                 ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=622,var_off=(0x0; 0x26e))
+22324: (56) if w3 != 0x0 goto pc+1    ; R3=0
+22325: (05) goto pc+1
+22327: (18) r1 = 0xff000000           ; R1=0xff000000
+22329: (bf) r3 = r8                   ; R3=scalar(id=192,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff)) R8=scalar(id=192,smin=0,smax=umax=0xffffffffffff,var_off=(0x0; 0xffffffffffff))
+22330: (5f) r3 &= r1                  ; R1=0xff000000 R3=scalar(smin=0,smax=umax=umax32=0xff000000,smax32=0x7f000000,var_off=(0x0; 0xff000000))
+22331: (77) r8 >>= 24                 ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))
+22332: (b4) w1 = 0                    ; R1=0
+22333: (15) if r3 == 0xb000000 goto pc+1      ; R3=scalar(smin=0,smax=umax=umax32=0xff000000,smax32=0x7f000000,var_off=(0x0; 0xff000000))
+22334: (bc) w1 = w8                   ; R1=scalar(id=193,smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff)) R8=scalar(id=193,smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))
+22335: (54) w1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+22336: (16) if w1 == 0x0 goto pc+10   ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+22337: (16) if w1 == 0xa goto pc+1    ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+22338: (56) if w1 != 0x4 goto pc+1    ; R1=4
+22339: (b7) r2 = 0                    ; R2=0
+22340: (54) w8 &= 255                 ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+22341: (56) if w8 != 0x4 goto pc+5    ; R8=4
+22342: (07) r2 += 272                 ; R2=272
+22343: (18) r1 = 0xffff000005e58d30   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=272)
+22345: (0f) r1 += r2                  ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=272,off=272) R2=272
+22346: (bf) r2 = r1                   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=272,off=272) R2=map_value(map=.bss.kprog_stac,ks=4,vs=272,off=272)
+22347: (bf) r1 = r0                   ; R0=map_ptr(ks=4,vs=16) R1=map_ptr(ks=4,vs=16)
+22348: (85) call bpf_map_lookup_elem#1
+invalid access to map value, value_size=272 off=272 size=4
+R2 min value is outside of the allowed memory range
+verification time 9376 usec
+stack depth 384
