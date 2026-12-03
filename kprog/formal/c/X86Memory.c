@@ -21,6 +21,33 @@ static __u8 tag_of(struct x86_sim_register_state *state,__u64 reg)
 }
 #undef X86_SIM_L_REG_TAG
 #define X86_SIM_L_REG_TAG(REG) tag_of(state,REG)
+/* Share the production pointer materialization statement body. The stack
+ * address remains evaluated only in the STACK-tag arm of that body. */
+static void *read_reg_ptr(struct x86_sim_register_state *state,
+                          struct kprog_x86_arena *arena, __u32 capacity,
+                          __u64 reg)
+{
+    struct x86_sim_register_state *__x86_state = state;
+    void *pointer;
+    X86_SIM_L_READ_REG_PTR_INTO(pointer, reg);
+    return pointer;
+}
+#undef X86_SIM_L_READ_REG_PTR
+#define X86_SIM_L_READ_REG_PTR(REG) read_reg_ptr(state, arena, capacity, (REG))
+
+#undef X86_SIM_L_STACK_ALIAS_OFFSET
+#define X86_SIM_L_STACK_ALIAS_OFFSET(ADDR) kprog_x86_stack_alias(arena,capacity,(ADDR))
+static struct x86_sim_stack_value saved_value(struct x86_sim_register_state *state,
+    struct kprog_x86_stack_fact *facts, __u32 capacity, __u64 index, __u64 width)
+{
+    struct x86_sim_stack_value value;
+    kprog_x86_stack_values_read(state,facts,capacity,index,width,&value);
+    return value;
+}
+#undef X86_SIM_L_STACK_VALUES_READ
+#define X86_SIM_L_STACK_VALUES_READ(INDEX, WIDTH) \
+    saved_value(state,facts,capacity,(INDEX),(WIDTH))
+
 #undef X86_SIM_L_READ_REG_WIDTH_SHIFT
 #define X86_SIM_L_READ_REG_WIDTH_SHIFT(REG, WIDTH, SHIFT) \
     kprog_x86_read_reg(state,arena,capacity,(REG),(WIDTH),(SHIFT))
@@ -50,8 +77,8 @@ __u8 kprog_x86_movbe_arm(__u64 stack)
     return arm;
 }
 __u64 kprog_x86_read_mem_value(struct x86_sim_register_state *state,
-                              struct kprog_x86_arena *arena,__u32 capacity,
-                              __u64 base,__u64 aux,__u64 imm,__u64 width,__u64 store_disp)
+                              struct kprog_x86_arena *arena,struct kprog_x86_stack_fact *facts,
+                              __u32 capacity,__u64 base,__u64 aux,__u64 imm,__u64 width,__u64 store_disp)
 {
     struct x86_sim_register_state *__x86_state=state;
     __u64 value;
@@ -60,7 +87,7 @@ __u64 kprog_x86_read_mem_value(struct x86_sim_register_state *state,
 }
 #undef X86_SIM_L_READ_MEM_VALUE
 #define X86_SIM_L_READ_MEM_VALUE(BASE,AUX,IMM,WIDTH,STORE) \
-    kprog_x86_read_mem_value(state,arena,capacity,(BASE),(AUX),(IMM),(WIDTH),(STORE))
+    kprog_x86_read_mem_value(state,arena,facts,capacity,(BASE),(AUX),(IMM),(WIDTH),(STORE))
 #undef X86_SIM_L_READ_RECOVERY_MEM
 #define X86_SIM_L_READ_RECOVERY_MEM(BASE,DST,AUX,DISP) \
     kprog_x86_read_recovery_mem(state,arena,facts,capacity,(BASE),(DST),(AUX),(DISP))

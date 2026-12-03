@@ -79,6 +79,9 @@ static void read_cases(void)
     memcpy(before,memory,sizeof(memory));
     struct kprog_x86_arena arena={.b=memory+256,.q=(void *)(memory+256),.w=(void *)(memory+256),.d=(void *)(memory+256)};
     struct x86_sim_register_state state,initial;
+    __u8 fact_tags[47]={0};void *fact_pointers[47]={0};
+    struct kprog_x86_stack_fact facts[47];
+    for (unsigned i=0;i<47;i++) { facts[i].tag=&fact_tags[i];facts[i].pointer=&fact_pointers[i]; }
     for (unsigned c=0;c<4;c++) for (unsigned t=0;t<7;t++) for (unsigned wi=0;wi<8;wi++)
     for (unsigned at=0;at<8;at++) for (unsigned indexed=0;indexed<2;indexed++)
     for (unsigned store=0;store<2;store++) for (unsigned released=0;released<2;released++) {
@@ -96,14 +99,14 @@ static void read_cases(void)
             choice=v==0?0:v==1?~0ULL:0xa1b2c3d4e5f60718ULL;reset();
             int replaced=indexed && tags[t]==4 && released;
             __u64 expected=replaced?choice & (n==8?~0ULL:(1ULL<<(8*n))-1):little(expected_source,n);
-            __u64 result=kprog_x86_read_mem_value(&state,tags[t]==4?&arena:NULL,capacity,7,aux,imm,widths[wi],store);
+            __u64 result=kprog_x86_read_mem_value(&state,tags[t]==4?&arena:NULL,facts,capacity,7,aux,imm,widths[wi],store);
             check(result==expected && draws==(unsigned)replaced,"fixed/indexed/disp/released-alias value");
             copy_count(1);
             check(!memcmp(&state,&initial,sizeof(state)) && !memcmp(memory,before,sizeof(memory)),"read complete frame");reads++;
         }
         /* RSP addresses are private coordinates and never a physical pointer. */
         state.rsp.ptr=(void *)(intptr_t)off;memcpy(&initial,&state,sizeof(state));reset();
-        check(kprog_x86_read_mem_value(&state,&arena,capacity,4,X86_MEM_AUX(X86_REG_NONE,0),0,widths[wi],0)==little(expected_source,n),"RSP route precedence/private coordinate");
+        check(kprog_x86_read_mem_value(&state,&arena,facts,capacity,4,X86_MEM_AUX(X86_REG_NONE,0),0,widths[wi],0)==little(expected_source,n),"RSP route precedence/private coordinate");
         check(!draws && !copies && !memcmp(&state,&initial,sizeof(state)),"stack route observations/frame");reads++;
     }
 }
@@ -159,11 +162,11 @@ static void guarded(void)
     void *pointer=(void *)(uintptr_t)0xfedcba9876543210ULL;
     memcpy(mem+page-8,&pointer,8);expected_source=mem+page-8;expected_size=8;reset();
     state.gpr_cells[7].value.ptr=mem+page-9;state.gpr_cells[2].value.ptr=(void *)(intptr_t)1;
-    check(kprog_x86_read_mem_value(&state,NULL,0,7,X86_MEM_AUX(2,0),0,8,0)==(uintptr_t)pointer,"indexed pointer load full window");copy_count(1);
+    check(kprog_x86_read_mem_value(&state,NULL,NULL,0,7,X86_MEM_AUX(2,0),0,8,0)==(uintptr_t)pointer,"indexed pointer load full window");copy_count(1);
     for (unsigned w=1;w<=8;w*=2) {
         state.gpr_cells[7].value.ptr=mem+page-w;state.gpr_cells[7].tag=2;
         expected_source=mem+page-w;expected_size=w;reset();
-        check(kprog_x86_read_mem_value(&state,NULL,0,7,X86_MEM_AUX(X86_REG_NONE,0),0,w,0)==little(mem+page-w,w),"guarded fixed read size");copy_count(1);
+        check(kprog_x86_read_mem_value(&state,NULL,NULL,0,7,X86_MEM_AUX(X86_REG_NONE,0),0,w,0)==little(mem+page-w,w),"guarded fixed read size");copy_count(1);
     }
     check(!mprotect(mem,page,PROT_NONE),"guard first byte");fault_address=mem+page-1;
     pid_t pid=fork();check(pid>=0,"fault fork");
@@ -173,7 +176,7 @@ static void guarded(void)
         state.gpr_cells[7].tag=4;state.gpr_cells[7].value.ptr=(void *)fault_address;
         struct kprog_x86_arena arena={.b=(void *)fault_address};state.rsp.ptr=0;
         expected_source=fault_address;expected_size=8;reset();
-        (void)kprog_x86_read_mem_value(&state,&arena,64,7,X86_MEM_AUX(2,0),~0ULL,8,0);_exit(3);
+        (void)kprog_x86_read_mem_value(&state,&arena,NULL,64,7,X86_MEM_AUX(2,0),~0ULL,8,0);_exit(3);
     }
     int status;check(waitpid(pid,&status,0)==pid && WIFEXITED(status) && !WEXITSTATUS(status),"physical fault before alias/release draw");
     pid=fork();check(pid>=0,"recovery fork");
