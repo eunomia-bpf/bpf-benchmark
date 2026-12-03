@@ -1,0 +1,40 @@
+{
+  "checkpoint_utc": "2026-12-03T06:31:55.980014+00:00",
+  "source_commit": "e0c678616dc8a1dcefbd5347e945d01896bc792e",
+  "verify_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "verify_tree": "4bab618b8750593eaf1f2ca06a03853834558849",
+  "production_changes": 0,
+  "new_loads": 0,
+  "generation": [
+    {
+      "app": "tetragon",
+      "post": "post-3JT6pR",
+      "status": "pending"
+    },
+    {
+      "app": "tracee",
+      "post": "post-nTe0IC",
+      "status": "pending"
+    }
+  ],
+  "retained_counts_before": {
+    "tetragon": "0/33",
+    "tracee": "1/16"
+  },
+  "retained_counts_after": {
+    "tetragon": "0/33",
+    "tracee": "1/16"
+  },
+  "remaining_cohort_requests": 48,
+  "prompt_extra_requests": 6,
+  "process_checkpoint": "    PID    PPID STAT %CPU   RSS     TIME     ELAPSED COMMAND\n1383347       1 Ss    0.0  3380 00:00:00       14:29 bash /workspaces/kprog-raw/aframe13/generate.sh\n1383351 1383347 Sl    0.0 18784 00:00:00       14:29 python3 kprog/verify/gen.py /workspaces/kprog-raw/aframe13/pilot-2.tsv /workspaces/kprog-raw/aframe13/gen /var/tmp/kprog-tmp/aframe13 1\n1383398 1383351 S     0.2 252176 00:00:02      14:28 python3 /var/tmp/kprog-worktrees/kprog-aframe13/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-3JT6pR/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-3JT6pR/metadata.json /var/tmp/kprog-tmp/aframe13/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/generated /var/tmp/kprog-worktrees/kprog-aframe13/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/aframe13/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache\n",
+  "raw_directory": "/workspaces/kprog-raw/aframe13",
+  "sha256": {
+    "remaining-48.tsv": "8fc5c3051322de6df36c777af7eeb807dd1005bb768f041f279cb2328302e114",
+    "pilot-2.tsv": "7fa7d34903b90404fa57b6a9b08e4ab029d475fd8b3fafc8f03f523a488579b2",
+    "prompt-extra-6.tsv": "0ec355041efb504b36d51d393eb0d8dd23c7e26de86b8dccd680dbe9cae87012",
+    "cohort-baseline-vlog.txt": "0fd3dcf07b55b2fbc8613a5fca7417a927464fd7189927267074b55bd45d73c2",
+    "baseline-context.txt": "0c21848310ed62f1f68b5785e6dafed75ab91ded4691d0d3a8414e46c8c78404",
+    "verify-guest.py": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56"
+  }
+}
