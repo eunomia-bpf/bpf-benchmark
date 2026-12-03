@@ -1,0 +1,148 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean
+index 09390ddbdb..aaf5b9b815 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean
+@@ -39,7 +39,8 @@ noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block)
+   .Kcall (some _t'765) procedure e (resultEnv le cell)
+     (.Kseq setFault (Arm64CiliumCallerConfigByteSecondTag.checkContinuation k))
+ 
+-private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteFault.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean
+index 5b3eb95ae5..a1de2762e8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean
+@@ -21,7 +21,8 @@ theorem source : Arm64CiliumCallerConfigByteSecondExit.writeFault =
+ noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+   .Kcall none procedure e le (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k)
+ 
+-private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteWriterReady.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _kprog_arm64_program_write = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean
+index ac98ffe98e..72d2bf7460 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean
+@@ -25,7 +25,8 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := by
+     let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf first.getAppArgs[1]!)
+     unless node.isAppOfArity ``CC.Cont.Kseq 2 do throwError "actual second-width body continuation changed"
+     Lean.Elab.Tactic.closeMainGoal `actual_second_width_cont node.getAppArgs[1]!
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean
+index 6b407cecd5..3e3869ea34 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean
+@@ -151,7 +151,8 @@ theorem callee_lookup : ∃ b,
+     CC.Genv.findSymbol ge.genv_genv _kprog_arm64_program_write = some b ∧
+     CC.Genv.findFunctPtr ge.genv_genv b = some (.Internal Arm64Program.f_kprog_arm64_program_write) :=
+   Arm64CiliumCallerConfigByteWriterReady.callee_lookup
+-private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteWriterReady.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _kprog_arm64_program_write = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean
+index b137db20e7..6c4bdd5a0d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean
+@@ -60,7 +60,8 @@ noncomputable def continuation (e : CC.Env) (tagCell : CC.Block) (le : CC.TempEn
+   .Kcall (some _t'1326) procedure e (resultEnv tagCell le)
+     (.Kseq setFault (.Kseq setLoad (.Kloop1 s_trusted_arm64_arm64_sim_xdp_1412 .Sbreak k)))
+ 
+-private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteFault.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 world procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean
+index 9f97f8e190..a00085177b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'884) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'884 (.Vint (8#32))).set ___a64_l_width__6 (.Vint (8#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
+index 7e7b95727f..da9cb6ec3a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'1271) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'1271 (.Vint (8#32))).set ___a64_l_width__7 (.Vint (8#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
+index 8c6699562e..0ba38cb1c1 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'1298) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'1298 (.Vint (8#32))).set ___a64_l_width__8 (.Vint (8#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
+index da3f60847c..7c5f35c3dc 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'1308) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'1308 (.Vint (2#32))).set ___a64_l_width__9 (.Vint (2#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerLayout.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerLayout.lean
+index 008f5150b0..b8af4088b1 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerLayout.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerLayout.lean
+@@ -4,7 +4,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerLayout
+ 
+ /-- The complete original exported program supplies this world; its composites
+ are not replaced by a hand-assembled subset. -/
+-def ge : CC.CGenv := X86_program_profile_bpf.prog.globalenv
++noncomputable def ge : CC.CGenv := X86_program_profile_bpf.prog.globalenv
+ 
+ private def close_source_equality : Lean.Elab.Tactic.TacticM Unit := do
+   let goal ← Lean.Elab.Tactic.getMainGoal
+@@ -18,7 +18,7 @@ error case is never used by this actual world. -/
+ theorem built : CC.buildCompositeEnv X86_program_profile_bpf.composites = .OK ge.genv_cenv := by
+   run_tac close_source_equality
+ 
+-def registersRecord : CC.Composite := by
++noncomputable def registersRecord : CC.Composite := by
+   run_tac do
+     let lookup ← Lean.Elab.Term.elabTerm
+       (← `(ge.genv_cenv.get X86_program_profile_bpf._x86_sim_register_cells)) none

@@ -1,0 +1,167 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean
+index 95ff9e62ca..d0a8659d0e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean
+@@ -14,19 +14,19 @@ variable {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs
+ /-- Identical original allocator bindings identify the same source object;
+ no fresh block equality or pointer-header premise is assumed. -/
+ theorem source_block (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer)
+-    (i : Fin 24) (object : SourceLocal ge.genv_cenv before i) : (ready.sources i).block = object.block := by
++    (i : Fin 19) (object : SourceLocal ge.genv_cenv before i) : (ready.sources i).block = object.block := by
+   have binding := (ready.sources i).binding.symm.trans object.binding
+   exact congrArg Prod.fst (Option.some.inj binding)
+ 
+ /-- Every original header-pointer read survives the actual complete PUSH,
+-including header112's native-base pointer and all flag/vector pointers. -/
++including header72's native-base pointer and all flag/vector pointers. -/
+ theorem preserve (complete : X86ProducerPushComplete.Result cache) (header : X86ProducerEntryReady.HeaderReads ready) :
+-    ∀ i : Fin 24, CC.Mem.load CC.Mptr complete.after ready.entry.block (8 * (i.val : Int)) =
++    ∀ i : Fin 19, CC.Mem.load CC.Mptr complete.after ready.entry.block (8 * (i.val : Int)) =
+       some (.Vptr (ready.sources i).block 0) := by
+   have names : X86_program_profile_bpf.___x86_inline_bindings ≠ localName 0 ∧
+       X86_program_profile_bpf.___x86_inline_bindings ≠ localName 1 ∧
+-      X86_program_profile_bpf.___x86_inline_bindings ≠ localName 12 ∧
+-      X86_program_profile_bpf.___x86_inline_bindings ≠ localName 13 := by decide +kernel
++      X86_program_profile_bpf.___x86_inline_bindings ≠ localName 8 ∧
++      X86_program_profile_bpf.___x86_inline_bindings ≠ localName 7 := by decide +kernel
+   intro i
+   exact (X86ProducerPushLocalFrame.loads complete ready.entry names _ _).trans (header i)
+ 
+@@ -34,11 +34,11 @@ theorem preserve (complete : X86ProducerPushComplete.Result cache) (header : X86
+ reader all derive the same source initializer and genuine PUSH/free frames. -/
+ theorem current (complete : X86ProducerPushComplete.Result cache) (header : X86ProducerEntryReady.HeaderReads ready) :
+     CC.Mem.load CC.Mptr complete.after ready.entry.block 0 = some (.Vptr ready.gprs.block 0) ∧
+-    CC.Mem.load CC.Mptr complete.after ready.entry.block 112 = some (.Vptr ready.base.block 0) ∧
++    CC.Mem.load CC.Mptr complete.after ready.entry.block 72 = some (.Vptr ready.base.block 0) ∧
+     CC.Mem.load .Mint64 complete.after ready.base.block 0 = some (.Vlong ready.stackOutcome.value) ∧
+     CC.Mem.load CC.Mptr complete.after ready.gprs.block 64 = some (.Vlong X86ProducerPushRspStore.nextRsp) := by
+-  have base := preserve complete header 14
+-  rw [source_block ready 14 ready.base] at base
++  have base := preserve complete header 9
++  rw [source_block ready 9 ready.base] at base
+   exact ⟨complete.cells_read,base,(X86ProducerPushInputOrigin.base complete 0).2,complete.rsp_read⟩
+ 
+ /-- No initialized header or post-PUSH source run is a premise: SAME real
+@@ -49,7 +49,7 @@ theorem from_call (before : CC.Mem) (ctxBlock : CC.Block) (ctxOffset : CC.Intege
+     ∃ rsp : X86ProducerPushRspPrefix.Result ready, ∃ metadata : X86ProducerPushMetadataPrefix.Result rsp,
+     ∃ cache : X86ProducerPushCachePrefix.Result metadata, ∃ complete : X86ProducerPushComplete.Result cache,
+       X86ProducerEntryReady.HeaderReads ready ∧
+-      (∀ i : Fin 24, CC.Mem.load CC.Mptr complete.after ready.entry.block (8 * (i.val : Int)) = some (.Vptr (ready.sources i).block 0)) := by
++      (∀ i : Fin 19, CC.Mem.load CC.Mptr complete.after ready.entry.block (8 * (i.val : Int)) = some (.Vptr (ready.sources i).block 0)) := by
+   obtain ⟨ready,header⟩ := X86ProducerEntryReady.from_call_with_header before ctxBlock ctxOffset outer inputs6 inputs1
+   obtain ⟨rsp⟩ := X86ProducerPushRspPrefix.from_ready ready
+   obtain ⟨metadata⟩ := X86ProducerPushMetadataPrefix.from_rsp rsp
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean
+index 41df30775e..f6c52559cf 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean
+@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerSubAllocated
+ open X86ProducerLayout (ge)
+ open X86ProducerHeaderSource (producer)
+ 
+-def caller {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
++noncomputable def caller {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer) : CC.Cont :=
+   X86ProducerSubCall.continuation (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output outer
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubReadSite.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubReadSite.lean
+index aa8f7256c2..96357cbf9d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubReadSite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubReadSite.lean
+@@ -7,26 +7,26 @@ open X86ProducerLayout (ge)
+ open X86ProducerSubBody (handler allocation)
+ open X86ProducerSubSetup (readCall)
+ 
+-def resultName : CC.Ident := by
++noncomputable def resultName : CC.Ident := by
+   run_tac do
+     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(readCall)) none))
+     let result ← Lean.Meta.withTransparency .all (Lean.Meta.whnf stmt.getAppArgs[0]!)
+     unless result.isAppOfArity ``Option.some 2 do throwError "actual RSP reader result missing"
+     Lean.Elab.Tactic.closeMainGoal `actual_sub_reader_result result.getAppArgs[1]!
+ 
+-def argumentTypes : List CC.Ty := [CC.tptr X86ProducerHeaderSource.headerType,CC.tulong,CC.tulong,CC.tulong]
+-def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_sim_inline_read_reg
++noncomputable def argumentTypes : List CC.Ty := [CC.tptr X86ProducerHeaderSource.headerType,CC.tulong,CC.tulong,CC.tulong]
++noncomputable def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_sim_inline_read_reg
+   (.Tfunction argumentTypes CC.tulong CC.cc_default)
+-def argumentExpressions : List CC.Expr := by
++noncomputable def argumentExpressions : List CC.Expr := by
+   run_tac do
+     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(readCall)) none))
+     Lean.Elab.Tactic.closeMainGoal `actual_sub_reader_arguments stmt.getAppArgs[2]!
+ 
+-def values (binding : CC.Block) : List CC.Val := [.Vptr binding 0,.Vlong (4#64),.Vlong (8#64),.Vlong 0]
++noncomputable def values (binding : CC.Block) : List CC.Val := [.Vptr binding 0,.Vlong (4#64),.Vlong (8#64),.Vlong 0]
+ 
+ theorem source_read : readCall = .Scall (some resultName) expression argumentExpressions := by rfl
+ 
+-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
++noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
+   .State handler .Sskip (X86ProducerSubSetup.certificate binding k memory).continuation
+     (allocation memory).1 (X86ProducerSubSetup.temps binding k memory) (allocation memory).2
+ 
+@@ -39,7 +39,7 @@ structure Certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) where
+ 
+ /-- The original post-width return, casts, auxiliary decode and shift
+ selection reach the genuine RSP read call without replacing any statement. -/
+-def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : Certificate binding k memory := by
++noncomputable def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : Certificate binding k memory := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let goalType ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
+     let parameters := goalType.getAppArgs
+@@ -63,7 +63,7 @@ theorem arguments (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
+     CC.doEvalExprlist ge (allocation memory).1 (certificate binding k memory).output (allocation memory).2
+       argumentExpressions argumentTypes = some (values binding) := by rfl
+ 
+-def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
++noncomputable def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
+   .Kcall (some resultName) handler (allocation memory).1 (certificate binding k memory).output
+     (certificate binding k memory).continuation
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResources.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResources.lean
+index f357477d9d..babc9e6c92 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResources.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResources.lean
+@@ -37,9 +37,9 @@ theorem old_access (memory : CC.Mem) (block : CC.Block) (old : block.toNat < mem
+   simp only [CC.Mem.perm,((X86ProducerSubBody.entry_frame memory).2 block old).2]
+ 
+ /-- Every one of the SAME actual initialized header pointers survives both
+-complete PUSH and actual SUB local allocation, including header112. -/
++complete PUSH and actual SUB local allocation, including header72. -/
+ theorem headers (complete : X86ProducerPushComplete.Result cache)
+-    (header : X86ProducerEntryReady.HeaderReads ready) : ∀ i : Fin 24,
++    (header : X86ProducerEntryReady.HeaderReads ready) : ∀ i : Fin 19,
+     CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block (8*(i.val:Int)) =
+       some (.Vptr (ready.sources i).block 0) := by
+   intro i
+@@ -51,7 +51,7 @@ header/load/native-base equality premise. -/
+ theorem current (complete : X86ProducerPushComplete.Result cache)
+     (header : X86ProducerEntryReady.HeaderReads ready) :
+     CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block 0 = some (.Vptr ready.gprs.block 0) ∧
+-    CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block 112 = some (.Vptr ready.base.block 0) ∧
++    CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block 72 = some (.Vptr ready.base.block 0) ∧
+     CC.Mem.load .Mint64 (allocation complete.after).2 ready.base.block 0 = some (.Vlong ready.stackOutcome.value) ∧
+     CC.Mem.load CC.Mptr (allocation complete.after).2 ready.gprs.block 64 = some (.Vlong X86ProducerPushRspStore.nextRsp) := by
+   obtain ⟨cells,base,native,current⟩ := X86ProducerHeaderReady.current complete header
+@@ -69,7 +69,7 @@ theorem views (complete : X86ProducerPushComplete.Result cache) :
+   have frame := (X86ProducerSubBody.entry_frame complete.after).2
+   have next := frontier complete
+   refine ⟨⟨(frame.load _ _ _ (old_local complete ready.entry)).trans complete.cache_view.header,?_,?_⟩,
+-    ⟨?_,?_,?_,?_⟩⟩
++    ⟨?_,?_,?_,?_,?_⟩⟩
+   · intro slot lane
+     exact (old_access complete.after _ (old_local complete (ready.sources 1)) _ _ _).trans (complete.cache_view.bytes slot lane)
+   · intro slot
+@@ -85,6 +85,11 @@ theorem views (complete : X86ProducerPushComplete.Result cache) :
+     have old := (ready.ghosts_live slot).2
+     exact (old_access complete.after _ (by omega) _ _ _).trans (complete.ghost_view.pointer_rights slot)
+ 
++  · intro slot
++    obtain ⟨word, read⟩ := complete.ghost_view.words slot
++    have old := (ready.ghosts_live slot).1
++    exact ⟨word, (frame.load _ _ _ (by omega)).trans read⟩
++
+ /-- Actual saved payload, rawRSP/tag0 and old caller typed/raw frames remain
+ current after allocating all original SUB locals. -/
+ theorem observations (complete : X86ProducerPushComplete.Result cache) :

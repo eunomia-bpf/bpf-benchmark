@@ -1,0 +1,29 @@
+KProgFormal/ClightRefinement/X86ProducerPushCacheCurrent.lean:37:82: error: don't know how to synthesize placeholder for argument `words`
+context:
+before : CC.Mem
+ctxBlock : CC.Block
+ctxOffset : CC.Integers.Ptrofs
+outer : CC.Cont
+ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer
+rsp : X86ProducerPushRspPrefix.Result ready
+result : X86ProducerPushMetadataPrefix.Result rsp
+after : CC.Mem
+stored :
+  CC.Mem.store CC.Chunk.Mint64 result.after (ready.sources 1).block 40 (CC.Val.Vlong (ready.values 3)) = some after
+gprsDifferent : ready.gprs.block ≠ (ready.sources 1).block
+header :
+  ∀ (c : CC.Chunk) (ofs : CC.Z),
+    CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c result.after ready.entry.block ofs
+access : after.access = result.after.access
+rights :
+  ∀ (c : CC.Chunk) (b : CC.Block) (ofs : CC.Z) (permission : CC.Permission),
+    after.validAccess c b ofs permission = result.after.validAccess c b ofs permission
+caller : FrameBelow before.nextblock result.after after
+ghosts :
+  (ready.sources 1).block ≠ ((X86ProducerHeaderViews.ghosts ready.sources).tag 5).fst ∧
+    (ready.sources 1).block ≠ ((X86ProducerHeaderViews.ghosts ready.sources).pointer 5).fst
+⊢ ∀ (slot : Fin 6),
+    ∃ word,
+      CC.Mem.load CC.Chunk.Mint64 after ((X86ProducerHeaderViews.ghosts ready.sources).tag slot).fst
+          ((X86ProducerHeaderViews.ghosts ready.sources).tag slot).snd.unsigned =
+        some (CC.Val.Vlong word)

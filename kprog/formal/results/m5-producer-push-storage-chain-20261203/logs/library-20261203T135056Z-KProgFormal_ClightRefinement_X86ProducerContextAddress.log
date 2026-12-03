@@ -1,0 +1,31 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:7:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._cells', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:14:0: error: Not a definitional equality: the left-hand side
+  X86ShiftLeftCarry.valueRecord.co_sizeof
+is not definitionally equal to the right-hand side
+  16
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:14:77: error: Type mismatch
+  rfl
+has type
+  ?m.5 = ?m.5
+but is expected to have type
+  X86ShiftLeftCarry.valueRecord.co_sizeof = 16
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:24:4: error: 'change' tactic failed, pattern
+  CC.fieldOffset ce X86_program_profile_bpf._sim_helper_ctx bindingMembers = CC.Res.OK (192, CC.Bitfield.Full)
+is not definitionally equal to target
+  CC.fieldOffset ce (fieldName 0) X86ShiftLeftCarry.bindingsRecord.co_members = CC.Res.OK (offset 0, CC.Bitfield.Full)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:31:4: error: 'change' tactic failed, pattern
+  CC.fieldOffset ce X86_program_profile_bpf._sim_helper_abi_base bindingMembers = CC.Res.OK (200, CC.Bitfield.Full)
+is not definitionally equal to target
+  CC.fieldOffset ce (fieldName 1) X86ShiftLeftCarry.bindingsRecord.co_members = CC.Res.OK (offset 1, CC.Bitfield.Full)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:38:4: error: 'change' tactic failed, pattern
+  CC.fieldOffset ce X86_program_profile_bpf._sim_skb_ctx bindingMembers = CC.Res.OK (208, CC.Bitfield.Full)
+is not definitionally equal to target
+  CC.fieldOffset ce (fieldName 2) X86ShiftLeftCarry.bindingsRecord.co_members = CC.Res.OK (offset 2, CC.Bitfield.Full)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:45:4: error: 'change' tactic failed, pattern
+  CC.fieldOffset ce X86_program_profile_bpf._sim_is_xdp bindingMembers = CC.Res.OK (216, CC.Bitfield.Full)
+is not definitionally equal to target
+  CC.fieldOffset ce (fieldName 3) X86ShiftLeftCarry.bindingsRecord.co_members = CC.Res.OK (offset 3, CC.Bitfield.Full)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextAddress.lean:52:4: error: 'change' tactic failed, pattern
+  CC.fieldOffset ce X86_program_profile_bpf._sim_abi_kind bindingMembers = CC.Res.OK (217, CC.Bitfield.Full)
+is not definitionally equal to target
+  CC.fieldOffset ce (fieldName 4) X86ShiftLeftCarry.bindingsRecord.co_members = CC.Res.OK (offset 4, CC.Bitfield.Full)

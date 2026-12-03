@@ -1,0 +1,22 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseStorageCacheFrame.lean:89:47: error: Application type mismatch: The argument
+  header
+has type
+  CC.Mem.load CC.Mptr memory binding 112 = some (CC.Val.Vptr baseBlock baseOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr memory binding 72 = some (CC.Val.Vptr baseBlock baseOffset)
+in the application
+  X86RegisterWriteRspStorage.execute_readback ge layout valueLayout X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG
+    (writerAllocation ge.genv_cenv caller).fst le (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)) memory
+    binding localBlock baseBlock cells baseOffset cellOffset value addresses origins cpu declared bindingRead
+    destination current header
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseStorageCacheFrame.lean:101:13: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `KProgFormal.ClightRefinement.X86CallFrameComplete.View.mk` has 5 explicit field, but only 4 were provided
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseStorageCacheFrame.lean:136:66: error: Application type mismatch: The argument
+  available
+has type
+  PreservingInputs ge binding stack cacheOffset (value - origins.stack)
+but is expected to have type
+  X86CallFrameComplete.Nonvolatile ge places
+in the application
+  X86ReleaseReturnCacheFrame.from_load ge layout stackLayout valueLayout caller ready k written binding stack cells
+    input helper cacheOffset cellOffset places old (value - origins.stack) symbol global notLocal helperSymbol
+    helperGlobal helperNotLocal bindingSeparate cellsSeparate cacheOutside metadataSeparate available

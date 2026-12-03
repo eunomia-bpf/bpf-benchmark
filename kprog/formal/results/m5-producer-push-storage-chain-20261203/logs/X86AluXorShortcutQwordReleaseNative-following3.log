@@ -1,0 +1,8 @@
+KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseNative.lean:150:29: warning: This simp argument is unused:
+  X86.Value.trunc_trunc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [output, cpu, value, Reference.X86.RegisterSlice.shift, Reference.X86.RegisterSlice.reg, X86.Cpu.setReg,
+    X86.Value.writeView, nativeSize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

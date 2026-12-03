@@ -1,0 +1,25 @@
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:44:33: error: Application type mismatch: The argument
+  i
+has type
+  Fin 24
+but is expected to have type
+  Fin 19
+in the application
+  ready.sources i
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:47:53: error: Application type mismatch: The argument
+  i
+has type
+  Fin 24
+but is expected to have type
+  Fin 19
+in the application
+  X86ProducerHeaderReady.preserve complete header i
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:60:62: error: Application type mismatch: The argument
+  base
+has type
+  CC.Mem.load CC.Mptr complete.after ready.entry.block 72 = some (CC.Val.Vptr ready.base.block 0)
+but is expected to have type
+  CC.Mem.load CC.Mptr complete.after ready.entry.block 112 = some (CC.Val.Vptr ready.base.block 0)
+in the application
+  Eq.trans (FrameBelow.load frame CC.Mptr ready.entry.block 112 (old_local complete ready.entry)) base
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:72:4: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `KProgFormal.ClightRefinement.X86CallFrameComplete.View.mk` has 5 explicit field, but only 4 were provided

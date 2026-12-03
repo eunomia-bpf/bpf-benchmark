@@ -1,0 +1,65 @@
+KProgFormal/ClightRefinement/X86ProducerPushLocal.lean:35:11: error: Application type mismatch: The argument
+  run
+has type
+  CC.Star (CC.Step2 ge)
+    (CC.State.State handler X86ProducerPushRspSource.stackLoop (X86ProducerPushMetadataPrefix.control ready)
+      (allocation ready.after).fst (X86ProducerPushRspPrefix.temps ready) rsp.after)
+    CC.E0
+    (CC.State.State handler X86ProducerPushStackSource.storage
+      (X86ProducerPushStackSource.outerCont (X86ProducerPushMetadataPrefix.control ready)) (allocation ready.after).fst
+      (X86ProducerPushMetadataExecute.temps ready (X86ProducerPushMetadataPrefix.control ready) rsp.after)
+      metadata.after)
+but is expected to have type
+  InternalRun ge ?m.168
+    (CC.State.State handler X86ProducerPushRspSource.stackLoop (X86ProducerPushMetadataPrefix.control ready)
+      (allocation ready.after).fst (X86ProducerPushRspPrefix.temps ready) rsp.after)
+    (CC.State.State handler X86ProducerPushStackSource.storage (X86ProducerPushCachePrefix.control ready)
+      (allocation ready.after).fst (X86ProducerPushStorageSetup.initialTemps rsp) metadata.after)
+in the application
+  Exists.intro ?m.168 run
+KProgFormal/ClightRefinement/X86ProducerPushLocal.lean:29:101: error: unsolved goals
+before : CC.Mem
+ctxBlock : CC.Block
+ctxOffset : CC.Integers.Ptrofs
+outer : CC.Cont
+ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer
+rsp : X86ProducerPushRspPrefix.Result ready
+metadata : X86ProducerPushMetadataPrefix.Result rsp
+tagStored :
+  CC.Mem.store CC.Chunk.Mint64 rsp.after (ready.sources 8).block 0
+      (CC.Val.Vlong (X86ProducerPushMetadataClearWord.clearedWord 0)) =
+    some metadata.middle
+run :
+  CC.Star (CC.Step2 ge)
+    (CC.State.State handler X86ProducerPushRspSource.stackLoop (X86ProducerPushMetadataPrefix.control ready)
+      (allocation ready.after).fst (X86ProducerPushRspPrefix.temps ready) rsp.after)
+    CC.E0
+    (CC.State.State handler X86ProducerPushStackSource.storage
+      (X86ProducerPushStackSource.outerCont (X86ProducerPushMetadataPrefix.control ready)) (allocation ready.after).fst
+      (X86ProducerPushMetadataExecute.temps ready (X86ProducerPushMetadataPrefix.control ready) rsp.after)
+      metadata.after)
+rest :
+  CC.Mem.load CC.Chunk.Mint64 metadata.after (ready.sources 8).block 0 =
+      some (CC.Val.Vlong (X86ProducerPushMetadataClearWord.clearedWord 0)) ∧
+    CC.Mem.load CC.Mptr metadata.after (ready.sources 7).block 0 = some (CC.Val.Vlong 0) ∧
+      (∀ (c : CC.Chunk) (ofs : CC.Z),
+          CC.Mem.load c metadata.after ready.entry.block ofs = CC.Mem.load c rsp.after ready.entry.block ofs) ∧
+        (∀ (c : CC.Chunk) (ofs : CC.Z),
+            CC.Mem.load c metadata.after ready.gprs.block ofs = CC.Mem.load c rsp.after ready.gprs.block ofs) ∧
+          (∀ (c : CC.Chunk) (ofs : CC.Z),
+              CC.Mem.load c metadata.after (ready.sources 1).block ofs =
+                CC.Mem.load c rsp.after (ready.sources 1).block ofs) ∧
+            X86ReleaseProvider.View metadata.after ready.entry.block (ready.sources 1).block 0 ∧
+              X86CallFrameComplete.View metadata.after ready.entry.block (X86ProducerHeaderViews.ghosts ready.sources) ∧
+                FrameBelow before.nextblock ready.stackOutcome.supplied metadata.after ∧
+                  (∀ (c : CC.Chunk) (b : CC.Block) (ofs : CC.Z),
+                      CC.Positive.toNat b < CC.Positive.toNat before.nextblock →
+                        CC.Mem.load c metadata.after b ofs = CC.Mem.load c before b ofs) ∧
+                    metadata.after.access = rsp.after.access ∧ metadata.after.nextblock = rsp.after.nextblock
+pointerStored : CC.Mem.store CC.Mptr metadata.middle (ready.sources 7).block 0 (CC.Val.Vlong 0) = some metadata.after
+⊢ ∃ n,
+    InternalRun ge n
+      (CC.State.State handler X86ProducerPushRspSource.stackLoop (X86ProducerPushMetadataPrefix.control ready)
+        (allocation ready.after).fst (X86ProducerPushRspPrefix.temps ready) rsp.after)
+      (CC.State.State handler X86ProducerPushStackSource.storage (X86ProducerPushCachePrefix.control ready)
+        (allocation ready.after).fst (X86ProducerPushStorageSetup.initialTemps rsp) metadata.after)

@@ -1,0 +1,10 @@
+KProgFormal/ClightRefinement/X86ProducerPushReturn.lean:9:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86ProducerPushLossCheck.temps', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushReturn.lean:26:78: warning: This simp argument is unused:
+  X86ProducerPushWidth.loopCont
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, X86ProducerPushPrefix.bodyCont,
+    X86ProducerPushBody.continuation, caller, X86ProducerPushPrefix.wrapperCont, X86ProducerPushCall.continuation,
+    CC.setOpttemp, freed, empty, CC.Mem.freeList, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

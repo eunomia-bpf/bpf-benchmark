@@ -1,0 +1,331 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
+index 920a0f9056..7989668203 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
+@@ -26,7 +26,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =
+       some (X86ShiftLeft.argument (if narrow then .d else .q)))
+     (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))
+-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
+     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
+     (bindingCells : binding ≠ cells)
+     (represented : RegistersRepresent addresses origins memory cells cellOffset cpu)
+@@ -39,6 +39,8 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
+     (cacheOutside : X86CallFrameComplete.Outside places stack)
+     (metadataSeparate : X86CallFrameComplete.Separated binding places)
++    (quiet : X86CallFrameComplete.Nonvolatile ge places)
++    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : PreservingInputs ge binding stack cacheOffset
+       (X86FullWidthStorage.result narrow value - origins.stack))
+     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
+@@ -58,7 +60,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
+     (boundary : CC.isCallCont k = true) :
+     ∃ trace final, CC.Star (CC.Step2 ge)
+-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
++      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
+         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
+         (writerAllocation ge.genv_cenv caller).1 le memory) trace
+       (.Returnstate .Vundef k final) ∧
+@@ -103,7 +105,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     X86ReleaseProvider.access_rights memory middle sameAccess chunk block offset permission
+   have middleView : X86ReleaseOuterComplete.View middle binding stack cells cacheOffset cellOffset places old := by
+     refine ⟨⟨(frame CC.Mptr binding 8 bindingLocal).trans view.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
+       (frame CC.Mptr cells _ cellsLocal).trans view.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
+@@ -117,6 +119,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := view.metadata.words slot
++      exact ⟨word, (frame .Mint64 (places.tag slot).1 _
++        (localOutside _ (metadataOld slot))).trans read⟩
+   have middleRegisters : RegistersRepresent addresses origins middle cells cellOffset cpu := by
+     intro index
+     obtain ⟨v, raw, tag, wordRead, tagRead, valueRep, native⟩ := represented index
+@@ -131,9 +137,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, finalFrame, aboveFrame⟩ :=
+     X86ReleaseStorageCacheFrame.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock baseBlock cells stack input helper
+       baseOffset cellOffset cacheOffset places (X86FullWidthStorage.result narrow value) old addresses origins cpu flags
+-      declared readyBinding readyDestination readyOld current ((frame CC.Mptr binding 112 bindingLocal).trans header)
++      declared readyBinding readyDestination readyOld current ((frame CC.Mptr binding 72 bindingLocal).trans header)
+       ((frame .Mint64 baseBlock _ (localOutside _ baseOld)).trans native) bindingCells readyTag middleRegisters middleFlags middleView
+-      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate cacheOutside metadataSeparate available cellsOutside flagsOutside flagsNotCells
++      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate cacheOutside metadataSeparate quiet metadataOld available cellsOutside flagsOutside flagsNotCells
+       cacheOld bindingOld cellsOld flagsOld (sameAccess.trans access) ((rights _ _ _ _).trans wordPermission)
+       ((rights _ _ _ _).trans tagPermission) boundary
+   have writes : cpu.setReg .q (X86.GPR.ofIndex 4) (X86FullWidthStorage.result narrow value) =
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
+index ab8a8e89ee..388e3a726d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
+@@ -25,7 +25,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =
+       some (X86ShiftLeft.argument (if narrow then .d else .q)))
+     (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))
+-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
+     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
+     (bindingCells : binding ≠ cells)
+     (represented : RegistersRepresent addresses origins memory cells cellOffset cpu)
+@@ -36,7 +36,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (helperSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some helper)
+     (helperGlobal : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal X86CallFrameEntry.handler))
+     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
++    (tagSeparate : ∀ slot, (places.tag slot).1 ≠ stack)
+     (metadataSeparate : X86CallFrameComplete.Separated binding places)
++    (quiet : X86CallFrameComplete.Nonvolatile ge places)
++    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : Available ge binding stack cacheOffset)
+     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
+     (flagsOutside : X86ReleaseReturn.FlagsOutside stack places flags)
+@@ -54,7 +57,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
+     (boundary : CC.isCallCont k = true) :
+     ∃ trace final, CC.Star (CC.Step2 ge)
+-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
++      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
+         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
+         (writerAllocation ge.genv_cenv caller).1 le memory) trace
+       (.Returnstate .Vundef k final) ∧
+@@ -98,7 +101,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     X86ReleaseProvider.access_rights memory middle sameAccess chunk block offset permission
+   have middleView : X86ReleaseOuterComplete.View middle binding stack cells cacheOffset cellOffset places old := by
+     refine ⟨⟨(frame CC.Mptr binding 8 bindingLocal).trans view.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
+       (frame CC.Mptr cells _ cellsLocal).trans view.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
+@@ -112,6 +115,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := view.metadata.words slot
++      exact ⟨word, (frame .Mint64 (places.tag slot).1 _
++        (localOutside _ (metadataOld slot))).trans read⟩
+   have middleRegisters : RegistersRepresent addresses origins middle cells cellOffset cpu := by
+     intro index
+     obtain ⟨v, raw, tag, wordRead, tagRead, valueRep, native⟩ := represented index
+@@ -126,9 +133,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, finalFrame⟩ :=
+     X86ReleaseStorageReturn.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock baseBlock cells stack input helper
+       baseOffset cellOffset cacheOffset places (X86FullWidthStorage.result narrow value) old addresses origins cpu flags
+-      declared readyBinding readyDestination readyOld current ((frame CC.Mptr binding 112 bindingLocal).trans header)
++      declared readyBinding readyDestination readyOld current ((frame CC.Mptr binding 72 bindingLocal).trans header)
+       ((frame .Mint64 baseBlock _ (localOutside _ baseOld)).trans native) bindingCells readyTag middleRegisters middleFlags middleView
+-      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate metadataSeparate available cellsOutside flagsOutside flagsNotCells
++      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate tagSeparate metadataSeparate quiet metadataOld available cellsOutside flagsOutside flagsNotCells
+       bindingOld cellsOld flagsOld (sameAccess.trans access) ((rights _ _ _ _).trans wordPermission)
+       ((rights _ _ _ _).trans tagPermission) boundary
+   have writes : cpu.setReg .q (X86.GPR.ofIndex 4) (X86FullWidthStorage.result narrow value) =
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafCacheFrame.lean b/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafCacheFrame.lean
+index 57834fa3ba..92b3b83925 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafCacheFrame.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafCacheFrame.lean
+@@ -28,7 +28,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (scalarTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))
+     (low : isWord = false → le.get X86_program_profile_bpf.___x86_wr_shift__2 = some (.Vint (0#32)))
+     (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))
+-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
+     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
+     (bindingCells : binding ≠ cells)
+     (represented : RegistersRepresent addresses origins memory cells cellOffset cpu)
+@@ -41,6 +41,8 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
+     (cacheOutside : X86CallFrameComplete.Outside places stack)
+     (metadataSeparate : X86CallFrameComplete.Separated binding places)
++    (quiet : X86CallFrameComplete.Nonvolatile ge places)
++    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : PreservingInputs ge binding stack cacheOffset
+       (X86.Value.writeView (if isWord then .w else .b) (old + origins.stack) value - origins.stack))
+     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
+@@ -115,7 +117,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     X86ReleaseProvider.access_rights memory middle sameAccess chunk block offset permission
+   have middleView : X86ReleaseOuterComplete.View middle binding stack cells cacheOffset cellOffset places old := by
+     refine ⟨⟨(frame CC.Mptr binding 8 bindingLocal).trans view.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
+       (frame CC.Mptr cells _ cellsLocal).trans view.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
+@@ -129,6 +131,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := view.metadata.words slot
++      exact ⟨word, (frame .Mint64 (places.tag slot).1 _
++        (localOutside _ (metadataOld slot))).trans read⟩
+   have middleRegisters : RegistersRepresent addresses origins middle cells cellOffset cpu := by
+     intro index
+     obtain ⟨v, raw, tag, wordRead, tagRead, valueRep, native⟩ := represented index
+@@ -143,9 +149,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, finalFrame, aboveFrame⟩ :=
+     X86ReleaseStorageCacheFrame.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock baseBlock cells stack input helper
+       baseOffset cellOffset cacheOffset places result old addresses origins cpu flags
+-      declared readyBinding readyDestination readyOld currentWord ((frame CC.Mptr binding 112 bindingLocal).trans header)
++      declared readyBinding readyDestination readyOld currentWord ((frame CC.Mptr binding 72 bindingLocal).trans header)
+       ((frame .Mint64 baseBlock _ (localOutside _ baseOld)).trans native) bindingCells readyTag middleRegisters middleFlags middleView
+-      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate cacheOutside metadataSeparate available cellsOutside flagsOutside flagsNotCells
++      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate cacheOutside metadataSeparate quiet metadataOld available cellsOutside flagsOutside flagsNotCells
+       cacheOld bindingOld cellsOld flagsOld (sameAccess.trans access) ((rights _ _ _ _).trans wordPermission)
+       ((rights _ _ _ _).trans tagPermission) boundary
+   have nativeOld := X86RegisterReadRspNative.native_word addresses origins memory cells cellOffset cpu old represented view.rawSp
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafReleaseReturn.lean b/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafReleaseReturn.lean
+index e691cdaab5..e2b823167e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafReleaseReturn.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86PartialLeafReleaseReturn.lean
+@@ -27,7 +27,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (scalarTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))
+     (low : isWord = false → le.get X86_program_profile_bpf.___x86_wr_shift__2 = some (.Vint (0#32)))
+     (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))
+-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
+     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
+     (bindingCells : binding ≠ cells)
+     (represented : RegistersRepresent addresses origins memory cells cellOffset cpu)
+@@ -38,7 +38,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (helperSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some helper)
+     (helperGlobal : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal X86CallFrameEntry.handler))
+     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
++    (tagSeparate : ∀ slot, (places.tag slot).1 ≠ stack)
+     (metadataSeparate : X86CallFrameComplete.Separated binding places)
++    (quiet : X86CallFrameComplete.Nonvolatile ge places)
++    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : Available ge binding stack cacheOffset)
+     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
+     (flagsOutside : X86ReleaseReturn.FlagsOutside stack places flags)
+@@ -110,7 +113,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     X86ReleaseProvider.access_rights memory middle sameAccess chunk block offset permission
+   have middleView : X86ReleaseOuterComplete.View middle binding stack cells cacheOffset cellOffset places old := by
+     refine ⟨⟨(frame CC.Mptr binding 8 bindingLocal).trans view.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
+       (frame CC.Mptr cells _ cellsLocal).trans view.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
+@@ -124,6 +127,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := view.metadata.words slot
++      exact ⟨word, (frame .Mint64 (places.tag slot).1 _
++        (localOutside _ (metadataOld slot))).trans read⟩
+   have middleRegisters : RegistersRepresent addresses origins middle cells cellOffset cpu := by
+     intro index
+     obtain ⟨v, raw, tag, wordRead, tagRead, valueRep, native⟩ := represented index
+@@ -138,9 +145,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, finalFrame⟩ :=
+     X86ReleaseStorageReturn.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock baseBlock cells stack input helper
+       baseOffset cellOffset cacheOffset places result old addresses origins cpu flags
+-      declared readyBinding readyDestination readyOld currentWord ((frame CC.Mptr binding 112 bindingLocal).trans header)
++      declared readyBinding readyDestination readyOld currentWord ((frame CC.Mptr binding 72 bindingLocal).trans header)
+       ((frame .Mint64 baseBlock _ (localOutside _ baseOld)).trans native) bindingCells readyTag middleRegisters middleFlags middleView
+-      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate metadataSeparate available cellsOutside flagsOutside flagsNotCells
++      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate tagSeparate metadataSeparate quiet metadataOld available cellsOutside flagsOutside flagsNotCells
+       bindingOld cellsOld flagsOld (sameAccess.trans access) ((rights _ _ _ _).trans wordPermission)
+       ((rights _ _ _ _).trans tagPermission) boundary
+   have nativeOld := X86RegisterReadRspNative.native_word addresses origins memory cells cellOffset cpu old represented view.rawSp
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSource.lean
+index 11c894e56f..6b15fc14b2 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSource.lean
+@@ -3,32 +3,32 @@ import KProgFormal.ClightRefinement.X86ProducerHeaderViews
+ namespace KProgFormal.ClightRefinement.X86ProducerContextSource
+ open X86ProducerHeaderSource
+ 
+-def fieldName (i : Fin 5) : CC.Ident :=
++noncomputable def fieldName (i : Fin 5) : CC.Ident :=
+   [X86_program_profile_bpf._sim_helper_ctx, X86_program_profile_bpf._sim_helper_abi_base,
+    X86_program_profile_bpf._sim_skb_ctx, X86_program_profile_bpf._sim_is_xdp,
+    X86_program_profile_bpf._sim_abi_kind][i]
+-def tempName (i : Fin 5) : CC.Ident :=
++noncomputable def tempName (i : Fin 5) : CC.Ident :=
+   [X86_program_profile_bpf.___x86_sim_helper_ctx, X86_program_profile_bpf.___x86_sim_helper_abi_base,
+    X86_program_profile_bpf.___x86_sim_skb_ctx, X86_program_profile_bpf.___x86_sim_is_xdp,
+    X86_program_profile_bpf.___x86_sim_abi_kind][i]
+-def fieldType (i : Fin 5) : CC.Ty :=
++noncomputable def fieldType (i : Fin 5) : CC.Ty :=
+   if i.val < 2 then CC.tptr CC.tvoid
+   else if i.val = 2 then CC.tptr (.Tstruct X86_program_profile_bpf.___sk_buff CC.noattr)
+   else CC.tuchar
+-def offset (i : Fin 5) : Int := if i.val < 3 then 192 + 8 * (i.val : Int) else 213 + (i.val : Int)
+-def chunk (i : Fin 5) : CC.Chunk := if i.val < 3 then CC.Mptr else .Mint8unsigned
+-def target (i : Fin 5) : CC.Expr :=
++noncomputable def offset (i : Fin 5) : Int := if i.val < 3 then 152 + 8 * (i.val : Int) else 173 + (i.val : Int)
++noncomputable def chunk (i : Fin 5) : CC.Chunk := if i.val < 3 then CC.Mptr else .Mint8unsigned
++noncomputable def target (i : Fin 5) : CC.Expr :=
+   .Efield (.Evar X86_program_profile_bpf.___x86_inline_bindings headerType) (fieldName i) (fieldType i)
+-def rhs (i : Fin 5) : CC.Expr := .Etempvar (tempName i) (fieldType i)
+-def assignment (i : Fin 5) : CC.Stmt := .Sassign (target i) (rhs i)
++noncomputable def rhs (i : Fin 5) : CC.Expr := .Etempvar (tempName i) (fieldType i)
++noncomputable def assignment (i : Fin 5) : CC.Stmt := .Sassign (target i) (rhs i)
+ 
+ /-- Source domains admit real pointer values, including numerical/null pointers,
+ and canonical unsigned-byte temporary values. No cast or store is assumed. -/
+-def Typed (values : Fin 5 → CC.Val) : Prop := ∀ i,
++noncomputable def Typed (values : Fin 5 → CC.Val) : Prop := ∀ i,
+   if i.val < 3 then (∃ b ofs, values i = .Vptr b ofs) ∨ ∃ n, values i = .Vlong n
+   else ∃ byte : BitVec 8, values i = .Vint (byte.setWidth 32)
+ 
+-private def suffix : CC.Stmt := by
++private noncomputable def suffix : CC.Stmt := by
+   run_tac do
+     let mut body ← Lean.Elab.Term.elabTerm (← `(afterHeader)) none
+     for _ in [:5] do
+@@ -37,11 +37,11 @@ private def suffix : CC.Stmt := by
+       body := body.getAppArgs[1]!
+     Lean.Elab.Tactic.closeMainGoal `actual_x86_context_suffix body
+ 
+-def afterContext : CC.Stmt := suffix
++noncomputable def afterContext : CC.Stmt := suffix
+ 
+-def bindLoop : CC.Stmt := .Sloop .Sskip .Sbreak
++noncomputable def bindLoop : CC.Stmt := .Sloop .Sskip .Sbreak
+ 
+-def firstLabel : CC.Stmt := by
++noncomputable def firstLabel : CC.Stmt := by
+   run_tac do
+     let body ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(afterContext)) none))
+     unless body.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original bind loop changed"
+@@ -49,7 +49,7 @@ def firstLabel : CC.Stmt := by
+     unless next.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original first call sequence changed"
+     Lean.Elab.Tactic.closeMainGoal `actual_x86_first_label next.getAppArgs[0]!
+ 
+-def followingCalls : CC.Stmt := by
++noncomputable def followingCalls : CC.Stmt := by
+   run_tac do
+     let body ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(afterContext)) none))
+     let next ← Lean.Meta.withTransparency .all (Lean.Meta.whnf body.getAppArgs[1]!)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderProgramSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderProgramSource.lean
+index e0897dd6d9..4aa81dda5a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderProgramSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderProgramSource.lean
+@@ -3,7 +3,7 @@ import KProgFormal.ClightRefinement.X86ProducerHeaderSource
+ namespace KProgFormal.ClightRefinement.X86ProducerHeaderProgramSource
+ open X86ProducerHeaderSource
+ 
+-private def programParts : List CC.Stmt × CC.Stmt := by
++private noncomputable def programParts : List CC.Stmt × CC.Stmt := by
+   run_tac do
+     let mut body ← Lean.Elab.Term.elabTerm (← `(producer.fn_body)) none
+     let mut rows : Array Lean.Expr := #[]
+@@ -21,7 +21,7 @@ private def programParts : List CC.Stmt × CC.Stmt := by
+       body := body.getAppArgs[1]!
+ 
+ 
+-def programPrefix : List CC.Stmt := programParts.1
++noncomputable def programPrefix : List CC.Stmt := programParts.1
+ 
+ /-- The header initializer is the genuine suffix of the original complete
+ producer body, retaining every preceding source statement. This identity

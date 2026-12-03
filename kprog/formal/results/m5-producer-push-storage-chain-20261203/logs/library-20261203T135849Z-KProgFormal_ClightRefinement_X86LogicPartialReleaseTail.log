@@ -1,0 +1,53 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean:156:6: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `KProgFormal.ClightRefinement.X86CallFrameComplete.View.mk` has 5 explicit field, but only 4 were provided
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean:182:6: error: Application type mismatch: The argument
+  Eq.trans (frame CC.Mptr bindingBlock 112 outsideHeader) header
+has type
+  CC.Mem.load CC.Mptr after bindingBlock 112 = some (CC.Val.Vptr baseBlock baseOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr after bindingBlock 72 = some (CC.Val.Vptr baseBlock baseOffset)
+in the application
+  X86PartialReleaseReturn.execute ge layout valueLayout stackLayout caller after
+    (X86LogicFlagStage.temps le places old value (if isWord = true then X86.Size.w else X86.Size.b)) k bindingBlock
+    baseBlock cellsBlock stack input frameHelper effectiveBlock baseOffset cellsOffset cacheOffset ghostPlaces value
+    oldRsp (0#8) isWord addresses origins
+    { regs := cpu.regs, rip := cpu.rip, flags := nativeFlags, mem := cpu.mem, fsBase := cpu.fsBase,
+      gsBase := cpu.gsBase, xmm := cpu.xmm, mxcsr := cpu.mxcsr, oracle := cpu.oracle, ms := cpu.ms }
+    places (Eq.trans inputs.left binding) (Eq.trans inputs.right.left destination)
+    (Eq.trans inputs.right.right.right.left width) (BitVec.setWidth 32 code)
+    (Eq.trans inputs.right.right.left operation) scalarCode
+    (Eq.trans inputs.right.right.right.right.right observedShift) (fun x => rfl)
+    (Eq.trans inputs.right.right.right.right.left word) effectiveBinding
+    (Eq.trans (frame CC.Mptr bindingBlock 112 outsideHeader) header)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean:175:9: error: Tactic `rcases` failed: `x✝ : after.validAccess CC.Mptr cellsBlock (cellsOffset + 64).unsigned CC.Permission.Writable =
+    true →
+  after.validAccess CC.Chunk.Mint8unsigned cellsBlock (cellsOffset + 64 + 8).unsigned CC.Permission.Writable = true →
+    CC.isCallCont k = true →
+      ∃ trace final,
+        CC.Star (CC.Step2 ge)
+            (CC.State.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG writer (X86AluEntry.continuation k)
+              (writerAllocation ge.genv_cenv caller).fst
+              (X86LogicFlagStage.temps le places old value (if isWord = true then X86.Size.w else X86.Size.b)) after)
+            trace (CC.State.Returnstate CC.Val.Vundef k final) ∧
+          RegistersRepresent addresses origins final cellsBlock cellsOffset
+              ({ regs := cpu.regs, rip := cpu.rip, flags := nativeFlags, mem := cpu.mem, fsBase := cpu.fsBase,
+                    gsBase := cpu.gsBase, xmm := cpu.xmm, mxcsr := cpu.mxcsr, oracle := cpu.oracle,
+                    ms := cpu.ms }.setReg
+                (if isWord = true then X86.Size.w else X86.Size.b) (X86.GPR.ofIndex 4) value) ∧
+            X86LogicFlagMemory.FlagsRepresent final places
+                { regs := cpu.regs, rip := cpu.rip, flags := nativeFlags, mem := cpu.mem, fsBase := cpu.fsBase,
+                    gsBase := cpu.gsBase, xmm := cpu.xmm, mxcsr := cpu.mxcsr, oracle := cpu.oracle,
+                    ms := cpu.ms }.flags ∧
+              final.nextblock = after.nextblock ∧
+                (∀ (row : CC.Block × CC.Z × CC.Z),
+                    row ∈ CC.blocksOfEnv ge.genv_cenv (writerAllocation ge.genv_cenv caller).fst →
+                      ∀ (offset : CC.Z),
+                        row.snd.fst ≤ offset →
+                          offset < row.snd.snd →
+                            ∀ (kind : CC.PermKind) (permission : CC.Permission),
+                              final.perm row.fst offset kind permission = false) ∧
+                  ∀ (chunk : CC.Chunk) (block : CC.Block) (offset : CC.Z),
+                    CC.Positive.toNat block < CC.Positive.toNat caller.nextblock →
+                      block ≠ cellsBlock →
+                        X86ReleaseReturn.ObserverOutside stack ghostPlaces block →
+                          CC.Mem.load chunk final block offset =
+                            CC.Mem.load chunk after block offset` is not an inductive datatype

@@ -1,0 +1,51 @@
+KProgFormal/ClightRefinement/X86AluLogicDwordReleaseNative.lean:134:40: error: Application type mismatch: The argument
+  header
+has type
+  CC.Mem.load CC.Mptr caller bindingBlock 112 = some (CC.Val.Vptr baseBlock baseOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr caller bindingBlock 72 = some (CC.Val.Vptr baseBlock baseOffset)
+in the application
+  X86AluLogicDwordReleaseCall.execute ge layout caller k op imm src.reg flags width aux isAnd left right widthBlock
+    readerBlock aluBlock bindingBlock cellsBlock baseBlock cellsOffset baseOffset oldBinding oldCells oldBase
+    operationCode zeroDst zeroSrc effective widthHelper readerHelper aluHelper cells leftRead rightRead rightTag header
+KProgFormal/ClightRefinement/X86AluLogicDwordReleaseNative.lean:130:9: error: Tactic `rcases` failed: `x✝ : X86ReleaseReturn.FlagsOutside stack ghostPlaces places →
+  CC.isCallCont k = true →
+    have value :=
+      X86AluLogicResultEntry.result isAnd (cpu.getReg X86.Size.d (X86.GPR.ofIndex 4))
+        (cpu.getReg X86.Size.d (X86.GPR.ofIndex src.reg));
+    ∃ trace final,
+      CC.Star (CC.Step2 ge)
+          (CC.State.Callstate (CC.FunDef.Internal X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG)
+            [CC.Val.Vptr bindingBlock 0, op, X86Width.argument (X86RegisterReadValue.registerByte 4),
+              X86Width.argument (X86RegisterReadValue.registerByte src.reg), X86Width.argument flags, CC.Val.Vint aux,
+              imm, X86Width.argument width]
+            k caller)
+          trace (CC.State.Returnstate CC.Val.Vundef k final) ∧
+        RegistersRepresent addresses origins final cellsBlock cellsOffset
+            (have __src := cpu.setReg X86.Size.d (X86.GPR.ofIndex 4) value;
+            { regs := __src.regs, rip := __src.rip,
+              flags :=
+                X86.Flags.logic X86.Size.d (X86.Value.trunc X86.Size.d value) (state.oracle.bits state.oracle.cursor)
+                  cpu.flags,
+              mem := __src.mem, fsBase := __src.fsBase, gsBase := __src.gsBase, xmm := __src.xmm, mxcsr := __src.mxcsr,
+              oracle := __src.oracle, ms := __src.ms }) ∧
+          X86LogicFlagMemory.FlagsRepresent final places
+              (X86.Flags.logic X86.Size.d (X86.Value.trunc X86.Size.d value) (state.oracle.bits state.oracle.cursor)
+                cpu.flags) ∧
+            final.nextblock = (writerAllocation ge.genv_cenv caller).snd.nextblock ∧
+              (∀ (row : CC.Block × CC.Z × CC.Z),
+                  row ∈ CC.blocksOfEnv ge.genv_cenv (writerAllocation ge.genv_cenv caller).fst →
+                    ∀ (offset : CC.Z),
+                      row.snd.fst ≤ offset →
+                        offset < row.snd.snd →
+                          ∀ (kind : CC.PermKind) (permission : CC.Permission),
+                            final.perm row.fst offset kind permission = false) ∧
+                ∀ (chunk : CC.Chunk) (block : CC.Block) (offset : Int),
+                  CC.Positive.toNat block < CC.Positive.toNat caller.nextblock →
+                    block ≠ cellsBlock →
+                      block ≠ places.cf.fst ∧
+                          block ≠ places.zf.fst ∧
+                            block ≠ places.sf.fst ∧ block ≠ places.overflow.fst ∧ block ≠ places.pf.fst →
+                        X86ReleaseReturn.ObserverOutside stack ghostPlaces block →
+                          CC.Mem.load chunk final block offset =
+                            CC.Mem.load chunk caller block offset` is not an inductive datatype

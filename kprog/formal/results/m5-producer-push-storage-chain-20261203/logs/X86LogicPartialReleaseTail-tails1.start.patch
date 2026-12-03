@@ -1,0 +1,521 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean
+index 09390ddbdb..aaf5b9b815 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean
+@@ -39,7 +39,8 @@ noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block)
+   .Kcall (some _t'765) procedure e (resultEnv le cell)
+     (.Kseq setFault (Arm64CiliumCallerConfigByteSecondTag.checkContinuation k))
+ 
+-private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteFault.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean
+index 5b3eb95ae5..a1de2762e8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean
+@@ -21,7 +21,8 @@ theorem source : Arm64CiliumCallerConfigByteSecondExit.writeFault =
+ noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+   .Kcall none procedure e le (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k)
+ 
+-private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteWriterReady.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _kprog_arm64_program_write = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean
+index ac98ffe98e..72d2bf7460 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean
+@@ -25,7 +25,8 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := by
+     let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf first.getAppArgs[1]!)
+     unless node.isAppOfArity ``CC.Cont.Kseq 2 do throwError "actual second-width body continuation changed"
+     Lean.Elab.Tactic.closeMainGoal `actual_second_width_cont node.getAppArgs[1]!
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean
+index 6b407cecd5..3e3869ea34 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean
+@@ -151,7 +151,8 @@ theorem callee_lookup : ∃ b,
+     CC.Genv.findSymbol ge.genv_genv _kprog_arm64_program_write = some b ∧
+     CC.Genv.findFunctPtr ge.genv_genv b = some (.Internal Arm64Program.f_kprog_arm64_program_write) :=
+   Arm64CiliumCallerConfigByteWriterReady.callee_lookup
+-private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteWriterReady.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _kprog_arm64_program_write = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean
+index b137db20e7..6c4bdd5a0d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean
+@@ -60,7 +60,8 @@ noncomputable def continuation (e : CC.Env) (tagCell : CC.Block) (le : CC.TempEn
+   .Kcall (some _t'1326) procedure e (resultEnv tagCell le)
+     (.Kseq setFault (.Kseq setLoad (.Kloop1 s_trusted_arm64_arm64_sim_xdp_1412 .Sbreak k)))
+ 
+-private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigByteFault.absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 world procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean
+index 9f97f8e190..a00085177b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'884) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'884 (.Vint (8#32))).set ___a64_l_width__6 (.Vint (8#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
+index 7e7b95727f..da9cb6ec3a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'1271) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'1271 (.Vint (8#32))).set ___a64_l_width__7 (.Vint (8#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
+index 8c6699562e..0ba38cb1c1 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'1298) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'1298 (.Vint (8#32))).set ___a64_l_width__8 (.Vint (8#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
+index da3f60847c..7c5f35c3dc 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
+@@ -59,7 +59,8 @@ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+   .Kcall (some _t'1308) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+   (le.set _t'1308 (.Vint (2#32))).set ___a64_l_width__9 (.Vint (2#32))
+-private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars := by decide +kernel
++private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
++  Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _arm64_width_effective = none := by
+   cases entered with
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean
+index ee1357d280..5796e019dd 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean
+@@ -61,7 +61,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -88,6 +88,8 @@ theorem execute (ge : CC.CGenv)
+     (cacheOld : stack.toNat < caller.nextblock.toNat)
+     (cacheGhost : X86CallFrameComplete.Outside ghostPlaces stack)
+     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
++    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
++    (metadataOld : ∀ slot, (ghostPlaces.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : X86ReleaseByteCompleteFrame.PreservingInputs ge bindingBlock stack cacheOffset
+       (X86.Value.trunc .d value - origins.stack))
+     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
+@@ -155,7 +157,7 @@ theorem execute (ge : CC.CGenv)
+     X86ReleaseProvider.access_rights m after flagsAccess chunk block offset permission
+   have afterView : X86ReleaseOuterComplete.View after bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces oldRsp := by
+     refine ⟨⟨(frame CC.Mptr bindingBlock 8 outsideHeader).trans releaseView.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
+       (frame CC.Mptr cellsBlock _ outsideCells).trans releaseView.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (releaseView.cache.bytes slot lane)
+@@ -169,6 +171,15 @@ theorem execute (ge : CC.CGenv)
+       exact (rights _ _ _ _).trans (releaseView.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (releaseView.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := releaseView.metadata.words slot
++      have safe : (ghostPlaces.tag slot).1 ≠ places.cf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.zf.1 ∧ (ghostPlaces.tag slot).1 ≠ places.sf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.overflow.1 ∧ (ghostPlaces.tag slot).1 ≠ places.pf.1 :=
++        ⟨Ne.symm (flagsGhost.1.2 slot).1, Ne.symm (flagsGhost.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.1.2 slot).1, Ne.symm (flagsGhost.2.2.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.2.2.2 slot).1⟩
++      exact ⟨word, (frame .Mint64 (ghostPlaces.tag slot).1 _ safe).trans read⟩
+   have wordRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+     CC.Mptr (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) .Writable).trans cellWritable
+   have tagRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+@@ -181,9 +192,9 @@ theorem execute (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate available cellsGhost flagsGhost outside
++      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate quiet metadataOld available cellsGhost flagsGhost outside
+       baseOld cacheOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+   refine ⟨trace, final, ?_, registers, flagBytes, frontier.trans flagsNext, released, ?_, ?_⟩
+   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans flagsRun.1.sound writerRun
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean
+index dd40a05861..2df878810c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean
+@@ -61,7 +61,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -85,7 +85,10 @@ theorem execute (ge : CC.CGenv)
+     (frameSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some frameHelper)
+     (frameGlobal : CC.Genv.findFunctPtr ge.genv_genv frameHelper = some (.Internal X86CallFrameEntry.handler))
+     (bindingCache : bindingBlock ≠ stack) (cellsCache : cellsBlock ≠ stack)
++    (tagSeparate : ∀ slot, (ghostPlaces.tag slot).1 ≠ stack)
+     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
++    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
++    (metadataOld : ∀ slot, (ghostPlaces.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : X86ReleaseProvider.Available ge bindingBlock stack cacheOffset)
+     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
+     (flagsGhost : X86ReleaseReturn.FlagsOutside stack ghostPlaces places)
+@@ -151,7 +154,7 @@ theorem execute (ge : CC.CGenv)
+     X86ReleaseProvider.access_rights m after flagsAccess chunk block offset permission
+   have afterView : X86ReleaseOuterComplete.View after bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces oldRsp := by
+     refine ⟨⟨(frame CC.Mptr bindingBlock 8 outsideHeader).trans releaseView.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
+       (frame CC.Mptr cellsBlock _ outsideCells).trans releaseView.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (releaseView.cache.bytes slot lane)
+@@ -165,6 +168,15 @@ theorem execute (ge : CC.CGenv)
+       exact (rights _ _ _ _).trans (releaseView.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (releaseView.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := releaseView.metadata.words slot
++      have safe : (ghostPlaces.tag slot).1 ≠ places.cf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.zf.1 ∧ (ghostPlaces.tag slot).1 ≠ places.sf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.overflow.1 ∧ (ghostPlaces.tag slot).1 ≠ places.pf.1 :=
++        ⟨Ne.symm (flagsGhost.1.2 slot).1, Ne.symm (flagsGhost.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.1.2 slot).1, Ne.symm (flagsGhost.2.2.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.2.2.2 slot).1⟩
++      exact ⟨word, (frame .Mint64 (ghostPlaces.tag slot).1 _ safe).trans read⟩
+   have wordRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+     CC.Mptr (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) .Writable).trans cellWritable
+   have tagRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+@@ -177,9 +189,9 @@ theorem execute (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost outside
++      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache tagSeparate ghostSeparate quiet metadataOld available cellsGhost flagsGhost outside
+       baseOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+   refine ⟨trace, final, ?_, registers, flagBytes, frontier.trans flagsNext, released, ?_⟩
+   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans flagsRun.1.sound writerRun
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean
+index 9758fe7185..2ec7c33ab6 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean
+@@ -63,7 +63,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+     (scalar : CC.Mem.load .Mint8unsigned m cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -90,6 +90,8 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+     (cacheOld : stack.toNat < caller.nextblock.toNat)
+     (cacheGhost : X86CallFrameComplete.Outside ghostPlaces stack)
+     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
++    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
++    (metadataOld : ∀ slot, (ghostPlaces.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : X86ReleaseByteCompleteFrame.PreservingInputs ge bindingBlock stack cacheOffset
+       (X86.Value.writeView (if isWord then .w else .b) (oldRsp + origins.stack) value - origins.stack))
+     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
+@@ -157,7 +159,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+     X86ReleaseProvider.access_rights m after flagsAccess chunk block offset permission
+   have afterView : X86ReleaseOuterComplete.View after bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces oldRsp := by
+     refine ⟨⟨(frame CC.Mptr bindingBlock 8 outsideHeader).trans releaseView.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
+       (frame CC.Mptr cellsBlock _ outsideCells).trans releaseView.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (releaseView.cache.bytes slot lane)
+@@ -171,6 +173,15 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       exact (rights _ _ _ _).trans (releaseView.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (releaseView.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := releaseView.metadata.words slot
++      have safe : (ghostPlaces.tag slot).1 ≠ places.cf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.zf.1 ∧ (ghostPlaces.tag slot).1 ≠ places.sf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.overflow.1 ∧ (ghostPlaces.tag slot).1 ≠ places.pf.1 :=
++        ⟨Ne.symm (flagsGhost.1.2 slot).1, Ne.symm (flagsGhost.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.1.2 slot).1, Ne.symm (flagsGhost.2.2.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.2.2.2 slot).1⟩
++      exact ⟨word, (frame .Mint64 (ghostPlaces.tag slot).1 _ safe).trans read⟩
+   have wordRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+     CC.Mptr (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) .Writable).trans cellWritable
+   have tagRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+@@ -183,9 +194,9 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift) (fun _ => rfl)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalar) afterRegisters flagsRun.2.2 afterView
+-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate available cellsGhost flagsGhost outside
++      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate quiet metadataOld available cellsGhost flagsGhost outside
+       baseOld cacheOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+   refine ⟨trace, final, ?_, registers, flagBytes, frontier.trans flagsNext, released, ?_, ?_⟩
+   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans flagsRun.1.sound writerRun
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean
+index b8527af63a..396f529f3d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean
+@@ -63,7 +63,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+     (scalar : CC.Mem.load .Mint8unsigned m cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -87,7 +87,10 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+     (frameSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some frameHelper)
+     (frameGlobal : CC.Genv.findFunctPtr ge.genv_genv frameHelper = some (.Internal X86CallFrameEntry.handler))
+     (bindingCache : bindingBlock ≠ stack) (cellsCache : cellsBlock ≠ stack)
++    (tagSeparate : ∀ slot, (ghostPlaces.tag slot).1 ≠ stack)
+     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
++    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
++    (metadataOld : ∀ slot, (ghostPlaces.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : X86ReleaseProvider.Available ge bindingBlock stack cacheOffset)
+     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
+     (flagsGhost : X86ReleaseReturn.FlagsOutside stack ghostPlaces places)
+@@ -153,7 +156,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+     X86ReleaseProvider.access_rights m after flagsAccess chunk block offset permission
+   have afterView : X86ReleaseOuterComplete.View after bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces oldRsp := by
+     refine ⟨⟨(frame CC.Mptr bindingBlock 8 outsideHeader).trans releaseView.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
+       (frame CC.Mptr cellsBlock _ outsideCells).trans releaseView.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (releaseView.cache.bytes slot lane)
+@@ -167,6 +170,15 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       exact (rights _ _ _ _).trans (releaseView.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (releaseView.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := releaseView.metadata.words slot
++      have safe : (ghostPlaces.tag slot).1 ≠ places.cf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.zf.1 ∧ (ghostPlaces.tag slot).1 ≠ places.sf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.overflow.1 ∧ (ghostPlaces.tag slot).1 ≠ places.pf.1 :=
++        ⟨Ne.symm (flagsGhost.1.2 slot).1, Ne.symm (flagsGhost.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.1.2 slot).1, Ne.symm (flagsGhost.2.2.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.2.2.2 slot).1⟩
++      exact ⟨word, (frame .Mint64 (ghostPlaces.tag slot).1 _ safe).trans read⟩
+   have wordRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+     CC.Mptr (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) .Writable).trans cellWritable
+   have tagRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+@@ -179,9 +191,9 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift) (fun _ => rfl)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalar) afterRegisters flagsRun.2.2 afterView
+-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost outside
++      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache tagSeparate ghostSeparate quiet metadataOld available cellsGhost flagsGhost outside
+       baseOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+   refine ⟨trace, final, ?_, registers, flagBytes, frontier.trans flagsNext, released, ?_⟩
+   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans flagsRun.1.sound writerRun
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean
+index 5f93ecead7..870453882a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean
+@@ -68,7 +68,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -95,6 +95,8 @@ theorem execute (ge : CC.CGenv)
+     (cacheOld : stack.toNat < caller.nextblock.toNat)
+     (cacheGhost : X86CallFrameComplete.Outside ghostPlaces stack)
+     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
++    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
++    (metadataOld : ∀ slot, (ghostPlaces.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : X86ReleaseByteCompleteFrame.PreservingInputs ge bindingBlock stack cacheOffset
+       (value - origins.stack))
+     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
+@@ -162,7 +164,7 @@ theorem execute (ge : CC.CGenv)
+     X86ReleaseProvider.access_rights m after flagsAccess chunk block offset permission
+   have afterView : X86ReleaseOuterComplete.View after bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces oldRsp := by
+     refine ⟨⟨(frame CC.Mptr bindingBlock 8 outsideHeader).trans releaseView.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
+       (frame CC.Mptr cellsBlock _ outsideCells).trans releaseView.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (releaseView.cache.bytes slot lane)
+@@ -176,6 +178,15 @@ theorem execute (ge : CC.CGenv)
+       exact (rights _ _ _ _).trans (releaseView.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (releaseView.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := releaseView.metadata.words slot
++      have safe : (ghostPlaces.tag slot).1 ≠ places.cf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.zf.1 ∧ (ghostPlaces.tag slot).1 ≠ places.sf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.overflow.1 ∧ (ghostPlaces.tag slot).1 ≠ places.pf.1 :=
++        ⟨Ne.symm (flagsGhost.1.2 slot).1, Ne.symm (flagsGhost.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.1.2 slot).1, Ne.symm (flagsGhost.2.2.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.2.2.2 slot).1⟩
++      exact ⟨word, (frame .Mint64 (ghostPlaces.tag slot).1 _ safe).trans read⟩
+   have wordRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+     CC.Mptr (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) .Writable).trans cellWritable
+   have tagRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+@@ -189,9 +200,9 @@ theorem execute (ge : CC.CGenv)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       ((X86LogicQwordTail.source_shift le places old value .q).trans sourceShift) (inputs.2.2.2.2.1.trans word)
+       effectiveBinding tagBinding ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalarTag)
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate available cellsGhost flagsGhost outside
++      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate quiet metadataOld available cellsGhost flagsGhost outside
+       baseOld cacheOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+   refine ⟨trace, final, ?_, registers, flagBytes, frontier.trans flagsNext, released, ?_, ?_⟩
+   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans flagsRun.1.sound writerRun
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean
+index 2b384cfb61..2bb4f6c278 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean
+@@ -68,7 +68,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -92,7 +92,10 @@ theorem execute (ge : CC.CGenv)
+     (frameSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some frameHelper)
+     (frameGlobal : CC.Genv.findFunctPtr ge.genv_genv frameHelper = some (.Internal X86CallFrameEntry.handler))
+     (bindingCache : bindingBlock ≠ stack) (cellsCache : cellsBlock ≠ stack)
++    (tagSeparate : ∀ slot, (ghostPlaces.tag slot).1 ≠ stack)
+     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
++    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
++    (metadataOld : ∀ slot, (ghostPlaces.tag slot).1.toNat < caller.nextblock.toNat)
+     (available : X86ReleaseProvider.Available ge bindingBlock stack cacheOffset)
+     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
+     (flagsGhost : X86ReleaseReturn.FlagsOutside stack ghostPlaces places)
+@@ -158,7 +161,7 @@ theorem execute (ge : CC.CGenv)
+     X86ReleaseProvider.access_rights m after flagsAccess chunk block offset permission
+   have afterView : X86ReleaseOuterComplete.View after bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces oldRsp := by
+     refine ⟨⟨(frame CC.Mptr bindingBlock 8 outsideHeader).trans releaseView.cache.header, ?_, ?_⟩,
+-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
++      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr bindingBlock 0 outsideHeader).trans releaseView.table,
+       (frame CC.Mptr cellsBlock _ outsideCells).trans releaseView.rawSp⟩
+     · intro slot lane
+       exact (rights _ _ _ _).trans (releaseView.cache.bytes slot lane)
+@@ -172,6 +175,15 @@ theorem execute (ge : CC.CGenv)
+       exact (rights _ _ _ _).trans (releaseView.metadata.tag_rights slot)
+     · intro slot
+       exact (rights _ _ _ _).trans (releaseView.metadata.pointer_rights slot)
++    · intro slot
++      obtain ⟨word, read⟩ := releaseView.metadata.words slot
++      have safe : (ghostPlaces.tag slot).1 ≠ places.cf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.zf.1 ∧ (ghostPlaces.tag slot).1 ≠ places.sf.1 ∧
++          (ghostPlaces.tag slot).1 ≠ places.overflow.1 ∧ (ghostPlaces.tag slot).1 ≠ places.pf.1 :=
++        ⟨Ne.symm (flagsGhost.1.2 slot).1, Ne.symm (flagsGhost.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.1.2 slot).1, Ne.symm (flagsGhost.2.2.2.1.2 slot).1,
++          Ne.symm (flagsGhost.2.2.2.2.2 slot).1⟩
++      exact ⟨word, (frame .Mint64 (ghostPlaces.tag slot).1 _ safe).trans read⟩
+   have wordRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+     CC.Mptr (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) .Writable).trans cellWritable
+   have tagRight := (writer_caller_access ge.genv_cenv caller after cellsBlock cellsOld (flagsAccess.trans access)
+@@ -185,9 +197,9 @@ theorem execute (ge : CC.CGenv)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       ((X86LogicQwordTail.source_shift le places old value .q).trans sourceShift) (inputs.2.2.2.2.1.trans word)
+       effectiveBinding tagBinding ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalarTag)
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost outside
++      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache tagSeparate ghostSeparate quiet metadataOld available cellsGhost flagsGhost outside
+       baseOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+   refine ⟨trace, final, ?_, registers, flagBytes, frontier.trans flagsNext, released, ?_⟩
+   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans flagsRun.1.sound writerRun
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextStore.lean
+index b8721fe0a0..c2725ed10b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextStore.lean
+@@ -41,13 +41,13 @@ theorem rhs_value (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Me
+ private theorem target_access : ∀ i : Fin 5,
+     CC.accessMode (CC.typeof (target i)) = .By_value (chunk i) := by decide +kernel
+ private theorem field_bounds : ∀ i : Fin 5,
+-    0 ≤ offset i ∧ offset i + CC.sizeChunk (chunk i) ≤ 224 ∧
++    0 ≤ offset i ∧ offset i + CC.sizeChunk (chunk i) ≤ 184 ∧
+     offset i % CC.alignChunk (chunk i) = 0 ∧
+     CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.repr (offset i)) = offset i := by decide +kernel
+ private theorem neighboring : ∀ i j : Fin 5, j ≠ i →
+     offset j + CC.sizeChunk (chunk j) ≤ offset i ∨
+     offset i + CC.sizeChunk (chunk i) ≤ offset j := by decide +kernel
+-private theorem context_start : ∀ i : Fin 5, 192 ≤ offset i := by decide +kernel
++private theorem context_start : ∀ i : Fin 5, 152 ≤ offset i := by decide +kernel
+ 
+ /-- Construct each of the five actual stores from the allocated header rights,
+ execute its three genuine transitions, and retain both old pointer-header reads
+@@ -67,12 +67,12 @@ theorem write (ge : CC.CGenv)
+     CC.Mem.load (chunk i) after entry.block (offset i) = some (values i) ∧
+     (∀ j : Fin 5, j ≠ i → CC.Mem.load (chunk j) after entry.block (offset j) =
+       CC.Mem.load (chunk j) memory entry.block (offset j)) ∧
+-    (∀ c ofs, ofs + CC.sizeChunk c ≤ 192 → CC.Mem.load c after entry.block ofs =
++    (∀ c ofs, ofs + CC.sizeChunk c ≤ 152 → CC.Mem.load c after entry.block ofs =
+       CC.Mem.load c memory entry.block ofs) ∧
+     (∀ c b ofs, b ≠ entry.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+   have bounds := field_bounds i
+-  have headerSize : CC.sizeof ge.genv_cenv headerType = 224 := by
++  have headerSize : CC.sizeof ge.genv_cenv headerType = 184 := by
+     simp only [headerType, CC.sizeof, bindingsLayout]
+     rfl
+   have rangeWritable := CC.Mem.rangePerm_implies entry.range

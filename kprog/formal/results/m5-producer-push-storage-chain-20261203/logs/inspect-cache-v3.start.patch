@@ -1,0 +1,28 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCacheAddress.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCacheAddress.lean
+index 5b285f2891..4673ab1fbf 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCacheAddress.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushCacheAddress.lean
+@@ -3,16 +3,16 @@ import KProgFormal.ClightRefinement.X86ProducerPushStorageSource
+ namespace KProgFormal.ClightRefinement.X86ProducerPushCacheAddress
+ open X86ProducerLayout (ge)
+ 
+-def headerType : CC.Ty := X86ProducerHeaderSource.headerType
+-def stackType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr
+-def readExpression : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr headerType)) headerType)
++noncomputable def headerType : CC.Ty := X86ProducerHeaderSource.headerType
++noncomputable def stackType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr
++noncomputable def readExpression : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr headerType)) headerType)
+   X86_program_profile_bpf._stack (CC.tptr stackType)
+-def words : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf._t'211 (CC.tptr stackType)) stackType)
++noncomputable def words : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf._t'211 (CC.tptr stackType)) stackType)
+   X86_program_profile_bpf._q (CC.tarray CC.tulong 6)
+-def index : CC.Expr := .Ebinop .Oshr (.Ecast (.Etempvar X86_program_profile_bpf.___x86_stw_index CC.tulong) CC.tulong)
++noncomputable def index : CC.Expr := .Ebinop .Oshr (.Ecast (.Etempvar X86_program_profile_bpf.___x86_stw_index CC.tulong) CC.tulong)
+   (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong
+-def target : CC.Expr := .Ederef (.Ebinop .Oadd words index (CC.tptr CC.tulong)) CC.tulong
+-def rhs : CC.Expr := .Etempvar X86_program_profile_bpf.___x86_loss_value CC.tulong
++noncomputable def target : CC.Expr := .Ederef (.Ebinop .Oadd words index (CC.tptr CC.tulong)) CC.tulong
++noncomputable def rhs : CC.Expr := .Etempvar X86_program_profile_bpf.___x86_loss_value CC.tulong
+ 
+ theorem source : X86ProducerPushStorageSource.cacheRead = .Sset X86_program_profile_bpf._t'211 readExpression ∧
+     X86ProducerPushStorageSource.cacheStore = .Sassign target rhs := ⟨rfl,rfl⟩

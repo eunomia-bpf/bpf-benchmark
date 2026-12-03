@@ -1,0 +1,21 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiLayout.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiLayout.lean
+index 00fc04e6d3..2124d67f59 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiLayout.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiLayout.lean
+@@ -14,14 +14,14 @@ private def close_source_equality : Lean.Elab.Tactic.TacticM Unit := do
+   goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
+   Lean.Elab.Tactic.replaceMainGoal []
+ 
+-def abiRecord : CC.Composite := by
++noncomputable def abiRecord : CC.Composite := by
+   run_tac do
+     let lookup ← Lean.Elab.Term.elabTerm (← `(ge.genv_cenv.get X86_program_profile_bpf._x86_sim_skb_abi)) none
+     let result ← Lean.Meta.withTransparency .all (Lean.Meta.whnf lookup)
+     unless result.isAppOfArity ``Option.some 2 do throwError "original ABI struct missing"
+     Lean.Elab.Tactic.closeMainGoal `original_x86_abi_record result.getAppArgs[1]!
+ 
+-private def members : List CC.Member := by
++private noncomputable def members : List CC.Member := by
+   run_tac do
+     let term ← Lean.Elab.Term.elabTerm (← `(abiRecord.co_members)) (some (← Lean.Elab.Tactic.getMainTarget))
+     Lean.Elab.Tactic.closeMainGoal `original_x86_abi_members

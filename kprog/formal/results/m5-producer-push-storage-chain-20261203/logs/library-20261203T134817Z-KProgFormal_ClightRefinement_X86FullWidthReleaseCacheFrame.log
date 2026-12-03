@@ -1,0 +1,40 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean:106:6: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `KProgFormal.ClightRefinement.X86CallFrameComplete.View.mk` has 5 explicit field, but only 4 were provided
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean:134:62: error: Application type mismatch: The argument
+  Eq.trans (frame CC.Mptr binding 112 bindingLocal) header
+has type
+  CC.Mem.load CC.Mptr middle binding 112 = some (CC.Val.Vptr baseBlock baseOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr middle binding 72 = some (CC.Val.Vptr baseBlock baseOffset)
+in the application
+  X86ReleaseStorageCacheFrame.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock
+    baseBlock cells stack input helper baseOffset cellOffset cacheOffset places
+    (X86FullWidthStorage.result narrow value) old addresses origins cpu flags declared readyBinding readyDestination
+    readyOld current (Eq.trans (frame CC.Mptr binding 112 bindingLocal) header)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean:131:9: error: Tactic `rcases` failed: `x✝ : middle.validAccess CC.Chunk.Mint8unsigned cells (cellOffset + 64 + 8).unsigned
+      CC.Permission.Writable =
+    true →
+  CC.isCallCont k = true →
+    ∃ trace final,
+      CC.Star (CC.Step2 ge)
+          (CC.State.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG CC.Stmt.Sskip
+            (CC.Cont.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
+            (writerAllocation ge.genv_cenv caller).fst ready middle)
+          trace (CC.State.Returnstate CC.Val.Vundef k final) ∧
+        RegistersRepresent addresses origins final cells cellOffset
+            (cpu.setReg X86.Size.q (X86.GPR.ofIndex 4) (X86FullWidthStorage.result narrow value)) ∧
+          X86LogicFlagMemory.FlagsRepresent final flags cpu.flags ∧
+            final.nextblock = middle.nextblock ∧
+              (∀ (row : CC.Block × CC.Z × CC.Z),
+                  row ∈ CC.blocksOfEnv ge.genv_cenv (writerAllocation ge.genv_cenv caller).fst →
+                    ∀ (offset : CC.Z),
+                      row.snd.fst ≤ offset →
+                        offset < row.snd.snd →
+                          ∀ (kind : CC.PermKind) (permission : CC.Permission),
+                            final.perm row.fst offset kind permission = false) ∧
+                (∀ (chunk : CC.Chunk) (block : CC.Block) (offset : CC.Z),
+                    CC.Positive.toNat block < CC.Positive.toNat caller.nextblock →
+                      block ≠ cells →
+                        X86ReleaseReturn.ObserverOutside stack places block →
+                          CC.Mem.load chunk final block offset = CC.Mem.load chunk middle block offset) ∧
+                  AboveFrame stack cacheOffset (X86FullWidthStorage.result narrow value - origins.stack) middle
+                    final` is not an inductive datatype

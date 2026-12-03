@@ -1,0 +1,24 @@
+KProgFormal/ClightRefinement/X86AluXorDwordReleaseAll.lean:139:264: error: Application type mismatch: The argument
+  header
+has type
+  CC.Mem.load CC.Mptr caller bindingBlock 112 = some (CC.Val.Vptr baseBlock baseOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr caller bindingBlock 72 = some (CC.Val.Vptr baseBlock baseOffset)
+in the application
+  X86AluXorShortcutDwordReleaseNative.execute ge layout caller k op imm flags width aux left widthBlock aluBlock
+    bindingBlock cellsBlock baseBlock cellsOffset baseOffset oldBinding oldCells oldBase operationCode effective
+    widthHelper aluHelper cells leftRead header
+KProgFormal/ClightRefinement/X86AluXorDwordReleaseAll.lean:140:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+KProgFormal/ClightRefinement/X86AluXorDwordReleaseAll.lean:141:315: error: Application type mismatch: The argument
+  header
+has type
+  CC.Mem.load CC.Mptr caller bindingBlock 112 = some (CC.Val.Vptr baseBlock baseOffset)
+but is expected to have type
+  CC.Mem.load CC.Mptr caller bindingBlock 72 = some (CC.Val.Vptr baseBlock baseOffset)
+in the application
+  X86AluXorDwordReleaseNative.execute ge layout caller k op imm src flags width aux left right widthBlock readerBlock
+    aluBlock bindingBlock cellsBlock baseBlock cellsOffset baseOffset oldBinding oldCells oldBase operationCode same
+    effective widthHelper readerHelper aluHelper cells leftRead rightRead rightTag header

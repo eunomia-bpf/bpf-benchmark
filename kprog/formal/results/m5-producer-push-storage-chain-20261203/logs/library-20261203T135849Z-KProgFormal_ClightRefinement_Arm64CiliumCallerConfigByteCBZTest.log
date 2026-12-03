@@ -1,0 +1,1152 @@
+actual original op0 step 0: CC.State.Callstate
+actual original op0 step 1: (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+              (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+                (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+                  (CC.Expr.Ebinop CC.Binop.Oand
+                    (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                ((CC.Stmt.Sswitch
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.LStmts.LScons (some 0)
+                        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                              (CC.Expr.Ebinop CC.Binop.Oeq
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                          CC.Stmt.Sbreak)
+                        (CC.LStmts.LScons (some 1)
+                          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                (CC.Expr.Ebinop CC.Binop.One
+                                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                            CC.Stmt.Sbreak)
+                          (CC.LStmts.LScons (some 2)
+                            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                  (CC.Expr.Ebinop CC.Binop.Oeq
+                                    (CC.Expr.Ebinop CC.Binop.Oand
+                                      (CC.Expr.Ebinop CC.Binop.Oshr
+                                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                              CC.Stmt.Sbreak)
+                            (CC.LStmts.LScons (some 3)
+                              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                    (CC.Expr.Ebinop CC.Binop.One
+                                      (CC.Expr.Ebinop CC.Binop.Oand
+                                        (CC.Expr.Ebinop CC.Binop.Oshr
+                                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                                CC.Stmt.Sbreak)
+                              CC.LStmts.LSnil))))).Ssequence
+                  (CC.Stmt.Sset Arm64Numeric._result
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))))).Sloop
+      CC.Stmt.Sbreak).Ssequence
+  (CC.Stmt.Sreturn
+    (some (CC.Expr.Etempvar Arm64Numeric._result (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))))
+actual original op0 step 2: ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+          (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+            (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+              (CC.Expr.Ebinop CC.Binop.Oand
+                (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            ((CC.Stmt.Sswitch
+                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.LStmts.LScons (some 0)
+                    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                          (CC.Expr.Ebinop CC.Binop.Oeq
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                      CC.Stmt.Sbreak)
+                    (CC.LStmts.LScons (some 1)
+                      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                            (CC.Expr.Ebinop CC.Binop.One
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                        CC.Stmt.Sbreak)
+                      (CC.LStmts.LScons (some 2)
+                        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                              (CC.Expr.Ebinop CC.Binop.Oeq
+                                (CC.Expr.Ebinop CC.Binop.Oand
+                                  (CC.Expr.Ebinop CC.Binop.Oshr
+                                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                          CC.Stmt.Sbreak)
+                        (CC.LStmts.LScons (some 3)
+                          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                (CC.Expr.Ebinop CC.Binop.One
+                                  (CC.Expr.Ebinop CC.Binop.Oand
+                                    (CC.Expr.Ebinop CC.Binop.Oshr
+                                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                            CC.Stmt.Sbreak)
+                          CC.LStmts.LSnil))))).Ssequence
+              (CC.Stmt.Sset Arm64Numeric._result
+                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))))).Sloop
+  CC.Stmt.Sbreak
+actual original op0 step 3: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+      (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+        (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+          (CC.Expr.Ebinop CC.Binop.Oand
+            (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+        ((CC.Stmt.Sswitch
+              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+              (CC.LStmts.LScons (some 0)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.Oeq
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                (CC.LStmts.LScons (some 1)
+                  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                        (CC.Expr.Ebinop CC.Binop.One
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                    CC.Stmt.Sbreak)
+                  (CC.LStmts.LScons (some 2)
+                    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                          (CC.Expr.Ebinop CC.Binop.Oeq
+                            (CC.Expr.Ebinop CC.Binop.Oand
+                              (CC.Expr.Ebinop CC.Binop.Oshr
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                      CC.Stmt.Sbreak)
+                    (CC.LStmts.LScons (some 3)
+                      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                            (CC.Expr.Ebinop CC.Binop.One
+                              (CC.Expr.Ebinop CC.Binop.Oand
+                                (CC.Expr.Ebinop CC.Binop.Oshr
+                                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                        CC.Stmt.Sbreak)
+                      CC.LStmts.LSnil))))).Ssequence
+          (CC.Stmt.Sset Arm64Numeric._result
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))))
+actual original op0 step 4: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+  (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+actual original op0 step 5: CC.Stmt.Sskip
+actual original op0 step 6: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+      (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+        (CC.Expr.Ebinop CC.Binop.Oand
+          (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+          (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+      ((CC.Stmt.Sswitch
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.LStmts.LScons (some 0)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.Oeq
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              (CC.LStmts.LScons (some 1)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.One
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                (CC.LStmts.LScons (some 2)
+                  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                        (CC.Expr.Ebinop CC.Binop.Oeq
+                          (CC.Expr.Ebinop CC.Binop.Oand
+                            (CC.Expr.Ebinop CC.Binop.Oshr
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                    CC.Stmt.Sbreak)
+                  (CC.LStmts.LScons (some 3)
+                    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                          (CC.Expr.Ebinop CC.Binop.One
+                            (CC.Expr.Ebinop CC.Binop.Oand
+                              (CC.Expr.Ebinop CC.Binop.Oshr
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                      CC.Stmt.Sbreak)
+                    CC.LStmts.LSnil))))).Ssequence
+        (CC.Stmt.Sset Arm64Numeric._result
+          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))))))
+actual original op0 step 7: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+  (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+actual original op0 step 8: CC.Stmt.Sskip
+actual original op0 step 9: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+      (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+    ((CC.Stmt.Sswitch
+          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+          (CC.LStmts.LScons (some 0)
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Expr.Ebinop CC.Binop.Oeq
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+              CC.Stmt.Sbreak)
+            (CC.LStmts.LScons (some 1)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.One
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              (CC.LStmts.LScons (some 2)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.Oeq
+                        (CC.Expr.Ebinop CC.Binop.Oand
+                          (CC.Expr.Ebinop CC.Binop.Oshr
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                (CC.LStmts.LScons (some 3)
+                  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                        (CC.Expr.Ebinop CC.Binop.One
+                          (CC.Expr.Ebinop CC.Binop.Oand
+                            (CC.Expr.Ebinop CC.Binop.Oshr
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                    CC.Stmt.Sbreak)
+                  CC.LStmts.LSnil))))).Ssequence
+      (CC.Stmt.Sset Arm64Numeric._result
+        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))
+actual original op0 step 10: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+  (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+    (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+actual original op0 step 11: CC.Stmt.Sskip
+actual original op0 step 12: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+  ((CC.Stmt.Sswitch (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.LStmts.LScons (some 0)
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.Oeq
+                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak)
+          (CC.LStmts.LScons (some 1)
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Expr.Ebinop CC.Binop.One
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+              CC.Stmt.Sbreak)
+            (CC.LStmts.LScons (some 2)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.Oeq
+                      (CC.Expr.Ebinop CC.Binop.Oand
+                        (CC.Expr.Ebinop CC.Binop.Oshr
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              (CC.LStmts.LScons (some 3)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.One
+                        (CC.Expr.Ebinop CC.Binop.Oand
+                          (CC.Expr.Ebinop CC.Binop.Oshr
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                CC.LStmts.LSnil))))).Ssequence
+    (CC.Stmt.Sset Arm64Numeric._result
+      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))))
+actual original op0 step 13: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+  (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+actual original op0 step 14: CC.Stmt.Sskip
+actual original op0 step 15: (CC.Stmt.Sswitch
+      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+      (CC.LStmts.LScons (some 0)
+        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+              (CC.Expr.Ebinop CC.Binop.Oeq
+                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+          CC.Stmt.Sbreak)
+        (CC.LStmts.LScons (some 1)
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.One
+                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak)
+          (CC.LStmts.LScons (some 2)
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Expr.Ebinop CC.Binop.Oeq
+                    (CC.Expr.Ebinop CC.Binop.Oand
+                      (CC.Expr.Ebinop CC.Binop.Oshr
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+              CC.Stmt.Sbreak)
+            (CC.LStmts.LScons (some 3)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.One
+                      (CC.Expr.Ebinop CC.Binop.Oand
+                        (CC.Expr.Ebinop CC.Binop.Oshr
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              CC.LStmts.LSnil))))).Ssequence
+  (CC.Stmt.Sset Arm64Numeric._result
+    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))
+actual original op0 step 16: CC.Stmt.Sswitch
+  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+  (CC.LStmts.LScons (some 0)
+    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+          (CC.Expr.Ebinop CC.Binop.Oeq
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+      CC.Stmt.Sbreak)
+    (CC.LStmts.LScons (some 1)
+      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+            (CC.Expr.Ebinop CC.Binop.One
+              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+              (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+        CC.Stmt.Sbreak)
+      (CC.LStmts.LScons (some 2)
+        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+              (CC.Expr.Ebinop CC.Binop.Oeq
+                (CC.Expr.Ebinop CC.Binop.Oand
+                  (CC.Expr.Ebinop CC.Binop.Oshr
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+          CC.Stmt.Sbreak)
+        (CC.LStmts.LScons (some 3)
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.One
+                  (CC.Expr.Ebinop CC.Binop.Oand
+                    (CC.Expr.Ebinop CC.Binop.Oshr
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak)
+          CC.LStmts.LSnil))))
+actual original op0 step 17: ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+          (CC.Expr.Ebinop CC.Binop.Oeq
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+      CC.Stmt.Sbreak).Ssequence
+  (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+            (CC.Expr.Ebinop CC.Binop.One
+              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+              (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+        CC.Stmt.Sbreak).Ssequence
+    (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+              (CC.Expr.Ebinop CC.Binop.Oeq
+                (CC.Expr.Ebinop CC.Binop.Oand
+                  (CC.Expr.Ebinop CC.Binop.Oshr
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+          CC.Stmt.Sbreak).Ssequence
+      (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.One
+                  (CC.Expr.Ebinop CC.Binop.Oand
+                    (CC.Expr.Ebinop CC.Binop.Oshr
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak).Ssequence
+        CC.Stmt.Sskip)))
+actual original op0 step 18: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+      (CC.Expr.Ebinop CC.Binop.Oeq
+        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+  CC.Stmt.Sbreak
+actual original op0 step 19: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+  (CC.Expr.Ebinop CC.Binop.Oeq
+    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+    (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+actual original op0 step 20: CC.Stmt.Sskip
+actual original op0 step 21: CC.Stmt.Sbreak
+actual original op0 step 22: CC.Stmt.Sbreak
+actual original op0 step 23: CC.Stmt.Sskip
+actual original op0 step 24: CC.Stmt.Sset Arm64Numeric._result
+  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+actual original op0 step 25: CC.Stmt.Sskip
+actual original op0 step 26: CC.Stmt.Sbreak
+actual original op0 step 27: CC.Stmt.Sskip
+actual original op0 step 28: CC.Stmt.Sreturn
+  (some (CC.Expr.Etempvar Arm64Numeric._result (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))
+actual original op0 step 0: CC.State.Callstate
+actual original op0 step 1: (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+              (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+                (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+                  (CC.Expr.Ebinop CC.Binop.Oand
+                    (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                ((CC.Stmt.Sswitch
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.LStmts.LScons (some 0)
+                        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                              (CC.Expr.Ebinop CC.Binop.Oeq
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                          CC.Stmt.Sbreak)
+                        (CC.LStmts.LScons (some 1)
+                          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                (CC.Expr.Ebinop CC.Binop.One
+                                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                            CC.Stmt.Sbreak)
+                          (CC.LStmts.LScons (some 2)
+                            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                  (CC.Expr.Ebinop CC.Binop.Oeq
+                                    (CC.Expr.Ebinop CC.Binop.Oand
+                                      (CC.Expr.Ebinop CC.Binop.Oshr
+                                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                              CC.Stmt.Sbreak)
+                            (CC.LStmts.LScons (some 3)
+                              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                    (CC.Expr.Ebinop CC.Binop.One
+                                      (CC.Expr.Ebinop CC.Binop.Oand
+                                        (CC.Expr.Ebinop CC.Binop.Oshr
+                                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                                CC.Stmt.Sbreak)
+                              CC.LStmts.LSnil))))).Ssequence
+                  (CC.Stmt.Sset Arm64Numeric._result
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))))).Sloop
+      CC.Stmt.Sbreak).Ssequence
+  (CC.Stmt.Sreturn
+    (some (CC.Expr.Etempvar Arm64Numeric._result (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))))
+actual original op0 step 2: ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+          (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+            (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+              (CC.Expr.Ebinop CC.Binop.Oand
+                (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            ((CC.Stmt.Sswitch
+                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.LStmts.LScons (some 0)
+                    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                          (CC.Expr.Ebinop CC.Binop.Oeq
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                      CC.Stmt.Sbreak)
+                    (CC.LStmts.LScons (some 1)
+                      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                            (CC.Expr.Ebinop CC.Binop.One
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                        CC.Stmt.Sbreak)
+                      (CC.LStmts.LScons (some 2)
+                        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                              (CC.Expr.Ebinop CC.Binop.Oeq
+                                (CC.Expr.Ebinop CC.Binop.Oand
+                                  (CC.Expr.Ebinop CC.Binop.Oshr
+                                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                          CC.Stmt.Sbreak)
+                        (CC.LStmts.LScons (some 3)
+                          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                                (CC.Expr.Ebinop CC.Binop.One
+                                  (CC.Expr.Ebinop CC.Binop.Oand
+                                    (CC.Expr.Ebinop CC.Binop.Oshr
+                                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                            CC.Stmt.Sbreak)
+                          CC.LStmts.LSnil))))).Ssequence
+              (CC.Stmt.Sset Arm64Numeric._result
+                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))))).Sloop
+  CC.Stmt.Sbreak
+actual original op0 step 3: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+      (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+        (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+          (CC.Expr.Ebinop CC.Binop.Oand
+            (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+        ((CC.Stmt.Sswitch
+              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+              (CC.LStmts.LScons (some 0)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.Oeq
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                (CC.LStmts.LScons (some 1)
+                  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                        (CC.Expr.Ebinop CC.Binop.One
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                    CC.Stmt.Sbreak)
+                  (CC.LStmts.LScons (some 2)
+                    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                          (CC.Expr.Ebinop CC.Binop.Oeq
+                            (CC.Expr.Ebinop CC.Binop.Oand
+                              (CC.Expr.Ebinop CC.Binop.Oshr
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                      CC.Stmt.Sbreak)
+                    (CC.LStmts.LScons (some 3)
+                      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                            (CC.Expr.Ebinop CC.Binop.One
+                              (CC.Expr.Ebinop CC.Binop.Oand
+                                (CC.Expr.Ebinop CC.Binop.Oshr
+                                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                        CC.Stmt.Sbreak)
+                      CC.LStmts.LSnil))))).Ssequence
+          (CC.Stmt.Sset Arm64Numeric._result
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))))
+actual original op0 step 4: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_kind
+  (CC.Expr.Etempvar Arm64Numeric._kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+actual original op0 step 5: CC.Stmt.Sskip
+actual original op0 step 6: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+      (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+        (CC.Expr.Ebinop CC.Binop.Oand
+          (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+          (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+      ((CC.Stmt.Sswitch
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.LStmts.LScons (some 0)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.Oeq
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              (CC.LStmts.LScons (some 1)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.One
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                (CC.LStmts.LScons (some 2)
+                  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                        (CC.Expr.Ebinop CC.Binop.Oeq
+                          (CC.Expr.Ebinop CC.Binop.Oand
+                            (CC.Expr.Ebinop CC.Binop.Oshr
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                    CC.Stmt.Sbreak)
+                  (CC.LStmts.LScons (some 3)
+                    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                          (CC.Expr.Ebinop CC.Binop.One
+                            (CC.Expr.Ebinop CC.Binop.Oand
+                              (CC.Expr.Ebinop CC.Binop.Oshr
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                      CC.Stmt.Sbreak)
+                    CC.LStmts.LSnil))))).Ssequence
+        (CC.Stmt.Sset Arm64Numeric._result
+          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))))))
+actual original op0 step 7: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_value
+  (CC.Expr.Etempvar Arm64Numeric._value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+actual original op0 step 8: CC.Stmt.Sskip
+actual original op0 step 9: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+      (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))).Ssequence
+  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+    ((CC.Stmt.Sswitch
+          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+          (CC.LStmts.LScons (some 0)
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Expr.Ebinop CC.Binop.Oeq
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+              CC.Stmt.Sbreak)
+            (CC.LStmts.LScons (some 1)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.One
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              (CC.LStmts.LScons (some 2)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.Oeq
+                        (CC.Expr.Ebinop CC.Binop.Oand
+                          (CC.Expr.Ebinop CC.Binop.Oshr
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                (CC.LStmts.LScons (some 3)
+                  ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                        (CC.Expr.Ebinop CC.Binop.One
+                          (CC.Expr.Ebinop CC.Binop.Oand
+                            (CC.Expr.Ebinop CC.Binop.Oshr
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                                (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                    CC.Stmt.Sbreak)
+                  CC.LStmts.LSnil))))).Ssequence
+      (CC.Stmt.Sset Arm64Numeric._result
+        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken
+          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))))
+actual original op0 step 10: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_bit
+  (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Etempvar Arm64Numeric._bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+    (CC.Expr.Econst_long (CC.Integers.Int64.repr 63) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+actual original op0 step 11: CC.Stmt.Sskip
+actual original op0 step 12: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+  ((CC.Stmt.Sswitch (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.LStmts.LScons (some 0)
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.Oeq
+                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak)
+          (CC.LStmts.LScons (some 1)
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Expr.Ebinop CC.Binop.One
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+              CC.Stmt.Sbreak)
+            (CC.LStmts.LScons (some 2)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.Oeq
+                      (CC.Expr.Ebinop CC.Binop.Oand
+                        (CC.Expr.Ebinop CC.Binop.Oshr
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              (CC.LStmts.LScons (some 3)
+                ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                      (CC.Expr.Ebinop CC.Binop.One
+                        (CC.Expr.Ebinop CC.Binop.Oand
+                          (CC.Expr.Ebinop CC.Binop.Oshr
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                              (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Econst_long (CC.Integers.Int64.repr 1)
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                  CC.Stmt.Sbreak)
+                CC.LStmts.LSnil))))).Ssequence
+    (CC.Stmt.Sset Arm64Numeric._result
+      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))))
+actual original op0 step 13: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+  (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+actual original op0 step 14: CC.Stmt.Sskip
+actual original op0 step 15: (CC.Stmt.Sswitch
+      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+      (CC.LStmts.LScons (some 0)
+        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+              (CC.Expr.Ebinop CC.Binop.Oeq
+                (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+          CC.Stmt.Sbreak)
+        (CC.LStmts.LScons (some 1)
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.One
+                  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak)
+          (CC.LStmts.LScons (some 2)
+            ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                  (CC.Expr.Ebinop CC.Binop.Oeq
+                    (CC.Expr.Ebinop CC.Binop.Oand
+                      (CC.Expr.Ebinop CC.Binop.Oshr
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+              CC.Stmt.Sbreak)
+            (CC.LStmts.LScons (some 3)
+              ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                    (CC.Expr.Ebinop CC.Binop.One
+                      (CC.Expr.Ebinop CC.Binop.Oand
+                        (CC.Expr.Ebinop CC.Binop.Oshr
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit
+                            (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                          (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+                CC.Stmt.Sbreak)
+              CC.LStmts.LSnil))))).Ssequence
+  (CC.Stmt.Sset Arm64Numeric._result
+    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))
+actual original op0 step 16: CC.Stmt.Sswitch
+  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_kind (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+  (CC.LStmts.LScons (some 0)
+    ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+          (CC.Expr.Ebinop CC.Binop.Oeq
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+      CC.Stmt.Sbreak)
+    (CC.LStmts.LScons (some 1)
+      ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+            (CC.Expr.Ebinop CC.Binop.One
+              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+              (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+        CC.Stmt.Sbreak)
+      (CC.LStmts.LScons (some 2)
+        ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+              (CC.Expr.Ebinop CC.Binop.Oeq
+                (CC.Expr.Ebinop CC.Binop.Oand
+                  (CC.Expr.Ebinop CC.Binop.Oshr
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+          CC.Stmt.Sbreak)
+        (CC.LStmts.LScons (some 3)
+          ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.One
+                  (CC.Expr.Ebinop CC.Binop.Oand
+                    (CC.Expr.Ebinop CC.Binop.Oshr
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak)
+          CC.LStmts.LSnil))))
+actual original op0 step 17: ((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+          (CC.Expr.Ebinop CC.Binop.Oeq
+            (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+      CC.Stmt.Sbreak).Ssequence
+  (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+            (CC.Expr.Ebinop CC.Binop.One
+              (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+              (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+        CC.Stmt.Sbreak).Ssequence
+    (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+              (CC.Expr.Ebinop CC.Binop.Oeq
+                (CC.Expr.Ebinop CC.Binop.Oand
+                  (CC.Expr.Ebinop CC.Binop.Oshr
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+          CC.Stmt.Sbreak).Ssequence
+      (((CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+                (CC.Expr.Ebinop CC.Binop.One
+                  (CC.Expr.Ebinop CC.Binop.Oand
+                    (CC.Expr.Ebinop CC.Binop.Oshr
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value
+                        (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_bit (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                      (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Expr.Econst_long (CC.Integers.Int64.repr 1) (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                    (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+                  (CC.Expr.Econst_int (CC.Integers.Int.repr 0)
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+            CC.Stmt.Sbreak).Ssequence
+        CC.Stmt.Sskip)))
+actual original op0 step 18: (CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+      (CC.Expr.Ebinop CC.Binop.Oeq
+        (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+        (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))).Ssequence
+  CC.Stmt.Sbreak
+actual original op0 step 19: CC.Stmt.Sset Arm64Numeric.___kprog_a64_br_taken
+  (CC.Expr.Ebinop CC.Binop.Oeq
+    (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_value (CC.Ty.Tlong CC.Signedness.Unsigned CC.noattr))
+    (CC.Expr.Econst_int (CC.Integers.Int.repr 0) (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+actual original op0 step 20: CC.Stmt.Sskip
+actual original op0 step 21: CC.Stmt.Sbreak
+actual original op0 step 22: CC.Stmt.Sbreak
+actual original op0 step 23: CC.Stmt.Sskip
+actual original op0 step 24: CC.Stmt.Sset Arm64Numeric._result
+  (CC.Expr.Etempvar Arm64Numeric.___kprog_a64_br_taken (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr))
+actual original op0 step 25: CC.Stmt.Sskip
+actual original op0 step 26: CC.Stmt.Sbreak
+actual original op0 step 27: CC.Stmt.Sskip
+actual original op0 step 28: CC.Stmt.Sreturn
+  (some (CC.Expr.Etempvar Arm64Numeric._result (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed CC.noattr)))

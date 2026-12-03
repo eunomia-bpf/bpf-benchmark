@@ -1,0 +1,12 @@
+results/m5-producer-push-storage-chain-20261203/InspectCache.lean:7:42: error: Application type mismatch: The argument
+  Lean.Meta.reduce (Lean.mkConst n)
+has type
+  Lean.MetaM Lean.Expr
+but is expected to have type
+  Lean.Elab.Command.CommandElabM ?m.11
+in the application
+  Lean.Meta.withTransparency Lean.Meta.TransparencyMode.all (Lean.Meta.reduce (Lean.mkConst n))
+results/m5-producer-push-storage-chain-20261203/InspectCache.lean:7:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MonadControlT Lean.MetaM Lean.Elab.Command.CommandElabM
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

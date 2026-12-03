@@ -1,0 +1,593 @@
+KProgFormal.ClightRefinement.X86ProducerPushStorageSource.cacheRead: CC.Stmt.Sset
+  ⋯.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xI.xO.xI.xI
+  (((CC.Expr.Etempvar
+            ⋯.xI.xO.xO.xI.xO.xO.xO.xI.xO.xI.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+            ((CC.Ty.Tstruct
+                  ⋯.xI.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                  { attr_volatile := false, attr_alignas := none }).Tpointer
+              { attr_volatile := false, attr_alignas := none })).Ederef
+        (CC.Ty.Tstruct
+          ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+          { attr_volatile := false, attr_alignas := none })).Efield
+    CC.Positive.xH.xO.xI.xO.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xO.xI.xO.xO.xI.xI.xI.xO.xI.xO.xI.xI.xI.xO.xO
+    ((CC.Ty.Tunion
+          ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+          { attr_volatile := false, attr_alignas := none }).Tpointer
+      { attr_volatile := false, attr_alignas := none }))
+KProgFormal.ClightRefinement.X86ProducerPushStorageSource.cacheStore: CC.Stmt.Sassign
+  ((CC.Expr.Ebinop CC.Binop.Oadd
+        (((CC.Expr.Etempvar
+                  ⋯.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xI.xO.xI.xI
+                  ((CC.Ty.Tunion
+                        ⋯.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                        { attr_volatile := false, attr_alignas := none }).Tpointer
+                    { attr_volatile := false, attr_alignas := none })).Ederef
+              (CC.Ty.Tunion
+                ⋯.xI.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                { attr_volatile := false, attr_alignas := none })).Efield
+          CC.Positive.xH.xO.xI.xI.xO.xI.xO
+          ((CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }).Tarray (Int.ofNat 6)
+            { attr_volatile := false, attr_alignas := none }))
+        (CC.Expr.Ebinop CC.Binop.Oshr
+          ((CC.Expr.Etempvar
+                ⋯.xI.xO.xI.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                (CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none })).Ecast
+            (CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }))
+          (CC.Expr.Econst_int { toFin := ⟨3, ⋯⟩ }
+            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+          (CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }))
+        ((CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }).Tpointer
+          { attr_volatile := false, attr_alignas := none })).Ederef
+    (CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }))
+  (CC.Expr.Etempvar
+    ⋯.xO.xO.xI.xI.xO.xO.xO.xO.xI.xO.xI.xO.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+    (CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }))
+KProgFormal.ClightRefinement.X86ProducerPushStorageSource.lossCheck: (CC.Stmt.Sset
+      ⋯.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xO.xO.xO
+      (((CC.Expr.Etempvar
+                ⋯.xO.xO.xI.xO.xO.xO.xI.xO.xI.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                ((CC.Ty.Tstruct
+                      ⋯.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                      { attr_volatile := false, attr_alignas := none }).Tpointer
+                  { attr_volatile := false, attr_alignas := none })).Ederef
+            (CC.Ty.Tstruct
+              ⋯.xI.xI.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+              { attr_volatile := false, attr_alignas := none })).Efield
+        CC.Positive.xH.xO.xI.xI.xI.xO.xO.xO.xI.xO.xI.xO.xI.xO.xI.xO.xI.xO.xI.xO.xO.xI.xI.xI.xO.xO.xO.xI.xI.xO.xO
+        ((CC.Ty.Tstruct
+              ⋯.xI.xI.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+              { attr_volatile := false, attr_alignas := none }).Tpointer
+          { attr_volatile := false, attr_alignas := none }))).Ssequence
+  ((CC.Stmt.Sset
+        ⋯.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xO.xO.xI
+        ((((CC.Expr.Ebinop CC.Binop.Oadd
+                      (CC.Expr.Etempvar
+                        ⋯.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xO.xO.xO
+                        ((CC.Ty.Tstruct
+                              ⋯.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                              { attr_volatile := false, attr_alignas := none }).Tpointer
+                          { attr_volatile := false, attr_alignas := none }))
+                      (CC.Expr.Econst_int { toFin := ⟨4, ⋯⟩ }
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                          { attr_volatile := false, attr_alignas := none }))
+                      ((CC.Ty.Tstruct
+                            ⋯.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                            { attr_volatile := false, attr_alignas := none }).Tpointer
+                        { attr_volatile := false, attr_alignas := none })).Ederef
+                  (CC.Ty.Tstruct
+                    ⋯.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                    { attr_volatile := false, attr_alignas := none })).Efield
+              CC.Positive.xH.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xO.xO.xI.xO.xI.xO.xI.xO.xO.xI.xO.xI.xO.xO.xI.xI.xI.xI.xI
+              (CC.Ty.Tunion
+                ⋯.xI.xI.xO.xO.xI.xO.xI.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                { attr_volatile := false, attr_alignas := none })).Efield
+          CC.Positive.xH.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xI.xO.xI.xI.xO.xO.xI
+          (CC.Ty.Tvoid.Tpointer { attr_volatile := false, attr_alignas := none }))).Ssequence
+    (CC.Stmt.Sifthenelse
+      (CC.Expr.Ebinop CC.Binop.Olt
+        (CC.Expr.Etempvar
+          ⋯.xI.xO.xO.xO.xO.xI.xO.xI.xO.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+          (CC.Ty.Tlong CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+        (((CC.Expr.Etempvar
+                  ⋯.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xO.xO.xI
+                  (CC.Ty.Tvoid.Tpointer { attr_volatile := false, attr_alignas := none })).Ecast
+              (CC.Ty.Tlong CC.Signedness.Signed { attr_volatile := false, attr_alignas := none })).Ecast
+          (CC.Ty.Tlong CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+      ((CC.Stmt.Sset
+            ⋯.xI.xO.xO.xO.xO.xI.xO.xI.xO.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+            (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                { attr_volatile := false, attr_alignas := none }))).Ssequence
+        (((CC.Stmt.Sifthenelse
+                  (CC.Expr.Ebinop CC.Binop.Olt
+                    (CC.Expr.Etempvar
+                      ⋯.xO.xI.xO.xI.xO.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                        { attr_volatile := false, attr_alignas := none }))
+                    (CC.Expr.Econst_int { toFin := ⟨8, ⋯⟩ }
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                        { attr_volatile := false, attr_alignas := none }))
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+                  CC.Stmt.Sskip CC.Stmt.Sbreak).Ssequence
+              ((CC.Stmt.Sifthenelse
+                    (CC.Expr.Ebinop CC.Binop.Olt
+                      (CC.Expr.Etempvar
+                        ⋯.xI.xO.xI.xO.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                          { attr_volatile := false, attr_alignas := none }))
+                      (CC.Expr.Etempvar
+                        ⋯.xI.xO.xI.xO.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                        (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                          { attr_volatile := false, attr_alignas := none }))
+                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+                    ((CC.Stmt.Sset
+                          ⋯.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xI.xO
+                          (((CC.Expr.Etempvar
+                                    ⋯.xI.xI.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                    ((CC.Ty.Tstruct
+                                          ⋯.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                          { attr_volatile := false, attr_alignas := none }).Tpointer
+                                      { attr_volatile := false, attr_alignas := none })).Ederef
+                                (CC.Ty.Tstruct
+                                  ⋯.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                  { attr_volatile := false, attr_alignas := none })).Efield
+                            CC.Positive.xH.xO.xI.xI.xI.xO.xO.xO.xI.xO.xI.xO.xI.xO.xI.xO.xI.xO.xI.xO.xO.xI.xI.xI.xO.xO.xO.xI.xI.xO.xO
+                            ((CC.Ty.Tstruct
+                                  ⋯.xI.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                  { attr_volatile := false, attr_alignas := none }).Tpointer
+                              { attr_volatile := false, attr_alignas := none }))).Ssequence
+                      ((CC.Stmt.Sset
+                            ⋯.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xI.xI
+                            ((((CC.Expr.Ebinop CC.Binop.Oadd
+                                          (CC.Expr.Etempvar
+                                            ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xI.xO
+                                            ((CC.Ty.Tstruct
+                                                  ⋯.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                  { attr_volatile := false, attr_alignas := none }).Tpointer
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          (CC.Expr.Econst_int { toFin := ⟨4, ⋯⟩ }
+                                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          ((CC.Ty.Tstruct
+                                                ⋯.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                { attr_volatile := false, attr_alignas := none }).Tpointer
+                                            { attr_volatile := false, attr_alignas := none })).Ederef
+                                      (CC.Ty.Tstruct
+                                        ⋯.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                        { attr_volatile := false, attr_alignas := none })).Efield
+                                  CC.Positive.xH.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xO.xO.xI.xO.xI.xO.xI.xO.xO.xI.xO.xI.xO.xO.xI.xI.xI.xI.xI
+                                  (CC.Ty.Tunion
+                                    ⋯.xO.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                    { attr_volatile := false, attr_alignas := none })).Efield
+                              CC.Positive.xH.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xI.xO.xI.xI.xO.xO.xI
+                              (CC.Ty.Tvoid.Tpointer { attr_volatile := false, attr_alignas := none }))).Ssequence
+                        (CC.Stmt.Sset
+                          ⋯.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xI.xO
+                          ((CC.Expr.Ebinop CC.Binop.Olt
+                                (CC.Expr.Ebinop CC.Binop.Oadd
+                                  (CC.Expr.Etempvar
+                                    ⋯.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                    (CC.Ty.Tlong CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+                                  (CC.Expr.Etempvar
+                                    ⋯.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                      { attr_volatile := false, attr_alignas := none }))
+                                  (CC.Ty.Tlong CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+                                (((CC.Expr.Etempvar
+                                          ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xI.xI
+                                          (CC.Ty.Tvoid.Tpointer { attr_volatile := false, attr_alignas := none })).Ecast
+                                      (CC.Ty.Tlong CC.Signedness.Signed
+                                        { attr_volatile := false, attr_alignas := none })).Ecast
+                                  (CC.Ty.Tlong CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                  { attr_volatile := false, attr_alignas := none })).Ecast
+                            (CC.Ty.Tint CC.IntSize.IBool CC.Signedness.Unsigned
+                              { attr_volatile := false, attr_alignas := none })))))
+                    (CC.Stmt.Sset
+                      ⋯.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xI.xO
+                      (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                          { attr_volatile := false, attr_alignas := none })))).Ssequence
+                (CC.Stmt.Sifthenelse
+                  (CC.Expr.Etempvar
+                    ⋯.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xI.xO
+                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed { attr_volatile := false, attr_alignas := none }))
+                  (((CC.Stmt.Sset
+                            ⋯.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                            (CC.Expr.Ebinop CC.Binop.Oadd
+                              ((CC.Expr.Ebinop CC.Binop.Oadd
+                                    (CC.Expr.Etempvar
+                                      ⋯.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                      (CC.Ty.Tlong CC.Signedness.Signed
+                                        { attr_volatile := false, attr_alignas := none }))
+                                    (CC.Expr.Etempvar
+                                      ⋯.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                        { attr_volatile := false, attr_alignas := none }))
+                                    (CC.Ty.Tlong CC.Signedness.Signed
+                                      { attr_volatile := false, attr_alignas := none })).Ecast
+                                (CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }))
+                              ((CC.Expr.Econst_int { toFin := ⟨48, ⋯⟩ }
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                      { attr_volatile := false, attr_alignas := none })).Ecast
+                                (CC.Ty.Tlong CC.Signedness.Unsigned { attr_volatile := false, attr_alignas := none }))
+                              (CC.Ty.Tlong CC.Signedness.Unsigned
+                                { attr_volatile := false, attr_alignas := none }))).Ssequence
+                        ((((CC.Stmt.Scall
+                                      (some
+                                        ⋯.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xI.xI)
+                                      (CC.Expr.Evar
+                                        ⋯.xO.xI.xO.xO.xI.xO.xI.xO.xO.xO.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                        (CC.Ty.Tfunction
+                                          [CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }]
+                                          (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none })
+                                          { cc_vararg := none, cc_unproto := false, cc_structret := false }))
+                                      [CC.Expr.Econst_int { toFin := ⟨1, ⋯⟩ }
+                                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none })]).Ssequence
+                                  (CC.Stmt.Sifthenelse
+                                    (CC.Expr.Ebinop CC.Binop.Oeq
+                                      (CC.Expr.Etempvar
+                                        ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xI.xI
+                                        (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none }))
+                                      (CC.Expr.Econst_int { toFin := ⟨8, ⋯⟩ }
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none }))
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                        { attr_volatile := false, attr_alignas := none }))
+                                    (CC.Stmt.Sifthenelse
+                                      (CC.Expr.Ebinop CC.Binop.Oeq
+                                        (CC.Expr.Ebinop CC.Binop.Oand
+                                          ((CC.Expr.Etempvar
+                                                ⋯.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                                (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none })).Ecast
+                                            (CC.Ty.Tlong CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          (CC.Expr.Econst_int { toFin := ⟨7, ⋯⟩ }
+                                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none }))
+                                        (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none }))
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                          { attr_volatile := false, attr_alignas := none }))
+                                      ((CC.Stmt.Sset
+                                            ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                            ((CC.Expr.Econst_int { toFin := ⟨1, ⋯⟩ }
+                                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                    { attr_volatile := false, attr_alignas := none })).Ecast
+                                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                { attr_volatile := false, attr_alignas := none }))).Ssequence
+                                        (CC.Stmt.Sset
+                                          ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                          ((CC.Expr.Etempvar
+                                                ⋯.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                  { attr_volatile := false, attr_alignas := none })).Ecast
+                                            (CC.Ty.Tint CC.IntSize.IBool CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }))))
+                                      ((CC.Stmt.Sset
+                                            ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                            ((CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                    { attr_volatile := false, attr_alignas := none })).Ecast
+                                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                { attr_volatile := false, attr_alignas := none }))).Ssequence
+                                        (CC.Stmt.Sset
+                                          ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                          ((CC.Expr.Etempvar
+                                                ⋯.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                  { attr_volatile := false, attr_alignas := none })).Ecast
+                                            (CC.Ty.Tint CC.IntSize.IBool CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none })))))
+                                    (CC.Stmt.Sset
+                                      ⋯.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                      (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                          { attr_volatile := false, attr_alignas := none }))))).Ssequence
+                              (CC.Stmt.Sifthenelse
+                                (CC.Expr.Etempvar
+                                  ⋯.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xO
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                    { attr_volatile := false, attr_alignas := none }))
+                                (CC.Stmt.Sset
+                                  ⋯.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xI
+                                  ((CC.Expr.Econst_int { toFin := ⟨1, ⋯⟩ }
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                          { attr_volatile := false, attr_alignas := none })).Ecast
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                      { attr_volatile := false, attr_alignas := none })))
+                                (CC.Stmt.Sset
+                                  ⋯.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xI
+                                  ((CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                          { attr_volatile := false, attr_alignas := none })).Ecast
+                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                      { attr_volatile := false, attr_alignas := none }))))).Ssequence
+                          (CC.Stmt.Sifthenelse
+                            ((CC.Expr.Etempvar
+                                  ⋯.xI.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xI.xO.xO.xO.xI
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                    { attr_volatile := false, attr_alignas := none })).Ecast
+                              (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                { attr_volatile := false, attr_alignas := none }))
+                            ((CC.Stmt.Scall
+                                  (some
+                                    ⋯.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xO.xI.xI.xI.xI.xI.xI.xO)
+                                  (CC.Expr.Evar
+                                    ⋯.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xI.xO.xO.xI.xO.xI.xO.xO.xI.xO.xI.xI.xI
+                                    (CC.Ty.Tfunction
+                                      [CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none }]
+                                      (CC.Ty.Tlong CC.Signedness.Unsigned
+                                        { attr_volatile := false, attr_alignas := none })
+                                      { cc_vararg := none, cc_unproto := false, cc_structret := false }))
+                                  [CC.Expr.Econst_int { toFin := ⟨6, ⋯⟩ }
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                        { attr_volatile := false, attr_alignas := none })]).Ssequence
+                              ((CC.Stmt.Sset
+                                    ⋯.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xO.xI
+                                    (((CC.Expr.Etempvar
+                                              ⋯.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                              ((CC.Ty.Tstruct
+                                                    ⋯.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                    { attr_volatile := false, attr_alignas := none }).Tpointer
+                                                { attr_volatile := false, attr_alignas := none })).Ederef
+                                          (CC.Ty.Tstruct
+                                            ⋯.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                            { attr_volatile := false, attr_alignas := none })).Efield
+                                      CC.Positive.xH.xO.xI.xO.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xO.xI.xO.xO.xI.xI.xI.xO.xI.xO.xI.xI.xI.xO.xO
+                                      ((CC.Ty.Tunion
+                                            ⋯.xO.xI.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                            { attr_volatile := false, attr_alignas := none }).Tpointer
+                                        { attr_volatile := false, attr_alignas := none }))).Ssequence
+                                (CC.Stmt.Sassign
+                                  ((CC.Expr.Ebinop CC.Binop.Oadd
+                                        (((CC.Expr.Etempvar
+                                                  ⋯.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xO.xI
+                                                  ((CC.Ty.Tunion
+                                                        ⋯.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                        { attr_volatile := false, attr_alignas := none }).Tpointer
+                                                    { attr_volatile := false, attr_alignas := none })).Ederef
+                                              (CC.Ty.Tunion
+                                                ⋯.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                { attr_volatile := false, attr_alignas := none })).Efield
+                                          CC.Positive.xH.xO.xI.xI.xO.xI.xO
+                                          ((CC.Ty.Tlong CC.Signedness.Unsigned
+                                                { attr_volatile := false, attr_alignas := none }).Tarray
+                                            (Int.ofNat 6) { attr_volatile := false, attr_alignas := none }))
+                                        (CC.Expr.Ebinop CC.Binop.Oshr
+                                          ((CC.Expr.Etempvar
+                                                ⋯.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                                (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none })).Ecast
+                                            (CC.Ty.Tlong CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          (CC.Expr.Econst_int { toFin := ⟨3, ⋯⟩ }
+                                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none }))
+                                        ((CC.Ty.Tlong CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }).Tpointer
+                                          { attr_volatile := false, attr_alignas := none })).Ederef
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned
+                                      { attr_volatile := false, attr_alignas := none }))
+                                  (CC.Expr.Etempvar
+                                    ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xO.xI.xI.xI.xI.xI.xI.xO
+                                    (CC.Ty.Tlong CC.Signedness.Unsigned
+                                      { attr_volatile := false, attr_alignas := none })))))
+                            (((CC.Stmt.Scall
+                                      (some
+                                        ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xO.xI)
+                                      (CC.Expr.Evar
+                                        ⋯.xI.xO.xO.xI.xO.xI.xO.xO.xO.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                        (CC.Ty.Tfunction
+                                          [CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }]
+                                          (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none })
+                                          { cc_vararg := none, cc_unproto := false, cc_structret := false }))
+                                      [CC.Expr.Econst_int { toFin := ⟨1, ⋯⟩ }
+                                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none })]).Ssequence
+                                  (CC.Stmt.Sifthenelse
+                                    (CC.Expr.Ebinop CC.Binop.Oeq
+                                      (CC.Expr.Etempvar
+                                        ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xO.xI
+                                        (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none }))
+                                      (CC.Expr.Econst_int { toFin := ⟨4, ⋯⟩ }
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none }))
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                        { attr_volatile := false, attr_alignas := none }))
+                                    (CC.Stmt.Sset
+                                      ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xI.xO
+                                      ((CC.Expr.Ebinop CC.Binop.Oeq
+                                            (CC.Expr.Ebinop CC.Binop.Oand
+                                              (CC.Expr.Etempvar
+                                                ⋯.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                                (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none }))
+                                              (CC.Expr.Econst_int { toFin := ⟨3, ⋯⟩ }
+                                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none }))
+                                              (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                { attr_volatile := false, attr_alignas := none }))
+                                            (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                { attr_volatile := false, attr_alignas := none }))
+                                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                              { attr_volatile := false, attr_alignas := none })).Ecast
+                                        (CC.Ty.Tint CC.IntSize.IBool CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none })))
+                                    (CC.Stmt.Sset
+                                      ⋯.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xI.xO
+                                      (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                          { attr_volatile := false, attr_alignas := none }))))).Ssequence
+                              (CC.Stmt.Sifthenelse
+                                (CC.Expr.Etempvar
+                                  ⋯.xI.xI.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xI.xO
+                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                    { attr_volatile := false, attr_alignas := none }))
+                                ((CC.Stmt.Scall
+                                      (some
+                                        ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xO.xI.xI.xI.xI.xI.xI.xI)
+                                      (CC.Expr.Evar
+                                        ⋯.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xI.xO.xO.xI.xO.xI.xO.xO.xI.xO.xI.xI.xI
+                                        (CC.Ty.Tfunction
+                                          [CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }]
+                                          (CC.Ty.Tlong CC.Signedness.Unsigned
+                                            { attr_volatile := false, attr_alignas := none })
+                                          { cc_vararg := none, cc_unproto := false, cc_structret := false }))
+                                      [CC.Expr.Econst_int { toFin := ⟨6, ⋯⟩ }
+                                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                            { attr_volatile := false, attr_alignas := none })]).Ssequence
+                                  ((CC.Stmt.Sset
+                                        ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xO.xO
+                                        (((CC.Expr.Etempvar
+                                                  ⋯.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                                  ((CC.Ty.Tstruct
+                                                        ⋯.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                        { attr_volatile := false, attr_alignas := none }).Tpointer
+                                                    { attr_volatile := false, attr_alignas := none })).Ederef
+                                              (CC.Ty.Tstruct
+                                                ⋯.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                { attr_volatile := false, attr_alignas := none })).Efield
+                                          CC.Positive.xH.xO.xI.xO.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xO.xI.xO.xO.xI.xI.xI.xO.xI.xO.xI.xI.xI.xO.xO
+                                          ((CC.Ty.Tunion
+                                                ⋯.xO.xO.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                { attr_volatile := false, attr_alignas := none }).Tpointer
+                                            { attr_volatile := false, attr_alignas := none }))).Ssequence
+                                    (CC.Stmt.Sassign
+                                      ((CC.Expr.Ebinop CC.Binop.Oadd
+                                            (((CC.Expr.Etempvar
+                                                      ⋯.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xI.xO.xO
+                                                      ((CC.Ty.Tunion
+                                                            ⋯.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                            { attr_volatile := false, attr_alignas := none }).Tpointer
+                                                        { attr_volatile := false, attr_alignas := none })).Ederef
+                                                  (CC.Ty.Tunion
+                                                    ⋯.xI.xI.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                    { attr_volatile := false, attr_alignas := none })).Efield
+                                              CC.Positive.xH.xO.xO.xI.xI.xO.xI
+                                              ((CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                                    { attr_volatile := false, attr_alignas := none }).Tarray
+                                                (Int.ofNat 12) { attr_volatile := false, attr_alignas := none }))
+                                            (CC.Expr.Ebinop CC.Binop.Odiv
+                                              (CC.Expr.Etempvar
+                                                ⋯.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                                (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none }))
+                                              (CC.Expr.Econst_int { toFin := ⟨4, ⋯⟩ }
+                                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none }))
+                                              (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                { attr_volatile := false, attr_alignas := none }))
+                                            ((CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none }).Tpointer
+                                              { attr_volatile := false, attr_alignas := none })).Ederef
+                                        (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none }))
+                                      (CC.Expr.Etempvar
+                                        ⋯.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xO.xI.xI.xI.xI.xI.xI.xI
+                                        (CC.Ty.Tlong CC.Signedness.Unsigned
+                                          { attr_volatile := false, attr_alignas := none })))))
+                                (((CC.Stmt.Scall
+                                          (some
+                                            ⋯.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xO.xI.xI)
+                                          (CC.Expr.Evar
+                                            ⋯.xO.xI.xO.xI.xO.xO.xO.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                            (CC.Ty.Tfunction
+                                              [CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none }]
+                                              (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                                { attr_volatile := false, attr_alignas := none })
+                                              { cc_vararg := none, cc_unproto := false, cc_structret := false }))
+                                          [CC.Expr.Econst_int { toFin := ⟨1, ⋯⟩ }
+                                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                                { attr_volatile := false, attr_alignas := none })]).Ssequence
+                                      (CC.Stmt.Sifthenelse
+                                        (CC.Expr.Ebinop CC.Binop.Oeq
+                                          (CC.Expr.Etempvar
+                                            ⋯.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xO.xI.xI
+                                            (CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          (CC.Expr.Econst_int { toFin := ⟨2, ⋯⟩ }
+                                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none }))
+                                          (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                            { attr_volatile := false, attr_alignas := none }))
+                                        (CC.Stmt.Sset
+                                          ⋯.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xO.xO
+                                          ((CC.Expr.Ebinop CC.Binop.Oeq
+                                                (CC.Expr.Ebinop CC.Binop.Oand
+                                                  (CC.Expr.Etempvar
+                                                    ⋯.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                                    (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                      { attr_volatile := false, attr_alignas := none }))
+                                                  (CC.Expr.Econst_int { toFin := ⟨1, ⋯⟩ }
+                                                    (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                                      { attr_volatile := false, attr_alignas := none }))
+                                                  (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                    { attr_volatile := false, attr_alignas := none }))
+                                                (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                                  (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                    { attr_volatile := false, attr_alignas := none }))
+                                                (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                  { attr_volatile := false, attr_alignas := none })).Ecast
+                                            (CC.Ty.Tint CC.IntSize.IBool CC.Signedness.Unsigned
+                                              { attr_volatile := false, attr_alignas := none })))
+                                        (CC.Stmt.Sset
+                                          ⋯.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xO.xO
+                                          (CC.Expr.Econst_int { toFin := ⟨0, ⋯⟩ }
+                                            (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                              { attr_volatile := false, attr_alignas := none }))))).Ssequence
+                                  (CC.Stmt.Sifthenelse
+                                    (CC.Expr.Etempvar
+                                      ⋯.xI.xI.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xI.xI.xO.xO
+                                      (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                        { attr_volatile := false, attr_alignas := none }))
+                                    ((CC.Stmt.Scall
+                                          (some
+                                            ⋯.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xO.xI.xO.xO.xO.xO.xO.xO.xO)
+                                          (CC.Expr.Evar
+                                            ⋯.xI.xO.xO.xI.xI.xI.xI.xI.xO.xI.xO.xO.xI.xO.xO.xI.xI.xI.xO.xI.xO.xO.xI.xO.xI.xO.xO.xI.xO.xI.xI.xI
+                                            (CC.Ty.Tfunction
+                                              [CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Unsigned
+                                                  { attr_volatile := false, attr_alignas := none }]
+                                              (CC.Ty.Tlong CC.Signedness.Unsigned
+                                                { attr_volatile := false, attr_alignas := none })
+                                              { cc_vararg := none, cc_unproto := false, cc_structret := false }))
+                                          [CC.Expr.Econst_int { toFin := ⟨6, ⋯⟩ }
+                                              (CC.Ty.Tint CC.IntSize.I32 CC.Signedness.Signed
+                                                { attr_volatile := false, attr_alignas := none })]).Ssequence
+                                      ((CC.Stmt.Sset
+                                            ⋯.xI.xO.xO.xI.xO.xO.xO.xO.xO.xI.xI.xO.xO.xO.xO.xI.xI.xO.xI.xI.xO.xI.xI.xI.xO.xO.xI.xI.xO.xO.xI.xI
+                                            (((CC.Expr.Etempvar
+                                                      ⋯.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI.xI.xI.xI.xI.xI.xO.xI.xI.xI.xI.xI.xO
+                                                      ((CC.Ty.Tstruct
+                                                            ⋯.xI.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                            { attr_volatile := false, attr_alignas := none }).Tpointer
+                                                        { attr_volatile := false, attr_alignas := none })).Ederef
+                                                  (CC.Ty.Tstruct
+                                                    ⋯.xO.xO.xI.xI.xI.xI.xI.xO.xO.xO.xO.xI.xI.xO.xO.xO.xI.xO.xO.xO.xI.xO.xO.xO.xO.xI
+                                                    ⋯)).Efield
+                                              ⋯ ⋯)).Ssequence
+                                        ⋯))
+                                    ⋯))))))).Sloop
+                    ⋯)
+                  ⋯))).Sloop
+          ⋯))
+      ⋯))

@@ -1,0 +1,56 @@
+KProgFormal.ClightRefinement.X86ProducerPushStorageSource.cacheRead: CC.Stmt.Sset X86_program_profile_bpf._t'231
+  (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+            (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))).Ederef
+        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+    X86_program_profile_bpf._stack (CC.tptr (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr)))
+KProgFormal.ClightRefinement.X86ProducerPushStorageSource.cacheStore: CC.Stmt.Sassign
+  ((CC.Expr.Ebinop CC.Binop.Oadd
+        (((CC.Expr.Etempvar X86_program_profile_bpf._t'231
+                  (CC.tptr (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr))).Ederef
+              (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr)).Efield
+          X86_program_profile_bpf._q (CC.tarray CC.tulong 6))
+        (CC.Expr.Ebinop CC.Binop.Oshr
+          ((CC.Expr.Etempvar X86_program_profile_bpf.___x86_stw_index CC.tulong).Ecast CC.tulong)
+          (CC.Expr.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong)
+        (CC.tptr CC.tulong)).Ederef
+    CC.tulong)
+  (CC.Expr.Etempvar X86_program_profile_bpf.___x86_loss_value CC.tulong)
+KProgFormal.ClightRefinement.X86ProducerPushStorageSource.lossCheck: (CC.Stmt.Sset X86_program_profile_bpf._t'220
+      (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+                (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))).Ederef
+            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+        X86_program_profile_bpf._cells
+        (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))).Ssequence
+  ((CC.Stmt.Sset X86_program_profile_bpf._t'221
+        ((((CC.Expr.Ebinop CC.Binop.Oadd
+                      (CC.Expr.Etempvar X86_program_profile_bpf._t'220
+                        (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                      (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr))).Ederef
+                  (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)).Efield
+              X86_program_profile_bpf._value (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+          X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))).Ssequence
+    (CC.Stmt.Sifthenelse
+      (CC.Expr.Ebinop CC.Binop.Olt (CC.Expr.Etempvar X86_program_profile_bpf.___x86_loss_off CC.tlong)
+        (((CC.Expr.Etempvar X86_program_profile_bpf._t'221 (CC.tptr CC.tvoid)).Ecast CC.tlong).Ecast CC.tlong) CC.tint)
+      ((CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_i
+            (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint)).Ssequence
+        (((CC.Stmt.Sifthenelse
+                  (CC.Expr.Ebinop CC.Binop.Olt (CC.Expr.Etempvar X86_program_profile_bpf.___x86_loss_i CC.tuint)
+                    (CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tint)
+                  CC.Stmt.Sskip CC.Stmt.Sbreak).Ssequence
+              ((CC.Stmt.Sifthenelse
+                    (CC.Expr.Ebinop CC.Binop.Olt (CC.Expr.Etempvar X86_program_profile_bpf.___x86_loss_i CC.tuint)
+                      (CC.Expr.Etempvar X86_program_profile_bpf.___x86_loss_width CC.tuchar) CC.tint)
+                    X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_31
+                    (CC.Stmt.Sset X86_program_profile_bpf._t'62
+                      (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint))).Ssequence
+                (CC.Stmt.Sifthenelse (CC.Expr.Etempvar X86_program_profile_bpf._t'62 CC.tint)
+                  ((X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_32.Ssequence
+                        X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_46).Sloop
+                    CC.Stmt.Sbreak)
+                  CC.Stmt.Sskip))).Sloop
+          (CC.Stmt.Sset X86_program_profile_bpf.___x86_loss_i
+            (CC.Expr.Ebinop CC.Binop.Oadd (CC.Expr.Etempvar X86_program_profile_bpf.___x86_loss_i CC.tuint)
+              (CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tuint))))
+      CC.Stmt.Sskip))
