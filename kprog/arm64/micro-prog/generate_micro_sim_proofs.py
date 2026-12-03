@@ -1453,7 +1453,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                 cs_limit = (parse_imm(insn.operands[1])
                             if branch.mnemonic in {'b.hs', 'b.cs'} and
                             insn.operands[1].startswith('#') else 0)
-                if (branch.mnemonic in {'b.gt', 'b.hi', 'b.ls'} or
+                if (branch.mnemonic in {'b.eq', 'b.ne', 'b.cc', 'b.lo', 'b.hi', 'b.ls',
+                                       'b.ge', 'b.lt', 'b.gt', 'b.le'} or
                         cs_limit > 0 and cs_limit & (cs_limit - 1)) and branch.addr not in incoming:
                     enc = encode(insn, rodata_idents, reloc_idents)
                     # Compare a high-bit slice by its equivalent bound on
@@ -1471,10 +1472,11 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                             if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
                                     (shift.mnemonic == 'ubfx' and
                                      parse_imm(shift.operands[3]) == 32 - amount)):
-                                limit = ((parse_imm(insn.operands[1]) + 1) << amount) - 1
+                                adjust = int(branch.mnemonic in {'b.hi', 'b.ls'})
+                                limit = ((parse_imm(insn.operands[1]) + adjust) << amount) - 1
                                 if 0 < amount < 32 and 0 <= limit < (1 << 32):
                                     range_source = (reg_const(shift.operands[1]), limit)
-                    if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls'}:
+                    if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls', 'b.cs', 'b.hs', 'b.cc', 'b.lo'}:
                         source, limit = range_source
                         lines.extend([f'{label(branch.addr)}:',
                                       f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
