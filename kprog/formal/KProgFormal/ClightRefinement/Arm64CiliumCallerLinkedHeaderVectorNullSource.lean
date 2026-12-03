@@ -55,16 +55,21 @@ theorem layout :
   · exact (offsets_generic ge.genv_cenv).1
   · exact (offsets_generic ge.genv_cenv).2
 
+private theorem array_values_bound (env : CC.Env) (block : CC.Block)
+    (bound : env.get ___a64_entry = some (block,.Tstruct _kprog_arm64_entry CC.noattr))
+    (le : CC.TempEnv) (before : CC.Mem) (i : Fin 64) :
+    CC.doEvalExpr ge env le before (arrayExpr i) =
+      some (.Vptr block
+        (CC.Integers.Ptrofs.add CC.Integers.Ptrofs.zero (CC.Integers.Ptrofs.repr (baseOffset i)))) := by
+  simp [arrayExpr,headerType,arrayType,pointerType,CC.tarray,CC.doEvalExpr,CC.lvalOfVar,bound,
+    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2 i]
+
 /-- The original array field decays to its real header address without loading memory. -/
 theorem array_values {m : CC.Mem} (header : Header m) (le : CC.TempEnv) (before : CC.Mem) :
     ∀ i : Fin 64,CC.doEvalExpr ge (allocation m).1 le before (arrayExpr i) =
       some (.Vptr header.block
-        (CC.Integers.Ptrofs.add CC.Integers.Ptrofs.zero (CC.Integers.Ptrofs.repr (baseOffset i)))) := by
-  intro i
-  have bound : (allocation m).1.get ___a64_entry =
-      some (header.block,.Tstruct _kprog_arm64_entry CC.noattr) := header.binding
-  simp [arrayExpr,headerType,arrayType,pointerType,CC.tarray,CC.doEvalExpr,CC.lvalOfVar,bound,
-    CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,layout.1,layout.2 i]
+        (CC.Integers.Ptrofs.add CC.Integers.Ptrofs.zero (CC.Integers.Ptrofs.repr (baseOffset i)))) :=
+  fun i => array_values_bound (allocation m).1 header.block header.binding le before i
 
 private theorem add_array_address (g : CC.CGenv) (env : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
     (a : CC.Expr) (n : BitVec 32) (b : CC.Block) (ofs : CC.Integers.Ptrofs)
