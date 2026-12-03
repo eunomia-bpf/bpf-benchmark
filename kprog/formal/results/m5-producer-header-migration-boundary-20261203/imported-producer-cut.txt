@@ -1,0 +1,45 @@
+kprog/formal/KProgFormal/Clight/X86ProgramProfileParts/Part031.lean:8445
+@[noinline] noncomputable def s_x86_program_profile_x86_sim_xdp_30 : Stmt :=
+(Stmt.Ssequence
+  (Stmt.Sassign
+    (Expr.Efield
+      (Expr.Evar ___x86_inline_bindings (Ty.Tstruct _x86_sim_inline_bindings noattr))
+      _tagw (tptr (tvolatile tulong)))
+    (Expr.Evar ___x86_stack_value_tagw (tarray (tvolatile tulong) 1)))
+  (Stmt.Ssequence
+    (Stmt.Sassign
+      (Expr.Efield
+        (Expr.Evar ___x86_inline_bindings (Ty.Tstruct _x86_sim_inline_bindings noattr))
+        _native_stack_base (tptr tulong))
+      (Expr.Eaddrof (Expr.Evar ___x86_native_stack_base tulong)
+        (tptr tulong)))
+    (Stmt.Ssequence
+      (Stmt.Sassign
+        (Expr.Efield
+          (Expr.Evar ___x86_inline_bindings (Ty.Tstruct _x86_sim_inline_bindings noattr))
+kprog/formal/KProgFormal/Clight/X86ProgramProfileParts/Part031.lean:11097
+noncomputable def f_x86_program_profile_x86_sim_xdp : Function := {
+  fn_return := tint,
+  fn_callconv := cc_default,
+  fn_params := [(_ctx, (tptr tvoid))],
+  fn_vars := [(___x86_sim_abi, (Ty.Tstruct _x86_sim_skb_abi noattr)),
+              (___x86_local_gprs, (Ty.Tunion _x86_sim_register_cells noattr)),
+              (___x86_stack_value_tagw, (tarray (tvolatile tulong) 1)),
+              (___x86_stack_value_ptr_0, (tvolatile (tptr tvoid))),
+              (___x86_stack_value_ptr_1, (tvolatile (tptr tvoid))),
+              (___x86_stack_value_ptr_2, (tvolatile (tptr tvoid))),
+              (___x86_stack_value_ptr_3, (tvolatile (tptr tvoid))),
+              (___x86_stack_value_ptr_4, (tvolatile (tptr tvoid))),
+              (___x86_stack_value_ptr_5, (tvolatile (tptr tvoid))),
+              (___x86_native_stack_base, tulong), (___x86_cf, tuchar),
+              (___x86_zf, tuchar), (___x86_sf, tuchar), (___x86_of, tuchar),
+              (___x86_pf, tuchar), (___x86_af, tuchar),
+              (___x86_xmm0_lo, tulong), (___x86_xmm0_hi, tulong),
+              (___x86_sim_ret_addr, tulong),
+              (___x86_stack_mem, (Ty.Tunion _x86_sim_stack_mem noattr)),
+              (___x86_inline_bindings,
+               (Ty.Tstruct _x86_sim_inline_bindings noattr))],
+  fn_temps := [(___x86_sim_skb_ctx, (tptr (Ty.Tstruct ___sk_buff noattr))),
+               (___x86_sim_abi_kind, tuchar), (___x86_sim_is_xdp, tuchar),
+               (___x86_sim_helper_ctx, (tptr tvoid)),
+               (___x86_sim_helper_abi_base, (tptr tvoid)), (_t'43, tuint),
