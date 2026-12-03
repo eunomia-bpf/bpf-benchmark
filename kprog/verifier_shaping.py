@@ -1602,7 +1602,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
             # Resolve these invariant pointers once, retaining byte order and
             # the normal null-map read fault. Custom fault models use the
             # instruction-by-instruction representation below.
-            lines.extend(['#ifndef ARM64_SIM_L_READ_FAULT', '    {',
+            lines.extend(['#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT', '    {',
                           f'        if (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_MAP_VALUE &&',
                           f'            ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
                           f'            void *__a64_copy_src = ARM64_SIM_L_READ_REG_PTR({isa.reg_const(src_base)});',

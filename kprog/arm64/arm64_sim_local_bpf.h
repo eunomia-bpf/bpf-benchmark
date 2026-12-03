@@ -203,6 +203,7 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
  */
 #include "../formal/c/VerifierLoopShaping.h"
 #ifndef ARM64_SIM_L_READ_FAULT
+#define ARM64_SIM_L_DEFAULT_READ_FAULT 1
 #define ARM64_SIM_L_READ_FAULT_INTO(OUTPUT, BASE, INDEX, AUX, IMM) \
     do { \
         int __a64_fault_result = 0; \
