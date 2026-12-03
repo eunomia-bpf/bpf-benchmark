@@ -1,0 +1,39 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCfStore.lean:10:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'236', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCfStore.lean:18:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'pointerTemp', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCfStore.lean:19:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_sub_a__1', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCfStore.lean:25:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'235', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCfStore.lean:64:49: warning: This simp argument is unused:
+  CC.Integers.Int64.ltu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueExpr, CC.doEvalExpr, CC.typeof, left, right, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tulong, CC.tint, CC.Integers.Int64.cmpu,
+    CC.Integers.MI.cmpu, CC.Integers.MI.ltu, BitVec.ult, BitVec.lt_def, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
+    CC.Integers.Int.one, CC.Integers.Int.zero, CC.Integers.MI.one, CC.Integers.MI.zero, bit, less, apply_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCfStore.lean:65:17: warning: This simp argument is unused:
+  BitVec.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueExpr, CC.doEvalExpr, CC.typeof, left, right, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tulong, CC.tint, CC.Integers.Int64.cmpu,
+    CC.Integers.MI.cmpu, CC.Integers.Int64.ltu, CC.Integers.MI.ltu, BitVec.ult, CC.Val.ofBool, CC.Val.Vtrue,
+    CC.Val.Vfalse, CC.Integers.Int.one, CC.Integers.Int.zero, CC.Integers.MI.one, CC.Integers.MI.zero, bit, less,
+    apply_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubCfStore.lean:67:54: warning: This simp argument is unused:
+  apply_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueExpr, CC.doEvalExpr, CC.typeof, left, right, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
+    CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.typeconv, CC.removeAttributes, CC.tattr, CC.tulong, CC.tint, CC.Integers.Int64.cmpu,
+    CC.Integers.MI.cmpu, CC.Integers.Int64.ltu, CC.Integers.MI.ltu, BitVec.ult, BitVec.lt_def, CC.Val.ofBool,
+    CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.one, CC.Integers.Int.zero, CC.Integers.MI.one, CC.Integers.MI.zero,
+    bit, less]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,37 @@
+{
+  "module": "KProgFormal.ClightRefinement.X86ProducerSubAfStore",
+  "changes": [
+    {
+      "line": 9,
+      "declaration": "def inputTemps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)"
+    },
+    {
+      "line": 16,
+      "declaration": "def statement : CC.Stmt := by"
+    },
+    {
+      "line": 41,
+      "declaration": "def pointerTemp : CC.Ident := by"
+    },
+    {
+      "line": 47,
+      "declaration": "def pointerExpr : CC.Expr := .Efield"
+    },
+    {
+      "line": 50,
+      "declaration": "def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar"
+    },
+    {
+      "line": 51,
+      "declaration": "def valueExpr : CC.Expr := by"
+    },
+    {
+      "line": 60,
+      "declaration": "def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)"
+    },
+    {
+      "line": 132,
+      "declaration": "private def members : List CC.Member := by"
+    }
+  ]
+}

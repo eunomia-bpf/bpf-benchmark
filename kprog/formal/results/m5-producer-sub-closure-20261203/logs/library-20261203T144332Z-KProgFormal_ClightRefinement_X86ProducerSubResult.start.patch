@@ -1,0 +1,63 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResultSite.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResultSite.lean
+index 2b68e0289f..949986b05c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResultSite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResultSite.lean
+@@ -5,9 +5,9 @@ namespace KProgFormal.ClightRefinement.X86ProducerSubResultSite
+ open X86ProducerLayout (ge)
+ open X86ProducerSubBody (handler allocation)
+ 
+-def helper : CC.Function := X86_program_profile_bpf.f_x86_alu_result
++noncomputable def helper : CC.Function := X86_program_profile_bpf.f_x86_alu_result
+ 
+-def targetCall : CC.Stmt := by
++noncomputable def targetCall : CC.Stmt := by
+   run_tac do
+     let mut todo := #[← Lean.Elab.Term.elabTerm (← `(handler.fn_body)) none]
+     while !todo.isEmpty do
+@@ -28,7 +28,7 @@ def targetCall : CC.Stmt := by
+         todo := todo.push stmt.getAppArgs[1]!
+     throwError "original SUB arithmetic-result call missing"
+ 
+-def resultName : CC.Ident := by
++noncomputable def resultName : CC.Ident := by
+   run_tac do
+     let call ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(targetCall)) none))
+     let result ← Lean.Meta.withTransparency .all (Lean.Meta.whnf call.getAppArgs[0]!)
+@@ -36,16 +36,16 @@ def resultName : CC.Ident := by
+     Lean.Elab.Tactic.closeMainGoal `original_sub_rhs_result result.getAppArgs[1]!
+ 
+ def argumentTypes : List CC.Ty := [CC.tulong,CC.tulong,CC.tuint,CC.tuchar]
+-def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_alu_result
++noncomputable def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_alu_result
+   (.Tfunction argumentTypes CC.tulong CC.cc_default)
+-def argumentExpressions : List CC.Expr := by
++noncomputable def argumentExpressions : List CC.Expr := by
+   run_tac do
+     let call ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(targetCall)) none))
+     Lean.Elab.Tactic.closeMainGoal `original_sub_rhs_arguments call.getAppArgs[2]!
+ 
+ theorem source_call : targetCall = .Scall (some resultName) expression argumentExpressions := by rfl
+ 
+-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.State :=
++noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.State :=
+   .State handler .Sskip (X86ProducerSubOperands.following binding k memory lhs) (allocation memory).1
+     (X86ProducerSubOperands.temps binding k memory lhs) (allocation memory).2
+ 
+@@ -58,7 +58,7 @@ structure Certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs
+ 
+ /-- Every original post-rhs sequence reaches its genuine arithmetic helper
+ call, preserving the actual source temporaries, full memory and continuation. -/
+-def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : Certificate binding k memory lhs := by
++noncomputable def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : Certificate binding k memory lhs := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let goalType ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
+     let parameters := goalType.getAppArgs
+@@ -112,7 +112,7 @@ theorem helper_binding :
+     goal.assign (← Lean.Meta.mkEqRefl target.getAppArgs[2]!)
+     Lean.Elab.Tactic.replaceMainGoal []
+ 
+-def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont :=
++noncomputable def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont :=
+   .Kcall (some resultName) handler (allocation memory).1 (certificate binding k memory lhs).output
+     (certificate binding k memory lhs).continuation
+ 

@@ -1,0 +1,24 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSfStore.lean:22:0: error: Not a definitional equality: the left-hand side
+  statement
+is not definitionally equal to the right-hand side
+  (CC.Stmt.Sset pointerTemp pointerExpr).Ssequence (CC.Stmt.Sassign targetExpr valueExpr)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSfStore.lean:22:112: error: Type mismatch
+  rfl
+has type
+  ?m.5 = ?m.5
+but is expected to have type
+  statement = (CC.Stmt.Sset pointerTemp pointerExpr).Ssequence (CC.Stmt.Sassign targetExpr valueExpr)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSfStore.lean:31:2: error: original SF route has no pure successor
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSfStore.lean:70:2: error: original source prefix has no executable successor
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSfStore.lean:118:42: warning: This simp argument is unused:
+  CC.Integers.Int.repr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueExpr, CC.doEvalExpr, CC.typeof, result, sign, CC.Cop.semBinaryOperation, CC.Cop.semAnd,
+    CC.Integers.Int64.and, CC.Integers.MI.and, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+    CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntLong, CC.tulong,
+    CC.tint, CC.typeconv, CC.removeAttributes, CC.tattr, CC.Integers.Int64.cmpu, CC.Integers.MI.cmpu, CC.Integers.MI.eq,
+    CC.Integers.Int64.repr, CC.Integers.MI.repr, CC.Integers.MI.zero, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
+    CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.one, signedZero64, X86ShiftFlagSF.bit, zero, apply_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

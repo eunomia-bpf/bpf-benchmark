@@ -1,0 +1,29 @@
+{
+  "module": "KProgFormal.ClightRefinement.X86ProducerSubOldCf",
+  "changes": [
+    {
+      "line": 36,
+      "declaration": "def byteLoad : CC.Stmt := by"
+    },
+    {
+      "line": 44,
+      "declaration": "def byteExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar"
+    },
+    {
+      "line": 46,
+      "declaration": "def byteTemp : CC.Ident := X86_program_profile_bpf._t'258"
+    },
+    {
+      "line": 48,
+      "declaration": "def castExpr : CC.Expr := .Ecast (.Etempvar byteTemp CC.tuchar) CC.tuchar"
+    },
+    {
+      "line": 53,
+      "declaration": "def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont := by"
+    },
+    {
+      "line": 68,
+      "declaration": "def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+BUILD KProgFormal.ClightRefinement.X86ProducerSubOfStore
+MIGRATE_NONCOMPUTABLE KProgFormal.ClightRefinement.X86ProducerSubOfStore 7
+BUILD KProgFormal.ClightRefinement.X86ProducerSubOfStore-retry1
+PASS KProgFormal.ClightRefinement.X86ProducerSubOfStore
+BUILD KProgFormal.ClightRefinement.X86ProducerSubPfStore
+MIGRATE_NONCOMPUTABLE KProgFormal.ClightRefinement.X86ProducerSubPfStore 7
+BUILD KProgFormal.ClightRefinement.X86ProducerSubPfStore-retry1
+PASS KProgFormal.ClightRefinement.X86ProducerSubPfStore
+BUILD KProgFormal.ClightRefinement.X86ProducerSubAfStore
+MIGRATE_NONCOMPUTABLE KProgFormal.ClightRefinement.X86ProducerSubAfStore 8
+BUILD KProgFormal.ClightRefinement.X86ProducerSubAfStore-retry1
+FAIL KProgFormal.ClightRefinement.X86ProducerSubAfStore 1
+BLOCKED KProgFormal
+COMPLETE 6 builds; 2164 content-matched local dependency modules; 2 failed or blocked

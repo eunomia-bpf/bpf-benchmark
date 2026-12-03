@@ -1,0 +1,21 @@
+{
+  "module": "KProgFormal.ClightRefinement.X86ProducerSubZfStore",
+  "changes": [
+    {
+      "line": 10,
+      "declaration": "def assignment : CC.Stmt := by"
+    },
+    {
+      "line": 18,
+      "declaration": "def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar"
+    },
+    {
+      "line": 19,
+      "declaration": "def valueExpr : CC.Expr := .Ebinop .Oeq"
+    },
+    {
+      "line": 25,
+      "declaration": "def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)"
+    }
+  ]
+}

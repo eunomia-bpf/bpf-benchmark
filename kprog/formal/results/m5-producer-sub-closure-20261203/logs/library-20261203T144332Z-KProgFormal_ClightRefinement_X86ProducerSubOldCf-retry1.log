@@ -1,0 +1,43 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean:15:2: error: Tactic `rfl` failed: The left-hand side
+  some (block, CC.Integers.Ptrofs.add 0 (CC.Integers.Ptrofs.repr 80), CC.Bitfield.Full)
+is not definitionally equal to the right-hand side
+  some (block, 120, CC.Bitfield.Full)
+
+world : CC.CGenv
+bindingsLayout :
+  CC.PTree.get X86_program_profile_bpf._x86_sim_inline_bindings world.genv_cenv = some X86ShiftLeftCarry.bindingsRecord
+valueLayout :
+  CC.PTree.get X86_program_profile_bpf._x86_sim_inline_value world.genv_cenv = some X86ShiftLeftCarry.valueRecord
+block : CC.Block
+⊢ some (block, CC.Integers.Ptrofs.add 0 (CC.Integers.Ptrofs.repr 80), CC.Bitfield.Full) =
+    some (block, 120, CC.Bitfield.Full)
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean:53:29: warning: Variable name `binding` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _binding
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean:53:64: warning: Variable name `memory` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _memory
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean:53:82: warning: Variable name `lhs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _lhs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean:115:89: error: Application type mismatch: The argument
+  headerRead
+has type
+  CC.Mem.load CC.Mptr (allocation complete.after).snd ready.entry.block (8 * ↑↑(X86ProducerScalarSource.row 0)) =
+    some (CC.Val.Vptr (ready.scalars 0).block 0)
+but is expected to have type
+  CC.Mem.load CC.Mptr (allocation complete.after).snd ready.entry.block 120 =
+    some (CC.Val.Vptr (ready.scalars 0).block 0)
+in the application
+  pointer (allocation complete.after).fst cert.output cert.continuation (allocation complete.after).snd
+    ready.entry.block (ready.scalars 0).block
+    (X86ProducerSubFlagSource.binding ready.entry.block k complete.after (ready.stackOutcome.value - 8#64)) headerRead

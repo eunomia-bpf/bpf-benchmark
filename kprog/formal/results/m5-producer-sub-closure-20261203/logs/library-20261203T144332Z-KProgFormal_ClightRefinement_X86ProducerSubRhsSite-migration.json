@@ -1,0 +1,37 @@
+{
+  "module": "KProgFormal.ClightRefinement.X86ProducerSubRhsSite",
+  "changes": [
+    {
+      "line": 8,
+      "declaration": "def helper : CC.Function := X86_program_profile_bpf.f_x86_store_imm_value"
+    },
+    {
+      "line": 10,
+      "declaration": "def targetCall : CC.Stmt := by"
+    },
+    {
+      "line": 31,
+      "declaration": "def resultName : CC.Ident := by"
+    },
+    {
+      "line": 39,
+      "declaration": "def expression : CC.Expr := .Evar X86_program_profile_bpf._x86_store_imm_value"
+    },
+    {
+      "line": 41,
+      "declaration": "def argumentExpressions : List CC.Expr := by"
+    },
+    {
+      "line": 48,
+      "declaration": "def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.State :="
+    },
+    {
+      "line": 61,
+      "declaration": "def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : Certificate binding k memory lhs := by"
+    },
+    {
+      "line": 115,
+      "declaration": "def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.Cont :="
+    }
+  ]
+}

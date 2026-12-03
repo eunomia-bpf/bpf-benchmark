@@ -1,0 +1,29 @@
+{
+  "module": "KProgFormal.ClightRefinement.X86ProducerSubFlagSource",
+  "changes": [
+    {
+      "line": 9,
+      "declaration": "def flags : CC.Stmt := by"
+    },
+    {
+      "line": 16,
+      "declaration": "def pointerLoad : CC.Stmt := by"
+    },
+    {
+      "line": 36,
+      "declaration": "def pointerTemp : CC.Ident := by"
+    },
+    {
+      "line": 41,
+      "declaration": "def pointerExpr : CC.Expr := .Efield"
+    },
+    {
+      "line": 47,
+      "declaration": "def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : CC.State :="
+    },
+    {
+      "line": 60,
+      "declaration": "def certificate (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64) : Certificate binding k memory lhs := by"
+    }
+  ]
+}

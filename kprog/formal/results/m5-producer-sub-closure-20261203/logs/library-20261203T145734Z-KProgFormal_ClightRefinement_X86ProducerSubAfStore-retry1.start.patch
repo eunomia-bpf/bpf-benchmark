@@ -1,0 +1,289 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean
+index 18774f9808..935e18c715 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean
+@@ -6,14 +6,14 @@ import KProgFormal.ClightRefinement.X86SubFlagValues
+ namespace KProgFormal.ClightRefinement.X86ProducerSubAfStore
+ open X86ProducerLayout (ge)
+ open X86ProducerSubBody (handler allocation)
+-def inputTemps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
++noncomputable def inputTemps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+     (cfBlock : CC.Block) (word : BitVec 64) (middle : CC.Mem) (zfBlock sfBlock ofBlock pfBlock : CC.Block) : CC.TempEnv :=
+   (X86ProducerSubPfStore.inputTemps binding k memory lhs cfBlock word middle zfBlock sfBlock ofBlock).set
+     X86ProducerSubPfStore.pointerTemp (.Vptr pfBlock 0)
+ 
+ /-- Extract the next complete original AF store pair, stopping before its
+ header read. Generic source_route independently checks every real transition. -/
+-def statement : CC.Stmt := by
++noncomputable def statement : CC.Stmt := by
+   run_tac do
+     let world ← Lean.Elab.Term.elabTerm (← `(ge)) none
+     let cont ← Lean.Elab.Term.elabTerm (← `(X86ProducerSubPfStore.following CC.Positive.xH .Kstop CC.Mem.empty (0#64) CC.Positive.xH (0#64) CC.Mem.empty)) none
+@@ -38,17 +38,17 @@ def statement : CC.Stmt := by
+       let pair ← Lean.Meta.withTransparency .all (Lean.Meta.whnf result.getAppArgs[1]!)
+       current := pair.getAppArgs[3]!
+ 
+-def pointerTemp : CC.Ident := by
++noncomputable def pointerTemp : CC.Ident := by
+   run_tac do
+     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(statement)) none))
+     let first ← Lean.Meta.withTransparency .all (Lean.Meta.whnf stmt.getAppArgs[0]!)
+     Lean.Elab.Tactic.closeMainGoal `actual_sub_af_pointer_temp first.getAppArgs[0]!
+ 
+-def pointerExpr : CC.Expr := .Efield
++noncomputable def pointerExpr : CC.Expr := .Efield
+   (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr X86ProducerHeaderSource.headerType))
+     X86ProducerHeaderSource.headerType) X86_program_profile_bpf._af (CC.tptr CC.tuchar)
+-def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
+-def valueExpr : CC.Expr := by
++noncomputable def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
++noncomputable def valueExpr : CC.Expr := by
+   run_tac do
+     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(statement)) none))
+     let second ← Lean.Meta.withTransparency .all (Lean.Meta.whnf stmt.getAppArgs[1]!)
+@@ -57,7 +57,7 @@ def valueExpr : CC.Expr := by
+ 
+ theorem source_body : statement = .Ssequence (.Sset pointerTemp pointerExpr) (.Sassign targetExpr valueExpr) := rfl
+ 
+-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
++noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+     (cfBlock : CC.Block) (word : BitVec 64) (middle : CC.Mem) : CC.Cont := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let context ← Lean.getLCtx
+@@ -129,15 +129,15 @@ theorem observations (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs :
+   rw [allOnes,BitVec.and_allOnes] at a r
+   exact ⟨rfl,a,rfl,r⟩
+ 
+-private def members : List CC.Member := by
++private noncomputable def members : List CC.Member := by
+   run_tac do
+     let term ← Lean.Elab.Term.elabTerm (← `(X86ShiftLeftCarry.bindingsRecord.co_members)) none
+     Lean.Elab.Tactic.closeMainGoal `actual_sub_af_members (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
+ 
+ private theorem af_offset (ce : CC.CompositeEnv)
+     (valueLayout : ce.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord) :
+-    CC.fieldOffset ce X86_program_profile_bpf._af X86ShiftLeftCarry.bindingsRecord.co_members = .OK (160,.Full) := by
+-  change CC.fieldOffset ce X86_program_profile_bpf._af members = .OK (160,.Full)
++    CC.fieldOffset ce X86_program_profile_bpf._af X86ShiftLeftCarry.bindingsRecord.co_members = .OK (120,.Full) := by
++  change CC.fieldOffset ce X86_program_profile_bpf._af members = .OK (120,.Full)
+   have size : X86ShiftLeftCarry.valueRecord.co_sizeof = 16 := rfl
+   have align : X86ShiftLeftCarry.valueRecord.co_alignof = 8 := rfl
+   simp +decide [members,CC.fieldOffset,CC.fieldOffsetRec,CC.layoutField,CC.nextField,
+@@ -148,7 +148,7 @@ private theorem af_address (world : CC.CGenv)
+     (bindingsLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
+     (valueLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
+     (block : CC.Block) :
+-    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._af (.Vptr block 0) = some (block,160,.Full) := by
++    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._af (.Vptr block 0) = some (block,120,.Full) := by
+   change CC.lvalOfField world (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) _ _ = _
+   simp only [CC.lvalOfField,bindingsLayout,af_offset world.genv_cenv valueLayout]
+   rfl
+@@ -216,7 +216,7 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
+     (left : le.get X86_program_profile_bpf.___x86_sub_a__1 = some (.Vlong a))
+     (right : le.get X86_program_profile_bpf.___x86_sub_b__1 = some (.Vlong b))
+     (value : le.get X86_program_profile_bpf.___x86_sub_r__1 = some (.Vlong result))
+-    (header : CC.Mem.load CC.Mptr memory bindingBlock 160 = some (.Vptr afBlock 0))
++    (header : CC.Mem.load CC.Mptr memory bindingBlock 120 = some (.Vptr afBlock 0))
+     (stored : CC.Mem.store .Mint8unsigned memory afBlock 0 (X86ShiftFlagSF.bit (a ^^^ b ^^^ result) (16#64)) = some after) :
+     InternalRun ge 4 (.State handler statement k e le memory)
+       (.State handler .Sskip k e (le.set pointerTemp (.Vptr afBlock 0)) after) := by
+@@ -224,10 +224,10 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
+   have structAccess : CC.accessMode X86ProducerHeaderSource.headerType = .By_copy := rfl
+   have ptrAccess : CC.accessMode (.Tpointer CC.tuchar CC.noattr) = .By_value CC.Mptr := rfl
+   have charAccess : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
+-  have unsigned160 : CC.Integers.Ptrofs.unsigned (160 : CC.Integers.Ptrofs) = 160 := rfl
++  have unsigned120 : CC.Integers.Ptrofs.unsigned (120 : CC.Integers.Ptrofs) = 120 := rfl
+   have evaluated : CC.doEvalExpr ge e le memory pointerExpr = some (.Vptr afBlock 0) := by
+     simp only [pointerExpr,CC.doEvalExpr,CC.doDerefLoc,CC.typeof,CC.tptr,
+-      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned160,header]
++      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned120,header]
+   have target : CC.doEvalLvalue ge e (le.set pointerTemp (.Vptr afBlock 0)) memory targetExpr =
+       some (afBlock,0,.Full) := by
+     simp only [targetExpr,CC.doEvalLvalue,CC.doEvalExpr,CC.PTree.gss]
+@@ -294,8 +294,8 @@ theorem execute (complete : X86ProducerPushComplete.Result cache)
+   have headerSF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 2) ready.entry (ready.scalars 2)).symm
+   have headerOF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 3) ready.entry (ready.scalars 3)).symm
+   have headerPF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 4) ready.entry (ready.scalars 4)).symm
+-  have headerRead : CC.Mem.load CC.Mptr current ready.entry.block 160 = some (.Vptr (ready.scalars 5).block 0) := by
+-    rw [other CC.Mptr ready.entry.block 160 headerCF headerZF headerSF headerOF headerPF]
++  have headerRead : CC.Mem.load CC.Mptr current ready.entry.block 120 = some (.Vptr (ready.scalars 5).block 0) := by
++    rw [other CC.Mptr ready.entry.block 120 headerCF headerZF headerSF headerOF headerPF]
+     exact X86ProducerSubScalarResources.headers complete header 5
+   obtain ⟨after,stored,readAF,otherAF,frameAF,accessAF,nextAF⟩ := X86ProducerSubFlagStorage.write_current complete current access 5
+     (X86.Flags.sub .q lhs (32#64) {}).af
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOfStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOfStore.lean
+index 70ffc7b967..af856c3155 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOfStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOfStore.lean
+@@ -6,15 +6,15 @@ import KProgFormal.ClightRefinement.X86SubFlagValues
+ namespace KProgFormal.ClightRefinement.X86ProducerSubOfStore
+ open X86ProducerLayout (ge)
+ open X86ProducerSubBody (handler allocation)
+-def statement : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_IMM_67
++noncomputable def statement : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_IMM_69
+ 
+-def pointerTemp : CC.Ident := X86_program_profile_bpf._t'233
++noncomputable def pointerTemp : CC.Ident := X86_program_profile_bpf._t'233
+ 
+-def pointerExpr : CC.Expr := .Efield
++noncomputable def pointerExpr : CC.Expr := .Efield
+   (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr X86ProducerHeaderSource.headerType))
+     X86ProducerHeaderSource.headerType) X86_program_profile_bpf._of (CC.tptr CC.tuchar)
+-def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
+-def valueExpr : CC.Expr := .Ebinop .One
++noncomputable def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
++noncomputable def valueExpr : CC.Expr := .Ebinop .One
+   (.Ebinop .Oand
+     (.Ebinop .Oxor (.Etempvar X86_program_profile_bpf.___x86_sub_a__1 CC.tulong)
+       (.Etempvar X86_program_profile_bpf.___x86_sub_b__1 CC.tulong) CC.tulong)
+@@ -26,12 +26,12 @@ def valueExpr : CC.Expr := .Ebinop .One
+ 
+ theorem source_body : statement = .Ssequence (.Sset pointerTemp pointerExpr) (.Sassign targetExpr valueExpr) := rfl
+ 
+-def inputTemps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
++noncomputable def inputTemps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+     (cfBlock : CC.Block) (word : BitVec 64) (middle : CC.Mem) (zfBlock sfBlock : CC.Block) : CC.TempEnv :=
+   (X86ProducerSubSfStore.inputTemps binding k memory lhs cfBlock word middle zfBlock).set
+     X86ProducerSubSfStore.pointerTemp (.Vptr sfBlock 0)
+ 
+-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
++noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+     (cfBlock : CC.Block) (word : BitVec 64) (middle : CC.Mem) : CC.Cont := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let context ← Lean.getLCtx
+@@ -108,7 +108,7 @@ private theorem of_address (world : CC.CGenv)
+     (bindingsLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
+     (valueLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
+     (block : CC.Block) :
+-    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._of (.Vptr block 0) = some (block,144,.Full) := by
++    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._of (.Vptr block 0) = some (block,104,.Full) := by
+   change CC.lvalOfField world (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) _ _ = _
+   simp only [CC.lvalOfField,bindingsLayout,X86ShiftFlagOF.of_offset world.genv_cenv valueLayout]
+   rfl
+@@ -142,7 +142,7 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
+     (right : le.get X86_program_profile_bpf.___x86_sub_b__1 = some (.Vlong b))
+     (value : le.get X86_program_profile_bpf.___x86_sub_r__1 = some (.Vlong result))
+     (sign : le.get X86_program_profile_bpf.___x86_sub_sign__1 = some (.Vlong signValue))
+-    (header : CC.Mem.load CC.Mptr memory bindingBlock 144 = some (.Vptr ofBlock 0))
++    (header : CC.Mem.load CC.Mptr memory bindingBlock 104 = some (.Vptr ofBlock 0))
+     (stored : CC.Mem.store .Mint8unsigned memory ofBlock 0 (X86ShiftFlagSF.bit ((a ^^^ b) &&& (a ^^^ result)) signValue) = some after) :
+     InternalRun ge 4 (.State handler statement k e le memory)
+       (.State handler .Sskip k e (le.set pointerTemp (.Vptr ofBlock 0)) after) := by
+@@ -150,10 +150,10 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
+   have structAccess : CC.accessMode X86ProducerHeaderSource.headerType = .By_copy := rfl
+   have ptrAccess : CC.accessMode (.Tpointer CC.tuchar CC.noattr) = .By_value CC.Mptr := rfl
+   have charAccess : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
+-  have unsigned144 : CC.Integers.Ptrofs.unsigned (144 : CC.Integers.Ptrofs) = 144 := rfl
++  have unsigned104 : CC.Integers.Ptrofs.unsigned (104 : CC.Integers.Ptrofs) = 104 := rfl
+   have evaluated : CC.doEvalExpr ge e le memory pointerExpr = some (.Vptr ofBlock 0) := by
+     simp only [pointerExpr,CC.doEvalExpr,CC.doDerefLoc,CC.typeof,CC.tptr,
+-      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned144,header]
++      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned104,header]
+   have target : CC.doEvalLvalue ge e (le.set pointerTemp (.Vptr ofBlock 0)) memory targetExpr =
+       some (ofBlock,0,.Full) := by
+     simp only [targetExpr,CC.doEvalLvalue,CC.doEvalExpr,CC.PTree.gss]
+@@ -216,8 +216,8 @@ theorem execute (complete : X86ProducerPushComplete.Result cache)
+   have headerCF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 0) ready.entry (ready.scalars 0)).symm
+   have headerZF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 1) ready.entry (ready.scalars 1)).symm
+   have headerSF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 2) ready.entry (ready.scalars 2)).symm
+-  have headerRead : CC.Mem.load CC.Mptr current ready.entry.block 144 = some (.Vptr (ready.scalars 3).block 0) := by
+-    rw [other CC.Mptr ready.entry.block 144 headerCF headerZF headerSF]
++  have headerRead : CC.Mem.load CC.Mptr current ready.entry.block 104 = some (.Vptr (ready.scalars 3).block 0) := by
++    rw [other CC.Mptr ready.entry.block 104 headerCF headerZF headerSF]
+     exact X86ProducerSubScalarResources.headers complete header 3
+   obtain ⟨after,stored,readOF,otherOF,frameOF,accessOF,nextOF⟩ := X86ProducerSubFlagStorage.write_current complete current access 3
+     (X86.Flags.sub .q lhs (32#64) {}).of
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubPfStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubPfStore.lean
+index 709945696a..33f0b48ace 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubPfStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubPfStore.lean
+@@ -6,14 +6,14 @@ import KProgFormal.ClightRefinement.X86SubFlagValues
+ namespace KProgFormal.ClightRefinement.X86ProducerSubPfStore
+ open X86ProducerLayout (ge)
+ open X86ProducerSubBody (handler allocation)
+-def inputTemps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
++noncomputable def inputTemps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+     (cfBlock : CC.Block) (word : BitVec 64) (middle : CC.Mem) (zfBlock sfBlock ofBlock : CC.Block) : CC.TempEnv :=
+   (X86ProducerSubOfStore.inputTemps binding k memory lhs cfBlock word middle zfBlock sfBlock).set
+     X86ProducerSubOfStore.pointerTemp (.Vptr ofBlock 0)
+ 
+ /-- Extract the next complete original PF store pair, stopping before its
+ header read. Generic source_route independently checks every real transition. -/
+-def statement : CC.Stmt := by
++noncomputable def statement : CC.Stmt := by
+   run_tac do
+     let world ← Lean.Elab.Term.elabTerm (← `(ge)) none
+     let cont ← Lean.Elab.Term.elabTerm (← `(X86ProducerSubOfStore.following CC.Positive.xH .Kstop CC.Mem.empty (0#64) CC.Positive.xH (0#64) CC.Mem.empty)) none
+@@ -38,17 +38,17 @@ def statement : CC.Stmt := by
+       let pair ← Lean.Meta.withTransparency .all (Lean.Meta.whnf result.getAppArgs[1]!)
+       current := pair.getAppArgs[3]!
+ 
+-def pointerTemp : CC.Ident := by
++noncomputable def pointerTemp : CC.Ident := by
+   run_tac do
+     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(statement)) none))
+     let first ← Lean.Meta.withTransparency .all (Lean.Meta.whnf stmt.getAppArgs[0]!)
+     Lean.Elab.Tactic.closeMainGoal `actual_sub_pf_pointer_temp first.getAppArgs[0]!
+ 
+-def pointerExpr : CC.Expr := .Efield
++noncomputable def pointerExpr : CC.Expr := .Efield
+   (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr X86ProducerHeaderSource.headerType))
+     X86ProducerHeaderSource.headerType) X86_program_profile_bpf._pf (CC.tptr CC.tuchar)
+-def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
+-def valueExpr : CC.Expr := by
++noncomputable def targetExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
++noncomputable def valueExpr : CC.Expr := by
+   run_tac do
+     let stmt ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(statement)) none))
+     let second ← Lean.Meta.withTransparency .all (Lean.Meta.whnf stmt.getAppArgs[1]!)
+@@ -57,7 +57,7 @@ def valueExpr : CC.Expr := by
+ 
+ theorem source_body : statement = .Ssequence (.Sset pointerTemp pointerExpr) (.Sassign targetExpr valueExpr) := rfl
+ 
+-def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
++noncomputable def following (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+     (cfBlock : CC.Block) (word : BitVec 64) (middle : CC.Mem) : CC.Cont := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let context ← Lean.getLCtx
+@@ -130,7 +130,7 @@ private theorem pf_address (world : CC.CGenv)
+     (bindingsLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
+     (valueLayout : world.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
+     (block : CC.Block) :
+-    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._pf (.Vptr block 0) = some (block,152,.Full) := by
++    CC.lvalOfField world X86ProducerHeaderSource.headerType X86_program_profile_bpf._pf (.Vptr block 0) = some (block,112,.Full) := by
+   change CC.lvalOfField world (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) _ _ = _
+   simp only [CC.lvalOfField,bindingsLayout,X86ShiftFlagPF.pf_offset world.genv_cenv valueLayout]
+   rfl
+@@ -170,7 +170,7 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
+     (bindingBlock pfBlock : CC.Block) (value : BitVec 64)
+     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
+     (result : le.get X86_program_profile_bpf.___x86_sub_r__1 = some (.Vlong value))
+-    (header : CC.Mem.load CC.Mptr memory bindingBlock 152 = some (.Vptr pfBlock 0))
++    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr pfBlock 0))
+     (stored : CC.Mem.store .Mint8unsigned memory pfBlock 0 (X86ShiftFlagPF.bit value) = some after) :
+     InternalRun ge 4 (.State handler statement k e le memory)
+       (.State handler .Sskip k e (le.set pointerTemp (.Vptr pfBlock 0)) after) := by
+@@ -178,10 +178,10 @@ theorem at_site (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.
+   have structAccess : CC.accessMode X86ProducerHeaderSource.headerType = .By_copy := rfl
+   have ptrAccess : CC.accessMode (.Tpointer CC.tuchar CC.noattr) = .By_value CC.Mptr := rfl
+   have charAccess : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
+-  have unsigned152 : CC.Integers.Ptrofs.unsigned (152 : CC.Integers.Ptrofs) = 152 := rfl
++  have unsigned112 : CC.Integers.Ptrofs.unsigned (112 : CC.Integers.Ptrofs) = 112 := rfl
+   have evaluated : CC.doEvalExpr ge e le memory pointerExpr = some (.Vptr pfBlock 0) := by
+     simp only [pointerExpr,CC.doEvalExpr,CC.doDerefLoc,CC.typeof,CC.tptr,
+-      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned152,header]
++      structAccess,ptrAccess,CC.Mem.loadv,binding,address,unsigned112,header]
+   have target : CC.doEvalLvalue ge e (le.set pointerTemp (.Vptr pfBlock 0)) memory targetExpr =
+       some (pfBlock,0,.Full) := by
+     simp only [targetExpr,CC.doEvalLvalue,CC.doEvalExpr,CC.PTree.gss]
+@@ -241,8 +241,8 @@ theorem execute (complete : X86ProducerPushComplete.Result cache)
+   have headerZF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 1) ready.entry (ready.scalars 1)).symm
+   have headerSF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 2) ready.entry (ready.scalars 2)).symm
+   have headerOF := (X86ProducerHeaderLocals.source_separate ge.genv_cenv before (X86ProducerScalarSource.row 3) ready.entry (ready.scalars 3)).symm
+-  have headerRead : CC.Mem.load CC.Mptr current ready.entry.block 152 = some (.Vptr (ready.scalars 4).block 0) := by
+-    rw [other CC.Mptr ready.entry.block 152 headerCF headerZF headerSF headerOF]
++  have headerRead : CC.Mem.load CC.Mptr current ready.entry.block 112 = some (.Vptr (ready.scalars 4).block 0) := by
++    rw [other CC.Mptr ready.entry.block 112 headerCF headerZF headerSF headerOF]
+     exact X86ProducerSubScalarResources.headers complete header 4
+   obtain ⟨after,stored,readPF,otherPF,framePF,accessPF,nextPF⟩ := X86ProducerSubFlagStorage.write_current complete current access 4
+     (X86.Flags.sub .q lhs (32#64) {}).pf

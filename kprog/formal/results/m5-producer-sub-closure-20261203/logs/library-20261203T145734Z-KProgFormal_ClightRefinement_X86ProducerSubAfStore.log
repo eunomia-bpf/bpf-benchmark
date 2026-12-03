@@ -1,0 +1,27 @@
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:9:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86ProducerSubPfStore.pointerTemp', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'231', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:41:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'231', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:47:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_bind', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:50:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'pointerTemp', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:51:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_sub_a__1', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:60:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'51', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:132:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._cells', which is 'noncomputable'
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:141:62: error: Type mismatch
+  rfl
+has type
+  ?m.26 = ?m.26
+but is expected to have type
+  X86ShiftLeftCarry.valueRecord.co_sizeof = 16
+/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAfStore.lean:209:39: warning: This simp argument is unused:
+  apply_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [valueExpr, CC.doEvalExpr, CC.typeof, left, right, value, CC.Cop.semBinaryOperation,
+    CC.Cop.semAnd, CC.Integers.Int64.and, CC.Integers.MI.and, CC.Cop.semXor, CC.Integers.Int64.xor, CC.Integers.MI.xor,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast,
+    CC.Cop.classifyCast, CC.Cop.castIntLong, CC.tulong, CC.tint, CC.tuint, CC.typeconv, CC.removeAttributes, CC.tattr,
+    CC.Integers.Int64.cmpu, CC.Integers.MI.cmpu, CC.Integers.MI.eq, CC.Integers.Int.repr, CC.Integers.Int64.repr,
+    CC.Integers.MI.repr, CC.Integers.MI.zero, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.zero,
+    CC.Integers.Int.one, CC.Integers.MI.one, signedZero64, X86ShiftFlagSF.bit, unsigned16, zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,243 @@
+import KProgFormal.ClightRefinement.X86ProducerSubAfStore
+import KProgFormal.ClightRefinement.X86ProducerSubCfSource
+import KProgFormal.ClightRefinement.X86ProducerSubCfStore
+import KProgFormal.ClightRefinement.X86ProducerSubFlagMask
+import KProgFormal.ClightRefinement.X86ProducerSubFlagRoute
+import KProgFormal.ClightRefinement.X86ProducerSubFlagSource
+import KProgFormal.ClightRefinement.X86ProducerSubFlagWidth
+import KProgFormal.ClightRefinement.X86ProducerSubLhs
+import KProgFormal.ClightRefinement.X86ProducerSubMaskCall
+import KProgFormal.ClightRefinement.X86ProducerSubOfStore
+import KProgFormal.ClightRefinement.X86ProducerSubOldCf
+import KProgFormal.ClightRefinement.X86ProducerSubOperands
+import KProgFormal.ClightRefinement.X86ProducerSubPfStore
+import KProgFormal.ClightRefinement.X86ProducerSubResult
+import KProgFormal.ClightRefinement.X86ProducerSubResultSite
+import KProgFormal.ClightRefinement.X86ProducerSubRhsSite
+import KProgFormal.ClightRefinement.X86ProducerSubSfStore
+import KProgFormal.ClightRefinement.X86ProducerSubSignCall
+import KProgFormal.ClightRefinement.X86ProducerSubSignSetup
+import KProgFormal.ClightRefinement.X86ProducerSubTemporaries
+import KProgFormal.ClightRefinement.X86ProducerSubZfSource
+import KProgFormal.ClightRefinement.X86ProducerSubZfStore
+
+#check @KProgFormal.ClightRefinement.X86ProducerSubAfStore.source_body
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubAfStore.source_body
+#check @KProgFormal.ClightRefinement.X86ProducerSubAfStore.observations
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubAfStore.observations
+#check @KProgFormal.ClightRefinement.X86ProducerSubAfStore.native_value
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubAfStore.native_value
+#check @KProgFormal.ClightRefinement.X86ProducerSubAfStore.at_site
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubAfStore.at_site
+#check @KProgFormal.ClightRefinement.X86ProducerSubAfStore.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubAfStore.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubAfStore.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubAfStore.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfSource.source_pointer
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfSource.source_pointer
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfSource.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfSource.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfSource.binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfSource.binding
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfSource.operands
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfSource.operands
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfSource.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfSource.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfSource.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfSource.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfStore.source_store
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfStore.source_store
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfStore.source_following
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfStore.source_following
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfStore.at_site
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfStore.at_site
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfStore.native_value
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfStore.native_value
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfStore.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfStore.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubCfStore.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubCfStore.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagMask.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagMask.source_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagMask.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagMask.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagMask.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagMask.arguments
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagRoute.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagRoute.source_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagRoute.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagRoute.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagRoute.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagRoute.arguments
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagSource.pointer_source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagSource.pointer_source
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagSource.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagSource.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagSource.binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagSource.binding
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.invoke
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.invoke
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.from_old_cf
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.from_old_cf
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubFlagWidth.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubLhs.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubLhs.source
+#check @KProgFormal.ClightRefinement.X86ProducerSubLhs.resume
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubLhs.resume
+#check @KProgFormal.ClightRefinement.X86ProducerSubLhs.saved
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubLhs.saved
+#check @KProgFormal.ClightRefinement.X86ProducerSubLhs.from_body
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubLhs.from_body
+#check @KProgFormal.ClightRefinement.X86ProducerSubLhs.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubLhs.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubLhs.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubLhs.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubMaskCall.invoke
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubMaskCall.invoke
+#check @KProgFormal.ClightRefinement.X86ProducerSubMaskCall.from_width
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubMaskCall.from_width
+#check @KProgFormal.ClightRefinement.X86ProducerSubMaskCall.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubMaskCall.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubMaskCall.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubMaskCall.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubOfStore.source_body
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOfStore.source_body
+#check @KProgFormal.ClightRefinement.X86ProducerSubOfStore.observations
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOfStore.observations
+#check @KProgFormal.ClightRefinement.X86ProducerSubOfStore.at_site
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOfStore.at_site
+#check @KProgFormal.ClightRefinement.X86ProducerSubOfStore.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOfStore.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubOfStore.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOfStore.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubOldCf.pointer
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOldCf.pointer
+#check @KProgFormal.ClightRefinement.X86ProducerSubOldCf.byte_source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOldCf.byte_source
+#check @KProgFormal.ClightRefinement.X86ProducerSubOldCf.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOldCf.source
+#check @KProgFormal.ClightRefinement.X86ProducerSubOldCf.byte
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOldCf.byte
+#check @KProgFormal.ClightRefinement.X86ProducerSubOldCf.from_result
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOldCf.from_result
+#check @KProgFormal.ClightRefinement.X86ProducerSubOperands.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOperands.source
+#check @KProgFormal.ClightRefinement.X86ProducerSubOperands.resume
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOperands.resume
+#check @KProgFormal.ClightRefinement.X86ProducerSubOperands.operands
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOperands.operands
+#check @KProgFormal.ClightRefinement.X86ProducerSubOperands.from_lhs
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOperands.from_lhs
+#check @KProgFormal.ClightRefinement.X86ProducerSubOperands.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOperands.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubOperands.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubOperands.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubPfStore.source_body
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubPfStore.source_body
+#check @KProgFormal.ClightRefinement.X86ProducerSubPfStore.observations
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubPfStore.observations
+#check @KProgFormal.ClightRefinement.X86ProducerSubPfStore.at_site
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubPfStore.at_site
+#check @KProgFormal.ClightRefinement.X86ProducerSubPfStore.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubPfStore.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubPfStore.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubPfStore.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubResult.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResult.source
+#check @KProgFormal.ClightRefinement.X86ProducerSubResult.resume
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResult.resume
+#check @KProgFormal.ClightRefinement.X86ProducerSubResult.inputs
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResult.inputs
+#check @KProgFormal.ClightRefinement.X86ProducerSubResult.saved
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResult.saved
+#check @KProgFormal.ClightRefinement.X86ProducerSubResult.from_operands
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResult.from_operands
+#check @KProgFormal.ClightRefinement.X86ProducerSubResult.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResult.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubResult.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResult.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubResultSite.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResultSite.source_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubResultSite.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResultSite.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubResultSite.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResultSite.arguments
+#check @KProgFormal.ClightRefinement.X86ProducerSubResultSite.lhs_kept
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResultSite.lhs_kept
+#check @KProgFormal.ClightRefinement.X86ProducerSubResultSite.helper_binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResultSite.helper_binding
+#check @KProgFormal.ClightRefinement.X86ProducerSubResultSite.call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResultSite.call
+#check @KProgFormal.ClightRefinement.X86ProducerSubResultSite.from_operands
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubResultSite.from_operands
+#check @KProgFormal.ClightRefinement.X86ProducerSubRhsSite.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubRhsSite.source_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubRhsSite.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubRhsSite.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubRhsSite.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubRhsSite.arguments
+#check @KProgFormal.ClightRefinement.X86ProducerSubRhsSite.lhs_kept
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubRhsSite.lhs_kept
+#check @KProgFormal.ClightRefinement.X86ProducerSubRhsSite.helper_binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubRhsSite.helper_binding
+#check @KProgFormal.ClightRefinement.X86ProducerSubRhsSite.call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubRhsSite.call
+#check @KProgFormal.ClightRefinement.X86ProducerSubRhsSite.from_lhs
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubRhsSite.from_lhs
+#check @KProgFormal.ClightRefinement.X86ProducerSubSfStore.source_body
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSfStore.source_body
+#check @KProgFormal.ClightRefinement.X86ProducerSubSfStore.observations
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSfStore.observations
+#check @KProgFormal.ClightRefinement.X86ProducerSubSfStore.at_site
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSfStore.at_site
+#check @KProgFormal.ClightRefinement.X86ProducerSubSfStore.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSfStore.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubSfStore.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSfStore.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubSignCall.invoke
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSignCall.invoke
+#check @KProgFormal.ClightRefinement.X86ProducerSubSignCall.from_masks
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSignCall.from_masks
+#check @KProgFormal.ClightRefinement.X86ProducerSubSignCall.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSignCall.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubSignCall.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSignCall.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubSignSetup.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSignSetup.source_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubSignSetup.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSignSetup.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubSignSetup.arguments
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubSignSetup.arguments
+#check @KProgFormal.ClightRefinement.X86ProducerSubTemporaries.undefined_exact
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubTemporaries.undefined_exact
+#check @KProgFormal.ClightRefinement.X86ProducerSubTemporaries.cached_binds
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubTemporaries.cached_binds
+#check @KProgFormal.ClightRefinement.X86ProducerSubTemporaries.exact_initial
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubTemporaries.exact_initial
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfSource.source_pointer
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfSource.source_pointer
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfSource.executes
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfSource.executes
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfSource.binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfSource.binding
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfSource.operands
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfSource.operands
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfSource.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfSource.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfSource.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfSource.from_call
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfStore.source_store
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfStore.source_store
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfStore.source_following
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfStore.source_following
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfStore.at_site
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfStore.at_site
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfStore.native_value
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfStore.native_value
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfStore.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfStore.execute
+#check @KProgFormal.ClightRefinement.X86ProducerSubZfStore.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubZfStore.from_call
