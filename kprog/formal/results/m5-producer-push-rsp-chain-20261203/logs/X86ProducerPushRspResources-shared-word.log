@@ -1,0 +1,34 @@
+KProgFormal/ClightRefinement/X86ProducerPushRspResources.lean:32:114: error: don't know how to synthesize placeholder for argument `words`
+context:
+before : CC.Mem
+ctxBlock : CC.Block
+ctxOffset : CC.Integers.Ptrofs
+k : CC.Cont
+ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset k
+after : CC.Mem
+stored :
+  CC.Mem.store CC.Mptr (allocation ready.after).snd ready.gprs.block 64 (CC.Val.Vlong X86ProducerPushRspStore.nextRsp) =
+    some after
+different : ready.entry.block ≠ ready.gprs.block
+header :
+  ∀ (c : CC.Chunk) (ofs : CC.Z),
+    CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c (allocation ready.after).snd ready.entry.block ofs
+access : after.access = (allocation ready.after).snd.access
+original :
+  X86ReleaseProvider.View (allocation ready.after).snd ready.entry.block (ready.sources 1).block 0 ∧
+    X86CallFrameComplete.View (allocation ready.after).snd ready.entry.block
+        (X86ProducerHeaderViews.ghosts ready.sources) ∧
+      CC.Mem.load CC.Mptr (allocation ready.after).snd ready.entry.block 0 = some (CC.Val.Vptr ready.gprs.block 0) ∧
+        (ready.sources 1).block = ready.cache.block ∧
+          (ready.sources 9).block = ready.base.block ∧
+            CC.Positive.toNat (ready.sources 1).block < CC.Positive.toNat (allocation ready.after).snd.nextblock ∧
+              ∀ (slot : Fin 6),
+                CC.Positive.toNat ((X86ProducerHeaderViews.ghosts ready.sources).tag slot).fst <
+                    CC.Positive.toNat (allocation ready.after).snd.nextblock ∧
+                  CC.Positive.toNat ((X86ProducerHeaderViews.ghosts ready.sources).pointer slot).fst <
+                    CC.Positive.toNat (allocation ready.after).snd.nextblock
+⊢ ∀ (slot : Fin 6),
+    ∃ word,
+      CC.Mem.load CC.Chunk.Mint64 after ((X86ProducerHeaderViews.ghosts ready.sources).tag slot).fst
+          ((X86ProducerHeaderViews.ghosts ready.sources).tag slot).snd.unsigned =
+        some (CC.Val.Vlong word)

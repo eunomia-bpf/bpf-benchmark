@@ -1,0 +1,26 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean
+index 26c6c6b299..dae254326a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean
+@@ -5,9 +5,9 @@ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler)
+ open X86ProducerPushRspSource (update store)
+ 
+-def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'228 (.Vptr cells 0)
+-def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'229 (.Vptr cells 0)
+-def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf._t'230 (.Vlong 0)
++noncomputable def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'254 (.Vptr cells 0)
++noncomputable def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'255 (.Vptr cells 0)
++noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf._t'256 (.Vlong 0)
+ 
+ /-- The original two header loads and RSP union load execute in source order,
+ including all actual sequence transitions, without changing complete memory. -/
+@@ -21,7 +21,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (
+     simpa +decide [firstTemps, CC.PTree.gso] using bound
+   have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
+   have h2 := X86ProducerPushRspAddress.header_value e (firstTemps le cells) memory binding cells boundFirst header
+-  have lastCell : (secondTemps le cells).get X86_program_profile_bpf._t'229 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
++  have lastCell : (secondTemps le cells).get X86_program_profile_bpf._t'255 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
+   have h3 := X86ProducerPushRspAddress.current_value e (secondTemps le cells) memory cells lastCell rsp
+   dsimp only [firstTemps, secondTemps] at h2 h3
+   apply internalRun_of_steps

@@ -1,0 +1,138 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspExecute.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspExecute.lean
+index 4714138c25..b785cd214c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspExecute.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspExecute.lean
+@@ -8,8 +8,8 @@ open X86ProducerPushBody (handler allocation)
+ /-- Execute the original RSP decrement assignment and true following skip,
+ using the store already constructed from the SAME actual allocation. -/
+ theorem assignment (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.Mem) (cells : CC.Block)
+-    (first : le.get X86_program_profile_bpf._t'228 = some (.Vptr cells 0))
+-    (current : le.get X86_program_profile_bpf._t'230 = some (.Vlong 0))
++    (first : le.get X86_program_profile_bpf._t'254 = some (.Vptr cells 0))
++    (current : le.get X86_program_profile_bpf._t'256 = some (.Vlong 0))
+     (eight : le.get X86_program_profile_bpf.___x86_l_pp_step = some (.Vlong (8#64)))
+     (stored : CC.Mem.store CC.Mptr memory cells 64 (.Vlong X86ProducerPushRspStore.nextRsp) = some after) :
+     InternalRun ge 2
+@@ -53,10 +53,10 @@ theorem from_ready {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integ
+     after.access = (allocation ready.after).2.access ∧ after.nextblock = (allocation ready.after).2.nextblock := by
+   obtain ⟨after, stored, readback, rows, outside, caller, access, frontier⟩ := X86ProducerPushRspStore.write ready
+   let initial := X86ProducerPushReadReturn.temps ready.entry.block bodyCont ready.after (ready.values 3)
+-  have first : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'228 = some (.Vptr ready.gprs.block 0) := by
++  have first : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'254 = some (.Vptr ready.gprs.block 0) := by
+     simp +decide [X86ProducerPushRspRead.temps, X86ProducerPushRspRead.secondTemps,
+       X86ProducerPushRspRead.firstTemps, CC.PTree.gss, CC.PTree.gso]
+-  have current : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'230 = some (.Vlong 0) := CC.PTree.gss _ _ _
++  have current : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'256 = some (.Vlong 0) := CC.PTree.gss _ _ _
+   have eight : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf.___x86_l_pp_step = some (.Vlong (8#64)) := by
+     simp +decide only [X86ProducerPushRspRead.temps, X86ProducerPushRspRead.secondTemps,
+       X86ProducerPushRspRead.firstTemps, CC.PTree.gso]
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspPrefix.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspPrefix.lean
+index bad98b2836..1bcd47602b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspPrefix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspPrefix.lean
+@@ -8,7 +8,7 @@ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler allocation)
+ open X86ProducerPushPrefix (bodyCont)
+ 
+-def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
++noncomputable def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
+     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset k) : CC.TempEnv :=
+   X86ProducerPushRspRead.temps (X86ProducerPushReadReturn.temps ready.entry.block (bodyCont ready) ready.after (ready.values 3)) ready.gprs.block
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean
+index 26c6c6b299..dae254326a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean
+@@ -5,9 +5,9 @@ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler)
+ open X86ProducerPushRspSource (update store)
+ 
+-def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'228 (.Vptr cells 0)
+-def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'229 (.Vptr cells 0)
+-def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf._t'230 (.Vlong 0)
++noncomputable def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'254 (.Vptr cells 0)
++noncomputable def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'255 (.Vptr cells 0)
++noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf._t'256 (.Vlong 0)
+ 
+ /-- The original two header loads and RSP union load execute in source order,
+ including all actual sequence transitions, without changing complete memory. -/
+@@ -21,7 +21,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (
+     simpa +decide [firstTemps, CC.PTree.gso] using bound
+   have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
+   have h2 := X86ProducerPushRspAddress.header_value e (firstTemps le cells) memory binding cells boundFirst header
+-  have lastCell : (secondTemps le cells).get X86_program_profile_bpf._t'229 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
++  have lastCell : (secondTemps le cells).get X86_program_profile_bpf._t'255 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
+   have h3 := X86ProducerPushRspAddress.current_value e (secondTemps le cells) memory cells lastCell rsp
+   dsimp only [firstTemps, secondTemps] at h2 h3
+   apply internalRun_of_steps
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspResources.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspResources.lean
+index d1b71189e5..4c47931794 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspResources.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspResources.lean
+@@ -26,10 +26,16 @@ theorem views {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.P
+   · exact ⟨(header _ _).trans original.1.header,
+       fun slot lane => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.1.bytes slot lane),
+       fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.1.words slot)⟩
+-  · exact ⟨fun slot => (header _ _).trans (original.2.1.tags slot),
++  · refine ⟨fun slot => (header _ _).trans (original.2.1.tags slot),
+       fun slot => (header _ _).trans (original.2.1.pointers slot),
+       fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.2.1.tag_rights slot),
+-      fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.2.1.pointer_rights slot)⟩
++      fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.2.1.pointer_rights slot), ?_⟩
++    intro slot
++    obtain ⟨word, read⟩ := original.2.1.words slot
++    have different : (((X86ProducerHeaderViews.ghosts ready.sources).tag slot).1) ≠ ready.gprs.block := by
++      exact X86ProducerGprStage.local_separate before
++        (ready.sources (X86ProducerHeaderViews.tagRow slot)) ready.gprs (by decide +kernel)
++    exact ⟨word, (CC.Mem.load_store_other stored _ _ _ (.inl different)).trans read⟩
+   · have frame := CC.Mem.load_store_other stored .Mint8unsigned ready.gprs.block 72
+       (.inr (.inr (show 64 + CC.sizeChunk CC.Mptr ≤ 72 by decide +kernel)))
+     exact frame.trans ((X86ProducerPushResources.observations ready).1 4 (by decide +kernel)).2
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspStore.lean
+index c314152859..7a1257db95 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspStore.lean
+@@ -18,7 +18,7 @@ theorem write {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.P
+     (∀ c b ofs, b ≠ ready.gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c (allocation ready.after).2 b ofs) ∧
+     FrameBelow before.nextblock (allocation ready.after).2 after ∧
+     after.access = (allocation ready.after).2.access ∧ after.nextblock = (allocation ready.after).2.nextblock := by
+-  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24)) = 256 := by
++  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19)) = 256 := by
+     change CC.sizeof ge.genv_cenv X86ProducerGprAddress.registersType = 256
+     simpa only [X86ProducerGprAddress.registersType, CC.sizeof, X86ProducerLayout.layouts.2.2.2]
+       using X86ProducerLayout.registers_layout.1
+@@ -33,7 +33,7 @@ theorem write {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.P
+     · apply CC.Mem.rangePerm_intro
+       intro point lower upper
+       have permission := CC.Mem.rangePerm_perm (X86ProducerCacheAllocation.allocation ge.genv_cenv before).2 ready.gprs.block 0
+-        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24))) .Cur .Writable rangeWritable point
++        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19))) .Cur .Writable rangeWritable point
+           (by omega) (by rw [size]; change point < 256; change point < 64 + 8 at upper; omega)
+       simpa only [CC.Mem.perm, ready.access] using permission
+     · rfl
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspValue.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspValue.lean
+index 40f48fc7c8..d3fd663a6b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspValue.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspValue.lean
+@@ -4,9 +4,9 @@ import KProgFormal.ClightRefinement.X86ProducerPushRspStore
+ namespace KProgFormal.ClightRefinement.X86ProducerPushRspValue
+ open X86ProducerLayout (ge)
+ 
+-def raw : CC.Expr := .Etempvar X86_program_profile_bpf._t'230 (CC.tptr CC.tvoid)
+-def step : CC.Expr := .Etempvar X86_program_profile_bpf.___x86_l_pp_step CC.tulong
+-def expression : CC.Expr := .Ecast (.Ecast (.Ebinop .Oadd
++noncomputable def raw : CC.Expr := .Etempvar X86_program_profile_bpf._t'256 (CC.tptr CC.tvoid)
++noncomputable def step : CC.Expr := .Etempvar X86_program_profile_bpf.___x86_l_pp_step CC.tulong
++noncomputable def expression : CC.Expr := .Ecast (.Ecast (.Ebinop .Oadd
+   (.Ecast (.Ecast raw CC.tulong) CC.tulong)
+   (.Ecast (.Eunop .Oneg step CC.tulong) CC.tulong) CC.tulong) CC.tulong) (CC.tptr CC.tuchar)
+ 
+@@ -15,7 +15,7 @@ theorem source : X86ProducerPushRspSource.rhs = expression := rfl
+ /-- The real pointer-typed union word goes through its genuine integer and
+ pointer casts. The unsigned subtraction wraps at64 bits, exactly as C. -/
+ theorem evaluate (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+-    (current : le.get X86_program_profile_bpf._t'230 = some (.Vlong 0))
++    (current : le.get X86_program_profile_bpf._t'256 = some (.Vlong 0))
+     (eight : le.get X86_program_profile_bpf.___x86_l_pp_step = some (.Vlong (8#64))) :
+     CC.doEvalExpr ge e le memory X86ProducerPushRspSource.rhs = some (.Vlong X86ProducerPushRspStore.nextRsp) ∧
+     CC.Cop.semCast (.Vlong X86ProducerPushRspStore.nextRsp) (CC.typeof X86ProducerPushRspSource.rhs)

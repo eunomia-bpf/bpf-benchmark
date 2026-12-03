@@ -1,0 +1,1114 @@
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:8:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'228', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:9:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'229', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:10:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'230', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:21:19: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspRead.firstTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:21:4: error: Type mismatch: After simplification, term
+  bound
+ has type
+  CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0#64)
+but is expected to have type
+  CC.PTree.get X86_program_profile_bpf.___x86_bind (firstTemps le cells) = some (CC.Val.Vptr binding 0#64)
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:25:91: error: Application type mismatch: The argument
+  lastCell
+has type
+  CC.PTree.get X86_program_profile_bpf._t'229 (secondTemps le cells) = some (CC.Val.Vptr cells 0)
+but is expected to have type
+  CC.PTree.get X86_program_profile_bpf._t'255 (secondTemps le cells) = some (CC.Val.Vptr cells 0)
+in the application
+  X86ProducerPushRspAddress.current_value e (secondTemps le cells) memory cells lastCell
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:16: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspRead.firstTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspRead.secondTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:41: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspRead.temps' first
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:16: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspRead.firstTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspRead.secondTemps' first
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:41: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushRspRead.temps' first
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:19:60: error: unsolved goals
+case path
+e : CC.Env
+le : CC.TempEnv
+k : CC.Cont
+memory : CC.Mem
+binding cells : CC.Block
+bound : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+header : CC.Mem.load CC.Mptr memory binding 0 = some (CC.Val.Vptr cells 0)
+rsp : CC.Mem.load CC.Mptr memory cells 64 = some (CC.Val.Vlong 0)
+boundFirst : CC.PTree.get X86_program_profile_bpf.___x86_bind (firstTemps le cells) = some (CC.Val.Vptr binding 0)
+h1 : CC.doEvalExpr ge e le memory X86ProducerPushRspSource.headerRead = some (CC.Val.Vptr cells 0)
+h2 :
+  CC.doEvalExpr ge e (CC.PTree.set X86_program_profile_bpf._t'228 (CC.Val.Vptr cells 0) le) memory
+      X86ProducerPushRspSource.headerRead =
+    some (CC.Val.Vptr cells 0)
+lastCell : CC.PTree.get X86_program_profile_bpf._t'229 (secondTemps le cells) = some (CC.Val.Vptr cells 0)
+h3 :
+  CC.doEvalExpr ge e
+      (CC.PTree.set X86_program_profile_bpf._t'229 (CC.Val.Vptr cells 0)
+        (CC.PTree.set X86_program_profile_bpf._t'228 (CC.Val.Vptr cells 0) le))
+      memory X86ProducerPushRspSource.currentRead =
+    some (CC.Val.Vlong 0)
+⊢ match
+    match
+      CC.doEvalExpr ge e (CC.PTree.set X86_program_profile_bpf._t'254 (CC.Val.Vptr cells 0) le) memory
+        X86ProducerPushRspSource.headerRead with
+    | some v =>
+      some
+        ([],
+          CC.State.State handler CC.Stmt.Sskip
+            (CC.Cont.Kseq
+              ((CC.Stmt.Sset X86_program_profile_bpf._t'256 X86ProducerPushRspSource.currentRead).Ssequence store) k)
+            e
+            (CC.PTree.set X86_program_profile_bpf._t'255 v
+              (CC.PTree.set X86_program_profile_bpf._t'254 (CC.Val.Vptr cells 0) le))
+            memory)
+    | none => none with
+  | none => False
+  | some (fst, mid) =>
+    (match mid with
+      | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+      | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+      | x => True) ∧
+      match
+        match mid with
+        | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+          match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+          | some (loc, ofs, bf), some v2 =>
+            match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+            | some v =>
+              match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+              | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+              | none => none
+            | none => none
+          | x, x_1 => none
+        | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+          match CC.doEvalExpr ge e le m a with
+          | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+          | none => none
+        | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+          match CC.Cop.classifyFun (CC.typeof a) with
+          | CC.Cop.FunCase.f tyargs tyres cconv =>
+            match CC.doEvalExpr ge e le m a with
+            | some vf =>
+              match CC.doEvalExprlist ge e le m al tyargs with
+              | some vargs =>
+                match ge.genv_genv.findFunct vf with
+                | some fd =>
+                  if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                    some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                  else none
+                | none => none
+              | none => none
+            | none => none
+          | CC.Cop.FunCase.default => none
+        | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+          match CC.doEvalExprlist ge e le m al tyargs with
+          | some vargs =>
+            match CC.doExternalCall ef vargs m with
+            | some (t, vres, m') => some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+            | none => none
+          | none => none
+        | CC.State.State f (s1.Ssequence s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+        | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+          match CC.doEvalExpr ge e le m a with
+          | some v1 =>
+            match CC.Cop.boolVal v1 (CC.typeof a) m with
+            | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+            | none => none
+          | none => none
+        | CC.State.State f (s1.Sloop s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+        | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+          | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+          | none => none
+        | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+          match CC.doEvalExpr ge e le m a with
+          | some v =>
+            match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+            | some v' =>
+              match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+              | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+              | none => none
+            | none => none
+          | none => none
+        | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+          match CC.doEvalExpr ge e le m a with
+          | some v =>
+            match CC.Cop.semSwitchArg v (CC.typeof a) with
+            | some n => some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+            | none => none
+          | none => none
+        | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+        | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+          match CC.findLabel lbl f.fn_body (CC.callCont k) with
+          | some (s', k') => some ([], CC.State.State f s' k' e le m)
+          | none => none
+        | CC.State.State f CC.Stmt.Sskip k e le m =>
+          match k with
+          | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+          | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+          | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+          | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+          | CC.Cont.Kstop =>
+            match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+            | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+            | none => none
+          | CC.Cont.Kcall optid f' e' le' k' =>
+            match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+            | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+            | none => none
+        | CC.State.State f CC.Stmt.Sbreak k e le m =>
+          match k with
+          | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+          | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+          | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+          | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+          | x => none
+        | CC.State.State f CC.Stmt.Scontinue k e le m =>
+          match k with
+          | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+          | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+          | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+          | x => none
+        | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+          match CC.doFunctionEntry2 ge f vargs m with
+          | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+          | none => none
+        | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+          match CC.doExternalCall ef vargs m with
+          | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+          | none => none
+        | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+          some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+        | CC.State.Returnstate res k m => none with
+      | none => False
+      | some (fst, mid) =>
+        (match mid with
+          | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+          | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+          | x => True) ∧
+          match
+            match mid with
+            | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+              match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+              | some (loc, ofs, bf), some v2 =>
+                match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+                | some v =>
+                  match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+                  | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                  | none => none
+                | none => none
+              | x, x_1 => none
+            | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+              | none => none
+            | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+              match CC.Cop.classifyFun (CC.typeof a) with
+              | CC.Cop.FunCase.f tyargs tyres cconv =>
+                match CC.doEvalExpr ge e le m a with
+                | some vf =>
+                  match CC.doEvalExprlist ge e le m al tyargs with
+                  | some vargs =>
+                    match ge.genv_genv.findFunct vf with
+                    | some fd =>
+                      if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                        some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                      else none
+                    | none => none
+                  | none => none
+                | none => none
+              | CC.Cop.FunCase.default => none
+            | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+              match CC.doEvalExprlist ge e le m al tyargs with
+              | some vargs =>
+                match CC.doExternalCall ef vargs m with
+                | some (t, vres, m') => some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                | none => none
+              | none => none
+            | CC.State.State f (s1.Ssequence s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+            | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v1 =>
+                match CC.Cop.boolVal v1 (CC.typeof a) m with
+                | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                | none => none
+              | none => none
+            | CC.State.State f (s1.Sloop s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+            | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+              match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+              | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+              | none => none
+            | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v =>
+                match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+                | some v' =>
+                  match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                  | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                  | none => none
+                | none => none
+              | none => none
+            | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+              match CC.doEvalExpr ge e le m a with
+              | some v =>
+                match CC.Cop.semSwitchArg v (CC.typeof a) with
+                | some n =>
+                  some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                | none => none
+              | none => none
+            | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+            | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+              match CC.findLabel lbl f.fn_body (CC.callCont k) with
+              | some (s', k') => some ([], CC.State.State f s' k' e le m)
+              | none => none
+            | CC.State.State f CC.Stmt.Sskip k e le m =>
+              match k with
+              | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+              | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+              | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+              | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | CC.Cont.Kstop =>
+                match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                | none => none
+              | CC.Cont.Kcall optid f' e' le' k' =>
+                match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                | none => none
+            | CC.State.State f CC.Stmt.Sbreak k e le m =>
+              match k with
+              | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+              | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+              | x => none
+            | CC.State.State f CC.Stmt.Scontinue k e le m =>
+              match k with
+              | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+              | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+              | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+              | x => none
+            | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+              match CC.doFunctionEntry2 ge f vargs m with
+              | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+              | none => none
+            | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+              match CC.doExternalCall ef vargs m with
+              | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+              | none => none
+            | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+              some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+            | CC.State.Returnstate res k m => none with
+          | none => False
+          | some (fst, mid) =>
+            (match mid with
+              | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+              | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+              | x => True) ∧
+              match
+                match mid with
+                | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+                  match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                  | some (loc, ofs, bf), some v2 =>
+                    match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+                    | some v =>
+                      match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+                      | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                      | none => none
+                    | none => none
+                  | x, x_1 => none
+                | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+                  | none => none
+                | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+                  match CC.Cop.classifyFun (CC.typeof a) with
+                  | CC.Cop.FunCase.f tyargs tyres cconv =>
+                    match CC.doEvalExpr ge e le m a with
+                    | some vf =>
+                      match CC.doEvalExprlist ge e le m al tyargs with
+                      | some vargs =>
+                        match ge.genv_genv.findFunct vf with
+                        | some fd =>
+                          if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                            some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                          else none
+                        | none => none
+                      | none => none
+                    | none => none
+                  | CC.Cop.FunCase.default => none
+                | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+                  match CC.doEvalExprlist ge e le m al tyargs with
+                  | some vargs =>
+                    match CC.doExternalCall ef vargs m with
+                    | some (t, vres, m') =>
+                      some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                    | none => none
+                  | none => none
+                | CC.State.State f (s1.Ssequence s2) k e le m =>
+                  some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+                | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v1 =>
+                    match CC.Cop.boolVal v1 (CC.typeof a) m with
+                    | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                    | none => none
+                  | none => none
+                | CC.State.State f (s1.Sloop s2) k e le m =>
+                  some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+                | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+                  match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                  | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+                  | none => none
+                | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v =>
+                    match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+                    | some v' =>
+                      match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                      | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                      | none => none
+                    | none => none
+                  | none => none
+                | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+                  match CC.doEvalExpr ge e le m a with
+                  | some v =>
+                    match CC.Cop.semSwitchArg v (CC.typeof a) with
+                    | some n =>
+                      some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                    | none => none
+                  | none => none
+                | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+                | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+                  match CC.findLabel lbl f.fn_body (CC.callCont k) with
+                  | some (s', k') => some ([], CC.State.State f s' k' e le m)
+                  | none => none
+                | CC.State.State f CC.Stmt.Sskip k e le m =>
+                  match k with
+                  | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+                  | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                  | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+                  | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | CC.Cont.Kstop =>
+                    match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                    | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                    | none => none
+                  | CC.Cont.Kcall optid f' e' le' k' =>
+                    match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                    | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                    | none => none
+                | CC.State.State f CC.Stmt.Sbreak k e le m =>
+                  match k with
+                  | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+                  | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                  | x => none
+                | CC.State.State f CC.Stmt.Scontinue k e le m =>
+                  match k with
+                  | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                  | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                  | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                  | x => none
+                | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+                  match CC.doFunctionEntry2 ge f vargs m with
+                  | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+                  | none => none
+                | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+                  match CC.doExternalCall ef vargs m with
+                  | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+                  | none => none
+                | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+                  some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+                | CC.State.Returnstate res k m => none with
+              | none => False
+              | some (fst, mid) =>
+                (match mid with
+                  | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+                  | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+                  | x => True) ∧
+                  match
+                    match mid with
+                    | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+                      match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                      | some (loc, ofs, bf), some v2 =>
+                        match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+                        | some v =>
+                          match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+                          | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                          | none => none
+                        | none => none
+                      | x, x_1 => none
+                    | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+                      match CC.doEvalExpr ge e le m a with
+                      | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+                      | none => none
+                    | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+                      match CC.Cop.classifyFun (CC.typeof a) with
+                      | CC.Cop.FunCase.f tyargs tyres cconv =>
+                        match CC.doEvalExpr ge e le m a with
+                        | some vf =>
+                          match CC.doEvalExprlist ge e le m al tyargs with
+                          | some vargs =>
+                            match ge.genv_genv.findFunct vf with
+                            | some fd =>
+                              if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                                some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                              else none
+                            | none => none
+                          | none => none
+                        | none => none
+                      | CC.Cop.FunCase.default => none
+                    | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+                      match CC.doEvalExprlist ge e le m al tyargs with
+                      | some vargs =>
+                        match CC.doExternalCall ef vargs m with
+                        | some (t, vres, m') =>
+                          some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                        | none => none
+                      | none => none
+                    | CC.State.State f (s1.Ssequence s2) k e le m =>
+                      some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+                    | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+                      match CC.doEvalExpr ge e le m a with
+                      | some v1 =>
+                        match CC.Cop.boolVal v1 (CC.typeof a) m with
+                        | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                        | none => none
+                      | none => none
+                    | CC.State.State f (s1.Sloop s2) k e le m =>
+                      some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+                    | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+                      match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                      | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+                      | none => none
+                    | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+                      match CC.doEvalExpr ge e le m a with
+                      | some v =>
+                        match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+                        | some v' =>
+                          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                          | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                          | none => none
+                        | none => none
+                      | none => none
+                    | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+                      match CC.doEvalExpr ge e le m a with
+                      | some v =>
+                        match CC.Cop.semSwitchArg v (CC.typeof a) with
+                        | some n =>
+                          some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                        | none => none
+                      | none => none
+                    | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+                    | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+                      match CC.findLabel lbl f.fn_body (CC.callCont k) with
+                      | some (s', k') => some ([], CC.State.State f s' k' e le m)
+                      | none => none
+                    | CC.State.State f CC.Stmt.Sskip k e le m =>
+                      match k with
+                      | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+                      | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                      | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+                      | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                      | CC.Cont.Kstop =>
+                        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                        | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                        | none => none
+                      | CC.Cont.Kcall optid f' e' le' k' =>
+                        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                        | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                        | none => none
+                    | CC.State.State f CC.Stmt.Sbreak k e le m =>
+                      match k with
+                      | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+                      | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                      | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                      | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                      | x => none
+                    | CC.State.State f CC.Stmt.Scontinue k e le m =>
+                      match k with
+                      | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                      | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                      | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                      | x => none
+                    | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+                      match CC.doFunctionEntry2 ge f vargs m with
+                      | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+                      | none => none
+                    | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+                      match CC.doExternalCall ef vargs m with
+                      | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+                      | none => none
+                    | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+                      some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+                    | CC.State.Returnstate res k m => none with
+                  | none => False
+                  | some (fst, mid) => True
+
+case exec
+e : CC.Env
+le : CC.TempEnv
+k : CC.Cont
+memory : CC.Mem
+binding cells : CC.Block
+bound : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+header : CC.Mem.load CC.Mptr memory binding 0 = some (CC.Val.Vptr cells 0)
+rsp : CC.Mem.load CC.Mptr memory cells 64 = some (CC.Val.Vlong 0)
+boundFirst : CC.PTree.get X86_program_profile_bpf.___x86_bind (firstTemps le cells) = some (CC.Val.Vptr binding 0)
+h1 : CC.doEvalExpr ge e le memory X86ProducerPushRspSource.headerRead = some (CC.Val.Vptr cells 0)
+h2 :
+  CC.doEvalExpr ge e (CC.PTree.set X86_program_profile_bpf._t'228 (CC.Val.Vptr cells 0) le) memory
+      X86ProducerPushRspSource.headerRead =
+    some (CC.Val.Vptr cells 0)
+lastCell : CC.PTree.get X86_program_profile_bpf._t'229 (secondTemps le cells) = some (CC.Val.Vptr cells 0)
+h3 :
+  CC.doEvalExpr ge e
+      (CC.PTree.set X86_program_profile_bpf._t'229 (CC.Val.Vptr cells 0)
+        (CC.PTree.set X86_program_profile_bpf._t'228 (CC.Val.Vptr cells 0) le))
+      memory X86ProducerPushRspSource.currentRead =
+    some (CC.Val.Vlong 0)
+⊢ (match
+      match
+        match
+          match
+            match
+              match
+                CC.doEvalExpr ge e (CC.PTree.set X86_program_profile_bpf._t'254 (CC.Val.Vptr cells 0) le) memory
+                  X86ProducerPushRspSource.headerRead with
+              | some v =>
+                some
+                  ([],
+                    CC.State.State handler CC.Stmt.Sskip
+                      (CC.Cont.Kseq
+                        ((CC.Stmt.Sset X86_program_profile_bpf._t'256 X86ProducerPushRspSource.currentRead).Ssequence
+                          store)
+                        k)
+                      e
+                      (CC.PTree.set X86_program_profile_bpf._t'255 v
+                        (CC.PTree.set X86_program_profile_bpf._t'254 (CC.Val.Vptr cells 0) le))
+                      memory)
+              | none => none with
+            | none => none
+            | some (t, mid) =>
+              match
+                match
+                  match mid with
+                  | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+                    match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                    | some (loc, ofs, bf), some v2 =>
+                      match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+                      | some v =>
+                        match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+                        | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                        | none => none
+                      | none => none
+                    | x, x_1 => none
+                  | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+                    match CC.doEvalExpr ge e le m a with
+                    | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+                    | none => none
+                  | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+                    match CC.Cop.classifyFun (CC.typeof a) with
+                    | CC.Cop.FunCase.f tyargs tyres cconv =>
+                      match CC.doEvalExpr ge e le m a with
+                      | some vf =>
+                        match CC.doEvalExprlist ge e le m al tyargs with
+                        | some vargs =>
+                          match ge.genv_genv.findFunct vf with
+                          | some fd =>
+                            if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                              some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                            else none
+                          | none => none
+                        | none => none
+                      | none => none
+                    | CC.Cop.FunCase.default => none
+                  | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+                    match CC.doEvalExprlist ge e le m al tyargs with
+                    | some vargs =>
+                      match CC.doExternalCall ef vargs m with
+                      | some (t, vres, m') =>
+                        some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                      | none => none
+                    | none => none
+                  | CC.State.State f (s1.Ssequence s2) k e le m =>
+                    some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+                  | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+                    match CC.doEvalExpr ge e le m a with
+                    | some v1 =>
+                      match CC.Cop.boolVal v1 (CC.typeof a) m with
+                      | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                      | none => none
+                    | none => none
+                  | CC.State.State f (s1.Sloop s2) k e le m =>
+                    some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+                  | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+                    match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                    | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+                    | none => none
+                  | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+                    match CC.doEvalExpr ge e le m a with
+                    | some v =>
+                      match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+                      | some v' =>
+                        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                        | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                        | none => none
+                      | none => none
+                    | none => none
+                  | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+                    match CC.doEvalExpr ge e le m a with
+                    | some v =>
+                      match CC.Cop.semSwitchArg v (CC.typeof a) with
+                      | some n =>
+                        some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                      | none => none
+                    | none => none
+                  | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+                  | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+                    match CC.findLabel lbl f.fn_body (CC.callCont k) with
+                    | some (s', k') => some ([], CC.State.State f s' k' e le m)
+                    | none => none
+                  | CC.State.State f CC.Stmt.Sskip k e le m =>
+                    match k with
+                    | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+                    | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                    | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+                    | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                    | CC.Cont.Kstop =>
+                      match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                      | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                      | none => none
+                    | CC.Cont.Kcall optid f' e' le' k' =>
+                      match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                      | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                      | none => none
+                  | CC.State.State f CC.Stmt.Sbreak k e le m =>
+                    match k with
+                    | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+                    | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                    | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                    | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                    | x => none
+                  | CC.State.State f CC.Stmt.Scontinue k e le m =>
+                    match k with
+                    | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                    | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                    | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                    | x => none
+                  | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+                    match CC.doFunctionEntry2 ge f vargs m with
+                    | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+                    | none => none
+                  | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+                    match CC.doExternalCall ef vargs m with
+                    | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+                    | none => none
+                  | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+                    some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+                  | CC.State.Returnstate res k m => none with
+                | none => none
+                | some (t, mid) =>
+                  match
+                    match
+                      match mid with
+                      | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+                        match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                        | some (loc, ofs, bf), some v2 =>
+                          match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+                          | some v =>
+                            match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+                            | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                            | none => none
+                          | none => none
+                        | x, x_1 => none
+                      | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+                        match CC.doEvalExpr ge e le m a with
+                        | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+                        | none => none
+                      | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+                        match CC.Cop.classifyFun (CC.typeof a) with
+                        | CC.Cop.FunCase.f tyargs tyres cconv =>
+                          match CC.doEvalExpr ge e le m a with
+                          | some vf =>
+                            match CC.doEvalExprlist ge e le m al tyargs with
+                            | some vargs =>
+                              match ge.genv_genv.findFunct vf with
+                              | some fd =>
+                                if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                                  some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                                else none
+                              | none => none
+                            | none => none
+                          | none => none
+                        | CC.Cop.FunCase.default => none
+                      | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+                        match CC.doEvalExprlist ge e le m al tyargs with
+                        | some vargs =>
+                          match CC.doExternalCall ef vargs m with
+                          | some (t, vres, m') =>
+                            some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                          | none => none
+                        | none => none
+                      | CC.State.State f (s1.Ssequence s2) k e le m =>
+                        some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+                      | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+                        match CC.doEvalExpr ge e le m a with
+                        | some v1 =>
+                          match CC.Cop.boolVal v1 (CC.typeof a) m with
+                          | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                          | none => none
+                        | none => none
+                      | CC.State.State f (s1.Sloop s2) k e le m =>
+                        some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+                      | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+                        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                        | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+                        | none => none
+                      | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+                        match CC.doEvalExpr ge e le m a with
+                        | some v =>
+                          match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+                          | some v' =>
+                            match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                            | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                            | none => none
+                          | none => none
+                        | none => none
+                      | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+                        match CC.doEvalExpr ge e le m a with
+                        | some v =>
+                          match CC.Cop.semSwitchArg v (CC.typeof a) with
+                          | some n =>
+                            some
+                              ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                          | none => none
+                        | none => none
+                      | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+                      | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+                        match CC.findLabel lbl f.fn_body (CC.callCont k) with
+                        | some (s', k') => some ([], CC.State.State f s' k' e le m)
+                        | none => none
+                      | CC.State.State f CC.Stmt.Sskip k e le m =>
+                        match k with
+                        | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+                        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                        | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+                        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                        | CC.Cont.Kstop =>
+                          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                          | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                          | none => none
+                        | CC.Cont.Kcall optid f' e' le' k' =>
+                          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                          | some m' =>
+                            some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                          | none => none
+                      | CC.State.State f CC.Stmt.Sbreak k e le m =>
+                        match k with
+                        | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+                        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                        | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                        | x => none
+                      | CC.State.State f CC.Stmt.Scontinue k e le m =>
+                        match k with
+                        | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                        | x => none
+                      | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+                        match CC.doFunctionEntry2 ge f vargs m with
+                        | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+                        | none => none
+                      | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+                        match CC.doExternalCall ef vargs m with
+                        | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+                        | none => none
+                      | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+                        some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+                      | CC.State.Returnstate res k m => none with
+                    | none => none
+                    | some (t, mid) =>
+                      match
+                        match
+                          match mid with
+                          | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+                            match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                            | some (loc, ofs, bf), some v2 =>
+                              match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+                              | some v =>
+                                match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+                                | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                                | none => none
+                              | none => none
+                            | x, x_1 => none
+                          | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+                            match CC.doEvalExpr ge e le m a with
+                            | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+                            | none => none
+                          | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+                            match CC.Cop.classifyFun (CC.typeof a) with
+                            | CC.Cop.FunCase.f tyargs tyres cconv =>
+                              match CC.doEvalExpr ge e le m a with
+                              | some vf =>
+                                match CC.doEvalExprlist ge e le m al tyargs with
+                                | some vargs =>
+                                  match ge.genv_genv.findFunct vf with
+                                  | some fd =>
+                                    if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                                      some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                                    else none
+                                  | none => none
+                                | none => none
+                              | none => none
+                            | CC.Cop.FunCase.default => none
+                          | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+                            match CC.doEvalExprlist ge e le m al tyargs with
+                            | some vargs =>
+                              match CC.doExternalCall ef vargs m with
+                              | some (t, vres, m') =>
+                                some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                              | none => none
+                            | none => none
+                          | CC.State.State f (s1.Ssequence s2) k e le m =>
+                            some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+                          | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+                            match CC.doEvalExpr ge e le m a with
+                            | some v1 =>
+                              match CC.Cop.boolVal v1 (CC.typeof a) m with
+                              | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                              | none => none
+                            | none => none
+                          | CC.State.State f (s1.Sloop s2) k e le m =>
+                            some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+                          | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+                            match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                            | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+                            | none => none
+                          | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+                            match CC.doEvalExpr ge e le m a with
+                            | some v =>
+                              match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+                              | some v' =>
+                                match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                                | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                                | none => none
+                              | none => none
+                            | none => none
+                          | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+                            match CC.doEvalExpr ge e le m a with
+                            | some v =>
+                              match CC.Cop.semSwitchArg v (CC.typeof a) with
+                              | some n =>
+                                some
+                                  ([],
+                                    CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+                              | none => none
+                            | none => none
+                          | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+                          | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+                            match CC.findLabel lbl f.fn_body (CC.callCont k) with
+                            | some (s', k') => some ([], CC.State.State f s' k' e le m)
+                            | none => none
+                          | CC.State.State f CC.Stmt.Sskip k e le m =>
+                            match k with
+                            | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+                            | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                            | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+                            | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                            | CC.Cont.Kstop =>
+                              match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                              | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                              | none => none
+                            | CC.Cont.Kcall optid f' e' le' k' =>
+                              match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                              | some m' =>
+                                some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                              | none => none
+                          | CC.State.State f CC.Stmt.Sbreak k e le m =>
+                            match k with
+                            | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+                            | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                            | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                            | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                            | x => none
+                          | CC.State.State f CC.Stmt.Scontinue k e le m =>
+                            match k with
+                            | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                            | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                            | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                            | x => none
+                          | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+                            match CC.doFunctionEntry2 ge f vargs m with
+                            | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+                            | none => none
+                          | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+                            match CC.doExternalCall ef vargs m with
+                            | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+                            | none => none
+                          | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+                            some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+                          | CC.State.Returnstate res k m => none with
+                        | none => none
+                        | some (t, mid) =>
+                          match
+                            match
+                              match mid with
+                              | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+                                match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+                                | some (loc, ofs, bf), some v2 =>
+                                  match CC.Cop.semCast v2 (CC.typeof a2) (CC.typeof a1) m with
+                                  | some v =>
+                                    match CC.doAssignLoc ge.genv_cenv (CC.typeof a1) m loc ofs bf v with
+                                    | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                                    | none => none
+                                  | none => none
+                                | x, x_1 => none
+                              | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+                                match CC.doEvalExpr ge e le m a with
+                                | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+                                | none => none
+                              | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+                                match CC.Cop.classifyFun (CC.typeof a) with
+                                | CC.Cop.FunCase.f tyargs tyres cconv =>
+                                  match CC.doEvalExpr ge e le m a with
+                                  | some vf =>
+                                    match CC.doEvalExprlist ge e le m al tyargs with
+                                    | some vargs =>
+                                      match ge.genv_genv.findFunct vf with
+                                      | some fd =>
+                                        if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                                          some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                                        else none
+                                      | none => none
+                                    | none => none
+                                  | none => none
+                                | CC.Cop.FunCase.default => none
+                              | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+                                match CC.doEvalExprlist ge e le m al tyargs with
+                                | some vargs =>
+                                  match CC.doExternalCall ef vargs m with
+                                  | some (t, vres, m') =>
+                                    some (t, CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid vres le) m')
+                                  | none => none
+                                | none => none
+                              | CC.State.State f (s1.Ssequence s2) k e le m =>
+                                some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+                              | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+                                match CC.doEvalExpr ge e le m a with
+                                | some v1 =>
+                                  match CC.Cop.boolVal v1 (CC.typeof a) m with
+                                  | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+                                  | none => none
+                                | none => none
+                              | CC.State.State f (s1.Sloop s2) k e le m =>
+                                some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+                              | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+                                match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                                | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+                                | none => none
+                              | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+                                match CC.doEvalExpr ge e le m a with
+                                | some v =>
+                                  match CC.Cop.semCast v (CC.typeof a) f.fn_return m with
+                                  | some v' =>
+                                    match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                                    | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+                                    | none => none
+                                  | none => none
+                                | none => none
+                              | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+                                match CC.doEvalExpr ge e le m a with
+                                | some v =>
+                                  match CC.Cop.semSwitchArg v (CC.typeof a) with
+                                  | some n =>
+                                    some
+                                      ([],
+                                        CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e
+                                          le m)
+                                  | none => none
+                                | none => none
+                              | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m =>
+                                some ([], CC.State.State f s k e le m)
+                              | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+                                match CC.findLabel lbl f.fn_body (CC.callCont k) with
+                                | some (s', k') => some ([], CC.State.State f s' k' e le m)
+                                | none => none
+                              | CC.State.State f CC.Stmt.Sskip k e le m =>
+                                match k with
+                                | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+                                | CC.Cont.Kloop1 s1 s2 k' =>
+                                  some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                                | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+                                | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                                | CC.Cont.Kstop =>
+                                  match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                                  | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+                                  | none => none
+                                | CC.Cont.Kcall optid f' e' le' k' =>
+                                  match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+                                  | some m' =>
+                                    some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+                                  | none => none
+                              | CC.State.State f CC.Stmt.Sbreak k e le m =>
+                                match k with
+                                | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+                                | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                                | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                                | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+                                | x => none
+                              | CC.State.State f CC.Stmt.Scontinue k e le m =>
+                                match k with
+                                | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                                | CC.Cont.Kloop1 s1 s2 k' =>
+                                  some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+                                | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+                                | x => none
+                              | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+                                match CC.doFunctionEntry2 ge f vargs m with
+                                | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+                                | none => none
+                              | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+                                match CC.doExternalCall ef vargs m with
+                                | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+                                | none => none
+                              | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+                                some ([], CC.State.State f CC.Stmt.Sskip k e (CC.setOpttemp optid v le) m)
+                              | CC.State.Returnstate res k m => none with
+                            | none => none
+                            | some (t, mid) => some (t ++ [], mid) with
+                          | none => none
+                          | some (u, last) => some (t ++ u, last) with
+                      | none => none
+                      | some (u, last) => some (t ++ u, last) with
+                  | none => none
+                  | some (u, last) => some (t ++ u, last) with
+              | none => none
+              | some (u, last) => some (t ++ u, last) with
+          | none => none
+          | some (u, last) => some (u, last) with
+        | none => none
+        | some (u, last) => some (u, last) with
+      | none => none
+      | some (u, last) => some (u, last) with
+    | none => none
+    | some (u, last) => some (u, last)) =
+    some ([], CC.State.State handler store k e (temps le cells) memory)
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:8: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, X86ProducerPushRspSource.source,
+    X86ProducerPushRspSource.reads.1, X86ProducerPushRspSource.reads.2.1, X86ProducerPushRspSource.reads.2.2.1, h1, h3,
+    firstTemps, secondTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean:30:12: warning: This simp argument is unused:
+  h3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [steps, InternalPath, InternalState, CC.doStep, X86ProducerPushRspSource.source,
+    X86ProducerPushRspSource.reads.1, X86ProducerPushRspSource.reads.2.1, X86ProducerPushRspSource.reads.2.2.1, h1, h2,
+    firstTemps, secondTemps, temps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

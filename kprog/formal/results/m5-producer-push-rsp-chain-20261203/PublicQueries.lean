@@ -1,0 +1,27 @@
+import KProgFormal.ClightRefinement.X86ProducerPushRspRead
+import KProgFormal.ClightRefinement.X86ProducerPushRspStore
+import KProgFormal.ClightRefinement.X86ProducerPushRspValue
+import KProgFormal.ClightRefinement.X86ProducerPushRspExecute
+import KProgFormal.ClightRefinement.X86ProducerPushRspResources
+import KProgFormal.ClightRefinement.X86ProducerPushRspPrefix
+
+#check KProgFormal.ClightRefinement.X86ProducerPushRspRead.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspRead.execute
+#check KProgFormal.ClightRefinement.X86ProducerPushRspRead.from_ready
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspRead.from_ready
+#check KProgFormal.ClightRefinement.X86ProducerPushRspStore.write
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspStore.write
+#check KProgFormal.ClightRefinement.X86ProducerPushRspValue.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspValue.source
+#check KProgFormal.ClightRefinement.X86ProducerPushRspValue.evaluate
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspValue.evaluate
+#check KProgFormal.ClightRefinement.X86ProducerPushRspExecute.assignment
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspExecute.assignment
+#check KProgFormal.ClightRefinement.X86ProducerPushRspExecute.from_ready
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspExecute.from_ready
+#check KProgFormal.ClightRefinement.X86ProducerPushRspResources.views
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspResources.views
+#check KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.from_ready
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.from_ready
+#check KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.from_call
