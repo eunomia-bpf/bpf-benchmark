@@ -1,0 +1,6 @@
+import KProgFormal.ClightRefinement.X86ProducerHeaderLocals
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderSource.source_prefix
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderSource.source_header
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderLocals.header_local
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderLocals.source_local
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderLocals.source_separate
