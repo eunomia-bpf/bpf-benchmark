@@ -1,0 +1,246 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarChain.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarChain.lean
+index 64f495aee5..7754267d85 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarChain.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarChain.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerScalarStage
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarChain
+ open X86ProducerScalarSource
+ open X86ProducerScalarStage (Locals)
+@@ -12,7 +14,7 @@ def Outside {before : CC.Mem} (objects : Locals before) (cache : SourceLocal ge.
+   b ≠ cache.block ∧ ∀ i, b ≠ (objects i).block
+ 
+ private theorem names : (∀ i j : Fin 8, i ≠ j → localName (row i) ≠ localName (row j)) ∧
+-    (∀ i : Fin 8, localName (row i) ≠ localName (1 : Fin 24)) := by decide +kernel
++    (∀ i : Fin 8, localName (row i) ≠ localName (1 : Fin 19)) := by decide +kernel
+ 
+ structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+     (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (count : Nat) where
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarExecute.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarExecute.lean
+index f89bfc9d19..c161f7e6a9 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarExecute.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarExecute.lean
+@@ -1,6 +1,8 @@
+ import KProgFormal.ClightRefinement.X86ProducerScalarStore
+ import KProgFormal.ClightRefinement.X86ProducerScalarValue
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarExecute
+ open X86ProducerScalarSource
+ open X86ProducerHeaderSource (producer)
+@@ -21,7 +23,7 @@ private theorem mapping : ∀ i : Fin 8,
+ /-- The intervening actual native-base zero assignment is executed, rather
+ than jumping from the GPR prefix to flags. -/
+ theorem initial_zero (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+-    (base : SourceLocal ge.genv_cenv before 14)
++    (base : SourceLocal ge.genv_cenv before 9)
+     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+     ∃ after, InternalRun ge 3
+       (.State producer X86ProducerGprChain.following k (allocation ge.genv_cenv before).1 le memory)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarInitialize.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarInitialize.lean
+index d5dcfa5363..6033d6ed4e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarInitialize.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarInitialize.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerScalarChain
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarInitialize
+ open X86ProducerScalarSource
+ open X86ProducerScalarStage (Locals)
+@@ -9,11 +11,11 @@ open X86ProducerCacheAllocation (allocation)
+ open X86ProducerLayout (ge)
+ 
+ def Outside {before : CC.Mem} (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1)
+-    (base : SourceLocal ge.genv_cenv before 14) (b : CC.Block) : Prop :=
++    (base : SourceLocal ge.genv_cenv before 9) (b : CC.Block) : Prop :=
+   b ≠ base.block ∧ X86ProducerScalarChain.Outside objects cache b
+ 
+ structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+-    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 14) where
++    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 9) where
+   after : CC.Mem
+   output : CC.TempEnv
+   trace : CC.Trace
+@@ -32,7 +34,7 @@ structure Result (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+ compose at the original post-GPR boundary. Existing provider ABI is explicit;
+ all external effects are represented by genuine source execution and traces. -/
+ theorem initialized (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+-    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 14)
++    (objects : Locals before) (cache : SourceLocal ge.genv_cenv before 1) (base : SourceLocal ge.genv_cenv before 9)
+     (inputs : X86ProducerRaxPrefix.Inputs before)
+     (access : memory.access = (allocation ge.genv_cenv before).2.access)
+     (frontier : memory.nextblock = (allocation ge.genv_cenv before).2.nextblock) :
+@@ -44,8 +46,8 @@ theorem initialized (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+   have secondRun : CC.Star (CC.Step2 ge)
+       (.State producer start k (allocation ge.genv_cenv before).1 le middle) second.trace
+       (.State producer following k (allocation ge.genv_cenv before).1 second.output second.after) := second.run
+-  have names : (localName (14 : Fin 24) ≠ localName (1 : Fin 24)) ∧
+-      (∀ i : Fin 8, localName (14 : Fin 24) ≠ localName (row i)) := by decide +kernel
++  have names : (localName (9 : Fin 19) ≠ localName (1 : Fin 19)) ∧
++      (∀ i : Fin 8, localName (9 : Fin 19) ≠ localName (row i)) := by decide +kernel
+   have baseOutside : X86ProducerScalarChain.Outside objects cache base.block :=
+     ⟨X86ProducerGprStage.local_separate before base cache names.1,
+       fun i => X86ProducerGprStage.local_separate before base (objects i) (names.2 i)⟩
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarPrefix.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarPrefix.lean
+index 31a293db3f..a94f8055a6 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarPrefix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarPrefix.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerScalarInitialize
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarPrefix
+ open X86ProducerHeaderSource (producer localName)
+ open X86ProducerHeaderLocals (Local SourceLocal)
+@@ -14,8 +16,8 @@ private theorem context_names : ∀ i : Fin 8, ∀ j : Fin 5,
+ private theorem outside_local (before : CC.Mem) {name : CC.Ident} {ty : CC.Ty}
+     (object : Local ge.genv_cenv before name ty)
+     (objects : X86ProducerScalarStage.Locals before) (cache : SourceLocal ge.genv_cenv before 1)
+-    (base : SourceLocal ge.genv_cenv before 14)
+-    (names : name ≠ localName (14 : Fin 24) ∧ name ≠ localName (1 : Fin 24) ∧
++    (base : SourceLocal ge.genv_cenv before 9)
++    (names : name ≠ localName (9 : Fin 19) ∧ name ≠ localName (1 : Fin 19) ∧
+       ∀ i : Fin 8, name ≠ localName (X86ProducerScalarSource.row i)) :
+     X86ProducerScalarInitialize.Outside objects cache base object.block :=
+   ⟨X86ProducerGprStage.local_separate before object base names.1,
+@@ -32,7 +34,7 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont)
+     ∃ ghosts : Locals before, ∃ gprs : SourceLocal ge.genv_cenv before 0,
+     ∃ cache : SourceLocal ge.genv_cenv before 1, ∃ memory,
+     ∃ gpr : X86ProducerGprChain.Result before memory (X86ProducerGprPrefix.initialTemps ctx) k gprs cache 16,
+-    ∃ objects : X86ProducerScalarStage.Locals before, ∃ base : SourceLocal ge.genv_cenv before 14,
++    ∃ objects : X86ProducerScalarStage.Locals before, ∃ base : SourceLocal ge.genv_cenv before 9,
+     ∃ scalar : X86ProducerScalarInitialize.Result before gpr.after gpr.output k objects cache base,
+     CC.Star (CC.Step2 ge) (.Callstate (.Internal producer) [ctx] k before) (CC.Eapp gpr.trace scalar.trace)
+       (.State producer X86ProducerScalarSource.following k (allocation ge.genv_cenv before).1 scalar.output scalar.after) ∧
+@@ -44,6 +46,8 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont)
+     CC.Mem.load .Mint64 scalar.after base.block 0 = some (.Vlong 0) ∧
+     (∀ i, CC.Mem.load (X86ProducerAbiSource.chunk i) scalar.after abi.block (X86ProducerAbiSource.offset i) = some (X86ProducerAbiSource.value i)) ∧
+     (∀ i, CC.Mem.load (X86ProducerGhostSource.chunk i) scalar.after (ghosts i).block 0 = some (X86ProducerGhostSource.value i)) ∧
++    (∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
++      CC.Mem.load .Mint64 scalar.after source.block 0 = some (.Vlong 0)) ∧
+     X86ProducerContextSource.Typed contextValues ∧
+     (∀ i, scalar.output.get (X86ProducerContextSource.tempName i) = some (contextValues i)) ∧
+     scalar.output.get X86_program_profile_bpf._ctx = some ctx ∧
+@@ -51,20 +55,20 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont)
+     FrameBelow before.nextblock before memory ∧
+     scalar.after.access = (allocation ge.genv_cenv before).2.access ∧
+     scalar.after.nextblock = (allocation ge.genv_cenv before).2.nextblock := by
+-  obtain ⟨abi, ghosts, gprs, cache, memory, gpr, priorRun, gprReads, rspZero, abiReads, ghostReads,
++  obtain ⟨abi, ghosts, gprs, cache, memory, gpr, priorRun, gprReads, rspZero, abiReads, ghostReads, tagWord,
+     typed, contextReads, callerReads, frame, access, frontier⟩ := X86ProducerGprPrefix.from_call before ctx k inputs
+   let objects : X86ProducerScalarStage.Locals before :=
+     fun i => Classical.choice (X86ProducerHeaderLocals.source_local ge.genv_cenv before (X86ProducerScalarSource.row i))
+-  obtain ⟨base⟩ := X86ProducerHeaderLocals.source_local ge.genv_cenv before 14
++  obtain ⟨base⟩ := X86ProducerHeaderLocals.source_local ge.genv_cenv before 9
+   obtain ⟨scalar⟩ := X86ProducerScalarInitialize.initialized before gpr.after gpr.output k objects cache base inputs access frontier
+-  have gprNames : localName (0 : Fin 24) ≠ localName (14 : Fin 24) ∧
+-      localName (0 : Fin 24) ≠ localName (1 : Fin 24) ∧
+-      ∀ i : Fin 8, localName (0 : Fin 24) ≠ localName (X86ProducerScalarSource.row i) := by decide +kernel
+-  have abiNames : X86_program_profile_bpf.___x86_sim_abi ≠ localName (14 : Fin 24) ∧
+-      X86_program_profile_bpf.___x86_sim_abi ≠ localName (1 : Fin 24) ∧
++  have gprNames : localName (0 : Fin 19) ≠ localName (9 : Fin 19) ∧
++      localName (0 : Fin 19) ≠ localName (1 : Fin 19) ∧
++      ∀ i : Fin 8, localName (0 : Fin 19) ≠ localName (X86ProducerScalarSource.row i) := by decide +kernel
++  have abiNames : X86_program_profile_bpf.___x86_sim_abi ≠ localName (9 : Fin 19) ∧
++      X86_program_profile_bpf.___x86_sim_abi ≠ localName (1 : Fin 19) ∧
+       ∀ i : Fin 8, X86_program_profile_bpf.___x86_sim_abi ≠ localName (X86ProducerScalarSource.row i) := by decide +kernel
+-  have ghostNames : ∀ j : Fin 12, localName (X86ProducerGhostSource.row j) ≠ localName (14 : Fin 24) ∧
+-      localName (X86ProducerGhostSource.row j) ≠ localName (1 : Fin 24) ∧
++  have ghostNames : ∀ j : Fin 7, localName (X86ProducerGhostSource.row j) ≠ localName (9 : Fin 19) ∧
++      localName (X86ProducerGhostSource.row j) ≠ localName (1 : Fin 19) ∧
+       ∀ i : Fin 8, localName (X86ProducerGhostSource.row j) ≠ localName (X86ProducerScalarSource.row i) := by decide +kernel
+   have gprOutside := outside_local before gprs objects cache base gprNames
+   have abiOutside := outside_local before abi objects cache base abiNames
+@@ -78,7 +82,7 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont)
+       (X86ProducerScalarSource.site i).resultName ≠ X86_program_profile_bpf._ctx := by decide +kernel
+   refine ⟨abi, ghosts, gprs, cache, memory, gpr, objects, base, scalar,
+     star_trans priorRun scalar.run, ?_, rspZero, scalar.reads, scalar.base_zero,
+-    ?_, ?_, typed, ?_, ?_, ?_, frame, scalar.access.trans access, scalar.frontier.trans frontier⟩
++    ?_, ?_, ?_, typed, ?_, ?_, ?_, frame, scalar.access.trans access, scalar.frontier.trans frontier⟩
+   · intro i
+     exact ⟨(scalar.outside _ _ _ gprOutside).trans (gprReads i).1,
+       (scalar.outside _ _ _ gprOutside).trans (gprReads i).2⟩
+@@ -86,6 +90,11 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont)
+     exact (scalar.outside _ _ _ abiOutside).trans (abiReads i)
+   · intro i
+     exact (scalar.outside _ _ _ (outside_local before (ghosts i) objects cache base (ghostNames i))).trans (ghostReads i)
++  · intro source
++    have names : localName (8 : Fin 19) ≠ localName (9 : Fin 19) ∧
++        localName (8 : Fin 19) ≠ localName (1 : Fin 19) ∧
++        ∀ i : Fin 8, localName (8 : Fin 19) ≠ localName (X86ProducerScalarSource.row i) := by decide +kernel
++    exact (scalar.outside _ _ _ (outside_local before source objects cache base names)).trans (tagWord source)
+   · intro j
+     exact (scalar.temporary _ (fun i => context_names i j)).trans (contextReads j)
+   · exact (scalar.temporary _ scalarContextNames).trans ((gpr.temporary _ gprContextNames).trans initialContext)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarSource.lean
+index d3eeaf0035..a24c35becb 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarSource.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprPrefix
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarSource
+ open X86ProducerHeaderSource (localName localType)
+ 
+@@ -33,7 +35,7 @@ private def sites : List Site := by
+       (← Lean.Meta.mkListLit (Lean.mkConst ``Site) rows.toList)
+ 
+ def site (i : Fin 8) : Site := sites[i.val]'(by have size : sites.length = 8 := rfl; rw [size]; exact i.isLt)
+-def row (i : Fin 8) : Fin 24 := ⟨15 + i.val, by omega⟩
++def row (i : Fin 8) : Fin 19 := ⟨10 + i.val, by omega⟩
+ def chunk (i : Fin 8) : CC.Chunk := if i.val < 6 then .Mint8unsigned else .Mint64
+ def rhs (i : Fin 8) : CC.Expr := if i.val < 6 then
+   .Ebinop .Oand (.Etempvar (site i).resultName CC.tulong) (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tulong
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStage.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStage.lean
+index d1b765425e..7adc39cf1d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStage.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStage.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerScalarExecute
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarStage
+ open X86ProducerScalarSource
+ open X86ProducerHeaderLocals (SourceLocal)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStore.lean
+index c1647b7910..df1af7f4f1 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarStore.lean
+@@ -1,12 +1,14 @@
+ import KProgFormal.ClightRefinement.X86ProducerScalarSource
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarStore
+ open X86ProducerHeaderSource (producer localName localType)
+ open X86ProducerHeaderLocals (SourceLocal)
+ open X86ProducerCacheAllocation (allocation)
+ open X86ProducerLayout (ge)
+ 
+-def row (i : Fin 10) : Fin 24 := ⟨14 + i.val, by omega⟩
++def row (i : Fin 10) : Fin 19 := ⟨9 + i.val, by omega⟩
+ def chunk (i : Fin 10) : CC.Chunk := if 1 ≤ i.val ∧ i.val ≤ 6 then .Mint8unsigned else .Mint64
+ 
+ private theorem type_size : ∀ i : Fin 10, CC.sizeof ge.genv_cenv (localType (row i)) = CC.sizeChunk (chunk i) := by decide +kernel
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarValue.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarValue.lean
+index 0fb121defe..97a127f98c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarValue.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerScalarValue.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerScalarSource
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerScalarValue
+ open X86ProducerScalarSource
+ 

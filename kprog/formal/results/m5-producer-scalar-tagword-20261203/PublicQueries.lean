@@ -1,0 +1,21 @@
+import KProgFormal.ClightRefinement.X86ProducerScalarPrefix
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarSource.source_begin
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarSource.source_route
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarSource.source_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarSource.source_assignment
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarSource.cursor_at
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarSource.cursor_next
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarStore.write
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarValue.evaluated
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarValue.cast
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarExecute.initial_zero
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarExecute.enter
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarExecute.returned
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarExecute.stored
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarExecute.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarStage.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarChain.initialized_prefix
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarChain.complete
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarInitialize.initialized
+#print axioms KProgFormal.ClightRefinement.X86ProducerScalarPrefix.from_call
