@@ -1,0 +1,24 @@
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    4cb4: d360fd08     	lsr	x8, x8, #32
+    4cb8: 11000508     	add	w8, w8, #0x1
+    4cbc: 12002d0d     	and	w13, w8, #0xfff
+    4cc0: 6b0d02c8     	subs	w8, w22, w13
+    4cc4: 540019e2     	b.hs	0x5000 <trace_ret_kernel_write_tail+0x5000>
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_kernel_write_tail>:
+    5000: 340006ad     	cbz	w13, 0x50d4 <trace_ret_kernel_write_tail+0x50d4>
+    5004: 12003508     	and	w8, w8, #0x3fff
+    5008: 8b0802e8     	add	x8, x23, x8
+    500c: b6f80349     	tbz	x9, #0x3f, 0x5074 <trace_ret_kernel_write_tail+0x5074>
+    5010: aa1f03eb     	mov	x11, xzr
+    5014: 510005aa     	sub	w10, w13, #0x1
+    5018: eb0b015f     	cmp	x10, x11
