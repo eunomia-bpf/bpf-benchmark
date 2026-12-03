@@ -8,7 +8,7 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_release_word_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def stackDefinition : CC.CompositeDef := by
+private noncomputable def stackDefinition : CC.CompositeDef := by
   run_tac do
     let mut rest ← Lean.Elab.Term.elabTerm (← `(X86_program_profile_bpf.composites)) none
     repeat
@@ -21,10 +21,10 @@ private def stackDefinition : CC.CompositeDef := by
         break
       rest := node.getAppArgs[2]!
 
-private def members : List CC.Member := by
+private noncomputable def members : List CC.Member := by
   run_tac cachePart (← `(match stackDefinition with | .Composite _ _ rows _ => rows))
 
-def stackRecord : CC.Composite :=
+noncomputable def stackRecord : CC.Composite :=
   {co_su := .Union, co_members := members, co_attr := CC.noattr,
    co_sizeof := 48, co_alignof := 8, co_rank := 1}
 
@@ -34,7 +34,7 @@ theorem layout_source :
       | .Composite name kind rows attr => CC.compositeOfDef CC.PTree.empty name kind rows attr) =
       .OK stackRecord := by rfl
 
-private def bindingMembers : List CC.Member := by
+private noncomputable def bindingMembers : List CC.Member := by
   run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
 
 private theorem stack_offset (ce : CC.CompositeEnv) :
@@ -54,14 +54,14 @@ def inputEF : CC.ExtFun := .EF_external "native_lab_entry_input"
   (CC.mksignature [.Xint] .Xlong CC.cc_default)
 def inputFunction : CC.FunDef := .External inputEF [CC.tuint] CC.tulong CC.cc_default
 
-private def afterProvider : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 with
+private noncomputable def afterProvider : CC.Stmt := by
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 with
     | .Ssequence _ rest => rest | _ => .Sskip))
 
-def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'113) function e le (.Kseq afterProvider k)
 
-def temps (le : CC.TempEnv) (value : BitVec 64) (stack : CC.Block) (base : CC.Integers.Ptrofs) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (value : BitVec 64) (stack : CC.Block) (base : CC.Integers.Ptrofs) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'113 (.Vlong value)).set X86_program_profile_bpf._t'142 (.Vptr stack base)
 
 def address (base : CC.Integers.Ptrofs) (slot : Fin 6) : CC.Integers.Ptrofs :=
@@ -73,10 +73,10 @@ theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.Tem
     (symbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._native_lab_entry_input = some input)
     (global : CC.Genv.findFunctPtr ge.genv_genv input = some inputFunction)
     (notLocal : e.get X86_program_profile_bpf._native_lab_entry_input = none) :
-    InternalRun ge 2 (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le memory)
+    InternalRun ge 2 (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 k e le memory)
       (.Callstate inputFunction [.Vint (6#32)] (continuation function e le k) memory) := by
   apply internalRun_of_steps
-  all_goals simp +decide [steps, InternalPath, InternalState, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110,
+  all_goals simp +decide [steps, InternalPath, InternalState, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113,
     afterProvider, continuation, inputFunction, inputEF, CC.doStep, CC.doEvalExpr, CC.doEvalExprlist,
     CC.doEvalLvalue, CC.lvalOfVar, CC.typeof, CC.doDerefLoc, CC.accessMode,
     CC.Genv.findFunct, symbol, global, notLocal, CC.Cop.classifyFun,
@@ -168,7 +168,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (writable : CC.Mem.validAccess supplied .Mint64 stack
       (CC.Integers.Ptrofs.unsigned (address base slot)) .Writable = true) :
     ∃ after, CC.Star (CC.Step2 ge)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le before)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 k e le before)
       trace (.State function .Sskip k e (temps le value stack base) after) ∧
     CC.Mem.store .Mint64 supplied stack (CC.Integers.Ptrofs.unsigned (address base slot))
       (.Vlong value) = some after ∧

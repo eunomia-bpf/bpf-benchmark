@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86AluReadOperands
 def length (size : X86.Size) : Nat :=
   13 + X86RegisterReadScalar.length size + 4 + 2 + X86RegisterReadScalar.length size + 4
 
-def temps (le : CC.TempEnv) (left right : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (left right : BitVec 64) : CC.TempEnv :=
   X86AluReadTail.temps (X86AluReadSite.selectedTemps le) left right
 
 /-- The original non-XOR operand selector executes both real reader calls,

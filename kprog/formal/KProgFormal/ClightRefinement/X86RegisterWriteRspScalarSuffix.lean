@@ -24,25 +24,25 @@ private def extract (source : CC.Stmt) : Parts :=
       | _ => ⟨.Sskip, .Sskip, .Sskip, .Sskip, .Sskip⟩
   | _ => ⟨.Sskip, .Sskip, .Sskip, .Sskip, .Sskip⟩
 
-private def wordParts : Parts := by
+private noncomputable def wordParts : Parts := by
   run_tac cachePart (← `(extract X86RegisterWriteRspWord.afterMaterialize))
-private def byteParts : Parts := by
+private noncomputable def byteParts : Parts := by
   run_tac cachePart (← `(extract X86RegisterWriteRspByte.afterMaterialize))
-private def parts (isWord : Bool) : Parts := if isWord then wordParts else byteParts
-private def body (isWord : Bool) : CC.Stmt := (parts isWord).body
-private def lane (isWord : Bool) : CC.Stmt := (parts isWord).lane
-private def choice (isWord : Bool) : CC.Stmt := (parts isWord).choice
-private def tag (isWord : Bool) : CC.Stmt := (parts isWord).tag
+private noncomputable def parts (isWord : Bool) : Parts := if isWord then wordParts else byteParts
+private noncomputable def body (isWord : Bool) : CC.Stmt := (parts isWord).body
+private noncomputable def lane (isWord : Bool) : CC.Stmt := (parts isWord).lane
+private noncomputable def choice (isWord : Bool) : CC.Stmt := (parts isWord).choice
+private noncomputable def tag (isWord : Bool) : CC.Stmt := (parts isWord).tag
 
-def scalar (isWord : Bool) : CC.Stmt := (parts isWord).scalar
+noncomputable def scalar (isWord : Bool) : CC.Stmt := (parts isWord).scalar
 
-def continuation (isWord : Bool) (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (isWord : Bool) (k : CC.Cont) : CC.Cont :=
   .Kseq (tag isWord) (.Kloop1 (body isWord) .Sbreak k)
 
-def laneTemps (isWord : Bool) (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
+noncomputable def laneTemps (isWord : Bool) (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
   if isWord then X86WordStorage.laneTemps le value else X86ShiftWriteback.byteLaneTemps le value
 
-def temps (isWord : Bool) (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (isWord : Bool) (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
   if isWord then X86WordStorage.temps le value else X86ShiftWriteback.byteTemps le value
 
 def chunk (isWord : Bool) : CC.Chunk := if isWord then .Mint16unsigned else .Mint8unsigned

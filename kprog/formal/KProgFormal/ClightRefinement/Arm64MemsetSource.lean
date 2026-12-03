@@ -68,7 +68,7 @@ private def undefTemps : CC.TempEnv := CC.createUndefTemps tempList
 def initialTemps (entry : CC.Block) : CC.TempEnv := undefTemps.set Arm64Program._entry (.Vptr entry 0)
 
 /-- Allocate the eight actual typed store-value locals from the exported C. -/
-def allocation (before : CC.Mem) : CC.Env × CC.Mem :=
+noncomputable def allocation (before : CC.Mem) : CC.Env × CC.Mem :=
   CC.doAllocVariables world.genv_cenv CC.emptyEnv before handler.fn_vars
 
 theorem allocated (before : CC.Mem) :

@@ -11,7 +11,7 @@ private structure Pieces where
   rest : CC.Stmt
   result : CC.Stmt
 
-private def pieces : Pieces :=
+private noncomputable def pieces : Pieces :=
   match X86_program_profile_bpf.f_x86_sim_inline_read_reg.fn_body with
   | .Ssequence (.Sloop body@(.Ssequence reg (.Ssequence width
       (.Ssequence (.Ssequence call assign) rest))) _) result =>
@@ -24,13 +24,13 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_register_read_entry_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def body : CC.Stmt := by run_tac cachePart (← `(pieces.body))
-private def regSet : CC.Stmt := by run_tac cachePart (← `(pieces.reg))
-private def widthSet : CC.Stmt := by run_tac cachePart (← `(pieces.width))
-private def widthCall : CC.Stmt := by run_tac cachePart (← `(pieces.call))
-private def widthAssign : CC.Stmt := by run_tac cachePart (← `(pieces.assign))
-def afterWidth : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
-private def returnStatement : CC.Stmt := by run_tac cachePart (← `(pieces.result))
+private noncomputable def body : CC.Stmt := by run_tac cachePart (← `(pieces.body))
+private noncomputable def regSet : CC.Stmt := by run_tac cachePart (← `(pieces.reg))
+private noncomputable def widthSet : CC.Stmt := by run_tac cachePart (← `(pieces.width))
+private noncomputable def widthCall : CC.Stmt := by run_tac cachePart (← `(pieces.call))
+private noncomputable def widthAssign : CC.Stmt := by run_tac cachePart (← `(pieces.assign))
+noncomputable def afterWidth : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
+private noncomputable def returnStatement : CC.Stmt := by run_tac cachePart (← `(pieces.result))
 
 /-- Original reader body, including its own effective-width call and return. -/
 theorem source : X86_program_profile_bpf.f_x86_sim_inline_read_reg.fn_body =
@@ -38,10 +38,10 @@ theorem source : X86_program_profile_bpf.f_x86_sim_inline_read_reg.fn_body =
       (.Ssequence (.Ssequence widthCall widthAssign) afterWidth))) .Sbreak)
       returnStatement := rfl
 
-def continuation (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 body .Sbreak (.Kseq returnStatement k)
 
-def initialTemps (binding reg width shift : CC.Val) : CC.TempEnv :=
+noncomputable def initialTemps (binding reg width shift : CC.Val) : CC.TempEnv :=
   ((((CC.createUndefTemps X86_program_profile_bpf.f_x86_sim_inline_read_reg.fn_temps).set
     X86_program_profile_bpf.___x86_bind binding).set X86_program_profile_bpf._reg reg).set
     X86_program_profile_bpf._width width).set X86_program_profile_bpf._shift shift
@@ -80,16 +80,16 @@ theorem byte_cast (m : CC.Mem) (code : BitVec 8) :
   rw [← BitVec.setWidth_and, BitVec.and_allOnes]
   rfl
 
-def prefixTemps (le : CC.TempEnv) (reg width : BitVec 8) : CC.TempEnv :=
+noncomputable def prefixTemps (le : CC.TempEnv) (reg width : BitVec 8) : CC.TempEnv :=
   (le.set X86_program_profile_bpf.___x86_rd_reg (X86Width.argument reg)).set
     X86_program_profile_bpf.___x86_rd_raw_width (X86Width.argument width)
 
-private def callContinuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def callContinuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'1)
     X86_program_profile_bpf.f_x86_sim_inline_read_reg e le
     (.Kseq widthAssign (.Kseq afterWidth (continuation k)))
 
-private def widthStatements : CC.Stmt :=
+private noncomputable def widthStatements : CC.Stmt :=
   .Ssequence (.Ssequence widthCall widthAssign) afterWidth
 
 private theorem narrow (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
@@ -160,7 +160,7 @@ theorem to_width (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
   exact (narrow ge e le m k reg width regRead widthRead).trans
     (width_call ge e (prefixTemps le reg width) m k width block rawRead helper unshadowed)
 
-def widthTemps (le : CC.TempEnv) (width : BitVec 8) : CC.TempEnv :=
+noncomputable def widthTemps (le : CC.TempEnv) (width : BitVec 8) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'1 (X86Width.result width)).set
     X86_program_profile_bpf.___x86_rd_width (X86Width.result width)
 

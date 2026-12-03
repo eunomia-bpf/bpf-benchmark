@@ -24,7 +24,7 @@ private theorem vector_source (zero : Bool) : vectorStmt zero = .Sset (vectorKey
       (CC.tptr vectorType)) vectorType) Arm64ProgramFixture._lo CC.tulong) := by
   cases zero <;> rfl
 
-private def composite : CC.Composite :=
+private noncomputable def composite : CC.Composite :=
   (world.genv_cenv.get Arm64ProgramFixture.__5183).get (by decide +kernel)
 private theorem layouts : world.genv_cenv.get Arm64ProgramFixture.__5183 = some composite ∧
     CC.fieldOffset world.genv_cenv Arm64ProgramFixture._lo composite.co_members = .OK (0,.Full) ∧

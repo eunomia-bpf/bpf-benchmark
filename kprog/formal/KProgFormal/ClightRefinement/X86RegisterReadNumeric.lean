@@ -32,7 +32,7 @@ theorem call (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (scalar : index ≠ 4 → CC.Mem.load .Mint8unsigned memory cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8)) =
         some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong origins.stack)) :
     InternalRun ge (length index size)

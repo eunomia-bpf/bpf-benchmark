@@ -10,7 +10,7 @@ def length : X86.Size → Nat
 def result (value : BitVec 64) (size : X86.Size) (shift : BitVec 8) : BitVec 64 :=
   X86.Value.trunc size (value >>> (if size = .b then shift.toNat else 0))
 
-def temps (le : CC.TempEnv) (value : BitVec 64) (size : X86.Size) (shift : BitVec 8) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (value : BitVec 64) (size : X86.Size) (shift : BitVec 8) : CC.TempEnv :=
   let shifted := le.set X86_program_profile_bpf._t'4 (.Vint (if size = .b then shift.setWidth 32 else 0))
   let masked := shifted.set X86_program_profile_bpf._t'5 (.Vlong size.mask)
   let selected := if size = .b then masked else

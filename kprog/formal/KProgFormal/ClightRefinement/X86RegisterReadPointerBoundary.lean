@@ -8,16 +8,16 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_reader_pointer_boundary
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def tests : CC.Stmt := by
+private noncomputable def tests : CC.Stmt := by
   run_tac cachePart (← `(match X86RegisterReadTag.lanes with
     | .Ssequence first _ => first | _ => .Sskip))
-def assignment : CC.Stmt := by
+noncomputable def assignment : CC.Stmt := by
   run_tac cachePart (← `(match X86RegisterReadTag.lanes with
     | .Ssequence _ last => last | _ => .Sskip))
 
 theorem source : X86RegisterReadTag.lanes = .Ssequence tests assignment := rfl
 
-def prepared (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def prepared (le : CC.TempEnv) : CC.TempEnv :=
   (((le.set X86_program_profile_bpf._t'4 (.Vint (0#32))).set
     X86_program_profile_bpf._t'5 (.Vlong X86.Size.q.mask)).set
     X86_program_profile_bpf._t'5 (.Vlong X86.Size.q.mask)).set

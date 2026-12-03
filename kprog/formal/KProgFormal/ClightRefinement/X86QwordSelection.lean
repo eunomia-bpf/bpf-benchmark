@@ -14,7 +14,7 @@ private structure Parts where
   compared : CC.Stmt
   selected : CC.Stmt
 
-private def parts : Parts :=
+private noncomputable def parts : Parts :=
   match scalarWriter with
   | .Ssequence (.Ssequence (.Ssequence (.Ssequence (.Ssequence first second) third) fourth) fifth) gate =>
     match third with
@@ -29,15 +29,15 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_qword_selection_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def first : CC.Stmt := by run_tac cachePart (← `(parts.first))
-private def second : CC.Stmt := by run_tac cachePart (← `(parts.second))
-private def third : CC.Stmt := by run_tac cachePart (← `(parts.third))
-def fourth : CC.Stmt := by run_tac cachePart (← `(parts.fourth))
-def fifth : CC.Stmt := by run_tac cachePart (← `(parts.fifth))
-def gate : CC.Stmt := by run_tac cachePart (← `(parts.gate))
-private def tagCall : CC.Stmt := by run_tac cachePart (← `(parts.call))
-def compared : CC.Stmt := by run_tac cachePart (← `(parts.compared))
-def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
+private noncomputable def first : CC.Stmt := by run_tac cachePart (← `(parts.first))
+private noncomputable def second : CC.Stmt := by run_tac cachePart (← `(parts.second))
+private noncomputable def third : CC.Stmt := by run_tac cachePart (← `(parts.third))
+noncomputable def fourth : CC.Stmt := by run_tac cachePart (← `(parts.fourth))
+noncomputable def fifth : CC.Stmt := by run_tac cachePart (← `(parts.fifth))
+noncomputable def gate : CC.Stmt := by run_tac cachePart (← `(parts.gate))
+private noncomputable def tagCall : CC.Stmt := by run_tac cachePart (← `(parts.call))
+noncomputable def compared : CC.Stmt := by run_tac cachePart (← `(parts.compared))
+noncomputable def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
 
 /-- The selector prefix and first tag call are exact original source. -/
 theorem source : scalarWriter =
@@ -47,11 +47,11 @@ theorem source : scalarWriter =
       (.Sset X86_program_profile_bpf._t'131 (.Econst_int (0#32) CC.tint)) := by
   constructor <;> rfl
 
-def temps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'129 (.Vint (1#32))).set
     X86_program_profile_bpf._t'130 (.Vint (1#32))
 
-def continuation (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq compared (.Kseq selected (.Kseq fourth (.Kseq fifth (.Kseq gate k))))
 
 /-- Original qword aligned-lane selection reaches its actual destination tag

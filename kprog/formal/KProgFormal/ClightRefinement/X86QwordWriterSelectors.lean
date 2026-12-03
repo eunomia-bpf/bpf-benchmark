@@ -6,7 +6,7 @@ namespace KProgFormal.ClightRefinement.X86QwordWriterSelectors
 private theorem ordinary_code : ∀ index : Fin 16, index ≠ 4 →
     (X86RegisterReadValue.registerByte index).setWidth 32 ≠ (4#32) := by decide +kernel
 
-def destinationTemps (le : CC.TempEnv) (index : Fin 16) : CC.TempEnv :=
+noncomputable def destinationTemps (le : CC.TempEnv) (index : Fin 16) : CC.TempEnv :=
   X86QwordDestinationScalar.temps
     ((X86QwordDestination.temps
       ((X86QwordSelection.temps (X86ShiftWriteback.selectTemps le
@@ -14,10 +14,10 @@ def destinationTemps (le : CC.TempEnv) (index : Fin 16) : CC.TempEnv :=
           X86_program_profile_bpf._t'132 (X86Width.argument (0#8)))).set
         X86_program_profile_bpf._t'135 (X86Width.argument (0#8)))
 
-def temps (le : CC.TempEnv) (index : Fin 16) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (index : Fin 16) : CC.TempEnv :=
   X86QwordSource.temps (destinationTemps le index)
 
-def inputs : List CC.Ident := [X86_program_profile_bpf.___x86_bind, X86_program_profile_bpf._dst,
+noncomputable def inputs : List CC.Ident := [X86_program_profile_bpf.___x86_bind, X86_program_profile_bpf._dst,
   X86_program_profile_bpf.___x86_l_alu, X86_program_profile_bpf.___x86_l_width__1,
   X86_program_profile_bpf.___x86_l_result, X86_program_profile_bpf.___x86_l_dst_shift,
   X86_program_profile_bpf.___x86_l_src_shift]

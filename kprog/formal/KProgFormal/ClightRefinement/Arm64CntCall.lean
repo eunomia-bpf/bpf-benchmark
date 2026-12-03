@@ -10,7 +10,7 @@ open Arm64ProducerRegisterStorage Arm64RegisterStorageFrontier
 open Arm64ProgramEntryAllocation (world)
 open Arm64ProgramEntryCntCall (arguments initialTemps entry_valid)
 
-def allocatedStorage {initial before : CC.Mem} {entry : HeaderLocal initial}
+noncomputable def allocatedStorage {initial before : CC.Mem} {entry : HeaderLocal initial}
     (old : Storage initial before entry) : Storage initial (Arm64Nop.allocation world before).2 entry :=
   old.frame (Arm64Nop.entry_frame world before)
 

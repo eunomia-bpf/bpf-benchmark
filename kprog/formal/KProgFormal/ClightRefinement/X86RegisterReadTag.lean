@@ -8,10 +8,10 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_register_read_tag_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def materialize : CC.Stmt := by
+private noncomputable def materialize : CC.Stmt := by
   run_tac cachePart (← `(match X86RegisterReadValue.afterValue with
     | .Ssequence first _ => first | _ => .Sskip))
-def lanes : CC.Stmt := by
+noncomputable def lanes : CC.Stmt := by
   run_tac cachePart (← `(match X86RegisterReadValue.afterValue with
     | .Ssequence _ rest => rest | _ => .Sskip))
 
@@ -34,7 +34,7 @@ private theorem code_bound : ∀ index : Fin 16,
     ((X86RegisterReadValue.registerByte index).setWidth 64).ult (16#64) = true := by
   decide +kernel
 
-def tagTemps (le : CC.TempEnv) (index : Fin 16) (block : CC.Block)
+noncomputable def tagTemps (le : CC.TempEnv) (index : Fin 16) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (tag : BitVec 8) : CC.TempEnv :=
   ((((le.set X86_program_profile_bpf.___x86_tag_reg
     (.Vlong ((X86RegisterReadValue.registerByte index).setWidth 64))).set

@@ -10,7 +10,7 @@ private structure Parts where
   compared : CC.Stmt
   saved : CC.Stmt
 
-private def parts : Parts :=
+private noncomputable def parts : Parts :=
   match X86QwordSelection.selected with
   | .Sifthenelse condition active (.Ssequence (.Ssequence call compared) saved) =>
     ⟨condition, active, call, compared, saved⟩
@@ -22,20 +22,20 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_qword_destination_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def condition : CC.Expr := by run_tac cachePart (← `(parts.condition))
-private def active : CC.Stmt := by run_tac cachePart (← `(parts.active))
-private def tagCall : CC.Stmt := by run_tac cachePart (← `(parts.call))
-def compared : CC.Stmt := by run_tac cachePart (← `(parts.compared))
-def saved : CC.Stmt := by run_tac cachePart (← `(parts.saved))
+private noncomputable def condition : CC.Expr := by run_tac cachePart (← `(parts.condition))
+private noncomputable def active : CC.Stmt := by run_tac cachePart (← `(parts.active))
+private noncomputable def tagCall : CC.Stmt := by run_tac cachePart (← `(parts.call))
+noncomputable def compared : CC.Stmt := by run_tac cachePart (← `(parts.compared))
+noncomputable def saved : CC.Stmt := by run_tac cachePart (← `(parts.saved))
 
 /-- The second tag call is the original source's scalar-tag fallback. -/
 theorem source : X86QwordSelection.selected = .Sifthenelse condition active
     (.Ssequence (.Ssequence tagCall compared) saved) := rfl
 
-def temps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
   le.set X86_program_profile_bpf._t'133 (.Vint (0#32))
 
-def continuation (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq compared (.Kseq saved (.Kseq X86QwordSelection.fourth
     (.Kseq X86QwordSelection.fifth (.Kseq X86QwordSelection.gate k))))
 

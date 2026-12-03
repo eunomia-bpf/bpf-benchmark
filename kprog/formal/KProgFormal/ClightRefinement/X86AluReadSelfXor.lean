@@ -7,7 +7,7 @@ private structure Pieces where
   lane : CC.Stmt
   selection : CC.Stmt
 
-private def pieces : Pieces :=
+private noncomputable def pieces : Pieces :=
   match X86AluDecode.operandReads with
   | .Ssequence (.Ssequence (.Ssequence operation lane) selection) _ =>
       ⟨operation, lane, selection⟩
@@ -19,15 +19,15 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_alu_self_xor_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-def operationGate : CC.Stmt := by run_tac cachePart (← `(pieces.operation))
-def laneGate : CC.Stmt := by run_tac cachePart (← `(pieces.lane))
-def selection : CC.Stmt := by run_tac cachePart (← `(pieces.selection))
+noncomputable def operationGate : CC.Stmt := by run_tac cachePart (← `(pieces.operation))
+noncomputable def laneGate : CC.Stmt := by run_tac cachePart (← `(pieces.lane))
+noncomputable def selection : CC.Stmt := by run_tac cachePart (← `(pieces.selection))
 
 theorem source : X86AluDecode.operandReads =
     .Ssequence (.Ssequence (.Ssequence operationGate laneGate) selection)
       X86ShiftLeftRoute.dispatch := rfl
 
-def temps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'4 (.Vint (1#32))).set X86_program_profile_bpf._t'5 (.Vint (1#32))
 
 /-- The actual XOR/same-register/same-lane shortcut reaches the original

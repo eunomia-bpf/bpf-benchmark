@@ -12,17 +12,17 @@ private structure Parts where
   body : CC.Stmt
   increment : CC.Stmt
   frame : CC.Stmt
-private def parts : Parts :=
+private noncomputable def parts : Parts :=
   match X86RegisterWriteRspRelease.increasing with
   | .Ssequence (.Ssequence _ (.Sloop body increment)) frame => ⟨body, increment, frame⟩
   | _ => ⟨.Sskip, .Sskip, .Sskip⟩
 
-def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
-private def increment : CC.Stmt := by run_tac cachePart (← `(parts.increment))
-def frameCall : CC.Stmt := by run_tac cachePart (← `(parts.frame))
-private def guard : CC.Stmt := by
+noncomputable def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
+private noncomputable def increment : CC.Stmt := by run_tac cachePart (← `(parts.increment))
+noncomputable def frameCall : CC.Stmt := by run_tac cachePart (← `(parts.frame))
+private noncomputable def guard : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence guard _ => guard | _ => .Sskip))
-private def offset : CC.Stmt := by
+private noncomputable def offset : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence _ (.Ssequence offset _) => offset | _ => .Sskip))
 
 /-- Both backedges and final frame call are the original source continuation. -/
@@ -30,7 +30,7 @@ theorem source (k : CC.Cont) :
     X86RegisterWriteRspReleaseLoop.loopContinuation k = .Kloop1 body increment (.Kseq frameCall k) ∧
     body = .Ssequence guard (.Ssequence offset X86RegisterWriteRspReleaseLoop.iteration) := ⟨rfl, rfl⟩
 
-def temps (le : CC.TempEnv) (slot : Fin 6) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (slot : Fin 6) : CC.TempEnv :=
   le.set X86_program_profile_bpf.___x86_release_off__5 (.Vlong (X86RegisterWriteRspReleaseSelect.offset slot))
 
 private theorem increased : ∀ slot : Fin 6,

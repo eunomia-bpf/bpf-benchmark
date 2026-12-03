@@ -11,8 +11,8 @@ private structure Pieces where
   dword : CC.Stmt
   qword : CC.Stmt
 
-private def pieces : Pieces :=
-  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 with
+private noncomputable def pieces : Pieces :=
+  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with
   | .Ssequence first (.Sifthenelse firstTest word
       (.Ssequence second (.Sifthenelse secondTest dword qword))) =>
       ⟨first, firstTest, word, second, secondTest, dword, qword⟩
@@ -25,17 +25,17 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_full_width_storage_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def first : CC.Stmt := by run_tac cachePart (← `(pieces.first))
-private def firstTest : CC.Expr := by run_tac cachePart (← `(pieces.firstTest))
-private def word : CC.Stmt := by run_tac cachePart (← `(pieces.word))
-private def second : CC.Stmt := by run_tac cachePart (← `(pieces.second))
-private def secondTest : CC.Expr := by run_tac cachePart (← `(pieces.secondTest))
-def dword : CC.Stmt := by run_tac cachePart (← `(pieces.dword))
-def qword : CC.Stmt := by run_tac cachePart (← `(pieces.qword))
+private noncomputable def first : CC.Stmt := by run_tac cachePart (← `(pieces.first))
+private noncomputable def firstTest : CC.Expr := by run_tac cachePart (← `(pieces.firstTest))
+private noncomputable def word : CC.Stmt := by run_tac cachePart (← `(pieces.word))
+private noncomputable def second : CC.Stmt := by run_tac cachePart (← `(pieces.second))
+private noncomputable def secondTest : CC.Expr := by run_tac cachePart (← `(pieces.secondTest))
+noncomputable def dword : CC.Stmt := by run_tac cachePart (← `(pieces.dword))
+noncomputable def qword : CC.Stmt := by run_tac cachePart (← `(pieces.qword))
 
 /-- The complete original branch identity binds both leaves to the exported
 production handler; source shape changes invalidate this proof. -/
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 =
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 =
     .Ssequence first (.Sifthenelse firstTest word
       (.Ssequence second (.Sifthenelse secondTest dword qword))) := rfl
 
@@ -46,7 +46,7 @@ private theorem set_twice (id : CC.Ident) (value : CC.Val) (le : CC.TempEnv) :
   | xO id ih => cases le <;> simp [CC.PTree.set, ih]
   | xI id ih => cases le <;> simp [CC.PTree.set, ih]
 
-def selectionTemps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
+noncomputable def selectionTemps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
   let code := X86ShiftWriteback.widthClass (if narrow then .d else .q)
   (le.set X86_program_profile_bpf._t'111 (.Vint code)).set
     X86_program_profile_bpf._t'110 (.Vint code)
@@ -58,7 +58,7 @@ theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =
       some (X86ShiftLeft.argument (if narrow then .d else .q))) :
     InternalRun ge 26
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 k e le memory)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le memory)
       (.State function (if narrow then dword else qword) k e (selectionTemps le narrow) memory) := by
   rw [source]
   cases narrow <;> apply internalRun_of_steps
@@ -77,7 +77,7 @@ theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
 def result (narrow : Bool) (value : BitVec 64) : BitVec 64 :=
   if narrow then X86.Value.trunc .d value else value
 
-def temps (le : CC.TempEnv) (narrow : Bool) (value : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (narrow : Bool) (value : BitVec 64) : CC.TempEnv :=
   let ready := if narrow then le.set X86_program_profile_bpf.___x86_wr_next__2
     (.Vlong (result narrow value)) else le
   ready.set X86_program_profile_bpf.___x86_wr_cell_tag__2 (.Vint (0#32))
@@ -189,7 +189,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (permission : CC.Mem.validAccess memory CC.Mptr block 0 .Writable = true) :
     ∃ after, CC.Mem.store CC.Mptr memory block 0 (.Vlong (result narrow value)) = some after ∧
       InternalRun ge (26 + (if narrow then 10 else 7))
-        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106 k e le memory)
+        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le memory)
         (.State function .Sskip k e (temps (selectionTemps le narrow) narrow value) after) ∧
       CC.Mem.load CC.Mptr after block 0 = some (.Vlong (result narrow value)) ∧
       after.access = memory.access ∧ after.nextblock = memory.nextblock ∧

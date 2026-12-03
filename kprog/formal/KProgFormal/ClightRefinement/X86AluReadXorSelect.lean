@@ -59,7 +59,7 @@ theorem different_registers (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
       CC.Eapp, CC.E0]
   all_goals rfl
 
-def differentLaneTemps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def differentLaneTemps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'4 (.Vint (1#32))).set X86_program_profile_bpf._t'5 (.Vint (0#32))
 
 /-- For equal registers, unequal lane bytes make the real second test

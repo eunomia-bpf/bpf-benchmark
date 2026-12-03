@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.X86AluLogicResultEntry
 
 namespace KProgFormal.ClightRefinement.X86AluLogicInputs
 
-def temps (binding op imm : CC.Val) (dst src : Fin 16) (flags width : BitVec 8)
+noncomputable def temps (binding op imm : CC.Val) (dst src : Fin 16) (flags width : BitVec 8)
     (aux : BitVec 32) (size : X86.Size) (isAnd : Bool) (left right : BitVec 64) : CC.TempEnv :=
   let initial := X86RegisterView.writerInitialTemps binding op
     (X86Width.argument (X86RegisterReadValue.registerByte dst))

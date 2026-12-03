@@ -9,7 +9,7 @@ private structure Pieces where
   value : CC.Stmt
   rest : CC.Stmt
 
-private def pieces : Pieces :=
+private noncomputable def pieces : Pieces :=
   match X86RegisterReadEntry.afterWidth with
   | .Ssequence shift (.Ssequence (.Ssequence pointer save) (.Ssequence value rest)) =>
       ⟨shift, pointer, save, value, rest⟩
@@ -21,11 +21,11 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_register_read_value_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def shiftSet : CC.Stmt := by run_tac cachePart (← `(pieces.shift))
-private def pointerRead : CC.Stmt := by run_tac cachePart (← `(pieces.pointer))
-private def pointerSave : CC.Stmt := by run_tac cachePart (← `(pieces.save))
-private def valueSet : CC.Stmt := by run_tac cachePart (← `(pieces.value))
-def afterValue : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
+private noncomputable def shiftSet : CC.Stmt := by run_tac cachePart (← `(pieces.shift))
+private noncomputable def pointerRead : CC.Stmt := by run_tac cachePart (← `(pieces.pointer))
+private noncomputable def pointerSave : CC.Stmt := by run_tac cachePart (← `(pieces.save))
+private noncomputable def valueSet : CC.Stmt := by run_tac cachePart (← `(pieces.value))
+noncomputable def afterValue : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
 
 /-- Original shift narrowing, selected cell-pointer read and scalar casts. -/
 theorem source : X86RegisterReadEntry.afterWidth =
@@ -43,7 +43,7 @@ structure Layout (ge : CC.CGenv) : Prop where
   cell : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell =
     some X86RegisterLayout.cellRecord
 
-private def gprMembers : List CC.Member := by
+private noncomputable def gprMembers : List CC.Member := by
   run_tac cachePart (← `(X86RegisterLayout.gprRecord.co_members))
 
 private theorem add_zero (offset : CC.Integers.Ptrofs) :
@@ -95,7 +95,7 @@ private theorem below_sixteen (index : Fin 16) :
     decide_eq_true_eq]
   omega
 
-def rawTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Block)
+noncomputable def rawTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (value : CC.Val) : CC.TempEnv :=
   (((((le.set X86_program_profile_bpf.___x86_rd_shift (X86Width.argument shift)).set
     X86_program_profile_bpf._t'13 (.Vptr block offset)).set
@@ -104,7 +104,7 @@ def rawTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Block)
     X86_program_profile_bpf.___x86_rd_ptr value).set
     X86_program_profile_bpf.___x86_rd_value value
 
-def valueTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Block)
+noncomputable def valueTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (value : BitVec 64) : CC.TempEnv :=
   (((((le.set X86_program_profile_bpf.___x86_rd_shift (X86Width.argument shift)).set
     X86_program_profile_bpf._t'13 (.Vptr block offset)).set

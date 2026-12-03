@@ -23,7 +23,7 @@ theorem call (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))
     (current : CC.Mem.load CC.Mptr memory cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong offset))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong nativeBase)) :
     InternalRun ge (length size)

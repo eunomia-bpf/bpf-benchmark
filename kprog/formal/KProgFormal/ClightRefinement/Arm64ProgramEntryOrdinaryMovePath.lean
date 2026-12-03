@@ -21,7 +21,7 @@ private theorem source : Arm64ProgramEntryPointerWrites.afterFirst =
 private theorem mark_source : markSet =
     .Sset Arm64ProgramFixture._t'163 (Arm64ProgramEntryBody.contextExpr 0) := rfl
 
-def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (mark : BitVec 32) : CC.Cont :=
+noncomputable def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (mark : BitVec 32) : CC.Cont :=
   .Kcall none Arm64ProgramFixture.f_arm64_execute_compile (allocation initial).1
     (Arm64ProgramEntryOrdinaryMoves.markTemps le mark) (.Kseq Arm64ProgramEntryOrdinaryMoves.afterFirst k)
 

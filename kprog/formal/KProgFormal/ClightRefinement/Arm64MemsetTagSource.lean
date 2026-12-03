@@ -105,7 +105,7 @@ private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
     · simp only [CC.Integers.Int64.unsigned,CC.Integers.MI.unsigned,BitVec.ofInt_natCast]
       rfl
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧

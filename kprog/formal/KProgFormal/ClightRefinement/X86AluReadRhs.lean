@@ -8,17 +8,17 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_alu_rhs_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def assignRhs : CC.Stmt := by
+private noncomputable def assignRhs : CC.Stmt := by
   run_tac cachePart (← `(match X86AluReadSite.rhsRead with
     | .Ssequence _ assign => assign | _ => .Sskip))
 
-private def bindingType : CC.Ty :=
+private noncomputable def bindingType : CC.Ty :=
   CC.tptr (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-private def readerTypes : List CC.Ty := [bindingType, CC.tulong, CC.tulong, CC.tulong]
-private def readerExpression : CC.Expr :=
+private noncomputable def readerTypes : List CC.Ty := [bindingType, CC.tulong, CC.tulong, CC.tulong]
+private noncomputable def readerExpression : CC.Expr :=
   .Evar X86_program_profile_bpf._x86_sim_inline_read_reg
     (.Tfunction readerTypes CC.tulong CC.cc_default)
-private def expressions : List CC.Expr :=
+private noncomputable def expressions : List CC.Expr :=
   [.Etempvar X86_program_profile_bpf.___x86_bind bindingType,
     .Etempvar X86_program_profile_bpf._src CC.tuchar,
     .Etempvar X86_program_profile_bpf.___x86_l_width__1 CC.tuchar,
@@ -28,7 +28,7 @@ private def expressions : List CC.Expr :=
 theorem source : X86AluReadSite.rhsRead =
     .Ssequence (.Scall (some X86_program_profile_bpf._t'3) readerExpression expressions) assignRhs := rfl
 
-def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'3) function e le (.Kseq assignRhs k)
 
 private theorem pointer_cast (m : CC.Mem) (block : CC.Block) (offset : CC.Integers.Ptrofs) :
@@ -76,7 +76,7 @@ theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.Tem
     exact helper.2
   · rfl
 
-def temps (le : CC.TempEnv) (value : CC.Val) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (value : CC.Val) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'3 value).set X86_program_profile_bpf.___x86_l_rhs value
 
 /-- The real RHS return, original assignment and sequence exit reach the

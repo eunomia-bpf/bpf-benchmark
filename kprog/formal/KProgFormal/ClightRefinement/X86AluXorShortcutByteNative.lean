@@ -72,7 +72,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (boundary : CC.isCallCont k = true) :
     let native := Reference.X86.step (.logic .w8 .xor (.register slice) (.register slice) nextPc) state
     ∃ final, InternalRun ge (77 +
-      (X86LogicFlagStage.length .b + 169 + 5))
+      (X86LogicFlagStage.length .b + 172 + 5))
       (.Callstate (.Internal X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG)
         [.Vptr bindingBlock 0, op, X86Width.argument (X86RegisterReadValue.registerByte slice.reg),
           X86Width.argument (X86RegisterReadValue.registerByte slice.reg), X86Width.argument flags,

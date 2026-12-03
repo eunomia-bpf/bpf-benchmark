@@ -84,7 +84,7 @@ private theorem globals_nonvolatile (ge : CC.Genv CC.FunDef CC.Ty)
     exact ih (CC.Genv.addGlobal ge row) (add_nonvolatile ge row prior (entries row (by simp)))
       (fun entry present => entries entry (by simp only [List.mem_cons]; exact .inr present))
 
-private def symbols := CC.Genv.addGlobals
+private noncomputable def symbols := CC.Genv.addGlobals
   (CC.Genv.emptyGenv Arm64ProgramEntryLinked.program.prog_public)
   Arm64ProgramEntryLinked.program.prog_defs
 
@@ -102,7 +102,7 @@ theorem nonvolatile (b : CC.Block) : world.genv_genv.toSenv.block_is_volatile b 
       simp only [CC.Genv.blockIsVolatile,CC.Genv.findVarInfo,CC.Genv.findDef,CC.Genv.emptyGenv,CC.PTree.gempty])
     (fun row present => of_decide_eq_true (List.all_eq_true.mp checked row present)) b
 
-private def entryComposite : CC.Composite :=
+private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 
 private theorem layout :

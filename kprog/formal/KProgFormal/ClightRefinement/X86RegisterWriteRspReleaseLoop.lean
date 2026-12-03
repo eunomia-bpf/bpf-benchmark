@@ -14,21 +14,21 @@ private structure Parts where
   advance : CC.Stmt
   frame : CC.Stmt
 
-private def parts : Parts :=
+private noncomputable def parts : Parts :=
   match X86RegisterWriteRspRelease.increasing with
   | .Ssequence (.Ssequence initial (.Sloop body advance)) frame =>
       ⟨initial, body, advance, frame⟩
   | _ => ⟨.Sskip, .Sskip, .Sskip, .Sskip⟩
 
-private def initial : CC.Stmt := by run_tac cachePart (← `(parts.initial))
-private def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
-private def advance : CC.Stmt := by run_tac cachePart (← `(parts.advance))
-private def frame : CC.Stmt := by run_tac cachePart (← `(parts.frame))
-private def guard : CC.Stmt := by
+private noncomputable def initial : CC.Stmt := by run_tac cachePart (← `(parts.initial))
+private noncomputable def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
+private noncomputable def advance : CC.Stmt := by run_tac cachePart (← `(parts.advance))
+private noncomputable def frame : CC.Stmt := by run_tac cachePart (← `(parts.frame))
+private noncomputable def guard : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence guard _ => guard | _ => .Sskip))
-private def offset : CC.Stmt := by
+private noncomputable def offset : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence _ (.Ssequence offset _) => offset | _ => .Sskip))
-def iteration : CC.Stmt := by
+noncomputable def iteration : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence _ (.Ssequence _ iteration) => iteration | _ => .Sskip))
 
 /-- The original loop, all word/byte arms and frame-value call are retained. -/
@@ -37,9 +37,9 @@ theorem source : X86RegisterWriteRspRelease.increasing =
 
 private theorem body_source : body = .Ssequence guard (.Ssequence offset iteration) := rfl
 
-def loopContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body advance (.Kseq frame k)
+noncomputable def loopContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body advance (.Kseq frame k)
 
-def temps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (0#32))).set
     X86_program_profile_bpf.___x86_release_off__5 (.Vlong (0#64 - 48#64))
 

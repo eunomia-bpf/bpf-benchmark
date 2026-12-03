@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.X86AluReadXorSelect
 
 namespace KProgFormal.ClightRefinement.X86AluReadXorOperands
 
-def selectedTemps (le : CC.TempEnv) (dst src : Fin 16) : CC.TempEnv :=
+noncomputable def selectedTemps (le : CC.TempEnv) (dst src : Fin 16) : CC.TempEnv :=
   if dst = src then X86AluReadXorSelect.differentLaneTemps le else X86AluReadSite.selectedTemps le
 
 private theorem selected_get (le : CC.TempEnv) (dst src : Fin 16) (query : CC.Ident)
@@ -16,7 +16,7 @@ private theorem register_code_injective : ∀ dst src : Fin 16,
     X86RegisterReadValue.registerByte dst = X86RegisterReadValue.registerByte src → dst = src := by
   decide +kernel
 
-def temps (le : CC.TempEnv) (dst src : Fin 16) (left right : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (dst src : Fin 16) (left right : BitVec 64) : CC.TempEnv :=
   X86AluReadTail.temps (selectedTemps le dst src) left right
 
 /-- Both non-shortcut XOR cases execute the original gates, both complete

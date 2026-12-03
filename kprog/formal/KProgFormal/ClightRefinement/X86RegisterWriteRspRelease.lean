@@ -8,36 +8,36 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_rsp_release_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def release : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 with
+private noncomputable def release : CC.Stmt := by
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 with
     | .Ssequence _ (.Ssequence _ (.Ssequence _ release)) => release | _ => .Sskip))
 
-private def gate : CC.Expr := by
+private noncomputable def gate : CC.Expr := by
   run_tac cachePart (← `(match release with | .Sifthenelse test _ _ => test | _ => .Econst_int 0 CC.tint))
-private def body : CC.Stmt := by
+private noncomputable def body : CC.Stmt := by
   run_tac cachePart (← `(match release with | .Sifthenelse _ (.Sloop body _) _ => body | _ => .Sskip))
 private theorem release_source : release = .Sifthenelse gate (.Sloop body .Sbreak) .Sskip := rfl
-private def saveOld : CC.Stmt := by
+private noncomputable def saveOld : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence save _ => save | _ => .Sskip))
-private def reads : CC.Stmt := by
+private noncomputable def reads : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence _ (.Ssequence reads _) => reads | _ => .Sskip))
-private def choice : CC.Stmt := by
+private noncomputable def choice : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence _ (.Ssequence _ choice) => choice | _ => .Sskip))
 private theorem body_source : body = .Ssequence saveOld (.Ssequence reads choice) := rfl
-private def readCells : CC.Stmt := by
+private noncomputable def readCells : CC.Stmt := by
   run_tac cachePart (← `(match reads with | .Ssequence first _ => first | _ => .Sskip))
-private def readNew : CC.Stmt := by
+private noncomputable def readNew : CC.Stmt := by
   run_tac cachePart (← `(match reads with | .Ssequence _ (.Ssequence next _) => next | _ => .Sskip))
-private def saveNew : CC.Stmt := by
+private noncomputable def saveNew : CC.Stmt := by
   run_tac cachePart (← `(match reads with | .Ssequence _ (.Ssequence _ next) => next | _ => .Sskip))
 private theorem reads_source : reads = .Ssequence readCells (.Ssequence readNew saveNew) := rfl
-private def test : CC.Expr := by
+private noncomputable def test : CC.Expr := by
   run_tac cachePart (← `(match choice with | .Sifthenelse test _ _ => test | _ => .Econst_int 0 CC.tint))
-private def growing : CC.Stmt := by
+private noncomputable def growing : CC.Stmt := by
   run_tac cachePart (← `(match choice with | .Sifthenelse _ yes _ => yes | _ => .Sskip))
 private theorem choice_source : choice = .Sifthenelse test growing .Sskip := rfl
 
-def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
+noncomputable def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
     (old next : BitVec 64) : CC.TempEnv :=
   (((le.set X86_program_profile_bpf.___x86_release_old__5 (.Vlong old)).set
     X86_program_profile_bpf._t'143 (.Vptr cellsBlock cellsOffset)).set
@@ -45,9 +45,9 @@ def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.P
     X86_program_profile_bpf.___x86_release_new__5 (.Vlong next)
 
 /-- Original increasing-SP branch and its unchanged enclosing release loop. -/
-def increasing : CC.Stmt := growing
+noncomputable def increasing : CC.Stmt := growing
 
-def releaseContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
+noncomputable def releaseContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
 
 private theorem to_choice (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)

@@ -4,7 +4,7 @@ namespace KProgFormal.ClightRefinement.X86RegisterTagSite
 
 /-- Shared spelling of the original register-tag call sites; each selector
 source identity binds its actual call to this statement. -/
-def statement (target register : CC.Ident) : CC.Stmt :=
+noncomputable def statement (target register : CC.Ident) : CC.Stmt :=
   .Scall (some target)
     (.Evar X86_program_profile_bpf._x86_sim_inline_reg_tag
       (.Tfunction [CC.tptr (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr),

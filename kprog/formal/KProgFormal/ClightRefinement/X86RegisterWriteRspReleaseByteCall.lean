@@ -9,13 +9,13 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_release_byte_call_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def afterProvider : CC.Stmt := by
+private noncomputable def afterProvider : CC.Stmt := by
   run_tac cachePart (← `(match X86RegisterWriteRspReleaseByteLoop.providerArm with
     | .Ssequence _ rest => rest | _ => .Sskip))
 
-private def bindingMembers : List CC.Member := by
+private noncomputable def bindingMembers : List CC.Member := by
   run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
-private def stackMembers : List CC.Member := by
+private noncomputable def stackMembers : List CC.Member := by
   run_tac cachePart (← `(stackRecord.co_members))
 
 private theorem stack_offset (ce : CC.CompositeEnv) :
@@ -53,10 +53,10 @@ private theorem byte_again (value : BitVec 8) :
   change value.setWidth 32 &&& (BitVec.allOnes 8).setWidth 32 = value.setWidth 32
   rw [← BitVec.setWidth_and, BitVec.and_allOnes]
 
-def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'114) function e le (.Kseq afterProvider k)
 
-def temps (le : CC.TempEnv) (value : BitVec 64) (stack : CC.Block) (base : CC.Integers.Ptrofs) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (value : BitVec 64) (stack : CC.Block) (base : CC.Integers.Ptrofs) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'114 (.Vlong value)).set X86_program_profile_bpf._t'141 (.Vptr stack base)
 
 def address (base : CC.Integers.Ptrofs) (slot : Fin 6) (lane : Fin 8) : CC.Integers.Ptrofs :=

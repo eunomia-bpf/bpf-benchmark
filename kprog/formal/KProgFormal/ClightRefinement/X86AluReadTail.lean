@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86AluReadTail
 def length (size : X86.Size) : Nat :=
   X86RegisterReadScalar.length size + 4 + 2 + X86RegisterReadScalar.length size + 4
 
-def temps (le : CC.TempEnv) (left right : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (left right : BitVec 64) : CC.TempEnv :=
   X86AluReadRhs.temps (X86AluReadSite.lhsTemps le (.Vlong left)) (.Vlong right)
 
 /-- Starting at the actual LHS call state, both complete scalar reader

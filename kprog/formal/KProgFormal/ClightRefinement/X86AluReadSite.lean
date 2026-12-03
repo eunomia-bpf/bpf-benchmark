@@ -9,7 +9,7 @@ private structure Pieces where
   assign : CC.Stmt
   rhs : CC.Stmt
 
-private def pieces : Pieces :=
+private noncomputable def pieces : Pieces :=
   match X86AluDecode.operandReads with
   | .Ssequence (.Ssequence (.Ssequence op lane)
       (.Sifthenelse _ (.Ssequence (.Ssequence call assign) rhs) _)) _ =>
@@ -22,16 +22,16 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_alu_read_site_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def operationGate : CC.Stmt := by run_tac cachePart (← `(pieces.operationGate))
-private def laneGate : CC.Stmt := by run_tac cachePart (← `(pieces.laneGate))
-private def readCall : CC.Stmt := by run_tac cachePart (← `(pieces.call))
-private def assignLhs : CC.Stmt := by run_tac cachePart (← `(pieces.assign))
-def rhsRead : CC.Stmt := by run_tac cachePart (← `(pieces.rhs))
+private noncomputable def operationGate : CC.Stmt := by run_tac cachePart (← `(pieces.operationGate))
+private noncomputable def laneGate : CC.Stmt := by run_tac cachePart (← `(pieces.laneGate))
+private noncomputable def readCall : CC.Stmt := by run_tac cachePart (← `(pieces.call))
+private noncomputable def assignLhs : CC.Stmt := by run_tac cachePart (← `(pieces.assign))
+noncomputable def rhsRead : CC.Stmt := by run_tac cachePart (← `(pieces.rhs))
 
-def readStatements : CC.Stmt :=
+noncomputable def readStatements : CC.Stmt :=
   .Ssequence (.Ssequence readCall assignLhs) rhsRead
 
-private def selectReads : CC.Stmt :=
+private noncomputable def selectReads : CC.Stmt :=
   .Sifthenelse (.Eunop .Onotbool (.Etempvar X86_program_profile_bpf._t'5 CC.tint) CC.tint)
     readStatements .Sskip
 
@@ -40,7 +40,7 @@ theorem source : X86AluDecode.operandReads =
     .Ssequence (.Ssequence (.Ssequence operationGate laneGate) selectReads)
       X86ShiftLeftRoute.dispatch := rfl
 
-def selectedTemps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def selectedTemps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'4 (.Vint 0)).set
     X86_program_profile_bpf._t'5 (.Vint 0)
 
@@ -75,17 +75,17 @@ theorem select_reads (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
       CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
       CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Eapp, CC.E0]
 
-private def bindingType : CC.Ty :=
+private noncomputable def bindingType : CC.Ty :=
   CC.tptr (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
 
-private def readerTypes : List CC.Ty :=
+private noncomputable def readerTypes : List CC.Ty :=
   [bindingType, CC.tulong, CC.tulong, CC.tulong]
 
-private def readerExpression : CC.Expr :=
+private noncomputable def readerExpression : CC.Expr :=
   .Evar X86_program_profile_bpf._x86_sim_inline_read_reg
     (.Tfunction readerTypes CC.tulong CC.cc_default)
 
-private def lhsExpressions : List CC.Expr :=
+private noncomputable def lhsExpressions : List CC.Expr :=
   [.Etempvar X86_program_profile_bpf.___x86_bind bindingType,
     .Etempvar X86_program_profile_bpf._dst CC.tuchar,
     .Etempvar X86_program_profile_bpf.___x86_l_width__1 CC.tuchar,
@@ -166,7 +166,7 @@ theorem lhs_call (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
       (lhs_arguments ge e le m bindingBlock bindingOffset reg width shift
         bindingRead regRead widthRead shiftRead)) callee signature
 
-def callContinuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+noncomputable def callContinuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
     (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'2) function e le
     (.Kseq assignLhs (.Kseq rhsRead k))
@@ -240,7 +240,7 @@ theorem to_first_read (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
       bindingBlock helperBlock bindingOffset reg width shift bindingReady regReady
       widthReady shiftReady helper unshadowed)
 
-def lhsTemps (le : CC.TempEnv) (value : CC.Val) : CC.TempEnv :=
+noncomputable def lhsTemps (le : CC.TempEnv) (value : CC.Val) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'2 value).set
     X86_program_profile_bpf.___x86_l_lhs value
 

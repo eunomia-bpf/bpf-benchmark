@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.X86AluXorInputs
 
 namespace KProgFormal.ClightRefinement.X86AluXorShortcutInputs
 
-def temps (binding op imm : CC.Val) (reg : Fin 16) (flags width : BitVec 8)
+noncomputable def temps (binding op imm : CC.Val) (reg : Fin 16) (flags width : BitVec 8)
     (aux : BitVec 32) : CC.TempEnv :=
   let initial := X86RegisterView.writerInitialTemps binding op
     (X86Width.argument (X86RegisterReadValue.registerByte reg))

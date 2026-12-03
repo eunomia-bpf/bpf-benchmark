@@ -53,32 +53,32 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_nop_dispatch_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-def handler : CC.Function := X86Inline.f_x86_sim_inline_execute
-private def widthCall : CC.Stmt := by
+noncomputable def handler : CC.Function := X86Inline.f_x86_sim_inline_execute
+private noncomputable def widthCall : CC.Stmt := by
   run_tac cachePart (← `(match handler.fn_body with
     | .Sloop (.Ssequence (.Ssequence call _) _) _ => call | _ => .Sskip))
-private def widthSet : CC.Stmt := by
+private noncomputable def widthSet : CC.Stmt := by
   run_tac cachePart (← `(match handler.fn_body with
     | .Sloop (.Ssequence (.Ssequence _ assign) _) _ => assign | _ => .Sskip))
-private def decision : CC.Stmt := by
+private noncomputable def decision : CC.Stmt := by
   run_tac cachePart (← `(match handler.fn_body with
     | .Sloop (.Ssequence _ choose) _ => choose | _ => .Sskip))
-private def nopCall : CC.Stmt := by
+private noncomputable def nopCall : CC.Stmt := by
   run_tac cachePart (← `(match decision with
     | .Sifthenelse _ call _ => call | _ => .Sskip))
-private def other : CC.Stmt := by
+private noncomputable def other : CC.Stmt := by
   run_tac cachePart (← `(match decision with
     | .Sifthenelse _ _ rest => rest | _ => .Sskip))
-private def test : CC.Expr := .Ebinop .Oeq (.Etempvar X86Inline._op CC.tuchar)
+private noncomputable def test : CC.Expr := .Ebinop .Oeq (.Etempvar X86Inline._op CC.tuchar)
   (.Econst_int (0#32) CC.tuint) CC.tint
-private def loopBody : CC.Stmt := .Ssequence (.Ssequence widthCall widthSet) decision
-private def loopCont (k : CC.Cont) : CC.Cont := .Kloop1 loopBody .Sbreak k
+private noncomputable def loopBody : CC.Stmt := .Ssequence (.Ssequence widthCall widthSet) decision
+private noncomputable def loopCont (k : CC.Cont) : CC.Cont := .Kloop1 loopBody .Sbreak k
 
 /-- Original generic dispatch source, including every unselected arm. -/
 theorem source : handler.fn_body = .Sloop loopBody .Sbreak ∧
     decision = .Sifthenelse test nopCall other := by constructor <;> rfl
 
-private def initialTemps (binding : CC.Block) (offset : CC.Integers.Ptrofs)
+private noncomputable def initialTemps (binding : CC.Block) (offset : CC.Integers.Ptrofs)
     (dst src flags : BitVec 8) (aux : BitVec 32) (imm : BitVec 64) : CC.TempEnv :=
   (((((((CC.createUndefTemps handler.fn_temps).set X86Inline.___x86_bind (.Vptr binding offset)).set
     X86Inline._op (.Vint (0#32))).set X86Inline._dst (X86Width.argument dst)).set
@@ -103,9 +103,9 @@ private theorem byte_cast (value : BitVec 8) : value.setWidth 32 &&& (255#32) = 
   change value.setWidth 32 &&& (BitVec.allOnes 8).setWidth 32 = value.setWidth 32
   rw [← BitVec.setWidth_and, BitVec.and_allOnes]
 
-private def widthCont (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def widthCont (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86Inline._t'1) handler CC.emptyEnv le (.Kseq widthSet (.Kseq decision (loopCont k)))
-private def widthTemps (le : CC.TempEnv) (flags : BitVec 8) : CC.TempEnv :=
+private noncomputable def widthTemps (le : CC.TempEnv) (flags : BitVec 8) : CC.TempEnv :=
   (le.set X86Inline._t'1 (X86Width.result flags)).set X86Inline.___x86_dispatch_width (X86Width.result flags)
 
 private theorem width_call (ge : CC.CGenv) (memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
@@ -144,12 +144,12 @@ private structure Core (le : CC.TempEnv) (binding : CC.Block) (offset : CC.Integ
   imm : le.get X86Inline._imm = some (.Vlong imm)
   width : le.get X86Inline.___x86_dispatch_width = some (X86Width.result flags)
 
-private def nopCont (le : CC.TempEnv) (k : CC.Cont) : CC.Cont := .Kcall none handler CC.emptyEnv le (loopCont k)
-private def nopExpression : CC.Expr := by
+private noncomputable def nopCont (le : CC.TempEnv) (k : CC.Cont) : CC.Cont := .Kcall none handler CC.emptyEnv le (loopCont k)
+private noncomputable def nopExpression : CC.Expr := by
   run_tac cachePart (← `(match nopCall with | .Scall _ expression _ => expression | _ => .Econst_int (0#32) CC.tint))
-private def nopExpressions : List CC.Expr := by
+private noncomputable def nopExpressions : List CC.Expr := by
   run_tac cachePart (← `(match nopCall with | .Scall _ _ expressions => expressions | _ => []))
-private def nopTypes : List CC.Ty :=
+private noncomputable def nopTypes : List CC.Ty :=
   [CC.tptr (.Tstruct X86Inline._x86_sim_inline_bindings CC.noattr), CC.tuchar, CC.tuchar,
     CC.tuchar, CC.tuchar, CC.tuint, CC.tulong, CC.tuchar]
 private theorem nop_call_source : nopCall = .Scall none nopExpression nopExpressions := rfl

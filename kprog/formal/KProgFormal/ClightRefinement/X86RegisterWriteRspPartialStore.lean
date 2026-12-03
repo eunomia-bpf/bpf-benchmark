@@ -35,7 +35,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong old))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong nativeBase))
     (permission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true)

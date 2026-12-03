@@ -17,8 +17,8 @@ private structure Parts where
   test : CC.Expr
   provider : CC.Stmt
 
-private def parts : Parts :=
-  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 with
+private noncomputable def parts : Parts :=
+  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 with
   | .Ssequence initial (.Sloop body increment) =>
     match body with
     | .Ssequence guard (.Ssequence decisions (.Sifthenelse test provider .Sskip)) =>
@@ -26,15 +26,15 @@ private def parts : Parts :=
     | _ => ⟨initial, body, increment, .Sskip, .Sskip, .Econst_int 0 CC.tint, .Sskip⟩
   | _ => ⟨.Sskip, .Sskip, .Sskip, .Sskip, .Sskip, .Econst_int 0 CC.tint, .Sskip⟩
 
-private def initial : CC.Stmt := by run_tac cachePart (← `(parts.initial))
-def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
-private def increment : CC.Stmt := by run_tac cachePart (← `(parts.increment))
-private def guard : CC.Stmt := by run_tac cachePart (← `(parts.guard))
-private def decisions : CC.Stmt := by run_tac cachePart (← `(parts.decisions))
-private def test : CC.Expr := by run_tac cachePart (← `(parts.test))
-def providerArm : CC.Stmt := by run_tac cachePart (← `(parts.provider))
+private noncomputable def initial : CC.Stmt := by run_tac cachePart (← `(parts.initial))
+noncomputable def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
+private noncomputable def increment : CC.Stmt := by run_tac cachePart (← `(parts.increment))
+private noncomputable def guard : CC.Stmt := by run_tac cachePart (← `(parts.guard))
+private noncomputable def decisions : CC.Stmt := by run_tac cachePart (← `(parts.decisions))
+private noncomputable def test : CC.Expr := by run_tac cachePart (← `(parts.test))
+noncomputable def providerArm : CC.Stmt := by run_tac cachePart (← `(parts.provider))
 
-def loopContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body increment k
+noncomputable def loopContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body increment k
 
 def laneArg (lane : Fin 8) : BitVec 32 := BitVec.ofNat 32 lane.val
 
@@ -45,16 +45,16 @@ def released (slot : Fin 6) (lane : Fin 8) (old next : BitVec 64) : Bool :=
   CC.Integers.Int64.cmp .Cge (position slot lane) old &&
     CC.Integers.Int64.cmp .Clt (position slot lane) next
 
-def arm (slot : Fin 6) (lane : Fin 8) (old next : BitVec 64) : CC.Stmt :=
+noncomputable def arm (slot : Fin 6) (lane : Fin 8) (old next : BitVec 64) : CC.Stmt :=
   if released slot lane old next then providerArm else .Sskip
 
-def temps (le : CC.TempEnv) (slot : Fin 6) (lane : Fin 8) (old next : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (slot : Fin 6) (lane : Fin 8) (old next : BitVec 64) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'115
     (CC.Val.ofBool (CC.Integers.Int64.cmp .Cge (position slot lane) old))).set
     X86_program_profile_bpf._t'116 (CC.Val.ofBool (released slot lane old next))
 
 /-- The original byte loop retains both source guard paths and kind-6 arm. -/
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 =
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 =
     .Ssequence initial (.Sloop body increment) ∧
     body = .Ssequence guard (.Ssequence decisions (.Sifthenelse test providerArm .Sskip)) := ⟨rfl, rfl⟩
 
@@ -62,7 +62,7 @@ theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 =
 theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
     (k : CC.Cont) (memory : CC.Mem) :
     InternalRun ge 4
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 k e le memory)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory)
       (.State function body (loopContinuation k) e
         (le.set X86_program_profile_bpf.___x86_release_lane__5 (.Vint (0#32))) memory) := by
   rw [source.1]

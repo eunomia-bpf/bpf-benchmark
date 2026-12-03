@@ -3,13 +3,13 @@ import KProgFormal.ClightRefinement.X86RegisterWriteRspWord
 
 namespace KProgFormal.ClightRefinement.X86RegisterWriteRspPartial
 
-def leaf (isWord : Bool) : CC.Stmt :=
-  if isWord then X86WordStorage.word else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_105
+noncomputable def leaf (isWord : Bool) : CC.Stmt :=
+  if isWord then X86WordStorage.word else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108
 
-def suffix (isWord : Bool) : CC.Stmt :=
+noncomputable def suffix (isWord : Bool) : CC.Stmt :=
   if isWord then X86RegisterWriteRspWord.afterMaterialize else X86RegisterWriteRspByte.afterMaterialize
 
-def temps (isWord : Bool) (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)
+noncomputable def temps (isWord : Bool) (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)
     (value nativeBase : BitVec 64) : CC.TempEnv :=
   if isWord then X86RegisterWriteRspWord.temps le baseBlock baseOffset value nativeBase
   else X86RegisterWriteRspByte.temps le baseBlock baseOffset value nativeBase
@@ -27,7 +27,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
       some (.Vlong nativeBase))
     (permission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true) :

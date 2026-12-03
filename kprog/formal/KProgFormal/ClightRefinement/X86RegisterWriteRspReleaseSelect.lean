@@ -8,15 +8,15 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_x86_release_select_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
-private def oldTest : CC.Expr := by
+private noncomputable def oldTest : CC.Expr := by
   run_tac cachePart (← `(match X86RegisterWriteRspReleaseLoop.iteration with
     | .Ssequence (.Ssequence _ (.Sifthenelse test _ _)) _ => test
     | _ => .Econst_int 0 CC.tint))
-private def zero : CC.Stmt := by
+private noncomputable def zero : CC.Stmt := by
   run_tac cachePart (← `(match X86RegisterWriteRspReleaseLoop.iteration with
     | .Ssequence (.Ssequence _ (.Sifthenelse _ _ zero)) _ => zero
     | _ => .Sskip))
-private def nextTest : CC.Expr := by
+private noncomputable def nextTest : CC.Expr := by
   run_tac cachePart (← `(match X86RegisterWriteRspReleaseLoop.iteration with
     | .Ssequence _ (.Sifthenelse test _ _) => test
     | _ => .Econst_int 0 CC.tint))
@@ -24,10 +24,10 @@ private def nextTest : CC.Expr := by
 /-- The original short-circuit decisions retain the whole-word and byte arms. -/
 theorem source : X86RegisterWriteRspReleaseLoop.iteration =
     .Ssequence
-      (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108
-        (.Sifthenelse oldTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 zero))
-      (.Sifthenelse nextTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
-        X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111) := rfl
+      (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111
+        (.Sifthenelse oldTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 zero))
+      (.Sifthenelse nextTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113
+        X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114) := rfl
 
 def index (slot : Fin 6) : BitVec 32 := BitVec.ofNat 32 (8 * slot.val)
 def offset (slot : Fin 6) : BitVec 64 := (index slot).setWidth 64 - 48#64
@@ -36,11 +36,11 @@ def whole (slot : Fin 6) (old next : BitVec 64) : Bool :=
   CC.Integers.Int64.cmp .Cge (offset slot) old &&
     CC.Integers.Int64.cmp .Cle (offset slot + 8#64) next
 
-def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt :=
-  if whole slot old next then X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
-  else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111
+noncomputable def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt :=
+  if whole slot old next then X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113
+  else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114
 
-def temps (le : CC.TempEnv) (slot : Fin 6) (old next : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (slot : Fin 6) (old next : BitVec 64) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'117
     (CC.Val.ofBool (CC.Integers.Int64.cmp .Cge (offset slot) old))).set
     X86_program_profile_bpf._t'118 (CC.Val.ofBool (whole slot old next))
@@ -68,8 +68,8 @@ theorem choose (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     cases last : CC.Integers.Int64.cmp .Cle (offset slot + 8#64) next <;>
     apply internalRun_of_steps
   all_goals simp +decide only [steps, InternalPath, InternalState,
-    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108,
-    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109,
+    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111,
+    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112,
     oldTest, nextTest, zero, arm, whole, temps, CC.doStep, CC.doEvalExpr, CC.typeof,
     observedIndex, observedOffset, observedOld, observedNext,
     CC.PTree.gss, CC.PTree.gso,

@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.X86QwordDestination
 
 namespace KProgFormal.ClightRefinement.X86QwordDestinationScalar
 
-def temps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
   (((le.set X86_program_profile_bpf._t'131 (.Vint (0#32))).set
     X86_program_profile_bpf._t'131 (.Vint (0#32))).set
     X86_program_profile_bpf._t'136 (.Vint (0#32))).set
