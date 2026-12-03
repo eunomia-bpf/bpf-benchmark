@@ -1,0 +1,37 @@
+{
+  "2436211": {
+    "post": "post-EFJCpH",
+    "stage": "pre-PEI",
+    "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe11/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe11/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe11/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/cache/.build-6bb00d82ce387bcd12fa05ed9d48f4c6c7e13bcd2a88e56bfc4d0856472aaf87-jtxial7s/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/cache/.build-6bb00d82ce387bcd12fa05ed9d48f4c6c7e13bcd2a88e56bfc4d0856472aaf87-jtxial7s/generated/trusted_x86.bpf.before.mir ",
+    "first_seen": 1796311398.6932826,
+    "last_seen": 1796311603.89789
+  },
+  "2441871": {
+    "post": "post-FSFcR6",
+    "stage": "other",
+    "command": "/var/tmp/kprog-worktrees/kprog-xframe11/runner/build-llvmbpf/native_loader/packet-bounds /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6/cache/.build-eb6708a5ba9c029c98c7ded8bbf978a2d83623789832f40f1185de9f718d580f-ez6b8jhj/generated/trusted_x86.bpf.bounds-input.bc -o /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6/cache/.build-eb6708a5ba9c029c98c7ded8bbf978a2d83623789832f40f1185de9f718d580f-ez6b8jhj/generated/trusted_x86.bpf.bounds.bc ",
+    "first_seen": 1796311398.6932926,
+    "last_seen": 1796311458.7544985
+  },
+  "2445066": {
+    "post": "post-FSFcR6",
+    "stage": "pre-PEI",
+    "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe11/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe11/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe11/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6/cache/.build-eb6708a5ba9c029c98c7ded8bbf978a2d83623789832f40f1185de9f718d580f-ez6b8jhj/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6/cache/.build-eb6708a5ba9c029c98c7ded8bbf978a2d83623789832f40f1185de9f718d580f-ez6b8jhj/generated/trusted_x86.bpf.before.mir ",
+    "first_seen": 1796311463.7591631,
+    "last_seen": 1796311598.8930624
+  },
+  "2449027": {
+    "post": "post-EFJCpH",
+    "stage": "shaping",
+    "command": "/usr/bin/python3 /var/tmp/kprog-worktrees/kprog-xframe11/kprog/verifier_shaping.py /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/cache/.build-6bb00d82ce387bcd12fa05ed9d48f4c6c7e13bcd2a88e56bfc4d0856472aaf87-jtxial7s/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/cache/.build-6bb00d82ce387bcd12fa05ed9d48f4c6c7e13bcd2a88e56bfc4d0856472aaf87-jtxial7s/generated/trusted_x86.bpf.packed.mir ",
+    "first_seen": 1796311608.902694,
+    "last_seen": 1796311638.9841132
+  },
+  "2450116": {
+    "post": "post-EFJCpH",
+    "stage": "llc",
+    "command": "/usr/bin/llc-18 -O1 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/cache/.build-6bb00d82ce387bcd12fa05ed9d48f4c6c7e13bcd2a88e56bfc4d0856472aaf87-jtxial7s/generated/trusted_x86.bpf.packed.mir -o /var/tmp/kprog-tmp/xframe11/gen/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/cache/.build-6bb00d82ce387bcd12fa05ed9d48f4c6c7e13bcd2a88e56bfc4d0856472aaf87-jtxial7s/generated/trusted_x86.bpf.o ",
+    "first_seen": 1796311643.9888265,
+    "last_seen": 1796311704.0539675
+  }
+}
