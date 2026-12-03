@@ -637,3 +637,15 @@ The renderer currently receives map symbol/value-offset bindings without map_typ
 Named Tetragon retained counts: 0 accepted / 16 refused before and after. New generations 0; new loads 0; production changes landed 0. The retained post-3zovZd refusal remains B4142, pointer XOR, processed 17,209, verification-tool c6db3ef927932077af2c9cbe7b9507c483d222f9. Per-request counts are in continuation24-counts.tsv. Other application counts remain census-owned.
 
 The inherited atetcopy23 draft was saved and its worktree dropped. Next: implement lookup-origin interval propagation in a fresh task worktree using continuation24-candidate.patch, continuation22-domain.json and the path audit; generate/load fresh B, first post-3zovZd and then the remaining fifteen on acceptance.
+
+
+## atetcopy25
+
+The lookup-origin interval implementation carries the per-CPU array map shape, nonnull lookup identity, register transfers and bounded in-object ADD offsets as native CFG must facts. The typed ADDS retains the pointer and derives N/Z/C/V=1/0/0/0 from the allocated kernel object and its contained offset. Its bit63 branch uses the same interval. The native comparison/MOV, signed CSEL and exact W OR lowering retain the copy lengths and offsets.
+
+Named Tetragon before: 0 accepted / 16 refused. Fresh per-program stock-verifier loads: 16 accepted / 0 refused / 0 errors. Each of the sixteen requests was loaded once. continuation25-counts.tsv and continuation25-verdicts retain each result and processed count. Verification-tool commit: c6db3ef927932077af2c9cbe7b9507c483d222f9. Other applications remain census-owned.
+
+The interval boundary checks cover nonnull lookup, AAPCS64 preservation, the last contained object byte, the first offset outside the object, register overwrite, duplicate null-test edges and map class. The accepted probe source is identical after the duplicate-edge safeguard. Native P, kernel, loader checker and timing inputs retain their existing versions. Raw generation and load artifacts are in /workspaces/kprog-raw/atetcopy25/.
+
+Next: run the coordinator census at the landed master commit to update application and all-program totals and assign any remaining refusal independently.
+Production commit: 9feee66f5c859ba547f2b6f204ba9c1bf91e42c4. The remaining fifteen generations and loads were completed in continuation26.

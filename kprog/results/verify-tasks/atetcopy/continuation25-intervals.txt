@@ -1,0 +1,9 @@
+0x198 ARM64_X0 ('value', 400, 25632, 0, 0, True)
+0xb0c ARM64_X19 ('value', 400, 25632, 0, 0, True)
+0xb10 ARM64_X8 ('value', 400, 25632, 0, 16383, True)
+0xb1c ARM64_X2 ('value', 400, 25632, 144, 16527, True)
+function spans [(885, '0x0', '0xdd0')]
+0xb08 and ('x8', 'x8', '#0x3fff')
+0xb0c add ('x8', 'x19', 'x8')
+0xb10 adds ('x2', 'x8', '#0x90')
+0xb1c tbz ('x2', '#63', 'b30 <do_action+0x9e8>')
