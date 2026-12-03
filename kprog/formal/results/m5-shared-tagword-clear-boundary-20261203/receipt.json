@@ -1,0 +1,106 @@
+{
+  "before_head": "08e52a5a54b5d7d475ef9697425cbedddba98b71",
+  "observed_head": "a3b0a5582de9018c802d7610b34dba88e1b8eecf",
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "library_proof_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "step": "Kernel-checked source and layout diagnosis of the shared-tagword clearing contract",
+  "complete_task": false,
+  "certificate_public_queries": 6,
+  "certificate_compiler": {
+    "start_head": "a3b0a5582de9018c802d7610b34dba88e1b8eecf",
+    "source_hashes": {
+      "/workspaces/repository/kprog/formal/results/m5-shared-tagword-clear-boundary-20261203/ClearBoundary.lean": "e0299dd9c26179ad525cd06c27d34810390216036745efcdd2b7f77d490d4c73"
+    },
+    "source_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "/workspaces/repository/kprog/formal/results/m5-shared-tagword-clear-boundary-20261203/ClearBoundary.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1805404,
+    "memory_cutoff": false,
+    "seconds": 1.2119474411010742,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "a3b0a5582de9018c802d7610b34dba88e1b8eecf"
+  },
+  "certificate_sorryAx": false,
+  "certificate_Lean_ofReduceBool": false,
+  "retained_library_public_queries": 1317,
+  "retained_library_public_queries_receipt": "kprog/formal/results/m5-config-byte-name-segments-20261203/receipt.json",
+  "new_library_scan": false,
+  "source_sha256": {
+    "X86CallFrameClear": "3cf43b76c46e8bb6b2e2447982489d9688e220d39f2bf3306f5b53593860e582",
+    "X86CallFrameComplete": "475ea453257b25b947d7800747b7abdd0c95614f45d1e3a1969314287351bab9",
+    "X86CallFrameStages": "45112117f75b6bad6d7d0e58d8f6d22feca1b9b14836d5a026566430a7aa0758",
+    "X86ShiftLeftCarry": "cff16df8e82be39ab0c535a6ed3182ce5c09dafb9f3eb35f3f0e3d36c391a241"
+  },
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "next": "Replace X86CallFrameClear execute/selected and X86CallFrameComplete View with shared-tagword read-modify-write and volatile pointer-store contracts; then migrate retained downstream drafts and run the full dependency scan."
+}

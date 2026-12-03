@@ -1,0 +1,20 @@
+--- ClearBoundary-v1.lean
++++ ClearBoundary.lean
+@@ -32,12 +32,14 @@
+ private def bindingMembers : List CC.Member := by
+   run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
+ 
+-theorem tagword_offset (ce : CC.CompositeEnv) :
+-    CC.fieldOffset ce X86_program_profile_bpf._tagw X86ShiftLeftCarry.bindingsRecord.co_members = .OK (8,.Full) := by
++theorem tagword_offset (ce : CC.CompositeEnv)
++    (layout : ce.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord) :
++    CC.fieldOffset ce X86_program_profile_bpf._tagw X86ShiftLeftCarry.bindingsRecord.co_members = .OK (64,.Full) := by
++  have aligned : X86ShiftLeftCarry.valueRecord.co_alignof = 8 := rfl
+   change CC.fieldOffset ce X86_program_profile_bpf._tagw bindingMembers = _
+   simp +decide [bindingMembers,CC.fieldOffset,CC.fieldOffsetRec,CC.layoutField,
+     CC.nextField,CC.bitalignof,CC.bitsizeof,CC.alignof,CC.sizeof,CC.alignAttr,
+-    CC.Ty.attr,CC.align,CC.zdiv,CC.tptr,CC.noattr]
++    CC.Ty.attr,CC.align,CC.zdiv,CC.tptr,CC.tarray,CC.noattr,layout,aligned]
+ 
+ theorem pointer_offset (ce : CC.CompositeEnv) :
+     CC.fieldOffset ce X86_program_profile_bpf._pointer X86ShiftLeftCarry.valueRecord.co_members = .OK (0,.Full) := by
