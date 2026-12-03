@@ -1,0 +1,3 @@
+Keep producer dispatch and setup definitions noncomputable
+
+Migrate proof-only dependencies on the shared-tagword producer definitions. Mark the two setup state definitions explicitly noncomputable so Lean does not attempt executable code generation for them. The theorem statements and proof bodies are preserved.

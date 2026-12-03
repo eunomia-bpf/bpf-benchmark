@@ -1,0 +1,52 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDispatch.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDispatch.lean
+index 36a1a41677..03cf52f3f8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDispatch.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushDispatch.lean
+@@ -1,6 +1,8 @@
+ import KProgFormal.ClightRefinement.X86ProducerPushWidth
+ import KProgFormal.ClightRefinement.InternalPrefixBuilder
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerPushDispatch
+ open X86ProducerPushCall (handler initialTemps)
+ open X86ProducerPushWidth (decision loopCont)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubDispatch.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubDispatch.lean
+index e18ea6888e..b7169947c5 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubDispatch.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubDispatch.lean
+@@ -1,6 +1,8 @@
+ import KProgFormal.ClightRefinement.X86ProducerSubWidth
+ import KProgFormal.ClightRefinement.InternalPrefixBuilder
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerSubDispatch
+ open X86ProducerSubCall (handler initialTemps)
+ open X86ProducerSubWidth (decision loopCont)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSetup.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSetup.lean
+index cadbc5d776..ef197338ec 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSetup.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubSetup.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.InternalPrefixBuilder
+ import KProgFormal.ClightRefinement.X86ProducerPushWidth
+ import KProgFormal.ClightRefinement.X86ProducerSubTemporaries
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerSubSetup
+ open X86ProducerLayout (ge)
+ open X86ProducerSubBody (handler allocation initialTemps)
+@@ -42,10 +44,10 @@ def widthArguments : List CC.Expr := [.Etempvar X86_program_profile_bpf._flags C
+ 
+ theorem width_source : widthCall = .Scall (some widthResult) widthExpression widthArguments := by rfl
+ 
+-def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
++noncomputable def start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
+   .State handler handler.fn_body k (allocation memory).1 (initialTemps binding) (allocation memory).2
+ 
+-def cachedStart (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
++noncomputable def cachedStart (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.State :=
+   .State handler handler.fn_body k (allocation memory).1 (X86ProducerSubTemporaries.cached binding) (allocation memory).2
+ 
+ theorem exact_start (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
