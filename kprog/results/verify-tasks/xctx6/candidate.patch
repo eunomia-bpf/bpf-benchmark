@@ -1,0 +1,75 @@
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index 1b55ea8c01..91290ac9b7 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1320,7 +1320,7 @@ static bool tagged_context_offset(Value *value,Value *tag,Value *context,
+   }
+   active.erase(value);return resolved;
+ }
+-static Value *guarded_context_tag(LoadInst *load) {
++static Value *guarded_context_tag(Instruction *load) {
+   auto *predecessor=load->getParent()->getSinglePredecessor();
+   auto *branch=predecessor?dyn_cast<BranchInst>(predecessor->getTerminator()):nullptr;
+   if (!branch || !branch->isConditional() || branch->getSuccessor(0)==branch->getSuccessor(1)) return nullptr;
+@@ -1345,23 +1345,41 @@ static unsigned canonical_context_loads(Module &module) {
+     auto section=function.getSection();
+     if (section!="kprobe" && !section.starts_with("kprobe/") &&
+         section!="tracepoint" && !section.starts_with("tracepoint/")) continue;
+-    SmallVector<LoadInst *,16> loads;
++    SmallVector<Instruction *,16> loads;
+     for (auto &instruction:instructions(function))
+-      if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
++      if (isa<LoadInst>(instruction) || isa<CallInst>(instruction)) loads.push_back(&instruction);
+     for (auto *load:loads) {
+-      if (load->isAtomic() || !load->getType()->isIntegerTy()) continue;
+-      unsigned width=load->getType()->getIntegerBitWidth();
++      Value *pointer=nullptr;
++      unsigned width=0;
++      bool side_effects=false;
++      if (auto *memory=dyn_cast<LoadInst>(load)) {
++        if (memory->isAtomic() || !memory->getType()->isIntegerTy()) continue;
++        pointer=memory->getPointerOperand();
++        width=memory->getType()->getIntegerBitWidth();
++        side_effects=memory->isVolatile();
++      } else {
++        auto *call=cast<CallInst>(load);
++        auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
++        if (!assembly || call->arg_size()!=1 || !call->getType()->isIntegerTy(64) ||
++            !call->getArgOperand(0)->getType()->isPointerTy() ||
++            assembly->getConstraintString()!="=r,r,~{memory}" ||
++            assembly->isAlignStack() || assembly->canThrow()) continue;
++        for (unsigned candidate:{8,16,32,64})
++          if (assembly->getAsmString()=="$0 = *(u"+std::to_string(candidate)+" *)($1 + 0)")
++            width=candidate;
++        pointer=call->getArgOperand(0);side_effects=assembly->hasSideEffects();
++      }
+       if (width!=8 && width!=16 && width!=32 && width!=64) continue;
+       int64_t offset=0;
+-      auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
++      auto *base=GetPointerBaseWithConstantOffset(context_origin(pointer),
+           offset,module.getDataLayout());
+       if (context_origin(base)!=function.getArg(0)) {
+         SmallPtrSet<Value *,32> active;
+         Value *tag=ConstantInt::get(Type::getInt8Ty(module.getContext()),1);
+-        if (!tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
++        if (!tagged_context_offset(pointer,tag,function.getArg(0),
+             module.getDataLayout(),active,offset)) {
+           tag=guarded_context_tag(load);
+-          if (!tag || !tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
++          if (!tag || !tagged_context_offset(pointer,tag,function.getArg(0),
+               module.getDataLayout(),active,offset)) continue;
+         }
+       }
+@@ -1370,10 +1388,10 @@ static unsigned canonical_context_loads(Module &module) {
+       std::string assembly="$0 = *(u"+std::to_string(width)+" *)($1"+displacement+")";
+       auto *wide=Type::getInt64Ty(module.getContext());
+       auto *signature=FunctionType::get(wide,{function.getArg(0)->getType()},false);
+-      auto *operation=InlineAsm::get(signature,assembly,"=r,r,~{memory}",load->isVolatile());
++      auto *operation=InlineAsm::get(signature,assembly,"=r,r,~{memory}",side_effects);
+       IRBuilder<> builder(load);builder.SetCurrentDebugLocation(load->getDebugLoc());
+       Value *result=builder.CreateCall(operation,{function.getArg(0)},"ctx_load");
+-      if (width!=64) result=builder.CreateTrunc(result,load->getType());
++      if (!load->getType()->isIntegerTy(64)) result=builder.CreateTrunc(result,load->getType());
+       load->replaceAllUsesWith(result);load->eraseFromParent();++count;
+     }
+   }

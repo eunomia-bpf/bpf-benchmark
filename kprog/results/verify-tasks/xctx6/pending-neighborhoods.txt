@@ -1,0 +1,105 @@
+x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz
+156295: (54) w5 &= 65535              ; R5=32005
+156296: (bc) w5 = w5                  ; R5=32005
+156297: (bc) w1 = w9                  ; R1=0 R9=0
+156298: (54) w1 &= 255                ; R1=0
+156299: (bf) r2 = r6                  ; R2=scalar(id=164) R6=scalar(id=164)
+156300: (56) if w1 != 0x4 goto pc+4   ; R1=0
+156305: (bf) r1 = r3                  ; R1=ctx() R3=ctx()
+156306: (1d) if r2 == r3 goto pc+1    ; R2=scalar(id=164) R3=ctx() R6=scalar(id=164) fp-280=scalar(id=164)
+156307: (bf) r1 = r6                  ; R1=scalar(id=164) R6=scalar(id=164)
+156308: (54) w9 &= 255                ; R9=0
+156309: (56) if w9 != 0x4 goto pc+5   ; R9=0
+156315: (18) r2 = 0xffff8a7746cb4000          ; R2=map_ptr(map=signals,ks=4,vs=4)
+156317: (18) r3 = 0xffffffff          ; R3=0xffffffff
+156319: (79) r4 = *(u64 *)(r10 -360)          ; R4=map_value(map=signal_data_map,ks=4,vs=32072) R10=fp0 fp-360=map_value(map=signal_data_map,ks=4,vs=32072)
+156320: (85) call bpf_perf_event_output#25
+R1 type=scalar expected=ctx
+verification time 81379 usec
+stack depth 480
+processed 46486 insns (limit 16777216) max_states_per_insn 4 total_states 626 peak_states 626 mark_read 0
+
+x86_kvm_corpus_20261201_143829_608812-post-71y6fh.log.gz
+4952: (bc) w1 = w3                    ; R1=0 R3=0
+4953: (54) w1 &= 255                  ; R1=0
+4954: (bf) r4 = r2                    ; R2=scalar(id=16075) R4=scalar(id=16075)
+4955: (56) if w1 != 0x4 goto pc+4     ; R1=0
+4960: (79) r5 = *(u64 *)(r10 -240)    ; R5=ctx() R10=fp0 fp-240=ctx()
+4961: (bf) r1 = r5                    ; R1=ctx() R5=ctx()
+4962: (1d) if r4 == r5 goto pc+1      ; R2=scalar(id=16075) R4=scalar(id=16075) R5=ctx()
+4963: (bf) r1 = r2                    ; R1=scalar(id=16075) R2=scalar(id=16075)
+4964: (54) w3 &= 255                  ; R3=0
+4965: (56) if w3 != 0x4 goto pc+6     ; R3=0
+4972: (18) r2 = 0xffff8df1c61e4000    ; R2=map_ptr(map=logs,ks=4,vs=4)
+4974: (18) r3 = 0xffffffff            ; R3=0xffffffff
+4976: (79) r4 = *(u64 *)(r10 -208)    ; R4=map_value(map=scratch_map,ks=4,vs=368) R10=fp0 fp-208=map_value(map=scratch_map,ks=4,vs=368)
+4977: (b7) r5 = 104                   ; R5=104
+4978: (85) call bpf_perf_event_output#25
+R1 type=scalar expected=ctx
+verification time 965558 usec
+stack depth 432
+processed 494979 insns (limit 16777216) max_states_per_insn 15 total_states 40068 peak_states 1834 mark_read 0
+
+x86_kvm_corpus_20261201_143829_608812-post-dn41Tr.log.gz
+202208: (16) if w1 == 0x0 goto pc+4   ; R1=0
+202213: (b4) w3 = 0                   ; R3=0
+202214: (bf) r2 = r4                  ; R2=scalar(id=373) R4=scalar(id=373)
+202215: (bc) w1 = w3                  ; R1=0 R3=0
+202216: (54) w1 &= 255                ; R1=0
+202217: (bf) r4 = r2                  ; R2=scalar(id=373) R4=scalar(id=373)
+202218: (56) if w1 != 0x4 goto pc+4   ; R1=0
+202223: (bf) r1 = r5                  ; R1=ctx() R5=ctx()
+202224: (1d) if r4 == r5 goto pc+1    ; R2=scalar(id=373) R4=scalar(id=373) R5=ctx()
+202225: (bf) r1 = r2                  ; R1=scalar(id=373) R2=scalar(id=373)
+202226: (54) w3 &= 255                ; R3=0
+202227: (56) if w3 != 0x4 goto pc+5   ; R3=0
+202233: (18) r2 = 0xffff8c29c20dc200          ; R2=map_ptr(map=prog_array,ks=4,vs=4)
+202235: (b4) w3 = 8                   ; R3=8
+202236: (85) call bpf_tail_call#12
+R1 type=scalar expected=ctx
+verification time 66124 usec
+stack depth 416
+processed 27483 insns (limit 16777216) max_states_per_insn 4 total_states 806 peak_states 806 mark_read 0
+
+x86_kvm_corpus_20261201_143829_608812-post-l8qdMM.log.gz
+17874: (15) if r4 == 0x0 goto pc+11   ; R4=0
+17886: (16) if w2 == 0x0 goto pc+4    ; R2=0
+17891: (b4) w4 = 0                    ; R4=0
+17892: (bf) r1 = r3                   ; R1=scalar(id=61) R3=scalar(id=61)
+17893: (54) w4 &= 255                 ; R4=0
+17894: (56) if w4 != 0x4 goto pc+5    ; R4=0
+17900: (18) r3 = 0xffff8d3a862c4130   ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=456)
+17902: (07) r3 += 456                 ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=456,off=456)
+17903: (b7) r4 = -320                 ; R4=-320
+17904: (bf) r2 = r3                   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=456,off=456) R3=map_value(map=.bss.kprog_stac,ks=4,vs=456,off=456)
+17905: (0f) r2 += r4                  ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=456,off=136) R4=-320
+17906: (b7) r4 = -248                 ; R4=-248
+17907: (0f) r3 += r4                  ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=456,off=208) R4=-248
+17908: (b7) r4 = 1                    ; R4=1
+17909: (85) call bpf_map_update_elem#2
+R1 type=scalar expected=map_ptr
+verification time 22921 usec
+stack depth 288
+processed 15424 insns (limit 16777216) max_states_per_insn 3 total_states 1666 peak_states 1666 mark_read 0
+
+x86_kvm_corpus_20261201_143829_608812-post-oQtfDS.log.gz
+88842: (61) r4 = *(u32 *)(r10 -376)   ; R4=0 R10=fp0 fp-376=mmmm0
+88843: (bc) w1 = w4                   ; R1=0 R4=0
+88844: (54) w1 &= 255                 ; R1=0
+88845: (bf) r2 = r9                   ; R2=scalar(id=4668) R9=scalar(id=4668)
+88846: (56) if w1 != 0x4 goto pc+4    ; R1=0
+88851: (79) r3 = *(u64 *)(r10 -304)   ; R3=ctx() R10=fp0 fp-304=ctx()
+88852: (bf) r1 = r3                   ; R1=ctx() R3=ctx()
+88853: (1d) if r2 == r3 goto pc+1     ; R2=scalar(id=4668) R3=ctx() R9=scalar(id=4668) fp-368=scalar(id=4668)
+88854: (bf) r1 = r9                   ; R1=scalar(id=4668) R9=scalar(id=4668)
+88855: (bc) w3 = w4                   ; R3=0 R4=0
+88856: (54) w3 &= 255                 ; R3=0
+88857: (56) if w3 != 0x4 goto pc+6    ; R3=0
+88864: (18) r2 = 0xffff8ea67fc78000   ; R2=map_ptr(map=stack_addresses,ks=4,vs=160)
+88866: (b7) r3 = 256                  ; R3=256
+88867: (85) call bpf_get_stackid#27
+R1 type=scalar expected=ctx
+verification time 2019046 usec
+stack depth 464
+processed 110766 insns (limit 16777216) max_states_per_insn 22 total_states 9069 peak_states 3072 mark_read 0
+
