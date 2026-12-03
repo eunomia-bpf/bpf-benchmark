@@ -1,0 +1,13 @@
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index b16c0ce236..de8b880e9f 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1295,6 +1295,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+         "bpf_ringbuf_discard", "bpf_trace_printk", "bpf_trace_vprintk",
+         "bpf_sk_lookup_udp", "bpf_sk_fullsock", "bpf_skc_lookup_tcp",
+         "bpf_this_cpu_ptr", "bpf_get_current_cgroup_id", "bpf_copy_from_user",
++        # task_pt_regs returns the task kernel stack, outside the private arena.
++        "bpf_task_pt_regs",
+         # The scalar result cannot alias the arena; the callback wrapper
+         # invalidates saved scalar values after callback writes.
+         "bpf_loop",

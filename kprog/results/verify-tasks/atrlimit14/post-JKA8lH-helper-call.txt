@@ -1,0 +1,15 @@
+   d7924:      	add	x8, x0, #0x34
+   d7928:      	tbz	x8, #0x3f, 0xd7934 <trace_ret_kernel_write_tail+0x134>
+   d792c:      	ldr	w8, [x8]
+   d7930:      	tbnz	w8, #0x15, 0xd798c <trace_ret_kernel_write_tail+0x18c>
+   d7934:      	bl	0xd7934 <trace_ret_kernel_write_tail+0x134>
+		00000000000d7934:  R_AARCH64_CALL26	bpf_get_current_task_btf
+   d7938:      	bl	0xd7938 <trace_ret_kernel_write_tail+0x138>
+		00000000000d7938:  R_AARCH64_CALL26	bpf_task_pt_regs
+   d793c:      	add	x8, x0, #0x118
+   d7940:      	tbz	x8, #0x3f, 0xd7954 <trace_ret_kernel_write_tail+0x154>
+   d7944:      	ldr	w8, [x8]
+   d7948:      	str	w8, [sp, #0x48]
+   d794c:      	tbnz	x24, #0x3f, 0xd7960 <trace_ret_kernel_write_tail+0x160>
+   d7950:      	b	0xd7968 <trace_ret_kernel_write_tail+0x168>
+   d7954:      	mov	w8, wzr

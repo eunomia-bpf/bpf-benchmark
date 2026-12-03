@@ -1,0 +1,55 @@
+
+/workspaces/kprog-raw/atrlimit14/gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_write_tail>:
+    5010: aa1f03eb     	mov	x11, xzr
+    5014: 510005aa     	sub	w10, w13, #0x1
+    5018: eb0b015f     	cmp	x10, x11
+    501c: 54000480     	b.eq	0x50ac <trace_ret_vfs_write_tail+0x50ac>
+    5020: 9100056f     	add	x15, x11, #0x1
+    5024: 386b6930     	ldrb	w16, [x9, x11]
+    5028: 72001e1f     	tst	w16, #0xff
+    502c: 382b6910     	strb	w16, [x8, x11]
+    5030: aa0f03eb     	mov	x11, x15
+    5034: 54ffff21     	b.ne	0x5018 <trace_ret_vfs_write_tail+0x5018>
+    5038: 2a0f03ed     	mov	w13, w15
+    503c: 1400001d     	b	0x50b0 <trace_ret_vfs_write_tail+0x50b0>
+    5040: aa1f03ec     	mov	x12, xzr
+    5044: 91004128     	add	x8, x9, #0x10
+    5048: b6f80068     	tbz	x8, #0x3f, 0x5054 <trace_ret_vfs_write_tail+0x5054>
+    504c: f9400108     	ldr	x8, [x8]
+    5050: 14000002     	b	0x5058 <trace_ret_vfs_write_tail+0x5058>
+    5054: aa1f03e8     	mov	x8, xzr
+    5058: 91004108     	add	x8, x8, #0x10
+    505c: b6ffdf48     	tbz	x8, #0x3f, 0x4c44 <trace_ret_vfs_write_tail+0x4c44>
+    5060: f9400108     	ldr	x8, [x8]
+    5064: 17fffef8     	b	0x4c44 <trace_ret_vfs_write_tail+0x4c44>
+    5068: f94017fb     	ldr	x27, [sp, #0x28]
+    506c: aa0d03f7     	mov	x23, x13
+    5070: 17ffef92     	b	0xeb8 <trace_ret_vfs_write_tail+0xeb8>
+    5074: f94017fb     	ldr	x27, [sp, #0x28]
+    5078: aa0e03f8     	mov	x24, x14
+    507c: 17fff866     	b	0x3214 <trace_ret_vfs_write_tail+0x3214>
+    5080: 3829681f     	strb	wzr, [x0, x9]
+    5084: 7100099f     	cmp	w12, #0x2
+    5088: 540000eb     	b.lt	0x50a4 <trace_ret_vfs_write_tail+0x50a4>
+    508c: 51000668     	sub	w8, w19, #0x1
+    5090: 528005e9     	mov	w9, #0x2f               // =47
+    5094: 4b0c0273     	sub	w19, w19, w12
+    5098: 92403908     	and	x8, x8, #0x7fff
+    509c: 38286ac9     	strb	w9, [x22, x8]
+    50a0: 17fff6bf     	b	0x2b9c <trace_ret_vfs_write_tail+0x2b9c>
+    50a4: aa0d03eb     	mov	x11, x13
+    50a8: 17fff6bd     	b	0x2b9c <trace_ret_vfs_write_tail+0x2b9c>
+    50ac: 382a691f     	strb	wzr, [x8, x10]
+    50b0: 710009bf     	cmp	w13, #0x2
+    50b4: 5400010b     	b.lt	0x50d4 <trace_ret_vfs_write_tail+0x50d4>
+    50b8: 510006c8     	sub	w8, w22, #0x1
+    50bc: 528005e9     	mov	w9, #0x2f               // =47
+    50c0: aa1703e0     	mov	x0, x23
+    50c4: 4b0d02d6     	sub	w22, w22, w13
+    50c8: 92403908     	and	x8, x8, #0x7fff
+    50cc: 38286ae9     	strb	w9, [x23, x8]
+    50d0: 17fffede     	b	0x4c48 <trace_ret_vfs_write_tail+0x4c48>
