@@ -1,0 +1,74 @@
+{
+  "unknown_read_helpers": {
+    "bpf_map_lookup_elem": 10,
+    "<indirect>": 3,
+    "bpf_probe_read_user_str": 2
+  },
+  "post": "post-039emL",
+  "logical_words": 29,
+  "physical_cells": 29,
+  "cfg_nodes": 3589,
+  "unknown_read_nodes": 15,
+  "unknown_reads": [
+    {
+      "pc": "0x32c",
+      "instruction": "call   331 <trace_security_bpf+0x331>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x13e5",
+      "instruction": "call   13ea <trace_security_bpf+0x13ea>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x4fa",
+      "instruction": "call   4ff <trace_security_bpf+0x4ff>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x635",
+      "instruction": "call   63a <trace_security_bpf+0x63a>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0xb48",
+      "instruction": "call   b4d <trace_security_bpf+0xb4d>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x568",
+      "instruction": "call   56d <trace_security_bpf+0x56d>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x395b",
+      "instruction": "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "helper": null
+    },
+    {
+      "pc": "0x15a9",
+      "instruction": "call   15ae <trace_security_bpf+0x15ae>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x172d",
+      "instruction": "call   1732 <trace_security_bpf+0x1732>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x1bdd",
+      "instruction": "call   1be2 <trace_security_bpf+0x1be2>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x161e",
+      "instruction": "call   1623 <trace_security_bpf+0x1623>",
+      "helper": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x25bd",
+      "instruction": "call   25c2 <trace_security_bpf+0x25c2>",
+      "helper": "bpf_probe_read_user_str"
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+[
+  {
+    "pc": "0x32c",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "lea    rsi,[rsp+0x128]",
+      "mov    QWORD PTR [rsp+0x120],rsi",
+      "call   31f <trace_security_bpf+0x31f>",
+      "test   rax,rax",
+      "je     38d <trace_security_bpf+0x38d>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rax",
+      "call   331 <trace_security_bpf+0x331>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "None",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x13e5",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "lea    rsi,[rsp+0xa0]",
+      "call   13d4 <trace_security_bpf+0x13d4>",
+      "test   rax,rax",
+      "je     2f8b <trace_security_bpf+0x2f8b>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rax",
+      "call   13ea <trace_security_bpf+0x13ea>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x4fa",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "mov    rbp,rax",
+      "mov    eax,DWORD PTR [r14+0x24]",
+      "mov    QWORD PTR [rsp+0x20],rax",
+      "mov    r13,0xffffffffffffffff",
+      "test   rbp,rbp",
+      "je     51d <trace_security_bpf+0x51d>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rbp",
+      "call   4ff <trace_security_bpf+0x4ff>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x635",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "call   618 <trace_security_bpf+0x618>",
+      "mov    ecx,DWORD PTR [r14+0x30]",
+      "mov    QWORD PTR [rsp+0x20],rcx",
+      "mov    r15,0xffffffffffffffff",
+      "test   rax,rax",
+      "je     64b <trace_security_bpf+0x64b>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rax",
+      "call   63a <trace_security_bpf+0x63a>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "False",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0xb48",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "lea    rsi,[rsp+0xa0]",
+      "call   b34 <trace_security_bpf+0xb34>",
+      "mov    r12,0xffffffffffffffff",
+      "test   rax,rax",
+      "je     b5e <trace_security_bpf+0xb5e>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rax",
+      "call   b4d <trace_security_bpf+0xb4d>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x568",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "or     r12,r13",
+      "mov    eax,DWORD PTR [r14+0x28]",
+      "mov    QWORD PTR [rsp+0x20],rax",
+      "mov    r13,0xffffffffffffffff",
+      "test   rbp,rbp",
+      "je     57e <trace_security_bpf+0x57e>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rbp",
+      "call   56d <trace_security_bpf+0x56d>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x395b",
+    "helper": null,
+    "nearby": [
+      "jmp    3940 <trace_security_bpf+0x3940>",
+      "mov    eax,0xf",
+      "lea    rdi,[rsp+0x21]",
+      "lea    rcx,[rsp+0xa0]",
+      "test   rcx,rcx",
+      "jns    396e <trace_security_bpf+0x396e>",
+      "dec    eax",
+      "xor    edx,edx",
+      "cmp    rax,rdx",
+      "je     3979 <trace_security_bpf+0x3979>",
+      "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "mov    BYTE PTR [rsp+rdx*1+0x21],sil"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "-232",
+          "X86_RDX": "False",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "None",
+          "X86_RDI": "-359"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x15a9",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "mov    rbp,rax",
+      "mov    eax,DWORD PTR [r14+0x24]",
+      "mov    QWORD PTR [rsp+0x20],rax",
+      "mov    rbx,0xffffffffffffffff",
+      "test   rbp,rbp",
+      "je     15d3 <trace_security_bpf+0x15d3>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rbp",
+      "call   15ae <trace_security_bpf+0x15ae>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x172d",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "call   1710 <trace_security_bpf+0x1710>",
+      "mov    ecx,DWORD PTR [r14+0x30]",
+      "mov    QWORD PTR [rsp+0x20],rcx",
+      "mov    r12,0xffffffffffffffff",
+      "test   rax,rax",
+      "je     1743 <trace_security_bpf+0x1743>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rax",
+      "call   1732 <trace_security_bpf+0x1732>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "False",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x1bdd",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "lea    rsi,[rsp+0xa0]",
+      "call   1bc9 <trace_security_bpf+0x1bc9>",
+      "mov    rbx,0xffffffffffffffff",
+      "test   rax,rax",
+      "je     1bf3 <trace_security_bpf+0x1bf3>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rax",
+      "call   1be2 <trace_security_bpf+0x1be2>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "None",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x161e",
+    "helper": "bpf_map_lookup_elem",
+    "nearby": [
+      "or     r12,rbx",
+      "mov    eax,DWORD PTR [r14+0x28]",
+      "mov    QWORD PTR [rsp+0x20],rax",
+      "mov    rbx,0xffffffffffffffff",
+      "test   rbp,rbp",
+      "je     1650 <trace_security_bpf+0x1650>",
+      "lea    rsi,[rsp+0x20]",
+      "mov    rdi,rbp",
+      "call   1623 <trace_security_bpf+0x1623>",
+      "test   rax,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "False",
+          "X86_RSP": "-392",
+          "X86_RBP": "False",
+          "X86_RSI": "-360",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x25bd",
+    "helper": "bpf_probe_read_user_str",
+    "nearby": [
+      "mov    rdx,rax",
+      "test   sil,sil",
+      "jne    2586 <trace_security_bpf+0x2586>",
+      "jmp    25c2 <trace_security_bpf+0x25c2>",
+      "mov    DWORD PTR [rdi],0x0",
+      "jmp    24c5 <trace_security_bpf+0x24c5>",
+      "lea    rdx,[rsp+0x80]",
+      "mov    esi,0x1000",
+      "call   25c2 <trace_security_bpf+0x25c2>",
+      "mov    rcx,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "-264",
+          "X86_RSP": "-392",
+          "X86_RBP": "-140",
+          "X86_RSI": "False",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x2593",
+    "helper": null,
+    "nearby": [
+      "test   rax,rax",
+      "jns    25b0 <trace_security_bpf+0x25b0>",
+      "lea    rcx,[rsp+0x80]",
+      "test   rcx,rcx",
+      "jns    25cb <trace_security_bpf+0x25cb>",
+      "xor    edx,edx",
+      "cmp    rdx,0xfff",
+      "je     25f6 <trace_security_bpf+0x25f6>",
+      "lea    rax,[rdx+0x1]",
+      "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "mov    BYTE PTR [rdi+rdx*1],sil"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "-264",
+          "X86_RDX": "False",
+          "X86_RSP": "-392",
+          "X86_RBP": "-140",
+          "X86_RSI": "None",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x2834",
+    "helper": "bpf_probe_read_user_str",
+    "nearby": [
+      "lea    rax,[rdx+0x1]",
+      "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "mov    BYTE PTR [rdi+rdx*1],sil",
+      "mov    rdx,rax",
+      "test   sil,sil",
+      "jne    2808 <trace_security_bpf+0x2808>",
+      "jmp    2839 <trace_security_bpf+0x2839>",
+      "lea    rdx,[rsp+0xa0]",
+      "mov    esi,0x1000",
+      "call   2839 <trace_security_bpf+0x2839>",
+      "mov    rcx,rax"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "None",
+          "X86_RDX": "-232",
+          "X86_RSP": "-392",
+          "X86_RBP": "-140",
+          "X86_RSI": "False",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x2815",
+    "helper": null,
+    "nearby": [
+      "test   rax,rax",
+      "jns    2827 <trace_security_bpf+0x2827>",
+      "lea    rcx,[rsp+0xa0]",
+      "test   rcx,rcx",
+      "jns    2842 <trace_security_bpf+0x2842>",
+      "xor    edx,edx",
+      "cmp    rdx,0xfff",
+      "je     2850 <trace_security_bpf+0x2850>",
+      "lea    rax,[rdx+0x1]",
+      "movzx  esi,BYTE PTR [rcx+rdx*1]",
+      "mov    BYTE PTR [rdi+rdx*1],sil"
+    ],
+    "aliases": [
+      {
+        "context": [],
+        "regs": {
+          "X86_RCX": "-232",
+          "X86_RDX": "False",
+          "X86_RSP": "-392",
+          "X86_RBP": "-140",
+          "X86_RSI": "None",
+          "X86_RDI": "False"
+        }
+      }
+    ]
+  }
+]
