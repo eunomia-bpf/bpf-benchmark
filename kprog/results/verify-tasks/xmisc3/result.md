@@ -1,0 +1,5 @@
+Completed one candidate step: shared finite-offset packet-read rule, four passing offline IR cases, two generated B objects. Both B objects compare same with the retained objects; pair accepted 0/2 -> 0/2. No production commit or land. Worktree dropped; candidate.patch preserves the 74-line candidate.
+
+Two unchanged B objects were erroneously loaded again after same comparisons. Both retain B2183, processed 7308, stack 408. Records preserve these duplicate attempts; new unique B loads 0.
+
+Exact next step: retain post-3K6LOf optimized frontend IR before gen.py cleanup, locate proof-P 0xca0's packet read, and inspect its actual pointer/base and boolean expression. Adapt the candidate matcher to that IR, checking width/wrap/freeze preservation; regenerate the pair, construct a load file only from different B comparisons, and load each changed B once. Start from candidate.patch, check_finite_reads.py, requests.tsv, equivalence.tsv and ../xmisc2/{refusal-excerpts.md,post-3K6LOf-proof-P.txt}. Jump-sequence pair and post-xphN8u remain open. No external blocker.
