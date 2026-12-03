@@ -1,0 +1,368 @@
+Repository source: 05870ef016d85e64beef279cb4fad6088c00d822
+Kernel source: 7647a62dea39f0515785a55c1afd64ba8b1456bf
+Retained verification-tool commit: 7af777daa2130dff6b77289e410a0e3e1cdbb473
+
+vendor/bpf/tetragon/bpf/process/generic_maps.h:7-14
+7: #include "lib/data_msg.h"
+8: 
+9: struct {
+10: 	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
+11: 	__uint(max_entries, 1);
+12: 	__type(key, __u32);
+13: 	__type(value, struct msg_generic_kprobe);
+14: } process_call_heap SEC(".maps");
+
+kprog/verify/verify_guest.py:29-43
+29: def create(m, name, globals_=None, inner_shapes=None):
+30:     inner = 0
+31:     if m['map_type'] in (12, 13):
+32:         inner = create(inner_shapes[name], 'inner')
+33:     attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\0')
+34:     fd = bpf(0, attr)
+35:     if inner: os.close(inner)
+36:     # recorded constants: the symbol's global written at its value offset; maps with BPF_F_RDONLY_PROG are frozen as the application's were
+37:     off, hexval = m.get('value_offset'), (globals_ or {}).get(name)
+38:     if m['map_type'] == 2 and off is not None and hexval is not None:
+39:         value = bytearray(m['value_size']); raw = bytes.fromhex(hexval); value[off:off + len(raw)] = raw
+40:         key, val = c.create_string_buffer(4), c.create_string_buffer(bytes(value), len(value))
+41:         bpf(2, u32s(fd, 0) + c.addressof(key).to_bytes(8, 'little') + c.addressof(val).to_bytes(8, 'little') + (0).to_bytes(8, 'little'))
+42:     if m['map_type'] == 2 and m['map_flags'] & 0x80: bpf(22, u32s(fd))
+43:     return fd
+
+vendor/linux-framework/kernel/bpf/arraymap.c:251-263
+251: 
+252: /* Called from eBPF program */
+253: static void *percpu_array_map_lookup_elem(struct bpf_map *map, void *key)
+254: {
+255: 	struct bpf_array *array = container_of(map, struct bpf_array, map);
+256: 	u32 index = *(u32 *)key;
+257: 
+258: 	if (unlikely(index >= array->map.max_entries))
+259: 		return NULL;
+260: 
+261: 	return this_cpu_ptr(array->pptrs[index & array->index_mask]);
+262: }
+263: 
+
+vendor/linux-framework/kernel/bpf/arraymap.c:402-448
+402: int bpf_percpu_array_update(struct bpf_map *map, void *key, void *value,
+403: 			    u64 map_flags)
+404: {
+405: 	struct bpf_array *array = container_of(map, struct bpf_array, map);
+406: 	u32 index = *(u32 *)key;
+407: 	void __percpu *pptr;
+408: 	void *ptr, *val;
+409: 	u32 size;
+410: 	int cpu;
+411: 
+412: 	if (unlikely((map_flags & BPF_F_LOCK) || (u32)map_flags > BPF_F_ALL_CPUS))
+413: 		/* unknown flags */
+414: 		return -EINVAL;
+415: 
+416: 	if (unlikely(index >= array->map.max_entries))
+417: 		/* all elements were pre-allocated, cannot insert a new one */
+418: 		return -E2BIG;
+419: 
+420: 	if (unlikely(map_flags == BPF_NOEXIST))
+421: 		/* all elements already exist */
+422: 		return -EEXIST;
+423: 
+424: 	/* the user space will provide round_up(value_size, 8) bytes that
+425: 	 * will be copied into per-cpu area. bpf programs can only access
+426: 	 * value_size of it. During lookup the same extra bytes will be
+427: 	 * returned or zeros which were zero-filled by percpu_alloc,
+428: 	 * so no kernel data leaks possible
+429: 	 */
+430: 	size = array->elem_size;
+431: 	rcu_read_lock();
+432: 	pptr = array->pptrs[index & array->index_mask];
+433: 	if (map_flags & BPF_F_CPU) {
+434: 		cpu = map_flags >> 32;
+435: 		ptr = per_cpu_ptr(pptr, cpu);
+436: 		copy_map_value(map, ptr, value);
+437: 		bpf_obj_free_fields(array->map.record, ptr);
+438: 		goto unlock;
+439: 	}
+440: 	for_each_possible_cpu(cpu) {
+441: 		ptr = per_cpu_ptr(pptr, cpu);
+442: 		val = (map_flags & BPF_F_ALL_CPUS) ? value : value + size * cpu;
+443: 		copy_map_value(map, ptr, val);
+444: 		bpf_obj_free_fields(array->map.record, ptr);
+445: 	}
+446: unlock:
+447: 	rcu_read_unlock();
+448: 	return 0;
+
+vendor/linux-framework/kernel/bpf/syscall.c:153-166
+153: static void maybe_wait_bpf_programs(struct bpf_map *map)
+154: {
+155: 	/* Wait for any running non-sleepable BPF programs to complete so that
+156: 	 * userspace, when we return to it, knows that all non-sleepable
+157: 	 * programs that could be running use the new map value. For sleepable
+158: 	 * BPF programs, synchronize_rcu_tasks_trace() should be used to wait
+159: 	 * for the completions of these programs, but considering the waiting
+160: 	 * time can be very long and userspace may think it will hang forever,
+161: 	 * so don't handle sleepable BPF programs now.
+162: 	 */
+163: 	if (map->map_type == BPF_MAP_TYPE_HASH_OF_MAPS ||
+164: 	    map->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
+165: 		synchronize_rcu_expedited();
+166: }
+
+vendor/linux-framework/kernel/bpf/syscall.c:271-278
+271: 	bpf_disable_instrumentation();
+272: 	if (map->map_type == BPF_MAP_TYPE_PERCPU_HASH ||
+273: 	    map->map_type == BPF_MAP_TYPE_LRU_PERCPU_HASH) {
+274: 		err = bpf_percpu_hash_update(map, key, value, flags);
+275: 	} else if (map->map_type == BPF_MAP_TYPE_PERCPU_ARRAY) {
+276: 		err = bpf_percpu_array_update(map, key, value, flags);
+277: 	} else if (map->map_type == BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE) {
+278: 		err = bpf_percpu_cgroup_storage_update(map, key, value,
+
+vendor/linux-framework/kernel/bpf/syscall.c:990-1002
+990: static fmode_t map_get_sys_perms(struct bpf_map *map, struct fd f)
+991: {
+992: 	fmode_t mode = fd_file(f)->f_mode;
+993: 
+994: 	/* Our file permissions may have been overridden by global
+995: 	 * map permissions facing syscall side.
+996: 	 */
+997: 	if (READ_ONCE(map->frozen))
+998: 		mode &= ~FMODE_CAN_WRITE;
+999: 	return mode;
+1000: }
+1001: 
+1002: #ifdef CONFIG_PROC_FS
+
+vendor/linux-framework/kernel/bpf/syscall.c:1194-1203
+1194: int bpf_get_file_flag(int flags)
+1195: {
+1196: 	if ((flags & BPF_F_RDONLY) && (flags & BPF_F_WRONLY))
+1197: 		return -EINVAL;
+1198: 	if (flags & BPF_F_RDONLY)
+1199: 		return O_RDONLY;
+1200: 	if (flags & BPF_F_WRONLY)
+1201: 		return O_WRONLY;
+1202: 	return O_RDWR;
+1203: }
+
+vendor/linux-framework/kernel/bpf/syscall.c:1786-1815
+1786: 	CLASS(fd, f)(attr->map_fd);
+1787: 	map = __bpf_map_get(f);
+1788: 	if (IS_ERR(map))
+1789: 		return PTR_ERR(map);
+1790: 	bpf_map_write_active_inc(map);
+1791: 	if (!(map_get_sys_perms(map, f) & FMODE_CAN_WRITE)) {
+1792: 		err = -EPERM;
+1793: 		goto err_put;
+1794: 	}
+1795: 
+1796: 	err = bpf_map_check_op_flags(map, attr->flags, ~0);
+1797: 	if (err)
+1798: 		goto err_put;
+1799: 
+1800: 	key = ___bpf_copy_key(ukey, map->key_size);
+1801: 	if (IS_ERR(key)) {
+1802: 		err = PTR_ERR(key);
+1803: 		goto err_put;
+1804: 	}
+1805: 
+1806: 	value_size = bpf_map_value_size(map, attr->flags);
+1807: 	value = kvmemdup_bpfptr(uvalue, value_size);
+1808: 	if (IS_ERR(value)) {
+1809: 		err = PTR_ERR(value);
+1810: 		goto free_key;
+1811: 	}
+1812: 
+1813: 	err = bpf_map_update_value(map, fd_file(f), key, value, attr->flags);
+1814: 	if (!err)
+1815: 		maybe_wait_bpf_programs(map);
+
+vendor/linux-framework/arch/arm64/kernel/entry-common.c:269-289
+269: /*
+270:  * In debug exception context, we explicitly disable preemption despite
+271:  * having interrupts disabled.
+272:  * This serves two purposes: it makes it much less likely that we would
+273:  * accidentally schedule in exception context and it will force a warning
+274:  * if we somehow manage to schedule by accident.
+275:  */
+276: static void debug_exception_enter(struct pt_regs *regs)
+277: {
+278: 	preempt_disable();
+279: 
+280: 	/* This code is a bit fragile.  Test it. */
+281: 	RCU_LOCKDEP_WARN(!rcu_is_watching(), "exception_enter didn't work");
+282: }
+283: NOKPROBE_SYMBOL(debug_exception_enter);
+284: 
+285: static void debug_exception_exit(struct pt_regs *regs)
+286: {
+287: 	preempt_enable_no_resched();
+288: }
+289: NOKPROBE_SYMBOL(debug_exception_exit);
+
+vendor/linux-framework/arch/arm64/kernel/debug-monitors.c:235-239
+235: 	if (IS_ENABLED(CONFIG_KPROBES)) {
+236: 		if (esr_brk_comment(esr) == KPROBES_BRK_IMM)
+237: 			return kprobe_brk_handler(regs, esr);
+238: 		if (esr_brk_comment(esr) == KPROBES_BRK_SS_IMM)
+239: 			return kprobe_ss_brk_handler(regs, esr);
+
+vendor/linux-framework/arch/arm64/kernel/probes/kprobes.c:311-347
+311: kprobe_brk_handler(struct pt_regs *regs, unsigned long esr)
+312: {
+313: 	struct kprobe *p, *cur_kprobe;
+314: 	struct kprobe_ctlblk *kcb;
+315: 	unsigned long addr = instruction_pointer(regs);
+316: 
+317: 	kcb = get_kprobe_ctlblk();
+318: 	cur_kprobe = kprobe_running();
+319: 
+320: 	p = get_kprobe((kprobe_opcode_t *) addr);
+321: 	if (WARN_ON_ONCE(!p)) {
+322: 		/*
+323: 		 * Something went wrong. This BRK used an immediate reserved
+324: 		 * for kprobes, but we couldn't find any corresponding probe.
+325: 		 */
+326: 		return DBG_HOOK_ERROR;
+327: 	}
+328: 
+329: 	if (cur_kprobe) {
+330: 		/* Hit a kprobe inside another kprobe */
+331: 		if (!reenter_kprobe(p, regs, kcb))
+332: 			return DBG_HOOK_ERROR;
+333: 	} else {
+334: 		/* Probe hit */
+335: 		set_current_kprobe(p);
+336: 		kcb->kprobe_status = KPROBE_HIT_ACTIVE;
+337: 
+338: 		/*
+339: 		 * If we have no pre-handler or it returned 0, we
+340: 		 * continue with normal processing.  If we have a
+341: 		 * pre-handler and it returned non-zero, it will
+342: 		 * modify the execution path and not need to single-step
+343: 		 * Let's just reset current kprobe and exit.
+344: 		 */
+345: 		if (!p->pre_handler || !p->pre_handler(p, regs))
+346: 			setup_singlestep(p, regs, kcb, 0);
+347: 		else
+
+vendor/linux-framework/kernel/trace/trace_kprobe.c:1673-1688
+1673: static int
+1674: kprobe_perf_func(struct trace_kprobe *tk, struct pt_regs *regs)
+1675: {
+1676: 	struct trace_event_call *call = trace_probe_event_call(&tk->tp);
+1677: 	struct kprobe_trace_entry_head *entry;
+1678: 	struct hlist_head *head;
+1679: 	int size, __size, dsize;
+1680: 	int rctx;
+1681: 
+1682: 	if (bpf_prog_array_valid(call)) {
+1683: 		unsigned long orig_ip = instruction_pointer(regs);
+1684: 		int ret;
+1685: 
+1686: 		ret = trace_call_bpf(call, regs);
+1687: 
+1688: 		/*
+
+vendor/linux-framework/kernel/trace/bpf_trace.c:96-151
+96:  * trace_call_bpf - invoke BPF program
+97:  * @call: tracepoint event
+98:  * @ctx: opaque context pointer
+99:  *
+100:  * kprobe handlers execute BPF programs via this helper.
+101:  * Can be used from static tracepoints in the future.
+102:  *
+103:  * Return: BPF programs always return an integer which is interpreted by
+104:  * kprobe handler as:
+105:  * 0 - return from kprobe (event is filtered out)
+106:  * 1 - store kprobe event into ring buffer
+107:  * Other values are reserved and currently alias to 1
+108:  */
+109: unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx)
+110: {
+111: 	unsigned int ret;
+112: 
+113: 	cant_sleep();
+114: 
+115: 	if (unlikely(__this_cpu_inc_return(bpf_prog_active) != 1)) {
+116: 		/*
+117: 		 * since some bpf program is already running on this cpu,
+118: 		 * don't call into another bpf program (same or different)
+119: 		 * and don't send kprobe event into ring-buffer,
+120: 		 * so return zero here
+121: 		 */
+122: 		rcu_read_lock();
+123: 		bpf_prog_inc_misses_counters(rcu_dereference(call->prog_array));
+124: 		rcu_read_unlock();
+125: 		ret = 0;
+126: 		goto out;
+127: 	}
+128: 
+129: 	/*
+130: 	 * Instead of moving rcu_read_lock/rcu_dereference/rcu_read_unlock
+131: 	 * to all call sites, we did a bpf_prog_array_valid() there to check
+132: 	 * whether call->prog_array is empty or not, which is
+133: 	 * a heuristic to speed up execution.
+134: 	 *
+135: 	 * If bpf_prog_array_valid() fetched prog_array was
+136: 	 * non-NULL, we go into trace_call_bpf() and do the actual
+137: 	 * proper rcu_dereference() under RCU lock.
+138: 	 * If it turns out that prog_array is NULL then, we bail out.
+139: 	 * For the opposite, if the bpf_prog_array_valid() fetched pointer
+140: 	 * was NULL, you'll skip the prog_array with the risk of missing
+141: 	 * out of events when it was updated in between this and the
+142: 	 * rcu_dereference() which is accepted risk.
+143: 	 */
+144: 	rcu_read_lock();
+145: 	ret = bpf_prog_run_array(rcu_dereference(call->prog_array),
+146: 				 ctx, bpf_prog_run);
+147: 	rcu_read_unlock();
+148: 
+149:  out:
+150: 	__this_cpu_dec(bpf_prog_active);
+151: 
+
+vendor/linux-framework/kernel/trace/bpf_trace.c:2564-2585
+2564: 	/*
+2565: 	 * graph tracer framework ensures we won't migrate, so there is no need
+2566: 	 * to use migrate_disable for bpf_prog_run again. The check here just for
+2567: 	 * __this_cpu_inc_return.
+2568: 	 */
+2569: 	cant_sleep();
+2570: 
+2571: 	if (unlikely(__this_cpu_inc_return(bpf_prog_active) != 1)) {
+2572: 		bpf_prog_inc_misses_counter(link->link.prog);
+2573: 		err = 1;
+2574: 		goto out;
+2575: 	}
+2576: 
+2577: 	rcu_read_lock();
+2578: 	regs = ftrace_partial_regs(fregs, bpf_kprobe_multi_pt_regs_ptr());
+2579: 	old_run_ctx = bpf_set_run_ctx(&run_ctx.session_ctx.run_ctx);
+2580: 	err = bpf_prog_run(link->link.prog, regs);
+2581: 	bpf_reset_run_ctx(old_run_ctx);
+2582: 	ftrace_partial_regs_update(fregs, bpf_kprobe_multi_pt_regs_ptr());
+2583: 	rcu_read_unlock();
+2584: 
+2585:  out:
+
+verify_guest.py matches retained load tool source: True
+
+vendor/linux-framework/arch/arm64/kernel/entry-common.c:360-375
+360: 	local_daif_mask();
+361: 	exit_to_kernel_mode(regs, state);
+362: }
+363: 
+364: static void noinstr el1_breakpt(struct pt_regs *regs, unsigned long esr)
+365: {
+366: 	irqentry_state_t state;
+367: 
+368: 	state = arm64_enter_el1_dbg(regs);
+369: 	debug_exception_enter(regs);
+370: 	do_breakpoint(esr, regs);
+371: 	debug_exception_exit(regs);
+372: 	arm64_exit_el1_dbg(regs, state);
+373: }
+374: 
+375: static void noinstr el1_softstp(struct pt_regs *regs, unsigned long esr)
