@@ -301,6 +301,37 @@ static unsigned anchor_pointer_differences(Module &module) {
   }
   for (auto *difference:differences) {
     auto *type=difference->getType();
+    IRBuilder<> relative(difference);
+    relative.SetCurrentDebugLocation(difference->getDebugLoc());
+    // Recover the exact scalar offset in (arena + offset + induction) - arena.
+    // The pointer-add template preserves all 64 bits. Cancelling its identical
+    // base keeps the loop bounds on the scalar instead of a pointer difference.
+    Value *base=difference->getOperand(1);
+    std::function<Value *(Value *)> offset=[&](Value *value) -> Value * {
+      if (value==base) return ConstantInt::get(type,0);
+      if (auto *add=dyn_cast<BinaryOperator>(value)) {
+        if (add->getOpcode()!=Instruction::Add) return nullptr;
+        for (unsigned side=0;side<2;++side)
+          if (auto *part=offset(add->getOperand(side)))
+            return relative.CreateAdd(part,add->getOperand(1-side));
+      }
+      auto *cast=dyn_cast<PtrToIntOperator>(value);
+      auto *call=cast?dyn_cast<CallInst>(cast->getPointerOperand()):nullptr;
+      auto *assembly=call?dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
+      if (assembly && assembly->getAsmString()=="$0 += $1" &&
+          assembly->getConstraintString()=="=r,r,0" && call->arg_size()==2 &&
+          call->getArgOperand(0)->getType()==type &&
+          call->getArgOperand(1)->getType()->isPointerTy() &&
+          isa<Constant>(call->getArgOperand(1)) &&
+          ConstantFoldCastOperand(Instruction::PtrToInt,
+              dyn_cast<Constant>(call->getArgOperand(1)),type,module.getDataLayout())==base)
+        return call->getArgOperand(0);
+      return nullptr;
+    };
+    if (auto *scalar=offset(difference->getOperand(0))) {
+      difference->replaceAllUsesWith(scalar);difference->eraseFromParent();
+      continue;
+    }
     auto *signature=FunctionType::get(type,{type,type},false);
     auto *operation=InlineAsm::get(signature,"$0 -= $2","=r,0,r",true);
     IRBuilder<> builder(difference);builder.SetCurrentDebugLocation(difference->getDebugLoc());
