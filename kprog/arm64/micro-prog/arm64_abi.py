@@ -213,6 +213,11 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             read_location = location
             if location is False and incoming.ghost[ri(raw(mem.base))[0]]:
                 read_location = None
+            # Unspecified entry-register saves retain their numeric stack bytes.
+            # They carry no defined bits or pointer/range information to preserve.
+            if (type(read_location) is int and width == 64 and
+                    all(opaque.get(read_location+j, 255) == 0 for j in range(8))):
+                read_location = False
             remember_read(read_location, width)
             if type(location) is int:
                 return (sum(opaque.get(location+j, 255) << (8*j) for j in range(width//8)),

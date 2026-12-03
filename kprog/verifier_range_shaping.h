@@ -157,7 +157,7 @@ static volatile union {
 #define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
 #define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
 /* The matching full store writes a representative before setting its tag. */
-#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) __u64 ARM64_SIM_L_STACK_POINTER_NAME(I);
+#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) volatile __u64 ARM64_SIM_L_STACK_POINTER_NAME(I);
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
 #define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
     if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
@@ -176,7 +176,7 @@ static volatile union {
     do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = (VALUE); \
          ARM64_SIM_L_STACK_POINTER_SAVES() } while (0)
 #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
-    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = 0; \
+    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = __a64_stack.q[__a64_sv_at]; \
          ARM64_SIM_L_STACK_POINTER_READS() \
          (OUTPUT) = __a64_sv_value; } while (0)
 #else
