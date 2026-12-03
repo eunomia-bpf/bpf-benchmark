@@ -1971,6 +1971,33 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         target = isa.branch_target(exit_.operands[0])
         branches[exit_.addr] = (f'	if (X86_SIM_L_READ_REG({counter[0]}) >= '
                                 f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
+        # An external entry at the loop test must keep the ordinary path.
+        # Only the zero-initialization entry can execute the outlined loop.
+        if compare.addr in set(incoming):
+            continue
+        branches[init.addr] = '\n'.join([
+            f'\tX86_SIM_RUN_OP(X86_OP_ALU_REG, {counter[0]}, {counter[0]}, X86_WIDTH_32, X86_ALU_XOR, 0);',
+            '#if defined(__bpf__) || defined(__BPF__)',
+            '\t{',
+            f'\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG({source[0]}) == X86_SIM_TAG_SCALAR && '
+            f'X86_SIM_L_REG_TAG({destination[0]}) == X86_SIM_TAG_MAP_VALUE;',
+            '\t\tif (__builtin_constant_p(__x86_copy_typed) && __x86_copy_typed) {',
+            f'\t\t\t__u64 __x86_copy_result = x86_sim_bpf_copy_scalar8(X86_SIM_L_READ_REG_PTR({destination[0]}), '
+            f'X86_SIM_L_READ_REG({source[0]}), (__u32)X86_SIM_L_READ_REG({bound[0]}));',
+            '\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;',
+            '\t\t\t__u64 __x86_copy_byte = __x86_copy_result & 255U;',
+            f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter[0]}, __x86_copy_count, X86_WIDTH_64);',
+            '\t\t\tif (__x86_copy_count) {',
+            f'\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH({next_[0]}, __x86_copy_count, X86_WIDTH_64);',
+            f'\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH({byte[0]}, __x86_copy_byte, X86_WIDTH_32);',
+            '\t\t\t\tif (!__x86_copy_byte) {',
+            f'\t\t\t\t\tX86_SIM_RUN_OP(X86_OP_TEST_REG, {byte[0]}, {byte[0]}, X86_WIDTH_8, 0, 0);',
+            f'\t\t\t\t\tgoto x86_l_{back.end_addr:x};',
+            '\t\t\t\t}', '\t\t\t}',
+            f'\t\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {bound[0]}, {counter[0]}, X86_WIDTH_64, 0, 0);',
+            f'\t\t\tgoto x86_l_{target:x};',
+            '\t\t}', '\t}', '#endif',
+        ])
     return branches
 
 

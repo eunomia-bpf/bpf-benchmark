@@ -27,3 +27,21 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
     }
     return 1;
 }
+
+#if defined(__bpf__) || defined(__BPF__)
+/* Pass 4: outline the scalar-to-map byte loop without changing its count,
+ * per-byte recovered read, write order, or zero-byte exit. */
+static __attribute__((noinline)) __u64
+x86_sim_bpf_copy_scalar8(void *destination, __u64 source, __u64 bound)
+{
+    __u64 index = 0;
+    __u8 value = 0;
+    while (index < bound) {
+        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));
+        *(volatile __u8 *)((__u8 *)destination + index) = value;
+        ++index;
+        if (!value) break;
+    }
+    return (index << 8) | value;
+}
+#endif
