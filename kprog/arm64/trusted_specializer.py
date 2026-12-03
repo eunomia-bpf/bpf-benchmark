@@ -70,7 +70,8 @@ def compile_simulator_backend(clang, source, lowered, obj, run, compiler_state):
     if compiler_state is not None:
         llc = "llc-18"  # Resolved by the host broker.
     tool([llc, "-O2", "-march=bpf", "-mcpu=v4", "-bpf-stack-size=4096",
-          "-start-before=prologepilog", "-filetype=obj", ordered, "-o", obj], obj)
+          "-basic-block-sections=labels", "-start-before=prologepilog",
+          "-filetype=obj", ordered, "-o", obj], obj)
     return changes
 
 
