@@ -1,0 +1,8 @@
+KProgFormal/ClightRefinement/X86CallFrameComplete.lean:149:22: warning: This simp argument is unused:
+  CC.callCont
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, X86CallFrameEntry.continuation, CC.doStep, freed, CC.E0,
+    CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,134 @@
+{
+  "before_head": "54ca400e357875d022a7a5cfdf772ab063464de7",
+  "proof_commit": "74bb39486b726de3d062f3b92d6c192fef1ee17a",
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not a new full-library build",
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "library_proof_lines": {
+    "added": 67,
+    "removed": 53
+  },
+  "migrated_modules": [
+    "KProgFormal.ClightRefinement.X86CallFrameComplete"
+  ],
+  "compiler": {
+    "start_head": "54ca400e357875d022a7a5cfdf772ab063464de7",
+    "source_hashes": {
+      "KProgFormal/ClightRefinement/X86CallFrameComplete.lean": "f9eef8bb0175cb99dde5896c1a06360fe42a50249609fcd969b0cce7ac9aee74"
+    },
+    "source_patch_sha256": "0293a0412c10cb88ae8d3cb9b3788fa8c9ce4c3fc77612cc39e92f35535bd9fc",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameComplete.olean",
+      "KProgFormal/ClightRefinement/X86CallFrameComplete.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1810286,
+    "memory_cutoff": false,
+    "seconds": 1.3157517910003662,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "54ca400e357875d022a7a5cfdf772ab063464de7"
+  },
+  "queries": {
+    "start_head": "54ca400e357875d022a7a5cfdf772ab063464de7",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal25/PublicQueries.lean": "8720cc7c403054bf99207ea608715d7e98fabdb7313c095bf411de77d28357f4"
+    },
+    "source_patch_sha256": "0293a0412c10cb88ae8d3cb9b3788fa8c9ce4c3fc77612cc39e92f35535bd9fc",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal25/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1767024,
+    "memory_cutoff": false,
+    "seconds": 0.9339854717254639,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "54ca400e357875d022a7a5cfdf772ab063464de7"
+  },
+  "closure_query_count": 26,
+  "unique_theorems_queried": 25,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "imported_semantic_axioms": [
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem"
+  ],
+  "source_sha256": "f9eef8bb0175cb99dde5896c1a06360fe42a50249609fcd969b0cce7ac9aee74",
+  "full_scan_rerun": false,
+  "retained_1317_query_suite_rerun": false,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "complete_task": false,
+  "next": "Migrate the direct consumers X86ReleaseOuterComplete.lean and X86ReleaseOuterCacheFrame.lean to the new X86CallFrameComplete.Nonvolatile premise and CC.Star results; update the producer/header View constructors for binding+64, Mint64 writable rights and numeric word readbacks. Start from X86CallFrameComplete.lean and X86ProducerHeaderComplete.lean. Then apply the retained 41 formal16 drafts and run the full dependency scan plus 1,317 closure queries. The drafts and scan drivers remain at coordinator/cx/formal16/pending-shared-tagword.patch, library-readonly.py, topo-guarded-initial.py and direct-cache.json. Pointer-valued unsigned-long ADD remains at its imported boundary.",
+  "blockers": []
+}

@@ -1,0 +1,26 @@
+KProgFormal/ClightRefinement/X86CallFrameComplete.lean:18:34: error(lean.unknownIdentifier): Unknown identifier `X86CallFrameClearWord.pointerOffset`
+KProgFormal/ClightRefinement/X86CallFrameComplete.lean:61:101: error: Application type mismatch: The argument
+  sp
+has type
+  BitVec 64
+of sort `Type` but is expected to have type
+  CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0)
+of sort `Prop` in the application
+  X86CallFrameClear.selected ge layout valueLayout function e le k memory slot binding (places.tag slot).fst
+    (places.pointer slot).fst (places.tag slot).snd (places.pointer slot).snd word sp
+KProgFormal/ClightRefinement/X86CallFrameComplete.lean:59:11: error: Tactic `rcases` failed: `x✝ : ?m.121` is not an inductive datatype
+KProgFormal/ClightRefinement/X86CallFrameComplete.lean:143:105: error: Application type mismatch: The argument
+  CC.E0
+has type
+  CC.Trace
+but is expected to have type
+  CC.State
+in the application
+  InternalRun ge 3
+    (CC.State.State X86CallFrameEntry.handler CC.Stmt.Sskip (X86CallFrameEntry.continuation k) CC.emptyEnv le memory)
+    CC.E0
+KProgFormal/ClightRefinement/X86CallFrameComplete.lean:168:32: error(lean.unknownIdentifier): Unknown identifier `finish`
+KProgFormal/ClightRefinement/X86CallFrameComplete.lean:255:0: error: Unexpected name `KProgFormal.ClightRefinement.X86CallFrameComplete` after `end`: The current section is unnamed
+
+Hint: Delete the name `KProgFormal.ClightRefinement.X86CallFrameComplete` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵K̵P̵r̵o̵g̵F̵o̵r̵m̵a̵l̵.̵C̵l̵i̵g̵h̵t̵R̵e̵f̵i̵n̵e̵m̵e̵n̵t̵.̵X̵8̵6̵C̵a̵l̵l̵F̵r̵a̵m̵e̵C̵o̵m̵p̵l̵e̵t̵e̵
