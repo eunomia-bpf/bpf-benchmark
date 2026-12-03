@@ -1,0 +1,308 @@
+/* Range and scalar-stack representation for the shared verifier-shaping stage.
+ * ISA bindings retain the existing native values, flags and lifetime rules. */
+
+#if defined(X86_SIM_LOCAL_BPF_H) && !defined(KPROG_X86_RANGE_SHAPING_H)
+#define KPROG_X86_RANGE_SHAPING_H
+
+/* A saved cell whose register held a scalar: its verifier range outlives the store. */
+#define X86_SIM_TAG_SPILLED_SCALAR 9U
+/* A saved cell whose first 1, 2 or 4 bytes were written by an immediate store:
+ * the constant outlives the store for the load of the same width at the same address. */
+#define X86_SIM_TAG_SPILLED_U8 10U
+#define X86_SIM_TAG_SPILLED_U16 11U
+#define X86_SIM_TAG_SPILLED_U32 12U
+#define X86_SIM_L_SPILLED_NARROW_TAG(WIDTH) \
+    ((WIDTH)==X86_WIDTH_8 ? X86_SIM_TAG_SPILLED_U8 : (WIDTH)==X86_WIDTH_16 ? X86_SIM_TAG_SPILLED_U16 : \
+     (WIDTH)==X86_WIDTH_32 ? X86_SIM_TAG_SPILLED_U32 : X86_SIM_TAG_SCALAR)
+
+
+/* Native bytes and pointer representatives keep distinct storage. A named
+ * layout lets the compiler scalarize each ghost cell before lowering loops. */
+struct x86_sim_stack_value { void *pointer; __u8 tag; };
+#ifdef X86_SIM_STACK_VALUE_WORDS
+#define X86_SIM_L_SV_PTR_NAME_(I) __x86_stack_value_ptr_##I
+#define X86_SIM_L_SV_PTR(I) X86_SIM_L_SV_PTR_NAME_(I)
+/* The B frame is 512 bytes. A cell keeps its pointer in one frame slot (a
+ * volatile local is one spill/fill pair, which keeps the verifier type) and
+ * its tag as one byte of a shared tag word, not two compiler-managed values
+ * with copies at every join. Tag words are written whole. */
+/* Tags are below 16: a word holds sixteen of them. A tag word is updated
+ * whole, so a tag known on a path stays a known verifier value. */
+#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
+#define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
+    do { __u64 __x86_nb_w = (WORD); \
+         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
+         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
+         (WORD) = __x86_nb_w; } while (0)
+#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
+#define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
+#define X86_SIM_L_DECLARE_STACK_VALUES() \
+    __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+    X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+#define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
+#else
+#define X86_SIM_L_SV_TAG(I) __x86_stack_value_tags[(I)]
+#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_SV_TAG(I)
+#define X86_SIM_L_SV_TAG_SET(I, T) do { X86_SIM_L_SV_TAG(I)=(T); } while (0)
+#define X86_SIM_L_SV_PTR(I) __x86_stack_value_ptrs[(I)]
+#define X86_SIM_L_DECLARE_STACK_VALUES() \
+    __u8 __x86_stack_value_tags[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)]={0}; \
+    void *__x86_stack_value_ptrs[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)]={0}
+#define X86_SIM_L_SV_EACH(OP) \
+    _Pragma("unroll") \
+    for (__u32 __x86_sv_i=0; __x86_sv_i<KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES); ++__x86_sv_i) { OP(__x86_sv_i) }
+#endif
+/* An invalidated fact no longer needs a pointer representative. Clearing
+ * both fields ends its compiler lifetime without touching native bytes. */
+#define X86_SIM_L_SV_CLEAR_ONE(I) \
+    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } while(0);
+#define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
+/* The touched cells come from two scalars per site: the cell holding the
+ * first byte (index >> 3) and the end of the range. Each cell then compares
+ * its constant number with those two values, so no per-cell difference is
+ * kept alive. Indexes and widths are stack offsets and byte counts, far from
+ * the signed 64-bit limits; a wider count is clamped to the limit. */
+#define X86_SIM_L_SV_ERASE_ONE(I) \
+    do { if ((__s64)(I)==__x86_sv_first || ((__s64)(I)>__x86_sv_first && (__s64)(I)*8<__x86_sv_end)) \
+             X86_SIM_L_SV_CLEAR_ONE(I) } while(0);
+#define X86_SIM_L_SV_RANGE(INDEX, WIDTH) \
+    __s64 __x86_sv_index=(__s64)(INDEX); __u64 __x86_sv_width=(WIDTH); \
+    __s64 __x86_sv_first=__x86_sv_index>>3; \
+    __s64 __x86_sv_end=__x86_sv_width>(1ULL<<40) ? 0x7fffffffffffffffLL : __x86_sv_index+(__s64)__x86_sv_width;
+#define X86_SIM_L_STACK_VALUES_ERASE(INDEX, WIDTH) \
+    do { X86_SIM_L_SV_RANGE(INDEX, X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)) \
+         X86_SIM_L_SV_EACH(X86_SIM_L_SV_ERASE_ONE) } while(0)
+/* Helper lengths are byte counts, including zero, not u8 operand widths. */
+#define X86_SIM_L_STACK_VALUES_ERASE_BYTES(INDEX, BYTES) \
+    do { X86_SIM_L_SV_RANGE(INDEX, BYTES) \
+         if (__x86_sv_width) { X86_SIM_L_SV_EACH(X86_SIM_L_SV_ERASE_ONE) } } while(0)
+#define X86_SIM_L_SV_SAVE_ONE(I) \
+    do { if (__x86_sv_at==(__u64)(I)*8U) { \
+        X86_SIM_L_SV_PTR(I)=__x86_sv_pointer; \
+        X86_SIM_L_SV_TAG_SET(I, __x86_sv_tag); } } while(0);
+#define X86_SIM_L_STACK_VALUES_SAVE(INDEX, WIDTH, POINTER, TAG) \
+    do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=(TAG); \
+         if (__x86_sv_tag==X86_SIM_TAG_SCALAR) __x86_sv_tag=X86_SIM_TAG_SPILLED_SCALAR; \
+         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64) { \
+             void *__x86_sv_pointer=(POINTER); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
+/* An immediate store of 1, 2 or 4 bytes keeps its constant in the cell. */
+#define X86_SIM_L_STACK_VALUES_SAVE_IMM(INDEX, WIDTH, VALUE) \
+    do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
+         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && __x86_sv_tag!=X86_SIM_TAG_SCALAR) { \
+             void *__x86_sv_pointer=(void *)(long)((__u64)(VALUE) & (~0ULL >> (64U - 8U * (__u32)X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)))); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
+/* A cell answers a read of the width it was written with: a narrow cell its own width, any other cell a 64-bit read. */
+#define X86_SIM_L_SV_READ_ONE(I) \
+    do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_L_SV_TAG_GET(I)!=X86_SIM_TAG_SCALAR && \
+             (__x86_sv_narrow==X86_SIM_TAG_SCALAR ? X86_SIM_L_SV_TAG_GET(I)<X86_SIM_TAG_SPILLED_U8 : X86_SIM_L_SV_TAG_GET(I)==__x86_sv_narrow)) { \
+         __x86_sv_result.tag=X86_SIM_L_SV_TAG_GET(I); \
+         __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } while(0);
+#define X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
+    struct x86_sim_stack_value __x86_sv_result={0}; __u64 __x86_sv_at=(INDEX); \
+       __u8 __x86_sv_narrow=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
+       if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && (X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64 || __x86_sv_narrow!=X86_SIM_TAG_SCALAR)) { X86_SIM_L_SV_EACH(X86_SIM_L_SV_READ_ONE) }
+#define X86_SIM_L_STACK_VALUES_READ_INTO(OUTPUT, INDEX, WIDTH) \
+    do { X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
+         (OUTPUT)=__x86_sv_result; } while (0)
+/* A narrow cell holds the constant the store wrote: the load returns it, extended as the load extends. */
+#define X86_SIM_L_SAVED_NARROW_INTO(VALUE, SAVED, OP, WIDTH) \
+    do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8) { \
+             (VALUE)=(__u64)(long)(SAVED).pointer; \
+             if ((OP)==X86_OP_MOVSX_LOAD) (VALUE)=x86_sign_extend((VALUE), (WIDTH)); } } while (0)
+#define X86_SIM_L_STACK_VALUES_READ(INDEX, WIDTH) \
+    ({ X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
+       __x86_sv_result; })
+/* Ordinary callees keep the caller's allocated frame. Ghost facts for older
+ * deallocated slots disappear while their architectural bytes stay raw. */
+#define X86_SIM_L_SV_BELOW_SP_ONE(I) \
+    do { if ((__s64)((__u64)(I)*8U)-(__s64)X86_SIM_STACK_BYTES<__x86_sv_sp) \
+             X86_SIM_L_SV_CLEAR_ONE(I) } while(0);
+#define X86_SIM_L_STACK_VALUES_CALL_FRAME() \
+    do { __s64 __x86_sv_sp=(__s64)(long)__x86_rsp.ptr; \
+         X86_SIM_L_SV_EACH(X86_SIM_L_SV_BELOW_SP_ONE) } while(0)
+
+#endif
+
+#if defined(ARM64_SIM_LOCAL_BPF_H) && !defined(KPROG_ARM64_RANGE_SHAPING_H)
+#define KPROG_ARM64_RANGE_SHAPING_H
+
+#if defined(__bpf__) || defined(__BPF__)
+/* Architectural bytes live in a private verification map. Typed pointer
+ * representatives remain local so the stock verifier retains their types.
+ * Code addresses (saved link registers) keep a local representative too, so
+ * a return through a restored LR dispatches on the known return sites; any
+ * narrower or unaligned overwrite of that word retags it SCALAR as before. */
+static volatile union {
+    __u8 b[ARM64_SIM_STACK_BYTES];
+    __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)];
+} __a64_stack SEC(".bss.kprog_stack");
+#define ARM64_SIM_L_DECLARE_STACK_BYTES()
+/* This stack-only tag records a full scalar store in a local cell.
+ * Register provenance remains SCALAR; partial/helper writes clear the tag. */
+#define ARM64_SIM_STACK_SAVED_SCALAR 11U
+#define ARM64_SIM_L_STACK_POINTER_TAG(TAG) \
+    ((TAG) == ARM64_SIM_STACK_SAVED_SCALAR || (TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_PACKET || \
+     (TAG) == ARM64_SIM_TAG_PACKET_END || (TAG) == ARM64_SIM_TAG_MAP_PTR || \
+     (TAG) == ARM64_SIM_TAG_MAP_VALUE || (TAG) == ARM64_SIM_TAG_CODE)
+#ifdef ARM64_SIM_STACK_POINTER_WORDS
+#define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
+#define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
+#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) volatile __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
+#define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
+#define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
+    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
+#define ARM64_SIM_L_STACK_POINTER_READ_AT(I, CELL) \
+    if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(CELL);
+#ifdef ARM64_SIM_STACK_POINTER_BINDINGS
+#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_SAVE_AT)
+#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_READ_AT)
+#else
+#define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, I)
+#define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) ARM64_SIM_L_STACK_POINTER_READ_AT(I, I)
+#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_SAVE_ONE)
+#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_READ_ONE)
+#endif
+#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
+    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = (VALUE); \
+         ARM64_SIM_L_STACK_POINTER_SAVES() } while (0)
+#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
+    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = 0; \
+         ARM64_SIM_L_STACK_POINTER_READS() \
+         (OUTPUT) = __a64_sv_value; } while (0)
+#else
+#define ARM64_SIM_L_DECLARE_STACK_POINTERS() \
+    __u64 __a64_stack_pointers[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)] = {0}
+#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
+    do { __a64_stack_pointers[(INDEX)] = (VALUE); } while (0)
+#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
+    do { (OUTPUT) = __a64_stack_pointers[(INDEX)]; } while (0)
+#endif
+#else
+#define ARM64_SIM_L_DECLARE_STACK_BYTES() \
+    volatile union { __u8 b[ARM64_SIM_STACK_BYTES]; \
+        __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)]; } __a64_stack
+#define ARM64_SIM_L_DECLARE_STACK_POINTERS()
+#define ARM64_SIM_STACK_SAVED_SCALAR ARM64_SIM_TAG_SCALAR
+#define ARM64_SIM_L_STACK_POINTER_TAG(TAG) 0
+#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) ((void)0)
+#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) ((void)0)
+#endif
+
+/* Materialize a W value with ALU32 so scalar bounds survive widening. */
+#if defined(__bpf__) && !defined(__COMPCERT__)
+#define ARM64_SIM_L_TRUNC32(VALUE) \
+    ({ __u32 __a64_word=(VALUE); asm volatile("%0 = %0" : "+w"(__a64_word)); (__u64)__a64_word; })
+#else
+#define ARM64_SIM_L_TRUNC32(VALUE) ((__u64)(__u32)(VALUE))
+#endif
+
+
+#if (defined(__bpf__) || defined(__BPF__)) && defined(ARM64_SIM_ENABLE_STACK)
+/* Each byte high bit identifies exactly SAVED_SCALAR. Masked addition
+ * cannot carry into adjacent bytes; expanding that bit clears only the
+ * matching tag. Architectural bytes and representatives remain intact. */
+#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
+    do { _Pragma("unroll") \
+         for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
+             volatile arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i); \
+             __u64 __a64_sc_v = *__a64_sc_p; \
+             __u64 __a64_sc_x = __a64_sc_v ^ (0x0101010101010101ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
+             __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7f7f7f7f7f7f7f7fULL) + 0x7f7f7f7f7f7f7f7fULL) | __a64_sc_x | 0x7f7f7f7f7f7f7f7fULL); \
+             *__a64_sc_p = __a64_sc_v & ~(__a64_sc_z | (__a64_sc_z - (__a64_sc_z >> 7))); \
+         } } while (0)
+#else
+#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)
+#endif
+
+/* The specializer proves this only when every reachable external call has
+ * a modeled result that cannot return an alias into the private stack arena.
+ * Stack-tagged destinations retain their precise invalidation above. */
+#ifdef ARM64_SIM_STACK_NO_OPAQUE_ALIASES
+#define ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE() ((void)0)
+#else
+#define ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE() ARM64_SIM_L_SCALAR_STACK_INVALIDATE()
+#endif
+
+
+/* Adjacent CMP and conditional branch, with no intervening incoming edge.
+ * Preserve NZCV and compare the original operands so their ranges survive. */
+#define ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL) \
+    ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, (void)0)
+
+/* Capture CMP before an intervening flag-preserving register assignment. */
+#define ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, EFFECT) \
+    do { \
+        const __u8 __a64_cmp_width = (WIDTH); \
+        __u64 __a64_cmp_lhs = ARM64_SIM_L_READ_REG(LHS); \
+        __u64 __a64_cmp_rhs = KPROG_ARM64_FLAG_RHS((OP), (IMM), \
+            ARM64_SIM_L_MOD_VALUE((RHS), ARM64_SIM_L_MOD(AUX), \
+                ARM64_SIM_L_SHIFT(AUX), __a64_cmp_width)); \
+        ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
+        if (__a64_cmp_width == ARM64_WIDTH_32) { \
+            if ((COND) == ARM64_COND_EQ) { \
+                if ((__u32)__a64_cmp_lhs == (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_NE) { \
+                if ((__u32)__a64_cmp_lhs != (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_CC) { \
+                if ((__u32)__a64_cmp_lhs < (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_GE) { \
+                if ((__s32)__a64_cmp_lhs >= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_LT) { \
+                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_LE) { \
+                if ((__s32)__a64_cmp_lhs <= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_HI) { \
+                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_CS) { \
+                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_LS) { \
+                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else { \
+                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } \
+        } else if (__a64_cmp_width == ARM64_WIDTH_64) { \
+            if ((COND) == ARM64_COND_EQ) { \
+                if ((__u64)__a64_cmp_lhs == (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_NE) { \
+                if ((__u64)__a64_cmp_lhs != (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_CC) { \
+                if ((__u64)__a64_cmp_lhs < (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_GE) { \
+                if ((__s64)__a64_cmp_lhs >= (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_LT) { \
+                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_LE) { \
+                if ((__s64)__a64_cmp_lhs <= (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_HI) { \
+                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_CS) { \
+                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else if ((COND) == ARM64_COND_LS) { \
+                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } else { \
+                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+            } \
+        } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
+        EFFECT; \
+    } while (0)
+
+/* The existing CMP tests a high-bit slice of a distinct source W register.
+ * Keep its flags and expose the identical bound on the original value. */
+#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, LIMIT, COND, LABEL) \
+    do { \
+        ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(LHS), (IMM), ARM64_WIDTH_32); \
+        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE); \
+        if ((COND) == ARM64_COND_HI || (COND) == ARM64_COND_CS) { \
+            if (__a64_cmp_original > (LIMIT)) goto LABEL; \
+        } else { \
+            if (__a64_cmp_original <= (LIMIT)) goto LABEL; \
+        } \
+    } while (0)
+
+/* Existing generated programs use the signed-GT spelling. */
+#define ARM64_SIM_A64_CMP_GT(OP, LHS, RHS, WIDTH, AUX, IMM, LABEL) \
+    ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, ARM64_COND_GT, LABEL)
+
+#endif

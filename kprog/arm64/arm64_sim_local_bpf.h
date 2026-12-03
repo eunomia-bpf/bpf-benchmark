@@ -317,67 +317,9 @@ typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
 #define ARM64_SIM_L_STACK_PAYLOAD_LOAD(INDEX) (__a64_stack_payload[(INDEX)])
 #define ARM64_SIM_L_STACK_PAYLOAD_STORE(INDEX, VALUE) do { __a64_stack_payload[(INDEX)] = (VALUE); } while (0)
 #endif
-#if defined(__bpf__) || defined(__BPF__)
-/* Architectural bytes live in a private verification map. Typed pointer
- * representatives remain local so the stock verifier retains their types.
- * Code addresses (saved link registers) keep a local representative too, so
- * a return through a restored LR dispatches on the known return sites; any
- * narrower or unaligned overwrite of that word retags it SCALAR as before. */
-static volatile union {
-    __u8 b[ARM64_SIM_STACK_BYTES];
-    __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)];
-} __a64_stack SEC(".bss.kprog_stack");
-#define ARM64_SIM_L_DECLARE_STACK_BYTES()
-/* This stack-only tag records a full scalar store in a local cell.
- * Register provenance remains SCALAR; partial/helper writes clear the tag. */
-#define ARM64_SIM_STACK_SAVED_SCALAR 11U
-#define ARM64_SIM_L_STACK_POINTER_TAG(TAG) \
-    ((TAG) == ARM64_SIM_STACK_SAVED_SCALAR || (TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_PACKET || \
-     (TAG) == ARM64_SIM_TAG_PACKET_END || (TAG) == ARM64_SIM_TAG_MAP_PTR || \
-     (TAG) == ARM64_SIM_TAG_MAP_VALUE || (TAG) == ARM64_SIM_TAG_CODE)
-#ifdef ARM64_SIM_STACK_POINTER_WORDS
-#define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
-#define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
-#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) volatile __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
-#define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
-#define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
-    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
-#define ARM64_SIM_L_STACK_POINTER_READ_AT(I, CELL) \
-    if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(CELL);
-#ifdef ARM64_SIM_STACK_POINTER_BINDINGS
-#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_SAVE_AT)
-#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_READ_AT)
-#else
-#define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, I)
-#define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) ARM64_SIM_L_STACK_POINTER_READ_AT(I, I)
-#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_SAVE_ONE)
-#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_READ_ONE)
-#endif
-#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
-    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = (VALUE); \
-         ARM64_SIM_L_STACK_POINTER_SAVES() } while (0)
-#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
-    do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = 0; \
-         ARM64_SIM_L_STACK_POINTER_READS() \
-         (OUTPUT) = __a64_sv_value; } while (0)
-#else
-#define ARM64_SIM_L_DECLARE_STACK_POINTERS() \
-    __u64 __a64_stack_pointers[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)] = {0}
-#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
-    do { __a64_stack_pointers[(INDEX)] = (VALUE); } while (0)
-#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
-    do { (OUTPUT) = __a64_stack_pointers[(INDEX)]; } while (0)
-#endif
-#else
-#define ARM64_SIM_L_DECLARE_STACK_BYTES() \
-    volatile union { __u8 b[ARM64_SIM_STACK_BYTES]; \
-        __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)]; } __a64_stack
-#define ARM64_SIM_L_DECLARE_STACK_POINTERS()
-#define ARM64_SIM_STACK_SAVED_SCALAR ARM64_SIM_TAG_SCALAR
-#define ARM64_SIM_L_STACK_POINTER_TAG(TAG) 0
-#define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) ((void)0)
-#define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) ((void)0)
-#endif
+
+#include "../verifier_range_shaping.h"
+
 #ifdef ARM64_SIM_ENABLE_STACK
 #define ARM64_SIM_L_DECLARE_STACK()                                         \
 	ARM64_SIM_L_DECLARE_STACK_BYTES();                          \
@@ -601,13 +543,6 @@ do { \
    ARM64_SIM_L_READ_REG_INTO(__a64_read_result, REG); \
    __a64_read_result; })
 
-/* Materialize a W value with ALU32 so scalar bounds survive widening. */
-#if defined(__bpf__) && !defined(__COMPCERT__)
-#define ARM64_SIM_L_TRUNC32(VALUE) \
-    ({ __u32 __a64_word=(VALUE); asm volatile("%0 = %0" : "+w"(__a64_word)); (__u64)__a64_word; })
-#else
-#define ARM64_SIM_L_TRUNC32(VALUE) ((__u64)(__u32)(VALUE))
-#endif
 
 #define ARM64_SIM_L_WRITE_REG_WIDTH(REG, VALUE, WIDTH) \
 	do { __s64 __a64_write_old_sp=__a64_sp;  const __u64 __a64_l_reg = (REG); \
@@ -2449,31 +2384,6 @@ do { \
 		ARM64_SIM_L_HELPER_CLOBBERS(); \
 	} while (0)
 
-#if (defined(__bpf__) || defined(__BPF__)) && defined(ARM64_SIM_ENABLE_STACK)
-/* Each byte high bit identifies exactly SAVED_SCALAR. Masked addition
- * cannot carry into adjacent bytes; expanding that bit clears only the
- * matching tag. Architectural bytes and representatives remain intact. */
-#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
-    do { _Pragma("unroll") \
-         for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
-             volatile arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i); \
-             __u64 __a64_sc_v = *__a64_sc_p; \
-             __u64 __a64_sc_x = __a64_sc_v ^ (0x0101010101010101ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
-             __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7f7f7f7f7f7f7f7fULL) + 0x7f7f7f7f7f7f7f7fULL) | __a64_sc_x | 0x7f7f7f7f7f7f7f7fULL); \
-             *__a64_sc_p = __a64_sc_v & ~(__a64_sc_z | (__a64_sc_z - (__a64_sc_z >> 7))); \
-         } } while (0)
-#else
-#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)
-#endif
-
-/* The specializer proves this only when every reachable external call has
- * a modeled result that cannot return an alias into the private stack arena.
- * Stack-tagged destinations retain their precise invalidation above. */
-#ifdef ARM64_SIM_STACK_NO_OPAQUE_ALIASES
-#define ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE() ((void)0)
-#else
-#define ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE() ARM64_SIM_L_SCALAR_STACK_INVALIDATE()
-#endif
 
 #define ARM64_SIM_L_HELPER_CLOBBERS() \
     do { ARM64_SIM_L_STACK_RELEASE(-(__s64)ARM64_SIM_STACK_BIAS); \
@@ -3001,84 +2911,6 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
 #define ARM64_SIM_A64_JCC(COND, CURRENT, TARGET, LABEL)                     \
 	ARM64_SIM_A64_JCC_IMPL((COND), (CURRENT), (TARGET), LABEL, __LINE__)
 
-/* Adjacent CMP and conditional branch, with no intervening incoming edge.
- * Preserve NZCV and compare the original operands so their ranges survive. */
-#define ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL) \
-    ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, (void)0)
-
-/* Capture CMP before an intervening flag-preserving register assignment. */
-#define ARM64_SIM_A64_CMP_BRANCH_AFTER(OP, LHS, RHS, WIDTH, AUX, IMM, COND, LABEL, EFFECT) \
-    do { \
-        const __u8 __a64_cmp_width = (WIDTH); \
-        __u64 __a64_cmp_lhs = ARM64_SIM_L_READ_REG(LHS); \
-        __u64 __a64_cmp_rhs = KPROG_ARM64_FLAG_RHS((OP), (IMM), \
-            ARM64_SIM_L_MOD_VALUE((RHS), ARM64_SIM_L_MOD(AUX), \
-                ARM64_SIM_L_SHIFT(AUX), __a64_cmp_width)); \
-        ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
-        if (__a64_cmp_width == ARM64_WIDTH_32) { \
-            if ((COND) == ARM64_COND_EQ) { \
-                if ((__u32)__a64_cmp_lhs == (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_NE) { \
-                if ((__u32)__a64_cmp_lhs != (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_CC) { \
-                if ((__u32)__a64_cmp_lhs < (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_GE) { \
-                if ((__s32)__a64_cmp_lhs >= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_LT) { \
-                if ((__s32)__a64_cmp_lhs < (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_LE) { \
-                if ((__s32)__a64_cmp_lhs <= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_HI) { \
-                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_CS) { \
-                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_LS) { \
-                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else { \
-                if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } \
-        } else if (__a64_cmp_width == ARM64_WIDTH_64) { \
-            if ((COND) == ARM64_COND_EQ) { \
-                if ((__u64)__a64_cmp_lhs == (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_NE) { \
-                if ((__u64)__a64_cmp_lhs != (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_CC) { \
-                if ((__u64)__a64_cmp_lhs < (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_GE) { \
-                if ((__s64)__a64_cmp_lhs >= (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_LT) { \
-                if ((__s64)__a64_cmp_lhs < (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_LE) { \
-                if ((__s64)__a64_cmp_lhs <= (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_HI) { \
-                if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_CS) { \
-                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else if ((COND) == ARM64_COND_LS) { \
-                if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } else { \
-                if ((__s64)__a64_cmp_lhs > (__s64)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
-            } \
-        } else { ARM64_SIM_L_UNSUPPORTED_OPCODE(); } \
-        EFFECT; \
-    } while (0)
-
-/* The existing CMP tests a high-bit slice of a distinct source W register.
- * Keep its flags and expose the identical bound on the original value. */
-#define ARM64_SIM_A64_CMP_LSR32(LHS, IMM, SOURCE, LIMIT, COND, LABEL) \
-    do { \
-        ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(LHS), (IMM), ARM64_WIDTH_32); \
-        __u32 __a64_cmp_original = (__u32)ARM64_SIM_L_READ_REG(SOURCE); \
-        if ((COND) == ARM64_COND_HI || (COND) == ARM64_COND_CS) { \
-            if (__a64_cmp_original > (LIMIT)) goto LABEL; \
-        } else { \
-            if (__a64_cmp_original <= (LIMIT)) goto LABEL; \
-        } \
-    } while (0)
-
-/* Existing generated programs use the signed-GT spelling. */
-#define ARM64_SIM_A64_CMP_GT(OP, LHS, RHS, WIDTH, AUX, IMM, LABEL) \
-    ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, ARM64_COND_GT, LABEL)
 
 #define ARM64_SIM_A64_CBZ_VALUE_IMPL(VALUE, KIND, CURRENT, TARGET, LABEL, ID)        \
 	do {                                                               \

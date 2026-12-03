@@ -185,16 +185,8 @@ static union x86_sim_stack_mem __x86_sim_stack_arena SEC(".bss.kprog_stack");
 #define X86_SIM_TAG_MAP_VALUE 6U
 #define X86_SIM_TAG_HELPER_ID 7U
 #define X86_SIM_TAG_CODE 8U
-/* A saved cell whose register held a scalar: its verifier range outlives the store. */
-#define X86_SIM_TAG_SPILLED_SCALAR 9U
-/* A saved cell whose first 1, 2 or 4 bytes were written by an immediate store:
- * the constant outlives the store for the load of the same width at the same address. */
-#define X86_SIM_TAG_SPILLED_U8 10U
-#define X86_SIM_TAG_SPILLED_U16 11U
-#define X86_SIM_TAG_SPILLED_U32 12U
-#define X86_SIM_L_SPILLED_NARROW_TAG(WIDTH) \
-    ((WIDTH)==X86_WIDTH_8 ? X86_SIM_TAG_SPILLED_U8 : (WIDTH)==X86_WIDTH_16 ? X86_SIM_TAG_SPILLED_U16 : \
-     (WIDTH)==X86_WIDTH_32 ? X86_SIM_TAG_SPILLED_U32 : X86_SIM_TAG_SCALAR)
+
+#include "../verifier_range_shaping.h"
 
 /* Address arithmetic preserves the backing memory region's provenance. */
 #define X86_SIM_L_MEMORY_TAG(TAG) \
@@ -335,112 +327,6 @@ _Static_assert(KPROG_X86_GPR_CELL(X86_R8) == 8U,
 _Static_assert(KPROG_X86_GPR_CELL(X86_R15) == 15U,
 	       "x86 gpr dispatch cell drift");
 
-/* Native bytes and pointer representatives keep distinct storage. A named
- * layout lets the compiler scalarize each ghost cell before lowering loops. */
-struct x86_sim_stack_value { void *pointer; __u8 tag; };
-#ifdef X86_SIM_STACK_VALUE_WORDS
-#define X86_SIM_L_SV_PTR_NAME_(I) __x86_stack_value_ptr_##I
-#define X86_SIM_L_SV_PTR(I) X86_SIM_L_SV_PTR_NAME_(I)
-/* The B frame is 512 bytes. A cell keeps its pointer in one frame slot (a
- * volatile local is one spill/fill pair, which keeps the verifier type) and
- * its tag as one byte of a shared tag word, not two compiler-managed values
- * with copies at every join. Tag words are written whole. */
-/* Tags are below 16: a word holds sixteen of them. A tag word is updated
- * whole, so a tag known on a path stays a known verifier value. */
-#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
-#define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
-    do { __u64 __x86_nb_w = (WORD); \
-         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
-         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
-         (WORD) = __x86_nb_w; } while (0)
-#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
-#define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
-#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
-#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
-#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
-#define X86_SIM_L_DECLARE_STACK_VALUES() \
-    __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
-    X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
-#define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
-#else
-#define X86_SIM_L_SV_TAG(I) __x86_stack_value_tags[(I)]
-#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_SV_TAG(I)
-#define X86_SIM_L_SV_TAG_SET(I, T) do { X86_SIM_L_SV_TAG(I)=(T); } while (0)
-#define X86_SIM_L_SV_PTR(I) __x86_stack_value_ptrs[(I)]
-#define X86_SIM_L_DECLARE_STACK_VALUES() \
-    __u8 __x86_stack_value_tags[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)]={0}; \
-    void *__x86_stack_value_ptrs[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)]={0}
-#define X86_SIM_L_SV_EACH(OP) \
-    _Pragma("unroll") \
-    for (__u32 __x86_sv_i=0; __x86_sv_i<KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES); ++__x86_sv_i) { OP(__x86_sv_i) }
-#endif
-/* An invalidated fact no longer needs a pointer representative. Clearing
- * both fields ends its compiler lifetime without touching native bytes. */
-#define X86_SIM_L_SV_CLEAR_ONE(I) \
-    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } while(0);
-#define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
-/* The touched cells come from two scalars per site: the cell holding the
- * first byte (index >> 3) and the end of the range. Each cell then compares
- * its constant number with those two values, so no per-cell difference is
- * kept alive. Indexes and widths are stack offsets and byte counts, far from
- * the signed 64-bit limits; a wider count is clamped to the limit. */
-#define X86_SIM_L_SV_ERASE_ONE(I) \
-    do { if ((__s64)(I)==__x86_sv_first || ((__s64)(I)>__x86_sv_first && (__s64)(I)*8<__x86_sv_end)) \
-             X86_SIM_L_SV_CLEAR_ONE(I) } while(0);
-#define X86_SIM_L_SV_RANGE(INDEX, WIDTH) \
-    __s64 __x86_sv_index=(__s64)(INDEX); __u64 __x86_sv_width=(WIDTH); \
-    __s64 __x86_sv_first=__x86_sv_index>>3; \
-    __s64 __x86_sv_end=__x86_sv_width>(1ULL<<40) ? 0x7fffffffffffffffLL : __x86_sv_index+(__s64)__x86_sv_width;
-#define X86_SIM_L_STACK_VALUES_ERASE(INDEX, WIDTH) \
-    do { X86_SIM_L_SV_RANGE(INDEX, X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)) \
-         X86_SIM_L_SV_EACH(X86_SIM_L_SV_ERASE_ONE) } while(0)
-/* Helper lengths are byte counts, including zero, not u8 operand widths. */
-#define X86_SIM_L_STACK_VALUES_ERASE_BYTES(INDEX, BYTES) \
-    do { X86_SIM_L_SV_RANGE(INDEX, BYTES) \
-         if (__x86_sv_width) { X86_SIM_L_SV_EACH(X86_SIM_L_SV_ERASE_ONE) } } while(0)
-#define X86_SIM_L_SV_SAVE_ONE(I) \
-    do { if (__x86_sv_at==(__u64)(I)*8U) { \
-        X86_SIM_L_SV_PTR(I)=__x86_sv_pointer; \
-        X86_SIM_L_SV_TAG_SET(I, __x86_sv_tag); } } while(0);
-#define X86_SIM_L_STACK_VALUES_SAVE(INDEX, WIDTH, POINTER, TAG) \
-    do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=(TAG); \
-         if (__x86_sv_tag==X86_SIM_TAG_SCALAR) __x86_sv_tag=X86_SIM_TAG_SPILLED_SCALAR; \
-         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64) { \
-             void *__x86_sv_pointer=(POINTER); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
-/* An immediate store of 1, 2 or 4 bytes keeps its constant in the cell. */
-#define X86_SIM_L_STACK_VALUES_SAVE_IMM(INDEX, WIDTH, VALUE) \
-    do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
-         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && __x86_sv_tag!=X86_SIM_TAG_SCALAR) { \
-             void *__x86_sv_pointer=(void *)(long)((__u64)(VALUE) & (~0ULL >> (64U - 8U * (__u32)X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)))); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
-/* A cell answers a read of the width it was written with: a narrow cell its own width, any other cell a 64-bit read. */
-#define X86_SIM_L_SV_READ_ONE(I) \
-    do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_L_SV_TAG_GET(I)!=X86_SIM_TAG_SCALAR && \
-             (__x86_sv_narrow==X86_SIM_TAG_SCALAR ? X86_SIM_L_SV_TAG_GET(I)<X86_SIM_TAG_SPILLED_U8 : X86_SIM_L_SV_TAG_GET(I)==__x86_sv_narrow)) { \
-         __x86_sv_result.tag=X86_SIM_L_SV_TAG_GET(I); \
-         __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } while(0);
-#define X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
-    struct x86_sim_stack_value __x86_sv_result={0}; __u64 __x86_sv_at=(INDEX); \
-       __u8 __x86_sv_narrow=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
-       if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && (X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64 || __x86_sv_narrow!=X86_SIM_TAG_SCALAR)) { X86_SIM_L_SV_EACH(X86_SIM_L_SV_READ_ONE) }
-#define X86_SIM_L_STACK_VALUES_READ_INTO(OUTPUT, INDEX, WIDTH) \
-    do { X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
-         (OUTPUT)=__x86_sv_result; } while (0)
-/* A narrow cell holds the constant the store wrote: the load returns it, extended as the load extends. */
-#define X86_SIM_L_SAVED_NARROW_INTO(VALUE, SAVED, OP, WIDTH) \
-    do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8) { \
-             (VALUE)=(__u64)(long)(SAVED).pointer; \
-             if ((OP)==X86_OP_MOVSX_LOAD) (VALUE)=x86_sign_extend((VALUE), (WIDTH)); } } while (0)
-#define X86_SIM_L_STACK_VALUES_READ(INDEX, WIDTH) \
-    ({ X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
-       __x86_sv_result; })
-/* Ordinary callees keep the caller's allocated frame. Ghost facts for older
- * deallocated slots disappear while their architectural bytes stay raw. */
-#define X86_SIM_L_SV_BELOW_SP_ONE(I) \
-    do { if ((__s64)((__u64)(I)*8U)-(__s64)X86_SIM_STACK_BYTES<__x86_sv_sp) \
-             X86_SIM_L_SV_CLEAR_ONE(I) } while(0);
-#define X86_SIM_L_STACK_VALUES_CALL_FRAME() \
-    do { __s64 __x86_sv_sp=(__s64)(long)__x86_rsp.ptr; \
-         X86_SIM_L_SV_EACH(X86_SIM_L_SV_BELOW_SP_ONE) } while(0)
 
 /* Named fields retain the extraction ABI; the indexed view avoids expanding
  * a sixteen-arm dispatch every time an instruction reads or writes a GPR.
