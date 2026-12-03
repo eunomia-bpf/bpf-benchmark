@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "kprog"))
 from trusted_generation import context_kind, declarations, validate_native, native_map_label, packet_bounds_compiler
 from kernel_function_abi import describe as kernel_functions
+from verifier_shaping import shape_program
 sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
 from inline_array import lookup_source, dynamic_lookup_source
 from inline_scalar import pid_source
@@ -88,19 +89,8 @@ def compile_simulator(clang, source: Path, obj: Path, run, *, bounds_compiler=No
 def compile_simulator_from_frontend(clang, source: Path, obj: Path, run, *,
                                     frontend: Path, bounds_compiler) -> None:
     """Continue the normal pipeline from its completed optimized LLVM stage."""
-    lowered = source.with_suffix('.bounds.bc')
-    run([bounds_compiler, frontend, '-o', lowered])
-    _compile_simulator_backend(clang, source, obj, run, compiled_input=lowered)
-
-
-def _compile_simulator_backend(clang, source: Path, obj: Path, run, *, compiled_input: Path) -> None:
-    before, packed = source.with_suffix('.before.mir'), source.with_suffix('.packed.mir')
-    run([clang, *COMPILE_FLAGS, '-c', compiled_input, '-mllvm',
-         '-stop-before=prologepilog', '-o', before])
-    run([sys.executable, ROOT / 'kprog/x86/whole_word_spills.py', before, packed])
-    llc = shutil.which('llc-18') or str(ROOT / 'llc-18')
-    run([llc, '-O1', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096',
-         '-start-before=prologepilog', '-filetype=obj', packed, '-o', obj])
+    shape_program(clang, source, frontend, obj, run, arch='x86',
+                  flags=COMPILE_FLAGS, bounds_compiler=bounds_compiler)
 
 
 def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
