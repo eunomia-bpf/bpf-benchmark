@@ -1796,7 +1796,7 @@ static int shape_program(Module &program) {
   unsigned contexts=memory_access_typing::canonical_context_loads(*module);
   unsigned debug_variables=remove_debug_variable_intrinsics(*module);
   unsigned equality_edges=fold_equality_edges(*module);
-  unsigned low_words=carry_low_word_comparisons(*module);
+  unsigned lane_identities=carry_low_word_comparisons(*module);
   unsigned guard_projections=carry_guard_projections(*module);
   unsigned mask_equalities=carry_mask_equalities(*module);
   unsigned low_words=reuse_guarded_low_words(*module);
@@ -1920,7 +1920,7 @@ static int shape_program(Module &program) {
   errs()<<"debug variable intrinsics removed="<<debug_variables<<'\n';
   errs()<<"equality-edge PHI expressions folded="<<equality_edges<<'\n';
   errs()<<"tied integer constant identities folded="<<constants<<'\n';
-  errs()<<"low-word comparison identities="<<low_words<<char(10);
+  errs()<<"low-word comparison identities="<<lane_identities<<char(10);
   errs()<<"guard projections carried onto PHI arms="<<guard_projections<<'\n';
   errs()<<"live integer identities normalized="<<live_identities<<'\n';
   errs()<<"empty memory barriers removed="<<memory_barriers<<'\n';
