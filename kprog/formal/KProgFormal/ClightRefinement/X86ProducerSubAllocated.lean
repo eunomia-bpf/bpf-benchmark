@@ -5,7 +5,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerSubAllocated
 open X86ProducerLayout (ge)
 open X86ProducerHeaderSource (producer)
 
-def caller {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+noncomputable def caller {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer) : CC.Cont :=
   X86ProducerSubCall.continuation (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output outer
 

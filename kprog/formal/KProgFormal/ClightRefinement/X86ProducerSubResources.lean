@@ -37,9 +37,9 @@ theorem old_access (memory : CC.Mem) (block : CC.Block) (old : block.toNat < mem
   simp only [CC.Mem.perm,((X86ProducerSubBody.entry_frame memory).2 block old).2]
 
 /-- Every one of the SAME actual initialized header pointers survives both
-complete PUSH and actual SUB local allocation, including header112. -/
+complete PUSH and actual SUB local allocation, including header72. -/
 theorem headers (complete : X86ProducerPushComplete.Result cache)
-    (header : X86ProducerEntryReady.HeaderReads ready) : ∀ i : Fin 24,
+    (header : X86ProducerEntryReady.HeaderReads ready) : ∀ i : Fin 19,
     CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block (8*(i.val:Int)) =
       some (.Vptr (ready.sources i).block 0) := by
   intro i
@@ -51,7 +51,7 @@ header/load/native-base equality premise. -/
 theorem current (complete : X86ProducerPushComplete.Result cache)
     (header : X86ProducerEntryReady.HeaderReads ready) :
     CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block 0 = some (.Vptr ready.gprs.block 0) ∧
-    CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block 112 = some (.Vptr ready.base.block 0) ∧
+    CC.Mem.load CC.Mptr (allocation complete.after).2 ready.entry.block 72 = some (.Vptr ready.base.block 0) ∧
     CC.Mem.load .Mint64 (allocation complete.after).2 ready.base.block 0 = some (.Vlong ready.stackOutcome.value) ∧
     CC.Mem.load CC.Mptr (allocation complete.after).2 ready.gprs.block 64 = some (.Vlong X86ProducerPushRspStore.nextRsp) := by
   obtain ⟨cells,base,native,current⟩ := X86ProducerHeaderReady.current complete header
@@ -69,7 +69,7 @@ theorem views (complete : X86ProducerPushComplete.Result cache) :
   have frame := (X86ProducerSubBody.entry_frame complete.after).2
   have next := frontier complete
   refine ⟨⟨(frame.load _ _ _ (old_local complete ready.entry)).trans complete.cache_view.header,?_,?_⟩,
-    ⟨?_,?_,?_,?_⟩⟩
+    ⟨?_,?_,?_,?_,?_⟩⟩
   · intro slot lane
     exact (old_access complete.after _ (old_local complete (ready.sources 1)) _ _ _).trans (complete.cache_view.bytes slot lane)
   · intro slot
@@ -84,6 +84,11 @@ theorem views (complete : X86ProducerPushComplete.Result cache) :
   · intro slot
     have old := (ready.ghosts_live slot).2
     exact (old_access complete.after _ (by omega) _ _ _).trans (complete.ghost_view.pointer_rights slot)
+
+  · intro slot
+    obtain ⟨word, read⟩ := complete.ghost_view.words slot
+    have old := (ready.ghosts_live slot).1
+    exact ⟨word, (frame.load _ _ _ (by omega)).trans read⟩
 
 /-- Actual saved payload, rawRSP/tag0 and old caller typed/raw frames remain
 current after allocating all original SUB locals. -/
