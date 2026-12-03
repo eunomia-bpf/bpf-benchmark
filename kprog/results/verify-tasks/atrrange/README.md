@@ -79,3 +79,25 @@ post-r9Lp3W: generation stopped with `fatal error: 'bpf_helpers.h' file not foun
 The task worktree was dropped without production changes. Prior task worktrees and their existing background jobs remain with their owners. The receipt contains source identity, candidate patch and instruction evidence. Raw load records, compressed logs and transfer manifests are under /workspaces/kprog-raw/atrrange/atrrange7/.
 
 Next: start from the saved atrrange7-candidate.patch and atrrange7-instruction-evidence.json; map the gen-v5 refusal at B65012 back to its P memory operation and determine which P bound its B address expression loses. Resolve the recorded header include failure before generating post-r9Lp3W again. Generation for any revised candidate belongs in its new task worktree; retained B are not loaded for reconfirmation. Application counts come from the coordinator census.
+
+## atrrange8: joined truncated-slice guard diagnosis
+
+Run: atrrange8, 2026-12-03. Worktree source base: d815781d6c. This step inspected retained atrrange6/gen-v5 artifacts and the atrrange7 load. It generated and loaded zero new B objects. Production changes: 0 lines. The retained load used kprog/verify source 7af777daa2130dff6b77289e410a0e3e1cdbb473.
+
+post-RWetOk retains its recorded refusal: `R1 max value is outside of the allowed memory range`, B65012, 1044313 processed instructions. The checker reports a possible map offset of 65672 for a one-byte store into a 32536-byte map value.
+
+The B object's embedded source records map B65012 to generated C line 3016, proof P address 0xe2c, and original P address 0xaba2c. Reconstruction of the recorded renderer plus saved candidate matches its recorded source SHA-256 and all 38 nearby embedded source records. All 14 native instruction kinds in the selected proof window match the original native body at the function-relative addresses. The object hashes and exact instruction evidence are in atrrange8-diagnosis.json.
+
+P's guard at 0xaba18 extracts bits 8 through 15 of w8; the comparison at 0xaba1c and branch at 0xaba20 permit the store path when that slice is at most 124. The address at 0xaba24 uses the low 16 bits of w8. Thus its variable offset is at most 31999, and the byte store's displacement of 137 gives a maximum map offset of 32136, below 32536. B's address still allows a low-16-bit value of 65535, giving the checker-reported 65672. This is a B-side range-information loss at this store.
+
+The saved atrrange7 candidate deliberately requires the preceding LDRH to establish zero extension before rewriting the source register for a truncated slice. Four control-flow edges enter directly at the extraction (proof addresses 0xd68, 0xd9c, 0xdc8 and 0xf28 target 0xe18). Consequently `shift.addr not in incoming` fails and this guard uses ARM64_SIM_A64_CMP_BRANCH instead of ARM64_SIM_A64_CMP_LSR32. Extending the saved source-register rewrite across that join requires a separate proof about the high source bits. The existing low-16-bit predicate itself has the equivalent bound regardless of those high bits.
+
+| Application / scope | Before | This step |
+|---|---|---|
+| Tracee historical application baseline | 62 accepted / 154 with P; 92 refused; 15 no P | Full application after count unmeasured |
+| Tracee historical named range group | 0 accepted / 21 | Full group after count unmeasured |
+| Tracee post-RWetOk, retained atrrange7 load | refused | retained refusal; 0 new loads |
+
+Next: start from atrrange8-diagnosis.json, atrrange8-map-retained.py and atrrange7-candidate.patch. In a fresh task worktree, represent the existing joined UBFX/CMP/branch predicate as the equivalent comparison on `source & 65535`, carrying that same masked scalar to the UXTH address while preserving the full source register and NZCV. Generate fresh post-RWetOk B with that worktree's kprog/verify/gen.py and load it once. The relevant production files are kprog/arm64/micro-prog/generate_micro_sim_proofs.py and kprog/arm64/arm64_sim_local_bpf.h. The separate post-r9Lp3W header failure remains recorded; its next generation needs the shared libbpf include path or the vendor/libbpf sparse paths. Application counts remain the coordinator census's responsibility.
+
+The atrrange8 worktree was dropped with no production changes. Raw mapping records and reconstruction script are retained under /workspaces/kprog-raw/atrrange/atrrange8/. The current short step ends at this recorded diagnosis.

@@ -1,0 +1,299 @@
+{
+  "request": "post-RWetOk",
+  "B_instruction": 65012,
+  "generated_line": 3016,
+  "P_proof_address": "0xe2c",
+  "renderer_base": "694de620c9bb314224566dbc63c79e61fa249477",
+  "renderer_sha256": "8ec54d60d0f93f309114a40b963eae5a5566250ba94410dc405906c0fa6c4296",
+  "btf_line_matches": 38,
+  "P_window": [
+    {
+      "addr": "0xe04",
+      "mnemonic": "mov",
+      "operands": [
+        "x0",
+        "x8"
+      ]
+    },
+    {
+      "addr": "0xe08",
+      "mnemonic": "mov",
+      "operands": [
+        "w1",
+        "wzr"
+      ]
+    },
+    {
+      "addr": "0xe0c",
+      "mnemonic": "mov",
+      "operands": [
+        "w2",
+        "#0x1000"
+      ]
+    },
+    {
+      "addr": "0xe10",
+      "mnemonic": "bl",
+      "operands": [
+        "0 <memset>"
+      ]
+    },
+    {
+      "addr": "0xe14",
+      "mnemonic": "ldrh",
+      "operands": [
+        "w8",
+        "[x29, #3466]"
+      ]
+    },
+    {
+      "addr": "0xe18",
+      "mnemonic": "ubfx",
+      "operands": [
+        "w9",
+        "w8",
+        "#8",
+        "#8"
+      ]
+    },
+    {
+      "addr": "0xe1c",
+      "mnemonic": "cmp",
+      "operands": [
+        "w9",
+        "#0x7c"
+      ]
+    },
+    {
+      "addr": "0xe20",
+      "mnemonic": "b.hi",
+      "operands": [
+        "f44 <trace___debugfs_create_file+0xf44>"
+      ]
+    },
+    {
+      "addr": "0xe24",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x20",
+        "w8",
+        "uxth"
+      ]
+    },
+    {
+      "addr": "0xe28",
+      "mnemonic": "mov",
+      "operands": [
+        "w9",
+        "#0x1"
+      ]
+    },
+    {
+      "addr": "0xe2c",
+      "mnemonic": "strb",
+      "operands": [
+        "w9",
+        "[x8, #137]"
+      ]
+    },
+    {
+      "addr": "0xe30",
+      "mnemonic": "ldr",
+      "operands": [
+        "x9",
+        "[sp, #40]"
+      ]
+    },
+    {
+      "addr": "0xe34",
+      "mnemonic": "ldrh",
+      "operands": [
+        "w8",
+        "[x29, #3466]"
+      ]
+    },
+    {
+      "addr": "0xe38",
+      "mnemonic": "strh",
+      "operands": [
+        "w8",
+        "[x9, #2]"
+      ]
+    }
+  ],
+  "generated_window": [
+    "arm64_l_e00:",
+    "\t/* 0xe00: b d88 <trace___debugfs_create_file+0xd88> */",
+    "\tARM64_SIM_A64_JMP(0xe00, 0xd88, arm64_l_d88);",
+    "arm64_l_e04:",
+    "\t/* 0xe04: mov x0, x8 */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X0, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+    "arm64_l_e08:",
+    "\t/* 0xe08: mov w1, wzr */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X1, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+    "arm64_l_e0c:",
+    "\t/* 0xe0c: mov w2, #0x1000 */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_IMM, ARM64_X2, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 4096ULL);",
+    "arm64_l_e10:",
+    "\t/* 0xe10: bl 0 <memset> */",
+    "\tARM64_SIM_A64_LINK(0xe14ULL);",
+    "\tARM64_SIM_LIBC_MEMSET();",
+    "arm64_l_e14:",
+    "\t/* 0xe14: ldrh w8, [x29, #3466] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+    "\tgoto arm64_l_e18;",
+    "arm64_l_e18:",
+    "\t/* 0xe18: ubfx w9, w8, #8, #8 */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X9, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 8, 8), 0);",
+    "arm64_l_e1c:",
+    "\t/* 0xe1c: cmp w9, #0x7c; 0xe20: b.hi f44 <trace___debugfs_create_file+0xf44> */",
+    "arm64_l_e20:",
+    "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 124ULL, ARM64_COND_HI, arm64_l_f44);",
+    "arm64_l_e24:",
+    "\t/* 0xe24: add x8, x20, w8, uxth */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X8, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_UXTH, 0), 0);",
+    "arm64_l_e28:",
+    "\t/* 0xe28: mov w9, #0x1 */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_IMM, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 1ULL);",
+    "arm64_l_e2c:",
+    "\t/* 0xe2c: strb w9, [x8, #137] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 137ULL);",
+    "arm64_l_e30:",
+    "\t/* 0xe30: ldr x9, [sp, #40] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+    "\tgoto arm64_l_e34;",
+    "arm64_l_e34:",
+    "\t/* 0xe34: ldrh w8, [x29, #3466] */"
+  ],
+  "native_function_base": "0xaac00",
+  "native_store_address": "0xaba2c",
+  "native_window_matches": [
+    {
+      "proof": "0xe04",
+      "native": "0xaba04",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe08",
+      "native": "0xaba08",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe0c",
+      "native": "0xaba0c",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe10",
+      "native": "0xaba10",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe14",
+      "native": "0xaba14",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe18",
+      "native": "0xaba18",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe1c",
+      "native": "0xaba1c",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe20",
+      "native": "0xaba20",
+      "mnemonic_match": true,
+      "operands_match": false
+    },
+    {
+      "proof": "0xe24",
+      "native": "0xaba24",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe28",
+      "native": "0xaba28",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe2c",
+      "native": "0xaba2c",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe30",
+      "native": "0xaba30",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe34",
+      "native": "0xaba34",
+      "mnemonic_match": true,
+      "operands_match": true
+    },
+    {
+      "proof": "0xe38",
+      "native": "0xaba38",
+      "mnemonic_match": true,
+      "operands_match": true
+    }
+  ],
+  "incoming_guard_branches": [
+    {
+      "source": "0xd68",
+      "target": "0xe18",
+      "op": "b.hi"
+    },
+    {
+      "source": "0xd9c",
+      "target": "0xe18",
+      "op": "b.hi"
+    },
+    {
+      "source": "0xdc8",
+      "target": "0xe18",
+      "op": "b"
+    },
+    {
+      "source": "0xf28",
+      "target": "0xe18",
+      "op": "b"
+    }
+  ],
+  "diagnosis": "B-side range-information loss at a joined truncated-slice guard",
+  "slice_shift": 8,
+  "slice_width": 8,
+  "slice_max_on_store_path": 124,
+  "offset_mask": 65535,
+  "P_offset_max": 31999,
+  "store_displacement": 137,
+  "P_map_offset_max": 32136,
+  "B_map_offset_max": 65672,
+  "map_value_size": 32536,
+  "matcher_skip": "shift.addr is in incoming; adjacent LDRH is not established to dominate every entry",
+  "next_transformation": "Preserve the existing UBFX/CMP/branch predicate as a bound on source & 65535, and carry that same masked scalar to the UXTH address without changing high source bits or adding a guard",
+  "new_loads": 0,
+  "production_changes": 0,
+  "verify_tool_commit_used_by_retained_load": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "input_sha256": {
+    "/workspaces/kprog-raw/atrrange/atrrange6/gen-v5/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/trusted_arm64.bpf.o": "2a269baa9c7a565c0509058375c1c82b22e5fd4f99c416de0ffbd27b21994b5d",
+    "/workspaces/kprog-raw/atrrange/atrrange6/gen-v5/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/trusted_arm64.proof.o": "295e2a35c02c035e02100fd9a7bc33169b06c4079e4e8d6483939d170eeb0a2a",
+    "/workspaces/repository/kprog/results/verify-tasks/atrrange/atrrange7-candidate.patch": "f16296a169878f648c628a7e36b2c26bd523f87e8cb095584ef8fbdc81539d5b"
+  }
+}
