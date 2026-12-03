@@ -774,7 +774,8 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
 			if ((REG) == X86_RSP) __x86_wr_cell.ptr = (void *)(long)((__u64)(long)__x86_wr_cell.ptr + __x86_native_stack_base); \
 			else if (__x86_wr_cell_tag == X86_SIM_TAG_STACK) { \
 				__u64 __x86_wr_stack_bits; \
-				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr+__x86_native_stack_base; \
+				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr; \
+				X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_wr_stack_bits); \
 				__x86_wr_cell.ptr = (void *)(long)__x86_wr_stack_bits; \
 			} \
 			KPROG_X86_WRITE_REG8(__x86_wr_cell, __x86_wr_cell_tag, \
@@ -784,7 +785,8 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
 			if ((REG) == X86_RSP) __x86_wr_cell.ptr = (void *)(long)((__u64)(long)__x86_wr_cell.ptr + __x86_native_stack_base); \
 			else if (__x86_wr_cell_tag == X86_SIM_TAG_STACK) { \
 				__u64 __x86_wr_stack_bits; \
-				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr+__x86_native_stack_base; \
+				__x86_wr_stack_bits=(__u64)(long)__x86_wr_cell.ptr; \
+				X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_wr_stack_bits); \
 				__x86_wr_cell.ptr = (void *)(long)__x86_wr_stack_bits; \
 			} \
 			KPROG_X86_WRITE_REG16(__x86_wr_cell, __x86_wr_cell_tag, \
