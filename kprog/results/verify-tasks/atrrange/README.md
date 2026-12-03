@@ -163,3 +163,22 @@ One stock-verifier load ran on spark-9773 in the task's KVM guest. The checker r
 No acceptance gain was measured. The task worktree was dropped and the candidate saved. Raw generated B, inputs, generation records and guest logs remain under /workspaces/kprog-raw/atrrange/atrrange11/. Application totals remain the coordinator census responsibility. Timing remained frozen.
 
 Next: Start from atrrange11-candidate.patch, atrrange11-load.json, atrrange11-manifest.json and the retained generated B under /workspaces/kprog-raw/atrrange/atrrange11/gen/. Diagnose the func_info/subprogram-count mismatch from the ELF .BTF.ext, relocations and the instruction/func_info arrays submitted by kprog/verify/verify_b.cpp and its loader dependencies. Compare against the retained atrrange7 object without loading it again. The changed translation sources are kprog/arm64/arm64_sim_local_bpf.h and kprog/arm64/micro-prog/generate_micro_sim_proofs.py. Preserve stock-checker requirements and all P semantics; generate a revised post-RWetOk B and load once after a concrete correction. Populate kinsn/module/include, kprog/libnativeloader and kprog/formal sparse paths before generation. Use the Windows OpenSSH client for spark1.
+
+
+## atrrange12: range-only candidate and backend emission failure
+
+Run: atrrange12, 2026-12-03 UTC. Source base: 81250bc5e8d3529f4d34df23c0725d1dc8bbd7fd. Verification utility source: 7af777daa2130dff6b77289e410a0e3e1cdbb473. Production changes landed: 0 lines.
+
+The saved candidate applies only the joined-halfword range translation from atrrange11: 50 added production lines, 0 removed. The common long-branch encoding and byte-copy static linkage are supplied by master. It carries the equivalent existing UBFX/CMP/B.HI predicate onto the UXTH address operand while preserving the source register, CMP flags and existing address/tag semantics. This follows the design sentence describing the faithful target-ISA interpreter, a pure translator that inserts no checks. Seven renderer cases and 196608 predicate/address cases passed.
+
+Fresh generation of post-RWetOk stopped after 148.2 seconds. The native proof, frontend bitcode, bounds normalization and pre-prologepilog MIR commands returned 0. Object emission from trusted_arm64.bpf.ordered.mir returned -11 (SIGSEGV); the retained backtrace reaches llvm::MCAssembler::layout and AsmPrinter::doFinalization. The active backend route is kprog/arm64/trusted_specializer.py:48-75, last changed by 79355074fb32b72ca425df2d9aab6fe68a6baef1. The crash cause remains unresolved. There were zero generated B objects and zero new stock-verifier loads.
+
+| Application / scope | Before | This step |
+|---|---|---|
+| Tracee historical application baseline | 62 accepted / 154 with P; 92 refused; 15 no P | Application after count unmeasured |
+| Tracee named range group | 0 accepted / 21 | Group after count unmeasured |
+| Tracee post-RWetOk | atrrange11 refused before instruction analysis; processed 0; B index unavailable | Generation error; 0 new loads; no verifier verdict |
+
+The candidate, validation, generation record, backend commands/backtrace and result are retained in this receipt. Raw output stays under /workspaces/kprog-raw/atrrange/atrrange12/. Worktree state is saved under /workspaces/kprog-raw/worktrees-saved/kprog-atrrange12-20261203T043728Z and the task worktree was dropped. Timing stayed frozen. Application totals remain the coordinator census responsibility.
+
+Next: In a fresh task worktree apply atrrange12-candidate.patch, then diagnose the ordered-MIR object-emission SIGSEGV before scheduling a load. Start with atrrange12-backend-diagnostic.json and the raw gen/*/cache.json commands. The active backend route is kprog/arm64/trusted_specializer.py:48-75 (last changed by 79355074fb32b72ca425df2d9aab6fe68a6baef1); its block-layout helper is prefer_loop_exit_fallthrough in kprog/x86/whole_word_spills.py. Inspect how the generated inline-assembly long edges and block labels pass through that route. The SIGSEGV cause is unresolved. Keep the range candidate in kprog/arm64/micro-prog/generate_micro_sim_proofs.py and all native P semantics. After a concrete backend correction generate a fresh post-RWetOk B and load it once. The full 21-program group and application totals then come from their named loads and coordinator census.

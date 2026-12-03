@@ -1,0 +1,11 @@
+# atrrange12 result
+
+Production commits: none; 0 production lines landed. Saved range candidate: 50 added lines, 0 removed. Source base: 81250bc5e8d3529f4d34df23c0725d1dc8bbd7fd. Verification utility commit: 7af777daa2130dff6b77289e410a0e3e1cdbb473.
+
+Seven renderer cases and 196608 predicate/address cases passed. Fresh post-RWetOk generation stopped after 148.2 seconds: llc-18 returned -11 (SIGSEGV) during ordered-MIR object emission; stack trace reaches llvm::MCAssembler::layout and AsmPrinter::doFinalization. Zero B objects and zero new stock-verifier loads. The preceding native proof, frontend, bounds normalization and pre-prologepilog MIR commands returned 0. This is a generation failure; no new checker verdict exists.
+
+Counts: Tracee historical baseline 62 accepted / 154 with P, 92 refused, 15 no P; application after unmeasured. Named range group before 0 accepted / 21; group after unmeasured. post-RWetOk prior atrrange11 verdict refused before instruction analysis (func_info mismatch, processed 0, B index unavailable); this step produced no verdict. Other applications were not touched.
+
+Next: In a fresh task worktree apply atrrange12-candidate.patch, then diagnose the ordered-MIR object-emission SIGSEGV before scheduling a load. Start with atrrange12-backend-diagnostic.json and the raw gen/*/cache.json commands. The active backend route is kprog/arm64/trusted_specializer.py:48-75 (last changed by 79355074fb32b72ca425df2d9aab6fe68a6baef1); its block-layout helper is prefer_loop_exit_fallthrough in kprog/x86/whole_word_spills.py. Inspect how the generated inline-assembly long edges and block labels pass through that route. The SIGSEGV cause is unresolved. Keep the range candidate in kprog/arm64/micro-prog/generate_micro_sim_proofs.py and all native P semantics. After a concrete backend correction generate a fresh post-RWetOk B and load it once. The full 21-program group and application totals then come from their named loads and coordinator census.
+
+Raw output: /workspaces/kprog-raw/atrrange/atrrange12/. Candidate and worktree state saved to /workspaces/kprog-raw/worktrees-saved/kprog-atrrange12-20261203T043728Z. Worktree dropped. Blocker: ordered-MIR object-emission crash. Receipt commit pending.
