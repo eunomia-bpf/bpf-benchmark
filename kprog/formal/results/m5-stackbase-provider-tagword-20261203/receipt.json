@@ -1,0 +1,168 @@
+{
+  "before_head": "8b65c7cf32a061d57fff9304a4e8afc75ac22d4e",
+  "proof_commits": [
+    "e6de620a653223d66e734fff2339a0733fc876c8"
+  ],
+  "proof_lines": {
+    "added": 20,
+    "removed": 8
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "runs": {
+    "X86ProducerStackBaseReturn": {
+      "start_head": "8b65c7cf32a061d57fff9304a4e8afc75ac22d4e",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerStackBaseReturn.lean": "782de51a4a69cd278d7420ef7758b64154f1548f8755e1c1342d3ff9c0a0304d"
+      },
+      "source_patch_sha256": "41b139ec95ad9e06364969d87bd257768b0d7058564f8cefbb0ac424615dd1b7",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal50/lean/KProgFormal/ClightRefinement/X86ProducerStackBaseReturn.olean",
+        "KProgFormal/ClightRefinement/X86ProducerStackBaseReturn.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1799297,
+      "memory_cutoff": false,
+      "seconds": 1.4660098552703857,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "8b65c7cf32a061d57fff9304a4e8afc75ac22d4e"
+    },
+    "X86ProducerStackBaseProvider": {
+      "start_head": "8b65c7cf32a061d57fff9304a4e8afc75ac22d4e",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerStackBaseProvider.lean": "208304bf2c3cfa86d1b1b1dcf9eff5606e666a7a51c703383cbf476b65065879"
+      },
+      "source_patch_sha256": "41b139ec95ad9e06364969d87bd257768b0d7058564f8cefbb0ac424615dd1b7",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal50/lean/KProgFormal/ClightRefinement/X86ProducerStackBaseProvider.olean",
+        "KProgFormal/ClightRefinement/X86ProducerStackBaseProvider.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1834053,
+      "memory_cutoff": false,
+      "seconds": 1.4751932621002197,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "8b65c7cf32a061d57fff9304a4e8afc75ac22d4e"
+    },
+    "closure": {
+      "start_head": "6682607a340c2ae91306465eae725097eb60c9e2",
+      "source_hashes": {
+        "/workspaces/repository/kprog/formal/results/m5-stackbase-provider-tagword-20261203/PublicQueries.lean": "cd4c3d9d765cd037e806a2574ac0d8ef55be096047c1c5d9abb5d81594f584ad"
+      },
+      "source_patch_sha256": "41b139ec95ad9e06364969d87bd257768b0d7058564f8cefbb0ac424615dd1b7",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/repository/kprog/formal/results/m5-stackbase-provider-tagword-20261203/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1764400,
+      "memory_cutoff": false,
+      "seconds": 1.6056342124938965,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "6682607a340c2ae91306465eae725097eb60c9e2"
+    }
+  },
+  "fresh_modules": [
+    "X86ProducerStackBaseReturn",
+    "X86ProducerStackBaseProvider"
+  ],
+  "closure_query_count": 5,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "complete_task": false,
+  "completed_step": "Stack-base return and kind1 provider preserve the shared tag word",
+  "build_overlay": "/var/tmp/kprog-tmp/formal50/lean",
+  "retained_overlay": "/var/tmp/kprog-tmp/formal49/lean",
+  "diff_review": "Two proof modules, +20/-8; runtime production +0/-0. Native-base ownership uses local 9, noncomputable sections match imported AST definitions, and the provider Result explicitly preserves the shared tag-word Mint64 load at local 8. The proof derives block separation from original source-local ownership and composes the actual provider frame with the native-base store. All prior output observations and provider inputs remain. No theorem input premise or axiom is added.",
+  "boundary": "Two return/provider modules build from current source; five fresh axiom queries use those artifacts, including a kernel-checked theorem that the initialized shared-word zero read survives the provider. Other imports use retained predecessor artifacts. The full dependency scan, including the 353 modules blocked in the earlier scan, and the retained 1,317-query suite remain pending. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "next": "Start at KProgFormal/ClightRefinement/X86ProducerContextSetup.lean and X86ProducerEntryReady.lean. Source-build the context setup dependency before composing EntryReady with the migrated StackBaseProvider and StackBasePrefix. EntryReady still names Fin 24 locals, native-base local 14, return local 23 and twelve ghosts; migrate to Fin 19, local 9, local 18 and seven ghosts. Bind the shared-word observation added by StackBasePrefix.from_call, preserve it through stack.shared_word and final context setup, and expose it in the reached entry contract. Follow downstream imports before the full dependency scan and retained 1,317-query suite. Use this receipt run.py with /var/tmp/kprog-tmp/formal50/lean; retained imports link to formal49. Unlink only target olean symlinks before source builds.",
+  "external_blockers": [],
+  "failed_attempts": []
+}
