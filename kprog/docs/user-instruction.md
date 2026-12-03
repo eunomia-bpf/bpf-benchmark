@@ -524,3 +524,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 
 - 2026-12-02T23:4xZ (operator): "做好了就派去做下一个"
 - 2026-12-02T23:4xZ (operator, after quoting the coordinator's 23:3xZ lines on the one exclusive generator window, armfix4 holding it 26 minutes, five windows waiting and the e38ac0620c check at 165/268): "不是说可以不同的工作树, 但是每隔工作树的 ttl 不能超过 3h? 可以并行去做 verify 的测试吧?"
+
+- 2026-12-03T02:2xZ (operator, quoting the coordinator's 02:30Z line "内容过滤：这一小时仍在不断把任务停下，每次都在原来的 worktree 和原始输出上续跑。"): "不是说过滤之后就开心的吗"
