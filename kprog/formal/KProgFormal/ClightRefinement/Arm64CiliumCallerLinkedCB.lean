@@ -46,11 +46,18 @@ theorem store_row {m before : CC.Mem} (abi : ABI m) (i : Fin 5)
       (.Vint (0#32)) = some after := by
     simp only [CC.Mem.store,valid,ite_true]
     exact ⟨_,rfl⟩
-  have array : CC.doEvalExpr ge (allocation m).1 le before arrayExpr = some (.Vptr abi.block (16#64)) := by
-    simp only [arrayExpr,CC.doEvalExpr,CC.lvalOfVar,abi.binding,
-      CC.doDerefLoc,abiType,CC.accessMode,CC.typeof,CC.lvalOfField,
-      Arm64CiliumCallerLinkedContext.layout.1,Arm64CiliumCallerLinkedContext.layout.2.2.2]
-    rfl
+  have header : CC.EvalExpr ge (allocation m).1 le before
+      (.Evar ___a64_sim_abi abiType) (.Vptr abi.block 0) :=
+    .Elvalue _ abi.block 0 .Full (.Vptr abi.block 0)
+      (.Evar_local ___a64_sim_abi abi.block abiType abi.binding) (.copy rfl)
+  have location : CC.EvalLvalue ge (allocation m).1 le before arrayExpr
+      abi.block (16#64) .Full :=
+    .Efield_struct _ _cb (CC.tarray CC.tuint 5) abi.block 0 _arm64_sim_xdp_abi
+      _ CC.noattr 16 .Full header rfl Arm64CiliumCallerLinkedContext.layout.1
+      Arm64CiliumCallerLinkedContext.layout.2.2.2
+  have array : CC.EvalExpr ge (allocation m).1 le before arrayExpr
+      (.Vptr abi.block (16#64)) :=
+    .Elvalue _ abi.block (16#64) .Full (.Vptr abi.block (16#64)) location (.reference rfl)
   have add : CC.Cop.semBinaryOperation ge.genv_cenv .Oadd (.Vptr abi.block (16#64))
       (CC.tarray CC.tuint 5) (.Vint (CC.Integers.Int.repr i.val)) CC.tint before =
       some (.Vptr abi.block (CC.Integers.Ptrofs.repr (offset i))) := by
@@ -61,9 +68,10 @@ theorem store_row {m before : CC.Mem} (abi : ABI m) (i : Fin 5)
   have address : CC.EvalExpr ge (allocation m).1 le before
       (.Ebinop .Oadd arrayExpr (.Econst_int (CC.Integers.Int.repr i.val) CC.tint) (CC.tptr CC.tuint))
       (.Vptr abi.block (CC.Integers.Ptrofs.repr (offset i))) :=
-    .Ebinop .Oadd _ _ _ _ _ _ (CC.doEvalExpr_sound _ _ _ _ _ _ array) (.Econst_int _ _) add
-  have assigned : CC.doAssignLoc ge.genv_cenv CC.tuint before abi.block
-      (CC.Integers.Ptrofs.repr (offset i)) .Full (.Vint (0#32)) = some after := by
+    .Ebinop .Oadd _ _ _ _ _ _ array (.Econst_int _ _) add
+  have assigned : CC.AssignLoc ge.genv_cenv CC.tuint before abi.block
+      (CC.Integers.Ptrofs.repr (offset i)) .Full (.Vint (0#32)) after := by
+    apply CC.AssignLoc.value (.Vint (0#32)) .Mint32 after rfl
     change CC.Mem.store .Mint32 before abi.block
       (CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.repr (offset i))) (.Vint (0#32)) = some after
     rw [(indices i).1]
@@ -75,7 +83,7 @@ theorem store_row {m before : CC.Mem} (abi : ABI m) (i : Fin 5)
     · exact .Ederef _ _ _ _ address
     · exact .Econst_int _ _
     · rfl
-    · exact CC.doAssignLoc_sound _ _ _ _ _ _ _ _ assigned
+    · exact assigned
   have internal : InternalState (.State procedure (row i) k (allocation m).1 le before) := by
     rw [row_source];trivial
   refine ⟨after,.step internal step (.refl _),stored,CC.Mem.load_store_same stored,
@@ -117,8 +125,9 @@ theorem run_rows {m before : CC.Mem} (abi : ABI m) (rows : List (Fin 5))
     have first : InternalRun ge 3
         (.State procedure (.Ssequence (row head) next) k (allocation m).1 le before)
         (.State procedure next k (allocation m).1 le middle) :=
-      .step trivial (CC.doStep_sound _ _ _ _ rfl)
-        (headRun.trans (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))
+      .step trivial (CC.Step.seq procedure (row head) next k (allocation m).1 le before)
+        (headRun.trans (.step trivial
+          (CC.Step.skip_seq procedure next k (allocation m).1 le middle) (.refl _)))
     obtain ⟨finalMem,tailRun,tailRead,tailOther,tailBlocks,tailLow,tailFrame,tailAccess,tailNext⟩ :=
       ih (headAccess.trans access)
     have headOther (i : Fin 5) (different : i ≠ head) :
