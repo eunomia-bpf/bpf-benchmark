@@ -1332,7 +1332,13 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                 continue
             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
                 branch = insns[index + 1]
-                if branch.mnemonic in {'b.gt', 'b.hi', 'b.ls'} and branch.addr not in incoming:
+                # Power-of-two CS bounds retain the existing flag lowering:
+                # LLVM can turn a direct comparison into a masked temporary.
+                cs_limit = (parse_imm(insn.operands[1])
+                            if branch.mnemonic in {'b.hs', 'b.cs'} and
+                            insn.operands[1].startswith('#') else 0)
+                if (branch.mnemonic in {'b.gt', 'b.hi', 'b.ls'} or
+                        cs_limit > 0 and cs_limit & (cs_limit - 1)) and branch.addr not in incoming:
                     enc = encode(insn, rodata_idents, reloc_idents)
                     # Compare a high-bit slice by its equivalent bound on
                     # the original W value, preserving the slice and CMP flags.

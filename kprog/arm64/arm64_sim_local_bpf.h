@@ -2935,6 +2935,8 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
         if (__a64_cmp_width == ARM64_WIDTH_32) { \
             if ((COND) == ARM64_COND_HI) { \
                 if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) goto LABEL; \
+            } else if ((COND) == ARM64_COND_CS) { \
+                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) goto LABEL; \
             } else if ((COND) == ARM64_COND_LS) { \
                 if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) goto LABEL; \
             } else { \
@@ -2943,6 +2945,8 @@ ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
         } else if (__a64_cmp_width == ARM64_WIDTH_64) { \
             if ((COND) == ARM64_COND_HI) { \
                 if ((__u64)__a64_cmp_lhs > (__u64)__a64_cmp_rhs) goto LABEL; \
+            } else if ((COND) == ARM64_COND_CS) { \
+                if ((__u64)__a64_cmp_lhs >= (__u64)__a64_cmp_rhs) goto LABEL; \
             } else if ((COND) == ARM64_COND_LS) { \
                 if ((__u64)__a64_cmp_lhs <= (__u64)__a64_cmp_rhs) goto LABEL; \
             } else { \
