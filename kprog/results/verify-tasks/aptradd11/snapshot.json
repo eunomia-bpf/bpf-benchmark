@@ -1,0 +1,254 @@
+{
+  "time_utc": "2026-12-03T05:59:15.511609+00:00",
+  "run": "aptradd9",
+  "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+  "verification_commits": {
+    "kprog/verify/gen.py": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+    "kprog/verify/verify_guest.py": "8991e944c9c63730bac0b60e84d43ad8ffc7a415",
+    "kprog/verify/verify_b.cpp": "270188eed92fbcc3152e253a90ba61b86371f2b1"
+  },
+  "previous_committed_checkpoint": {
+    "tracee": {
+      "refused": 35,
+      "generation_error": 9
+    }
+  },
+  "counts_after_collected_results": {
+    "tracee": {
+      "refused": 38,
+      "generation_error": 6
+    }
+  },
+  "cohort_statuses": {
+    "post-TbY8k0": "refused",
+    "post-PdgJV5": "refused",
+    "post-XJuVim": "generation_error",
+    "post-T5EMM4": "refused",
+    "post-nDQfqY": "refused",
+    "post-pG39bL": "refused",
+    "post-1P8iCQ": "refused",
+    "post-leyAZW": "generation_error",
+    "post-l8uS7n": "refused",
+    "post-7M3lwH": "refused",
+    "post-3rjXmg": "refused",
+    "post-FAehEo": "refused",
+    "post-t69qvy": "refused",
+    "post-rLjXt6": "refused",
+    "post-BGQq50": "refused",
+    "post-7iw23e": "refused",
+    "post-Z0EyHT": "generation_error",
+    "post-pweIsT": "refused",
+    "post-lsLPcf": "refused",
+    "post-VOLYpk": "refused",
+    "post-xWXhAA": "refused",
+    "post-lsxIbJ": "refused",
+    "post-bVURI0": "refused",
+    "post-ReGUEB": "refused",
+    "post-jJaGUV": "generation_error",
+    "post-RuA1jG": "refused",
+    "post-bTxmEa": "refused",
+    "post-zxouP5": "refused",
+    "post-7wxpvs": "refused",
+    "post-Ln0D3L": "refused",
+    "post-TtXbCt": "refused",
+    "post-DtnFwf": "refused",
+    "post-HtW7P2": "refused",
+    "post-rBe7PB": "refused",
+    "post-3Uazo3": "refused",
+    "post-VIIGQX": "refused",
+    "post-Zu6W0y": "generation_error",
+    "post-H1lcV9": "refused",
+    "post-BiOXhs": "generation_error",
+    "post-QxXP3m": "refused",
+    "post-HH7346": "refused",
+    "post-3EoiYE": "refused",
+    "post-HV0meE": "refused",
+    "post-RMTm3H": "refused"
+  },
+  "records": [
+    {
+      "post": "post-3Uazo3",
+      "entry": "sys_enter_submit",
+      "before": "refused",
+      "generation": "generated",
+      "verdict": "refused",
+      "seconds": 218.1,
+      "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff": "",
+      "source_commit_end": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff_end": "",
+      "loader_result": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-3Uazo3",
+        "app": "tracee",
+        "entry": "sys_enter_submit",
+        "rc": 2,
+        "status": "refused"
+      },
+      "B_index": 63818,
+      "refusal": "invalid write to stack R10 off=-624 size=8",
+      "processed": 14133,
+      "sha256": {
+        "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-3Uazo3/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-3Uazo3/trusted_arm64.proof.o": "5cb5a864c3858aad9fbf08412a97c87177e53be72a75687d35e141cfc5067c68",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-3Uazo3/trusted_arm64.bpf.o": "32ad2197838d2b18b70e0e7bf87b77ed02c3f6e8d05549712227c43288b2b8de",
+        "/workspaces/kprog-raw/aptradd9/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-3Uazo3.log.gz": "9e8d51e68c222485582f8a069862e1239821333d0712fa636297a1bb7d57fa1b"
+      }
+    },
+    {
+      "post": "post-BGQq50",
+      "entry": "trace_ret_kernel_write",
+      "before": "refused",
+      "generation": "generated",
+      "verdict": "refused",
+      "seconds": 339.1,
+      "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff": "",
+      "source_commit_end": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff_end": "",
+      "loader_result": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-BGQq50",
+        "app": "tracee",
+        "entry": "trace_ret_kernel_write",
+        "rc": 2,
+        "status": "refused"
+      },
+      "B_index": 95100,
+      "refusal": "invalid write to stack R10 off=-880 size=8",
+      "processed": 17013,
+      "sha256": {
+        "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-BGQq50/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.proof.o": "9a91cc38a13aca00d04492ad917ab63113f767225a85f4df2c622f4698964cb7",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o": "ef216412ced9fe950995a392508f62b358771272817141b6548df05d446c0cc1",
+        "/workspaces/kprog-raw/aptradd9/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50.log.gz": "75417cb689f0d972f96277d064345fe9fbb51c619d1e2fdc9089330210440735"
+      }
+    },
+    {
+      "post": "post-DtnFwf",
+      "entry": "tracepoint__module__module_load",
+      "before": "refused",
+      "generation": "generated",
+      "verdict": "refused",
+      "seconds": 271.2,
+      "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff": "",
+      "source_commit_end": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff_end": "",
+      "loader_result": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf",
+        "app": "tracee",
+        "entry": "tracepoint__module__module_load",
+        "rc": 2,
+        "status": "refused"
+      },
+      "B_index": 64229,
+      "refusal": "invalid write to stack R10 off=-640 size=8",
+      "processed": 12022,
+      "sha256": {
+        "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-DtnFwf/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/trusted_arm64.proof.o": "cbb949ee4e2f6a14af387586add619e5e15b60f8484e58470ef0d63a6aa4a431",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/trusted_arm64.bpf.o": "da42f5b6ea32ea55d31da25a914c12ed8a1b210701b17aeade250eac66a73f71",
+        "/workspaces/kprog-raw/aptradd9/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf.log.gz": "e96c9d1bb31e208037c0fcd9988a246fac8914706126a9c1c3f52bb3c889d3cf"
+      }
+    },
+    {
+      "post": "post-FAehEo",
+      "entry": "trace_ret_vfs_read",
+      "before": "generation_error",
+      "generation": "generated",
+      "verdict": "refused",
+      "seconds": 331.9,
+      "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff": "",
+      "source_commit_end": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff_end": "",
+      "loader_result": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-FAehEo",
+        "app": "tracee",
+        "entry": "trace_ret_vfs_read",
+        "rc": 2,
+        "status": "refused"
+      },
+      "B_index": 95100,
+      "refusal": "invalid write to stack R10 off=-880 size=8",
+      "processed": 17013,
+      "sha256": {
+        "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-FAehEo/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-FAehEo/trusted_arm64.proof.o": "cb09fe936b2ae779822b3613139d96fd2e72280cf2cde7307aca7e1014eaab0c",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-FAehEo/trusted_arm64.bpf.o": "6a9417f6469794cf9adc0285956ae6b81bfef79fb1ff05f50bdaa7a1dfbd95cf",
+        "/workspaces/kprog-raw/aptradd9/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-FAehEo.log.gz": "ec723d1e8dab520d363c6c2a8d80c29cef86b303cccc8a44cffba67aede3acb1"
+      }
+    },
+    {
+      "post": "post-RuA1jG",
+      "entry": "syscall_checker",
+      "before": "generation_error",
+      "generation": "generated",
+      "verdict": "refused",
+      "seconds": 234.1,
+      "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff": "",
+      "source_commit_end": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff_end": "",
+      "loader_result": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-RuA1jG",
+        "app": "tracee",
+        "entry": "syscall_checker",
+        "rc": 2,
+        "status": "refused"
+      },
+      "B_index": 109725,
+      "refusal": "write into map forbidden, value_size=19 off=18 size=1",
+      "processed": 16921,
+      "sha256": {
+        "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-RuA1jG/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-RuA1jG/trusted_arm64.proof.o": "654212b2d9365be721a898f2b99cdfb87e401cce73cc05f594ec579e15fe5021",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-RuA1jG/trusted_arm64.bpf.o": "cce8ca4977ffb37e79136b1d218cd950fdbda3e9157412a36eac074f974c3a66",
+        "/workspaces/kprog-raw/aptradd9/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-RuA1jG.log.gz": "cb65f0eeec4974c18e141151087949e2e11e5b6ff94e2d7f8d5e803eed05f568"
+      }
+    },
+    {
+      "post": "post-T5EMM4",
+      "entry": "trace_set_fs_pwd",
+      "before": "generation_error",
+      "generation": "generated",
+      "verdict": "refused",
+      "seconds": 232.8,
+      "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff": "",
+      "source_commit_end": "e32478ccfc636407a288294ed0fb049185f32852",
+      "source_diff_end": "",
+      "loader_result": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-T5EMM4",
+        "app": "tracee",
+        "entry": "trace_set_fs_pwd",
+        "rc": 2,
+        "status": "refused"
+      },
+      "B_index": 58650,
+      "refusal": "invalid write to stack R10 off=-632 size=8",
+      "processed": 11106,
+      "sha256": {
+        "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-T5EMM4/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-T5EMM4/trusted_arm64.proof.o": "03b189607292f2229b4675f537de6b0c3c846ba529a63552afbfaf4c707a31a5",
+        "/workspaces/kprog-raw/aptradd9/gen/arm64_qemu_corpus_19700101_000002_713901-post-T5EMM4/trusted_arm64.bpf.o": "faaec9754210a00c51c1171d8f87a85d8a4b5b7c4f8a2db62d84b8687ac85173",
+        "/workspaces/kprog-raw/aptradd9/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-T5EMM4.log.gz": "29814bf22e0632a99fc5105b9f954bba23f1fab4d2c09ef39b9351f32d957877"
+      }
+    },
+    {
+      "post": "post-XJuVim",
+      "entry": "trace_ret_vfs_readv_tail",
+      "before": "generation_error",
+      "generation": "active_or_queued",
+      "verdict": "pending"
+    }
+  ],
+  "pending": [
+    "post-XJuVim"
+  ],
+  "generation_rc": null,
+  "processes": {
+    "generation": 1305382,
+    "feed": 1308685,
+    "server": 1306451
+  }
+}
