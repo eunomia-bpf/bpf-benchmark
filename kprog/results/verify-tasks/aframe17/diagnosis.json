@@ -1,0 +1,510 @@
+{
+  "utc": "2026-12-03T07:24:20.283874+00:00",
+  "source_commit": "e0c678616dc8a1dcefbd5347e945d01896bc792e",
+  "proof": "/var/tmp/kprog-tmp/aframe13/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d31cc3df4daf789b6c353903c39095b3569155b21854c2612e50cdd30146b92a-yrewgvqo/generated/trusted_arm64.proof.o",
+  "proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071",
+  "layout": "'stopped after both first unknown events'",
+  "read_count": 23,
+  "insns": 4569,
+  "events": [
+    {
+      "kind": "reads_unknown",
+      "python_line": 124,
+      "python": "stack_reads.add(None)",
+      "addr": "0x77c",
+      "asm": "ldr x22, [x8]",
+      "context": [],
+      "locals": {
+        "location": "None",
+        "width": "64"
+      },
+      "incoming": {
+        "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, -248, False, None, False, False, False, False, -320, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "ghost": "(False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False)",
+        "ghost_memory": "frozenset({-80, -88})",
+        "pointers": "{-96: None, -64: None, -32: None, -56: None, -24: None, -8: None, -280: False, -80: False, -48: None, -16: None, -264: False, -40: None, -72: None, -128: False, -296: False, -288: False, -208: False, -248: False, -240: False, -224: False, -304: False, -88: False}",
+        "constants": "(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 0, None, None, None, None, None, 24316, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "maxima": "(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 0, None, None, None, None, None, 24316, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)"
+      },
+      "recent": [
+        {
+          "addr": "0xf9c",
+          "asm": "b.ne d34 <generic_kprobe_process_event+0xd34>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1118",
+          "asm": "tbz x2, #63, 14cc <generic_kprobe_process_event+0x14cc>",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0xdc0",
+          "asm": "ldr x0, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1704",
+          "asm": "ldr x0, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x13f0",
+          "asm": "tbz x2, #63, 1f0c <generic_kprobe_process_event+0x1f0c>",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1040",
+          "asm": "ldr x8, [sp, #40]",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x13a0",
+          "asm": "mov x22, x0",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0xe54",
+          "asm": "b.ne d34 <generic_kprobe_process_event+0xd34>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x19d8",
+          "asm": "tbz x8, #63, 25d4 <generic_kprobe_process_event+0x25d4>",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1450",
+          "asm": "mov w1, #0x4",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1078",
+          "asm": "ldr x8, [sp, #232]",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1724",
+          "asm": "ldr x0, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1430",
+          "asm": "tbz x2, #63, 2318 <generic_kprobe_process_event+0x2318>",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1408",
+          "asm": "adds x2, x8, #0xc8",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x628",
+          "asm": "cmp w23, #0x17",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x76c",
+          "asm": "str x22, [sp, #16]",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, PointerAlternatives(offsets=frozenset({-248}), external=True), False, None, False, False, False, False, -320)",
+          "ghost": [
+            8,
+            24,
+            31
+          ]
+        },
+        {
+          "addr": "0x3944",
+          "asm": "tbnz w24, #31, 3a00 <generic_kprobe_process_event+0x3a00>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x654",
+          "asm": "cmp w23, #0x9",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x52c",
+          "asm": "cmp w23, #0x1e",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x39d8",
+          "asm": "bl 0 <bpf_tail_call>",
+          "context": [],
+          "aliases": "(False, False, False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, None, None, None, None, None, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x3974",
+          "asm": "cbz x0, 39c4 <generic_kprobe_process_event+0x39c4>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, None, None, None, None, None, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x78c",
+          "asm": "mov w1, #0x8",
+          "context": [],
+          "aliases": "(-216, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, -248, False, None, False, False, False, False, -320)",
+          "ghost": [
+            0,
+            8,
+            24,
+            31
+          ]
+        },
+        {
+          "addr": "0x7a0",
+          "asm": "mov x22, xzr",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, -248, False, None, False, False, False, False, -320)",
+          "ghost": [
+            8,
+            24,
+            31
+          ]
+        },
+        {
+          "addr": "0x77c",
+          "asm": "ldr x22, [x8]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, -248, False, None, False, False, False, False, -320)",
+          "ghost": [
+            8,
+            24,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "payload_unknown",
+      "python_line": 462,
+      "python": "layout_unknown = True",
+      "addr": "0x794",
+      "asm": "bl 0 <bpf_probe_read_user>",
+      "context": [],
+      "locals": {
+        "source": "False",
+        "mem": "MemRef(base='ARM64_X22', index='ARM64_X21', mod='ARM64_MOD_NONE', shift=0, offset=0, flags=0)",
+        "location": "False",
+        "width": "32",
+        "operand": "'w8'",
+        "pointer": "False",
+        "may_payload": "False",
+        "name": "'bpf_probe_read_user'",
+        "start": "-216",
+        "length": "8"
+      },
+      "incoming": {
+        "aliases": "(-216, False, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, -248, False, None, False, False, False, False, -320, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "ghost": "(True, False, True, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False)",
+        "ghost_memory": "frozenset({-80, -88})",
+        "pointers": "{-96: None, -64: None, -32: None, -56: None, -24: None, -8: None, -280: False, -80: False, -48: None, -16: None, -264: False, -40: None, -72: None, -128: False, -296: False, -288: False, -208: False, -248: False, -240: False, -224: False, -304: False, -88: False}",
+        "constants": "(None, 8, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 0, None, None, None, None, None, 24316, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)",
+        "maxima": "(None, 8, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 0, None, None, None, None, None, 24316, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)"
+      },
+      "recent": [
+        {
+          "addr": "0x13f8",
+          "asm": "ldr x9, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1048",
+          "asm": "mov x21, x12",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x13a8",
+          "asm": "add x25, x24, x21",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0xd38",
+          "asm": "b 3944 <generic_kprobe_process_event+0x3944>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0xe5c",
+          "asm": "and w8, w25, #0xf",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x25d8",
+          "asm": "str wzr, [x8]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x19e0",
+          "asm": "ldr x9, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1458",
+          "asm": "b 25dc <generic_kprobe_process_event+0x25dc>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1080",
+          "asm": "str xzr, [sp, #112]",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x172c",
+          "asm": "bl 0 <bpf_probe_read_user>",
+          "context": [],
+          "aliases": "(False, False, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x231c",
+          "asm": "str wzr, [x8]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1438",
+          "asm": "ldr x9, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1714",
+          "asm": "ldr x0, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x1410",
+          "asm": "tbz x2, #63, 224c <generic_kprobe_process_event+0x224c>",
+          "context": [],
+          "aliases": "(False, None, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x630",
+          "asm": "ldr x8, [sp, #32]",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x774",
+          "asm": "b.pl 788 <generic_kprobe_process_event+0x788>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, PointerAlternatives(offsets=frozenset({-248}), external=True), False, None, False, False, False, False, -320)",
+          "ghost": [
+            8,
+            24,
+            31
+          ]
+        },
+        {
+          "addr": "0x3a04",
+          "asm": "str w8, [x22, x21]",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, False, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x394c",
+          "asm": "add w8, w8, #0x4",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x65c",
+          "asm": "b.gt dfc <generic_kprobe_process_event+0xdfc>",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0xdd4",
+          "asm": "cmp w23, #0x1c",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x534",
+          "asm": "cmp w23, #0x26",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, False, False, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x39e0",
+          "asm": "mov w0, wzr",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x397c",
+          "asm": "mov w9, #0x5ef8",
+          "context": [],
+          "aliases": "(False, None, None, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, None, None, None, None, None, None, False, False, False, False, -320)",
+          "ghost": [
+            31
+          ]
+        },
+        {
+          "addr": "0x794",
+          "asm": "bl 0 <bpf_probe_read_user>",
+          "context": [],
+          "aliases": "(-216, False, False, None, None, None, None, None, False, None, None, None, None, None, None, None, None, None, None, False, False, False, False, False, -248, False, None, False, False, False, False, -320)",
+          "ghost": [
+            0,
+            2,
+            8,
+            24,
+            31
+          ]
+        }
+      ]
+    }
+  ]
+}

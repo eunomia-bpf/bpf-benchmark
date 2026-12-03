@@ -1,0 +1,72 @@
+76:     def shifted_pointer(value, offset):
+77:         if type(value) is int: return value + offset
+78:         # Widen arithmetic on a joined pointer instead of growing loop offsets.
+79:         return None if offset and isinstance(value, PointerAlternatives) else value
+180: 
+181:         no_pointer = object()
+182:         def write(operand, value=None, pointer=no_pointer, constant=None, may_payload=None):
+183:             parsed = ri(operand)
+184:             if parsed is None or parsed[0] is None: return
+185:             register, width = parsed
+186:             if value is None: value = (1 << width) - 1
+187:             bits[register] = value & ((1 << width) - 1)
+188:             if register >= 32:
+189:                 bits[register] |= ((1 << 128)-1) ^ ((1 << width)-1)
+190:             elif width == 32:
+191:                 bits[register] |= FULL ^ 0xffffffff
+192:             if pointer is no_pointer:
+193:                 pointer = None if isinstance(incoming.aliases[register], PointerAlternatives) and constant is None else False
+194:             aliases[register] = pointer if width == 64 else False
+195:             constants[register] = constant & ((1 << width)-1) if constant is not None else None
+196:             maxima[register] = constants[register]
+197:             ghost[register] = (any(incoming.ghost[q[0]] for arg in args[1:] if (q := ri(arg)) and q[0] is not None) if may_payload is None else may_payload) if width == 64 else False
+198: 
+199:         def address(mem):
+200:             base, index = raw(mem.base), raw(mem.index)
+201:             origin = incoming.aliases[ri(base)[0]]
+202:             if index is not None:
+390: 
+391:         if type(aliases[31]) is int:
+392:             stack_min = min(stack_min, aliases[31])
+393:             stack_max = max(stack_max, aliases[31])
+394:         if stack_accesses is not None:
+395:             record = stack_accesses[active]
+396:             record['kills'] = definitions if 'kills' not in record else record['kills'] & definitions
+397:         state = State(tuple(bits), tuple(aliases), flags, opaque, pointers, tuple(constants), tuple(ghost), frozenset(ghost_memory),tuple(maxima))
+398:         next_pc = following.get(addr)
+399:         if op in {'bl','blr'} or (op == 'br' and (decode.is_kfunc_symbol(insn.reloc_symbol) or any(k == 'scalar' for k,v in targets.get(addr,())))):
+400:             choices = targets.get(addr, ())
+401:             names = [helper_idents()[value] for kind,value in choices if kind == 'scalar']
+402:             if decode.is_helper_symbol(insn.reloc_symbol) or decode.is_kfunc_symbol(insn.reloc_symbol): names.append(insn.reloc_symbol)
+438:                     if effect is not None and source_arg is not None and stack_reads is not None:
+439:                         source = incoming.aliases[source_arg]
+440:                         length = incoming.maxima[effect[1]]
+441:                         if (source is None or source is False) and incoming.ghost[source_arg]:
+442:                             remember_read(None, 64)
+443:                         else:
+444:                             origins = source.offsets if isinstance(source, PointerAlternatives) else {source} if type(source) is int else set()
+445:                             if origins and length is None:
+446:                                 remember_read(None, 64)
+447:                             elif length is not None:
+448:                                 copy_reads.extend((addr, origin, origin + length) for origin in origins)
+449:                         if source is not False or incoming.ghost[source_arg]:
+450:                             start = incoming.aliases[effect[0]]
+451:                             if start is False and incoming.ghost[effect[0]]:
+452:                                 start = None
+453:                             remember_write(None if length is None and start is not False else start,
+454:                                            64 if length is None else length * 8)
+455:                     if (effect is not None and source_arg is not None and
+456:                             (incoming.aliases[effect[0]] is not False or incoming.ghost[effect[0]])):
+457:                         dst,size = effect
+458:                         start,length = incoming.aliases[dst],incoming.maxima[size]
+459:                         source = incoming.aliases[source_arg]
+460:                         origins = source.offsets if isinstance(source,PointerAlternatives) else {source} if type(source) is int else set()
+461:                         if ((source is None or source is False) and incoming.ghost[source_arg]) or (origins and (type(start) is not int or length is None)):
+462:                             layout_unknown = True
+463:                         elif origins and length is not None:
+464:                             for origin in origins:
+465:                                 for position in incoming.ghost_memory:
+466:                                     if origin <= position and position+8 <= origin+length:
+467:                                         destination = start+position-origin
+468:                                         if destination % 8 == 0:
+469:                                             payload_slots.add(destination)

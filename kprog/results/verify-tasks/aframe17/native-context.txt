@@ -1,0 +1,53 @@
+     708:	aa1f03e8 	mov	x8, xzr
+     70c:	91010118 	add	x24, x8, #0x40
+     710:	b9005fff 	str	wzr, [sp, #92]
+     714:	90000000 	adrp	x0, 0 <buffer_heap_map>
+			714: R_AARCH64_ADR_GOT_PAGE	buffer_heap_map
+     718:	910173e1 	add	x1, sp, #0x5c
+     71c:	f9400000 	ldr	x0, [x0]
+			71c: R_AARCH64_LD64_GOT_LO12_NC	buffer_heap_map
+     720:	94000000 	bl	0 <bpf_map_lookup_elem>
+			720: R_AARCH64_CALL26	bpf_map_lookup_elem
+     724:	b4002b40 	cbz	x0, c8c <generic_kprobe_process_event+0xc8c>
+     728:	aa0003f9 	mov	x25, x0
+     72c:	94000000 	bl	0 <bpf_get_current_task>
+			72c: R_AARCH64_CALL26	bpf_get_current_task
+     730:	b12cc002 	adds	x2, x0, #0xb30
+     734:	540000a5 	b.pl	748 <generic_kprobe_process_event+0x748>  // b.nfrst
+     738:	b6f80122 	tbz	x2, #63, 75c <generic_kprobe_process_event+0x75c>
+     73c:	f9400055 	ldr	x21, [x2]
+     740:	f90033f5 	str	x21, [sp, #96]
+     744:	14000008 	b	764 <generic_kprobe_process_event+0x764>
+     748:	910183e0 	add	x0, sp, #0x60
+     74c:	52800101 	mov	w1, #0x8                   	// #8
+     750:	94000000 	bl	0 <bpf_probe_read_user>
+			750: R_AARCH64_CALL26	bpf_probe_read_user
+     754:	f94033f5 	ldr	x21, [sp, #96]
+     758:	14000003 	b	764 <generic_kprobe_process_event+0x764>
+     75c:	aa1f03f5 	mov	x21, xzr
+     760:	f90033ff 	str	xzr, [sp, #96]
+     764:	91400737 	add	x23, x25, #0x1, lsl #12
+     768:	b1002308 	adds	x8, x24, #0x8
+     76c:	f9000bf6 	str	x22, [sp, #16]
+     770:	f90077e8 	str	x8, [sp, #232]
+     774:	540000a5 	b.pl	788 <generic_kprobe_process_event+0x788>  // b.nfrst
+     778:	b6f80148 	tbz	x8, #63, 7a0 <generic_kprobe_process_event+0x7a0>
+     77c:	f9400116 	ldr	x22, [x8]
+     780:	f90037f6 	str	x22, [sp, #104]
+     784:	14000009 	b	7a8 <generic_kprobe_process_event+0x7a8>
+     788:	9101a3e0 	add	x0, sp, #0x68
+     78c:	52800101 	mov	w1, #0x8                   	// #8
+     790:	aa0803e2 	mov	x2, x8
+     794:	94000000 	bl	0 <bpf_probe_read_user>
+			794: R_AARCH64_CALL26	bpf_probe_read_user
+     798:	f94037f6 	ldr	x22, [sp, #104]
+     79c:	14000003 	b	7a8 <generic_kprobe_process_event+0x7a8>
+     7a0:	aa1f03f6 	mov	x22, xzr
+     7a4:	f90037ff 	str	xzr, [sp, #104]
+     7a8:	910062bb 	add	x27, x21, #0x18
+     7ac:	b10042c2 	adds	x2, x22, #0x10
+     7b0:	54000085 	b.pl	7c0 <generic_kprobe_process_event+0x7c0>  // b.nfrst
+     7b4:	b6f80102 	tbz	x2, #63, 7d4 <generic_kprobe_process_event+0x7d4>
+     7b8:	f9400048 	ldr	x8, [x2]
+     7bc:	14000005 	b	7d0 <generic_kprobe_process_event+0x7d0>
+     7c0:	9101c3e0 	add	x0, sp, #0x70
