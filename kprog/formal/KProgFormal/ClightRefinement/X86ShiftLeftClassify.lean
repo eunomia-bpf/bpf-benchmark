@@ -65,10 +65,10 @@ private theorem route_steps (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   have bool_zero : CC.Cop.boolVal (.Vint (0#32)) CC.tint m = some false := rfl
   have bool_one : CC.Cop.boolVal (.Vint (1#32)) CC.tint m = some true := rfl
   apply internalRun_of_steps
-  · simp +decide [InternalPath, InternalState, dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_68,
+  · simp +decide [InternalPath, InternalState, dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_69,
       CC.doStep, test_value ge e le m operation, CC.typeof, bool_zero, bool_one, CC.Integers.Int.repr,
       CC.Integers.MI.repr, CC.E0]
-  · simp +decide [steps, dispatch, choice, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_68,
+  · simp +decide [steps, dispatch, choice, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_69,
       CC.doStep, test_value ge e le m operation, CC.typeof, bool_zero, bool_one,
       CC.Integers.Int.repr, CC.Integers.MI.repr, CC.Eapp, CC.E0]
 

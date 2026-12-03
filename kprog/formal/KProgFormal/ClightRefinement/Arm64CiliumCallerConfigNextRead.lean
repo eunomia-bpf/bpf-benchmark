@@ -28,14 +28,14 @@ private noncomputable def entryExpr : CC.Expr := .Eaddrof
   (.Evar ___a64_entry (.Tstruct _kprog_arm64_entry CC.noattr)) (CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr))
 
 theorem source : Arm64CiliumCallerConfigNextALU.lhs = .Ssequence call save ∧
-    call = .Scall (some _t'1446) (.Evar _kprog_arm64_program_read readerType)
+    call = .Scall (some _t'1454) (.Evar _kprog_arm64_program_read readerType)
       [entryExpr,.Econst_int (9#32) CC.tuint] ∧
-    save = .Sset ___a64_alu_lhs__1 (.Etempvar _t'1446 CC.tulong) := ⟨rfl,rfl,rfl⟩
+    save = .Sset ___a64_alu_lhs__1 (.Etempvar _t'1454 CC.tulong) := ⟨rfl,rfl,rfl⟩
 
 noncomputable def resultEnv (le : CC.TempEnv) (value : CC.Val) : CC.TempEnv :=
-  (le.set _t'1446 value).set ___a64_alu_lhs__1 value
+  (le.set _t'1454 value).set ___a64_alu_lhs__1 value
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'1446) procedure e le (.Kseq save k)
+  .Kcall (some _t'1454) procedure e le (.Kseq save k)
 
 /-- The original label34 read executes the actual complete support-unit reader.
 It retains either the observed scalar or the represented block pointer. -/

@@ -5,6 +5,8 @@ import KProgFormal.ClightRefinement.Arm64LinkedProgramSource
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer.Binding
 
 private def types : List CC.CompositeDef :=
@@ -207,3 +209,5 @@ theorem linked_allocation (m : CC.Mem) :
   allocate_sizes _ _ _ (fun row member => (local_layouts row member).1) _ _
 
 end KProgFormal.ClightRefinement.Arm64Producer.Binding
+
+end
