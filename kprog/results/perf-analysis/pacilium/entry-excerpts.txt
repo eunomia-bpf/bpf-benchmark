@@ -1,0 +1,15 @@
+## run17 cil_from_container
+    de5c:      	str	wzr, [sp, #0x24]
+    de60:      	str	xzr, [sp, #0x28]
+    de64:      	stp	w8, w23, [sp, #0xc]
+    de68:      	csel	w8, w27, w9, lo
+    de6c:      	stp	xzr, x12, [sp, #0x30]
+    de70:      	mov	w9, #-0x1               // =-1
+    de74:      	orr	x2, x9, x8, lsl #32
+    de78:      	strh	w8, [sp, #0x14]
+    de7c:      	ldr	x1, [x1]
+    de80:      	bl	0xde80 <cil_from_container+0x350>
+    de84:      	cbz	w28, 0xdf38 <cil_from_container+0x408>
+    de88:      	rev16	w8, w24
+## may-source-x26 cil_from_container
+All BLR offsets and operands are in lxc-call-sites.tsv.

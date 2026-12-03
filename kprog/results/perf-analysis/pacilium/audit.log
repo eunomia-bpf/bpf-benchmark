@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "active": 2,
+    "calls": 583058686,
+    "time_ns": 585069793984,
+    "ns": 1003.4492376707342
+  },
+  "post_rejit": {
+    "active": 2,
+    "calls": 581082968,
+    "time_ns": 561146581792,
+    "ns": 965.6909816568569
+  },
+  "ratio": 1.0390997293451933,
+  "run": "arm64_qemu_corpus_19700101_000002_441202",
+  "app_status": "ok",
+  "manifest_entries": {
+    "run17": 85,
+    "may-source-x26": 89
+  },
+  "native_installations": 64,
+  "tail_updates": 40,
+  "inspected_head": "b246c22b653c987076c7162a50370fcf18302ab4",
+  "recipe_commit": "5aac302f8b5727f564252445d048fffe06724447",
+  "historical_commit": "bd6fae74be",
+  "newly_executed_timing_runs": 0,
+  "newly_executed_verifier_loads": 0,
+  "cilium_changed_paths": [
+    "vendor/bpf/cilium/bpf/include/bpf/helpers.h",
+    "vendor/bpf/cilium/bpf/include/linux/bpf.h"
+  ],
+  "prev2_workspace_root_present": false,
+  "old_lxc_numeric_sites": 867,
+  "old_lxc_immediate_helper_sites": 860
+}
+run17 tail_handle_ipv4_cont 6492 0 77 5 296
+run17 tail_ipv4_ct_egress 5000 0 49 0 55
+run17 tail_ipv4_policy 5476 0 59 3 252
+run17 tail_handle_ipv4 4488 0 58 0 156
+run17 cil_from_container 1712 0 25 1 48
+run17 tail_ipv4_to_endpoint 5552 0 53 3 247
+may-source-x26 tail_handle_ipv4_cont 10392 111 0 0 464
+may-source-x26 tail_ipv4_ct_egress 5456 52 0 0 56
+may-source-x26 tail_ipv4_policy 6472 69 0 0 304
+may-source-x26 tail_handle_ipv4 4768 58 0 0 156
+may-source-x26 cil_from_container 1196 19 0 0 28
+may-source-x26 tail_ipv4_to_endpoint 6116 58 0 0 305
+objects 16 functions 191 manifest keys 89
