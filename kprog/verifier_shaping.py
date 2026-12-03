@@ -1566,6 +1566,42 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
 
 def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+    # The immediate-bound form starts at zero and advances by one only
+    # after the byte test. Its reachable counter cannot pass the equality
+    # exit, so the same exit exposes the upper range to the checker.
+    fixed = insns[index - 1:index + 8] if index else []
+    if ([i.mnemonic for i in fixed] ==
+            ['mov', 'cmp', 'b.eq', 'add', 'ldrb', 'tst', 'strb', 'mov', 'b.ne']
+            and [len(i.operands) for i in fixed] == [2, 2, 1, 3, 2, 2, 2, 2, 1]):
+        init, compare, branch, step, load, test, store, advance, back = fixed
+        counter, bound = compare.operands
+        next_reg, byte = step.operands[0], load.operands[0]
+        if (counter.startswith('x') and next_reg.startswith('x')
+                and bound.startswith('#') and 0 < isa.parse_imm(bound) < (1 << 63)
+                and init.operands == (counter, 'xzr')
+                and step.operands[1] == counter and step.operands[2].startswith('#')
+                and isa.parse_imm(step.operands[2]) == 1
+                and test.operands[0] == byte and store.operands[0] == byte
+                and test.operands[1].startswith('#') and isa.parse_imm(test.operands[1]) == 255
+                and load.operands[1].endswith(', ' + counter + ']')
+                and store.operands[1].endswith(', ' + counter + ']')
+                and advance.operands == (counter, next_reg)
+                and len({isa.reg_const(r) for r in (counter, next_reg, byte)}) == 3
+                and isa.branch_target(back.operands[0]) == compare.addr
+                and isa.branch_target(branch.operands[0]) not in {i.addr for i in fixed}
+                and headlen_incoming.get(compare.addr) == {back.addr}
+                and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
+                and all(i.addr == init.addr + 4 * j for j, i in enumerate(fixed))
+                and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
+                        {isa.reg_const(r) for r in (counter, next_reg, byte)} for i in (load, store))):
+            limit = isa.parse_imm(bound)
+            lines.extend(['    {',
+                          f'        __u64 __a64_copy_index = ARM64_SIM_L_READ_REG({isa.reg_const(counter)});',
+                          f'        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_index, {limit}ULL, ARM64_WIDTH_64);',
+                          f'        if (__a64_copy_index >= {limit}ULL) goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                          '    }', f'{isa.label(branch.addr)}:'])
+            fused.add(branch.addr)
+            return True
     # A zero-based unit-stride byte copy reaches equality before
     # its counter can exceed the fixed W bound. Expose that bound.
     window = insns[index - 2:index + 8] if index >= 2 else []
