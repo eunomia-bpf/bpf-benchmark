@@ -65,3 +65,12 @@ Their new checker verdicts and a P-side classification remain open.
 Next work is generation of those three B within an adequate memory allocation
 and investigation of the two retained copy-loop/state-limit diagnostics.
 The candidate has zero newly accepted programs and was saved by `wt.sh drop atrlimit`.
+
+## Continuation6 retained-result diagnosis
+
+[The continuation6 receipt](../atrlimit6/README.md) identifies continuation5's
+retained gen-v7 result: post-1Pr8DN accepted after 9,471,587 processed
+instructions; post-tEHD9B refused at B1363 after 16,777,217. Its native
+copy-loop component has six instructions, distinct from the acyclic copy
+remainder at the refusal mapping. The receipt records exact B and tool
+identities and the next fresh-generation step. This continuation ran no loads.

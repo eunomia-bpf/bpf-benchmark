@@ -1,0 +1,27 @@
+{
+  "post": "post-tEHD9B",
+  "native_instruction_count": 816,
+  "copy_loop": {
+    "native_address": "0x63c",
+    "component_instructions": 6,
+    "component_addresses": [
+      "0x63c",
+      "0x640",
+      "0x644",
+      "0x648",
+      "0x64c",
+      "0x650"
+    ],
+    "cyclic": true
+  },
+  "refusal_mapped_tail": {
+    "native_address": "0xc6c",
+    "component_instructions": 1,
+    "component_addresses": [
+      "0xc6c"
+    ],
+    "cyclic": false
+  },
+  "native_evidence_sha256": "eb4a974638fdb577d2f809276e47d322533a811dbc45518669ae0afad919bacb",
+  "interpretation": "The refusal maps to an acyclic copy remainder. Its SCC is not the preceding copy loop. The native 8-byte copy loop has a separate SCC. A refusal at its remainder does not establish a P-side defect."
+}
