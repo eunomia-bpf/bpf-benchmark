@@ -116,6 +116,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     layout_unknown = False
     copy_reads = []
     representative_writes = set()
+    unknown_read_words = {}
     active = None
     definitions = set()
 
@@ -127,6 +128,11 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 remember_read(offset, width)
         elif location is None:
             stack_reads.add(None)
+            # Whole saved words retain a representative until an overlapping
+            # store or complete helper write removes their provenance.
+            unknown_read_words.setdefault(active, set()).update(
+                p for p in incoming.pointers if p % 8 == 0 and
+                any(incoming.opaque.get(p+j, 255) for j in range(8)))
             if stack_accesses is not None:
                 stack_accesses[active]["reads"].add(None)
         elif location % 8 == 0:
@@ -571,7 +577,10 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 stack_accesses[pc]['reads'].update(words)
     if source_states is not None:
         source_states.update(states)
-    if stack_reads is not None and stack_accesses is not None and None in stack_reads and None not in representative_writes:
+    if stack_reads is not None and stack_accesses is not None and None in stack_reads and None not in representative_writes and not layout_unknown:
         stack_reads.remove(None)
-        stack_reads.update(representative_writes)
+        for pc, words in unknown_read_words.items():
+            stack_reads.update(words)
+            stack_accesses[pc]["reads"].discard(None)
+            stack_accesses[pc]["reads"].update(words)
     return stack_min, stack_max, None if layout_unknown else sorted(payload_slots)
