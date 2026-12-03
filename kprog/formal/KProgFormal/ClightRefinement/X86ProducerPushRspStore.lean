@@ -18,7 +18,7 @@ theorem write {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.P
     (∀ c b ofs, b ≠ ready.gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c (allocation ready.after).2 b ofs) ∧
     FrameBelow before.nextblock (allocation ready.after).2 after ∧
     after.access = (allocation ready.after).2.access ∧ after.nextblock = (allocation ready.after).2.nextblock := by
-  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24)) = 256 := by
+  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19)) = 256 := by
     change CC.sizeof ge.genv_cenv X86ProducerGprAddress.registersType = 256
     simpa only [X86ProducerGprAddress.registersType, CC.sizeof, X86ProducerLayout.layouts.2.2.2]
       using X86ProducerLayout.registers_layout.1
@@ -33,7 +33,7 @@ theorem write {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.P
     · apply CC.Mem.rangePerm_intro
       intro point lower upper
       have permission := CC.Mem.rangePerm_perm (X86ProducerCacheAllocation.allocation ge.genv_cenv before).2 ready.gprs.block 0
-        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24))) .Cur .Writable rangeWritable point
+        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19))) .Cur .Writable rangeWritable point
           (by omega) (by rw [size]; change point < 256; change point < 64 + 8 at upper; omega)
       simpa only [CC.Mem.perm, ready.access] using permission
     · rfl

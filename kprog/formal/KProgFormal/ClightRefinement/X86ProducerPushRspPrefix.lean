@@ -8,7 +8,7 @@ open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler allocation)
 open X86ProducerPushPrefix (bodyCont)
 
-def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
+noncomputable def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {k : CC.Cont}
     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset k) : CC.TempEnv :=
   X86ProducerPushRspRead.temps (X86ProducerPushReadReturn.temps ready.entry.block (bodyCont ready) ready.after (ready.values 3)) ready.gprs.block
 

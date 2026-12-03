@@ -8,8 +8,8 @@ open X86ProducerPushBody (handler allocation)
 /-- Execute the original RSP decrement assignment and true following skip,
 using the store already constructed from the SAME actual allocation. -/
 theorem assignment (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.Mem) (cells : CC.Block)
-    (first : le.get X86_program_profile_bpf._t'228 = some (.Vptr cells 0))
-    (current : le.get X86_program_profile_bpf._t'230 = some (.Vlong 0))
+    (first : le.get X86_program_profile_bpf._t'254 = some (.Vptr cells 0))
+    (current : le.get X86_program_profile_bpf._t'256 = some (.Vlong 0))
     (eight : le.get X86_program_profile_bpf.___x86_l_pp_step = some (.Vlong (8#64)))
     (stored : CC.Mem.store CC.Mptr memory cells 64 (.Vlong X86ProducerPushRspStore.nextRsp) = some after) :
     InternalRun ge 2
@@ -53,10 +53,10 @@ theorem from_ready {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integ
     after.access = (allocation ready.after).2.access ∧ after.nextblock = (allocation ready.after).2.nextblock := by
   obtain ⟨after, stored, readback, rows, outside, caller, access, frontier⟩ := X86ProducerPushRspStore.write ready
   let initial := X86ProducerPushReadReturn.temps ready.entry.block bodyCont ready.after (ready.values 3)
-  have first : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'228 = some (.Vptr ready.gprs.block 0) := by
+  have first : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'254 = some (.Vptr ready.gprs.block 0) := by
     simp +decide [X86ProducerPushRspRead.temps, X86ProducerPushRspRead.secondTemps,
       X86ProducerPushRspRead.firstTemps, CC.PTree.gss, CC.PTree.gso]
-  have current : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'230 = some (.Vlong 0) := CC.PTree.gss _ _ _
+  have current : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf._t'256 = some (.Vlong 0) := CC.PTree.gss _ _ _
   have eight : (X86ProducerPushRspRead.temps initial ready.gprs.block).get X86_program_profile_bpf.___x86_l_pp_step = some (.Vlong (8#64)) := by
     simp +decide only [X86ProducerPushRspRead.temps, X86ProducerPushRspRead.secondTemps,
       X86ProducerPushRspRead.firstTemps, CC.PTree.gso]

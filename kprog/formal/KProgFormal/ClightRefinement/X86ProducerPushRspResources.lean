@@ -26,10 +26,18 @@ theorem views {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.P
   · exact ⟨(header _ _).trans original.1.header,
       fun slot lane => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.1.bytes slot lane),
       fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.1.words slot)⟩
-  · exact ⟨fun slot => (header _ _).trans (original.2.1.tags slot),
+  · refine ⟨fun slot => (header _ _).trans (original.2.1.tags slot),
       fun slot => (header _ _).trans (original.2.1.pointers slot),
       fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.2.1.tag_rights slot),
-      fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.2.1.pointer_rights slot)⟩
+      fun slot => (X86ReleaseProvider.access_rights _ _ access _ _ _ _).trans (original.2.1.pointer_rights slot), ?_⟩
+    intro slot
+    obtain ⟨word, read⟩ := original.2.1.words slot
+    have different : (((X86ProducerHeaderViews.ghosts ready.sources).tag slot).1) ≠ ready.gprs.block := by
+      exact X86ProducerGprStage.local_separate before
+        (ready.sources (X86ProducerHeaderViews.tagRow slot)) ready.gprs (by
+          change X86ProducerHeaderSource.localName (8 : Fin 19) ≠ X86ProducerHeaderSource.localName (0 : Fin 19)
+          decide +kernel)
+    exact ⟨word, (CC.Mem.load_store_other stored _ _ _ (.inl different)).trans read⟩
   · have frame := CC.Mem.load_store_other stored .Mint8unsigned ready.gprs.block 72
       (.inr (.inr (show 64 + CC.sizeChunk CC.Mptr ≤ 72 by decide +kernel)))
     exact frame.trans ((X86ProducerPushResources.observations ready).1 4 (by decide +kernel)).2
