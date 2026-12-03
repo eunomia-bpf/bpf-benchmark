@@ -1,0 +1,169 @@
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:81:79: error: unsolved goals
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+block : CC.Block
+i : Fin 16
+bound : CC.PTree.get X86_program_profile_bpf.___x86_local_gprs e = some (block, registersType)
+original :
+  CC.doEvalExpr ge e le memory (CC.Expr.Evar X86_program_profile_bpf.___x86_local_gprs registersType) =
+    some (CC.Val.Vptr block 0)
+⊢ (match
+      match
+        match
+          match
+            match
+              CC.lvalOfVar ge e X86_program_profile_bpf.___x86_local_gprs
+                (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_register_cells CC.noattr) with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+              | CC.Bitfield.Bits sz sg pos width => none
+            | none => none with
+          | some v =>
+            match
+              match v with
+              | CC.Val.Vptr l ofs => some (l, ofs.add (CC.Integers.Ptrofs.repr 0), CC.Bitfield.Full)
+              | x => none with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full =>
+                match
+                  match CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16 with
+                  | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint8signed
+                  | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint8unsigned
+                  | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint16signed
+                  | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint16unsigned
+                  | CC.Ty.Tint CC.IntSize.I32 sg a => CC.AccessMode.By_value CC.Chunk.Mint32
+                  | CC.Ty.Tint CC.IntSize.IBool sg a => CC.AccessMode.By_value CC.Chunk.Mbool
+                  | CC.Ty.Tlong sg a => CC.AccessMode.By_value CC.Chunk.Mint64
+                  | CC.Ty.Tfloat CC.FloatSize.F32 a => CC.AccessMode.By_value CC.Chunk.Mfloat32
+                  | CC.Ty.Tfloat CC.FloatSize.F64 a => CC.AccessMode.By_value CC.Chunk.Mfloat64
+                  | CC.Ty.Tvoid => CC.AccessMode.By_nothing
+                  | t.Tpointer a => CC.AccessMode.By_value CC.Mptr
+                  | t.Tarray sz a => CC.AccessMode.By_reference
+                  | CC.Ty.Tfunction targs tres cc => CC.AccessMode.By_reference
+                  | CC.Ty.Tstruct id a => CC.AccessMode.By_copy
+                  | CC.Ty.Tunion id a => CC.AccessMode.By_copy with
+                | CC.AccessMode.By_value chunk => CC.Mem.loadv chunk memory (CC.Val.Vptr loc ofs)
+                | CC.AccessMode.By_reference => some (CC.Val.Vptr loc ofs)
+                | CC.AccessMode.By_copy => some (CC.Val.Vptr loc ofs)
+                | CC.AccessMode.By_nothing => none
+              | CC.Bitfield.Bits sz sg pos width =>
+                match CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16 with
+                | CC.Ty.Tint sz' sg1 a =>
+                  if CC.bitfieldOk sz' sg1 sz sg pos width then
+                    match CC.Mem.loadv (CC.Cop.chunkForCarrier sz) memory (CC.Val.Vptr loc ofs) with
+                    | some (CC.Val.Vint c) => some (CC.Val.Vint (CC.Cop.bitfieldExtract sz sg pos width c))
+                    | x => none
+                  else none
+                | x => none
+            | none => none
+          | none => none,
+          CC.Cop.semCast (CC.Val.Vint (CC.Integers.Int.repr ↑↑i)) CC.tuint CC.tuchar memory with
+        | some v1, some v2 =>
+          CC.Cop.semBinaryOperation ge.genv_cenv CC.Binop.Oadd v1
+            (CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16) v2 CC.tuchar memory
+        | x, x_1 => none with
+      | some (CC.Val.Vptr l ofs) => some (CC.Val.Vptr l ofs)
+      | x => none with
+    | some v =>
+      match v with
+      | CC.Val.Vptr l ofs =>
+        match CC.PTree.get X86_program_profile_bpf._x86_sim_gpr_cell ge.genv_cenv with
+        | some co =>
+          match CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._tag co.co_members with
+          | CC.Res.OK (delta, bf) => some (l, ofs.add (CC.Integers.Ptrofs.repr delta), bf)
+          | CC.Res.Error msg => none
+        | none => none
+      | x => none
+    | none => none) =
+    some (block, CC.Integers.Ptrofs.repr (16 * ↑↑i + 8), CC.Bitfield.Full)
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+block : CC.Block
+i : Fin 16
+bound : CC.PTree.get X86_program_profile_bpf.___x86_local_gprs e = some (block, registersType)
+original :
+  CC.doEvalExpr ge e le memory (CC.Expr.Evar X86_program_profile_bpf.___x86_local_gprs registersType) =
+    some (CC.Val.Vptr block 0)
+⊢ (match
+      match
+        match
+          match
+            match
+              CC.lvalOfVar ge e X86_program_profile_bpf.___x86_local_gprs
+                (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_register_cells CC.noattr) with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+              | CC.Bitfield.Bits sz sg pos width => none
+            | none => none with
+          | some v =>
+            match
+              match v with
+              | CC.Val.Vptr l ofs => some (l, ofs.add (CC.Integers.Ptrofs.repr 0), CC.Bitfield.Full)
+              | x => none with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full =>
+                match
+                  match CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16 with
+                  | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint8signed
+                  | CC.Ty.Tint CC.IntSize.I8 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint8unsigned
+                  | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Signed a => CC.AccessMode.By_value CC.Chunk.Mint16signed
+                  | CC.Ty.Tint CC.IntSize.I16 CC.Signedness.Unsigned a => CC.AccessMode.By_value CC.Chunk.Mint16unsigned
+                  | CC.Ty.Tint CC.IntSize.I32 sg a => CC.AccessMode.By_value CC.Chunk.Mint32
+                  | CC.Ty.Tint CC.IntSize.IBool sg a => CC.AccessMode.By_value CC.Chunk.Mbool
+                  | CC.Ty.Tlong sg a => CC.AccessMode.By_value CC.Chunk.Mint64
+                  | CC.Ty.Tfloat CC.FloatSize.F32 a => CC.AccessMode.By_value CC.Chunk.Mfloat32
+                  | CC.Ty.Tfloat CC.FloatSize.F64 a => CC.AccessMode.By_value CC.Chunk.Mfloat64
+                  | CC.Ty.Tvoid => CC.AccessMode.By_nothing
+                  | t.Tpointer a => CC.AccessMode.By_value CC.Mptr
+                  | t.Tarray sz a => CC.AccessMode.By_reference
+                  | CC.Ty.Tfunction targs tres cc => CC.AccessMode.By_reference
+                  | CC.Ty.Tstruct id a => CC.AccessMode.By_copy
+                  | CC.Ty.Tunion id a => CC.AccessMode.By_copy with
+                | CC.AccessMode.By_value chunk => CC.Mem.loadv chunk memory (CC.Val.Vptr loc ofs)
+                | CC.AccessMode.By_reference => some (CC.Val.Vptr loc ofs)
+                | CC.AccessMode.By_copy => some (CC.Val.Vptr loc ofs)
+                | CC.AccessMode.By_nothing => none
+              | CC.Bitfield.Bits sz sg pos width =>
+                match CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16 with
+                | CC.Ty.Tint sz' sg1 a =>
+                  if CC.bitfieldOk sz' sg1 sz sg pos width then
+                    match CC.Mem.loadv (CC.Cop.chunkForCarrier sz) memory (CC.Val.Vptr loc ofs) with
+                    | some (CC.Val.Vint c) => some (CC.Val.Vint (CC.Cop.bitfieldExtract sz sg pos width c))
+                    | x => none
+                  else none
+                | x => none
+            | none => none
+          | none => none,
+          CC.Cop.semCast (CC.Val.Vint (CC.Integers.Int.repr ↑↑i)) CC.tuint CC.tuchar memory with
+        | some v1, some v2 =>
+          CC.Cop.semBinaryOperation ge.genv_cenv CC.Binop.Oadd v1
+            (CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16) v2 CC.tuchar memory
+        | x, x_1 => none with
+      | some (CC.Val.Vptr l ofs) => some (CC.Val.Vptr l ofs)
+      | x => none with
+    | some v =>
+      match v with
+      | CC.Val.Vptr l ofs =>
+        match CC.PTree.get X86_program_profile_bpf._x86_sim_gpr_cell ge.genv_cenv with
+        | some co =>
+          match CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._tag co.co_members with
+          | CC.Res.OK (delta, bf) => some (l, ofs.add (CC.Integers.Ptrofs.repr delta), bf)
+          | CC.Res.Error msg => none
+        | none => none
+      | x => none
+    | none => none) =
+    some (block, CC.Integers.Ptrofs.repr (16 * ↑↑i + 8), CC.Bitfield.Full)
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:85:61: warning: This simp argument is unused:
+  original
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arrayTagTarget, CC.doEvalLvalue, CC.doEvalExpr, CC.typeof, registersType, CC.lvalOfField,
+    X86ProducerLayout.layouts.2.2.2, X86ProducerLayout.cells_offset, CC.doDerefLoc, CC.accessMode]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

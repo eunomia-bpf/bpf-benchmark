@@ -1,0 +1,27 @@
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:90:18: error: unexpected token ':'; expected ':=' or '|'
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:90:7: error: Missing cases:
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:81:79: error: unsolved goals
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+block : CC.Block
+i : Fin 16
+bound : CC.PTree.get X86_program_profile_bpf.___x86_local_gprs e = some (block, registersType)
+delta : ?j
+⊢ some
+      (block,
+        ((CC.Integers.Ptrofs.zero.add (CC.Integers.Ptrofs.repr 0)).add
+              ((CC.Integers.Ptrofs.repr 16).mul
+                (CC.Cop.ptrofsOfInt CC.Signedness.Signed (CC.Integers.Int.zero_ext 8 (CC.Integers.Int.repr ↑↑i))))).add
+          (CC.Integers.Ptrofs.repr 8),
+        CC.Bitfield.Full) =
+    some (block, CC.Integers.Ptrofs.repr (16 * ↑↑i + 8), CC.Bitfield.Full)
+
+case j
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+block : CC.Block
+i : Fin 16
+bound : CC.PTree.get X86_program_profile_bpf.___x86_local_gprs e = some (block, registersType)
+⊢ Sort ?u.32

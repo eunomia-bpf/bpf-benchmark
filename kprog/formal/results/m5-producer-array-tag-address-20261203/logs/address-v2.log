@@ -1,0 +1,125 @@
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:81:79: error: unsolved goals
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+block : CC.Block
+i : Fin 16
+bound : CC.PTree.get X86_program_profile_bpf.___x86_local_gprs e = some (block, registersType)
+⊢ (match
+      match
+        match
+          match
+            match if True then some (block, CC.Integers.Ptrofs.zero, CC.Bitfield.Full) else none with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+              | CC.Bitfield.Bits sz sg pos width => none
+            | none => none with
+          | some v =>
+            match
+              match v with
+              | CC.Val.Vptr l ofs => some (l, ofs.add (CC.Integers.Ptrofs.repr 0), CC.Bitfield.Full)
+              | x => none with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+              | CC.Bitfield.Bits sz sg pos width => none
+            | none => none
+          | none => none,
+          some (CC.Val.Vint (CC.Integers.Int.zero_ext 8 (CC.Integers.Int.repr ↑↑i))) with
+        | some v1, some v2 =>
+          match v1, v2 with
+          | CC.Val.Vptr b1 ofs1, CC.Val.Vint n2 =>
+            some
+              (CC.Val.Vptr b1
+                (ofs1.add ((CC.Integers.Ptrofs.repr 16).mul (CC.Cop.ptrofsOfInt CC.Signedness.Signed n2))))
+          | CC.Val.Vint n1, CC.Val.Vint n2 =>
+            if CC.Archi.ptr64 = true then none else some (CC.Val.Vint (n1.add ((CC.Integers.Int.repr 16).mul n2)))
+          | CC.Val.Vlong n1, CC.Val.Vint n2 =>
+            if CC.Archi.ptr64 = true then
+              some
+                (CC.Val.Vlong (n1.add ((CC.Integers.Int64.repr 16).mul (CC.Cop.castIntLong CC.Signedness.Signed n2))))
+            else none
+          | x, x_1 => none
+        | x, x_1 => none with
+      | some (CC.Val.Vptr l ofs) => some (CC.Val.Vptr l ofs)
+      | x => none with
+    | some v =>
+      match v with
+      | CC.Val.Vptr l ofs => some (l, ofs.add (CC.Integers.Ptrofs.repr 8), CC.Bitfield.Full)
+      | x => none
+    | none => none) =
+    some (block, CC.Integers.Ptrofs.repr (16 * ↑↑i + 8), CC.Bitfield.Full)
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+block : CC.Block
+i : Fin 16
+bound : CC.PTree.get X86_program_profile_bpf.___x86_local_gprs e = some (block, registersType)
+⊢ (match
+      match
+        match
+          match
+            match if True then some (block, CC.Integers.Ptrofs.zero, CC.Bitfield.Full) else none with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+              | CC.Bitfield.Bits sz sg pos width => none
+            | none => none with
+          | some v =>
+            match
+              match v with
+              | CC.Val.Vptr l ofs => some (l, ofs.add (CC.Integers.Ptrofs.repr 0), CC.Bitfield.Full)
+              | x => none with
+            | some (loc, ofs, bf) =>
+              match bf with
+              | CC.Bitfield.Full => some (CC.Val.Vptr loc ofs)
+              | CC.Bitfield.Bits sz sg pos width => none
+            | none => none
+          | none => none,
+          some (CC.Val.Vint (CC.Integers.Int.zero_ext 8 (CC.Integers.Int.repr ↑↑i))) with
+        | some v1, some v2 =>
+          match v1, v2 with
+          | CC.Val.Vptr b1 ofs1, CC.Val.Vint n2 =>
+            some
+              (CC.Val.Vptr b1
+                (ofs1.add ((CC.Integers.Ptrofs.repr 16).mul (CC.Cop.ptrofsOfInt CC.Signedness.Signed n2))))
+          | CC.Val.Vint n1, CC.Val.Vint n2 =>
+            if CC.Archi.ptr64 = true then none else some (CC.Val.Vint (n1.add ((CC.Integers.Int.repr 16).mul n2)))
+          | CC.Val.Vlong n1, CC.Val.Vint n2 =>
+            if CC.Archi.ptr64 = true then
+              some
+                (CC.Val.Vlong (n1.add ((CC.Integers.Int64.repr 16).mul (CC.Cop.castIntLong CC.Signedness.Signed n2))))
+            else none
+          | x, x_1 => none
+        | x, x_1 => none with
+      | some (CC.Val.Vptr l ofs) => some (CC.Val.Vptr l ofs)
+      | x => none with
+    | some v =>
+      match v with
+      | CC.Val.Vptr l ofs => some (l, ofs.add (CC.Integers.Ptrofs.repr 8), CC.Bitfield.Full)
+      | x => none
+    | none => none) =
+    some (block, CC.Integers.Ptrofs.repr (16 * ↑↑i + 8), CC.Bitfield.Full)
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:87:17: warning: This simp argument is unused:
+  CC.removeAttributes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arrayTagTarget, CC.doEvalLvalue, CC.doEvalExpr, CC.lvalOfVar, bound, CC.typeof, registersType,
+    CC.lvalOfField, X86ProducerLayout.layouts.2.2.2, X86ProducerLayout.cells_offset, CC.doDerefLoc, CC.accessMode,
+    CC.tarray, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.semBinaryOperation, CC.Cop.semAdd,
+    CC.Cop.classifyAdd, CC.Cop.semAddPtrInt, CC.typeconv, CC.tattr, CC.tuchar, CC.tuint, CC.tint, CC.sizeof,
+    source_layouts.2.2, X86RegisterLayout.layout.2.2.2.1, X86RegisterLayout.tag_offset _ source_layouts.2.1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerGprAddress.lean:87:38: warning: This simp argument is unused:
+  CC.tattr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arrayTagTarget, CC.doEvalLvalue, CC.doEvalExpr, CC.lvalOfVar, bound, CC.typeof, registersType,
+    CC.lvalOfField, X86ProducerLayout.layouts.2.2.2, X86ProducerLayout.cells_offset, CC.doDerefLoc, CC.accessMode,
+    CC.tarray, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.semBinaryOperation, CC.Cop.semAdd,
+    CC.Cop.classifyAdd, CC.Cop.semAddPtrInt, CC.typeconv, CC.removeAttributes, CC.tuchar, CC.tuint, CC.tint, CC.sizeof,
+    source_layouts.2.2, X86RegisterLayout.layout.2.2.2.1, X86RegisterLayout.tag_offset _ source_layouts.2.1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
