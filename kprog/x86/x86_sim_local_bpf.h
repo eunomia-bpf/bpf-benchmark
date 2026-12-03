@@ -3813,7 +3813,7 @@ x86_sim_divmod128(__u64 high, __u64 low, __u64 divisor)
                 X86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_l_dividend % __x86_l_div, X86_WIDTH_16); \
             } else if (KPROG_X86_DIV_ARM(__x86_l_width) == KPROG_X86_DIV_ARM_B32) { \
                 __u64 __x86_l_dividend = ((__u64)(__u32)__x86_l_rdx << 32) | (__u32)__x86_l_rax; \
-                __u32 __x86_l_div = (__u32)__x86_l_divisor; \
+                __u32 __x86_l_div = X86_SIM_L_TRUNC32(__x86_l_divisor); \
                 if (__x86_l_div == 0 || (__u32)__x86_l_rdx >= __x86_l_div) \
                     X86_SIM_L_DIVIDE_FAULT(); \
                 X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_l_dividend / __x86_l_div, X86_WIDTH_32); \

@@ -357,6 +357,47 @@ static unsigned widen_high_mask_compares(Module &module) {
   }
   return compares.size();
 }
+// The high-word test (a | b) < 2^32 bounds each operand separately.
+// Keep that exact predicate as two scalar comparisons: the stock verifier
+// propagates each comparison to its operand, whereas a comparison on the OR
+// result only narrows the result. The empty high-word arm then retains the
+// native nonzero divisor's range when its low word is used by a DIV32.
+static unsigned split_or_high_word_predicates(Module &module) {
+  SmallVector<ICmpInst *,16> compares;
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *compare=dyn_cast<ICmpInst>(&instruction);
+    if (!compare || !compare->getOperand(0)->getType()->isIntegerTy(64)) continue;
+    auto predicate=compare->getPredicate();
+    if (predicate!=ICmpInst::ICMP_ULT && predicate!=ICmpInst::ICMP_UGE &&
+        predicate!=ICmpInst::ICMP_ULE && predicate!=ICmpInst::ICMP_UGT) continue;
+    auto *limit=dyn_cast<ConstantInt>(compare->getOperand(1));
+    auto *joined=dyn_cast<BinaryOperator>(compare->getOperand(0));
+    bool inclusive=predicate==ICmpInst::ICMP_ULE || predicate==ICmpInst::ICMP_UGT;
+    if (!limit || limit->getZExtValue() != ((1ULL << 32) - inclusive) ||
+        !joined || joined->getOpcode()!=Instruction::Or) continue;
+    compares.push_back(compare);
+  }
+  for (auto *compare:compares) {
+    auto *joined=cast<BinaryOperator>(compare->getOperand(0));
+    auto *type=compare->getOperand(0)->getType();
+    auto *signature=FunctionType::get(type,{type,type,type},false);
+    // This scalar expression has the same value for every pair of input
+    // words. Keeping the comparisons in one template prevents LLVM from
+    // combining their equivalent conditions back into the OR comparison.
+    auto *operation=InlineAsm::get(signature,
+        "$0 = 0\nif $1 >= $3 goto +2\nif $2 >= $3 goto +1\n$0 = 1",
+        "=&r,r,r,r",false);
+    IRBuilder<> builder(compare);builder.SetCurrentDebugLocation(compare->getDebugLoc());
+    auto *result=builder.CreateCall(operation,{joined->getOperand(0),
+        joined->getOperand(1),ConstantInt::get(type,1ULL << 32)},"or_high_word_test");
+    bool inverted=compare->getPredicate()==ICmpInst::ICMP_UGE ||
+        compare->getPredicate()==ICmpInst::ICMP_UGT;
+    compare->replaceAllUsesWith(builder.CreateICmp(inverted?ICmpInst::ICMP_EQ:ICmpInst::ICMP_NE,
+        result,ConstantInt::get(type,0)));
+    compare->eraseFromParent();
+  }
+  return compares.size();
+}
 // A PTR_TO_STACK operand cannot take part in any subtraction, in either
 // position, and bounding the partner scalar does not help: the stock verifier
 // refuses "scalar - stack_ptr", "stack_ptr - scalar" and "0 - stack_ptr"
@@ -1329,6 +1370,7 @@ int main(int argc,char **argv) {
   unsigned packet_values=reuse_packet_data_values(*module);
   unsigned pointer_differences=anchor_pointer_differences(*module);
   unsigned high_masks=widen_high_mask_compares(*module);
+  unsigned or_high_words=split_or_high_word_predicates(*module);
   unsigned stack_pointer_subtractions=eliminate_stack_pointer_subtractions(*module);
   if (verifyModule(*module,&errs())) return 1;
   std::error_code ec;ToolOutputFile output(Output,ec,sys::fs::OF_None);
@@ -1355,4 +1397,5 @@ int main(int argc,char **argv) {
   errs()<<"stack pointer subtractions eliminated="<<stack_pointer_subtractions<<'\n';
   errs()<<"pointer differences anchored="<<pointer_differences<<'\n';
   errs()<<"high-mask compares widened="<<high_masks<<'\n';
+  errs()<<"OR high-word predicates split="<<or_high_words<<'\n';
 }
