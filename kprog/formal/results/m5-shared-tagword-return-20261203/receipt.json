@@ -1,0 +1,356 @@
+{
+  "before_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+  "proof_commit": "53ae13043ad37f288a5894579ddb7a9474d6ebba",
+  "original_worktree_commit": "4f589cbbb8c2cc369eec7f38f8eb938ae9ac7450",
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations; full dependency scan pending",
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "library_proof_lines": {
+    "added": 12,
+    "removed": 6
+  },
+  "migrated_modules": [
+    "X86ReleaseReturn",
+    "X86ReleaseReturnCacheFrame"
+  ],
+  "rebuilt_dependencies": [
+    "X86CallFrameClearWord",
+    "X86CallFrameClear",
+    "X86CallFrameComplete",
+    "X86ReleaseByteComplete",
+    "X86ReleaseByteCompleteFrame",
+    "X86ReleaseOuterComplete",
+    "X86ReleaseOuterCacheFrame"
+  ],
+  "compiler_receipts": {
+    "X86CallFrameClearWord": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86CallFrameClearWord.lean": "15a92d16809011105b89558b97d4ab503046f9cd41b9d8c9500b73ce726c59f1"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameClearWord.olean",
+        "KProgFormal/ClightRefinement/X86CallFrameClearWord.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1854402,
+      "memory_cutoff": false,
+      "seconds": 3.3363616466522217,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86CallFrameClear": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86CallFrameClear.lean": "b6c1ec7b4482f01e71300a3eb8380259f2aa3cd99c51a1c6b6307200e2cc08ba"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameClear.olean",
+        "KProgFormal/ClightRefinement/X86CallFrameClear.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1765861,
+      "memory_cutoff": false,
+      "seconds": 1.0079774856567383,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86CallFrameComplete": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86CallFrameComplete.lean": "f9eef8bb0175cb99dde5896c1a06360fe42a50249609fcd969b0cce7ac9aee74"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameComplete.olean",
+        "KProgFormal/ClightRefinement/X86CallFrameComplete.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1812721,
+      "memory_cutoff": false,
+      "seconds": 1.2894530296325684,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86ReleaseByteComplete": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean": "4607f83f0b037cf8b8fd19ffd27e595b57c371e40c9ea15dde22e9122bf1f517"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86ReleaseByteComplete.olean",
+        "KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1790602,
+      "memory_cutoff": false,
+      "seconds": 1.0342886447906494,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86ReleaseByteCompleteFrame": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean": "480f22d31f2747ce2c219973754242ffd002af3191b969d67aa829c9385039f5"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.olean",
+        "KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1787020,
+      "memory_cutoff": false,
+      "seconds": 1.1805088520050049,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86ReleaseOuterComplete": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ReleaseOuterComplete.lean": "04de719d3260fce61b052c83f8aa7cd3cf25fd2093313f9bbc28dad1376d699c"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86ReleaseOuterComplete.olean",
+        "KProgFormal/ClightRefinement/X86ReleaseOuterComplete.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1846400,
+      "memory_cutoff": false,
+      "seconds": 2.4655728340148926,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86ReleaseOuterCacheFrame": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ReleaseOuterCacheFrame.lean": "ab23a2413e4dc89c1959e641473ae6af7ac9bf1c8f16be55b149880238ee55ef"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86ReleaseOuterCacheFrame.olean",
+        "KProgFormal/ClightRefinement/X86ReleaseOuterCacheFrame.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1845749,
+      "memory_cutoff": false,
+      "seconds": 2.4394171237945557,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86ReleaseReturn": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ReleaseReturn.lean": "417e15f6342db6d69783a1fd5db514944fcb8d018df1b779fb1f1e9e717d0938"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86ReleaseReturn.olean",
+        "KProgFormal/ClightRefinement/X86ReleaseReturn.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1787010,
+      "memory_cutoff": false,
+      "seconds": 1.041907548904419,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    },
+    "X86ReleaseReturnCacheFrame": {
+      "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ReleaseReturnCacheFrame.lean": "dd0c4138199c896336e35d54e0b7e215b66ffa570a524b8fa792f583420fbf00"
+      },
+      "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86ReleaseReturnCacheFrame.olean",
+        "KProgFormal/ClightRefinement/X86ReleaseReturnCacheFrame.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1790364,
+      "memory_cutoff": false,
+      "seconds": 1.034369945526123,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+    }
+  },
+  "queries": {
+    "start_head": "553665f5692e7436f6907ca61b73061c1e9dbb6a",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal27/PublicQueries.lean": "442972f6c088e2927378bcf89d7b14515f5b28bb2c1759e19a8f3773fc8726bc"
+    },
+    "source_patch_sha256": "1031083a290cd8db61058c95f04867e63074b7d44c1589d4fb2766891979b0ba",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal27/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1735351,
+    "memory_cutoff": false,
+    "seconds": 1.024895191192627,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "553665f5692e7436f6907ca61b73061c1e9dbb6a"
+  },
+  "closure_query_count": 42,
+  "unique_theorems_queried": 41,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "imported_semantic_axioms": [
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem"
+  ],
+  "full_scan_rerun": false,
+  "retained_1317_query_suite_rerun": false,
+  "stock_verifier_loads": 0,
+  "verification_tool_commit_used": null,
+  "timing_runs": 0,
+  "complete_task": false,
+  "completed_step": "Both release return modules compile against shared tag-word complete release contracts",
+  "next": "Migrate the producer View constructors in X86ProducerHeaderViews.lean and X86ProducerHeaderComplete.lean to binding+64, actual pointerOffset slots, Mint64 rights and initialized numeric shared tag-word readbacks. Thread Nonvolatile through callers of X86ReleaseReturn.execute/from_load and X86ReleaseReturnCacheFrame.execute/from_load; the general return API also needs tagSeparate, derivable from an existing Outside premise when available. Then apply the remaining 39 formal16 drafts with per-file applicability checks and run the full dependency scan and retained 1,317-query suite. Start from coordinator/cx/formal16/pending-shared-tagword.patch, library-readonly.py, topo-guarded-initial.py and direct-cache.json. Pointer-valued unsigned-long ADD remains at its imported boundary.",
+  "blockers": []
+}
