@@ -1,0 +1,91 @@
+post-AgV8jz; retained B120 maps to P+0xaa (movzwl (%rax), %eax).
+P SHA256: a31e9e0f75bb856182b2cbd5b43f2fe6b971397236fb53e1b532067b6bb89d1a
+Frontend diagnosis reconstructed C and optimized IR from the retained proof object; no second B or load was produced.
+Frontend instruction excerpts:
+1899:   %995 = tail call i64 asm sideeffect "", "=r,0"(i64 30) #4, !dbg !1344, !srcloc !1345
+1900:   %996 = ptrtoint ptr %0 to i64, !dbg !1344
+1901:   %997 = add i64 %995, %996, !dbg !1344
+1911:   %998 = icmp slt i64 %997, 0, !dbg !1348
+1912:   br i1 %998, label %999, label %5952, !dbg !1350
+1915:   %1000 = inttoptr i64 %997 to ptr, !dbg !1344
+1921:   %1002 = load volatile i16, ptr %1000, align 2, !dbg !1354, !tbaa !1357
+18402:   br i1 %9985, label %9986, label %9989, !dbg !2614
+Shaped instruction excerpts:
+1942:   %997 = tail call i64 asm sideeffect "$0 = *(u16 *)($1 + 0)", "=r,r,~{memory}"(ptr %996) #4, !dbg !1582, !srcloc !1341
+1943:   %998 = and i64 %997, 65535, !dbg !1584
+1945:   %1000 = tail call i1 @llvm.bpf.passthrough.i1.i1(i32 34, i1 false), !dbg !1581
+1947:   %1002 = select i1 %1000, i1 true, i1 %1001, !dbg !1585
+17564:   br i1 %9985, label %9986, label %9989, !dbg !2245
+
+Candidate pass output:
+map lookup sign predicates canonicalized=0
+native SKB packet endpoints canonicalized=0
+packet length predicates lowered=0
+head length predicates with intervening writes=0
+packet data reload values unified=0
+TC class stores canonicalized=0
+map extern debug declarations restored=0
+unused private inputs removed=223
+constant context loads canonicalized=0
+debug variable intrinsics removed=1776
+equality-edge PHI expressions folded=0
+tied integer constant identities folded=125
+guard projections carried onto PHI arms=0
+live integer identities normalized=42
+empty memory barriers removed=74
+helper memory contracts described=6
+private stack accesses normalized=0
+stack pointer subtractions eliminated=0
+pointer differences anchored=6
+high-mask compares widened=86
+OR high-word predicates split=0
+
+
+Shaped direct context chain after earlier normalization:
+1464: 700:                                              ; preds = %696, %695, %661
+1465:   call void @llvm.dbg.label(metadata !485), !dbg !1291
+1466:   %701 = ptrtoint ptr %0 to i64, !dbg !1292
+1467:   %702 = add i64 30, %701, !dbg !1292
+1468:   call void @llvm.dbg.label(metadata !486), !dbg !1293
+1469:   call void @llvm.dbg.label(metadata !487), !dbg !1294
+1470:   %703 = icmp slt i64 %702, 0, !dbg !1295
+1471:   br i1 %703, label %704, label %4601, !dbg !1297
+1472: 
+1473: 704:                                              ; preds = %700
+1474:   %705 = inttoptr i64 %702 to ptr, !dbg !1292
+1475:   call void @llvm.dbg.label(metadata !493), !dbg !1298
+1476:   %706 = tail call i1 @llvm.bpf.passthrough.i1.i1(i32 25, i1 false), !dbg !1299
+1477:   %707 = load volatile i16, ptr %705, align 2, !dbg !1299, !tbaa !1302
+1478:   %708 = zext i16 %707 to i32, !dbg !1299
+1479:   %709 = tail call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %708) #4, !dbg !1299, !srcloc !1304
+1480:   call void @llvm.dbg.label(metadata !494), !dbg !1305
+1481:   %710 = and i32 %709, 65535, !dbg !1306
+1482:   %711 = icmp eq i32 %710, 6, !dbg !1306
+1483:   call void @llvm.dbg.label(metadata !495), !dbg !1307
+1484:   br i1 %711, label %712, label %4601, !dbg !1308
+
+Guard fallback and load-origin selection source excerpts:
+1324:   auto *predecessor=load->getParent()->getSinglePredecessor();
+1325:   auto *branch=predecessor?dyn_cast<BranchInst>(predecessor->getTerminator()):nullptr;
+1326:   if (!branch || !branch->isConditional() || branch->getSuccessor(0)==branch->getSuccessor(1)) return nullptr;
+1327:   auto *compare=dyn_cast<ICmpInst>(branch->getCondition());
+1328:   if (!compare) return nullptr;
+1329:   bool equal_edge=branch->getSuccessor(0)==load->getParent();
+1330:   if (compare->getPredicate()!=(equal_edge?ICmpInst::ICMP_EQ:ICmpInst::ICMP_NE)) return nullptr;
+1331:   for (unsigned i=0;i<2;++i)
+1332:     if (auto *constant=dyn_cast<ConstantInt>(compare->getOperand(i)))
+1333:       if (constant->getType()->isIntegerTy(8) && constant->equalsInt(1)) return compare->getOperand(1-i);
+1334:   return nullptr;
+1335: }
+1354:       if (width!=8 && width!=16 && width!=32 && width!=64) continue;
+1355:       int64_t offset=0;
+1356:       auto *base=GetPointerBaseWithConstantOffset(context_origin(load->getPointerOperand()),
+1357:           offset,module.getDataLayout());
+1358:       if (context_origin(base)!=function.getArg(0)) {
+1359:         auto *tag=guarded_context_tag(load);
+1360:         SmallPtrSet<Value *,32> active;
+1361:         if (!tag || !tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
+1362:             module.getDataLayout(),active,offset)) continue;
+1363:       }
+1364:       if (offset < -32768 || offset > 32767) continue;
+1365:       std::string displacement=offset<0?" - "+std::to_string(-offset):" + "+std::to_string(offset);

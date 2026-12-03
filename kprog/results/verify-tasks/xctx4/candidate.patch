@@ -1,0 +1,14 @@
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index 362da6b205..89de959151 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1343,7 +1343,8 @@ static unsigned canonical_context_loads(Module &module) {
+     if (function.isDeclaration() || function.arg_empty() ||
+         !function.getArg(0)->getType()->isPointerTy()) continue;
+     auto section=function.getSection();
+-    if (section!="kprobe" && !section.starts_with("kprobe/")) continue;
++    if (section!="kprobe" && !section.starts_with("kprobe/") &&
++        section!="tracepoint" && !section.starts_with("tracepoint/")) continue;
+     SmallVector<LoadInst *,16> loads;
+     for (auto &instruction:instructions(function))
+       if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
