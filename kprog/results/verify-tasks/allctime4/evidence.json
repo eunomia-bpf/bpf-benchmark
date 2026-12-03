@@ -1,0 +1,410 @@
+{
+  "utc": "2026-12-03T09:39:46.589658+00:00",
+  "source_commit": "d79749c102",
+  "source_status": "committed in task worktree; not landed",
+  "production_added": 52,
+  "production_removed": 1,
+  "test_lines": 0,
+  "integration": [
+    {
+      "post": "post-80LhYn",
+      "seconds": 0.09031941799912602,
+      "comparison": "same dda71a97948f8aaf4052c31a25fc8e187c4430a7b9dc7f040a555412f1aa5a0d",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "metadata_before": 1075,
+      "metadata_after": 189,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-80LhYn/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-80LhYn/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-80LhYn/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-80LhYn.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-OgtDO4",
+      "seconds": 0.07870967700728215,
+      "comparison": "same f7ca011cd34de06eba04a36bd51b3c1e765983da1c47feb8399c198a00a8d993",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "metadata_before": 960,
+      "metadata_after": 187,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-OgtDO4/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-OgtDO4/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-OgtDO4/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-OgtDO4.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-d5zFH7",
+      "seconds": 0.08300992898875847,
+      "comparison": "same f78b3e0752c7f39b4d14e79afb7e857044626542800b8883e4670dcda15887f4",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "metadata_before": 1075,
+      "metadata_after": 189,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-d5zFH7/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-d5zFH7/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-d5zFH7/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-d5zFH7.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-qyiA5g",
+      "seconds": 0.07822443699114956,
+      "comparison": "same 65a673b3caa1b5f9baf8ae0c71d18200c5b270ef8bbb1d708ff325a663d3174e",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "metadata_before": 1075,
+      "metadata_after": 189,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-qyiA5g/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-qyiA5g/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-qyiA5g/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-qyiA5g.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-xRmL2O",
+      "seconds": 0.07997695899393875,
+      "comparison": "same afd3634c79cd66bbce2b31646700b4b30ac623aa24b5b224ffda53cb0eb3b13d",
+      "func_info_identical": true,
+      "line_info_identical": true,
+      "metadata_before": 1075,
+      "metadata_after": 189,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-xRmL2O/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-xRmL2O/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-xRmL2O/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-xRmL2O.o"
+        ]
+      ]
+    }
+  ],
+  "initial_wired_candidate": [
+    {
+      "post": "post-80LhYn",
+      "seconds": 0.09242710199032445,
+      "comparison": "different: btf",
+      "func_info_identical": true,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 182,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-80LhYn/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-80LhYn/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-80LhYn/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-80LhYn.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-OgtDO4",
+      "seconds": 0.07572459000220988,
+      "comparison": "different: btf",
+      "func_info_identical": true,
+      "line_info_identical": false,
+      "metadata_before": 960,
+      "metadata_after": 180,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-OgtDO4/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-OgtDO4/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-OgtDO4/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-OgtDO4.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-d5zFH7",
+      "seconds": 0.09603116501239128,
+      "comparison": "different: btf",
+      "func_info_identical": true,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 182,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-d5zFH7/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-d5zFH7/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-d5zFH7/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-d5zFH7.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-qyiA5g",
+      "seconds": 0.0813719010038767,
+      "comparison": "different: btf",
+      "func_info_identical": true,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 182,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-qyiA5g/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-qyiA5g/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-qyiA5g/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-qyiA5g.o"
+        ]
+      ]
+    },
+    {
+      "post": "post-xRmL2O",
+      "seconds": 0.09067402500659227,
+      "comparison": "different: btf",
+      "func_info_identical": true,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 182,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime4/post-xRmL2O/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime4/post-xRmL2O/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime4/post-xRmL2O/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime4/post-xRmL2O.o"
+        ]
+      ]
+    }
+  ],
+  "large_compaction": {
+    "input": "/var/tmp/kprog-tmp/allctime/post-7d0EC6.ordered.mir",
+    "output": "/var/tmp/kprog-tmp/allctime4/post-7d0EC6.compact.mir",
+    "seconds": 2.639256489012041,
+    "bytes_before": 115986839,
+    "bytes_after": 54711790,
+    "nodes_before": 677444,
+    "nodes_after": 87755
+  },
+  "large_provenance": {
+    "input_sha256": "8f8813fa38aad513fc72d32c7906435f1b507e3a271348fffb25c93933607c8a",
+    "compact_sha256": "e2abbcdfc7771821652a8b09600d3c4be7d042e003eb005774d1b458dd8eeed0",
+    "nondefinition_text_identical": true,
+    "location_definitions_preserved": true,
+    "location_count": 43529,
+    "retained_label_definitions_preserved": true,
+    "asm_goto_target_counts": [
+      164,
+      164
+    ],
+    "idempotent": true
+  },
+  "large_emission": null,
+  "pruned_scope_diagnostic": {
+    "command": [
+      "taskset",
+      "-c",
+      "18",
+      "llc-18",
+      "-O2",
+      "-march=bpf",
+      "-mcpu=v4",
+      "-bpf-stack-size=4096",
+      "-basic-block-sections=labels",
+      "-start-before=prologepilog",
+      "-filetype=obj",
+      "/var/tmp/kprog-tmp/allctime4/post-7d0EC6.compact.mir",
+      "-o",
+      "/var/tmp/kprog-tmp/allctime4/post-7d0EC6.o"
+    ],
+    "rc": -15,
+    "seconds": 292.97042164100276
+  },
+  "processes": "    PID    PPID     ELAPSED     TIME   RSS STAT COMMAND\n1719184       1       31:21 00:00:00 19024 Ssl  python3 kprog/verify/gen.py /workspaces/kprog-raw/allctime3/large.tsv /workspaces/kprog-raw/allctime3/gen /var/tmp/kprog-tmp/allctime3/large 1\n1719234 1719184       31:21 00:00:01 89560 S    python3 /var/tmp/kprog-worktrees/kprog-allctime3/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-7d0EC6/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-7d0EC6/metadata.json /var/tmp/kprog-tmp/allctime3/large/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/generated /var/tmp/kprog-worktrees/kprog-allctime3/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/allctime3/large/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache\n1719349 1719234       31:16 00:13:58 3909992 R  /usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-allctime3/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /var/tmp/kprog-worktrees/kprog-allctime3/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-allctime3/vendor/libbpf/src --sysroot=/var/tmp/kprog-worktrees/kprog-allctime3/.cache/qemu-arm64-root -I /var/tmp/kprog-worktrees/kprog-allctime3/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/allctime3/large/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-013d26ef95100fc6da18b112a328f1c2672eee42c30e9ecb0e533ac30223e755-8h2gmak0/generated/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/allctime3/large/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-013d26ef95100fc6da18b112a328f1c2672eee42c30e9ecb0e533ac30223e755-8h2gmak0/generated/trusted_arm64.bpf.frontend.bc\n1757755       1       09:07 00:00:03 466652 Ss  python3 /workspaces/kprog-raw/allctime4/probe.py\n1757796 1757755       09:04 00:04:15 349188 R   llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/allctime4/post-7d0EC6.compact.mir -o /var/tmp/kprog-tmp/allctime4/post-7d0EC6.o\n",
+  "retained_verification_commit": "c48aec208e4842c5734bff5c336ff89468a114b3",
+  "new_loads": 0,
+  "counts": {
+    "bcc_named": {
+      "before": [
+        5,
+        0
+      ],
+      "after": [
+        5,
+        0
+      ]
+    },
+    "tetragon_post-7d0EC6": {
+      "before": [
+        0,
+        1
+      ],
+      "after": [
+        0,
+        1
+      ]
+    }
+  }
+}
