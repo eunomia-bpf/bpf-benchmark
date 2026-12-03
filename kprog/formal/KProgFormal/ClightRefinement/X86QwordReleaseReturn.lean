@@ -31,7 +31,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       CC.Genv.findFunctPtr ge.genv_genv tagHelper = some (.Internal X86_program_profile_bpf.f_x86_sim_inline_reg_tag))
     (scalarTag : CC.Mem.load .Mint8unsigned memory cells
       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) = some (.Vint (0#32)))
-    (header : CC.Mem.load CC.Mptr memory binding 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr memory binding 72 = some (.Vptr baseBlock baseOffset))
     (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) = some (.Vlong origins.stack))
     (bindingCells : binding ≠ cells)
     (represented : RegistersRepresent addresses origins memory cells cellOffset cpu)
@@ -42,7 +42,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (helperSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some helper)
     (helperGlobal : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal X86CallFrameEntry.handler))
     (bindingSeparate : binding ≠ stack) (cellsSeparate : cells ≠ stack)
+    (tagSeparate : ∀ slot, (places.tag slot).1 ≠ stack)
     (metadataSeparate : X86CallFrameComplete.Separated binding places)
+    (quiet : X86CallFrameComplete.Nonvolatile ge places)
+    (metadataOld : ∀ slot, (places.tag slot).1.toNat < caller.nextblock.toNat)
     (available : Available ge binding stack cacheOffset)
     (cellsOutside : X86ReleaseReturn.ObserverOutside stack places cells)
     (flagsOutside : X86ReleaseReturn.FlagsOutside stack places flags)
@@ -103,7 +106,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     X86ReleaseProvider.access_rights memory middle sameAccess chunk block offset permission
   have middleView : X86ReleaseOuterComplete.View middle binding stack cells cacheOffset cellOffset places old := by
     refine ⟨⟨(frame CC.Mptr binding 8 bindingLocal).trans view.cache.header, ?_, ?_⟩,
-      ⟨?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
+      ⟨?_, ?_, ?_, ?_, ?_⟩, (frame CC.Mptr binding 0 bindingLocal).trans view.table,
       (frame CC.Mptr cells _ cellsLocal).trans view.rawSp⟩
     · intro slot lane
       exact (rights _ _ _ _).trans (view.cache.bytes slot lane)
@@ -117,6 +120,10 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       exact (rights _ _ _ _).trans (view.metadata.tag_rights slot)
     · intro slot
       exact (rights _ _ _ _).trans (view.metadata.pointer_rights slot)
+    · intro slot
+      obtain ⟨word, read⟩ := view.metadata.words slot
+      exact ⟨word, (frame .Mint64 (places.tag slot).1 _
+        (localOutside _ (metadataOld slot))).trans read⟩
   have middleFlags : X86LogicFlagMemory.FlagsRepresent middle flags cpu.flags :=
     ⟨(frame _ _ _ (localOutside _ flagsOld.1)).trans flagValues.cf,
       (frame _ _ _ (localOutside _ flagsOld.2.1)).trans flagValues.zf,
@@ -126,9 +133,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   obtain ⟨trace, final, run, finalRegisters, finalFlags, finalNext, released, finalFrame⟩ :=
     X86FullWidthReleaseReturn.execute ge layout valueLayout stackLayout caller middle ready k binding localBlock baseBlock cells stack input helper
       baseOffset cellOffset cacheOffset places value old false addresses origins cpu flags declared observations.binding observations.destination
-      observations.old observations.width observations.value ((frame CC.Mptr binding 112 bindingLocal).trans header)
+      observations.old observations.width observations.value ((frame CC.Mptr binding 72 bindingLocal).trans header)
       ((frame .Mint64 baseBlock _ (localOutside _ baseOld)).trans native) bindingCells readyRegisters middleFlags middleView
-      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate metadataSeparate available cellsOutside flagsOutside flagsNotCells
+      symbol global helperSymbol helperGlobal bindingSeparate cellsSeparate tagSeparate metadataSeparate quiet metadataOld available cellsOutside flagsOutside flagsNotCells
       baseOld bindingOld cellsOld flagsOld (sameAccess.trans access) ((rights _ _ _ _).trans wordPermission)
       ((rights _ _ _ _).trans tagPermission) boundary
   refine ⟨trace, final, ?_, finalRegisters, finalFlags, finalNext.trans sameNext, released, ?_⟩
