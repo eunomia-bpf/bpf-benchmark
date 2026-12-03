@@ -1,0 +1,70 @@
+post-3EJcuD bpf_perf_event_output P+0x45ec; retained BTF generated line 16227
+Current rendered P instruction: /* 0x45ec: call   8393 <sched_process_exec_signal+0x8393> */
+    45cc:      	jb	0x45d3 <sched_process_exec_signal+0x45d3>
+    45ce:      	movl	$0x7d00, %eax           # imm = 0x7D00
+    45d3:      	addl	$0x5, %eax
+    45d6:      	movzwl	%ax, %r8d
+    45da:      	movq	0x3da2(%rip), %rsi      # 0x8383 <sched_process_exec_signal+0x8383>
+    45e1:      	movl	$0xffffffff, %edx       # imm = 0xFFFFFFFF
+    45e6:      	movq	%r12, %rdi
+    45e9:      	movq	%r14, %rcx
+    45ec:      	callq	0x8393 <sched_process_exec_signal+0x8393>
+    45f1:      	xorl	%eax, %eax
+    45f3:      	addq	$0xa8, %rsp
+
+post-71y6fh bpf_perf_event_output P+0x65b; retained BTF generated line 1182
+Current rendered P instruction: /* 0x65b: call   660 <uprobe_mem_dump_trigger+0x660> */
+     635:      	movl	(%rax), %ecx
+     637:      	movl	%ecx, 0x8(%r14)
+     63b:      	movq	(%rip), %rsi            # 0x642 <uprobe_mem_dump_trigger+0x642>
+     642:      	movl	$0xffffffff, %edx       # imm = 0xFFFFFFFF
+     647:      	movl	$0x68, %r8d
+     64d:      	movq	0x90(%rsp), %rdi
+     655:      	movq	%r14, %rcx
+     658:      	movq	%rax, %rbx
+     65b:      	callq	0x660 <uprobe_mem_dump_trigger+0x660>
+     660:      	movl	$0x0, (%rbx)
+     666:      	movl	%ebp, %eax
+
+post-dn41Tr bpf_tail_call P+0x3162; retained BTF generated line 11465
+Current rendered P instruction: /* 0x3162: call   3167 <trace_security_bprm_creds_for_exec+0x3167> */
+    3133:      	movl	$0x1000, %ecx           # imm = 0x1000
+    3138:      	movl	$0x1000, %eax           # imm = 0x1000
+    313d:      	movzwl	0x7d8a(%r14), %edx
+    3145:      	cmpq	$0x6cfb, %rdx           # imm = 0x6CFB
+    314c:      	jbe	0x30fa <trace_security_bprm_creds_for_exec+0x30fa>
+    314e:      	movq	(%rip), %rsi            # 0x3155 <trace_security_bprm_creds_for_exec+0x3155>
+    3155:      	movq	0xa0(%rsp), %rdi
+    315d:      	movl	$0x8, %edx
+    3162:      	callq	0x3167 <trace_security_bprm_creds_for_exec+0x3167>
+    3167:      	movq	0x38(%rsp), %rax
+    316c:      	addq	$0xa8, %rsp
+
+post-l8qdMM bpf_map_update_elem P+0x82a; retained BTF generated line 1455
+Current rendered P instruction: /* 0x82a: call   82f <cgroup_bpf_run_filter_skb+0x82f> */
+     7f0:      	movl	%eax, 0x94(%rsp)
+     7f7:      	movl	0x48(%rsp), %eax
+     7fb:      	movl	%eax, 0xa4(%rsp)
+     802:      	movl	$0x0, 0x163(%rsp)
+     80d:      	leaq	0x88(%rsp), %rsi
+     815:      	leaq	0xd0(%rsp), %rdx
+     81d:      	movl	$0x1, %ecx
+     822:      	movq	0xc0(%rsp), %rdi
+     82a:      	callq	0x82f <cgroup_bpf_run_filter_skb+0x82f>
+     82f:      	xorl	%eax, %eax
+     831:      	addq	$0x198, %rsp            # imm = 0x198
+
+post-oQtfDS bpf_get_stackid P+0x1961; retained BTF generated line 5358
+Current rendered P instruction: /* 0x1961: call   1966 <trace_security_socket_bind+0x1966> */
+    1935:      	movq	$0x0, 0x8(%rax)
+    193d:      	movq	$0x0, (%rax)
+    1944:      	movq	0xd0(%rsp), %rax
+    194c:      	testb	$0x8, 0x4(%rax)
+    1950:      	je	0x196e <trace_security_socket_bind+0x196e>
+    1952:      	movq	(%rip), %rsi            # 0x1959 <trace_security_socket_bind+0x1959>
+    1959:      	movl	$0x100, %edx            # imm = 0x100
+    195e:      	movq	%rbx, %rdi
+    1961:      	callq	0x1966 <trace_security_socket_bind+0x1966>
+    1966:      	testl	%eax, %eax
+    1968:      	js	0x196e <trace_security_socket_bind+0x196e>
+

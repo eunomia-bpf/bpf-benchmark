@@ -1,0 +1,51 @@
+post-3EJcuD helper-gen refusal B25462
+(25433, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-14accad1ff89630ba565f33f870d427a2a08c1e091a9855ea0e3259c48e197b9-elwzi2dg/generated/trusted_x86.bpf.c', 10980, '\tX86_SIM_X86_JCC(X86_CC_NS, 0x2f36, 0x2da8, x86_l_2da8);')
+(25436, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-14accad1ff89630ba565f33f870d427a2a08c1e091a9855ea0e3259c48e197b9-elwzi2dg/generated/trusted_x86.bpf.c', 10989, '\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);')
+(25450, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-14accad1ff89630ba565f33f870d427a2a08c1e091a9855ea0e3259c48e197b9-elwzi2dg/generated/trusted_x86.bpf.c', 10992, '\tX86_SIM_RUN_OP(X86_OP_LEA, X86_R10, X86_R8, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 18446744073709551615ULL);')
+(25456, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-14accad1ff89630ba565f33f870d427a2a08c1e091a9855ea0e3259c48e197b9-elwzi2dg/generated/trusted_x86.bpf.c', 11012, '\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);')
+(25458, '/var/tmp/kprog-worktrees/kprog-xctx8/kprog/x86/../formal/generated/x86_mem_access.h', 93, '        asm volatile("*(u8 *)(%0 + 0) = %1" : : "r"(address), "r"(value) : "memory");')
+(25460, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-14accad1ff89630ba565f33f870d427a2a08c1e091a9855ea0e3259c48e197b9-elwzi2dg/generated/trusted_x86.bpf.c', 0, '')
+(25461, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-14accad1ff89630ba565f33f870d427a2a08c1e091a9855ea0e3259c48e197b9-elwzi2dg/generated/trusted_x86.bpf.c', 11018, '\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_8, 0, 0);')
+(25462, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-14accad1ff89630ba565f33f870d427a2a08c1e091a9855ea0e3259c48e197b9-elwzi2dg/generated/trusted_x86.bpf.c', 11021, '\tX86_SIM_X86_JCC(X86_CC_NE, 0x2f65, 0x2f4e, x86_l_2f4e);')
+    2f1f:      	je	0x2db2 <sched_process_exec_signal+0x2db2>
+    2f25:      	movq	%r10, 0x20(%rsp)
+    2f2a:      	andl	$0x3fff, %edi           # imm = 0x3FFF
+    2f30:      	addq	%r15, %rdi
+    2f33:      	testq	%r9, %r9
+    2f36:      	jns	0x2da8 <sched_process_exec_signal+0x2da8>
+    2f3c:      	movq	%rdx, %rsi
+    2f3f:      	movq	%rax, %rdx
+    2f42:      	movq	%r13, 0x8(%rsp)
+    2f47:      	leal	-0x1(%r8), %r10d
+    2f4b:      	xorl	%r11d, %r11d
+    2f4e:      	cmpq	%r11, %r10
+    2f53:      	leaq	0x1(%r11), %r13
+    2f57:      	movzbl	(%r9,%r11), %eax
+    2f5c:      	movb	%al, (%rdi,%r11)
+    2f60:      	movq	%r13, %r11
+    2f63:      	testb	%al, %al
+    2f65:      	jne	0x2f4e <sched_process_exec_signal+0x2f4e>
+    2f67:      	movl	%r13d, %r8d
+    2f6a:      	jmp	0x2fb9 <sched_process_exec_signal+0x2fb9>
+    2f6c:      	cmpq	%rdi, %r12
+    2f6f:      	jne	0x2db2 <sched_process_exec_signal+0x2db2>
+    2f75:      	cmpq	%rax, %r10
+    2f78:      	je	0x2db2 <sched_process_exec_signal+0x2db2>
+post-dn41Tr helper-gen refusal B175698
+(175682, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-dn41Tr/cache/.build-cbb152ec0ba7813de2358e9aaef36a09bc41a054c1570647e580cd78fe6676eb-a0qf0qz7/generated/trusted_x86.bpf.c', 10156, '\tX86_SIM_X86_JCC(X86_CC_NS, 0x2b1b, 0x2a0f, x86_l_2a0f);')
+(175683, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-dn41Tr/cache/.build-cbb152ec0ba7813de2358e9aaef36a09bc41a054c1570647e580cd78fe6676eb-a0qf0qz7/generated/trusted_x86.bpf.c', 10159, '\tX86_SIM_RUN_OP(X86_OP_LEA, X86_R10, X86_R8, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 18446744073709551615ULL);')
+(175694, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-dn41Tr/cache/.build-cbb152ec0ba7813de2358e9aaef36a09bc41a054c1570647e580cd78fe6676eb-a0qf0qz7/generated/trusted_x86.bpf.c', 10175, '\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R12, X86_RSI, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_R11, 0, X86_WIDTH_8), 0ULL);')
+(175697, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-dn41Tr/cache/.build-cbb152ec0ba7813de2358e9aaef36a09bc41a054c1570647e580cd78fe6676eb-a0qf0qz7/generated/trusted_x86.bpf.c', 10179, '\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_R12, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);')
+(175700, '/var/tmp/kprog-tmp/xctx8/helper-gen/x86_kvm_corpus_20261201_143829_608812-post-dn41Tr/cache/.build-cbb152ec0ba7813de2358e9aaef36a09bc41a054c1570647e580cd78fe6676eb-a0qf0qz7/generated/trusted_x86.bpf.c', 0, '')
+    2b06:      	testl	%r8d, %r8d
+    2b09:      	je	0x2bd8 <trace_security_bprm_creds_for_exec+0x2bd8>
+    2b0f:      	andl	$0x3fff, %edi           # imm = 0x3FFF
+    2b15:      	addq	%r15, %rdi
+    2b18:      	testq	%rsi, %rsi
+    2b1b:      	jns	0x2a0f <trace_security_bprm_creds_for_exec+0x2a0f>
+    2b21:      	leal	-0x1(%r8), %r10d
+    2b25:      	xorl	%r11d, %r11d
+    2b28:      	cmpq	%r11, %r10
+    2b2b:      	je	0x2ba8 <trace_security_bprm_creds_for_exec+0x2ba8>
+    2b2d:      	leaq	0x1(%r11), %r14
+    2b31:      	movzbl	(%rsi,%r11), %r12d
