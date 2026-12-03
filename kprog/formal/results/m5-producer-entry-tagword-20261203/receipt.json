@@ -1,0 +1,231 @@
+{
+  "before_head": "037ecbaecae0e9adbb34b85947551b01f750d261",
+  "proof_commits": [
+    "88267a6619ac740d0b96e274ef04c60bf1677328"
+  ],
+  "proof_lines": {
+    "added": 65,
+    "removed": 37
+  },
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "runs": {
+    "X86ProducerHeaderBound": {
+      "start_head": "037ecbaecae0e9adbb34b85947551b01f750d261",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean": "4120f2ac3016895fc92bc25d0b1d81540f7d3b6533ea70cf985dc862a163b33c"
+      },
+      "source_patch_sha256": "8ae0d246ce267a571d9f1c88879946efe81ad3edbbf20c9ebee1070973cd37c3",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal51/lean/KProgFormal/ClightRefinement/X86ProducerHeaderBound.olean",
+        "KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1781699,
+      "memory_cutoff": false,
+      "seconds": 1.2933344841003418,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "037ecbaecae0e9adbb34b85947551b01f750d261"
+    },
+    "X86ProducerContextSetup": {
+      "start_head": "ed9483782d0ea3b0bcef4de8c58735a6b6c95435",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerContextSetup.lean": "206f79a235f4ad2eda93846f06569165891a744ab37472861a7197e775f01424"
+      },
+      "source_patch_sha256": "8d91cc2094ec1844ac05382d0cad18f147e34fea08e8aebfc10b851a3bdccb0d",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal51/lean/KProgFormal/ClightRefinement/X86ProducerContextSetup.olean",
+        "KProgFormal/ClightRefinement/X86ProducerContextSetup.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1851197,
+      "memory_cutoff": false,
+      "seconds": 2.4855942726135254,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "6e4e047e37874aa8fba3b517e7ae1b502f209fd7"
+    },
+    "closure": {
+      "start_head": "b153089125f7104b03e9f498259e93f2e73f1b93",
+      "source_hashes": {
+        "/workspaces/repository/kprog/formal/results/m5-producer-entry-tagword-20261203/PublicQueries.lean": "38c9a6f6e8cf8bcec18a3ff015bdbe579e73129ffd13dc394d72e0d9693337b3"
+      },
+      "source_patch_sha256": "8d91cc2094ec1844ac05382d0cad18f147e34fea08e8aebfc10b851a3bdccb0d",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/repository/kprog/formal/results/m5-producer-entry-tagword-20261203/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1774416,
+      "memory_cutoff": false,
+      "seconds": 1.0839104652404785,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "b153089125f7104b03e9f498259e93f2e73f1b93"
+    }
+  },
+  "fresh_modules": [
+    "X86ProducerHeaderBound",
+    "X86ProducerContextSetup"
+  ],
+  "closure_query_count": 10,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "complete_task": false,
+  "completed_step": "Header binding and context setup migrated to shared tag-word layout and actual RDI tag loop",
+  "build_overlay": "/var/tmp/kprog-tmp/formal51/lean",
+  "retained_overlay": "/var/tmp/kprog-tmp/formal50/lean",
+  "diff_review": "Two proof modules, +65/-37; runtime production +0/-0. HeaderBound uses nineteen source locals and the existing 79-transition header proof. ContextSetup follows the original RDI array-tag loop for 15 setup transitions and 94 transitions through the header. All readbacks, frames, access and frontier conclusions remain. Source-cut header composition interfaces explicitly require the numeric shared-word read already required by HeaderComplete; the setup stores preserve it by original source-local separation. EntryReady will derive this observation from StackBasePrefix and StackBaseProvider. No axiom is added.",
+  "boundary": "Two modules build from current source and ten fresh axiom queries use their artifacts. Other imports use retained predecessor artifacts. The full dependency scan, including the earlier 353 blocked modules, and the retained 1,317-query suite remain pending. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "next": "Start at KProgFormal/ClightRefinement/X86ProducerEntryReady.lean. Its dependencies X86ProducerHeaderBound and X86ProducerContextSetup now source-build. Add a noncomputable section, migrate Fin 24 to Fin 19, native-base local 14 to 9, return local 23 to 18, and Fin 12 ghosts to Fin 7. Bind tagWord in the StackBasePrefix.from_call tuple immediately after ghostReads. Pass the new ContextSetup.to_first_call_with_reads tagWord premise using: intro source; exact <0, (stack.shared_word source).trans (tagWord source)> (Lean tuple notation). Expose the shared-word zero read in Result and preserve it through final context setup using its outside frame and original local separation. Retain the full-entry inputs6/inputs1 premises. Compile EntryReady, then follow downstream imports before the full dependency scan and 1,317-query suite. Use this receipt run.py and /var/tmp/kprog-tmp/formal51/lean, which links retained imports from formal50. Unlink only each target olean symlink before building its source.",
+  "external_blockers": [],
+  "failed_attempts": [
+    {
+      "label": "initial-X86ProducerHeaderBound",
+      "run": {
+        "start_head": "037ecbaecae0e9adbb34b85947551b01f750d261",
+        "source_hashes": {
+          "KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean": "4120f2ac3016895fc92bc25d0b1d81540f7d3b6533ea70cf985dc862a163b33c"
+        },
+        "source_patch_sha256": "8ae0d246ce267a571d9f1c88879946efe81ad3edbbf20c9ebee1070973cd37c3",
+        "command": [
+          "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+          "-j2",
+          "-o",
+          "/var/tmp/kprog-tmp/formal51/lean/KProgFormal/ClightRefinement/X86ProducerHeaderBound.olean",
+          "KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean"
+        ],
+        "exit": 1,
+        "peak_pss_kib": 435953,
+        "memory_cutoff": false,
+        "seconds": 0.5577163696289062,
+        "cpus": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "memory_limit_kind": "summed process PSS",
+        "memory_limit_gib": 8,
+        "head": "037ecbaecae0e9adbb34b85947551b01f750d261"
+      },
+      "diagnosis": "Initial overlay omitted generated Clight import directories; complete retained import overlay installed."
+    },
+    {
+      "label": "source-loop-X86ProducerContextSetup",
+      "run": {
+        "start_head": "037ecbaecae0e9adbb34b85947551b01f750d261",
+        "source_hashes": {
+          "KProgFormal/ClightRefinement/X86ProducerContextSetup.lean": "9375f8876a40a07860f6d0795cebfb76a1de93a5dfed932e01be55abfd923e9a"
+        },
+        "source_patch_sha256": "8ae0d246ce267a571d9f1c88879946efe81ad3edbbf20c9ebee1070973cd37c3",
+        "command": [
+          "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+          "-j2",
+          "-o",
+          "/var/tmp/kprog-tmp/formal51/lean/KProgFormal/ClightRefinement/X86ProducerContextSetup.olean",
+          "KProgFormal/ClightRefinement/X86ProducerContextSetup.lean"
+        ],
+        "exit": 1,
+        "peak_pss_kib": 1849424,
+        "memory_cutoff": false,
+        "seconds": 2.388484001159668,
+        "cpus": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "memory_limit_kind": "summed process PSS",
+        "memory_limit_gib": 8,
+        "head": "037ecbaecae0e9adbb34b85947551b01f750d261"
+      },
+      "diagnosis": "source_setup exposed the original one-iteration array-tag loop; proof now models it."
+    }
+  ]
+}

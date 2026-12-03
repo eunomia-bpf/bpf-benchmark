@@ -1,0 +1,176 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSetup.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSetup.lean
+index 4d2e4eb739..25ae682d5d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSetup.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerContextSetup.lean
+@@ -1,6 +1,8 @@
+ import KProgFormal.ClightRefinement.X86ProducerStackBaseReturn
+ import KProgFormal.ClightRefinement.X86ProducerHeaderBound
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerContextSetup
+ open X86ProducerHeaderSource (producer headerStart)
+ open X86ProducerHeaderLocals (SourceLocal)
+@@ -96,7 +98,7 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (i : Fin
+     (∀ c b ofs, b ≠ gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+   have interval := bounds i
+-  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24)) = 256 := by
++  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19)) = 256 := by
+     change CC.sizeof ge.genv_cenv X86ProducerGprAddress.registersType = 256
+     simpa only [X86ProducerGprAddress.registersType, CC.sizeof, X86ProducerLayout.layouts.2.2.2]
+       using X86ProducerLayout.registers_layout.1
+@@ -107,7 +109,7 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (i : Fin
+     · apply CC.Mem.rangePerm_intro
+       intro ofs lower upper
+       have permission := CC.Mem.rangePerm_perm (allocation ge.genv_cenv before).2 gprs.block 0
+-        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24))) .Cur .Writable writableRange ofs
++        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19))) .Cur .Writable writableRange ofs
+         (by omega) (by rw [size]; omega)
+       simpa only [CC.Mem.perm, access] using permission
+     · simpa only [beq_iff_eq] using interval.2.2.1
+@@ -222,7 +224,7 @@ theorem context_inputs (le : CC.TempEnv) (ctxBlock : CC.Block) (ctxOffset : CC.I
+       rw [CC.PTree.gso _ _ _ _ names.1, CC.PTree.gso _ _ _ _ names.2]
+       exact inputs 4
+ 
+-/-- The SAME real context/RDI run composes the existing94-step full header,
++/-- The SAME real context/RDI run composes the existing79-step full header,
+ bind-loop and label suffix. Current context values, real RDI pointer/tag1,
+ other GPR rows, resource Views and source caller frame all survive to PUSH.
+ The preceding kind1 provider memory/native-memory binding remains separate. -/
+@@ -230,10 +232,12 @@ theorem to_first_call_with_reads (before memory : CC.Mem) (le : CC.TempEnv) (k :
+     (gprs : SourceLocal ge.genv_cenv before 0) (ctxBlock : CC.Block) (ctxOffset : CC.Integers.Ptrofs)
+     (read : le.get X86_program_profile_bpf._ctx = some (.Vptr ctxBlock ctxOffset))
+     (inputs : ∀ i : Fin 5, le.get (X86ProducerContextSource.tempName i) = some (X86ProducerInitialPrefix.contextValues i))
+-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
++    (access : memory.access = (allocation ge.genv_cenv before).2.access)
++    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
++      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
+     ∃ entry : X86ProducerHeaderLocals.HeaderLocal ge.genv_cenv before,
+-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
+-    InternalRun ge 106 (.State producer X86ProducerStackBaseSource.finalSetup k (allocation ge.genv_cenv before).1 le memory)
++    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
++    InternalRun ge 91 (.State producer X86ProducerStackBaseSource.finalSetup k (allocation ge.genv_cenv before).1 le memory)
+       (.State producer X86ProducerBindLoop.firstCall (.Kseq X86ProducerContextSource.followingCalls k)
+         (allocation ge.genv_cenv before).1 (temps le ctxBlock ctxOffset) after) ∧
+     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
+@@ -251,14 +255,20 @@ theorem to_first_call_with_reads (before memory : CC.Mem) (le : CC.TempEnv) (k :
+       CC.Mem.load (X86ProducerGprStore.chunk row) memory gprs.block (X86ProducerGprStore.offset row)) ∧
+     (∀ c b ofs, b ≠ entry.block → b ≠ gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock ∧
+-    (∀ i : Fin 24, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
++    (∀ i : Fin 19, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
+   obtain ⟨middle, current, contextRun, pointerStored, tagStored, pointerRead, tagRead, otherRows, outside,
+     frame, rights, next⟩ := initialized before memory le k gprs ctxBlock ctxOffset read access
+   have currentInputs := context_inputs le ctxBlock ctxOffset inputs
+   obtain ⟨entry, sources, after, headerRun, cacheView, ghostView, cellsRead, contextReads, entryCache,
+     cacheOutsideGhosts, ghostSeparated, cacheLive, ghostsLive, headerOutside, headerFrame, headerAccess, headerNext, headerReads⟩ :=
+     X86ProducerHeaderBound.to_first_call_with_reads before current (temps le ctxBlock ctxOffset) k
+-      (contextValues ctxBlock ctxOffset) currentInputs.1 currentInputs.2 (rights.trans access)
++      (contextValues ctxBlock ctxOffset) currentInputs.1 currentInputs.2 (rights.trans access) (by
++        intro source
++        obtain ⟨word, wordRead⟩ := tagWord source
++        have names : X86ProducerHeaderSource.localName (8 : Fin 19) ≠
++            X86ProducerHeaderSource.localName (0 : Fin 19) := by decide +kernel
++        have different := X86ProducerGprStage.local_separate before source gprs names
++        exact ⟨word, (outside .Mint64 source.block 0 different).trans wordRead⟩)
+   have gprEntry := X86ProducerHeaderLocals.source_separate ge.genv_cenv before 0 entry gprs
+   refine ⟨entry, sources, after, contextRun.trans headerRun, cacheView, ghostView, cellsRead, contextReads,
+     entryCache, cacheOutsideGhosts, ghostSeparated, cacheLive, ghostsLive,
+@@ -269,15 +279,17 @@ theorem to_first_call_with_reads (before memory : CC.Mem) (le : CC.TempEnv) (k :
+   · intro c b ofs notHeader notGpr
+     exact (headerOutside c b ofs notHeader).trans (outside c b ofs notGpr)
+ 
+-/-- Compatibility interface: all original premises and conclusions are retained. -/
++/-- Context/header interface with the numeric shared-word source observation explicit. -/
+ theorem to_first_call (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+     (gprs : SourceLocal ge.genv_cenv before 0) (ctxBlock : CC.Block) (ctxOffset : CC.Integers.Ptrofs)
+     (read : le.get X86_program_profile_bpf._ctx = some (.Vptr ctxBlock ctxOffset))
+     (inputs : ∀ i : Fin 5, le.get (X86ProducerContextSource.tempName i) = some (X86ProducerInitialPrefix.contextValues i))
+-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
++    (access : memory.access = (allocation ge.genv_cenv before).2.access)
++    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
++      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
+     ∃ entry : X86ProducerHeaderLocals.HeaderLocal ge.genv_cenv before,
+-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
+-    InternalRun ge 106 (.State producer X86ProducerStackBaseSource.finalSetup k (allocation ge.genv_cenv before).1 le memory)
++    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
++    InternalRun ge 91 (.State producer X86ProducerStackBaseSource.finalSetup k (allocation ge.genv_cenv before).1 le memory)
+       (.State producer X86ProducerBindLoop.firstCall (.Kseq X86ProducerContextSource.followingCalls k)
+         (allocation ge.genv_cenv before).1 (temps le ctxBlock ctxOffset) after) ∧
+     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
+@@ -296,7 +308,7 @@ theorem to_first_call (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+     (∀ c b ofs, b ≠ entry.block → b ≠ gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+   obtain ⟨entry, sources, after, run, cacheView, ghostView, cells, contextReads, bindingCache, outsideGhosts, separated, cacheLive, ghostsLive, rdiRead, rdiTag, otherRows, outside, frame, finalAccess, frontier, headerReads⟩ :=
+-    to_first_call_with_reads before memory le k gprs ctxBlock ctxOffset read inputs access
++    to_first_call_with_reads before memory le k gprs ctxBlock ctxOffset read inputs access tagWord
+   exact ⟨entry, sources, after, run, cacheView, ghostView, cells, contextReads, bindingCache, outsideGhosts, separated, cacheLive, ghostsLive, rdiRead, rdiTag, otherRows, outside, frame, finalAccess, frontier⟩
+ 
+ end KProgFormal.ClightRefinement.X86ProducerContextSetup
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean
+index d4e77199f7..3d65262afc 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderBound.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerLayout
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerHeaderBound
+ open X86ProducerContextSource (Typed tempName followingCalls)
+ open X86ProducerBindLoop (firstCall)
+@@ -16,10 +18,12 @@ theorem to_first_call_with_reads
+     (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+     (values : Fin 5 → CC.Val) (typed : Typed values)
+     (inputs : ∀ i, le.get (tempName i) = some (values i))
+-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
++    (access : memory.access = (allocation ge.genv_cenv before).2.access)
++    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
++      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
+     ∃ entry : HeaderLocal ge.genv_cenv before,
+-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
+-    InternalRun ge 94 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
++    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
++    InternalRun ge 79 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
+       (.State producer firstCall (.Kseq followingCalls k) (allocation ge.genv_cenv before).1 le after) ∧
+     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
+     X86CallFrameComplete.View after entry.block (ghosts sources) ∧
+@@ -32,21 +36,23 @@ theorem to_first_call_with_reads
+       ((ghosts sources).pointer slot).1.toNat < after.nextblock.toNat) ∧
+     (∀ c b ofs, b ≠ entry.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock ∧
+-    (∀ i : Fin 24, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
++    (∀ i : Fin 19, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) := by
+   exact X86ProducerHeaderComplete.to_first_call_with_reads ge
+     X86ProducerLayout.layouts.1 X86ProducerLayout.layouts.2.1 X86ProducerLayout.layouts.2.2.1
+     X86ProducerLayout.registersRecord X86ProducerLayout.layouts.2.2.2 X86ProducerLayout.cells_offset
+-    before memory le k values typed inputs access
++    before memory le k values typed inputs access tagWord
+ 
+-/-- Original complete-world interface and all its premises are preserved. -/
++/-- Complete-world interface with the numeric shared-word source observation explicit. -/
+ theorem to_first_call
+     (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+     (values : Fin 5 → CC.Val) (typed : Typed values)
+     (inputs : ∀ i, le.get (tempName i) = some (values i))
+-    (access : memory.access = (allocation ge.genv_cenv before).2.access) :
++    (access : memory.access = (allocation ge.genv_cenv before).2.access)
++    (tagWord : ∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
++      ∃ word : BitVec 64, CC.Mem.load .Mint64 memory source.block 0 = some (.Vlong word)) :
+     ∃ entry : HeaderLocal ge.genv_cenv before,
+-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
+-    InternalRun ge 94 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
++    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
++    InternalRun ge 79 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
+       (.State producer firstCall (.Kseq followingCalls k) (allocation ge.genv_cenv before).1 le after) ∧
+     X86ReleaseProvider.View after entry.block (sources 1).block 0 ∧
+     X86CallFrameComplete.View after entry.block (ghosts sources) ∧
+@@ -62,6 +68,6 @@ theorem to_first_call
+   exact X86ProducerHeaderComplete.to_first_call ge
+     X86ProducerLayout.layouts.1 X86ProducerLayout.layouts.2.1 X86ProducerLayout.layouts.2.2.1
+     X86ProducerLayout.registersRecord X86ProducerLayout.layouts.2.2.2 X86ProducerLayout.cells_offset
+-    before memory le k values typed inputs access
++    before memory le k values typed inputs access tagWord
+ 
+ end KProgFormal.ClightRefinement.X86ProducerHeaderBound

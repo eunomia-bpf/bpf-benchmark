@@ -1,0 +1,14 @@
+import KProgFormal.ClightRefinement.X86ProducerContextSetup
+
+open KProgFormal.ClightRefinement
+
+#print axioms X86ProducerHeaderBound.to_first_call_with_reads
+#print axioms X86ProducerHeaderBound.to_first_call
+#print axioms X86ProducerContextSetup.source_setup
+#print axioms X86ProducerContextSetup.helpers
+#print axioms X86ProducerContextSetup.write
+#print axioms X86ProducerContextSetup.context_preserved
+#print axioms X86ProducerContextSetup.initialized
+#print axioms X86ProducerContextSetup.context_inputs
+#print axioms X86ProducerContextSetup.to_first_call_with_reads
+#print axioms X86ProducerContextSetup.to_first_call
