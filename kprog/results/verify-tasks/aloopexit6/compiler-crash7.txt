@@ -1,0 +1,20 @@
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: /usr/bin/llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/aloopexit6/session7b/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-efc1f36c796899dc7d5e6a2b7eaed2add636569071254beeaca4cddfb4d9f99a-6uz_bfkh/generated/trusted_arm64.bpf.ordered.mir -o /var/tmp/kprog-tmp/aloopexit6/session7b/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-efc1f36c796899dc7d5e6a2b7eaed2add636569071254beeaca4cddfb4d9f99a-6uz_bfkh/generated/trusted_arm64.bpf.o
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  libLLVM.so.18.1 0x00007115377de3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 63
+1  libLLVM.so.18.1 0x00007115377dc4f9 llvm::sys::RunSignalHandlers() + 89
+2  libLLVM.so.18.1 0x00007115377deb00
+3  libc.so.6       0x00007115365e7330
+4  libLLVM.so.18.1 0x0000711539dd01d4
+5  libLLVM.so.18.1 0x0000711538e4d170
+6  libLLVM.so.18.1 0x0000711538e64aff llvm::MCAssembler::layout(llvm::MCAsmLayout&) + 1231
+7  libLLVM.so.18.1 0x0000711538e64def llvm::MCAssembler::Finish() + 63
+8  libLLVM.so.18.1 0x0000711538e842ea llvm::MCELFStreamer::finishImpl() + 202
+9  libLLVM.so.18.1 0x00007115380d58de llvm::AsmPrinter::doFinalization(llvm::Module&) + 6046
+10 libLLVM.so.18.1 0x00007115379353d1 llvm::FPPassManager::doFinalization(llvm::Module&) + 65
+11 libLLVM.so.18.1 0x000071153792ff92 llvm::legacy::PassManagerImpl::run(llvm::Module&) + 1314
+12 llc-18          0x000062289a64d27f main + 8543
+13 libc.so.6       0x00007115365cc1ca
+14 libc.so.6       0x00007115365cc28b __libc_start_main + 139
+15 llc-18          0x000062289a647d95 _start + 37
