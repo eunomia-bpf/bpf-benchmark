@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerScalarExecute
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerStackBaseSource
 open X86ProducerHeaderSource (producer)
 open X86ProducerHeaderLocals (SourceLocal)
@@ -59,7 +61,7 @@ theorem source_assignment : assignment = .Sassign (.Evar X86_program_profile_bpf
 /-- The actual return-address zero store is derived from its own original
 allocated eight-byte local, preserving all other supplied-memory blocks. -/
 theorem return_zero (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
-    (ret : SourceLocal ge.genv_cenv before 23)
+    (ret : SourceLocal ge.genv_cenv before 18)
     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
     ∃ after, InternalRun ge 3
       (.State producer X86ProducerScalarSource.following k (allocation ge.genv_cenv before).1 le memory)
