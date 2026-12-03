@@ -17,8 +17,10 @@ Total 180/296 accepted; 116 refused; 19 pending; 10 generation failures. Against
 
 new-verifier-summaries.tsv records the request verdict, checker message, B instruction index and processed instruction count. transfer-audit.json records verified input and result archives. identities.json records each B hash, source identity and verification-tool commit.
 
-Obsolete generation workers were ended by their exact PIDs; stopped-processes.json preserves their commands. After collection of the retained results, requests.tsv contains 29 requests without a verdict. Fresh generation runs with two workers on lab CPUs 8-19. The publisher preserves preceding generation records and publishes successful fresh B to the retained scheduler. The existing Spark workers continue their per-program stock-verifier loads.
+Obsolete generation workers were ended by their exact PIDs; stopped-processes.json preserves their commands. After collection of the retained results, requests.tsv contains 29 requests without a verdict. Fresh generation runs with one worker on lab CPUs 8-19. The publisher preserves preceding generation records and publishes successful fresh B to the retained scheduler. The existing Spark workers continue their per-program stock-verifier loads.
 
 Next: poll /workspaces/kprog-raw/acensus19/generate.log, publish.log and published.jsonl. Run acensus2/index-inputs.py --collect and acensus4-index.py; merge only request keys absent from this receipt identities.json[retained]. Keep the sixteen imported identities. Record each new generation failure with its source commit. Complete the remaining request batch and report the per-application totals.
 
 This receipt records per-program verification.
+
+A later resource check recorded 8096.99609375 MiB for the two-worker process tree. resource-restart.json records its exact PIDs; unfinished generation was restarted with one worker. The existing publisher and load scheduler continue.
