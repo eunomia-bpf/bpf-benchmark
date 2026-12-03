@@ -1,0 +1,35 @@
+44476: (bc) w3 = w5                   ; R3=0 R5=0
+44477: (54) w3 &= 255                 ; R3=0
+44478: (16) if w3 == 0x1 goto pc+16   ; R3=0
+44479: (b4) w1 = 3                    ; R1=3
+44480: (56) if w3 != 0x7 goto pc+1    ; R3=0
+44482: (b4) w9 = 0                    ; R9=0
+44483: (b4) w2 = 1                    ; R2=1
+44484: (56) if w3 != 0x7 goto pc+1    ; R3=0
+44486: (b4) w3 = 0                    ; R3=0
+44487: (05) goto pc+12
+44500: (bc) w4 = w5                   ; R4=0 R5=0
+44501: (54) w4 &= 255                 ; R4=0
+44502: (63) *(u32 *)(r10 -512) = r9   ; R9=0 R10=fp0 fp-512=????0
+44503: (16) if w4 == 0x4 goto pc+22   ; R4=0
+44504: (4c) w3 |= w2                  ; R2=1 R3=1
+44505: (54) w3 &= 1                   ; R3=1
+44506: (16) if w3 == 0x0 goto pc+19   ; R3=1
+44507: (bc) w2 = w5                   ; R2=0 R5=0
+44508: (54) w2 &= 255                 ; R2=0
+44509: (26) if w2 > 0x6 goto pc+4     ; R2=0
+44510: (b4) w3 = 1                    ; R3=1
+44511: (6c) w3 <<= w2                 ; R2=0 R3=1
+44512: (54) w3 &= 108                 ; R3=0
+44513: (56) if w3 != 0x0 goto pc+12   ; R3=0
+44514: (bf) r3 = r8                   ; R3=scalar(id=182,smin=0x8000000000000020,smax=-1,umin=0x8000000000000020,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R8=scalar(id=182,smin=0x8000000000000020,smax=-1,umin=0x8000000000000020,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+44515: (07) r3 += 8                   ; R3=scalar(id=182+8,smin=0x8000000000000028,smax=7)
+44516: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+44517: (07) r1 += -224                ; R1=fp-224
+44518: (b7) r2 = 8                    ; R2=8
+44519: (7b) *(u64 *)(r10 -528) = r0
+invalid write to stack R10 off=-528 size=8
+verification time 28665 usec
+stack depth 512
+processed 10665 insns (limit 16777216) max_states_per_insn 1 total_states 271 peak_states 271 mark_read 0
+

@@ -1,0 +1,11 @@
+# Next step
+
+post-TNNfTY from fixed28 is identical to its bounds27 B and retains the refusal without a load. Finish the five remaining fixed-read requests before changing source. Start with /workspaces/kprog-raw/aframe22/aframe26/generation-fixed28.log, comparisons-fixed28.json, packed-fixed28.json and watch-fixed28.log. Generation manager PID 3018917 and watcher PID 3021015 are recorded in processes.json. Expected finish is about 2026-12-03T23:00Z, based on the six-request predecessor; this is an estimate, not a verdict.
+
+Worktree: /var/tmp/kprog-worktrees/kprog-aframe28 at a3a0a77a9a. It was created around 22:29Z and expires around 01:29Z. Land or drop using task name aframe28. The production changes are unlanded. Generation uses one process with a 16 GiB virtual-memory limit on lab CPUs 8-19.
+
+pack-fixed28.py compares against the completed bounds27 B and the retained cohort with bsame.py, including dispatched candidate digests. Identical B keeps its retained verdict. If batch-801.tar.gz or a later batch appears, send only that new-B archive through the laptop to spark1:/home/yunwei37/kprog-verify/aframe28-live/queue/ with a .part suffix and rename when complete. Start the prepared driver with setsid nohup python3 driver-fixed28.py > driver-fixed28.log 2>&1 < /dev/null & in that Spark directory. The previous aframe26 guest completed and shut down with rc 0. The new driver uses one 2 GiB KVM guest and loads each dispatched B once with the retained verification script. Fetch each result archive to the PVC before parsing it. Do not dispatch batch-703: its B is identical to the already loaded batch-702.
+
+After comparison and any first loads, update this receipt with confirmed fixed28 verdicts. Land only on accepted gains with nothing accepted lost; otherwise preserve the patches with wt.sh drop aframe28. If the fixed-read B stays refused, start from arm64_abi.py collect_layout and verifier_range_shaping.h auxiliary stack representative declarations; the latest refusal windows are in verdicts/*-refusal.txt. Both targets need 20 cells, so inspect compiler spills and per-read live sets around their latest refusing B instruction before selecting the next lifetime change.
+
+Range and instruction-limit handoffs are complete in handoff.json. The coordinator census owns application-wide totals. There is no established P-side cause.

@@ -1,0 +1,35 @@
+40163: (16) if w1 == 0x0 goto pc+71   ; R1=0
+40235: (b7) r1 = 0                    ; R1=0
+40236: (7b) *(u64 *)(r10 -472) = r1   ; R1=0 R10=fp0 fp-472=0
+40237: (b4) w6 = 0                    ; R6=0
+40238: (b4) w1 = 0                    ; R1=0
+40239: (63) *(u32 *)(r10 -488) = r1   ; R1=0 R10=fp0 fp-488=????0
+40240: (25) if r3 > 0xfff goto pc+1   ; R3=scalar(smin=0x8000000000000018,smax=-1,umin=0x8000000000000018,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+40242: (18) r1 = 0xffff000005454d30   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+40244: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+40245: (b4) w2 = 0                    ; R2=0
+40246: (63) *(u32 *)(r10 -488) = r2   ; R2=0 R10=fp0 fp-488=????0
+40247: (15) if r1 == 0x0 goto pc+1    ; R1=scalar(umin=1)
+40248: (05) goto pc+37
+40286: (b4) w2 = 4                    ; R2=4
+40287: (63) *(u32 *)(r10 -456) = r5   ; R5=0 R10=fp0 fp-456=mmmm0
+40288: (bc) w1 = w5                   ; R1=0 R5=0
+40289: (54) w1 &= 255                 ; R1=0
+40290: (bf) r5 = r4                   ; R4=scalar(id=180,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R5=scalar(id=180,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+40291: (16) if w1 == 0x4 goto pc+5    ; R1=0
+40292: (79) r5 = *(u64 *)(r10 -280)   ; R5=scalar(id=181) R10=fp0 fp-280=scalar(id=181)
+40293: (16) if w1 == 0xa goto pc+1    ; R1=0
+40294: (b7) r5 = 0                    ; R5=0
+40295: (0f) r5 += r4                  ; R4=scalar(id=180,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R5=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+40296: (b4) w2 = 0                    ; R2=0
+40297: (bc) w1 = w6                   ; R1=0 R6=0
+40298: (54) w1 &= 255                 ; R1=0
+40299: (b4) w8 = 1                    ; R8=1
+40300: (16) if w1 == 0x4 goto pc+1    ; R1=0
+40301: (b4) w8 = 0                    ; R8=0
+40302: (7b) *(u64 *)(r10 -520) = r2
+invalid write to stack R10 off=-520 size=8
+verification time 33738 usec
+stack depth 504
+processed 17020 insns (limit 16777216) max_states_per_insn 1 total_states 440 peak_states 440 mark_read 0
+
