@@ -18,7 +18,7 @@ private structure Pieces where
   rest : CC.Stmt
 
 private def pieces : Pieces :=
-  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_88 with
+  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_89 with
   | .Sifthenelse c (.Sifthenelse r rol (.Ssequence zf rest)) .Sskip =>
     ⟨c, r, rol, zf, rest⟩
   | _ => ⟨.Econst_int (0#32) CC.tint, .Econst_int (0#32) CC.tint, .Sskip, .Sskip, .Sskip⟩
@@ -30,7 +30,7 @@ def zf : CC.Stmt := by run_tac cachePart (← `(pieces.zf))
 def rest : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
 
 /-- Both original selection tests, the ZF write and following flag code retain source identity. -/
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_88 =
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_89 =
     .Sifthenelse countTest (.Sifthenelse rolTest rol (.Ssequence zf rest)) .Sskip := rfl
 
 private def fieldMembers : List CC.Member := by
@@ -52,7 +52,7 @@ theorem zf_offset (ce : CC.CompositeEnv)
 def bit (value : BitVec 64) : CC.Val := .Vint (if value = 0 then 1 else 0)
 
 def afterTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) : CC.TempEnv :=
-  le.set X86_program_profile_bpf._t'221 (.Vptr block offset)
+  le.set X86_program_profile_bpf._t'219 (.Vptr block offset)
 
 private def pointerExpr : CC.Expr := by
   run_tac cachePart (← `(match zf with
@@ -68,7 +68,7 @@ private def valueExpr : CC.Expr := by
     | _ => .Econst_int (0#32) CC.tint))
 
 private theorem zf_source : zf =
-    .Ssequence (.Sset X86_program_profile_bpf._t'221 pointerExpr)
+    .Ssequence (.Sset X86_program_profile_bpf._t'219 pointerExpr)
       (.Sassign targetExpr valueExpr) := rfl
 
 /-- The actual ZF pointer read and byte store execute with the original current-heap operations. -/
@@ -153,12 +153,12 @@ private def flagBody : CC.Stmt :=
   .Sifthenelse countTest (.Sifthenelse rolTest rol (.Ssequence zf rest)) .Sskip
 
 def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 flagBody .Sbreak (.Kseq X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90 k)
+  .Kloop1 flagBody .Sbreak (.Kseq X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k)
 
 /-- The actual source loop and parity continuation enclose the original active flag arm. -/
 theorem flags_source : X86ShiftFlagInputs.flags =
     .Ssequence (.Sloop flagBody .Sbreak)
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_90 := rfl
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 := rfl
 
 /-- Every nonzero effective SHL count selects the original ZF store and remaining flag suffix. -/
 theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
@@ -193,9 +193,9 @@ theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.Te
 
 /-- The source pointer temporary reads back its actual field value and frames every other temp. -/
 theorem temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) :
-    (afterTemps le block offset).get X86_program_profile_bpf._t'221 =
+    (afterTemps le block offset).get X86_program_profile_bpf._t'219 =
       some (.Vptr block offset) ∧
-    ∀ id, id ≠ X86_program_profile_bpf._t'221 →
+    ∀ id, id ≠ X86_program_profile_bpf._t'219 →
       (afterTemps le block offset).get id = le.get id := by
   refine ⟨by simp [afterTemps], ?_⟩
   intro id different

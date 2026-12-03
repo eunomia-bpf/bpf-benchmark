@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64Producer
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 private def prefixParts : List CC.Stmt × CC.Stmt := by
@@ -625,3 +627,5 @@ theorem entry_caches_initialized (m : CC.Mem) (ctx continuation : CC.Val) (k : C
   entry_caches_initialized_bound ge rfl m ctx continuation k
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end

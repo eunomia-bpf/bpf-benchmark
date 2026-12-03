@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64Producer
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyLinkSource
 open Arm64MemcpyLinkProgram (ge entry)
 
@@ -469,3 +471,5 @@ theorem initialize_tables (m : CC.Mem) (header registers tags : CC.Block)
     exact tagSlots i (List.mem_finRange i)
 
 end KProgFormal.ClightRefinement.Arm64MemcpyLinkSource
+
+end
