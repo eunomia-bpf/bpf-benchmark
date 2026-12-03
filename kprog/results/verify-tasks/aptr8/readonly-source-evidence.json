@@ -1,0 +1,36 @@
+{
+  "post-BiOXhs": {
+    "P_instruction": "0x748: strb w8, [x21]",
+    "P_pointer": "0x640: adrp x21; R_AARCH64_ADR_PREL_PG_HI21 __arm64_section_Some(SectionIndex(7))+0x12",
+    "input_section": {
+      "name": ".bss",
+      "size": 19,
+      "flags": 3
+    },
+    "source_symbol": [
+      {
+        "name": "alerted_find_vma_unsupported",
+        "offset": 18,
+        "size": 1
+      }
+    ],
+    "diagnosis": "B loses the writable flag of the source .bss object; native P is not edited"
+  },
+  "post-RuA1jG": {
+    "P_instruction": "0x17e8: strb w8, [x23]",
+    "P_pointer": "0x16e0: adrp x23; R_AARCH64_ADR_PREL_PG_HI21 __arm64_section_Some(SectionIndex(7))+0x12",
+    "input_section": {
+      "name": ".bss",
+      "size": 19,
+      "flags": 3
+    },
+    "source_symbol": [
+      {
+        "name": "alerted_find_vma_unsupported",
+        "offset": 18,
+        "size": 1
+      }
+    ],
+    "diagnosis": "B loses the writable flag of the source .bss object; native P is not edited"
+  }
+}
