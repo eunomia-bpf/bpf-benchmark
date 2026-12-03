@@ -1239,29 +1239,42 @@ static bool low_word_mask(BinaryOperator *operation) {
   }
   return false;
 }
-// Use a native ALU32 move for the exact low-word projection. When the
-// source is already a word, the checker retains its scalar identity; shifts
-// discard that relation. Other values still receive the same low 32 bits.
+// Exact lane projections retain the checker's existing scalar facts:
+// ALU32 moves preserve word identities; narrow ANDs retain upper bounds.
 static unsigned carry_low_word_comparisons(Module &module) {
-  SmallPtrSet<BinaryOperator *,16> projections;
+  SmallVector<BinaryOperator *,16> projections;
   for (auto &function:module) for (auto &instruction:instructions(function)) {
-    auto *compare=dyn_cast<ICmpInst>(&instruction);
-    if (!compare) continue;
-    for (auto &operand:compare->operands()) {
-      auto *operation=dyn_cast<BinaryOperator>(operand.get());
-      if (operation && operation->getType()->isIntegerTy(64) && low_word_mask(operation))
-        projections.insert(operation);
-    }
+    auto *operation=dyn_cast<BinaryOperator>(&instruction);
+    if (!operation || operation->getOpcode()!=Instruction::And ||
+        !operation->getType()->isIntegerTy(64)) continue;
+    auto *mask=dyn_cast<ConstantInt>(operation->getOperand(1));
+    if (!mask) mask=dyn_cast<ConstantInt>(operation->getOperand(0));
+    if (!mask) continue;
+    auto bits=mask->getZExtValue();
+    if (bits==255 || bits==65535 ||
+        (bits==0xffffffffu && llvm::any_of(operation->users(),
+            [](User *user) { return isa<ICmpInst>(user); })))
+      projections.push_back(operation);
   }
   for (auto *projection:projections) {
-    auto *input=projection->getOperand(isa<ConstantInt>(projection->getOperand(0))?1:0);
+    unsigned side=isa<ConstantInt>(projection->getOperand(0))?0:1;
+    auto *mask=cast<ConstantInt>(projection->getOperand(side));
+    auto *input=projection->getOperand(1-side);
     IRBuilder<> builder(projection);builder.SetCurrentDebugLocation(projection->getDebugLoc());
-    auto *word=builder.getInt32Ty();
-    auto *signature=FunctionType::get(word,{word},false);
-    auto *move=InlineAsm::get(signature,"$0 = $0","=w,0",true);
-    auto *value=builder.CreateCall(move,{builder.CreateTrunc(input,word)},"guard_word");
-    projection->replaceAllUsesWith(builder.CreateZExt(value,projection->getType()));
-    projection->eraseFromParent();
+    Value *value;
+    if (mask->getZExtValue()==0xffffffffu) {
+      auto *word=builder.getInt32Ty();
+      auto *signature=FunctionType::get(word,{word},false);
+      auto *move=InlineAsm::get(signature,"$0 = $0","=w,0",true);
+      value=builder.CreateZExt(builder.CreateCall(move,{builder.CreateTrunc(input,word)},
+          "guard_word"),projection->getType());
+    } else {
+      auto *wide=projection->getType();
+      auto *signature=FunctionType::get(wide,{wide,wide},false);
+      auto *masking=InlineAsm::get(signature,"$0 &= $2","=r,0,i",true);
+      value=builder.CreateCall(masking,{input,mask},"lane_bits");
+    }
+    projection->replaceAllUsesWith(value);projection->eraseFromParent();
   }
   return projections.size();
 }
