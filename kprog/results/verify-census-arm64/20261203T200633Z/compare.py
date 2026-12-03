@@ -10,6 +10,7 @@ for k in selected:
  try:g=load(gp)
  except ValueError:continue
  if 'source_commit_end' not in g:continue
+ if g.get('attempt')==1 and (g['source_commit']!=g['source_commit_end'] or g.get('source_diff','')!=g.get('source_diff_end','')):continue
  if g['status']!='generated':state[k]=dict(state='generation-error',generation=g);continue
  new=d/'trusted_arm64.bpf.o';comparisons=[];match=None
  seen=set()
