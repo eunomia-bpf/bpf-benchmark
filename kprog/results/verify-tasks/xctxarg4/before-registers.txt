@@ -1,0 +1,30 @@
+1581: (bf) r1 = r7                    ; R1=map_value(map=task_info_map,ks=4,vs=200) R7=map_value(map=task_info_map,ks=4,vs=200)
+1582: (07) r1 += 136                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=136)
+1583: (7b) *(u64 *)(r1 +0) = r9       ; R1=map_value(map=task_info_map,ks=4,vs=200,off=136) R9=scalar()
+1584: (b7) r1 = 0                     ; R1=0
+1585: (bf) r3 = r8                    ; R3=ctx() R8=ctx()
+1586: (07) r3 += 112                  ; R3=ctx(off=112)
+1587: (79) r9 = *(u64 *)(r10 -104)    ; R9=ctx() R10=fp0 fp-104=ctx()
+1588: (65) if r3 s> 0xffffffff goto pc+12     ; R3=ctx(off=112)
+1589: (bf) r1 = r3                    ; R1=ctx(off=112) R3=ctx(off=112)
+1590: (56) if w6 != 0x0 goto pc+8     ; R6=1
+1599: (16) if w6 == 0x0 goto pc+1     ; R6=1
+1600: (79) r1 = *(u64 *)(r9 +112)     ; R1=scalar() R9=ctx()
+1601: (bf) r2 = r7                    ; R2=map_value(map=task_info_map,ks=4,vs=200) R7=map_value(map=task_info_map,ks=4,vs=200)
+1602: (07) r2 += 144                  ; R2=map_value(map=task_info_map,ks=4,vs=200,off=144)
+1603: (7b) *(u64 *)(r2 +0) = r1       ; R1=scalar() R2=map_value(map=task_info_map,ks=4,vs=200,off=144)
+1604: (16) if w6 == 0x0 goto pc+8810          ; R6=1
+1605: (b4) w6 = 0                     ; R6=0
+1606: (05) goto pc+8809
+10416: (b7) r1 = 0                    ; R1=0
+10417: (07) r8 += 32                  ; R8=ctx(off=32)
+10418: (65) if r8 s> 0xffffffff goto pc-9055          ; R8=ctx(off=32)
+10419: (bf) r1 = r8                   ; R1=ctx(off=32) R8=ctx(off=32)
+10420: (16) if w6 == 0x0 goto pc+9    ; R6=0
+10430: (56) if w6 != 0x0 goto pc-9067         ; R6=0
+10431: (79) r1 = *(u64 *)(r1 +0)
+dereference of modified ctx ptr R1 off=32 disallowed
+verification time 9745 usec
+stack depth 120
+processed 2812 insns (limit 16777216) max_states_per_insn 1 total_states 300 peak_states 300 mark_read 0
+
