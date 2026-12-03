@@ -1902,7 +1902,7 @@ def append_x86_component_sub(lines, fact):
 
 
 def x86_countdown_branches(insns, *, isa, incoming=()):
-    """Pass 4: test the written countdown value after its width conversion."""
+    """Pass 4: expose countdown values and zero-based byte-copy bounds."""
     targets = set(incoming)
     targets.update(i.reloc_target if i.reloc_target is not None else
                    isa.branch_target(i.operands[0]) for i in insns
@@ -1925,6 +1925,52 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         if target not in addresses:
             continue
         branches[branch.addr] = f'\tif ({value} {test} 0) goto x86_l_{target:x};'
+    for index in range(len(insns) - 9):
+        window = insns[index:index + 10]
+        if ([i.mnemonic for i in window] !=
+                ['lea', 'xor', 'cmp', 'je', 'lea', 'movzx', 'mov', 'mov', 'test', 'jne']
+                or any(len(i.operands) != (1 if i.mnemonic in {'je', 'jne'} else 2)
+                       for i in window)):
+            continue
+        limit, init, compare, exit_, step, load, store, advance, test, back = window
+        bound = isa.reg_info(compare.operands[0])
+        counter = isa.reg_info(compare.operands[1])
+        next_ = isa.reg_info(step.operands[0])
+        byte = isa.reg_info(load.operands[0])
+        if (bound is None or counter is None or next_ is None or byte is None
+                or bound[1:] != (64, 0) or counter[1:] != (64, 0)
+                or next_[1:] != (64, 0) or byte[1:] != (32, 0)
+                or len({bound[0], counter[0], next_[0], byte[0]}) != 4
+                or isa.reg_info(limit.operands[0]) != (bound[0], 32, 0)
+                or isa.reg_info(init.operands[0]) != (counter[0], 32, 0)
+                or init.operands[0] != init.operands[1]
+                or isa.parse_mem_terms(step.operands[1]) !=
+                   (counter[0], 'X86_REG_NONE', 0, 1)
+                or advance.operands != (compare.operands[1], step.operands[0])
+                or isa.reg_info(store.operands[1]) != (byte[0], 8, 0)
+                or test.operands != (store.operands[1], store.operands[1])
+                or isa.branch_target(back.operands[0]) != compare.addr
+                or isa.branch_target(exit_.operands[0]) in {i.addr for i in window}
+                or any(i.addr in targets for i in window[1:] if i is not compare)
+                or any(a.end_addr != b.addr for a, b in zip(window, window[1:]))):
+            continue
+        source = isa.parse_mem_terms(load.operands[1])
+        destination = isa.parse_mem_terms(store.operands[0])
+        modified = {bound[0], counter[0], next_[0], byte[0]}
+        if (not isa.is_mem(limit.operands[1]) or not isa.is_mem(load.operands[1])
+                or not isa.is_mem(store.operands[0])
+                or isa.operand_width(load.operands[1]) != 8
+                or isa.operand_width(store.operands[0]) != 8
+                or any(m[0] in modified or m[0] == 'X86_REG_NONE'
+                       or m[1:] != (counter[0], 0, 0)
+                       for m in (source, destination))):
+            continue
+        # The 32-bit limit is invariant; the 64-bit index starts at zero
+        # and advances by one. Equality is reached before overflow, so
+        # unsigned >= has precisely the same exit and exposes index < limit.
+        target = isa.branch_target(exit_.operands[0])
+        branches[exit_.addr] = (f'	if (X86_SIM_L_READ_REG({counter[0]}) >= '
+                                f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
     return branches
 
 
