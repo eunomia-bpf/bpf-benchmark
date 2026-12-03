@@ -1,0 +1,105 @@
+diff --git a/kprog/x86/packet_bounds_ir.cpp b/kprog/x86/packet_bounds_ir.cpp
+index 1b55ea8c01..430028cd86 100644
+--- a/kprog/x86/packet_bounds_ir.cpp
++++ b/kprog/x86/packet_bounds_ir.cpp
+@@ -1257,6 +1257,28 @@ static Value *context_origin(Value *value) {
+ // A tag-one guard identifies the context member of the simulator's paired
+ // pointer/tag PHIs. Resolve only matching incoming edges; every remaining
+ // edge must denote the same displacement from the original context.
++static bool context_tag_edge_possible(BasicBlock *block,Value *tag) {
++  SmallPtrSet<BasicBlock *,8> visited;
++  while (visited.insert(block).second) {
++    auto *previous=block->getSinglePredecessor();
++    if (!previous) break;
++    auto *branch=dyn_cast<BranchInst>(previous->getTerminator());
++    auto *compare=branch && branch->isConditional()?
++        dyn_cast<ICmpInst>(branch->getCondition()):nullptr;
++    if (compare && branch->getSuccessor(0)!=branch->getSuccessor(1)) {
++      for (unsigned i=0;i<2;++i) {
++        auto *constant=dyn_cast<ConstantInt>(compare->getOperand(i));
++        if (!constant || context_origin(compare->getOperand(1-i))!=tag) continue;
++        auto predicate=compare->getPredicate();
++        if (predicate!=ICmpInst::ICMP_EQ && predicate!=ICmpInst::ICMP_NE) continue;
++        bool condition=constant->equalsInt(1)==(predicate==ICmpInst::ICMP_EQ);
++        if (branch->getSuccessor(condition?0:1)!=block) return false;
++      }
++    }
++    block=previous;
++  }
++  return true;
++}
+ static bool tagged_context_offset(Value *value,Value *tag,Value *context,
+     const DataLayout &layout,SmallPtrSetImpl<Value *> &active,int64_t &offset) {
+   value=context_origin(value);tag=context_origin(tag);
+@@ -1286,6 +1308,7 @@ static bool tagged_context_offset(Value *value,Value *tag,Value *context,
+     bool paired=tags && tags->getParent()==phi->getParent();
+     bool any=false,valid=true;
+     for (unsigned i=0;i<phi->getNumIncomingValues();++i) {
++      if (!context_tag_edge_possible(phi->getIncomingBlock(i),tag)) continue;
+       Value *incoming_tag=paired?tags->getIncomingValueForBlock(phi->getIncomingBlock(i)):tag;
+       if (!incoming_tag) {valid=false;break;}
+       if (auto *constant=dyn_cast<ConstantInt>(context_origin(incoming_tag)))
+@@ -1320,13 +1343,13 @@ static bool tagged_context_offset(Value *value,Value *tag,Value *context,
+   }
+   active.erase(value);return resolved;
+ }
+-static Value *guarded_context_tag(LoadInst *load) {
+-  auto *predecessor=load->getParent()->getSinglePredecessor();
++static Value *guarded_context_tag(BasicBlock *block) {
++  auto *predecessor=block->getSinglePredecessor();
+   auto *branch=predecessor?dyn_cast<BranchInst>(predecessor->getTerminator()):nullptr;
+   if (!branch || !branch->isConditional() || branch->getSuccessor(0)==branch->getSuccessor(1)) return nullptr;
+   auto *compare=dyn_cast<ICmpInst>(branch->getCondition());
+   if (!compare) return nullptr;
+-  bool equal_edge=branch->getSuccessor(0)==load->getParent();
++  bool equal_edge=branch->getSuccessor(0)==block;
+   if (compare->getPredicate()!=(equal_edge?ICmpInst::ICMP_EQ:ICmpInst::ICMP_NE)) return nullptr;
+   for (unsigned i=0;i<2;++i)
+     if (auto *constant=dyn_cast<ConstantInt>(compare->getOperand(i)))
+@@ -1348,7 +1371,37 @@ static unsigned canonical_context_loads(Module &module) {
+     SmallVector<LoadInst *,16> loads;
+     for (auto &instruction:instructions(function))
+       if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
++    // Distribute a first-in-block load over existing, unconditional incoming
++    // edges. Each path retains its one observation, including unspecified input.
++    SmallVector<LoadInst *,16> distributed;
+     for (auto *load:loads) {
++      auto *phi=dyn_cast<PHINode>(load->getPointerOperand());
++      if (!phi || phi->getParent()!=load->getParent() || load->isAtomic() ||
++          load->getParent()->getFirstNonPHIOrDbg()!=load) {
++        distributed.push_back(load);continue;
++      }
++      bool safe=true,context_edge=false;
++      for (unsigned i=0;i<phi->getNumIncomingValues();++i) {
++        auto *block=phi->getIncomingBlock(i);
++        if (block->getSingleSuccessor()!=load->getParent()) {safe=false;break;}
++        auto *tag=guarded_context_tag(block);
++        SmallPtrSet<Value *,32> active;int64_t offset=0;
++        if (tag && tagged_context_offset(phi->getIncomingValue(i),tag,function.getArg(0),
++            module.getDataLayout(),active,offset)) context_edge=true;
++      }
++      if (!safe || !context_edge) {distributed.push_back(load);continue;}
++      auto *result=PHINode::Create(load->getType(),phi->getNumIncomingValues(),
++          "edge_load",&*load->getParent()->begin());
++      for (unsigned i=0;i<phi->getNumIncomingValues();++i) {
++        auto *block=phi->getIncomingBlock(i);
++        auto *copy=cast<LoadInst>(load->clone());
++        copy->setOperand(0,phi->getIncomingValue(i));
++        copy->insertBefore(block->getTerminator());
++        result->addIncoming(copy,block);distributed.push_back(copy);
++      }
++      load->replaceAllUsesWith(result);load->eraseFromParent();
++    }
++    for (auto *load:distributed) {
+       if (load->isAtomic() || !load->getType()->isIntegerTy()) continue;
+       unsigned width=load->getType()->getIntegerBitWidth();
+       if (width!=8 && width!=16 && width!=32 && width!=64) continue;
+@@ -1360,7 +1413,7 @@ static unsigned canonical_context_loads(Module &module) {
+         Value *tag=ConstantInt::get(Type::getInt8Ty(module.getContext()),1);
+         if (!tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
+             module.getDataLayout(),active,offset)) {
+-          tag=guarded_context_tag(load);
++          tag=guarded_context_tag(load->getParent());
+           if (!tag || !tagged_context_offset(load->getPointerOperand(),tag,function.getArg(0),
+               module.getDataLayout(),active,offset)) continue;
+         }

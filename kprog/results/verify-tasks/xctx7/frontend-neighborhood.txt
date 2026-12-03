@@ -1,0 +1,52 @@
+post-hA2pHC P+0xd41: frontend load and its existing incoming edges
+33729: 
+33730: 17981:                                            ; preds = %17979, %17977
+33731:   %17982 = icmp eq i8 %16828, 4, !dbg !8298
+33732:   br i1 %17982, label %17983, label %17987, !dbg !8298
+33733: 
+33734: 17983:                                            ; preds = %17981
+33735:   %17984 = ptrtoint ptr %16826 to i64, !dbg !8298
+33736:   %17985 = call i64 asm sideeffect "", "=r,0"(i64 %17984) #4, !dbg !8298, !srcloc !4631
+33737:   %17986 = call ptr asm sideeffect "$0 += $1", "=r,r,0"(i64 %17985, ptr inttoptr (i64 add (i64 ptrtoint (ptr @__x86_sim_stack_arena to i64), i64 248) to ptr)) #4, !dbg !8298, !srcloc !4632
+33738:   br label %17987, !dbg !8298
+33739: 
+33740: 17987:                                            ; preds = %17983, %17981
+33741:   %17988 = phi ptr [ %17986, %17983 ], [ %16826, %17981 ], !dbg !8298
+33742:   %17989 = ptrtoint ptr %17988 to i64, !dbg !8298
+33743:   br i1 %17978, label %17990, label %17993, !dbg !8298
+33744: 
+33745: 17990:                                            ; preds = %17987
+33746:   %17991 = call i1 @llvm.bpf.passthrough.i1.i1(i32 49, i1 false), !dbg !8298
+33747:   %17992 = getelementptr inbounds i8, ptr %17988, i64 96, !dbg !8298
+33748:   br label %18001, !dbg !8298
+33749: 
+33750: 17993:                                            ; preds = %17987
+33751:   call void @llvm.dbg.value(metadata ptr %17988, metadata !4553, metadata !DIExpression()), !dbg !8300
+33752:   call void @llvm.dbg.value(metadata i64 96, metadata !4558, metadata !DIExpression()), !dbg !8300
+33753:   call void @llvm.dbg.value(metadata i8 8, metadata !4559, metadata !DIExpression()), !dbg !8300
+33754:   %17994 = add i64 %17989, 96, !dbg !8302
+33755:   %17995 = inttoptr i64 %17994 to ptr, !dbg !8303
+33756:   call void @llvm.dbg.value(metadata ptr %17995, metadata !4564, metadata !DIExpression()), !dbg !8304
+33757:   call void @llvm.dbg.value(metadata i8 8, metadata !4569, metadata !DIExpression()), !dbg !8304
+33758:   %17996 = call i64 asm sideeffect "$0 = *(u64 *)($1 + 0)", "=r,r,~{memory}"(ptr %17995) #4, !dbg !8306, !srcloc !4682
+33759:   call void @llvm.dbg.value(metadata i64 %17996, metadata !4570, metadata !DIExpression()), !dbg !8304
+33760:   br i1 %17982, label %17997, label %18004, !dbg !8298
+33761: 
+33762: 17997:                                            ; preds = %17993
+33763:   %17998 = add i64 %17989, add (i64 sub (i64 0, i64 add (i64 ptrtoint (ptr @__x86_sim_stack_arena to i64), i64 248)), i64 96), !dbg !8298
+33764:   %17999 = call i64 asm sideeffect "", "=r,0"(i64 %17998) #4, !dbg !8298, !srcloc !4642
+33765:   %18000 = icmp slt i64 %17999, -248, !dbg !8298
+33766:   br i1 %18000, label %18001, label %18004, !dbg !8298
+33767: 
+33768: 18001:                                            ; preds = %17997, %17990
+33769:   %18002 = phi ptr [ %17992, %17990 ], [ @kprog_unspecified_input, %17997 ]
+33770:   %18003 = load volatile i64, ptr %18002, align 8, !dbg !8298, !tbaa !4131
+33771:   br label %18004, !dbg !8298
+33772: 
+33773: 18004:                                            ; preds = %18001, %17993, %17997
+33774:   %18005 = phi i64 [ %17996, %17993 ], [ %17996, %17997 ], [ %18003, %18001 ], !dbg !8298
+33775:   %18006 = call i1 @llvm.bpf.passthrough.i1.i1(i32 52, i1 false), !dbg !8298
+
+Candidate condition: every incoming predecessor must have getSingleSuccessor()==load block.
+The unspecified-input predecessor has a conditional branch to the load block and the result merge.
+Thus the candidate leaves this load untouched; splitting that existing edge is the next change.

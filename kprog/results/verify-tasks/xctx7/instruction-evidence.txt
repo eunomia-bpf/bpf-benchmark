@@ -1,0 +1,82 @@
+post-hA2pHC retained B20713
+20665: (b4) w1 = 1                    ; R1=1
+20666: (15) if r6 == 0x2 goto pc+1    ; R6=0
+20667: (b4) w1 = 0                    ; R1=0
+20668: (25) if r6 > 0x1 goto pc+525   ; R6=0
+20669: (18) r2 = 0xffff8b7402889130   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+20671: (73) *(u8 *)(r2 +2) = r6       ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248) R6=0
+20672: (18) r3 = 0xfffffff0ffffffff   ; R3=0xfffffff0ffffffff
+20674: (79) r4 = *(u64 *)(r10 -16)    ; R4=0xc990906160 R10=fp0 fp-16=0xc990906160
+20675: (5f) r4 &= r3                  ; R3=0xfffffff0ffffffff R4=0xc090906160
+20676: (7b) *(u64 *)(r10 -16) = r4    ; R4=0xc090906160 R10=fp0 fp-16=0xc090906160
+20677: (7a) *(u64 *)(r2 +64) = 0      ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+20678: (7a) *(u64 *)(r10 -80) = 0     ; R10=fp0 fp-80=0
+20679: (bc) w2 = w8                   ; R2=1 R8=1
+20680: (54) w2 &= 255                 ; R2=1
+20681: (56) if w2 != 0x0 goto pc+8    ; R2=1
+20690: (79) r1 = *(u64 *)(r10 -232)   ; R1=ctx() R10=fp0 fp-232=ctx()
+20691: (56) if w2 != 0x4 goto pc+5    ; R2=1
+20697: (bc) w3 = w8                   ; R3=1 R8=1
+20698: (54) w3 &= 255                 ; R3=1
+20699: (56) if w3 != 0x1 goto pc+3    ; R3=1
+20700: (07) r1 += 96                  ; R1=ctx(off=96)
+20701: (bf) r3 = r1                   ; R1=ctx(off=96) R3=ctx(off=96)
+20702: (05) goto pc+10
+20713: (79) r2 = *(u64 *)(r3 +0)
+dereference of modified ctx ptr R3 off=96 disallowed
+verification time 18054 usec
+stack depth 392
+processed 7859 insns (limit 16777216) max_states_per_insn 0 total_states 785 peak_states 785 mark_read 0
+
+P instruction neighborhood:
+     d2b:      	jae	0xd3c <trace_do_sigaction+0xd3c>
+     d2d:      	movb	%al, 0x2(%rsp)
+     d31:      	movq	$0x0, 0x40(%rsp)
+     d3a:      	jmp	0xd41 <trace_do_sigaction+0xd41>
+     d3c:      	movb	$0x2, 0x2(%rsp)
+     d41:      	cmpq	$0x0, 0x60(%r15)
+     d46:      	setne	0x7(%rsp)
+     d4b:      	movq	0x68(%r15), %rax
+     d4f:      	testq	%rax, %rax
+     d52:      	setne	0x3(%rsp)
+post-sx7JR4 retained B17304
+17254: (5f) r1 &= r0                  ; R0=scalar(umin=1) R1=scalar()
+17255: (79) r3 = *(u64 *)(r10 -272)   ; R3=map_value(map=event_data_map,ks=4,vs=32536,off=128) R10=fp0 fp-272=map_value(map=event_data_map,ks=4,vs=32536,off=128)
+17256: (79) r2 = *(u64 *)(r3 +0)      ; R2=scalar() R3=map_value(map=event_data_map,ks=4,vs=32536,off=128)
+17257: (5f) r2 &= r1                  ; R1=scalar() R2=scalar()
+17258: (7b) *(u64 *)(r3 +0) = r2      ; R2=scalar() R3=map_value(map=event_data_map,ks=4,vs=32536,off=128)
+17259: (b7) r1 = 0                    ; R1=0
+17260: (7b) *(u64 *)(r10 -184) = r1   ; R1=0 R10=fp0 fp-184=0
+17261: (15) if r2 == 0x0 goto pc+1    ; R2=scalar(umin=1)
+17262: (05) goto pc+1
+17264: (b4) w1 = 1                    ; R1=1
+17265: (b7) r4 = 2804                 ; R4=2804
+17266: (bc) w2 = w8                   ; R2=1 R8=1
+17267: (54) w2 &= 255                 ; R2=1
+17268: (56) if w2 != 0x0 goto pc+10   ; R2=1
+17279: (16) if w1 == 0x0 goto pc+27   ; R1=1
+17280: (bc) w2 = w8                   ; R2=1 R8=1
+17281: (54) w2 &= 255                 ; R2=1
+17282: (bf) r1 = r7                   ; R1=ctx() R7=ctx()
+17283: (56) if w2 != 0x4 goto pc+4    ; R2=1
+17288: (56) if w2 != 0x1 goto pc+3    ; R2=1
+17289: (07) r1 += 112                 ; R1=ctx(off=112)
+17290: (bf) r3 = r1                   ; R1=ctx(off=112) R3=ctx(off=112)
+17291: (05) goto pc+12
+17304: (79) r2 = *(u64 *)(r3 +0)
+dereference of modified ctx ptr R3 off=112 disallowed
+verification time 15542 usec
+stack depth 344
+processed 7293 insns (limit 16777216) max_states_per_insn 0 total_states 735 peak_states 735 mark_read 0
+
+P instruction neighborhood:
+     c6f:      	andq	%r13, %rax
+     c72:      	movq	%rax, 0x80(%r14)
+     c79:      	movl	$0x0, %eax
+     c7e:      	je	0x146a <trace_security_task_setrlimit+0x146a>
+     c84:      	movl	$0xaf4, %ecx            # imm = 0xAF4
+     c89:      	addq	0x70(%r15), %rcx
+     c8d:      	movl	0x68(%r15), %eax
+     c91:      	movl	%eax, 0x2c(%rsp)
+     c95:      	movq	0x60(%r15), %rax
+     c99:      	xorl	%edx, %edx
