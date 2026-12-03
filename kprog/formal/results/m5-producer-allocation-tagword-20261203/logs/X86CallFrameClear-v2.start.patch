@@ -1,0 +1,71 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean
+index 764025c8ef..0a3a5dd851 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean
+@@ -1,16 +1,12 @@
+ import KProgFormal.ClightRefinement.X86ReleaseStorageCacheFrame
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerCacheAllocation
+ 
+-/-- Names of the six actual individually declared ghost tag locals. -/
+-def tagName (slot : Fin 6) : CC.Ident :=
+-  match slot.val with
+-  | 0 => X86_program_profile_bpf.___x86_stack_value_tag_0
+-  | 1 => X86_program_profile_bpf.___x86_stack_value_tag_1
+-  | 2 => X86_program_profile_bpf.___x86_stack_value_tag_2
+-  | 3 => X86_program_profile_bpf.___x86_stack_value_tag_3
+-  | 4 => X86_program_profile_bpf.___x86_stack_value_tag_4
+-  | _ => X86_program_profile_bpf.___x86_stack_value_tag_5
++/-- Every slot uses the actual shared volatile tag-word array. -/
++def tagName (_slot : Fin 6) : CC.Ident :=
++  X86_program_profile_bpf.___x86_stack_value_tagw
+ 
+ /-- Names of the six actual individually declared ghost pointer locals. -/
+ def pointerName (slot : Fin 6) : CC.Ident :=
+@@ -34,8 +30,8 @@ private theorem declarations :
+       CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∈
+         X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+     ∀ slot : Fin 6,
+-      (tagName slot, CC.tuchar) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+-      (pointerName slot, CC.tptr CC.tvoid) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars := by
++      (tagName slot, CC.tarray (CC.tvolatile CC.tulong) 1) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
++      (pointerName slot, CC.tvolatile (CC.tptr CC.tvoid)) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars := by
+   decide +kernel
+ 
+ private theorem names_distinct : ∀ slot : Fin 6,
+@@ -54,8 +50,8 @@ theorem owned (ce : CC.CompositeEnv) (before : CC.Mem) :
+       some (cache, CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr) ∧
+     (allocation ce before).1.get X86_program_profile_bpf.___x86_inline_bindings =
+       some (binding, CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∧
+-    (∀ slot, (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tuchar) ∧
+-      (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tptr CC.tvoid)) ∧
++    (∀ slot, (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray (CC.tvolatile CC.tulong) 1) ∧
++      (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tvolatile (CC.tptr CC.tvoid))) ∧
+     (∀ slot, (places.tag slot).2 = 0 ∧ (places.pointer slot).2 = 0) ∧
+     binding ≠ cache ∧ X86CallFrameComplete.Outside places cache ∧
+     X86CallFrameComplete.Separated binding places ∧
+@@ -70,15 +66,15 @@ theorem owned (ce : CC.CompositeEnv) (before : CC.Mem) :
+     CC.doAllocVariables_sound _ _ _ _ _ _ (Prod.eta (allocation ce before)).symm
+   obtain ⟨cache, cacheBinding⟩ := allocated_local_binding allocated declarations.1 declarations.2.1
+   obtain ⟨binding, headerBinding⟩ := allocated_local_binding allocated declarations.1 declarations.2.2.1
+-  have tagBindings : ∀ slot, ∃ block, (allocation ce before).1.get (tagName slot) = some (block, CC.tuchar) :=
+-    fun slot => allocated_local_binding allocated declarations.1 (declarations.2.2.2 slot).1
+-  have pointerBindings : ∀ slot, ∃ block, (allocation ce before).1.get (pointerName slot) = some (block, CC.tptr CC.tvoid) :=
++  obtain ⟨tagBlock, tagBinding⟩ :=
++    allocated_local_binding allocated declarations.1 (declarations.2.2.2 (0 : Fin 6)).1
++  have pointerBindings : ∀ slot, ∃ block, (allocation ce before).1.get (pointerName slot) = some (block, CC.tvolatile (CC.tptr CC.tvoid)) :=
+     fun slot => allocated_local_binding allocated declarations.1 (declarations.2.2.2 slot).2
+   let places : X86CallFrameComplete.Places :=
+-    ⟨fun slot => (Classical.choose (tagBindings slot), 0), fun slot => (Classical.choose (pointerBindings slot), 0)⟩
+-  have tags (slot : Fin 6) : (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tuchar) :=
+-    Classical.choose_spec (tagBindings slot)
+-  have pointers (slot : Fin 6) : (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tptr CC.tvoid) :=
++    ⟨fun _ => (tagBlock, 0), fun slot => (Classical.choose (pointerBindings slot), 0)⟩
++  have tags (slot : Fin 6) : (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray (CC.tvolatile CC.tulong) 1) :=
++    tagBinding
++  have pointers (slot : Fin 6) : (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tvolatile (CC.tptr CC.tvoid)) :=
+     Classical.choose_spec (pointerBindings slot)
+   obtain ⟨live, distinct⟩ := allocated_local_storage allocated
+   refine ⟨cache, binding, places, cacheBinding, headerBinding, fun slot => ⟨tags slot, pointers slot⟩, fun _ => ⟨rfl, rfl⟩,
