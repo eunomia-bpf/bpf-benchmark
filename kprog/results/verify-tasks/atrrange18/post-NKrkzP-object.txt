@@ -1,0 +1,41 @@
+
+/workspaces/kprog-raw/atrrange14/gen/arm64_qemu_corpus_19700101_000002_713901-post-NKrkzP/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+000000000007f278 <LBB_END0_13971>:
+; LBB0_13972():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-NKrkzP/cache/.build-01fea0d7732f078cebbcb15bd71f46253fd5f34cddf3d01ec0b6d307e6d28194-ihgvd473/generated/trusted_arm64.bpf.c:2726
+   65104:	79 a2 b8 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x48)
+   65105:	05 00 02 00 00 00 00 00	goto +0x2 <LBB_END0_13973>
+
+000000000007f290 <LBB_END0_13972>:
+; LBB_END0_13972():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-NKrkzP/cache/.build-01fea0d7732f078cebbcb15bd71f46253fd5f34cddf3d01ec0b6d307e6d28194-ihgvd473/generated/trusted_arm64.bpf.c:2726
+   65106:	bf 41 00 00 00 00 00 00	r1 = r4
+   65107:	79 a2 70 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x90)
+
+000000000007f2a0 <LBB_END0_13973>:
+; LBB_END0_13973():
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-NKrkzP/cache/.build-01fea0d7732f078cebbcb15bd71f46253fd5f34cddf3d01ec0b6d307e6d28194-ihgvd473/generated/trusted_arm64.bpf.c:2726
+   65108:	0f 21 00 00 00 00 00 00	r1 += r2
+
+000000000007f2a8 <LBB_END0_13974>:
+; LBB_END0_13974():
+   65109:	b7 08 00 00 00 00 00 00	r8 = 0x0
+   65110:	b4 03 00 00 00 00 00 00	w3 = 0x0
+   65111:	c5 01 a5 06 00 00 00 00	if r1 s< 0x0 goto +0x6a5 <LBB_END0_14572>
+
+000000000007f2c0 <LBB_END0_13975>:
+; LBB_END0_13975():
+   65112:	7b 3a f8 fd 00 00 00 00	*(u64 *)(r10 - 0x208) = r3
+; /var/tmp/kprog-tmp/atrrange14/arm64_qemu_corpus_19700101_000002_713901-post-NKrkzP/cache/.build-01fea0d7732f078cebbcb15bd71f46253fd5f34cddf3d01ec0b6d307e6d28194-ihgvd473/generated/trusted_arm64.bpf.c:2732
+   65113:	bf 03 00 00 00 00 00 00	r3 = r0
+   65114:	07 03 00 00 18 00 00 00	r3 += 0x18
+   65115:	61 a2 80 fe 00 00 00 00	r2 = *(u32 *)(r10 - 0x180)
+   65116:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+   65117:	16 02 05 00 0a 00 00 00	if w2 == 0xa goto +0x5 <LBB_END0_13978>
+
+000000000007f2f0 <LBB_END0_13976>:
+; LBB0_13977():
+   65118:	bf 31 00 00 00 00 00 00	r1 = r3

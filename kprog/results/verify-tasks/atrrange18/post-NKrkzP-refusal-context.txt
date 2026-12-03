@@ -1,0 +1,32 @@
+64493: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+64494: (07) r1 += -48                 ; R1=fp-48
+64495: (b7) r2 = 8                    ; R2=8
+64496: (bf) r3 = r9                   ; R3=scalar(id=144,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R9=scalar(id=144,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+64497: (63) *(u32 *)(r10 -136) = r8   ; R8=1 R10=fp0 fp-136=mmmm1
+64498: (bf) r8 = r0                   ; R0=scalar(id=145,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R8=scalar(id=145,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+64499: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-48=mmmmmmmm
+64500: (bf) r0 = r8                   ; R0=scalar(id=146,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R8=scalar(id=146,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+64501: (61) r8 = *(u32 *)(r10 -136)   ; R8=1 R10=fp0 fp-136=mmmm1
+64502: (61) r5 = *(u32 *)(r10 -448)   ; R5=1 R10=fp0 fp-448=????1
+64503: (79) r4 = *(u64 *)(r10 -48)    ; R4=scalar() R10=fp0 fp-48=mmmmmmmm
+64504: (05) goto pc+164
+64669: (56) if w7 != 0x0 goto pc+11   ; R7=0
+64670: (b4) w7 = 1                    ; R7=1
+64671: (bf) r2 = r4                   ; R2=scalar(id=147) R4=scalar(id=147)
+64672: (56) if w8 != 0x0 goto pc+423          ; R8=1
+65096: (63) *(u32 *)(r10 -480) = r7   ; R7=1 R10=fp0 fp-480=????1
+65097: (c5) if r2 s< 0x0 goto pc+1598         ; R2=scalar(id=147,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=147,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+65098: (bc) w2 = w7                   ; R2=1 R7=1
+65099: (54) w2 &= 255                 ; R2=1
+65100: (16) if w2 == 0xa goto pc+5    ; R2=1
+65101: (bf) r1 = r4                   ; R1=scalar(id=147,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=147,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+65102: (56) if w2 != 0x4 goto pc+6    ; R2=1
+65109: (b7) r8 = 0                    ; R8=0
+65110: (b4) w3 = 0                    ; R3=0
+65111: (c5) if r1 s< 0x0 goto pc+1701         ; R1=scalar(id=147,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+65112: (7b) *(u64 *)(r10 -520) = r3
+invalid write to stack R10 off=-520 size=8
+verification time 38025 usec
+stack depth 480
+processed 11896 insns (limit 16777216) max_states_per_insn 0 total_states 1120 peak_states 1120 mark_read 0
+
