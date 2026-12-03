@@ -1,0 +1,80 @@
+
+/workspaces/kprog-raw/xrange8/gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001f9e <sys_exit_submit+0x1f9e>:
+    1f9e:	49 8b 8e e0 7d 00 00 	mov    rcx,QWORD PTR [r14+0x7de0]
+    1fa5:	48 c1 e9 28          	shr    rcx,0x28
+    1fa9:	0f b6 c1             	movzx  eax,cl
+    1fac:	83 f8 0f             	cmp    eax,0xf
+    1faf:	0f 87 a5 02 00 00    	ja     225a <sys_exit_submit+0x225a>
+    1fb5:	85 c0                	test   eax,eax
+    1fb7:	0f 84 9d 02 00 00    	je     225a <sys_exit_submit+0x225a>
+    1fbd:	0f b6 f9             	movzx  edi,cl
+    1fc0:	89 f9                	mov    ecx,edi
+    1fc2:	48 8d 15 00 00 00 00 	lea    rdx,[rip+0x0]        # 1fc9 <sys_exit_submit+0x1fc9>
+    1fc9:	be 01 00 00 00       	mov    esi,0x1
+    1fce:	c4 e2 c1 f7 f6       	shlx   rsi,rsi,rdi
+    1fd3:	4c 8b 04 24          	mov    r8,QWORD PTR [rsp]
+    1fd7:	49 8d 98 98 00 00 00 	lea    rbx,[r8+0x98]
+    1fde:	41 b8 80 a8 00 00    	mov    r8d,0xa880
+    1fe4:	49 0f a3 f8          	bt     r8,rdi
+    1fe8:	73 03                	jae    1fed <sys_exit_submit+0x1fed>
+    1fea:	48 8b 1b             	mov    rbx,QWORD PTR [rbx]
+    1fed:	8b 2c 8a             	mov    ebp,DWORD PTR [rdx+rcx*4]
+    1ff0:	f7 c6 7e 17 00 00    	test   esi,0x177e
+    1ff6:	74 11                	je     2009 <sys_exit_submit+0x2009>
+    1ff8:	8d 45 91             	lea    eax,[rbp-0x6f]
+    1ffb:	83 f8 92             	cmp    eax,0xffffff92
+
+/workspaces/kprog-raw/xrange8/gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000213c <sys_exit_submit+0x213c>:
+    213c:	41 0f b7 8e 8a 7d 00 	movzx  ecx,WORD PTR [r14+0x7d8a]
+    2143:	00 
+    2144:	81 f9 ff 7c 00 00    	cmp    ecx,0x7cff
+    214a:	0f 87 0a 01 00 00    	ja     225a <sys_exit_submit+0x225a>
+    2150:	48 8d 41 01          	lea    rax,[rcx+0x1]
+    2154:	89 c9                	mov    ecx,ecx
+    2156:	41 c6 84 0e 89 00 00 	mov    BYTE PTR [r14+rcx*1+0x89],0x5
+    215d:	00 05 
+    215f:	44 8d 3c 28          	lea    r15d,[rax+rbp*1]
+    2163:	41 81 ff 00 7d 00 00 	cmp    r15d,0x7d00
+    216a:	0f 87 ea 00 00 00    	ja     225a <sys_exit_submit+0x225a>
+    2170:	49 8d 3c 04          	lea    rdi,[r12+rax*1]
+    2174:	48 81 c7 89 00 00 00 	add    rdi,0x89
+    217b:	48 85 db             	test   rbx,rbx
+    217e:	79 3b                	jns    21bb <sys_exit_submit+0x21bb>
+    2180:	48 85 db             	test   rbx,rbx
+    2183:	79 4e                	jns    21d3 <sys_exit_submit+0x21d3>
+    2185:	31 c0                	xor    eax,eax
+    2187:	83 fd 08             	cmp    ebp,0x8
+    218a:	72 18                	jb     21a4 <sys_exit_submit+0x21a4>
+    218c:	31 c9                	xor    ecx,ecx
+    218e:	89 c8                	mov    eax,ecx
+    2190:	48 8b 14 03          	mov    rdx,QWORD PTR [rbx+rax*1]
+    2194:	48 89 14 07          	mov    QWORD PTR [rdi+rax*1],rdx
+    2198:	8d 41 08             	lea    eax,[rcx+0x8]
+    219b:	83 c1 10             	add    ecx,0x10
+    219e:	39 e9                	cmp    ecx,ebp
+    21a0:	89 c1                	mov    ecx,eax
+    21a2:	76 ea                	jbe    218e <sys_exit_submit+0x218e>
+    21a4:	40 f6 c5 04          	test   bpl,0x4
+    21a8:	75 34                	jne    21de <sys_exit_submit+0x21de>
+    21aa:	40 f6 c5 02          	test   bpl,0x2
+    21ae:	75 3f                	jne    21ef <sys_exit_submit+0x21ef>
+    21b0:	40 f6 c5 01          	test   bpl,0x1
+    21b4:	75 4c                	jne    2202 <sys_exit_submit+0x2202>
+
+/workspaces/kprog-raw/xrange8/gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o:     file format elf64-x86-64
+
+Contents of section .native_link_rodata:
+ 0000 00000000 04000000 04000000 08000000  ................
+ 0010 08000000 02000000 01000000 08000000  ................
+ 0020 00000000 08000000 00000000 00000000  ................
+ 0030 00000000 02000000 58000000 00000000  ........X.......

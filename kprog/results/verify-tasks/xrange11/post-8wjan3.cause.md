@@ -1,0 +1,9 @@
+# post-8wjan3 source-copy evidence
+
+The retained xrange8 log refuses B135839, a byte read from task_info_map value_size=200 at offset200, after363853 processed instructions. The xrange9 combined candidate refuses the same access at B150631 after392184 processed instructions. The first-refusal byte path has a size interval48..55 and an odd-size tail. The exact native table has no odd value in that interval. This particular abstract path loses finite-table information in B.
+
+Frozen P also expresses a separate native overread. P0x1fa9 reads the sixth event type byte. P0x1fac..0x1fb7 admit type14. P0x1fd7 forms RBX=task_info_map+152. Bit14 of0xa880 is clear, so P0x1fe4..0x1fea leave that direct map address in RBX. P0x1fed reads table14=88 from .native_link_rodata+0x38. Bit14 of0x177e is clear; type14 differs from11,15,13, so the branches reach the affine check at P0x1ff8..0x1ffe. The check admits88 because (88-111) mod2^32=0xffffffe9 is at least0xffffff92.
+
+Choose an output cursor admitted by P0x2144 and the combined size guard at P0x2163. P0x217b..0x2183 select the direct kernel-address copy. P0x2190 reads each eight-byte source element. P0x2198..0x21a2 advance the source index by8 while the next element fits88. The seventh read uses index48 and reads task_info_map+200, outside its200-byte allocation. The proof object and exact table therefore establish a P-side refusal independently of the byte-first abstract path. P remains frozen and this request remains declined.
+
+Instruction excerpts are in post-8wjan3.P.txt. The original proof SHA-256 is17b5927aa7bbef636d133e894d335ceae57694f8f339bb492c050ef722624fcc. The new combined-candidate proof is byte-identical. The six corresponding sixth-argument native overreads remain documented in ../xrange7/gze-evidence.md; the three negative-length native paths remain in ../xrange7/causes.md.
