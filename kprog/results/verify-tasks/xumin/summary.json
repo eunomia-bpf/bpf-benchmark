@@ -1,0 +1,50 @@
+{
+  "otel": {
+    "requests": 5,
+    "baseline_accepted": 0,
+    "current_accepted": 4,
+    "current_refused": 1,
+    "not_generated": 0,
+    "generated_unloaded": 0,
+    "generation_errors": 0,
+    "historical_e38_accepted": 0,
+    "historical_e38_new_acceptances_kept": 0,
+    "historical_e38_new_acceptances_lost": 0,
+    "first_diagnostics": {
+      "scalar dereference": 1
+    }
+  },
+  "tracee": {
+    "requests": 53,
+    "baseline_accepted": 0,
+    "current_accepted": 0,
+    "current_refused": 53,
+    "not_generated": 0,
+    "generated_unloaded": 0,
+    "generation_errors": 0,
+    "historical_e38_accepted": 0,
+    "historical_e38_new_acceptances_kept": 0,
+    "historical_e38_new_acceptances_lost": 0,
+    "first_diagnostics": {
+      "scalar dereference": 43,
+      "memory range": 3,
+      "scalar argument": 4,
+      "stack frame": 3
+    }
+  },
+  "tetragon": {
+    "requests": 36,
+    "baseline_accepted": 0,
+    "current_accepted": 0,
+    "current_refused": 4,
+    "not_generated": 32,
+    "generated_unloaded": 0,
+    "generation_errors": 0,
+    "historical_e38_accepted": 17,
+    "historical_e38_new_acceptances_kept": 0,
+    "historical_e38_new_acceptances_lost": 0,
+    "first_diagnostics": {
+      "stack frame": 4
+    }
+  }
+}
