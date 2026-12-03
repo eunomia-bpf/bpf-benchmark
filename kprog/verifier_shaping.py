@@ -1499,17 +1499,19 @@ class Arm64RangeProvenance:
                             insn.operands[0].startswith('w') and
                             self.isa.reg_const(shift.operands[0]) != self.isa.reg_const(shift.operands[1])):
                         amount = self.isa.parse_imm(shift.operands[2])
+                        bits = (32 - amount if shift.mnemonic == 'lsr' else
+                                self.isa.parse_imm(shift.operands[3]))
                         if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
-                                (shift.mnemonic == 'ubfx' and
-                                 self.isa.parse_imm(shift.operands[3]) == 32 - amount)):
+                                (shift.mnemonic == 'ubfx' and 0 < bits <= 32 - amount)):
                             adjust = int(branch.mnemonic in {'b.hi', 'b.ls'})
                             limit = ((self.isa.parse_imm(insn.operands[1]) + adjust) << amount) - 1
                             if 0 < amount < 32 and 0 <= limit < (1 << 32):
-                                range_source = (self.isa.reg_const(shift.operands[1]), limit)
+                                range_source = (self.isa.reg_const(shift.operands[1]), limit,
+                                                (1 << (amount + bits)) - 1)
                 if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls', 'b.cs', 'b.hs', 'b.cc', 'b.lo'}:
-                    source, limit = range_source
+                    source, limit, mask = range_source
                     lines.extend([f'{self.isa.label(branch.addr)}:',
-                                  f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
+                                  f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, {mask}U, '
                                   f'{self.isa.COND[branch.mnemonic[2:]]}, '
                                   f'{self.isa.label(self.isa.branch_target(branch.operands[0]))});'])
                     fused.add(branch.addr)
