@@ -1453,6 +1453,22 @@ def append_step(lines: list[str], insn: NativeInsn, indent: str = "\t",
         return
     encoded = encode(insn, rodata_idents or {})
     lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
+    # native_link/src/x86.rs:x86_load_sites marks every memory-to-GPR
+    # read except a destination in the RSP family. Reconstruct that rule
+    # for MOV reads from the decoded P, including its partial-register lane.
+    if (insn.mnemonic in {"mov", "movabs", "movzx", "movsx", "movsxd"} and
+            len(insn.operands) == 2 and reg_info(insn.operands[0]) is not None and
+            reg_info(insn.operands[0])[0] != "X86_RSP" and is_mem(insn.operands[1])):
+        dst, width, shift = reg_info(insn.operands[0])
+        memory = insn.operands[1]
+        signed = int(insn.mnemonic in {"movsx", "movsxd"})
+        lines.append(f"{indent}if (!x86_sim_inline_fault_load(&__x86_inline_bindings, "
+                     f"{dst}, {mem_base_reg(memory)}, {WIDTH_CONST[operand_width(memory)]}, "
+                     f"{WIDTH_CONST[width]}, {shift}, {signed}, {mem_aux(memory)}, "
+                     f"x86_simm({c_u64(mem_disp(memory))}))) {{")
+        append_encoded_step(lines, encoded, indent + "\t", step_macro)
+        lines.append(f"{indent}}}")
+        return
     # These encodings embed the memory expression in IMM, so recovery
     # surrounds expression evaluation as well as the operation body.
     dst = reg_info(insn.operands[0]) if insn.operands else None
