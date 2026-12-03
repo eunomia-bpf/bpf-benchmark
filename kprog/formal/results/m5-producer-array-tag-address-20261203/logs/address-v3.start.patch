@@ -1,0 +1,32 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
+index 88937f2250..cd856e1217 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
+@@ -74,6 +74,27 @@ theorem tag_address (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC
+   change some (block, (0 : CC.Integers.Ptrofs) + CC.Integers.Ptrofs.repr (16 * (i.val : Int) + 8), CC.Bitfield.Full) = _
+   exact congrArg (fun ofs : CC.Integers.Ptrofs => some (block, ofs, CC.Bitfield.Full)) (BitVec.zero_add _)
+ 
++/-- The actual array-cell tag lvalue reaches the same source-built tag byte. -/
++theorem array_tag_address (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Block) (i : Fin 16)
++    (bound : e.get X86_program_profile_bpf.___x86_local_gprs = some (block, registersType)) :
++    CC.doEvalLvalue ge e le memory (arrayTagTarget i) =
++      some (block, CC.Integers.Ptrofs.repr (16 * (i.val : Int) + 8), .Full) := by
++  simp only [arrayTagTarget, CC.doEvalLvalue, CC.doEvalExpr, CC.lvalOfVar, bound,
++    CC.typeof, registersType, CC.lvalOfField, X86ProducerLayout.layouts.2.2.2,
++    X86ProducerLayout.cells_offset, CC.doDerefLoc, CC.accessMode, CC.tarray,
++    CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
++    CC.Cop.semBinaryOperation, CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semAddPtrInt,
++    CC.typeconv, CC.tuchar, CC.tuint, CC.tint,
++    CC.sizeof, source_layouts.2.2, X86RegisterLayout.layout.2.2.2.1,
++    X86RegisterLayout.tag_offset _ source_layouts.2.1, ite_true]
++  have delta : ? j : Fin 16,
++      ((CC.Integers.Ptrofs.zero.add (CC.Integers.Ptrofs.repr 0)).add
++        ((CC.Integers.Ptrofs.repr 16).mul (CC.Cop.ptrofsOfInt .Signed
++          (CC.Integers.Int.zero_ext 8 (CC.Integers.Int.repr j.val))))).add
++        (CC.Integers.Ptrofs.repr 8) = CC.Integers.Ptrofs.repr (16 * (j.val : Int) + 8) := by
++    decide +kernel
++  exact congrArg (fun ofs : CC.Integers.Ptrofs => some (block, ofs, CC.Bitfield.Full)) (delta i)
++
+ /-- The first value destination is exactly the original RAX assignment. -/
+ theorem source_destination : X86ProducerInputReturn.destination =
+     .Sassign (pointerTarget 0) (.Etempvar X86_program_profile_bpf._t'1 (CC.tptr CC.tvoid)) := by rfl

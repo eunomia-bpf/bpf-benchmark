@@ -1,0 +1,24 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
+index 88937f2250..2d13f8d262 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
+@@ -74,6 +74,19 @@ theorem tag_address (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC
+   change some (block, (0 : CC.Integers.Ptrofs) + CC.Integers.Ptrofs.repr (16 * (i.val : Int) + 8), CC.Bitfield.Full) = _
+   exact congrArg (fun ofs : CC.Integers.Ptrofs => some (block, ofs, CC.Bitfield.Full)) (BitVec.zero_add _)
+ 
++/-- The actual array-cell tag lvalue reaches the same source-built tag byte. -/
++theorem array_tag_address (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Block) (i : Fin 16)
++    (bound : e.get X86_program_profile_bpf.___x86_local_gprs = some (block, registersType)) :
++    CC.doEvalLvalue ge e le memory (arrayTagTarget i) =
++      some (block, CC.Integers.Ptrofs.repr (16 * (i.val : Int) + 8), .Full) := by
++  have original : CC.doEvalExpr ge e le memory (.Evar X86_program_profile_bpf.___x86_local_gprs registersType) = some (.Vptr block 0) := by
++    simp only [CC.doEvalExpr, CC.lvalOfVar, bound, registersType, CC.doDerefLoc, CC.accessMode]
++    rfl
++  simp only [arrayTagTarget, CC.doEvalLvalue, CC.doEvalExpr, original,
++    CC.typeof, registersType, CC.lvalOfField, X86ProducerLayout.layouts.2.2.2,
++    X86ProducerLayout.cells_offset, CC.doDerefLoc, CC.accessMode]
++  trace_state
++
+ /-- The first value destination is exactly the original RAX assignment. -/
+ theorem source_destination : X86ProducerInputReturn.destination =
+     .Sassign (pointerTarget 0) (.Etempvar X86_program_profile_bpf._t'1 (CC.tptr CC.tvoid)) := by rfl
