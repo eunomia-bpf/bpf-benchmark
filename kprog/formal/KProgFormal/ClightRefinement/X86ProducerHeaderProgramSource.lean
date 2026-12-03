@@ -3,7 +3,7 @@ import KProgFormal.ClightRefinement.X86ProducerHeaderSource
 namespace KProgFormal.ClightRefinement.X86ProducerHeaderProgramSource
 open X86ProducerHeaderSource
 
-private def programParts : List CC.Stmt × CC.Stmt := by
+private noncomputable def programParts : List CC.Stmt × CC.Stmt := by
   run_tac do
     let mut body ← Lean.Elab.Term.elabTerm (← `(producer.fn_body)) none
     let mut rows : Array Lean.Expr := #[]
@@ -21,7 +21,7 @@ private def programParts : List CC.Stmt × CC.Stmt := by
       body := body.getAppArgs[1]!
 
 
-def programPrefix : List CC.Stmt := programParts.1
+noncomputable def programPrefix : List CC.Stmt := programParts.1
 
 /-- The header initializer is the genuine suffix of the original complete
 producer body, retaining every preceding source statement. This identity
