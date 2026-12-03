@@ -1,0 +1,77 @@
+ANALYSIS_HEAD c44616c3546439a569a4f9fc50bf92744dd3d2c9
+HASH_COUNTS 119 119 identical inventories True
+OBJECT_CALLS otelcol-ebpf-profiler before 1 4796 5
+OBJECT_CALLS otelcol-ebpf-profiler after 1 0 4641
+ENTRY_LINKS otelcol-ebpf-profiler historical 26 26
+ENTRY_LINKS otelcol-ebpf-profiler compatible 26 26
+OBJECT_CALLS cilium before 8 3161 0
+OBJECT_CALLS cilium after 8 0 3007
+ENTRY_LINKS cilium historical 89 89
+ENTRY_LINKS cilium compatible 85 85
+OBJECT_CALLS tetragon before 88 86271 439
+OBJECT_CALLS tetragon after 88 0 60046
+ENTRY_LINKS tetragon historical 93 93
+ENTRY_LINKS tetragon compatible 93 93
+OBJECT_CALLS katran before 4 103 3
+OBJECT_CALLS katran after 4 0 108
+ENTRY_LINKS katran historical 3 3
+ENTRY_LINKS katran compatible 3 3
+CANDIDATE_LINKS otelcol-ebpf-profiler {'proof': 30, 'kernel': 30} failures 0 proof_call_records 30
+TARGETS otelcol-ebpf-profiler {"bpf_get_current_comm": "bpf_get_current_comm", "bpf_get_current_pid_tgid": "bpf_get_current_pid_tgid", "bpf_get_current_task": "bpf_get_current_task", "bpf_get_prandom_u32": "bpf_user_rnd_u32", "bpf_get_stackid": "bpf_get_stackid", "bpf_ktime_get_ns": "bpf_ktime_get_ns", "bpf_map_delete_elem": "bpf_map_delete_elem", "bpf_map_lookup_elem": "bpf_map_lookup_elem", "bpf_map_update_elem": "bpf_map_update_elem", "bpf_perf_event_output": "bpf_perf_event_output", "bpf_probe_read_user": "bpf_probe_read_user", "bpf_tail_call": null, "bpf_trace_printk": "bpf_trace_printk", "memset": "memset"}
+NULL_TARGETS otelcol-ebpf-profiler Counter({'bpf_tail_call': 23})
+CRASH_ENTRY_COMPATIBLE otelcol-ebpf-profiler read_task_struct proof 0 'native-link: arm64 entry=read_task_struct (428 bytes), 1 reachable symbol(s) total\n  - read_task_struct (vaddr 0x4b8b0, 428 bytes) [entry]\nnative-link: wrote proof object 436 bytes, 10 reloc(s) -> /var/tmp/kprog-tmp/rootiprev2/link/otelcol-ebpf-profiler/023-otelcol-ebpf-profiler.native.o/c0/p.proof.o\n'
+CRASH_ENTRY_COMPATIBLE otelcol-ebpf-profiler read_task_struct kernel 0 'native-link: arm64 entry=read_task_struct (428 bytes), 1 reachable symbol(s) total\n  - read_task_struct (vaddr 0x0, 428 bytes) [entry]\nnative-link: wrote 13284 bytes -> /var/tmp/kprog-tmp/rootiprev2/link/otelcol-ebpf-profiler/023-otelcol-ebpf-profiler.native.o/c0/p.blob.bin (0 relocs)\nnative-link: wrote 0 relocs -> /var/tmp/kprog-tmp/rootiprev2/link/otelcol-ebpf-profiler/023-otelcol-ebpf-profiler.native.o/c0/p.relocs.bin\nnative-link: wrote 2 map patch site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/otelcol-ebpf-profiler/023-otelcol-ebpf-profiler.native.o/c0/p.map-patches.tsv\nnative-link: wrote ABI metadata, 25 load site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/otelcol-ebpf-profiler/023-otelcol-ebpf-profiler.native.o/c0/p.abi.tsv\n'
+ALIAS_VARIANTS cilium bpf_fib_lookup bpf_skb_fib_lookup bpf_xdp_fib_lookup
+ALIAS_VARIANTS cilium bpf_fib_lookup bpf_xdp_fib_lookup bpf_skb_fib_lookup
+ALIAS_VARIANTS cilium bpf_fib_lookup bpf_skb_fib_lookup bpf_xdp_fib_lookup
+ALIAS_VARIANTS cilium bpf_fib_lookup bpf_xdp_fib_lookup bpf_skb_fib_lookup
+CANDIDATE_LINKS cilium {'proof': 99, 'kernel': 99} failures 0 proof_call_records 99
+TARGETS cilium {"bpf_csum_diff": "bpf_csum_diff", "bpf_fib_lookup": "bpf_skb_fib_lookup", "bpf_get_netns_cookie": "bpf_get_netns_cookie", "bpf_get_prandom_u32": "bpf_user_rnd_u32", "bpf_get_socket_cookie": "bpf_get_socket_cookie", "bpf_jiffies64": "bpf_jiffies64", "bpf_ktime_get_ns": "bpf_ktime_get_ns", "bpf_l3_csum_replace": "bpf_l3_csum_replace", "bpf_l4_csum_replace": "bpf_l4_csum_replace", "bpf_map_delete_elem": "bpf_map_delete_elem", "bpf_map_lookup_elem": "bpf_map_lookup_elem", "bpf_map_update_elem": "bpf_map_update_elem", "bpf_perf_event_output": "bpf_perf_event_output", "bpf_redirect": "bpf_redirect", "bpf_redirect_neigh": "bpf_redirect_neigh", "bpf_sk_assign": "bpf_sk_assign", "bpf_sk_lookup_udp": "bpf_sk_lookup_udp", "bpf_sk_release": "bpf_sk_release", "bpf_skb_adjust_room": "bpf_skb_adjust_room", "bpf_skb_change_head": "bpf_skb_change_head", "bpf_skb_change_tail": "bpf_skb_change_tail", "bpf_skb_change_type": "bpf_skb_change_type", "bpf_skb_get_tunnel_key": "bpf_skb_get_tunnel_key", "bpf_skb_load_bytes": "bpf_skb_load_bytes", "bpf_skb_pull_data": "bpf_skb_pull_data", "bpf_skb_set_tunnel_key": "bpf_skb_set_tunnel_key", "bpf_skb_store_bytes": "bpf_skb_store_bytes", "bpf_skc_lookup_tcp": "bpf_skc_lookup_tcp", "bpf_tail_call": null, "bpf_xdp_adjust_head": "bpf_xdp_adjust_head", "bpf_xdp_adjust_meta": "bpf_xdp_adjust_meta", "bpf_xdp_adjust_tail": "bpf_xdp_adjust_tail"}
+NULL_TARGETS cilium Counter({'bpf_tail_call': 75})
+CRASH_ENTRY_COMPATIBLE cilium cil_xdp_entry proof 0 'native-link: arm64 entry=cil_xdp_entry (812 bytes), 1 reachable symbol(s) total\n  - cil_xdp_entry (vaddr 0x4690, 812 bytes) [entry]\nnative-link: wrote proof object 820 bytes, 26 reloc(s) -> /var/tmp/kprog-tmp/rootiprev2/link/cilium/055-bpf_xdp.native.o/c0/p.proof.o\n'
+CRASH_ENTRY_COMPATIBLE cilium cil_xdp_entry kernel 0 'native-link: arm64 entry=cil_xdp_entry (812 bytes), 1 reachable symbol(s) total\n  - cil_xdp_entry (vaddr 0x0, 812 bytes) [entry]\nnative-link: wrote 964 bytes -> /var/tmp/kprog-tmp/rootiprev2/link/cilium/055-bpf_xdp.native.o/c0/p.blob.bin (0 relocs)\nnative-link: wrote 0 relocs -> /var/tmp/kprog-tmp/rootiprev2/link/cilium/055-bpf_xdp.native.o/c0/p.relocs.bin\nnative-link: wrote 6 map patch site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/cilium/055-bpf_xdp.native.o/c0/p.map-patches.tsv\nnative-link: wrote ABI metadata, 34 load site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/cilium/055-bpf_xdp.native.o/c0/p.abi.tsv\n'
+CANDIDATE_LINKS tetragon {'proof': 153, 'kernel': 153} failures 0 proof_call_records 153
+TARGETS tetragon {"bpf_copy_from_user": "bpf_copy_from_user", "bpf_copy_from_user_str": "bpf_copy_from_user_str", "bpf_get_attach_cookie": "bpf_get_attach_cookie", "bpf_get_current_cgroup_id": "bpf_get_current_cgroup_id", "bpf_get_current_pid_tgid": "bpf_get_current_pid_tgid", "bpf_get_current_task": "bpf_get_current_task", "bpf_get_func_ret": "get_func_ret", "bpf_get_stackid": "bpf_get_stackid", "bpf_ima_file_hash": "bpf_ima_file_hash", "bpf_ktime_get_boot_ns": "bpf_ktime_get_boot_ns", "bpf_loop": "bpf_loop", "bpf_map_delete_elem": "bpf_map_delete_elem", "bpf_map_lookup_elem": "bpf_map_lookup_elem", "bpf_map_update_elem": "bpf_map_update_elem", "bpf_override_return": "bpf_override_return", "bpf_perf_event_output": "bpf_perf_event_output", "bpf_probe_read_user": "bpf_probe_read_user", "bpf_probe_read_user_str": "bpf_probe_read_user_str", "bpf_probe_write_user": "bpf_probe_write_user", "bpf_ringbuf_output": "bpf_ringbuf_output", "bpf_send_signal": "bpf_send_signal", "bpf_seq_write": "bpf_seq_write", "bpf_tail_call": null, "memcpy": "memcpy", "memset": "memset"}
+NULL_TARGETS tetragon Counter({'bpf_tail_call': 73})
+CRASH_ENTRY_COMPATIBLE tetragon event_exit_acct_process proof 0 'native-link: arm64 entry=event_exit_acct_process (688 bytes), 1 reachable symbol(s) total\n  - event_exit_acct_process (vaddr 0x0, 688 bytes) [entry]\nnative-link: wrote proof object 692 bytes, 43 reloc(s) -> /var/tmp/kprog-tmp/rootiprev2/link/tetragon/121-bpf_exit_v511.native.o/c0/p.proof.o\n'
+CRASH_ENTRY_COMPATIBLE tetragon event_exit_acct_process kernel 0 'native-link: arm64 entry=event_exit_acct_process (688 bytes), 1 reachable symbol(s) total\n  - event_exit_acct_process (vaddr 0x0, 688 bytes) [entry]\nnative-link: wrote 948 bytes -> /var/tmp/kprog-tmp/rootiprev2/link/tetragon/121-bpf_exit_v511.native.o/c0/p.blob.bin (0 relocs)\nnative-link: wrote 0 relocs -> /var/tmp/kprog-tmp/rootiprev2/link/tetragon/121-bpf_exit_v511.native.o/c0/p.relocs.bin\nnative-link: wrote 8 map patch site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/tetragon/121-bpf_exit_v511.native.o/c0/p.map-patches.tsv\nnative-link: wrote ABI metadata, 21 load site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/tetragon/121-bpf_exit_v511.native.o/c0/p.abi.tsv\n'
+CANDIDATE_LINKS katran {'proof': 3, 'kernel': 3} failures 0 proof_call_records 3
+TARGETS katran {"bpf_get_smp_processor_id": "bpf_get_smp_processor_id", "bpf_ktime_get_ns": "bpf_ktime_get_ns", "bpf_map_lookup_elem": "bpf_map_lookup_elem", "bpf_map_update_elem": "bpf_map_update_elem", "bpf_redirect": "bpf_redirect", "bpf_skb_set_tunnel_key": "bpf_skb_set_tunnel_key", "bpf_tail_call": null, "bpf_xdp_adjust_head": "bpf_xdp_adjust_head"}
+NULL_TARGETS katran Counter({'bpf_tail_call': 1})
+CRASH_ENTRY_COMPATIBLE katran balancer_ingress proof 0 'native-link: arm64 entry=balancer_ingress (7108 bytes), 3 reachable symbol(s) total\n  - balancer_ingress (vaddr 0x150, 7108 bytes) [entry]\n  - jhash (vaddr 0x70, 216 bytes)\n  - jhash_2words (vaddr 0x0, 104 bytes)\nnative-link: wrote proof object 7436 bytes, 210 reloc(s) -> /var/tmp/kprog-tmp/rootiprev2/link/katran/204-balancer.native.o/c0/p.proof.o\n'
+CRASH_ENTRY_COMPATIBLE katran balancer_ingress kernel 0 'native-link: arm64 entry=balancer_ingress (7108 bytes), 3 reachable symbol(s) total\n  - balancer_ingress (vaddr 0x0, 7108 bytes) [entry]\n  - jhash (vaddr 0x1bc4, 216 bytes)\n  - jhash_2words (vaddr 0x1c9c, 104 bytes)\nnative-link: wrote 8540 bytes -> /var/tmp/kprog-tmp/rootiprev2/link/katran/204-balancer.native.o/c0/p.blob.bin (0 relocs)\nnative-link: wrote 0 relocs -> /var/tmp/kprog-tmp/rootiprev2/link/katran/204-balancer.native.o/c0/p.relocs.bin\nnative-link: wrote 14 map patch site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/katran/204-balancer.native.o/c0/p.map-patches.tsv\nnative-link: wrote ABI metadata, 391 load site(s) -> /var/tmp/kprog-tmp/rootiprev2/link/katran/204-balancer.native.o/c0/p.abi.tsv\n'
+TOTAL_INVOCATIONS 570 TOTAL_PROOF_CALL_RECORDS 285
+RUN18_LOG 20261202T021752Z-otelcol-ebpf-profiler_profiling-stats0.log pc 0x1 lr bpf_prog_59f4a931744dcdc6_read_task_struc+0x60/0x3378 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+RUN18_LOG 20261202T021924Z-tetragon_observer-stats0.log pc 0xe lr bpf_prog_59f4a931744dcdc6_event_exit_acct+0x54/0x3e8 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+RUN18_LOG 20261202T023040Z-cilium_agent-stats0.log pc 0x1 lr bpf_prog_59f4a931744dcdc6_cil_xdp_entry+0xcc/0x3f0 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+RUN18_LOG 20261202T023217Z-katran-stats0.log pc 0x1 lr bpf_prog_59f4a931744dcdc6_balancer_ingres+0x88/0x1f08 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+RUN18_LOG 20261202T024335Z-otelcol-ebpf-profiler_profiling-stats1.log pc 0x1 lr bpf_prog_59f4a931744dcdc6_read_task_struc+0x60/0x3378 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+RUN18_LOG 20261202T024525Z-tetragon_observer-stats1.log pc 0xe lr bpf_prog_59f4a931744dcdc6_event_exit_acct+0x54/0x3e8 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+RUN18_LOG 20261202T025622Z-cilium_agent-stats1.log pc 0x1 lr bpf_prog_59f4a931744dcdc6_cil_xdp_entry+0xcc/0x3f0 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+RUN18_LOG 20261202T025818Z-katran-stats1.log pc 0x1 lr bpf_prog_59f4a931744dcdc6_balancer_ingres+0x88/0x1f08 events [["app_start", null, null], ["measurement_start", "baseline", null], ["measurement_done", "baseline", "ok"], ["rejit_skipped", null, null]]
+INPUT_SHA256
+d31375886a694d235294d027b186f378948ab31cc96e0c75c23e4c2c1d8e1ce3 kprog/results/arm64-root-i-prev-20261202/receipt/native-bpf-arm64.sha256
+06facf0e08bc6bbafc81f8362275afbe3c790919ffa0dfbe61ca9c95a53127fc kprog/results/arm64-root-i-prev-20261202/link-check-prev.tsv
+b0a3d31f17f15db036008185925aec6190c6bee642f6bd332221fda7e90359b2 kprog/results/arm64-root-i-prev2-20261202/before-calls.tsv
+aed11d480001a8635b7e146a4005c73fff84f7b9282a7d459a22fac2101865a3 kprog/results/arm64-root-i-prev2-20261202/after-calls.tsv
+d60dadbe857d697553e8b4b482726b933e7fc4b55f6b3431c144fb9fd8432a39 kprog/results/arm64-root-i-prev2-20261202/root-before.sha256
+3c29ec75dcea2af675d49eeb678ba5992e9be536b3cda68215037d3af73fdbbe kprog/results/arm64-root-i-prev2-20261202/root-after.sha256
+7164c0b8a949757cdcfd53613a0787d5495941d9131aefe78aaac83802bf0213 kprog/results/arm64-root-i-prev2-20261202/link-check.tsv
+475d1a59e60ce352b10e9d95e7befcd74935ae87b807c637f7397acb13ba175d kprog/results/arm64-root-i-prev2-20261202/link-invocations.jsonl.gz
+4ce5d5cecfb6b9094ead6a2336c9790b65b7939e0fae3b57cd5b40d7c6b4bb4d kprog/results/arm64-root-i-prev2-20261202/called-kernel-symbols.json
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570 kprog/results/arm64-root-i-prev2-20261202/called-symbols-not-in-system-map.json
+824bb4d7d0973d2a1735aec5c910962d2fc545aa2ff9a3f921a6ede424b0af00 kprog/results/arm64-spark-run18-20261202/cause-link.txt
+829a2575b141d68673e6b05736b746fc2c2c3822a0c77c8a2d22d1e3bbb82bbb kprog/results/arm64-spark-run18-20261202/logs/20261202T021752Z-otelcol-ebpf-profiler_profiling-stats0.log
+ab2bf3cabaf36bbdbf9ab3f6a984f24c4a4ef7cc7a7e0c0f6de6bc2bbcf633ca kprog/results/arm64-spark-run18-20261202/logs/20261202T021924Z-tetragon_observer-stats0.log
+db608968e6d07b6fae3e5a5641d72797a8bd789db5c67a07109995b76ea40999 kprog/results/arm64-spark-run18-20261202/logs/20261202T023040Z-cilium_agent-stats0.log
+c6d1bfdcb45611304ff5c733a2b257401194924b8791723f329323f6ee7a2b4b kprog/results/arm64-spark-run18-20261202/logs/20261202T023217Z-katran-stats0.log
+501b2785e6a4f1684fc5af2fdd71a8bd4cfdc76cac1d1d22a526a33b05195421 kprog/results/arm64-spark-run18-20261202/logs/20261202T024335Z-otelcol-ebpf-profiler_profiling-stats1.log
+bfa0d1ae02efd49f75407ce01db19ebbd62d2ed9d42254123a1763eb9057dbbf kprog/results/arm64-spark-run18-20261202/logs/20261202T024525Z-tetragon_observer-stats1.log
+d5687ed7c3880b8396595627c364229b2a06962544688f7df56124dfdeff748d kprog/results/arm64-spark-run18-20261202/logs/20261202T025622Z-cilium_agent-stats1.log
+4d05debb73ed513ecd2225c74e977a5b19d78a51eaa56008e53fdceefc8960c7 kprog/results/arm64-spark-run18-20261202/logs/20261202T025818Z-katran-stats1.log
+System.map exists True
+System.map sha256 66d7c50b9a12a348abffdc431173c13e2173bdbd7d00504122d8e09b08212995
+otelcol-ebpf-profiler proof_records 30 distinct_call_names 14 missing_in_System.map [] aliases {'bpf_tail_call': [None], 'bpf_get_prandom_u32': ['bpf_user_rnd_u32']}
+cilium proof_records 99 distinct_call_names 32 missing_in_System.map [] aliases {'bpf_fib_lookup': ['bpf_skb_fib_lookup', 'bpf_xdp_fib_lookup'], 'bpf_tail_call': [None], 'bpf_get_prandom_u32': ['bpf_user_rnd_u32']}
+tetragon proof_records 153 distinct_call_names 25 missing_in_System.map [] aliases {'bpf_tail_call': [None], 'bpf_get_func_ret': ['get_func_ret']}
+katran proof_records 3 distinct_call_names 8 missing_in_System.map [] aliases {'bpf_tail_call': [None]}
