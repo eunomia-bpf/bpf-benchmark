@@ -1,0 +1,38 @@
+import KProgFormal.ClightRefinement.X86ProducerPushWidth
+import KProgFormal.ClightRefinement.X86ProducerSubEntry
+import KProgFormal.ClightRefinement.X86ProducerSubWidth
+
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.source
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.width_source
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.width_source
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.width_assignment
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.width_assignment
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.width_binding
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.width_binding
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.enter
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.enter
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.resume
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.resume
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.from_call
+#check KProgFormal.ClightRefinement.X86ProducerPushWidth.unchanged
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushWidth.unchanged
+#check KProgFormal.ClightRefinement.X86ProducerSubEntry.call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubEntry.call
+#check KProgFormal.ClightRefinement.X86ProducerSubEntry.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubEntry.execute
+#check KProgFormal.ClightRefinement.X86ProducerSubWidth.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubWidth.source
+#check KProgFormal.ClightRefinement.X86ProducerSubWidth.width_source
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubWidth.width_source
+#check KProgFormal.ClightRefinement.X86ProducerSubWidth.width_assignment
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubWidth.width_assignment
+#check KProgFormal.ClightRefinement.X86ProducerSubWidth.enter
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubWidth.enter
+#check KProgFormal.ClightRefinement.X86ProducerSubWidth.resume
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubWidth.resume
+#check KProgFormal.ClightRefinement.X86ProducerSubWidth.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubWidth.from_call
+#check KProgFormal.ClightRefinement.X86ProducerSubWidth.unchanged
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubWidth.unchanged

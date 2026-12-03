@@ -1,0 +1,2106 @@
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:12:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'1', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:23:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:24:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:25:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:26:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:27:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'body', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:28:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'1', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:30:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf.___x86_dispatch_width', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:100:73: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushWidth.widthCont' first
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:100:102: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushWidth.temps' first
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:100:73: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushWidth.widthCont' first
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:100:102: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerPushWidth.temps' first
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:98:78: error: unsolved goals
+case path
+memory : CC.Mem
+le : CC.TempEnv
+k : CC.Cont
+⊢ match
+    match CC.State.Returnstate (CC.Val.Vint 8#32) (widthCont le k) memory with
+    | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+      match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+      | some (loc, ofs, bf), some v2 =>
+        match
+          match
+            match
+              match a1 with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty,
+              match a2 with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty with
+            | CC.Ty.Tvoid, x => CC.Cop.CastCase.void
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tint sz sg a_1 =>
+              match sz2 with
+              | CC.IntSize.IBool => CC.Cop.CastCase.i2bool
+              | CC.IntSize.I32 => CC.Cop.CastCase.i2i sz2 si2
+              | x => CC.Cop.CastCase.i2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tlong sg a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.f2bool else CC.Cop.CastCase.f2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.s2bool else CC.Cop.CastCase.s2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, t.Tpointer a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, t.Tarray sz a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfunction targs tres cc =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tlong sg a, CC.Ty.Tlong sg_1 a_1 => CC.Cop.CastCase.pointer
+            | CC.Ty.Tlong sg a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2l si1
+            | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2l si2
+            | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2l si2
+            | CC.Ty.Tlong si2 a, t.Tpointer a_1 => CC.Cop.CastCase.pointer
+            | CC.Ty.Tlong si2 a, t.Tarray sz a_1 => CC.Cop.CastCase.pointer
+            | CC.Ty.Tlong si2 a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2f si1
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2s si1
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2f si1
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2s si1
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2f
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2s
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2f
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2s
+            | t.Tpointer a, CC.Ty.Tint sz si a_1 => CC.Cop.CastCase.i2l si
+            | t.Tpointer a, CC.Ty.Tlong sg a_1 => CC.Cop.CastCase.pointer
+            | t.Tpointer a, t_1.Tpointer a_1 => CC.Cop.CastCase.pointer
+            | t.Tpointer a, t_1.Tarray sz a_1 => CC.Cop.CastCase.pointer
+            | t.Tpointer a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+            | CC.Ty.Tstruct id2 a, CC.Ty.Tstruct id1 a_1 => CC.Cop.CastCase.struct id1 id2
+            | CC.Ty.Tunion id2 a, CC.Ty.Tunion id1 a_1 => CC.Cop.CastCase.union id1 id2
+            | x, x_1 => CC.Cop.CastCase.default with
+          | CC.Cop.CastCase.pointer =>
+            match v2 with
+            | CC.Val.Vptr b ofs => some v2
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v2
+            | x => none
+          | CC.Cop.CastCase.i2i sz2 si2 =>
+            match v2 with
+            | CC.Val.Vint i =>
+              some
+                (CC.Val.Vint
+                  (match sz2, si2 with
+                  | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                  | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                  | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                  | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                  | CC.IntSize.I32, x => i
+                  | CC.IntSize.IBool, x =>
+                    if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.f2f =>
+            match v2 with
+            | CC.Val.Vfloat f => some (CC.Val.Vfloat f)
+            | x => none
+          | CC.Cop.CastCase.s2s =>
+            match v2 with
+            | CC.Val.Vsingle f => some (CC.Val.Vsingle f)
+            | x => none
+          | CC.Cop.CastCase.s2f =>
+            match v2 with
+            | CC.Val.Vsingle f => some (CC.Val.Vfloat (CC.Floats.Float.ofSingle f))
+            | x => none
+          | CC.Cop.CastCase.f2s =>
+            match v2 with
+            | CC.Val.Vfloat f => some (CC.Val.Vsingle f.toSingle)
+            | x => none
+          | CC.Cop.CastCase.i2f si1 =>
+            match v2 with
+            | CC.Val.Vint i => some (CC.Val.Vfloat (CC.Cop.castIntFloat si1 i))
+            | x => none
+          | CC.Cop.CastCase.i2s si1 =>
+            match v2 with
+            | CC.Val.Vint i => some (CC.Val.Vsingle (CC.Cop.castIntSingle si1 i))
+            | x => none
+          | CC.Cop.CastCase.f2i sz2 si2 =>
+            match v2 with
+            | CC.Val.Vfloat f =>
+              match CC.Cop.castFloatInt si2 f with
+              | some i =>
+                some
+                  (CC.Val.Vint
+                    (match sz2, si2 with
+                    | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                    | CC.IntSize.I32, x => i
+                    | CC.IntSize.IBool, x =>
+                      if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.s2i sz2 si2 =>
+            match v2 with
+            | CC.Val.Vsingle f =>
+              match CC.Cop.castSingleInt si2 f with
+              | some i =>
+                some
+                  (CC.Val.Vint
+                    (match sz2, si2 with
+                    | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                    | CC.IntSize.I32, x => i
+                    | CC.IntSize.IBool, x =>
+                      if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.i2bool =>
+            match v2 with
+            | CC.Val.Vint n =>
+              some
+                (CC.Val.Vint (if n.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+            | CC.Val.Vptr b ofs => none
+            | x => none
+          | CC.Cop.CastCase.l2bool =>
+            match v2 with
+            | CC.Val.Vlong n =>
+              some
+                (CC.Val.Vint (if n.eq CC.Integers.Int64.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+            | CC.Val.Vptr b ofs => if m.weakValidPointer b ofs.unsigned = true then some CC.Val.Vone else none
+            | x => none
+          | CC.Cop.CastCase.f2bool =>
+            match v2 with
+            | CC.Val.Vfloat f =>
+              some
+                (CC.Val.Vint
+                  (if CC.Floats.Float.cmp CC.Comparison.Ceq f CC.Floats.Float.zero = true then CC.Integers.Int.zero
+                  else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.s2bool =>
+            match v2 with
+            | CC.Val.Vsingle f =>
+              some
+                (CC.Val.Vint
+                  (if CC.Floats.Float32.cmp CC.Comparison.Ceq f CC.Floats.Float32.zero = true then CC.Integers.Int.zero
+                  else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.l2l =>
+            match v2 with
+            | CC.Val.Vlong n => some (CC.Val.Vlong n)
+            | x => none
+          | CC.Cop.CastCase.i2l si =>
+            match v2 with
+            | CC.Val.Vint n => some (CC.Val.Vlong (CC.Cop.castIntLong si n))
+            | x => none
+          | CC.Cop.CastCase.l2i sz si =>
+            match v2 with
+            | CC.Val.Vlong n =>
+              some
+                (CC.Val.Vint
+                  (match sz, si with
+                  | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 (CC.Integers.Int.repr n.unsigned)
+                  | CC.IntSize.I8, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 255#32
+                  | CC.IntSize.I16, CC.Signedness.Signed =>
+                    CC.Integers.Int.sign_ext 16 (CC.Integers.Int.repr n.unsigned)
+                  | CC.IntSize.I16, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 65535#32
+                  | CC.IntSize.I32, x => CC.Integers.Int.repr n.unsigned
+                  | CC.IntSize.IBool, x =>
+                    if (CC.Integers.Int.repr n.unsigned).eq CC.Integers.Int.zero = true then CC.Integers.Int.zero
+                    else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.l2f si1 =>
+            match v2 with
+            | CC.Val.Vlong i => some (CC.Val.Vfloat (CC.Cop.castLongFloat si1 i))
+            | x => none
+          | CC.Cop.CastCase.l2s si1 =>
+            match v2 with
+            | CC.Val.Vlong i => some (CC.Val.Vsingle (CC.Cop.castLongSingle si1 i))
+            | x => none
+          | CC.Cop.CastCase.f2l si2 =>
+            match v2 with
+            | CC.Val.Vfloat f =>
+              match CC.Cop.castFloatLong si2 f with
+              | some n => some (CC.Val.Vlong n)
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.s2l si2 =>
+            match v2 with
+            | CC.Val.Vsingle f =>
+              match CC.Cop.castSingleLong si2 f with
+              | some n => some (CC.Val.Vlong n)
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.struct id1 id2 =>
+            match v2 with
+            | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+            | x => none
+          | CC.Cop.CastCase.union id1 id2 =>
+            match v2 with
+            | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+            | x => none
+          | CC.Cop.CastCase.void => some v2
+          | CC.Cop.CastCase.default => none with
+        | some v =>
+          match
+            CC.doAssignLoc ge.genv_cenv
+              (match a1 with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty)
+              m loc ofs bf v with
+          | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+          | none => none
+        | none => none
+      | x, x_1 => none
+    | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+      | none => none
+    | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+      match
+        CC.Cop.classifyFun
+          (match a with
+          | CC.Expr.Econst_int n ty => ty
+          | CC.Expr.Econst_float n ty => ty
+          | CC.Expr.Econst_single n ty => ty
+          | CC.Expr.Econst_long n ty => ty
+          | CC.Expr.Evar id ty => ty
+          | CC.Expr.Etempvar id ty => ty
+          | a.Ederef ty => ty
+          | a.Eaddrof ty => ty
+          | CC.Expr.Eunop op a ty => ty
+          | CC.Expr.Ebinop op a1 a2 ty => ty
+          | a.Ecast ty => ty
+          | a.Efield f ty => ty
+          | CC.Expr.Esizeof t1 ty => ty
+          | CC.Expr.Ealignof t1 ty => ty) with
+      | CC.Cop.FunCase.f tyargs tyres cconv =>
+        match CC.doEvalExpr ge e le m a with
+        | some vf =>
+          match CC.doEvalExprlist ge e le m al tyargs with
+          | some vargs =>
+            match ge.genv_genv.findFunct vf with
+            | some fd =>
+              if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+              else none
+            | none => none
+          | none => none
+        | none => none
+      | CC.Cop.FunCase.default => none
+    | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+      match CC.doEvalExprlist ge e le m al tyargs with
+      | some vargs =>
+        match CC.doExternalCall ef vargs m with
+        | some (t, vres, m') =>
+          some
+            (t,
+              CC.State.State f CC.Stmt.Sskip k e
+                (match optid with
+                | none => le
+                | some id => CC.PTree.set id vres le)
+                m')
+        | none => none
+      | none => none
+    | CC.State.State f (s1.Ssequence s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+    | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v1 =>
+        match
+          CC.Cop.boolVal v1
+            (match a with
+            | CC.Expr.Econst_int n ty => ty
+            | CC.Expr.Econst_float n ty => ty
+            | CC.Expr.Econst_single n ty => ty
+            | CC.Expr.Econst_long n ty => ty
+            | CC.Expr.Evar id ty => ty
+            | CC.Expr.Etempvar id ty => ty
+            | a.Ederef ty => ty
+            | a.Eaddrof ty => ty
+            | CC.Expr.Eunop op a ty => ty
+            | CC.Expr.Ebinop op a1 a2 ty => ty
+            | a.Ecast ty => ty
+            | a.Efield f ty => ty
+            | CC.Expr.Esizeof t1 ty => ty
+            | CC.Expr.Ealignof t1 ty => ty)
+            m with
+        | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+        | none => none
+      | none => none
+    | CC.State.State f (s1.Sloop s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+    | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+      match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+      | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+      | none => none
+    | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v =>
+        match
+          match
+            match f.fn_return,
+              match a with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty with
+            | CC.Ty.Tvoid, x => CC.Cop.CastCase.void
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tint sz sg a_1 =>
+              match sz2 with
+              | CC.IntSize.IBool => CC.Cop.CastCase.i2bool
+              | CC.IntSize.I32 => CC.Cop.CastCase.i2i sz2 si2
+              | x => CC.Cop.CastCase.i2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tlong sg a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.f2bool else CC.Cop.CastCase.f2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.s2bool else CC.Cop.CastCase.s2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, t.Tpointer a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, t.Tarray sz a_1 =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfunction targs tres cc =>
+              if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+            | CC.Ty.Tlong sg a, CC.Ty.Tlong sg_1 a_1 => CC.Cop.CastCase.pointer
+            | CC.Ty.Tlong sg a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2l si1
+            | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2l si2
+            | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2l si2
+            | CC.Ty.Tlong si2 a, t.Tpointer a_1 => CC.Cop.CastCase.pointer
+            | CC.Ty.Tlong si2 a, t.Tarray sz a_1 => CC.Cop.CastCase.pointer
+            | CC.Ty.Tlong si2 a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2f si1
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2s si1
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2f si1
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2s si1
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2f
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2s
+            | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2f
+            | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2s
+            | t.Tpointer a, CC.Ty.Tint sz si a_1 => CC.Cop.CastCase.i2l si
+            | t.Tpointer a, CC.Ty.Tlong sg a_1 => CC.Cop.CastCase.pointer
+            | t.Tpointer a, t_1.Tpointer a_1 => CC.Cop.CastCase.pointer
+            | t.Tpointer a, t_1.Tarray sz a_1 => CC.Cop.CastCase.pointer
+            | t.Tpointer a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+            | CC.Ty.Tstruct id2 a, CC.Ty.Tstruct id1 a_1 => CC.Cop.CastCase.struct id1 id2
+            | CC.Ty.Tunion id2 a, CC.Ty.Tunion id1 a_1 => CC.Cop.CastCase.union id1 id2
+            | x, x_1 => CC.Cop.CastCase.default with
+          | CC.Cop.CastCase.pointer =>
+            match v with
+            | CC.Val.Vptr b ofs => some v
+            | CC.Val.Vint n => none
+            | CC.Val.Vlong n => some v
+            | x => none
+          | CC.Cop.CastCase.i2i sz2 si2 =>
+            match v with
+            | CC.Val.Vint i =>
+              some
+                (CC.Val.Vint
+                  (match sz2, si2 with
+                  | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                  | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                  | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                  | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                  | CC.IntSize.I32, x => i
+                  | CC.IntSize.IBool, x =>
+                    if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.f2f =>
+            match v with
+            | CC.Val.Vfloat f => some (CC.Val.Vfloat f)
+            | x => none
+          | CC.Cop.CastCase.s2s =>
+            match v with
+            | CC.Val.Vsingle f => some (CC.Val.Vsingle f)
+            | x => none
+          | CC.Cop.CastCase.s2f =>
+            match v with
+            | CC.Val.Vsingle f => some (CC.Val.Vfloat (CC.Floats.Float.ofSingle f))
+            | x => none
+          | CC.Cop.CastCase.f2s =>
+            match v with
+            | CC.Val.Vfloat f => some (CC.Val.Vsingle f.toSingle)
+            | x => none
+          | CC.Cop.CastCase.i2f si1 =>
+            match v with
+            | CC.Val.Vint i => some (CC.Val.Vfloat (CC.Cop.castIntFloat si1 i))
+            | x => none
+          | CC.Cop.CastCase.i2s si1 =>
+            match v with
+            | CC.Val.Vint i => some (CC.Val.Vsingle (CC.Cop.castIntSingle si1 i))
+            | x => none
+          | CC.Cop.CastCase.f2i sz2 si2 =>
+            match v with
+            | CC.Val.Vfloat f =>
+              match CC.Cop.castFloatInt si2 f with
+              | some i =>
+                some
+                  (CC.Val.Vint
+                    (match sz2, si2 with
+                    | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                    | CC.IntSize.I32, x => i
+                    | CC.IntSize.IBool, x =>
+                      if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.s2i sz2 si2 =>
+            match v with
+            | CC.Val.Vsingle f =>
+              match CC.Cop.castSingleInt si2 f with
+              | some i =>
+                some
+                  (CC.Val.Vint
+                    (match sz2, si2 with
+                    | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                    | CC.IntSize.I32, x => i
+                    | CC.IntSize.IBool, x =>
+                      if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.i2bool =>
+            match v with
+            | CC.Val.Vint n =>
+              some
+                (CC.Val.Vint (if n.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+            | CC.Val.Vptr b ofs => none
+            | x => none
+          | CC.Cop.CastCase.l2bool =>
+            match v with
+            | CC.Val.Vlong n =>
+              some
+                (CC.Val.Vint (if n.eq CC.Integers.Int64.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+            | CC.Val.Vptr b ofs => if m.weakValidPointer b ofs.unsigned = true then some CC.Val.Vone else none
+            | x => none
+          | CC.Cop.CastCase.f2bool =>
+            match v with
+            | CC.Val.Vfloat f =>
+              some
+                (CC.Val.Vint
+                  (if CC.Floats.Float.cmp CC.Comparison.Ceq f CC.Floats.Float.zero = true then CC.Integers.Int.zero
+                  else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.s2bool =>
+            match v with
+            | CC.Val.Vsingle f =>
+              some
+                (CC.Val.Vint
+                  (if CC.Floats.Float32.cmp CC.Comparison.Ceq f CC.Floats.Float32.zero = true then CC.Integers.Int.zero
+                  else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.l2l =>
+            match v with
+            | CC.Val.Vlong n => some (CC.Val.Vlong n)
+            | x => none
+          | CC.Cop.CastCase.i2l si =>
+            match v with
+            | CC.Val.Vint n => some (CC.Val.Vlong (CC.Cop.castIntLong si n))
+            | x => none
+          | CC.Cop.CastCase.l2i sz si =>
+            match v with
+            | CC.Val.Vlong n =>
+              some
+                (CC.Val.Vint
+                  (match sz, si with
+                  | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 (CC.Integers.Int.repr n.unsigned)
+                  | CC.IntSize.I8, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 255#32
+                  | CC.IntSize.I16, CC.Signedness.Signed =>
+                    CC.Integers.Int.sign_ext 16 (CC.Integers.Int.repr n.unsigned)
+                  | CC.IntSize.I16, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 65535#32
+                  | CC.IntSize.I32, x => CC.Integers.Int.repr n.unsigned
+                  | CC.IntSize.IBool, x =>
+                    if (CC.Integers.Int.repr n.unsigned).eq CC.Integers.Int.zero = true then CC.Integers.Int.zero
+                    else CC.Integers.Int.one))
+            | x => none
+          | CC.Cop.CastCase.l2f si1 =>
+            match v with
+            | CC.Val.Vlong i => some (CC.Val.Vfloat (CC.Cop.castLongFloat si1 i))
+            | x => none
+          | CC.Cop.CastCase.l2s si1 =>
+            match v with
+            | CC.Val.Vlong i => some (CC.Val.Vsingle (CC.Cop.castLongSingle si1 i))
+            | x => none
+          | CC.Cop.CastCase.f2l si2 =>
+            match v with
+            | CC.Val.Vfloat f =>
+              match CC.Cop.castFloatLong si2 f with
+              | some n => some (CC.Val.Vlong n)
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.s2l si2 =>
+            match v with
+            | CC.Val.Vsingle f =>
+              match CC.Cop.castSingleLong si2 f with
+              | some n => some (CC.Val.Vlong n)
+              | none => none
+            | x => none
+          | CC.Cop.CastCase.struct id1 id2 =>
+            match v with
+            | CC.Val.Vptr b ofs => if id1 = id2 then some v else none
+            | x => none
+          | CC.Cop.CastCase.union id1 id2 =>
+            match v with
+            | CC.Val.Vptr b ofs => if id1 = id2 then some v else none
+            | x => none
+          | CC.Cop.CastCase.void => some v
+          | CC.Cop.CastCase.default => none with
+        | some v' =>
+          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+          | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+          | none => none
+        | none => none
+      | none => none
+    | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+      match CC.doEvalExpr ge e le m a with
+      | some v =>
+        match
+          CC.Cop.semSwitchArg v
+            (match a with
+            | CC.Expr.Econst_int n ty => ty
+            | CC.Expr.Econst_float n ty => ty
+            | CC.Expr.Econst_single n ty => ty
+            | CC.Expr.Econst_long n ty => ty
+            | CC.Expr.Evar id ty => ty
+            | CC.Expr.Etempvar id ty => ty
+            | a.Ederef ty => ty
+            | a.Eaddrof ty => ty
+            | CC.Expr.Eunop op a ty => ty
+            | CC.Expr.Ebinop op a1 a2 ty => ty
+            | a.Ecast ty => ty
+            | a.Efield f ty => ty
+            | CC.Expr.Esizeof t1 ty => ty
+            | CC.Expr.Ealignof t1 ty => ty) with
+        | some n => some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+        | none => none
+      | none => none
+    | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+    | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+      match CC.findLabel lbl f.fn_body (CC.callCont k) with
+      | some (s', k') => some ([], CC.State.State f s' k' e le m)
+      | none => none
+    | CC.State.State f CC.Stmt.Sskip k e le m =>
+      match k with
+      | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+      | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+      | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+      | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+      | CC.Cont.Kstop =>
+        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+        | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+        | none => none
+      | CC.Cont.Kcall optid f' e' le' k' =>
+        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+        | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+        | none => none
+    | CC.State.State f CC.Stmt.Sbreak k e le m =>
+      match k with
+      | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+      | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+      | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+      | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+      | x => none
+    | CC.State.State f CC.Stmt.Scontinue k e le m =>
+      match k with
+      | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+      | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+      | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+      | x => none
+    | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+      match CC.doFunctionEntry2 ge f vargs m with
+      | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+      | none => none
+    | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+      match CC.doExternalCall ef vargs m with
+      | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+      | none => none
+    | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+      some
+        ([],
+          CC.State.State f CC.Stmt.Sskip k e
+            (match optid with
+            | none => le
+            | some id => CC.PTree.set id v le)
+            m)
+    | CC.State.Returnstate res k m => none with
+  | ⋯ => False
+  | ⋯ =>
+    (match mid with
+      | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyl el) k e le m => False
+      | CC.State.Callstate (CC.FunDef.External ef targs tres cc) args k m => False
+      | x => True) ∧
+      match
+        match mid with
+        | ⋯ =>
+          match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+          | some (loc, ofs, bf), some v2 =>
+            match
+              match
+                match
+                  match a1 with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty,
+                  match a2 with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty with
+                | CC.Ty.Tvoid, x => CC.Cop.CastCase.void
+                | CC.Ty.Tint sz2 si2 a, CC.Ty.Tint sz sg a_1 =>
+                  match sz2 with
+                  | CC.IntSize.IBool => CC.Cop.CastCase.i2bool
+                  | CC.IntSize.I32 => CC.Cop.CastCase.i2i sz2 si2
+                  | x => CC.Cop.CastCase.i2i sz2 si2
+                | CC.Ty.Tint sz2 si2 a, CC.Ty.Tlong sg a_1 =>
+                  if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 =>
+                  if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.f2bool else CC.Cop.CastCase.f2i sz2 si2
+                | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 =>
+                  if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.s2bool else CC.Cop.CastCase.s2i sz2 si2
+                | CC.Ty.Tint sz2 si2 a, t.Tpointer a_1 =>
+                  if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                | CC.Ty.Tint sz2 si2 a, t.Tarray sz a_1 =>
+                  if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfunction targs tres cc =>
+                  if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                | CC.Ty.Tlong sg a, CC.Ty.Tlong sg_1 a_1 => CC.Cop.CastCase.pointer
+                | CC.Ty.Tlong sg a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2l si1
+                | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2l si2
+                | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2l si2
+                | CC.Ty.Tlong si2 a, t.Tpointer a_1 => CC.Cop.CastCase.pointer
+                | CC.Ty.Tlong si2 a, t.Tarray sz a_1 => CC.Cop.CastCase.pointer
+                | CC.Ty.Tlong si2 a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+                | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2f si1
+                | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2s si1
+                | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2f si1
+                | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2s si1
+                | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2f
+                | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2s
+                | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2f
+                | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2s
+                | t.Tpointer a, CC.Ty.Tint sz si a_1 => CC.Cop.CastCase.i2l si
+                | t.Tpointer a, CC.Ty.Tlong sg a_1 => CC.Cop.CastCase.pointer
+                | t.Tpointer a, t_1.Tpointer a_1 => CC.Cop.CastCase.pointer
+                | t.Tpointer a, t_1.Tarray sz a_1 => CC.Cop.CastCase.pointer
+                | t.Tpointer a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+                | CC.Ty.Tstruct id2 a, CC.Ty.Tstruct id1 a_1 => CC.Cop.CastCase.struct id1 id2
+                | CC.Ty.Tunion id2 a, CC.Ty.Tunion id1 a_1 => CC.Cop.CastCase.union id1 id2
+                | x, x_1 => CC.Cop.CastCase.default with
+              | CC.Cop.CastCase.pointer =>
+                match v2 with
+                | CC.Val.Vptr b ofs => some v2
+                | CC.Val.Vint n => none
+                | CC.Val.Vlong n => some v2
+                | x => none
+              | CC.Cop.CastCase.i2i sz2 si2 =>
+                match v2 with
+                | CC.Val.Vint i =>
+                  some
+                    (CC.Val.Vint
+                      (match sz2, si2 with
+                      | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                      | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                      | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                      | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                      | CC.IntSize.I32, x => i
+                      | CC.IntSize.IBool, x =>
+                        if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                | x => none
+              | CC.Cop.CastCase.f2f =>
+                match v2 with
+                | CC.Val.Vfloat f => some (CC.Val.Vfloat f)
+                | x => none
+              | CC.Cop.CastCase.s2s =>
+                match v2 with
+                | CC.Val.Vsingle f => some (CC.Val.Vsingle f)
+                | x => none
+              | CC.Cop.CastCase.s2f =>
+                match v2 with
+                | CC.Val.Vsingle f => some (CC.Val.Vfloat (CC.Floats.Float.ofSingle f))
+                | x => none
+              | CC.Cop.CastCase.f2s =>
+                match v2 with
+                | CC.Val.Vfloat f => some (CC.Val.Vsingle f.toSingle)
+                | x => none
+              | CC.Cop.CastCase.i2f si1 =>
+                match v2 with
+                | CC.Val.Vint i => some (CC.Val.Vfloat (CC.Cop.castIntFloat si1 i))
+                | x => none
+              | CC.Cop.CastCase.i2s si1 =>
+                match v2 with
+                | CC.Val.Vint i => some (CC.Val.Vsingle (CC.Cop.castIntSingle si1 i))
+                | x => none
+              | CC.Cop.CastCase.f2i sz2 si2 =>
+                match v2 with
+                | CC.Val.Vfloat f =>
+                  match CC.Cop.castFloatInt si2 f with
+                  | some i =>
+                    some
+                      (CC.Val.Vint
+                        (match sz2, si2 with
+                        | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                        | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                        | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                        | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                        | CC.IntSize.I32, x => i
+                        | CC.IntSize.IBool, x =>
+                          if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                  | none => none
+                | x => none
+              | CC.Cop.CastCase.s2i sz2 si2 =>
+                match v2 with
+                | CC.Val.Vsingle f =>
+                  match CC.Cop.castSingleInt si2 f with
+                  | some i =>
+                    some
+                      (CC.Val.Vint
+                        (match sz2, si2 with
+                        | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                        | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                        | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                        | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                        | CC.IntSize.I32, x => i
+                        | CC.IntSize.IBool, x =>
+                          if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                  | none => none
+                | x => none
+              | CC.Cop.CastCase.i2bool =>
+                match v2 with
+                | CC.Val.Vint n =>
+                  some
+                    (CC.Val.Vint
+                      (if n.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                | CC.Val.Vptr b ofs => none
+                | x => none
+              | CC.Cop.CastCase.l2bool =>
+                match v2 with
+                | CC.Val.Vlong n =>
+                  some
+                    (CC.Val.Vint
+                      (if n.eq CC.Integers.Int64.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                | CC.Val.Vptr b ofs => if m.weakValidPointer b ofs.unsigned = true then some CC.Val.Vone else none
+                | x => none
+              | CC.Cop.CastCase.f2bool =>
+                match v2 with
+                | CC.Val.Vfloat f =>
+                  some
+                    (CC.Val.Vint
+                      (if CC.Floats.Float.cmp CC.Comparison.Ceq f CC.Floats.Float.zero = true then CC.Integers.Int.zero
+                      else CC.Integers.Int.one))
+                | x => none
+              | CC.Cop.CastCase.s2bool =>
+                match v2 with
+                | CC.Val.Vsingle f =>
+                  some
+                    (CC.Val.Vint
+                      (if CC.Floats.Float32.cmp CC.Comparison.Ceq f CC.Floats.Float32.zero = true then
+                        CC.Integers.Int.zero
+                      else CC.Integers.Int.one))
+                | x => none
+              | CC.Cop.CastCase.l2l =>
+                match v2 with
+                | CC.Val.Vlong n => some (CC.Val.Vlong n)
+                | x => none
+              | CC.Cop.CastCase.i2l si =>
+                match v2 with
+                | CC.Val.Vint n => some (CC.Val.Vlong (CC.Cop.castIntLong si n))
+                | x => none
+              | CC.Cop.CastCase.l2i sz si =>
+                match v2 with
+                | CC.Val.Vlong n =>
+                  some
+                    (CC.Val.Vint
+                      (match sz, si with
+                      | CC.IntSize.I8, CC.Signedness.Signed =>
+                        CC.Integers.Int.sign_ext 8 (CC.Integers.Int.repr n.unsigned)
+                      | CC.IntSize.I8, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 255#32
+                      | CC.IntSize.I16, CC.Signedness.Signed =>
+                        CC.Integers.Int.sign_ext 16 (CC.Integers.Int.repr n.unsigned)
+                      | CC.IntSize.I16, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 65535#32
+                      | CC.IntSize.I32, x => CC.Integers.Int.repr n.unsigned
+                      | CC.IntSize.IBool, x =>
+                        if (CC.Integers.Int.repr n.unsigned).eq CC.Integers.Int.zero = true then CC.Integers.Int.zero
+                        else CC.Integers.Int.one))
+                | x => none
+              | CC.Cop.CastCase.l2f si1 =>
+                match v2 with
+                | CC.Val.Vlong i => some (CC.Val.Vfloat (CC.Cop.castLongFloat si1 i))
+                | x => none
+              | CC.Cop.CastCase.l2s si1 =>
+                match v2 with
+                | CC.Val.Vlong i => some (CC.Val.Vsingle (CC.Cop.castLongSingle si1 i))
+                | x => none
+              | CC.Cop.CastCase.f2l si2 =>
+                match v2 with
+                | CC.Val.Vfloat f =>
+                  match CC.Cop.castFloatLong si2 f with
+                  | some n => some (CC.Val.Vlong n)
+                  | none => none
+                | x => none
+              | CC.Cop.CastCase.s2l si2 =>
+                match v2 with
+                | CC.Val.Vsingle f =>
+                  match CC.Cop.castSingleLong si2 f with
+                  | some n => some (CC.Val.Vlong n)
+                  | none => none
+                | x => none
+              | CC.Cop.CastCase.struct id1 id2 =>
+                match v2 with
+                | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+                | x => none
+              | CC.Cop.CastCase.union id1 id2 =>
+                match v2 with
+                | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+                | x => none
+              | CC.Cop.CastCase.void => some v2
+              | CC.Cop.CastCase.default => none with
+            | some v =>
+              match
+                CC.doAssignLoc ge.genv_cenv
+                  (match a1 with
+                  | CC.Expr.Econst_int n ty => ty
+                  | CC.Expr.Econst_float n ty => ty
+                  | CC.Expr.Econst_single n ty => ty
+                  | CC.Expr.Econst_long n ty => ty
+                  | CC.Expr.Evar id ty => ty
+                  | CC.Expr.Etempvar id ty => ty
+                  | a.Ederef ty => ty
+                  | a.Eaddrof ty => ty
+                  | CC.Expr.Eunop op a ty => ty
+                  | CC.Expr.Ebinop op a1 a2 ty => ty
+                  | a.Ecast ty => ty
+                  | a.Efield f ty => ty
+                  | CC.Expr.Esizeof t1 ty => ty
+                  | CC.Expr.Ealignof t1 ty => ty)
+                  m loc ofs bf v with
+              | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+              | none => none
+            | none => none
+          | x, x_1 => none
+        | ⋯ =>
+          match CC.doEvalExpr ge e le m a with
+          | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+          | none => none
+        | ⋯ =>
+          match
+            CC.Cop.classifyFun
+              (match a with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty) with
+          | CC.Cop.FunCase.f tyargs tyres cconv =>
+            match CC.doEvalExpr ge e le m a with
+            | some vf =>
+              match CC.doEvalExprlist ge e le m al tyargs with
+              | some vargs =>
+                match ge.genv_genv.findFunct vf with
+                | some fd =>
+                  if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                    some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                  else none
+                | none => none
+              | none => none
+            | none => none
+          | CC.Cop.FunCase.default => none
+        | ⋯ =>
+          match CC.doEvalExprlist ge e le m al tyargs with
+          | some vargs =>
+            match CC.doExternalCall ef vargs m with
+            | some (t, vres, m') =>
+              some
+                (t,
+                  CC.State.State f CC.Stmt.Sskip k e
+                    (match optid with
+                    | none => le
+                    | some id => CC.PTree.set id vres le)
+                    m')
+            | none => none
+          | none => none
+        | ⋯ => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+        | ⋯ =>
+          match CC.doEvalExpr ge e le m a with
+          | ⋯ =>
+            match
+              CC.Cop.boolVal v1
+                (match a with
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯
+                | ⋯ => ⋯)
+                ⋯ with
+            | ⋯ => ⋯
+            | ⋯ => ⋯
+          | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯
+        | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯
+
+case exec
+memory : CC.Mem
+le : CC.TempEnv
+k : CC.Cont
+⊢ (match
+      match CC.State.Returnstate (CC.Val.Vint 8#32) (widthCont le k) memory with
+      | CC.State.State f (CC.Stmt.Sassign a1 a2) k e le m =>
+        match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+        | some (loc, ofs, bf), some v2 =>
+          match
+            match
+              match
+                match a1 with
+                | CC.Expr.Econst_int n ty => ty
+                | CC.Expr.Econst_float n ty => ty
+                | CC.Expr.Econst_single n ty => ty
+                | CC.Expr.Econst_long n ty => ty
+                | CC.Expr.Evar id ty => ty
+                | CC.Expr.Etempvar id ty => ty
+                | a.Ederef ty => ty
+                | a.Eaddrof ty => ty
+                | CC.Expr.Eunop op a ty => ty
+                | CC.Expr.Ebinop op a1 a2 ty => ty
+                | a.Ecast ty => ty
+                | a.Efield f ty => ty
+                | CC.Expr.Esizeof t1 ty => ty
+                | CC.Expr.Ealignof t1 ty => ty,
+                match a2 with
+                | CC.Expr.Econst_int n ty => ty
+                | CC.Expr.Econst_float n ty => ty
+                | CC.Expr.Econst_single n ty => ty
+                | CC.Expr.Econst_long n ty => ty
+                | CC.Expr.Evar id ty => ty
+                | CC.Expr.Etempvar id ty => ty
+                | a.Ederef ty => ty
+                | a.Eaddrof ty => ty
+                | CC.Expr.Eunop op a ty => ty
+                | CC.Expr.Ebinop op a1 a2 ty => ty
+                | a.Ecast ty => ty
+                | a.Efield f ty => ty
+                | CC.Expr.Esizeof t1 ty => ty
+                | CC.Expr.Ealignof t1 ty => ty with
+              | CC.Ty.Tvoid, x => CC.Cop.CastCase.void
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tint sz sg a_1 =>
+                match sz2 with
+                | CC.IntSize.IBool => CC.Cop.CastCase.i2bool
+                | CC.IntSize.I32 => CC.Cop.CastCase.i2i sz2 si2
+                | x => CC.Cop.CastCase.i2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tlong sg a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.f2bool else CC.Cop.CastCase.f2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.s2bool else CC.Cop.CastCase.s2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, t.Tpointer a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, t.Tarray sz a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfunction targs tres cc =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tlong sg a, CC.Ty.Tlong sg_1 a_1 => CC.Cop.CastCase.pointer
+              | CC.Ty.Tlong sg a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2l si1
+              | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2l si2
+              | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2l si2
+              | CC.Ty.Tlong si2 a, t.Tpointer a_1 => CC.Cop.CastCase.pointer
+              | CC.Ty.Tlong si2 a, t.Tarray sz a_1 => CC.Cop.CastCase.pointer
+              | CC.Ty.Tlong si2 a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2f si1
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2s si1
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2f si1
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2s si1
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2f
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2s
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2f
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2s
+              | t.Tpointer a, CC.Ty.Tint sz si a_1 => CC.Cop.CastCase.i2l si
+              | t.Tpointer a, CC.Ty.Tlong sg a_1 => CC.Cop.CastCase.pointer
+              | t.Tpointer a, t_1.Tpointer a_1 => CC.Cop.CastCase.pointer
+              | t.Tpointer a, t_1.Tarray sz a_1 => CC.Cop.CastCase.pointer
+              | t.Tpointer a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+              | CC.Ty.Tstruct id2 a, CC.Ty.Tstruct id1 a_1 => CC.Cop.CastCase.struct id1 id2
+              | CC.Ty.Tunion id2 a, CC.Ty.Tunion id1 a_1 => CC.Cop.CastCase.union id1 id2
+              | x, x_1 => CC.Cop.CastCase.default with
+            | CC.Cop.CastCase.pointer =>
+              match v2 with
+              | CC.Val.Vptr b ofs => some v2
+              | CC.Val.Vint n => none
+              | CC.Val.Vlong n => some v2
+              | x => none
+            | CC.Cop.CastCase.i2i sz2 si2 =>
+              match v2 with
+              | CC.Val.Vint i =>
+                some
+                  (CC.Val.Vint
+                    (match sz2, si2 with
+                    | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                    | CC.IntSize.I32, x => i
+                    | CC.IntSize.IBool, x =>
+                      if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.f2f =>
+              match v2 with
+              | CC.Val.Vfloat f => some (CC.Val.Vfloat f)
+              | x => none
+            | CC.Cop.CastCase.s2s =>
+              match v2 with
+              | CC.Val.Vsingle f => some (CC.Val.Vsingle f)
+              | x => none
+            | CC.Cop.CastCase.s2f =>
+              match v2 with
+              | CC.Val.Vsingle f => some (CC.Val.Vfloat (CC.Floats.Float.ofSingle f))
+              | x => none
+            | CC.Cop.CastCase.f2s =>
+              match v2 with
+              | CC.Val.Vfloat f => some (CC.Val.Vsingle f.toSingle)
+              | x => none
+            | CC.Cop.CastCase.i2f si1 =>
+              match v2 with
+              | CC.Val.Vint i => some (CC.Val.Vfloat (CC.Cop.castIntFloat si1 i))
+              | x => none
+            | CC.Cop.CastCase.i2s si1 =>
+              match v2 with
+              | CC.Val.Vint i => some (CC.Val.Vsingle (CC.Cop.castIntSingle si1 i))
+              | x => none
+            | CC.Cop.CastCase.f2i sz2 si2 =>
+              match v2 with
+              | CC.Val.Vfloat f =>
+                match CC.Cop.castFloatInt si2 f with
+                | some i =>
+                  some
+                    (CC.Val.Vint
+                      (match sz2, si2 with
+                      | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                      | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                      | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                      | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                      | CC.IntSize.I32, x => i
+                      | CC.IntSize.IBool, x =>
+                        if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.s2i sz2 si2 =>
+              match v2 with
+              | CC.Val.Vsingle f =>
+                match CC.Cop.castSingleInt si2 f with
+                | some i =>
+                  some
+                    (CC.Val.Vint
+                      (match sz2, si2 with
+                      | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                      | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                      | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                      | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                      | CC.IntSize.I32, x => i
+                      | CC.IntSize.IBool, x =>
+                        if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.i2bool =>
+              match v2 with
+              | CC.Val.Vint n =>
+                some
+                  (CC.Val.Vint (if n.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | CC.Val.Vptr b ofs => none
+              | x => none
+            | CC.Cop.CastCase.l2bool =>
+              match v2 with
+              | CC.Val.Vlong n =>
+                some
+                  (CC.Val.Vint
+                    (if n.eq CC.Integers.Int64.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | CC.Val.Vptr b ofs => if m.weakValidPointer b ofs.unsigned = true then some CC.Val.Vone else none
+              | x => none
+            | CC.Cop.CastCase.f2bool =>
+              match v2 with
+              | CC.Val.Vfloat f =>
+                some
+                  (CC.Val.Vint
+                    (if CC.Floats.Float.cmp CC.Comparison.Ceq f CC.Floats.Float.zero = true then CC.Integers.Int.zero
+                    else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.s2bool =>
+              match v2 with
+              | CC.Val.Vsingle f =>
+                some
+                  (CC.Val.Vint
+                    (if CC.Floats.Float32.cmp CC.Comparison.Ceq f CC.Floats.Float32.zero = true then
+                      CC.Integers.Int.zero
+                    else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.l2l =>
+              match v2 with
+              | CC.Val.Vlong n => some (CC.Val.Vlong n)
+              | x => none
+            | CC.Cop.CastCase.i2l si =>
+              match v2 with
+              | CC.Val.Vint n => some (CC.Val.Vlong (CC.Cop.castIntLong si n))
+              | x => none
+            | CC.Cop.CastCase.l2i sz si =>
+              match v2 with
+              | CC.Val.Vlong n =>
+                some
+                  (CC.Val.Vint
+                    (match sz, si with
+                    | CC.IntSize.I8, CC.Signedness.Signed =>
+                      CC.Integers.Int.sign_ext 8 (CC.Integers.Int.repr n.unsigned)
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed =>
+                      CC.Integers.Int.sign_ext 16 (CC.Integers.Int.repr n.unsigned)
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 65535#32
+                    | CC.IntSize.I32, x => CC.Integers.Int.repr n.unsigned
+                    | CC.IntSize.IBool, x =>
+                      if (CC.Integers.Int.repr n.unsigned).eq CC.Integers.Int.zero = true then CC.Integers.Int.zero
+                      else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.l2f si1 =>
+              match v2 with
+              | CC.Val.Vlong i => some (CC.Val.Vfloat (CC.Cop.castLongFloat si1 i))
+              | x => none
+            | CC.Cop.CastCase.l2s si1 =>
+              match v2 with
+              | CC.Val.Vlong i => some (CC.Val.Vsingle (CC.Cop.castLongSingle si1 i))
+              | x => none
+            | CC.Cop.CastCase.f2l si2 =>
+              match v2 with
+              | CC.Val.Vfloat f =>
+                match CC.Cop.castFloatLong si2 f with
+                | some n => some (CC.Val.Vlong n)
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.s2l si2 =>
+              match v2 with
+              | CC.Val.Vsingle f =>
+                match CC.Cop.castSingleLong si2 f with
+                | some n => some (CC.Val.Vlong n)
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.struct id1 id2 =>
+              match v2 with
+              | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+              | x => none
+            | CC.Cop.CastCase.union id1 id2 =>
+              match v2 with
+              | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+              | x => none
+            | CC.Cop.CastCase.void => some v2
+            | CC.Cop.CastCase.default => none with
+          | some v =>
+            match
+              CC.doAssignLoc ge.genv_cenv
+                (match a1 with
+                | CC.Expr.Econst_int n ty => ty
+                | CC.Expr.Econst_float n ty => ty
+                | CC.Expr.Econst_single n ty => ty
+                | CC.Expr.Econst_long n ty => ty
+                | CC.Expr.Evar id ty => ty
+                | CC.Expr.Etempvar id ty => ty
+                | a.Ederef ty => ty
+                | a.Eaddrof ty => ty
+                | CC.Expr.Eunop op a ty => ty
+                | CC.Expr.Ebinop op a1 a2 ty => ty
+                | a.Ecast ty => ty
+                | a.Efield f ty => ty
+                | CC.Expr.Esizeof t1 ty => ty
+                | CC.Expr.Ealignof t1 ty => ty)
+                m loc ofs bf v with
+            | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+            | none => none
+          | none => none
+        | x, x_1 => none
+      | CC.State.State f (CC.Stmt.Sset id a) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+        | none => none
+      | CC.State.State f (CC.Stmt.Scall optid a al) k e le m =>
+        match
+          CC.Cop.classifyFun
+            (match a with
+            | CC.Expr.Econst_int n ty => ty
+            | CC.Expr.Econst_float n ty => ty
+            | CC.Expr.Econst_single n ty => ty
+            | CC.Expr.Econst_long n ty => ty
+            | CC.Expr.Evar id ty => ty
+            | CC.Expr.Etempvar id ty => ty
+            | a.Ederef ty => ty
+            | a.Eaddrof ty => ty
+            | CC.Expr.Eunop op a ty => ty
+            | CC.Expr.Ebinop op a1 a2 ty => ty
+            | a.Ecast ty => ty
+            | a.Efield f ty => ty
+            | CC.Expr.Esizeof t1 ty => ty
+            | CC.Expr.Ealignof t1 ty => ty) with
+        | CC.Cop.FunCase.f tyargs tyres cconv =>
+          match CC.doEvalExpr ge e le m a with
+          | some vf =>
+            match CC.doEvalExprlist ge e le m al tyargs with
+            | some vargs =>
+              match ge.genv_genv.findFunct vf with
+              | some fd =>
+                if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                  some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                else none
+              | none => none
+            | none => none
+          | none => none
+        | CC.Cop.FunCase.default => none
+      | CC.State.State f (CC.Stmt.Sbuiltin optid ef tyargs al) k e le m =>
+        match CC.doEvalExprlist ge e le m al tyargs with
+        | some vargs =>
+          match CC.doExternalCall ef vargs m with
+          | some (t, vres, m') =>
+            some
+              (t,
+                CC.State.State f CC.Stmt.Sskip k e
+                  (match optid with
+                  | none => le
+                  | some id => CC.PTree.set id vres le)
+                  m')
+          | none => none
+        | none => none
+      | CC.State.State f (s1.Ssequence s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+      | CC.State.State f (CC.Stmt.Sifthenelse a s1 s2) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v1 =>
+          match
+            CC.Cop.boolVal v1
+              (match a with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty)
+              m with
+          | some b => some ([], CC.State.State f (if b = true then s1 else s2) k e le m)
+          | none => none
+        | none => none
+      | CC.State.State f (s1.Sloop s2) k e le m => some ([], CC.State.State f s1 (CC.Cont.Kloop1 s1 s2 k) e le m)
+      | CC.State.State f (CC.Stmt.Sreturn none) k e le m =>
+        match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+        | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.callCont k) m')
+        | none => none
+      | CC.State.State f (CC.Stmt.Sreturn (some a)) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v =>
+          match
+            match
+              match f.fn_return,
+                match a with
+                | CC.Expr.Econst_int n ty => ty
+                | CC.Expr.Econst_float n ty => ty
+                | CC.Expr.Econst_single n ty => ty
+                | CC.Expr.Econst_long n ty => ty
+                | CC.Expr.Evar id ty => ty
+                | CC.Expr.Etempvar id ty => ty
+                | a.Ederef ty => ty
+                | a.Eaddrof ty => ty
+                | CC.Expr.Eunop op a ty => ty
+                | CC.Expr.Ebinop op a1 a2 ty => ty
+                | a.Ecast ty => ty
+                | a.Efield f ty => ty
+                | CC.Expr.Esizeof t1 ty => ty
+                | CC.Expr.Ealignof t1 ty => ty with
+              | CC.Ty.Tvoid, x => CC.Cop.CastCase.void
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tint sz sg a_1 =>
+                match sz2 with
+                | CC.IntSize.IBool => CC.Cop.CastCase.i2bool
+                | CC.IntSize.I32 => CC.Cop.CastCase.i2i sz2 si2
+                | x => CC.Cop.CastCase.i2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tlong sg a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.f2bool else CC.Cop.CastCase.f2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.s2bool else CC.Cop.CastCase.s2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, t.Tpointer a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, t.Tarray sz a_1 =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfunction targs tres cc =>
+                if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+              | CC.Ty.Tlong sg a, CC.Ty.Tlong sg_1 a_1 => CC.Cop.CastCase.pointer
+              | CC.Ty.Tlong sg a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2l si1
+              | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2l si2
+              | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2l si2
+              | CC.Ty.Tlong si2 a, t.Tpointer a_1 => CC.Cop.CastCase.pointer
+              | CC.Ty.Tlong si2 a, t.Tarray sz a_1 => CC.Cop.CastCase.pointer
+              | CC.Ty.Tlong si2 a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2f si1
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2s si1
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2f si1
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2s si1
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2f
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2s
+              | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2f
+              | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2s
+              | t.Tpointer a, CC.Ty.Tint sz si a_1 => CC.Cop.CastCase.i2l si
+              | t.Tpointer a, CC.Ty.Tlong sg a_1 => CC.Cop.CastCase.pointer
+              | t.Tpointer a, t_1.Tpointer a_1 => CC.Cop.CastCase.pointer
+              | t.Tpointer a, t_1.Tarray sz a_1 => CC.Cop.CastCase.pointer
+              | t.Tpointer a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+              | CC.Ty.Tstruct id2 a, CC.Ty.Tstruct id1 a_1 => CC.Cop.CastCase.struct id1 id2
+              | CC.Ty.Tunion id2 a, CC.Ty.Tunion id1 a_1 => CC.Cop.CastCase.union id1 id2
+              | x, x_1 => CC.Cop.CastCase.default with
+            | CC.Cop.CastCase.pointer =>
+              match v with
+              | CC.Val.Vptr b ofs => some v
+              | CC.Val.Vint n => none
+              | CC.Val.Vlong n => some v
+              | x => none
+            | CC.Cop.CastCase.i2i sz2 si2 =>
+              match v with
+              | CC.Val.Vint i =>
+                some
+                  (CC.Val.Vint
+                    (match sz2, si2 with
+                    | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                    | CC.IntSize.I32, x => i
+                    | CC.IntSize.IBool, x =>
+                      if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.f2f =>
+              match v with
+              | CC.Val.Vfloat f => some (CC.Val.Vfloat f)
+              | x => none
+            | CC.Cop.CastCase.s2s =>
+              match v with
+              | CC.Val.Vsingle f => some (CC.Val.Vsingle f)
+              | x => none
+            | CC.Cop.CastCase.s2f =>
+              match v with
+              | CC.Val.Vsingle f => some (CC.Val.Vfloat (CC.Floats.Float.ofSingle f))
+              | x => none
+            | CC.Cop.CastCase.f2s =>
+              match v with
+              | CC.Val.Vfloat f => some (CC.Val.Vsingle f.toSingle)
+              | x => none
+            | CC.Cop.CastCase.i2f si1 =>
+              match v with
+              | CC.Val.Vint i => some (CC.Val.Vfloat (CC.Cop.castIntFloat si1 i))
+              | x => none
+            | CC.Cop.CastCase.i2s si1 =>
+              match v with
+              | CC.Val.Vint i => some (CC.Val.Vsingle (CC.Cop.castIntSingle si1 i))
+              | x => none
+            | CC.Cop.CastCase.f2i sz2 si2 =>
+              match v with
+              | CC.Val.Vfloat f =>
+                match CC.Cop.castFloatInt si2 f with
+                | some i =>
+                  some
+                    (CC.Val.Vint
+                      (match sz2, si2 with
+                      | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                      | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                      | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                      | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                      | CC.IntSize.I32, x => i
+                      | CC.IntSize.IBool, x =>
+                        if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.s2i sz2 si2 =>
+              match v with
+              | CC.Val.Vsingle f =>
+                match CC.Cop.castSingleInt si2 f with
+                | some i =>
+                  some
+                    (CC.Val.Vint
+                      (match sz2, si2 with
+                      | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                      | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                      | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                      | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                      | CC.IntSize.I32, x => i
+                      | CC.IntSize.IBool, x =>
+                        if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.i2bool =>
+              match v with
+              | CC.Val.Vint n =>
+                some
+                  (CC.Val.Vint (if n.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | CC.Val.Vptr b ofs => none
+              | x => none
+            | CC.Cop.CastCase.l2bool =>
+              match v with
+              | CC.Val.Vlong n =>
+                some
+                  (CC.Val.Vint
+                    (if n.eq CC.Integers.Int64.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+              | CC.Val.Vptr b ofs => if m.weakValidPointer b ofs.unsigned = true then some CC.Val.Vone else none
+              | x => none
+            | CC.Cop.CastCase.f2bool =>
+              match v with
+              | CC.Val.Vfloat f =>
+                some
+                  (CC.Val.Vint
+                    (if CC.Floats.Float.cmp CC.Comparison.Ceq f CC.Floats.Float.zero = true then CC.Integers.Int.zero
+                    else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.s2bool =>
+              match v with
+              | CC.Val.Vsingle f =>
+                some
+                  (CC.Val.Vint
+                    (if CC.Floats.Float32.cmp CC.Comparison.Ceq f CC.Floats.Float32.zero = true then
+                      CC.Integers.Int.zero
+                    else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.l2l =>
+              match v with
+              | CC.Val.Vlong n => some (CC.Val.Vlong n)
+              | x => none
+            | CC.Cop.CastCase.i2l si =>
+              match v with
+              | CC.Val.Vint n => some (CC.Val.Vlong (CC.Cop.castIntLong si n))
+              | x => none
+            | CC.Cop.CastCase.l2i sz si =>
+              match v with
+              | CC.Val.Vlong n =>
+                some
+                  (CC.Val.Vint
+                    (match sz, si with
+                    | CC.IntSize.I8, CC.Signedness.Signed =>
+                      CC.Integers.Int.sign_ext 8 (CC.Integers.Int.repr n.unsigned)
+                    | CC.IntSize.I8, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 255#32
+                    | CC.IntSize.I16, CC.Signedness.Signed =>
+                      CC.Integers.Int.sign_ext 16 (CC.Integers.Int.repr n.unsigned)
+                    | CC.IntSize.I16, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 65535#32
+                    | CC.IntSize.I32, x => CC.Integers.Int.repr n.unsigned
+                    | CC.IntSize.IBool, x =>
+                      if (CC.Integers.Int.repr n.unsigned).eq CC.Integers.Int.zero = true then CC.Integers.Int.zero
+                      else CC.Integers.Int.one))
+              | x => none
+            | CC.Cop.CastCase.l2f si1 =>
+              match v with
+              | CC.Val.Vlong i => some (CC.Val.Vfloat (CC.Cop.castLongFloat si1 i))
+              | x => none
+            | CC.Cop.CastCase.l2s si1 =>
+              match v with
+              | CC.Val.Vlong i => some (CC.Val.Vsingle (CC.Cop.castLongSingle si1 i))
+              | x => none
+            | CC.Cop.CastCase.f2l si2 =>
+              match v with
+              | CC.Val.Vfloat f =>
+                match CC.Cop.castFloatLong si2 f with
+                | some n => some (CC.Val.Vlong n)
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.s2l si2 =>
+              match v with
+              | CC.Val.Vsingle f =>
+                match CC.Cop.castSingleLong si2 f with
+                | some n => some (CC.Val.Vlong n)
+                | none => none
+              | x => none
+            | CC.Cop.CastCase.struct id1 id2 =>
+              match v with
+              | CC.Val.Vptr b ofs => if id1 = id2 then some v else none
+              | x => none
+            | CC.Cop.CastCase.union id1 id2 =>
+              match v with
+              | CC.Val.Vptr b ofs => if id1 = id2 then some v else none
+              | x => none
+            | CC.Cop.CastCase.void => some v
+            | CC.Cop.CastCase.default => none with
+          | some v' =>
+            match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+            | some m' => some ([], CC.State.Returnstate v' (CC.callCont k) m')
+            | none => none
+          | none => none
+        | none => none
+      | CC.State.State f (CC.Stmt.Sswitch a sl) k e le m =>
+        match CC.doEvalExpr ge e le m a with
+        | some v =>
+          match
+            CC.Cop.semSwitchArg v
+              (match a with
+              | CC.Expr.Econst_int n ty => ty
+              | CC.Expr.Econst_float n ty => ty
+              | CC.Expr.Econst_single n ty => ty
+              | CC.Expr.Econst_long n ty => ty
+              | CC.Expr.Evar id ty => ty
+              | CC.Expr.Etempvar id ty => ty
+              | a.Ederef ty => ty
+              | a.Eaddrof ty => ty
+              | CC.Expr.Eunop op a ty => ty
+              | CC.Expr.Ebinop op a1 a2 ty => ty
+              | a.Ecast ty => ty
+              | a.Efield f ty => ty
+              | CC.Expr.Esizeof t1 ty => ty
+              | CC.Expr.Ealignof t1 ty => ty) with
+          | some n => some ([], CC.State.State f (CC.seqOfLabeledStatement (CC.selectSwitch n sl)) k.Kswitch e le m)
+          | none => none
+        | none => none
+      | CC.State.State f (CC.Stmt.Slabel lbl s) k e le m => some ([], CC.State.State f s k e le m)
+      | CC.State.State f (CC.Stmt.Sgoto lbl) k e le m =>
+        match CC.findLabel lbl f.fn_body (CC.callCont k) with
+        | some (s', k') => some ([], CC.State.State f s' k' e le m)
+        | none => none
+      | CC.State.State f CC.Stmt.Sskip k e le m =>
+        match k with
+        | CC.Cont.Kseq s k' => some ([], CC.State.State f s k' e le m)
+        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+        | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f (s1.Sloop s2) k' e le m)
+        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | CC.Cont.Kstop =>
+          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+          | some m' => some ([], CC.State.Returnstate CC.Val.Vundef CC.Cont.Kstop m')
+          | none => none
+        | CC.Cont.Kcall optid f' e' le' k' =>
+          match m.freeList (CC.blocksOfEnv ge.genv_cenv e) with
+          | some m' => some ([], CC.State.Returnstate CC.Val.Vundef (CC.Cont.Kcall optid f' e' le' k') m')
+          | none => none
+      | CC.State.State f CC.Stmt.Sbreak k e le m =>
+        match k with
+        | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Sbreak k' e le m)
+        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | CC.Cont.Kloop2 s1 s2 k' => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Sskip k' e le m)
+        | x => none
+      | CC.State.State f CC.Stmt.Scontinue k e le m =>
+        match k with
+        | CC.Cont.Kseq s k' => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+        | CC.Cont.Kloop1 s1 s2 k' => some ([], CC.State.State f s2 (CC.Cont.Kloop2 s1 s2 k') e le m)
+        | k'.Kswitch => some ([], CC.State.State f CC.Stmt.Scontinue k' e le m)
+        | x => none
+      | CC.State.Callstate (CC.FunDef.Internal f) vargs k m =>
+        match CC.doFunctionEntry2 ge f vargs m with
+        | some (e, le, m1) => some ([], CC.State.State f f.fn_body k e le m1)
+        | none => none
+      | CC.State.Callstate (CC.FunDef.External ef targs tres cc) vargs k m =>
+        match CC.doExternalCall ef vargs m with
+        | some (t, vres, m') => some (t, CC.State.Returnstate vres k m')
+        | none => none
+      | CC.State.Returnstate v (CC.Cont.Kcall optid f e le k) m =>
+        some
+          ([],
+            CC.State.State f CC.Stmt.Sskip k e
+              (match optid with
+              | none => le
+              | some id => CC.PTree.set id v le)
+              m)
+      | CC.State.Returnstate res k m => none with
+    | ⋯ => none
+    | ⋯ =>
+      match
+        match
+          match mid with
+          | ⋯ =>
+            match CC.doEvalLvalue ge e le m a1, CC.doEvalExpr ge e le m a2 with
+            | some (loc, ofs, bf), some v2 =>
+              match
+                match
+                  match
+                    match a1 with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty,
+                    match a2 with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty with
+                  | CC.Ty.Tvoid, x => CC.Cop.CastCase.void
+                  | CC.Ty.Tint sz2 si2 a, CC.Ty.Tint sz sg a_1 =>
+                    match sz2 with
+                    | CC.IntSize.IBool => CC.Cop.CastCase.i2bool
+                    | CC.IntSize.I32 => CC.Cop.CastCase.i2i sz2 si2
+                    | x => CC.Cop.CastCase.i2i sz2 si2
+                  | CC.Ty.Tint sz2 si2 a, CC.Ty.Tlong sg a_1 =>
+                    if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                  | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 =>
+                    if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.f2bool else CC.Cop.CastCase.f2i sz2 si2
+                  | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 =>
+                    if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.s2bool else CC.Cop.CastCase.s2i sz2 si2
+                  | CC.Ty.Tint sz2 si2 a, t.Tpointer a_1 =>
+                    if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                  | CC.Ty.Tint sz2 si2 a, t.Tarray sz a_1 =>
+                    if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                  | CC.Ty.Tint sz2 si2 a, CC.Ty.Tfunction targs tres cc =>
+                    if sz2 = CC.IntSize.IBool then CC.Cop.CastCase.l2bool else CC.Cop.CastCase.l2i sz2 si2
+                  | CC.Ty.Tlong sg a, CC.Ty.Tlong sg_1 a_1 => CC.Cop.CastCase.pointer
+                  | CC.Ty.Tlong sg a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2l si1
+                  | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2l si2
+                  | CC.Ty.Tlong si2 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2l si2
+                  | CC.Ty.Tlong si2 a, t.Tpointer a_1 => CC.Cop.CastCase.pointer
+                  | CC.Ty.Tlong si2 a, t.Tarray sz a_1 => CC.Cop.CastCase.pointer
+                  | CC.Ty.Tlong si2 a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+                  | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2f si1
+                  | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tint sz si1 a_1 => CC.Cop.CastCase.i2s si1
+                  | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2f si1
+                  | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tlong si1 a_1 => CC.Cop.CastCase.l2s si1
+                  | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2f
+                  | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2s
+                  | CC.Ty.Tfloat CC.FloatSize.F64 a, CC.Ty.Tfloat CC.FloatSize.F32 a_1 => CC.Cop.CastCase.s2f
+                  | CC.Ty.Tfloat CC.FloatSize.F32 a, CC.Ty.Tfloat CC.FloatSize.F64 a_1 => CC.Cop.CastCase.f2s
+                  | t.Tpointer a, CC.Ty.Tint sz si a_1 => CC.Cop.CastCase.i2l si
+                  | t.Tpointer a, CC.Ty.Tlong sg a_1 => CC.Cop.CastCase.pointer
+                  | t.Tpointer a, t_1.Tpointer a_1 => CC.Cop.CastCase.pointer
+                  | t.Tpointer a, t_1.Tarray sz a_1 => CC.Cop.CastCase.pointer
+                  | t.Tpointer a, CC.Ty.Tfunction targs tres cc => CC.Cop.CastCase.pointer
+                  | CC.Ty.Tstruct id2 a, CC.Ty.Tstruct id1 a_1 => CC.Cop.CastCase.struct id1 id2
+                  | CC.Ty.Tunion id2 a, CC.Ty.Tunion id1 a_1 => CC.Cop.CastCase.union id1 id2
+                  | x, x_1 => CC.Cop.CastCase.default with
+                | CC.Cop.CastCase.pointer =>
+                  match v2 with
+                  | CC.Val.Vptr b ofs => some v2
+                  | CC.Val.Vint n => none
+                  | CC.Val.Vlong n => some v2
+                  | x => none
+                | CC.Cop.CastCase.i2i sz2 si2 =>
+                  match v2 with
+                  | CC.Val.Vint i =>
+                    some
+                      (CC.Val.Vint
+                        (match sz2, si2 with
+                        | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                        | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                        | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                        | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                        | CC.IntSize.I32, x => i
+                        | CC.IntSize.IBool, x =>
+                          if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                  | x => none
+                | CC.Cop.CastCase.f2f =>
+                  match v2 with
+                  | CC.Val.Vfloat f => some (CC.Val.Vfloat f)
+                  | x => none
+                | CC.Cop.CastCase.s2s =>
+                  match v2 with
+                  | CC.Val.Vsingle f => some (CC.Val.Vsingle f)
+                  | x => none
+                | CC.Cop.CastCase.s2f =>
+                  match v2 with
+                  | CC.Val.Vsingle f => some (CC.Val.Vfloat (CC.Floats.Float.ofSingle f))
+                  | x => none
+                | CC.Cop.CastCase.f2s =>
+                  match v2 with
+                  | CC.Val.Vfloat f => some (CC.Val.Vsingle f.toSingle)
+                  | x => none
+                | CC.Cop.CastCase.i2f si1 =>
+                  match v2 with
+                  | CC.Val.Vint i => some (CC.Val.Vfloat (CC.Cop.castIntFloat si1 i))
+                  | x => none
+                | CC.Cop.CastCase.i2s si1 =>
+                  match v2 with
+                  | CC.Val.Vint i => some (CC.Val.Vsingle (CC.Cop.castIntSingle si1 i))
+                  | x => none
+                | CC.Cop.CastCase.f2i sz2 si2 =>
+                  match v2 with
+                  | CC.Val.Vfloat f =>
+                    match CC.Cop.castFloatInt si2 f with
+                    | some i =>
+                      some
+                        (CC.Val.Vint
+                          (match sz2, si2 with
+                          | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                          | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                          | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                          | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                          | CC.IntSize.I32, x => i
+                          | CC.IntSize.IBool, x =>
+                            if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                    | none => none
+                  | x => none
+                | CC.Cop.CastCase.s2i sz2 si2 =>
+                  match v2 with
+                  | CC.Val.Vsingle f =>
+                    match CC.Cop.castSingleInt si2 f with
+                    | some i =>
+                      some
+                        (CC.Val.Vint
+                          (match sz2, si2 with
+                          | CC.IntSize.I8, CC.Signedness.Signed => CC.Integers.Int.sign_ext 8 i
+                          | CC.IntSize.I8, CC.Signedness.Unsigned => i &&& 255#32
+                          | CC.IntSize.I16, CC.Signedness.Signed => CC.Integers.Int.sign_ext 16 i
+                          | CC.IntSize.I16, CC.Signedness.Unsigned => i &&& 65535#32
+                          | CC.IntSize.I32, x => i
+                          | CC.IntSize.IBool, x =>
+                            if i.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                    | none => none
+                  | x => none
+                | CC.Cop.CastCase.i2bool =>
+                  match v2 with
+                  | CC.Val.Vint n =>
+                    some
+                      (CC.Val.Vint
+                        (if n.eq CC.Integers.Int.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                  | CC.Val.Vptr b ofs => none
+                  | x => none
+                | CC.Cop.CastCase.l2bool =>
+                  match v2 with
+                  | CC.Val.Vlong n =>
+                    some
+                      (CC.Val.Vint
+                        (if n.eq CC.Integers.Int64.zero = true then CC.Integers.Int.zero else CC.Integers.Int.one))
+                  | CC.Val.Vptr b ofs => if m.weakValidPointer b ofs.unsigned = true then some CC.Val.Vone else none
+                  | x => none
+                | CC.Cop.CastCase.f2bool =>
+                  match v2 with
+                  | CC.Val.Vfloat f =>
+                    some
+                      (CC.Val.Vint
+                        (if CC.Floats.Float.cmp CC.Comparison.Ceq f CC.Floats.Float.zero = true then
+                          CC.Integers.Int.zero
+                        else CC.Integers.Int.one))
+                  | x => none
+                | CC.Cop.CastCase.s2bool =>
+                  match v2 with
+                  | CC.Val.Vsingle f =>
+                    some
+                      (CC.Val.Vint
+                        (if CC.Floats.Float32.cmp CC.Comparison.Ceq f CC.Floats.Float32.zero = true then
+                          CC.Integers.Int.zero
+                        else CC.Integers.Int.one))
+                  | x => none
+                | CC.Cop.CastCase.l2l =>
+                  match v2 with
+                  | CC.Val.Vlong n => some (CC.Val.Vlong n)
+                  | x => none
+                | CC.Cop.CastCase.i2l si =>
+                  match v2 with
+                  | CC.Val.Vint n => some (CC.Val.Vlong (CC.Cop.castIntLong si n))
+                  | x => none
+                | CC.Cop.CastCase.l2i sz si =>
+                  match v2 with
+                  | CC.Val.Vlong n =>
+                    some
+                      (CC.Val.Vint
+                        (match sz, si with
+                        | CC.IntSize.I8, CC.Signedness.Signed =>
+                          CC.Integers.Int.sign_ext 8 (CC.Integers.Int.repr n.unsigned)
+                        | CC.IntSize.I8, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 255#32
+                        | CC.IntSize.I16, CC.Signedness.Signed =>
+                          CC.Integers.Int.sign_ext 16 (CC.Integers.Int.repr n.unsigned)
+                        | CC.IntSize.I16, CC.Signedness.Unsigned => CC.Integers.Int.repr n.unsigned &&& 65535#32
+                        | CC.IntSize.I32, x => CC.Integers.Int.repr n.unsigned
+                        | CC.IntSize.IBool, x =>
+                          if (CC.Integers.Int.repr n.unsigned).eq CC.Integers.Int.zero = true then CC.Integers.Int.zero
+                          else CC.Integers.Int.one))
+                  | x => none
+                | CC.Cop.CastCase.l2f si1 =>
+                  match v2 with
+                  | CC.Val.Vlong i => some (CC.Val.Vfloat (CC.Cop.castLongFloat si1 i))
+                  | x => none
+                | CC.Cop.CastCase.l2s si1 =>
+                  match v2 with
+                  | CC.Val.Vlong i => some (CC.Val.Vsingle (CC.Cop.castLongSingle si1 i))
+                  | x => none
+                | CC.Cop.CastCase.f2l si2 =>
+                  match v2 with
+                  | CC.Val.Vfloat f =>
+                    match CC.Cop.castFloatLong si2 f with
+                    | some n => some (CC.Val.Vlong n)
+                    | none => none
+                  | x => none
+                | CC.Cop.CastCase.s2l si2 =>
+                  match v2 with
+                  | CC.Val.Vsingle f =>
+                    match CC.Cop.castSingleLong si2 f with
+                    | some n => some (CC.Val.Vlong n)
+                    | none => none
+                  | x => none
+                | CC.Cop.CastCase.struct id1 id2 =>
+                  match v2 with
+                  | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+                  | x => none
+                | CC.Cop.CastCase.union id1 id2 =>
+                  match v2 with
+                  | CC.Val.Vptr b ofs => if id1 = id2 then some v2 else none
+                  | x => none
+                | CC.Cop.CastCase.void => some v2
+                | CC.Cop.CastCase.default => none with
+              | some v =>
+                match
+                  CC.doAssignLoc ge.genv_cenv
+                    (match a1 with
+                    | CC.Expr.Econst_int n ty => ty
+                    | CC.Expr.Econst_float n ty => ty
+                    | CC.Expr.Econst_single n ty => ty
+                    | CC.Expr.Econst_long n ty => ty
+                    | CC.Expr.Evar id ty => ty
+                    | CC.Expr.Etempvar id ty => ty
+                    | a.Ederef ty => ty
+                    | a.Eaddrof ty => ty
+                    | CC.Expr.Eunop op a ty => ty
+                    | CC.Expr.Ebinop op a1 a2 ty => ty
+                    | a.Ecast ty => ty
+                    | a.Efield f ty => ty
+                    | CC.Expr.Esizeof t1 ty => ty
+                    | CC.Expr.Ealignof t1 ty => ty)
+                    m loc ofs bf v with
+                | some m' => some ([], CC.State.State f CC.Stmt.Sskip k e le m')
+                | none => none
+              | none => none
+            | x, x_1 => none
+          | ⋯ =>
+            match CC.doEvalExpr ge e le m a with
+            | some v => some ([], CC.State.State f CC.Stmt.Sskip k e (CC.PTree.set id v le) m)
+            | none => none
+          | ⋯ =>
+            match
+              CC.Cop.classifyFun
+                (match a with
+                | CC.Expr.Econst_int n ty => ty
+                | CC.Expr.Econst_float n ty => ty
+                | CC.Expr.Econst_single n ty => ty
+                | CC.Expr.Econst_long n ty => ty
+                | CC.Expr.Evar id ty => ty
+                | CC.Expr.Etempvar id ty => ty
+                | a.Ederef ty => ty
+                | a.Eaddrof ty => ty
+                | CC.Expr.Eunop op a ty => ty
+                | CC.Expr.Ebinop op a1 a2 ty => ty
+                | a.Ecast ty => ty
+                | a.Efield f ty => ty
+                | CC.Expr.Esizeof t1 ty => ty
+                | CC.Expr.Ealignof t1 ty => ty) with
+            | CC.Cop.FunCase.f tyargs tyres cconv =>
+              match CC.doEvalExpr ge e le m a with
+              | some vf =>
+                match CC.doEvalExprlist ge e le m al tyargs with
+                | some vargs =>
+                  match ge.genv_genv.findFunct vf with
+                  | some fd =>
+                    if CC.typeOfFundef fd = CC.Ty.Tfunction tyargs tyres cconv then
+                      some ([], CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)
+                    else none
+                  | none => none
+                | none => none
+              | none => none
+            | CC.Cop.FunCase.default => none
+          | ⋯ =>
+            match CC.doEvalExprlist ge e le m al tyargs with
+            | some vargs =>
+              match CC.doExternalCall ef vargs m with
+              | some (t, vres, m') =>
+                some
+                  (t,
+                    CC.State.State f CC.Stmt.Sskip k e
+                      (match optid with
+                      | none => le
+                      | some id => CC.PTree.set id vres le)
+                      m')
+              | none => none
+            | none => none
+          | ⋯ => some ([], CC.State.State f s1 (CC.Cont.Kseq s2 k) e le m)
+          | ⋯ =>
+            match CC.doEvalExpr ge e le m a with
+            | ⋯ =>
+              match
+                CC.Cop.boolVal v1
+                  (match a with
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ty
+                  | ⋯ => ⋯)
+                  ⋯ with
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+            | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯ with
+        | ⋯ => ⋯
+        | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯) =
+    ⋯
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:100:84: warning: This simp argument is unused:
+  width_assignment
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, widthCont, temps, CC.callCont, CC.setOpttemp,
+    CC.doEvalExpr, CC.PTree.gss, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.typeof, CC.tuchar, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:101:4: warning: This simp argument is unused:
+  CC.callCont
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, widthCont, width_assignment, temps,
+    CC.setOpttemp, CC.doEvalExpr, CC.PTree.gss, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.typeof, CC.tuchar, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:101:32: warning: This simp argument is unused:
+  CC.doEvalExpr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, widthCont, width_assignment, temps, CC.callCont,
+    CC.setOpttemp, CC.PTree.gss, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.typeof, CC.tuchar, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:101:47: warning: This simp argument is unused:
+  CC.PTree.gss
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, widthCont, width_assignment, temps, CC.callCont,
+    CC.setOpttemp, CC.doEvalExpr, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Integers.Int.zero_ext,
+    CC.Integers.MI.zero_ext, CC.typeof, CC.tuchar, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:102:85: warning: This simp argument is unused:
+  CC.tuchar
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, widthCont, width_assignment, temps, CC.callCont,
+    CC.setOpttemp, CC.doEvalExpr, CC.PTree.gss, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.typeof, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

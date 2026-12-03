@@ -1,0 +1,9 @@
+KProgFormal/ClightRefinement/X86ProducerPushWidth.lean:102:4: warning: This simp argument is unused:
+  CC.callCont
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, widthCont, width_assignment, temps,
+    CC.setOpttemp, CC.doEvalExpr, CC.PTree.gss, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+    CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.typeof, CC.tuchar, CC.E0, CC.Eapp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

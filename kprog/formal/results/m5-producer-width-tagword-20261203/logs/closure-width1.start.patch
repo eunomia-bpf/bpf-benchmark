@@ -1,0 +1,12 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushWidth.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushWidth.lean
+index d9e115aac2..a599f99ef4 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushWidth.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushWidth.lean
+@@ -1,6 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerPushCall
+ 
+ namespace KProgFormal.ClightRefinement.X86ProducerPushWidth
++noncomputable section
+ open X86ProducerPushCall (handler initialTemps values)
+ open X86ProducerLayout (ge)
+ 
