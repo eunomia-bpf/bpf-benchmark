@@ -696,3 +696,5 @@ Removed the obsolete generated files kprog/formal/KProgFormal/Clight/X86Tetragon
 ## 2026-12-02 formal proof build products
 
 At 23:54Z, after the Workspace PVC reported 4 KiB free, removed 105 current-task .ilean IDE build products under kprog/formal/.lake/build/lib/lean (6,905,842 bytes) and the regenerated raw export kprog/formal/build/Arm64CiliumCaller.lean (26,675,487 bytes). The packaged export, kernel proof objects, compiler logs, checks and source patches remain on the PVC. Temporary single-file draft snapshots and the focused direct-context compiler input are retained as source patches with their base commits and hashes in the formal migration receipt.
+
+At 2026-12-03 00:44Z, removed the completed direct-context check build products (594,710 bytes): /var/tmp/kprog-tmp/formal15/X86Context.o, /var/tmp/kprog-tmp/formal15/context-direct-host, /var/tmp/formal15-X86Context.i. The check commands, source-input patch, compiler output and both interpretation results remain in the formal migration receipt.
