@@ -254,6 +254,7 @@ __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
             if (__a64_fault_tag == ARM64_SIM_TAG_MAP_VALUE) { \
                 void *__a64_fault_pointer; \
                 ARM64_SIM_L_READ_REG_PTR_INTO(__a64_fault_pointer, (BASE)); \
+                ARM64_SIM_L_ADDRESS_OPACITY(__a64_fault_pointer); \
                 __a64_fault_result = __a64_fault_pointer == (void *)0; \
             } else if (__a64_fault_tag != ARM64_SIM_TAG_STACK && \
                 __a64_fault_tag != ARM64_SIM_TAG_RELOC_ADDR && \
