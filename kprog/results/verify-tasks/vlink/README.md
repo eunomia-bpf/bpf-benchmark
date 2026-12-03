@@ -280,3 +280,33 @@ Historical refusal summaries: post-nviD7W B4185 scalar access, processed 1039; p
 Generation used two workers on lab CPUs 10-11 with a 6 GiB virtual-memory limit per process and a private packet-bounds build. Raw objects, generation logs and identities, comparison output, source audit, migration/validation scripts, patch and landing log are retained at `/workspaces/kprog-raw/vlink/pass2-vlink8-20261203/`. Post-landing source bytes match the generated candidate, and wt.sh removed the task worktree. Unrelated shared-tree changes retain their state.
 
 Exact next step: finish the remaining pass-2 runtime representation inventory in `arm64/arm64_sim_local_bpf.h` (scalar stack representatives and invalidation from e1bc8f9c2d; TRUNC32/CMP_BRANCH/CMP_BRANCH_AFTER/CMP_LSR32) and `x86/x86_sim_local_bpf.h` scalar representatives, together with the existing common LLVM range entry in `x86/packet_bounds_ir.cpp`. Start with `verifier_shaping.py:Arm64RangeProvenance`, the original pass-2 inventory above and this session's raw source audit. Move one coherent representation component with its ISA bindings, delete its old implementation, generate the same sample and compare to this session's after objects before any changed-B load. Indirect/call target provenance and bounded-copy/loop components remain with passes 5 and 4. The full five-pass goal and both whole-corpus censuses remain open. This completed analysis/rendering migration has no blocker.
+
+
+## Scalar-stack and compare representation migration
+
+Production commit: `ed9483782d0ea3b0bcef4de8c58735a6b6c95435` (production +313/-287, net +26; one freeze-register line). Baseline: `037ecbaecae0e9adbb34b85947551b01f750d261`. Verification-tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`. `kprog/verifier_range_shaping.h` now owns both ISA scalar-stack representatives and their tag/lifetime handling, arm64 saved-scalar invalidation and alias policy, ALU32 range materialization, and CMP_BRANCH/CMP_BRANCH_AFTER/CMP_LSR32/CMP_GT representation. Both ISA headers include this stage component and their former definitions are deleted. The six migrated blocks retain their exact source bodies (287 lines). Architecture guards and the shared entry account for the added lines. Existing common LLVM ranges continue through `verifier_shaping.py:memory_access_typing` and `x86/packet_bounds_ir.cpp`.
+
+The change follows design.md Boundary Rules: native branches, flags and observable memory operations remain faithfully represented as verifier-checkable eBPF. Source-block equality, whitespace checks, hooks and post-landing source hashes passed. Generated C uses the shared component through both ISA headers; no compatibility implementation remains.
+
+Twenty requests generated once each with zero errors and stable source identities. Each new B compares `same` with its retained vlink8 object using bsame.py (executable sections and relocations, maps, data and BTF types). All twenty retained verdicts carry forward: x86 8/10 accepted, arm64 8/10 accepted. New checker loads: 0. Timing runs: 0. These are named-sample counts; whole-application and whole-corpus counts remain the coordinator census.
+
+| ISA | Application | Before generated | After generated | Same B | Before accepted | After accepted |
+|---|---|---:|---:|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tracee | 2 | 2 | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 | 0 | 0 |
+| x86 | otel | 1 | 1 | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| x86 | tracee | 1 | 1 | 1 | 1 | 1 |
+
+First-view historical verifier summaries were collected with vlog.py: post-nviD7W B4185 scalar memory access, processed 1039; post-FxkVRC B49 jump sequence complexity, processed 720924; post-4PVpCs B5912 unbounded map-value pointer arithmetic, processed 1129; post-EeZd6b B82 jump sequence complexity, processed 557091. Original logs expose no loader verdict to vlog.py (unknown); the retained request manifests provide their refused labels. These objects retain their refusal verdicts through the same-B comparison.
+
+Generation used two workers on CPUs 10-11, each under a 6 GiB virtual-memory limit. Raw objects, logs, requests, migration/comparison/receipt scripts, source hashes and audit, patch and landing log are retained at `/workspaces/kprog-raw/vlink/pass2-runtime-vlink9-20261203/`. The production commit is on master, and wt.sh removed the worktree. The first commit attempt was refused because the new shared header needed a freeze-register entry; adding the task-authorized entry allowed the unchanged hook to pass.
+
+Exact next step: migrate pass 4 loop shaping as one representation-preserving step, starting with arm64 bounded-copy recognition/rendering in `arm64/micro-prog/generate_micro_sim_proofs.py` (9feee66f5c and subsequent bounded-copy fixes), `arm64/arm64_sim_local_bpf.h:arm64_sim_bpf_copy_scalar8` and its outlining call, and `verifier_shaping.py` loop-exit fallthrough shaping. Remove the old implementations in the same change. Use this session's after-x86/after-arm64 objects as the retained 20-request sample; compare each newly generated B with bsame.py before any changed-B load. Pass 5 call/return migration and both whole-corpus censuses remain open. This completed pass-2 runtime migration has no blocker.
