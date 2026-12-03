@@ -1,6 +1,6 @@
 # arm64 Cilium headlen continuation
 
-Production commit 10daa4c1bf carries paired len/data_len and packet-data provenance across native control flow. The lower bound is intersected at joins and erased by register clobbers, calls, packet-shape stores and atomic writes. Recognized headlen guards retain their existing branch rendering. This follows kprog/docs/design.md step 2: specialize the faithful interpreter to P, compile B, and give B to the stock verifier.
+Production commit a40db11d28 (pre-land 10daa4c1bf) carries paired len/data_len and packet-data provenance across native control flow. The lower bound is intersected at joins and erased by register clobbers, calls, packet-shape stores and atomic writes. Recognized headlen guards retain their existing branch rendering. This follows kprog/docs/design.md step 2: specialize the faithful interpreter to P, compile B, and give B to the stock verifier.
 
 | Application or request | Retained predecessor acilpkt4 | Initial candidate | Final candidate |
 |---|---|---|---|
