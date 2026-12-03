@@ -1,0 +1,463 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index afd6233cf4..f459efb8a0 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -56,6 +56,48 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+ 
+ #if defined(X86_SIM_LOCAL_BPF_H) && !defined(KPROG_X86_LOOP_SHAPING_H)
+ #define KPROG_X86_LOOP_SHAPING_H
++#if defined(__bpf__) || defined(__BPF__)
++struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
++/* Pass 2 proves the native count; each byte uses the same recovered load.
++ * The helper clears the byte on error. Keep the native first-zero exit and
++ * the stock numeric iterator with the same native induction values. */
++static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
++    struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
++{
++    __u32 limit = (__u32)bound & 4095U, completed = 0;
++    __u8 value = 0;
++    int position;
++    bpf_for(position, 0, limit) {
++        __u32 cursor = (__u32)position;
++        asm volatile("" : "+r"(cursor));
++        /* Native positions are below a bound of at most 4095. */
++        cursor %= 4095U;
++        (void)bpf_probe_read_kernel(&value, sizeof(value),
++            (const void *)(long)(source + cursor));
++        ((volatile __u8 *)dest->byte)[cursor] = value;
++        completed = cursor + 1U;
++        if (!value) break;
++    }
++    return ((__u64)completed << 8) | value;
++}
++#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
++    do { \
++        __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
++        int __x86_copy_contract = \
++            X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR && \
++            X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
++        (HANDLED) = 0; \
++        if (__x86_copy_contract) { \
++            (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
++                X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
++            (HANDLED) = 1; \
++        } \
++    } while (0)
++#else
++#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
++    do { (HANDLED) = 0; } while (0)
++#endif
++
+ /* REP STOS in the native ABI's clear-DF profile uses the full RCX count. */
+ #define X86_SIM_L_EXEC_REP_STOS(WIDTH)                                    \
+     do {                                                                 \
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 136960a8ed..9cd3f24ef1 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1496,6 +1496,43 @@ class Arm64RangeProvenance:
+         return False
+ 
+ 
++def x86_unsigned_caps(insns, *, isa):
++    """Pass 2: retain the scalar range of a native zero-extended unsigned cap."""
++    incoming = {isa.branch_target(i.operands[0]) for i in insns
++                if i.mnemonic.startswith('j') and i.operands
++                and isa.has_direct_branch_target(i.operands[0])}
++    caps = {}
++    for load, compare, branch, move, following in zip(insns, insns[1:], insns[2:], insns[3:], insns[4:]):
++        if (load.mnemonic != 'movzx' or compare.mnemonic != 'cmp'
++                or branch.mnemonic not in {'jb', 'jnae', 'jc'} or move.mnemonic != 'mov'
++                or any(i.addr in incoming for i in (compare, branch, move))
++                or len(compare.operands) != 2 or len(move.operands) != 2
++                or load.operands[0] != compare.operands[0] or move.operands != compare.operands
++                or isa.branch_target(branch.operands[0]) != following.addr
++                or not isa.is_int(compare.operands[1])):
++            continue
++        register = isa.reg_info(compare.operands[0])
++        limit = isa.parse_int(compare.operands[1])
++        if register is None or register[1] != 32 or not 0 <= limit < 2**32:
++            continue
++        caps[compare.addr] = (branch.addr, move.addr, register[0], limit)
++    return caps
++
++
++def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
++    """Keep CMP flags and express the existing JB/MOV as one unsigned minimum."""
++    branch, move, register, limit = cap
++    isa.append_step(lines, insn, rodata_idents=rodata_idents)
++    lines.extend([
++        f'	/* 0x{branch:x}: unsigned cap; 0x{move:x}: native upper bound. */',
++        '	{',
++        f'		__u32 __x86_cap = (__u32)X86_SIM_L_READ_REG({register});',
++        f'		if (__x86_cap > {limit}U) __x86_cap = {limit}U;',
++        f'		X86_SIM_L_WRITE_REG_WIDTH({register}, __x86_cap, X86_WIDTH_32);',
++        '	}',
++    ])
++
++
+ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
+     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+     # A zero-based unit-stride byte copy reaches equality before
+@@ -1559,6 +1596,310 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+     return False
+ 
+ 
++def x86_scalar_facts(insns, *, isa):
++    """Recover integer intervals from native reaching definitions and branch edges."""
++    if any(isa.is_indirect_branch(i) for i in insns): return lambda addr,reg: None
++    by = {i.addr:i for i in insns}
++    previous = {b.addr:a for a,b in zip(insns,insns[1:])}
++    following = {a.addr:b.addr for a,b in zip(insns,insns[1:])}
++    parents = {i.addr:set() for i in insns}
++    for i in insns:
++        edges = [] if i.mnemonic == 'ret' else [following.get(i.addr)]
++        if i.mnemonic.startswith('j') and i.operands and isa.has_direct_branch_target(i.operands[0]):
++            if i.mnemonic == 'jmp': edges = []
++            edges.append(isa.branch_target(i.operands[0]))
++        for edge in edges:
++            if edge in parents: parents[edge].add(i.addr)
++
++    active = set()
++    @cache
++    def interval(addr, register, parent=None):
++        key = (addr,register,parent)
++        if addr == insns[0].addr: return None
++        if key in active: return None
++        active.add(key)
++        try: return walk(addr,register,parent)
++        finally: active.remove(key)
++
++    def walk(addr,register,parent):
++        seen = set(); floor = 0
++        def result(lo,hi):
++            return (max(lo,floor),hi) if max(lo,floor) <= hi else None
++        while addr not in seen:
++            seen.add(addr)
++            incoming = {parent} if parent is not None else parents[addr]
++            parent = None
++            if len(incoming) != 1:
++                values = [interval(addr,register,pc) for pc in incoming]
++                if not values or any(v is None for v in values): return None
++                return result(min(v[0] for v in values),max(v[1] for v in values))
++            pc = next(iter(incoming)); i = by[pc]; op = i.mnemonic; a = i.operands
++            if op in {'je','jne'}:
++                test = previous.get(pc)
++                if (test and test.mnemonic == 'test' and len(test.operands) == 2
++                        and test.operands[0] == test.operands[1]
++                        and isa.reg_info(test.operands[0]) == (register,32,0)):
++                    nonzero = (isa.branch_target(a[0]) == addr) == (op == 'jne')
++                    if nonzero: floor = 1
++            elif op.startswith('j') or op in {'cmp','test'}:
++                pass
++            elif op == 'call':
++                return None
++            elif op in {'mov','movzx','lea','and','or','xor','add','sub','inc','dec','shr','shl','neg'}:
++                dst = isa.reg_info(a[0]) if a else None
++                if dst and dst[0] == register:
++                    if dst[2] or dst[1] not in {32,64}: return None
++                    if op == 'and' and isa.is_int(a[1]):
++                        mask = isa.parse_int(a[1]) & ((1 << dst[1])-1)
++                        return result(0,mask)
++                    if op == 'xor' and a[0] == a[1]: return result(0,0)
++                    if op == 'mov' and isa.is_int(a[1]):
++                        value = isa.parse_int(a[1]) & ((1 << dst[1])-1)
++                        return result(value,value)
++                    if op == 'movzx': return result(0,(1 << isa.operand_width(a[1]))-1)
++                    if op == 'mov':
++                        source = isa.reg_info(a[1])
++                        if source is None or source[2] or source[1] != dst[1]: return None
++                        value = interval(pc,source[0])
++                    elif op == 'lea':
++                        base,index,scale,offset = isa.parse_mem_terms(a[1])
++                        value = interval(pc,base) if base != 'X86_REG_NONE' and index == 'X86_REG_NONE' else None
++                        if value: value = (value[0]+offset,value[1]+offset)
++                    else: return None
++                    if value and 0 <= value[0] <= value[1] < (1 << dst[1]): return result(*value)
++                    return None
++            else: return None
++            addr = pc
++        return None
++    return interval
++
++
++def x86_scalar_copy_loops(insns, *, isa):
++    """Pass 4: recognize the native byte-copy loop with its unchanged exits."""
++    incoming = {}
++    for i in insns:
++        if i.mnemonic.startswith('j') and i.operands and isa.has_direct_branch_target(i.operands[0]):
++            incoming.setdefault(isa.branch_target(i.operands[0]), set()).add(i.addr)
++    ranges = x86_scalar_facts(insns, isa=isa)
++    copies = {}
++    for n, init in enumerate(insns):
++        if init.mnemonic != 'xor' or len(init.operands) != 2 or init.operands[0] != init.operands[1]:
++            continue
++        window = []
++        for i in insns[n + 1:]:
++            window.append(i)
++            if i.mnemonic.startswith('j') and len(window) > 2:
++                break
++        ops = [i.mnemonic for i in window]
++        saved = ops == ['cmp', 'je', 'lea', 'mov', 'movzx', 'mov', 'mov', 'test', 'mov', 'jne']
++        stack_restored = ops == ['cmp', 'je', 'lea', 'movzx', 'mov', 'mov', 'test', 'mov', 'jne']
++        simple = ops == ['cmp', 'je', 'movzx', 'mov', 'inc', 'test', 'jne']
++        if not simple and not saved and not stack_restored and ops != ['cmp', 'je', 'lea', 'movzx', 'mov', 'mov', 'test', 'jne']:
++            continue
++        compare, branch = window[:2]
++        step = None if simple else window[2]
++        load, store, advance, test = window[2:6] if simple else (window[4:8] if saved else window[3:7])
++        back = window[-1]
++        addresses = (load.operands[1], store.operands[0]) + (() if simple else (step.operands[1],))
++        if not all(isa.is_mem(a) for a in addresses):
++            continue
++        if (any(i.addr in incoming for i in window[1:]) or
++                incoming.get(compare.addr) != {back.addr} or
++                isa.branch_target(back.operands[0]) != compare.addr or
++                isa.branch_target(branch.operands[0]) in {i.addr for i in window}):
++            continue
++        fixed = isa.is_int(compare.operands[1])
++        if fixed:
++            counter = isa.reg_info(compare.operands[0])
++            bound = (None, 64, 0)
++            constant = isa.parse_int(compare.operands[1])
++        else:
++            bound, counter = map(isa.reg_info, compare.operands)
++        temp = (None, 64, 0) if simple else isa.reg_info(step.operands[0])
++        byte = isa.reg_info(load.operands[0])
++        registers = (bound, counter, byte) if simple else (bound, counter, temp, byte)
++        if (not all(registers) or bound[1] != 64 or counter[1] != 64
++                or isa.reg_info(init.operands[0]) != (counter[0], 32, 0)
++                or temp[1] != 64 or byte[1] != 32 or len({r[0] for r in registers}) != len(registers)
++                or advance.operands != ((compare.operands[0 if fixed else 1],) if simple else (compare.operands[0 if fixed else 1], step.operands[0]))
++                or test.operands != (store.operands[1], store.operands[1])
++                or isa.reg_info(store.operands[1]) != (byte[0], 8, 0)):
++            continue
++        sb, si, ss, sd = isa.parse_mem_terms(load.operands[1])
++        db, di, ds, dd = isa.parse_mem_terms(store.operands[0])
++        if not simple:
++            tb, ti, ts, td = isa.parse_mem_terms(step.operands[1])
++            if tb != counter[0] or ti != 'X86_REG_NONE' or td != 1: continue
++        if (si != counter[0] or di != counter[0] or ss != 0 or ds != 0 or sd or dd
++                or len({sb,db} & {r[0] for r in registers})
++                or isa.operand_width(load.operands[1]) != 8):
++            continue
++        save = None
++        if saved:
++            before, restore = window[3], window[8]
++            save = isa.reg_info(before.operands[0])
++            if isa.reg_info(before.operands[1]) != (byte[0],64,0):
++                continue
++            if (save is None or save[1] != 64 or save[0] in {bound[0],counter[0],temp[0],byte[0],sb,db}
++                    or restore.operands != (before.operands[1],before.operands[0])):
++                continue
++        if stack_restored:
++            restore = window[-2]
++            if (isa.reg_info(restore.operands[0]) != (byte[0],64,0)
++                    or not isa.is_mem(restore.operands[1])
++                    or isa.operand_width(restore.operands[1]) != 64):
++                continue
++            rb,ri,rs,rd = isa.parse_mem_terms(restore.operands[1])
++            if rb != 'X86_RSP' or ri != 'X86_REG_NONE': continue
++            save = ('stack', *restore.operands)
++        if n + 1 + len(window) >= len(insns): continue
++        extent = (constant, constant) if fixed else ranges(init.addr,bound[0])
++        if extent is None or not 0 <= extent[0] <= extent[1] <= 4095: continue
++        copies[compare.addr] = (window, constant if fixed else bound[0],counter[0],temp[0],byte[0],sb,db,save if stack_restored else (save[0] if save else None),insns[n + 1 + len(window)].addr)
++    return copies
++
++
++def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
++    start = len(lines)
++    window,bound,counter,temp,byte,source,dest,save,after = copy
++    branch = window[1]
++    limit = f'{bound}ULL' if isinstance(bound, int) else f'X86_SIM_L_READ_REG({bound})'
++    left, right = ('__x86_count', limit) if isinstance(bound, int) else (limit, '__x86_count')
++    lines.extend(['	{', '		int __x86_copy_handled;', '		__u64 __x86_copy_result;',
++        f'		X86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, {limit}, {source}, {dest});',
++        '		if (__x86_copy_handled) {',
++        '			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;',
++        '			__u64 __x86_byte = __x86_copy_result & 255ULL;',
++        f'			X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);',
++        '			if (__x86_count) {',
++        f'				X86_SIM_L_WRITE_REG_WIDTH({temp}, __x86_count, X86_WIDTH_64);'])
++    if isinstance(save, tuple):
++        isa.append_step(lines, window[-2], indent='				')
++    else:
++        lines.append(f'				X86_SIM_L_WRITE_REG_PTR_TAG({save}, X86_SIM_L_READ_REG_PTR({byte}), X86_SIM_L_REG_TAG({byte}));' if save else
++            f'				X86_SIM_L_WRITE_REG_WIDTH({byte}, __x86_byte, X86_WIDTH_32);')
++    lines.extend(['				if (!__x86_byte) {',
++        '					X86_SIM_L_SET_LOGIC_FLAGS(__x86_byte, X86_WIDTH_8);',
++        f'					goto x86_l_{after:x};',
++        '				}', '			}',
++        f'			X86_SIM_L_SET_SUB_FLAGS({left}, {right}, {left} - {right}, X86_WIDTH_64);',
++        f'			goto x86_l_{isa.branch_target(branch.operands[0]):x};',
++        '		}', '	}'])
++
++
++    emitted = lines[start:]
++    lines[start:] = [line for line in emitted
++                     if not (dead_flags[0] and 'X86_SIM_L_SET_LOGIC_FLAGS' in line)
++                     and not (dead_flags[1] and 'X86_SIM_L_SET_SUB_FLAGS' in line)]
++
++
++def x86_dead_copy_flags(insns, copies, *, isa):
++    """Pass 4: omit exit flag values overwritten before any native use."""
++    by={i.addr:n for n,i in enumerate(insns)}
++    def killed(pc):
++        seen=set()
++        while pc in by and pc not in seen:
++            seen.add(pc);n=by[pc];i=insns[n]
++            if i.mnemonic in {'cmp','test','add','sub','and','or','xor','neg'}:
++                return not any(isa.is_mem(a) for a in i.operands)
++            if i.mnemonic=='jmp' and i.operands and isa.has_direct_branch_target(i.operands[0]):
++                pc=i.reloc_target if i.reloc_target is not None else isa.branch_target(i.operands[0]);continue
++            if i.mnemonic not in {'mov','movabs','movzx','movsx','movsxd','lea','nop','push','pop'} or n+1==len(insns):
++                return False
++            pc=insns[n+1].addr
++        return False
++    return {pc:(killed(c[-1]),killed(isa.branch_target(c[0][1].operands[0]))) for pc,c in copies.items()}
++
++
++def x86_component_remainders(insns, copies, *, isa):
++    """Pass 4: retain native space-minus-request across the component copy.
++
++    The u32 identity (space-request)+(request-copied) is space-copied.
++    Capture dominance and reaching definitions preserve the original SUB bits.
++    """
++    by = {i.addr:n for n,i in enumerate(insns)}
++    edges = {}; reverse = {i.addr:[] for i in insns}
++    for n,i in enumerate(insns):
++        children = [] if i.mnemonic == 'ret' or n+1 == len(insns) else [insns[n+1].addr]
++        if i.mnemonic.startswith('j'):
++            if not i.operands or not isa.has_direct_branch_target(i.operands[0]): return {}
++            if i.mnemonic == 'jmp': children = []
++            children.append(i.reloc_target if i.reloc_target is not None else isa.branch_target(i.operands[0]))
++        edges[i.addr] = [a for a in children if a in by]
++        for child in edges[i.addr]: reverse[child].append(i.addr)
++
++    def reachable(start, graph, stops=()):
++        seen=set();todo=list(start)
++        while todo:
++            a=todo.pop()
++            if a in stops or a in seen:continue
++            seen.add(a);todo.extend(graph[a])
++        return seen
++
++    saved = {'X86_RBX','X86_RBP','X86_R12','X86_R13','X86_R14','X86_R15'}
++    writes = {'mov','movabs','movzx','movsx','movsxd','lea','and','or','xor','add','sub','inc','dec','shr','shl','sar','sal','neg','not','pop'}
++    result={}
++    for pc,copy in copies.items():
++        window,bound,counter,temp,byte,source,dest,save,after=copy
++        if isinstance(bound, int): continue
++        move=insns[by[after]]
++        if move.mnemonic!='mov' or len(move.operands)!=2:continue
++        request=isa.reg_info(move.operands[0])
++        if request is None or request[1:]!=(32,0) or isa.reg_info(move.operands[1])!=(temp,32,0):continue
++        init=insns[by[pc]-1].addr
++        undominated=reachable([insns[0].addr],edges,{init})
++        distances={after:0};todo=[after]
++        for a in todo:
++            for child in edges[a]:
++                if child not in distances:distances[child]=distances[a]+1;todo.append(child)
++        candidates=[]
++        for sub in insns:
++            if sub.mnemonic!='sub' or len(sub.operands)!=2 or sub.addr not in distances:continue
++            lhs,rhs=map(isa.reg_info,sub.operands)
++            if lhs is None or lhs[1:]!=(32,0) or lhs[0] not in saved or rhs!=request or lhs[0]==request[0]:continue
++            if sub.addr in undominated:continue
++            candidates.append((distances[sub.addr],sub,lhs))
++        for _,sub,lhs in sorted(candidates,key=lambda item:item[0]):
++            initial=None
++            previous=insns[by[sub.addr]-1]
++            if (previous.mnemonic=='mov' and len(previous.operands)==2
++                    and isa.reg_info(previous.operands[0])==lhs and isa.is_int(previous.operands[1])
++                    and sub.addr not in reachable([insns[0].addr],edges,{previous.addr})):
++                initial=isa.parse_int(previous.operands[1]) & 0xffffffff
++            else:
++                if lhs[0] in {bound,counter,temp,byte,source,dest,save}:continue
++                region=(reachable(edges[init],edges,{init,sub.addr}) & reachable([sub.addr],reverse,{init}))
++                stable=True
++                for a in region:
++                    i=insns[by[a]]
++                    if i.mnemonic.startswith('j') or i.mnemonic in {'cmp','test','nop','call','ret','push'}:continue
++                    if ((i.mnemonic not in writes and not i.mnemonic.startswith(('cmov','set')))
++                            or (i.operands and isa.canonical_reg(i.operands[0])==lhs[0])):
++                        stable=False;break
++                if not stable:continue
++            fact=dict(copy=pc,remaining=lhs[0],request=request[0],bound=bound)
++            if initial is not None:fact['initial']=initial
++            result[sub.addr]=fact
++            break
++    return result
++
++
++def append_x86_component_sub(lines, fact):
++    """Use the exact native SUB operands for flags and its reassociated bits."""
++    name = f"__x86_component_{fact['copy']:x}"
++    lhs, rhs = fact['remaining'], fact['request']
++    lines.extend(['	{',
++        f'		__u32 __left = (__u32)X86_SIM_L_READ_REG({lhs});',
++        f'		__u32 __right = (__u32)X86_SIM_L_READ_REG({rhs});',
++        f'		__u32 __result = {name}_space + ({name}_request - __right);',
++        '		X86_SIM_L_SET_SUB_FLAGS(__left, __right, __result, X86_WIDTH_32);',
++        '		volatile __u8 __state[4];',
++        '		__state[0] = (__u8)__result; __state[1] = (__u8)(__result >> 8);',
++        '		__state[2] = (__u8)(__result >> 16); __state[3] = (__u8)(__result >> 24);',
++        '		__result = (__u32)__state[0] | ((__u32)__state[1] << 8) | ((__u32)__state[2] << 16) | ((__u32)__state[3] << 24);',
++        f'		X86_SIM_L_WRITE_REG_WIDTH({lhs}, __result, X86_WIDTH_32);', '	}'])
++
++
+ def x86_countdown_branches(insns, *, isa, incoming=()):
+     """Pass 4: test the written countdown value after its width conversion."""
+     targets = set(incoming)
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index 043365195b..00c3729093 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -21,7 +21,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
+ from x86_abi import check_definedness
+ import kfunc_codegen
+ from verifier_shaping import X86CallReturnShaping
+-from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches
++from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_scalar_copy_loops, append_x86_scalar_copy, x86_component_remainders, append_x86_component_sub, x86_unsigned_caps, append_x86_unsigned_cap, x86_dead_copy_flags
+ from verifier_shaping import (memory_map_bindings, memory_map_declarations,
+                               readonly_load_declarations, fault_recovered_load,
+                               x86_address_provenance_declarations)
+@@ -1540,9 +1540,37 @@ def render_program(name: str, insns: list[NativeInsn],
+     countdown_branches = x86_countdown_branches(all_insns, isa=sys.modules[__name__],
+         incoming=function_starts | native_return_sites |
+         {addr for values in targets.values() for kind, addr in values if kind == "code"})
++    copies = x86_scalar_copy_loops(insns, isa=sys.modules[__name__]) if not subfunctions else {}
++    dead_copy_flags = x86_dead_copy_flags(insns, copies, isa=sys.modules[__name__])
++    components = x86_component_remainders(insns, copies, isa=sys.modules[__name__])
++    captures = {fact['copy']: fact for fact in components.values()}
++    caps = x86_unsigned_caps(insns, isa=sys.modules[__name__]) if not subfunctions else {}
++    cap_skips = {addr for cap in caps.values() for addr in cap[:2]}
++    for pc in captures:
++        lines.append(f"	__u32 __x86_component_{pc:x}_space = 0, __x86_component_{pc:x}_request = 0;")
+     for insn in insns:
++        if insn.addr in captures:
++            fact = captures[insn.addr]
++            name = f"__x86_component_{insn.addr:x}"
++            lines.extend([
++                f"	{name}_request = (__u32)X86_SIM_L_READ_REG({fact['bound']}) + 1U;",
++                (f"	{name}_space = {fact['initial']}U - {name}_request;" if 'initial' in fact else
++                 f"	{name}_space = (__u32)X86_SIM_L_READ_REG({fact['remaining']}) - {name}_request;"),
++                f'	asm volatile("" : "+r"({name}_space));',
++            ])
++        if insn.addr in copies:
++            append_x86_scalar_copy(lines, copies[insn.addr], isa=sys.modules[__name__], dead_flags=dead_copy_flags[insn.addr])
++        if insn.addr in cap_skips:
++            continue
+         label = f"x86_l_{insn.addr:x}"
+         lines.append(f"{label}:")
++        if insn.addr in caps:
++            append_x86_unsigned_cap(lines, insn, caps[insn.addr], isa=sys.modules[__name__],
++                                    rodata_idents=rodata_idents)
++            continue
++        if insn.addr in components:
++            append_x86_component_sub(lines, components[insn.addr])
++            continue
+         if insn.addr in countdown_branches:
+             lines.append(countdown_branches[insn.addr])
+             continue

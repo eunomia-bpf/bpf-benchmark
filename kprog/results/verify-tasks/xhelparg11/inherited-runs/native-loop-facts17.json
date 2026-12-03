@@ -1,0 +1,2877 @@
+[
+  {
+    "post": "post-7t9BDI",
+    "subfunctions": 0,
+    "copies": [
+      {
+        "P_compare": "0xdb0",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RSI",
+        "source": "X86_RDX",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0xdcd",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0xdae",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0xdb0",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0xdb7",
+            "instruction": "je     dfa <trace_ret_register_kprobe+0xdfa>"
+          },
+          {
+            "pc": "0xdb9",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0xdbd",
+            "instruction": "movzx  esi,BYTE PTR [rdx+rcx*1]"
+          },
+          {
+            "pc": "0xdc1",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],sil"
+          },
+          {
+            "pc": "0xdc5",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0xdc8",
+            "instruction": "test   sil,sil"
+          },
+          {
+            "pc": "0xdcb",
+            "instruction": "jne    db0 <trace_ret_register_kprobe+0xdb0>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "post": "post-BmIydG",
+    "subfunctions": 0,
+    "copies": []
+  },
+  {
+    "post": "post-GGEWu5",
+    "subfunctions": 0,
+    "copies": [
+      {
+        "P_compare": "0xe9f",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_RBX",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": "X86_RAX",
+        "P_after": "0xec3",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0xe9c",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0xe9f",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0xea2",
+            "instruction": "je     f60 <trace_set_fs_pwd+0xf60>"
+          },
+          {
+            "pc": "0xea8",
+            "instruction": "lea    rbx,[r11+0x1]"
+          },
+          {
+            "pc": "0xeac",
+            "instruction": "mov    rax,r12"
+          },
+          {
+            "pc": "0xeaf",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0xeb4",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0xeb8",
+            "instruction": "mov    r11,rbx"
+          },
+          {
+            "pc": "0xebb",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0xebe",
+            "instruction": "mov    r12,rax"
+          },
+          {
+            "pc": "0xec1",
+            "instruction": "jne    e9f <trace_set_fs_pwd+0xe9f>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x101c",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": "X86_RAX",
+        "P_after": "0x103c",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1019",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x101c",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x101f",
+            "instruction": "je     1089 <trace_set_fs_pwd+0x1089>"
+          },
+          {
+            "pc": "0x1021",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x1025",
+            "instruction": "mov    rax,r13"
+          },
+          {
+            "pc": "0x1028",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x102d",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x1031",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x1034",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x1037",
+            "instruction": "mov    r13,rax"
+          },
+          {
+            "pc": "0x103a",
+            "instruction": "jne    101c <trace_set_fs_pwd+0x101c>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1148",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": "X86_RAX",
+        "P_after": "0x116c",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1145",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1148",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x114b",
+            "instruction": "je     14a2 <trace_set_fs_pwd+0x14a2>"
+          },
+          {
+            "pc": "0x1151",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x1155",
+            "instruction": "mov    rax,r13"
+          },
+          {
+            "pc": "0x1158",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x115d",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x1161",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x1164",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x1167",
+            "instruction": "mov    r13,rax"
+          },
+          {
+            "pc": "0x116a",
+            "instruction": "jne    1148 <trace_set_fs_pwd+0x1148>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1555",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1573",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1552",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1555",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1558",
+            "instruction": "je     1ac4 <trace_set_fs_pwd+0x1ac4>"
+          },
+          {
+            "pc": "0x155e",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x1562",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1567",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x156b",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x156e",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x1571",
+            "instruction": "jne    1555 <trace_set_fs_pwd+0x1555>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1b76",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1b90",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1b73",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1b76",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1b79",
+            "instruction": "je     1bf4 <trace_set_fs_pwd+0x1bf4>"
+          },
+          {
+            "pc": "0x1b7b",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x1b7f",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1b84",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x1b88",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x1b8b",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x1b8e",
+            "instruction": "jne    1b76 <trace_set_fs_pwd+0x1b76>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1cb1",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1ccf",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1cae",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1cb1",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1cb4",
+            "instruction": "je     1d50 <trace_set_fs_pwd+0x1d50>"
+          },
+          {
+            "pc": "0x1cba",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x1cbe",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1cc3",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x1cc7",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x1cca",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x1ccd",
+            "instruction": "jne    1cb1 <trace_set_fs_pwd+0x1cb1>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1dee",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1e0c",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1deb",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1dee",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1df1",
+            "instruction": "je     1e85 <trace_set_fs_pwd+0x1e85>"
+          },
+          {
+            "pc": "0x1df7",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x1dfb",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1e00",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x1e04",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x1e07",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x1e0a",
+            "instruction": "jne    1dee <trace_set_fs_pwd+0x1dee>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1f24",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1f42",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1f21",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1f24",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1f27",
+            "instruction": "je     1fab <trace_set_fs_pwd+0x1fab>"
+          },
+          {
+            "pc": "0x1f2d",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x1f31",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1f36",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x1f3a",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x1f3d",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x1f40",
+            "instruction": "jne    1f24 <trace_set_fs_pwd+0x1f24>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2049",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2067",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2046",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2049",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x204c",
+            "instruction": "je     20cf <trace_set_fs_pwd+0x20cf>"
+          },
+          {
+            "pc": "0x2052",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x2056",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x205b",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x205f",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x2062",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x2065",
+            "instruction": "jne    2049 <trace_set_fs_pwd+0x2049>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x216e",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x218c",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x216b",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x216e",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x2171",
+            "instruction": "je     21f5 <trace_set_fs_pwd+0x21f5>"
+          },
+          {
+            "pc": "0x2177",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x217b",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x2180",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x2184",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x2187",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x218a",
+            "instruction": "jne    216e <trace_set_fs_pwd+0x216e>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2293",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x22b1",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2290",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2293",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x2296",
+            "instruction": "je     2319 <trace_set_fs_pwd+0x2319>"
+          },
+          {
+            "pc": "0x229c",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x22a0",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x22a5",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x22a9",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x22ac",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x22af",
+            "instruction": "jne    2293 <trace_set_fs_pwd+0x2293>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x23b8",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x23d6",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x23b5",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x23b8",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x23bb",
+            "instruction": "je     243f <trace_set_fs_pwd+0x243f>"
+          },
+          {
+            "pc": "0x23c1",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x23c5",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x23ca",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x23ce",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x23d1",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x23d4",
+            "instruction": "jne    23b8 <trace_set_fs_pwd+0x23b8>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x24dd",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x24fb",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x24da",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x24dd",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x24e0",
+            "instruction": "je     2563 <trace_set_fs_pwd+0x2563>"
+          },
+          {
+            "pc": "0x24e6",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x24ea",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x24ef",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x24f3",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x24f6",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x24f9",
+            "instruction": "jne    24dd <trace_set_fs_pwd+0x24dd>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2602",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2620",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x25ff",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2602",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x2605",
+            "instruction": "je     2689 <trace_set_fs_pwd+0x2689>"
+          },
+          {
+            "pc": "0x260b",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x260f",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x2614",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x2618",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x261b",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x261e",
+            "instruction": "jne    2602 <trace_set_fs_pwd+0x2602>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2727",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2745",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2724",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2727",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x272a",
+            "instruction": "je     27ad <trace_set_fs_pwd+0x27ad>"
+          },
+          {
+            "pc": "0x2730",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x2734",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x2739",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x273d",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x2740",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x2743",
+            "instruction": "jne    2727 <trace_set_fs_pwd+0x2727>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x284c",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x286a",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2849",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x284c",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x284f",
+            "instruction": "je     28d3 <trace_set_fs_pwd+0x28d3>"
+          },
+          {
+            "pc": "0x2855",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x2859",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x285e",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x2862",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x2865",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x2868",
+            "instruction": "jne    284c <trace_set_fs_pwd+0x284c>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2971",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x298f",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x296e",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2971",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x2974",
+            "instruction": "je     29f7 <trace_set_fs_pwd+0x29f7>"
+          },
+          {
+            "pc": "0x297a",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x297e",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x2983",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x2987",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x298a",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x298d",
+            "instruction": "jne    2971 <trace_set_fs_pwd+0x2971>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2a96",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2ab4",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2a93",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2a96",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x2a99",
+            "instruction": "je     2b2e <trace_set_fs_pwd+0x2b2e>"
+          },
+          {
+            "pc": "0x2a9f",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x2aa3",
+            "instruction": "movzx  r13d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x2aa8",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x2aac",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x2aaf",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x2ab2",
+            "instruction": "jne    2a96 <trace_set_fs_pwd+0x2a96>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2bc8",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R12",
+        "byte": "X86_R13",
+        "source": "X86_RSI",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2be6",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2bc5",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2bc8",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x2bcb",
+            "instruction": "je     2c52 <trace_set_fs_pwd+0x2c52>"
+          },
+          {
+            "pc": "0x2bd1",
+            "instruction": "lea    r12,[r11+0x1]"
+          },
+          {
+            "pc": "0x2bd5",
+            "instruction": "movzx  r13d,BYTE PTR [rsi+r11*1]"
+          },
+          {
+            "pc": "0x2bda",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r13b"
+          },
+          {
+            "pc": "0x2bde",
+            "instruction": "mov    r11,r12"
+          },
+          {
+            "pc": "0x2be1",
+            "instruction": "test   r13b,r13b"
+          },
+          {
+            "pc": "0x2be4",
+            "instruction": "jne    2bc8 <trace_set_fs_pwd+0x2bc8>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2d56",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RDX",
+        "source": "X86_R12",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2d72",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0x2d54",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0x2d56",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0x2d5d",
+            "instruction": "je     2da0 <trace_set_fs_pwd+0x2da0>"
+          },
+          {
+            "pc": "0x2d5f",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0x2d63",
+            "instruction": "movzx  edx,BYTE PTR [r12+rcx*1]"
+          },
+          {
+            "pc": "0x2d68",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "pc": "0x2d6b",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0x2d6e",
+            "instruction": "test   dl,dl"
+          },
+          {
+            "pc": "0x2d70",
+            "instruction": "jne    2d56 <trace_set_fs_pwd+0x2d56>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2e30",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RDX",
+        "source": "X86_RBP",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2e4c",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0x2e2e",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0x2e30",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0x2e37",
+            "instruction": "je     2e72 <trace_set_fs_pwd+0x2e72>"
+          },
+          {
+            "pc": "0x2e39",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0x2e3d",
+            "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+          },
+          {
+            "pc": "0x2e42",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "pc": "0x2e45",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0x2e48",
+            "instruction": "test   dl,dl"
+          },
+          {
+            "pc": "0x2e4a",
+            "instruction": "jne    2e30 <trace_set_fs_pwd+0x2e30>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x348a",
+        "bound": "X86_RCX",
+        "counter": "X86_RDX",
+        "temp": "X86_R10",
+        "byte": "X86_R11",
+        "source": "X86_RAX",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x34a4",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x3488",
+            "instruction": "xor    edx,edx"
+          },
+          {
+            "pc": "0x348a",
+            "instruction": "cmp    rcx,rdx"
+          },
+          {
+            "pc": "0x348d",
+            "instruction": "je     34de <trace_set_fs_pwd+0x34de>"
+          },
+          {
+            "pc": "0x348f",
+            "instruction": "lea    r10,[rdx+0x1]"
+          },
+          {
+            "pc": "0x3493",
+            "instruction": "movzx  r11d,BYTE PTR [rax+rdx*1]"
+          },
+          {
+            "pc": "0x3498",
+            "instruction": "mov    BYTE PTR [rdi+rdx*1],r11b"
+          },
+          {
+            "pc": "0x349c",
+            "instruction": "mov    rdx,r10"
+          },
+          {
+            "pc": "0x349f",
+            "instruction": "test   r11b,r11b"
+          },
+          {
+            "pc": "0x34a2",
+            "instruction": "jne    348a <trace_set_fs_pwd+0x348a>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "post": "post-GJJQGA",
+    "subfunctions": 0,
+    "copies": [
+      {
+        "P_compare": "0xd91",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RSI",
+        "source": "X86_RDX",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0xdae",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0xd8f",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0xd91",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0xd98",
+            "instruction": "je     dbe <trace_ret_kallsyms_lookup_name+0xdbe>"
+          },
+          {
+            "pc": "0xd9a",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0xd9e",
+            "instruction": "movzx  esi,BYTE PTR [rdx+rcx*1]"
+          },
+          {
+            "pc": "0xda2",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],sil"
+          },
+          {
+            "pc": "0xda6",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0xda9",
+            "instruction": "test   sil,sil"
+          },
+          {
+            "pc": "0xdac",
+            "instruction": "jne    d91 <trace_ret_kallsyms_lookup_name+0xd91>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "post": "post-IJen2h",
+    "subfunctions": 0,
+    "copies": []
+  },
+  {
+    "post": "post-LfbSoQ",
+    "subfunctions": 0,
+    "copies": [
+      {
+        "P_compare": "0xdc1",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_RBX",
+        "byte": "X86_R14",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0xddf",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0xdbe",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0xdc1",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0xdc4",
+            "instruction": "je     f64 <trace_security_sb_mount+0xf64>"
+          },
+          {
+            "pc": "0xdca",
+            "instruction": "lea    rbx,[r11+0x1]"
+          },
+          {
+            "pc": "0xdce",
+            "instruction": "movzx  r14d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0xdd3",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r14b"
+          },
+          {
+            "pc": "0xdd7",
+            "instruction": "mov    r11,rbx"
+          },
+          {
+            "pc": "0xdda",
+            "instruction": "test   r14b,r14b"
+          },
+          {
+            "pc": "0xddd",
+            "instruction": "jne    dc1 <trace_security_sb_mount+0xdc1>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0xf1c",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": [
+          "stack",
+          "r12",
+          "QWORD PTR [rsp+0x10]"
+        ],
+        "P_after": "0xf3f",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0xf19",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0xf1c",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0xf1f",
+            "instruction": "je     fbb <trace_security_sb_mount+0xfbb>"
+          },
+          {
+            "pc": "0xf25",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0xf29",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0xf2e",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0xf32",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0xf35",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0xf38",
+            "instruction": "mov    r12,QWORD PTR [rsp+0x10]"
+          },
+          {
+            "pc": "0xf3d",
+            "instruction": "jne    f1c <trace_security_sb_mount+0xf1c>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x105c",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": [
+          "stack",
+          "r12",
+          "QWORD PTR [rsp+0x10]"
+        ],
+        "P_after": "0x107b",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1059",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x105c",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x105f",
+            "instruction": "je     10c7 <trace_security_sb_mount+0x10c7>"
+          },
+          {
+            "pc": "0x1061",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1065",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x106a",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x106e",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x1071",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1074",
+            "instruction": "mov    r12,QWORD PTR [rsp+0x10]"
+          },
+          {
+            "pc": "0x1079",
+            "instruction": "jne    105c <trace_security_sb_mount+0x105c>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1165",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": [
+          "stack",
+          "r12",
+          "QWORD PTR [rsp+0x10]"
+        ],
+        "P_after": "0x1188",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1162",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1165",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1168",
+            "instruction": "je     16d9 <trace_security_sb_mount+0x16d9>"
+          },
+          {
+            "pc": "0x116e",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1172",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1177",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x117b",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x117e",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1181",
+            "instruction": "mov    r12,QWORD PTR [rsp+0x10]"
+          },
+          {
+            "pc": "0x1186",
+            "instruction": "jne    1165 <trace_security_sb_mount+0x1165>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x177a",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1798",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1777",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x177a",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x177d",
+            "instruction": "je     1ad9 <trace_security_sb_mount+0x1ad9>"
+          },
+          {
+            "pc": "0x1783",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1787",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x178c",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x1790",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x1793",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1796",
+            "instruction": "jne    177a <trace_security_sb_mount+0x177a>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1b81",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1b9b",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1b7e",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1b81",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1b84",
+            "instruction": "je     1be8 <trace_security_sb_mount+0x1be8>"
+          },
+          {
+            "pc": "0x1b86",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1b8a",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1b8f",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x1b93",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x1b96",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1b99",
+            "instruction": "jne    1b81 <trace_security_sb_mount+0x1b81>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1c85",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1c9f",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1c82",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1c85",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1c88",
+            "instruction": "je     1ceb <trace_security_sb_mount+0x1ceb>"
+          },
+          {
+            "pc": "0x1c8a",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1c8e",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1c93",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x1c97",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x1c9a",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1c9d",
+            "instruction": "jne    1c85 <trace_security_sb_mount+0x1c85>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1d89",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1da3",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1d86",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1d89",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1d8c",
+            "instruction": "je     1df0 <trace_security_sb_mount+0x1df0>"
+          },
+          {
+            "pc": "0x1d8e",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1d92",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1d97",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x1d9b",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x1d9e",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1da1",
+            "instruction": "jne    1d89 <trace_security_sb_mount+0x1d89>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1e8d",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1ea7",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1e8a",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1e8d",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1e90",
+            "instruction": "je     1ef3 <trace_security_sb_mount+0x1ef3>"
+          },
+          {
+            "pc": "0x1e92",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1e96",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1e9b",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x1e9f",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x1ea2",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1ea5",
+            "instruction": "jne    1e8d <trace_security_sb_mount+0x1e8d>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x1f91",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x1fab",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x1f8e",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x1f91",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x1f94",
+            "instruction": "je     1ff8 <trace_security_sb_mount+0x1ff8>"
+          },
+          {
+            "pc": "0x1f96",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x1f9a",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x1f9f",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x1fa3",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x1fa6",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x1fa9",
+            "instruction": "jne    1f91 <trace_security_sb_mount+0x1f91>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2095",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x20af",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2092",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2095",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x2098",
+            "instruction": "je     20fb <trace_security_sb_mount+0x20fb>"
+          },
+          {
+            "pc": "0x209a",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x209e",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x20a3",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x20a7",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x20aa",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x20ad",
+            "instruction": "jne    2095 <trace_security_sb_mount+0x2095>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2199",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x21b3",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x2196",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x2199",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x219c",
+            "instruction": "je     2200 <trace_security_sb_mount+0x2200>"
+          },
+          {
+            "pc": "0x219e",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x21a2",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x21a7",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x21ab",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x21ae",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x21b1",
+            "instruction": "jne    2199 <trace_security_sb_mount+0x2199>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x229d",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x22b7",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x229a",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x229d",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x22a0",
+            "instruction": "je     2303 <trace_security_sb_mount+0x2303>"
+          },
+          {
+            "pc": "0x22a2",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x22a6",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x22ab",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x22af",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x22b2",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x22b5",
+            "instruction": "jne    229d <trace_security_sb_mount+0x229d>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x23a1",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x23bb",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x239e",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x23a1",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x23a4",
+            "instruction": "je     2408 <trace_security_sb_mount+0x2408>"
+          },
+          {
+            "pc": "0x23a6",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x23aa",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x23af",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x23b3",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x23b6",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x23b9",
+            "instruction": "jne    23a1 <trace_security_sb_mount+0x23a1>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x24a5",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x24bf",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x24a2",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x24a5",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x24a8",
+            "instruction": "je     250b <trace_security_sb_mount+0x250b>"
+          },
+          {
+            "pc": "0x24aa",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x24ae",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x24b3",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x24b7",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x24ba",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x24bd",
+            "instruction": "jne    24a5 <trace_security_sb_mount+0x24a5>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x25a9",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x25c3",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x25a6",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x25a9",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x25ac",
+            "instruction": "je     2610 <trace_security_sb_mount+0x2610>"
+          },
+          {
+            "pc": "0x25ae",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x25b2",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x25b7",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x25bb",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x25be",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x25c1",
+            "instruction": "jne    25a9 <trace_security_sb_mount+0x25a9>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x26ad",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x26c7",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x26aa",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x26ad",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x26b0",
+            "instruction": "je     2713 <trace_security_sb_mount+0x2713>"
+          },
+          {
+            "pc": "0x26b2",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x26b6",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x26bb",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x26bf",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x26c2",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x26c5",
+            "instruction": "jne    26ad <trace_security_sb_mount+0x26ad>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x27b5",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_R9",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x27cf",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x27b2",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x27b5",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x27b8",
+            "instruction": "je     282e <trace_security_sb_mount+0x282e>"
+          },
+          {
+            "pc": "0x27ba",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x27be",
+            "instruction": "movzx  r12d,BYTE PTR [r9+r11*1]"
+          },
+          {
+            "pc": "0x27c3",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x27c7",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x27ca",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x27cd",
+            "instruction": "jne    27b5 <trace_security_sb_mount+0x27b5>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x28cb",
+        "bound": "X86_R10",
+        "counter": "X86_R11",
+        "temp": "X86_R14",
+        "byte": "X86_R12",
+        "source": "X86_RSI",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x28e5",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x28c8",
+            "instruction": "xor    r11d,r11d"
+          },
+          {
+            "pc": "0x28cb",
+            "instruction": "cmp    r10,r11"
+          },
+          {
+            "pc": "0x28ce",
+            "instruction": "je     292a <trace_security_sb_mount+0x292a>"
+          },
+          {
+            "pc": "0x28d0",
+            "instruction": "lea    r14,[r11+0x1]"
+          },
+          {
+            "pc": "0x28d4",
+            "instruction": "movzx  r12d,BYTE PTR [rsi+r11*1]"
+          },
+          {
+            "pc": "0x28d9",
+            "instruction": "mov    BYTE PTR [rdi+r11*1],r12b"
+          },
+          {
+            "pc": "0x28dd",
+            "instruction": "mov    r11,r14"
+          },
+          {
+            "pc": "0x28e0",
+            "instruction": "test   r12b,r12b"
+          },
+          {
+            "pc": "0x28e3",
+            "instruction": "jne    28cb <trace_security_sb_mount+0x28cb>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2a85",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RDX",
+        "source": "X86_R15",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2aa5",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0x2a83",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0x2a85",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0x2a8c",
+            "instruction": "je     2c5d <trace_security_sb_mount+0x2c5d>"
+          },
+          {
+            "pc": "0x2a92",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0x2a96",
+            "instruction": "movzx  edx,BYTE PTR [r15+rcx*1]"
+          },
+          {
+            "pc": "0x2a9b",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "pc": "0x2a9e",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0x2aa1",
+            "instruction": "test   dl,dl"
+          },
+          {
+            "pc": "0x2aa3",
+            "instruction": "jne    2a85 <trace_security_sb_mount+0x2a85>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2b18",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RDX",
+        "source": "X86_RBP",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2b38",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0x2b16",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0x2b18",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0x2b1f",
+            "instruction": "je     2c96 <trace_security_sb_mount+0x2c96>"
+          },
+          {
+            "pc": "0x2b25",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0x2b29",
+            "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+          },
+          {
+            "pc": "0x2b2e",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "pc": "0x2b31",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0x2b34",
+            "instruction": "test   dl,dl"
+          },
+          {
+            "pc": "0x2b36",
+            "instruction": "jne    2b18 <trace_security_sb_mount+0x2b18>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x2c2a",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RDX",
+        "source": "X86_R12",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x2c4a",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0x2c28",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0x2c2a",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0x2c31",
+            "instruction": "je     2cc1 <trace_security_sb_mount+0x2cc1>"
+          },
+          {
+            "pc": "0x2c37",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0x2c3b",
+            "instruction": "movzx  edx,BYTE PTR [r12+rcx*1]"
+          },
+          {
+            "pc": "0x2c40",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "pc": "0x2c43",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0x2c46",
+            "instruction": "test   dl,dl"
+          },
+          {
+            "pc": "0x2c48",
+            "instruction": "jne    2c2a <trace_security_sb_mount+0x2c2a>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x334a",
+        "bound": "X86_RCX",
+        "counter": "X86_RDX",
+        "temp": "X86_R10",
+        "byte": "X86_R11",
+        "source": "X86_RAX",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x3364",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0x3348",
+            "instruction": "xor    edx,edx"
+          },
+          {
+            "pc": "0x334a",
+            "instruction": "cmp    rcx,rdx"
+          },
+          {
+            "pc": "0x334d",
+            "instruction": "je     3398 <trace_security_sb_mount+0x3398>"
+          },
+          {
+            "pc": "0x334f",
+            "instruction": "lea    r10,[rdx+0x1]"
+          },
+          {
+            "pc": "0x3353",
+            "instruction": "movzx  r11d,BYTE PTR [rax+rdx*1]"
+          },
+          {
+            "pc": "0x3358",
+            "instruction": "mov    BYTE PTR [rdi+rdx*1],r11b"
+          },
+          {
+            "pc": "0x335c",
+            "instruction": "mov    rdx,r10"
+          },
+          {
+            "pc": "0x335f",
+            "instruction": "test   r11b,r11b"
+          },
+          {
+            "pc": "0x3362",
+            "instruction": "jne    334a <trace_security_sb_mount+0x334a>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "post": "post-O6Ccyo",
+    "subfunctions": 0,
+    "copies": [
+      {
+        "P_compare": "0xe8e",
+        "bound": "X86_R9",
+        "counter": "X86_R10",
+        "temp": "X86_R11",
+        "byte": "X86_RBX",
+        "source": "X86_R8",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0xeab",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0xe8b",
+            "instruction": "xor    r10d,r10d"
+          },
+          {
+            "pc": "0xe8e",
+            "instruction": "cmp    r9,r10"
+          },
+          {
+            "pc": "0xe91",
+            "instruction": "je     dfc <trace_security_inode_unlink+0xdfc>"
+          },
+          {
+            "pc": "0xe97",
+            "instruction": "lea    r11,[r10+0x1]"
+          },
+          {
+            "pc": "0xe9b",
+            "instruction": "movzx  ebx,BYTE PTR [r8+r10*1]"
+          },
+          {
+            "pc": "0xea0",
+            "instruction": "mov    BYTE PTR [rdi+r10*1],bl"
+          },
+          {
+            "pc": "0xea4",
+            "instruction": "mov    r10,r11"
+          },
+          {
+            "pc": "0xea7",
+            "instruction": "test   bl,bl"
+          },
+          {
+            "pc": "0xea9",
+            "instruction": "jne    e8e <trace_security_inode_unlink+0xe8e>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0x10c9",
+        "bound": 4095,
+        "counter": "X86_RDX",
+        "temp": "X86_RCX",
+        "byte": "X86_RSI",
+        "source": "X86_RAX",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0x10ea",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0x10c7",
+            "instruction": "xor    edx,edx"
+          },
+          {
+            "pc": "0x10c9",
+            "instruction": "cmp    rdx,0xfff"
+          },
+          {
+            "pc": "0x10d0",
+            "instruction": "je     1189 <trace_security_inode_unlink+0x1189>"
+          },
+          {
+            "pc": "0x10d6",
+            "instruction": "lea    rcx,[rdx+0x1]"
+          },
+          {
+            "pc": "0x10da",
+            "instruction": "movzx  esi,BYTE PTR [rax+rdx*1]"
+          },
+          {
+            "pc": "0x10de",
+            "instruction": "mov    BYTE PTR [rdi+rdx*1],sil"
+          },
+          {
+            "pc": "0x10e2",
+            "instruction": "mov    rdx,rcx"
+          },
+          {
+            "pc": "0x10e5",
+            "instruction": "test   sil,sil"
+          },
+          {
+            "pc": "0x10e8",
+            "instruction": "jne    10c9 <trace_security_inode_unlink+0x10c9>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "post": "post-UL37I6",
+    "subfunctions": 0,
+    "copies": []
+  },
+  {
+    "post": "post-d0uhYQ",
+    "subfunctions": 0,
+    "copies": []
+  },
+  {
+    "post": "post-gkyVsF",
+    "subfunctions": 0,
+    "copies": []
+  },
+  {
+    "post": "post-lMhRCh",
+    "subfunctions": 0,
+    "copies": []
+  },
+  {
+    "post": "post-q5UtGl",
+    "subfunctions": 0,
+    "copies": [
+      {
+        "P_compare": "0xd6b",
+        "bound": "X86_R8",
+        "counter": "X86_R9",
+        "temp": "X86_R10",
+        "byte": "X86_R11",
+        "source": "X86_RSI",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0xd89",
+        "range": [
+          0,
+          4094
+        ],
+        "instructions": [
+          {
+            "pc": "0xd68",
+            "instruction": "xor    r9d,r9d"
+          },
+          {
+            "pc": "0xd6b",
+            "instruction": "cmp    r8,r9"
+          },
+          {
+            "pc": "0xd6e",
+            "instruction": "je     cd8 <trace___debugfs_create_file+0xcd8>"
+          },
+          {
+            "pc": "0xd74",
+            "instruction": "lea    r10,[r9+0x1]"
+          },
+          {
+            "pc": "0xd78",
+            "instruction": "movzx  r11d,BYTE PTR [rsi+r9*1]"
+          },
+          {
+            "pc": "0xd7d",
+            "instruction": "mov    BYTE PTR [rdi+r9*1],r11b"
+          },
+          {
+            "pc": "0xd81",
+            "instruction": "mov    r9,r10"
+          },
+          {
+            "pc": "0xd84",
+            "instruction": "test   r11b,r11b"
+          },
+          {
+            "pc": "0xd87",
+            "instruction": "jne    d6b <trace___debugfs_create_file+0xd6b>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0xf32",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RDX",
+        "source": "X86_RBP",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0xf52",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0xf30",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0xf32",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0xf39",
+            "instruction": "je     1049 <trace___debugfs_create_file+0x1049>"
+          },
+          {
+            "pc": "0xf3f",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0xf43",
+            "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+          },
+          {
+            "pc": "0xf48",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "pc": "0xf4b",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0xf4e",
+            "instruction": "test   dl,dl"
+          },
+          {
+            "pc": "0xf50",
+            "instruction": "jne    f32 <trace___debugfs_create_file+0xf32>"
+          }
+        ]
+      },
+      {
+        "P_compare": "0xfbb",
+        "bound": 4095,
+        "counter": "X86_RCX",
+        "temp": "X86_RAX",
+        "byte": "X86_RDX",
+        "source": "X86_RBX",
+        "destination": "X86_RDI",
+        "saved": null,
+        "P_after": "0xfda",
+        "range": [
+          4095,
+          4095
+        ],
+        "instructions": [
+          {
+            "pc": "0xfb9",
+            "instruction": "xor    ecx,ecx"
+          },
+          {
+            "pc": "0xfbb",
+            "instruction": "cmp    rcx,0xfff"
+          },
+          {
+            "pc": "0xfc2",
+            "instruction": "je     1074 <trace___debugfs_create_file+0x1074>"
+          },
+          {
+            "pc": "0xfc8",
+            "instruction": "lea    rax,[rcx+0x1]"
+          },
+          {
+            "pc": "0xfcc",
+            "instruction": "movzx  edx,BYTE PTR [rbx+rcx*1]"
+          },
+          {
+            "pc": "0xfd0",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "pc": "0xfd3",
+            "instruction": "mov    rcx,rax"
+          },
+          {
+            "pc": "0xfd6",
+            "instruction": "test   dl,dl"
+          },
+          {
+            "pc": "0xfd8",
+            "instruction": "jne    fbb <trace___debugfs_create_file+0xfbb>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "post": "post-tWMlC2",
+    "subfunctions": 0,
+    "copies": []
+  }
+]
