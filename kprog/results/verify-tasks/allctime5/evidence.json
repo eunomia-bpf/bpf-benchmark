@@ -1,0 +1,296 @@
+{
+  "production_commit": "2261e4706e",
+  "verify_commit_for_retained_sample_loads": "c48aec208e",
+  "new_loads": 0,
+  "compact": {
+    "input": "/var/tmp/kprog-tmp/allctime/post-7d0EC6.ordered.mir",
+    "output": "/var/tmp/kprog-tmp/allctime5/post-7d0EC6.compact.mir",
+    "seconds": 3.6891140040097525,
+    "bytes_before": 115986839,
+    "bytes_after": 49058161,
+    "nodes_before": 677444,
+    "nodes_after": 12100
+  },
+  "emit": {
+    "command": [
+      "taskset",
+      "-c",
+      "18",
+      "llc-18",
+      "-O2",
+      "-march=bpf",
+      "-mcpu=v4",
+      "-bpf-stack-size=4096",
+      "-basic-block-sections=labels",
+      "-start-before=prologepilog",
+      "-filetype=obj",
+      "/var/tmp/kprog-tmp/allctime5/post-7d0EC6.compact.mir",
+      "-o",
+      "/var/tmp/kprog-tmp/allctime5/post-7d0EC6.o"
+    ],
+    "rc": 0,
+    "seconds": 69.52365682800882
+  },
+  "provenance": {
+    "source_sha256": "8f8813fa38aad513fc72d32c7906435f1b507e3a271348fffb25c93933607c8a",
+    "candidate_sha256": "50643d933e6922e5c24a9044d1c424cdefa8396e54e8a867241bc32b0cd1d98d",
+    "nondefinition_text_with_resolved_locations_identical": true,
+    "asm_goto_target_counts": [
+      164,
+      164
+    ],
+    "blockaddress_counts": [
+      0,
+      0
+    ],
+    "machine_bodies_without_debug_location_ids_identical": true,
+    "idempotent": true
+  },
+  "samples": [
+    {
+      "post": "post-80LhYn",
+      "app": "bcc",
+      "seconds": 0.059454146001371555,
+      "comparison": "same dda71a97948f8aaf4052c31a25fc8e187c4430a7b9dc7f040a555412f1aa5a0d",
+      "baseline": "/workspaces/kprog-raw/allctime3/post-80LhYn/candidate.o",
+      "func_info_identical": true,
+      "func_records_before": 1,
+      "func_records_after": 1,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 184,
+      "commands": [],
+      "object_emitted_before_comparison_script_restart": true,
+      "same_source_uncompressed_comparison": "same dda71a97948f8aaf4052c31a25fc8e187c4430a7b9dc7f040a555412f1aa5a0d",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-80LhYn",
+        "app": "bcc",
+        "entry": "fentry_vfs_write",
+        "rc": 0,
+        "status": "accepted"
+      }
+    },
+    {
+      "post": "post-OgtDO4",
+      "app": "bcc",
+      "seconds": 0.09747106600843836,
+      "comparison": "same f7ca011cd34de06eba04a36bd51b3c1e765983da1c47feb8399c198a00a8d993",
+      "baseline": "/workspaces/kprog-raw/allctime3/post-OgtDO4/candidate.o",
+      "func_info_identical": true,
+      "func_records_before": 1,
+      "func_records_after": 1,
+      "line_info_identical": false,
+      "metadata_before": 960,
+      "metadata_after": 182,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime5/post-OgtDO4/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime5/post-OgtDO4/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime5/post-OgtDO4/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime5/post-OgtDO4.o"
+        ]
+      ],
+      "object_emitted_before_comparison_script_restart": false,
+      "same_source_uncompressed_comparison": "same f7ca011cd34de06eba04a36bd51b3c1e765983da1c47feb8399c198a00a8d993",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-OgtDO4",
+        "app": "bcc",
+        "entry": "fentry_vfs_read",
+        "rc": 0,
+        "status": "accepted"
+      }
+    },
+    {
+      "post": "post-d5zFH7",
+      "app": "bcc",
+      "seconds": 0.08670474500104319,
+      "comparison": "same f78b3e0752c7f39b4d14e79afb7e857044626542800b8883e4670dcda15887f4",
+      "baseline": "/workspaces/kprog-raw/allctime3/post-d5zFH7/candidate.o",
+      "func_info_identical": true,
+      "func_records_before": 1,
+      "func_records_after": 1,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 184,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime5/post-d5zFH7/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime5/post-d5zFH7/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime5/post-d5zFH7/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime5/post-d5zFH7.o"
+        ]
+      ],
+      "object_emitted_before_comparison_script_restart": false,
+      "same_source_uncompressed_comparison": "same f78b3e0752c7f39b4d14e79afb7e857044626542800b8883e4670dcda15887f4",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-d5zFH7",
+        "app": "bcc",
+        "entry": "fentry_vfs_create",
+        "rc": 0,
+        "status": "accepted"
+      }
+    },
+    {
+      "post": "post-qyiA5g",
+      "app": "bcc",
+      "seconds": 0.09790608799085021,
+      "comparison": "same 65a673b3caa1b5f9baf8ae0c71d18200c5b270ef8bbb1d708ff325a663d3174e",
+      "baseline": "/workspaces/kprog-raw/allctime3/post-qyiA5g/candidate.o",
+      "func_info_identical": true,
+      "func_records_before": 1,
+      "func_records_after": 1,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 184,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime5/post-qyiA5g/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime5/post-qyiA5g/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime5/post-qyiA5g/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime5/post-qyiA5g.o"
+        ]
+      ],
+      "object_emitted_before_comparison_script_restart": false,
+      "same_source_uncompressed_comparison": "same 65a673b3caa1b5f9baf8ae0c71d18200c5b270ef8bbb1d708ff325a663d3174e",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-qyiA5g",
+        "app": "bcc",
+        "entry": "fentry_vfs_open",
+        "rc": 0,
+        "status": "accepted"
+      }
+    },
+    {
+      "post": "post-xRmL2O",
+      "app": "bcc",
+      "seconds": 0.09138302199426107,
+      "comparison": "same afd3634c79cd66bbce2b31646700b4b30ac623aa24b5b224ffda53cb0eb3b13d",
+      "baseline": "/workspaces/kprog-raw/allctime3/post-xRmL2O/candidate.o",
+      "func_info_identical": true,
+      "func_records_before": 1,
+      "func_records_after": 1,
+      "line_info_identical": false,
+      "metadata_before": 1075,
+      "metadata_after": 184,
+      "commands": [
+        [
+          "clang-18",
+          "-c",
+          "/var/tmp/kprog-tmp/allctime5/post-xRmL2O/unused.bc",
+          "-mllvm",
+          "-stop-before=prologepilog",
+          "-o",
+          "/var/tmp/kprog-tmp/allctime5/post-xRmL2O/sample.before.mir"
+        ],
+        [
+          "/usr/bin/llc-18",
+          "-O2",
+          "-march=bpf",
+          "-mcpu=v4",
+          "-bpf-stack-size=4096",
+          "-basic-block-sections=labels",
+          "-start-before=prologepilog",
+          "-filetype=obj",
+          "/var/tmp/kprog-tmp/allctime5/post-xRmL2O/sample.ordered.mir",
+          "-o",
+          "/workspaces/kprog-raw/allctime5/post-xRmL2O.o"
+        ]
+      ],
+      "object_emitted_before_comparison_script_restart": false,
+      "same_source_uncompressed_comparison": "same afd3634c79cd66bbce2b31646700b4b30ac623aa24b5b224ffda53cb0eb3b13d",
+      "retained_verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_938509-post-xRmL2O",
+        "app": "bcc",
+        "entry": "fentry_vfs_fsync",
+        "rc": 0,
+        "status": "accepted"
+      }
+    }
+  ],
+  "large_comparison": {
+    "comparison": "different: btf",
+    "func_info_identical": true,
+    "func_records_before": 1,
+    "func_records_after": 1,
+    "line_info_identical": true,
+    "baseline": "/var/tmp/kprog-tmp/allctime2/post-7d0EC6.flat.o",
+    "candidate": "/var/tmp/kprog-tmp/allctime5/post-7d0EC6.o",
+    "different_components": [
+      "btf"
+    ],
+    "non_btf_components_identical": true,
+    "btf_difference": "Earlier allctime2 removed retained argument metadata. This candidate retains the ctx argument name and its original pointer/int prototype; BTF type order changes. Instructions, relocations, data and func_info match; see large-btf.diff."
+  },
+  "diagnostics": {
+    "unmapped_alias_attempt": {
+      "command": [
+        "taskset",
+        "-c",
+        "18",
+        "llc-18",
+        "-O2",
+        "-march=bpf",
+        "-mcpu=v4",
+        "-bpf-stack-size=4096",
+        "-basic-block-sections=labels",
+        "-start-before=prologepilog",
+        "-filetype=obj",
+        "/var/tmp/kprog-tmp/allctime5/post-7d0EC6.compact.mir",
+        "-o",
+        "/var/tmp/kprog-tmp/allctime5/post-7d0EC6.o"
+      ],
+      "rc": 1,
+      "seconds": 1.7469618239992997
+    },
+    "unmapped_alias_log": "error: /var/tmp/kprog-tmp/allctime5/post-7d0EC6.compact.mir:374:76: use of undefined metadata '!610941'\n    %341 = load volatile i64, ptr @kprog_unspecified_input, align 8, !dbg !610941, !tbaa !610937\n                                                                           ^\n\nllc-18: error: llc-18: error: \n\n^\n",
+    "old_sample_reference_log": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/allctime5/check-integration.py\", line 25, in <module>\n    assert same.startswith('same ') and rec['func_info_identical'],rec\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'post': 'post-80LhYn', 'app': 'bcc', 'seconds': 0.10012544300116133, 'comparison': 'different: btf rel .relfentry/trusted sec fentry/trusted', 'baseline': '/workspaces/kprog-raw/verify-arm64-20261202/gen-head/arm64_qemu_corpus_19700101_000002_938509-post-80LhYn/trusted_arm64.bpf.o', 'func_info_identical': True, 'func_records_before': 1, 'func_records_after': 1, 'line_info_identical': False, 'metadata_before': 1075, 'metadata_after': 184, 'commands': [['clang-18', '-c', '/var/tmp/kprog-tmp/allctime5/post-80LhYn/unused.bc', '-mllvm', '-stop-before=prologepilog', '-o', '/var/tmp/kprog-tmp/allctime5/post-80LhYn/sample.before.mir'], ['/usr/bin/llc-18', '-O2', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096', '-basic-block-sections=labels', '-start-before=prologepilog', '-filetype=obj', '/var/tmp/kprog-tmp/allctime5/post-80LhYn/sample.ordered.mir', '-o', '/workspaces/kprog-raw/allctime5/post-80LhYn.o']]}\n"
+  }
+}
