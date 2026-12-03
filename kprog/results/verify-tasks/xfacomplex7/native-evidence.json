@@ -1,0 +1,388 @@
+[
+  {
+    "request_id": "post-0s9h2j",
+    "native_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+    "proof_sha256": "2b52ae2047873cf1684257a857ecbc037343482d50d7c679b6ce53524c05ef6a",
+    "call_context": [
+      794,
+      2615
+    ],
+    "instructions": [
+      {
+        "pc": "0x16cb",
+        "opcode": "xor",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x16cd",
+        "opcode": "jmp",
+        "operands": "16da"
+      },
+      {
+        "pc": "0x16cf",
+        "opcode": "inc",
+        "operands": "rcx"
+      },
+      {
+        "pc": "0x16d2",
+        "opcode": "inc",
+        "operands": "rdx"
+      },
+      {
+        "pc": "0x16d5",
+        "opcode": "cmp",
+        "operands": "rcx,rbp"
+      },
+      {
+        "pc": "0x16d8",
+        "opcode": "je",
+        "operands": "1737"
+      },
+      {
+        "pc": "0x16da",
+        "opcode": "xor",
+        "operands": "esi,esi"
+      },
+      {
+        "pc": "0x16dc",
+        "opcode": "lea",
+        "operands": "rdi,[rcx+rsi*1]"
+      },
+      {
+        "pc": "0x16e0",
+        "opcode": "cmp",
+        "operands": "rdi,rbp"
+      },
+      {
+        "pc": "0x16e3",
+        "opcode": "jae",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x16e5",
+        "opcode": "movsx",
+        "operands": "edi,BYTE PTR [rax+rsi*1]"
+      },
+      {
+        "pc": "0x16e9",
+        "opcode": "test",
+        "operands": "edi,edi"
+      },
+      {
+        "pc": "0x16eb",
+        "opcode": "je",
+        "operands": "172f"
+      },
+      {
+        "pc": "0x16ed",
+        "opcode": "movsx",
+        "operands": "r8d,BYTE PTR [rdx+rsi*1]"
+      },
+      {
+        "pc": "0x16f2",
+        "opcode": "lea",
+        "operands": "r9d,[r8-0x41]"
+      },
+      {
+        "pc": "0x16f6",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x16fa",
+        "opcode": "jb",
+        "operands": "170e"
+      },
+      {
+        "pc": "0x16fc",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x1700",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1704",
+        "opcode": "jb",
+        "operands": "171c"
+      },
+      {
+        "pc": "0x1706",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x170a",
+        "opcode": "jbe",
+        "operands": "1725"
+      },
+      {
+        "pc": "0x170c",
+        "opcode": "jmp",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x170e",
+        "opcode": "or",
+        "operands": "r8d,0x20"
+      },
+      {
+        "pc": "0x1712",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x1716",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x171a",
+        "opcode": "jae",
+        "operands": "1706"
+      },
+      {
+        "pc": "0x171c",
+        "opcode": "or",
+        "operands": "edi,0x20"
+      },
+      {
+        "pc": "0x171f",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x1723",
+        "opcode": "ja",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x1725",
+        "opcode": "inc",
+        "operands": "rsi"
+      },
+      {
+        "pc": "0x1728",
+        "opcode": "cmp",
+        "operands": "r8d,edi"
+      },
+      {
+        "pc": "0x172b",
+        "opcode": "je",
+        "operands": "16dc"
+      },
+      {
+        "pc": "0x172d",
+        "opcode": "jmp",
+        "operands": "16cf"
+      },
+      {
+        "pc": "0x172f",
+        "opcode": "test",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x1731",
+        "opcode": "jns",
+        "operands": "1884"
+      }
+    ],
+    "candidate3_proof_path": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o",
+    "candidate3_proof_sha256": "2b52ae2047873cf1684257a857ecbc037343482d50d7c679b6ce53524c05ef6a"
+  },
+  {
+    "request_id": "post-5K7kE9",
+    "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+    "proof_sha256": "f4f4bb4521c7755832cd2749e0bc710bb6d6b76cf1edf567caad1e7645688602",
+    "call_context": [
+      882,
+      2707
+    ],
+    "instructions": [
+      {
+        "pc": "0x1727",
+        "opcode": "xor",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x1729",
+        "opcode": "jmp",
+        "operands": "1736"
+      },
+      {
+        "pc": "0x172b",
+        "opcode": "inc",
+        "operands": "rcx"
+      },
+      {
+        "pc": "0x172e",
+        "opcode": "inc",
+        "operands": "rdx"
+      },
+      {
+        "pc": "0x1731",
+        "opcode": "cmp",
+        "operands": "rcx,rbp"
+      },
+      {
+        "pc": "0x1734",
+        "opcode": "je",
+        "operands": "1793"
+      },
+      {
+        "pc": "0x1736",
+        "opcode": "xor",
+        "operands": "esi,esi"
+      },
+      {
+        "pc": "0x1738",
+        "opcode": "lea",
+        "operands": "rdi,[rcx+rsi*1]"
+      },
+      {
+        "pc": "0x173c",
+        "opcode": "cmp",
+        "operands": "rdi,rbp"
+      },
+      {
+        "pc": "0x173f",
+        "opcode": "jae",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x1741",
+        "opcode": "movsx",
+        "operands": "edi,BYTE PTR [rax+rsi*1]"
+      },
+      {
+        "pc": "0x1745",
+        "opcode": "test",
+        "operands": "edi,edi"
+      },
+      {
+        "pc": "0x1747",
+        "opcode": "je",
+        "operands": "178b"
+      },
+      {
+        "pc": "0x1749",
+        "opcode": "movsx",
+        "operands": "r8d,BYTE PTR [rdx+rsi*1]"
+      },
+      {
+        "pc": "0x174e",
+        "opcode": "lea",
+        "operands": "r9d,[r8-0x41]"
+      },
+      {
+        "pc": "0x1752",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1756",
+        "opcode": "jb",
+        "operands": "176a"
+      },
+      {
+        "pc": "0x1758",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x175c",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1760",
+        "opcode": "jb",
+        "operands": "1778"
+      },
+      {
+        "pc": "0x1762",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x1766",
+        "opcode": "jbe",
+        "operands": "1781"
+      },
+      {
+        "pc": "0x1768",
+        "opcode": "jmp",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x176a",
+        "opcode": "or",
+        "operands": "r8d,0x20"
+      },
+      {
+        "pc": "0x176e",
+        "opcode": "lea",
+        "operands": "r9d,[rdi-0x41]"
+      },
+      {
+        "pc": "0x1772",
+        "opcode": "cmp",
+        "operands": "r9d,0x1a"
+      },
+      {
+        "pc": "0x1776",
+        "opcode": "jae",
+        "operands": "1762"
+      },
+      {
+        "pc": "0x1778",
+        "opcode": "or",
+        "operands": "edi,0x20"
+      },
+      {
+        "pc": "0x177b",
+        "opcode": "cmp",
+        "operands": "rsi,0x62"
+      },
+      {
+        "pc": "0x177f",
+        "opcode": "ja",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x1781",
+        "opcode": "inc",
+        "operands": "rsi"
+      },
+      {
+        "pc": "0x1784",
+        "opcode": "cmp",
+        "operands": "r8d,edi"
+      },
+      {
+        "pc": "0x1787",
+        "opcode": "je",
+        "operands": "1738"
+      },
+      {
+        "pc": "0x1789",
+        "opcode": "jmp",
+        "operands": "172b"
+      },
+      {
+        "pc": "0x178b",
+        "opcode": "test",
+        "operands": "ecx,ecx"
+      },
+      {
+        "pc": "0x178d",
+        "opcode": "jns",
+        "operands": "18e0"
+      }
+    ],
+    "candidate3_proof_path": "/workspaces/kprog-raw/xfacomplex4/gen3/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/trusted_x86.proof.o",
+    "candidate3_proof_sha256": "f4f4bb4521c7755832cd2749e0bc710bb6d6b76cf1edf567caad1e7645688602"
+  }
+]
