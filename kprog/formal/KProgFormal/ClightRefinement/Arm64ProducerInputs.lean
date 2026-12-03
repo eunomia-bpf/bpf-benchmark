@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64OriginCache
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 /-- Actual producer-native input declaration in the linked program. -/
@@ -341,3 +343,5 @@ theorem first_input_returns (m before supplied : CC.Mem) (le : CC.TempEnv) (k : 
   first_input_returns_bound ge rfl m before supplied le k value trace provider access
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end

@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyLinkSource
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyLinkCall
 open Arm64MemcpyLinkProgram (ge entry writer)
 open Arm64MemcpyLinkSource (allocation afterTables)
@@ -237,3 +239,5 @@ theorem execute {m : CC.Mem} {header : CC.Block} {offset : CC.Integers.Ptrofs}
   exact ⟨words,tags,before,entered.trans called,wordSlots,tagSlots,frame,access,next⟩
 
 end KProgFormal.ClightRefinement.Arm64MemcpyLinkCall
+
+end

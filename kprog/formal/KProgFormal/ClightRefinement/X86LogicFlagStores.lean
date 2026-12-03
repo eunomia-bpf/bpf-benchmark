@@ -42,10 +42,10 @@ private def storeStmt (temp field : CC.Ident) (rhs : CC.Expr) : CC.Stmt :=
         (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)) field (CC.tptr CC.tuchar)))
     (.Sassign (.Ederef (.Etempvar temp (CC.tptr CC.tuchar)) CC.tuchar) rhs)
 
-theorem cf_source : cf = storeStmt X86_program_profile_bpf._t'206
+theorem cf_source : cf = storeStmt X86_program_profile_bpf._t'204
     X86_program_profile_bpf._cf (.Econst_int (0#32) CC.tint) := rfl
 
-theorem of_source : ofStmt = storeStmt X86_program_profile_bpf._t'203
+theorem of_source : ofStmt = storeStmt X86_program_profile_bpf._t'201
     X86_program_profile_bpf._of (.Econst_int (0#32) CC.tint) := rfl
 
 /-- A real pointer read and byte assignment execute the original four source
@@ -100,14 +100,14 @@ theorem cf_internal (ge : CC.CGenv)
     (stored : CC.Mem.store .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset)
       (.Vint (0#32)) = some after) :
     InternalRun ge 4 (.State function cf k e le m)
-      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'206 (.Vptr cfBlock offset)) after) := by
+      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'204 (.Vptr cfBlock offset)) after) := by
   have address : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
       X86_program_profile_bpf._cf (.Vptr bindingBlock 0) = some (bindingBlock, 80, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, X86ShiftLeftCarry.cf_offset ge.genv_cenv valueLayout]
     rfl
   rw [cf_source]
-  exact store ge function e le k m after X86_program_profile_bpf._t'206 X86_program_profile_bpf._cf
+  exact store ge function e le k m after X86_program_profile_bpf._t'204 X86_program_profile_bpf._cf
     (.Econst_int (0#32) CC.tint) (.Vint (0#32)) (.Vint (0#32)) bindingBlock cfBlock 80 offset
     binding address pointer rfl rfl stored
 
@@ -124,14 +124,14 @@ theorem of_internal (ge : CC.CGenv)
     (stored : CC.Mem.store .Mint8unsigned m ofBlock (CC.Integers.Ptrofs.unsigned offset)
       (.Vint (0#32)) = some after) :
     InternalRun ge 4 (.State function ofStmt k e le m)
-      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'203 (.Vptr ofBlock offset)) after) := by
+      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'201 (.Vptr ofBlock offset)) after) := by
   have address : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
       X86_program_profile_bpf._of (.Vptr bindingBlock 0) = some (bindingBlock, 104, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, X86ShiftFlagOF.of_offset ge.genv_cenv valueLayout]
     rfl
   rw [of_source]
-  exact store ge function e le k m after X86_program_profile_bpf._t'203 X86_program_profile_bpf._of
+  exact store ge function e le k m after X86_program_profile_bpf._t'201 X86_program_profile_bpf._of
     (.Econst_int (0#32) CC.tint) (.Vint (0#32)) (.Vint (0#32)) bindingBlock ofBlock 104 offset
     binding address pointer rfl rfl stored
 
@@ -142,10 +142,10 @@ private def parityExpr : CC.Expr := by
   run_tac cachePart (← `(match parity with
     | .Ssequence _ (.Sassign _ rhs) => rhs | _ => .Econst_int (0#32) CC.tint))
 
-theorem zf_source : zf = storeStmt X86_program_profile_bpf._t'205
+theorem zf_source : zf = storeStmt X86_program_profile_bpf._t'203
     X86_program_profile_bpf._zf zfExpr := rfl
 
-theorem parity_source : parity = storeStmt X86_program_profile_bpf._t'202
+theorem parity_source : parity = storeStmt X86_program_profile_bpf._t'200
     X86_program_profile_bpf._pf parityExpr := rfl
 
 /-- The original logical ZF comparison and actual byte store produce the
@@ -164,17 +164,17 @@ theorem zf_internal (ge : CC.CGenv)
     (stored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned offset)
       (X86ShiftFlagZF.bit value) = some after) :
     InternalRun ge 4 (.State function zf k e le m)
-      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'205 (.Vptr zfBlock offset)) after) := by
+      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'203 (.Vptr zfBlock offset)) after) := by
   have address : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
       X86_program_profile_bpf._zf (.Vptr bindingBlock 0) = some (bindingBlock, 88, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, X86ShiftFlagZF.zf_offset ge.genv_cenv valueLayout]
     rfl
-  have kept : (le.set X86_program_profile_bpf._t'205 (.Vptr zfBlock offset)).get
+  have kept : (le.set X86_program_profile_bpf._t'203 (.Vptr zfBlock offset)).get
       X86_program_profile_bpf.___x86_fl_value = some (.Vlong value) := by
     simp +decide [CC.PTree.gso, word]
   have signedZero64 : BitVec.ofInt 64 (CC.Integers.Int.signed (0#32)) = (0#64) := rfl
-  have evaluated : CC.doEvalExpr ge e (le.set X86_program_profile_bpf._t'205 (.Vptr zfBlock offset))
+  have evaluated : CC.doEvalExpr ge e (le.set X86_program_profile_bpf._t'203 (.Vptr zfBlock offset))
       m zfExpr = some (X86ShiftFlagZF.bit value) := by
     by_cases zero : value = 0
     all_goals
@@ -192,7 +192,7 @@ theorem zf_internal (ge : CC.CGenv)
     unfold X86ShiftFlagZF.bit
     split <;> rfl
   rw [zf_source]
-  exact store ge function e le k m after X86_program_profile_bpf._t'205 X86_program_profile_bpf._zf
+  exact store ge function e le k m after X86_program_profile_bpf._t'203 X86_program_profile_bpf._zf
     zfExpr (X86ShiftFlagZF.bit value) (X86ShiftFlagZF.bit value) bindingBlock zfBlock 88 offset
     binding address pointer evaluated cast stored
 
@@ -212,13 +212,13 @@ theorem parity_internal (ge : CC.CGenv)
     (stored : CC.Mem.store .Mint8unsigned m pfBlock (CC.Integers.Ptrofs.unsigned offset)
       (X86ShiftFlagPF.bit value) = some after) :
     InternalRun ge 4 (.State function parity k e le m)
-      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'202 (.Vptr pfBlock offset)) after) := by
+      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'200 (.Vptr pfBlock offset)) after) := by
   have address : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
       X86_program_profile_bpf._pf (.Vptr bindingBlock 0) = some (bindingBlock, 112, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, X86ShiftFlagPF.pf_offset ge.genv_cenv valueLayout]
     rfl
-  have kept : (le.set X86_program_profile_bpf._t'202 (.Vptr pfBlock offset)).get
+  have kept : (le.set X86_program_profile_bpf._t'200 (.Vptr pfBlock offset)).get
       X86_program_profile_bpf.___x86_fl_value = some (.Vlong value) := by
     simp +decide [CC.PTree.gso, word]
   have bound : (X86ShiftFlagPF.index value).toNat < 16 := by
@@ -235,7 +235,7 @@ theorem parity_internal (ge : CC.CGenv)
     have b : (X86ShiftFlagPF.index value).toNat < 32 := by omega
     simpa [X86ShiftFlagPF.index] using b
   dsimp only [X86ShiftFlagPF.index] at lowNat
-  have evaluated : CC.doEvalExpr ge e (le.set X86_program_profile_bpf._t'202 (.Vptr pfBlock offset))
+  have evaluated : CC.doEvalExpr ge e (le.set X86_program_profile_bpf._t'200 (.Vptr pfBlock offset))
       m parityExpr = some (X86ShiftFlagPF.bit value) := by
     simp +decide [parityExpr, CC.doEvalExpr, CC.typeof, kept,
       CC.Cop.semBinaryOperation, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
@@ -254,7 +254,7 @@ theorem parity_internal (ge : CC.CGenv)
     rw [X86ShiftFlagPF.parity]
     cases X86.Value.parity8 value <;> rfl
   rw [parity_source]
-  exact store ge function e le k m after X86_program_profile_bpf._t'202 X86_program_profile_bpf._pf
+  exact store ge function e le k m after X86_program_profile_bpf._t'200 X86_program_profile_bpf._pf
     parityExpr (X86ShiftFlagPF.bit value) (X86ShiftFlagPF.bit value) bindingBlock pfBlock 112 offset
     binding address pointer evaluated cast stored
 
@@ -262,7 +262,7 @@ private def sfExpr : CC.Expr := by
   run_tac cachePart (← `(match sf with
     | .Ssequence _ (.Sassign _ rhs) => rhs | _ => .Econst_int (0#32) CC.tint))
 
-theorem sf_source : sf = storeStmt X86_program_profile_bpf._t'204
+theorem sf_source : sf = storeStmt X86_program_profile_bpf._t'202
     X86_program_profile_bpf._sf sfExpr := rfl
 
 def signPayload (value : BitVec 64) (size : X86.Size) : BitVec 64 :=
@@ -295,19 +295,19 @@ theorem sf_internal (ge : CC.CGenv)
     (stored : CC.Mem.store .Mint8unsigned m sfBlock (CC.Integers.Ptrofs.unsigned offset)
       (signByte value size) = some after) :
     InternalRun ge 4 (.State function sf k e le m)
-      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'204 (.Vptr sfBlock offset)) after) := by
+      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'202 (.Vptr sfBlock offset)) after) := by
   have address : CC.lvalOfField ge
       (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
       X86_program_profile_bpf._sf (.Vptr bindingBlock 0) = some (bindingBlock, 96, .Full) := by
     simp only [CC.lvalOfField, bindingsLayout, X86ShiftFlagSF.sf_offset ge.genv_cenv valueLayout]
     rfl
-  have keptWord : (le.set X86_program_profile_bpf._t'204 (.Vptr sfBlock offset)).get
+  have keptWord : (le.set X86_program_profile_bpf._t'202 (.Vptr sfBlock offset)).get
       X86_program_profile_bpf.___x86_fl_value = some (.Vlong value) := by
     simp +decide [CC.PTree.gso, word]
-  have keptBits : (le.set X86_program_profile_bpf._t'204 (.Vptr sfBlock offset)).get
+  have keptBits : (le.set X86_program_profile_bpf._t'202 (.Vptr sfBlock offset)).get
       X86_program_profile_bpf.___x86_fl_bits = some (.Vint (BitVec.ofNat 32 size.bits)) := by
     simp +decide [CC.PTree.gso, bitsRead]
-  have evaluated : CC.doEvalExpr ge e (le.set X86_program_profile_bpf._t'204 (.Vptr sfBlock offset))
+  have evaluated : CC.doEvalExpr ge e (le.set X86_program_profile_bpf._t'202 (.Vptr sfBlock offset))
       m sfExpr = some (.Vlong (signPayload value size)) := by
     cases size
     all_goals
@@ -329,7 +329,7 @@ theorem sf_internal (ge : CC.CGenv)
     unfold signByte
     cases X86.Value.msb size value <;> rfl
   rw [sf_source]
-  exact store ge function e le k m after X86_program_profile_bpf._t'204 X86_program_profile_bpf._sf
+  exact store ge function e le k m after X86_program_profile_bpf._t'202 X86_program_profile_bpf._sf
     sfExpr (.Vlong (signPayload value size)) (signByte value size) bindingBlock sfBlock 96 offset
     binding address pointer evaluated cast stored
 
