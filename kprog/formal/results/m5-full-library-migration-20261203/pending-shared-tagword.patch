@@ -1,0 +1,609 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordCacheCall.lean
+index 6db8b7455c..2247cc535d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordCacheCall.lean
+@@ -47,7 +47,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseCall.lean
+index 08be7c6acb..d6895201ca 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseCall.lean
+@@ -47,7 +47,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseNative.lean
+index 73e52f7171..95cbb9c9e8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicDwordReleaseNative.lean
+@@ -39,7 +39,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialCacheCall.lean
+index 4cba513c0c..917fa25c5f 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialCacheCall.lean
+@@ -50,7 +50,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseCall.lean
+index 10a7e48be5..3c7fed5890 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseCall.lean
+@@ -50,7 +50,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseNative.lean
+index 765d28a22f..b64142073b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicPartialReleaseNative.lean
+@@ -41,7 +41,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordCacheCall.lean
+index 4e754c3bd3..7058050a47 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordCacheCall.lean
+@@ -53,7 +53,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseCall.lean
+index 69243f24e7..06b7d5ba71 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseCall.lean
+@@ -53,7 +53,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseNative.lean
+index 6d81bb0627..a520652bf6 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluLogicQwordReleaseNative.lean
+@@ -45,7 +45,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordCacheCall.lean
+index 090126d34c..e20361fede 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordCacheCall.lean
+@@ -48,7 +48,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseAll.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseAll.lean
+index 525c9c694f..4d676b1628 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseAll.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseAll.lean
+@@ -43,7 +43,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseCall.lean
+index b73cedbc0e..ed7af50971 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseCall.lean
+@@ -48,7 +48,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseNative.lean
+index d0be6c916d..f6535a2283 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorDwordReleaseNative.lean
+@@ -40,7 +40,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialCacheCall.lean
+index e1151f1cc9..a3ddf13d64 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialCacheCall.lean
+@@ -51,7 +51,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseAll.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseAll.lean
+index b5b58c9499..06d8ee8947 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseAll.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseAll.lean
+@@ -45,7 +45,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseCall.lean
+index 420fc4e544..f1bad5e014 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseCall.lean
+@@ -51,7 +51,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseNative.lean
+index 6beba24c43..1d43b7d1ac 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorPartialReleaseNative.lean
+@@ -42,7 +42,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordCacheCall.lean
+index be89c1e84f..e0e0c91e25 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordCacheCall.lean
+@@ -51,7 +51,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseAll.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseAll.lean
+index 573b7488d3..7f5bd3d882 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseAll.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseAll.lean
+@@ -46,7 +46,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseCall.lean
+index 4031d70597..28eefd3ff6 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseCall.lean
+@@ -51,7 +51,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseNative.lean
+index 4f13be8af0..176c48e8cc 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorQwordReleaseNative.lean
+@@ -43,7 +43,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (rightTag : src.reg ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.reg.val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordCacheCall.lean
+index 1702fe0ff6..97c7732975 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordCacheCall.lean
+@@ -37,7 +37,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (leftRead : CC.Mem.load CC.Mptr caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) =
+         some (.Vlong left))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseCall.lean
+index 677fd15a56..d49520aa2a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseCall.lean
+@@ -37,7 +37,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (leftRead : CC.Mem.load CC.Mptr caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) =
+         some (.Vlong left))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseNative.lean
+index 9c229dac60..cbfbb4bc0e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutDwordReleaseNative.lean
+@@ -29,7 +29,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (leftRead : CC.Mem.load CC.Mptr caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) =
+         some (.Vlong left))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialCacheCall.lean
+index 405c0bd003..c8d90e8d38 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialCacheCall.lean
+@@ -39,7 +39,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+         some (.Vlong left))
+     (leftTag : CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseCall.lean
+index 426f289da2..1310dda293 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseCall.lean
+@@ -39,7 +39,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+         some (.Vlong left))
+     (leftTag : CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseNative.lean
+index 537f2314f2..691acf3d67 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutPartialReleaseNative.lean
+@@ -31,7 +31,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
+         some (.Vlong left))
+     (leftTag : CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordCacheCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordCacheCall.lean
+index e089ef21e7..19dd26c309 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordCacheCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordCacheCall.lean
+@@ -40,7 +40,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (leftTag : CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseCall.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseCall.lean
+index 4900313605..b46dc3ed58 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseCall.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseCall.lean
+@@ -40,7 +40,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (leftTag : CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseNative.lean b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseNative.lean
+index e71bb7cf27..6f8416933f 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseNative.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86AluXorShortcutQwordReleaseNative.lean
+@@ -32,7 +32,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (leftTag : CC.Mem.load .Mint8unsigned caller cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8)) =
+         some (X86Width.argument (0#8)))
+-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
+       some X86ShiftLeftCarry.valueRecord)
+     (applyBlock bitsBlock : CC.Block)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClear.lean b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClear.lean
+index 9471efd8dd..efbb4a8bb5 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClear.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClear.lean
+@@ -33,15 +33,15 @@ private def ids (slot : Fin 6) : CC.Ident × CC.Ident := names[slot.val]'(by rw
+ def tagIdent (slot : Fin 6) : CC.Ident := (ids slot).1
+ def pointerIdent (slot : Fin 6) : CC.Ident := (ids slot).2
+ 
+-private def bindingsTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr
+-private def valueTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr
+-private def field (slot : Fin 6) (name : CC.Ident) (ty : CC.Ty) : CC.Expr :=
++private noncomputable def bindingsTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr
++private noncomputable def valueTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr
++private noncomputable def field (slot : Fin 6) (name : CC.Ident) (ty : CC.Ty) : CC.Expr :=
+   .Efield (.Ederef
+     (.Ebinop .Oadd
+       (.Efield (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr bindingsTy)) bindingsTy)
+         X86_program_profile_bpf._values (CC.tarray valueTy 6))
+       (.Econst_int (CC.Integers.Int.repr slot.val) CC.tint) (CC.tptr valueTy)) valueTy) name ty
+-private def clearBody (slot : Fin 6) : CC.Stmt :=
++private noncomputable def clearBody (slot : Fin 6) : CC.Stmt :=
+   .Ssequence
+     (.Ssequence (.Sset (tagIdent slot) (field slot X86_program_profile_bpf._tag (CC.tptr CC.tuchar)))
+       (.Sassign (.Ederef (.Etempvar (tagIdent slot) (CC.tptr CC.tuchar)) CC.tuchar)
+@@ -61,8 +61,8 @@ private theorem distinct_names : ∀ slot : Fin 6,
+     X86_program_profile_bpf.___x86_bind ≠ pointerIdent slot ∧
+     tagIdent slot ≠ pointerIdent slot := by decide +kernel
+ 
+-private def bindingMembers : List CC.Member := by run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
+-private def valueMembers : List CC.Member := by run_tac cachePart (← `(X86ShiftLeftCarry.valueRecord.co_members))
++private noncomputable def bindingMembers : List CC.Member := by run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
++private noncomputable def valueMembers : List CC.Member := by run_tac cachePart (← `(X86ShiftLeftCarry.valueRecord.co_members))
+ private theorem values_offset (ce : CC.CompositeEnv)
+     (valueLayout : ce.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord) :
+     CC.fieldOffset ce X86_program_profile_bpf._values X86ShiftLeftCarry.bindingsRecord.co_members = .OK (16, .Full) := by
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
+index 920a0f9056..a569deb2f2 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
+@@ -58,7 +58,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
+     (boundary : CC.isCallCont k = true) :
+     ∃ trace final, CC.Star (CC.Step2 ge)
+-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
++      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
+         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
+         (writerAllocation ge.genv_cenv caller).1 le memory) trace
+       (.Returnstate .Vundef k final) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
+index ab8a8e89ee..4aa1a44c54 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
+@@ -54,7 +54,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
+     (boundary : CC.isCallCont k = true) :
+     ∃ trace final, CC.Star (CC.Step2 ge)
+-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_106
++      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
+         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
+         (writerAllocation ge.genv_cenv caller).1 le memory) trace
+       (.Returnstate .Vundef k final) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean
+index ee1357d280..d4fbf39e91 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordCacheTail.lean
+@@ -61,7 +61,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -181,7 +181,7 @@ theorem execute (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+       inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate available cellsGhost flagsGhost outside
+       baseOld cacheOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean
+index dd40a05861..d6e26a4473 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicDwordReleaseTail.lean
+@@ -61,7 +61,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -177,7 +177,7 @@ theorem execute (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+       inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost outside
+       baseOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean
+index 9758fe7185..0703467b08 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialCacheTail.lean
+@@ -63,7 +63,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+     (scalar : CC.Mem.load .Mint8unsigned m cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -183,7 +183,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift) (fun _ => rfl)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalar) afterRegisters flagsRun.2.2 afterView
+       inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate available cellsGhost flagsGhost outside
+       baseOld cacheOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean
+index b8527af63a..62399b2514 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicPartialReleaseTail.lean
+@@ -63,7 +63,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+     (scalar : CC.Mem.load .Mint8unsigned m cellsBlock
+       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) = some (.Vint (0#32)))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -179,7 +179,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv)
+       (inputs.1.trans binding) (inputs.2.1.trans destination) (inputs.2.2.2.1.trans width) (code.setWidth 32)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift) (fun _ => rfl)
+       (inputs.2.2.2.2.1.trans word) effectiveBinding
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalar) afterRegisters flagsRun.2.2 afterView
+       inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost outside
+       baseOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean
+index 5f93ecead7..47263e643b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordCacheTail.lean
+@@ -68,7 +68,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -189,7 +189,7 @@ theorem execute (ge : CC.CGenv)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       ((X86LogicQwordTail.source_shift le places old value .q).trans sourceShift) (inputs.2.2.2.2.1.trans word)
+       effectiveBinding tagBinding ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalarTag)
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+       inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache cacheGhost ghostSeparate available cellsGhost flagsGhost outside
+       baseOld cacheOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean
+index 2b384cfb61..290ada500a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86LogicQwordReleaseTail.lean
+@@ -68,7 +68,7 @@ theorem execute (ge : CC.CGenv)
+     (represented : RegistersRepresent addresses origins m cellsBlock cellsOffset cpu)
+     (rspRead : CC.Mem.load CC.Mptr m cellsBlock
+       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong oldRsp))
+-    (header : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr baseBlock baseOffset))
++    (header : CC.Mem.load CC.Mptr m bindingBlock 72 = some (.Vptr baseBlock baseOffset))
+     (nativeBase : CC.Mem.load .Mint64 m baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =
+       some (.Vlong origins.stack))
+     (baseOld : baseBlock.toNat < caller.nextblock.toNat)
+@@ -185,7 +185,7 @@ theorem execute (ge : CC.CGenv)
+       (inputs.2.2.1.trans operation) scalarCode (inputs.2.2.2.2.2.trans observedShift)
+       ((X86LogicQwordTail.source_shift le places old value .q).trans sourceShift) (inputs.2.2.2.2.1.trans word)
+       effectiveBinding tagBinding ((frame .Mint8unsigned cellsBlock _ outsideCells).trans scalarTag)
+-      ((frame CC.Mptr bindingBlock 112 outsideHeader).trans header)
++      ((frame CC.Mptr bindingBlock 72 outsideHeader).trans header)
+       ((frame .Mint64 baseBlock _ outsideNative).trans nativeBase) bindingSeparate afterRegisters flagsRun.2.2 afterView
+       inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost outside
+       baseOld bindingOld cellsOld oldFlags (flagsAccess.trans access) wordRight tagRight boundary
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean
+index 3103c9ae47..839538a6b7 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean
+@@ -117,7 +117,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (separate : binding ≠ stack) (available : Available ge binding stack base)
+     (view : View memory binding stack base) (core : Core le binding slot old next) :
+     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
+-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 k e le memory) trace
++      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory) trace
+       (.State function .Sskip k e finalTemps after) ∧
+     View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps 8 ∧
+     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after := by
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean
+index b1b7f081cd..912ab55944 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean
+@@ -130,7 +130,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (separate : binding ≠ stack) (available : PreservingInputs ge binding stack base next)
+     (view : View memory binding stack base) (core : Core le binding slot old next) :
+     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
+-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111 k e le memory) trace
++      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory) trace
+       (.State function .Sskip k e finalTemps after) ∧
+     View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps 8 ∧
+     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after ∧ AboveFrame stack base next memory after := by
