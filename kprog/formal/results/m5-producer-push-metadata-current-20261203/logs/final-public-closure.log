@@ -1,0 +1,199 @@
+KProgFormal.ClightRefinement.X86ProducerPushMetadataCurrent.preserve {before : CC.Mem} {ctxBlock : CC.Block}
+  {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+  {ready : KProgFormal.ClightRefinement.X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
+  (result : KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.Result ready) {middle after : CC.Mem}
+  {word : BitVec 64}
+  (tagStored : CC.Mem.store CC.Chunk.Mint64 result.after (ready.sources 8).block 0 (CC.Val.Vlong word) = some middle)
+  (pointerStored : CC.Mem.store CC.Mptr middle (ready.sources 7).block 0 (CC.Val.Vlong 0) = some after) :
+  (∀ (c : CC.Chunk) (ofs : CC.Z),
+      CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c result.after ready.entry.block ofs) ∧
+    (∀ (c : CC.Chunk) (ofs : CC.Z),
+        CC.Mem.load c after ready.gprs.block ofs = CC.Mem.load c result.after ready.gprs.block ofs) ∧
+      (∀ (c : CC.Chunk) (ofs : CC.Z),
+          CC.Mem.load c after (ready.sources 1).block ofs = CC.Mem.load c result.after (ready.sources 1).block ofs) ∧
+        KProgFormal.ClightRefinement.X86ReleaseProvider.View after ready.entry.block (ready.sources 1).block 0 ∧
+          KProgFormal.ClightRefinement.X86CallFrameComplete.View after ready.entry.block
+              (KProgFormal.ClightRefinement.X86ProducerHeaderViews.ghosts ready.sources) ∧
+            KProgFormal.ClightRefinement.FrameBelow before.nextblock ready.stackOutcome.supplied after ∧
+              (∀ (c : CC.Chunk) (b : CC.Block) (ofs : CC.Z),
+                  CC.Positive.toNat b < CC.Positive.toNat before.nextblock →
+                    CC.Mem.load c after b ofs = CC.Mem.load c before b ofs) ∧
+                after.access = result.after.access ∧ after.nextblock = result.after.nextblock
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataCurrent.preserve' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.resume (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+  (memory : CC.Mem) :
+  KProgFormal.ClightRefinement.InternalRun KProgFormal.ClightRefinement.X86ProducerLayout.ge 5
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler CC.Stmt.Sskip
+      (KProgFormal.ClightRefinement.X86ProducerPushMetadataSource.continuation 5
+        (KProgFormal.ClightRefinement.X86ProducerPushStackSource.prepareCont k))
+      e le memory)
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+      KProgFormal.ClightRefinement.X86ProducerPushStackSource.storage
+      (KProgFormal.ClightRefinement.X86ProducerPushStackSource.outerCont k) e le memory)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.resume' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.from_rsp {before : CC.Mem} {ctxBlock : CC.Block}
+  {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+  {ready : KProgFormal.ClightRefinement.X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
+  (result : KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.Result ready) (k : CC.Cont) :
+  ∃ middle after,
+    CC.Mem.store CC.Chunk.Mint64 result.after (ready.sources 8).block 0
+          (CC.Val.Vlong (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearedWord 0)) =
+        some middle ∧
+      CC.Mem.store CC.Mptr middle (ready.sources 7).block 0 (CC.Val.Vlong 0) = some after ∧
+        CC.Star (CC.Step2 KProgFormal.ClightRefinement.X86ProducerLayout.ge)
+            (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+              KProgFormal.ClightRefinement.X86ProducerPushRspSource.stackLoop k
+              (KProgFormal.ClightRefinement.X86ProducerPushBody.allocation ready.after).fst
+              (KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.temps ready) result.after)
+            CC.E0
+            (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+              KProgFormal.ClightRefinement.X86ProducerPushStackSource.storage
+              (KProgFormal.ClightRefinement.X86ProducerPushStackSource.outerCont k)
+              (KProgFormal.ClightRefinement.X86ProducerPushBody.allocation ready.after).fst
+              (KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.temps ready k result.after) after) ∧
+          CC.Mem.load CC.Chunk.Mint64 after (ready.sources 8).block 0 =
+              some (CC.Val.Vlong (KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord.clearedWord 0)) ∧
+            CC.Mem.load CC.Mptr after (ready.sources 7).block 0 = some (CC.Val.Vlong 0) ∧
+              (∀ (c : CC.Chunk) (ofs : CC.Z),
+                  CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c result.after ready.entry.block ofs) ∧
+                (∀ (c : CC.Chunk) (ofs : CC.Z),
+                    CC.Mem.load c after ready.gprs.block ofs = CC.Mem.load c result.after ready.gprs.block ofs) ∧
+                  (∀ (c : CC.Chunk) (ofs : CC.Z),
+                      CC.Mem.load c after (ready.sources 1).block ofs =
+                        CC.Mem.load c result.after (ready.sources 1).block ofs) ∧
+                    KProgFormal.ClightRefinement.X86ReleaseProvider.View after ready.entry.block (ready.sources 1).block
+                        0 ∧
+                      KProgFormal.ClightRefinement.X86CallFrameComplete.View after ready.entry.block
+                          (KProgFormal.ClightRefinement.X86ProducerHeaderViews.ghosts ready.sources) ∧
+                        KProgFormal.ClightRefinement.FrameBelow before.nextblock ready.stackOutcome.supplied after ∧
+                          (∀ (c : CC.Chunk) (b : CC.Block) (ofs : CC.Z),
+                              CC.Positive.toNat b < CC.Positive.toNat before.nextblock →
+                                CC.Mem.load c after b ofs = CC.Mem.load c before b ofs) ∧
+                            after.access = result.after.access ∧ after.nextblock = result.after.nextblock
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.from_rsp' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.inputs {before : CC.Mem} {ctxBlock : CC.Block}
+  {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+  (ready : KProgFormal.ClightRefinement.X86ProducerEntryReady.Result before ctxBlock ctxOffset outer) (k : CC.Cont)
+  (memory : CC.Mem) :
+  CC.PTree.get X86_program_profile_bpf.___x86_bind
+        (KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.temps ready k memory) =
+      some (CC.Val.Vptr ready.entry.block 0) ∧
+    CC.PTree.get X86_program_profile_bpf.___x86_l_pp_width
+          (KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.temps ready k memory) =
+        some (CC.Val.Vint 8#32) ∧
+      CC.PTree.get X86_program_profile_bpf.___x86_l_pp_value
+          (KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.temps ready k memory) =
+        some (CC.Val.Vlong (ready.values 3))
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute.inputs' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix.from_rsp {before : CC.Mem} {ctxBlock : CC.Block}
+  {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+  {ready : KProgFormal.ClightRefinement.X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
+  (rsp : KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.Result ready) :
+  Nonempty (KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix.Result rsp)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix.from_rsp' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix.from_call (before : CC.Mem) (ctxBlock : CC.Block)
+  (ctxOffset : CC.Integers.Ptrofs) (outer : CC.Cont)
+  (inputs6 : KProgFormal.ClightRefinement.X86ProducerRaxPrefix.Inputs before)
+  (inputs1 : KProgFormal.ClightRefinement.X86ProducerStackBaseProvider.Inputs before) :
+  ∃ ready rsp, Nonempty (KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix.Result rsp)
+'KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix.from_call' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
+  (memory : CC.Mem) (binding cells : CC.Block)
+  (bound : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr binding 0))
+  (header : CC.Mem.load CC.Mptr memory binding 0 = some (CC.Val.Vptr cells 0))
+  (rsp :
+    CC.Mem.load CC.Mptr memory cells 64 =
+      some (CC.Val.Vlong KProgFormal.ClightRefinement.X86ProducerPushRspStore.nextRsp)) :
+  KProgFormal.ClightRefinement.InternalRun KProgFormal.ClightRefinement.X86ProducerLayout.ge 12
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+      KProgFormal.ClightRefinement.X86ProducerPushStackSource.storage k e le memory)
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+      KProgFormal.ClightRefinement.X86ProducerPushStorageSource.widthCall
+      (KProgFormal.ClightRefinement.X86ProducerPushStorageSource.widthCont k) e
+      (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.temps le cells) memory)
+'KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.execute' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.from_metadata {before : CC.Mem} {ctxBlock : CC.Block}
+  {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+  {ready : KProgFormal.ClightRefinement.X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
+  {rsp : KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.Result ready}
+  (result : KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix.Result rsp) (k : CC.Cont) :
+  KProgFormal.ClightRefinement.InternalRun KProgFormal.ClightRefinement.X86ProducerLayout.ge 12
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+      KProgFormal.ClightRefinement.X86ProducerPushStackSource.storage k
+      (KProgFormal.ClightRefinement.X86ProducerPushBody.allocation ready.after).fst
+      (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.initialTemps rsp) result.after)
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+      KProgFormal.ClightRefinement.X86ProducerPushStorageSource.widthCall
+      (KProgFormal.ClightRefinement.X86ProducerPushStorageSource.widthCont k)
+      (KProgFormal.ClightRefinement.X86ProducerPushBody.allocation ready.after).fst
+      (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.temps
+        (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.initialTemps rsp) ready.gprs.block)
+      result.after)
+'KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.from_metadata' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.inputs {before : CC.Mem} {ctxBlock : CC.Block}
+  {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+  {ready : KProgFormal.ClightRefinement.X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
+  (rsp : KProgFormal.ClightRefinement.X86ProducerPushRspPrefix.Result ready) :
+  CC.PTree.get X86_program_profile_bpf.___x86_bind
+        (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.temps
+          (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.initialTemps rsp) ready.gprs.block) =
+      some (CC.Val.Vptr ready.entry.block 0) ∧
+    CC.PTree.get X86_program_profile_bpf.___x86_l_pp_width
+          (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.temps
+            (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.initialTemps rsp) ready.gprs.block) =
+        some (CC.Val.Vint 8#32) ∧
+      CC.PTree.get X86_program_profile_bpf.___x86_l_pp_value
+          (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.temps
+            (KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.initialTemps rsp) ready.gprs.block) =
+        some (CC.Val.Vlong (ready.values 3))
+'KProgFormal.ClightRefinement.X86ProducerPushStorageSetup.inputs' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]
+KProgFormal.ClightRefinement.X86ProducerEffectiveWidth.invoke (frame memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+  (result argument : CC.Ident) (read : CC.PTree.get argument le = some (CC.Val.Vint 8#32)) :
+  KProgFormal.ClightRefinement.InternalRun KProgFormal.ClightRefinement.X86ProducerLayout.ge 8
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler
+      (KProgFormal.ClightRefinement.X86ProducerEffectiveWidth.statement result argument) k
+      (KProgFormal.ClightRefinement.X86ProducerPushBody.allocation frame).fst le memory)
+    (CC.State.State KProgFormal.ClightRefinement.X86ProducerPushBody.handler CC.Stmt.Sskip k
+      (KProgFormal.ClightRefinement.X86ProducerPushBody.allocation frame).fst
+      (CC.PTree.set result (CC.Val.Vint 8#32) le) memory)
+'KProgFormal.ClightRefinement.X86ProducerEffectiveWidth.invoke' depends on axioms: [propext,
+ CC.externalFunctionsSem,
+ CC.inlineAssemblySem,
+ Classical.choice,
+ Quot.sound]

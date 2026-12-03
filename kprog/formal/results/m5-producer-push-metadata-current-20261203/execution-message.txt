@@ -1,0 +1,11 @@
+Compose producer PUSH shared-word execution through storage setup
+
+Derive the actual zero-word read from initialized producer memory and its
+allocation and RSP frames. Compose volatile shared-word clearing using
+CC.Star, retain the masked Mint64 readback, and migrate the metadata prefix.
+Use the source storage temporaries 232/233 and mark proof-only definitions
+noncomputable where their imported source is noncomputable.
+
+Proofs only; the design requires B to model P faithfully. Runtime code is
+unchanged. Five current-source providers compile and public closures contain
+neither sorryAx nor Lean.ofReduceBool.

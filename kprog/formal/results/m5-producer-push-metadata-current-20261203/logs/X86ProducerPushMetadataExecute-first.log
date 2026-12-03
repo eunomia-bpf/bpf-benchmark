@@ -1,0 +1,14 @@
+KProgFormal/ClightRefinement/X86ProducerPushMetadataExecute.lean:66:95: error: Application type mismatch: The argument
+  safe.left
+has type
+  ((X86ProducerHeaderViews.ghosts ready.sources).tag 5).fst ≠ ready.entry.block
+but is expected to have type
+  CC.Mem.load CC.Chunk.Mint64 result.after (ready.sources 8).block (CC.Integers.Ptrofs.unsigned 0) =
+    some (CC.Val.Vlong 0)
+in the application
+  X86ProducerPushMetadataClear.execute (allocation ready.after).fst (selection ready k result.after).output
+    (X86ProducerPushMetadataSource.continuation 5 (prepareCont k)) result.after ready.entry.block
+    (ready.sources 8).block (ready.sources 7).block 0 0 0 sourceInputs.left tagRead pointerRead safe.left
+KProgFormal/ClightRefinement/X86ProducerPushMetadataExecute.lean:67:40: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

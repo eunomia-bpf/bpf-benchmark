@@ -1,0 +1,39 @@
+KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean:47:82: error: don't know how to synthesize placeholder for argument `words`
+context:
+before : CC.Mem
+ctxBlock : CC.Block
+ctxOffset : CC.Integers.Ptrofs
+outer : CC.Cont
+ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer
+result : X86ProducerPushRspPrefix.Result ready
+middle after : CC.Mem
+word : BitVec 64
+tagStored : CC.Mem.store CC.Chunk.Mint64 result.after (ready.sources 8).block 0 (CC.Val.Vlong word) = some middle
+pointerStored : CC.Mem.store CC.Mptr middle (ready.sources 7).block 0 (CC.Val.Vlong 0) = some after
+safe :
+  ((X86ProducerHeaderViews.ghosts ready.sources).tag 5).fst ≠ ready.entry.block ∧
+    ((X86ProducerHeaderViews.ghosts ready.sources).pointer 5).fst ≠ ready.entry.block ∧
+      ((X86ProducerHeaderViews.ghosts ready.sources).tag 5).fst ≠
+        ((X86ProducerHeaderViews.ghosts ready.sources).pointer 5).fst
+cache :
+  (ready.sources 1).block ≠ ((X86ProducerHeaderViews.ghosts ready.sources).tag 5).fst ∧
+    (ready.sources 1).block ≠ ((X86ProducerHeaderViews.ghosts ready.sources).pointer 5).fst
+gprTag : ready.gprs.block ≠ (ready.sources 8).block
+gprPointer : ready.gprs.block ≠ (ready.sources 7).block
+frame :
+  ∀ (c : CC.Chunk) (b : CC.Block) (ofs : CC.Z),
+    b ≠ (ready.sources 8).block →
+      b ≠ (ready.sources 7).block → CC.Mem.load c after b ofs = CC.Mem.load c result.after b ofs
+header :
+  ∀ (c : CC.Chunk) (ofs : CC.Z),
+    CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c result.after ready.entry.block ofs
+access : after.access = result.after.access
+rights :
+  ∀ (c : CC.Chunk) (b : CC.Block) (ofs : CC.Z) (permission : CC.Permission),
+    after.validAccess c b ofs permission = result.after.validAccess c b ofs permission
+caller : FrameBelow before.nextblock result.after after
+⊢ ∀ (slot : Fin 6),
+    ∃ word,
+      CC.Mem.load CC.Chunk.Mint64 after ((X86ProducerHeaderViews.ghosts ready.sources).tag slot).fst
+          ((X86ProducerHeaderViews.ghosts ready.sources).tag slot).snd.unsigned =
+        some (CC.Val.Vlong word)

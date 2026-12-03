@@ -1,0 +1,29 @@
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:10:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86ProducerPushStorageSetup.temps', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:14:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'handler', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:49:2: error: original source prefix has no executable successor
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:51:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'handler', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:70:2: error: original source prefix has no executable successor
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:77:134: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.81 = ?m.81
+but is expected to have type
+  CC.PTree.get X86_program_profile_bpf.___x86_loss_value (firstCertificate rsp k memory).output =
+    some (CC.Val.Vlong (ready.values 3))
+in the application
+  ⟨?m.79, rfl⟩
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:86:120: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.139 = ?m.139
+but is expected to have type
+  CC.PTree.get X86_program_profile_bpf._t'34 (secondCertificate rsp k memory).output = some (CC.Val.Vint 1#32)
+in the application
+  ⟨?m.137, rfl⟩
+KProgFormal/ClightRefinement/X86ProducerPushStorageSelect.lean:97:144: error: Type mismatch
+  rfl
+has type
+  ?m.140 = ?m.140
+but is expected to have type
+  widthCall =
+    X86ProducerEffectiveWidth.statement X86_program_profile_bpf._t'18 X86_program_profile_bpf.___x86_l_pp_width

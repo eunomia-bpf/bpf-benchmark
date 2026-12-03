@@ -1,0 +1,131 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean
+index e4c3fe23a5..b420e8a3ad 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataCurrent.lean
+@@ -5,9 +5,9 @@ open X86ProducerLayout (ge)
+ 
+ theorem preserve {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
+-    (result : X86ProducerPushRspPrefix.Result ready) {middle after : CC.Mem}
+-    (tagStored : CC.Mem.store .Mint8unsigned result.after (ready.sources 12).block 0 (.Vint 0) = some middle)
+-    (pointerStored : CC.Mem.store CC.Mptr middle (ready.sources 13).block 0 (.Vlong 0) = some after) :
++    (result : X86ProducerPushRspPrefix.Result ready) {middle after : CC.Mem} {word : BitVec 64}
++    (tagStored : CC.Mem.store .Mint64 result.after (ready.sources 8).block 0 (.Vlong word) = some middle)
++    (pointerStored : CC.Mem.store CC.Mptr middle (ready.sources 7).block 0 (.Vlong 0) = some after) :
+     (∀ c ofs, CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c result.after ready.entry.block ofs) ∧
+     (∀ c ofs, CC.Mem.load c after ready.gprs.block ofs = CC.Mem.load c result.after ready.gprs.block ofs) ∧
+     (∀ c ofs, CC.Mem.load c after (ready.sources 1).block ofs = CC.Mem.load c result.after (ready.sources 1).block ofs) ∧
+@@ -18,11 +18,11 @@ theorem preserve {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
+     after.access = result.after.access ∧ after.nextblock = result.after.nextblock := by
+   have safe := ready.separated.2.2 5
+   have cache := ready.separated.2.1 5
+-  have gprTag : ready.gprs.block ≠ (ready.sources 12).block :=
+-    X86ProducerGprStage.local_separate before ready.gprs (ready.sources 12) (by decide +kernel)
+-  have gprPointer : ready.gprs.block ≠ (ready.sources 13).block :=
+-    X86ProducerGprStage.local_separate before ready.gprs (ready.sources 13) (by decide +kernel)
+-  have frame : ∀ c b ofs, b ≠ (ready.sources 12).block → b ≠ (ready.sources 13).block →
++  have gprTag : ready.gprs.block ≠ (ready.sources 8).block :=
++    X86ProducerGprStage.local_separate before ready.gprs (ready.sources 8) (by decide +kernel)
++  have gprPointer : ready.gprs.block ≠ (ready.sources 7).block :=
++    X86ProducerGprStage.local_separate before ready.gprs (ready.sources 7) (by decide +kernel)
++  have frame : ∀ c b ofs, b ≠ (ready.sources 8).block → b ≠ (ready.sources 7).block →
+       CC.Mem.load c after b ofs = CC.Mem.load c result.after b ofs := by
+     intro c b ofs differentTag differentPointer
+     exact (CC.Mem.load_store_other pointerStored c b ofs (.inl differentPointer)).trans
+@@ -33,7 +33,7 @@ theorem preserve {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
+   have rights : ∀ c b ofs permission, CC.Mem.validAccess after c b ofs permission = CC.Mem.validAccess result.after c b ofs permission :=
+     fun c b ofs permission => X86ReleaseProvider.access_rights _ _ access c b ofs permission
+   have caller : FrameBelow before.nextblock result.after after :=
+-    (FrameBelow.store (ready.sources 12).fresh tagStored).trans (FrameBelow.store (ready.sources 13).fresh pointerStored)
++    (FrameBelow.store (ready.sources 8).fresh tagStored).trans (FrameBelow.store (ready.sources 7).fresh pointerStored)
+   refine ⟨header, fun c ofs => frame c ready.gprs.block ofs gprTag gprPointer,
+     fun c ofs => frame c (ready.sources 1).block ofs cache.1 cache.2, ?_, ?_,
+     result.post_provider_frame.trans caller, ?_, access,
+@@ -41,10 +41,14 @@ theorem preserve {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
+   · exact ⟨(header _ _).trans result.cache_view.header,
+       fun slot lane => (rights _ _ _ _).trans (result.cache_view.bytes slot lane),
+       fun slot => (rights _ _ _ _).trans (result.cache_view.words slot)⟩
+-  · exact ⟨fun slot => (header _ _).trans (result.ghost_view.tags slot),
++  · refine ⟨fun slot => (header _ _).trans (result.ghost_view.tags slot),
+       fun slot => (header _ _).trans (result.ghost_view.pointers slot),
+       fun slot => (rights _ _ _ _).trans (result.ghost_view.tag_rights slot),
+-      fun slot => (rights _ _ _ _).trans (result.ghost_view.pointer_rights slot)⟩
++      fun slot => (rights _ _ _ _).trans (result.ghost_view.pointer_rights slot), ?_⟩
++    intro slot
++    refine ⟨word, ?_⟩
++    exact (CC.Mem.load_store_other pointerStored .Mint64 (ready.sources 8).block 0
++      (.inl safe.2.2)).trans (CC.Mem.load_store_same tagStored)
+   · intro c b ofs below
+     exact (caller.load c b ofs below).trans (result.caller_loads c b ofs below)
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataExecute.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataExecute.lean
+index 792c55cbd5..b277a1e485 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataExecute.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushMetadataExecute.lean
+@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.X86ProducerPushMetadataSelect
+ import KProgFormal.ClightRefinement.X86ProducerPushMetadataClear
+ import KProgFormal.ClightRefinement.X86ProducerPushMetadataCurrent
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute
+ open X86ProducerLayout (ge)
+ open X86ProducerPushBody (handler allocation)
+@@ -13,7 +14,7 @@ def selection {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.P
+ 
+ def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer) (k : CC.Cont) (memory : CC.Mem) : CC.TempEnv :=
+-  X86ProducerPushMetadataClear.temps (selection ready k memory).output (ready.sources 12).block (ready.sources 13).block 0 0
++  X86ProducerPushMetadataClear.temps (selection ready k memory).output (ready.sources 8).block (ready.sources 7).block 0 0 0
+ 
+ /-- Finish the real slot5 loop, prepare loop and source sequence into the
+ original storage loop; no break or control transition is omitted. -/
+@@ -31,13 +32,13 @@ The only inputs are the already constructed producer/source result. -/
+ theorem from_rsp {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
+     (result : X86ProducerPushRspPrefix.Result ready) (k : CC.Cont) :
+-    ∃ middle after, CC.Mem.store .Mint8unsigned result.after (ready.sources 12).block 0 (.Vint 0) = some middle ∧
+-    CC.Mem.store CC.Mptr middle (ready.sources 13).block 0 (.Vlong 0) = some after ∧
+-    InternalRun ge (25 + (selection ready k result.after).count + 18)
+-      (.State handler X86ProducerPushRspSource.stackLoop k (allocation ready.after).1 (X86ProducerPushRspPrefix.temps ready) result.after)
++    ∃ middle after, CC.Mem.store .Mint64 result.after (ready.sources 8).block 0 (.Vlong (X86ProducerPushMetadataClear.clearedWord 0)) = some middle ∧
++    CC.Mem.store CC.Mptr middle (ready.sources 7).block 0 (.Vlong 0) = some after ∧
++    CC.Star (CC.Step2 ge)
++      (.State handler X86ProducerPushRspSource.stackLoop k (allocation ready.after).1 (X86ProducerPushRspPrefix.temps ready) result.after) CC.E0
+       (.State handler storage (outerCont k) (allocation ready.after).1 (temps ready k result.after) after) ∧
+-    CC.Mem.load .Mint8unsigned after (ready.sources 12).block 0 = some (.Vint 0) ∧
+-    CC.Mem.load CC.Mptr after (ready.sources 13).block 0 = some (.Vlong 0) ∧
++    CC.Mem.load .Mint64 after (ready.sources 8).block 0 = some (.Vlong (X86ProducerPushMetadataClear.clearedWord 0)) ∧
++    CC.Mem.load CC.Mptr after (ready.sources 7).block 0 = some (.Vlong 0) ∧
+     (∀ c ofs, CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c result.after ready.entry.block ofs) ∧
+     (∀ c ofs, CC.Mem.load c after ready.gprs.block ofs = CC.Mem.load c result.after ready.gprs.block ofs) ∧
+     (∀ c ofs, CC.Mem.load c after (ready.sources 1).block ofs = CC.Mem.load c result.after (ready.sources 1).block ofs) ∧
+@@ -50,16 +51,24 @@ theorem from_rsp {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
+   rw [X86ProducerPushMetadataSelect.source_continuation] at selected
+   have sourceInputs := X86ProducerPushMetadataSelect.inputs ready (prepareCont k) result.after
+   have safe := ready.separated.2.2 5
+-  have tagRead : CC.Mem.load CC.Mptr result.after ready.entry.block 96 = some (.Vptr (ready.sources 12).block 0) := result.ghost_view.tags 5
+-  have pointerRead : CC.Mem.load CC.Mptr result.after ready.entry.block 104 = some (.Vptr (ready.sources 13).block 0) := result.ghost_view.pointers 5
++  have tagRead : CC.Mem.load CC.Mptr result.after ready.entry.block 64 = some (.Vptr (ready.sources 8).block 0) := result.ghost_view.tags 5
++  have pointerRead : CC.Mem.load CC.Mptr result.after ready.entry.block 56 = some (.Vptr (ready.sources 7).block 0) := result.ghost_view.pointers 5
++  have different := X86ProducerGprStage.local_separate before ready.gprs (ready.sources 8) (by decide +kernel)
++  have live : (ready.sources 8).block.toNat < ready.after.nextblock.toNat := by
++    rw [ready.frontier]
++    exact (ready.sources 8).owned
++  have wordRead : CC.Mem.load .Mint64 result.after (ready.sources 8).block 0 = some (.Vlong (0#64)) :=
++    (result.outside .Mint64 _ 0 (Ne.symm different)).trans
++      (((X86ProducerPushBody.entry_frame ready.after).2.load .Mint64 _ 0 live).trans (ready.shared_word _))
+   obtain ⟨middle,after,tagStored,pointerStored,cleared,tagBack,pointerBack,access,frontier,frame⟩ :=
+     X86ProducerPushMetadataClear.execute (allocation ready.after).1 (selection ready k result.after).output
+       (X86ProducerPushMetadataSource.continuation 5 (prepareCont k)) result.after ready.entry.block
+-      (ready.sources 12).block (ready.sources 13).block 0 0 sourceInputs.1 tagRead pointerRead safe.1 safe.2.2
++      (ready.sources 8).block (ready.sources 7).block 0 0 0 sourceInputs.1 tagRead pointerRead safe.1 safe.2.2
+       (result.ghost_view.tag_rights 5) (result.ghost_view.pointer_rights 5)
+   have current := X86ProducerPushMetadataCurrent.preserve result tagStored pointerStored
+-  have full := (((X86ProducerPushStackWidth.from_rsp result k).trans selected).trans cleared).trans
+-    (resume (allocation ready.after).1 (temps ready k result.after) k after)
++  have full := star_trans (star_trans (star_trans
++    (X86ProducerPushStackWidth.from_rsp result k).sound selected.sound) cleared)
++    (resume (allocation ready.after).1 (temps ready k result.after) k after).sound
+   exact ⟨middle,after,tagStored,pointerStored,full,tagBack,pointerBack,current⟩
+ 
+ /-- Original binding, width selector and saved RBX remain the actual inputs
