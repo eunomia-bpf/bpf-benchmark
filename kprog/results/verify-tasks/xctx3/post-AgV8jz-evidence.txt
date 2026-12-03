@@ -1,0 +1,42 @@
+post-AgV8jz
+P: /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_171741_396360/details/shim-logs/kprog-verdicts/post-AgV8jz/generated/request.native.o
+P SHA256: a31e9e0f75bb856182b2cbd5b43f2fe6b971397236fb53e1b532067b6bb89d1a
+      9d:      	leaq	0x1e(%rdi), %rax
+      a1:      	testq	%rax, %rax
+      a4:      	jns	0x5de <inet_sock_set_state+0x5de>
+      aa:      	movzwl	(%rax), %eax
+      ad:      	cmpw	$0x6, %ax
+      b1:      	jne	0x5de <inet_sock_set_state+0x5de>
+
+Retained verifier log: /workspaces/kprog-raw/xcensus10/verdicts/x86_kvm_corpus_20261201_171741_396360-post-AgV8jz.log.gz
+109: (7a) *(u64 *)(r9 +72) = 0        ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+110: (7a) *(u64 *)(r9 +80) = 0        ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+111: (7a) *(u64 *)(r9 +88) = 0        ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+112: (7a) *(u64 *)(r9 +96) = 0        ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+113: (7a) *(u64 *)(r9 +104) = 0       ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+114: (7a) *(u64 *)(r9 +120) = 0       ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+115: (7a) *(u64 *)(r9 +128) = 0       ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+116: (62) *(u32 *)(r9 +136) = 0       ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=216)
+117: (bf) r2 = r1                     ; R1=ctx() R2=ctx()
+118: (07) r2 += 30                    ; R2=ctx(off=30)
+119: (65) if r2 s> 0xffffffff goto pc+1310    ; R2=ctx(off=30)
+120: (69) r2 = *(u16 *)(r2 +0)
+dereference of modified ctx ptr R2 off=30 disallowed
+verification time 1415 usec
+stack depth 200
+processed 111 insns (limit 16777216) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+
+
+Source snapshot: 7abe4729e982175b5371556b0655e9123a56a4f3
+1340: static unsigned canonical_context_loads(Module &module) {
+1341:   unsigned count=0;
+1342:   for (auto &function:module) {
+1343:     if (function.isDeclaration() || function.arg_empty() ||
+1344:         !function.getArg(0)->getType()->isPointerTy()) continue;
+1345:     auto section=function.getSection();
+1346:     if (section!="kprobe" && !section.starts_with("kprobe/")) continue;
+1347:     SmallVector<LoadInst *,16> loads;
+1348:     for (auto &instruction:instructions(function))
+1349:       if (auto *load=dyn_cast<LoadInst>(&instruction)) loads.push_back(load);
+1350:     for (auto *load:loads) {
+1351:       if (load->isAtomic() || !load->getType()->isIntegerTy()) continue;
