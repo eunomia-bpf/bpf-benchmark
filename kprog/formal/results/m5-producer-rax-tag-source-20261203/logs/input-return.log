@@ -1,0 +1,27 @@
+KProgFormal/ClightRefinement/X86ProducerInputReturn.lean:11:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'KProgFormal.ClightRefinement.X86ProducerFirstInput.parts✝', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerInputReturn.lean:23:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerInputReturn.lean:24:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerInputReturn.lean:25:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'parts', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerInputReturn.lean:27:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86_program_profile_bpf._t'1', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerInputReturn.lean:55:37: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'KProgFormal.ClightRefinement.X86ProducerInputReturn.temps' first
+KProgFormal/ClightRefinement/X86ProducerInputReturn.lean:53:111: error: unsolved goals
+ge : CC.CGenv
+e : CC.Env
+le : CC.TempEnv
+memory : CC.Mem
+k : CC.Cont
+word : BitVec 64
+evaluated :
+  CC.doEvalExpr ge e (CC.PTree.set X86_program_profile_bpf._t'2 (CC.Val.Vlong word) le) memory
+      (((CC.Expr.Etempvar X86_program_profile_bpf._t'2 CC.tulong).Ecast (CC.tptr CC.tvoid)).Ecast (CC.tptr CC.tvoid)) =
+    some (CC.Val.Vlong word)
+⊢ some
+      (CC.E0,
+        CC.State.State producer CC.Stmt.Sskip (CC.Cont.Kseq destination (CC.Cont.Kseq following k)) e
+          (CC.PTree.set X86_program_profile_bpf._t'1 (CC.Val.Vlong word)
+            (CC.PTree.set X86_program_profile_bpf._t'2 (CC.Val.Vlong word) le))
+          memory) =
+    some
+      (CC.E0,
+        CC.State.State producer CC.Stmt.Sskip (CC.Cont.Kseq destination (CC.Cont.Kseq following k)) e (temps le word)
+          memory)

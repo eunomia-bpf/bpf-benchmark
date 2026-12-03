@@ -1,0 +1,12 @@
+(CC.Stmt.Sassign
+      (((CC.Expr.Ebinop CC.Binop.Oadd
+                ((CC.Expr.Evar X86_program_profile_bpf.___x86_local_gprs
+                      (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_register_cells CC.noattr)).Efield
+                  X86_program_profile_bpf._gpr_cells
+                  (CC.tarray (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) 16))
+                ((CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint).Ecast CC.tuchar)
+                (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr))).Ederef
+            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)).Efield
+        X86_program_profile_bpf._tag CC.tuchar)
+      (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tuint)).Sloop
+  CC.Stmt.Sbreak

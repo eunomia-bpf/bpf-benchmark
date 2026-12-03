@@ -1,0 +1,218 @@
+{
+  "before_head": "e06588d7d28a98af28ce7b80836936cfe5612b73",
+  "proof_commits": [
+    "b8f2f8fb0f0875de324bb40235137ad299551420",
+    "4f989ce5f610b853c565400c3250edbcb91928ad"
+  ],
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_lines": {
+    "added": 20,
+    "removed": 1
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "runs": {
+    "input-return-v2": {
+      "start_head": "e06588d7d28a98af28ce7b80836936cfe5612b73",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerInputReturn.lean": "1ed3956cb394b2214e3a94862e50c39db386cfad4c0ed6721cc489b0cf59f297"
+      },
+      "source_patch_sha256": "ce34250a329f7475fe2327c75f48fd69f133fc02fa2a74fe5d1ea80ffaf8f72c",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal42/lean/KProgFormal/ClightRefinement/X86ProducerInputReturn.olean",
+        "KProgFormal/ClightRefinement/X86ProducerInputReturn.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1807319,
+      "memory_cutoff": false,
+      "seconds": 52.05413627624512,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "92645222dfd4d373dbcacb139d08bb1a3954d6f2"
+    },
+    "X86ProducerGprLayout-v2": {
+      "start_head": "b8f2f8fb0f0875de324bb40235137ad299551420",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerGprLayout.lean": "f694eb2afd963e95730f755ef676d33a6c5c7301aba040eff76d4c9539297b5c"
+      },
+      "source_patch_sha256": "5a329e74eb6d3c68afe857526421553250327a3aaeeecdd46679958084adaa53",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal42/lean/KProgFormal/ClightRefinement/X86ProducerGprLayout.olean",
+        "KProgFormal/ClightRefinement/X86ProducerGprLayout.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 2733618,
+      "memory_cutoff": false,
+      "seconds": 51.84091138839722,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "18a8f85d5d0bb0a82761e8f378e2339600914e67"
+    },
+    "gpr-address-v3": {
+      "start_head": "11d7c5421f9c83294accf26e4e160d17521c332b",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerGprAddress.lean": "8090dcda471e5c6a4d876ad54dbb6bba488e40365594ae876f3e9ea0d8187a0a"
+      },
+      "source_patch_sha256": "fad81f268f0ccbb00b79e890de7f0cc4e2a69f0618b893c4e6fb41a10aa18486",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "-o",
+        "/var/tmp/kprog-tmp/formal42/lean/KProgFormal/ClightRefinement/X86ProducerGprAddress.olean",
+        "KProgFormal/ClightRefinement/X86ProducerGprAddress.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 2606497,
+      "memory_cutoff": false,
+      "seconds": 61.86680340766907,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "11d7c5421f9c83294accf26e4e160d17521c332b"
+    },
+    "closure": {
+      "start_head": "11d7c5421f9c83294accf26e4e160d17521c332b",
+      "source_hashes": {
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/PublicQueries.lean": "1f8e5adc0f8e8a775d59b1085e044a6d229ca9f300f1d30227655d0db08bed51"
+      },
+      "source_patch_sha256": "fad81f268f0ccbb00b79e890de7f0cc4e2a69f0618b893c4e6fb41a10aa18486",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/PublicQueries.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1790125,
+      "memory_cutoff": false,
+      "seconds": 2.9211032390594482,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "4f989ce5f610b853c565400c3250edbcb91928ad"
+    },
+    "inspect-tag-v2": {
+      "start_head": "18a8f85d5d0bb0a82761e8f378e2339600914e67",
+      "source_hashes": {
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean": "d5220a5ad2f58a80cf2defc57cf732b698f6d7609007c6faaa29abe159707e59"
+      },
+      "source_patch_sha256": "4748b915e8ecee2cc8ce06f7685c0ab9f79aa1691358df20b8dc57f13e0e23c2",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-j2",
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1791179,
+      "memory_cutoff": false,
+      "seconds": 2.8450160026550293,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "18a8f85d5d0bb0a82761e8f378e2339600914e67"
+    }
+  },
+  "closure_query_count": 37,
+  "fresh_query_count": 10,
+  "inherited_query_count": 27,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "complete_task": false,
+  "completed_step": "input-return/layout/address prerequisite migration and actual RAX tag source diagnosis",
+  "next": "Start from KProgFormal/ClightRefinement/X86ProducerGprAddress.lean: prove the address of arrayTagTarget using cells_offset, source_layouts and X86RegisterLayout.tag_offset. Update X86ProducerGprStore.lean to use that actual tag lvalue (and Fin 19 source rows). In X86ProducerRaxReturn.lean compose the real Sloop tag update with its loop entry/break transitions and derive the execution count from that source. Then migrate X86ProducerRaxPrefix.lean and X86ProducerGprPrefix.lean to the added tagWord result, direct prefix Star closure, Fin 7 ghost names and Fin 19 source rows. Preserve row-eight shared-word reads through Outcome.frame and store frames. The pending-rax-consumers.patch retains unvalidated interface drafts; review them before applying. Use this receipt run.py with /var/tmp/kprog-tmp/formal42/lean, which has fresh InputReturn, GprLayout and GprAddress artifacts. Rebuild GprStore/RaxReturn/RaxPrefix rather than using inherited artifacts. Continue the later prefixes and full scan after this chain compiles.",
+  "boundary": "This completes the input-return/layout/address prerequisite step and records the RAX tag-store source diagnosis. GprStore, RaxReturn, RaxPrefix and GprPrefix remain uncompiled against the migrated chain. The full dependency scan, including the 353 previously blocked modules, and retained 1,317-query suite remain pending. Twenty-seven queries use inherited artifacts, including retained downstream HeaderComplete; ten queries cover freshly rebuilt prerequisite theorems. These checks do not establish downstream source compilation. Pointer-valued unsigned-long ADD remains at its imported boundary.",
+  "external_blockers": [],
+  "build_overlay": "/var/tmp/kprog-tmp/formal42/lean",
+  "diff_review": "Proof review: three library modules, +20/-1; production +0/-0. Existing four-step input return, GPR offsets and address lemmas are unchanged. The corrected source certificate is checked by kernel equality against the actual export. No premise, successful-store assumption or axiom is added.",
+  "failed_attempts": "InputReturn initially lacked noncomputable; GprLayout initially lacked noncomputable; GprAddress source_tag expected a named direct assignment, whereas current source uses an array tag lvalue inside Sloop. Initial source inspector had elaborator context errors, fixed in the retained second run. All attempt logs are retained."
+}

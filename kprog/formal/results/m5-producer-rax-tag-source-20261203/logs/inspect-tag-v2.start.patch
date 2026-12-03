@@ -1,0 +1,135 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
+index a706186c9a..94300ec743 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean
+@@ -1,6 +1,8 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprLayout
+ import KProgFormal.ClightRefinement.X86ProducerInputReturn
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprAddress
+ open X86ProducerGprLayout
+ open X86ProducerLayout (ge)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprLayout.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprLayout.lean
+index d125e06f1d..85d9b99378 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprLayout.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprLayout.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerLayout
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprLayout
+ open X86ProducerLayout (ge registersRecord)
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean
+index 77b88bfbc1..769a8b7b31 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprStore.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprAddress
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerGprStore
+ open X86ProducerHeaderSource (producer)
+ open X86ProducerHeaderLocals (SourceLocal)
+@@ -53,7 +55,7 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
+     (∀ c b ofs, b ≠ gprs.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+   have rowBounds := bounds row
+-  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24)) = 256 := by
++  have size : CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19)) = 256 := by
+     change CC.sizeof ge.genv_cenv X86ProducerGprAddress.registersType = 256
+     simpa only [X86ProducerGprAddress.registersType, CC.sizeof, X86ProducerLayout.layouts.2.2.2]
+       using X86ProducerLayout.registers_layout.1
+@@ -65,7 +67,7 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
+     · apply CC.Mem.rangePerm_intro
+       intro ofs lower upper
+       have permission := CC.Mem.rangePerm_perm (allocation ge.genv_cenv before).2 gprs.block 0
+-        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 24))) .Cur .Writable rangeWritable ofs
++        (CC.sizeof ge.genv_cenv (X86ProducerHeaderSource.localType (0 : Fin 19))) .Cur .Writable rangeWritable ofs
+           (by omega) (by rw [size]; omega)
+       simpa only [CC.Mem.perm, access] using permission
+     · simpa only [beq_iff_eq] using rowBounds.2.2.1
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxPrefix.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxPrefix.lean
+index 8c44376854..0ab5331fe8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxPrefix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxPrefix.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerRaxReturn
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerRaxPrefix
+ open X86ProducerHeaderSource (producer)
+ open X86ProducerHeaderLocals (Local SourceLocal)
+@@ -34,7 +36,7 @@ private theorem context_preserved (le : CC.TempEnv) (word : BitVec 64) (i : Fin
+   unfold temps
+   rw [CC.PTree.gso _ _ _ _ (names i).1, CC.PTree.gso _ _ _ _ (names i).2]
+ 
+-/-- The SAME original call's618-step initialization, actual provider outcome
++/-- The SAME original call's initialization closure, actual provider outcome
+ and genuine return/RAX stores reach RCX. Every earlier ABI/ghost readback and
+ current context input survives via actual allocated-name separation. The
+ provider trace/full supplied heap remain explicit. Only typed caller LOADS
+@@ -54,6 +56,8 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont) (inputs : Input
+     CC.Mem.load .Mint8unsigned after gprs.block 8 = some (.Vint 0) ∧
+     (∀ i, CC.Mem.load (X86ProducerAbiSource.chunk i) after abi.block (X86ProducerAbiSource.offset i) = some (X86ProducerAbiSource.value i)) ∧
+     (∀ i, CC.Mem.load (X86ProducerGhostSource.chunk i) after (ghosts i).block 0 = some (X86ProducerGhostSource.value i)) ∧
++    (∀ source : SourceLocal ge.genv_cenv before (8 : Fin 19),
++      CC.Mem.load .Mint64 after source.block 0 = some (.Vlong 0)) ∧
+     X86ProducerContextSource.Typed contextValues ∧
+     (∀ i, (temps (finalTemps (contextTemps (X86ProducerEntry.initialTemps ctx))) outcome.value).get
+       (X86ProducerContextSource.tempName i) = some (contextValues i)) ∧
+@@ -63,7 +67,7 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont) (inputs : Input
+     (∀ c b ofs, b.toNat < before.nextblock.toNat → CC.Mem.load c after b ofs = CC.Mem.load c before b ofs) ∧
+     FrameBelow before.nextblock before memory ∧ FrameBelow before.nextblock outcome.supplied after ∧
+     after.access = (allocation ge.genv_cenv before).2.access ∧ after.nextblock = (allocation ge.genv_cenv before).2.nextblock := by
+-  obtain ⟨abi, ghosts, memory, prefixRun, abiReads, ghostReads, typed, prefixInputs, prefixFrame, access, frontier⟩ :=
++  obtain ⟨abi, ghosts, memory, prefixRun, abiReads, ghostReads, tagWord, typed, prefixInputs, prefixFrame, access, frontier⟩ :=
+     X86ProducerFirstInputPrefix.from_call before ctx k
+   obtain ⟨cache, ⟨outcome⟩⟩ := inputs memory access frontier
+   obtain ⟨gprs⟩ := X86ProducerHeaderLocals.source_local ge.genv_cenv before 0
+@@ -75,19 +79,23 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont) (inputs : Input
+   have gprCache := separate before gprs cache (by decide +kernel)
+   have abiCache := separate before abi cache (by decide +kernel)
+   have abiGprs := separate before abi gprs (by decide +kernel)
+-  have names : ∀ i : Fin 12,
+-      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (1 : Fin 24) ∧
+-      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (0 : Fin 24) := by decide +kernel
++  have names : ∀ i : Fin 7,
++      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (1 : Fin 19) ∧
++      X86ProducerHeaderSource.localName (row i) ≠ X86ProducerHeaderSource.localName (0 : Fin 19) := by decide +kernel
+   refine ⟨abi, ghosts, gprs, cache, memory, outcome, middle, after, ?_,
+-    valueStored, tagStored, valueRead, tagRead, ?_, ?_, typed, ?_, ?_, ?_,
++    valueStored, tagStored, valueRead, tagRead, ?_, ?_, ?_, typed, ?_, ?_, ?_,
+     prefixFrame, storeFrame, storeAccess.trans (outcome.access.trans access), storeNext.trans (outcome.frontier.trans frontier)⟩
+-  · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans prefixRun.sound returnRun
++  · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans prefixRun returnRun
+   · intro i
+     exact (outside _ _ _ abiGprs).trans ((outcome.frame _ _ _ abiCache).trans (abiReads i))
+   · intro i
+     have ghostCache := separate before (ghosts i) cache (names i).1
+     have ghostGprs := separate before (ghosts i) gprs (names i).2
+     exact (outside _ _ _ ghostGprs).trans ((outcome.frame _ _ _ ghostCache).trans (ghostReads i))
++  · intro source
++    have sourceCache := separate before source cache (by decide +kernel)
++    have sourceGprs := separate before source gprs (by decide +kernel)
++    exact (outside _ _ _ sourceGprs).trans ((outcome.frame _ _ _ sourceCache).trans (tagWord source))
+   · intro i
+     exact (context_preserved _ _ i).trans (prefixInputs i)
+   · intro row notValue notTag
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxReturn.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxReturn.lean
+index e1b331373f..3690c428c0 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxReturn.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerRaxReturn.lean
+@@ -1,5 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerGprStore
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.X86ProducerRaxReturn
+ open X86ProducerHeaderSource (producer)
+ open X86ProducerHeaderLocals (SourceLocal)

@@ -1,0 +1,34 @@
+/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean:5:15: error: Type mismatch
+  Lean.Elab.Term.elabTerm __do_lift✝.raw none
+has type
+  Lean.Elab.TermElabM Lean.Expr
+but is expected to have type
+  Lean.Elab.Command.CommandElabM ?m.34
+/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean:6:45: error: Application type mismatch: The argument
+  Lean.Meta.whnf source
+has type
+  Lean.MetaM Lean.Expr
+but is expected to have type
+  Lean.Elab.Command.CommandElabM ?m.37
+in the application
+  Lean.Meta.withTransparency Lean.Meta.TransparencyMode.all (Lean.Meta.whnf source)
+/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean:6:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MonadControlT Lean.MetaM Lean.Elab.Command.CommandElabM
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean:8:18: error: Type mismatch
+  Lean.PrettyPrinter.ppExpr ?m.55[0]!
+has type
+  Lean.MetaM Std.Format
+but is expected to have type
+  Lean.Elab.Command.CommandElabM ?m.48
+/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean:7:9: error(lean.invalidField): Invalid field notation: Type of
+  node
+is not known; cannot resolve field `isAppOfArity`
+
+Hint: Consider replacing the field projection `.isAppOfArity` with a call to the function `Lean.Expr.isAppOfArity`.
+/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal42/InspectRaxTag.lean:8:44: error(lean.invalidField): Invalid field notation: Type of
+  node
+is not known; cannot resolve field `getAppArgs`
+
+Hint: Consider replacing the field projection `.getAppArgs` with a call to the function `Lean.Expr.getAppArgs`.
