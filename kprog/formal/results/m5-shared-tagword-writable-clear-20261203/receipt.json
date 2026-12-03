@@ -1,0 +1,134 @@
+{
+  "before_head": "06db981e15a9d209dec792d986a2909e8418a804",
+  "proof_commit": "f6aea9a5de66512e6fb46b5ce9ac6968540b8562",
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not a new full-library build",
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "library_proof_lines": {
+    "added": 53,
+    "removed": 187
+  },
+  "migrated_modules": [
+    "KProgFormal.ClightRefinement.X86CallFrameClear"
+  ],
+  "compiler": {
+    "start_head": "06db981e15a9d209dec792d986a2909e8418a804",
+    "source_hashes": {
+      "KProgFormal/ClightRefinement/X86CallFrameClear.lean": "b6c1ec7b4482f01e71300a3eb8380259f2aa3cd99c51a1c6b6307200e2cc08ba"
+    },
+    "source_patch_sha256": "67af7247446691c4d40d893a37601737d59e12138696a995d676025f353e1937",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameClear.olean",
+      "KProgFormal/ClightRefinement/X86CallFrameClear.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1781405,
+    "memory_cutoff": false,
+    "seconds": 1.0844857692718506,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "06db981e15a9d209dec792d986a2909e8418a804"
+  },
+  "queries": {
+    "start_head": "06db981e15a9d209dec792d986a2909e8418a804",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal24/PublicQueries.lean": "ea9e3003a09c6e349bc90e16cde132aa2d94f01bd5a12f819532f86713ebfffa"
+    },
+    "source_patch_sha256": "67af7247446691c4d40d893a37601737d59e12138696a995d676025f353e1937",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal24/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1731637,
+    "memory_cutoff": false,
+    "seconds": 0.9271492958068848,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "06db981e15a9d209dec792d986a2909e8418a804"
+  },
+  "closure_query_count": 22,
+  "unique_theorems_queried": 21,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "imported_semantic_axioms": [
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem"
+  ],
+  "source_sha256": "b6c1ec7b4482f01e71300a3eb8380259f2aa3cd99c51a1c6b6307200e2cc08ba",
+  "full_scan_rerun": false,
+  "retained_1317_query_suite_rerun": false,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "complete_task": false,
+  "next": "Migrate X86CallFrameComplete.lean: replace byte-tag headerOffset reads with binding+64 shared-word and pointerOffset slot reads, track the numeric shared word and its readback through View/stage_run and the six-stage chain, carry nonvolatile-block hypotheses, and replace InternalRun composition with CC.Star (CC.Step2 ge). Use X86CallFrameClear.execute/selected and the exported temps/stable_temps aliases, which now take word. Then migrate the 41 formal16 drafts and run the full dependency scan and closure suite.",
+  "blockers": []
+}
