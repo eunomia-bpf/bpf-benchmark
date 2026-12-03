@@ -573,12 +573,15 @@ static unsigned eliminate_stack_pointer_subtractions(Module &module) {
   }
   return outers.size()+directs.size()+anchored;
 }
-static Value *origin(Value *value) {
+static Value *origin(Value *value,bool keep_freeze=false) {
   while (true) {
     if (auto *extension=dyn_cast<ZExtInst>(value)) { value=extension->getOperand(0); continue; }
     // Kernel context fields supply defined bits; a freeze preserves the
     // identity that the former tied register template already exposed here.
-    if (auto *freeze=dyn_cast<FreezeInst>(value)) { value=freeze->getOperand(0); continue; }
+    if (auto *freeze=dyn_cast<FreezeInst>(value)) {
+      if (keep_freeze) return value;
+      value=freeze->getOperand(0); continue;
+    }
     if (auto *call=dyn_cast<CallInst>(value))
       if (auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
         if (tied_identity(call,assembly) ||
@@ -1136,7 +1139,7 @@ static unsigned carry_mask_equalities(Module &module) {
 // PHIs for its stack-tag and ordinary arms. Compare those exact diamonds;
 // the only opaque operation admitted here is their 64-bit modular addition.
 static bool same_scalar_diamond(Value *left,Value *right) {
-  left=origin(left);right=origin(right);
+  left=origin(left,true);right=origin(right,true);
   if (left==right) return true;
   auto diamond=[](Value *value,Value *&condition,Value *&yes,Value *&no) {
     auto *phi=dyn_cast<PHINode>(value);
@@ -1169,8 +1172,8 @@ static bool same_scalar_diamond(Value *left,Value *right) {
         aa->getConstraintString()!="=r,r,0" || aa->isAlignStack() || aa->canThrow() ||
         ac->arg_size()!=2 || bc->arg_size()!=2 || !ac->getType()->isIntegerTy(64) ||
         ac->getType()!=bc->getType()) return false;
-    return origin(ac->getArgOperand(0))==origin(bc->getArgOperand(0)) &&
-           origin(ac->getArgOperand(1))==origin(bc->getArgOperand(1));
+    return origin(ac->getArgOperand(0),true)==origin(bc->getArgOperand(0),true) &&
+           origin(ac->getArgOperand(1),true)==origin(bc->getArgOperand(1),true);
   };
   Value *lc,*ly,*ln,*rc,*ry,*rn;
   return diamond(left,lc,ly,ln) && diamond(right,rc,ry,rn) &&
@@ -1192,7 +1195,7 @@ static unsigned reuse_guarded_low_words(Module &module) {
       auto *branch=dyn_cast<BranchInst>(compare->getParent()->getTerminator());
       if (!branch || !branch->isConditional() || branch->getCondition()!=compare) continue;
       auto *guarded=compare->getOperand(0);
-      auto *truncate=dyn_cast<TruncInst>(origin(guarded));
+      auto *truncate=dyn_cast<TruncInst>(origin(guarded,true));
       if (!truncate || !truncate->getSrcTy()->isIntegerTy(64)) continue;
       auto *word=truncate->getOperand(0);
       for (auto *edge:branch->successors()) {
