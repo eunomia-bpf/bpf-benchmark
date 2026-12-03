@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64OriginCache
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64RegisterReads
 
 def ge : CC.CGenv := Arm64Program.prog.globalenv
@@ -1912,3 +1914,5 @@ theorem gpr_read_return_cold (frontier b : CC.Block) (ofs : CC.Integers.Ptrofs) 
     star_trans (internalRun_of_steps beforeCall.2 beforeCall.1).sound run
 
 end KProgFormal.ClightRefinement.Arm64RegisterReads
+
+end
