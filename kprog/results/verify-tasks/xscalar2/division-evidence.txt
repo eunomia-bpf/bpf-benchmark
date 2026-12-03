@@ -1,0 +1,314 @@
+post-PuYq2a 0x946 div    ecx
+
+/workspaces/kprog-raw/verify-fix-scalar24-20261202/gen/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000926 <tail_handle_ipv4_from_netdev+0x926>:
+     926:	0f b6 00                                        	movzx  eax,BYTE PTR [rax]
+     929:	66 41 83 7d 04 00                               	cmp    WORD PTR [r13+0x4],0x0
+     92f:	0f 84 2e 04 00 00                               	je     d63 <tail_handle_ipv4_from_netdev+0xd63>
+     935:	45 31 e4                                        	xor    r12d,r12d
+     938:	31 c0                                           	xor    eax,eax
+     93a:	e8 c8 99 00 00                                  	call   a307 <tail_handle_ipv4_from_netdev+0xa307>
+			93b: R_X86_64_PLT32	bpf_get_prandom_u32-0x4
+     93f:	41 0f b7 4d 04                                  	movzx  ecx,WORD PTR [r13+0x4]
+     944:	31 d2                                           	xor    edx,edx
+     946:	f7 f1                                           	div    ecx
+
+27898: (b7) r1 = 0                    ; R1=0
+27899: (b4) w3 = 0                    ; R3=0
+27900: (18) r2 = 0xffff8ca109401130   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+27902: (61) r2 = *(u32 *)(r2 +24)     ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27903: (79) r4 = *(u64 *)(r10 -16)    ; R4=0xa090000 R10=fp0 fp-16=0xa090000
+27904: (57) r4 &= 61440               ; R4=0
+27905: (15) if r4 == 0x0 goto pc+7    ; R4=0
+27913: (26) if w3 > 0x9 goto pc+1     ; R3=0
+27914: (bf) r1 = r2                   ; R1=scalar(id=77,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=77,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27915: (57) r1 &= 512                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=512,var_off=(0x0; 0x200))
+27916: (15) if r1 == 0x0 goto pc+4031         ; R1=512
+27917: (05) goto pc+6
+27924: (bf) r6 = r5                   ; R5=map_value(map=cilium_lb4_serv,ks=12,vs=12) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12)
+27925: (07) r6 += 4                   ; R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27926: (69) r1 = *(u16 *)(r6 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27927: (b4) w2 = 0                    ; R2=0
+27928: (56) if w2 != 0x0 goto pc+3707         ; R2=0
+27929: (57) r1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27930: (15) if r1 == 0x0 goto pc+3705         ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27931: (85) call bpf_get_prandom_u32#7        ; R0=scalar()
+27932: (69) r1 = *(u16 *)(r6 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27933: (54) w1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27934: (bc) w1 = w1                   ; R1=scalar(id=78,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27935: (bc) w1 = w1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27936: (56) if w1 != 0x0 goto pc+3    ; R1=0
+27937: (b7) r0 = 0                    ; R0=0
+27938: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 13020 usec
+stack depth 288
+processed 5789 insns (limit 16777216) max_states_per_insn 1 total_states 572 peak_states 572 mark_read 0
+
+
+post-a8QccF 0x946 div    ecx
+
+/workspaces/kprog-raw/verify-fix-scalar24-20261202/gen/x86_kvm_corpus_20261201_172035_497709-post-a8QccF/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000926 <tail_handle_ipv4_from_netdev+0x926>:
+     926:	0f b6 00                                        	movzx  eax,BYTE PTR [rax]
+     929:	66 41 83 7d 04 00                               	cmp    WORD PTR [r13+0x4],0x0
+     92f:	0f 84 2e 04 00 00                               	je     d63 <tail_handle_ipv4_from_netdev+0xd63>
+     935:	45 31 e4                                        	xor    r12d,r12d
+     938:	31 c0                                           	xor    eax,eax
+     93a:	e8 c8 99 00 00                                  	call   a307 <tail_handle_ipv4_from_netdev+0xa307>
+			93b: R_X86_64_PLT32	bpf_get_prandom_u32-0x4
+     93f:	41 0f b7 4d 04                                  	movzx  ecx,WORD PTR [r13+0x4]
+     944:	31 d2                                           	xor    edx,edx
+     946:	f7 f1                                           	div    ecx
+
+27898: (b7) r1 = 0                    ; R1=0
+27899: (b4) w3 = 0                    ; R3=0
+27900: (18) r2 = 0xffff8b5cc56f0d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+27902: (61) r2 = *(u32 *)(r2 +24)     ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27903: (79) r4 = *(u64 *)(r10 -16)    ; R4=0xa090000 R10=fp0 fp-16=0xa090000
+27904: (57) r4 &= 61440               ; R4=0
+27905: (15) if r4 == 0x0 goto pc+7    ; R4=0
+27913: (26) if w3 > 0x9 goto pc+1     ; R3=0
+27914: (bf) r1 = r2                   ; R1=scalar(id=77,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=77,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27915: (57) r1 &= 512                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=512,var_off=(0x0; 0x200))
+27916: (15) if r1 == 0x0 goto pc+4031         ; R1=512
+27917: (05) goto pc+6
+27924: (bf) r6 = r5                   ; R5=map_value(map=cilium_lb4_serv,ks=12,vs=12) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12)
+27925: (07) r6 += 4                   ; R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27926: (69) r1 = *(u16 *)(r6 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27927: (b4) w2 = 0                    ; R2=0
+27928: (56) if w2 != 0x0 goto pc+3707         ; R2=0
+27929: (57) r1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27930: (15) if r1 == 0x0 goto pc+3705         ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27931: (85) call bpf_get_prandom_u32#7        ; R0=scalar()
+27932: (69) r1 = *(u16 *)(r6 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27933: (54) w1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27934: (bc) w1 = w1                   ; R1=scalar(id=78,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27935: (bc) w1 = w1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27936: (56) if w1 != 0x0 goto pc+3    ; R1=0
+27937: (b7) r0 = 0                    ; R0=0
+27938: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 10529 usec
+stack depth 288
+processed 5789 insns (limit 16777216) max_states_per_insn 1 total_states 572 peak_states 572 mark_read 0
+
+
+post-e5xyPj 0xdcd div    ecx
+
+/workspaces/kprog-raw/verify-fix-scalar24-20261202/gen/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000dac <tail_handle_ipv4+0xdac>:
+     dac:	48 8b 3d 9c 89 00 00                            	mov    rdi,QWORD PTR [rip+0x899c]        # 974f <tail_handle_ipv4+0x974f>
+			daf: R_X86_64_REX_GOTPCRELX	cilium_lb4_affinity-0x4
+     db3:	48 8d 74 24 58                                  	lea    rsi,[rsp+0x58]
+     db8:	e8 9c 89 00 00                                  	call   9759 <tail_handle_ipv4+0x9759>
+			db9: R_X86_64_PLT32	bpf_map_delete_elem-0x4
+     dbd:	31 ed                                           	xor    ebp,ebp
+     dbf:	31 c0                                           	xor    eax,eax
+     dc1:	e8 9c 89 00 00                                  	call   9762 <tail_handle_ipv4+0x9762>
+			dc2: R_X86_64_PLT32	bpf_get_prandom_u32-0x4
+     dc6:	41 0f b7 4f 04                                  	movzx  ecx,WORD PTR [r15+0x4]
+     dcb:	31 d2                                           	xor    edx,edx
+     dcd:	f7 f1                                           	div    ecx
+
+27499: (18) r2 = 0xffff8917c66cc130   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+27501: (63) *(u32 *)(r2 +88) = r6     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232) R6=scalar(id=86,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27502: (18) r1 = 0xffff0fffffffffff   ; R1=0xffff0fffffffffff
+27504: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x950000000000 R10=fp0 fp-16=0x950000000000
+27505: (5f) r3 &= r1                  ; R1=0xffff0fffffffffff R3=0x50000000000
+27506: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x50000000000 R10=fp0 fp-16=0x50000000000
+27507: (7a) *(u64 *)(r10 -64) = 0     ; R10=fp0 fp-64=0
+27508: (07) r2 += 232                 ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232,off=232)
+27509: (b7) r1 = -144                 ; R1=-144
+27510: (0f) r2 += r1                  ; R1=-144 R2=map_value(map=.bss.kprog_stac,ks=4,vs=232,off=88)
+27511: (18) r1 = 0xffff8917c723f000   ; R1=map_ptr(map=cilium_lb4_back,ks=4,vs=12)
+27513: (85) call bpf_map_lookup_elem#1        ; R0=map_value_or_null(id=87,map=cilium_lb4_back,ks=4,vs=12)
+27514: (55) if r0 != 0x0 goto pc+78   ; R0=0
+27515: (18) r1 = 0xffffcc0e4192006d   ; R1=map_value(map=__config_debug_,ks=4,vs=249,off=109)
+27517: (71) r1 = *(u8 *)(r1 +0)       ; R1=0
+27518: (54) w1 &= 255                 ; R1=0
+27519: (bc) w1 = w1                   ; R1=0
+27520: (79) r7 = *(u64 *)(r10 -184)   ; R7=scalar(id=88,smin=umin=0x30000000000,smax=umax=0x3ff0000ffff,smin32=0,smax32=umax32=0xffff,var_off=(0x30000000000; 0xff0000ffff)) R10=fp0 fp-184=scalar(id=88,smin=umin=0x30000000000,smax=umax=0x3ff0000ffff,smin32=0,smax32=umax32=0xffff,var_off=(0x30000000000; 0xff0000ffff))
+27521: (05) goto pc+9
+27531: (85) call bpf_get_prandom_u32#7        ; R0=scalar()
+27532: (69) r1 = *(u16 *)(r9 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R9=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27533: (54) w1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27534: (bc) w1 = w1                   ; R1=scalar(id=89,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27535: (bc) w1 = w1                   ; R1=scalar(id=89,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27536: (56) if w1 != 0x0 goto pc+3    ; R1=0
+27537: (b7) r0 = 0                    ; R0=0
+27538: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 4416 usec
+stack depth 264
+processed 1377 insns (limit 16777216) max_states_per_insn 0 total_states 95 peak_states 95 mark_read 0
+
+
+post-jh6Quu 0x946 div    ecx
+
+/workspaces/kprog-raw/verify-fix-scalar24-20261202/gen/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000926 <tail_handle_ipv4_from_netdev+0x926>:
+     926:	0f b6 00                                        	movzx  eax,BYTE PTR [rax]
+     929:	66 41 83 7d 04 00                               	cmp    WORD PTR [r13+0x4],0x0
+     92f:	0f 84 2e 04 00 00                               	je     d63 <tail_handle_ipv4_from_netdev+0xd63>
+     935:	45 31 e4                                        	xor    r12d,r12d
+     938:	31 c0                                           	xor    eax,eax
+     93a:	e8 c8 99 00 00                                  	call   a307 <tail_handle_ipv4_from_netdev+0xa307>
+			93b: R_X86_64_PLT32	bpf_get_prandom_u32-0x4
+     93f:	41 0f b7 4d 04                                  	movzx  ecx,WORD PTR [r13+0x4]
+     944:	31 d2                                           	xor    edx,edx
+     946:	f7 f1                                           	div    ecx
+
+27898: (b7) r1 = 0                    ; R1=0
+27899: (b4) w3 = 0                    ; R3=0
+27900: (18) r2 = 0xffff8ca109402d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+27902: (61) r2 = *(u32 *)(r2 +24)     ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27903: (79) r4 = *(u64 *)(r10 -16)    ; R4=0xa090000 R10=fp0 fp-16=0xa090000
+27904: (57) r4 &= 61440               ; R4=0
+27905: (15) if r4 == 0x0 goto pc+7    ; R4=0
+27913: (26) if w3 > 0x9 goto pc+1     ; R3=0
+27914: (bf) r1 = r2                   ; R1=scalar(id=77,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=77,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27915: (57) r1 &= 512                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=512,var_off=(0x0; 0x200))
+27916: (15) if r1 == 0x0 goto pc+4031         ; R1=512
+27917: (05) goto pc+6
+27924: (bf) r6 = r5                   ; R5=map_value(map=cilium_lb4_serv,ks=12,vs=12) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12)
+27925: (07) r6 += 4                   ; R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27926: (69) r1 = *(u16 *)(r6 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27927: (b4) w2 = 0                    ; R2=0
+27928: (56) if w2 != 0x0 goto pc+3707         ; R2=0
+27929: (57) r1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27930: (15) if r1 == 0x0 goto pc+3705         ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27931: (85) call bpf_get_prandom_u32#7        ; R0=scalar()
+27932: (69) r1 = *(u16 *)(r6 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27933: (54) w1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27934: (bc) w1 = w1                   ; R1=scalar(id=78,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27935: (bc) w1 = w1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27936: (56) if w1 != 0x0 goto pc+3    ; R1=0
+27937: (b7) r0 = 0                    ; R0=0
+27938: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 12986 usec
+stack depth 288
+processed 5789 insns (limit 16777216) max_states_per_insn 1 total_states 572 peak_states 572 mark_read 0
+
+
+post-m1VTfF 0xdcd div    ecx
+
+/workspaces/kprog-raw/verify-fix-scalar24-20261202/gen/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000dac <tail_handle_ipv4+0xdac>:
+     dac:	48 8b 3d 9c 89 00 00                            	mov    rdi,QWORD PTR [rip+0x899c]        # 974f <tail_handle_ipv4+0x974f>
+			daf: R_X86_64_REX_GOTPCRELX	cilium_lb4_affinity-0x4
+     db3:	48 8d 74 24 58                                  	lea    rsi,[rsp+0x58]
+     db8:	e8 9c 89 00 00                                  	call   9759 <tail_handle_ipv4+0x9759>
+			db9: R_X86_64_PLT32	bpf_map_delete_elem-0x4
+     dbd:	31 ed                                           	xor    ebp,ebp
+     dbf:	31 c0                                           	xor    eax,eax
+     dc1:	e8 9c 89 00 00                                  	call   9762 <tail_handle_ipv4+0x9762>
+			dc2: R_X86_64_PLT32	bpf_get_prandom_u32-0x4
+     dc6:	41 0f b7 4f 04                                  	movzx  ecx,WORD PTR [r15+0x4]
+     dcb:	31 d2                                           	xor    edx,edx
+     dcd:	f7 f1                                           	div    ecx
+
+27499: (18) r2 = 0xffff8dd544a4c130   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+27501: (63) *(u32 *)(r2 +88) = r6     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232) R6=scalar(id=86,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+27502: (18) r1 = 0xffff0fffffffffff   ; R1=0xffff0fffffffffff
+27504: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x950000000000 R10=fp0 fp-16=0x950000000000
+27505: (5f) r3 &= r1                  ; R1=0xffff0fffffffffff R3=0x50000000000
+27506: (7b) *(u64 *)(r10 -16) = r3    ; R3=0x50000000000 R10=fp0 fp-16=0x50000000000
+27507: (7a) *(u64 *)(r10 -64) = 0     ; R10=fp0 fp-64=0
+27508: (07) r2 += 232                 ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232,off=232)
+27509: (b7) r1 = -144                 ; R1=-144
+27510: (0f) r2 += r1                  ; R1=-144 R2=map_value(map=.bss.kprog_stac,ks=4,vs=232,off=88)
+27511: (18) r1 = 0xffff8dd546ef2400   ; R1=map_ptr(map=cilium_lb4_back,ks=4,vs=12)
+27513: (85) call bpf_map_lookup_elem#1        ; R0=map_value_or_null(id=87,map=cilium_lb4_back,ks=4,vs=12)
+27514: (55) if r0 != 0x0 goto pc+78   ; R0=0
+27515: (18) r1 = 0xffffd3f941a2e06d   ; R1=map_value(map=__config_debug_,ks=4,vs=249,off=109)
+27517: (71) r1 = *(u8 *)(r1 +0)       ; R1=0
+27518: (54) w1 &= 255                 ; R1=0
+27519: (bc) w1 = w1                   ; R1=0
+27520: (79) r7 = *(u64 *)(r10 -184)   ; R7=scalar(id=88,smin=umin=0x30000000000,smax=umax=0x3ff0000ffff,smin32=0,smax32=umax32=0xffff,var_off=(0x30000000000; 0xff0000ffff)) R10=fp0 fp-184=scalar(id=88,smin=umin=0x30000000000,smax=umax=0x3ff0000ffff,smin32=0,smax32=umax32=0xffff,var_off=(0x30000000000; 0xff0000ffff))
+27521: (05) goto pc+9
+27531: (85) call bpf_get_prandom_u32#7        ; R0=scalar()
+27532: (69) r1 = *(u16 *)(r9 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R9=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+27533: (54) w1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27534: (bc) w1 = w1                   ; R1=scalar(id=89,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27535: (bc) w1 = w1                   ; R1=scalar(id=89,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+27536: (56) if w1 != 0x0 goto pc+3    ; R1=0
+27537: (b7) r0 = 0                    ; R0=0
+27538: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 4410 usec
+stack depth 264
+processed 1377 insns (limit 16777216) max_states_per_insn 0 total_states 95 peak_states 95 mark_read 0
+
+
+post-Odott1 0xa95 div    rsi
+
+/workspaces/kprog-raw/verify-fix-scalar24-20261202/gen/x86_kvm_corpus_20261201_143228_292165-post-Odott1/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000a75 <perf_unwind_ruby+0xa75>:
+     a75:	8b 4c 24 10                                     	mov    ecx,DWORD PTR [rsp+0x10]
+     a79:	48 89 c8                                        	mov    rax,rcx
+     a7c:	48 2b 44 24 70                                  	sub    rax,QWORD PTR [rsp+0x70]
+     a81:	41 0f b6 77 23                                  	movzx  esi,BYTE PTR [r15+0x23]
+     a86:	48 89 c2                                        	mov    rdx,rax
+     a89:	48 c1 ea 20                                     	shr    rdx,0x20
+     a8d:	0f 84 35 01 00 00                               	je     bc8 <perf_unwind_ruby+0xbc8>
+     a93:	31 d2                                           	xor    edx,edx
+     a95:	48 f7 f6                                        	div    rsi
+
+16389: (18) r2 = 0xffff8e6f845dd730   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=200)
+16391: (79) r4 = *(u64 *)(r2 +16)     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=200) R4=scalar()
+16392: (79) r2 = *(u64 *)(r10 -8)     ; R2=0x100090 R10=fp0 fp-8=0x100090
+16393: (57) r2 &= 3840                ; R2=0
+16394: (15) if r2 == 0x0 goto pc+7    ; R2=0
+16402: (79) r7 = *(u64 *)(r10 -144)   ; R7=map_value(map=per_cpu_records,ks=4,vs=5000) R10=fp0 fp-144=map_value(map=per_cpu_records,ks=4,vs=5000)
+16403: (79) r5 = *(u64 *)(r10 -168)   ; R5=map_value(map=ruby_procs,ks=4,vs=40) R10=fp0 fp-168=map_value(map=ruby_procs,ks=4,vs=40)
+16404: (16) if w3 == 0x0 goto pc+70   ; R3=0
+16475: (b4) w2 = 0                    ; R2=0
+16476: (bf) r1 = r4                   ; R1=scalar(id=34) R4=scalar(id=34)
+16477: (bc) w4 = w2                   ; R2=0 R4=0
+16478: (54) w4 &= 255                 ; R4=0
+16479: (bf) r3 = r1                   ; R1=scalar(id=34) R3=scalar(id=34)
+16480: (56) if w4 != 0x4 goto pc+3    ; R4=0
+16484: (18) r4 = 0xffff8e6f845dd730   ; R4=map_value(map=.bss.kprog_stac,ks=4,vs=200)
+16486: (79) r4 = *(u64 *)(r4 +112)    ; R4=scalar()
+16487: (1f) r3 -= r4                  ; R3=scalar() R4=scalar()
+16488: (bf) r4 = r5                   ; R4=map_value(map=ruby_procs,ks=4,vs=40) R5=map_value(map=ruby_procs,ks=4,vs=40)
+16489: (07) r4 += 35                  ; R4=map_value(map=ruby_procs,ks=4,vs=40,off=35)
+16490: (71) r4 = *(u8 *)(r4 +0)       ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+16491: (54) w4 &= 255                 ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+16492: (bc) w4 = w4                   ; R4=scalar(id=35,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+16493: (18) r5 = 0x100000000          ; R5=0x100000000
+16495: (ad) if r3 < r5 goto pc+4      ; R3=scalar(umin=0x100000000) R5=0x100000000
+16496: (56) if w4 != 0x0 goto pc+7    ; R4=0
+16497: (b7) r0 = 0                    ; R0=0
+16498: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+verification time 10008 usec
+stack depth 192
+processed 4020 insns (limit 16777216) max_states_per_insn 1 total_states 420 peak_states 420 mark_read 0
+
