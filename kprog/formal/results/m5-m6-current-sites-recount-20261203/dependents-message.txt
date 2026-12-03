@@ -1,0 +1,9 @@
+Migrate carry and caller dependencies to the current Clight export
+
+Bind the existing carry temporary observer, halfword address/tag/source
+observers and following ADD source to their actual current export names.
+Mark the unchanged register-read definitions noncomputable.
+
+The four focused modules pass (241 jobs) at the existing heartbeat and
+8 GiB limits. Production code changes: zero. The proof bindings follow
+design.md's refinement argument from faithful simulator to ISA semantics.

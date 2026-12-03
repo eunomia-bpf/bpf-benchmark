@@ -1,0 +1,10 @@
+Migrate dependent proofs to current exported statements and temporaries
+
+Mark the existing NOP-call definitions noncomputable and bind the ALU
+flag continuation, halfword prefix/readback and next width call to their
+current Clight statements and temporary names. Existing execution steps,
+heap contracts and input premises remain.
+
+All five focused modules pass (226 jobs). Production code changes: zero.
+The proof bindings follow design.md's refinement argument from faithful
+simulator semantics to ISA semantics.

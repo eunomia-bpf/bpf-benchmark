@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-03T23:36:42.334525+00:00",
+  "processes": [
+    {
+      "pid": 3148362,
+      "command": "bash /workspaces/kprog-raw/formal75/next5.sh "
+    },
+    {
+      "pid": 3158030,
+      "command": "bash /workspaces/kprog-raw/formal75/build.sh lake7 lake build "
+    },
+    {
+      "pid": 3158031,
+      "command": "python3 /workspaces/kprog-raw/formal75/monitor.py lake7 lake build "
+    },
+    {
+      "pid": 3158032,
+      "command": "lake build "
+    },
+    {
+      "pid": 3158338,
+      "command": "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean -DElab.async=false -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86LogicFlagStores.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86LogicFlagStores.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86LogicFlagStores.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/X86LogicFlagStores.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/X86LogicFlagStores.setup.json --json "
+    },
+    {
+      "pid": 3159888,
+      "command": "/bin/bash /workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/X86ShiftWriteback.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86ShiftWriteback.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86ShiftWriteback.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/X86ShiftWriteback.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/X86ShiftWriteback.setup.json --json "
+    },
+    {
+      "pid": 3159892,
+      "command": "flock -x 8 "
+    }
+  ]
+}

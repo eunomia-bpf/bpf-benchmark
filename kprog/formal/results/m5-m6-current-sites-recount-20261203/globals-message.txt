@@ -1,0 +1,7 @@
+Mark exported global-memory definitions noncomputable
+
+Wrap unchanged global-memory declarations for the packaged Clight data.
+The focused module build passes in 2.83 seconds under the existing limits.
+The theorem statements and bodies remain byte-identical.
+Production code changes: zero. This follows design.md's refinement
+argument from faithful simulator semantics to ISA semantics.

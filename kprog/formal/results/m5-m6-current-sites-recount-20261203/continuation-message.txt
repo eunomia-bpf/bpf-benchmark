@@ -1,0 +1,9 @@
+Migrate exported classifier and caller continuation bindings
+
+Bind the classifier unfolding and packet-dispatch, ADD input, tag and
+immediate-selector observers to their current exported names. Mark the
+existing linked-program definitions noncomputable.
+
+All six focused modules pass (262 jobs, 86.81 seconds) under the existing
+limits. Production code changes: zero. The proof bindings follow
+design.md's refinement argument from faithful simulator to ISA semantics.

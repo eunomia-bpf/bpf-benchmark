@@ -1,0 +1,9 @@
+Migrate flag and caller observer proofs to current exports
+
+Update logical and shift flag statement bindings, the halfword pointer
+observer and the following ADD sequence. Mark the unchanged producer
+definitions noncomputable.
+
+All five focused modules pass (273 jobs). Existing execution lengths and
+heap contracts remain. Production code changes: zero. The proof bindings
+follow design.md's refinement argument from faithful simulator to ISA semantics.
