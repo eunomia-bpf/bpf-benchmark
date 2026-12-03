@@ -1242,6 +1242,35 @@ static bool low_word_mask(BinaryOperator *operation) {
 // Exact lane projections retain the checker's existing scalar facts:
 // ALU32 moves preserve word identities; narrow ANDs retain upper bounds.
 static unsigned carry_low_word_comparisons(Module &module) {
+  // Filling a mask's low zero bits leaves an unsigned comparison unchanged
+  // at an aligned boundary. Keep the lane itself on the guard, so a copy
+  // used after the branch carries the same scalar identity and range.
+  SmallVector<ICmpInst *,16> comparisons;
+  for (auto &function:module) for (auto &instruction:instructions(function))
+    if (auto *compare=dyn_cast<ICmpInst>(&instruction))
+      if (compare->isUnsigned()) comparisons.push_back(compare);
+  for (auto *compare:comparisons) {
+    auto *masked=dyn_cast<BinaryOperator>(compare->getOperand(0));
+    auto *limit=dyn_cast<ConstantInt>(compare->getOperand(1));
+    if (!masked || masked->getOpcode()!=Instruction::And || !limit) continue;
+    unsigned side=isa<ConstantInt>(masked->getOperand(0))?0:1;
+    auto *mask=dyn_cast<ConstantInt>(masked->getOperand(side));
+    if (!mask || mask->isZero()) continue;
+    auto low=APInt::getLowBitsSet(mask->getBitWidth(),
+        mask->getValue().countr_zero());
+    auto boundary=limit->getValue();
+    if (compare->getPredicate()==ICmpInst::ICMP_UGT ||
+        compare->getPredicate()==ICmpInst::ICMP_ULE) {
+      if (boundary.isAllOnes()) continue;
+      ++boundary;
+    }
+    if (low.isZero() || !(boundary & low).isZero()) continue;
+    IRBuilder<> builder(compare);
+    builder.SetCurrentDebugLocation(compare->getDebugLoc());
+    auto *lane=builder.CreateAnd(masked->getOperand(1-side),
+        ConstantInt::get(mask->getType(),mask->getValue() | low),"guard_lane");
+    compare->setOperand(0,lane);
+  }
   SmallVector<BinaryOperator *,16> projections;
   for (auto &function:module) for (auto &instruction:instructions(function)) {
     auto *operation=dyn_cast<BinaryOperator>(&instruction);
