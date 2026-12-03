@@ -1,0 +1,180 @@
+
+post-7t9BDI map origin:
+      79:	00 00 00 00 
+      7d:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 84 <trace_ret_register_kprobe+0x84>
+			80: R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      84:	48 8d b4 24 9c 00 00 	lea    rsi,[rsp+0x9c]
+      8b:	00 
+      8c:	e8 00 00 00 00       	call   91 <trace_ret_register_kprobe+0x91>
+			8d: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      91:	48 85 c0             	test   rax,rax
+      94:	0f 84 32 15 00 00    	je     15cc <trace_ret_register_kprobe+0x15cc>
+      9a:	48 89 c5             	mov    rbp,rax
+      9d:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # a4 <trace_ret_register_kprobe+0xa4>
+			a0: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      a4:	48 8d b4 24 9c 00 00 	lea    rsi,[rsp+0x9c]
+      ab:	00 
+      ac:	e8 00 00 00 00       	call   b1 <trace_ret_register_kprobe+0xb1>
+			ad: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+
+post-GGEWu5 map origin:
+      1b:	00 00 00 00 
+      1f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 26 <trace_set_fs_pwd+0x26>
+			22: R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      26:	48 8d b4 24 9c 00 00 	lea    rsi,[rsp+0x9c]
+      2d:	00 
+      2e:	e8 00 00 00 00       	call   33 <trace_set_fs_pwd+0x33>
+			2f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      33:	48 85 c0             	test   rax,rax
+      36:	0f 84 b0 12 00 00    	je     12ec <trace_set_fs_pwd+0x12ec>
+      3c:	48 89 c5             	mov    rbp,rax
+      3f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 46 <trace_set_fs_pwd+0x46>
+			42: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      46:	48 8d b4 24 9c 00 00 	lea    rsi,[rsp+0x9c]
+      4d:	00 
+      4e:	e8 00 00 00 00       	call   53 <trace_set_fs_pwd+0x53>
+			4f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+
+post-GJJQGA map origin:
+      79:	00 00 00 00 
+      7d:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 84 <trace_ret_kallsyms_lookup_name+0x84>
+			80: R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      84:	48 8d b4 24 9c 00 00 	lea    rsi,[rsp+0x9c]
+      8b:	00 
+      8c:	e8 00 00 00 00       	call   91 <trace_ret_kallsyms_lookup_name+0x91>
+			8d: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      91:	48 85 c0             	test   rax,rax
+      94:	0f 84 7e 14 00 00    	je     1518 <trace_ret_kallsyms_lookup_name+0x1518>
+      9a:	48 89 c5             	mov    rbp,rax
+      9d:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # a4 <trace_ret_kallsyms_lookup_name+0xa4>
+			a0: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      a4:	48 8d b4 24 9c 00 00 	lea    rsi,[rsp+0x9c]
+      ab:	00 
+      ac:	e8 00 00 00 00       	call   b1 <trace_ret_kallsyms_lookup_name+0xb1>
+			ad: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+
+post-LfbSoQ map origin:
+      1b:	00 00 00 00 
+      1f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 26 <trace_security_sb_mount+0x26>
+			22: R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      26:	48 8d b4 24 a4 00 00 	lea    rsi,[rsp+0xa4]
+      2d:	00 
+      2e:	e8 00 00 00 00       	call   33 <trace_security_sb_mount+0x33>
+			2f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      33:	48 85 c0             	test   rax,rax
+      36:	0f 84 43 13 00 00    	je     137f <trace_security_sb_mount+0x137f>
+      3c:	48 89 c5             	mov    rbp,rax
+      3f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 46 <trace_security_sb_mount+0x46>
+			42: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      46:	48 8d b4 24 a4 00 00 	lea    rsi,[rsp+0xa4]
+      4d:	00 
+      4e:	e8 00 00 00 00       	call   53 <trace_security_sb_mount+0x53>
+			4f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+
+post-O6Ccyo map origin:
+      1b:	00 00 00 00 
+      1f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 26 <trace_security_inode_unlink+0x26>
+			22: R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      26:	48 8d b4 24 bc 00 00 	lea    rsi,[rsp+0xbc]
+      2d:	00 
+      2e:	e8 00 00 00 00       	call   33 <trace_security_inode_unlink+0x33>
+			2f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      33:	48 85 c0             	test   rax,rax
+      36:	0f 84 a5 19 00 00    	je     19e1 <trace_security_inode_unlink+0x19e1>
+      3c:	49 89 c5             	mov    r13,rax
+      3f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 46 <trace_security_inode_unlink+0x46>
+			42: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      46:	48 8d b4 24 bc 00 00 	lea    rsi,[rsp+0xbc]
+      4d:	00 
+      4e:	e8 00 00 00 00       	call   53 <trace_security_inode_unlink+0x53>
+			4f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+
+post-q5UtGl map origin:
+      1b:	00 00 00 00 
+      1f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 26 <trace___debugfs_create_file+0x26>
+			22: R_X86_64_REX_GOTPCRELX	event_data_map-0x4
+      26:	48 8d b4 24 a4 00 00 	lea    rsi,[rsp+0xa4]
+      2d:	00 
+      2e:	e8 00 00 00 00       	call   33 <trace___debugfs_create_file+0x33>
+			2f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      33:	48 85 c0             	test   rax,rax
+      36:	0f 84 2e 18 00 00    	je     186a <trace___debugfs_create_file+0x186a>
+      3c:	48 89 c5             	mov    rbp,rax
+      3f:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 46 <trace___debugfs_create_file+0x46>
+			42: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      46:	48 8d b4 24 a4 00 00 	lea    rsi,[rsp+0xa4]
+      4d:	00 
+      4e:	e8 00 00 00 00       	call   53 <trace___debugfs_create_file+0x53>
+			4f: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+
+post-7t9BDI B clear-before-store window:
+23805: (79) r1 = *(u64 *)(r10 -280)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-280=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+23806: (69) r2 = *(u16 *)(r1 +0)      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23807: (54) w2 &= 65535               ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23808: (bc) w2 = w2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23809: (26) if w2 > 0x6cfb goto pc+106        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+23810: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961606 R10=fp0 fp-16=0x99961606
+23811: (57) r1 &= -16                 ; R1=0x99961600
+23812: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23813: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+23814: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23815: (57) r1 &= -3841               ; R1=0x99961000
+23816: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961000 R10=fp0 fp-16=0x99961000
+23817: (79) r1 = *(u64 *)(r10 -200)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-200=map_value(map=event_data_map,ks=4,vs=32536)
+23818: (0f) r1 += r2                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+23819: (7a) *(u64 *)(r10 -40) = 0     ; R10=fp0 fp-40=0
+23820: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x99961000 R10=fp0 fp-16=0x99961000
+23821: (57) r2 &= -61441              ; R2=0x99960000
+23822: (7b) *(u64 *)(r10 -16) = r2    ; R2=0x99960000 R10=fp0 fp-16=0x99960000
+23823: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+23824: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x99960000 R10=fp0 fp-16=0x99960000
+23825: (57) r2 &= -983041             ; R2=0x99900000
+23826: (7b) *(u64 *)(r10 -16) = r2    ; R2=0x99900000 R10=fp0 fp-16=0x99900000
+23827: (7a) *(u64 *)(r10 -56) = 0     ; R10=fp0 fp-56=0
+23828: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x99900000 R10=fp0 fp-16=0x99900000
+23829: (57) r2 &= -15728641           ; R2=0x99000000
+23830: (7b) *(u64 *)(r10 -16) = r2    ; R2=0x99000000 R10=fp0 fp-16=0x99000000
+23831: (7a) *(u64 *)(r10 -64) = 0     ; R10=fp0 fp-64=0
+23832: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x99000000 R10=fp0 fp-16=0x99000000
+23833: (57) r2 &= -251658241          ; R2=0x90000000
+23834: (7b) *(u64 *)(r10 -16) = r2    ; R2=0x90000000 R10=fp0 fp-16=0x90000000
+23835: (7a) *(u64 *)(r10 -72) = 0     ; R10=fp0 fp-72=0
+23836: (18) r2 = 0xffffffff0fffffff   ; R2=0xffffffff0fffffff
+23838: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x90000000 R10=fp0 fp-16=0x90000000
+23839: (5f) r3 &= r2                  ; R2=0xffffffff0fffffff R3=0
+23840: (7b) *(u64 *)(r10 -16) = r3    ; R3=0 R10=fp0 fp-16=0
+23841: (7a) *(u64 *)(r10 -80) = 0     ; R10=fp0 fp-80=0
+23842: (18) r3 = 0xfffffff0ffffffff   ; R3=0xfffffff0ffffffff
+23844: (79) r4 = *(u64 *)(r10 -16)    ; R4=0 R10=fp0 fp-16=0
+23845: (5f) r4 &= r3                  ; R3=0xfffffff0ffffffff R4=0
+23846: (7b) *(u64 *)(r10 -16) = r4    ; R4=0 R10=fp0 fp-16=0
+23847: (7a) *(u64 *)(r10 -88) = 0     ; R10=fp0 fp-88=0
+23848: (18) r4 = 0xffffff0fffffffff   ; R4=0xffffff0fffffffff
+23850: (79) r5 = *(u64 *)(r10 -16)    ; R5=0 R10=fp0 fp-16=0
+23851: (5f) r5 &= r4                  ; R4=0xffffff0fffffffff R5=0
+23852: (7b) *(u64 *)(r10 -16) = r5    ; R5=0 R10=fp0 fp-16=0
+23853: (7a) *(u64 *)(r10 -96) = 0     ; R10=fp0 fp-96=0
+23854: (79) r5 = *(u64 *)(r10 -24)    ; R5=0x9999999990060 R10=fp0 fp-24=0x9999999990060
+23855: (57) r5 &= -241                ; R5=0x9999999990000
+23856: (7b) *(u64 *)(r10 -24) = r5    ; R5=0x9999999990000 R10=fp0 fp-24=0x9999999990000
+23857: (7a) *(u64 *)(r10 -104) = 0    ; R10=fp0 fp-104=0
+23858: (79) r5 = *(u64 *)(r10 -24)    ; R5=0x9999999990000 R10=fp0 fp-24=0x9999999990000
+23859: (57) r5 &= -983041             ; R5=0x9999999900000
+23860: (7b) *(u64 *)(r10 -24) = r5    ; R5=0x9999999900000 R10=fp0 fp-24=0x9999999900000
+23861: (7a) *(u64 *)(r10 -112) = 0    ; R10=fp0 fp-112=0
+23862: (79) r5 = *(u64 *)(r10 -24)    ; R5=0x9999999900000 R10=fp0 fp-24=0x9999999900000
+23863: (57) r5 &= -15728641           ; R5=0x9999999000000
+23864: (7b) *(u64 *)(r10 -24) = r5    ; R5=0x9999999000000 R10=fp0 fp-24=0x9999999000000
+23865: (7a) *(u64 *)(r10 -120) = 0    ; R10=fp0 fp-120=0
+23866: (79) r5 = *(u64 *)(r10 -24)    ; R5=0x9999999000000 R10=fp0 fp-24=0x9999999000000
+23867: (57) r5 &= -251658241          ; R5=0x9999990000000
+23868: (7b) *(u64 *)(r10 -24) = r5    ; R5=0x9999990000000 R10=fp0 fp-24=0x9999990000000
+23869: (7a) *(u64 *)(r10 -128) = 0    ; R10=fp0 fp-128=0
+23870: (79) r5 = *(u64 *)(r10 -24)    ; R5=0x9999990000000 R10=fp0 fp-24=0x9999990000000
+23871: (5f) r5 &= r2                  ; R2=0xffffffff0fffffff R5=0x9999900000000
+23872: (7b) *(u64 *)(r10 -24) = r5    ; R5=0x9999900000000 R10=fp0 fp-24=0x9999900000000
+23873: (7a) *(u64 *)(r10 -136) = 0    ; R10=fp0 fp-136=0
+23874: (79) r2 = *(u64 *)(r10 -24)    ; R2=0x9999900000000 R10=fp0 fp-24=0x9999900000000
+23875: (5f) r2 &= r3                  ; R2=0x9999000000000 R3=0xfffffff0ffffffff
+23876: (7b) *(u64 *)(r10 -24) = r2    ; R2=0x9999000000000 R10=fp0 fp-24=0x9999000000000
+23877: (7a) *(u64 *)(r10 -144) = 0    ; R10=fp0 fp-144=0

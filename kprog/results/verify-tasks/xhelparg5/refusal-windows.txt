@@ -1,0 +1,572 @@
+/workspaces/kprog-raw/xhelparg5/verdicts/x86_kvm_corpus_20261201_143829_608812-post-7t9BDI.log.gz	refused	B36365	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=8560	stack=400
+Refusal register and branch window:
+36156: (b7) r2 = 4                    ; R2=4
+36157: (bf) r3 = r7                   ; R3=scalar(id=254,smax=-3425,umin=0x8000000000000000,umax=0xfffffffffffff29f,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=scalar(id=254,smax=-3425,umin=0x8000000000000000,umax=0xfffffffffffff29f,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+36158: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+36159: (b7) r1 = 0                    ; R1=0
+36160: (55) if r0 != 0x0 goto pc+2    ; R0=0
+36161: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+36162: (bc) w1 = w1                   ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+36163: (57) r1 &= 2                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))
+36164: (15) if r1 == 0x0 goto pc+6    ; R1=2
+36165: (79) r1 = *(u64 *)(r10 -200)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-200=map_value(map=event_data_map,ks=4,vs=32536)
+36166: (07) r1 += 92                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92)
+36167: (71) r2 = *(u8 *)(r1 +0)       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+36168: (57) r2 &= 253                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=253,var_off=(0x0; 0xfd))
+36169: (47) r2 |= 2                   ; R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+36170: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+36171: (7b) *(u64 *)(r10 -184) = r6   ; R6=scalar(id=255) R10=fp0 fp-184=scalar(id=255)
+36172: (b7) r6 = 0                    ; R6=0
+36173: (b4) w1 = 0                    ; R1=0
+36174: (18) r2 = 0xffff8c3eca129d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+36176: (79) r2 = *(u64 *)(r2 +16)     ; R2=scalar()
+36177: (79) r3 = *(u64 *)(r10 -16)    ; R3=4096 R10=fp0 fp-16=4096
+36178: (57) r3 &= 3840                ; R3=0
+36179: (15) if r3 == 0x0 goto pc+7    ; R3=0
+36187: (16) if w1 == 0x0 goto pc+4    ; R1=0
+36192: (b4) w7 = 0                    ; R7=0
+36193: (bf) r6 = r2                   ; R2=scalar(id=256) R6=scalar(id=256)
+36194: (79) r3 = *(u64 *)(r10 -200)   ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-200=map_value(map=event_data_map,ks=4,vs=32536)
+36195: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+36196: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+36197: (b7) r2 = 0                    ; R2=0
+36198: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+36199: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+36200: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+36201: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+36202: (bf) r1 = r6                   ; R1=scalar(id=256) R6=scalar(id=256)
+36203: (07) r1 += 60                  ; R1=scalar(id=256+60)
+36204: (54) w7 &= 255                 ; R7=0
+36205: (56) if w7 != 0x4 goto pc+158          ; R7=0
+36364: (b4) w2 = 16                   ; R2=16
+36365: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 20509 usec
+stack depth 400
+processed 8560 insns (limit 16777216) max_states_per_insn 1 total_states 828 peak_states 828 mark_read 0
+
+Prior helper window:
+24983: (bf) r1 = r9                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+24984: (07) r1 += 52                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52)
+24985: (63) *(u32 *)(r1 +0) = r6      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52) R6=0
+24986: (85) call bpf_get_current_uid_gid#15   ; R0=scalar()
+24987: (79) r1 = *(u64 *)(r10 -304)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=48) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+24988: (63) *(u32 *)(r1 +0) = r0      ; R0=scalar() R1=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+24989: (b7) r1 = 0                    ; R1=0
+24990: (79) r6 = *(u64 *)(r10 -232)   ; R6=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-232=map_value(map=event_data_map,ks=4,vs=32536)
+24991: (bf) r4 = r6                   ; R4=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+24992: (07) r4 += 8                   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+24993: (bf) r3 = r7                   ; R3=scalar(id=251,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f) R7=scalar(id=251,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f)
+24994: (07) r3 += 3152                ; R3=scalar(id=251+3152,umin=0x7ffffffffffffee0,umax=0xfffffffffffffedf)
+24995: (7b) *(u64 *)(r10 -216) = r4   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+24996: (65) if r3 s> 0xffffffff goto pc+9     ; R3=scalar(id=251+3152,smax=-289,umin=0x8000000000000000,umax=0xfffffffffffffedf,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-184=scalar(id=251,umin=0x7ffffffffffff3b0,umax=0xfffffffffffff28f)
+24997: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+24998: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+24999: (07) r1 += -8                  ; R1=fp-8
+25000: (b7) r2 = 8                    ; R2=8
+25001: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+25002: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+25003: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+Prior helper window:
+24998: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+24999: (07) r1 += -8                  ; R1=fp-8
+25000: (b7) r2 = 8                    ; R2=8
+25001: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+25002: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+25003: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+25004: (b7) r1 = 0                    ; R1=0
+25005: (79) r4 = *(u64 *)(r10 -216)   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+25006: (61) r3 = *(u32 *)(r10 -208)   ; R3=6 R10=fp0 fp-208=mmmm6
+25007: (54) w3 &= 255                 ; R3=6
+25008: (bf) r2 = r4                   ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=8) R4=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+25009: (56) if w3 != 0x4 goto pc+4    ; R3=6
+25014: (56) if w3 != 0x4 goto pc+152          ; R3=6
+25167: (61) r3 = *(u32 *)(r10 -208)   ; R3=6 R10=fp0 fp-208=mmmm6
+25168: (54) w3 &= 255                 ; R3=6
+25169: (56) if w3 != 0x0 goto pc+88   ; R3=6
+25258: (7b) *(u64 *)(r2 +0) = r1      ; R1=0 R2=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+25259: (61) r3 = *(u32 *)(r10 -208)   ; R3=6 R10=fp0 fp-208=mmmm6
+25260: (54) w3 &= 255                 ; R3=6
+25261: (56) if w3 != 0x4 goto pc+10839        ; R3=6
+36101: (b7) r6 = 0                    ; R6=0
+Inline DWARF:
+LBB0_4463
+/var/tmp/kprog-tmp/xhelparg5/x86_kvm_corpus_20261201_143829_608812-post-7t9BDI/cache/.build-ce7fac05b9dc1567d59d64053299c60eed2ae325ea22fc994dd6f0db66d9413b-jcovkdin/generated/trusted_x86.bpf.c:3908
+
+/workspaces/kprog-raw/xhelparg5/verdicts/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5.log.gz	refused	B38780	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=29218	stack=472
+Refusal register and branch window:
+38574: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+38575: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+38576: (07) r1 += -8                  ; R1=fp-8
+38577: (b7) r2 = 4                    ; R2=4
+38578: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+38579: (b7) r1 = 0                    ; R1=0
+38580: (55) if r0 != 0x0 goto pc+2    ; R0=0
+38581: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+38582: (bc) w1 = w1                   ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+38583: (57) r1 &= 2                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))
+38584: (15) if r1 == 0x0 goto pc+6    ; R1=2
+38585: (bf) r1 = r9                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+38586: (07) r1 += 92                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92)
+38587: (71) r2 = *(u8 *)(r1 +0)       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+38588: (57) r2 &= 253                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=253,var_off=(0x0; 0xfd))
+38589: (47) r2 |= 2                   ; R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+38590: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+38591: (b7) r6 = 0                    ; R6=0
+38592: (b4) w1 = 0                    ; R1=0
+38593: (18) r2 = 0xffff8c3ec499d130   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+38595: (79) r2 = *(u64 *)(r2 +0)      ; R2=scalar()
+38596: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+38597: (57) r3 &= 15                  ; R3=0
+38598: (15) if r3 == 0x0 goto pc+6    ; R3=0
+38605: (16) if w1 == 0x0 goto pc+4    ; R1=0
+38610: (b4) w7 = 0                    ; R7=0
+38611: (bf) r6 = r2                   ; R2=scalar(id=217) R6=scalar(id=217)
+38612: (bf) r1 = r9                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+38613: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+38614: (b7) r2 = 0                    ; R2=0
+38615: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+38616: (bf) r1 = r9                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+38617: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+38618: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+38619: (bf) r1 = r6                   ; R1=scalar(id=217) R6=scalar(id=217)
+38620: (07) r1 += 60                  ; R1=scalar(id=217+60)
+38621: (54) w7 &= 255                 ; R7=0
+38622: (56) if w7 != 0x4 goto pc+156          ; R7=0
+38779: (b4) w2 = 16                   ; R2=16
+38780: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 46967 usec
+stack depth 472
+processed 29218 insns (limit 16777216) max_states_per_insn 4 total_states 621 peak_states 621 mark_read 0
+
+Prior helper window:
+22487: (bf) r1 = r7                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R7=map_value(map=event_data_map,ks=4,vs=32536)
+22488: (07) r1 += 52                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52)
+22489: (63) *(u32 *)(r1 +0) = r6      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52) R6=0
+22490: (85) call bpf_get_current_uid_gid#15   ; R0=scalar()
+22491: (79) r1 = *(u64 *)(r10 -304)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=48) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+22492: (63) *(u32 *)(r1 +0) = r0      ; R0=scalar() R1=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+22493: (b7) r1 = 0                    ; R1=0
+22494: (bf) r4 = r9                   ; R4=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+22495: (07) r4 += 8                   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+22496: (79) r3 = *(u64 *)(r10 -216)   ; R3=scalar(id=214,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f) R10=fp0 fp-216=scalar(id=214,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f)
+22497: (07) r3 += 3152                ; R3=scalar(id=214+3152,umin=0x7ffffffffffffee0,umax=0xfffffffffffffedf)
+22498: (7b) *(u64 *)(r10 -224) = r4   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+22499: (65) if r3 s> 0xffffffff goto pc+9     ; R3=scalar(id=214+3152,smax=-289,umin=0x8000000000000000,umax=0xfffffffffffffedf,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-216=scalar(id=214,umin=0x7ffffffffffff3b0,umax=0xfffffffffffff28f)
+22500: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+22501: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+22502: (07) r1 += -8                  ; R1=fp-8
+22503: (b7) r2 = 8                    ; R2=8
+22504: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+22505: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+22506: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+22507: (b7) r1 = 0                    ; R1=0
+Prior helper window:
+22501: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+22502: (07) r1 += -8                  ; R1=fp-8
+22503: (b7) r2 = 8                    ; R2=8
+22504: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+22505: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+22506: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+22507: (b7) r1 = 0                    ; R1=0
+22508: (79) r4 = *(u64 *)(r10 -224)   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+22509: (61) r3 = *(u32 *)(r10 -200)   ; R3=6 R10=fp0 fp-200=mmmm6
+22510: (54) w3 &= 255                 ; R3=6
+22511: (bf) r2 = r4                   ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=8) R4=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+22512: (56) if w3 != 0x4 goto pc+4    ; R3=6
+22517: (7b) *(u64 *)(r10 -208) = r9   ; R9=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-208=map_value(map=event_data_map,ks=4,vs=32536)
+22518: (56) if w3 != 0x4 goto pc+150          ; R3=6
+22669: (61) r3 = *(u32 *)(r10 -200)   ; R3=6 R10=fp0 fp-200=mmmm6
+22670: (54) w3 &= 255                 ; R3=6
+22671: (56) if w3 != 0x0 goto pc+88   ; R3=6
+22760: (7b) *(u64 *)(r2 +0) = r1      ; R1=0 R2=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+22761: (61) r3 = *(u32 *)(r10 -200)   ; R3=6 R10=fp0 fp-200=mmmm6
+22762: (54) w3 &= 255                 ; R3=6
+22763: (56) if w3 != 0x4 goto pc+15752        ; R3=6
+Inline DWARF:
+LBB0_29107
+/var/tmp/kprog-tmp/xhelparg5/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/cache/.build-4db716ae26beecf1814753101bb7aedaf8fb747d0e9ceb273a972f3078cce03f-siphbv47/generated/trusted_x86.bpf.c:11625
+
+/workspaces/kprog-raw/xhelparg5/verdicts/x86_kvm_corpus_20261201_143829_608812-post-GJJQGA.log.gz	refused	B34302	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=8186	stack=392
+Refusal register and branch window:
+34093: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+34094: (07) r1 += -8                  ; R1=fp-8
+34095: (b7) r2 = 4                    ; R2=4
+34096: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+34097: (b7) r1 = 0                    ; R1=0
+34098: (55) if r0 != 0x0 goto pc+2    ; R0=0
+34099: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+34100: (bc) w1 = w1                   ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+34101: (57) r1 &= 2                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))
+34102: (15) if r1 == 0x0 goto pc+6    ; R1=2
+34103: (79) r1 = *(u64 *)(r10 -208)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-208=map_value(map=event_data_map,ks=4,vs=32536)
+34104: (07) r1 += 92                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92)
+34105: (71) r2 = *(u8 *)(r1 +0)       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+34106: (57) r2 &= 253                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=253,var_off=(0x0; 0xfd))
+34107: (47) r2 |= 2                   ; R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+34108: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+34109: (b7) r6 = 0                    ; R6=0
+34110: (b4) w1 = 0                    ; R1=0
+34111: (18) r2 = 0xffff8c3ec53c1530   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+34113: (79) r2 = *(u64 *)(r2 +8)      ; R2=scalar()
+34114: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+34115: (57) r3 &= 240                 ; R3=0
+34116: (15) if r3 == 0x0 goto pc+7    ; R3=0
+34124: (16) if w1 == 0x0 goto pc+4    ; R1=0
+34129: (b4) w7 = 0                    ; R7=0
+34130: (bf) r6 = r2                   ; R2=scalar(id=224) R6=scalar(id=224)
+34131: (79) r3 = *(u64 *)(r10 -208)   ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-208=map_value(map=event_data_map,ks=4,vs=32536)
+34132: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+34133: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+34134: (b7) r2 = 0                    ; R2=0
+34135: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+34136: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+34137: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+34138: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+34139: (bf) r1 = r6                   ; R1=scalar(id=224) R6=scalar(id=224)
+34140: (07) r1 += 60                  ; R1=scalar(id=224+60)
+34141: (54) w7 &= 255                 ; R7=0
+34142: (56) if w7 != 0x4 goto pc+158          ; R7=0
+34301: (b4) w2 = 16                   ; R2=16
+34302: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 17900 usec
+stack depth 392
+processed 8186 insns (limit 16777216) max_states_per_insn 0 total_states 806 peak_states 806 mark_read 0
+
+Prior helper window:
+24191: (79) r1 = *(u64 *)(r10 -208)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-208=map_value(map=event_data_map,ks=4,vs=32536)
+24192: (07) r1 += 52                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52)
+24193: (63) *(u32 *)(r1 +0) = r6      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52) R6=0
+24194: (85) call bpf_get_current_uid_gid#15   ; R0=scalar()
+24195: (79) r1 = *(u64 *)(r10 -304)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=48) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+24196: (63) *(u32 *)(r1 +0) = r0      ; R0=scalar() R1=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+24197: (b7) r1 = 0                    ; R1=0
+24198: (79) r6 = *(u64 *)(r10 -216)   ; R6=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-216=map_value(map=event_data_map,ks=4,vs=32536)
+24199: (bf) r4 = r6                   ; R4=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+24200: (07) r4 += 8                   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+24201: (bf) r3 = r9                   ; R3=scalar(id=218,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f) R9=scalar(id=218,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f)
+24202: (07) r3 += 3152                ; R3=scalar(id=218+3152,umin=0x7ffffffffffffee0,umax=0xfffffffffffffedf)
+24203: (7b) *(u64 *)(r10 -224) = r4   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+24204: (65) if r3 s> 0xffffffff goto pc+9     ; R3=scalar(id=218+3152,smax=-289,umin=0x8000000000000000,umax=0xfffffffffffffedf,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-240=scalar(id=218,umin=0x7ffffffffffff3b0,umax=0xfffffffffffff28f)
+24205: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+24206: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+24207: (07) r1 += -8                  ; R1=fp-8
+24208: (b7) r2 = 8                    ; R2=8
+24209: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+24210: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+24211: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+Prior helper window:
+24206: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+24207: (07) r1 += -8                  ; R1=fp-8
+24208: (b7) r2 = 8                    ; R2=8
+24209: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+24210: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+24211: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+24212: (b7) r1 = 0                    ; R1=0
+24213: (79) r4 = *(u64 *)(r10 -224)   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+24214: (61) r3 = *(u32 *)(r10 -192)   ; R3=6 R10=fp0 fp-192=mmmm6
+24215: (54) w3 &= 255                 ; R3=6
+24216: (bf) r2 = r4                   ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=8) R4=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+24217: (56) if w3 != 0x4 goto pc+4    ; R3=6
+24222: (56) if w3 != 0x4 goto pc+152          ; R3=6
+24375: (61) r3 = *(u32 *)(r10 -192)   ; R3=6 R10=fp0 fp-192=mmmm6
+24376: (54) w3 &= 255                 ; R3=6
+24377: (56) if w3 != 0x0 goto pc+88   ; R3=6
+24466: (7b) *(u64 *)(r2 +0) = r1      ; R1=0 R2=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+24467: (61) r3 = *(u32 *)(r10 -192)   ; R3=6 R10=fp0 fp-192=mmmm6
+24468: (54) w3 &= 255                 ; R3=6
+24469: (56) if w3 != 0x4 goto pc+9543         ; R3=6
+34013: (b7) r6 = 0                    ; R6=0
+Inline DWARF:
+LBB0_3591
+/var/tmp/kprog-tmp/xhelparg5/x86_kvm_corpus_20261201_143829_608812-post-GJJQGA/cache/.build-49c5667414a0d31c5e6865526b3e2c38954b2288cdf36271ccd35622b83334a4-sdv4c9sb/generated/trusted_x86.bpf.c:3751
+
+/workspaces/kprog-raw/xhelparg5/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ.log.gz	refused	B144261	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=25769	stack=368
+Refusal register and branch window:
+144208: (54) w4 &= 255                ; R4=255
+144209: (a6) if w4 < 0x4 goto pc+1    ; R4=255
+144210: (b4) w5 = 0                   ; R5=0
+144211: (4c) w3 |= w5                 ; R3=0 R5=0
+144212: (bc) w5 = w6                  ; R5=0 R6=0
+144213: (56) if w3 != 0x0 goto pc+1   ; R3=0
+144214: (b4) w5 = 0                   ; R5=0
+144215: (56) if w3 != 0x0 goto pc+1   ; R3=0
+144216: (bf) r8 = r2                  ; R2=scalar(id=284) R8=scalar(id=284)
+144217: (0f) r8 += r1                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R8=scalar()
+144218: (bc) w1 = w5                  ; R1=0 R5=0
+144219: (54) w1 &= 255                ; R1=0
+144220: (bf) r2 = r8                  ; R2=scalar(id=285) R8=scalar(id=285)
+144221: (56) if w1 != 0x4 goto pc+3   ; R1=0
+144225: (bc) w3 = w1                  ; R1=0 R3=0
+144226: (04) w3 += -1                 ; R3=0xffffffff
+144227: (a6) if w3 < 0x4 goto pc+1    ; R3=0xffffffff
+144228: (56) if w1 != 0x6 goto pc+1537        ; R1=0
+145766: (b4) w5 = 0                   ; R5=0
+145767: (bf) r8 = r2                  ; R2=scalar(id=285) R8=scalar(id=285)
+145768: (05) goto pc-1540
+144229: (61) r2 = *(u32 *)(r10 -280)          ; R2=0 R10=fp0 fp-280=????0
+144230: (54) w2 &= 255                ; R2=0
+144231: (79) r1 = *(u64 *)(r10 -192)          ; R1=scalar(id=286) R10=fp0 fp-192=scalar(id=286)
+144232: (56) if w2 != 0x4 goto pc+3   ; R2=0
+144236: (bf) r2 = r8                  ; R2=scalar(id=287) R8=scalar(id=287)
+144237: (07) r2 += 142                ; R2=scalar(id=287+142)
+144238: (7b) *(u64 *)(r10 -224) = r2          ; R2=scalar(id=288) R10=fp0 fp-224=scalar(id=288)
+144239: (63) *(u32 *)(r10 -248) = r5          ; R5=0 R10=fp0 fp-248=mmmm0
+144240: (c5) if r1 s< 0x0 goto pc+170         ; R1=scalar(id=286,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) fp-192=scalar(id=286,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+144241: (bc) w1 = w5                  ; R1=0 R5=0
+144242: (54) w1 &= 255                ; R1=0
+144243: (56) if w1 != 0x4 goto pc+6   ; R1=0
+144250: (61) r1 = *(u32 *)(r10 -280)          ; R1=0 R10=fp0 fp-280=????0
+144251: (54) w1 &= 255                ; R1=0
+144252: (79) r3 = *(u64 *)(r10 -192)          ; R3=scalar(id=289,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R10=fp0 fp-192=scalar(id=289,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+144253: (56) if w1 != 0x4 goto pc+5   ; R1=0
+144259: (79) r1 = *(u64 *)(r10 -224)          ; R1=scalar(id=288) R10=fp0 fp-224=scalar(id=288)
+144260: (b7) r2 = 4096                ; R2=4096
+144261: (85) call bpf_probe_read_user_str#114
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 55296 usec
+stack depth 368
+processed 25769 insns (limit 16777216) max_states_per_insn 4 total_states 690 peak_states 690 mark_read 0
+
+Prior helper window:
+39654: (07) r1 += -8                  ; R1=fp-8
+39655: (b7) r2 = 8                    ; R2=8
+39656: (79) r3 = *(u64 *)(r10 -176)   ; R3=scalar(id=261,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-176=scalar(id=261,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+39657: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+39658: (79) r9 = *(u64 *)(r10 -8)     ; R9=scalar() R10=fp0 fp-8=mmmmmmmm
+39659: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+39660: (b7) r9 = 0                    ; R9=0
+39661: (79) r0 = *(u64 *)(r10 -312)   ; R0=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-312=map_value(map=bufs,ks=4,vs=32768)
+39662: (16) if w6 == 0x0 goto pc+299          ; R6=0
+39962: (bc) w2 = w8                   ; R2=0 R8=0
+39963: (54) w2 &= 255                 ; R2=0
+39964: (bf) r1 = r9                   ; R1=0 R9=0
+39965: (56) if w2 != 0x4 goto pc+3    ; R2=0
+39969: (79) r6 = *(u64 *)(r10 -328)   ; R6=scalar(id=263) R10=fp0 fp-328=scalar(id=263)
+39970: (c5) if r1 s< 0x0 goto pc+129          ; R1=0
+39971: (bc) w2 = w8                   ; R2=0 R8=0
+39972: (54) w2 &= 255                 ; R2=0
+39973: (bf) r1 = r9                   ; R1=0 R9=0
+39974: (56) if w2 != 0x4 goto pc+3    ; R2=0
+39978: (b7) r2 = 0                    ; R2=0
+39979: (7b) *(u64 *)(r10 -208) = r2   ; R2=0 R10=fp0 fp-208=0
+Prior helper window:
+138232: (56) if w1 != 0x4 goto pc+4   ; R1=0
+138237: (79) r1 = *(u64 *)(r10 -272)          ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-272=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+138238: (b7) r2 = 4096                ; R2=4096
+138239: (85) call bpf_probe_read_user_str#114         ; R0=scalar(smin=smin32=-4095,smax=smax32=4096)
+138240: (61) r2 = *(u32 *)(r10 -224)          ; R2=6 R10=fp0 fp-224=mmmm6
+138241: (54) w2 &= 255                ; R2=6
+138242: (bc) w1 = w2                  ; R1=6 R2=6
+138243: (56) if w2 != 0x4 goto pc+795         ; R2=6
+139039: (56) if w1 != 0x0 goto pc+84          ; R1=6
+139124: (b4) w1 = 0                   ; R1=0
+139125: (63) *(u32 *)(r10 -248) = r1          ; R1=0 R10=fp0 fp-248=mmmm0
+139126: (18) r1 = 0xffff8c3eca0aab30          ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+139128: (79) r1 = *(u64 *)(r1 +0)     ; R1=scalar()
+139129: (7b) *(u64 *)(r10 -208) = r1          ; R1=scalar(id=272) R10=fp0 fp-208=scalar(id=272)
+139130: (61) r9 = *(u32 *)(r10 -248)          ; R9=0 R10=fp0 fp-248=mmmm0
+139131: (16) if w0 == 0x0 goto pc+316         ; R0=scalar(smin=smin32=-4095,smax=smax32=4096,umin=umin32=1)
+139132: (18) r1 = 0x80000000          ; R1=0x80000000
+139134: (bf) r2 = r0                  ; R0=scalar(id=273,smin=smin32=-4095,smax=smax32=4096,umin=umin32=1) R2=scalar(id=273,smin=smin32=-4095,smax=smax32=4096,umin=umin32=1)
+139135: (5f) r2 &= r1                 ; R1=0x80000000 R2=scalar(smin=0,smax=umax=umax32=0x80000000,smax32=0,var_off=(0x0; 0x80000000))
+139136: (55) if r2 != 0x0 goto pc+311         ; R2=0
+139137: (61) r8 = *(u32 *)(r10 -264)          ; R8=6 R10=fp0 fp-264=mmmm6
+Inline DWARF:
+LBB0_46069
+/var/tmp/kprog-tmp/xhelparg5/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ/cache/.build-acb14927f3c117162c00c837a97c8153ae04f65472e408f0ff7f5043e2116df2-tqhikcvc/generated/trusted_x86.bpf.c:10340
+
+/workspaces/kprog-raw/xhelparg5/verdicts/x86_kvm_corpus_20261201_143829_608812-post-O6Ccyo.log.gz	refused	B64593	R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=25630	stack=440
+Refusal register and branch window:
+64359: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+64360: (07) r1 += -8                  ; R1=fp-8
+64361: (b7) r2 = 4                    ; R2=4
+64362: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+64363: (b7) r1 = 0                    ; R1=0
+64364: (55) if r0 != 0x0 goto pc+2    ; R0=0
+64365: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+64366: (bc) w1 = w1                   ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+64367: (57) r1 &= 2                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))
+64368: (15) if r1 == 0x0 goto pc+6    ; R1=2
+64369: (79) r1 = *(u64 *)(r10 -224)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-224=map_value(map=event_data_map,ks=4,vs=32536)
+64370: (07) r1 += 92                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92)
+64371: (71) r2 = *(u8 *)(r1 +0)       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+64372: (57) r2 &= 253                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=253,var_off=(0x0; 0xfd))
+64373: (47) r2 |= 2                   ; R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+64374: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=92) R2=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=255,var_off=(0x2; 0xfd))
+64375: (b7) r6 = 0                    ; R6=0
+64376: (b4) w1 = 0                    ; R1=0
+64377: (18) r2 = 0xffff8c3ec53c1d30   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=264)
+64379: (79) r2 = *(u64 *)(r2 +8)      ; R2=scalar()
+64380: (79) r3 = *(u64 *)(r10 -16)    ; R3=0 R10=fp0 fp-16=0
+64381: (57) r3 &= 240                 ; R3=0
+64382: (15) if r3 == 0x0 goto pc+7    ; R3=0
+64390: (16) if w1 == 0x0 goto pc+4    ; R1=0
+64395: (b4) w7 = 0                    ; R7=0
+64396: (bf) r6 = r2                   ; R2=scalar(id=228) R6=scalar(id=228)
+64397: (79) r3 = *(u64 *)(r10 -224)   ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-224=map_value(map=event_data_map,ks=4,vs=32536)
+64398: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+64399: (07) r1 += 68                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68)
+64400: (b7) r2 = 0                    ; R2=0
+64401: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=68) R2=0
+64402: (bf) r1 = r3                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+64403: (07) r1 += 60                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+64404: (7b) *(u64 *)(r1 +0) = r2      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R2=0
+64405: (bf) r1 = r6                   ; R1=scalar(id=228) R6=scalar(id=228)
+64406: (07) r1 += 60                  ; R1=scalar(id=228+60)
+64407: (54) w7 &= 255                 ; R7=0
+64408: (56) if w7 != 0x4 goto pc+183          ; R7=0
+64592: (b4) w2 = 16                   ; R2=16
+64593: (85) call bpf_get_current_comm#16
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 38317 usec
+stack depth 440
+processed 25630 insns (limit 16777216) max_states_per_insn 4 total_states 636 peak_states 636 mark_read 0
+
+Prior helper window:
+50989: (bf) r1 = r7                   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R7=map_value(map=event_data_map,ks=4,vs=32536)
+50990: (07) r1 += 52                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52)
+50991: (63) *(u32 *)(r1 +0) = r6      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=52) R6=0
+50992: (85) call bpf_get_current_uid_gid#15   ; R0=scalar()
+50993: (79) r1 = *(u64 *)(r10 -336)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=48) R10=fp0 fp-336=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+50994: (63) *(u32 *)(r1 +0) = r0      ; R0=scalar() R1=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+50995: (b7) r1 = 0                    ; R1=0
+50996: (79) r7 = *(u64 *)(r10 -248)   ; R7=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-248=map_value(map=event_data_map,ks=4,vs=32536)
+50997: (07) r7 += 8                   ; R7=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+50998: (bf) r3 = r9                   ; R3=scalar(id=224,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f) R9=scalar(id=224,umin=0x7ffffffffffff290,umax=0xfffffffffffff28f)
+50999: (07) r3 += 3152                ; R3=scalar(id=224+3152,umin=0x7ffffffffffffee0,umax=0xfffffffffffffedf)
+51000: (61) r6 = *(u32 *)(r10 -256)   ; R6=6 R10=fp0 fp-256=mmmm6
+51001: (65) if r3 s> 0xffffffff goto pc+8     ; R3=scalar(id=224+3152,smax=-289,umin=0x8000000000000000,umax=0xfffffffffffffedf,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-264=scalar(id=224,umin=0x7ffffffffffff3b0,umax=0xfffffffffffff28f)
+51002: (7a) *(u64 *)(r10 -8) = 0      ; R10=fp0 fp-8=0
+51003: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+51004: (07) r1 += -8                  ; R1=fp-8
+51005: (b7) r2 = 8                    ; R2=8
+51006: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+51007: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+51008: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+51009: (b7) r1 = 0                    ; R1=0
+Prior helper window:
+51003: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+51004: (07) r1 += -8                  ; R1=fp-8
+51005: (b7) r2 = 8                    ; R2=8
+51006: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+51007: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+51008: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+51009: (b7) r1 = 0                    ; R1=0
+51010: (bc) w3 = w6                   ; R3=6 R6=6
+51011: (54) w3 &= 255                 ; R3=6
+51012: (bf) r2 = r7                   ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=8) R7=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+51013: (56) if w3 != 0x4 goto pc+4    ; R3=6
+51018: (7b) *(u64 *)(r10 -216) = r7   ; R7=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+51019: (56) if w3 != 0x4 goto pc+177          ; R3=6
+51197: (bc) w3 = w6                   ; R3=6 R6=6
+51198: (54) w3 &= 255                 ; R3=6
+51199: (56) if w3 != 0x0 goto pc+106          ; R3=6
+51306: (7b) *(u64 *)(r2 +0) = r1      ; R1=0 R2=map_value(map=event_data_map,ks=4,vs=32536,off=8)
+51307: (bc) w3 = w6                   ; R3=6 R6=6
+51308: (54) w3 &= 255                 ; R3=6
+51309: (56) if w3 != 0x4 goto pc+12991        ; R3=6
+64301: (b7) r6 = 0                    ; R6=0
+Inline DWARF:
+LBB0_7523
+/var/tmp/kprog-tmp/xhelparg5/x86_kvm_corpus_20261201_143829_608812-post-O6Ccyo/cache/.build-ac2d1fce25b9a76a9fb9854d699b75585f8f5bd37bbc89b308596495a18214f4-awweolbn/generated/trusted_x86.bpf.c:5042
+
+/workspaces/kprog-raw/xhelparg5/verdicts/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl.log.gz	refused	B35316	R3 invalid mem access 'scalar'	processed=28690	stack=416
+Refusal register and branch window:
+35272: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35273: (57) r3 &= -15728641           ; R3=0
+35274: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35275: (7a) *(u64 *)(r10 -112) = 0    ; R10=fp0 fp-112=0
+35276: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35277: (57) r3 &= -251658241          ; R3=0
+35278: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35279: (7a) *(u64 *)(r10 -120) = 0    ; R10=fp0 fp-120=0
+35280: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35281: (18) r4 = 0xffffffff0fffffff   ; R4=0xffffffff0fffffff
+35283: (5f) r3 &= r4                  ; R3=0 R4=0xffffffff0fffffff
+35284: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35285: (7a) *(u64 *)(r10 -128) = 0    ; R10=fp0 fp-128=0
+35286: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35287: (5f) r3 &= r0                  ; R0=0xfffffff0ffffffff R3=0
+35288: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35289: (7a) *(u64 *)(r10 -136) = 0    ; R10=fp0 fp-136=0
+35290: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35291: (18) r4 = 0xffffff0fffffffff   ; R4=0xffffff0fffffffff
+35293: (5f) r3 &= r4                  ; R3=0 R4=0xffffff0fffffffff
+35294: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35295: (7a) *(u64 *)(r10 -144) = 0    ; R10=fp0 fp-144=0
+35296: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35297: (18) r4 = 0xfffff0ffffffffff   ; R4=0xfffff0ffffffffff
+35299: (5f) r3 &= r4                  ; R3=0 R4=0xfffff0ffffffffff
+35300: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35301: (7a) *(u64 *)(r10 -152) = 0    ; R10=fp0 fp-152=0
+35302: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35303: (18) r4 = 0xffff0fffffffffff   ; R4=0xffff0fffffffffff
+35305: (5f) r3 &= r4                  ; R3=0 R4=0xffff0fffffffffff
+35306: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35307: (7a) *(u64 *)(r10 -160) = 0    ; R10=fp0 fp-160=0
+35308: (79) r3 = *(u64 *)(r10 -24)    ; R3=0 R10=fp0 fp-24=0
+35309: (18) r4 = 0xfff0ffffffffffff   ; R4=0xfff0ffffffffffff
+35311: (5f) r3 &= r4                  ; R3=0 R4=0xfff0ffffffffffff
+35312: (7b) *(u64 *)(r10 -24) = r3    ; R3=0 R10=fp0 fp-24=0
+35313: (7a) *(u64 *)(r10 -168) = 0    ; R10=fp0 fp-168=0
+35314: (bf) r3 = r8                   ; R3=0 R8=0
+35315: (0f) r3 += r2                  ; R2=scalar(id=222) R3=scalar()
+35316: (73) *(u8 *)(r3 +0) = r1
+R3 invalid mem access 'scalar'
+verification time 38151 usec
+stack depth 416
+processed 28690 insns (limit 16777216) max_states_per_insn 4 total_states 1013 peak_states 1013 mark_read 0
+
+Prior helper window:
+32874: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+32875: (07) r1 += -8                  ; R1=fp-8
+32876: (b7) r2 = 8                    ; R2=8
+32877: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+32878: (79) r5 = *(u64 *)(r10 -8)     ; R5=scalar() R10=fp0 fp-8=mmmmmmmm
+32879: (15) if r0 == 0x0 goto pc+1    ; R0=scalar(umin=1)
+32880: (b7) r5 = 0                    ; R5=0
+32881: (b4) w7 = 0                    ; R7=0
+32882: (05) goto pc+12
+32895: (54) w6 &= 255                 ; R6=0
+32896: (bf) r0 = r5                   ; R0=0 R5=0
+32897: (16) if w6 == 0x0 goto pc+362          ; R6=0
+33260: (bc) w2 = w7                   ; R2=0 R7=0
+33261: (54) w2 &= 255                 ; R2=0
+33262: (bf) r1 = r0                   ; R0=0 R1=0
+33263: (56) if w2 != 0x4 goto pc+3    ; R2=0
+33267: (c5) if r1 s< 0x0 goto pc+2423         ; R1=0
+33268: (b7) r3 = 0                    ; R3=0
+33269: (b7) r1 = 0                    ; R1=0
+33270: (79) r4 = *(u64 *)(r10 -376)   ; R4=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-376=map_value(map=bufs,ks=4,vs=32768)
+33271: (b4) w7 = 6                    ; R7=6
+Prior helper window:
+33717: (79) r1 = *(u64 *)(r10 -176)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-176=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+33718: (b7) r2 = 4096                 ; R2=4096
+33719: (79) r3 = *(u64 *)(r10 -216)   ; R3=scalar(id=212,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R10=fp0 fp-216=scalar(id=212,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+33720: (85) call bpf_probe_read_user_str#114          ; R0=scalar(smin=smin32=-4095,smax=smax32=4096)
+33721: (bf) r9 = r0                   ; R0=scalar(id=213,smin=smin32=-4095,smax=smax32=4096) R9=scalar(id=213,smin=smin32=-4095,smax=smax32=4096)
+33722: (54) w7 &= 255                 ; R7=6
+33723: (56) if w7 != 0x4 goto pc+753          ; R7=6
+34477: (56) if w7 != 0x0 goto pc+84   ; R7=6
+34562: (16) if w9 == 0x0 goto pc+175          ; R9=scalar(id=213,smin=smin32=-4095,smax=smax32=4096,umin=umin32=1)
+34563: (18) r1 = 0x80000000           ; R1=0x80000000
+34565: (bf) r2 = r9                   ; R2=scalar(id=213,smin=smin32=-4095,smax=smax32=4096,umin=umin32=1) R9=scalar(id=213,smin=smin32=-4095,smax=smax32=4096,umin=umin32=1)
+34566: (5f) r2 &= r1                  ; R1=0x80000000 R2=scalar(smin=0,smax=umax=umax32=0x80000000,smax32=0,var_off=(0x0; 0x80000000))
+34567: (55) if r2 != 0x0 goto pc+170          ; R2=0
+34568: (79) r0 = *(u64 *)(r10 -280)   ; R0=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-280=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+34569: (69) r1 = *(u16 *)(r0 +0)      ; R0=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+34570: (54) w1 &= 65535               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+34571: (bc) w1 = w1                   ; R1=scalar(id=214,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+34572: (18) r7 = 0xffff8c3eca12b930   ; R7=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+34574: (26) if w1 > 0x6cfb goto pc+102        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+34575: (79) r2 = *(u64 *)(r10 -16)    ; R2=0xc99060166 R10=fp0 fp-16=0xc99060166
+34576: (57) r2 &= -16                 ; R2=0xc99060160
+Inline DWARF:
+kprog_x86_mem_store
+/var/tmp/kprog-worktrees/kprog-xhelparg5/kprog/x86/../formal/generated/x86_mem_access.h:93
+LBB0_3698
+/var/tmp/kprog-tmp/xhelparg5/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl/cache/.build-03b25a95e3f406160498febff9fa3f71f98560af5d6d7307779ffb2cda619c6c-vhc6n_ju/generated/trusted_x86.bpf.c:3680
+

@@ -1,0 +1,35 @@
+From 7cff6d40d61ba22ec0cc2328b2dd678f4bf0b360 Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Thu, 3 Dec 2026 12:59:38 +0000
+Subject: [PATCH] Retain caller stack facts across user string reads
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Model bpf_probe_read_user_str's destination interval with the existing
+helper-write memory effect; retain caller facts outside the interval and
+preserve the call-frame and caller-saved register effects.
+
+Design: kprog/docs/design.md calls for a "once-verified, faithful ISA
+interpreter — specialized to the target program". The B-only memory-typing
+binding retains P's helper memory effects and pointer provenance.
+---
+ kprog/x86/x86_sim_local_bpf.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 67e50dc846..ea08d695a9 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -4070,7 +4070,7 @@ extern void __x86_sim_unsupported_helper(void)
+ 	X86_SIM_L_HELPER_WRITE_SCALAR_RESULT(bpf_probe_read_kernel((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)), X86_RDI, X86_RSI)
+ 
+ #define X86_SIM_BPF_CALL_bpf_probe_read_user_str() \
+-	X86_SIM_L_HELPER_SCALAR_RESULT(bpf_probe_read_user_str((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)))
++	X86_SIM_L_HELPER_WRITE_SCALAR_RESULT(bpf_probe_read_user_str((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)), X86_RDI, X86_RSI)
+ 
+ #define X86_SIM_BPF_CALL_bpf_probe_read_kernel_str() \
+ 	X86_SIM_L_HELPER_SCALAR_RESULT(bpf_probe_read_kernel_str((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)))
+-- 
+2.51.1
+

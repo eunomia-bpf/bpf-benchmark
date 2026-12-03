@@ -1,0 +1,221 @@
+
+post-7t9BDI
+     26f:	49 89 c7             	mov    r15,rax
+     272:	48 85 c0             	test   rax,rax
+     275:	4c 89 64 24 20       	mov    QWORD PTR [rsp+0x20],r12
+     27a:	48 89 6c 24 10       	mov    QWORD PTR [rsp+0x10],rbp
+     27f:	0f 84 ab 12 00 00    	je     1530 <trace_ret_register_kprobe+0x1530>
+     3e0:	49 89 86 80 00 00 00 	mov    QWORD PTR [r14+0x80],rax
+     3e7:	41 8b 0c 24          	mov    ecx,DWORD PTR [r12]
+     3eb:	41 3b 4e 24          	cmp    ecx,DWORD PTR [r14+0x24]
+     3ef:	4c 89 3c 24          	mov    QWORD PTR [rsp],r15
+     3f3:	75 18                	jne    40d <trace_ret_register_kprobe+0x40d>
+			159d: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+    15a1:	48 85 c0             	test   rax,rax
+    15a4:	74 26                	je     15cc <trace_ret_register_kprobe+0x15cc>
+    15a6:	48 89 04 24          	mov    QWORD PTR [rsp],rax
+    15aa:	49 8b 9e d0 7d 00 00 	mov    rbx,QWORD PTR [r14+0x7dd0]
+refusal:
+    11d4:	a8 02                	test   al,0x2
+    11d6:	74 05                	je     11dd <trace_ret_register_kprobe+0x11dd>
+    11d8:	41 80 4e 5c 02       	or     BYTE PTR [r14+0x5c],0x2
+    11dd:	48 8b 44 24 10       	mov    rax,QWORD PTR [rsp+0x10]
+    11e2:	48 8d 78 3c          	lea    rdi,[rax+0x3c]
+    11e6:	49 c7 46 44 00 00 00 	mov    QWORD PTR [r14+0x44],0x0
+    11ed:	00 
+    11ee:	49 c7 46 3c 00 00 00 	mov    QWORD PTR [r14+0x3c],0x0
+    11f5:	00 
+    11f6:	be 10 00 00 00       	mov    esi,0x10
+    11fb:	e8 00 00 00 00       	call   1200 <trace_ret_register_kprobe+0x1200>
+			11fc: R_X86_64_PLT32	bpf_get_current_comm-0x4
+    1200:	4d 85 ed             	test   r13,r13
+
+post-GGEWu5
+     1db:	00 
+     1dc:	e8 00 00 00 00       	call   1e1 <trace_set_fs_pwd+0x1e1>
+			1dd: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+     1e1:	48 89 44 24 08       	mov    QWORD PTR [rsp+0x8],rax
+     1e6:	48 85 c0             	test   rax,rax
+     399:	48 89 5c 24 20       	mov    QWORD PTR [rsp+0x20],rbx
+     39e:	4c 89 7c 24 30       	mov    QWORD PTR [rsp+0x30],r15
+     3a3:	4c 89 6c 24 28       	mov    QWORD PTR [rsp+0x28],r13
+     3a8:	48 89 2c 24          	mov    QWORD PTR [rsp],rbp
+     3ac:	75 17                	jne    3c5 <trace_set_fs_pwd+0x3c5>
+     e7f:	bb 00 40 00 00       	mov    ebx,0x4000
+     e84:	4d 85 c9             	test   r9,r9
+     e87:	0f 89 f1 06 00 00    	jns    157e <trace_set_fs_pwd+0x157e>
+     e8d:	48 89 74 24 10       	mov    QWORD PTR [rsp+0x10],rsi
+     e92:	48 89 d6             	mov    rsi,rdx
+     ffc:	48 01 ef             	add    rdi,rbp
+     fff:	4d 85 c9             	test   r9,r9
+    1002:	0f 89 73 05 00 00    	jns    157b <trace_set_fs_pwd+0x157b>
+    1008:	48 89 54 24 10       	mov    QWORD PTR [rsp+0x10],rdx
+    100d:	48 89 c2             	mov    rdx,rax
+    1002:	0f 89 73 05 00 00    	jns    157b <trace_set_fs_pwd+0x157b>
+    1008:	48 89 54 24 10       	mov    QWORD PTR [rsp+0x10],rdx
+    100d:	48 89 c2             	mov    rdx,rax
+    1010:	4c 89 64 24 08       	mov    QWORD PTR [rsp+0x8],r12
+    1015:	45 8d 50 ff          	lea    r10d,[r8-0x1]
+    1128:	48 01 ef             	add    rdi,rbp
+    112b:	4d 85 c9             	test   r9,r9
+    112e:	0f 89 4a 04 00 00    	jns    157e <trace_set_fs_pwd+0x157e>
+    1134:	48 89 54 24 10       	mov    QWORD PTR [rsp+0x10],rdx
+    1139:	48 89 c2             	mov    rdx,rax
+refusal:
+    316b:	a8 02                	test   al,0x2
+    316d:	74 05                	je     3174 <trace_set_fs_pwd+0x3174>
+    316f:	41 80 4e 5c 02       	or     BYTE PTR [r14+0x5c],0x2
+    3174:	48 8b 04 24          	mov    rax,QWORD PTR [rsp]
+    3178:	48 8d 78 3c          	lea    rdi,[rax+0x3c]
+    317c:	49 c7 46 44 00 00 00 	mov    QWORD PTR [r14+0x44],0x0
+    3183:	00 
+    3184:	49 c7 46 3c 00 00 00 	mov    QWORD PTR [r14+0x3c],0x0
+    318b:	00 
+    318c:	be 10 00 00 00       	mov    esi,0x10
+    3191:	e8 00 00 00 00       	call   3196 <trace_set_fs_pwd+0x3196>
+			3192: R_X86_64_PLT32	bpf_get_current_comm-0x4
+    3196:	48 85 ed             	test   rbp,rbp
+
+post-GJJQGA
+     23f:	48 89 84 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rax
+     246:	00 
+     247:	48 85 c0             	test   rax,rax
+     24a:	4c 89 6c 24 10       	mov    QWORD PTR [rsp+0x10],r13
+     24f:	0f 84 a5 11 00 00    	je     13fa <trace_ret_kallsyms_lookup_name+0x13fa>
+     274:	49 89 c4             	mov    r12,rax
+     277:	48 85 c0             	test   rax,rax
+     27a:	4c 89 7c 24 18       	mov    QWORD PTR [rsp+0x18],r15
+     27f:	48 89 6c 24 08       	mov    QWORD PTR [rsp+0x8],rbp
+     284:	0f 84 fb 11 00 00    	je     1485 <trace_ret_kallsyms_lookup_name+0x1485>
+     3e5:	49 89 96 80 00 00 00 	mov    QWORD PTR [r14+0x80],rdx
+     3ec:	41 8b 0f             	mov    ecx,DWORD PTR [r15]
+     3ef:	41 3b 4e 24          	cmp    ecx,DWORD PTR [r14+0x24]
+     3f3:	4c 89 24 24          	mov    QWORD PTR [rsp],r12
+     3f7:	75 1a                	jne    413 <trace_ret_kallsyms_lookup_name+0x413>
+    1709:	48 8b 12             	mov    rdx,QWORD PTR [rdx]
+    170c:	eb 02                	jmp    1710 <trace_ret_kallsyms_lookup_name+0x1710>
+    170e:	31 d2                	xor    edx,edx
+    1710:	48 89 04 24          	mov    QWORD PTR [rsp],rax
+    1714:	48 81 c2 30 0b 00 00 	add    rdx,0xb30
+refusal:
+    1110:	a8 02                	test   al,0x2
+    1112:	74 05                	je     1119 <trace_ret_kallsyms_lookup_name+0x1119>
+    1114:	41 80 4e 5c 02       	or     BYTE PTR [r14+0x5c],0x2
+    1119:	48 8b 44 24 08       	mov    rax,QWORD PTR [rsp+0x8]
+    111e:	48 8d 78 3c          	lea    rdi,[rax+0x3c]
+    1122:	49 c7 46 44 00 00 00 	mov    QWORD PTR [r14+0x44],0x0
+    1129:	00 
+    112a:	49 c7 46 3c 00 00 00 	mov    QWORD PTR [r14+0x3c],0x0
+    1131:	00 
+    1132:	be 10 00 00 00       	mov    esi,0x10
+    1137:	e8 00 00 00 00       	call   113c <trace_ret_kallsyms_lookup_name+0x113c>
+			1138: R_X86_64_PLT32	bpf_get_current_comm-0x4
+    113c:	4d 85 ed             	test   r13,r13
+
+post-LfbSoQ
+     1db:	00 
+     1dc:	e8 00 00 00 00       	call   1e1 <trace_security_sb_mount+0x1e1>
+			1dd: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+     1e1:	48 89 44 24 10       	mov    QWORD PTR [rsp+0x10],rax
+     1e6:	48 85 c0             	test   rax,rax
+     20e:	48 89 c3             	mov    rbx,rax
+     211:	48 85 c0             	test   rax,rax
+     214:	4c 89 74 24 28       	mov    QWORD PTR [rsp+0x28],r14
+     219:	4c 89 6c 24 08       	mov    QWORD PTR [rsp+0x8],r13
+     21e:	48 89 e8             	mov    rax,rbp
+     eac:	79 e6                	jns    e94 <trace_security_sb_mount+0xe94>
+     eae:	4d 8b 38             	mov    r15,QWORD PTR [r8]
+     eb1:	48 39 fe             	cmp    rsi,rdi
+     eb4:	4c 89 64 24 10       	mov    QWORD PTR [rsp+0x10],r12
+     eb9:	0f 84 85 00 00 00    	je     f44 <trace_security_sb_mount+0xf44>
+    12cc:	4c 89 ff             	mov    rdi,r15
+    12cf:	e8 00 00 00 00       	call   12d4 <trace_security_sb_mount+0x12d4>
+			12d0: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+    12d4:	48 89 44 24 10       	mov    QWORD PTR [rsp+0x10],rax
+    12d9:	48 85 c0             	test   rax,rax
+refusal:
+    2bad:	00 
+    2bae:	48 3d fb 6c 00 00    	cmp    rax,0x6cfb
+    2bb4:	0f 87 2d 01 00 00    	ja     2ce7 <trace_security_sb_mount+0x2ce7>
+    2bba:	48 8b 4c 24 20       	mov    rcx,QWORD PTR [rsp+0x20]
+    2bbf:	48 8d 3c 08          	lea    rdi,[rax+rcx*1]
+    2bc3:	48 81 c7 8e 00 00 00 	add    rdi,0x8e
+    2bca:	4d 85 e4             	test   r12,r12
+    2bcd:	78 54                	js     2c23 <trace_security_sb_mount+0x2c23>
+    2bcf:	be 00 10 00 00       	mov    esi,0x1000
+    2bd4:	4c 89 e2             	mov    rdx,r12
+    2bd7:	e8 00 00 00 00       	call   2bdc <trace_security_sb_mount+0x2bdc>
+			2bd8: R_X86_64_PLT32	bpf_probe_read_user_str-0x4
+    2bdc:	48 89 c1             	mov    rcx,rax
+
+post-O6Ccyo
+     217:	48 85 c0             	test   rax,rax
+     21a:	48 89 6c 24 20       	mov    QWORD PTR [rsp+0x20],rbp
+     21f:	4c 89 64 24 18       	mov    QWORD PTR [rsp+0x18],r12
+     224:	4c 89 6c 24 08       	mov    QWORD PTR [rsp+0x8],r13
+     229:	0f 84 12 17 00 00    	je     1941 <trace_security_inode_unlink+0x1941>
+     21f:	4c 89 64 24 18       	mov    QWORD PTR [rsp+0x18],r12
+     224:	4c 89 6c 24 08       	mov    QWORD PTR [rsp+0x8],r13
+     229:	0f 84 12 17 00 00    	je     1941 <trace_security_inode_unlink+0x1941>
+     22f:	48 89 04 24          	mov    QWORD PTR [rsp],rax
+     233:	41 f6 44 24 04 20    	test   BYTE PTR [r12+0x4],0x20
+    19ae:	4c 89 ff             	mov    rdi,r15
+    19b1:	e8 00 00 00 00       	call   19b6 <trace_security_inode_unlink+0x19b6>
+			19b2: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+    19b6:	48 89 04 24          	mov    QWORD PTR [rsp],rax
+    19ba:	48 85 c0             	test   rax,rax
+    1bad:	31 c0                	xor    eax,eax
+    1baf:	e9 e8 fc ff ff       	jmp    189c <trace_security_inode_unlink+0x189c>
+    1bb4:	31 c0                	xor    eax,eax
+    1bb6:	48 89 44 24 10       	mov    QWORD PTR [rsp+0x10],rax
+    1bbb:	48 05 00 0b 00 00    	add    rax,0xb00
+refusal:
+    15d1:	a8 02                	test   al,0x2
+    15d3:	74 05                	je     15da <trace_security_inode_unlink+0x15da>
+    15d5:	41 80 4e 5c 02       	or     BYTE PTR [r14+0x5c],0x2
+    15da:	48 8b 44 24 08       	mov    rax,QWORD PTR [rsp+0x8]
+    15df:	48 8d 78 3c          	lea    rdi,[rax+0x3c]
+    15e3:	49 c7 46 44 00 00 00 	mov    QWORD PTR [r14+0x44],0x0
+    15ea:	00 
+    15eb:	49 c7 46 3c 00 00 00 	mov    QWORD PTR [r14+0x3c],0x0
+    15f2:	00 
+    15f3:	be 10 00 00 00       	mov    esi,0x10
+    15f8:	e8 00 00 00 00       	call   15fd <trace_security_inode_unlink+0x15fd>
+			15f9: R_X86_64_PLT32	bpf_get_current_comm-0x4
+    15fd:	48 85 ed             	test   rbp,rbp
+
+post-q5UtGl
+     1e1:	48 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rax
+     1e8:	00 
+     1e9:	48 85 c0             	test   rax,rax
+     1ec:	4c 89 6c 24 10       	mov    QWORD PTR [rsp+0x10],r13
+     1f1:	0f 84 55 15 00 00    	je     174c <trace___debugfs_create_file+0x174c>
+     219:	48 85 c0             	test   rax,rax
+     21c:	4c 89 7c 24 20       	mov    QWORD PTR [rsp+0x20],r15
+     221:	48 89 e8             	mov    rax,rbp
+     224:	48 89 6c 24 08       	mov    QWORD PTR [rsp+0x8],rbp
+     229:	0f 84 a8 15 00 00    	je     17d7 <trace___debugfs_create_file+0x17d7>
+     38a:	49 89 96 80 00 00 00 	mov    QWORD PTR [r14+0x80],rdx
+     391:	41 8b 0f             	mov    ecx,DWORD PTR [r15]
+     394:	41 3b 4e 24          	cmp    ecx,DWORD PTR [r14+0x24]
+     398:	4c 89 24 24          	mov    QWORD PTR [rsp],r12
+     39c:	75 1a                	jne    3b8 <trace___debugfs_create_file+0x3b8>
+    1a4f:	48 8b 12             	mov    rdx,QWORD PTR [rdx]
+    1a52:	eb 02                	jmp    1a56 <trace___debugfs_create_file+0x1a56>
+    1a54:	31 d2                	xor    edx,edx
+    1a56:	48 89 04 24          	mov    QWORD PTR [rsp],rax
+    1a5a:	48 81 c2 30 0b 00 00 	add    rdx,0xb30
+refusal:
+     fa4:	48 81 c7 8e 00 00 00 	add    rdi,0x8e
+     fab:	48 85 db             	test   rbx,rbx
+     fae:	79 2c                	jns    fdc <trace___debugfs_create_file+0xfdc>
+     fb0:	48 85 db             	test   rbx,rbx
+     fb3:	0f 89 82 00 00 00    	jns    103b <trace___debugfs_create_file+0x103b>
+     fb9:	31 c9                	xor    ecx,ecx
+     fbb:	48 81 f9 ff 0f 00 00 	cmp    rcx,0xfff
+     fc2:	0f 84 ac 00 00 00    	je     1074 <trace___debugfs_create_file+0x1074>
+     fc8:	48 8d 41 01          	lea    rax,[rcx+0x1]
+     fcc:	0f b6 14 0b          	movzx  edx,BYTE PTR [rbx+rcx*1]
+     fd0:	88 14 0f             	mov    BYTE PTR [rdi+rcx*1],dl
+     fd3:	48 89 c1             	mov    rcx,rax
+     fd6:	84 d2                	test   dl,dl

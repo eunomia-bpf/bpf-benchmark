@@ -1,0 +1,104 @@
+post-7t9BDI string calls 1
+23546: (56) if w5 != 0x4 goto pc+5    ; R5=0
+23552: (79) r1 = *(u64 *)(r10 -184)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-184=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+23553: (b7) r2 = 4096                 ; R2=4096
+23554: (bf) r3 = r0                   ; R0=0 R3=0
+23555: (85) call bpf_probe_read_user_str#114          ; R0=scalar(smin=smin32=-4095,smax=smax32=4096)
+23556: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961606 R10=fp0 fp-16=0x99961606
+23557: (57) r1 &= -16                 ; R1=0x99961600
+23558: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23559: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+23560: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23561: (57) r1 &= -3841               ; R1=0x99961000
+23562: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961000 R10=fp0 fp-16=0x99961000
+23563: (7a) *(u64 *)(r10 -40) = 0     ; R10=fp0 fp-40=0
+23564: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961000 R10=fp0 fp-16=0x99961000
+23565: (57) r1 &= -61441              ; R1=0x99960000
+23566: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99960000 R10=fp0 fp-16=0x99960000
+23567: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+23568: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99960000 R10=fp0 fp-16=0x99960000
+23569: (57) r1 &= -983041             ; R1=0x99900000
+23570: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99900000 R10=fp0 fp-16=0x99900000
+23571: (7a) *(u64 *)(r10 -56) = 0     ; R10=fp0 fp-56=0
+23572: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99900000 R10=fp0 fp-16=0x99900000
+post-GGEWu5 string calls 1
+134845: (56) if w1 != 0x4 goto pc+5   ; R1=0
+134851: (79) r1 = *(u64 *)(r10 -216)          ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+134852: (b7) r2 = 4096                ; R2=4096
+134853: (bf) r3 = r7                  ; R3=0 R7=0
+134854: (85) call bpf_probe_read_user_str#114         ; R0=scalar(smin=smin32=-4095,smax=smax32=4096)
+134855: (bf) r8 = r0                  ; R0=scalar(id=196,smin=smin32=-4095,smax=smax32=4096) R8=scalar(id=196,smin=smin32=-4095,smax=smax32=4096)
+134856: (79) r1 = *(u64 *)(r10 -16)   ; R1=0xc01669066 R10=fp0 fp-16=0xc01669066
+134857: (57) r1 &= -16                ; R1=0xc01669060
+134858: (7b) *(u64 *)(r10 -16) = r1   ; R1=0xc01669060 R10=fp0 fp-16=0xc01669060
+134859: (7a) *(u64 *)(r10 -32) = 0    ; R10=fp0 fp-32=0
+134860: (79) r1 = *(u64 *)(r10 -16)   ; R1=0xc01669060 R10=fp0 fp-16=0xc01669060
+134861: (57) r1 &= -241               ; R1=0xc01669000
+134862: (7b) *(u64 *)(r10 -16) = r1   ; R1=0xc01669000 R10=fp0 fp-16=0xc01669000
+134863: (7a) *(u64 *)(r10 -40) = 0    ; R10=fp0 fp-40=0
+134864: (79) r1 = *(u64 *)(r10 -16)   ; R1=0xc01669000 R10=fp0 fp-16=0xc01669000
+134865: (57) r1 &= -3841              ; R1=0xc01669000
+134866: (7b) *(u64 *)(r10 -16) = r1   ; R1=0xc01669000 R10=fp0 fp-16=0xc01669000
+134867: (7a) *(u64 *)(r10 -48) = 0    ; R10=fp0 fp-48=0
+134868: (79) r1 = *(u64 *)(r10 -16)   ; R1=0xc01669000 R10=fp0 fp-16=0xc01669000
+134869: (57) r1 &= -61441             ; R1=0xc01660000
+134870: (7b) *(u64 *)(r10 -16) = r1   ; R1=0xc01660000 R10=fp0 fp-16=0xc01660000
+134871: (7a) *(u64 *)(r10 -56) = 0    ; R10=fp0 fp-56=0
+post-GJJQGA string calls 1
+21842: (56) if w4 != 0x4 goto pc+5    ; R4=0
+21848: (79) r1 = *(u64 *)(r10 -184)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-184=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+21849: (b7) r2 = 4096                 ; R2=4096
+21850: (bf) r3 = r6                   ; R3=scalar(id=204,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R6=scalar(id=204,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+21851: (85) call bpf_probe_read_user_str#114          ; R0=scalar(smin=smin32=-4095,smax=smax32=4096)
+21852: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x90096166 R10=fp0 fp-16=0x90096166
+21853: (57) r1 &= -16                 ; R1=0x90096160
+21854: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x90096160 R10=fp0 fp-16=0x90096160
+21855: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+21856: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x90096160 R10=fp0 fp-16=0x90096160
+21857: (57) r1 &= -241                ; R1=0x90096100
+21858: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x90096100 R10=fp0 fp-16=0x90096100
+21859: (7a) *(u64 *)(r10 -40) = 0     ; R10=fp0 fp-40=0
+21860: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x90096100 R10=fp0 fp-16=0x90096100
+21861: (57) r1 &= -3841               ; R1=0x90096000
+21862: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x90096000 R10=fp0 fp-16=0x90096000
+21863: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+21864: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x90096000 R10=fp0 fp-16=0x90096000
+21865: (57) r1 &= -61441              ; R1=0x90090000
+21866: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x90090000 R10=fp0 fp-16=0x90090000
+21867: (7a) *(u64 *)(r10 -56) = 0     ; R10=fp0 fp-56=0
+21868: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x90090000 R10=fp0 fp-16=0x90090000
+post-LfbSoQ string calls 2
+144967: (bf) r3 = r2                  ; R2=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R3=scalar(id=291,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+144968: (56) if w1 != 0x4 goto pc+4   ; R1=0
+144973: (79) r1 = *(u64 *)(r10 -216)          ; R1=scalar(id=292) R10=fp0 fp-216=scalar(id=292)
+144974: (b7) r2 = 4096                ; R2=4096
+144975: (85) call bpf_probe_read_user_str#114
+R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 57251 usec
+stack depth 360
+processed 25863 insns (limit 16777216) max_states_per_insn 4 total_states 690 peak_states 690 mark_read 0
+
+post-O6Ccyo string calls 0
+post-q5UtGl string calls 1
+33703: (79) r3 = *(u64 *)(r10 -216)   ; R3=scalar(id=211,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R10=fp0 fp-216=scalar(id=211,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+33704: (56) if w6 != 0x4 goto pc+5    ; R6=0
+33710: (79) r1 = *(u64 *)(r10 -176)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-176=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+33711: (b7) r2 = 4096                 ; R2=4096
+33712: (85) call bpf_probe_read_user_str#114          ; R0=scalar(smin=smin32=-4095,smax=smax32=4096)
+33713: (bf) r9 = r0                   ; R0=scalar(id=212,smin=smin32=-4095,smax=smax32=4096) R9=scalar(id=212,smin=smin32=-4095,smax=smax32=4096)
+33714: (79) r1 = *(u64 *)(r10 -16)    ; R1=0xc99060166 R10=fp0 fp-16=0xc99060166
+33715: (57) r1 &= -16                 ; R1=0xc99060160
+33716: (7b) *(u64 *)(r10 -16) = r1    ; R1=0xc99060160 R10=fp0 fp-16=0xc99060160
+33717: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+33718: (79) r1 = *(u64 *)(r10 -16)    ; R1=0xc99060160 R10=fp0 fp-16=0xc99060160
+33719: (57) r1 &= -241                ; R1=0xc99060100
+33720: (7b) *(u64 *)(r10 -16) = r1    ; R1=0xc99060100 R10=fp0 fp-16=0xc99060100
+33721: (7a) *(u64 *)(r10 -40) = 0     ; R10=fp0 fp-40=0
+33722: (79) r1 = *(u64 *)(r10 -16)    ; R1=0xc99060100 R10=fp0 fp-16=0xc99060100
+33723: (57) r1 &= -3841               ; R1=0xc99060000
+33724: (7b) *(u64 *)(r10 -16) = r1    ; R1=0xc99060000 R10=fp0 fp-16=0xc99060000
+33725: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+33726: (79) r1 = *(u64 *)(r10 -16)    ; R1=0xc99060000 R10=fp0 fp-16=0xc99060000
+33727: (57) r1 &= -983041             ; R1=0xc99000000
+33728: (7b) *(u64 *)(r10 -16) = r1    ; R1=0xc99000000 R10=fp0 fp-16=0xc99000000
+33729: (7a) *(u64 *)(r10 -56) = 0     ; R10=fp0 fp-56=0

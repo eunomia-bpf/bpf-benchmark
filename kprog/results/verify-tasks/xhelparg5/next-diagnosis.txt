@@ -1,0 +1,55 @@
+23546: (54) w5 &= 255                 ; R5=0
+23547: (56) if w5 != 0x4 goto pc+5    ; R5=0
+23553: (79) r1 = *(u64 *)(r10 -184)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-184=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+23554: (b7) r2 = 4096                 ; R2=4096
+23555: (bf) r3 = r0                   ; R0=0 R3=0
+23556: (85) call bpf_probe_read_user_str#114          ; R0=scalar(smin=smin32=-4095,smax=smax32=4096)
+23557: (54) w7 &= 255                 ; R7=6
+23558: (56) if w7 != 0x4 goto pc+151          ; R7=6
+23710: (56) if w7 != 0x0 goto pc+88   ; R7=6
+23799: (16) if w0 == 0x0 goto pc+116          ; R0=scalar(smin=smin32=-4095,smax=smax32=4096,umin=umin32=1)
+23800: (18) r1 = 0x80000000           ; R1=0x80000000
+23802: (bf) r2 = r0                   ; R0=scalar(id=231,smin=smin32=-4095,smax=smax32=4096,umin=umin32=1) R2=scalar(id=231,smin=smin32=-4095,smax=smax32=4096,umin=umin32=1)
+23803: (5f) r2 &= r1                  ; R1=0x80000000 R2=scalar(smin=0,smax=umax=umax32=0x80000000,smax32=0,var_off=(0x0; 0x80000000))
+23804: (55) if r2 != 0x0 goto pc+111          ; R2=0
+23805: (79) r1 = *(u64 *)(r10 -280)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-280=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+23806: (69) r2 = *(u16 *)(r1 +0)      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23807: (54) w2 &= 65535               ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23808: (bc) w2 = w2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23809: (26) if w2 > 0x6cfb goto pc+106        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+23810: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961606 R10=fp0 fp-16=0x99961606
+23811: (57) r1 &= -16                 ; R1=0x99961600
+23812: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23813: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+23814: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23815: (57) r1 &= -3841               ; R1=0x99961000
+23816: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961000 R10=fp0 fp-16=0x99961000
+23817: (79) r1 = *(u64 *)(r10 -200)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-200=map_value(map=event_data_map,ks=4,vs=32536)
+native16 representative zeroed
+23804: (55) if r2 != 0x0 goto pc+111          ; R2=0
+23805: (79) r1 = *(u64 *)(r10 -280)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-280=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+23806: (69) r2 = *(u16 *)(r1 +0)      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23807: (54) w2 &= 65535               ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23808: (bc) w2 = w2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+23809: (26) if w2 > 0x6cfb goto pc+106        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+23810: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961606 R10=fp0 fp-16=0x99961606
+23811: (57) r1 &= -16                 ; R1=0x99961600
+23812: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23813: (7a) *(u64 *)(r10 -32) = 0     ; R10=fp0 fp-32=0
+23814: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x99961600 R10=fp0 fp-16=0x99961600
+23815: (57) r1 &= -3841               ; R1=0x99961000
+23816: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x99961000 R10=fp0 fp-16=0x99961000
+23817: (79) r1 = *(u64 *)(r10 -200)   ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-200=map_value(map=event_data_map,ks=4,vs=32536)
+23818: (0f) r1 += r2                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+23819: (7a) *(u64 *)(r10 -40) = 0     ; R10=fp0 fp-40=0
+23820: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x99961000 R10=fp0 fp-16=0x99961000
+23821: (57) r2 &= -61441              ; R2=0x99960000
+23822: (7b) *(u64 *)(r10 -16) = r2    ; R2=0x99960000 R10=fp0 fp-16=0x99960000
+23823: (7a) *(u64 *)(r10 -48) = 0     ; R10=fp0 fp-48=0
+23824: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x99960000 R10=fp0 fp-16=0x99960000
+23825: (57) r2 &= -983041             ; R2=0x99900000
+23826: (7b) *(u64 *)(r10 -16) = r2    ; R2=0x99900000 R10=fp0 fp-16=0x99900000
+23827: (7a) *(u64 *)(r10 -56) = 0     ; R10=fp0 fp-56=0
+23828: (79) r2 = *(u64 *)(r10 -16)    ; R2=0x99900000 R10=fp0 fp-16=0x99900000
+23829: (57) r2 &= -15728641           ; R2=0x99000000
+23830: (7b) *(u64 *)(r10 -16) = r2    ; R2=0x99000000 R10=fp0 fp-16=0x99000000
