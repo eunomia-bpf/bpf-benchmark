@@ -1,0 +1,56 @@
+{
+  "key": "arm64_qemu_corpus_19700101_000002_938509-post-bjjUyD",
+  "entry": "block_rq_insert",
+  "architecture": "arm64",
+  "classification": "P-side context read in kernel-version fallback",
+  "native_sha256": "8fd215ad0976568b569af923edb3a309fc1b752d202297c6dbc91bfe6412deef",
+  "native_entry_address": "0x80",
+  "native_context_save": "0x8c: mov x19, x0",
+  "native_version_branch": [
+    "0xb8: ldr w8, [x8]",
+    "0xbc: lsr w8, w8, #8",
+    "0xc0: cmp w8, #0x50b",
+    "0xc4: b.lo 0x10c"
+  ],
+  "native_current_context_read": "0xc8: ldr x8, [x19]",
+  "native_legacy_context_read": "0x10c: ldr x8, [x19, #0x8]",
+  "simulator_legacy_read_label": "arm64_l_8c",
+  "baseline": {
+    "run": "arm64_qemu_corpus_19700101_000002_938509",
+    "app": "bcc",
+    "post": "post-bjjUyD",
+    "entry": "block_rq_insert",
+    "prog_type": "26",
+    "run_verdict": "0",
+    "status": "refused",
+    "error": "invalid bpf_context access off=8 size=8",
+    "insn": "130: (79) r9 = *(u64 *)(r1 +8)",
+    "register_state": "130: R1=ctx() R2=0 R3=0 R4=0xa00000000 R5=0xa00000000 R6=map_value(map=kprog_unspec,ks=4,vs=8) R8=scalar(id=2) R9=0 R10=fp0 fp-8=0 fp-16=0xa00000000 fp-32=scalar(id=2) fp-40=scalar()",
+    "load_error": "refused: service simulator verification failed before native compilation: Permission denied"
+  },
+  "baseline_bcc": {
+    "accepted": 22,
+    "with_P": 23,
+    "refused": 1
+  },
+  "after": "baseline retained; no new stock-verifier load",
+  "inspection_source_commit": "ffbb5e90d4e54ed7c13395bc8c5909494592c578",
+  "inspection_verify_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+  "baseline_load_identity": {
+    "key": "arm64_qemu_corpus_19700101_000002_938509-post-bjjUyD",
+    "app": "bcc",
+    "control_verify_guest_revision": "444e260b4c",
+    "head_verify_guest_revision": "8991e944c9c63730bac0b60e84d43ad8ffc7a415",
+    "control_json_sha256": "57c1044b6e168e9acc7b87e06176793788a0136a79f14b1a277c51f7eb0039f4",
+    "head_json_sha256": "57c1044b6e168e9acc7b87e06176793788a0136a79f14b1a277c51f7eb0039f4"
+  },
+  "input_sha256": {
+    "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_938509/details/shim-logs/kprog-verdicts/post-bjjUyD/generated/request.native.o": "8fd215ad0976568b569af923edb3a309fc1b752d202297c6dbc91bfe6412deef",
+    "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_938509/details/shim-logs/kprog-verdicts/post-bjjUyD/metadata.json": "d580b71526b776bc941d39e6d5c8c94e9c7413a568f013e695181a7471616428",
+    "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_938509/details/shim-logs/kprog-verdicts/post-bjjUyD/generated/trusted_arm64.bpf.c": "1f3efc0b3d91a9a99f16a6bcb76756cd99aea8ef5346d514bf28e994acb70a40",
+    "/workspaces/kprog-raw/verify-arm64-20261202/gen-head/arm64_qemu_corpus_19700101_000002_938509-post-bjjUyD/trusted_arm64.bpf.o": "99a505729c3a00e6eeccdf7900961d79a47aee77c2c073518f2fbee3d0031807",
+    "/workspaces/repository/kprog/results/verify-baseline-arm64-20261202/head/raw/arm64_qemu_corpus_19700101_000002_938509-post-bjjUyD.json": "57c1044b6e168e9acc7b87e06176793788a0136a79f14b1a277c51f7eb0039f4",
+    "/workspaces/repository/kprog/results/verify-baseline-arm64-20261202/head/raw/arm64_qemu_corpus_19700101_000002_938509-post-bjjUyD.log.gz": "23bfdd62d0c1a2f37f45765256152304f1c9cb6138ba855713ed0ea8a3103520"
+  },
+  "production_files_changed": 0
+}

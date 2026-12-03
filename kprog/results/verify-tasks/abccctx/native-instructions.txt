@@ -1,0 +1,9 @@
+      8c:      	mov	x19, x0
+      b0:      	adrp	x8, 0x0 <blk_account_io_merge_bio>
+      b4:      	ldr	x8, [x8]
+      b8:      	ldr	w8, [x8]
+      bc:      	lsr	w8, w8, #8
+      c0:      	cmp	w8, #0x50b
+      c4:      	b.lo	0x10c <block_rq_insert+0x8c>
+      c8:      	ldr	x8, [x19]
+     10c:      	ldr	x8, [x19, #0x8]

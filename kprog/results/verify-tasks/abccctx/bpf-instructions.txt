@@ -1,0 +1,15 @@
+      39:	r2 = *(u64 *)(r6 + 0x0)
+      41:	if r2 == 0x0 goto +0x7 <LBB0_5>
+      43:	r2 = 0x0 ll
+		0000000000000158:  R_BPF_64_64	kprog_unspecified_input
+      45:	r3 = *(u64 *)(r2 + 0x0)
+      47:	if r3 == 0x0 goto +0x52 <LBB0_74>
+      49:	r2 = 0x0 ll
+		0000000000000188:  R_BPF_64_64	LINUX_KERNEL_VERSION
+      51:	r2 = *(u32 *)(r2 + 0x0)
+      54:	r2 &= r3
+      55:	r3 = 0x0 ll
+		00000000000001b8:  R_BPF_64_64	kprog_unspecified_input
+      57:	r3 = *(u64 *)(r3 + 0x0)
+      58:	if r2 < 0x50b00 goto +0x44 <LBB0_73>
+     130:	r9 = *(u64 *)(r1 + 0x8)

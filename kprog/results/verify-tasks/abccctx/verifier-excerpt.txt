@@ -1,0 +1,17 @@
+30: (57) r2 &= 255                    ; R2=0
+31: (15) if r2 == 0x0 goto pc+7       ; R2=0
+39: (79) r2 = *(u64 *)(r6 +0)         ; R2=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)
+40: (7b) *(u64 *)(r10 -32) = r8       ; R8=scalar(id=2) R10=fp0 fp-32=scalar(id=2)
+41: (15) if r2 == 0x0 goto pc+7       ; R2=scalar(umin=1)
+42: (b7) r9 = 0                       ; R9=0
+43: (18) r2 = 0xffff00000553a530      ; R2=map_value(map=kprog_unspec,ks=4,vs=8)
+45: (79) r3 = *(u64 *)(r2 +0)         ; R2=map_value(map=kprog_unspec,ks=4,vs=8) R3=scalar()
+46: (b7) r2 = 0                       ; R2=0
+47: (15) if r3 == 0x0 goto pc+82 130: R1=ctx() R2=0 R3=0 R4=0xa00000000 R5=0xa00000000 R6=map_value(map=kprog_unspec,ks=4,vs=8) R8=scalar(id=2) R9=0 R10=fp0 fp-8=0 fp-16=0xa00000000 fp-32=scalar(id=2) fp-40=scalar()
+130: (79) r9 = *(u64 *)(r1 +8)
+func 'block_rq_insert' doesn't have 2-th argument
+invalid bpf_context access off=8 size=8
+verification time 317998 usec
+stack depth 56+0
+processed 747 insns (limit 16777216) max_states_per_insn 1 total_states 47 peak_states 47 mark_read 0
+
