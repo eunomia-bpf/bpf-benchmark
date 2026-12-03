@@ -1,0 +1,47 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderInitialize.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderInitialize.lean
+index 5220d394a2..cc6b724d63 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderInitialize.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderInitialize.lean
+@@ -11,7 +11,7 @@ private theorem run_rows (ge : CC.CGenv)
+     (registersLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_register_cells = some registers)
+     (cellsOffset : CC.unionFieldOffset ge.genv_cenv X86_program_profile_bpf._gpr_cells registers.co_members = .OK (0, .Full))
+     (before : CC.Mem) (entry : HeaderLocal ge.genv_cenv before)
+-    (sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i) (rows : List (Fin 24))
++    (sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i) (rows : List (Fin 19))
+     (rest : CC.Stmt) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)
+     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+     ∃ after, InternalRun ge (3 * rows.length)
+@@ -56,7 +56,7 @@ private theorem run_rows (ge : CC.CGenv)
+     · intro chunk block offset different
+       exact (lastOutside chunk block offset different).trans (firstOutside chunk block offset different)
+ 
+-/-- All24 original pointer assignments execute in72 internal transitions.
++/-- All 19 original pointer assignments execute in 57 internal transitions.
+ The same actual allocation constructs every source/header local and rights;
+ only current access equality is required at this genuine source cut. The
+ preceding provider/input/flag setup is not asserted to have run by this theorem. -/
+@@ -69,19 +69,19 @@ theorem header_initialized (ge : CC.CGenv)
+     (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+     (access : memory.access = (allocation ge.genv_cenv before).2.access) :
+     ∃ entry : HeaderLocal ge.genv_cenv before,
+-    ∃ sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i, ∃ after,
+-    InternalRun ge 72 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
++    ∃ sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i, ∃ after,
++    InternalRun ge 57 (.State producer headerStart k (allocation ge.genv_cenv before).1 le memory)
+       (.State producer afterHeader k (allocation ge.genv_cenv before).1 le after) ∧
+     (∀ i, CC.Mem.load CC.Mptr after entry.block (8 * (i.val : Int)) = some (.Vptr (sources i).block 0)) ∧
+     (∀ chunk block offset, block ≠ entry.block → CC.Mem.load chunk after block offset = CC.Mem.load chunk memory block offset) ∧
+     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+   obtain ⟨entry⟩ := header_local ge.genv_cenv before
+-  let sources : (i : Fin 24) → SourceLocal ge.genv_cenv before i := fun i => Classical.choice (source_local ge.genv_cenv before i)
++  let sources : (i : Fin 19) → SourceLocal ge.genv_cenv before i := fun i => Classical.choice (source_local ge.genv_cenv before i)
+   obtain ⟨after, run, read, other, outside, frame, finalAccess, frontier⟩ :=
+     run_rows ge bindingsLayout valueLayout registers registersLayout cellsOffset before entry sources
+-      (List.finRange 24) afterHeader le k memory access
++      (List.finRange 19) afterHeader le k memory access
+   refine ⟨entry, sources, after, ?_, fun i => read i (List.mem_finRange i), outside, frame, finalAccess, frontier⟩
+-  have mapped : List.ofFn assignment = (List.finRange 24).map assignment := by
++  have mapped : List.ofFn assignment = (List.finRange 19).map assignment := by
+     simp only [List.finRange, List.map_ofFn, Function.comp_def]
+   rw [source_header]
+   simpa only [List.length_finRange, mapped, List.foldr_map] using run
