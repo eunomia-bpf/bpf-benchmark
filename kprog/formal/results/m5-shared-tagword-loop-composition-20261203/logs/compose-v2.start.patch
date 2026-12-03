@@ -1,0 +1,160 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
+index 38e96fe00e..f3ce897970 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
+@@ -346,4 +346,155 @@ theorem readPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (
+     CC.E0,CC.Eapp,true_and,List.nil_append]
+   all_goals rfl
+ 
++/-- Temporaries after all seven commands in the shared-word loop. -/
++def wordTemps (le : CC.TempEnv) (slot : Fin 6) (block : CC.Block)
++    (offset : CC.Integers.Ptrofs) (word : BitVec 64) : CC.TempEnv :=
++  (((((le.set (readIdent slot) (.Vptr block offset)).set (wordIdent slot) (.Vlong word)).set
++    (valueIdent slot) (.Vlong word)).set (valueIdent slot) (.Vlong (clearedWord slot word))).set
++    (valueIdent slot) (.Vlong (clearedWord slot word))).set (writeIdent slot) (.Vptr block offset)
++
++/-- Final temporaries include the pointer read after the shared-word store. -/
++def temps (le : CC.TempEnv) (slot : Fin 6) (tagBlock pointerBlock : CC.Block)
++    (tagOffset pointerOffset : CC.Integers.Ptrofs) (word : BitVec 64) : CC.TempEnv :=
++  (wordTemps le slot tagBlock tagOffset word).set (pointerIdent slot) (.Vptr pointerBlock pointerOffset)
++
++private theorem safe_names : ∀ slot : Fin 6,
++    X86_program_profile_bpf.___x86_bind ≠ readIdent slot ∧
++    X86_program_profile_bpf.___x86_bind ≠ wordIdent slot ∧
++    X86_program_profile_bpf.___x86_bind ≠ valueIdent slot ∧
++    X86_program_profile_bpf.___x86_bind ≠ writeIdent slot ∧
++    X86_program_profile_bpf.___x86_bind ≠ pointerIdent slot ∧
++    valueIdent slot ≠ writeIdent slot ∧
++    X86_program_profile_bpf.___x86_sv_sp ≠ readIdent slot ∧
++    X86_program_profile_bpf.___x86_sv_sp ≠ wordIdent slot ∧
++    X86_program_profile_bpf.___x86_sv_sp ≠ valueIdent slot ∧
++    X86_program_profile_bpf.___x86_sv_sp ≠ writeIdent slot ∧
++    X86_program_profile_bpf.___x86_sv_sp ≠ pointerIdent slot := by decide +kernel
++
++/-- Binding and raw-SP inputs survive all original clearing temporaries. -/
++theorem stable_temps (le : CC.TempEnv) (slot : Fin 6) (tagBlock pointerBlock : CC.Block)
++    (tagOffset pointerOffset : CC.Integers.Ptrofs) (word : BitVec 64) :
++    (temps le slot tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_bind =
++      le.get X86_program_profile_bpf.___x86_bind ∧
++    (temps le slot tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_sv_sp =
++      le.get X86_program_profile_bpf.___x86_sv_sp := by
++  rcases safe_names slot with ⟨h0,h1,h2,h3,h4,_,h5,h6,h7,h8,h9⟩
++  simp only [temps,wordTemps,CC.PTree.gso _ _ _ _ (Ne.symm h0),
++    CC.PTree.gso _ _ _ _ (Ne.symm h1),CC.PTree.gso _ _ _ _ (Ne.symm h2),
++    CC.PTree.gso _ _ _ _ (Ne.symm h3),CC.PTree.gso _ _ _ _ (Ne.symm h4),
++    CC.PTree.gso _ _ _ _ (Ne.symm h5),CC.PTree.gso _ _ _ _ (Ne.symm h6),
++    CC.PTree.gso _ _ _ _ (Ne.symm h7),CC.PTree.gso _ _ _ _ (Ne.symm h8),
++    CC.PTree.gso _ _ _ _ (Ne.symm h9),and_self]
++
++private def Runs (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (stmt : CC.Stmt)
++    (le : CC.TempEnv) (before : CC.Mem) (le' : CC.TempEnv) (after : CC.Mem) : Prop :=
++  ∀ k, CC.Star (CC.Step2 ge) (.State function stmt k e le before) CC.E0
++    (.State function .Sskip k e le' after)
++
++private theorem sequence_run {ge : CC.CGenv} {function : CC.Function} {e : CC.Env}
++    {a b : CC.Stmt} {le mid last : CC.TempEnv} {before middle after : CC.Mem}
++    (first : Runs ge function e a le before mid middle)
++    (second : Runs ge function e b mid middle last after) :
++    Runs ge function e (.Ssequence a b) le before last after := by
++  intro k
++  have enter : InternalRun ge 1 (.State function (.Ssequence a b) k e le before)
++      (.State function a (.Kseq b k) e le before) :=
++    .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
++  have next : InternalRun ge 1 (.State function .Sskip (.Kseq b k) e mid middle)
++      (.State function b k e mid middle) :=
++    .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
++  exact star_trans enter.sound (star_trans (first _) (star_trans next.sound (second k)))
++
++private theorem loop_run {ge : CC.CGenv} {function : CC.Function} {e : CC.Env}
++    {body : CC.Stmt} {le last : CC.TempEnv} {before after : CC.Mem}
++    (run : Runs ge function e body le before last after) :
++    Runs ge function e (.Sloop body .Sbreak) le before last after := by
++  intro k
++  have enter : InternalRun ge 1 (.State function (.Sloop body .Sbreak) k e le before)
++      (.State function body (.Kloop1 body .Sbreak k) e le before) :=
++    .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
++  have leave : InternalRun ge 2 (.State function .Sskip (.Kloop1 body .Sbreak k) e last after)
++      (.State function .Sskip k e last after) :=
++    .step trivial (CC.doStep_sound _ _ _ _ rfl)
++      (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
++  exact star_trans enter.sound (star_trans (run _) leave.sound)
++
++/-- Both original nested loops compose the nine commands, including the three
++volatile builtins, with the source's exact numeric shared-word update. -/
++theorem execute_stores (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
++    (before middle after : CC.Mem) (k : CC.Cont) (slot : Fin 6)
++    (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)
++    (word : BitVec 64)
++    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)
++    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
++    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
++    (tagRead : CC.Mem.load CC.Mptr before binding 64 = some (.Vptr tagBlock tagOffset))
++    (pointerRead : CC.Mem.load CC.Mptr before binding (CC.Integers.Ptrofs.unsigned (pointerOffset slot)) =
++      some (.Vptr pointerBlock pointerOffset))
++    (wordRead : CC.Mem.load .Mint64 before tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) = some (.Vlong word))
++    (notHeader : tagBlock ≠ binding)
++    (tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false)
++    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
++    (tagStored : CC.Mem.store .Mint64 before tagBlock (CC.Integers.Ptrofs.unsigned tagOffset)
++      (.Vlong (clearedWord slot word)) = some middle)
++    (pointerStored : CC.Mem.store .Mint64 middle pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset)
++      (.Vlong (0#64)) = some after) :
++    CC.Star (CC.Step2 ge) (.State function (X86CallFrameStages.clear slot) k e le before) CC.E0
++      (.State function .Sskip k e (temps le slot tagBlock pointerBlock tagOffset pointerOffset word) after) := by
++  let l0 := le.set (readIdent slot) (.Vptr tagBlock tagOffset)
++  let l1 := l0.set (wordIdent slot) (.Vlong word)
++  let l2 := l1.set (valueIdent slot) (.Vlong word)
++  let l3 := l2.set (valueIdent slot) (.Vlong (clearedWord slot word))
++  let l4 := l3.set (valueIdent slot) (.Vlong (clearedWord slot word))
++  let l5 := l4.set (writeIdent slot) (.Vptr tagBlock tagOffset)
++  let l6 := l5.set (pointerIdent slot) (.Vptr pointerBlock pointerOffset)
++  rcases safe_names slot with ⟨h0,h1,h2,h3,h4,hvw,h5,h6,h7,h8,h9⟩
++  have binding4 : l4.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
++    simp only [l4,l3,l2,l1,l0,CC.PTree.gso _ _ _ _ (Ne.symm h0),
++      CC.PTree.gso _ _ _ _ (Ne.symm h1),CC.PTree.gso _ _ _ _ (Ne.symm h2),bindingRead]
++  have binding5 : l5.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
++    simp only [l5,CC.PTree.gso _ _ _ _ (Ne.symm h3),binding4]
++  have keptPointer := (CC.Mem.load_store_other tagStored CC.Mptr binding
++    (CC.Integers.Ptrofs.unsigned (pointerOffset slot)) (.inl (Ne.symm notHeader))).trans pointerRead
++  have s0 : Runs ge function e (command slot 0) le before l0 before := by
++    intro cont
++    exact (readWordPointer_step ge function e le before cont slot binding tagBlock tagOffset
++      bindings values bindingRead tagRead).sound
++  have s1 : Runs ge function e (command slot 1) l0 before l1 before := by
++    intro cont
++    exact .step _ _ _ _ _ _ (load_step ge function e l0 before cont slot tagBlock tagOffset word
++      (CC.PTree.gss ..) tagNonvolatile wordRead) (.refl _) rfl
++  have s2 : Runs ge function e (command slot 2) l1 before l2 before := by
++    intro cont
++    exact (copyWord_step ge function e l1 before cont slot word (CC.PTree.gss ..)).sound
++  have s3 : Runs ge function e (command slot 3) l2 before l3 before := by
++    intro cont
++    exact (maskWord_step ge function e l2 before cont slot word (CC.PTree.gss ..)).sound
++  have s4 : Runs ge function e (command slot 4) l3 before l4 before := by
++    intro cont
++    exact (insertZero_step ge function e l3 before cont slot (clearedWord slot word) (CC.PTree.gss ..)).sound
++  have s5 : Runs ge function e (command slot 5) l4 before l5 before := by
++    intro cont
++    exact (writeWordPointer_step ge function e l4 before cont slot binding tagBlock tagOffset
++      bindings values binding4 tagRead).sound
++  have s6 : Runs ge function e (command slot 6) l5 before l5 middle := by
++    intro cont
++    have value : l5.get (valueIdent slot) = some (.Vlong (clearedWord slot word)) := by
++      simp only [l5,l4,CC.PTree.gso _ _ _ _ (Ne.symm hvw),CC.PTree.gss]
++    exact .step _ _ _ _ _ _ (store_step ge function e l5 before middle cont slot tagBlock tagOffset
++      (clearedWord slot word) (CC.PTree.gss ..) value tagNonvolatile tagStored) (.refl _) rfl
++  have s7 : Runs ge function e (command slot 7) l5 middle l6 middle := by
++    intro cont
++    exact (readPointer_step ge function e l5 middle cont slot binding pointerBlock pointerOffset
++      bindings values binding5 keptPointer).sound
++  have s8 : Runs ge function e (command slot 8) l6 middle l6 after := by
++    intro cont
++    exact .step _ _ _ _ _ _ (clearPointer_step ge function e l6 middle after cont slot pointerBlock
++      pointerOffset (CC.PTree.gss ..) pointerNonvolatile pointerStored) (.refl _) rfl
++  rw [source]
++  exact loop_run (sequence_run
++    (loop_run (sequence_run (sequence_run (sequence_run s0 s1) s2)
++      (sequence_run s3 (sequence_run s4 (sequence_run s5 s6)))))
++    (sequence_run s7 s8)) k
++
+ end KProgFormal.ClightRefinement.X86CallFrameClearWord

@@ -1,0 +1,144 @@
+{
+  "before_head": "e32478ccfc636407a288294ed0fb049185f32852",
+  "proof_commit": "011121db37a4db32c6752a8fc995b262cfb84d23",
+  "observed_head": "1c0b5322c66ab0b5f470fc0e496ac4c8bdebf60b",
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations at each commit, not a fresh full build",
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "library_proof_lines": {
+    "added": 151,
+    "removed": 0
+  },
+  "new_public_theorems": 2,
+  "new_library_modules": 0,
+  "step": "Compose both original nested clearing loops for every slot through all nine source commands; prove binding/raw-SP temporary stability",
+  "complete_task": false,
+  "new_library_scan": false,
+  "public_queries": 19,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "imported_semantic_axioms": [
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem"
+  ],
+  "compiler": {
+    "start_head": "e32478ccfc636407a288294ed0fb049185f32852",
+    "source_hashes": {
+      "KProgFormal/ClightRefinement/X86CallFrameClearWord.lean": "15a92d16809011105b89558b97d4ab503046f9cd41b9d8c9500b73ce726c59f1"
+    },
+    "source_patch_sha256": "b17758e7dfc7753c4db53fc5a79d7b24838a588daecb24a651f81a8ff2c7809c",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "-o",
+      ".lake/build/lib/lean/KProgFormal/ClightRefinement/X86CallFrameClearWord.olean",
+      "KProgFormal/ClightRefinement/X86CallFrameClearWord.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1855968,
+    "memory_cutoff": false,
+    "seconds": 3.8318681716918945,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e32478ccfc636407a288294ed0fb049185f32852"
+  },
+  "query_compiler": {
+    "start_head": "e32478ccfc636407a288294ed0fb049185f32852",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal23/PublicQueries.lean": "84a5e769f2b1e8a5be214a2de3b69d1abfc5d2f5aba851b6908b5f5919e53dfc"
+    },
+    "source_patch_sha256": "b17758e7dfc7753c4db53fc5a79d7b24838a588daecb24a651f81a8ff2c7809c",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal23/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1759508,
+    "memory_cutoff": false,
+    "seconds": 0.9461009502410889,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "e32478ccfc636407a288294ed0fb049185f32852"
+  },
+  "source_sha256": "15a92d16809011105b89558b97d4ab503046f9cd41b9d8c9500b73ce726c59f1",
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "retained_library_public_queries": 1317,
+  "retained_library_queries_rerun": false,
+  "retained_library_queries_receipt": "kprog/formal/results/m5-config-byte-name-segments-20261203/receipt.json",
+  "retained_full_scan": {
+    "modules": 2166,
+    "successful_builds": 7,
+    "reused": 1804,
+    "failed": 2,
+    "blocked": 353,
+    "receipt": "kprog/formal/results/m5-full-library-migration-20261203/receipt.json"
+  },
+  "next": "Use X86CallFrameClearWord.execute_stores and stable_temps to migrate X86CallFrameClear.execute/selected: construct the two Mint64 store witnesses from writable rights, retain shared-word and null-pointer readbacks plus the outside-target frame, and compose the actual guard. Then thread the numeric shared tag word through X86CallFrameComplete View/Separated/stage_run and its six-stage chain, migrate the 41 formal16 drafts, and run the full dependency scan and closure queries.",
+  "blockers": []
+}
