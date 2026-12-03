@@ -51,7 +51,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (rightTag : src ≠ 4 → CC.Mem.load .Mint8unsigned caller cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (src.val : Int))) + 8)) =
         some (X86Width.argument (0#8)))
-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
       some X86ShiftLeftCarry.valueRecord)
     (applyBlock bitsBlock : CC.Block)
@@ -100,6 +100,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
     (bindingCache : bindingBlock ≠ stack) (cellsCache : cellsBlock ≠ stack)
     (cacheGhost : X86CallFrameComplete.Outside ghostPlaces stack)
     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
+    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
     (available :
       let value := (fun a b => a ^^^ b) (cpu.getReg (if isWord then .w else .b) (X86.GPR.ofIndex (4 : Fin 16)) false) (cpu.getReg (if isWord then .w else .b) (X86.GPR.ofIndex src) highSrc)
       X86ReleaseByteCompleteFrame.PreservingInputs ge bindingBlock stack cacheOffset (X86.Value.writeView (if isWord then .w else .b) (left + origins.stack) value - origins.stack))
@@ -160,7 +161,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
       unshadowed ge caller _ (by decide +kernel)⟩
   have allocatedView : X86ReleaseOuterComplete.View allocated bindingBlock stack cellsBlock cacheOffset cellsOffset ghostPlaces left := by
     refine ⟨⟨(allocation.load CC.Mptr bindingBlock 8 oldBinding).trans cacheView.header, ?_, ?_⟩,
-      ⟨?_, ?_, ?_, ?_⟩, (allocation.load CC.Mptr bindingBlock 0 oldBinding).trans cells,
+      ⟨?_, ?_, ?_, ?_, ?_⟩, (allocation.load CC.Mptr bindingBlock 0 oldBinding).trans cells,
       (allocation.load CC.Mptr cellsBlock _ oldCells).trans leftRead⟩
     · intro slot lane
       exact (writer_caller_access ge.genv_cenv caller allocated stack oldStack rfl _ _ _).trans (cacheView.bytes slot lane)
@@ -174,6 +175,10 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
       exact (writer_caller_access ge.genv_cenv caller allocated (ghostPlaces.tag slot).1 (oldGhost slot).1 rfl _ _ _).trans (ghostView.tag_rights slot)
     · intro slot
       exact (writer_caller_access ge.genv_cenv caller allocated (ghostPlaces.pointer slot).1 (oldGhost slot).2 rfl _ _ _).trans (ghostView.pointer_rights slot)
+    · intro slot
+      obtain ⟨word, read⟩ := ghostView.words slot
+      exact ⟨word, (allocation.load .Mint64 (ghostPlaces.tag slot).1 _
+        (oldGhost slot).1).trans read⟩
   obtain ⟨trace, final, tailRun, registers, finalFlags, next, released, kept, aboveFrame⟩ :=
     X86LogicPartialCacheTail.execute isWord ge layout.bindings valueLayout layout.gpr layout.cell
       widthBlock applyBlock bitsBlock widthHelper applyBinding bitsBinding caller reached k unshadowedHelpers
@@ -191,7 +196,7 @@ theorem execute (isWord : Bool) (ge : CC.CGenv) (layout : X86RegisterReadValue.L
       ((allocation.load .Mint64 _ _ oldBase).trans nativeBase)
       oldBase oldBinding oldCells rfl oldFlags outside outsideBase allocatedPermissions
       stack input frameHelper cacheOffset ghostPlaces stackLayout allocatedView inputSymbol inputGlobal frameSymbol frameGlobal
-      bindingCache cellsCache oldStack cacheGhost ghostSeparate available cellsGhost flagsGhost boundary
+      bindingCache cellsCache oldStack cacheGhost ghostSeparate quiet (fun slot => (oldGhost slot).1) available cellsGhost flagsGhost boundary
   refine ⟨trace, final, ?_, registers, finalFlags, next, released, ?_, ?_⟩
   · simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans entryRun.1.sound tailRun
   · intro chunk block offset oldBlock notCells outsideFlags outsideRelease

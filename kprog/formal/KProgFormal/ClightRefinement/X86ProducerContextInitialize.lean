@@ -21,7 +21,7 @@ private theorem run_rows (ge : CC.CGenv)
     (∀ i ∈ rows, CC.Mem.load (chunk i) after entry.block (offset i) = some (values i)) ∧
     (∀ i ∉ rows, CC.Mem.load (chunk i) after entry.block (offset i) =
       CC.Mem.load (chunk i) memory entry.block (offset i)) ∧
-    (∀ c ofs, ofs + CC.sizeChunk c ≤ 192 → CC.Mem.load c after entry.block ofs = CC.Mem.load c memory entry.block ofs) ∧
+    (∀ c ofs, ofs + CC.sizeChunk c ≤ 152 → CC.Mem.load c after entry.block ofs = CC.Mem.load c memory entry.block ofs) ∧
     (∀ c b ofs, b ≠ entry.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
   induction rows generalizing memory with
@@ -76,7 +76,7 @@ theorem context_initialized (ge : CC.CGenv)
       (.State producer afterHeader k (allocation ge.genv_cenv before).1 le memory)
       (.State producer afterContext k (allocation ge.genv_cenv before).1 le after) ∧
     (∀ i, CC.Mem.load (chunk i) after entry.block (offset i) = some (values i)) ∧
-    (∀ c ofs, ofs + CC.sizeChunk c ≤ 192 → CC.Mem.load c after entry.block ofs = CC.Mem.load c memory entry.block ofs) ∧
+    (∀ c ofs, ofs + CC.sizeChunk c ≤ 152 → CC.Mem.load c after entry.block ofs = CC.Mem.load c memory entry.block ofs) ∧
     (∀ c b ofs, b ≠ entry.block → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) ∧
     FrameBelow before.nextblock memory after ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock := by
   obtain ⟨after, run, read, other, header, outside, frame, finalAccess, frontier⟩ :=
