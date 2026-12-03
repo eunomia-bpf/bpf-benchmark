@@ -1,0 +1,246 @@
+[
+  {
+    "post": "post-Odott1",
+    "B_pc": 16498,
+    "B_debug_source_line": 1689,
+    "P_sha256": "30870a29e6acaf71aac96c88a5b4a0b41038eaefdb3ad4a00dc658913c0b82c1",
+    "generated_source_window": [
+      "\t/* 0xa93: xor    edx,edx */",
+      "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+      "x86_l_a95:",
+      "\t/* 0xa95: div    rsi */",
+      "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RSI, X86_WIDTH_64, 0, 0);",
+      "x86_l_a98:",
+      "\t/* 0xa98: jmp    bcc <perf_unwind_ruby+0xbcc> */"
+    ],
+    "native_instructions": [
+      {
+        "pc": "0xa52",
+        "instruction": "jne    826 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xa58",
+        "instruction": "jmp    874 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xa5d",
+        "instruction": "cmp    DWORD PTR [r15],0x0",
+        "relocation": null
+      },
+      {
+        "pc": "0xa61",
+        "instruction": "jne    1ded <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xa67",
+        "instruction": "mov    ebp,0xbbb",
+        "relocation": null
+      },
+      {
+        "pc": "0xa6c",
+        "instruction": "xor    r12d,r12d",
+        "relocation": null
+      },
+      {
+        "pc": "0xa6f",
+        "instruction": "jmp    2c0 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xa74",
+        "instruction": "mov    rcx,QWORD PTR [rsp+0x10]",
+        "relocation": null
+      },
+      {
+        "pc": "0xa79",
+        "instruction": "mov    rax,rcx",
+        "relocation": null
+      },
+      {
+        "pc": "0xa7c",
+        "instruction": "sub    rax,QWORD PTR [rsp+0x70]",
+        "relocation": null
+      },
+      {
+        "pc": "0xa81",
+        "instruction": "movzx  esi,BYTE PTR [r15+0x23]",
+        "relocation": null
+      },
+      {
+        "pc": "0xa86",
+        "instruction": "mov    rdx,rax",
+        "relocation": null
+      },
+      {
+        "pc": "0xa89",
+        "instruction": "shr    rdx,0x20",
+        "relocation": null
+      },
+      {
+        "pc": "0xa8d",
+        "instruction": "je     bc8 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xa93",
+        "instruction": "xor    edx,edx",
+        "relocation": null
+      },
+      {
+        "pc": "0xa95",
+        "instruction": "div    rsi",
+        "relocation": null
+      },
+      {
+        "pc": "0xa98",
+        "instruction": "jmp    bcc <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xa9d",
+        "instruction": "cmp    DWORD PTR [r15],0x0",
+        "relocation": null
+      },
+      {
+        "pc": "0xaa1",
+        "instruction": "jne    1ee0 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xaa7",
+        "instruction": "mov    ebp,0xbbf",
+        "relocation": null
+      },
+      {
+        "pc": "0xaac",
+        "instruction": "xor    r12d,r12d",
+        "relocation": null
+      }
+    ]
+  },
+  {
+    "post": "post-pE4Jx8",
+    "B_pc": 185,
+    "B_debug_source_line": 192,
+    "P_sha256": "76da60462f2c1037f00cce8d260fe57bf450bdc975260e8bdd9f7bf43bdb5665",
+    "generated_source_window": [
+      "\t/* 0xe6: jns    f6 <block_rq_issue+0xf6> */",
+      "\tX86_SIM_X86_JCC(X86_CC_NS, 0xe6, 0xf6, x86_l_f6);",
+      "x86_l_e8:",
+      "\t/* 0xe8: mov    rcx,QWORD PTR [rcx] */",
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "x86_l_eb:",
+      "\t/* 0xeb: add    rcx,0x60 */"
+    ],
+    "native_instructions": [
+      {
+        "pc": "0xaf",
+        "instruction": "call   b4 <target>",
+        "relocation": "bpf_ktime_get_ns"
+      },
+      {
+        "pc": "0xb4",
+        "instruction": "mov    rbx,rax",
+        "relocation": null
+      },
+      {
+        "pc": "0xb7",
+        "instruction": "mov    rdi,QWORD PTR [rip+0x0]",
+        "relocation": "start"
+      },
+      {
+        "pc": "0xbe",
+        "instruction": "lea    rsi,[rsp+0x8]",
+        "relocation": null
+      },
+      {
+        "pc": "0xc3",
+        "instruction": "call   c8 <target>",
+        "relocation": "bpf_map_lookup_elem"
+      },
+      {
+        "pc": "0xc8",
+        "instruction": "test   rax,rax",
+        "relocation": null
+      },
+      {
+        "pc": "0xcb",
+        "instruction": "je     dc <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xcd",
+        "instruction": "mov    QWORD PTR [rax+0x8],rbx",
+        "relocation": null
+      },
+      {
+        "pc": "0xd1",
+        "instruction": "cmp    rax,r14",
+        "relocation": null
+      },
+      {
+        "pc": "0xd4",
+        "instruction": "jne    164 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xda",
+        "instruction": "jmp    14c <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xdc",
+        "instruction": "mov    rcx,QWORD PTR [rsp+0x8]",
+        "relocation": null
+      },
+      {
+        "pc": "0xe1",
+        "instruction": "xor    eax,eax",
+        "relocation": null
+      },
+      {
+        "pc": "0xe3",
+        "instruction": "test   rcx,rcx",
+        "relocation": null
+      },
+      {
+        "pc": "0xe6",
+        "instruction": "jns    f6 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xe8",
+        "instruction": "mov    rcx,QWORD PTR [rcx]",
+        "relocation": null
+      },
+      {
+        "pc": "0xeb",
+        "instruction": "add    rcx,0x60",
+        "relocation": null
+      },
+      {
+        "pc": "0xef",
+        "instruction": "test   rcx,rcx",
+        "relocation": null
+      },
+      {
+        "pc": "0xf2",
+        "instruction": "js     101 <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xf4",
+        "instruction": "jmp    12a <target>",
+        "relocation": null
+      },
+      {
+        "pc": "0xf6",
+        "instruction": "xor    ecx,ecx",
+        "relocation": null
+      }
+    ]
+  }
+]
