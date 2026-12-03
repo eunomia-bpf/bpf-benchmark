@@ -1,0 +1,167 @@
+{
+  "metadata-counts": {
+    "source": "/var/tmp/kprog-tmp/allctime/post-7d0EC6.ordered.mir",
+    "candidate": "/var/tmp/kprog-tmp/allctime2/post-7d0EC6.compact.mir",
+    "before": {
+      "DIGlobalVariableExpression": 35,
+      "DIGlobalVariable": 35,
+      "DICompileUnit": 1,
+      "DIFile": 8,
+      "{": 1419,
+      "DIDerivedType": 142,
+      "DICompositeType": 31,
+      "DIBasicType": 9,
+      "DISubrange": 14,
+      "DISubroutineType": 10,
+      "DISubprogram": 2,
+      "DILocalVariable": 349271,
+      "DILabel": 4943,
+      "DILexicalBlock": 277995,
+      "DILocation": 43529
+    },
+    "after": {
+      "DIGlobalVariableExpression": 35,
+      "DIGlobalVariable": 35,
+      "DICompileUnit": 1,
+      "DIFile": 8,
+      "{": 1407,
+      "DIDerivedType": 117,
+      "DICompositeType": 19,
+      "DIBasicType": 9,
+      "DISubrange": 8,
+      "DISubroutineType": 10,
+      "DISubprogram": 2,
+      "DILabel": 3311,
+      "DILexicalBlock": 75914,
+      "DILocation": 43529
+    },
+    "input_bytes": 115986839,
+    "output_bytes": 58042154
+  },
+  "flatten-counts": {
+    "input": "/var/tmp/kprog-tmp/allctime2/post-7d0EC6.compact.mir",
+    "output": "/var/tmp/kprog-tmp/allctime2/post-7d0EC6.flat.mir",
+    "metadata_nodes": 12093,
+    "location_aliases": 36398,
+    "bytes": 49057533,
+    "scope_files": {}
+  },
+  "provenance-check": {
+    "source_sha256": "8f8813fa38aad513fc72d32c7906435f1b507e3a271348fffb25c93933607c8a",
+    "candidate_sha256": "b912cffa831a002293deef0dcac89023a2e52dde78548ede6bf597d0a713666b",
+    "nondefinition_text_with_resolved_locations_identical": true,
+    "asm_goto_target_counts": [
+      164,
+      164
+    ],
+    "blockaddress_counts": [
+      0,
+      0
+    ],
+    "machine_bodies_without_debug_location_ids_identical": true
+  },
+  "emit-result": {
+    "returncode": -15,
+    "seconds": 243.2207708759961
+  },
+  "flat-result": {
+    "returncode": 0,
+    "seconds": 116.02693452998938
+  },
+  "compact-stop": {
+    "pid": 1687873,
+    "command": "llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -time-passes -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/allctime2/post-7d0EC6.compact.mir -o /var/tmp/kprog-tmp/allctime2/post-7d0EC6.compact.o ",
+    "signal": "SIGTERM",
+    "reason": "bounded diagnostic completed with flat candidate; compact probe stopped"
+  },
+  "object-sections": {
+    ".text": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "kprobe/trusted": {
+      "bytes": 1958176,
+      "sha256": "6264562538175fdf467d4b27aab3d9d76ccdec30b41f9b9c5f48429bf853dfd6"
+    },
+    ".relkprobe/trusted": {
+      "bytes": 84336,
+      "sha256": "6cbff1b5d3a83045d56206b44347d2f8afb64f29ddcdc11d0caf137b1594fa17"
+    },
+    ".rel.llvm_bb_addr_map": {
+      "bytes": 16,
+      "sha256": "205529948f206fc9f5f2f96062fb2b081a1c57f2313f5218af0c52ab882eeae5"
+    },
+    ".rel.debug_info": {
+      "bytes": 80,
+      "sha256": "f4adb27302d48d19976d08319c0a13921c9a1abf00276e5d2d817c240f63653c"
+    },
+    ".rel.debug_str_offsets": {
+      "bytes": 54288,
+      "sha256": "2391cfbe4a4da4fabee0a2502fa7de8b1511ee1582c1d0e9c4141022ba360969"
+    },
+    ".rel.debug_addr": {
+      "bytes": 44624,
+      "sha256": "3e4db5a09031d398a6e8636b648f4f904cbb0ed778c4bcbe09622bc7b448f52a"
+    },
+    ".BTF": {
+      "bytes": 2377,
+      "sha256": "d5b427f563835f6b62cb80fa11fdfcfda1e839a224abecfe85262c3a698c44ca"
+    },
+    ".rel.BTF": {
+      "bytes": 352,
+      "sha256": "18b3f479b4e5991880dffdea3e9e3b20b1d2814d558770b560b942de81464f30"
+    },
+    ".BTF.ext": {
+      "bytes": 136592,
+      "sha256": "018ebc7d21462ec100ff7cbc08ba7bcf2bea83e8282b562e89304645fabf76f1"
+    },
+    ".rel.BTF.ext": {
+      "bytes": 136544,
+      "sha256": "7bdc506f4dc5a3d62a9d145e68b1419e3fcc1c086ce6784cfb8f7a6bffa9392c"
+    },
+    ".rel.debug_frame": {
+      "bytes": 32,
+      "sha256": "91d1feb4f6845e3bb159340b42b7457fbf18b590577b6d92e729eb16eb83a41d"
+    },
+    ".rel.debug_line": {
+      "bytes": 272,
+      "sha256": "c628ab1d57d4b777e22a42aa8c896181b92ff0a66ddabf2cfd2cf82a08c7d127"
+    },
+    "summary": {
+      "object_bytes": 7362960,
+      "b_instructions": 244772,
+      "func_info_records": 1,
+      "line_info_records": 8533,
+      "object_sha256": "9915aa61b3f934d838ec5ac55d0b5f1124adf0421b9e04c6e9a53ea85c65e08a"
+    }
+  },
+  "flat-command": [
+    "taskset",
+    "-c",
+    "8-19",
+    "llc-18",
+    "-O2",
+    "-march=bpf",
+    "-mcpu=v4",
+    "-bpf-stack-size=4096",
+    "-basic-block-sections=labels",
+    "-time-passes",
+    "-start-before=prologepilog",
+    "-filetype=obj",
+    "/var/tmp/kprog-tmp/allctime2/post-7d0EC6.flat.mir",
+    "-o",
+    "/var/tmp/kprog-tmp/allctime2/post-7d0EC6.flat.o"
+  ],
+  "source_worktree": "5229141470",
+  "retained_input_source_commit": "13f85224a129f6fa98674ac106ba3cf37ad5d07b",
+  "verification_tool_commit": "c6db3ef927932077af2c9cbe7b9507c483d222f9",
+  "new_verifier_loads": 0,
+  "baseline_verifier_summary": "/workspaces/kprog-raw/verify-arm64-20261202/verdicts-head/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz\trefused\tB0\tinvalid write to stack R10 off=-592 size=8\tprocessed=1\tstack=0+0",
+  "original_cohort_processes_present": {
+    "1439008": false,
+    "1581699": true,
+    "1582648": true,
+    "1585868": true,
+    "1595574": true
+  }
+}
