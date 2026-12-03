@@ -1,0 +1,243 @@
+{
+  "task": "xskbentry",
+  "inspection_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+  "verification_tool_inspected_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+  "baseline_verification_tool_commit": "5645855f3c",
+  "new_generation": 0,
+  "new_verifier_loads": 0,
+  "production_lines_added": 0,
+  "production_lines_removed": 0,
+  "entries": [
+    {
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3",
+      "app": "tracee",
+      "entry": "cgroup_skb_ingress",
+      "prog_type": 8,
+      "kernel_kfunc_context": false,
+      "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-Kz5ys3/generated/request.native.o",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "native_instructions": [
+        "0:\tpush   rbp",
+        "1:\tpush   r15",
+        "3:\tpush   r14",
+        "5:\tpush   r13",
+        "7:\tpush   r12",
+        "9:\tpush   rbx",
+        "a:\tsub    rsp,0xb8",
+        "11:\tmov    eax,DWORD PTR [rdi+0x58]",
+        "14:\tmov    ebp,0x1",
+        "19:\tor     eax,0x8",
+        "1c:\tcmp    eax,0xa",
+        "1f:\tjne    e8 <cgroup_skb_ingress+0xe8>",
+        "25:\tmov    rbx,rdi",
+        "28:\tmov    rdi,QWORD PTR [rdi+0xa8]",
+        "2f:\ttest   rdi,rdi",
+        "32:\tje     e8 <cgroup_skb_ingress+0xe8>"
+      ],
+      "before_status": "refused",
+      "after_status": "refused",
+      "after_basis": "retained verdict; source unchanged by this task",
+      "baseline_verdict": "/workspaces/kprog-raw/verify-baseline-20261202/verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.json",
+      "baseline_log": "/workspaces/kprog-raw/verify-baseline-20261202/verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+      "baseline_log_sha256": "31f929fc212dba0ef0a4bc027ba78a78a2d2b34b9bce6e4e87071f40415234fe",
+      "baseline_log_tail": [
+        "36: (bf) r1 = r0                      ; R0=trusted_ptr_sk_buff() R1=trusted_ptr_sk_buff()",
+        "37: (07) r1 += 168                    ; R1=trusted_ptr_sk_buff(off=168)",
+        "38: (79) r1 = *(u64 *)(r1 +0)",
+        "access beyond struct (anon) at off 0 size 8",
+        "verification time 363 usec",
+        "stack depth 72",
+        "processed 37 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",
+        ""
+      ],
+      "classification": "P-side entry-layout mismatch",
+      "entry_contract": "RDI is bpf_cast_to_kern_ctx(ctx), the physical struct sk_buff pointer",
+      "public_layout_offsets": {
+        "family": 88,
+        "sk": 168
+      },
+      "physical_layout": {
+        "sk_offset": 24,
+        "sk_width": 8,
+        "offset_88_member": "_skb_refdst",
+        "offset_168_member": "mark / reserved_tailroom",
+        "offset_168_member_width": 4
+      },
+      "instruction_evidence": "PC 0x11 reads u32 [RDI+88]; PC 0x28 reads u64 [RDI+168]",
+      "physical_layout_receipt": "/workspaces/repository/kprog/results/verify-fix-20261202/vfsmall10/physical-sk-buff-fields.txt"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-v5OkZx",
+      "app": "tracee",
+      "entry": "cgroup_skb_egress",
+      "prog_type": 8,
+      "kernel_kfunc_context": false,
+      "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-v5OkZx/generated/request.native.o",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "native_instructions": [
+        "0:\tpush   rbp",
+        "1:\tpush   r15",
+        "3:\tpush   r14",
+        "5:\tpush   r13",
+        "7:\tpush   r12",
+        "9:\tpush   rbx",
+        "a:\tsub    rsp,0xb8",
+        "11:\tmov    eax,DWORD PTR [rdi+0x58]",
+        "14:\tmov    ebp,0x1",
+        "19:\tor     eax,0x8",
+        "1c:\tcmp    eax,0xa",
+        "1f:\tjne    e8 <cgroup_skb_egress+0xe8>",
+        "25:\tmov    rbx,rdi",
+        "28:\tmov    rdi,QWORD PTR [rdi+0xa8]",
+        "2f:\ttest   rdi,rdi",
+        "32:\tje     e8 <cgroup_skb_egress+0xe8>"
+      ],
+      "before_status": "refused",
+      "after_status": "refused",
+      "after_basis": "retained verdict; source unchanged by this task",
+      "baseline_verdict": "/workspaces/kprog-raw/verify-baseline-20261202/verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.json",
+      "baseline_log": "/workspaces/kprog-raw/verify-baseline-20261202/verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+      "baseline_log_sha256": "fad8ebf6744bd06b32803938ed67e0185f5dfc4ddbc4a37f79439aef262fea3a",
+      "baseline_log_tail": [
+        "36: (bf) r1 = r0                      ; R0=trusted_ptr_sk_buff() R1=trusted_ptr_sk_buff()",
+        "37: (07) r1 += 168                    ; R1=trusted_ptr_sk_buff(off=168)",
+        "38: (79) r1 = *(u64 *)(r1 +0)",
+        "access beyond struct (anon) at off 0 size 8",
+        "verification time 331 usec",
+        "stack depth 72",
+        "processed 37 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",
+        ""
+      ],
+      "classification": "P-side entry-layout mismatch",
+      "entry_contract": "RDI is bpf_cast_to_kern_ctx(ctx), the physical struct sk_buff pointer",
+      "public_layout_offsets": {
+        "family": 88,
+        "sk": 168
+      },
+      "physical_layout": {
+        "sk_offset": 24,
+        "sk_width": 8,
+        "offset_88_member": "_skb_refdst",
+        "offset_168_member": "mark / reserved_tailroom",
+        "offset_168_member_width": 4
+      },
+      "instruction_evidence": "PC 0x11 reads u32 [RDI+88]; PC 0x28 reads u64 [RDI+168]",
+      "physical_layout_receipt": "/workspaces/repository/kprog/results/verify-fix-20261202/vfsmall10/physical-sk-buff-fields.txt"
+    },
+    {
+      "key": "x86_kvm_corpus_20261201_171741_396360-post-AgV8jz",
+      "app": "bcc",
+      "entry": "inet_sock_set_state",
+      "prog_type": 5,
+      "kernel_kfunc_context": false,
+      "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_171741_396360/details/shim-logs/kprog-verdicts/post-AgV8jz/generated/request.native.o",
+      "native_sha256": "a31e9e0f75bb856182b2cbd5b43f2fe6b971397236fb53e1b532067b6bb89d1a",
+      "native_instructions": [
+        "2d4:\tlea    rax,[rdi+0x8]",
+        "2d8:\ttest   rax,rax",
+        "2db:\tjns    2e2 <inet_sock_set_state+0x2e2>",
+        "2dd:\tmov    rax,QWORD PTR [rax]",
+        "2e0:\tjmp    2e4 <inet_sock_set_state+0x2e4>",
+        "2e2:\txor    eax,eax",
+        "2e4:\tmov    QWORD PTR [rsp],rax",
+        "2e8:\tlea    rbx,[rdi+0x14]",
+        "41e:\tmov    rdx,QWORD PTR [rsp]",
+        "422:\tlea    rsi,[rdx+0x710]",
+        "429:\ttest   rsi,rsi",
+        "42c:\tjns    433 <inet_sock_set_state+0x433>",
+        "42e:\tmov    rsi,QWORD PTR [rsi]",
+        "431:\tjmp    435 <inet_sock_set_state+0x435>",
+        "433:\txor    esi,esi",
+        "435:\tshr    rbx,0x4",
+        "439:\tadd    rdx,0x758",
+        "440:\ttest   rdx,rdx",
+        "443:\tjns    44a <inet_sock_set_state+0x44a>",
+        "445:\tmov    rdi,QWORD PTR [rdx]"
+      ],
+      "before_status": "refused",
+      "after_status": "refused",
+      "after_basis": "retained verdict; source unchanged by this task",
+      "baseline_verdict": "/workspaces/kprog-raw/verify-baseline-20261202/verdicts/x86_kvm_corpus_20261201_171741_396360-post-AgV8jz.json",
+      "baseline_log": "/workspaces/kprog-raw/verify-baseline-20261202/verdicts/x86_kvm_corpus_20261201_171741_396360-post-AgV8jz.log.gz",
+      "baseline_log_sha256": "7cd0ec39a4224d88cea8051e55b52f29cd00e0ef568ee39593a30bb4e94b945e",
+      "baseline_log_tail": [
+        "49: (07) r2 += 30                     ; R2=ctx(off=30)",
+        "50: (65) if r2 s> 0xffffffff goto pc+1293     ; R2=ctx(off=30)",
+        "51: (69) r2 = *(u16 *)(r2 +0)",
+        "dereference of modified ctx ptr R2 off=30 disallowed",
+        "verification time 230 usec",
+        "stack depth 48",
+        "processed 49 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",
+        ""
+      ],
+      "classification": "P-side raw dereference of a tracing-context scalar",
+      "instruction_evidence": "PC 0x2dd reads context+8; PC 0x41e reloads it; PC 0x422 adds 0x710; PC 0x42e reads u64 [RSI] after a sign-bit test",
+      "context_trial": {
+        "source_commit": "0a3b609dfd6f50eb13d116a839fb572bb26728e2",
+        "source_patch": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/context-trial2/applied.patch",
+        "source_patch_sha256": "a49f69575c1bb8f6a22a5e81114c9ab1f555ae2efe4ac53c3c993ecab63bc521",
+        "verdict": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/context-trial2/verdicts/x86_kvm_corpus_20261201_171741_396360-post-AgV8jz.json",
+        "log": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/context-trial2/verdicts/x86_kvm_corpus_20261201_171741_396360-post-AgV8jz.log.gz",
+        "log_sha256": "ce28d82fb8ee56eea1e127ab7939048f5055cb61c65a1b7e01d2e7114d0f6f8e",
+        "B_sha256": "ff0e1ca46e0bab413547c1ca1eb4f229aae0734b9a353d6d58495fc2fdb89007",
+        "log_tail": [
+          "547: (4f) r0 |= r2                    ; R0=0 R2=0",
+          "548: (7b) *(u64 *)(r10 -192) = r0     ; R0=0 R10=fp0 fp-192=0",
+          "549: (79) r0 = *(u64 *)(r10 -8)       ; R0=scalar(id=22) R10=fp0 fp-8=scalar(id=22)",
+          "550: (65) if r1 s> 0xffffffff goto pc+167     ; R0=scalar(id=22,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R1=scalar(id=22,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-8=scalar(id=22,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "551: (bc) w1 = w3                     ; R1=0 R3=0",
+          "552: (54) w1 &= 255                   ; R1=0",
+          "553: (16) if w1 == 0x1 goto pc+10     ; R1=0",
+          "554: (56) if w1 != 0x0 goto pc+15     ; R1=0",
+          "555: (a5) if r0 < 0x1000 goto pc+162          ; R0=scalar(id=22,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "556: (18) r1 = 0xffff8998c7fa2730     ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+          "558: (79) r1 = *(u64 *)(r1 +0)        ; R1=scalar()",
+          "559: (57) r1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+          "560: (55) if r1 != 0x0 goto pc+157    ; R1=0",
+          "561: (bc) w1 = w3                     ; R1=0 R3=0",
+          "562: (54) w1 &= 255                   ; R1=0",
+          "563: (56) if w1 != 0x1 goto pc+6      ; R1=0",
+          "570: (7b) *(u64 *)(r10 -152) = r4     ; R4=scalar(id=23) R10=fp0 fp-152=scalar(id=23)",
+          "571: (79) r1 = *(u64 *)(r0 +0)",
+          "R0 invalid mem access 'scalar'",
+          "verification time 590 usec",
+          "stack depth 208",
+          "processed 289 insns (limit 16777216) max_states_per_insn 0 total_states 17 peak_states 17 mark_read 0",
+          ""
+        ]
+      },
+      "stock_context_contract": "prog_type=5; tp_prog_is_valid_access permits the aligned context read but supplies no pointer type for its scalar result"
+    }
+  ],
+  "source_contracts": [
+    {
+      "path": "kprog/x86/README.md",
+      "lines": "81-98"
+    },
+    {
+      "path": "kprog/x86/x86_sim_local_bpf.h",
+      "lines": "616-627"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/trace/bpf_trace.c",
+      "lines": "1455-1473"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/filter.c",
+      "lines": "10098-10101"
+    }
+  ],
+  "frozen_P_instruction": "kprog/docs/user-instruction.md:401-402,449; task prompt and COMMON.md permit verification, freeze x86 P",
+  "scope_accepted_counts": {
+    "tracee": {
+      "before": 0,
+      "after": 0,
+      "total": 2
+    },
+    "bcc": {
+      "before": 0,
+      "after": 0,
+      "total": 1
+    }
+  }
+}
