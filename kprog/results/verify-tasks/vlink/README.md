@@ -340,3 +340,47 @@ Historical logs were summarized first with vlog.py: post-FxkVRC B49 jump complex
 Generation used two workers on CPUs 10-11, each under 6 GiB virtual memory. Raw objects, per-request generation receipts, source audits, patches and logs are retained at `/workspaces/kprog-raw/vlink/pass4-vlink10-20261203/`. An initial runtime-migration script stopped on its fallback-string assertion before editing production source. Its subsequently launched unchanged-source generation was stopped by its own process group; its partial `final-*` output and `generation-final.log` remain retained. Corrected runtime migration generated the complete final sample under `runtime-*`. Every generation remains under its own directory. The landed source and worktree removal were verified.
 
 Exact next step: pass 5 calls and returns. Start from `arm64/micro-prog/generate_micro_sim_proofs.py:return_targets`, `append_indirect` and `append_insn`, x86 `indirect_targets`, `append_indirect` and `append_branch_or_ret`, both ISA headers' whole-word RETURN-tag/callee-frame handling (e844148e79), and function metadata consistency e2acbd78ac. Move the existing representations into the shared stage, delete their old implementations, generate against this session's retained `runtime-x86`/`runtime-arm64` objects and compare before any changed-B load. Pass 5 and both whole-corpus censuses remain open. This completed pass-4 migration has no blocker.
+
+
+## Shared call and return migration; five-pass summary
+
+Production commit: `52be35a0105c07a928e62e85adc6c55461049dc6`. Candidate: `ae0b16cf6470ec010ef635f58486912b693b0311`. Baseline: `e84a846521f37a477ecdd6f0b2dad7fd20c0f2d0`. Verification-tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`. `verifier_shaping.py:X86CallReturnShaping` owns the existing finite indirect-target CFG analysis and branch/call/return rendering. `Arm64CallReturnShaping` owns finite indirect targets, per-return continuations and instruction/call/return rendering. The generators and range renderer call these owners; their former definitions are deleted. `formal/c/VerifierCallShaping.h` holds the original arm64 packed whole-word tags and both ISA native return/call representations, with their previous definitions deleted. The existing recovery-form check follows the moved renderer. Design.md Boundary Rules requires native helper calls, exit/return values, relocations and callee/caller registers to be explicitly represented faithfully in verifier-checkable eBPF.
+
+Seven moved Python method bodies match their originals after reversing ISA/method binding and normalizing docstring indentation. Complete adapter ASTs match after reversing only call routing and removing the new import/instance. Existing shared-stage AST matches after reversing two range-renderer calls. Both original runtime headers reconstruct exactly from their moved source blocks. The existing recovery check passes 156 forms and retains its 24 named exclusions. The first arm64 generation attempt recorded ten Python initialization errors before B emission; moving instance initialization after its import fixed that ordering. These errors and logs remain in the raw directory. Final generation produced 20/20 B, each on attempt 1 with stable recorded source identities. Final twenty bsame comparisons all report `same`. x86 generation used the same x86 code; the subsequent changes update only the arm64 initialization/range-renderer reference and whitespace. Post-landing source hashes match the final source audit.
+
+Named-sample counts (whole-application counts remain the coordinator census):
+
+| ISA | Application | Generated before | Generated after | Same B | Accepted before | Accepted after |
+|---|---|---:|---:|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tracee | 2 | 2 | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 | 0 | 0 |
+| x86 | otel | 1 | 1 | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| x86 | tracee | 1 | 1 | 1 | 1 | 1 |
+
+Retained acceptance totals: x86 8/10 and arm64 8/10. New checker loads: 0. Timing runs: 0. Historical log summaries were read first with vlog.py: post-FxkVRC B49 jump-sequence complexity, 720924 processed; post-EeZd6b B82 jump-sequence complexity, 557091 processed. The original logs report verdict unknown through vlog.py; sample manifests retain their refused labels. Their canonical B is unchanged.
+
+The shared stage now has all five pass owners:
+
+| Pass | Existing representations now owned by the stage | Former copies removed |
+|---|---|---|
+| 1 memory access typing | `memory_map_bindings`, `memory_map_declarations`, `readonly_load_declarations`, `fault_recovered_load`, `memory_access_typing`; `formal/c/VerifierMemoryShaping.h` native recovered-read runtime | ISA backend orchestration, map/readonly rendering, x86 recovery selection and runtime copies |
+| 2 ranges and provenance | `Arm64RangeProvenance`; `verifier_range_shaping.h` scalar-stack/tag, ALU32 and comparison representations; shared LLVM bounds implementation through `memory_access_typing` | Arm64 range analyses and rendering blocks; both ISA scalar-stack and arm64 comparison macro copies |
+| 3 frame allocation | `color_stack_words`, `frame_allocation`, MIR spill packing, dead-address/storage layout | `arm64_abi.color_stack_words`, `x86/whole_word_spills.py`, former adapter backend orchestration |
+| 4 bounded loops and copies | `append_bounded_copy`, `annotated_fixed_count_ops`, MIR loop-exit ordering; `formal/c/VerifierLoopShaping.h` byte copies, REP and libc representations | Arm64 bounded-copy rendering; x86 count analysis; both ISA copy runtime copies |
+| 5 calls and returns | `X86CallReturnShaping`, `Arm64CallReturnShaping`; `formal/c/VerifierCallShaping.h` call/return and packed tag words | Seven generator functions and both ISA call/return runtime blocks |
+
+The arm64 static outlined-copy linkage from e2acbd78ac already moved with pass 4, preserving consistent func_info emission. e844148e79 whole-word tag writes remain in the moved packed-tag runtime and shared scalar-invalidation representation. LLVM bounds transformations remain in the common `x86/packet_bounds_ir.cpp` implementation reached by both architectures. ISA decoding and faithful instruction semantics retain their ISA adapters. The stage changes B's representation; native P, the timing path, trusted service, loader and stock checker retain their code.
+
+Pass-5 production line count: +781/-758, net +23; existing test call +1/-1; freeze authorization +2. Cumulative named migration/integration commits: +2858/-2622, net +236 production lines, with exact commits and exclusions in calls-vlink11-migration-line-counts.json. Receipts, documentation, test paths and freeze rows are excluded from that production total. No test suite or mode is added.
+
+Hooks, whitespace, source audits, twenty canonical B comparisons, recovery forms, landing, push and final source hashes passed. The task worktree was removed by wt.sh. Raw output, original errors, scripts, objects and logs: `/workspaces/kprog-raw/vlink/pass5-vlink11-20261203/`. Two generation workers used CPUs 10-11 with a 6 GiB virtual-memory limit each and a private copy of the existing packet-bounds executable.
+
+Exact next step: the five-pass representation migration is landed. The coordinator continues both per-program censuses on master, records application counts and attributes any changed verdict to its landing commit. Start from `kprog/results/verify-baseline-20261202/{requests.tsv,verdicts.tsv}`, this section's calls-vlink11-comparison.json and retained objects named there. Compare regenerated B with retained B before any new load. The twenty-program sample preserves 16 accepted and 4 refused verdicts; it establishes no whole-corpus gain. Whole-corpus acceptance closure remains open. This completed migration has no blocker.
