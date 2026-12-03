@@ -250,3 +250,33 @@ Historical summaries were read through vlog.py before migration. post-FxkVRC has
 Python syntax, whitespace, source audits, caller audit, commit hooks and all twenty B comparisons passed. Two workers used CPUs 10-11 under a 6 GiB virtual-memory limit each, with a private packet-bounds build. Raw logs, objects, generation receipts, manifests, source identities, audits, scripts and landing output: `/workspaces/kprog-raw/vlink/pass3-frame-vlink7-20261203/`.
 
 Exact next step: inspect master and the landed xframe9/aframe21 receipts before importing any new frame component. Start from `kprog/verifier_shaping.py:color_stack_words`, `frame_allocation`, `automatic`, the pass-3 inventory above and both task receipts. Keep RETURN/MAP_VALUE cohorts and compare newly generated B with retained B before any load. Then continue the shared range/provenance, loop and call/return migrations (passes 2, 4 and 5). This completes migration of the frame components that were on this task's baseline. The full five-pass migration remains open; this completed step has no blocker.
+
+
+## Shared range/provenance analysis migration
+
+Production commit: `6682607a340c2ae91306465eae725097eb60c9e2` (+717/-684 production lines, net +33). Generated candidate: `ea08c89e12a42c0c9b892e2826c3104f7a1a6ab3`. Baseline: `73d76f8ee6b86f9ac58fb46f4e5bb009581516eb`. Verification-tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`. `verifier_shaping.py:Arm64RangeProvenance` owns the four former arm64 range analyses and two ordered rendering blocks: entry/joined SKB headlen provenance, nonnull map-value intervals, halfword slices, high-bit slices across independent loads, W-mask operands and signed/unsigned CSEL comparisons. The generator supplies the existing decoded ISA bindings. Old analysis definitions and rendering blocks are deleted from the generator. Access-range shaping, bounded-copy rendering and comparison shaping keep their original order. The shared LLVM IR range implementation continues to serve x86 and arm64 at `x86/packet_bounds_ir.cpp`.
+
+This follows design.md Boundary Rules: native branches, flags, map and packet accesses are represented faithfully in verifier-checkable eBPF. Four moved analysis ASTs and both rendering-fragment ASTs match the originals after undoing member/ISA bindings and replacing the rendering methods' successful returns with their original loop continues. The adapter contains no old analysis definitions. Syntax, whitespace and hooks passed. The added lines hold the ISA binding and per-function analysis state. Existing analyses and generated statements retain their bodies.
+
+Both rounds generated 20/20 B with zero errors, one attempt per request and fixed source identities. All twenty retained-vlink7-to-baseline comparisons and all twenty baseline-to-candidate comparisons are `same` under bsame.py. The generated objects therefore keep their retained sample verdicts: x86 8/10 and arm64 8/10. New checker loads: 0. Timing runs: 0. The following are named-sample counts; application-wide counts remain the coordinator census.
+
+| ISA | Application | Before generated | After generated | Same B | Before accepted | After accepted |
+|---|---|---:|---:|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tracee | 2 | 2 | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 | 0 | 0 |
+| x86 | otel | 1 | 1 | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| x86 | tracee | 1 | 1 | 1 | 1 | 1 |
+
+Historical refusal summaries: post-nviD7W B4185 scalar access, processed 1039; post-FxkVRC B49 jump sequence complexity, processed 720924; post-4PVpCs B5912 unbounded map-value pointer arithmetic, processed 1129; post-EeZd6b B82 jump sequence complexity, processed 557091. vlog.py reports verdict unknown for these original logs; the retained manifests supply their refused labels. Their B identities remain the same. The log excerpts were not needed for this representation-preserving migration.
+
+Generation used two workers on lab CPUs 10-11 with a 6 GiB virtual-memory limit per process and a private packet-bounds build. Raw objects, generation logs and identities, comparison output, source audit, migration/validation scripts, patch and landing log are retained at `/workspaces/kprog-raw/vlink/pass2-vlink8-20261203/`. Post-landing source bytes match the generated candidate, and wt.sh removed the task worktree. Unrelated shared-tree changes retain their state.
+
+Exact next step: finish the remaining pass-2 runtime representation inventory in `arm64/arm64_sim_local_bpf.h` (scalar stack representatives and invalidation from e1bc8f9c2d; TRUNC32/CMP_BRANCH/CMP_BRANCH_AFTER/CMP_LSR32) and `x86/x86_sim_local_bpf.h` scalar representatives, together with the existing common LLVM range entry in `x86/packet_bounds_ir.cpp`. Start with `verifier_shaping.py:Arm64RangeProvenance`, the original pass-2 inventory above and this session's raw source audit. Move one coherent representation component with its ISA bindings, delete its old implementation, generate the same sample and compare to this session's after objects before any changed-B load. Indirect/call target provenance and bounded-copy/loop components remain with passes 5 and 4. The full five-pass goal and both whole-corpus censuses remain open. This completed analysis/rendering migration has no blocker.
