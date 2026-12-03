@@ -31,7 +31,7 @@ private structure Successor where
   call : CC.Stmt
   tail : CC.Stmt
 
-private def successor : Successor := by
+private noncomputable def successor : Successor := by
   run_tac do
     let original ← Lean.Elab.Term.elabTerm (← `(X86ProducerContextSource.followingCalls)) none
     let sequence ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
