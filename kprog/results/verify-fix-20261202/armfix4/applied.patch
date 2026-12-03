@@ -1,5 +1,5 @@
 diff --git a/kprog/arm64/trusted_specializer.py b/kprog/arm64/trusted_specializer.py
-index ecfc25b2c3..4b4a3ca222 100644
+index ecfc25b2c3..bf92bc9c78 100644
 --- a/kprog/arm64/trusted_specializer.py
 +++ b/kprog/arm64/trusted_specializer.py
 @@ -27,6 +27,7 @@ _SPEC.loader.exec_module(gen)
@@ -10,7 +10,7 @@ index ecfc25b2c3..4b4a3ca222 100644
  
  def b_flags(*, sysroot=None) -> list:
      """The B compile flags shared by generation and the checked native leg."""
-@@ -43,6 +44,34 @@ def b_flags(*, sysroot=None) -> list:
+@@ -43,6 +44,36 @@ def b_flags(*, sysroot=None) -> list:
      return flags
  
  
@@ -37,6 +37,8 @@ index ecfc25b2c3..4b4a3ca222 100644
 +            changes.append(dict(document=index, loop_exit_layout=layout))
 +    ordered.write_text("\n---\n".join(documents))
 +    llc = shutil.which("llc-18") or str(ROOT / "llc-18")
++    if compiler_state is not None:
++        llc = "llc-18"  # Resolved by the host broker.
 +    tool([llc, "-O2", "-march=bpf", "-mcpu=v4", "-bpf-stack-size=4096",
 +          "-start-before=prologepilog", "-filetype=obj", ordered, "-o", obj], obj)
 +    return changes
@@ -45,7 +47,7 @@ index ecfc25b2c3..4b4a3ca222 100644
  def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
                 output_dir: Path, native_link: Path, *, bounds_compiler=None) -> dict:
      """Generate fresh simulator source and objects in the worker job directory."""
-@@ -89,15 +118,11 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+@@ -89,15 +120,11 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
      lowered = source.with_suffix(".bounds.bc")
      run([bounds_compiler or packet_bounds_compiler(), frontend, "-o", lowered,
           "--stack-arena", "union.anon"])
