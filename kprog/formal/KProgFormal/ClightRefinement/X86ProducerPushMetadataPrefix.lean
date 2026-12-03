@@ -1,5 +1,6 @@
 import KProgFormal.ClightRefinement.X86ProducerPushMetadataExecute
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix
 open X86ProducerLayout (ge)
 open X86ProducerHeaderSource (producer)
@@ -17,10 +18,10 @@ structure Result {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
   run : CC.Star (CC.Step2 ge) (.Callstate (.Internal producer) [.Vptr ctxBlock ctxOffset] outer before) ready.trace
     (.State handler X86ProducerPushStackSource.storage (X86ProducerPushStackSource.outerCont (control ready))
       (allocation ready.after).1 (X86ProducerPushMetadataExecute.temps ready (control ready) rsp.after) after)
-  tag_stored : CC.Mem.store .Mint8unsigned rsp.after (ready.sources 12).block 0 (.Vint 0) = some middle
-  pointer_stored : CC.Mem.store CC.Mptr middle (ready.sources 13).block 0 (.Vlong 0) = some after
-  tag_read : CC.Mem.load .Mint8unsigned after (ready.sources 12).block 0 = some (.Vint 0)
-  pointer_read : CC.Mem.load CC.Mptr after (ready.sources 13).block 0 = some (.Vlong 0)
+  tag_stored : CC.Mem.store .Mint64 rsp.after (ready.sources 8).block 0 (.Vlong (X86ProducerPushMetadataClear.clearedWord 0)) = some middle
+  pointer_stored : CC.Mem.store CC.Mptr middle (ready.sources 7).block 0 (.Vlong 0) = some after
+  tag_read : CC.Mem.load .Mint64 after (ready.sources 8).block 0 = some (.Vlong (X86ProducerPushMetadataClear.clearedWord 0))
+  pointer_read : CC.Mem.load CC.Mptr after (ready.sources 7).block 0 = some (.Vlong 0)
   header : ∀ c ofs, CC.Mem.load c after ready.entry.block ofs = CC.Mem.load c rsp.after ready.entry.block ofs
   gprs : ∀ c ofs, CC.Mem.load c after ready.gprs.block ofs = CC.Mem.load c rsp.after ready.gprs.block ofs
   cache : ∀ c ofs, CC.Mem.load c after (ready.sources 1).block ofs = CC.Mem.load c rsp.after (ready.sources 1).block ofs
@@ -42,7 +43,7 @@ theorem from_rsp {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
     (rsp : X86ProducerPushRspPrefix.Result ready) : Nonempty (Result rsp) := by
   obtain ⟨middle,after,tagStored,pointerStored,executed,tagBack,pointerBack,header,gprs,cache,cacheView,ghostView,raw,caller,access,frontier⟩ :=
     X86ProducerPushMetadataExecute.from_rsp rsp (control ready)
-  have run := star_trans rsp.run executed.sound
+  have run := star_trans rsp.run executed
   refine ⟨⟨middle,after,?_,tagStored,pointerStored,tagBack,pointerBack,header,gprs,cache,cacheView,ghostView,
     (header _ _).trans rsp.cells_read,(gprs _ _).trans rsp.rsp_read,(gprs _ _).trans rsp.rsp_tag,
     raw,caller,access,frontier⟩⟩

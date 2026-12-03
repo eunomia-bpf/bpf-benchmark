@@ -1,5 +1,6 @@
 import KProgFormal.ClightRefinement.X86ProducerPushBody
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerEffectiveWidth
 open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler allocation)

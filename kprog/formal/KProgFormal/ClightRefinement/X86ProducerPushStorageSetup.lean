@@ -1,13 +1,14 @@
 import KProgFormal.ClightRefinement.X86ProducerPushStorageSource
 import KProgFormal.ClightRefinement.X86ProducerPushMetadataPrefix
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerPushStorageSetup
 open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler)
 open X86ProducerPushStorageSource
 
-def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'212 (.Vptr cells 0)
-def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'213 (.Vlong X86ProducerPushRspStore.nextRsp)
+def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'232 (.Vptr cells 0)
+def secondTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'233 (.Vlong X86ProducerPushRspStore.nextRsp)
 def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (secondTemps le cells).set X86_program_profile_bpf.___x86_loss_off (.Vlong X86ProducerPushRspStore.nextRsp)
 
 theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (binding cells : CC.Block)
@@ -17,11 +18,11 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (
     InternalRun ge 12 (.State handler X86ProducerPushStackSource.storage k e le memory)
       (.State handler widthCall (widthCont k) e (temps le cells) memory) := by
   have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
-  have cellRead : (firstTemps le cells).get X86_program_profile_bpf._t'212 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
+  have cellRead : (firstTemps le cells).get X86_program_profile_bpf._t'232 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
   have h2 := X86ProducerPushPointerRead.scalar e (firstTemps le cells) memory cells _ _ cellRead rsp
-  have wordRead : (secondTemps le cells).get X86_program_profile_bpf._t'213 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
+  have wordRead : (secondTemps le cells).get X86_program_profile_bpf._t'233 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
   have h3 : CC.doEvalExpr ge e (secondTemps le cells) memory
-      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'213 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) =
+      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'233 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) =
         some (.Vlong X86ProducerPushRspStore.nextRsp) := by
     simp only [CC.doEvalExpr, wordRead]
     rfl
