@@ -1,0 +1,61 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean
+index f3e5729b08..71929d8946 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean
+@@ -4,9 +4,9 @@ namespace KProgFormal.ClightRefinement.X86ProducerPushRspSource
+ open X86ProducerPushBody (handler allocation)
+ open X86ProducerLayout (ge)
+ 
+-def update : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3
+-def stackLoop : CC.Stmt := .Sloop X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_27
+-  X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_28
++noncomputable def update : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3
++noncomputable def stackLoop : CC.Stmt := .Sloop X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_47
++  X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_48
+ 
+ private structure Parts where
+   first : CC.Stmt
+@@ -17,7 +17,7 @@ private structure Parts where
+   currentRead : CC.Expr
+   target : CC.Expr
+   rhs : CC.Expr
+-private def parts : Parts := by
++private noncomputable def parts : Parts := by
+   run_tac do
+     let first ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(update)) none))
+     unless first.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original PUSH RSP first sequence changed"
+@@ -34,22 +34,22 @@ private def parts : Parts := by
+       (← Lean.Meta.mkAppM ``Parts.mk #[first.getAppArgs[0]!, second.getAppArgs[0]!, third.getAppArgs[0]!,
+         third.getAppArgs[1]!,load.getAppArgs[1]!,raw.getAppArgs[1]!,store.getAppArgs[0]!,store.getAppArgs[1]!])
+ 
+-def first : CC.Stmt := parts.first
+-def second : CC.Stmt := parts.second
+-def third : CC.Stmt := parts.third
+-def store : CC.Stmt := parts.store
+-def headerRead : CC.Expr := parts.headerRead
+-def currentRead : CC.Expr := parts.currentRead
+-def target : CC.Expr := parts.target
+-def rhs : CC.Expr := parts.rhs
++noncomputable def first : CC.Stmt := parts.first
++noncomputable def second : CC.Stmt := parts.second
++noncomputable def third : CC.Stmt := parts.third
++noncomputable def store : CC.Stmt := parts.store
++noncomputable def headerRead : CC.Expr := parts.headerRead
++noncomputable def currentRead : CC.Expr := parts.currentRead
++noncomputable def target : CC.Expr := parts.target
++noncomputable def rhs : CC.Expr := parts.rhs
+ 
+ theorem source : update = .Ssequence first (.Ssequence second (.Ssequence third store)) := rfl
+-theorem reads : first = .Sset X86_program_profile_bpf._t'228 headerRead ∧
+-    second = .Sset X86_program_profile_bpf._t'229 headerRead ∧
+-    third = .Sset X86_program_profile_bpf._t'230 currentRead ∧ store = .Sassign target rhs := by
++theorem reads : first = .Sset X86_program_profile_bpf._t'254 headerRead ∧
++    second = .Sset X86_program_profile_bpf._t'255 headerRead ∧
++    third = .Sset X86_program_profile_bpf._t'256 currentRead ∧ store = .Sassign target rhs := by
+   exact ⟨rfl,rfl,rfl,rfl⟩
+ 
+-def control (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
++noncomputable def control (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
+   run_tac Lean.Elab.Tactic.withMainContext do
+     let context ← Lean.getLCtx
+     let arguments ← #[`binding,`k,`memory].mapM fun name => do

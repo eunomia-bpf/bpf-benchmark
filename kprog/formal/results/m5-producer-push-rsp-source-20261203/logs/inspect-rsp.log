@@ -1,0 +1,24 @@
+RSP first statement: CC.Stmt.Sset X86_program_profile_bpf._t'254
+  (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+            (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))).Ederef
+        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+    X86_program_profile_bpf._cells (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+RSP second statement: CC.Stmt.Sset X86_program_profile_bpf._t'255
+  (((CC.Expr.Etempvar X86_program_profile_bpf.___x86_bind
+            (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))).Ederef
+        (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)).Efield
+    X86_program_profile_bpf._cells (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+RSP third statement: CC.Stmt.Sset X86_program_profile_bpf._t'256
+  ((((CC.Expr.Ebinop CC.Binop.Oadd
+                (CC.Expr.Etempvar X86_program_profile_bpf._t'255
+                  (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)))
+                (CC.Expr.Econst_int (CC.Integers.Int.repr 4) CC.tint)
+                (CC.tptr (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr))).Ederef
+            (CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)).Efield
+        X86_program_profile_bpf._value (CC.Ty.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr)).Efield
+    X86_program_profile_bpf._ptr (CC.tptr CC.tvoid))
+Reader following statement: X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3.Ssequence
+  (X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_47.Sloop
+    X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_48)
+Retained stack loop: X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_27.Sloop
+  X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_28

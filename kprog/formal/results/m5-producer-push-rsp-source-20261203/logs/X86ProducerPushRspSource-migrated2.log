@@ -1,0 +1,20 @@
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:50:13: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.22 = ?m.22
+but is expected to have type
+  second = CC.Stmt.Sset X86_program_profile_bpf._t'229 headerRead
+in the application
+  And.intro rfl
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:52:27: warning: Variable name `binding` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _binding
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean:52:62: warning: Variable name `memory` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _memory
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
