@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-03T15:55:56Z",
+  "completed": [
+    "post-L1KxCk",
+    "post-LcbOEZ"
+  ],
+  "ended": {
+    "2512931": [
+      2487114,
+      "bash /workspaces/kprog-raw/xframe12/driver.sh "
+    ],
+    "2512932": [
+      2512931,
+      "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe12/requests.tsv /workspaces/kprog-raw/xframe12/gen /var/tmp/kprog-tmp/xframe12/gen 2 "
+    ],
+    "2487114": [
+      1,
+      "bash /workspaces/kprog-raw/xframe12/driver.sh "
+    ],
+    "2570093": [
+      2569946,
+      "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe12/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe12/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe12/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/xframe12/gen/x86_kvm_corpus_20261201_164031_677736-post-Ne4c5g/cache/.build-dd5215435d5abaf384f91bb60ac3a9b4f6959c5970090be8be408023907604bb-oul04tmj/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/xframe12/gen/x86_kvm_corpus_20261201_164031_677736-post-Ne4c5g/cache/.build-dd5215435d5abaf384f91bb60ac3a9b4f6959c5970090be8be408023907604bb-oul04tmj/generated/trusted_x86.bpf.bounds-input.bc "
+    ],
+    "2572655": [
+      2512932,
+      "python3 /var/tmp/kprog-worktrees/kprog-xframe12/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-PHtzZr/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-PHtzZr/metadata.json /var/tmp/kprog-tmp/xframe12/gen/x86_kvm_corpus_20261201_164031_677736-post-PHtzZr/generated /var/tmp/kprog-worktrees/kprog-xframe12/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe12/gen/x86_kvm_corpus_20261201_164031_677736-post-PHtzZr/cache "
+    ],
+    "2569946": [
+      2512932,
+      "python3 /var/tmp/kprog-worktrees/kprog-xframe12/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-Ne4c5g/generated/request.native.o generic_kprobe_filter_arg /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-Ne4c5g/metadata.json /var/tmp/kprog-tmp/xframe12/gen/x86_kvm_corpus_20261201_164031_677736-post-Ne4c5g/generated /var/tmp/kprog-worktrees/kprog-xframe12/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe12/gen/x86_kvm_corpus_20261201_164031_677736-post-Ne4c5g/cache "
+    ]
+  }
+}
