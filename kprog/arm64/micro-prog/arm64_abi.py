@@ -34,7 +34,7 @@ class State:
     maxima: tuple[int | None, ...]
 
 
-def collect_layout(insns, targets, decode):
+def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None):
     def ri(operand):
         operand = operand.lower()
         if operand in {'sp', 'wsp'}:
@@ -110,12 +110,47 @@ def collect_layout(insns, targets, decode):
     stack_min = stack_max = 0
     payload_slots = set()
     layout_unknown = False
+    copy_reads = []
+    active = None
+    definitions = set()
+
+    def remember_read(location, width):
+        if stack_reads is None or location is False or width < 64:
+            return
+        if isinstance(location, PointerAlternatives):
+            for offset in location.offsets:
+                remember_read(offset, width)
+        elif location is None:
+            stack_reads.add(None)
+            if stack_accesses is not None:
+                stack_accesses[active]["reads"].add(None)
+        elif location % 8 == 0:
+            words = set(range(location, location + width // 8, 8))
+            stack_reads.update(words)
+            if stack_accesses is not None:
+                stack_accesses[active]["reads"].update(words)
+
+    def remember_write(location, width):
+        if stack_accesses is None or location is False or width < 64:
+            return
+        if isinstance(location, PointerAlternatives):
+            words = {p + i for p in location.offsets if p % 8 == 0
+                     for i in range(0, width // 8, 8)}
+        elif location is None:
+            words = {None}
+        else:
+            words = set(range(location, location + width // 8, 8)) if location % 8 == 0 else set()
+            if op.startswith(('str', 'stur', 'stp', 'stnp')):
+                definitions.update(words)
+        stack_accesses[active]['writes'].update(words)
 
     def push(context, addr, state):
         if addr is None:
             return
         if addr not in by_addr:
             raise ValueError(f'ABI CFG target 0x{addr:x} is not an instruction')
+        if stack_accesses is not None and active is not None:
+            stack_accesses[active]["successors"].add(addr)
         key = context, addr
         old = states.get(key)
         merged = state if old is None else joined(old, state)
@@ -125,6 +160,10 @@ def collect_layout(insns, targets, decode):
 
     while queue:
         context, addr = queue.popleft()
+        active = addr
+        definitions = set()
+        if stack_accesses is not None:
+            stack_accesses.setdefault(addr, dict(reads=set(), writes=set(), successors=set()))
         incoming = states[context, addr]
         insn = by_addr[addr]
         op, args = insn.mnemonic, insn.operands
@@ -167,6 +206,10 @@ def collect_layout(insns, targets, decode):
             return location
 
         def load(location, width):
+            read_location = location
+            if location is False and incoming.ghost[ri(raw(mem.base))[0]]:
+                read_location = None
+            remember_read(read_location, width)
             if type(location) is int:
                 return (sum(opaque.get(location+j, 255) << (8*j) for j in range(width//8)),
                         pointers.get(location, False) if width == 64 else False)
@@ -183,6 +226,10 @@ def collect_layout(insns, targets, decode):
 
         def store(location, width, value, pointer=False, may_payload=True):
             nonlocal layout_unknown
+            write_location = location
+            if location is False and incoming.ghost[ri(raw(mem.base))[0]]:
+                write_location = None
+            remember_write(write_location, width)
             if width == 64 and may_payload:
                 base_register = ri(raw(mem.base))[0]
                 if location is False and incoming.ghost[base_register]:
@@ -344,6 +391,9 @@ def collect_layout(insns, targets, decode):
         if type(aliases[31]) is int:
             stack_min = min(stack_min, aliases[31])
             stack_max = max(stack_max, aliases[31])
+        if stack_accesses is not None:
+            record = stack_accesses[active]
+            record['kills'] = definitions if 'kills' not in record else record['kills'] & definitions
         state = State(tuple(bits), tuple(aliases), flags, opaque, pointers, tuple(constants), tuple(ghost), frozenset(ghost_memory),tuple(maxima))
         next_pc = following.get(addr)
         if op in {'bl','blr'} or (op == 'br' and (decode.is_kfunc_symbol(insn.reloc_symbol) or any(k == 'scalar' for k,v in targets.get(addr,())))):
@@ -369,7 +419,7 @@ def collect_layout(insns, targets, decode):
                             source_arg=1 if name=='memcpy' else HELPER_COPY_SOURCES.get(name)
                             if source_arg is not None:
                                 source=incoming.aliases[source_arg]
-                                if source is None:
+                                if source is None and incoming.ghost[source_arg]:
                                     layout_unknown = True
                                 origins = source.offsets if isinstance(source, PointerAlternatives) else {source} if type(source) is int else set()
                                 for origin in origins:
@@ -385,6 +435,23 @@ def collect_layout(insns, targets, decode):
                     # Private copies carry pointer payloads into private storage.
                     # Unknown destinations/lengths retain the complete ghost layout.
                     source_arg = 1 if name == 'memcpy' else HELPER_COPY_SOURCES.get(name)
+                    if effect is not None and source_arg is not None and stack_reads is not None:
+                        source = incoming.aliases[source_arg]
+                        length = incoming.maxima[effect[1]]
+                        if (source is None or source is False) and incoming.ghost[source_arg]:
+                            remember_read(None, 64)
+                        else:
+                            origins = source.offsets if isinstance(source, PointerAlternatives) else {source} if type(source) is int else set()
+                            if origins and length is None:
+                                remember_read(None, 64)
+                            elif length is not None:
+                                copy_reads.extend((addr, origin, origin + length) for origin in origins)
+                        if source is not False or incoming.ghost[source_arg]:
+                            start = incoming.aliases[effect[0]]
+                            if start is False and incoming.ghost[effect[0]]:
+                                start = None
+                            remember_write(None if length is None and start is not False else start,
+                                           64 if length is None else length * 8)
                     if (effect is not None and source_arg is not None and
                             (incoming.aliases[effect[0]] is not False or incoming.ghost[effect[0]])):
                         dst,size = effect
@@ -457,4 +524,68 @@ def collect_layout(insns, targets, decode):
             if op.startswith('b.') or op in {'cbz','cbnz','tbz','tbnz'}:
                 push(context,decode.branch_target(args[-1]),state)
             push(context,next_pc,state)
+    if stack_reads is not None:
+        for pc, start, end in copy_reads:
+            words = {position for position in set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
+                     if start <= position and position + 8 <= end}
+            stack_reads.update(words)
+            if stack_accesses is not None:
+                stack_accesses[pc]['reads'].update(words)
     return stack_min, stack_max, None if layout_unknown else sorted(payload_slots)
+
+
+def color_stack_words(accesses, words):
+    """Share auxiliary cells only when their native values cannot overlap.
+
+    Each possible write conflicts with every value live across that write and
+    with reads in the same instruction, including private memory copies.
+    Unknown aliases use every word. A definition kills a value only at a
+    fixed unconditional store, intersected across all call contexts.
+    """
+    words = sorted(words)
+    bits = {word: 1 << i for i, word in enumerate(words)}
+    full = (1 << len(words)) - 1
+    def mask(locations):
+        return full if None in locations else sum(bits.get(p, 0) for p in locations)
+    reads = {pc: mask(a['reads']) for pc, a in accesses.items()}
+    writes = {pc: mask(a['writes']) for pc, a in accesses.items()}
+    kills = {pc: mask(a['kills']) for pc, a in accesses.items()}
+    before = dict.fromkeys(accesses, 0)
+    after = dict(before)
+    parents = {pc: set() for pc in accesses}
+    for pc, a in accesses.items():
+        for target in a['successors']:
+            parents[target].add(pc)
+    queue = deque(accesses)
+    queued = set(queue)
+    while queue:
+        pc = queue.popleft()
+        queued.remove(pc)
+        live = 0
+        for target in accesses[pc]['successors']:
+            live |= before[target]
+        after[pc] = live
+        incoming = reads[pc] | (live & ~kills[pc])
+        if incoming != before[pc]:
+            before[pc] = incoming
+            for parent in parents[pc] - queued:
+                queue.append(parent)
+                queued.add(parent)
+    neighbors = [0] * len(words)
+    def connect(left, right):
+        while left:
+            bit = left & -left
+            left -= bit
+            neighbors[bit.bit_length()-1] |= right & ~bit
+    for pc in accesses:
+        connect(before[pc], before[pc])
+        connect(writes[pc], after[pc] | reads[pc])
+        connect(after[pc] | reads[pc], writes[pc])
+    colors = {}
+    for i in sorted(range(len(words)), key=lambda i: (-neighbors[i].bit_count(), i)):
+        used = {colors[j] for j in colors if neighbors[i] & (1 << j)}
+        color = 0
+        while color in used:
+            color += 1
+        colors[i] = color
+    return {word: colors[i] for i, word in enumerate(words)}

@@ -304,12 +304,12 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
 /* Packed tag words retain verifier-known bits across field updates. */
 typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
 #define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+7U)&~7U)
-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((volatile arm64_sim_tag_word *)(void *)&__a64_stack_tag[(__u64)(INDEX)&~7ULL])
+#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[(__u64)(INDEX)&~7ULL])
 #define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) \
     do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)(*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&7U)*8U)); } while (0)
 #define ARM64_SIM_L_TAG_GET(INDEX) \
     ({ __u8 __a64_tag_result; ARM64_SIM_L_TAG_GET_INTO(__a64_tag_result, (INDEX)); __a64_tag_result; })
-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&7U)*8U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(255ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&7U)*8U; arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(255ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
 #ifndef ARM64_SIM_STACK_PAYLOAD_WORDS
 #define ARM64_SIM_STACK_PAYLOAD_WORDS KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)
 #endif
@@ -338,18 +338,27 @@ static volatile union {
 #ifdef ARM64_SIM_STACK_POINTER_WORDS
 #define ARM64_SIM_L_STACK_POINTER_NAME_(I) __a64_stack_pointer_##I
 #define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
-#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
+#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) volatile __u64 ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
-#define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) \
-    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(I) = __a64_sv_value;
-#define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) \
-    if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(I);
+#define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
+    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
+#define ARM64_SIM_L_STACK_POINTER_READ_AT(I, CELL) \
+    if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(CELL);
+#ifdef ARM64_SIM_STACK_POINTER_BINDINGS
+#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_SAVE_AT)
+#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_READ_AT)
+#else
+#define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, I)
+#define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) ARM64_SIM_L_STACK_POINTER_READ_AT(I, I)
+#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_SAVE_ONE)
+#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_READ_ONE)
+#endif
 #define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
     do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = (VALUE); \
-         ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_SAVE_ONE) } while (0)
+         ARM64_SIM_L_STACK_POINTER_SAVES() } while (0)
 #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
     do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = 0; \
-         ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_READ_ONE) \
+         ARM64_SIM_L_STACK_POINTER_READS() \
          (OUTPUT) = __a64_sv_value; } while (0)
 #else
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS() \
@@ -2433,12 +2442,17 @@ do { \
 	} while (0)
 
 #if (defined(__bpf__) || defined(__BPF__)) && defined(ARM64_SIM_ENABLE_STACK)
+/* Each byte high bit identifies exactly SAVED_SCALAR. Masked addition
+ * cannot carry into adjacent bytes; expanding that bit clears only the
+ * matching tag. Architectural bytes and representatives remain intact. */
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
     do { _Pragma("unroll") \
-         for (__u32 __a64_sc_i = 0; __a64_sc_i < KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES); ++__a64_sc_i) { \
-             __u8 __a64_sc_tag; ARM64_SIM_L_TAG_GET_INTO(__a64_sc_tag, __a64_sc_i); \
-             if (__a64_sc_tag == ARM64_SIM_STACK_SAVED_SCALAR) \
-                 ARM64_SIM_L_TAG_SET(__a64_sc_i, ARM64_SIM_TAG_SCALAR); \
+         for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
+             arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i); \
+             __u64 __a64_sc_v = *__a64_sc_p; \
+             __u64 __a64_sc_x = __a64_sc_v ^ (0x0101010101010101ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
+             __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7f7f7f7f7f7f7f7fULL) + 0x7f7f7f7f7f7f7f7fULL) | __a64_sc_x | 0x7f7f7f7f7f7f7f7fULL); \
+             *__a64_sc_p = __a64_sc_v & ~(__a64_sc_z | (__a64_sc_z - (__a64_sc_z >> 7))); \
          } } while (0)
 #else
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)

@@ -21,7 +21,7 @@ from generated_arm64_helper_idents import HELPER_IDENTS
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "kprog"))
-from arm64_abi import collect_layout
+from arm64_abi import color_stack_words, collect_layout
 OUT_DIR = Path(__file__).resolve().parent
 MICRO_PROGRAMS = REPO_ROOT / "micro" / "programs"
 STAGE2_PROGRAMS = REPO_ROOT / "kprog" / "test"
@@ -1258,7 +1258,9 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         for index in range(len(insns) - 1)
     }
     targets_by_addr = indirect_targets(all_insns)
-    stack_min, stack_max, payload_offsets = collect_layout(all_insns, targets_by_addr, sys.modules[__name__])
+    stack_reads = set()
+    stack_accesses = {}
+    stack_min, stack_max, payload_offsets = collect_layout(all_insns, targets_by_addr, sys.modules[__name__], stack_reads=stack_reads, stack_accesses=stack_accesses)
     returns_by_addr = return_targets(all_insns, targets_by_addr)
     return_addrs = sorted(next_by_addr[insn.addr] for insn in all_insns
                           if insn.mnemonic in {"bl", "blr"})
@@ -1308,20 +1310,27 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
     if uses_stack:
         stack_bias = ((-min(0, stack_min) + 7) // 8) * 8
         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
+        read_offsets = {i * 8 - stack_bias for i in range((stack_bytes + 7) // 8)
+                        if None in stack_reads or i * 8 - stack_bias in stack_reads}
+        cells = color_stack_words(stack_accesses, read_offsets)
         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
                       "#define ARM64_SIM_STACK_POINTER_WORDS(M) " +
-                      " ".join(f"M({i})" for i in range((stack_bytes + 7) // 8))])
+                      " ".join(f"M({i})" for i in sorted(set(cells.values()))),
+                      "#define ARM64_SIM_STACK_POINTER_BINDINGS(M) " +
+                      " ".join(f"M({(off + stack_bias) // 8},{cell})" for off, cell in cells.items())])
         if payload_offsets is not None:
             # Keep only private stack/outer-return identity payloads. Unknown
             # alias/copy extents use the complete layout from the C header.
-            indexes = [(off + stack_bias) // 8 for off in payload_offsets]
+            indexes = [(off + stack_bias) // 8 for off in payload_offsets
+                       if None in stack_reads or off in stack_reads]
+            present = " || ".join(f"((__u64)(INDEX) == {index}ULL)" for index in indexes) or "0"
             rank = " + ".join(f"((__u64)(INDEX) > {index}ULL)" for index in indexes) or "0ULL"
             lines.extend([
                 f"#define ARM64_SIM_STACK_PAYLOAD_WORDS {max(1, len(indexes))}U",
-                f"#define ARM64_SIM_L_STACK_PAYLOAD_LOAD(INDEX) (__a64_stack_payload[({rank})])",
-                f"#define ARM64_SIM_L_STACK_PAYLOAD_STORE(INDEX, VALUE) do {{ __a64_stack_payload[({rank})] = (VALUE); }} while (0)",
+                f"#define ARM64_SIM_L_STACK_PAYLOAD_LOAD(INDEX) (({present}) ? __a64_stack_payload[({rank})] : 0ULL)",
+                f"#define ARM64_SIM_L_STACK_PAYLOAD_STORE(INDEX, VALUE) do {{ if ({present}) __a64_stack_payload[({rank})] = (VALUE); }} while (0)",
             ])
     if return_addrs:
         lines.append("#define ARM64_SIM_RETURN_CASES \\")
