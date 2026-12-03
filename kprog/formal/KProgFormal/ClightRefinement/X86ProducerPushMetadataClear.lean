@@ -1,74 +1,66 @@
-import KProgFormal.ClightRefinement.X86ProducerPushMetadataClearAddress
+import KProgFormal.ClightRefinement.X86ProducerPushMetadataClearWord
 
+noncomputable section
 namespace KProgFormal.ClightRefinement.X86ProducerPushMetadataClear
 open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler)
-open X86ProducerPushMetadataClearSource
+export X86ProducerPushMetadataClearWord (temps clearedWord)
 
-def tagTemps (le : CC.TempEnv) (tagBlock : CC.Block) (tagOffset : CC.Integers.Ptrofs) : CC.TempEnv :=
-  le.set X86_program_profile_bpf._t'215 (.Vptr tagBlock tagOffset)
-def temps (le : CC.TempEnv) (tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (tagTemps le tagBlock tagOffset).set X86_program_profile_bpf._t'214 (.Vptr pointerBlock pointerOffset)
-
-/-- Both real slot5 stores follow initial current rights. Actual pointer loads,
-all13 original loop/sequence/store transitions, readbacks and frames remain
-part of one source execution; no successful-store premise is supplied. -/
+/-- Writable rights construct both shared-word clearing stores. The original
+nested loops retain numeric-word and null-pointer readbacks and the memory frame. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)
     (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)
-    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
-    (tagReadValue : CC.Mem.load CC.Mptr memory binding 96 = some (.Vptr tagBlock tagOffset))
-    (pointerReadValue : CC.Mem.load CC.Mptr memory binding 104 = some (.Vptr pointerBlock pointerOffset))
+    (word : BitVec 64)
+    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (tagRead : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock tagOffset))
+    (pointerRead : CC.Mem.load CC.Mptr memory binding
+      (CC.Integers.Ptrofs.unsigned (56#64)) = some (.Vptr pointerBlock pointerOffset))
+    (wordRead : CC.Mem.load .Mint64 memory tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) = some (.Vlong word))
     (notHeader : tagBlock ≠ binding) (different : tagBlock ≠ pointerBlock)
-    (tagWritable : CC.Mem.validAccess memory .Mint8unsigned tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) .Writable = true)
-    (pointerWritable : CC.Mem.validAccess memory CC.Mptr pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) .Writable = true) :
+    (tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false)
+    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
+    (tagWritable : CC.Mem.validAccess memory .Mint64 tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) .Writable = true)
+    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) .Writable = true) :
     ∃ middle after,
-    CC.Mem.store .Mint8unsigned memory tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) (.Vint 0) = some middle ∧
-    CC.Mem.store CC.Mptr middle pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong 0) = some after ∧
-    InternalRun ge 13 (.State handler (X86ProducerPushMetadataSource.clear 5) k e le memory)
-      (.State handler .Sskip k e (temps le tagBlock pointerBlock tagOffset pointerOffset) after) ∧
-    CC.Mem.load .Mint8unsigned after tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) = some (.Vint 0) ∧
-    CC.Mem.load CC.Mptr after pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) = some (.Vlong 0) ∧
+    CC.Mem.store .Mint64 memory tagBlock (CC.Integers.Ptrofs.unsigned tagOffset)
+      (.Vlong (clearedWord word)) = some middle ∧
+    CC.Mem.store .Mint64 middle pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong (0#64)) = some after ∧
+    CC.Star (CC.Step2 ge) (.State handler (X86ProducerPushMetadataSource.clear 5) k e le memory) CC.E0
+      (.State handler .Sskip k e (temps le tagBlock pointerBlock tagOffset pointerOffset word) after) ∧
+    CC.Mem.load .Mint64 after tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) =
+      some (.Vlong (clearedWord word)) ∧
+    CC.Mem.load .Mint64 after pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) = some (.Vlong (0#64)) ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧
-    (∀ c b ofs, b ≠ tagBlock → b ≠ pointerBlock → CC.Mem.load c after b ofs = CC.Mem.load c memory b ofs) := by
-  obtain ⟨middle, tagStored⟩ : ∃ middle, CC.Mem.store .Mint8unsigned memory tagBlock
-      (CC.Integers.Ptrofs.unsigned tagOffset) (.Vint 0) = some middle := by
-    simp only [CC.Mem.store, tagWritable, ite_true]
-    exact ⟨_,rfl⟩
-  have nextPermission := (CC.Mem.validAccess_store_eq tagStored CC.Mptr pointerBlock
+    (∀ chunk other offset, other ≠ tagBlock → other ≠ pointerBlock →
+      CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset) := by
+  have firstExists : ∃ middle, CC.Mem.store .Mint64 memory tagBlock
+      (CC.Integers.Ptrofs.unsigned tagOffset) (.Vlong (clearedWord word)) = some middle := by
+    simp only [CC.Mem.store, tagWritable, ite_true]; exact ⟨_, rfl⟩
+  obtain ⟨middle, tagStored⟩ := firstExists
+  have nextPermission := (CC.Mem.validAccess_store_eq tagStored .Mint64 pointerBlock
     (CC.Integers.Ptrofs.unsigned pointerOffset) .Writable).trans pointerWritable
-  obtain ⟨after, pointerStored⟩ : ∃ after, CC.Mem.store CC.Mptr middle pointerBlock
-      (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong 0) = some after := by
-    simp only [CC.Mem.store, nextPermission, ite_true]
-    exact ⟨_,rfl⟩
-  have keptPointer := (CC.Mem.load_store_other tagStored CC.Mptr binding 104 (.inl (Ne.symm notHeader))).trans pointerReadValue
-  have keptBinding : (tagTemps le tagBlock tagOffset).get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
-    simpa +decide [tagTemps, CC.PTree.gso] using bound
-  have h1 := X86ProducerPushMetadataClearAddress.tag_value e le memory binding tagBlock tagOffset bound tagReadValue
-  have h2 := X86ProducerPushMetadataClearAddress.pointer_value e (tagTemps le tagBlock tagOffset) middle binding pointerBlock pointerOffset keptBinding keptPointer
-  dsimp only [tagTemps] at h2
-  have castTag : CC.Cop.semCast (.Vint (CC.Integers.Int.repr 0)) CC.tuint CC.tuchar memory = some (.Vint 0) := rfl
-  have castPointer : CC.Cop.semCast (.Vint (CC.Integers.Int.repr 0)) CC.tint (CC.tptr CC.tvoid) middle = some (.Vlong 0) := rfl
-  have modeTag : CC.accessMode CC.tuchar = .By_value .Mint8unsigned := rfl
-  have modePointer : CC.accessMode (CC.tptr CC.tvoid) = .By_value CC.Mptr := rfl
-  refine ⟨middle,after,tagStored,pointerStored,?_,?_,CC.Mem.load_store_same pointerStored,
+  have secondExists : ∃ after, CC.Mem.store .Mint64 middle pointerBlock
+      (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong (0#64)) = some after := by
+    simp only [CC.Mem.store, nextPermission, ite_true]; exact ⟨_, rfl⟩
+  obtain ⟨after, pointerStored⟩ := secondExists
+  refine ⟨middle, after, tagStored, pointerStored, ?_, ?_, CC.Mem.load_store_same pointerStored,
     (CC.Mem.store_access pointerStored).trans (CC.Mem.store_access tagStored),
-    (CC.Mem.store_nextblock pointerStored).trans (CC.Mem.store_nextblock tagStored),?_⟩
-  · rw [source.1,source.2]
-    apply internalRun_of_steps
-    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, reads.1, reads.2.1, stores.1, stores.2,
-      CC.doEvalExpr, CC.doEvalLvalue, h1, h2, CC.PTree.gss, CC.doAssignLoc, CC.typeof, modeTag, modePointer,
-      castTag, castPointer, CC.Mem.storev, tagStored, pointerStored, tagTemps, temps,
-      CC.E0, CC.Eapp, List.nil_append, true_and]
-  · exact (CC.Mem.load_store_other pointerStored .Mint8unsigned tagBlock _ (.inl different)).trans (CC.Mem.load_store_same tagStored)
-  · intro c b ofs notTag notPointer
-    exact (CC.Mem.load_store_other pointerStored c b ofs (.inl notPointer)).trans
-      (CC.Mem.load_store_other tagStored c b ofs (.inl notTag))
+    (CC.Mem.store_nextblock pointerStored).trans (CC.Mem.store_nextblock tagStored), ?_⟩
+  · exact X86ProducerPushMetadataClearWord.execute_stores handler e le memory middle after k
+      binding tagBlock pointerBlock tagOffset pointerOffset word
+      bindingRead tagRead pointerRead wordRead notHeader tagNonvolatile pointerNonvolatile tagStored pointerStored
+  · exact (CC.Mem.load_store_other pointerStored .Mint64 tagBlock _ (.inl different)).trans
+      (CC.Mem.load_store_same tagStored)
+  · intro chunk other offset notTag notPointer
+    exact (CC.Mem.load_store_other pointerStored chunk other offset (.inl notPointer)).trans
+      (CC.Mem.load_store_other tagStored chunk other offset (.inl notTag))
 
-theorem stable (le : CC.TempEnv) (tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs) :
-    (temps le tagBlock pointerBlock tagOffset pointerOffset).get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind ∧
-    (temps le tagBlock pointerBlock tagOffset pointerOffset).get X86_program_profile_bpf.___x86_sv_index = le.get X86_program_profile_bpf.___x86_sv_index ∧
-    (temps le tagBlock pointerBlock tagOffset pointerOffset).get X86_program_profile_bpf.___x86_sv_width = le.get X86_program_profile_bpf.___x86_sv_width ∧
-    (temps le tagBlock pointerBlock tagOffset pointerOffset).get X86_program_profile_bpf.___x86_l_pp_value = le.get X86_program_profile_bpf.___x86_l_pp_value := by
-  simp +decide [temps, tagTemps, CC.PTree.gso]
+theorem stable (le : CC.TempEnv) (tagBlock pointerBlock : CC.Block)
+    (tagOffset pointerOffset : CC.Integers.Ptrofs) (word : BitVec 64) :
+    (temps le tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind ∧
+    (temps le tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_sv_index = le.get X86_program_profile_bpf.___x86_sv_index ∧
+    (temps le tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_sv_width = le.get X86_program_profile_bpf.___x86_sv_width ∧
+    (temps le tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_l_pp_value = le.get X86_program_profile_bpf.___x86_l_pp_value := by
+  simp +decide [temps, X86ProducerPushMetadataClearWord.wordTemps, CC.PTree.gso]
 
 end KProgFormal.ClightRefinement.X86ProducerPushMetadataClear
