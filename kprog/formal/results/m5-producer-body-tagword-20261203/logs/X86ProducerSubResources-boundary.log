@@ -1,0 +1,94 @@
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:44:33: error: Application type mismatch: The argument
+  i
+has type
+  Fin 24
+but is expected to have type
+  Fin 19
+in the application
+  ready.sources i
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:57:2: error: Tactic `generalize` failed: result is not type correct
+  CC.Mem.load CC.Mptr complete.after ready.entry.block 0 = some (CC.Val.Vptr ready.gprs.block 0) ∧
+      CC.Mem.load CC.Mptr complete.after ready.entry.block 112 = some (CC.Val.Vptr ready.base.block 0) ∧
+        CC.Mem.load CC.Chunk.Mint64 complete.after ready.base.block 0 = some (CC.Val.Vlong ready.stackOutcome.value) ∧
+          CC.Mem.load CC.Mptr complete.after ready.gprs.block 64 = some (CC.Val.Vlong X86ProducerPushRspStore.nextRsp) →
+    CC.Mem.load CC.Mptr (allocation complete.after).snd ready.entry.block 0 = some (CC.Val.Vptr ready.gprs.block 0) ∧
+      CC.Mem.load CC.Mptr (allocation complete.after).snd ready.entry.block 112 =
+          some (CC.Val.Vptr ready.base.block 0) ∧
+        CC.Mem.load CC.Chunk.Mint64 (allocation complete.after).snd ready.base.block 0 =
+            some (CC.Val.Vlong ready.stackOutcome.value) ∧
+          CC.Mem.load CC.Mptr (allocation complete.after).snd ready.gprs.block 64 =
+            some (CC.Val.Vlong X86ProducerPushRspStore.nextRsp)
+
+before : CC.Mem
+ctxBlock : CC.Block
+ctxOffset : CC.Integers.Ptrofs
+outer : CC.Cont
+ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer
+rsp : X86ProducerPushRspPrefix.Result ready
+metadata : X86ProducerPushMetadataPrefix.Result rsp
+cache : X86ProducerPushCachePrefix.Result metadata
+complete : X86ProducerPushComplete.Result cache
+header : X86ProducerEntryReady.HeaderReads ready
+⊢ CC.Mem.load CC.Mptr (allocation complete.after).snd ready.entry.block 0 = some (CC.Val.Vptr ready.gprs.block 0) ∧
+    CC.Mem.load CC.Mptr (allocation complete.after).snd ready.entry.block 112 = some (CC.Val.Vptr ready.base.block 0) ∧
+      CC.Mem.load CC.Chunk.Mint64 (allocation complete.after).snd ready.base.block 0 =
+          some (CC.Val.Vlong ready.stackOutcome.value) ∧
+        CC.Mem.load CC.Mptr (allocation complete.after).snd ready.gprs.block 64 =
+          some (CC.Val.Vlong X86ProducerPushRspStore.nextRsp)
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:71:69: error: Application type mismatch: The argument
+  complete.cache_view.header
+has type
+  CC.Mem.load CC.Mptr complete.after ready.entry.block 8 = some (CC.Val.Vptr (ready.sources (1 : Fin 24)).block 0)
+but is expected to have type
+  CC.Mem.load CC.Mptr complete.after ready.entry.block 8 = some (CC.Val.Vptr (ready.sources (1 : Fin 19)).block 0)
+in the application
+  Eq.trans (FrameBelow.load frame CC.Mptr ready.entry.block 8 (old_local complete ready.entry))
+    complete.cache_view.header
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:72:4: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `KProgFormal.ClightRefinement.X86CallFrameComplete.View.mk` has 5 explicit field, but only 4 were provided
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:74:91: error: Application type mismatch: The argument
+  complete.cache_view.bytes slot lane
+has type
+  complete.after.validAccess CC.Chunk.Mint8unsigned (ready.sources (1 : Fin 24)).block
+      (X86RegisterWriteRspReleaseByteCall.address 0 slot lane).unsigned CC.Permission.Writable =
+    true
+but is expected to have type
+  complete.after.validAccess CC.Chunk.Mint8unsigned (ready.sources (1 : Fin 19)).block
+      (X86RegisterWriteRspReleaseByteCall.address 0 slot lane).unsigned CC.Permission.Writable =
+    true
+in the application
+  Eq.trans
+    (old_access complete.after (ready.sources 1).block (old_local complete (ready.sources 1)) CC.Chunk.Mint8unsigned
+      (X86RegisterWriteRspReleaseByteCall.address 0 slot lane).unsigned CC.Permission.Writable)
+    (complete.cache_view.bytes slot lane)
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:76:91: error: Application type mismatch: The argument
+  complete.cache_view.words slot
+has type
+  complete.after.validAccess CC.Chunk.Mint64 (ready.sources (1 : Fin 24)).block
+      (X86RegisterWriteRspReleaseWord.address 0 slot).unsigned CC.Permission.Writable =
+    true
+but is expected to have type
+  complete.after.validAccess CC.Chunk.Mint64 (ready.sources (1 : Fin 19)).block
+      (X86RegisterWriteRspReleaseWord.address 0 slot).unsigned CC.Permission.Writable =
+    true
+in the application
+  Eq.trans
+    (old_access complete.after (ready.sources 1).block (old_local complete (ready.sources 1)) CC.Chunk.Mint64
+      (X86RegisterWriteRspReleaseWord.address 0 slot).unsigned CC.Permission.Writable)
+    (complete.cache_view.words slot)
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:103:73: error: Application type mismatch: The argument
+  complete.word_read
+has type
+  CC.Mem.load CC.Chunk.Mint64 complete.after (ready.sources (1 : Fin 24)).block 40 =
+    some (CC.Val.Vlong (ready.values 3))
+but is expected to have type
+  CC.Mem.load CC.Chunk.Mint64 complete.after (ready.sources (1 : Fin 19)).block 40 =
+    some (CC.Val.Vlong (ready.values 3))
+in the application
+  Eq.trans (FrameBelow.load frame CC.Chunk.Mint64 (ready.sources 1).block 40 (old_local complete (ready.sources 1)))
+    complete.word_read
+KProgFormal/ClightRefinement/X86ProducerSubResources.lean:90:8: error: (kernel) application type mismatch
+  X86ProducerHeaderSource.localName 1
+argument has type
+  Fin 24
+but function has type
+  Fin 19 → CC.Ident

@@ -1,0 +1,61 @@
+{
+  "proof_commit": "e633f2946f15be70e4283dc83f4c25e13696675b",
+  "sources_and_artifacts": [
+    {
+      "source": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderSource.lean",
+      "sha256": "715e311d2f0d479c5682036d5193b5e27cd1db1faf7cc6965e87e94f71766d6c",
+      "import_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerHeaderSource.olean",
+      "resolved_artifact": "/var/tmp/kprog-tmp/formal30/lean/KProgFormal/ClightRefinement/X86ProducerHeaderSource.olean",
+      "artifact_exists": true
+    },
+    {
+      "source": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean",
+      "sha256": "674b0180758537d5e09c007810e0cf98ea970c014c37939210753402a85a9d50",
+      "import_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerHeaderReady.olean",
+      "resolved_artifact": "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86ProducerHeaderReady.olean",
+      "artifact_exists": true
+    },
+    {
+      "source": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubResources.lean",
+      "sha256": "94061413649f456577f321c53b9bc706870d653d4f0660a5cfb843af84e74582",
+      "import_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerSubResources.olean",
+      "resolved_artifact": "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86ProducerSubResources.olean",
+      "artifact_exists": true
+    },
+    {
+      "source": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean",
+      "sha256": "0f37898c8c343641a04f42c32014e493a3dd5a2f94bd7ea71cbb039162ac9685",
+      "import_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerSubAllocated.olean",
+      "resolved_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerSubAllocated.olean",
+      "artifact_exists": false
+    },
+    {
+      "source": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubReadSite.lean",
+      "sha256": "954071554861d41d3a97641dce5910f30888084caf728e5ed5ea880a88797cd3",
+      "import_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerSubReadSite.olean",
+      "resolved_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerSubReadSite.olean",
+      "artifact_exists": false
+    },
+    {
+      "source": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubReadValue.lean",
+      "sha256": "fab15ba59c18be30f37bef773073b37db37e9db78296332a0e7a3eac42786c46",
+      "import_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86ProducerSubReadValue.olean",
+      "resolved_artifact": "/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86ProducerSubReadValue.olean",
+      "artifact_exists": true
+    },
+    {
+      "source": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameComplete.lean",
+      "sha256": "f9eef8bb0175cb99dde5896c1a06360fe42a50249609fcd969b0cce7ac9aee74",
+      "import_artifact": "/var/tmp/kprog-tmp/formal56/lean/KProgFormal/ClightRefinement/X86CallFrameComplete.olean",
+      "resolved_artifact": "/var/tmp/kprog-tmp/formal29/lean/KProgFormal/ClightRefinement/X86CallFrameComplete.olean",
+      "artifact_exists": true
+    }
+  ],
+  "source_contracts": {
+    "X86ProducerHeaderSource.localName": "Fin 19",
+    "X86ProducerHeaderReady.source_block": "Fin 24",
+    "X86ProducerHeaderReady.preserve": "Fin 24",
+    "X86ProducerSubResources.header": "Fin 24"
+  },
+  "next_step": "Migrate HeaderReady and SubResources to the current 19-entry header and shared-tagword cache View; rebuild dependent providers and finish SubAllocated/SubReadSite before the full dependency scan."
+}

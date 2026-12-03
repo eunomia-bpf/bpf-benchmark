@@ -1,0 +1,38 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean
+index 8916500d58..1a2fe49d00 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean
+@@ -1,6 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerPushDispatch
+ 
+ namespace KProgFormal.ClightRefinement.X86ProducerPushBody
++noncomputable section
+ open X86ProducerLayout (ge)
+ 
+ def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_DISP_PUSH
+@@ -113,4 +114,6 @@ theorem local_storage (memory : CC.Mem) (i : Fin 3) : Nonempty (Local memory i)
+   obtain ⟨fresh, owned, range⟩ := (allocated_local_storage (allocation_valid memory)).1 _ _ binding
+   exact ⟨⟨block, binding, fresh, owned, range⟩⟩
+ 
++end
++
+ end KProgFormal.ClightRefinement.X86ProducerPushBody
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean
+index 9077d156db..be2558a5a6 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean
+@@ -1,6 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerSubDispatch
+ 
+ namespace KProgFormal.ClightRefinement.X86ProducerSubBody
++noncomputable section
+ open X86ProducerLayout (ge)
+ 
+ def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_IMM
+@@ -113,4 +114,6 @@ theorem local_storage (memory : CC.Mem) (i : Fin localCount) : Nonempty (Local m
+   obtain ⟨fresh, owned, range⟩ := (allocated_local_storage (allocation_valid memory)).1 _ _ binding
+   exact ⟨⟨block, binding, fresh, owned, range⟩⟩
+ 
++end
++
+ end KProgFormal.ClightRefinement.X86ProducerSubBody

@@ -1,0 +1,30 @@
+KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean:8:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X86ProducerSubCall.continuation', which is 'noncomputable'
+KProgFormal/ClightRefinement/X86ProducerSubAllocated.lean:46:2: error: Tactic `generalize` failed: result is not type correct
+  (∃ ready rsp metadata cache complete,
+      X86ProducerEntryReady.HeaderReads ready ∧
+        ∀ (i : Fin 24),
+          CC.Mem.load CC.Mptr complete.after ready.entry.block (8 * ↑↑i) =
+            some (CC.Val.Vptr (ready.sources i).block 0)) →
+    ∃ ready rsp metadata cache complete,
+      X86ProducerEntryReady.HeaderReads ready ∧
+        CC.Star (CC.Step2 ge)
+          (CC.State.Callstate (CC.FunDef.Internal producer) [CC.Val.Vptr ctxBlock ctxOffset] outer before) ready.trace
+          (CC.State.State X86ProducerSubBody.handler X86ProducerSubBody.handler.fn_body
+            (X86ProducerSubBody.continuation ready.entry.block (caller ready) complete.after)
+            (X86ProducerSubBody.allocation complete.after).fst (X86ProducerSubBody.initialTemps ready.entry.block)
+            (X86ProducerSubBody.allocation complete.after).snd)
+
+before : CC.Mem
+ctxBlock : CC.Block
+ctxOffset : CC.Integers.Ptrofs
+outer : CC.Cont
+inputs6 : X86ProducerRaxPrefix.Inputs before
+inputs1 : X86ProducerStackBaseProvider.Inputs before
+⊢ ∃ ready rsp metadata cache complete,
+    X86ProducerEntryReady.HeaderReads ready ∧
+      CC.Star (CC.Step2 ge)
+        (CC.State.Callstate (CC.FunDef.Internal producer) [CC.Val.Vptr ctxBlock ctxOffset] outer before) ready.trace
+        (CC.State.State X86ProducerSubBody.handler X86ProducerSubBody.handler.fn_body
+          (X86ProducerSubBody.continuation ready.entry.block (caller ready) complete.after)
+          (X86ProducerSubBody.allocation complete.after).fst (X86ProducerSubBody.initialTemps ready.entry.block)
+          (X86ProducerSubBody.allocation complete.after).snd)

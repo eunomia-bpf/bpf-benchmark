@@ -1,0 +1,24 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean
+index 8916500d58..e40acfc022 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushBody.lean
+@@ -1,6 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerPushDispatch
+ 
+ namespace KProgFormal.ClightRefinement.X86ProducerPushBody
++noncomputable section
+ open X86ProducerLayout (ge)
+ 
+ def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_DISP_PUSH
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean
+index 9077d156db..40495ec7c8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubBody.lean
+@@ -1,6 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerSubDispatch
+ 
+ namespace KProgFormal.ClightRefinement.X86ProducerSubBody
++noncomputable section
+ open X86ProducerLayout (ge)
+ 
+ def handler : CC.Function := X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_IMM
