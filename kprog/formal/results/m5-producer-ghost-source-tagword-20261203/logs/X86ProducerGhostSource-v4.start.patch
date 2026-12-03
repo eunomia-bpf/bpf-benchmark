@@ -1,0 +1,65 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiSource.lean
+index 1775832d9e..a42369a0d3 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerAbiSource.lean
+@@ -1,6 +1,7 @@
+ import KProgFormal.ClightRefinement.X86ProducerEntry
+ import KProgFormal.ClightRefinement.X86ProducerLayout
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerAbiSource
+ open X86ProducerHeaderSource (producer)
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean
+index 1379279861..5f0d078e63 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean
+@@ -1,14 +1,24 @@
+ import KProgFormal.ClightRefinement.X86ProducerAbiInitialize
+ 
++noncomputable section
+ namespace KProgFormal.ClightRefinement.X86ProducerGhostSource
+ open X86ProducerHeaderSource (producer)
+ 
+-def row (i : Fin 12) : Fin 24 := ⟨i.val + 2, by omega⟩
+-def assignment (i : Fin 12) : CC.Stmt := .Sassign
+-  (.Evar (X86ProducerHeaderSource.localName (row i)) (X86ProducerHeaderSource.localType (row i)))
+-  (.Econst_int (CC.Integers.Int.repr 0) CC.tint)
+-def chunk (i : Fin 12) : CC.Chunk := if i.val % 2 = 0 then .Mint8unsigned else CC.Mptr
+-def value (i : Fin 12) : CC.Val := if i.val % 2 = 0 then .Vint 0 else .Vlong 0
++def row (i : Fin 7) : Fin 19 := if i.val = 0 then 8 else ⟨i.val + 1, by omega⟩
++def storeType (i : Fin 7) : CC.Ty :=
++  if i.val = 0 then CC.tvolatile CC.tulong else CC.tvolatile (CC.tptr CC.tvoid)
++def address (i : Fin 7) : CC.Expr :=
++  if i.val = 0 then .Eaddrof
++    (.Ederef (.Ebinop .Oadd
++      (.Evar (X86ProducerHeaderSource.localName (row i)) (X86ProducerHeaderSource.localType (row i)))
++      (.Econst_int 0 CC.tint) (CC.tptr (storeType i))) (storeType i)) (CC.tptr (storeType i))
++  else .Eaddrof
++    (.Evar (X86ProducerHeaderSource.localName (row i)) (X86ProducerHeaderSource.localType (row i)))
++    (CC.tptr (storeType i))
++def assignment (i : Fin 7) : CC.Stmt := .Sbuiltin none (.EF_vstore .Mint64)
++  [CC.tptr (storeType i), storeType i] [address i, .Econst_int 0 CC.tint]
++def chunk (_i : Fin 7) : CC.Chunk := .Mint64
++def value (_i : Fin 7) : CC.Val := .Vlong 0
+ 
+ private def suffix (source : Lean.Syntax) (count : Nat) : Lean.Elab.Tactic.TacticM Unit := do
+   let mut body ← Lean.Elab.Term.elabTerm source none
+@@ -22,7 +32,7 @@ def ghostStart : CC.Stmt := by
+   run_tac suffix (← `(X86ProducerAbiSource.afterAbi)) 2
+ 
+ def afterGhosts : CC.Stmt := by
+-  run_tac suffix (← `(ghostStart)) 12
++  run_tac suffix (← `(ghostStart)) 7
+ 
+ def beforeProvider : CC.Stmt := by
+   run_tac suffix (← `(afterGhosts)) 3
+@@ -35,7 +45,7 @@ def finalTemps (le : CC.TempEnv) : CC.TempEnv :=
+     X86_program_profile_bpf.___x86_sim_helper_ctx (.Vlong 0)).set
+     X86_program_profile_bpf.___x86_sim_helper_abi_base (.Vlong 0)
+ 
+-/-- All twelve ghost initializations retain their original typed local targets. -/
++/-- The shared tag word and six pointers retain their original volatile stores. -/
+ theorem source_ghosts : ghostStart = (List.ofFn assignment).foldr CC.Stmt.Ssequence afterGhosts := by rfl
+ 
+ /-- The genuine two context-temporary assignments precede the ghost writes. -/

@@ -1,0 +1,160 @@
+{
+  "before_head": "8057f7356d2db4a8a41edbfcddecb10fa30836e2",
+  "proof_commit": "c2931fbfd621617ef6d635243138580247b91d3a",
+  "production_commit": null,
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_lines": {
+    "added": 19,
+    "removed": 8
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations; not full-build counts",
+  "compiler_receipts": {
+    "X86ProducerAbiSource": {
+      "start_head": "8057f7356d2db4a8a41edbfcddecb10fa30836e2",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerAbiSource.lean": "b09c1c02eef51ba21c0e823b81fa0b8cc3ea758dd0b077f93436887b98c59e69"
+      },
+      "source_patch_sha256": "a53801ee6b5cc7068dea9fb84681e7d84e83316c392a29582b37f91131e8cf2c",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        "/var/tmp/kprog-tmp/formal37/lean/KProgFormal/ClightRefinement/X86ProducerAbiSource.olean",
+        "KProgFormal/ClightRefinement/X86ProducerAbiSource.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1812073,
+      "memory_cutoff": false,
+      "seconds": 4.91522216796875,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "8057f7356d2db4a8a41edbfcddecb10fa30836e2"
+    },
+    "X86ProducerGhostSource": {
+      "start_head": "8057f7356d2db4a8a41edbfcddecb10fa30836e2",
+      "source_hashes": {
+        "KProgFormal/ClightRefinement/X86ProducerGhostSource.lean": "2ff95de5db6b0bc32a841b27f73eb7360f741b4ba691623dd96c013ed14fb1d0"
+      },
+      "source_patch_sha256": "a53801ee6b5cc7068dea9fb84681e7d84e83316c392a29582b37f91131e8cf2c",
+      "command": [
+        "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+        "-o",
+        "/var/tmp/kprog-tmp/formal37/lean/KProgFormal/ClightRefinement/X86ProducerGhostSource.olean",
+        "KProgFormal/ClightRefinement/X86ProducerGhostSource.lean"
+      ],
+      "exit": 0,
+      "peak_pss_kib": 1816232,
+      "memory_cutoff": false,
+      "seconds": 4.142218589782715,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_kind": "summed process PSS",
+      "memory_limit_gib": 8,
+      "head": "8057f7356d2db4a8a41edbfcddecb10fa30836e2"
+    }
+  },
+  "queries": {
+    "start_head": "30c8c18ab155edf5f7f0ca972eb10c1299347413",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal37/PublicQueries.lean": "608318904669d9cc1ad2bf9a012c2063139f1199eb451c0347be1718a239d026"
+    },
+    "source_patch_sha256": "a53801ee6b5cc7068dea9fb84681e7d84e83316c392a29582b37f91131e8cf2c",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal37/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1787990,
+    "memory_cutoff": false,
+    "seconds": 2.919506311416626,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "30c8c18ab155edf5f7f0ca972eb10c1299347413"
+  },
+  "closure_query_count": 16,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "completed_step": "seven-store producer ghost source cut",
+  "complete_task": false,
+  "next": "Start with kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostStore.lean: change Locals, type/size/name facts and write from Fin 12 assignments to the Fin 7 source rows (row 0 maps to source row 8; rows 1..6 map to source rows 2..7), all Mint64/Vlong zero. Use CC.Step.builtin and CC.VolatileStoreSem for the actual EF_vstore, preserving readbacks, separate-block frames, permissions and frontier. Account for the nonvolatile allocated-block premise from the real source environment. Then migrate X86ProducerGhostInitialize.lean: seven stores take 21 transitions and setup takes 36 (6+21+9). Derive the numeric Mint64 read at source row 8, carry it through provider/setup to HeaderViews/HeaderComplete, migrate downstream drafts, run the full dependency scan and retained 1,317-query suite. Pointer-valued unsigned-long ADD stays at its imported boundary.",
+  "boundary": "X86ProducerGhostStore and X86ProducerGhostInitialize retain their old twelve-row contracts and have not been compiled in this step. The numeric tag-word read is not yet derived. Full dependency compilation and the 1,317-query suite remain pending.",
+  "external_blockers": [],
+  "build_overlay": "/var/tmp/kprog-tmp/formal37/lean",
+  "prerequisite_artifacts": "formal36 prerequisite overlay, AbiSource and GhostSource freshly compiled; no full dependency scan",
+  "failed_attempts": "Source-v1 missing overlay module; Source-v2 stale ABI source constants; AbiSource-v3 requires noncomputable source definitions",
+  "diff_review": "two proof modules, +19/-8; exact seven original volatile builtins; source context cuts preserved; no new axiom or production change"
+}
