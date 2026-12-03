@@ -1330,6 +1330,122 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                     f"\tgoto {label(insn.addr + 4)};",
                 ])
                 continue
+            # Keep a native W mask as the scalar operand of its next ADD.
+            # This retains the mask's nonnegative range at memory-call sites.
+            if (insn.mnemonic == 'and' and len(insn.operands) == 3
+                    and insn.operands[0].startswith('w') and insn.operands[2].startswith('#')
+                    and index + 1 < len(insns)):
+                following = insns[index + 1]
+                if (following.mnemonic == 'add' and len(following.operands) == 3
+                        and following.operands[2].startswith('x')
+                        and reg_const(following.operands[2]) == reg_const(insn.operands[0])
+                        and following.addr == insn.addr + 4):
+                    append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
+                                targets_by_addr.get(insn.addr), rodata_idents, reloc_idents)
+                    lines.extend(['    {',
+                                  f'        __u64 __a64_masked_offset = ARM64_SIM_L_READ_REG({reg_const(insn.operands[0])});',
+                                  '        asm volatile("" : "+r"(__a64_masked_offset));',
+                                  f'        ARM64_SIM_L_WRITE_REG_WIDTH({reg_const(insn.operands[0])}, __a64_masked_offset, ARM64_WIDTH_32);',
+                                  '    }'])
+                    continue
+            # MOV and fixed SP stores leave NZCV and the compared register
+            # unchanged. Keep a following W CSEL's comparison on that value.
+            if (insn.mnemonic == 'csel' and len(insn.operands) == 4
+                    and all(r.startswith('w') for r in insn.operands[:3])
+                    and insn.operands[3] in {'cc', 'lo', 'cs', 'hs'}):
+                start = index - 1
+                while start >= 0 and insns[start].mnemonic in {'mov', 'stp'}:
+                    start -= 1
+                compare = insns[start] if start >= 0 else None
+                middle = insns[start + 1:index]
+                if (compare is not None and compare.mnemonic == 'cmp'
+                        and len(compare.operands) == 2 and compare.operands[0].startswith('w')
+                        and compare.operands[1].startswith('#')
+                        and all(i.addr not in incoming for i in insns[start + 1:index + 1])
+                        and all(i.addr == compare.addr + 4 * (j + 1)
+                                for j, i in enumerate(insns[start + 1:index + 1]))
+                        and all((i.mnemonic == 'mov' and reg_const(i.operands[0]) != reg_const(compare.operands[0]))
+                                or (i.mnemonic == 'stp' and len(i.operands) == 3
+                                    and i.operands[2].startswith('[sp') and i.operands[2].endswith(']'))
+                                for i in middle)):
+                    dst, src, other, cond = insn.operands
+                    compared = reg_const(compare.operands[0])
+                    first = '__a64_select_input' if reg_const(src) == compared else f'(__u32)ARM64_SIM_L_READ_REG({reg_const(src)})'
+                    second = '__a64_select_input' if reg_const(other) == compared else f'(__u32)ARM64_SIM_L_READ_REG({reg_const(other)})'
+                    operator = '<' if cond in {'cc', 'lo'} else '>='
+                    bound = parse_imm(compare.operands[1])
+                    if 0 <= bound < (1 << 32):
+                        lines.extend([f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)} */',
+                                      '\t{',
+                                      f'\t\t__u64 __a64_select_input = (__u32)ARM64_SIM_L_READ_REG({compared});',
+                                      '\t\tasm volatile("" : "+r"(__a64_select_input));',
+                                      '\t\t__u64 __a64_select_value;',
+                                      f'\t\tif (__a64_select_input {operator} {bound}U) {{',
+                                      f'\t\t\t__a64_select_value = {first};',
+                                      '\t\t} else {',
+                                      f'\t\t\t__a64_select_value = {second};',
+                                      '\t\t}',
+                                      f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg_const(dst)}, __a64_select_value, ARM64_WIDTH_32);',
+                                      '\t}'])
+                        continue
+            # A zero-based unit-stride byte copy reaches equality before
+            # its counter can exceed the fixed W bound. Expose that bound.
+            window = insns[index - 2:index + 8] if index >= 2 else []
+            if ([i.mnemonic for i in window] ==
+                    ['mov', 'sub', 'cmp', 'b.eq', 'add', 'ldrb', 'tst', 'strb', 'mov', 'b.ne']
+                    and [len(i.operands) for i in window] == [2, 3, 2, 1, 3, 2, 2, 2, 2, 1]):
+                init, limit, compare, branch, step, load, test, store, advance, back = window
+                bound, counter = compare.operands
+                next_reg, byte = step.operands[0], load.operands[0]
+                if (all(r.startswith('x') for r in (bound, counter, next_reg))
+                        and limit.operands[0].startswith('w')
+                        and reg_const(limit.operands[0]) == reg_const(bound)
+                        and limit.operands[2].startswith('#') and parse_imm(limit.operands[2]) == 1
+                        and init.operands == (counter, 'xzr')
+                        and step.operands[1] == counter and step.operands[2].startswith('#')
+                        and parse_imm(step.operands[2]) == 1
+                        and test.operands[0] == byte and store.operands[0] == byte
+                        and load.operands[1].endswith(', ' + counter + ']')
+                        and store.operands[1].endswith(', ' + counter + ']')
+                        and advance.operands == (counter, next_reg)
+                        and len({reg_const(r) for r in (bound, counter, next_reg, byte)}) == 4
+                        and branch_target(back.operands[0]) == compare.addr
+                        and branch_target(branch.operands[0]) not in {i.addr for i in window}
+                        and headlen_incoming.get(compare.addr) == {back.addr}
+                        and all(i.addr not in incoming for i in window[1:] if i is not compare)
+                        and all(i.addr == init.addr + 4 * j for j, i in enumerate(window))):
+                    if (test.operands[1].startswith('#') and parse_imm(test.operands[1]) == 255
+                            and back.addr + 4 in all_addrs
+                            and all(reg_const(split_operands(i.operands[1][1:-1])[0]) not in
+                                    {reg_const(r) for r in (counter, next_reg, byte)}
+                                    for i in (load, store))):
+                        src_base = split_operands(load.operands[1][1:-1])[0]
+                        dst_base = split_operands(store.operands[1][1:-1])[0]
+                        lines.extend(['    {', '        int __a64_copy_handled;',
+                                      '        __u64 __a64_copy_result;',
+                                      f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {reg_const(bound)}, {reg_const(src_base)}, {reg_const(dst_base)});',
+                                      '        if (__a64_copy_handled) {',
+                                      '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
+                                      '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+                                      f'            ARM64_SIM_L_WRITE_REG_WIDTH({reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                                      '            if (__a64_copy_count) {',
+                                      f'                ARM64_SIM_L_WRITE_REG_WIDTH({reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+                                      f'                ARM64_SIM_L_WRITE_REG_WIDTH({reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
+                                      '                if (!__a64_copy_byte) {',
+                                      f'                    ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+                                      f'                    goto {label(back.addr + 4)};',
+                                      '                }', '            }',
+                                      f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({reg_const(bound)}), __a64_copy_count, ARM64_WIDTH_64);',
+                                      f'            goto {label(branch_target(branch.operands[0]))};',
+                                      '        }', '    }'])
+                    lines.extend([f'{label(branch.addr)}:', '    {',
+                                  f'        __u64 __a64_copy_bound = ARM64_SIM_L_READ_REG({reg_const(bound)});',
+                                  f'        __u64 __a64_copy_index = ARM64_SIM_L_READ_REG({reg_const(counter)});',
+                                  '        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_bound, __a64_copy_index, ARM64_WIDTH_64);',
+                                  f'        if (__a64_copy_index >= __a64_copy_bound) goto {label(branch_target(branch.operands[0]))};',
+                                  '    }'])
+                    fused.add(branch.addr)
+                    continue
             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
                 branch = insns[index + 1]
                 # Power-of-two CS bounds retain the existing flag lowering:

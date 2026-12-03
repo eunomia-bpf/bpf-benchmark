@@ -202,6 +202,50 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
  * Hosts may supply a dynamic choice to exercise both outcomes explicitly.
  */
 #ifndef ARM64_SIM_L_READ_FAULT
+#if defined(__bpf__) || defined(__BPF__)
+struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+/* The caller proves the length contract and the checker checks the complete
+ * destination extent. Each byte retains its independent native fault choice. */
+__attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+    struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+    __u64 source, __u64 bound)
+{
+    __u32 limit = (__u32)bound & 4095U;
+    __u32 index = 0;
+    __u8 value = 0;
+    while (index < limit) {
+        __u64 address = source + index;
+        if (address < 4096ULL || ARM64_SIM_L_UNSPECIFIED())
+            value = 0;
+        else
+            bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
+        dest->byte[index++] = value;
+        if (!value) break;
+    }
+    return ((__u64)index << 8) | value;
+}
+#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+    do { \
+        __u8 __a64_copy_stag, __a64_copy_dtag; \
+        ARM64_SIM_L_REG_TAG_INTO(__a64_copy_stag, (SOURCE)); \
+        ARM64_SIM_L_REG_TAG_INTO(__a64_copy_dtag, (DEST)); \
+        __u64 __a64_copy_limit = ARM64_SIM_L_READ_REG(BOUND); \
+        int __a64_copy_contract = __a64_copy_limit <= 4095ULL && \
+            __a64_copy_stag == ARM64_SIM_TAG_SCALAR && __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
+        (HANDLED) = 0; \
+        if (__builtin_constant_p(__a64_copy_contract) && __a64_copy_contract) { \
+            void *__a64_copy_dest; __u64 __a64_copy_source; \
+            ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
+            ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
+            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit); \
+            asm volatile("" : "+r"(RESULT)); \
+            (HANDLED) = 1; \
+        } \
+    } while (0)
+#else
+#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+    do { (HANDLED) = 0; } while (0)
+#endif
 #define ARM64_SIM_L_READ_FAULT_INTO(OUTPUT, BASE, INDEX, AUX, IMM) \
     do { \
         int __a64_fault_result = 0; \
@@ -232,6 +276,8 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
        ARM64_SIM_L_READ_FAULT_INTO(__a64_fault_observation, (BASE), (INDEX), (AUX), (IMM)); \
        __a64_fault_observation; })
 #else
+#define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+    do { (HANDLED) = 0; } while (0)
 #define ARM64_SIM_L_READ_FAULT_INTO(OUTPUT, BASE, INDEX, AUX, IMM) \
     do { (OUTPUT) = ARM64_SIM_L_READ_FAULT((BASE), (INDEX), (AUX), (IMM)); } while (0)
 #endif
@@ -1447,7 +1493,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
  * slot avoids adding an eight-byte callee frame to tail-call programs. Typed
  * stack/context/packet/map accesses and relocation-pointer loads stay direct. */
 #if defined(__bpf__) || defined(__BPF__)
-static __attribute__((noinline)) __u64
+static __always_inline __u64
 arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
                             __s64 displacement, __u8 width)
 {
@@ -2900,6 +2946,14 @@ do { \
 		goto LABEL;                                                \
 	} while (0)
 
+/* Preserve the native conditional backedge with its exit as fallthrough. */
+#if defined(__bpf__) || defined(__BPF__)
+#define ARM64_SIM_A64_JCC_BACKWARD(COND, LABEL, ID) \
+    do { \
+        asm goto("if %0 != 0 goto %l1" \
+                 : : "r"((__u64)!!ARM64_SIM_L_EVAL_COND(COND)) : : LABEL); \
+    } while (0)
+#else
 #define ARM64_SIM_A64_JCC_BACKWARD(COND, LABEL, ID)                         \
 	do {                                                               \
 		if (!ARM64_SIM_L_EVAL_COND(COND)) {                       \
@@ -2909,6 +2963,8 @@ do { \
 ARM64_SIM_CONCAT(__a64_sim_jcc_fallthrough_, ID):                            \
 		;                                                          \
 	} while (0)
+
+#endif
 
 #define ARM64_SIM_A64_JCC_IMPL(COND, CURRENT, TARGET, LABEL, ID)            \
 	do {                                                               \
