@@ -147,3 +147,35 @@ There were zero new stock-verifier loads. Accepted/refused counts remain the cen
 The remaining IR extraction has a concrete source-identity dependency: `trusted_service.py:source_identities` explicitly names `kprog/x86/packet_bounds_ir.cpp`; its globs include `kprog/*.py` and ISA headers but omit a common top-level C++ header or source. Moving the C++ implementation to a new shared file therefore requires that file in the manifest, and the task explicitly keeps `trusted_service.py` unchanged. `tools/freeze-check` also classifies that service file as a timing path which accepts deletions only. This step uses the already manifested Python module and leaves the C++ implementation at its existing source path.
 
 Next: resolve that source-manifest boundary before extracting the IR memory implementation; start from `trusted_service.py:source_identities`, `x86/packet_bounds_ir.cpp:50` and this inventory's pass-1 rows. Then move the existing IR memory operations with the old copies deleted, incorporate xexload2's fault-recovery lowering once it lands, and use a fresh twenty-request comparison. The full five-pass migration remains open.
+
+
+## Pass 1 continuation: shared IR memory typing implementation
+
+Production commit: `70a2f4165d1b44d40a0265cc9c41ac1b7467131b`. Generated candidate: `48cba4a38f796ea66917372c5f9889c849fc9022`. Baseline source: `5739cefd1a999ac39414e20bda520ae816fba857`. Verification-tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`; its source is unchanged in this step.
+
+The manifested `x86/packet_bounds_ir.cpp` now has an explicit `verifier_shaping::shape_program` entry shared by both ISA adapters. Six existing memory-typing operations are together in `verifier_shaping::memory_access_typing`: map extern debug identities, empty compiler memory barriers, helper memory contracts, map lookup sign predicates, TC context stores and constant context loads. Their former scattered definitions are removed. `context_origin` moves with the context-load implementation. All transformation bodies, compiler arguments and operation order are preserved. The source audit reverses only function relocation, namespace qualification and the stage entry extraction and obtains the original source byte for byte. The IR source retains its existing source-manifest identity.
+
+Both rounds generated 20/20 B with zero errors and attempt 1 for every request. All executable sections, relocations, symbols, map data and BTF.ext are byte-identical in all twenty pairs. Each complete ELF pair is equal after normalizing the same-length `/.build-<64 hex>-<8 temporary characters>/` source-cache path component in nonexecuting metadata. Original ELF bytes, hashes and per-request gen.json remain in the raw directory. The comparison records the changed sections and the native-link/packet-bounds hashes for both rounds.
+
+| ISA | Application | Before generated | After generated | Identical B |
+|---|---|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 |
+| arm64 | tetragon | 1 | 1 | 1 |
+| arm64 | tracee | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 |
+| x86 | otel | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 |
+| x86 | tracee | 1 | 1 | 1 |
+
+There were zero new stock-verifier loads: every sample B retained its executable representation. The table reports generation and byte parity; application-wide acceptance/refusal counts remain attributed to the coordinator's census. The retained baseline summaries were read first with vlog.py: post-FxkVRC refused at B49 after 720924 processed instructions (jump complexity), and post-nviD7W refused at B7749 after 1840 processed instructions (scalar memory access). They were not loaded again.
+
+The task used two generation workers with a 3 GiB virtual-memory ceiling per process, initially on CPUs 8-9 and then 10-11. The candidate IR tool was built inside the task worktree. The C++ build, source-preservation audit, ELF comparison and git diff --check passed. Production change: +239/-223 lines, net +16, including relocation of the existing implementations; no test code or configuration was added. Raw output: `/workspaces/kprog-raw/vlink/pass1-ir-20261203/`.
+
+The xexload2 candidate `99d6c2d09f` was not on master when this migration was generated. Its native fault-recovery MOV-read lowering remains in its existing task and is not incorporated in this commit. Its batch generation and one-time loads continue separately.
+
+Next: incorporate xexload2's landed recoverable-read lowering into pass 1, starting from its task receipt, `kprog/x86/micro-prog/generate_micro_sim_proofs.py` and `kprog/x86/x86_sim_inline.h`, then migrate the existing private-cell/frame logic into pass 3 using the RETURN/MAP_VALUE cohorts. Start from `kprog/verifier_shaping.py`, `kprog/x86/packet_bounds_ir.cpp:1078`, the pass-1 and pass-3 inventory above, and `kprog/results/verify-tasks/xexload2/README.md`. Passes 2, 4 and 5 and the complete five-pass census remain open. This completed source-organization step has no runtime blocker.
