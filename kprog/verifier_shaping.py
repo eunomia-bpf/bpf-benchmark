@@ -936,6 +936,9 @@ class Arm64RangeProvenance:
                     if any(a in {'sp', 'wsp'} for a in i.operands[:1]) and i.mnemonic not in {'cmp', 'cmn'}:
                         return False
                     memory = any(a.startswith('[') for a in i.operands)
+                    if memory:
+                        m = isa.parse_mem(i.operands, next(n for n, a in enumerate(i.operands) if a.startswith('[')))
+                        if m.base == 'ARM64_SP' and m.flags: return False
                     if not memory or i.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
                                                       'ldur', 'ldurb', 'ldurh', 'ldursb', 'ldursh', 'ldursw', 'ldp'}: return fact
                     if i.mnemonic not in {'str', 'strb', 'strh', 'stur', 'sturb', 'sturh', 'stp'}: return False
