@@ -7,12 +7,12 @@ open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
 open X86ProducerSubSignSetup (certificate signCall)
 
-def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def continuation (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) : CC.Cont :=
   .Kcall (some X86ProducerSubSignSetup.resultName) handler (allocation memory).1
     (certificate binding k memory lhs cfBlock word).output (certificate binding k memory lhs cfBlock word).continuation
 
-def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
+noncomputable def temps (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (lhs : BitVec 64)
     (cfBlock : CC.Block) (word : BitVec 64) : CC.TempEnv :=
   (certificate binding k memory lhs cfBlock word).output.set X86ProducerSubSignSetup.resultName (.Vlong (0x8000000000000000#64))
 
