@@ -65,7 +65,7 @@ class MemoryPipeline:
                 command[1:1] = ['-x', 'ir']
             elif command[0] == 'llc-18':
                 command[1:1] = ['-x=mir']
-            elif command[1] == str(worker.ROOT/'kprog/x86/whole_word_spills.py'):
+            elif command[1] == str(worker.ROOT/'kprog/verifier_shaping.py'):
                 command.extend(['--report', str(report)])
             output = run(command, b'', 'backend-'+str(stage), tuple(self.fds))
             stage += 1
