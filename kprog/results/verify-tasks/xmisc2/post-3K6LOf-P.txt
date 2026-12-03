@@ -1,0 +1,37 @@
+    5691:      	pushq	%r15
+    5693:      	pushq	%r14
+    5695:      	pushq	%r13
+    5697:      	pushq	%r12
+    5699:      	pushq	%rbx
+    569a:      	subq	$0x108, %rsp            # imm = 0x108
+    56a1:      	movq	%rdi, %rbx
+    56a4:      	movl	$0x0, 0xd4(%rsp)
+    56af:      	movl	0x70(%rdi), %eax
+    56b2:      	subl	0x74(%rdi), %eax
+    56b5:      	cmpl	$0x22, %eax
+    56b8:      	jae	0x56ca <tail_handle_ipv4_cont+0x3a>
+    56ba:      	movl	$0xffffff7a, %ebp       # imm = 0xFFFFFF7A
+    56bf:      	xorl	%r13d, %r13d
+    56c2:      	xorl	%r15d, %r15d
+    56c5:      	jmp	0x5893 <tail_handle_ipv4_cont+0x203>
+    56ca:      	movq	0xd0(%rbx), %r12
+    56d1:      	movl	0x40(%rbx), %eax
+    56d4:      	movl	%eax, 0x50(%rsp)
+    56d8:      	movl	$0x0, 0x40(%rbx)
+    56df:      	movzwl	0x32(%rbx), %r15d
+    56e4:      	movl	$0x0, 0x30(%rbx)
+    56eb:      	movq	(%rip), %rdi            # 0x56f2 <tail_handle_ipv4_cont+0x62>
+    56f2:      	leaq	0xd4(%rsp), %rsi
+    6309:      	orl	$0xf00, %eax            # imm = 0xF00
+    630e:      	movl	%eax, 0xa8(%rbx)
+    6314:      	testb	$0x1, 0x50(%rsp)
+    6319:      	sete	%al
+    631c:      	cmpb	$0x2, 0xa0(%rsp)
+    6324:      	setne	%cl
+    6327:      	orb	%al, %cl
+    6329:      	movzbl	%cl, %eax
+    632c:      	movl	0x1a(%r12,%rax,4), %eax
+    6331:      	movq	$0x0, (%rsp)
+    6339:      	movl	$0x0, 0x10(%rsp)
+    6341:      	movq	$0x0, 0x8(%rsp)
+    634a:      	movl	%eax, (%rsp)

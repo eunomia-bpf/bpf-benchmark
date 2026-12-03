@@ -1,0 +1,15 @@
+     c73:      	bzhil	%esi, %eax, %eax
+     c78:      	shll	$0x10, %eax
+     c7b:      	orl	%edx, %eax
+     c7d:      	orl	$0xf00, %eax            # imm = 0xF00
+     c82:      	movl	%eax, 0xa8(%rbx)
+     c88:      	testb	$0x1, 0x50(%rsp)
+     c8d:      	sete	%al
+     c90:      	cmpb	$0x2, 0xa0(%rsp)
+     c98:      	setne	%cl
+     c9b:      	orb	%al, %cl
+     c9d:      	movzbl	%cl, %eax
+     ca0:      	movl	0x1a(%r12,%rax,4), %eax
+     ca5:      	movq	$0x0, (%rsp)
+     cad:      	movl	$0x0, 0x10(%rsp)
+     cb5:      	movq	$0x0, 0x8(%rsp)

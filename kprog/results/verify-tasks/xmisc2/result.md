@@ -1,0 +1,3 @@
+Completed step: Cilium packet pair diagnosed as B-side finite-offset range loss, with P and B instruction evidence. Production changes 0; generations 0; loads 0; pair accepted 0/2 -> 0/2; census overlay 183/387 -> 183/387.
+
+Exact next step: in a fresh task worktree, preserve the existing boolean choice as constant-offset packet loads through the shared ranges/provenance shaping stage, with one selected load and unchanged outcomes. Begin with records.jsonl, refusal-excerpts.md, the per-request P/proof-P/B excerpts and requests.tsv in this receipt; code starts at kprog/verifier_shaping.py and kprog/x86/packet_bounds_ir.cpp. Generate both requests, compare using bsame.py, and load only changed B once. Jump-sequence and other singleton diagnoses remain open. No blocker.
