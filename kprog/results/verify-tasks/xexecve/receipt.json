@@ -1,0 +1,34 @@
+{
+  "entry": "event_execve",
+  "app": "tetragon",
+  "key": "x86_kvm_corpus_20261201_164031_677736-post-JnVyYp",
+  "classification": "P-side stock-verifier policy incompatibility",
+  "classification_basis": "static native instruction and stock helper prototype; no downstream verifier verdict claimed",
+  "native_path": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-JnVyYp/generated/request.native.o",
+  "native_sha256": "6902525f41a2adf1015bf879fa997c327e4b09159d33615cb43a0efc133e9288",
+  "native_proof_sha256": "f846def74827430810be63763439d0e9b5e2bf3b0f29f8a4f6b5aabdd8b1335b",
+  "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+  "verify_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "kernel_helper_source_sha256": "c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9",
+  "kernel_verifier_source_sha256": "4aa7ca7d0744a6ed29037731384151385007f4abda3f871f5112024e3acd02ca",
+  "metadata_sha256": "fa31882f7668ccdf6cabce04f0f8894bd5199b91a104f4e122b30121fda058a1",
+  "prog_type": 5,
+  "baseline_application": {
+    "refused": 100,
+    "accepted": 17,
+    "missing": 1
+  },
+  "named_before": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "named_after": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "after_basis": "retained verdict, unchanged production source; no new load",
+  "production_changed": false,
+  "raw_output": "/workspaces/kprog-raw/xexecve",
+  "native_proof_path": "/workspaces/kprog-raw/xexecve/trusted_x86.proof.o"
+}

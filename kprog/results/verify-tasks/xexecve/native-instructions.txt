@@ -1,0 +1,63 @@
+
+/var/tmp/kprog-tmp/xexecve/direct2/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <event_execve>:
+       0:      	pushq	%rbp
+       1:      	pushq	%r15
+       3:      	pushq	%r14
+       5:      	pushq	%r13
+       7:      	pushq	%r12
+       9:      	pushq	%rbx
+       a:      	subq	$0xb8, %rsp
+      11:      	movq	%rdi, %r13
+      14:      	callq	0x19 <event_execve+0x19>
+		0000000000000015:  R_X86_64_PLT32	bpf_get_current_task-0x4
+      19:      	movq	%rax, %rbp
+      1c:      	movzwl	0x8(%r13), %r12d
+      21:      	movl	$0x0, 0xa0(%rsp)
+      2c:      	movq	(%rip), %rdi            # 0x33 <event_execve+0x33>
+		000000000000002f:  R_X86_64_REX_GOTPCRELX	execve_msg_heap_map-0x4
+      33:      	leaq	0xa0(%rsp), %rsi
+      3b:      	callq	0x40 <event_execve+0x40>
+		000000000000003c:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      40:      	testq	%rax, %rax
+      43:      	je	0x1e4f <event_execve+0x1e4f>
+      49:      	movq	%rax, %r14
+      4c:      	callq	0x51 <event_execve+0x51>
+		000000000000004d:  R_X86_64_PLT32	bpf_get_current_pid_tgid-0x4
+      51:      	movq	%rax, 0x60(%rsp)
+      56:      	callq	0x5b <event_execve+0x5b>
+		0000000000000057:  R_X86_64_PLT32	bpf_get_current_task-0x4
+      5b:      	addq	$0xb00, %rax            # imm = 0xB00
+      61:      	testq	%rax, %rax
+      64:      	movq	%r13, 0x70(%rsp)
+      69:      	movq	%rbp, 0xa8(%rsp)
+      71:      	jns	0x27d <event_execve+0x27d>
+      77:      	movq	(%rax), %r15
+      7a:      	testq	%r15, %r15
+      7d:      	je	0x27d <event_execve+0x27d>
+      83:      	leaq	0xaf4(%r15), %rcx
+      8a:      	xorl	%eax, %eax
+      8c:      	testq	%rcx, %rcx
+      8f:      	jns	0x93 <event_execve+0x93>
+      91:      	movl	(%rcx), %eax
+      93:      	movl	%eax, 0x20(%rsp)
+      97:      	movq	(%rip), %rdi            # 0x9e <event_execve+0x9e>
+		000000000000009a:  R_X86_64_REX_GOTPCRELX	execve_map-0x4
+      9e:      	leaq	0x20(%rsp), %rsi
+      a3:      	callq	0xa8 <event_execve+0xa8>
+		00000000000000a4:  R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      a8:      	testq	%rax, %rax
+      ab:      	je	0x18a <event_execve+0x18a>
+      b1:      	movq	%rax, %rbx
+      b4:      	cmpq	$0x0, 0x8(%rax)
+      b9:      	je	0x18a <event_execve+0x18a>
+      bf:      	movq	(%rbx), %rax
+      c2:      	movq	0x8(%rbx), %rcx
+      c6:      	movq	%rcx, 0xa8(%r14)
+      cd:      	movq	%rax, 0xa0(%r14)
+      d4:      	movl	$0x0, 0x10(%rsp)
+      dc:      	movq	(%rip), %rdi            # 0xe3 <event_execve+0xe3>
+		00000000000000df:  R_X86_64_REX_GOTPCRELX	tg_mbset_gen-0x4
