@@ -3,18 +3,18 @@ import KProgFormal.ClightRefinement.X86ProducerPushStorageSource
 namespace KProgFormal.ClightRefinement.X86ProducerPushCacheAddress
 open X86ProducerLayout (ge)
 
-def headerType : CC.Ty := X86ProducerHeaderSource.headerType
-def stackType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr
-def readExpression : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr headerType)) headerType)
+noncomputable def headerType : CC.Ty := X86ProducerHeaderSource.headerType
+noncomputable def stackType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr
+noncomputable def readExpression : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr headerType)) headerType)
   X86_program_profile_bpf._stack (CC.tptr stackType)
-def words : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf._t'211 (CC.tptr stackType)) stackType)
+noncomputable def words : CC.Expr := .Efield (.Ederef (.Etempvar X86_program_profile_bpf._t'231 (CC.tptr stackType)) stackType)
   X86_program_profile_bpf._q (CC.tarray CC.tulong 6)
-def index : CC.Expr := .Ebinop .Oshr (.Ecast (.Etempvar X86_program_profile_bpf.___x86_stw_index CC.tulong) CC.tulong)
+noncomputable def index : CC.Expr := .Ebinop .Oshr (.Ecast (.Etempvar X86_program_profile_bpf.___x86_stw_index CC.tulong) CC.tulong)
   (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong
-def target : CC.Expr := .Ederef (.Ebinop .Oadd words index (CC.tptr CC.tulong)) CC.tulong
-def rhs : CC.Expr := .Etempvar X86_program_profile_bpf.___x86_loss_value CC.tulong
+noncomputable def target : CC.Expr := .Ederef (.Ebinop .Oadd words index (CC.tptr CC.tulong)) CC.tulong
+noncomputable def rhs : CC.Expr := .Etempvar X86_program_profile_bpf.___x86_loss_value CC.tulong
 
-theorem source : X86ProducerPushStorageSource.cacheRead = .Sset X86_program_profile_bpf._t'211 readExpression ∧
+theorem source : X86ProducerPushStorageSource.cacheRead = .Sset X86_program_profile_bpf._t'231 readExpression ∧
     X86ProducerPushStorageSource.cacheStore = .Sassign target rhs := ⟨rfl,rfl⟩
 
 private theorem stack_field (binding : CC.Block) :
@@ -48,9 +48,9 @@ theorem read_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (binding cac
   exact read
 
 private theorem words_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (cache : CC.Block)
-    (read : le.get X86_program_profile_bpf._t'211 = some (.Vptr cache 0)) :
+    (read : le.get X86_program_profile_bpf._t'231 = some (.Vptr cache 0)) :
     CC.doEvalExpr ge e le memory words = some (.Vptr cache 0) := by
-  have base : CC.doEvalExpr ge e le memory (.Ederef (.Etempvar X86_program_profile_bpf._t'211 (CC.tptr stackType)) stackType) = some (.Vptr cache 0) := by
+  have base : CC.doEvalExpr ge e le memory (.Ederef (.Etempvar X86_program_profile_bpf._t'231 (CC.tptr stackType)) stackType) = some (.Vptr cache 0) := by
     simp only [CC.doEvalExpr, read]
     rfl
   rw [words, CC.doEvalExpr, base]
@@ -61,7 +61,7 @@ private theorem words_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (ca
   rfl
 
 theorem address (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (cache : CC.Block)
-    (read : le.get X86_program_profile_bpf._t'211 = some (.Vptr cache 0))
+    (read : le.get X86_program_profile_bpf._t'231 = some (.Vptr cache 0))
     (at40 : le.get X86_program_profile_bpf.___x86_stw_index = some (.Vlong (40#64))) :
     CC.doEvalLvalue ge e le memory target = some (cache, (40#64), .Full) := by
   have selected : CC.doEvalExpr ge e le memory index = some (.Vlong (5#64)) := by

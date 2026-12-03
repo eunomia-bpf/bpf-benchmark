@@ -6,15 +6,15 @@ open X86ProducerLayout (ge)
 open X86ProducerHeaderSource (producer)
 open X86ProducerPushBody (handler allocation)
 
-def control {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+noncomputable def control {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     (ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer) : CC.Cont :=
   X86ProducerPushStackSource.outerCont (X86ProducerPushMetadataPrefix.control ready)
 
-def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+noncomputable def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
     (metadata : X86ProducerPushMetadataPrefix.Result rsp) : CC.TempEnv :=
   (X86ProducerPushStorageSelect.secondCertificate rsp (control ready) metadata.after).output.set
-    X86_program_profile_bpf._t'211 (.Vptr (ready.sources 1).block 0)
+    X86_program_profile_bpf._t'231 (.Vptr (ready.sources 1).block 0)
 
 structure Result {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
@@ -30,8 +30,8 @@ structure Result {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integer
   gprs : ∀ c ofs, CC.Mem.load c after ready.gprs.block ofs = CC.Mem.load c metadata.after ready.gprs.block ofs
   cache_view : X86ReleaseProvider.View after ready.entry.block (ready.sources 1).block 0
   ghost_view : X86CallFrameComplete.View after ready.entry.block (X86ProducerHeaderViews.ghosts ready.sources)
-  tag_read : CC.Mem.load .Mint8unsigned after (ready.sources 12).block 0 = some (.Vint 0)
-  pointer_read : CC.Mem.load CC.Mptr after (ready.sources 13).block 0 = some (.Vlong 0)
+  tag_read : CC.Mem.load .Mint64 after (ready.sources 8).block 0 = some (.Vlong (X86ProducerPushMetadataClear.clearedWord 0))
+  pointer_read : CC.Mem.load CC.Mptr after (ready.sources 7).block 0 = some (.Vlong 0)
   cells_read : CC.Mem.load CC.Mptr after ready.entry.block 0 = some (.Vptr ready.gprs.block 0)
   rsp_read : CC.Mem.load CC.Mptr after ready.gprs.block 64 = some (.Vlong X86ProducerPushRspStore.nextRsp)
   rsp_tag : CC.Mem.load .Mint8unsigned after ready.gprs.block 72 = some (.Vint 0)

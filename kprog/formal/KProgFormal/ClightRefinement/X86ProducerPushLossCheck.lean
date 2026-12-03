@@ -9,7 +9,7 @@ private structure Parts where
   second : CC.Stmt
   condition : CC.Expr
   release : CC.Stmt
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let norm (e : Lean.Expr) := Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
     let first ← norm (← Lean.Elab.Term.elabTerm (← `(X86ProducerPushStorageSource.lossCheck)) none)
@@ -21,19 +21,19 @@ private def parts : Parts := by
     Lean.Elab.Tactic.closeMainGoal `original_x86_push_loss_check
       (← Lean.Meta.mkAppM ``Parts.mk #[first.getAppArgs[0]!,second.getAppArgs[0]!,branch.getAppArgs[0]!,branch.getAppArgs[1]!])
 
-def first : CC.Stmt := parts.first
-def second : CC.Stmt := parts.second
-def condition : CC.Expr := parts.condition
-def release : CC.Stmt := parts.release
+noncomputable def first : CC.Stmt := parts.first
+noncomputable def second : CC.Stmt := parts.second
+noncomputable def condition : CC.Expr := parts.condition
+noncomputable def release : CC.Stmt := parts.release
 
 theorem source : X86ProducerPushStorageSource.lossCheck = .Ssequence first (.Ssequence second (.Sifthenelse condition release .Sskip)) ∧
-    first = .Sset X86_program_profile_bpf._t'200 X86ProducerPushRspSource.headerRead ∧
-    second = .Sset X86_program_profile_bpf._t'201 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'200) ∧
+    first = .Sset X86_program_profile_bpf._t'220 X86ProducerPushRspSource.headerRead ∧
+    second = .Sset X86_program_profile_bpf._t'221 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'220) ∧
     condition = .Ebinop .Olt (.Etempvar X86_program_profile_bpf.___x86_loss_off CC.tlong)
-      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'201 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) CC.tint := ⟨rfl,rfl,rfl,rfl⟩
+      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'221 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) CC.tint := ⟨rfl,rfl,rfl,rfl⟩
 
-def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'200 (.Vptr cells 0)
-def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'201 (.Vlong X86ProducerPushRspStore.nextRsp)
+noncomputable def firstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := le.set X86_program_profile_bpf._t'220 (.Vptr cells 0)
+noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv := (firstTemps le cells).set X86_program_profile_bpf._t'221 (.Vlong X86ProducerPushRspStore.nextRsp)
 
 theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (binding cells : CC.Block)
     (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
@@ -43,9 +43,9 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (
     InternalRun ge 7 (.State handler X86ProducerPushStorageSource.lossCheck k e le memory)
       (.State handler .Sskip k e (temps le cells) memory) := by
   have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
-  have pointer : (firstTemps le cells).get X86_program_profile_bpf._t'200 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
+  have pointer : (firstTemps le cells).get X86_program_profile_bpf._t'220 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
   have h2 := X86ProducerPushPointerRead.scalar e (firstTemps le cells) memory cells _ _ pointer rsp
-  have word : (temps le cells).get X86_program_profile_bpf._t'201 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
+  have word : (temps le cells).get X86_program_profile_bpf._t'221 = some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
   have sameOffset : (temps le cells).get X86_program_profile_bpf.___x86_loss_off = some (.Vlong X86ProducerPushRspStore.nextRsp) := by
     simpa +decide [temps, firstTemps, CC.PTree.gso] using offset
   have test : CC.doEvalExpr ge e (temps le cells) memory condition = some (.Vint 0) := by

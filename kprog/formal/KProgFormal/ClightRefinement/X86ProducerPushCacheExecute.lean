@@ -8,7 +8,7 @@ open X86ProducerPushBody (handler allocation)
 open X86ProducerPushStorageSource (cacheRead cacheStore)
 
 /-- The actual selected cache read returns to its real qword assignment. -/
-def following {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
+noncomputable def following {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer}
     (rsp : X86ProducerPushRspPrefix.Result ready) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
   run_tac Lean.Elab.Tactic.withMainContext do
@@ -33,14 +33,14 @@ theorem load_header (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Me
     (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
     (header : CC.Mem.load CC.Mptr memory binding 8 = some (.Vptr cache 0)) :
     InternalRun ge 2 (.State handler cacheRead (.Kseq cacheStore k) e le memory)
-      (.State handler cacheStore k e (le.set X86_program_profile_bpf._t'211 (.Vptr cache 0)) memory) := by
+      (.State handler cacheStore k e (le.set X86_program_profile_bpf._t'231 (.Vptr cache 0)) memory) := by
   have value := X86ProducerPushCacheAddress.read_value e le memory binding cache bound header
   apply internalRun_of_steps
   all_goals simp only [steps, InternalPath, InternalState, CC.doStep, X86ProducerPushCacheAddress.source.1,
     value, CC.E0, CC.Eapp, List.nil_append, true_and]
 
 theorem assignment (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.Mem) (cache : CC.Block) (word : BitVec 64)
-    (pointer : le.get X86_program_profile_bpf._t'211 = some (.Vptr cache 0))
+    (pointer : le.get X86_program_profile_bpf._t'231 = some (.Vptr cache 0))
     (index : le.get X86_program_profile_bpf.___x86_stw_index = some (.Vlong (40#64)))
     (value : le.get X86_program_profile_bpf.___x86_loss_value = some (.Vlong word))
     (stored : CC.Mem.store .Mint64 memory cache 40 (.Vlong word) = some after) :
@@ -67,7 +67,7 @@ theorem from_metadata {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.In
         (X86ProducerPushStorageSelect.secondCertificate rsp k result.after).count + 3)
       (.State handler X86ProducerPushStackSource.storage k (allocation ready.after).1 (X86ProducerPushStorageSetup.initialTemps rsp) result.after)
       (.State handler .Sskip (following rsp k result.after) (allocation ready.after).1
-        ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'211 (.Vptr (ready.sources 1).block 0)) after) ∧
+        ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'231 (.Vptr (ready.sources 1).block 0)) after) ∧
     CC.Mem.store .Mint64 result.after (ready.sources 1).block 40 (.Vlong (ready.values 3)) = some after ∧
     CC.Mem.load .Mint64 after (ready.sources 1).block 40 = some (.Vlong (ready.values 3)) ∧
     (∀ c b ofs, b ≠ (ready.sources 1).block ∨ ofs + CC.sizeChunk c ≤ 40 ∨ 48 ≤ ofs → CC.Mem.load c after b ofs = CC.Mem.load c result.after b ofs) ∧
@@ -78,10 +78,10 @@ theorem from_metadata {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.In
   rw [continuation_source] at selected
   have loaded := load_header (allocation ready.after).1 _ (following rsp k result.after) result.after
     ready.entry.block (ready.sources 1).block inputs.1 result.cache_view.header
-  have pointer : ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'211 (.Vptr (ready.sources 1).block 0)).get X86_program_profile_bpf._t'211 = some (.Vptr (ready.sources 1).block 0) := CC.PTree.gss _ _ _
-  have index : ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'211 (.Vptr (ready.sources 1).block 0)).get X86_program_profile_bpf.___x86_stw_index = some (.Vlong (40#64)) := by
+  have pointer : ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'231 (.Vptr (ready.sources 1).block 0)).get X86_program_profile_bpf._t'231 = some (.Vptr (ready.sources 1).block 0) := CC.PTree.gss _ _ _
+  have index : ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'231 (.Vptr (ready.sources 1).block 0)).get X86_program_profile_bpf.___x86_stw_index = some (.Vlong (40#64)) := by
     simpa +decide [CC.PTree.gso] using inputs.2.1
-  have value : ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'211 (.Vptr (ready.sources 1).block 0)).get X86_program_profile_bpf.___x86_loss_value = some (.Vlong (ready.values 3)) := by
+  have value : ((X86ProducerPushStorageSelect.secondCertificate rsp k result.after).output.set X86_program_profile_bpf._t'231 (.Vptr (ready.sources 1).block 0)).get X86_program_profile_bpf.___x86_loss_value = some (.Vlong (ready.values 3)) := by
     simpa +decide [CC.PTree.gso] using inputs.2.2.1
   have assigned := assignment (allocation ready.after).1 _ (following rsp k result.after) result.after after (ready.sources 1).block (ready.values 3) pointer index value stored
   exact ⟨after,(selected.trans loaded).trans assigned,stored,back,frame,caller,access,frontier⟩
