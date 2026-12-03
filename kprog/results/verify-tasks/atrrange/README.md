@@ -101,3 +101,23 @@ The saved atrrange7 candidate deliberately requires the preceding LDRH to establ
 Next: start from atrrange8-diagnosis.json, atrrange8-map-retained.py and atrrange7-candidate.patch. In a fresh task worktree, represent the existing joined UBFX/CMP/branch predicate as the equivalent comparison on `source & 65535`, carrying that same masked scalar to the UXTH address while preserving the full source register and NZCV. Generate fresh post-RWetOk B with that worktree's kprog/verify/gen.py and load it once. The relevant production files are kprog/arm64/micro-prog/generate_micro_sim_proofs.py and kprog/arm64/arm64_sim_local_bpf.h. The separate post-r9Lp3W header failure remains recorded; its next generation needs the shared libbpf include path or the vendor/libbpf sparse paths. Application counts remain the coordinator census's responsibility.
 
 The atrrange8 worktree was dropped with no production changes. Raw mapping records and reconstruction script are retained under /workspaces/kprog-raw/atrrange/atrrange8/. The current short step ends at this recorded diagnosis.
+
+## atrrange9: joined halfword candidate generation
+
+Run: atrrange9, 2026-12-03. Source base: 1c5983dad6665776bba7771d138e5e71aa992854. Per-program verification utility source: 7af777daa2130dff6b77289e410a0e3e1cdbb473. Production changes landed: 0 lines.
+
+The saved candidate translates the existing UBFX/CMP/B.HI predicate into its equivalent comparison on the low 16 bits, carrying that scalar directly to the following UXTH ADD. Incoming edges at UBFX remain supported; incoming edges at CMP, B.HI or ADD keep the ordinary lowering. The full source register is read without rewriting it. CMP sets the same NZCV, and ADD keeps the existing scalar/pointer tag semantics. This follows the design sentence describing a faithful target-ISA interpreter, a pure translator that inserts no checks.
+
+Validation recorded 196608 predicate/address cases and seven renderer cases. Fresh generation reached LLVM's BPF backend, which stopped with `fatal error: error in backend: Branch target out of insn range`. There is no generated B object and no stock-verifier load for this candidate. The raw generation log retains the exact compiler command. Three earlier preparation attempts recorded missing sparse dependencies or the linked vendor-header source-identity path; the final attempt used the existing vendor tree through a worktree bind mount.
+
+| Application / scope | Before | This step |
+|---|---|---|
+| Tracee historical application baseline | 62 accepted / 154 with P; 92 refused; 15 no P | Application after count unmeasured |
+| Tracee named range group | 0 accepted / 21 | Group after count unmeasured |
+| Tracee post-RWetOk | refused | generation error; 0 new loads |
+
+The retained atrrange7 verdict for post-RWetOk remains refused at B65012 with 1044313 processed instructions. This step does not produce a new verifier verdict. post-r9Lp3W was not regenerated.
+
+The task worktree was dropped. The receipt retains atrrange9-candidate.patch, atrrange9-generation.json and atrrange9-check.json. Raw preparation, generation records and validation are under /workspaces/kprog-raw/atrrange/atrrange9/. Timing remained frozen.
+
+Next: start from atrrange9-candidate.patch and atrrange9-generation.json. In a fresh worktree, inspect the recorded failing backend command and represent the candidate's control flow so LLVM can emit its branches while preserving the same UBFX/CMP/B.HI/UXTH semantics. The edited source is kprog/arm64/micro-prog/generate_micro_sim_proofs.py; existing conditional-branch lowering is in kprog/arm64/arm64_sim_local_bpf.h. Before generation, populate the worktree's kinsn/module/include, kprog/libnativeloader and kprog/formal sparse paths; use a bind mount for vendor/libbpf so resolved source identities stay inside the worktree. Generate a newly revised post-RWetOk B with that worktree's kprog/verify/gen.py and load it once. Application totals come from the coordinator census.

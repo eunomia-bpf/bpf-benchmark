@@ -1,0 +1,49 @@
+{
+  "request": "post-RWetOk",
+  "source_base": "1c5983dad6665776bba7771d138e5e71aa992854",
+  "verify_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "source_sha256": {
+    "kprog/arm64/micro-prog/generate_micro_sim_proofs.py": "7ce38d03f6eaa6e63a726913dae6c23854b8d6fe95f26b3990126e2befa6ead9"
+  },
+  "patch_sha256": "858126a3be313d77c95bcc1e0cabcc1f2512b13cc2908b411527144120982f26",
+  "generation_status": "error",
+  "generation_seconds": 109.3,
+  "generation_attempts": 4,
+  "stock_verifier_loads": 0,
+  "generated_B_objects": 0,
+  "compiler_errors": [
+    {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-atrrange9/kprog/stock-path/bin/clang",
+        "-w",
+        "-g",
+        "-O2",
+        "-mcpu=v4",
+        "-target",
+        "bpf",
+        "-mllvm",
+        "-bpf-stack-size=4096",
+        "-D__TARGET_ARCH_arm64",
+        "-I",
+        "/var/tmp/kprog-worktrees/kprog-atrrange9/vendor/libbpf/include/uapi",
+        "-I",
+        "/var/tmp/kprog-worktrees/kprog-atrrange9/vendor/libbpf/src",
+        "--sysroot=/var/tmp/kprog-worktrees/kprog-atrrange9/.cache/qemu-arm64-root",
+        "-I",
+        "/var/tmp/kprog-worktrees/kprog-atrrange9/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+        "-c",
+        "/var/tmp/kprog-tmp/atrrange9/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/cache/.build-2d992c7ecf6ce08a211a12e514fda6bbb02377285679e0caff1618a495080fd3-1funxitv/generated/trusted_arm64.bpf.bounds.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/atrrange9/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/cache/.build-2d992c7ecf6ce08a211a12e514fda6bbb02377285679e0caff1618a495080fd3-1funxitv/generated/trusted_arm64.bpf.o"
+      ],
+      "diagnostic": "fatal error: error in backend: Branch target out of insn range"
+    }
+  ],
+  "raw_generation_log": "/workspaces/kprog-raw/atrrange/atrrange9/gen-v4/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/generation.log",
+  "validation": {
+    "render_cases": 7,
+    "predicate_and_address_cases": 196608,
+    "source_register": "read only; destination updated by existing ADD semantics",
+    "flags": "existing CMP SET_SUB_FLAGS retained"
+  }
+}
