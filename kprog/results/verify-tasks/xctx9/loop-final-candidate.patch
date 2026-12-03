@@ -1,0 +1,162 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index afd6233cf4..7700a6912c 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -56,6 +56,41 @@ static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+ 
+ #if defined(X86_SIM_LOCAL_BPF_H) && !defined(KPROG_X86_LOOP_SHAPING_H)
+ #define KPROG_X86_LOOP_SHAPING_H
++/* The decoded copy's native mask and zero exit establish bound <= 4094.
++ * Scalar reads retain the inline recovery helper's zero-on-error result. */
++#if defined(__bpf__) || defined(__BPF__)
++struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
++static __attribute__((noinline)) __u64 x86_sim_bpf_copy_scalar8(
++    struct x86_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
++    __u64 source, __u64 bound)
++{
++    __u32 limit = (__u32)bound & 4095U, index = 0;
++    __u64 value = 0;
++    while (index < limit) {
++        value = 0;
++        if (bpf_probe_read_kernel(&value, 1, (const void *)(long)(source + index)))
++            value = 0;
++        dest->byte[index++] = (__u8)value;
++        if (!(__u8)value) break;
++    }
++    return ((__u64)index << 8) | (value & 255ULL);
++}
++#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
++    do { \
++        int __x86_copy_contract = X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR && \
++            X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
++        (HANDLED) = 0; \
++        if (__builtin_constant_p(__x86_copy_contract) && __x86_copy_contract) { \
++            (RESULT) = x86_sim_bpf_copy_scalar8(X86_SIM_L_READ_REG_PTR(DEST), \
++                X86_SIM_L_READ_REG(SOURCE), X86_SIM_L_READ_REG(BOUND)); \
++            asm volatile("" : "+r"(RESULT)); \
++            (HANDLED) = 1; \
++        } \
++    } while (0)
++#else
++#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
++    do { (HANDLED) = 0; } while (0)
++#endif
+ /* REP STOS in the native ABI's clear-DF profile uses the full RCX count. */
+ #define X86_SIM_L_EXEC_REP_STOS(WIDTH)                                    \
+     do {                                                                 \
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index f2eb9e36b8..75c1022925 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1494,7 +1494,8 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+ 
+ def x86_countdown_branches(insns, *, isa, incoming=()):
+     """Pass 4: test the written countdown value after its width conversion."""
+-    targets = set(incoming)
++    entry_targets = set(incoming)
++    targets = set(entry_targets)
+     targets.update(i.reloc_target if i.reloc_target is not None else
+                    isa.branch_target(i.operands[0]) for i in insns
+                    if i.operands and (i.mnemonic in isa.CC_AUX or
+@@ -1516,6 +1517,101 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
+         if target not in addresses:
+             continue
+         branches[branch.addr] = f'\tif ({value} {test} 0) goto x86_l_{target:x};'
++    # A zero-initialized unit-stride copy reaches its fixed u32 bound
++    # before the u64 index can pass it. Its equality exit is therefore
++    # exactly the unsigned extent test, with the original CMP flags intact.
++    for start in range(len(insns) - 9):
++        window = insns[start:start + 10]
++        if ([i.mnemonic for i in window] !=
++                ['lea', 'xor', 'cmp', 'je', 'lea', 'movzx', 'mov', 'mov', 'test', 'jne']
++                or [len(i.operands) for i in window] != [2, 2, 2, 1, 2, 2, 2, 2, 2, 1]
++                or any(a.end_addr != b.addr for a, b in zip(window, window[1:]))
++                or any(i.addr in targets for i in window[1:] if i is not window[2])):
++            continue
++        limit, init, compare, exit, step, load, store, advance, test, back = window
++        if (compare.addr in entry_targets or
++                any(i.locked or i.reloc_target is not None or i.reloc_symbol for i in window) or
++                any(i.addr != back.addr and i.operands and
++                    (i.mnemonic in isa.CC_AUX or i.mnemonic in {'jmp', 'call'}) and
++                    isa.has_direct_branch_target(i.operands[0]) and
++                    isa.branch_target(i.operands[0]) == compare.addr for i in insns)):
++            continue
++        bound = isa.reg_info(limit.operands[0])
++        counter = isa.reg_info(init.operands[0])
++        nxt = isa.reg_info(step.operands[0])
++        byte = isa.reg_info(load.operands[0])
++        if (not all((bound, counter, nxt, byte)) or bound[1] != 32 or counter[1] != 32
++                or nxt[1] != 64 or byte[1] != 32
++                or init.operands[0] != init.operands[1]
++                or len({bound[0], counter[0], nxt[0], byte[0]}) != 4
++                or not isa.is_mem(limit.operands[1]) or not isa.is_mem(step.operands[1])
++                or not isa.is_mem(load.operands[1]) or not isa.is_mem(store.operands[0])):
++            continue
++        lb, li, ls, ld = isa.parse_mem_terms(limit.operands[1])
++        if li != 'X86_REG_NONE' or ls or ld != -1:
++            continue
++        if (isa.parse_mem_terms(step.operands[1]) != (counter[0], 'X86_REG_NONE', 0, 1)
++                or [isa.reg_info(r) for r in compare.operands] !=
++                    [(bound[0], 64, 0), (counter[0], 64, 0)]
++                or [isa.reg_info(r) for r in advance.operands] !=
++                    [(counter[0], 64, 0), nxt]
++                or isa.reg_info(store.operands[1]) != (byte[0], 8, 0)
++                or [isa.reg_info(r) for r in test.operands] != [(byte[0], 8, 0)] * 2
++                or isa.operand_width(load.operands[1]) != 8
++                or isa.operand_width(store.operands[0]) != 8
++                or isa.branch_target(back.operands[0]) != compare.addr):
++            continue
++        source, si, ss, sd = isa.parse_mem_terms(load.operands[1])
++        dest, di, ds, dd = isa.parse_mem_terms(store.operands[0])
++        if (si != counter[0] or di != counter[0] or ss or ds or sd or dd
++                or source in {counter[0], nxt[0], byte[0]}
++                or dest in {counter[0], nxt[0], byte[0]}):
++            continue
++        target = isa.branch_target(exit.operands[0])
++        if target in {i.addr for i in window} or target not in addresses:
++            continue
++        branches[exit.addr] = (
++            f'\tif (X86_SIM_L_READ_REG({counter[0]}) >= '
++            f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
++        # The native u32 mask and zero exit prove bound <= 4094. Every
++        # incoming edge crosses them, and the source length stays unchanged.
++        prefix = insns[max(0, start - 24):start]
++        masks = [n for n, i in enumerate(prefix) if i.mnemonic == 'and'
++                 and len(i.operands) == 2 and isa.reg_info(i.operands[0]) == (lb, 32, 0)
++                 and isa.is_int(i.operands[1]) and isa.parse_int(i.operands[1]) == 4095]
++        if not masks or 'X86_RSP' in {bound[0], counter[0], nxt[0], byte[0]}:
++            continue
++        proof = prefix[masks[-1]:]
++        if (any(i.addr in targets for i in proof[1:])
++                or any(i.mnemonic == 'call' or
++                       any(reg == lb for reg, _ in i.effects.writes)
++                       for i in proof[1:])):
++            continue
++        zero_exits = [b for a, b in zip(proof, proof[1:])
++                      if a.mnemonic == 'test' and
++                      [isa.reg_info(x) for x in a.operands] == [(lb, 32, 0)] * 2
++                      and b.mnemonic == 'je' and
++                      isa.branch_target(b.operands[0]) not in {i.addr for i in proof + window}]
++        if not zero_exits:
++            continue
++        done = back.end_addr
++        branches[exit.addr] = '\n'.join([
++            '\t{', '\t\tint __x86_copy_handled;', '\t\t__u64 __x86_copy_result;',
++            f'\t\tX86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, {bound[0]}, {source}, {dest});',
++            '\t\tif (__x86_copy_handled) {',
++            '\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;',
++            '\t\t\t__u64 __x86_copy_byte = __x86_copy_result & 255ULL;',
++            f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter[0]}, __x86_copy_count, X86_WIDTH_64);',
++            '\t\t\tif (__x86_copy_count) {',
++            f'\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH({nxt[0]}, __x86_copy_count, X86_WIDTH_64);',
++            f'\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH({byte[0]}, __x86_copy_byte, X86_WIDTH_32);',
++            '\t\t\t\tif (!__x86_copy_byte) {',
++            f'\t\t\t\t\tX86_SIM_RUN_OP(X86_OP_TEST_REG, {byte[0]}, {byte[0]}, X86_WIDTH_8, 0, 0);',
++            f'\t\t\t\t\tgoto x86_l_{done:x};',
++            '\t\t\t\t}', '\t\t\t}',
++            f'\t\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {bound[0]}, {counter[0]}, X86_WIDTH_64, 0, 0);',
++            f'\t\t\tgoto x86_l_{target:x};',
++            '\t\t}', '\t}', branches[exit.addr]])
+     return branches
+ 
+ 

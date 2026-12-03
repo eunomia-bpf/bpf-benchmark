@@ -1,0 +1,60 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index f2eb9e36b8..a36101ba4c 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1516,6 +1516,55 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
+         if target not in addresses:
+             continue
+         branches[branch.addr] = f'\tif ({value} {test} 0) goto x86_l_{target:x};'
++    # A zero-initialized unit-stride copy reaches its fixed u32 bound
++    # before the u64 index can pass it. Its equality exit is therefore
++    # exactly the unsigned extent test, with the original CMP flags intact.
++    for start in range(len(insns) - 9):
++        window = insns[start:start + 10]
++        if ([i.mnemonic for i in window] !=
++                ['lea', 'xor', 'cmp', 'je', 'lea', 'movzx', 'mov', 'mov', 'test', 'jne']
++                or [len(i.operands) for i in window] != [2, 2, 2, 1, 2, 2, 2, 2, 2, 1]
++                or any(a.end_addr != b.addr for a, b in zip(window, window[1:]))
++                or any(i.addr in targets for i in window[1:] if i is not window[2])):
++            continue
++        limit, init, compare, exit, step, load, store, advance, test, back = window
++        bound = isa.reg_info(limit.operands[0])
++        counter = isa.reg_info(init.operands[0])
++        nxt = isa.reg_info(step.operands[0])
++        byte = isa.reg_info(load.operands[0])
++        if (not all((bound, counter, nxt, byte)) or bound[1] != 32 or counter[1] != 32
++                or nxt[1] != 64 or byte[1] != 32
++                or init.operands[0] != init.operands[1]
++                or len({bound[0], counter[0], nxt[0], byte[0]}) != 4
++                or not isa.is_mem(limit.operands[1]) or not isa.is_mem(step.operands[1])
++                or not isa.is_mem(load.operands[1]) or not isa.is_mem(store.operands[0])):
++            continue
++        lb, li, ls, ld = isa.parse_mem_terms(limit.operands[1])
++        if li != 'X86_REG_NONE' or ls or ld != -1:
++            continue
++        if (isa.parse_mem_terms(step.operands[1]) != (counter[0], 'X86_REG_NONE', 0, 1)
++                or [isa.reg_info(r) for r in compare.operands] !=
++                    [(bound[0], 64, 0), (counter[0], 64, 0)]
++                or [isa.reg_info(r) for r in advance.operands] !=
++                    [(counter[0], 64, 0), nxt]
++                or isa.reg_info(store.operands[1]) != (byte[0], 8, 0)
++                or [isa.reg_info(r) for r in test.operands] != [(byte[0], 8, 0)] * 2
++                or isa.operand_width(load.operands[1]) != 8
++                or isa.operand_width(store.operands[0]) != 8
++                or isa.branch_target(back.operands[0]) != compare.addr):
++            continue
++        source, si, ss, sd = isa.parse_mem_terms(load.operands[1])
++        dest, di, ds, dd = isa.parse_mem_terms(store.operands[0])
++        if (si != counter[0] or di != counter[0] or ss or ds or sd or dd
++                or source in {counter[0], nxt[0], byte[0]}
++                or dest in {counter[0], nxt[0], byte[0]}):
++            continue
++        target = isa.branch_target(exit.operands[0])
++        if target in {i.addr for i in window} or target not in addresses:
++            continue
++        branches[exit.addr] = (
++            f'\tif (X86_SIM_L_READ_REG({counter[0]}) >= '
++            f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
+     return branches
+ 
+ 

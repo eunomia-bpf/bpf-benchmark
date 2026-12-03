@@ -19,7 +19,7 @@ The fourteen requests in final-requests.tsv were refused in the 20261203T1140Z x
 | post-j33r6k | accepted | accepted | unchanged B |
 | post-zfqTcT | accepted | accepted | unchanged B |
 
-Production commits: d5045d1fac preserves context loads on their conditional incoming edges (65 additions, 4 deletions); 5033d260a3 carries masked-word equality facts to later register copies (61 additions). 30c7d70d36 preserves compared low words across repeated scalar materializations (90 additions). These changes follow design.md's faithful interpreter specialization and ordinary stock-verifier analysis. Verification tool commit: c6db3ef927932077af2c9cbe7b9507c483d222f9. Raw outputs and generation provenance: /workspaces/kprog-raw/xctx8/.
+Production commits: d5045d1fac preserves context loads on their conditional incoming edges (65 additions, 4 deletions); 5033d260a3 carries masked-word equality facts to later register copies (61 additions). 30c7d70d36 preserves compared low words across repeated scalar materializations (90 additions). These changes follow design.md's faithful interpreter specialization and ordinary stock-verifier analysis. Conditional-load/mask generation and launcher commit: c6db3ef927932077af2c9cbe7b9507c483d222f9. The word load used that worktree launcher and the shared guest loader at 2bd897813666ac8b475ef08c9d874681cc8c03e8 (committed 14:04:09Z, load completed 14:09:43Z); its explicit INNER shapes were retained. Raw outputs and generation provenance: /workspaces/kprog-raw/xctx8/.
 
 The final-equivalence, final2-equivalence and mask-equivalence tables retain executable/BTF/map comparisons. Equal B kept its existing verdict. This receipt reads retained evidence and performs zero loads.
 
@@ -29,4 +29,4 @@ The low-word candidate was generated at 1921f19278 with word-candidate.patch and
 
 The low-word rewrite matches exact scalar diamonds and only replaces dominated truncations or masks observing at most 32 bits. The original upper-word consumers and branches remain. P+0xf34 copies ESI into EDX, and P+0xf36/P+0xf39 bound this low word by 110 before later bit-mask consumers. The earlier refusing helper B88869 is P+0x1961, with RBX moved into RDI at P+0x195e. The successful B retains P's instructions and the same helper call site.
 
-Next: post-3EJcuD and post-dn41Tr retain their instruction-limit refusals. Continue their existing bounded byte-copy loops in pass 4 of kprog/verifier_shaping.py, from the native and B neighborhoods in limit-instruction-evidence.txt. The new continuation worktree is /var/tmp/kprog-worktrees/kprog-xctx9; its copy-gen run is in /workspaces/kprog-raw/xctx8/. The context worktree was landed and removed.
+Continuation completed in xctx9. Production 30c7d70d36 and 143f9a578f are landed. The final freeze-gen B is equal for all fourteen requests. See ../xctx9/result.md for the two retained native-loop instruction-limit decisions and the exact next step. Both task worktrees are removed.
