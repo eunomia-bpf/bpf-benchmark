@@ -4,7 +4,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerEntry
 open X86ProducerHeaderSource (producer)
 open X86ProducerCacheAllocation (allocation)
 
-def initialTemps (ctx : CC.Val) : CC.TempEnv :=
+noncomputable def initialTemps (ctx : CC.Val) : CC.TempEnv :=
   (CC.createUndefTemps producer.fn_temps).set X86_program_profile_bpf._ctx ctx
 
 private theorem names :

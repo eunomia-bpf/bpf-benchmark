@@ -4,7 +4,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerBindLoop
 open X86ProducerContextSource
 open X86ProducerHeaderSource (producer)
 
-def firstCall : CC.Stmt := by
+noncomputable def firstCall : CC.Stmt := by
   run_tac do
     let label ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(firstLabel)) none))
     unless label.isAppOfArity ``CC.Stmt.Slabel 2 do throwError "original first PUSH label changed"
