@@ -1,0 +1,528 @@
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index 11f3d95d53..f1c1fc8c27 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -18,7 +18,7 @@ import yaml
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_idents, is_helper_symbol
+ 
+-from x86_abi import check_definedness
++from x86_abi import check_definedness, color_stack_words, refine_stack_reads
+ import kfunc_codegen
+ from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
+                                  readonly_relocations, lower_relative_tables)
+@@ -108,6 +108,7 @@ class NativeInsn:
+     code_table: tuple[tuple[int, int], ...] | None = None
+     map_table: tuple[tuple[int, tuple[bool, str] | int], ...] | None = None
+     locked: bool = False
++    dead_narrow_save: bool = False
+ 
+ 
+ @dataclass(frozen=True)
+@@ -1452,6 +1453,10 @@ def append_step(lines: list[str], insn: NativeInsn, indent: str = "\t",
+         lines.append(f"{indent}x86_sim_inline_stos(&__x86_inline_bindings, {width});")
+         return
+     encoded = encode(insn, rodata_idents or {})
++    if insn.dead_narrow_save:
++        if encoded.op != 'X86_OP_MOV_STORE_IMM':
++            raise ValueError(f'unexpected narrow save: {insn.raw}')
++        encoded = replace(encoded, aux=f'({encoded.aux} | X86_SIM_L_DEAD_NARROW_SAVE)')
+     lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
+     # native_link/src/x86.rs:x86_load_sites marks every memory-to-GPR
+     # read except a destination in the RSP family. Reconstruct that rule
+@@ -1893,10 +1898,13 @@ def render_program(name: str, insns: list[NativeInsn],
+     return_sites_by_pc = {}
+     stack_value_offsets = set()
+     stack_value_reads = set()
++    stack_accesses = {}
+     stack_bytes = check_definedness(all_insns, targets, exit_addr,
+         sys.modules[__name__], return_sites=native_return_sites,
+         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
+-        packet_abi=kind != "raw", stack_value_reads=stack_value_reads)
++        packet_abi=kind != "raw", stack_value_reads=stack_value_reads, stack_accesses=stack_accesses,
++        map_shapes={m['native_symbol']: (m['key_size'], m['value_size']) for m in trusted_map_bindings
++                    if 'key_size' in m and 'value_size' in m})
+     if kind == "raw":
+         if not program_section:
+             raise ValueError("raw context requires its real BPF program section")
+@@ -1968,6 +1976,17 @@ def render_program(name: str, insns: list[NativeInsn],
+         stack_value_words = [i for i in stack_value_words if i * 8 - stack_storage in stack_value_reads]
+     lines.append('#define X86_SIM_STACK_VALUE_WORDS(M) ' +
+                  ' '.join(f'M({i})' for i in stack_value_words))
++    words = [i * 8 - stack_storage for i in stack_value_words]
++    dead_narrow = refine_stack_reads(stack_accesses, words)
++    insns = [replace(i, dead_narrow_save=i.addr in dead_narrow) for i in insns]
++    subfunctions = {name: [replace(i, dead_narrow_save=i.addr in dead_narrow) for i in body]
++                    for name, body in subfunctions.items()}
++    cells = color_stack_words(stack_accesses, words)
++    lines.append('#define X86_SIM_STACK_VALUE_CELLS(M) ' +
++                 ' '.join(f'M({i})' for i in sorted(set(cells.values()))))
++    for off, cell in cells.items():
++        lines.append(f'#define __x86_stack_value_ptr_{(off + stack_storage) // 8} __x86_stack_value_cell_{cell}')
++
+     if original_source is not None:
+         lines.extend(['#define LICENSE __x86_original_license',
+                       f'#include {json.dumps(str(original_source.resolve()))}',
+diff --git a/kprog/x86/micro-prog/x86_abi.py b/kprog/x86/micro-prog/x86_abi.py
+index 831fe02ec3..ddd11cbfa0 100644
+--- a/kprog/x86/micro-prog/x86_abi.py
++++ b/kprog/x86/micro-prog/x86_abi.py
+@@ -22,6 +22,11 @@ class PointerAlternatives:
+     offsets: frozenset[int]
+     external: bool
+ 
++@dataclass(frozen=True)
++class MapShape:
++    key_size: int
++    value_size: int
++
+ @dataclass
+ class State:
+     defined: tuple[int, ...]
+@@ -80,20 +85,21 @@ class CellTags:
+         return self.everything()
+ 
+ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
+-                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None):
++                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None, stack_accesses=None, map_shapes=None):
+     # The tags a stack cell may hold are a property of the whole program; rerun
+     # the dataflow until the tags stored anywhere stop growing.
+     stored = CellTags()
+     while True:
+         grown = CellTags(stored.by_offset, stored.unknown)
+         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
+-                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads)
++                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads, stack_accesses, map_shapes)
+         if grown.key() == stored.key():
+             return extent
+         stored = grown
+ 
+ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_out, return_sites, stack_value_offsets,
+-                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads):
++                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads, stack_accesses, map_shapes):
++    map_shapes = map_shapes or {}
+     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
+     index = {reg: i for i, reg in enumerate(regs)}
+ 
+@@ -126,6 +132,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     def joined_pointer(a, b, widen=False):
+         if isinstance(a, frozenset) and isinstance(b, frozenset):
+             return a | b
++        if isinstance(a, MapShape) and isinstance(b, MapShape):
++            return MapShape(max(a.key_size, b.key_size), max(a.value_size, b.value_size))
+         if same(a, b):
+             return a
+         if a is None or b is None:
+@@ -136,7 +144,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                 return value
+             if type(value) is int:
+                 return PointerAlternatives(frozenset({value}), False)
+-            if value is False:
++            if value is False or isinstance(value, MapShape):
+                 return PointerAlternatives(frozenset(), True)
+             return None
+         left, right = (alternatives(a), alternatives(b))
+@@ -153,6 +161,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     def offset_pointer(value, displacement):
+         def shifted(offset):
+             return ((offset + displacement + (1 << 63)) & FULL) - (1 << 63)
++        if isinstance(value, MapShape):
++            return False
+         if type(value) is int:
+             return shifted(value)
+         if isinstance(value, PointerAlternatives):
+@@ -171,6 +181,11 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+ 
+     def push(context, addr, state, backedge=False):
+         nonlocal lowest_stack
++        if stack_accesses is not None:
++            record = stack_accesses[current_pc]
++            if addr != exit_addr:
++                record['successors'].add(addr)
++            record['kills'] = definitions.copy() if 'kills' not in record else record['kills'] & definitions
+         if cfg_edges is not None:
+             cfg_edges.add((current_pc, addr))
+         if type(state.aliases[rsp]) is int:
+@@ -192,17 +207,50 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+             return FULL
+         reg, width, shift = parsed
+         return state.defined[reg] >> shift & (1 << width) - 1
+-    def remember_stack_read(location):
+-        if stack_value_reads is None or location is False:
++    def remember_stack_read(location, width=None):
++        if stack_value_reads is None or location is False or isinstance(location, MapShape):
+             return
+-        if isinstance(location, PointerAlternatives):
+-            stack_value_reads.update(location.offsets)
+-        else:
+-            stack_value_reads.add(location)
++        locations = location.offsets if isinstance(location, PointerAlternatives) else {location}
++        stack_value_reads.update(locations)
++        if stack_accesses is not None:
++            stack_accesses[current_pc]['reads'].update(locations)
++            stack_accesses[current_pc]['read_widths'].update((p, width) for p in locations)
++
++    def remember_stack_write(location, width, definite=False, representative=True):
++        if stack_accesses is None or location is False or isinstance(location, MapShape):
++            return
++        locations = location.offsets if isinstance(location, PointerAlternatives) else {location}
++        # Unknown writes conflict with all retained representatives.
++        words = {p for p in locations if p is None or p % 8 == 0}
++        if representative:
++            stack_accesses[current_pc]['writes'].update(words)
++            stack_accesses[current_pc]['write_widths'].update((p, width) for p in words)
++        # Every touched tag is erased, including partial and unaligned stores.
++        # The corresponding representative stops being readable at that point.
++        if definite and type(location) is int:
++            definitions.update(range(location // 8 * 8, (location + width // 8 + 7) // 8 * 8, 8))
++
++    def remember_stack_region(location, length=None, read=True, write=True):
++        # Code addresses and external pointers do not name the private stack.
++        if location is False or isinstance(location, (frozenset, MapShape)):
++            return
++        if location is None or length is None:
++            if read:
++                remember_stack_read(None)
++            if write:
++                remember_stack_write(None, 64)
++            return
++        origins = location.offsets if isinstance(location, PointerAlternatives) else {location}
++        for start in origins:
++            for word in range(start // 8 * 8, (start + length + 7) // 8 * 8, 8):
++                if read:
++                    remember_stack_read(word)
++                if write:
++                    remember_stack_write(word, 64)
+ 
+     def return_from(state):
+         stack = state.aliases[rsp]
+-        remember_stack_read(stack)
++        remember_stack_read(stack, 64)
+         # False marks an external pointer; Python otherwise aliases it with
+         # private stack offset zero when looking up the saved return value.
+         destinations = state.pointers.get(stack) if type(stack) is int else None
+@@ -225,6 +273,9 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     while queue:
+         context, addr = queue.popleft()
+         current_pc = addr
++        definitions = set()
++        if stack_accesses is not None:
++            stack_accesses.setdefault(addr, dict(reads=set(), writes=set(), successors=set(), read_widths=set(), write_widths=set()))
+         incoming = states[context, addr]
+         insn = by_addr[addr]
+         op, args = (insn.mnemonic, insn.operands)
+@@ -303,7 +354,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+             return offset_pointer(origin, disp)
+ 
+         def read_alias(location, width):
+-            remember_stack_read(location)
++            remember_stack_read(location, width)
+             if type(location) is int:
+                 value = sum((opaque.get(location + j, 255) << 8 * j for j in range(width // 8)))
+                 return (value, pointers.get(location, False) if width == 64 else False)
+@@ -327,6 +378,10 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+ 
+         def store(operand, width, value=FULL, pointer=False, src_tags=None):
+             location = address(operand)
++            immediate = op in {'mov', 'movabs'} and decode.is_int(args[1])
++            representative = (op in {'mov', 'movabs'} and
++                              ((width == 64 and not immediate) or (width < 64 and immediate)))
++            remember_stack_write(location, width, op in {'mov', 'movabs', 'movbe'}, representative)
+             if src_tags is None:
+                 # Arithmetic on memory leaves a value; every other store form
+                 # (xchg, xadd, string moves) may move a tagged value.
+@@ -426,6 +481,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+             offset = alias[rsp]
+             alias[rsp] = offset - size if type(offset) is int else None
+             at = alias[rsp] if type(alias[rsp]) is int else 0
++            remember_stack_write(alias[rsp], width, True)
+             for j in range(size):
+                 byte = value >> 8 * j & 255
+                 if byte != 255:
+@@ -437,8 +493,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                 stack_value_offsets.add(at if type(alias[rsp]) is int else None)
+             stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
+         elif op == 'pop':
+-            remember_stack_read(alias[rsp])
+             width = insn.stack_width or (ri(args[0])[1] if ri(args[0]) else decode.operand_width(args[0]))
++            remember_stack_read(alias[rsp], width)
+             size = 2 if width == 16 else 8
+             offset = alias[rsp]
+             value = sum((opaque.get(offset + j, 255) << 8 * j for j in range(size))) if type(offset) is int else 0
+@@ -675,6 +731,10 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                     alias[reg] = incoming.aliases[reg] if count == 0 or incoming.aliases[reg] is False else None
+                 elif stack_value_offsets is not None:
+                     stack_value_offsets.add(None)
++        if insn.source_pointer is not None and not insn.source_pointer[0] and insn.reloc_symbol in map_shapes:
++            dst_map = ri(args[0]) if args else None
++            if dst_map is not None and dst_map[1] == 64 and op in {'mov', 'movabs', 'lea'}:
++                alias[dst_map[0]] = MapShape(*map_shapes[insn.reloc_symbol])
+         # RSP is a private-stack offset even when its concrete value is
+         # unknown; it must never justify dropping cache destinations.
+         if stack_value_offsets is not None and type(alias[rsp]) is not int:
+@@ -738,6 +798,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                     if not arg['pointer']:
+                         continue
+                     start = state.aliases[ri(reg)[0]]
++                    # Kernel-function pointer arguments address raw bytes, not representatives.
+                     if type(start) is int or start is None or isinstance(start, PointerAlternatives):
+                         pointers = {}
+                 for reg in CALLER_SAVED:
+@@ -758,19 +819,47 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                 names.append(insn.reloc_symbol)
+             if insn.reloc_symbol in {'memcpy', 'memset'}:
+                 names.append(insn.reloc_symbol)
+-            for name in names:
+-                if name not in {'memcpy', 'memset'}:
+-                    params = helper_prototypes()[name].arguments
+-                    for n, param in enumerate([] if params == 'void' else params.split(',')):
+-                        if param.strip() == '...':
+-                            break
+-                        reg = ('rdi', 'rsi', 'rdx', 'rcx', 'r8')[n]
+-                        if '*' not in param and any((t in param.split() for t in ('__u32', '__s32', 'int'))):
+-                            reg = {'rdi': 'edi', 'rsi': 'esi', 'rdx': 'edx', 'rcx': 'ecx', 'r8': 'r8d'}[reg]
+             if names:
+                 effects = []
+                 arg_regs = ('rdi', 'rsi', 'rdx', 'rcx', 'r8')
+                 for name in names:
++                    if name in {'memcpy', 'memset'}:
++                        params = ['void *', 'const void *' if name == 'memcpy' else 'int', 'size_t']
++                        destination, size_arg = 0, 2
++                        source_arg = 1 if name == 'memcpy' else None
++                        length = incoming.constants[ri(arg_regs[size_arg])[0]]
++                    else:
++                        arguments = helper_prototypes()[name].arguments
++                        params = [] if arguments == 'void' else arguments.split(',')
++                        destination, size_arg = HELPER_FULL_WRITES.get(name, (None, None))
++                        source_arg = HELPER_COPY_SOURCES.get(name)
++                        length = incoming.constants[ri(arg_regs[size_arg])[0]] if size_arg is not None else None
++                        if length is not None:
++                            length &= 4294967295
++                    # Helpers consume raw stack bytes through HELPER_ARG_PTR.
++                    # Only the simulator's byte-copy operation can consult saved
++                    # narrow values; its stores invalidate tags without SAVE.
++                    if name not in {'memcpy', 'memset'}:
++                        params = []
++                    for n, param in enumerate(params):
++                        if param.strip() == '...':
++                            break
++                        if '*' not in param:
++                            continue
++                        location = incoming.aliases[ri(arg_regs[n])[0]]
++                        shape = incoming.aliases[ri('rdi')[0]]
++                        map_length = None
++                        if isinstance(shape, MapShape):
++                            if n == 1 and name in {'bpf_map_lookup_elem', 'bpf_map_update_elem', 'bpf_map_delete_elem'}:
++                                map_length = shape.key_size
++                            elif n == 2 and name == 'bpf_map_update_elem':
++                                map_length = shape.value_size
++                        if map_length is not None:
++                            remember_stack_region(location, map_length, read=True, write=False)
++                            continue
++                        bounded = n == destination or n == source_arg
++                        remember_stack_region(location, length if bounded else None,
++                                              read=n == source_arg, write=False)
+                     written, saved = (dict(state.opaque), dict(state.pointers))
+                     copy_precise = False
+                     effect = HELPER_FULL_WRITES.get(name)
+@@ -848,6 +937,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+                     child = context[:context.index(addr) + 1]
+                 at = alias[rsp]
+                 alias[rsp] = at - 8 if type(at) is int else None
++                remember_stack_write(alias[rsp], 64, True)
+                 if type(alias[rsp]) is int:
+                     if stack_value_offsets is not None:
+                         # The pushed return address keeps a CODE-tagged ghost cell.
+@@ -870,3 +960,123 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
+     if incoming_states is not None:
+         incoming_states.update(states)
+     return -lowest_stack
++
++
++def refine_stack_reads(accesses, words):
++    """Match auxiliary reads to reaching saved-width tags before coloring.
++
++    The CFG merges all call contexts. Unknown addresses retain every word;
++    only unconditional fixed stores kill reaching definitions. A narrow save
++    with no matching read is omitted from both emission and interference.
++    """
++    definitions = []
++    writes = {}
++    for pc, access in accesses.items():
++        writes[pc] = 0
++        for location, width in access['write_widths']:
++            for word in words if location is None else [location]:
++                if word not in words:
++                    continue
++                writes[pc] |= 1 << len(definitions)
++                definitions.append((pc, word, width))
++    word_masks = {word: 0 for word in words}
++    read_masks = {}
++    for i, (_, word, width) in enumerate(definitions):
++        word_masks[word] |= 1 << i
++        for read_width in (None, width):
++            key = (word, read_width)
++            read_masks[key] = read_masks.get(key, 0) | (1 << i)
++    kills = {pc: sum(word_masks.get(word, 0) for word in a.get('kills', ()))
++             for pc, a in accesses.items()}
++    before = dict.fromkeys(accesses, 0)
++    after = dict(before)
++    queue = deque(accesses)
++    queued = set(queue)
++    while queue:
++        pc = queue.popleft()
++        queued.remove(pc)
++        outgoing = (before[pc] & ~kills[pc]) | writes[pc]
++        if after[pc] == outgoing:
++            continue
++        after[pc] = outgoing
++        for target in accesses[pc]['successors']:
++            incoming = before[target] | outgoing
++            if incoming != before[target]:
++                before[target] = incoming
++                if target not in queued:
++                    queue.append(target)
++                    queued.add(target)
++    consumed = 0
++    for pc, access in accesses.items():
++        access['reads'] = set()
++        for location, width in access['read_widths']:
++            for word in words if location is None else [location]:
++                reaching = before[pc] & read_masks.get((word, width), 0)
++                if reaching:
++                    access['reads'].add(word)
++                    consumed |= reaching
++    dead_narrow = set()
++    for pc, access in accesses.items():
++        if (access['write_widths'] and
++                all(width < 64 for _, width in access['write_widths']) and
++                not writes[pc] & consumed):
++            access['writes'] = set()
++            dead_narrow.add(pc)
++    return dead_narrow
++
++
++def color_stack_words(accesses, words):
++    """Share auxiliary cells only when their native values cannot overlap.
++
++    Each possible write conflicts with every value live across that write and
++    with reads in the same instruction, including private memory copies.
++    Unknown aliases use every word. A definition kills a value only at a
++    fixed unconditional store, intersected across all call contexts.
++    """
++    words = sorted(words)
++    bits = {word: 1 << i for i, word in enumerate(words)}
++    full = (1 << len(words)) - 1
++    def mask(locations):
++        return full if None in locations else sum(bits.get(p, 0) for p in locations)
++    reads = {pc: mask(a['reads']) for pc, a in accesses.items()}
++    writes = {pc: mask(a['writes']) for pc, a in accesses.items()}
++    kills = {pc: mask(a.get('kills', set())) for pc, a in accesses.items()}
++    before = dict.fromkeys(accesses, 0)
++    after = dict(before)
++    parents = {pc: set() for pc in accesses}
++    for pc, a in accesses.items():
++        for target in a['successors']:
++            parents[target].add(pc)
++    queue = deque(accesses)
++    queued = set(queue)
++    while queue:
++        pc = queue.popleft()
++        queued.remove(pc)
++        live = 0
++        for target in accesses[pc]['successors']:
++            live |= before[target]
++        after[pc] = live
++        incoming = reads[pc] | (live & ~kills[pc])
++        if incoming != before[pc]:
++            before[pc] = incoming
++            for parent in parents[pc] - queued:
++                queue.append(parent)
++                queued.add(parent)
++    neighbors = [0] * len(words)
++    def connect(left, right):
++        while left:
++            bit = left & -left
++            left -= bit
++            neighbors[bit.bit_length()-1] |= right & ~bit
++    for pc in accesses:
++        connect(before[pc], before[pc])
++        connect(writes[pc], after[pc] | reads[pc])
++        connect(after[pc] | reads[pc], writes[pc])
++    colors = {}
++    for i in sorted(range(len(words)), key=lambda i: (-neighbors[i].bit_count(), i)):
++        used = {colors[j] for j in colors if neighbors[i] & (1 << j)}
++        color = 0
++        while color in used:
++            color += 1
++        colors[i] = color
++    return {word: colors[i] for i, word in enumerate(words)}
+diff --git a/kprog/x86/trusted_specializer.py b/kprog/x86/trusted_specializer.py
+index 4de9481718..013dfe4fcc 100644
+--- a/kprog/x86/trusted_specializer.py
++++ b/kprog/x86/trusted_specializer.py
+@@ -122,7 +122,8 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+     (output_dir / 'kernel-functions.json').write_text(json.dumps(functions_abi, indent=2) + '\n')
+     text = gen.render_program(name, instructions, functions, kind=kind,
+         exit_addr=exit_addr, rodata16=rodata, program_section=metadata["section"],
+-        trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset")) for m in metadata["maps"]],
++        trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset"),
++                                   key_size=m["key_size"], value_size=m["value_size"]) for m in metadata["maps"]],
+         kernel_functions=functions_abi)
+     text = text.replace('#include "../x86_sim_local_bpf.h"',
+                         '#include ' + json.dumps(str(ROOT / "kprog/x86/x86_sim_local_bpf.h")))
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 97e1779768..7ad310f76f 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -357,10 +357,16 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+ #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
++#ifdef X86_SIM_STACK_VALUE_CELLS
++#define X86_SIM_L_SV_DECLARE_CELL(I) void *volatile __x86_stack_value_cell_##I=0;
++#define X86_SIM_L_SV_DECLARATIONS() X86_SIM_STACK_VALUE_CELLS(X86_SIM_L_SV_DECLARE_CELL)
++#else
+ #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
++#define X86_SIM_L_SV_DECLARATIONS() X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
++#endif
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+     __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+-    X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
++    X86_SIM_L_SV_DECLARATIONS()
+ #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
+ #else
+ #define X86_SIM_L_SV_TAG(I) __x86_stack_value_tags[(I)]
+@@ -374,10 +380,10 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+     _Pragma("unroll") \
+     for (__u32 __x86_sv_i=0; __x86_sv_i<KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES); ++__x86_sv_i) { OP(__x86_sv_i) }
+ #endif
+-/* An invalidated fact no longer needs a pointer representative. Clearing
+- * both fields ends its compiler lifetime without touching native bytes. */
++/* An invalidated tag makes its representative unreadable. Representatives
++ * may share storage with disjoint native lifetimes; preserve that storage. */
+ #define X86_SIM_L_SV_CLEAR_ONE(I) \
+-    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); X86_SIM_L_SV_PTR(I)=0; } while(0);
++    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); } while(0);
+ #define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
+ /* The touched cells come from two scalars per site: the cell holding the
+  * first byte (index >> 3) and the end of the range. Each cell then compares
+@@ -407,6 +413,9 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+          if (__x86_sv_tag==X86_SIM_TAG_SCALAR) __x86_sv_tag=X86_SIM_TAG_SPILLED_SCALAR; \
+          if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64) { \
+              void *__x86_sv_pointer=(POINTER); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
++/* Bit 31 is compiler metadata for an unobserved narrow auxiliary save.
++ * The raw native store and tag erasure still execute. */
++#define X86_SIM_L_DEAD_NARROW_SAVE (1U << 31)
+ /* An immediate store of 1, 2 or 4 bytes keeps its constant in the cell. */
+ #define X86_SIM_L_STACK_VALUES_SAVE_IMM(INDEX, WIDTH, VALUE) \
+     do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
+@@ -1865,7 +1874,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+                     X86_SIM_L_STACK_INDEX((__s64)(long)__x86_l_base_ptr+__x86_l_meta_disp), \
+                     __x86_l_width,X86_SIM_L_REG_VALUE(SRC), \
+                     (SRC)==X86_RSP ? X86_SIM_TAG_STACK : X86_SIM_L_REG_TAG(SRC)); \
+-            if ((OP)==X86_OP_MOV_STORE_IMM) \
++            if ((OP)==X86_OP_MOV_STORE_IMM && !((AUX)&X86_SIM_L_DEAD_NARROW_SAVE)) \
+                 X86_SIM_L_STACK_VALUES_SAVE_IMM( \
+                     X86_SIM_L_STACK_INDEX((__s64)(long)__x86_l_base_ptr+__x86_l_meta_disp), \
+                     __x86_l_width,__x86_l_value); \

@@ -1,0 +1,33 @@
+3832: (57) r1 &= -983041              ; R1=0x900000000000160
+3833: (7b) *(u64 *)(r10 -16) = r1     ; R1=0x900000000000160 R10=fp0 fp-16=0x900000000000160
+3834: (07) r2 += 392                  ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=392,off=392)
+3835: (b7) r1 = -360                  ; R1=-360
+3836: (0f) r2 += r1                   ; R1=-360 R2=map_value(map=.bss.kprog_stac,ks=4,vs=392,off=32)
+3837: (18) r1 = 0xffff89f544451400    ; R1=map_ptr(map=process_tree_ma,ks=2,vs=4)
+3839: (85) call bpf_map_lookup_elem#1         ; R0=map_value_or_null(id=144,map=process_tree_ma,ks=2,vs=4)
+3840: (bf) r6 = r0                    ; R0=map_value_or_null(id=144,map=process_tree_ma,ks=2,vs=4) R6=map_value_or_null(id=144,map=process_tree_ma,ks=2,vs=4)
+3841: (b7) r1 = 0                     ; R1=0
+3842: (7b) *(u64 *)(r10 -216) = r1    ; R1=0 R10=fp0 fp-216=0
+3843: (b7) r9 = -1                    ; R9=-1
+3844: (a7) r7 ^= -1                   ; R7=scalar()
+3845: (b7) r8 = 0                     ; R8=0
+3846: (15) if r6 == 0x0 goto pc+19    ; R6=map_ptr(ks=4,vs=16)
+3847: (b7) r3 = -392                  ; R3=-392
+3848: (79) r1 = *(u64 *)(r10 -200)    ; R1=scalar(id=142) R10=fp0 fp-200=scalar(id=142)
+3849: (0f) r3 += r1                   ; R1=scalar(id=142) R3=scalar()
+3850: (07) r3 += 336                  ; R3=scalar()
+3851: (7a) *(u64 *)(r10 -8) = 0       ; R10=fp0 fp-8=0
+3852: (bf) r1 = r10                   ; R1=fp0 R10=fp0
+3853: (07) r1 += -8                   ; R1=fp-8
+3854: (b7) r2 = 8                     ; R2=8
+3855: (85) call bpf_probe_read_kernel#113     ; R0=scalar() fp-8=mmmmmmmm
+3856: (79) r2 = *(u64 *)(r10 -8)      ; R2=scalar() R10=fp0 fp-8=mmmmmmmm
+3857: (15) if r0 == 0x0 goto pc+1     ; R0=scalar(umin=1)
+3858: (b7) r2 = 0                     ; R2=0
+3859: (bf) r1 = r6                    ; R1=map_ptr(ks=4,vs=16) R6=map_ptr(ks=4,vs=16)
+3860: (85) call bpf_map_lookup_elem#1
+R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 19084 usec
+stack depth 464
+processed 2093 insns (limit 16777216) max_states_per_insn 0 total_states 126 peak_states 126 mark_read 0
+
