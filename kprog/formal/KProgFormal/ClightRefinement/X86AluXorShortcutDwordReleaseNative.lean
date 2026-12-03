@@ -29,7 +29,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (leftRead : CC.Mem.load CC.Mptr caller cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int)))) =
         some (.Vlong left))
-    (header : CC.Mem.load CC.Mptr caller bindingBlock 112 = some (.Vptr baseBlock baseOffset))
+    (header : CC.Mem.load CC.Mptr caller bindingBlock 72 = some (.Vptr baseBlock baseOffset))
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =
       some X86ShiftLeftCarry.valueRecord)
     (applyBlock bitsBlock : CC.Block)
@@ -79,7 +79,9 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (frameSymbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some frameHelper)
     (frameGlobal : CC.Genv.findFunctPtr ge.genv_genv frameHelper = some (.Internal X86CallFrameEntry.handler))
     (bindingCache : bindingBlock ≠ stack) (cellsCache : cellsBlock ≠ stack)
+    (tagSeparate : ∀ slot, (ghostPlaces.tag slot).1 ≠ stack)
     (ghostSeparate : X86CallFrameComplete.Separated bindingBlock ghostPlaces)
+    (quiet : X86CallFrameComplete.Nonvolatile ge ghostPlaces)
     (available : X86ReleaseProvider.Available ge bindingBlock stack cacheOffset)
     (cellsGhost : X86ReleaseReturn.ObserverOutside stack ghostPlaces cellsBlock)
     (flagsGhost : X86ReleaseReturn.FlagsOutside stack ghostPlaces places)
@@ -121,7 +123,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       places headers differentFlags oldFlags separate outside outsideBase bindingSeparate permissions oldCf oldByte
       cellWritable tagWritable addresses origins cpu
       (state.oracle.bits state.oracle.cursor) represented nativeBase stack input frameHelper cacheOffset ghostPlaces stackLayout cacheView ghostView oldStack oldGhost
-      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache ghostSeparate available cellsGhost flagsGhost boundary
+      inputSymbol inputGlobal frameSymbol frameGlobal bindingCache cellsCache tagSeparate ghostSeparate quiet available cellsGhost flagsGhost boundary
   have nativeSize : X86LogicRegisterReference.size .w32 = .d := rfl
   have canonical := X86LogicRegisterReference.step .w32 state (.low 4) (.low 4)
     .xor value nextPc running (by

@@ -10,9 +10,9 @@ open X86ProducerHeaderViews (ghosts)
 open X86ProducerCacheAllocation (allocation)
 
 private theorem tag_end : ∀ _slot : Fin 6,
-    (64 : Int) + CC.sizeChunk CC.Mptr ≤ 192 := by decide +kernel
+    (64 : Int) + CC.sizeChunk CC.Mptr ≤ 152 := by decide +kernel
 private theorem pointer_end : ∀ slot : Fin 6,
-    CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot) + CC.sizeChunk CC.Mptr ≤ 192 := by decide +kernel
+    CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot) + CC.sizeChunk CC.Mptr ≤ 152 := by decide +kernel
 
 /-- The original complete header initializer, context stores, genuine bind loop
 and first label execute in 79 internal transitions. The same run constructs
@@ -86,7 +86,7 @@ theorem to_first_call_with_reads (ge : CC.CGenv)
     exact (outside c b ofs different).trans (prefixOutside c b ofs different)
 
   · intro i
-    have fits : ∀ row : Fin 19, 8 * (row.val : Int) + CC.sizeChunk CC.Mptr ≤ 192 := by decide +kernel
+    have fits : ∀ row : Fin 19, 8 * (row.val : Int) + CC.sizeChunk CC.Mptr ≤ 152 := by decide +kernel
     exact (header CC.Mptr _ (fits i)).trans (pointerReads i)
 
 /-- Header completion at the source cut with the numeric shared-word read explicit. -/
