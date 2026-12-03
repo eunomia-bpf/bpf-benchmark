@@ -1,0 +1,54 @@
+KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean:74:109: error: Application type mismatch: The argument
+  i
+has type
+  Fin 12
+but is expected to have type
+  Fin 7
+in the application
+  row i
+KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean:80:94: error: Application type mismatch: The argument
+  i
+has type
+  Fin 7
+but is expected to have type
+  Fin 12
+in the application
+  names i
+KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean:82:4: error: Application type mismatch: The argument
+  X86ProducerGhostInitialize.tag_word_read before after locals (ghostReads 0)
+has type
+  ∀ (source : X86ProducerHeaderLocals.SourceLocal ge.genv_cenv before 8),
+    CC.Mem.load CC.Chunk.Mint64 after source.block 0 = some (CC.Val.Vlong 0)
+but is expected to have type
+  X86ProducerContextSource.Typed contextValues
+in the application
+  And.intro (X86ProducerGhostInitialize.tag_word_read before after locals (ghostReads 0))
+KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean:83:4: error: Application type mismatch: The argument
+  (context_inputs (X86ProducerEntry.initialTemps ctx)).left
+has type
+  X86ProducerContextSource.Typed contextValues
+but is expected to have type
+  ∀ (i : Fin 5),
+    CC.PTree.get (X86ProducerContextSource.tempName i) (finalTemps (contextTemps (X86ProducerEntry.initialTemps ctx))) =
+      some (contextValues i)
+in the application
+  And.intro (context_inputs (X86ProducerEntry.initialTemps ctx)).left
+KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean:83:60: error: Application type mismatch: The argument
+  (context_inputs (X86ProducerEntry.initialTemps ctx)).right
+has type
+  ∀ (i : Fin 5),
+    CC.PTree.get (X86ProducerContextSource.tempName i) (finalTemps (contextTemps (X86ProducerEntry.initialTemps ctx))) =
+      some (contextValues i)
+but is expected to have type
+  FrameBelow before.nextblock before after
+in the application
+  And.intro (context_inputs (X86ProducerEntry.initialTemps ctx)).right
+KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean:83:116: error: Application type mismatch: The argument
+  FrameBelow.trans abiFrame setupFrame
+has type
+  FrameBelow before.nextblock before after
+but is expected to have type
+  after.access = (allocation ge.genv_cenv before).snd.access
+in the application
+  And.intro (FrameBelow.trans abiFrame setupFrame)
+KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean:81:9: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
