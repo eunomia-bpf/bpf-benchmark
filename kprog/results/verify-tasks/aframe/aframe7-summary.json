@@ -1,0 +1,58 @@
+{
+  "source_commit": "ae605df1597823e07a65a2c59723a20a1a8e27a8",
+  "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verify_tree": "321c65c8652e7ca75357c242defa7d0ee033c228",
+  "candidate_sha256": "f84492019ba9a72cf71385c4f6d44ac99d11faf51fc08f43d2980eeafcd2d37d",
+  "named_programs": {
+    "tetragon": 33,
+    "tracee": 11
+  },
+  "retained_accepted_before": {
+    "tetragon": 0,
+    "tracee": 0
+  },
+  "retained_accepted_after": {
+    "tetragon": 0,
+    "tracee": 0
+  },
+  "new_generated_B": 0,
+  "new_stock_loads": 0,
+  "attempts": [
+    {
+      "output": "/workspaces/kprog-raw/aframe/gen-aframe7-lifetime/arm64_qemu_corpus_19700101_000002_713901-post-NseALb",
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-NseALb",
+      "status": "error",
+      "seconds": 6.8,
+      "error": "{\"command\": [\"/var/tmp/kprog-worktrees/kprog-aframe7/kprog/stock-path/bin/clang\", \"-w\", \"-g\", \"-O2\", \"-mcpu=v4\", \"-target\", \"bpf\", \"-mllvm\", \"-bpf-stack-size=4096\", \"-D__TARGET_ARCH_arm64\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-aframe7/vendor/libbpf/include/uapi\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-aframe7/vendor/libbpf/src\", \"--sysroot=/var/tmp/kprog-worktrees/kprog-aframe7/.cache/qemu-arm64-r",
+      "source_commit": "ae605df1597823e07a65a2c59723a20a1a8e27a8",
+      "source_diff": " 3 files changed, 166 insertions(+), 17 deletions(-)",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+      }
+    },
+    {
+      "output": "/workspaces/kprog-raw/aframe/gen-aframe7-lifetime-ready/arm64_qemu_corpus_19700101_000002_713901-post-NseALb",
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-NseALb",
+      "status": "error",
+      "seconds": 133.9,
+      "error": "{\"command\": [\"/var/tmp/kprog-worktrees/kprog-aframe7/kprog/stock-path/bin/clang\", \"-w\", \"-g\", \"-O2\", \"-mcpu=v4\", \"-target\", \"bpf\", \"-mllvm\", \"-bpf-stack-size=4096\", \"-D__TARGET_ARCH_arm64\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-aframe7/vendor/libbpf/include/uapi\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-aframe7/vendor/libbpf/src\", \"--sysroot=/var/tmp/kprog-worktrees/kprog-aframe7/.cache/qemu-arm64-r",
+      "source_commit": "ae605df1597823e07a65a2c59723a20a1a8e27a8",
+      "source_diff": " 3 files changed, 166 insertions(+), 17 deletions(-)",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+      }
+    }
+  ],
+  "checks": {
+    "aframe7-check.json": 12,
+    "aframe7-lifetime-check.json": 7
+  },
+  "diagnosis": "post-NseALb: BPF backend Branch target out of insn range while compiling trusted_arm64.bpf.bounds.bc into trusted_arm64.bpf.o",
+  "next_step": "Reduce the generated auxiliary-binding dispatch branch span while preserving native-value read sets and lifetimes; generate post-NseALb from a fresh task worktree and load the new B once if compilation succeeds."
+}

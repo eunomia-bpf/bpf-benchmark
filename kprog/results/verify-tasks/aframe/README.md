@@ -43,3 +43,48 @@ worktree, include the two tracked header directories, apply
 `aframe6-1.tsv` into a new output directory using that worktree's
 `kprog/verify/gen.py`. Load newly generated `post-NseALb` once with the stock
 arm64 verifier. Continue the 44-program cohort if it gains acceptance.
+
+## aframe7: lifetime candidate reaches BPF backend branch-span refusal
+
+Source commit: `ae605df1597823e07a65a2c59723a20a1a8e27a8`.
+Verification tool commit: `7af777daa2130dff6b77289e410a0e3e1cdbb473`;
+verification tree: `321c65c8652e7ca75357c242defa7d0ee033c228`.
+
+| Application | Named programs | Retained accepted before | Retained accepted after | New loads |
+| --- | ---: | ---: | ---: | ---: |
+| Tetragon | 33 | 0 | 0 | 0 |
+| Tracee | 11 | 0 | 0 | 0 |
+
+The fresh worktree applied `aframe6-candidate.patch`. Twelve read-set checks
+and seven lifetime checks passed. Adding tracked sparse paths
+`kinsn/module/include`, `kprog/libnativeloader`, and `kprog/formal/generated`
+provided the generation inputs. The prescribed read-only libbpf bind mount
+allowed source-manifest generation. Default Git submodule diff traversal
+failed because its mounted `.git` file points to the shared checkout's module
+metadata; the saved candidate uses `git diff --ignore-submodules=all`.
+
+The first `post-NseALb` generation attempt stopped at the missing tracked
+`kprog/formal/generated/arm64_decode.h` include after 6.8 seconds. The next
+attempt, with that directory present, reached BPF object generation and stopped
+after 133.9 seconds with `fatal error: error in backend: Branch target out of
+insn range`. The failing command compiled `trusted_arm64.bpf.bounds.bc` into
+`trusted_arm64.bpf.o`. Both attempts remain under their separate raw directories.
+No B object was produced and no stock-verifier load occurred. These are compiler
+failures; they establish no new verifier verdict or P-side refusal.
+
+Raw records and candidate: `/workspaces/kprog-raw/aframe/aframe7-*`,
+`gen-aframe7-lifetime/`, and `gen-aframe7-lifetime-ready/`. The summary records
+the candidate digest and the generation tool identities. The worktree was
+dropped and no production change landed. Spark SSH access was unavailable;
+the prepared lab TCG loader did not run because B generation failed.
+
+Next step: start a fresh task worktree, include the three tracked directories
+above, apply `aframe7-candidate.patch`, and inspect the auxiliary-binding
+expansion in `kprog/arm64/arm64_sim_local_bpf.h` and
+`kprog/arm64/micro-prog/generate_micro_sim_proofs.py`. Reduce B's branch span
+while preserving the native-value read sets and lifetimes computed in
+`kprog/arm64/micro-prog/arm64_abi.py`. The design sentence at
+`kprog/docs/design.md:526` requires pointer semantics to map one-to-one to the
+verifier's eBPF pointer operations. Generate `aframe7-1.tsv` once with the new
+candidate, then load newly generated `post-NseALb` once. Continue the named
+44-program cohort after a gain.

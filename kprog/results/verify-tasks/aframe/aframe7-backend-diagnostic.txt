@@ -1,0 +1,44 @@
+fatal error: error in backend: Branch target out of insn range
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace, preprocessed source, and associated run script.
+Stack dump:
+0.	Program arguments: /usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-aframe7/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /var/tmp/kprog-worktrees/kprog-aframe7/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-aframe7/vendor/libbpf/src --sysroot=/var/tmp/kprog-worktrees/kprog-aframe7/.cache/qemu-arm64-root -I /var/tmp/kprog-worktrees/kprog-aframe7/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -c /var/tmp/kprog-tmp/aframe7/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/cache/.build-e97b83a916f1e9750e616a9d7ea537ced65032390e812f0d500572fb6c5f1566-s2wl__j5/generated/trusted_arm64.bpf.bounds.bc -o /var/tmp/kprog-tmp/aframe7/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/cache/.build-e97b83a916f1e9750e616a9d7ea537ced65032390e812f0d500572fb6c5f1566-s2wl__j5/generated/trusted_arm64.bpf.o
+1.	Code generation
+ #0 0x00007af487d443bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007af487d424f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007af487c8dff3 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcefff3)
+ #3 0x00007af487c8dfa2 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xceffa2)
+ #4 0x00007af487d3ec70 llvm::sys::Process::Exit(int, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda0c70)
+ #5 0x000058037aa6391b (/usr/lib/llvm-18/bin/clang+0x1491b)
+ #6 0x00007af487c9c01c llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe01c)
+ #7 0x00007af487c9befd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #8 0x00007af48a32b7b3 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x338d7b3)
+ #9 0x00007af4893caa63 llvm::MCAssembler::layout(llvm::MCAsmLayout&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x242ca63)
+#10 0x00007af4893cadef llvm::MCAssembler::Finish() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x242cdef)
+#11 0x00007af4893ea2ea llvm::MCELFStreamer::finishImpl() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x244c2ea)
+#12 0x00007af48863b8de llvm::AsmPrinter::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x169d8de)
+#13 0x00007af487e9b3d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+#14 0x00007af487e95f92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#15 0x00007af4901c0310 clang::EmitBackendOutput(clang::DiagnosticsEngine&, clang::HeaderSearchOptions const&, clang::CodeGenOptions const&, clang::TargetOptions const&, clang::LangOptions const&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x1c17310)
+#16 0x00007af49054dc31 clang::CodeGenAction::ExecuteAction() (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x1fa4c31)
+#17 0x00007af490faf62c clang::FrontendAction::Execute() (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2a0662c)
+#18 0x00007af490f2c0b4 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x29830b4)
+#19 0x00007af49102b63d clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2a8263d)
+#20 0x000058037aa6342e cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/usr/lib/llvm-18/bin/clang+0x1442e)
+#21 0x000058037aa60894 (/usr/lib/llvm-18/bin/clang+0x11894)
+#22 0x00007af490bdc972 (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2633972)
+#23 0x00007af487c8df77 llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xceff77)
+#24 0x00007af490bdc237 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2633237)
+#25 0x00007af490ba4518 clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x25fb518)
+#26 0x00007af490ba477f clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x25fb77f)
+#27 0x00007af490bc0c20 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2617c20)
+#28 0x000058037aa601ec clang_main(int, char**, llvm::ToolContext const&) (/usr/lib/llvm-18/bin/clang+0x111ec)
+#29 0x000058037aa6d383 main (/usr/lib/llvm-18/bin/clang+0x1e383)
+#30 0x00007af486b321ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#31 0x00007af486b3228b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#32 0x000058037aa5d255 _start (/usr/lib/llvm-18/bin/clang+0xe255)
+clang: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: bpf
+Thread model: posix
+InstalledDir: /usr/lib/llvm-18/bin
+clang: note: diagnostic msg: Error generating preprocessed source(s) - no preprocessable inputs.
