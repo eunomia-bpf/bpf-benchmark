@@ -1,0 +1,48 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean
+index 58df024fa5..a2140a44c3 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean
+@@ -50,18 +50,20 @@ theorem context_inputs (le : CC.TempEnv) :
+       unfold finalTemps contextTemps
+       rw [CC.PTree.gso _ _ _ _ n2, CC.PTree.gso _ _ _ _ n1, CC.PTree.gso _ _ _ _ n0, CC.PTree.gss]
+ 
+-/-- The actual full producer call enters, initializes every ABI field and all
+-six ghost tag/pointer pairs, and executes the real context updates in613
+-transitions. Every ABI readback survives via actual allocated-name separation;
+-no provider, permission, initialized view or output heap premise is supplied. -/
++/-- The actual full producer call enters, initializes every ABI field and the
++shared tag word and six ghost pointers, and executes the real context updates
++in the imported Clight transition closure. Every ABI readback survives via actual allocated-name separation;
++the shared tag-word read is derived from the original initialization stores. -/
+ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont) :
+     ∃ abi : Local ge.genv_cenv before X86_program_profile_bpf.___x86_sim_abi X86ProducerAbiSource.abiType,
+     ∃ locals : Locals before, ∃ after,
+-    InternalRun ge 613 (.Callstate (.Internal producer) [ctx] k before)
++    CC.Star (CC.Step2 ge) (.Callstate (.Internal producer) [ctx] k before) CC.E0
+       (.State producer beforeProvider k (allocation ge.genv_cenv before).1
+         (finalTemps (contextTemps (X86ProducerEntry.initialTemps ctx))) after) ∧
+     (∀ i, CC.Mem.load (X86ProducerAbiSource.chunk i) after abi.block (X86ProducerAbiSource.offset i) = some (X86ProducerAbiSource.value i)) ∧
+     (∀ i, CC.Mem.load (chunk i) after (locals i).block 0 = some (value i)) ∧
++    (∀ source : X86ProducerHeaderLocals.SourceLocal ge.genv_cenv before (8 : Fin 19),
++      CC.Mem.load .Mint64 after source.block 0 = some (.Vlong 0)) ∧
+     X86ProducerContextSource.Typed contextValues ∧
+     (∀ i, (finalTemps (contextTemps (X86ProducerEntry.initialTemps ctx))).get
+       (X86ProducerContextSource.tempName i) = some (contextValues i)) ∧
+@@ -71,14 +73,15 @@ theorem from_call (before : CC.Mem) (ctx : CC.Val) (k : CC.Cont) :
+     X86ProducerAbiInitialize.from_call before ctx k
+   obtain ⟨locals, after, setupRun, ghostReads, setupOutside, setupFrame, setupAccess, setupNext⟩ :=
+     X86ProducerGhostInitialize.setup_initialized before middle (X86ProducerEntry.initialTemps ctx) k abiAccess
+-  have names : ∀ i : Fin 12, X86_program_profile_bpf.___x86_sim_abi ≠ X86ProducerHeaderSource.localName (row i) := by decide +kernel
++  have names : ∀ i : Fin 7, X86_program_profile_bpf.___x86_sim_abi ≠ X86ProducerHeaderSource.localName (row i) := by decide +kernel
+   have allocated : CC.AllocVariables ge.genv_cenv CC.emptyEnv before producer.fn_vars
+       (allocation ge.genv_cenv before).1 (allocation ge.genv_cenv before).2 :=
+     CC.doAllocVariables_sound _ _ _ _ _ _ (Prod.eta (allocation ge.genv_cenv before)).symm
+   have abiOutsideGhosts : Outside locals abi.block := by
+     intro i
+     exact (allocated_local_storage allocated).2 _ _ _ _ abi.binding (locals i).binding (names i)
+-  refine ⟨abi, locals, after, abiRun.trans setupRun, ?_, ghostReads,
++  refine ⟨abi, locals, after, star_trans abiRun.sound setupRun, ?_, ghostReads,
++    X86ProducerGhostInitialize.tag_word_read before after locals (ghostReads 0),
+     (context_inputs (X86ProducerEntry.initialTemps ctx)).1, (context_inputs (X86ProducerEntry.initialTemps ctx)).2, abiFrame.trans setupFrame,
+     setupAccess.trans abiAccess, setupNext.trans abiNext⟩
+   intro i

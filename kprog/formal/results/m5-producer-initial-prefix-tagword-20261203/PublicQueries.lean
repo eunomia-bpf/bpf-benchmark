@@ -1,0 +1,54 @@
+import KProgFormal.ClightRefinement.X86ProducerInitialPrefix
+import KProgFormal.ClightRefinement.X86ProducerGhostInitialize
+import KProgFormal.ClightRefinement.X86ProducerGhostSource
+import KProgFormal.ClightRefinement.X86ProducerHeaderComplete
+#check KProgFormal.ClightRefinement.X86ProducerHeaderStore.write
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderSource.source_header
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderLocals.source_local
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderLocals.source_separate
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderTarget.target_address
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderRhs.rhs_pointer
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderRhs.cast_pointer
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderStore.write
+
+#check KProgFormal.ClightRefinement.X86ProducerHeaderInitialize.header_initialized
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderInitialize.header_initialized
+
+#check KProgFormal.ClightRefinement.X86ProducerHeaderViews.initialized_views_with_reads
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderViews.initialized_views_with_reads
+#check KProgFormal.ClightRefinement.X86ProducerHeaderViews.initialized_views
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderViews.initialized_views
+
+#check KProgFormal.ClightRefinement.X86ProducerHeaderComplete.to_first_call_with_reads
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderComplete.to_first_call_with_reads
+
+#check KProgFormal.ClightRefinement.X86ProducerHeaderComplete.to_first_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerHeaderComplete.to_first_call
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerAbiSource.source_abi
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostSource.source_ghosts
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostSource.to_ghosts
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostSource.after_ghosts
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostStore.local_bindings
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostStore.nonvolatile
+
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostStore.write
+
+#check KProgFormal.ClightRefinement.X86ProducerGhostInitialize.ghosts_initialized
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostInitialize.ghosts_initialized
+
+#check KProgFormal.ClightRefinement.X86ProducerGhostInitialize.tag_word_read
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostInitialize.tag_word_read
+
+#check KProgFormal.ClightRefinement.X86ProducerGhostInitialize.setup_initialized
+#print axioms KProgFormal.ClightRefinement.X86ProducerGhostInitialize.setup_initialized
+
+#check KProgFormal.ClightRefinement.X86ProducerInitialPrefix.context_inputs
+#print axioms KProgFormal.ClightRefinement.X86ProducerInitialPrefix.context_inputs
+#check KProgFormal.ClightRefinement.X86ProducerInitialPrefix.from_call
+#print axioms KProgFormal.ClightRefinement.X86ProducerInitialPrefix.from_call

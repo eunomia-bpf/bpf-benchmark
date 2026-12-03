@@ -1,0 +1,132 @@
+{
+  "before_head": "f8eef49ab187db88c081baaf15184b0ab9ec3900",
+  "proof_commit": "443927a4de1699f8c02c0dc85823d6f8ac60320c",
+  "production_commit": null,
+  "production_lines": {
+    "added": 0,
+    "removed": 0
+  },
+  "proof_lines": {
+    "added": 10,
+    "removed": 7
+  },
+  "before_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_counts": {
+    "Cilium": {
+      "modules": 568,
+      "declarations": 4661
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "count_kind": "application-specific source modules/theorem declarations, not full-build counts",
+  "compiler_receipt": {
+    "start_head": "298356c9f8b9fa83d48b4ce5397fef8f3fc70881",
+    "source_hashes": {
+      "KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean": "6a73754771f8bef9d88cf12d502a5c0a9cb2ed6ee9d62df5b00353735936ffa7"
+    },
+    "source_patch_sha256": "6e38393b26ae7f2597ed90f86cf484f3406c4cedaec48a454ac3fd76db8f1609",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "-o",
+      "/var/tmp/kprog-tmp/formal40/lean/KProgFormal/ClightRefinement/X86ProducerInitialPrefix.olean",
+      "KProgFormal/ClightRefinement/X86ProducerInitialPrefix.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1867410,
+    "memory_cutoff": false,
+    "seconds": 6.388712406158447,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "298356c9f8b9fa83d48b4ce5397fef8f3fc70881"
+  },
+  "queries": {
+    "start_head": "298356c9f8b9fa83d48b4ce5397fef8f3fc70881",
+    "source_hashes": {
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal40/PublicQueries.lean": "da6e98772f430d680a469cdf41b3b5d60bf68106fbca1a471cce4b6b128b4a08"
+    },
+    "source_patch_sha256": "6e38393b26ae7f2597ed90f86cf484f3406c4cedaec48a454ac3fd76db8f1609",
+    "command": [
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/cx/formal40/PublicQueries.lean"
+    ],
+    "exit": 0,
+    "peak_pss_kib": 1790569,
+    "memory_cutoff": false,
+    "seconds": 3.4128754138946533,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_kind": "summed process PSS",
+    "memory_limit_gib": 8,
+    "head": "298356c9f8b9fa83d48b4ce5397fef8f3fc70881"
+  },
+  "closure_query_count": 24,
+  "sorryAx": false,
+  "Lean_ofReduceBool": false,
+  "new_axioms": 0,
+  "stock_verifier_loads": 0,
+  "timing_runs": 0,
+  "verification_tool_commit_used": null,
+  "completed_step": "initial-prefix closure composition and derived shared tag-word result",
+  "complete_task": false,
+  "next": "Start with X86ProducerFirstInput.lean and X86ProducerFirstInputPrefix.lean in kprog/formal/KProgFormal/ClightRefinement/. Recompile FirstInput against the new initial prefix, then migrate FirstInputPrefix.from_call from InternalRun 618 to CC.Star (CC.Step2 ge), compose run with enter.sound, and pass the derived tagWord conjunct unchanged. Next migrate X86ProducerRaxPrefix and X86ProducerGprPrefix: consume the added tagWord result, compose prefix closures directly rather than .sound, use Fin 7 ghost names and Fin 19 source rows, and preserve the shared-word read through provider Outcome.frame and store outside facts. Thread the read through later setup prefixes into HeaderViews/HeaderComplete. Then migrate remaining drafts, run the full dependency scan and the 1,317-query suite. Start with the /var/tmp/kprog-tmp/formal40/lean artifact overlay and this receipt run.py LEAN_PATH.",
+  "boundary": "This completes the initial-prefix migration step. It does not establish a full dependency scan: downstream producer consumers still use the earlier tuple, indexed-run and local-row contracts. The retained HeaderComplete prerequisite artifacts used by the closure query are unchanged. The full scan including 353 blocked modules and the retained 1,317-query suite remain pending. Pointer-valued unsigned-long ADD remains at its imported boundary.",
+  "external_blockers": [],
+  "build_overlay": "/var/tmp/kprog-tmp/formal40/lean",
+  "prerequisite_artifacts": "resolved links to retained formal39 overlay artifacts; InitialPrefix freshly compiled",
+  "failed_attempts": "Initial compile found ASCII replacement of Unicode patterns by the local PowerShell pipe; UTF-8 transport corrected both missed replacements and the next compile passed. Raw attempt retained.",
+  "diff_review": "Proof review: one library module, +10/-7; production +0/-0. The conclusion uses the imported Clight Step2 closure already used by the volatile initializer. No axiom or initialized-memory premise is added. The shared-word read follows from the existing initializer via allocation-binding uniqueness. All prior memory/frame guarantees remain. Closure axioms are propext, Classical.choice, Quot.sound, CC.externalFunctionsSem and CC.inlineAssemblySem."
+}
