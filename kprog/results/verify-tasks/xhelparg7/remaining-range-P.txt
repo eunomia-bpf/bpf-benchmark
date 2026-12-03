@@ -1,0 +1,34 @@
+    3280:	00 
+    3281:	48 c7 40 18 00 00 00 	mov    QWORD PTR [rax+0x18],0x0
+    3288:	00 
+    3289:	48 c7 40 10 00 00 00 	mov    QWORD PTR [rax+0x10],0x0
+    3290:	00 
+    3291:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    3298:	00 
+    3299:	48 c7 00 00 00 00 00 	mov    QWORD PTR [rax],0x0
+    32a0:	41 f6 47 04 08       	test   BYTE PTR [r15+0x4],0x8
+    32a5:	74 1c                	je     32c3 <trace_security_sb_mount+0x32c3>
+    32a7:	48 8b 35 00 00 00 00 	mov    rsi,QWORD PTR [rip+0x0]        # 32ae <trace_security_sb_mount+0x32ae>
+			32aa: R_X86_64_REX_GOTPCRELX	stack_addresses-0x4
+    32ae:	ba 00 01 00 00       	mov    edx,0x100
+    32b3:	48 89 df             	mov    rdi,rbx
+    32b6:	e8 00 00 00 00       	call   32bb <trace_security_sb_mount+0x32bb>
+			32b7: R_X86_64_PLT32	bpf_get_stackid-0x4
+    32bb:	85 c0                	test   eax,eax
+    32bd:	78 04                	js     32c3 <trace_security_sb_mount+0x32c3>
+    32bf:	41 89 46 78          	mov    DWORD PTR [r14+0x78],eax
+    32c3:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+    32ca:	00 
+    32cb:	3d 00 7d 00 00       	cmp    eax,0x7d00
+    32d0:	72 05                	jb     32d7 <trace_security_sb_mount+0x32d7>
+    32d2:	b8 00 7d 00 00       	mov    eax,0x7d00
+    32d7:	05 89 00 00 00       	add    eax,0x89
+    32dc:	44 0f b7 c0          	movzx  r8d,ax
+    32e0:	48 8b 35 00 00 00 00 	mov    rsi,QWORD PTR [rip+0x0]        # 32e7 <trace_security_sb_mount+0x32e7>
+			32e3: R_X86_64_REX_GOTPCRELX	events-0x4
+    32e7:	ba ff ff ff ff       	mov    edx,0xffffffff
+    32ec:	48 89 df             	mov    rdi,rbx
+    32ef:	4c 89 f1             	mov    rcx,r14
+    32f2:	e8 00 00 00 00       	call   32f7 <trace_security_sb_mount+0x32f7>
+			32f3: R_X86_64_PLT32	bpf_perf_event_output-0x4
+    32f7:	48 81 c4 b8 00 00 00 	add    rsp,0xb8

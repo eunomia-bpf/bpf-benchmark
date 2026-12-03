@@ -1,0 +1,87 @@
+
+post-GGEWu5: last B132963, mapped (132963, 10822)
+10818: 	/* 0x2c66: mov    BYTE PTR [rbp+rsi*1+0x0],0x2f */
+10819: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RBP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_RSI, 0), 47ULL);
+10820: x86_l_2c6b:
+10821: 	/* 0x2c6b: sub    ebx,r8d */
+10822: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RBX, X86_R8, X86_WIDTH_32, X86_ALU_SUB, 0);
+10823: x86_l_2c6e:
+10824: 	/* 0x2c6e: mov    rdx,QWORD PTR [rsp+0x18] */
+10825: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(24ULL))) {
+P window:
+P+0x2c5b: jl     2c88 <trace_set_fs_pwd+0x2c88>
+P+0x2c5d: lea    esi,[rbx-0x1]
+P+0x2c60: and    esi,0x7fff
+P+0x2c66: mov    BYTE PTR [rbp+rsi*1+0x0],0x2f
+P+0x2c6b: sub    ebx,r8d
+P+0x2c6e: mov    rdx,QWORD PTR [rsp+0x18]
+P+0x2c73: test   rdx,rdx
+P+0x2c76: js     2c4a <trace_set_fs_pwd+0x2c4a>
+P+0x2c78: xor    ecx,ecx
+P+0x2c7a: lea    rsi,[r9+0x18]
+P+0x2c7e: test   rsi,rsi
+
+post-LfbSoQ: last B119460, mapped (119460, 8403)
+8399: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R11, X86_R11, X86_WIDTH_32, X86_ALU_XOR, 0);
+8400: 	{
+8401: 		int __x86_copy_handled;
+8402: 		__u64 __x86_copy_result;
+8403: 		X86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, X86_R10, X86_R9, X86_RDI);
+8404: 		if (__x86_copy_handled) {
+8405: 			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;
+8406: 			__u64 __x86_byte = __x86_copy_result & 255ULL;
+P window:
+P+0x228a: add    rdi,rbp
+P+0x228d: test   r9,r9
+P+0x2290: jns    27d7 <trace_security_sb_mount+0x27d7>
+P+0x2296: lea    r10d,[r8-0x1]
+P+0x229a: xor    r11d,r11d
+P+0x229d: cmp    r10,r11
+P+0x22a0: je     2303 <trace_security_sb_mount+0x2303>
+P+0x22a2: lea    r14,[r11+0x1]
+P+0x22a6: movzx  r12d,BYTE PTR [r9+r11*1]
+P+0x22ab: mov    BYTE PTR [rdi+r11*1],r12b
+
+post-O6Ccyo: last B93521, mapped (93521, 3342)
+3338: 	/* 0xe29: lea    rcx,[rbp+0x18] */
+3339: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RCX, X86_RBP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 24ULL);
+3340: x86_l_e2d:
+3341: 	/* 0xe2d: test   rcx,rcx */
+3342: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RCX, X86_RCX, X86_WIDTH_64, 0, 0);
+3343: x86_l_e30:
+3344: 	/* 0xe30: jns    e3c <trace_security_inode_unlink+0xe3c> */
+3345: 	X86_SIM_X86_JCC(X86_CC_NS, 0xe30, 0xe3c, x86_l_e3c);
+P window:
+P+0xe1b: inc    edx
+P+0xe1d: mov    rbp,rcx
+P+0xe20: cmp    edx,0x14
+P+0xe23: je     f6f <trace_security_inode_unlink+0xf6f>
+P+0xe29: lea    rcx,[rbp+0x18]
+P+0xe2d: test   rcx,rcx
+P+0xe30: jns    e3c <trace_security_inode_unlink+0xe3c>
+P+0xe32: mov    rcx,QWORD PTR [rcx]
+P+0xe35: cmp    rbp,rcx
+P+0xe38: jne    e43 <trace_security_inode_unlink+0xe43>
+P+0xe3a: jmp    eb7 <trace_security_inode_unlink+0xeb7>
+P+0xe3c: xor    ecx,ecx
+P+0xe3e: cmp    rbp,rcx
+
+post-q5UtGl: last B32795, mapped (32795, 3224)
+3220: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R9, X86_R9, X86_WIDTH_32, X86_ALU_XOR, 0);
+3221: 	{
+3222: 		int __x86_copy_handled;
+3223: 		__u64 __x86_copy_result;
+3224: 		X86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, X86_R8, X86_RSI, X86_RDI);
+3225: 		if (__x86_copy_handled) {
+3226: 			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;
+3227: 			__u64 __x86_byte = __x86_copy_result & 255ULL;
+P window:
+P+0xd58: add    rdi,rbx
+P+0xd5b: test   rsi,rsi
+P+0xd5e: jns    e14 <trace___debugfs_create_file+0xe14>
+P+0xd64: lea    r8d,[rdx-0x1]
+P+0xd68: xor    r9d,r9d
+P+0xd6b: cmp    r8,r9
+P+0xd6e: je     cd8 <trace___debugfs_create_file+0xcd8>
+P+0xd74: lea    r10,[r9+0x1]
+P+0xd78: movzx  r11d,BYTE PTR [rsi+r9*1]
