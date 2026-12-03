@@ -1,0 +1,132 @@
+{
+  "production_commit": "db3677492bfb9d607ac3b2bd7da5a6b554b72cdc",
+  "source_commit": "36814bb768ecde6ea6aa2e63eb3e4a1ded8027de",
+  "preland_commit": "20a442f98b",
+  "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verify_tree": "4bab618b8750593eaf1f2ca06a03853834558849",
+  "generation": {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-NseALb",
+    "entry": "trace_security_socket_listen",
+    "status": "generated",
+    "seconds": 150.7,
+    "source_commit": "36814bb768ecde6ea6aa2e63eb3e4a1ded8027de",
+    "source_diff": " 3 files changed, 175 insertions(+), 21 deletions(-)",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    },
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "36814bb768ecde6ea6aa2e63eb3e4a1ded8027de",
+    "source_diff_end": " 3 files changed, 175 insertions(+), 21 deletions(-)",
+    "attempt": 1
+  },
+  "load": {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-NseALb",
+    "app": "tracee",
+    "entry": "trace_security_socket_listen",
+    "rc": 0,
+    "status": "accepted"
+  },
+  "spark": {
+    "host": "spark-9773",
+    "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "native_link_sha256": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+    "input_sha256": "b534491510f06cf4859b98dd54b4cb8aa9a6a0152b732e6681b1165c8d64d2b7",
+    "verdict_count": 1
+  },
+  "named_programs": {
+    "tetragon": 33,
+    "tracee_original": 11,
+    "tracee_added": 2,
+    "tracee_additional_prompt": 3,
+    "tracee_total": 16
+  },
+  "retained_accepted_before": {
+    "tetragon": 0,
+    "tracee_original": 0,
+    "tracee_added": 0,
+    "tracee_additional_prompt": 0,
+    "tracee_total": 0
+  },
+  "retained_accepted_after": {
+    "tetragon": 0,
+    "tracee_original": 1,
+    "tracee_added": 0,
+    "tracee_additional_prompt": 0,
+    "tracee_total": 1
+  },
+  "new_loads": {
+    "tetragon": 0,
+    "tracee": 1
+  },
+  "new_B": 1,
+  "verdict": {
+    "status": "accepted",
+    "processed": 1499765,
+    "stack_depth": 512
+  },
+  "object_frame": {
+    "request": "post-NseALb",
+    "max_direct_frame_offset": 512,
+    "B_instructions": 49585
+  },
+  "mir_stack": {
+    "default": {
+      "objects": 32,
+      "bytes": 288
+    },
+    "spill": {
+      "objects": 28,
+      "bytes": 224
+    }
+  },
+  "checks": {
+    "check": {
+      "passed": [
+        "written unread word omitted",
+        "unknown read retains all representatives",
+        "pair read retains both words",
+        "private copy reads retain source and destination",
+        "external scalar copy source has no auxiliary reads",
+        "unknown private stack copy retains identity layout",
+        "internal call return PC read retained",
+        "scalar and pointer reloads each retain a representative",
+        "narrow stack reads use architectural bytes",
+        "unknown narrow reads need no auxiliary cells",
+        "unaligned wide reads use architectural bytes",
+        "unknown wide reads retain all cells"
+      ]
+    },
+    "lifetime-check": {
+      "passed": [
+        "disjoint lifetimes share a cell",
+        "simultaneously live values stay separate",
+        "unknown writes conflict with live values",
+        "copy source and destination stay separate",
+        "loop carried values stay separate",
+        "native sequential stores share auxiliary storage",
+        "alternative address store kills no definite value"
+      ]
+    },
+    "tag-check": {
+      "passed": 116384,
+      "byte_values": 256,
+      "lanes": 8,
+      "neighbor_values": 8,
+      "random_words": 100000
+    }
+  },
+  "sha256": {
+    "/workspaces/kprog-raw/aframe/aframe12-candidate.patch": "54f62c56d346787a113ab039eb03b2410a3e27a4e7cfc142ed711bb0fd39f8e9",
+    "/workspaces/kprog-raw/aframe/aframe12-1.tsv": "0e797d2f51fa5e73c5a85be13254af134385e24614e469e99b88ec04e549ea5b",
+    "/workspaces/kprog-raw/aframe/aframe12-verify-guest.py": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+    "/workspaces/kprog-raw/aframe/gen-aframe12-word-invalidate/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/trusted_arm64.bpf.o": "165656c315827b264d3f4f5e1ff3e401be630ba018340a851eabaadb7882a177",
+    "/workspaces/kprog-raw/aframe/gen-aframe12-word-invalidate/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/trusted_arm64.proof.o": "4231ea8895b5aaef5a6c27174388884e2c9e3cb627a56a859f3cf12fd32ddbd3",
+    "/workspaces/kprog-raw/aframe/aframe12-1-input.tar.gz": "b534491510f06cf4859b98dd54b4cb8aa9a6a0152b732e6681b1165c8d64d2b7",
+    "/workspaces/kprog-raw/aframe/aframe12-1-result.tar.gz": "96c9867b2601daf2a2d8947946f064fa415428a46df197270cd2e69b916d0e47"
+  },
+  "production_landed": true
+}
