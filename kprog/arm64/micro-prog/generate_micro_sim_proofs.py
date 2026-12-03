@@ -1201,13 +1201,40 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                 continue
             if insn.mnemonic == 'cmp' and index + 1 < len(insns):
                 branch = insns[index + 1]
-                if branch.mnemonic == 'b.gt' and branch.addr not in incoming:
+                if branch.mnemonic in {'b.gt', 'b.hi', 'b.ls'} and branch.addr not in incoming:
                     enc = encode(insn, rodata_idents, reloc_idents)
+                    # Compare a high-bit slice by its equivalent bound on
+                    # the original W value, preserving the slice and CMP flags.
+                    range_source = None
+                    if (index and insn.addr not in incoming and len(insn.operands) == 2
+                            and insn.operands[1].startswith('#')):
+                        shift = insns[index - 1]
+                        if (shift.mnemonic in {'lsr', 'ubfx'} and
+                                shift.operands[2].startswith('#') and
+                                reg_const(shift.operands[0]) == enc.dst and
+                                insn.operands[0].startswith('w') and
+                                reg_const(shift.operands[0]) != reg_const(shift.operands[1])):
+                            amount = parse_imm(shift.operands[2])
+                            if ((shift.mnemonic == 'lsr' and shift.operands[0].startswith('w')) or
+                                    (shift.mnemonic == 'ubfx' and
+                                     parse_imm(shift.operands[3]) == 32 - amount)):
+                                limit = ((parse_imm(insn.operands[1]) + 1) << amount) - 1
+                                if 0 < amount < 32 and 0 <= limit < (1 << 32):
+                                    range_source = (reg_const(shift.operands[1]), limit)
+                    if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls'}:
+                        source, limit = range_source
+                        lines.extend([f'{label(branch.addr)}:',
+                                      f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
+                                      f'{COND[branch.mnemonic[2:]]}, '
+                                      f'{label(branch_target(branch.operands[0]))});'])
+                        fused.add(branch.addr)
+                        continue
                     lines.extend([f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)}; '
                                   f'0x{branch.addr:x}: {c_comment(branch.raw)} */',
                                   f'{label(branch.addr)}:',
-                                  f'\tARM64_SIM_A64_CMP_GT({enc.op}, {enc.dst}, {enc.src}, '
+                                  f'\tARM64_SIM_A64_CMP_BRANCH({enc.op}, {enc.dst}, {enc.src}, '
                                   f'{enc.width}, {enc.aux}, {enc.imm}, '
+                                  f'{COND[branch.mnemonic[2:]]}, '
                                   f'{label(branch_target(branch.operands[0]))});'])
                     fused.add(branch.addr)
                     continue
