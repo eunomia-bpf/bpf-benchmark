@@ -176,3 +176,45 @@ ordering entry was introduced in `79355074fb`. Preserve before/ordered MIR
 in the next compiler-debug step and diagnose assembly's SIGSEGV. After a
 concrete compiler correction, generate fresh `post-NseALb` B and load it once;
 then continue the 44 frame programs and specified pointer-addition controls.
+
+## aframe10: lifetime candidate reaches a 520-byte stack refusal
+
+Source commit: `e32478ccfc636407a288294ed0fb049185f32852`.
+Verification tool commit: `7af777daa2130dff6b77289e410a0e3e1cdbb473`;
+verification tree: `321c65c8652e7ca75357c242defa7d0ee033c228`.
+
+| Application | Named programs | Retained accepted before | Retained accepted after | New loads |
+| --- | ---: | ---: | ---: | ---: |
+| Tetragon | 33 | 0 | 0 | 0 |
+| Tracee | 11 | 0 | 0 | 1 |
+
+The fresh worktree applied `aframe9-candidate.patch` to master with the
+label-preserving backend correction. Twelve read-set checks and seven lifetime
+checks passed. Fresh `post-NseALb` B generated in 175.3 seconds. Its single load
+in a Spark KVM guest running `7.0.0-rc2+` was refused at B57619:
+`invalid write to stack R10 off=-520 size=8`. The checker processed 177,163
+instructions and reported stack depth 512. The retained baseline refused B22614
+at offset -728 after 17,601 processed instructions. Each verdict keeps its run.
+
+The refusing sequence is `r4 = r2`, `r4 &= 16711680`, then the 8-byte spill to
+`r10 -520`; `r2` is `0x60606060000`. B57612 spills another masked tag value to
+`r10 -512`. The generated object's largest direct frame offset is 528 bytes.
+The current blocker is auxiliary storage and compiler spill pressure in B.
+This step establishes no P-side refusal. No production change landed.
+
+The candidate remains `/workspaces/kprog-raw/aframe/aframe10-candidate.patch`
+(three production files, +166/-17). Raw generation, B, checks, guest identity,
+verifier log, short refusal context and hashes remain under
+`/workspaces/kprog-raw/aframe/aframe10-*`, `gen-aframe10-lifetime/`, and
+`aframe10-1-verdicts/`. `aframe10-summary.json` records the source and load.
+The worktree was dropped after this single generation/load step.
+
+Next: create a fresh worktree at master and apply `aframe10-candidate.patch`.
+Start with `aframe10-refusal-context.txt` and the retained B object. Inspect
+`arm64_sim_local_bpf.h` tag get/set and stack pointer macros,
+`generate_micro_sim_proofs.py:render_program`, and
+`arm64_abi.py:color_stack_words`. Reduce tag temporary or auxiliary storage
+lifetime while preserving native reads and pointer identities. Keep the next
+before/ordered MIR for spill attribution. After a concrete correction, generate
+fresh `post-NseALb` B and load it once. Resume the 44-program frame cohort and
+inherited pointer-addition controls after acceptance.
