@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64Nop
 import KProgFormal.ClightRefinement.Deallocation
 import KProgFormal.ClightRefinement.Arm64NopDeclarations
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Nop
 
 /-- NOP ignores these values. Keeping arbitrary Clight values here does not
@@ -202,3 +204,5 @@ theorem call_corresponds (m : CC.Mem) (ignored : IgnoredArguments) (flags : BitV
   simp [atCursor, read_pc, write_pc, r_of_w_same, w_of_w_shadow]
 
 end KProgFormal.ClightRefinement.Arm64Nop
+
+end

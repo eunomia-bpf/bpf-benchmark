@@ -43,7 +43,7 @@ private noncomputable def sbbBody : CC.Stmt := by run_tac cachePart (← `(gates
 private noncomputable def adcTest : CC.Expr := by run_tac cachePart (← `(gates.adcTest))
 private noncomputable def adcBody : CC.Stmt := by run_tac cachePart (← `(gates.adcBody))
 
-noncomputable def flags : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116
+noncomputable def flags : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_117
 
 private noncomputable def adcGate : CC.Stmt :=
   .Sifthenelse adcTest adcBody
