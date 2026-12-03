@@ -1,0 +1,29 @@
+mount: /sys/kernel/debug: none already mounted on /usr/lib/modules.
+       dmesg(1) may have more information after failed mount system call.
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/verify/verify_guest.py", line 105, in <module>
+    for i, _ in enumerate(pool.map(lambda r: one(r, gen, out, inner_dir), rows)):
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/verify/verify_guest.py", line 105, in <lambda>
+    for i, _ in enumerate(pool.map(lambda r: one(r, gen, out, inner_dir), rows)):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/verify/verify_guest.py", line 86, in one
+    fd = create(m, m['name'], globals_, inner_shapes); fds.append(fd)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/kprog/verify/verify_guest.py", line 32, in create
+    inner = create(inner_shapes[name], 'inner')
+                   ~~~~~~~~~~~~^^^^^^
+KeyError: 'binary_filter_version'
