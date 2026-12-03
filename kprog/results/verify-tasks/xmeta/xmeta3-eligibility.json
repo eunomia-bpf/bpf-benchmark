@@ -1,0 +1,310 @@
+{
+  "task": "xmeta3",
+  "inspection_master": "9c0caeb27d05b605e61d645782df3ddfeca3622b",
+  "new_generations": 0,
+  "new_loads": 0,
+  "timing_runs": 0,
+  "production_lines": 0,
+  "test_lines": 0,
+  "eligible_destination_requests": [],
+  "scope": "Inherited destination pair, all four requests identified by xargtype, and baseline scalar-store candidates; no new whole-census load.",
+  "inputs": {
+    "kprog/results/verify-baseline-20261202/verdicts.tsv": "730379c58b61293eaab3f979793a63acd570ba06ef37fcaa9a8082a238a325e8",
+    "kprog/results/verify-tasks/xmeta/programs.tsv": "11dee0570529546300aa5b2a1dc9429931351b9ee733e33a2863fe7375f362fb",
+    "kprog/results/verify-tasks/xmeta/evidence.json": "902b59750d48435ef2326333a733e2287fcf706d8ad310922631bd4358e7fbf1",
+    "kprog/results/verify-tasks/xargtype/evidence.json": "6bace94fa6a2bc91400c4d59bbde3fba9027b2d62604e7cc5244bf74e512e2e9",
+    "kprog/results/verify-tasks/xptrdiff/evidence.json": "10e101666accb31bb330f58c4b24221c9d4a90322c5edf053a4ef4cdc489a2ac",
+    "kprog/results/verify-tasks/xscalar/native-classification.tsv": "caa4b113f22fd59be860b882e65365194805da7f36ee8814fc6fb22abc443eb3",
+    "kprog/results/verify-tasks/xscalar/named-verdicts.tsv": "b21fa2072fed465548b4efdb120ce76a244a21f1ed4159f1c59276a535161dd3"
+  },
+  "earlier_native_read": {
+    "request": "post-GGEWu5",
+    "proof_object": "/workspaces/kprog-raw/xmeta/gen-preserve-v2/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/trusted_x86.proof.o",
+    "proof_sha256": "4952e93d981659c9640a5f43d71b6c1fba9e82c304cba39c85c3857d6a6affa8",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-GGEWu5/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_window_start": "0x166",
+    "proof_window_end": "0x186",
+    "proof_window_hex": "e8000000004889c34883c02c4885c0790f8b08b8fffffffff7c1000020007538",
+    "native_window_start": "0x166",
+    "proof_scalar_read_pc": "0x177",
+    "submitted_scalar_read_pc": "0x177",
+    "width_bytes": 4,
+    "producer": {
+      "proof_call_pc": "0x166",
+      "helper_id": 35,
+      "proof_add_pc": "0x16e",
+      "offset": 44
+    },
+    "branch": {
+      "proof_pc": "0x175",
+      "condition": "signed nonnegative skips read",
+      "target": "0x186"
+    },
+    "destination_call_proof_pc": "0x3191",
+    "order": "earlier scalar-address read in P before destination call; sign predicate provides no object type"
+  },
+  "programs": [
+    {
+      "app": "tracee",
+      "request": "post-GGEWu5",
+      "retained_loads": [
+        {
+          "request": "post-GGEWu5",
+          "variant": "current",
+          "verdict": "refused",
+          "B_instruction": "43817",
+          "processed": "25451",
+          "first_refusal": "R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_"
+        },
+        {
+          "request": "post-GGEWu5",
+          "variant": "preserve-v1",
+          "verdict": "refused",
+          "B_instruction": "43556",
+          "processed": "25377",
+          "first_refusal": "R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_"
+        },
+        {
+          "request": "post-GGEWu5",
+          "variant": "preserve-v2",
+          "verdict": "refused",
+          "B_instruction": "43532",
+          "processed": "25376",
+          "first_refusal": "R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_"
+        }
+      ],
+      "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+      "generator_commit": "694de620c9bb314224566dbc63c79e61fa249477",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "P_first_recorded_earlier_read": "0x177",
+      "P_destination": "0x3191",
+      "qualification": "excluded: earlier scalar-address read in frozen P",
+      "retained_accepted": false
+    },
+    {
+      "app": "tracee",
+      "request": "post-iXPAA7",
+      "retained_loads": [
+        {
+          "request": "post-iXPAA7",
+          "variant": "current",
+          "verdict": "refused",
+          "B_instruction": "55177",
+          "processed": "75188",
+          "first_refusal": "R5 invalid mem access 'scalar'"
+        },
+        {
+          "request": "post-iXPAA7",
+          "variant": "preserve-v1",
+          "verdict": "refused",
+          "B_instruction": "51365",
+          "processed": "78391",
+          "first_refusal": "R7 invalid mem access 'scalar'"
+        }
+      ],
+      "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+      "generator_commit": "694de620c9bb314224566dbc63c79e61fa249477",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "P_first_recorded_earlier_read": "0xb8",
+      "P_destination": "0x1e5c",
+      "qualification": "excluded: earlier scalar-address read in frozen P",
+      "retained_accepted": false
+    },
+    {
+      "app": "tracee",
+      "request": "post-BGAWas",
+      "qualification": "excluded: first retained B refusal is P-side direct read, not destination metadata",
+      "first_refusal": "R3 invalid mem access 'scalar'",
+      "B_instruction": 92049,
+      "P_native_pc": "0x1659",
+      "P_proof_pc": "0x1650",
+      "verify_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+      "generator": {
+        "run": "x86_kvm_corpus_20261201_143829_608812",
+        "app": "tracee",
+        "post": "post-BGAWas",
+        "entry": "trace_security_socket_listen",
+        "status": "generated",
+        "seconds": 151.6,
+        "source_commit": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff": "",
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "raw_log": "/workspaces/kprog-raw/xargtype/verdicts-current/x86_kvm_corpus_20261201_143829_608812-post-BGAWas.log.gz",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "retained_accepted": false
+    },
+    {
+      "app": "tracee",
+      "request": "post-lMhRCh",
+      "qualification": "excluded: first retained B refusal is P-side direct read, not destination metadata",
+      "first_refusal": "R5 invalid mem access 'scalar'",
+      "B_instruction": 60707,
+      "P_native_pc": "0xc9e",
+      "P_proof_pc": "0xc9e",
+      "verify_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+      "generator": {
+        "run": "x86_kvm_corpus_20261201_143829_608812",
+        "app": "tracee",
+        "post": "post-lMhRCh",
+        "entry": "trace_security_socket_connect",
+        "status": "generated",
+        "seconds": 128.7,
+        "source_commit": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff": "",
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "raw_log": "/workspaces/kprog-raw/xargtype/verdicts-current/x86_kvm_corpus_20261201_143829_608812-post-lMhRCh.log.gz",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "retained_accepted": false
+    },
+    {
+      "app": "tracee",
+      "request": "post-oQtfDS",
+      "qualification": "excluded: first retained B refusal is P-side direct read, not destination metadata",
+      "first_refusal": "R4 invalid mem access 'scalar'",
+      "B_instruction": 21757,
+      "P_native_pc": "0xc84",
+      "P_proof_pc": "0xc88",
+      "verify_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+      "generator": {
+        "run": "x86_kvm_corpus_20261201_143829_608812",
+        "app": "tracee",
+        "post": "post-oQtfDS",
+        "entry": "trace_security_socket_bind",
+        "status": "generated",
+        "seconds": 149.1,
+        "source_commit": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff": "",
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "raw_log": "/workspaces/kprog-raw/xargtype/verdicts-current/x86_kvm_corpus_20261201_143829_608812-post-oQtfDS.log.gz",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "retained_accepted": false
+    },
+    {
+      "app": "tracee",
+      "request": "post-ymB6y0",
+      "qualification": "excluded: first retained B refusal is P-side direct read, not destination metadata",
+      "first_refusal": "R1 invalid mem access 'scalar'",
+      "B_instruction": 102764,
+      "P_native_pc": "0x178b",
+      "P_proof_pc": "0x1787",
+      "verify_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+      "generator": {
+        "run": "x86_kvm_corpus_20261201_143829_608812",
+        "app": "tracee",
+        "post": "post-ymB6y0",
+        "entry": "trace_security_socket_setsockopt",
+        "status": "generated",
+        "seconds": 138.5,
+        "source_commit": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff": "",
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "503e80373d8af4463cb297e1cc4388a4a71d5524",
+        "source_diff_end": "",
+        "attempt": 1
+      },
+      "raw_log": "/workspaces/kprog-raw/xargtype/verdicts-current/x86_kvm_corpus_20261201_143829_608812-post-ymB6y0.log.gz",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "retained_accepted": false
+    }
+  ],
+  "baseline_store_exclusions": [
+    {
+      "app": "otel",
+      "post": "post-Odott1",
+      "classification": "P-side",
+      "cause": "P 0xa81 loads an unconstrained map byte into the divisor; P 0xa95 divides by it without a nonzero test. Current B reaches the architectural divide-fault arm. See current-refusal-correspondence.json.",
+      "native_sha256": "e2a2e2dccd2357e34bc9d24ae858abf1ffa17939ad72029c7624f4ac3e22042c",
+      "retained_proof_sha256": "30870a29e6acaf71aac96c88a5b4a0b41038eaefdb3ad4a00dc658913c0b82c1",
+      "retained_P_offset": "0xa95"
+    },
+    {
+      "app": "tracee",
+      "post": "post-0Zd0KG",
+      "classification": "P-side",
+      "cause": "integer helper result stored in ordinary map data and directly dereferenced; unmapped-native-evidence.json records the instruction PCs",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "retained_proof_sha256": "1241b661f3d165b01c5f22ce7b9fbd4ffc73669e0a4db4b25f3c92953420bc6e",
+      "retained_P_offset": "-"
+    },
+    {
+      "app": "tracee",
+      "post": "post-AkiUJ2",
+      "classification": "P-side",
+      "cause": "integer helper result stored in ordinary map data and directly dereferenced; unmapped-native-evidence.json records the instruction PCs",
+      "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+      "retained_proof_sha256": "9e42d818c7597fea402ffeb3207eb2321060516e895d50f2b61745c179d052ee",
+      "retained_P_offset": "-"
+    },
+    {
+      "app": "tetragon",
+      "post": "post-pealie",
+      "classification": "B-side resolved",
+      "cause": "Separate high-word OR operand ranges and ALU32 divisor truncation preserve the native nonzero u32 divisor; newly generated B accepted.",
+      "native_sha256": "6902525f41a2adf1015bf879fa997c327e4b09159d33615cb43a0efc133e9288",
+      "retained_proof_sha256": "1b55a4b6c427d7068e40f8f231807d8a847d52e8e6fd7fc70c5f200816864321",
+      "retained_P_offset": "0x18f"
+    },
+    {
+      "app": "cilium",
+      "post": "post-PuYq2a",
+      "classification": "P-side",
+      "cause": "kernel symbol address lacks an admissible stock pointer type",
+      "native_sha256": "642431930bd949f4d7e218d5a6e8c273374ad5c413e5340dc0f6f34bae895c13",
+      "retained_proof_sha256": "0f285d38f2156f6d3c6997876c5c5bf5ecb27f286cb7071f3329e59e7e949deb",
+      "retained_P_offset": "0x62d"
+    },
+    {
+      "app": "cilium",
+      "post": "post-a8QccF",
+      "classification": "P-side",
+      "cause": "kernel symbol address lacks an admissible stock pointer type",
+      "native_sha256": "642431930bd949f4d7e218d5a6e8c273374ad5c413e5340dc0f6f34bae895c13",
+      "retained_proof_sha256": "0f285d38f2156f6d3c6997876c5c5bf5ecb27f286cb7071f3329e59e7e949deb",
+      "retained_P_offset": "0x62d"
+    },
+    {
+      "app": "cilium",
+      "post": "post-e5xyPj",
+      "classification": "P-side",
+      "cause": "kernel symbol address lacks an admissible stock pointer type",
+      "native_sha256": "41586e9e6baa0a38ed622345e9adc218b25bf244a371858b36d3c7012a563de0",
+      "retained_proof_sha256": "3773fc0917d88223a3c66d5f6ae4d674ba10a773ecc73dc295f069116492a3e1",
+      "retained_P_offset": "0x6bc"
+    },
+    {
+      "app": "cilium",
+      "post": "post-jh6Quu",
+      "classification": "P-side",
+      "cause": "kernel symbol address lacks an admissible stock pointer type",
+      "native_sha256": "642431930bd949f4d7e218d5a6e8c273374ad5c413e5340dc0f6f34bae895c13",
+      "retained_proof_sha256": "0f285d38f2156f6d3c6997876c5c5bf5ecb27f286cb7071f3329e59e7e949deb",
+      "retained_P_offset": "0x62d"
+    },
+    {
+      "app": "cilium",
+      "post": "post-m1VTfF",
+      "classification": "P-side",
+      "cause": "kernel symbol address lacks an admissible stock pointer type",
+      "native_sha256": "41586e9e6baa0a38ed622345e9adc218b25bf244a371858b36d3c7012a563de0",
+      "retained_proof_sha256": "3773fc0917d88223a3c66d5f6ae4d674ba10a773ecc73dc295f069116492a3e1",
+      "retained_P_offset": "0x6bc"
+    }
+  ]
+}

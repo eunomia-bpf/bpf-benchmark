@@ -62,3 +62,54 @@ the saved executed path and cell-zero stores. Identify the first executed
 metadata erasure and preserve only facts justified by the native write's
 alias and range semantics. Generate changed B once for the two identified
 requests. The additional pair needs explicit request IDs.
+
+
+## xmeta3 eligibility checkpoint
+
+Inspection starts from master 0bfc69a8e9. The eligible destination request
+list is empty. This step performs zero generations, zero loads and zero
+timing runs. The retained named Tracee count is 0/6 before and 0/6 after
+this audit; these six requests comprise the inherited pair and all four
+requests identified by xargtype. Full-application counts remain with the
+coordinator census.
+
+For post-GGEWu5, P0x166 produces an integer helper result, P0x16e adds 44,
+and P0x177 directly reads four bytes through that numeric address. P0x175
+branches around the read on a nonnegative address; the sign predicate
+supplies no readable-object type. A unique 32-byte window in the retained
+proof matches the submitted native function at the same PCs. This P read
+precedes the destination call at P0x3191. The earlier receipt's independent
+P0x319b read follows that call and is retained as a separate observation.
+The first retained B refusal remains the destination at B43532 in v2,
+processed 25376; this audit does not relabel that B refusal as a P read.
+
+For post-iXPAA7, the recorded P0xb8 scalar-address read precedes the
+store at P0x1e5c. Its retained v1 B refusal remains a scalar store
+destination at B51365, processed 78391. The exact metadata erasure sites
+in both programs remain recorded compiler follow-ups.
+
+The four xargtype requests (post-BGAWas, post-lMhRCh, post-oQtfDS,
+post-ymB6y0) already have P-side direct-read first refusals at B92049,
+B60707, B21757 and B102764 respectively. That receipt identifies no
+additional helper/store destination pair.
+
+The baseline census contains nine scalar-store first refusals. Existing
+xscalar instruction correspondence classifies eight as P-side cases and
+post-pealie as a resolved divisor-range case. Their request IDs, causes,
+input identities and receipt references are retained in
+xmeta3-eligibility.json. The scalar helper-argument baseline entries are
+the four xargtype cases plus the separately classified context-argument
+case. The audit establishes no additional destination-metadata request
+without an earlier P-side read.
+
+The compiler and verification tool remain unchanged. The historical
+xmeta loads used verification-tool commit
+7af777daa2130dff6b77289e410a0e3e1cdbb473; per-request identities for the
+other retained loads are in the eligibility record. Production and test
+lines changed: zero. Raw checkpoint evidence:
+/workspaces/kprog-raw/xmeta/xmeta3-early-read.json.
+
+Next: select another compiler problem with an acceptance opportunity
+from the coordinator census. Reopen destination tracking when a request
+without an earlier frozen P-side read is identified. The additional
+claimed xargtype destination pair still has no request IDs in its receipt.
