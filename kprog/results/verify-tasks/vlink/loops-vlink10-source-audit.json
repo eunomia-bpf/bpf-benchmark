@@ -1,0 +1,9 @@
+{
+  "arm64_bounded_copy": "original AST after removing ISA bindings and successful return",
+  "x86_fixed_count": "original body AST after removing ISA bindings and restoring annotation",
+  "arm64_runtime": "exact original BPF copy block plus both original fallback macros; original READ_FAULT selection preserved",
+  "x86_runtime": "exact original contiguous REP STOS/MOVS and copy/fill definitions",
+  "arm64_header_reconstruction": "byte-identical original header after inlining relocated definitions",
+  "x86_header_reconstruction": "byte-identical original header after inlining relocated definitions",
+  "source_manifest": "formal/c/*.h is in the existing source_identities glob for both architectures"
+}

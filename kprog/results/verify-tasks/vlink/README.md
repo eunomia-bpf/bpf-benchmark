@@ -310,3 +310,33 @@ First-view historical verifier summaries were collected with vlog.py: post-nviD7
 Generation used two workers on CPUs 10-11, each under a 6 GiB virtual-memory limit. Raw objects, logs, requests, migration/comparison/receipt scripts, source hashes and audit, patch and landing log are retained at `/workspaces/kprog-raw/vlink/pass2-runtime-vlink9-20261203/`. The production commit is on master, and wt.sh removed the worktree. The first commit attempt was refused because the new shared header needed a freeze-register entry; adding the task-authorized entry allowed the unchanged hook to pass.
 
 Exact next step: migrate pass 4 loop shaping as one representation-preserving step, starting with arm64 bounded-copy recognition/rendering in `arm64/micro-prog/generate_micro_sim_proofs.py` (9feee66f5c and subsequent bounded-copy fixes), `arm64/arm64_sim_local_bpf.h:arm64_sim_bpf_copy_scalar8` and its outlining call, and `verifier_shaping.py` loop-exit fallthrough shaping. Remove the old implementations in the same change. Use this session's after-x86/after-arm64 objects as the retained 20-request sample; compare each newly generated B with bsame.py before any changed-B load. Pass 5 call/return migration and both whole-corpus censuses remain open. This completed pass-2 runtime migration has no blocker.
+
+
+## Pass 4 bounded-copy and loop representation migration
+
+Production commit: `e02442e7caf65ccb00d6f3460f1277db13552363` (production +287/-259, net +28; one freeze-register line). Baseline: `88267a6619ac740d0b96e274ef04c60bf1677328`. Verification-tool commit: `c6db3ef927932077af2c9cbe7b9507c483d222f9`. The shared `verifier_shaping.py` owns arm64 native bounded-byte-copy recognition/rendering and x86 fixed copy/fill count facts. `formal/c/VerifierLoopShaping.h` owns the existing arm64 outlined byte-copy routine and its default/overridden fault-hook selection, and x86 REP STOS/MOVS and memcpy/memset representation. Both ISA headers include this component at their original definition locations. The previous definitions are deleted. MIR loop-exit fallthrough layout was already shared and remains there. The runtime header uses the existing `kprog/formal/c/*.h` source-manifest entry, with `trusted_service.py` unchanged.
+
+This follows design.md Boundary Rules: native bounds, branch exits, flags, tagged memory operations and read-fault outcomes retain their faithful verifier-checkable eBPF representation. The Python-body AST audit removes only ISA binding and the successful renderer return. Inlining the relocated runtime definitions reconstructs both original ISA headers byte for byte. Syntax, whitespace, hook checks and post-landing source hashes passed. The diff adds the single common runtime component and the existing freeze-register entry.
+
+The Python migration generated twenty sample requests once each; all twenty B compared same with the retained vlink9 objects. After runtime relocation, twenty final requests generated once each with zero errors and stable source identities. All twenty final B also compare same with the retained vlink9 objects using bsame.py (executable sections and relocations, maps, data and BTF types). The retained verdicts carry forward: x86 8/10 accepted and arm64 8/10 accepted. New checker loads: 0. Timing runs: 0. Counts below describe the named sample; whole-application and whole-corpus counts remain the coordinator census.
+
+| ISA | Application | Before generated | After generated | Same B | Before accepted | After accepted |
+|---|---|---:|---:|---:|---:|---:|
+| arm64 | bcc | 3 | 3 | 3 | 3 | 3 |
+| arm64 | cilium | 2 | 2 | 2 | 2 | 2 |
+| arm64 | katran | 1 | 1 | 1 | 1 | 1 |
+| arm64 | otel | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| arm64 | tracee | 2 | 2 | 2 | 2 | 2 |
+| x86 | bcc | 1 | 1 | 1 | 1 | 1 |
+| x86 | cilium | 5 | 5 | 5 | 5 | 5 |
+| x86 | katran | 1 | 1 | 1 | 0 | 0 |
+| x86 | otel | 1 | 1 | 1 | 1 | 1 |
+| x86 | tetragon | 1 | 1 | 1 | 0 | 0 |
+| x86 | tracee | 1 | 1 | 1 | 1 | 1 |
+
+Historical logs were summarized first with vlog.py: post-FxkVRC B49 jump complexity, processed 720924; post-EeZd6b B82 jump complexity, processed 557091. The parser reports unknown loader verdict for these historical stderr files; their retained manifest labels are refused. No historical B was loaded again.
+
+Generation used two workers on CPUs 10-11, each under 6 GiB virtual memory. Raw objects, per-request generation receipts, source audits, patches and logs are retained at `/workspaces/kprog-raw/vlink/pass4-vlink10-20261203/`. An initial runtime-migration script stopped on its fallback-string assertion before editing production source. Its subsequently launched unchanged-source generation was stopped by its own process group; its partial `final-*` output and `generation-final.log` remain retained. Corrected runtime migration generated the complete final sample under `runtime-*`. Every generation remains under its own directory. The landed source and worktree removal were verified.
+
+Exact next step: pass 5 calls and returns. Start from `arm64/micro-prog/generate_micro_sim_proofs.py:return_targets`, `append_indirect` and `append_insn`, x86 `indirect_targets`, `append_indirect` and `append_branch_or_ret`, both ISA headers' whole-word RETURN-tag/callee-frame handling (e844148e79), and function metadata consistency e2acbd78ac. Move the existing representations into the shared stage, delete their old implementations, generate against this session's retained `runtime-x86`/`runtime-arm64` objects and compare before any changed-B load. Pass 5 and both whole-corpus censuses remain open. This completed pass-4 migration has no blocker.
