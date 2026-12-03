@@ -532,3 +532,5 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-03T06:4xZ (operator): "我们是不是有一个通用的 linker 一样的东西, 去把 natove 改写成能过 ebpf 验证器的形态? 有么有这个? 我觉得需要有"
 
 - 2026-12-03T23:2xZ (operator): "现在解决了多少? 速度怎样? 来得及吗?"
+
+- 2026-12-03T23:4xZ (operator): "P 本身的问题（冻结，修不了）??? 为啥?? 说说? 编译器自己的寄存器溢出这个我们能不能想办法? 比如说重排之类的? 本质上我们要把它反向 jit 回 ebpf?"
