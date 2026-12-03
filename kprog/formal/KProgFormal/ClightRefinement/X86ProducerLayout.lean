@@ -4,7 +4,7 @@ namespace KProgFormal.ClightRefinement.X86ProducerLayout
 
 /-- The complete original exported program supplies this world; its composites
 are not replaced by a hand-assembled subset. -/
-def ge : CC.CGenv := X86_program_profile_bpf.prog.globalenv
+noncomputable def ge : CC.CGenv := X86_program_profile_bpf.prog.globalenv
 
 private def close_source_equality : Lean.Elab.Tactic.TacticM Unit := do
   let goal ← Lean.Elab.Tactic.getMainGoal
@@ -18,7 +18,7 @@ error case is never used by this actual world. -/
 theorem built : CC.buildCompositeEnv X86_program_profile_bpf.composites = .OK ge.genv_cenv := by
   run_tac close_source_equality
 
-def registersRecord : CC.Composite := by
+noncomputable def registersRecord : CC.Composite := by
   run_tac do
     let lookup ← Lean.Elab.Term.elabTerm
       (← `(ge.genv_cenv.get X86_program_profile_bpf._x86_sim_register_cells)) none
