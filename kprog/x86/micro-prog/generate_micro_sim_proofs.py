@@ -21,7 +21,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
 from x86_abi import check_definedness
 import kfunc_codegen
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
-                              readonly_load_declarations)
+                              readonly_load_declarations, fault_recovered_load)
 from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
                                  readonly_relocations, lower_relative_tables)
 from x86_map_tables import lower_map_tables
@@ -1455,19 +1455,9 @@ def append_step(lines: list[str], insn: NativeInsn, indent: str = "\t",
         return
     encoded = encode(insn, rodata_idents or {})
     lines.append(f"{indent}/* 0x{insn.addr:x}: {c_comment(insn.raw)} */")
-    # native_link/src/x86.rs:x86_load_sites marks every memory-to-GPR
-    # read except a destination in the RSP family. Reconstruct that rule
-    # for MOV reads from the decoded P, including its partial-register lane.
-    if (insn.mnemonic in {"mov", "movabs", "movzx", "movsx", "movsxd"} and
-            len(insn.operands) == 2 and reg_info(insn.operands[0]) is not None and
-            reg_info(insn.operands[0])[0] != "X86_RSP" and is_mem(insn.operands[1])):
-        dst, width, shift = reg_info(insn.operands[0])
-        memory = insn.operands[1]
-        signed = int(insn.mnemonic in {"movsx", "movsxd"})
-        lines.append(f"{indent}if (!x86_sim_inline_fault_load(&__x86_inline_bindings, "
-                     f"{dst}, {mem_base_reg(memory)}, {WIDTH_CONST[operand_width(memory)]}, "
-                     f"{WIDTH_CONST[width]}, {shift}, {signed}, {mem_aux(memory)}, "
-                     f"x86_simm({c_u64(mem_disp(memory))}))) {{")
+    recovery = fault_recovered_load(insn, indent, isa=sys.modules[__name__])
+    if recovery is not None:
+        lines.append(recovery)
         append_encoded_step(lines, encoded, indent + "\t", step_macro)
         lines.append(f"{indent}}}")
         return

@@ -107,6 +107,28 @@ def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
 
 
 
+def fault_recovered_load(insn, indent, *, isa):
+    """Render the existing x86 native-link recovery entry from decoded P facts.
+
+    The ISA adapter supplies register lanes and addressing expressions. The
+    shaping header preserves typed and stack reads and the native fault result.
+    """
+    # native_link/src/x86.rs:x86_load_sites marks every memory-to-GPR
+    # read except a destination in the RSP family. Reconstruct that rule
+    # for MOV reads from the decoded P, including its partial-register lane.
+    if (insn.mnemonic in {"mov", "movabs", "movzx", "movsx", "movsxd"} and
+            len(insn.operands) == 2 and isa.reg_info(insn.operands[0]) is not None and
+            isa.reg_info(insn.operands[0])[0] != "X86_RSP" and isa.is_mem(insn.operands[1])):
+        dst, width, shift = isa.reg_info(insn.operands[0])
+        memory = insn.operands[1]
+        signed = int(insn.mnemonic in {"movsx", "movsxd"})
+        return (f"{indent}if (!x86_sim_inline_fault_load(&__x86_inline_bindings, "
+                     f"{dst}, {isa.mem_base_reg(memory)}, {isa.WIDTH_CONST[isa.operand_width(memory)]}, "
+                     f"{isa.WIDTH_CONST[width]}, {shift}, {signed}, {isa.mem_aux(memory)}, "
+                     f"x86_simm({isa.c_u64(isa.mem_disp(memory))}))) {{")
+    return None
+
+
 def memory_access_typing(frontend, lowered, run, *, arch, bounds_compiler=None):
     command = [bounds_compiler or packet_bounds_compiler(), frontend, '-o', lowered]
     if arch == 'arm64':

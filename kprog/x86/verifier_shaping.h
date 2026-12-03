@@ -1,0 +1,24 @@
+/* Verifier-shaping memory lowering in the x86 inline binding scope. */
+/* Called only for a decoded load carrying the linker's GPR recovery entry.
+ * Preserve typed reads; a scalar read has the same zero-on-fault helper result.
+ * A fault clears the entire destination, including for partial-register MOVs. */
+static __always_inline __attribute__((nodebug)) int
+x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
+    __u8 dst, __u8 base, __u8 memory_width, __u8 write_width, __u8 shift,
+    __u8 sign_extend, __u32 aux, __s64 displacement)
+{
+    if (base == X86_RSP || !KPROG_X86_REG_PRESENT(base) ||
+        X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR)
+        return 0;
+    __u64 address = KPROG_X86_REG_PRESENT(base) ? X86_SIM_L_READ_REG(base) : 0;
+    address += (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement);
+    __u64 value = 0;
+    long error = bpf_probe_read_kernel(&value, memory_width, (const void *)address);
+    if (error) {
+        X86_SIM_L_WRITE_REG_WIDTH(dst, 0, X86_WIDTH_64);
+    } else {
+        if (sign_extend) value = x86_sign_extend(value, memory_width);
+        X86_SIM_L_WRITE_REG_WIDTH_SHIFT(dst, value, write_width, shift);
+    }
+    return 1;
+}
