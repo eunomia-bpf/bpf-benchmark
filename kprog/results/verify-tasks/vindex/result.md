@@ -1,0 +1,3 @@
+Completed: shared vindex lookup/add, historical backfill and eight required duplicate-case lookups. No B loads; application counts unchanged. Index: 1,035 records / 853 keys; 13,141 unassociated historical verdict-log paths retained with reasons.
+Next: run the shared lookup before the next newly generated B load and add the first verdict afterwards. Further historical association starts at /workspaces/kprog-raw/vindex/all-unmatched.json, scout.json and archive-records.json. Source snapshots, checks, contexts and index snapshot: kprog/results/verify-tasks/vindex/.
+Background PIDs: none running. Historical coverage limitation: missing/ambiguous B-to-load associations and load-input identities remain in all-unmatched.json. No current tool blocker.

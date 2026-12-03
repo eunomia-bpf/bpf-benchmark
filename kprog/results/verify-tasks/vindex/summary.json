@@ -1,0 +1,52 @@
+{
+  "completed_utc": "2026-12-03T23:12:06.001395+00:00",
+  "scanned_verdict_logs": 14176,
+  "indexed_load_records": 1035,
+  "unique_keys": 853,
+  "conflicting_keys": 0,
+  "unmatched_records": 13141,
+  "input_archives_scanned": 854,
+  "new_B_loads": 0,
+  "changed_verifier_files": 0,
+  "by_application": {
+    "tracee": {
+      "refused": 436,
+      "accepted": 304,
+      "requests": 157
+    },
+    "otel": {
+      "accepted": 12,
+      "refused": 2,
+      "requests": 6
+    },
+    "cilium": {
+      "accepted": 32,
+      "refused": 31,
+      "requests": 28
+    },
+    "tetragon": {
+      "accepted": 47,
+      "refused": 124,
+      "requests": 114
+    },
+    "bcc": {
+      "accepted": 46,
+      "requests": 23
+    },
+    "katran": {
+      "accepted": 1,
+      "requests": 1
+    }
+  },
+  "unmatched_reasons": {
+    "no recorded B-to-load association; recorded verify-b binary hash missing or ambiguous": 11823,
+    "recorded verify-b binary hash missing or ambiguous": 1254,
+    "no recorded B-to-load association": 51,
+    "historical inner-map shape evidence not found": 6,
+    "multiple distinct B/context keys associated with this log": 7
+  },
+  "archive_unmatched_reasons": {
+    "not associated with an exact archived input": 13122,
+    "archive input unavailable": 19
+  }
+}

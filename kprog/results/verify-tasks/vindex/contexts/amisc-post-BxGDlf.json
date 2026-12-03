@@ -1,0 +1,67 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_251076-post-BxGDlf",
+  "app": "otel",
+  "prog_type": 7,
+  "maps": [
+    {
+      "name": "go_labels_procs",
+      "map_type": 1,
+      "key_size": 4,
+      "value_size": 28,
+      "max_entries": 128,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "metrics",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 8,
+      "max_entries": 99,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "per_cpu_records",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 4984,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "trace_events",
+      "map_type": 4,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 4,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "with_debug_output",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 36,
+      "max_entries": 1,
+      "map_flags": 128,
+      "value_offset": 32
+    }
+  ],
+  "globals": {
+    "filter_error_frames": "00",
+    "filter_idle_frames": "00",
+    "inverse_pac_mask": "0000000000000000",
+    "off_cpu_threshold": "00000000",
+    "stack_ptregs_offset": "00000000",
+    "task_stack_offset": "00000000",
+    "tpbase_offset": "0000000000000000",
+    "with_debug_output": "00000000"
+  },
+  "inner_shapes": {},
+  "expected_attach_type": 0,
+  "attach_btf_id": 0,
+  "simulator_program": "trusted_arm64_arm64_sim_xdp",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+}
