@@ -68,3 +68,37 @@ Start source work from `atetcopy4/candidate12.patch` and
 `atetcopy4/candidate12-sources.sha256`; integrate it with current master in
 a task worktree and generate B there before any production landing.
 The compiler-range/P-side classification remains open.
+
+
+## atetcopy6
+
+The retained candidate12 B were loaded once each in the inherited 2-vCPU,
+2-GiB KVM guest on spark1. The named Tetragon cohort changed from
+0 accepted / 16 refused in the baseline to 16 accepted / 0 refused for
+candidate12. All 16 B/proof/native/metadata hashes match the preceding
+receipt. The verdicts and checker instruction counts are in
+`continuation6-verdicts.tsv`; the compressed logs are in `logs/continuation6/`.
+Fourteen requests processed 9,913,749 instructions with stack depth 456+0;
+post-Dm04J3 and post-vA39Fl processed 10,039,406 with stack depth 448+0.
+
+The loads used verification-tool commit
+`7af777daa2130dff6b77289e410a0e3e1cdbb473` and guest kernel `7.0.0-rc2+`.
+`continuation6-artifacts.json` records the source, tool, executable and log
+identities. The saved source is commit
+`0a27d3ffa0a3b14ebfa68f928cb42919c73c5e07` plus
+`continuation6-candidate.patch`, with hashes in `continuation6-sources.sha256`.
+Windows OpenSSH reached spark1. Archive hardlinks were materialized as
+regular files before any load. The guest wrote load.status=0 and all
+16 verdicts; the attach client exceeded its exit wait after the loads.
+That client was removed by its exact PID and the guest remained running.
+The previous lab guest and waiting wrapper were preserved.
+
+Production changes landed in this step: none. The clean atetcopy6 task
+worktree was dropped through wt.sh. Application-wide and all-program
+master totals remain the coordinator census's responsibility.
+
+Next: integrate the saved candidate12 patch into a fresh task worktree at
+current master, generate these 16 requests from that worktree, load the
+new B, then commit and land after the named cohort gains with nothing
+accepted lost. The prior generation was at the older source identity
+above; its acceptance is retained as this run's result.
