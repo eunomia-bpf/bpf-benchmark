@@ -26,31 +26,31 @@ theorem pointer_layout :
 private theorem modes : ∀ i : Fin 3,CC.accessMode (assignType i) = .By_value (chunk i) := by decide +kernel
 private theorem cases3 : ∀ i : Fin 3,i=0 ∨ i=1 ∨ i=2 := by decide +kernel
 
-theorem resources (m : CC.Mem) : Nonempty (Storage m) := by
-  have names : CC.listNorepet (CC.varNames procedure.fn_vars) := by
-    cases Arm64CiliumCallerMOVAllocation.entry_valid m .Vundef with
-    | intro hn _ _ _ _ => exact hn
-  have witness : ∀ i,∃ block,(allocation m).1.get (name i) = some (block,allocType i) :=
-    fun i => allocated_local_binding (Arm64CiliumCallerMOVAllocation.allocated m) names (Arm64CiliumCallerContextGPR.declared i)
-  exact ⟨⟨fun i => Classical.choose (witness i),fun i => Classical.choose_spec (witness i)⟩⟩
+theorem resources (m : CC.Mem) : Nonempty (Storage m) :=
+  Arm64CiliumCallerContextGPR.storage m
 
 theorem separate {m : CC.Mem} (resource : Storage m) {i j : Fin 3} (different : i ≠ j) :
     resource.block i ≠ resource.block j :=
   (Arm64CiliumCallerMOVAllocation.storage m).2
     _ _ _ _ (resource.binding i) (resource.binding j) (Arm64CiliumCallerContextGPR.names_distinct i j different)
 
-private theorem lhs_eval {m : CC.Mem} (resource : Storage m) (le : CC.TempEnv) (before : CC.Mem) (i : Fin 3) :
-    CC.doEvalLvalue ge (allocation m).1 le before (lhs i) = some (resource.block i,0,.Full)  := by
-  have b0 : (allocation m).1.get ___a64_x0 =
-      some (resource.block 0,.Tunion _arm64_sim_gpr CC.noattr) := resource.binding 0
-  have b1 : (allocation m).1.get ___a64_x30_tag = some (resource.block 1,CC.tuchar) := resource.binding 1
-  have b2 : (allocation m).1.get ___a64_x0_tag = some (resource.block 2,CC.tuchar) := resource.binding 2
+private theorem lhs_eval_at (e : CC.Env) (blocks : Fin 3 → CC.Block)
+    (bindings : ∀ i,e.get (name i) = some (blocks i,allocType i)) (le : CC.TempEnv) (before : CC.Mem) (i : Fin 3) :
+    CC.doEvalLvalue ge e le before (lhs i) = some (blocks i,0,.Full)  := by
+  have b0 : e.get ___a64_x0 =
+      some (blocks 0,.Tunion _arm64_sim_gpr CC.noattr) := bindings 0
+  have b1 : e.get ___a64_x30_tag = some (blocks 1,CC.tuchar) := bindings 1
+  have b2 : e.get ___a64_x0_tag = some (blocks 2,CC.tuchar) := bindings 2
   rcases cases3 i with rfl | rfl | rfl
   all_goals simp [lhs,name,allocType,CC.doEvalLvalue,CC.doEvalExpr,CC.lvalOfVar,
     b0,b1,b2,CC.lvalOfField,CC.doDerefLoc,CC.accessMode,CC.typeof,
     pointer_layout.1,pointer_layout.2,CC.Integers.Ptrofs.zero,CC.Integers.Ptrofs.add,
     CC.Integers.Ptrofs.repr,CC.Integers.MI.zero,CC.Integers.MI.add,CC.Integers.MI.repr]
   all_goals rfl
+
+private theorem lhs_eval {m : CC.Mem} (resource : Storage m) (le : CC.TempEnv) (before : CC.Mem) (i : Fin 3) :
+    CC.doEvalLvalue ge (allocation m).1 le before (lhs i) = some (resource.block i,0,.Full)  := by
+  exact lhs_eval_at (allocation m).1 resource.block resource.binding le before i
 
 private theorem lhs_type : ∀ i : Fin 3,CC.typeof (lhs i) = assignType i := by decide +kernel
 
@@ -61,6 +61,13 @@ private theorem casts (ctx : CC.Block) (ofs : CC.Integers.Ptrofs) (before : CC.M
   simp only [Fin.forall_fin_succ,Fin.forall_fin_zero]
   repeat' apply And.intro
   all_goals first | rfl | trivial
+
+private theorem rhs_eval_at (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
+    (i : Fin 3) (ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
+    (input : le.get _ctx = some (.Vptr ctx ofs)) :
+    CC.doEvalExpr ge e le before (rhs i) = some (value ctx ofs i) := by
+  rcases cases3 i with rfl | rfl | rfl
+  all_goals simp [rhs,value,CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,CC.tptr]
 
 theorem store_row {m before : CC.Mem} (resource : Storage m) (i : Fin 3)
     (writable : CC.Mem.validAccess before (chunk i) (resource.block i) 0 .Writable = true) (ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
@@ -80,9 +87,7 @@ theorem store_row {m before : CC.Mem} (resource : Storage m) (i : Fin 3)
   have assigned : CC.doAssignLoc ge.genv_cenv (assignType i) before (resource.block i) 0 .Full
       (value ctx ofs i) = some afterMem := by
     simp only [CC.doAssignLoc,modes i];exact stored
-  have evalRhs : CC.doEvalExpr ge (allocation m).1 le before (rhs i) = some (value ctx ofs i) := by
-    rcases cases3 i with rfl | rfl | rfl
-    all_goals simp [rhs,value,CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,CC.tptr]
+  have evalRhs := rhs_eval_at (allocation m).1 le before i ctx ofs input
   have step : CC.Step2 ge (.State procedure (row i) k (allocation m).1 le before) CC.E0
       (.State procedure .Sskip k (allocation m).1 le afterMem) := by
     apply CC.Step.assign

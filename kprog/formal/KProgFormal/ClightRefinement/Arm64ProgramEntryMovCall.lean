@@ -53,7 +53,7 @@ private theorem mark_source : markSet = .Sset Arm64ProgramFixture._t'168 (Arm64P
 
 def markTemps (le : CC.TempEnv) (mark : BitVec 32) : CC.TempEnv := le.set Arm64ProgramFixture._t'168 (.Vint mark)
 
-def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (mark : BitVec 32) : CC.Cont :=
+noncomputable def callCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (mark : BitVec 32) : CC.Cont :=
   .Kcall none Arm64ProgramFixture.f_arm64_execute_compile (Arm64ProgramEntryAllocation.allocation initial).1 (markTemps le mark) (.Kseq afterMov k)
 
 private theorem entry_binding {initial : CC.Mem} (entry : HeaderLocal initial) :
@@ -331,7 +331,7 @@ def keepOperands (entry : CC.Block) (priority : BitVec 32) : Arm64Nop.IgnoredArg
   ⟨.Vptr entry 0, .Vlong 1, .Vlong 255, .Vlong 255, .Vlong 255,
     .Vint (Arm64MovKeep.aux 1), .Vlong (priority.setWidth 64)⟩
 
-def keepCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def keepCont (initial : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none Arm64ProgramFixture.f_arm64_execute_compile
     (Arm64ProgramEntryAllocation.allocation initial).1 le (.Kseq afterKeep k)
 
