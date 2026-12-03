@@ -135,3 +135,44 @@ dependencies. Preserve the stock checker's metadata requirements. After a
 concrete correction, generate revised `post-NseALb` B and load it once.
 Resume the 44-program cohort after a gain. The lifetime representation follows
 the pointer-semantics mapping in `kprog/docs/design.md:526`.
+
+## aframe9: lifetime candidate reaches MIR assembly crash
+
+Generation base: `83ee10069bb346b7784424deadbc66d2a9237359`.
+Verification utility commit: `7af777daa2130dff6b77289e410a0e3e1cdbb473`.
+The task worktree applied aframe8's lifetime candidate, retaining master's
+existing function-metadata and long-branch changes. Twelve read-set checks
+and seven lifetime checks passed. The candidate changes three production files
+by 166 additions and 17 deletions and is retained as a draft.
+
+| Application | Named frame programs | Retained accepted before | Retained accepted after | New loads |
+| --- | ---: | ---: | ---: | ---: |
+| Tetragon | 33 | 0 | 0 | 0 |
+| Tracee | 11 | 0 | 0 | 0 |
+
+Fresh `post-NseALb` generation recorded `status=error` after 172.1 seconds.
+The frontend and pre-prolog/epilog MIR compilation completed. The final
+`llc-18 -start-before=prologepilog` command processing the ordered MIR exited
+with SIGSEGV; the recorded backtrace includes `llvm::MCAssembler::layout`,
+`MCAssembler::Finish`, `MCELFStreamer::finishImpl` and `AsmPrinter::doFinalization`.
+The generation wrapper returned 0 while its request record held the error.
+The prepared TCG guest booted, skipped that request, and exited without loading B.
+No B object or new verifier verdict was produced. The pointer-addition controls
+received no new loads. This step records a compiler failure.
+
+The full generation log, backend crash command/backtrace, request, check counts,
+source identities and candidate digest are retained alongside this receipt.
+Raw records: `/workspaces/kprog-raw/aframe/aframe9-*` and
+`/workspaces/kprog-raw/aframe/gen-aframe9-lifetime/`.
+Candidate: `/workspaces/kprog-raw/aframe/aframe9-candidate.patch`.
+The worktree was dropped and saved at
+`/workspaces/kprog-raw/worktrees-saved/kprog-aframe9-20261203T043828Z/`.
+No production change landed. Generation removed its compiler intermediates.
+
+Next: apply the candidate in a fresh task worktree and inspect
+`kprog/arm64/trusted_specializer.py:compile_simulator_backend` and
+`kprog/x86/whole_word_spills.py:prefer_loop_exit_fallthrough`; arm64's MIR
+ordering entry was introduced in `79355074fb`. Preserve before/ordered MIR
+in the next compiler-debug step and diagnose assembly's SIGSEGV. After a
+concrete compiler correction, generate fresh `post-NseALb` B and load it once;
+then continue the 44 frame programs and specified pointer-addition controls.

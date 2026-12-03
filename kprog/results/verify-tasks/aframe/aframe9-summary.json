@@ -1,0 +1,73 @@
+{
+  "source_commit": "83ee10069bb346b7784424deadbc66d2a9237359",
+  "verify_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "verify_tree": "321c65c8652e7ca75357c242defa7d0ee033c228",
+  "request": "post-NseALb",
+  "app": "tracee",
+  "generation": {
+    "status": "error",
+    "seconds": 172.1,
+    "source_commit": "83ee10069bb346b7784424deadbc66d2a9237359",
+    "source_diff": " 3 files changed, 166 insertions(+), 17 deletions(-)",
+    "source_commit_end": "83ee10069bb346b7784424deadbc66d2a9237359",
+    "source_diff_end": " 3 files changed, 166 insertions(+), 17 deletions(-)",
+    "attempt": 1,
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    }
+  },
+  "compiler_failure": {
+    "returncode": -11,
+    "signal": "SIGSEGV",
+    "command": [
+      "/usr/bin/llc-18",
+      "-O2",
+      "-march=bpf",
+      "-mcpu=v4",
+      "-bpf-stack-size=4096",
+      "-start-before=prologepilog",
+      "-filetype=obj",
+      "/var/tmp/kprog-tmp/aframe9/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/cache/.build-bc49e56ad7a16cf4d90118d14d5f7ea972752c08bfa98636045a6db4c3d36e3b-ujj57wu2/generated/trusted_arm64.bpf.ordered.mir",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe9/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/cache/.build-bc49e56ad7a16cf4d90118d14d5f7ea972752c08bfa98636045a6db4c3d36e3b-ujj57wu2/generated/trusted_arm64.bpf.o"
+    ],
+    "backtrace": "llvm::MCAssembler::layout -> llvm::MCAssembler::Finish -> llvm::MCELFStreamer::finishImpl -> llvm::AsmPrinter::doFinalization"
+  },
+  "named_programs": {
+    "tetragon": 33,
+    "tracee": 11
+  },
+  "retained_accepted_before": {
+    "tetragon": 0,
+    "tracee": 0
+  },
+  "retained_accepted_after": {
+    "tetragon": 0,
+    "tracee": 0
+  },
+  "new_B": 0,
+  "new_loads": {
+    "tetragon": 0,
+    "tracee": 0
+  },
+  "controls_new_loads": 0,
+  "verifier_verdict": null,
+  "B_index": null,
+  "processed": null,
+  "checks": {
+    "check": 12,
+    "lifetime-check": 7
+  },
+  "sha256": {
+    "aframe9-candidate.patch": "bd3934fcd16a1de59c11e5abfd6eef4b482166698f4757f6464daf0f3f96dad2",
+    "aframe9-1.tsv": "0e797d2f51fa5e73c5a85be13254af134385e24614e469e99b88ec04e549ea5b",
+    "aframe9-verify-guest.py": "8c78220f6301f928e987fa7fde24854c12131b6a581461e3222a03eb0d65cd56",
+    "aframe9-check.json": "b1d763495cc643121e91083cc28a644718a7a2e513143fda37759a7e17f7df2c",
+    "aframe9-lifetime-check.json": "eea40a7db7773ecb6703ef5f2a84ede456b7388e6afa9ef1c0e0f753fd3a8179"
+  },
+  "raw_output": "/workspaces/kprog-raw/aframe/gen-aframe9-lifetime/arm64_qemu_corpus_19700101_000002_713901-post-NseALb",
+  "guest": "Lab TCG guest booted, skipped the row with generation status error, and exited without loading B.",
+  "diagnosis": "Compiler failure during assembly of reordered MIR; no new verifier verdict and no new P-side classification.",
+  "next_step": "Create a fresh worktree, apply /workspaces/kprog-raw/aframe/aframe9-candidate.patch, and inspect kprog/arm64/trusted_specializer.py:compile_simulator_backend plus kprog/x86/whole_word_spills.py:prefer_loop_exit_fallthrough (introduced for arm64 by 79355074fb). Preserve the failing before/ordered MIR during the next concrete compiler-debug step and diagnose the MCAssembler::layout SIGSEGV before another stock-verifier load. The failed request intermediates were removed by gen.py; retain the existing raw generation receipt. After a compiler correction generate new post-NseALb B and load once, then continue the 44 frame programs and specified pointer-addition controls."
+}
