@@ -1586,6 +1586,88 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
     return branches
 
 
+def x86_loop_length_bound(insns, *, isa, incoming=()):
+    """Pass 4: recover a native scalar upper bound at each instruction."""
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    predecessors = {n: [] for n in range(len(insns))}
+    for n, i in enumerate(insns):
+        op = i.mnemonic
+        if op not in {'jmp', 'ret'} and n + 1 < len(insns):
+            predecessors[n + 1].append(n)
+        if i.operands and (op in isa.CC_AUX or op == 'jmp') and isa.has_direct_branch_target(i.operands[0]):
+            target = i.reloc_target if i.reloc_target is not None else isa.branch_target(i.operands[0])
+            if target in by_addr:
+                predecessors[by_addr[target]].append(n)
+
+    def bound_at(index, register):
+        if insns[index].addr in incoming:
+            return None
+        pending = [(n, register) for n in predecessors[index]]
+        seen, limits = set(), []
+        while pending:
+            n, reg = pending.pop()
+            if (n, reg) in seen:
+                continue
+            seen.add((n, reg))
+            i = insns[n]
+            if i.mnemonic in {'call', 'ret'} or i.effects is None:
+                return None
+            if reg in dict(i.effects.writes):
+                operands = i.operands
+                dst = isa.reg_info(operands[0]) if operands else None
+                if not dst or dst[0] != reg or dst[1] not in {32, 64} or dst[2]:
+                    return None
+                if i.mnemonic in {'and', 'mov'} and len(operands) == 2 and isa.is_int(operands[1]):
+                    value = isa.parse_int(operands[1]) & ((1 << dst[1]) - 1)
+                    limits.append(value)
+                    continue
+                if i.mnemonic == 'mov' and len(operands) == 2:
+                    src = isa.reg_info(operands[1])
+                    if not src or src[1:] != dst[1:]:
+                        return None
+                    reg = src[0]
+                elif i.mnemonic == 'xor' and operands[0] == operands[1]:
+                    limits.append(0)
+                    continue
+                else:
+                    return None
+            if i.addr in incoming or not predecessors[n]:
+                return None
+            pending.extend((p, reg) for p in predecessors[n])
+        return max(limits) if limits else None
+
+    return bound_at
+
+
+def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+    """Pass 4: retain proven small native memset counts with a numeric iterator."""
+    bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
+    calls = {}
+    for index, i in enumerate(insns):
+        if i.mnemonic != 'call' or i.reloc_symbol != 'memset':
+            continue
+        bound = bound_at(index, 'X86_RDX')
+        if bound is None or bound > 1 << 23:
+            continue
+        calls[i.addr] = '\n'.join([
+            '\t{',
+            '\tif (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {',
+            '\t\tvoid *__fill_destination = X86_SIM_L_READ_REG_PTR(X86_RDI);',
+            '\t\t__u64 __fill_value = X86_SIM_L_READ_REG(X86_RSI);',
+            '\t\t__u32 __fill_count = X86_SIM_L_READ_REG(X86_RDX);',
+            '\t\tint __fill_index;',
+            '\t\tbpf_for(__fill_index, 0, __fill_count)',
+            '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);',
+            '\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __fill_destination, X86_SIM_TAG_MAP_VALUE);',
+            '\t\tX86_SIM_L_STACK_VALUES_CALL_FRAME();',
+            '\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();',
+            '\t} else {',
+            '\t\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);',
+            '\t}', '\t}',
+        ])
+    return calls
+
+
 def annotated_fixed_count_ops(insns, *, isa):
     """Pass 4: retain fixed copy/fill counts from native definitions."""
     values: dict[str, int] = {}

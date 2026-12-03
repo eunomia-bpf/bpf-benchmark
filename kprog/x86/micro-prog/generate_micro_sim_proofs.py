@@ -21,7 +21,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
 from x86_abi import check_definedness
 import kfunc_codegen
 from verifier_shaping import X86CallReturnShaping
-from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches
+from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
                               readonly_load_declarations, fault_recovered_load,
                               x86_address_provenance_declarations)
@@ -1537,9 +1537,12 @@ def render_program(name: str, insns: list[NativeInsn],
         f"\t{declare}",
         "\tX86_SIM_BIND_INLINE();",
     ])
+    loop_incoming = function_starts | native_return_sites | {
+        addr for values in targets.values() for kind, addr in values if kind == "code"}
     countdown_branches = x86_countdown_branches(all_insns, isa=sys.modules[__name__],
-        incoming=function_starts | native_return_sites |
-        {addr for values in targets.values() for kind, addr in values if kind == "code"})
+        incoming=loop_incoming)
+    countdown_branches.update(x86_bounded_fill_calls(all_insns,
+        isa=sys.modules[__name__], incoming=loop_incoming))
     for insn in insns:
         label = f"x86_l_{insn.addr:x}"
         lines.append(f"{label}:")
