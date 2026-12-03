@@ -1,0 +1,145 @@
+install -d build
+python3 tools/check_lookup_ambiguity.py
+warning: function `control_targets` is never used
+   --> src/x86_readonly_relocs.rs:238:15
+    |
+238 | pub(super) fn control_targets(elf: &object::File, sym: &SymInfo)
+    |               ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `target_offset` is never read
+   --> src/x86_readonly_relocs.rs:336:43
+    |
+336 |     AbsoluteCode { proof: ProofDataReloc, target_offset: u64 },
+    |     ------------ field in this variant    ^^^^^^^^^^^^^
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+production exact-name resolver regression PASS
+lake build
+✖ [1/1] Running KProgFormal/clightSources
+trace: /workspaces/repository/kprog/formal> make clight-sources
+info: stdout:
+make[1]: Entering directory '/workspaces/repository/kprog/formal'
+make KProgFormal/Clight/Arm64CiliumCaller.lean KProgFormal/Clight/Arm64Access.lean KProgFormal/Clight/Arm64Address.lean KProgFormal/Clight/Arm64Addressing.lean KProgFormal/Clight/Arm64Entry.lean KProgFormal/Clight/Arm64Numeric.lean KProgFormal/Clight/Arm64PayloadProfile.lean KProgFormal/Clight/Arm64Program.lean KProgFormal/Clight/Arm64ProgramContext.lean KProgFormal/Clight/Arm64ProgramFixture.lean KProgFormal/Clight/Arm64Stack.lean KProgFormal/Clight/X86Context.lean KProgFormal/Clight/X86ContextSkb.lean KProgFormal/Clight/X86ContextXdp.lean KProgFormal/Clight/X86Helpers.lean KProgFormal/Clight/X86Inline.lean KProgFormal/Clight/X86Memory.lean KProgFormal/Clight/X86Numeric.lean KProgFormal/Clight/X86Pointer.lean KProgFormal/Clight/X86ProgramProfile.lean KProgFormal/Clight/X86ReadonlyProfile.lean KProgFormal/Clight/X86StackProfile200.lean KProgFormal/Clight/X86StackProfile376.lean KProgFormal/Clight/X86TetragonWake.lean
+make[2]: Entering directory '/workspaces/repository/kprog/formal'
+external/clean/clightgen -lean -normalize -fstruct-passing -DKPROG_ARM64_PROGRAM_EXPORT=1 -include c/ProgramSections.h -I../../vendor/libbpf/include/uapi -I../../vendor/libbpf/src -MD -MP -MF build/clight-Arm64CiliumCaller.d -MT KProgFormal/Clight/Arm64CiliumCaller.lean -o build/Arm64CiliumCaller.lean c/Arm64CiliumCallerUnit.c
+make[2]: Leaving directory '/workspaces/repository/kprog/formal'
+make[1]: Leaving directory '/workspaces/repository/kprog/formal'
+info: stderr:
+c/Arm64CiliumCaller.c:70: error: redefinition of label '__a64_sim_jcc_fallthrough_70'
+
+c/Arm64CiliumCaller.c:86: error: redefinition of label '__a64_sim_jcc_fallthrough_86'
+
+c/Arm64CiliumCaller.c:121: error: redefinition of label '__a64_sim_jcc_fallthrough_121'
+
+c/Arm64CiliumCaller.c:131: error: redefinition of label '__a64_sim_jcc_fallthrough_131'
+
+c/Arm64CiliumCaller.c:181: error: redefinition of label '__a64_sim_jcc_fallthrough_181'
+
+c/Arm64CiliumCaller.c:207: error: redefinition of label '__a64_sim_jcc_fallthrough_207'
+
+c/Arm64CiliumCaller.c:329: error: redefinition of label '__a64_sim_jcc_fallthrough_329'
+
+c/Arm64CiliumCaller.c:366: error: redefinition of label '__a64_sim_jcc_fallthrough_366'
+
+c/Arm64CiliumCaller.c:379: error: redefinition of label '__a64_sim_jcc_fallthrough_379'
+
+c/Arm64CiliumCaller.c:394: error: redefinition of label '__a64_sim_jcc_fallthrough_394'
+
+c/Arm64CiliumCaller.c:406: error: redefinition of label '__a64_sim_jcc_fallthrough_406'
+
+c/Arm64CiliumCaller.c:419: error: redefinition of label '__a64_sim_jcc_fallthrough_419'
+
+c/Arm64CiliumCaller.c:431: error: redefinition of label '__a64_sim_jcc_fallthrough_431'
+
+c/Arm64CiliumCaller.c:443: error: redefinition of label '__a64_sim_jcc_fallthrough_443'
+
+c/Arm64CiliumCaller.c:453: error: redefinition of label '__a64_sim_jcc_fallthrough_453'
+
+c/Arm64CiliumCaller.c:465: error: redefinition of label '__a64_sim_jcc_fallthrough_465'
+
+c/Arm64CiliumCaller.c:471: error: redefinition of label '__a64_sim_jcc_fallthrough_471'
+
+c/Arm64CiliumCaller.c:495: error: redefinition of label '__a64_sim_jcc_fallthrough_495'
+
+c/Arm64CiliumCaller.c:521: error: redefinition of label '__a64_sim_jcc_fallthrough_521'
+
+c/Arm64CiliumCaller.c:531: error: redefinition of label '__a64_sim_jcc_fallthrough_531'
+
+c/Arm64CiliumCaller.c:540: error: redefinition of label '__a64_sim_jcc_fallthrough_540'
+
+c/Arm64CiliumCaller.c:546: error: redefinition of label '__a64_sim_jcc_fallthrough_546'
+
+c/Arm64CiliumCaller.c:552: error: redefinition of label '__a64_sim_jcc_fallthrough_552'
+
+c/Arm64CiliumCaller.c:564: error: redefinition of label '__a64_sim_jcc_fallthrough_564'
+
+c/Arm64CiliumCaller.c:592: error: redefinition of label '__a64_sim_jcc_fallthrough_592'
+
+c/Arm64CiliumCaller.c:604: error: redefinition of label '__a64_sim_jcc_fallthrough_604'
+
+c/Arm64CiliumCaller.c:614: error: redefinition of label '__a64_sim_jcc_fallthrough_614'
+
+c/Arm64CiliumCaller.c:629: error: redefinition of label '__a64_sim_jcc_fallthrough_629'
+
+c/Arm64CiliumCaller.c:644: error: redefinition of label '__a64_sim_jcc_fallthrough_644'
+
+c/Arm64CiliumCaller.c:666: error: redefinition of label '__a64_sim_jcc_fallthrough_666'
+
+c/Arm64CiliumCaller.c:34: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:37: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:37: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:60: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:60: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:89: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:101: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:101: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:108: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:111: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:111: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:134: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:146: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:146: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:153: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:156: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:168: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:168: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:175: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:197: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:197: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:223: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:223: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:229: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:229: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:245: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:245: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:255: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:255: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:266: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:278: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:278: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:298: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:298: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:308: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:308: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:335: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:347: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:347: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:354: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:498: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:504: warning: pragmas are ignored inside functions
+c/Arm64CiliumCaller.c:504: warning: pragmas are ignored inside functions
+30 errors detected.
+make[2]: *** [Makefile:410: KProgFormal/Clight/Arm64CiliumCaller.lean] Error 2
+make[1]: *** [Makefile:416: clight-sources] Error 2
+error: external command 'make' exited with code 2
+Some required targets logged failures:
+- KProgFormal/clightSources
+error: build failed
+make: *** [Makefile:7: check] Error 1
+elapsed=16.023 user=6.015 sys=1.015

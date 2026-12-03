@@ -707,3 +707,5 @@ Kept: every file under 1 MiB; every json, jsonl, tsv, csv, log, txt, md, script,
 Manifest (path, bytes, mtime, file type): /workspaces/kprog-raw/cleanup/products-20261203T0125Z.tsv.gz.
 
 - 2026-12-03T04:11Z: removed task compiler intermediates under /var/tmp/kprog-tmp/aframe8 after the generation and load receipt; retained B, proof object, input row, logs and candidate patch under /workspaces/kprog-raw/aframe/.
+
+- 2026-12-03T15:27:08Z: FORMAL M6 audit: all 662 retired source paths in formal/results/legacy-retirement/deleted.json remain absent (233 old proofs, 140 generated Lean contracts, 140 JSON contracts, 149 generators). No additional file removed. The 140 canonical simulator C headers and two actively imported NativeLink source interfaces remain. All 1,240 recorded frozen source files match the session-start hashes. Whole-package closure is blocked by 30 duplicate ordinary-C JCC fallthrough labels during Arm64CiliumCaller Clight export; lake build exits 1 and make check exits 2. Exact inventories, commands and logs: kprog/formal/results/m5-m6-recount-20261203/.

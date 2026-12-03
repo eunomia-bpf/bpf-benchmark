@@ -1,0 +1,12 @@
+install -d build
+python3 tools/check_lookup_ambiguity.py
+error: rustup could not choose a version of cargo to run, because one wasn't specified explicitly, and no default is configured.
+help: run 'rustup default stable' to download the latest stable release of Rust and set it as your default toolchain.
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/formal/tools/check_lookup_ambiguity.py", line 9, in <module>
+    subprocess.run(["cargo", "test", "--locked", "--quiet", "--jobs", "1",
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cargo', 'test', '--locked', '--quiet', '--jobs', '1', '--manifest-path', '/workspaces/repository/kprog/x86/native_lab/native_link/Cargo.toml', 'runtime_known_maps_use_only_exact_named_map_facts', '--', '--test-threads=1']' returned non-zero exit status 1.
+make: *** [Makefile:6: check] Error 1
+elapsed=0.195 user=0.025 sys=0.018
