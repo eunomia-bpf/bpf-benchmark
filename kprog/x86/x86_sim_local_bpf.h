@@ -1726,6 +1726,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 				(OP) == X86_OP_MOV_STORE_IMM, (AUX)))
 #endif
 
+#define X86_SIM_L_STORE_ADDRESS_TAG(BASE, AUX) X86_SIM_L_REG_TAG(BASE)
+
 #define X86_SIM_L_EXEC_STORE(OP, DST, SRC, FLAGS, AUX, IMM) \
 	do { \
         X86_SIM_L_STORE_SELECTORS(OP, SRC, FLAGS, AUX, IMM); \
@@ -1761,8 +1763,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
             /* Tagged store invalidates this range before writing it; \
              * the source value has already been captured above. */ \
             X86_SIM_L_STORE_ADDR_TAGGED_OFFSET(__x86_l_addr, \
-                    __x86_l_width,__x86_l_value,X86_SIM_L_REG_TAG(DST), (__s64)(long)X86_SIM_L_REG_VALUE(DST)+__x86_l_meta_disp);     \
-            if (X86_SIM_L_REG_TAG(DST)==X86_SIM_TAG_STACK && (OP)==X86_OP_MOV_STORE_REG && \
+                    __x86_l_width,__x86_l_value,X86_SIM_L_STORE_ADDRESS_TAG(DST,AUX), (__s64)(long)X86_SIM_L_REG_VALUE(DST)+__x86_l_meta_disp);     \
+            if (X86_SIM_L_STORE_ADDRESS_TAG(DST,AUX)==X86_SIM_TAG_STACK && (OP)==X86_OP_MOV_STORE_REG && \
                 __x86_l_width==X86_WIDTH_64 && KPROG_X86_STORE_SRC_SHIFT(0U,(AUX))==0U) \
                 X86_SIM_L_STACK_VALUES_SAVE( \
                     X86_SIM_L_STACK_INDEX((__s64)(long)X86_SIM_L_REG_VALUE(DST)+__x86_l_meta_disp),__x86_l_width, \
@@ -4070,7 +4072,7 @@ extern void __x86_sim_unsupported_helper(void)
 	X86_SIM_L_HELPER_WRITE_SCALAR_RESULT(bpf_probe_read_kernel((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)), X86_RDI, X86_RSI)
 
 #define X86_SIM_BPF_CALL_bpf_probe_read_user_str() \
-	X86_SIM_L_HELPER_SCALAR_RESULT(bpf_probe_read_user_str((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)))
+	X86_SIM_L_HELPER_WRITE_SCALAR_RESULT(bpf_probe_read_user_str((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)), X86_RDI, X86_RSI)
 
 #define X86_SIM_BPF_CALL_bpf_probe_read_kernel_str() \
 	X86_SIM_L_HELPER_SCALAR_RESULT(bpf_probe_read_kernel_str((void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDI), (__u32)X86_SIM_L_READ_REG(X86_RSI), (const void *)X86_SIM_L_HELPER_ARG_PTR(X86_RDX)))

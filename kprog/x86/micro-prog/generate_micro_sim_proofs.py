@@ -23,7 +23,8 @@ import kfunc_codegen
 from verifier_shaping import X86CallReturnShaping
 from verifier_shaping import annotated_fixed_count_ops
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
-                              readonly_load_declarations, fault_recovered_load)
+                              readonly_load_declarations, fault_recovered_load,
+                              x86_address_provenance_declarations)
 from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
                                  readonly_relocations, lower_relative_tables)
 from x86_map_tables import lower_map_tables
@@ -1526,6 +1527,7 @@ def render_program(name: str, insns: list[NativeInsn],
                      + json.dumps(metadata) + ';')
         lines.append("")
     lines.extend(readonly_load_declarations(readonly_values))
+    lines.extend(x86_address_provenance_declarations())
     lines.extend(['#include ' + json.dumps(str(REPO_ROOT / "kprog/x86/x86_sim_inline.h")), ''])
     instruction_declarations = len(lines)
     lines.extend([

@@ -111,6 +111,21 @@ def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
 
 
 
+def x86_address_provenance_declarations():
+    """Pass 2: a scale-one index can supply the effective address's pointer."""
+    return [
+        '#if defined(__bpf__) || defined(__BPF__)',
+        '#undef X86_SIM_L_STORE_ADDRESS_TAG',
+        '#define X86_SIM_L_STORE_ADDRESS_TAG(BASE, AUX) '
+        '((X86_SIM_L_REG_TAG(BASE) == X86_SIM_TAG_SCALAR && '
+        'KPROG_X86_MEM_INDEX_PRESENT(X86_MEM_AUX_INDEX(AUX)) && '
+        'X86_MEM_AUX_SCALE_LOG2(AUX) == 0 && '
+        'X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(X86_MEM_AUX_INDEX(AUX)))) ? '
+        'X86_SIM_L_REG_TAG(X86_MEM_AUX_INDEX(AUX)) : X86_SIM_L_REG_TAG(BASE))',
+        '#endif', '',
+    ]
+
+
 def fault_recovered_load(insn, indent, *, isa):
     """Render the existing x86 native-link recovery entry from decoded P facts.
 
