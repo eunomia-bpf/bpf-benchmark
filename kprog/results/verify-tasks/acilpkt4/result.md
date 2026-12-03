@@ -1,0 +1,9 @@
+# acilpkt4 handoff
+
+One candidate was generated for each named request and each was loaded exactly once in a two-vCPU, 2 GiB KVM guest on spark-9773. Cilium named requests stayed 1/2 accepted. post-JtM20y remained accepted (6740 processed, stack 248); post-p6yvsV moved from refusal B159 (144 processed, map-value range) to B2640 (2439 processed, stack 96, packet offset). Full application counts remain with the coordinator census; the predecessor retained 25/27, and this task ran no application census or performance workload.
+
+No production commit lands. candidate.patch keeps recognized guard branches out of generic CMP/branch fusion in kprog/arm64/micro-prog/generate_micro_sim_proofs.py (production delta +3/-1). The worktree is dropped and the candidate is saved. The design sentence followed is kprog/docs/design.md step 2: specialize the faithful interpreter to P, compile B, and give B to the stock verifier.
+
+Exact next step: start a new task worktree, apply candidate.patch, then extend skb_headlen_guards to retain headlen/data provenance through P 0xa8 -> 0xc0 -> 0xc8 -> 0x278/0x280. At P 0x288 the native branches prove headlen=17; B2640 retains only packet range 16. Follow the same branch family to the later P 0x2b0 load. Preserve native branch outcomes, flags, and clobber boundaries. Generate and load new B for the two requests after the next generator change.
+
+Start from /workspaces/kprog-raw/acilpkt4/{candidate.patch,diagnosis.md,refusal-mapping.txt,post-p6yvsV.registers.txt,render-check.py,render-check.log,requests.tsv}. Persistent B and full logs are in gen/ and probe-verdicts/. Verification-tool revision: 7af777daa2130dff6b77289e410a0e3e1cdbb473. Source parent e32478ccfc636407a288294ed0fb049185f32852; source and B digests are retained. No infrastructure blocker occurred.

@@ -1,0 +1,15 @@
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index bb139fb4f5..e9e1fd23d6 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -1481,7 +1481,9 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                                   '    }'])
+                     fused.add(branch.addr)
+                     continue
+-            if insn.mnemonic == 'cmp' and index + 1 < len(insns):
++            # Recognized headlen guards must emit their bounded data pointer.
++            if (insn.mnemonic == 'cmp' and index + 1 < len(insns)
++                    and insns[index + 1].addr not in branches):
+                 branch = insns[index + 1]
+                 # Power-of-two CS bounds retain the existing flag lowering:
+                 # LLVM can turn a direct comparison into a masked temporary.

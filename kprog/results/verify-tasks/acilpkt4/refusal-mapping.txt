@@ -1,0 +1,61 @@
+B2640 maps to generated C line 568 and P 0x288.
+
+
+0000000000005258 <LBB_END0_488>:
+; LBB0_489():
+    2635:	b7 02 00 00 00 00 00 00	r2 = 0x0
+; /var/tmp/kprog-tmp/acilpkt4/arm64_qemu_corpus_19700101_000003_297251-post-p6yvsV/cache/.build-f450aad9b6fb7251d2b2e3a669d6226417eb128974ac4d3128b77916cb6c27ae-gpyxc_w0/generated/trusted_arm64.bpf.c:568
+    2636:	18 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r3 = 0x0 ll
+    2638:	79 33 00 00 00 00 00 00	r3 = *(u64 *)(r3 + 0x0)
+    2639:	55 03 02 00 00 00 00 00	if r3 != 0x0 goto +0x2 <LBB_END0_490>
+
+0000000000005280 <LBB_END0_489>:
+; LBB0_490():
+; /var/tmp/kprog-tmp/acilpkt4/arm64_qemu_corpus_19700101_000003_297251-post-p6yvsV/cache/.build-f450aad9b6fb7251d2b2e3a669d6226417eb128974ac4d3128b77916cb6c27ae-gpyxc_w0/generated/trusted_arm64.bpf.c:568
+    2640:	71 12 10 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x10)
+    2641:	57 02 00 00 ff 00 00 00	r2 &= 0xff
+
+0000000000005290 <LBB_END0_490>:
+; LBB_END0_490():
+
+555: arm64_l_274:
+556: 	/* 0x274: b 298 <tail_no_service_ipv4+0x298> */
+557: 	ARM64_SIM_A64_JMP(0x274, 0x298, arm64_l_298);
+558: arm64_l_278:
+559: 	/* 0x278: cmp w9, #0x11; 0x27c: b.hi 2b0 <tail_no_service_ipv4+0x2b0> */
+560: arm64_l_27c:
+561: 	ARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 17ULL, ARM64_COND_HI, arm64_l_2b0);
+562: arm64_l_280:
+563: 	/* 0x280: cmp w9, #0x10; 0x284: b.eq cc <tail_no_service_ipv4+0xcc> */
+564: arm64_l_284:
+565: 	ARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 16ULL, ARM64_COND_EQ, arm64_l_cc);
+566: arm64_l_288:
+567: 	/* 0x288: ldrb w8, [x8, #16] */
+568: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);
+569: 	goto arm64_l_28c;
+570: arm64_l_28c:
+571: 	/* 0x28c: add w24, w8, w24 */
+572: 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X24, ARM64_X8, ARM64_X24, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);
+573: arm64_l_290:
+
+Native instructions:
+  98:	294e2a69 	ldp	w9, w10, [x19, #112]
+  9c:	f9406a68 	ldr	x8, [x19, #208]
+  a0:	4b0a0129 	sub	w9, w9, w10
+  a4:	71003d3f 	cmp	w9, #0xf
+  a8:	540000c8 	b.hi	c0 <tail_no_service_ipv4+0xc0>  // b.pmore
+  ac:	54000061 	b.ne	b8 <tail_no_service_ipv4+0xb8>  // b.any
+  b0:	39403918 	ldrb	w24, [x8, #14]
+  c0:	79401d18 	ldrh	w24, [x8, #14]
+  c4:	71000a9f 	cmp	w20, #0x2
+  c8:	54000d82 	b.cs	278 <tail_no_service_ipv4+0x278>  // b.hs, b.nlast
+ 278:	7100453f 	cmp	w9, #0x11
+ 27c:	540001a8 	b.hi	2b0 <tail_no_service_ipv4+0x2b0>  // b.pmore
+ 280:	7100413f 	cmp	w9, #0x10
+ 284:	54fff240 	b.eq	cc <tail_no_service_ipv4+0xcc>  // b.none
+ 288:	39404108 	ldrb	w8, [x8, #16]
+ 28c:	0b180118 	add	w24, w8, w24
+ 290:	17ffff8f 	b	cc <tail_no_service_ipv4+0xcc>
+ 2b0:	7940210a 	ldrh	w10, [x8, #16]
+ 2c0:	71004d3f 	cmp	w9, #0x13
+ 2c4:	540000c8 	b.hi	2dc <tail_no_service_ipv4+0x2dc>  // b.pmore
