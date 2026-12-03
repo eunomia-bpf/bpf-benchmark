@@ -1,0 +1,70 @@
+{
+  "request": "post-4PVpCs",
+  "task_base": "833db7fe8767deb0cbc091a20a8ba405b4db8250",
+  "declared_interval": [
+    "e1bc8f9c2d",
+    "069092a5cd"
+  ],
+  "generator_changes_in_declared_interval": [],
+  "actual_accepted_source": {
+    "run": "arm64_qemu_corpus_19700101_000003_251076",
+    "app": "otel",
+    "post": "post-4PVpCs",
+    "entry": "perf_unwind_stop",
+    "status": "generated",
+    "seconds": 128.5,
+    "source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+    "source_diff": " 2 files changed, 86 insertions(+), 19 deletions(-)",
+    "error": "",
+    "error_head": "",
+    "generator_source_commit": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+    "generation_tool_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+    "bounds_compiler_sha256": "915b1aae0983ff85ee2c97c1d2479b2ecd8fc03fc0f81dfcdf5e9d72d5931dcc",
+    "source_commit_end": "e9d0bfd40b5b840144b41f04541f06d8fba139a6",
+    "source_diff_end": " 2 files changed, 86 insertions(+), 19 deletions(-)",
+    "attempt": 1
+  },
+  "refused_control_source": {
+    "run": "arm64_qemu_corpus_19700101_000003_251076",
+    "app": "otel",
+    "post": "post-4PVpCs",
+    "entry": "perf_unwind_stop",
+    "status": "generated",
+    "seconds": 306.2,
+    "source_commit": "069092a5cdcb38a0878754a2dee9df4aabbd1907",
+    "source_diff": "",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "915b1aae0983ff85ee2c97c1d2479b2ecd8fc03fc0f81dfcdf5e9d72d5931dcc"
+    },
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "069092a5cdcb38a0878754a2dee9df4aabbd1907",
+    "source_diff_end": "",
+    "attempt": 1
+  },
+  "accepted_patch_sha256": "eb8a9d03171ec0d87ada466dad002b0e00cfa29eeb3c3007087b00db4b361fdb",
+  "accepted_B_sha256": "69f4444f2c9583e4a33f3613b633a42233b7a5052966d7b71b3684f85fdd7d1f",
+  "refused_control_B_sha256": "fba7aebf75907e623f07825aa82caa1ffbde395d0d11cb5f4cbf61be6fc9c9df",
+  "proof_sha256": "67c5f759a08089b4d0e29aed4b63afac4681c8853302467d68f37d39529f7ed4",
+  "native_sha256": "ba3a0f1cd1543ba309a982a2ed495d8563d37f98b97ad4904c07b14f84f4e502",
+  "metadata_sha256": "610ef6785d069932251d7dd441baa4b0aa31bb6d26aa6e794a11fa5a41cf3efe",
+  "kernel_image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "accepted_verification_tool_commit": "90eb95b995f2dd20e4f33995d7b83b62bc32ca9f",
+  "refused_verification_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "intervening_component_commits": [
+    "e1bc8f9c2dc5c2f1698c6ac339b2f3152cd03cad Retain arm64 scalar stack ranges across full-word reloads",
+    "7af777daa2130dff6b77289e410a0e3e1cdbb473 kprog/verify/gen.py: record the sha256 of native-link and packet-bounds per request",
+    "d6bffecbd7bcb51334d5b30233874f4a8d7e587e Carry arm64 range translations into B for Tracee memory-range refusals",
+    "b8a65dd4621c744daba1353c697a5f27b9f329a3 Carry interleaved native packet guards into arm64 B",
+    "4cdb1eaf2e8f60889ec91e3160ad411bafca52b9 Lower arm64 Cilium context stores to the physical field layout",
+    "6c4b5270bcc0500b65222f9658f6ea9179fac8a0 kprog/verify/gen.py: keep the first attempt's generation record when a request is generated again",
+    "c14f4a574716d320537831996adda354f439ffbe Keep the arm64 stack-arena pointer addition in its provenance branch",
+    "ae7e9d474b32355d1bdd8cfd11eb5226f15bdefd Model nonnull arm64 map-value reads as mapped memory",
+    "eecf69fbc472c7a9a77463d76ad9468e11b806bf Widen the u32 probe-read length into its 64-bit BPF argument register",
+    "8719a02b79c87995621d1a8633eada8cfed32df7 Keep partial-register stack-base additions in their type arms"
+  ],
+  "new_generation_count": 0,
+  "new_load_count": 0
+}
