@@ -881,7 +881,8 @@ class Arm64RangeProvenance:
                 if data_register is not None:
                     if index < 2 or insns[index - 2].mnemonic != "cmp":
                         return None
-                    return (insn.addr, comparison, at_least, insn.addr, data_register, ()) if joined else None
+                    found = (insn.addr, comparison, at_least, insn.addr, data_register)
+                    return (*found, ()) if joined else found
                 success = self.isa.branch_target(args[0]) if at_least else insn.addr + 4
                 # Neither a branch/return nor failure-path fallthrough may enter
                 # the successful path without executing the native length guard.
