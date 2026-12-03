@@ -1,0 +1,5 @@
+xexload session: diagnosis complete; production implementation pending.
+
+Start with /workspaces/kprog-raw/xexload/inventory.tsv and the committed README.md. The 210 scalar-address refusals correspond to 168 native memory-to-GPR reads, 33 stores, three comparisons, and six register divisions. All B hashes and original/retained proof hashes match. All 210 original request directories lack retained ABI sideband files; native and proof objects have zero __ex_table sections. The existing kernel-mode linker marks every memory-to-GPR read except RSP for recovery; proof mode omits these facts.
+
+Exact next step: reconstruct exact load-site facts for the 168 read sites from the existing kernel-mode path, preserve them in proof metadata, and lower confirmed recoverable scalar reads with same-width bpf_probe_read_kernel while retaining typed pointer routes. Start source inspection at kprog/x86/native_lab/native_link/src/x86.rs:1875, main.rs:616, and kprog/x86/x86_sim_local_bpf.h:1634-1695. No production changes or new loads in this session. Baseline verification-tool commit: 7af777daa2130dff6b77289e410a0e3e1cdbb473.
