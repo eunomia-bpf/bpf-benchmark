@@ -1,0 +1,286 @@
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:19:2: error: original scalar input/assignment changed
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:37:80: error: Type mismatch
+  rfl
+has type
+  ?m.15 = ?m.15
+but is expected to have type
+  sites.length = 8
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:52:49: error: Tactic `rfl` failed: The left-hand side
+  X86ProducerGprChain.following
+is not definitionally equal to the right-hand side
+  initialBaseZero.Ssequence start
+
+case left
+⊢ X86ProducerGprChain.following = initialBaseZero.Ssequence start
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:52:49: error: Tactic `rfl` failed: The left-hand side
+  start
+is not definitionally equal to the right-hand side
+  (site 0).whole
+
+case right
+⊢ start = (site 0).whole
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 0).whole
+is not definitionally equal to the right-hand side
+  ((site 0).call.Ssequence (site 0).assignment).Ssequence (site 0).following
+
+case inl
+⊢ (site 0).whole = ((site 0).call.Ssequence (site 0).assignment).Ssequence (site 0).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 1).whole
+is not definitionally equal to the right-hand side
+  ((site 1).call.Ssequence (site 1).assignment).Ssequence (site 1).following
+
+case inr.inl
+⊢ (site 1).whole = ((site 1).call.Ssequence (site 1).assignment).Ssequence (site 1).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 2).whole
+is not definitionally equal to the right-hand side
+  ((site 2).call.Ssequence (site 2).assignment).Ssequence (site 2).following
+
+case inr.inr.inl
+⊢ (site 2).whole = ((site 2).call.Ssequence (site 2).assignment).Ssequence (site 2).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 3).whole
+is not definitionally equal to the right-hand side
+  ((site 3).call.Ssequence (site 3).assignment).Ssequence (site 3).following
+
+case inr.inr.inr.inl
+⊢ (site 3).whole = ((site 3).call.Ssequence (site 3).assignment).Ssequence (site 3).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 4).whole
+is not definitionally equal to the right-hand side
+  ((site 4).call.Ssequence (site 4).assignment).Ssequence (site 4).following
+
+case inr.inr.inr.inr.inl
+⊢ (site 4).whole = ((site 4).call.Ssequence (site 4).assignment).Ssequence (site 4).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 5).whole
+is not definitionally equal to the right-hand side
+  ((site 5).call.Ssequence (site 5).assignment).Ssequence (site 5).following
+
+case inr.inr.inr.inr.inr.inl
+⊢ (site 5).whole = ((site 5).call.Ssequence (site 5).assignment).Ssequence (site 5).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 6).whole
+is not definitionally equal to the right-hand side
+  ((site 6).call.Ssequence (site 6).assignment).Ssequence (site 6).following
+
+case inr.inr.inr.inr.inr.inr.inl
+⊢ (site 6).whole = ((site 6).call.Ssequence (site 6).assignment).Ssequence (site 6).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:57:12: error: Tactic `rfl` failed: The left-hand side
+  (site 7).whole
+is not definitionally equal to the right-hand side
+  ((site 7).call.Ssequence (site 7).assignment).Ssequence (site 7).following
+
+case inr.inr.inr.inr.inr.inr.inr
+⊢ (site 7).whole = ((site 7).call.Ssequence (site 7).assignment).Ssequence (site 7).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 0).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 0).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inl
+⊢ (site 0).call =
+    CC.Stmt.Scall (some (site 0).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 1).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 1).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inr.inl
+⊢ (site 1).call =
+    CC.Stmt.Scall (some (site 1).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 2).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 2).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inr.inr.inl
+⊢ (site 2).call =
+    CC.Stmt.Scall (some (site 2).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 3).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 3).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inr.inr.inr.inl
+⊢ (site 3).call =
+    CC.Stmt.Scall (some (site 3).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 4).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 4).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inr.inr.inr.inr.inl
+⊢ (site 4).call =
+    CC.Stmt.Scall (some (site 4).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 5).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 5).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inr.inr.inr.inr.inr.inl
+⊢ (site 5).call =
+    CC.Stmt.Scall (some (site 5).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 6).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 6).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inr.inr.inr.inr.inr.inr.inl
+⊢ (site 6).call =
+    CC.Stmt.Scall (some (site 6).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:63:12: error: Tactic `rfl` failed: The left-hand side
+  (site 7).call
+is not definitionally equal to the right-hand side
+  CC.Stmt.Scall (some (site 7).resultName)
+    (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+    [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+
+case inr.inr.inr.inr.inr.inr.inr
+⊢ (site 7).call =
+    CC.Stmt.Scall (some (site 7).resultName)
+      (CC.Expr.Evar X86_program_profile_bpf._native_lab_entry_input
+        (CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default))
+      [CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tint]
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 0).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 0)) (localType (row 0))) (rhs 0)
+
+case inl
+⊢ (site 0).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 0)) (localType (row 0))) (rhs 0)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 1).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 1)) (localType (row 1))) (rhs 1)
+
+case inr.inl
+⊢ (site 1).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 1)) (localType (row 1))) (rhs 1)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 2).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 2)) (localType (row 2))) (rhs 2)
+
+case inr.inr.inl
+⊢ (site 2).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 2)) (localType (row 2))) (rhs 2)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 3).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 3)) (localType (row 3))) (rhs 3)
+
+case inr.inr.inr.inl
+⊢ (site 3).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 3)) (localType (row 3))) (rhs 3)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 4).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 4)) (localType (row 4))) (rhs 4)
+
+case inr.inr.inr.inr.inl
+⊢ (site 4).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 4)) (localType (row 4))) (rhs 4)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 5).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 5)) (localType (row 5))) (rhs 5)
+
+case inr.inr.inr.inr.inr.inl
+⊢ (site 5).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 5)) (localType (row 5))) (rhs 5)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 6).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 6)) (localType (row 6))) (rhs 6)
+
+case inr.inr.inr.inr.inr.inr.inl
+⊢ (site 6).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 6)) (localType (row 6))) (rhs 6)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:69:12: error: Tactic `rfl` failed: The left-hand side
+  (site 7).assignment
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sassign (CC.Expr.Evar (localName (row 7)) (localType (row 7))) (rhs 7)
+
+case inr.inr.inr.inr.inr.inr.inr
+⊢ (site 7).assignment = CC.Stmt.Sassign (CC.Expr.Evar (localName (row 7)) (localType (row 7))) (rhs 7)
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:74:12: error: Tactic `rfl` failed: The left-hand side
+  cursor (↑0 + 1)
+is not definitionally equal to the right-hand side
+  (site 0).following
+
+case inl
+⊢ cursor (↑0 + 1) = (site 0).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:74:12: error: Tactic `rfl` failed: The left-hand side
+  cursor (↑1 + 1)
+is not definitionally equal to the right-hand side
+  (site 1).following
+
+case inr.inl
+⊢ cursor (↑1 + 1) = (site 1).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:74:12: error: Tactic `rfl` failed: The left-hand side
+  cursor (↑2 + 1)
+is not definitionally equal to the right-hand side
+  (site 2).following
+
+case inr.inr.inl
+⊢ cursor (↑2 + 1) = (site 2).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:74:12: error: Tactic `rfl` failed: The left-hand side
+  cursor (↑3 + 1)
+is not definitionally equal to the right-hand side
+  (site 3).following
+
+case inr.inr.inr.inl
+⊢ cursor (↑3 + 1) = (site 3).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:74:12: error: Tactic `rfl` failed: The left-hand side
+  cursor (↑4 + 1)
+is not definitionally equal to the right-hand side
+  (site 4).following
+
+case inr.inr.inr.inr.inl
+⊢ cursor (↑4 + 1) = (site 4).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:74:12: error: Tactic `rfl` failed: The left-hand side
+  cursor (↑5 + 1)
+is not definitionally equal to the right-hand side
+  (site 5).following
+
+case inr.inr.inr.inr.inr.inl
+⊢ cursor (↑5 + 1) = (site 5).following
+KProgFormal/ClightRefinement/X86ProducerScalarSource.lean:74:12: error: Tactic `rfl` failed: The left-hand side
+  cursor (↑6 + 1)
+is not definitionally equal to the right-hand side
+  (site 6).following
+
+case inr.inr.inr.inr.inr.inr.inl
+⊢ cursor (↑6 + 1) = (site 6).following
