@@ -1,0 +1,33 @@
+{
+  "request": "post-RWetOk",
+  "generation": {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-RWetOk",
+    "entry": "trace___debugfs_create_file",
+    "status": "generated",
+    "seconds": 156.5,
+    "source_commit": "e32478ccfc636407a288294ed0fb049185f32852",
+    "source_diff": " 1 file changed, 50 insertions(+)",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "4e4e46cd4bbf3aeaa1f7a1951cb1d9475c098f89d030f2c0c819a992c160a01d"
+    },
+    "error": "",
+    "error_head": "",
+    "source_commit_end": "e32478ccfc636407a288294ed0fb049185f32852",
+    "source_diff_end": " 1 file changed, 50 insertions(+)",
+    "attempt": 1
+  },
+  "verify_tool_commit": "7af777daa2130dff6b77289e410a0e3e1cdbb473",
+  "status": "refused",
+  "instruction": 88833,
+  "refusal": "invalid write to stack R10 off=-648 size=8",
+  "processed": 448513,
+  "reported_stack_depth": 504,
+  "verifier_context": "88768: (18) r1 = 0xb000000000000      ; R1=0xb000000000000\n88770: (5d) if r2 != r1 goto pc+5     ; R1=0xb000000000000 R2=0\n88776: (18) r1 = 0xff00000000000000   ; R1=0xff00000000000000\n88778: (79) r2 = *(u64 *)(r10 -24)    ; R2=0xa00000000 R10=fp0 fp-24=0xa00000000\n88779: (5f) r2 &= r1                  ; R1=0xff00000000000000 R2=0\n88780: (18) r1 = 0xb00000000000000    ; R1=0xb00000000000000\n88782: (5d) if r2 != r1 goto pc+5     ; R1=0xb00000000000000 R2=0\n88788: (79) r1 = *(u64 *)(r10 -16)    ; R1=0 R10=fp0 fp-16=0\n88789: (57) r1 &= 255                 ; R1=0\n88790: (55) if r1 != 0xb goto pc+3    ; R1=0\n88794: (79) r1 = *(u64 *)(r10 -16)    ; R1=0 R10=fp0 fp-16=0\n88795: (57) r1 &= 65280               ; R1=0\n88796: (55) if r1 != 0xb00 goto pc+3          ; R1=0\n88800: (79) r1 = *(u64 *)(r10 -16)    ; R1=0 R10=fp0 fp-16=0\n88801: (57) r1 &= 16711680            ; R1=0\n88802: (55) if r1 != 0xb0000 goto pc+3        ; R1=0\n88806: (18) r1 = 0xff000000           ; R1=0xff000000\n88808: (79) r2 = *(u64 *)(r10 -16)    ; R2=0 R10=fp0 fp-16=0\n88809: (5f) r2 &= r1                  ; R1=0xff000000 R2=0\n88810: (55) if r2 != 0xb000000 goto pc+5      ; R2=0\n88816: (18) r1 = 0xff00000000         ; R1=0xff00000000\n88818: (79) r2 = *(u64 *)(r10 -16)    ; R2=0 R10=fp0 fp-16=0\n88819: (5f) r2 &= r1                  ; R1=0xff00000000 R2=0\n88820: (18) r1 = 0xb00000000          ; R1=0xb00000000\n88822: (5d) if r2 != r1 goto pc+5     ; R1=0xb00000000 R2=0\n88828: (18) r2 = 0xff0000000000       ; R2=0xff0000000000\n88830: (79) r1 = *(u64 *)(r10 -16)    ; R1=0 R10=fp0 fp-16=0\n88831: (5f) r1 &= r2                  ; R1=0 R2=0xff0000000000\n88832: (b7) r2 = 0                    ; R2=0\n88833: (7b) *(u64 *)(r10 -648) = r2\ninvalid write to stack R10 off=-648 size=8\nverification time 319974 usec\nstack depth 504\nprocessed 448513 insns (limit 16777216) max_states_per_insn 4 total_states 7771 peak_states 7771 mark_read 0\n",
+  "object_disassembly": "\n/workspaces/kprog-raw/atrrange/atrrange13/gen/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/trusted_arm64.bpf.o:\tfile format elf64-bpf\n\nDisassembly of section kprobe/trusted:\n\n00000000000ad7e0 <LBB_END0_19063>:\n; LBB_END0_19063():\n; /var/tmp/kprog-tmp/atrrange13/arm64_qemu_corpus_19700101_000002_713901-post-RWetOk/cache/.build-e2de33a4b7802c31923731109809b08bfdd645920023475e379d53bccf2392f1-d71mn5nj/generated/trusted_arm64.bpf.c:4020\n   88830:\t79 a1 f0 ff 00 00 00 00\tr1 = *(u64 *)(r10 - 0x10)\n   88831:\t5f 21 00 00 00 00 00 00\tr1 &= r2\n   88832:\tb7 02 00 00 00 00 00 00\tr2 = 0x0\n   88833:\t7b 2a 78 fd 00 00 00 00\t*(u64 *)(r10 - 0x288) = r2\n   88834:\t18 02 00 00 00 00 00 00 00 00 00 00 00 0b 00 00\tr2 = 0xb0000000000 ll\n",
+  "source_location": "trusted_arm64.bpf.c:4020",
+  "native_cause": "not yet mapped; this step does not classify the refusal as P-side",
+  "next": "Trace the emitted frame store to its generated C and pre-prologepilog MIR stack slot, then correct B stack lowering without changing P or the checker."
+}

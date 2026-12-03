@@ -182,3 +182,20 @@ Fresh generation of post-RWetOk stopped after 148.2 seconds. The native proof, f
 The candidate, validation, generation record, backend commands/backtrace and result are retained in this receipt. Raw output stays under /workspaces/kprog-raw/atrrange/atrrange12/. Worktree state is saved under /workspaces/kprog-raw/worktrees-saved/kprog-atrrange12-20261203T043728Z and the task worktree was dropped. Timing stayed frozen. Application totals remain the coordinator census responsibility.
 
 Next: In a fresh task worktree apply atrrange12-candidate.patch, then diagnose the ordered-MIR object-emission SIGSEGV before scheduling a load. Start with atrrange12-backend-diagnostic.json and the raw gen/*/cache.json commands. The active backend route is kprog/arm64/trusted_specializer.py:48-75 (last changed by 79355074fb32b72ca425df2d9aab6fe68a6baef1); its block-layout helper is prefer_loop_exit_fallthrough in kprog/x86/whole_word_spills.py. Inspect how the generated inline-assembly long edges and block labels pass through that route. The SIGSEGV cause is unresolved. Keep the range candidate in kprog/arm64/micro-prog/generate_micro_sim_proofs.py and all native P semantics. After a concrete backend correction generate a fresh post-RWetOk B and load it once. The full 21-program group and application totals then come from their named loads and coordinator census.
+
+
+## atrrange13: fresh generation and stack refusal
+
+Source base: e32478ccfc636407a288294ed0fb049185f32852. Per-program verification utility source: 7af777daa2130dff6b77289e410a0e3e1cdbb473. Production changes landed: 0 lines. The 50-line candidate remains saved for the next step and follows the design sentence describing a faithful target-ISA interpreter, a pure translator that inserts no checks.
+
+Seven renderer cases and 196608 predicate/address cases passed. Fresh post-RWetOk generation succeeded in 156.5 seconds with the existing basic-block label preservation. One new stock-verifier load on spark1 refused at B88833: `invalid write to stack R10 off=-648 size=8`. It processed 448513 instructions and reported stack depth 504. ELF disassembly contains the same `*(u64 *)(r10 -648) = r2` following `r2 = 0`; its debug location is generated C line 4020, block LBB_END0_19063. The diagnostic records the preceding register states and branches. This step does not classify the store as P-side and does not establish acceptance of the original range predicate.
+
+| Application / scope | Before | This step |
+|---|---|---|
+| Tracee historical application baseline | 62 accepted / 154 with P; 92 refused; 15 no P | Application after count unmeasured |
+| Tracee named range group | 0 accepted / 21 | 0 accepted / 1 newly loaded; 20 unmeasured |
+| Tracee post-RWetOk | Refused; preceding atrrange11 load stopped at function metadata, processed 0 | Refused at B88833; 448513 processed |
+
+The guest exited after its one load. The candidate worktree was dropped, saved under /workspaces/kprog-raw/worktrees-saved/kprog-atrrange13-20261203T053534Z. Raw generation and load outputs stay at /workspaces/kprog-raw/atrrange/atrrange13/. The receipt includes the generated-object hashes, verifier log, guest log, 21-request list and diagnostic. Timing stayed frozen; other applications were not generated or loaded.
+
+Next: start from atrrange13-result.md and atrrange13-load-diagnostic.json. Apply atrrange13-candidate.patch in a fresh task worktree. Reconstruct generated C line 4020 and retain pre-prologepilog/ordered MIR to trace B88833's -648 slot through kprog/arm64/trusted_specializer.py:compile_simulator_backend and kprog/x86/whole_word_spills.py. Determine whether the slot is a compiler spill or simulated-stack access. After a concrete B correction, generate a fresh post-RWetOk and load once. Then generate/load the other 20 requests from atrrange13-range-group.tsv, landing only with gains and no losses among the named programs. Application totals come from the coordinator census.
