@@ -44,7 +44,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
     __u64 source, __u64 bound, int scalar_address)
 {
     __u32 limit = (__u32)bound & 4095U;
-    __u32 index = 0;
+    __u32 completed = limit;
     __u8 value = 0;
     int next;
     /* The fixed iterator extent contains every native position; the native
@@ -52,16 +52,15 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
     bpf_for(next, 0, 4095) {
         __u32 cursor = (__u32)next;
         if (cursor >= limit) break;
-        index = cursor;
-        __u64 address = source + index;
+        __u64 address = source + cursor;
         if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
             value = 0;
         else
             bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
-        dest->byte[index++] = value;
-        if (!value) break;
+        dest->byte[cursor] = value;
+        if (!value) { completed = cursor + 1U; break; }
     }
-    return ((__u64)index << 8) | value;
+    return ((__u64)completed << 8) | value;
 }
 #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
     do { \
