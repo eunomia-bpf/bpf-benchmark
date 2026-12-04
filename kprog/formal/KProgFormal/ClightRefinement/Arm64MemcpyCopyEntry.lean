@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpyCopyEntry
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpySource (handler)
 
@@ -96,5 +98,7 @@ theorem ready {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
   have current := Arm64MemcpySourceTag.observations le (storage.tables true).tableBlock ((storage.tables true).cellBlock 1) (4#8)
   have guardRun := guarded e _ m k (current.2.1.trans length) current.2.2
   exact (tagRun.trans guardRun).trans (initialized e _ m k)
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemcpyCopyEntry
