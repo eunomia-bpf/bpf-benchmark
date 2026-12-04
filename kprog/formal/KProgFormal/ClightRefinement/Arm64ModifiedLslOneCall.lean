@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ModifiedCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Modified.LslOne
 open Arm64RegisterReads (GprLayout)
 
