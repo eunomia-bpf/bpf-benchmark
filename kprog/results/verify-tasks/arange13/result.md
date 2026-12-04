@@ -1,0 +1,7 @@
+# Next step
+
+Continue analysis instruction-count reduction for post-DVhNxO and post-DtnFwf from the saved final candidate 9d475f26c437de883c12c309e4ce782a56ca3d57 (base 2b78ecd613). Start with candidate.patch, records-v2.json, verifier-summary.tsv and source.json here; the retained final objects are under /workspaces/kprog-raw/arange13/gen2. Apply the patch in the next task worktree, keeping the UBFX X-register case. The first final observations are post-DVhNxO B34273, 16,777,217 processed, stack 320, and post-DtnFwf B21858, 16,777,217 processed, stack 312. Examine the source loops and state merges producing those paths; preserve existing program semantics and checker limits.
+
+The remaining groups are in programs.tsv. The largest copy-tail group still needs the proof relating the 4095 base offset to the 4088 indexed remainder (P 0xd90 for post-3JT6pR); use arange12/copy-tail-evidence.json. The widened W-index representatives stay with aframe41. The seven pointer-subtraction requests and post-X3O2c5/post-dAr0f5 retain their prior open classifications. No P-side semantic refusal was proved in this session.
+
+All three actual loads have durable index observations. Regenerate only after a source change, compare retained B, claim each different B before a first load, and add its observation afterward. No background generation, load or task guest remains. No production change landed; cohort counts remain Tetragon 0/31 and Tracee 2/13.

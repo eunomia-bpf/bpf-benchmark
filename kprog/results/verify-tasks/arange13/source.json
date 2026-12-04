@@ -1,0 +1,109 @@
+{
+  "candidate_commits": [
+    "da481f287b",
+    "9d475f26c437de883c12c309e4ce782a56ca3d57"
+  ],
+  "production_landed": 0,
+  "counts": {
+    "tetragon": {
+      "requests": 31,
+      "accepted_before": 0,
+      "accepted_after": 0
+    },
+    "tracee": {
+      "requests": 13,
+      "accepted_before": 2,
+      "accepted_after": 2
+    }
+  },
+  "new_loads": 3,
+  "additional_generation_requests": 1,
+  "raw": "/workspaces/kprog-raw/arange13",
+  "pending": [],
+  "source_files": {
+    "kprog/verifier_shaping.py": "0d25172e9c35d3d1c4e919bcb99521c1029bbc266fa077e948a8fe2d307b7f03",
+    "kprog/verifier_range_shaping.h": "cd9421e316a4e2c1b78daba82e1787923f4c441ed0501ad4c25131ddc48d25f9"
+  },
+  "verification_tool_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+  "generations": {
+    "gen/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DtnFwf",
+      "entry": "tracepoint__module__module_load",
+      "status": "generated",
+      "seconds": 137.4,
+      "source_commit": "2b78ecd6137ab015fd0c1b9c9c3a664edc15acd8",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "2b78ecd6137ab015fd0c1b9c9c3a664edc15acd8",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "gen/arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DVhNxO",
+      "entry": "trace_ret_do_init_module",
+      "status": "generated",
+      "seconds": 148.6,
+      "source_commit": "2b78ecd6137ab015fd0c1b9c9c3a664edc15acd8",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "2b78ecd6137ab015fd0c1b9c9c3a664edc15acd8",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "gen2/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DtnFwf",
+      "entry": "tracepoint__module__module_load",
+      "status": "generated",
+      "seconds": 151.8,
+      "source_commit": "da481f287b56f46c77296edd8487cb49d930d1d8",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "da481f287b56f46c77296edd8487cb49d930d1d8",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "gen2/arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DVhNxO",
+      "entry": "trace_ret_do_init_module",
+      "status": "generated",
+      "seconds": 167.5,
+      "source_commit": "da481f287b56f46c77296edd8487cb49d930d1d8",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "da481f287b56f46c77296edd8487cb49d930d1d8",
+      "source_diff_end": "",
+      "attempt": 1
+    }
+  },
+  "target_generation_requests": 4,
+  "total_generation_requests": 5
+}

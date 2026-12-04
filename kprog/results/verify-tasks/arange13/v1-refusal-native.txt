@@ -1,0 +1,13 @@
+    1d68:	f97f7a88 	ldr	x8, [x20, #32496]
+    1d6c:	8a150109 	and	x9, x8, x21
+    1d70:	f9404288 	ldr	x8, [x20, #128]
+    1d74:	ea090108 	ands	x8, x8, x9
+    1d78:	f9004288 	str	x8, [x20, #128]
+    1d7c:	54005100 	b.eq	279c <trace_ret_do_init_module+0x279c>  // b.none
+    1d80:	795b1788 	ldrh	w8, [x28, #3466]
+    1d84:	d3487d09 	ubfx	x9, x8, #8, #24
+    1d88:	7101f13f 	cmp	w9, #0x7c
+    1d8c:	54001568 	b.hi	2038 <trace_ret_do_init_module+0x2038>  // b.pmore
+    1d90:	8b080288 	add	x8, x20, x8
+    1d94:	3902251f 	strb	wzr, [x8, #137]
+    1d98:	528d9f68 	mov	w8, #0x6cfb                	// #27899
