@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerHeaderVectors
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 structure TailDeclaration where
@@ -519,3 +521,5 @@ theorem header_caches_before_loop (m before : CC.Mem) (le : CC.TempEnv) (k : CC.
   header_caches_before_loop_bound ge rfl (fun store => (payload_callback_binding store).1) m before le k access
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end
