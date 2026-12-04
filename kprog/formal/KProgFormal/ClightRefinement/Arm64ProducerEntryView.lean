@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64LinkedNop
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ProducerEntryView
 
 open Arm64Producer
@@ -130,3 +132,5 @@ theorem producer_flags_initialized (m before : CC.Mem) (le : CC.TempEnv) (k : CC
   exact flagsBefore i _ (cells (flagIndex i)).binding
 
 end KProgFormal.ClightRefinement.Arm64ProducerEntryView
+
+end

@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerVectorLoop
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 def consumerType : CC.Ty := .Tfunction [CC.tptr headerType] CC.tuint CC.cc_default
@@ -186,3 +188,5 @@ theorem consumer_return_releases_locals (m before : CC.Mem) (le : CC.TempEnv)
   consumer_return_releases_locals_bound ge rfl m before le k value owned
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end
