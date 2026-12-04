@@ -98,8 +98,8 @@ private theorem below_sixteen (index : Fin 16) :
 noncomputable def rawTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (value : CC.Val) : CC.TempEnv :=
   (((((le.set X86_program_profile_bpf.___x86_rd_shift (X86Width.argument shift)).set
-    X86_program_profile_bpf._t'13 (.Vptr block offset)).set
-    X86_program_profile_bpf._t'14 value).set
+    X86_program_profile_bpf._t'12 (.Vptr block offset)).set
+    X86_program_profile_bpf._t'13 value).set
     X86_program_profile_bpf._t'2 value).set
     X86_program_profile_bpf.___x86_rd_ptr value).set
     X86_program_profile_bpf.___x86_rd_value value
@@ -107,8 +107,8 @@ noncomputable def rawTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Bloc
 noncomputable def valueTemps (le : CC.TempEnv) (shift : BitVec 8) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (value : BitVec 64) : CC.TempEnv :=
   (((((le.set X86_program_profile_bpf.___x86_rd_shift (X86Width.argument shift)).set
-    X86_program_profile_bpf._t'13 (.Vptr block offset)).set
-    X86_program_profile_bpf._t'14 (.Vlong value)).set
+    X86_program_profile_bpf._t'12 (.Vptr block offset)).set
+    X86_program_profile_bpf._t'13 (.Vlong value)).set
     X86_program_profile_bpf._t'2 (.Vlong value)).set
     X86_program_profile_bpf.___x86_rd_ptr (.Vlong value)).set
     X86_program_profile_bpf.___x86_rd_value (.Vlong value)

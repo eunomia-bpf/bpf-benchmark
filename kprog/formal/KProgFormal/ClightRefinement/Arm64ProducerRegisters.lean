@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerRegisterSource
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 def RegisterDeclaration.continuation (d : RegisterDeclaration) (m : CC.Mem)
@@ -366,3 +368,5 @@ theorem producer_register_input_ready (m : CC.Mem) (ctx continuation : CC.Val) (
   exact first_input_ready m ctx continuation k
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end

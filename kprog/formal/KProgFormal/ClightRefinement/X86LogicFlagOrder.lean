@@ -37,11 +37,11 @@ theorem source : X86LogicFlagWidths.rest = .Ssequence (.Sloop body .Sbreak) pari
 noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (.Kseq parity k)
 
 noncomputable def temps (le : CC.TempEnv) (places : Locations) : CC.TempEnv :=
-  ((((le.set X86_program_profile_bpf._t'206 (.Vptr places.cf.1 places.cf.2)).set
-    X86_program_profile_bpf._t'205 (.Vptr places.zf.1 places.zf.2)).set
-    X86_program_profile_bpf._t'204 (.Vptr places.sf.1 places.sf.2)).set
-    X86_program_profile_bpf._t'203 (.Vptr places.overflow.1 places.overflow.2)).set
-    X86_program_profile_bpf._t'202 (.Vptr places.pf.1 places.pf.2)
+  ((((le.set X86_program_profile_bpf._t'204 (.Vptr places.cf.1 places.cf.2)).set
+    X86_program_profile_bpf._t'203 (.Vptr places.zf.1 places.zf.2)).set
+    X86_program_profile_bpf._t'202 (.Vptr places.sf.1 places.sf.2)).set
+    X86_program_profile_bpf._t'201 (.Vptr places.overflow.1 places.overflow.2)).set
+    X86_program_profile_bpf._t'200 (.Vptr places.pf.1 places.pf.2)
 
 private theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) :
@@ -102,10 +102,10 @@ theorem internal (ge : CC.CGenv)
       (X86ShiftFlagPF.bit value) = some after) :
     InternalRun ge 31 (.State function X86LogicFlagWidths.rest k e le m)
       (.State function .Sskip k e (temps le places) after) ∧ HeaderLoads after bindingBlock places := by
-  let cfLe := le.set X86_program_profile_bpf._t'206 (.Vptr places.cf.1 places.cf.2)
-  let zfLe := cfLe.set X86_program_profile_bpf._t'205 (.Vptr places.zf.1 places.zf.2)
-  let sfLe := zfLe.set X86_program_profile_bpf._t'204 (.Vptr places.sf.1 places.sf.2)
-  let ofLe := sfLe.set X86_program_profile_bpf._t'203 (.Vptr places.overflow.1 places.overflow.2)
+  let cfLe := le.set X86_program_profile_bpf._t'204 (.Vptr places.cf.1 places.cf.2)
+  let zfLe := cfLe.set X86_program_profile_bpf._t'203 (.Vptr places.zf.1 places.zf.2)
+  let sfLe := zfLe.set X86_program_profile_bpf._t'202 (.Vptr places.sf.1 places.sf.2)
+  let ofLe := sfLe.set X86_program_profile_bpf._t'201 (.Vptr places.overflow.1 places.overflow.2)
   have cfHeaders := header_store headers separate.1 cfStored
   have zfHeaders := header_store cfHeaders separate.2.1 zfStored
   have sfHeaders := header_store zfHeaders separate.2.2.1 sfStored

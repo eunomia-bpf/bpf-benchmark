@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyLinkCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyLinkWriter
 open Arm64MemcpyLinkProgram (ge writer)
 open Arm64MemcpyLinkSource (tableName cellType cellOffset header_layout)
@@ -465,3 +467,5 @@ theorem execute {m : CC.Mem} {header : CC.Block} {offset : CC.Integers.Ptrofs}
     wordSlots,tagSlots,stackBinding,stackRead,frame,innerFrame,outerAccess,outerNext,innerAccess,innerNext⟩
 
 end KProgFormal.ClightRefinement.Arm64MemcpyLinkWriter
+
+end
