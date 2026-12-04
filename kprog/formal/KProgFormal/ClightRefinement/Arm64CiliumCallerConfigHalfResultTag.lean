@@ -12,18 +12,18 @@ variable (world : CC.CGenv)
 private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 72 = some (CC.Val.Vptr cell 0))
-    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__212 = some (CC.Val.Vlong 9)) :
+    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__217 = some (CC.Val.Vlong 9)) :
     CC.doEvalExpr world e le memory (.Ederef
       (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
-        (.Ecast (.Etempvar ___a64_l_reg__212 CC.tulong) CC.tuchar)
+        (.Ecast (.Etempvar ___a64_l_reg__217 CC.tulong) CC.tuchar)
         (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)) = some (CC.Val.Vptr cell 0) := by
   simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,reg]
   change CC.Mem.load .Mint64 memory table 72 = _
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 2))
-    (le : CC.TempEnv) (read : le.get _t'13026 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13026 (CC.tptr CC.tuchar)) CC.tuchar) =
+    (le : CC.TempEnv) (read : le.get _t'13210 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13210 (CC.tptr CC.tuchar)) CC.tuchar) =
       some (CC.Val.Vint 2) := by
   simp only [CC.doEvalExpr,read]
   exact stored

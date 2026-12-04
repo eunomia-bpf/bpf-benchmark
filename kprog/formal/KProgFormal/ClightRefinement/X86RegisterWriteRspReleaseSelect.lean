@@ -24,10 +24,10 @@ private noncomputable def nextTest : CC.Expr := by
 /-- The original short-circuit decisions retain the whole-word and byte arms. -/
 theorem source : X86RegisterWriteRspReleaseLoop.iteration =
     .Ssequence
-      (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111
-        (.Sifthenelse oldTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112 zero))
-      (.Sifthenelse nextTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113
-        X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114) := rfl
+      (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112
+        (.Sifthenelse oldTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 zero))
+      (.Sifthenelse nextTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114
+        X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115) := rfl
 
 def index (slot : Fin 6) : BitVec 32 := BitVec.ofNat 32 (8 * slot.val)
 def offset (slot : Fin 6) : BitVec 64 := (index slot).setWidth 64 - 48#64
@@ -37,8 +37,8 @@ def whole (slot : Fin 6) (old next : BitVec 64) : Bool :=
     CC.Integers.Int64.cmp .Cle (offset slot + 8#64) next
 
 noncomputable def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt :=
-  if whole slot old next then X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113
-  else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114
+  if whole slot old next then X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114
+  else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115
 
 noncomputable def temps (le : CC.TempEnv) (slot : Fin 6) (old next : BitVec 64) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'117
@@ -68,8 +68,8 @@ theorem choose (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     cases last : CC.Integers.Int64.cmp .Cle (offset slot + 8#64) next <;>
     apply internalRun_of_steps
   all_goals simp +decide only [steps, InternalPath, InternalState,
-    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111,
     X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112,
+    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113,
     oldTest, nextTest, zero, arm, whole, temps, CC.doStep, CC.doEvalExpr, CC.typeof,
     observedIndex, observedOffset, observedOld, observedNext,
     CC.PTree.gss, CC.PTree.gso,

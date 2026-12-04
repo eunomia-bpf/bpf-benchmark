@@ -9,7 +9,7 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
 private noncomputable def release : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 with
     | .Ssequence _ (.Ssequence _ (.Ssequence _ release)) => release | _ => .Sskip))
 
 private noncomputable def gate : CC.Expr := by
