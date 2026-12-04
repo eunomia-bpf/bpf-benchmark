@@ -33,3 +33,5 @@ The 27 distinct remaining targets and the accepted control were regenerated. [Ro
 [Round 6](round6/README.md) records all 40 named request verdicts, the four landed copy-representation commits and their exact source associations. Accepted counts by latest-artifact baseline are arm64 Tracee 2 to 2 of 28, arm64 Tetragon 0 to 0 of 2, x86 Tracee 1 to 2 of 8, and x86 Tetragon 0 to 0 of 2. Continue from [round6/result.md](round6/result.md).
 
 [Round 16](round16/result.md) records the landed copy exit-register materialization and post-LfbSoQ acceptance. Named-cohort counts advanced from 12/40 to 13/40: x86 Tracee 6/8 to 7/8, x86 Tetragon 0/2 to 0/2, arm64 Tracee 6/28 to 6/28 and arm64 Tetragon 0/2 to 0/2. Its result lists the continuing generation and first-load jobs.
+
+[Round 20](round20/result.md) records the landed frontend CFG simplification and three new arm64 Tracee acceptances. The original cohort advanced from 16/40 to 19/40; the extended cohort advanced from 16/43 to 19/43. All 24 remaining requests have indexed verdicts from 22 first loads and two equivalent retained results.
