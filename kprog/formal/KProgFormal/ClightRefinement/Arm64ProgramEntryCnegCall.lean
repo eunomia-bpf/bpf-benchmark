@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ProgramEntrySelectCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ProgramEntryCnegCall
 
 open Arm64Producer (HeaderLocal HeaderSourceLocal)
