@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyReadSource
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyDestinationRoute
 
 open Arm64ProgramEntryAllocation (world)
@@ -14,10 +16,10 @@ private def inputKey (j : Fin 5) : CC.Ident :=
 
 private def changed : List CC.Ident :=
   [Arm64Program.___a64_mwr_arm,Arm64Program._t'20,Arm64Program._t'19,
-    Arm64Program._t'71,Arm64Program._t'180,Arm64Program._t'179,
-    Arm64Program.___a64_mwr_base,Arm64Program._t'164,Arm64Program.___a64_mwr_bsrc,Arm64Program._t'27,
-    Arm64Program.___a64_mwr_pointer,Arm64Program._t'28,Arm64Program._t'161,Arm64Program._t'160,
-    Arm64Program._t'159,Arm64Program.___a64_l_reg__6]
+    Arm64Program._t'73,Arm64Program._t'183,Arm64Program._t'182,
+    Arm64Program.___a64_mwr_base,Arm64Program._t'167,Arm64Program.___a64_mwr_bsrc,Arm64Program._t'27,
+    Arm64Program.___a64_mwr_pointer,Arm64Program._t'28,Arm64Program._t'164,Arm64Program._t'163,
+    Arm64Program._t'162,Arm64Program.___a64_l_reg__6]
 
 private theorem separate : ∀ j : Fin 5, inputKey j ∉ changed := by decide +kernel
 
@@ -44,16 +46,16 @@ private theorem kept_keys (le : CC.TempEnv) (flag sp : CC.Block) (spValue : BitV
   have d_base : Arm64Program.___a64_mwr_base ≠ inputKey j := diff Arm64Program.___a64_mwr_base (by decide +kernel)
   have d_pointer : Arm64Program.___a64_mwr_pointer ≠ inputKey j := diff Arm64Program.___a64_mwr_pointer (by decide +kernel)
   have d_copy : Arm64Program._t'28 ≠ inputKey j := diff Arm64Program._t'28 (by decide +kernel)
-  have d_word : Arm64Program._t'161 ≠ inputKey j := diff Arm64Program._t'161 (by decide +kernel)
-  have d_cell : Arm64Program._t'160 ≠ inputKey j := diff Arm64Program._t'160 (by decide +kernel)
-  have d_table : Arm64Program._t'159 ≠ inputKey j := diff Arm64Program._t'159 (by decide +kernel)
+  have d_word : Arm64Program._t'164 ≠ inputKey j := diff Arm64Program._t'164 (by decide +kernel)
+  have d_cell : Arm64Program._t'163 ≠ inputKey j := diff Arm64Program._t'163 (by decide +kernel)
+  have d_table : Arm64Program._t'162 ≠ inputKey j := diff Arm64Program._t'162 (by decide +kernel)
   have d_selector : Arm64Program.___a64_l_reg__6 ≠ inputKey j := diff Arm64Program.___a64_l_reg__6 (by decide +kernel)
-  have d_spPointer : Arm64Program._t'164 ≠ inputKey j := diff Arm64Program._t'164 (by decide +kernel)
+  have d_spPointer : Arm64Program._t'167 ≠ inputKey j := diff Arm64Program._t'167 (by decide +kernel)
   have d_bsrc : Arm64Program.___a64_mwr_bsrc ≠ inputKey j := diff Arm64Program.___a64_mwr_bsrc (by decide +kernel)
   have d_spChoice : Arm64Program._t'27 ≠ inputKey j := diff Arm64Program._t'27 (by decide +kernel)
-  have d_abiCondition : Arm64Program._t'71 ≠ inputKey j := diff Arm64Program._t'71 (by decide +kernel)
-  have d_abiByte : Arm64Program._t'180 ≠ inputKey j := diff Arm64Program._t'180 (by decide +kernel)
-  have d_abiPointer : Arm64Program._t'179 ≠ inputKey j := diff Arm64Program._t'179 (by decide +kernel)
+  have d_abiCondition : Arm64Program._t'73 ≠ inputKey j := diff Arm64Program._t'73 (by decide +kernel)
+  have d_abiByte : Arm64Program._t'183 ≠ inputKey j := diff Arm64Program._t'183 (by decide +kernel)
+  have d_abiPointer : Arm64Program._t'182 ≠ inputKey j := diff Arm64Program._t'182 (by decide +kernel)
   have d_arm : Arm64Program.___a64_mwr_arm ≠ inputKey j := diff Arm64Program.___a64_mwr_arm (by decide +kernel)
   have d_second : Arm64Program._t'20 ≠ inputKey j := diff Arm64Program._t'20 (by decide +kernel)
   have d_first : Arm64Program._t'19 ≠ inputKey j := diff Arm64Program._t'19 (by decide +kernel)
@@ -67,7 +69,7 @@ private theorem kept_keys (le : CC.TempEnv) (flag sp : CC.Block) (spValue : BitV
   have armKept := Arm64MemcpyArmSelect.kept le (inputKey j) d_arm d_second d_first
   exact pointerKept.trans (spKept.trans (abiKept.trans armKept))
 
-private theorem stack_binding : Arm64MemcpyAbiRead.stack = Arm64Program.s_kprog_arm64_program_memcpy_107 := by
+private theorem stack_binding : Arm64MemcpyAbiRead.stack = Arm64Program.s_kprog_arm64_program_memcpy_119 := by
   run_tac Arm64ProgramEntryLinked.sourceEquality
 
 private theorem run_after_abi {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
