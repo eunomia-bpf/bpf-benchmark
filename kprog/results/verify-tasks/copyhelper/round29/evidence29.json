@@ -1,0 +1,72 @@
+[
+  {
+    "post": "post-BGQq50",
+    "B": "/workspaces/kprog-raw/copyhelper29/generated29/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o",
+    "source_commit": "e873623593a3441080c3d85f9f48b5f36b505ac0",
+    "log": "/workspaces/kprog-raw/copyhelper29/verdicts29/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50.log.gz",
+    "refusing_B": "B29212",
+    "reason": "29213: (65) if r1 s> 0xffffffff goto pc+200 BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "424",
+    "excerpt": [
+      "29196: (bf) r1 = r3                   ; R1=scalar(id=1141389) R3=scalar(id=1141389)",
+      "29197: (61) r2 = *(u32 *)(r10 -344)   ; R2=0 R10=fp0 fp-344=????0",
+      "29198: (16) if w2 == 0x0 goto pc+10   ; R2=0",
+      "29209: (b7) r2 = 0                    ; R2=0",
+      "29210: (7b) *(u64 *)(r10 -184) = r2   ; R2=0 R10=fp0 fp-184=0",
+      "29211: (b4) w2 = 0                    ; R2=0",
+      "29212: (63) *(u32 *)(r10 -128) = r2   ; R2=0 R10=fp0 fp-128=mmmm0",
+      "29213: (65) if r1 s> 0xffffffff goto pc+200 BPF program is too large. Processed 16777217 insn",
+      "verification time 31527004 usec",
+      "stack depth 424",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 69 total_states 1613708 peak_states 14161 mark_read 0"
+    ],
+    "source_file": "/var/tmp/kprog-tmp/copyhelper29/generation29/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-41877fe520febcc05dcaec0c9b09836cddf57f901929a19554834f5c810060af-rcesie13/generated/trusted_arm64.bpf.c",
+    "source_line": 23820,
+    "state_stats": "processed 16777217 insns (limit 16777216) max_states_per_insn 69 total_states 1613708 peak_states 14161 mark_read 0",
+    "native_label": "arm64_l_2198:",
+    "source_excerpt": [
+      "arm64_l_2198:",
+      "\t/* 0x2198: ldr x25, [x13] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_219c;",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ],
+    "numeric_path_iterators": 0
+  },
+  {
+    "post": "post-H1lcV9",
+    "B": "/workspaces/kprog-raw/copyhelper29/generated29/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o",
+    "source_commit": "e873623593a3441080c3d85f9f48b5f36b505ac0",
+    "log": "/workspaces/kprog-raw/copyhelper29/verdicts29/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9.log.gz",
+    "refusing_B": "B12889",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "208",
+    "excerpt": [
+      "12883: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()",
+      "12884: (55) if r1 != 0x0 goto pc+43   ; R1=0",
+      "12885: (b4) w1 = 1                    ; R1=1",
+      "12886: (61) r2 = *(u32 *)(r10 -168)   ; R2=1 R10=fp0 fp-168=mmmm1",
+      "12887: (16) if w2 == 0x0 goto pc+1    ; R2=1",
+      "12888: (b4) w1 = 0                    ; R1=0",
+      "12889: (a4) w8 ^= -1",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 25729491 usec",
+      "stack depth 208",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 162 total_states 1333628 peak_states 35242 mark_read 0"
+    ],
+    "source_file": "/var/tmp/kprog-tmp/copyhelper29/generation29/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-0b87fb27907369e65f734fd6e7c250ea0303901717f87b3ede50bf70f29ca757-33_k_56s/generated/trusted_arm64.bpf.c",
+    "source_line": 28066,
+    "state_stats": "processed 16777217 insns (limit 16777216) max_states_per_insn 162 total_states 1333628 peak_states 35242 mark_read 0",
+    "native_label": "arm64_l_27e4:",
+    "source_excerpt": [
+      "arm64_l_27e4:",
+      "\t/* 0x27e4: ldr x11, [x8] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X11, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_27e8;",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ],
+    "numeric_path_iterators": 0
+  }
+]

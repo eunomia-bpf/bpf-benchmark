@@ -1,0 +1,44 @@
+post-BGQq50
+
+/workspaces/kprog-raw/copyhelper29/generated29/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000000390c8 <LBB_END0_7382>:
+; LBB_END0_7382():
+   29209:	b7 02 00 00 00 00 00 00	r2 = 0x0
+   29210:	7b 2a 48 ff 00 00 00 00	*(u64 *)(r10 - 0xb8) = r2
+   29211:	b4 02 00 00 00 00 00 00	w2 = 0x0
+   29212:	63 2a 80 ff 00 00 00 00	*(u32 *)(r10 - 0x80) = r2
+   29213:	65 01 c8 00 ff ff ff ff	if r1 s> -0x1 goto +0xc8 <LBB_END0_7430>
+
+00000000000390f0 <LBB_END0_7383>:
+; LBB0_7384():
+; /var/tmp/kprog-tmp/copyhelper29/generation29/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-41877fe520febcc05dcaec0c9b09836cddf57f901929a19554834f5c810060af-rcesie13/generated/trusted_arm64.bpf.c:23820
+   29214:	61 a1 a8 fe 00 00 00 00	r1 = *(u32 *)(r10 - 0x158)
+   29215:	66 01 05 00 05 00 00 00	if w1 s> 0x5 goto +0x5 <LBB_END0_7386>
+
+
+post-H1lcV9
+
+/workspaces/kprog-raw/copyhelper29/generated29/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000000192a8 <LBB_END0_2667>:
+; LBB0_2668():
+; /var/tmp/kprog-tmp/copyhelper29/generation29/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-0b87fb27907369e65f734fd6e7c250ea0303901717f87b3ede50bf70f29ca757-33_k_56s/generated/trusted_arm64.bpf.c:27999
+   12886:	61 a2 58 ff 00 00 00 00	r2 = *(u32 *)(r10 - 0xa8)
+   12887:	16 02 01 00 00 00 00 00	if w2 == 0x0 goto +0x1 <LBB_END0_2669>
+
+00000000000192c0 <LBB_END0_2668>:
+; LBB0_2669():
+   12888:	b4 01 00 00 00 00 00 00	w1 = 0x0
+
+00000000000192c8 <LBB_END0_2669>:
+; LBB_END0_2669():
+; /var/tmp/kprog-tmp/copyhelper29/generation29/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-0b87fb27907369e65f734fd6e7c250ea0303901717f87b3ede50bf70f29ca757-33_k_56s/generated/trusted_arm64.bpf.c:28066
+   12889:	a4 08 00 00 ff ff ff ff	w8 ^= -0x1
+   12890:	5c 81 00 00 00 00 00 00	w1 &= w8
+   12891:	54 01 00 00 01 00 00 00	w1 &= 0x1
+   12892:	56 01 20 00 00 00 00 00	if w1 != 0x0 goto +0x20 <LBB_END0_2673>
