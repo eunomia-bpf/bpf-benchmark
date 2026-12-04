@@ -23,8 +23,8 @@ noncomputable def initialTemps (binding : CC.Val) : CC.TempEnv :=
   (CC.createUndefTemps handler.fn_temps).set X86_program_profile_bpf.___x86_bind binding
 
 noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) (base : CC.Integers.Ptrofs) (sp : BitVec 64) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'25 (.Vptr cells base)).set
-    X86_program_profile_bpf._t'26 (.Vlong sp)).set X86_program_profile_bpf.___x86_sv_sp (.Vlong sp)
+  ((le.set X86_program_profile_bpf._t'19 (.Vptr cells base)).set
+    X86_program_profile_bpf._t'20 (.Vlong sp)).set X86_program_profile_bpf.___x86_sv_sp (.Vlong sp)
 
 private theorem declarations : CC.listNorepet (CC.varNames handler.fn_vars) ∧
     CC.listNorepet (CC.varNames handler.fn_params) ∧

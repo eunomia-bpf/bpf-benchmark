@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64RegisterReads
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 def headerType : CC.Ty := .Tstruct Arm64Entry._kprog_arm64_entry CC.noattr
@@ -410,3 +412,5 @@ theorem header_initializes_caches (m before : CC.Mem) (le : CC.TempEnv) (k : CC.
   header_initializes_caches_bound ge rfl m before le k access
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end

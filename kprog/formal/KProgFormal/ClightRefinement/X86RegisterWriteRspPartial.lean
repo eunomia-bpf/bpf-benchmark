@@ -4,7 +4,7 @@ import KProgFormal.ClightRefinement.X86RegisterWriteRspWord
 namespace KProgFormal.ClightRefinement.X86RegisterWriteRspPartial
 
 noncomputable def leaf (isWord : Bool) : CC.Stmt :=
-  if isWord then X86WordStorage.word else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108
+  if isWord then X86WordStorage.word else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
 
 noncomputable def suffix (isWord : Bool) : CC.Stmt :=
   if isWord then X86RegisterWriteRspWord.afterMaterialize else X86RegisterWriteRspByte.afterMaterialize
