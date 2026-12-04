@@ -2,7 +2,7 @@
 
 Pinned generation source: 06578a7a1207397185d43eee80da6017b4dc69fd. Verification source: 508fd438b146880fc4b7de0b44b8087745cb7257.
 
-Snapshot 2026-12-04T13:41:23.802657+00:00: 12/48 scoped requests have a recorded generation or checker outcome: {'refused': 5, 'generation-error': 7}. programs.tsv and first-refusal-groups.tsv preserve each outcome. Ten accepted requests retained their records with zero generation and zero loads. No production changes.
+Snapshot 2026-12-04T13:42:22.220439+00:00: 15/48 scoped requests have a recorded generation or checker outcome: {'refused': 7, 'generation-error': 8}. programs.tsv and first-refusal-groups.tsv preserve each outcome. Ten accepted requests retained their records with zero generation and zero loads. No production changes.
 
 Background work continues. Generation shell PID 4136323, generation Python PID 4136327, comparison/collection driver PID 4136324, transfer server PID 4136325, finalizer PID 4156982. Spark1 worker PID 1371941; Spark2 worker PID 1210157. Expected finish 2026-12-04 14:45-15:15 UTC, estimated from observed generation progress. The worktree /var/tmp/kprog-worktrees/kprog-arefresh is still required by generation. Its original creation was around 13:16 UTC; wt.sh enforces its 3-hour lifetime.
 
