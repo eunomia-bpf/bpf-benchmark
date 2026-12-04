@@ -1,0 +1,138 @@
+{
+  "lake2": {
+    "raw_log": "/workspaces/kprog-raw/formal79/lake2.log",
+    "sha256": "6386fe916f49ed63183fb5de8cea9dbaf1679a2268c7cd793bb805f55a27a299",
+    "receipt": {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit": 1,
+      "seconds": 6538.23,
+      "peak_pss_kib": 7560366,
+      "memory_cutoff": false,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_gib": 8,
+      "head": "4d9bfda79d1ec113068042df8edcd44b9bd13252"
+    },
+    "errors": [
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:21:2: actual label30 halfword copy changed",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:50:100: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean:156:2: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean:19:8: Unknown constant `Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9393`",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean:17:2: cannot evaluate code because 'sorryAx' uses 'sorry' and/or contains errors",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean:40:8: (kernel) declaration type mismatch, 'KProgFormal.ClightRefinement.Arm64CiliumCallerLink.site_source' has type",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:142:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:142:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:320:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:320:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CntBody.lean:7:7: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Path.inputs', which is 'noncomputable'",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvBody.lean:8:7: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Path.inputs', which is 'noncomputable'",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushExitSource.lean:14:2: original PUSH enclosing exit is not a loop frame: CC.Cont.Kseq",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushExitSource.lean:33:93: Type mismatch",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushExitSource.lean:32:8: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean:62:85: Application type mismatch: The argument",
+      "error: build failed"
+    ]
+  },
+  "witness-core": {
+    "raw_log": "/workspaces/kprog-raw/formal79/witness-core.log",
+    "sha256": "4614547c3c210607157657b927f864830a1be95f05b3cca451450651e92eb56d",
+    "receipt": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "/workspaces/kprog-raw/formal79/WitnessesCore.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.57,
+      "peak_pss_kib": 1774867,
+      "memory_cutoff": false,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_gib": 8,
+      "head": "4d9bfda79d1ec113068042df8edcd44b9bd13252"
+    },
+    "errors": []
+  },
+  "witness-sub": {
+    "raw_log": "/workspaces/kprog-raw/formal79/witness-sub.log",
+    "sha256": "7e9b94bee1ff929d2a72a1c9f5b9dd3ee3ea58cc60494eb7bfc26d5f8b77a682",
+    "receipt": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "/workspaces/kprog-raw/formal79/WitnessSub.lean"
+      ],
+      "exit": 1,
+      "seconds": 1.03,
+      "peak_pss_kib": 835317,
+      "memory_cutoff": false,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_gib": 8,
+      "head": "4d9bfda79d1ec113068042df8edcd44b9bd13252"
+    },
+    "errors": [
+      "/workspaces/kprog-raw/formal79/WitnessSub.lean:1:0: error: object file '/workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/X86ProducerPushExitSource.olean' of module KProgFormal.ClightRefinement.X86ProducerPushExitSource does not exist"
+    ]
+  },
+  "check2": {
+    "raw_log": "/workspaces/kprog-raw/formal79/check2.log",
+    "sha256": "793c5e33ae66fbbfce0cf657e712497214d7c77c76771a29e34fe8de1441fc10",
+    "receipt": {
+      "command": [
+        "make",
+        "check"
+      ],
+      "exit": 2,
+      "seconds": 5536.17,
+      "peak_pss_kib": 7476488,
+      "memory_cutoff": false,
+      "cpus": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory_limit_gib": 8,
+      "head": "961f4700055f833020eb6bd327b150ba1870e3db"
+    },
+    "errors": [
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopyRead.lean:29:112: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:49:2: actual label30 load prefix changed",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:69:69: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:68:8: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:82:2: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:77:8: (kernel) declaration has metavariables 'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfPre.execute'",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextWidth.lean:42:105: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:142:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:142:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:320:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:320:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CntBody.lean:7:7: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Path.inputs', which is 'noncomputable'",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvBody.lean:8:7: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Path.inputs', which is 'noncomputable'",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean:31:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushExitSource.lean:14:2: original PUSH enclosing exit is not a loop frame: CC.Cont.Kseq",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushExitSource.lean:33:93: Type mismatch",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushExitSource.lean:32:8: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean:62:85: Application type mismatch: The argument",
+      "error: build failed"
+    ]
+  }
+}
