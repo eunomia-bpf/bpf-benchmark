@@ -13,9 +13,9 @@ for app in sorted({r['app'] for r in rows}):
  rs=[r for r in rows if r['app']==app];counts.append(dict(application=app,total=len(rs),before_accepted=sum(r['before']=='accepted' for r in rs),before_refused=sum(r['before']=='refused' for r in rs),after_accepted=sum(r['after']=='accepted' for r in rs),after_refused=sum(r['after']=='refused' for r in rs),candidate_accepted=sum(r['candidate_status']=='accepted' for r in rs),candidate_refused=sum(r['candidate_status']=='refused' for r in rs),candidate_pending=sum(r['candidate_status']=='pending' for r in rs)))
 with (D/'application-counts.tsv').open('w') as f:
  writer=csv.DictWriter(f,fieldnames=list(counts[0]),delimiter='\t');writer.writeheader();writer.writerows(counts)
-for name in ['before.json','slot-ranking.json','source-commit.txt','source.patch','generate.sh','load-pilots.py','tag-equivalence.c','tag-equivalence.log','binding-correction-stop.json','vlog-summary.tsv','verify-source.json','generate.exit','load.exit']:
+for name in ['before.json','slot-ranking.json','source-commit.txt','source.patch','generate.sh','load-pilots.py','tag-equivalence.c','tag-equivalence.log','binding-correction-stop.json','vlog-summary.tsv','verify-source.json','generate.exit','load.exit','ready-load.log']:
  if (R/name).exists():shutil.copyfile(R/name,D/name)
-for pattern in ['*-frame.json','*-frame-choices.json','frame-choice-progress.json','candidate-frame-inventory.json']:
+for pattern in ['*-frame.json','*-frame-choices.json','frame-choice-progress.json','candidate-frame-inventory.json','index-audit-*.json']:
  for p in R.glob(pattern):shutil.copyfile(p,D/p.name)
 for post,d in decisions.items():
  (D/('decision-'+post+'.json')).write_text(json.dumps(d,indent=2))
