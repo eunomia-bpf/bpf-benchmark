@@ -1,0 +1,11 @@
+# Arm64 guarded W-index translation
+
+Continued the 44-request aframe31 cohort from the arange7 worktree at 38325a1ea1. The unlanded candidate adds 37 lines to pass 2 in kprog/verifier_shaping.py. It keeps the existing native W load, CMP #4, B.HI and shifted ADD on one zero-extended scalar, preserving the native flags, branch, value, pointer address and tag. It follows design.md step 2: specialize the faithful interpreter to P and compile B for the stock checker.
+
+The first two distinct candidate B were compared with retained B, claimed and loaded once on spark1 KVM. post-7Jk1zZ: refused at B138704, compiler-private stack write at -608, 30751 processed instructions. post-JJoagQ: refused at B140942, stack write at -616, 30439 processed instructions. Their preceding W-index refusals were at B6312/P0x184 and B6206/P0x138. Both new refusal sites expand native map-lookup calls (P0x1470 and P0x1420). post-BZEDvA reused canonical-same B and its refusal without a load. These remain compiler-side frame questions; no P-side cause was established.
+
+Named-cohort accepted counts remain Tetragon 0/31 and Tracee 2/13. The two Tracee acceptances are retained. The rule matcher covers all 44 native proof objects: 16 Tetragon requests match; the other 28, including the two accepted requests, do not. Remaining matched requests are generating in three disjoint batches. Counts are observations and pending generation is explicit in cohort.tsv. Full-application counts belong to the coordinator census.
+
+Matcher alternate-entry checks passed. The emitted rule passed 2621760 value/flags/branch/address/tag checks. Second generation attempts for the first two requests are canonical-same as the already recorded B and were not loaded. The candidate is unlanded because this step has no added acceptance. Every earlier verdict remains associated with its B.
+
+Generation provenance, patch, comparisons, per-request evidence, contexts and compressed checker windows are included here. Full raw generation and transfer archives remain at /workspaces/kprog-raw/arange7/. Continuation diagnostics are at /workspaces/kprog-raw/arange8/. The verification launcher source commit is 508fd438b146880fc4b7de0b44b8087745cb7257. No timing run occurred.

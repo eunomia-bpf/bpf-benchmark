@@ -1,0 +1,48 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 8070d5a4c5..44985c94c9 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1886,6 +1886,43 @@ class Arm64RangeProvenance:
+                                    'b.ge', 'b.lt', 'b.gt', 'b.le'} or
+                     cs_limit > 0 and cs_limit & (cs_limit - 1)) and branch.addr not in self.incoming:
+                 enc = self.isa.encode(insn, self.rodata_idents, self.reloc_idents)
++                # Keep a loaded W index in the same scalar through its native
++                # guard and widened ADD, before LLVM can split the truncation.
++                previous = self.insns[index - 1] if index else None
++                following = self.insns[index + 2] if index + 2 < len(self.insns) else None
++                if (previous and following and previous.mnemonic == 'ldr'
++                        and previous.operands[0] == insn.operands[0]
++                        and insn.operands[0].startswith('w') and insn.operands[1].startswith('#')
++                        and branch.mnemonic == 'b.hi' and insn.addr not in self.incoming
++                        and previous.addr + 4 == insn.addr
++                        and following.mnemonic == 'add' and len(following.operands) == 4
++                        and all(r.startswith('x') for r in following.operands[:2])
++                        and following.operands[2] == 'x' + insn.operands[0][1:]
++                        and following.operands[3].startswith('lsl #')
++                        and following.addr not in self.incoming):
++                    dst, base = map(self.isa.reg_const, following.operands[:2])
++                    amount = self.isa.parse_imm(following.operands[3][4:])
++                    failure = self.isa.label(self.isa.branch_target(branch.operands[0]))
++                    lines.extend([
++                        '\t/* Native W-index guard and its widened address. */',
++                        '\t{',
++                        f'\t\t__u32 __a64_range_word = (__u32)ARM64_SIM_L_READ_REG({enc.dst});',
++                        f'\t\tARM64_SIM_L_SET_SUB_FLAGS(__a64_range_word, {enc.imm}, ARM64_WIDTH_32);',
++                        f'{self.isa.label(branch.addr)}:',
++                        f'\t\tif (__a64_range_word > {enc.imm}) {{',
++                        f'\t\t\tgoto {failure};',
++                        '\t\t}',
++                        f'{self.isa.label(following.addr)}:',
++                        f'\t\t__u64 __a64_range_offset = (__u64)__a64_range_word << {amount};',
++                        f'\t\t__u8 __a64_range_tag = ARM64_SIM_L_REG_TAG({base});',
++                        '\t\tif (KPROG_ARM64_ALU_USE_POINTER(ARM64_WIDTH_64, ARM64_ALU_ADD, 0, __a64_range_tag == ARM64_SIM_TAG_SCALAR))',
++                        f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_range_offset), KPROG_PTR_ADD64_TAG(__a64_range_tag));',
++                        '\t\telse',
++                        f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_range_offset, ARM64_WIDTH_64);',
++                        '\t}',
++                    ])
++                    fused.update((branch.addr, following.addr))
++                    return True
+                 # Compare a high-bit slice by its equivalent bound on
+                 # the original W value, preserving the slice and CMP flags.
+                 range_source = None
