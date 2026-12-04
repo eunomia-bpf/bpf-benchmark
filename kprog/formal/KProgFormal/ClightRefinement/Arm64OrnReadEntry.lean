@@ -14,7 +14,7 @@ private structure Pieces where
   rhs : CC.Stmt
   writer : CC.Stmt
 
-private def pieces : Pieces := by
+private noncomputable def pieces : Pieces := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) :
         Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
@@ -46,13 +46,13 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_orn_read_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
-def branch : CC.Stmt := by run_tac cachePart (← `(pieces.branch))
-def body : CC.Stmt := by run_tac cachePart (← `(pieces.body))
-private def opSet : CC.Stmt := by run_tac cachePart (← `(pieces.opSet))
-private def readCall : CC.Stmt := by run_tac cachePart (← `(pieces.readCall))
-def lhsSet : CC.Stmt := by run_tac cachePart (← `(pieces.lhsSet))
-def rhs : CC.Stmt := by run_tac cachePart (← `(pieces.rhs))
-def writer : CC.Stmt := by run_tac cachePart (← `(pieces.writer))
+noncomputable def branch : CC.Stmt := by run_tac cachePart (← `(pieces.branch))
+noncomputable def body : CC.Stmt := by run_tac cachePart (← `(pieces.body))
+private noncomputable def opSet : CC.Stmt := by run_tac cachePart (← `(pieces.opSet))
+private noncomputable def readCall : CC.Stmt := by run_tac cachePart (← `(pieces.readCall))
+noncomputable def lhsSet : CC.Stmt := by run_tac cachePart (← `(pieces.lhsSet))
+noncomputable def rhs : CC.Stmt := by run_tac cachePart (← `(pieces.rhs))
+noncomputable def writer : CC.Stmt := by run_tac cachePart (← `(pieces.writer))
 
 /-- The original branch retains its RHS/numeric suffix and scalar writer. -/
 theorem branch_source : branch = .Ssequence (.Sloop body .Sbreak) writer := rfl
@@ -76,12 +76,12 @@ private theorem reader_type :
       .Tfunction [CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr),CC.tulong]
         CC.tulong CC.cc_default := rfl
 
-def opTemps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def opTemps (le : CC.TempEnv) : CC.TempEnv :=
   le.set Arm64Program.___kprog_a64_orn_op (.Vlong (53#64))
 
-def innerCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (.Kseq writer k)
+noncomputable def innerCont (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (.Kseq writer k)
 
-def callCont (k : CC.Cont) (e : CC.Env) (le : CC.TempEnv) : CC.Cont :=
+noncomputable def callCont (k : CC.Cont) (e : CC.Env) (le : CC.TempEnv) : CC.Cont :=
   .Kcall (some Arm64Program._t'137) Arm64Nop.handler e (opTemps le)
     (.Kseq lhsSet (.Kseq rhs (innerCont k)))
 
@@ -146,7 +146,7 @@ theorem enter (world : CC.CGenv) (block b : CC.Block) (ofs : CC.Integers.Ptrofs)
 private theorem lhs_source : lhsSet = .Sset Arm64Program.___kprog_a64_orn_lhs
     (.Etempvar Arm64Program._t'137 CC.tulong) := rfl
 
-def lhsTemps (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
+noncomputable def lhsTemps (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
   ((opTemps le).set Arm64Program._t'137 (.Vlong value)).set
     Arm64Program.___kprog_a64_orn_lhs (.Vlong value)
 
