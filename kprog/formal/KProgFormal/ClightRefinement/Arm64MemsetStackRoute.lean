@@ -19,14 +19,14 @@ private structure Parts where
   spRead : CC.Stmt
   afterSp : CC.Stmt
 
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless actual.isAppOfArity ctor arity do
         throwError "original memset arm0/SP route changed"
       pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_103)) none) ``CC.Stmt.Sifthenelse 3
+    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_115)) none) ``CC.Stmt.Sifthenelse 3
     let selected ← peel root[1]! ``CC.Stmt.Ssequence 2
     let setup ← peel selected[0]! ``CC.Stmt.Ssequence 2
     let rest ← peel selected[1]! ``CC.Stmt.Ssequence 2
@@ -39,40 +39,40 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_memset_stack_route_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
-private def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
-private def bsrcSetup : CC.Stmt := by run_tac cachePart (← `(parts.bsrcSetup))
-private def bsrcChoice : CC.Stmt := by run_tac cachePart (← `(parts.bsrcChoice))
-private def bsrcCopy : CC.Stmt := by run_tac cachePart (← `(parts.bsrcCopy))
-private def spRest : CC.Stmt := by run_tac cachePart (← `(parts.spRest))
-private def spSetup : CC.Stmt := by run_tac cachePart (← `(parts.spSetup))
-private def spRoot : CC.Stmt := by run_tac cachePart (← `(parts.spRoot))
-private def spRead : CC.Stmt := by run_tac cachePart (← `(parts.spRead))
-def afterSp : CC.Stmt := by run_tac cachePart (← `(parts.afterSp))
+private noncomputable def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
+private noncomputable def bsrcSetup : CC.Stmt := by run_tac cachePart (← `(parts.bsrcSetup))
+private noncomputable def bsrcChoice : CC.Stmt := by run_tac cachePart (← `(parts.bsrcChoice))
+private noncomputable def bsrcCopy : CC.Stmt := by run_tac cachePart (← `(parts.bsrcCopy))
+private noncomputable def spRest : CC.Stmt := by run_tac cachePart (← `(parts.spRest))
+private noncomputable def spSetup : CC.Stmt := by run_tac cachePart (← `(parts.spSetup))
+private noncomputable def spRoot : CC.Stmt := by run_tac cachePart (← `(parts.spRoot))
+private noncomputable def spRead : CC.Stmt := by run_tac cachePart (← `(parts.spRead))
+noncomputable def afterSp : CC.Stmt := by run_tac cachePart (← `(parts.afterSp))
 
-private def armTest : CC.Expr := .Ebinop .Oeq (.Etempvar Arm64Program.___a64_mwr_arm CC.tuchar)
+private noncomputable def armTest : CC.Expr := .Ebinop .Oeq (.Etempvar Arm64Program.___a64_mwr_arm CC.tuchar)
   (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint
-private def otherArm : CC.Stmt := by
+private noncomputable def otherArm : CC.Stmt := by
   run_tac do
-    let root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_103)) none))
+    let root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_115)) none))
     Lean.Elab.Tactic.closeMainGoal `actual_memset_other_arm root.getAppArgs[2]!
 
-private theorem source : Arm64Program.s_kprog_arm64_program_memset_103 = .Sifthenelse armTest selected otherArm := rfl
+private theorem source : Arm64Program.s_kprog_arm64_program_memset_115 = .Sifthenelse armTest selected otherArm := rfl
 private theorem selected_source : selected = .Ssequence bsrcSetup spRest := rfl
 private theorem bsrc_source : bsrcSetup = .Ssequence bsrcChoice bsrcCopy := rfl
 private theorem rest_source : spRest = .Ssequence spSetup afterSp := rfl
 private theorem sp_source : spSetup = .Ssequence spRoot spRead := rfl
 
-def selectedTemps (le : CC.TempEnv) : CC.TempEnv :=
+noncomputable def selectedTemps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set Arm64Program._t'25 (.Vint 1)).set Arm64Program.___a64_mwr_bsrc (.Vint 1)
 
-def temps (le : CC.TempEnv) (sp : CC.Block) (value : BitVec 64) : CC.TempEnv :=
-  ((selectedTemps le).set Arm64Program._t'157 (.Vptr sp 0)).set Arm64Program.___a64_mwr_base (.Vlong value)
+noncomputable def temps (le : CC.TempEnv) (sp : CC.Block) (value : BitVec 64) : CC.TempEnv :=
+  ((selectedTemps le).set Arm64Program._t'160 (.Vptr sp 0)).set Arm64Program.___a64_mwr_base (.Vlong value)
 
 /-- Execute the actual arm0 test, the constant32 comparison and both bsrc
 assignments, reaching the original SP setup with its saved continuation. -/
 theorem select (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (arm : le.get Arm64Program.___a64_mwr_arm = some (.Vint 0)) :
-    InternalRun world 9 (.State handler Arm64Program.s_kprog_arm64_program_memset_103 k e le m)
+    InternalRun world 9 (.State handler Arm64Program.s_kprog_arm64_program_memset_115 k e le m)
       (.State handler spSetup (.Kseq afterSp k) e (selectedTemps le) m) := by
   apply internalRun_of_steps
   · simp +decide [source,selected_source,bsrc_source,rest_source,bsrcChoice,bsrcCopy,
@@ -107,7 +107,7 @@ private theorem root_step {initial m : CC.Mem} {entry : Arm64Producer.HeaderLoca
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0)) :
     CC.doStep world (.State handler spRoot k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'157 (CC.Val.Vptr storage.sp.block 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'160 (CC.Val.Vptr storage.sp.block 0)) m) := by
   simp only [spRoot,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -117,14 +117,14 @@ private theorem root_step {initial m : CC.Mem} {entry : Arm64Producer.HeaderLoca
 
 private theorem read_step {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) :
-    CC.doStep world (.State handler spRead k e (le.set Arm64Program._t'157 (CC.Val.Vptr storage.sp.block 0)) m) =
+    CC.doStep world (.State handler spRead k e (le.set Arm64Program._t'160 (CC.Val.Vptr storage.sp.block 0)) m) =
       some (CC.E0,.State handler .Sskip k e
-        ((le.set Arm64Program._t'157 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
+        ((le.set Arm64Program._t'160 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
   simp only [spRead,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.PTree.gss,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tlong,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m storage.sp.block 0 with
     | some value => some (CC.E0,CC.State.State handler .Sskip k e
-        ((le.set Arm64Program._t'157 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base value) m)
+        ((le.set Arm64Program._t'160 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base value) m)
     | none => none) = _
   rw [storage.spRead]
 
@@ -135,7 +135,7 @@ theorem sp {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0)) :
     InternalRun world 5 (.State handler spSetup (.Kseq afterSp k) e le m)
       (.State handler afterSp k e
-        ((le.set Arm64Program._t'157 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
+        ((le.set Arm64Program._t'160 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
   rw [sp_source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ (root_step storage e le _ hentry)) ?_
@@ -148,25 +148,25 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0))
     (arm : le.get Arm64Program.___a64_mwr_arm = some (.Vint 0)) :
-    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memset_103 k e le m)
+    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memset_115 k e le m)
       (.State handler afterSp k e (temps le storage.sp.block storage.spValue) m) := by
   have carried : (selectedTemps le).get Arm64Program._entry = some (.Vptr entry.block 0) := by
     simpa +decide only [selectedTemps,CC.PTree.gso] using hentry
   exact (select e le m k arm).trans (sp storage e (selectedTemps le) k carried)
 
 /-- The reached ABI environment, retaining every original initializer key. -/
-def inputTemps (entry table cell abi : CC.Block) (mark : BitVec 32) : CC.TempEnv :=
+noncomputable def inputTemps (entry table cell abi : CC.Block) (mark : BitVec 32) : CC.TempEnv :=
   Arm64MemsetAbiRead.temps (Arm64MemsetAbiOriginal.beforeTemps entry table cell mark) abi (2#8)
 
 private theorem original_inputs (entry table cell abi : CC.Block) (mark : BitVec 32) :
     (inputTemps entry table cell abi mark).get Arm64Program._entry = some (.Vptr entry 0) ∧
     (inputTemps entry table cell abi mark).get Arm64Program.___a64_mwr_arm = some (.Vint 0) := by
   change (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set
-    Arm64Program._t'172 (.Vptr abi 0)).set Arm64Program._t'173 (.Vint 2) |>.set
-    Arm64Program._t'67 (.Vint 0)).get Arm64Program._entry = _ ∧
+    Arm64Program._t'175 (.Vptr abi 0)).set Arm64Program._t'176 (.Vint 2) |>.set
+    Arm64Program._t'69 (.Vint 0)).get Arm64Program._entry = _ ∧
     (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set
-      Arm64Program._t'172 (.Vptr abi 0)).set Arm64Program._t'173 (.Vint 2) |>.set
-      Arm64Program._t'67 (.Vint 0)).get Arm64Program.___a64_mwr_arm = _
+      Arm64Program._t'175 (.Vptr abi 0)).set Arm64Program._t'176 (.Vint 2) |>.set
+      Arm64Program._t'69 (.Vint 0)).get Arm64Program.___a64_mwr_arm = _
   constructor
   · simp +decide only [CC.PTree.gso,Arm64MemsetAbiOriginal.beforeTemps,Arm64MemsetArmSelect.temps,
       Arm64MemsetTagRead.finalTemps,Arm64MemsetTagRead.temps]
