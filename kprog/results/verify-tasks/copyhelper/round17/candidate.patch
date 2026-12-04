@@ -1,0 +1,13 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index b939c039bc..fa8bb889ad 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -51,6 +51,8 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+      * bound still selects the exact prefix before any byte is read or written. */
+     bpf_for(next, 0, 4095) {
+         __u32 cursor = (__u32)next;
++        asm volatile("" : "+r"(cursor));
++        cursor %= 4095U;
+         if (cursor >= limit) break;
+         index = cursor;
+         __u64 address = source + index;
