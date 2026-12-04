@@ -1,0 +1,116 @@
+/workspaces/kprog-raw/xcensus18/verdicts-20261204T044334Z/x86_kvm_corpus_20261201_172035_497709-post-CevLy1.log.gz
+103: (7b) *(u64 *)(r10 -160) = r9     ; R9=ctx() R10=fp0 fp-160=ctx()
+104: (7b) *(u64 *)(r10 -152) = r5     ; R5=trusted_ptr_sk_buff() R10=fp0 fp-152=trusted_ptr_sk_buff()
+105: (56) if w7 != 0x0 goto pc+70     ; R7=0
+106: (15) if r1 == 0x0 goto pc+69     ; R1=0
+176: (61) r1 = *(u32 *)(r9 +76)       ; R1=pkt(r=0) R9=ctx()
+177: (bf) r2 = r5                     ; R2=trusted_ptr_sk_buff() R5=trusted_ptr_sk_buff()
+178: (07) r2 += 112                   ; R2=trusted_ptr_sk_buff(off=112)
+179: (7b) *(u64 *)(r10 -176) = r2     ; R2=trusted_ptr_sk_buff(off=112) R10=fp0 fp-176=trusted_ptr_sk_buff(off=112)
+180: (61) r6 = *(u32 *)(r2 +0)        ; R2=trusted_ptr_sk_buff(off=112) R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+181: (bc) w6 = w6                     ; R6=scalar(id=8,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+182: (bf) r0 = r5                     ; R0=trusted_ptr_sk_buff() R5=trusted_ptr_sk_buff()
+183: (07) r0 += 116                   ; R0=trusted_ptr_sk_buff(off=116)
+184: (61) r2 = *(u32 *)(r0 +0)        ; R0=trusted_ptr_sk_buff(off=116) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+185: (bc) w2 = w2                     ; R2=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+186: (18) r4 = 0xffffce7284bfc004     ; R4=map_value(map=__config_eth_he,ks=4,vs=221,off=4)
+188: (71) r3 = *(u8 *)(r4 +0)         ; R3=14 R4=map_value(map=__config_eth_he,ks=4,vs=221,off=4)
+189: (54) w3 &= 255                   ; R3=14
+190: (bc) w3 = w3                     ; R3=14
+191: (71) r4 = *(u8 *)(r4 +0)         ; R4=14
+192: (57) r4 &= 255                   ; R4=14
+193: (56) if w7 != 0x0 goto pc+80     ; R7=0
+194: (15) if r4 == 0x0 goto pc+79     ; R4=14
+195: (bc) w4 = w6                     ; R4=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+196: (bc) w4 = w4                     ; R4=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+197: (1c) w4 -= w2                    ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+198: (bc) w4 = w4                     ; R4=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+199: (b4) w7 = 0                      ; R7=0
+200: (2e) if w3 > w4 goto pc+1        ; R3=14 R4=scalar(id=11,smin=umin=umin32=14,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+201: (05) goto pc+78
+280: (07) r1 += 12                    ; R1=pkt(off=12,r=0)
+281: (69) r7 = *(u16 *)(r1 +0)
+invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)
+R1 offset is outside of the packet
+verification time 1477 usec
+stack depth 176
+processed 131 insns (limit 16777216) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+
+
+/workspaces/kprog-raw/xcensus18/verdicts-20261204T044334Z/x86_kvm_corpus_20261201_172035_497709-post-Hh0ydh.log.gz
+205: (57) r2 &= 65280                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+206: (4f) r2 |= r1                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=251,var_off=(0x0; 0xfb)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfffb,var_off=(0x0; 0xfffb))
+207: (63) *(u32 *)(r7 +44) = r2       ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfffb,var_off=(0x0; 0xfffb)) R7=ctx()
+208: (61) r2 = *(u32 *)(r7 +76)       ; R2=pkt(r=0) R7=ctx()
+209: (bf) r8 = r3                     ; R3=trusted_ptr_sk_buff() R8=trusted_ptr_sk_buff()
+210: (07) r8 += 112                   ; R8=trusted_ptr_sk_buff(off=112)
+211: (61) r0 = *(u32 *)(r8 +0)        ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_sk_buff(off=112)
+212: (bc) w0 = w0                     ; R0=scalar(id=22,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+213: (bf) r6 = r3                     ; R3=trusted_ptr_sk_buff() R6=trusted_ptr_sk_buff()
+214: (07) r6 += 116                   ; R6=trusted_ptr_sk_buff(off=116)
+215: (61) r1 = *(u32 *)(r6 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=trusted_ptr_sk_buff(off=116)
+216: (bc) w1 = w1                     ; R1=scalar(id=23,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+217: (18) r4 = 0xffffce7287895004     ; R4=map_value(map=__config_eth_he,ks=4,vs=221,off=4)
+219: (71) r3 = *(u8 *)(r4 +0)         ; R3=14 R4=map_value(map=__config_eth_he,ks=4,vs=221,off=4)
+220: (54) w3 &= 255                   ; R3=14
+221: (bc) w3 = w3                     ; R3=14
+222: (71) r4 = *(u8 *)(r4 +0)         ; R4=14
+223: (57) r4 &= 255                   ; R4=14
+224: (b4) w5 = 0                      ; R5=0
+225: (7b) *(u64 *)(r10 -168) = r8     ; R8=trusted_ptr_sk_buff(off=112) R10=fp0 fp-168=trusted_ptr_sk_buff(off=112)
+226: (56) if w5 != 0x0 goto pc+71     ; R5=0
+227: (15) if r4 == 0x0 goto pc+70     ; R4=14
+228: (bc) w4 = w0                     ; R0=scalar(id=24,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(id=24,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+229: (bc) w4 = w4                     ; R4=scalar(id=24,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+230: (1c) w4 -= w1                    ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+231: (bc) w4 = w4                     ; R4=scalar(id=25,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+232: (b4) w1 = 0                      ; R1=0
+233: (2e) if w3 > w4 goto pc+1        ; R3=14 R4=scalar(id=25,smin=umin=umin32=14,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+234: (05) goto pc+298
+533: (07) r2 += 12                    ; R2=pkt(off=12,r=0)
+534: (69) r1 = *(u16 *)(r2 +0)
+invalid access to packet, off=12 size=2, R2(id=0,off=12,r=0)
+R2 offset is outside of the packet
+verification time 6559 usec
+stack depth 168
+processed 6039 insns (limit 16777216) max_states_per_insn 1 total_states 696 peak_states 696 mark_read 0
+
+
+/workspaces/kprog-raw/xcensus18/verdicts-20261204T044334Z/x86_kvm_corpus_20261201_172035_497709-post-PyuQ7G.log.gz
+54: (79) r2 = *(u64 *)(r10 -216)      ; R2=scalar(id=3) R10=fp0 fp-216=scalar(id=3)
+55: (0f) r1 += r2                     ; R1=scalar() R2=scalar(id=3)
+56: (79) r1 = *(u64 *)(r10 -200)      ; R1=ctx() R10=fp0 fp-200=ctx()
+57: (61) r8 = *(u32 *)(r1 +8)         ; R1=ctx() R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+58: (bc) w8 = w8                      ; R8=scalar(id=8,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+59: (61) r1 = *(u32 *)(r1 +76)        ; R1=pkt(r=0)
+60: (bf) r2 = r7                      ; R2=trusted_ptr_sk_buff() R7=trusted_ptr_sk_buff()
+61: (07) r2 += 112                    ; R2=trusted_ptr_sk_buff(off=112)
+62: (7b) *(u64 *)(r10 -232) = r2      ; R2=trusted_ptr_sk_buff(off=112) R10=fp0 fp-232=trusted_ptr_sk_buff(off=112)
+63: (61) r2 = *(u32 *)(r2 +0)         ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+64: (bc) w2 = w2                      ; R2=scalar(id=9,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+65: (bf) r3 = r7                      ; R3=trusted_ptr_sk_buff() R7=trusted_ptr_sk_buff()
+66: (07) r3 += 116                    ; R3=trusted_ptr_sk_buff(off=116)
+67: (7b) *(u64 *)(r10 -256) = r3      ; R3=trusted_ptr_sk_buff(off=116) R10=fp0 fp-256=trusted_ptr_sk_buff(off=116)
+68: (61) r3 = *(u32 *)(r3 +0)         ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69: (bc) w3 = w3                      ; R3=scalar(id=10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+70: (18) r5 = 0xffffce7287883004      ; R5=map_value(map=__config_eth_he,ks=4,vs=221,off=4)
+72: (71) r4 = *(u8 *)(r5 +0)          ; R4=14 R5=map_value(map=__config_eth_he,ks=4,vs=221,off=4)
+73: (54) w4 &= 255                    ; R4=14
+74: (bc) w4 = w4                      ; R4=14
+75: (71) r5 = *(u8 *)(r5 +0)          ; R5=14
+76: (57) r5 &= 255                    ; R5=14
+77: (b4) w0 = 0                       ; R0=0
+78: (56) if w0 != 0x0 goto pc+10      ; R0=0
+79: (15) if r5 == 0x0 goto pc+9       ; R5=14
+80: (1c) w2 -= w3                     ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+81: (bc) w2 = w2                      ; R2=scalar(id=11,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+82: (b4) w6 = 0                       ; R6=0
+83: (2e) if w4 > w2 goto pc+10        ; R2=scalar(id=11,smin=umin=umin32=14,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=14
+84: (07) r1 += 12                     ; R1=pkt(off=12,r=0)
+85: (69) r6 = *(u16 *)(r1 +0)
+invalid access to packet, off=12 size=2, R1(id=0,off=12,r=0)
+R1 offset is outside of the packet
+verification time 2154 usec
+stack depth 256
+processed 83 insns (limit 16777216) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+

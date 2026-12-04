@@ -1,0 +1,3 @@
+Completed xregress8. Production 54a1460a205c2867860ed38dd869ffb4168b78a0: Preserve packet guard freshness across register lane masks. Cilium 0/9 -> 9/9 accepted; Tracee control 1/1 -> 1/1. Introducing commit 73496cd690, parent b5e2ec6604: all nine accepted -> all nine refused. Source change +8 lines, freeze record +1. Ten focused IR cases pass. All 40 first-load observations are indexed; no duplicate B/context load. Task worktree removed; master pushed.
+
+Next: coordinator consumes kprog/results/verify-tasks/xregress8/programs.tsv, fixed-results.json and counts.tsv for the census without reloading accepted B. The separate OTel loss remains with its existing owner. Blockers: none. Running PIDs: none.

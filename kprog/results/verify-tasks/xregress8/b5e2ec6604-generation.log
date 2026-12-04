@@ -1,0 +1,7 @@
+/var/tmp/kprog-worktrees/kprog-xregress8/kprog/x86/packet_bounds_ir.cpp: In function 'int verifier_shaping::shape_program(llvm::Module&)':
+/var/tmp/kprog-worktrees/kprog-xregress8/kprog/x86/packet_bounds_ir.cpp:1760:12: error: redeclaration of 'unsigned int low_words'
+ 1760 |   unsigned low_words=reuse_guarded_low_words(*module);
+      |            ^~~~~~~~~
+/var/tmp/kprog-worktrees/kprog-xregress8/kprog/x86/packet_bounds_ir.cpp:1757:12: note: 'unsigned int low_words' previously declared here
+ 1757 |   unsigned low_words=carry_low_word_comparisons(*module);
+      |            ^~~~~~~~~
