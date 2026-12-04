@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediatePointer
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddImmediate.Pointer
 
 private theorem reader_type : CC.typeOfFundef (.Internal Arm64Program.f_kprog_arm64_program_pointer) =
