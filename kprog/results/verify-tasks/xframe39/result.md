@@ -1,0 +1,16 @@
+Snapshot 2026-12-04, task xframe39.
+
+Named cohort: tetragon 0/36 -> 0/36; tracee 0/19 -> 0/19. Zero loads, zero new acceptances, zero production changes landed. Retained verdicts stay with their original B and source commits.
+
+Created xframe39 on 869e6ae1af and reapplied d5e5a87d68 as 190cb27ae3 (3 production lines added, 1 removed). The candidate is saved by wt.sh drop. All new transformations were offline MIR candidates; their source files and hashes are in evidence.json. No source-program, standard-checker, kernel or performance change was made.
+
+The completed xframe38 baselines are post-MtIuQx 640 B and post-6yvtCV 720 B. Tested direct lifetime reuse before and after the existing x86 shaping pass; 8-bit and 32-bit storage proofs; proofs including machine-memory annotations and immediate writes; must-zero private-slot load propagation; and subsequent ordinary dead-store elimination. LLVM compiled all 16 candidate objects. measurements.json records each executable comparison against its retained baseline and its maximum directly addressed frame offset. The reuse-plus-existing-shaping objects are the same B as their retained baselines. Other candidates have different B and remain unloaded because every measured frame exceeds 512 B.
+
+Tracee post-MtIuQx: direct reuse 648 B, reuse plus shaping 640 B, 8-bit 648 B, 32-bit 636 B, metadata-aware 8-bit 648 B, metadata-aware 32-bit 636 B, zero propagation 640 B, zero propagation plus dead-store elimination 640 B.
+Tetragon post-6yvtCV: all eight variants measure 720 B.
+
+The original lifetime interference graphs are complete before conservatively retaining cells without a full reaching definition: 78 eligible cells with degree 77 for post-MtIuQx, and 89 cells with degree 88 for post-6yvtCV. Reads without full reaching definitions occur in 8 and 10 cells respectively. Zero propagation replaces 859 and 4633 reads, respectively; subsequent dead-store elimination removes 20 and 110 ordinary stores. Reuse after these transformations adds no further merges. These are static compiler measurements, not new checker verdicts.
+
+Exact next step: implement definition/use-web splitting for directly accessed private cells in kprog/verifier_shaping.py reuse_frame_storage (around line 753). Apply width proofs to each complete-definition web instead of demanding one width for every write to the original cell; preserve original storage for reads without a complete reaching definition. Start with /workspaces/kprog-raw/xframe31/xframe39/{zero.py,zero-dse.py,width-meta.py,graph.py}, the corresponding JSON proofs, and mir-snapshots/post-{MtIuQx,6yvtCV}-{baseline,zero-dse}.mir.gz. The snapshot manifest in evidence.json gives hashes and original paths. Measure both pilots offline. If a faithful candidate fits 512 B, integrate it in a fresh task worktree, generate using that worktree's gen.py, compare with bsame.py, then use vindex claim/add and one first load for each different B; land only on a named-request gain.
+
+All generation, analysis, compilation, measurement and snapshot-preservation processes completed. No background PID remains. Blocker: best measured frames are 636 B and 720 B, above 512 B. Scope beyond the two pilots retains the earlier per-request evidence named by the task prompt.
