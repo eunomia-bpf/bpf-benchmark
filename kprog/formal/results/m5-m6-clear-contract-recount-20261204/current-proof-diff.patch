@@ -1,0 +1,1143 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean
+index 64885c67a4..b70bc75e3b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean
+@@ -9,13 +9,13 @@ open Arm64CiliumCallerContext (ABI abiType)
+ 
+ noncomputable def after : CC.Stmt := by
+   run_tac do
+-    let body ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_9298)) none
++    let body ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_9400)) none
+     let exposed ← Lean.Meta.withTransparency .all (Lean.Meta.whnf body)
+     unless exposed.isAppOfArity ``CC.Stmt.Ssequence 2 do
+       throwError "actual helper ABI base sequence changed"
+     Lean.Elab.Tactic.closeMainGoal `original_after_helper_abi exposed.getAppArgs[1]!
+ 
+-theorem source : s_trusted_arm64_arm64_sim_xdp_9298 =
++theorem source : s_trusted_arm64_arm64_sim_xdp_9400 =
+     .Ssequence (.Sassign (.Evar ___a64_sim_helper_abi_base (CC.tptr CC.tvoid))
+       (.Eaddrof (.Evar ___a64_sim_abi abiType) (CC.tptr abiType))) after := rfl
+ 
+@@ -44,7 +44,7 @@ theorem storage (m : CC.Mem) : Nonempty (Storage m) := by
+ theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
+     (access : before.access = (allocation m).2.access) (le : CC.TempEnv) (k : CC.Cont) :
+     ∃ afterMem,
+-      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le before)
++      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le before)
+         (.State procedure after k (allocation m).1 le afterMem) ∧
+       CC.Mem.store .Mint64 before resource.block 0 (.Vptr abi.block 0) = some afterMem ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr abi.block 0) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextLabel.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextLabel.lean
+index 94386f29f7..c459e1f9e0 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextLabel.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextLabel.lean
+@@ -62,7 +62,7 @@ theorem execute (world : CC.CGenv)
+       Reference.AArch64.pc (Arm64CiliumCallerNativeConfigNext.after native) = Reference.AArch64.pc native+4#64 := by
+   let landedK := Arm64CiliumCallerConfigHalfNext.landing (CC.callCont k)
+   let loopK := CC.Cont.Kloop1 Arm64CiliumCallerConfigNextWidth.body .Sbreak landedK
+-  let bodyK := CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_1516 .Sbreak loopK
++  let bodyK := CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_1521 .Sbreak loopK
+   let prepared := Arm64CiliumCallerConfigNextWidth.resultEnv le
+   have actualWidth : prepared.get ___a64_l_width__10 = some (.Vint 8) := CC.PTree.gss _ _ _
+   obtain ⟨written,count,reached,source,word,tag,step,pcAfter⟩ := Arm64CiliumCallerConfigNextPair.execute
+@@ -76,10 +76,10 @@ theorem execute (world : CC.CGenv)
+   have entered := Arm64CiliumCallerConfigNextWidth.enter world e le before landedK
+   have widthRun := Arm64CiliumCallerConfigNextWidth.execute world e le before landedK widthCallee
+     widthFree widthSymbol widthFunction
+-  have tailSource : Arm64CiliumCallerConfigNextWidth.tail = .Sloop s_trusted_arm64_arm64_sim_xdp_1516 .Sbreak := rfl
++  have tailSource : Arm64CiliumCallerConfigNextWidth.tail = .Sloop s_trusted_arm64_arm64_sim_xdp_1521 .Sbreak := rfl
+   have bodyEntry : InternalRun world 1
+       (.State procedure Arm64CiliumCallerConfigNextWidth.tail loopK e prepared before)
+-      (.State procedure s_trusted_arm64_arm64_sim_xdp_1516 bodyK e prepared before) := by
++      (.State procedure s_trusted_arm64_arm64_sim_xdp_1521 bodyK e prepared before) := by
+     rw [tailSource]
+     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+   have finish : InternalRun world 4 (.State procedure .Sskip bodyK e reached written.after)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextPair.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextPair.lean
+index df8574e544..ae9b8ddde8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextPair.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextPair.lean
+@@ -53,7 +53,7 @@ theorem execute (world : CC.CGenv)
+     (noError : read_err native.machine = .None) :
+     ∃ written : Arm64CiliumCallerConfigHalfPair.Stores before wordCell tagCell (x+34),
+     ∃ count reached, InternalRun world count
+-      (.State procedure s_trusted_arm64_arm64_sim_xdp_1516 k e le before)
++      (.State procedure s_trusted_arm64_arm64_sim_xdp_1521 k e le before)
+       (.State procedure .Sskip k e reached written.after) ∧
+       CC.Mem.load .Mint64 written.after wordCell 0 =
+         some (.Vlong (Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigNext.after native) 11)) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean
+index d775d57c96..a59a1ca8ca 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean
+@@ -54,7 +54,7 @@ theorem row_source (i : Fin 9) : row i = .Sassign (.Evar (name i) (ty i)) (rhs i
+   (declaration i).assign_source
+ theorem source : Arm64CiliumCallerCB.after =
+     ((List.finRange 9).map row).foldr CC.Stmt.Ssequence after := rfl
+-theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_9310 := rfl
++theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_9412 := rfl
+ 
+ theorem declared : ∀ i : Fin 9,(name i,ty i) ∈ procedure.fn_vars := by decide +kernel
+ theorem names_distinct : ∀ i j : Fin 9,i ≠ j → name i ≠ name j := by decide +kernel
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean
+index b001f62c60..b35bf03b5e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean
+@@ -42,7 +42,7 @@ theorem row_source (i : Fin 2) : row i = .Sassign (.Evar (name i) (ty i)) (rhs i
+   (declaration i).assign_source
+ theorem source : Arm64CiliumCallerStackTags.afterStackTags =
+     ((List.finRange 2).map row).foldr CC.Stmt.Ssequence after := rfl
+-theorem after_source : after = .Ssequence s_trusted_arm64_arm64_sim_xdp_25 s_trusted_arm64_arm64_sim_xdp_9298 := rfl
++theorem after_source : after = .Ssequence s_trusted_arm64_arm64_sim_xdp_25 s_trusted_arm64_arm64_sim_xdp_9400 := rfl
+ 
+ theorem declared : ∀ i : Fin 2,(name i,ty i) ∈ procedure.fn_vars := by decide +kernel
+ theorem names_distinct : ∀ i j : Fin 2,i ≠ j → name i ≠ name j := by decide +kernel
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean
+index 1f259ff5f1..d334a46cf0 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean
+@@ -58,7 +58,7 @@ theorem source : Arm64CiliumCallerContextGPR.after =
+     (List.ofFn row).foldr CC.Stmt.Ssequence after := rfl
+ 
+ theorem after_source : after =
+-    .Ssequence s_trusted_arm64_arm64_sim_xdp_26 s_trusted_arm64_arm64_sim_xdp_9297 := rfl
++    .Ssequence s_trusted_arm64_arm64_sim_xdp_26 s_trusted_arm64_arm64_sim_xdp_9399 := rfl
+ 
+ private noncomputable def composite : CC.Composite :=
+   (ge.genv_cenv.get _kprog_arm64_entry).get (by decide +kernel)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean
+index d22663b4fd..2b1020f69a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean
+@@ -71,7 +71,7 @@ theorem entry (m : CC.Mem) (abi : ABI m) (ctx : CC.Block) (ctxOfs : CC.Integers.
+     ∃ traceFirst traceSecond traceGPR traceFlags traceVectors finalMem,
+       CC.Star (CC.Step2 ge) (.Callstate (.Internal procedure) [.Vptr ctx ctxOfs] k m)
+         (CC.Eapp (CC.Eapp (CC.Eapp (CC.Eapp traceFirst traceSecond) traceGPR) traceFlags) traceVectors)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1
+           (Arm64CiliumCallerVectorSequence.finalTemps vectorInputs 0 64
+             (Arm64CiliumCallerFlagSequence.finalTemps flagInputs 0 4
+             (finalTemps inputs 0 31 (Arm64CiliumCallerGPREntry.contextTemps ctx ctxOfs results resultOffsets)))) finalMem) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean
+index 559ff02c2b..e215b59ceb 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean
+@@ -110,7 +110,7 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
+     (input : le.get _ctx = some (.Vptr ctx ctxOfs)) :
+     ∃ afterMem,
+       InternalRun ge 3 (.State procedure Arm64CiliumCallerEntryScalars.after k (allocation m).1 le before)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le afterMem) ∧
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le afterMem) ∧
+       CC.Mem.store .Mint64 before resource.block 0 (.Vptr ctx ctxOfs) = some afterMem ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
+       (∀ b,b ≠ resource.block → ∀ c o,CC.Mem.load c afterMem b o = CC.Mem.load c before b o) ∧
+@@ -134,9 +134,9 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
+     simp [CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,CC.tptr]
+   have step : CC.Step2 ge
+       (.State procedure s_trusted_arm64_arm64_sim_xdp_25
+-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le before) CC.E0
++        (.Kseq s_trusted_arm64_arm64_sim_xdp_9400 k) (allocation m).1 le before) CC.E0
+       (.State procedure .Sskip
+-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le afterMem) := by
++        (.Kseq s_trusted_arm64_arm64_sim_xdp_9400 k) (allocation m).1 le afterMem) := by
+     apply CC.Step.assign
+     · exact .Evar_local _ _ _ resource.binding
+     · exact CC.doEvalExpr_sound _ _ _ _ _ _ eval
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIBase.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIBase.lean
+index f6d7901e36..748376f5ac 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIBase.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIBase.lean
+@@ -14,7 +14,7 @@ open Arm64CiliumCallerABIBase (Storage after source)
+ theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
+     (access : before.access = (allocation m).2.access) (le : CC.TempEnv) (k : CC.Cont) :
+     ∃ afterMem,
+-      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le before)
++      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le before)
+         (.State procedure after k (allocation m).1 le afterMem) ∧
+       CC.Mem.store .Mint64 before resource.block 0 (.Vptr abi.block 0) = some afterMem ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr abi.block 0) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean
+index 45589349be..9fd73483f8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean
+@@ -33,7 +33,7 @@ theorem entry (m : CC.Mem) (abi : ABI m) (ctx : CC.Block) (ctxOfs : CC.Integers.
+     ∃ traceFirst traceSecond traceGPR traceFlags traceVectors finalMem,
+       CC.Star (CC.Step2 ge) (.Callstate (.Internal procedure) [.Vptr ctx ctxOfs] k m)
+         (CC.Eapp (CC.Eapp (CC.Eapp (CC.Eapp traceFirst traceSecond) traceGPR) traceFlags) traceVectors)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1
+           (Arm64CiliumCallerVectorSequence.finalTemps vectorInputs 0 64
+             (Arm64CiliumCallerFlagSequence.finalTemps flagInputs 0 4
+             (finalTemps inputs 0 31 (Arm64CiliumCallerGPREntry.contextTemps ctx ctxOfs results resultOffsets)))) finalMem) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean
+index a7f13c5ccc..0ffb6d4edd 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean
+@@ -16,7 +16,7 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
+     (input : le.get _ctx = some (.Vptr ctx ctxOfs)) :
+     ∃ afterMem,
+       InternalRun ge 3 (.State procedure Arm64CiliumCallerEntryScalars.after k (allocation m).1 le before)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le afterMem) ∧
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le afterMem) ∧
+       CC.Mem.store .Mint64 before resource.block 0 (.Vptr ctx ctxOfs) = some afterMem ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
+       (∀ b,b ≠ resource.block → ∀ c o,CC.Mem.load c afterMem b o = CC.Mem.load c before b o) ∧
+@@ -40,9 +40,9 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
+     simp [CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,CC.tptr]
+   have step : CC.Step2 ge
+       (.State procedure s_trusted_arm64_arm64_sim_xdp_25
+-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le before) CC.E0
++        (.Kseq s_trusted_arm64_arm64_sim_xdp_9400 k) (allocation m).1 le before) CC.E0
+       (.State procedure .Sskip
+-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le afterMem) := by
++        (.Kseq s_trusted_arm64_arm64_sim_xdp_9400 k) (allocation m).1 le afterMem) := by
+     apply CC.Step.assign
+     · exact .Evar_local _ _ _ resource.binding
+     · exact CC.doEvalExpr_sound _ _ _ _ _ _ eval
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHelperEntry.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHelperEntry.lean
+index 2b0f7b94c0..7766ebc371 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHelperEntry.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHelperEntry.lean
+@@ -40,7 +40,7 @@ theorem entry (m : CC.Mem) (abi : ABI m) (ctx : CC.Block) (ctxOfs : CC.Integers.
+     ∃ traceGPR traceFlags traceVectors finalMem,
+       CC.Star (CC.Step2 ge) (.Callstate (.Internal procedure) [.Vptr ctx ctxOfs] k m)
+         (CC.Eapp (CC.Eapp (CC.Eapp (CC.Eapp context.traceFirst context.traceSecond) traceGPR) traceFlags) traceVectors)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1
+           (Arm64CiliumCallerVectorSequence.finalTemps vectorInputs 0 64
+             (Arm64CiliumCallerFlagSequence.finalTemps flagInputs 0 4
+             (finalTemps inputs 0 31 (Arm64CiliumCallerGPREntry.contextTemps ctx ctxOfs results resultOffsets)))) finalMem) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean
+index 90ab5fcbef..d9681fa860 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean
+@@ -24,7 +24,7 @@ private theorem abi_value_at (e : CC.Env) (le : CC.TempEnv) (before : CC.Mem)
+ theorem execute {m before : CC.Mem} (resource : Storage m) (abi : ABI m)
+     (writable : CC.Mem.validAccess before .Mint64 resource.block 0 .Writable = true) (le : CC.TempEnv) (k : CC.Cont) :
+     ∃ afterMem,
+-      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le before)
++      InternalRun ge 3 (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le before)
+         (.State procedure after k (allocation m).1 le afterMem) ∧
+       CC.Mem.store .Mint64 before resource.block 0 (.Vptr abi.block 0) = some afterMem ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr abi.block 0) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextGPR.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextGPR.lean
+index 6fe00daf1b..97d52dc544 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextGPR.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextGPR.lean
+@@ -166,7 +166,7 @@ theorem from_abi {m before : CC.Mem} (base : Arm64CiliumCallerABIBase.Storage m)
+     (ctx : CC.Block) (ofs : CC.Integers.Ptrofs) (le : CC.TempEnv) (k : CC.Cont)
+     (input : le.get _ctx = some (.Vptr ctx ofs)) :
+     ∃ finalMem,InternalRun ge 12
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le before)
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le before)
+         (.State procedure after k (allocation m).1 le finalMem) ∧
+       (∀ i : Fin 3,CC.Mem.load (chunk i) finalMem (resource.block i) 0 = some (value ctx ofs i)) ∧
+       CC.Mem.load .Mint64 finalMem base.block 0 = some (.Vptr abi.block 0) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean
+index 30b9d40d3f..baa011d98a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean
+@@ -26,7 +26,7 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
+     (input : le.get _ctx = some (.Vptr ctx ctxOfs)) :
+     ∃ afterMem,
+       InternalRun ge 3 (.State procedure Arm64CiliumCallerEntryScalars.after k (allocation m).1 le before)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le afterMem) ∧
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le afterMem) ∧
+       CC.Mem.store .Mint64 before resource.block 0 (.Vptr ctx ctxOfs) = some afterMem ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
+       (∀ b,b ≠ resource.block → ∀ c o,CC.Mem.load c afterMem b o = CC.Mem.load c before b o) ∧
+@@ -41,9 +41,9 @@ theorem execute {m before : CC.Mem} (resource : Storage m)
+     simp [CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,CC.typeof,CC.tptr]
+   have step : CC.Step2 ge
+       (.State procedure s_trusted_arm64_arm64_sim_xdp_25
+-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le before) CC.E0
++        (.Kseq s_trusted_arm64_arm64_sim_xdp_9400 k) (allocation m).1 le before) CC.E0
+       (.State procedure .Sskip
+-        (.Kseq s_trusted_arm64_arm64_sim_xdp_9298 k) (allocation m).1 le afterMem) := by
++        (.Kseq s_trusted_arm64_arm64_sim_xdp_9400 k) (allocation m).1 le afterMem) := by
+     apply CC.Step.assign
+     · exact .Evar_local _ _ _ resource.binding
+     · exact CC.doEvalExpr_sound _ _ _ _ _ _ eval
+@@ -67,7 +67,7 @@ theorem with_entry_temps {m before : CC.Mem} (resource : Storage m)
+     ∃ afterMem, InternalRun ge 3
+         (.State procedure Arm64CiliumCallerEntryScalars.after k (allocation m).1
+           (entryTemps ctx ctxOfs results resultOffsets inputs flagInputs vectorInputs) before)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1
+           (entryTemps ctx ctxOfs results resultOffsets inputs flagInputs vectorInputs) afterMem) ∧
+       CC.Mem.store .Mint64 before resource.block 0 (.Vptr ctx ctxOfs) = some afterMem ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
+@@ -84,7 +84,7 @@ theorem from_scalars {m before : CC.Mem} (locals : Arm64CiliumCallerEntryScalars
+     (input : le.get _ctx = some (.Vptr ctx ctxOfs)) :
+     ∃ afterMem,InternalRun ge 9
+         (.State procedure Arm64CiliumCallerStackTags.afterStackTags k (allocation m).1 le before)
+-        (.State procedure s_trusted_arm64_arm64_sim_xdp_9298 k (allocation m).1 le afterMem) ∧
++        (.State procedure s_trusted_arm64_arm64_sim_xdp_9400 k (allocation m).1 le afterMem) ∧
+       CC.Mem.load .Mint64 afterMem resource.block 0 = some (.Vptr ctx ctxOfs) ∧
+       (∀ i : Fin 2,CC.Mem.load (Arm64CiliumCallerEntryScalars.chunk i) afterMem (locals.block i) 0 =
+         some (Arm64CiliumCallerEntryScalars.value i)) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean
+index 06f51cfaed..b24d5d1728 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean
+@@ -11,7 +11,7 @@ noncomputable def widthCall : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_31
+ noncomputable def setWidth : CC.Stmt :=
+   .Sset ___a64_l_width (.Ecast (.Etempvar _t'133 CC.tuchar) CC.tuchar)
+ noncomputable def next : CC.Stmt :=
+-  .Sloop s_trusted_arm64_arm64_sim_xdp_146 s_trusted_arm64_arm64_sim_xdp_147
++  .Sloop s_trusted_arm64_arm64_sim_xdp_149 s_trusted_arm64_arm64_sim_xdp_150
+ noncomputable def body : CC.Stmt := .Ssequence (.Ssequence widthCall setWidth) next
+ noncomputable def loop : CC.Stmt := .Sloop body .Sbreak
+ noncomputable def rest : CC.Stmt := by
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadEntry.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadEntry.lean
+index 1a1f57eb2b..d8fedbc4a9 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadEntry.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadEntry.lean
+@@ -8,7 +8,7 @@ noncomputable section
+ 
+ namespace KProgFormal.ClightRefinement.Arm64Cnt.ReadEntry
+ 
+-private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2846 else Arm64Program._t'2844
++private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2878 else Arm64Program._t'2876
+ private def field (upper : Bool) : CC.Ident := if upper then Arm64Program._vector_hi else Arm64Program._vector_lo
+ private def fieldOffset (upper : Bool) : Int := if upper then 352 else 96
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadReduction.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadReduction.lean
+index 99d8c69b76..6645db893b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadReduction.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReadReduction.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CntReductionNative
+ 
+ set_option Elab.async false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64Cnt.ReadReduction
+ 
+ def temps (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs)
+@@ -73,3 +75,5 @@ theorem opcode (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integer
+     (by cases upper <;> decide +kernel) (by cases upper <;> decide +kernel)
+ 
+ end KProgFormal.ClightRefinement.Arm64Cnt.ReadReduction
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReductionSite.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReductionSite.lean
+index ca2bfa822b..8955be8955 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReductionSite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CntReductionSite.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64Nop
+ 
+ set_option Elab.async false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64Cnt.ReductionSite
+ 
+ private structure Calls where
+@@ -45,8 +47,8 @@ private def calls : Calls := by
+ def site (upper : Bool) : CC.Stmt := if upper then calls.high else calls.low
+ def readPrefix (upper : Bool) : CC.Stmt := if upper then calls.highRead else calls.lowRead
+ def highPath : CC.Stmt := calls.highPath
+-def inputKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2847 else Arm64Program._t'2845
+-def resultKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2801 else Arm64Program._t'2802
++def inputKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2879 else Arm64Program._t'2877
++def resultKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2833 else Arm64Program._t'2834
+ 
+ theorem source (upper : Bool) : site upper =
+     .Scall (some (resultKey upper))
+@@ -120,3 +122,5 @@ theorem retained (upper : Bool) (le : CC.TempEnv) (value : CC.Val) (id : CC.Iden
+   CC.PTree.gso _ _ _ _ (Ne.symm different)
+ 
+ end KProgFormal.ClightRefinement.Arm64Cnt.ReductionSite
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64ConditionBody.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64ConditionBody.lean
+index 63d79ff36e..552d487914 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64ConditionBody.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64ConditionBody.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ConditionEq
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64ConditionAll
+ 
+ abbrev handler := Arm64Program.f_kprog_arm64_program_condition
+@@ -106,3 +108,5 @@ theorem body0 (world : CC.CGenv) (m : CC.Mem) (k : CC.Cont)
+ 
+ 
+ end KProgFormal.ClightRefinement.Arm64ConditionAll
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean
+index 91872fcda9..6aef0d1e5d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MovImmediate
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64MovImmediate.Dispatch
+ 
+ open Arm64NumericProgram
+@@ -94,8 +96,8 @@ def flags (narrow : Bool) : BitVec 8 := if narrow then 4 else 8
+ private def widthWord (narrow : Bool) : BitVec 64 := if narrow then 4 else 8
+ 
+ def dispatchEnv (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
+-  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set
+-    Arm64Program._t'2836 (.Vint 1)
++  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2869 (.Vint 0)).set
++    Arm64Program._t'2868 (.Vint 1)
+ 
+ def scalarEnv (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
+   (dispatchEnv le narrow).set Arm64Program._t'5 (.Vlong 0)
+@@ -304,8 +306,8 @@ private def alternative : CC.Stmt := by run_tac cacheFollowing 2
+ private theorem following_source : following = .Sifthenelse test branch alternative := rfl
+ 
+ def temps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
+-  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set
+-    Arm64Program._t'2836 (.Vint 0)
++  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2869 (.Vint 0)).set
++    Arm64Program._t'2868 (.Vint 0)
+ 
+ set_option hygiene false in
+ private theorem after_width (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (narrow : Bool)
+@@ -422,3 +424,5 @@ theorem call_dispatch (m : CC.Mem) (ignored : Arm64Nop.IgnoredArguments) (narrow
+ end Keep
+ 
+ end KProgFormal.ClightRefinement.Arm64MovImmediate.Dispatch
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateSuffix.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateSuffix.lean
+index 12fa06ce50..8d259df2fa 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateSuffix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MovImmediateSuffix.lean
+@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64ReadNone
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64MovImmediate.Suffix
+ 
+ open Arm64NumericProgram
+@@ -273,3 +275,5 @@ theorem scalar_zr {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
+   exact (call.trans write).trans (after_writer e (writerTemps le value) before)
+ 
+ end KProgFormal.ClightRefinement.Arm64MovImmediate.Suffix
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MovKeepSuffix.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MovKeepSuffix.lean
+index 9adebacbe3..9fa9344aa1 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MovKeepSuffix.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MovKeepSuffix.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MovImmediateSuffix
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64MovKeep
+ 
+ open Arm64NumericProgram
+@@ -459,3 +461,5 @@ theorem zr_writer_call (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+   simpa only [CC.callCont] using (enter.trans read).trans finish
+ 
+ end KProgFormal.ClightRefinement.Arm64MovKeep
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64PointerWrite.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64PointerWrite.lean
+index 60988385a5..5e00015041 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64PointerWrite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64PointerWrite.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CacheLocalFrame
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64PointerWrite
+ 
+ open Arm64Producer
+@@ -488,3 +490,5 @@ theorem execute_sp_store_layout (world : CC.CGenv) (layout : GprLayout world)
+       exact InternalRun.step trivial (.skip_call _ _ _ _ _ _ hk rfl) (InternalRun.refl _)))
+ 
+ end KProgFormal.ClightRefinement.Arm64PointerWrite
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64ProducerVectorView.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64ProducerVectorView.lean
+index ba85148838..f52e5c3181 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64ProducerVectorView.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64ProducerVectorView.lean
+@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerGprView
+ 
+ set_option Elab.async false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64ProducerVectorView
+ 
+ open Arm64Producer
+@@ -115,3 +117,5 @@ theorem producer_vectors_initialized (m before : CC.Mem) (le : CC.TempEnv) (k :
+   exact vectorsBefore vectors.block vectors.binding high i
+ 
+ end KProgFormal.ClightRefinement.Arm64ProducerVectorView
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryFields.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryFields.lean
+index 060db47c95..15b6eb9a4d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryFields.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryFields.lean
+@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProgramEntryExpressions
+ 
+ set_option Elab.async false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64ProgramEntryFields
+ 
+ open Arm64ProgramEntryAllocation (world)
+@@ -185,3 +187,5 @@ theorem allocated_header (initial m : CC.Mem) (sourceTemps actualTemps : CC.Temp
+       (by decide +kernel) (by decide +kernel) (base.trans independent)⟩
+ 
+ end KProgFormal.ClightRefinement.Arm64ProgramEntryFields
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64RegisterWrite.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64RegisterWrite.lean
+index 243627d480..a5764166f8 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64RegisterWrite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64RegisterWrite.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerGprInputs
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64RegisterWrite
+ 
+ open Arm64Producer
+@@ -436,3 +438,5 @@ theorem Result.other_cell {m before after : CC.Mem} {entry : HeaderLocal m}
+         (.inl (storage.cells_distinct tags false j i (.inr different))))
+ 
+ end KProgFormal.ClightRefinement.Arm64RegisterWrite
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReadReduction.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReadReduction.lean
+index 58ab732358..211722a587 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReadReduction.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReadReduction.lean
+@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64UaddlvReductionNative
+ 
+ set_option Elab.async false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64Uaddlv.ReadReduction
+ 
+ def temps (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs)
+@@ -72,3 +74,5 @@ theorem opcode (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integer
+     (by cases upper <;> decide +kernel) (by cases upper <;> decide +kernel)
+ 
+ end KProgFormal.ClightRefinement.Arm64Uaddlv.ReadReduction
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReductionSite.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReductionSite.lean
+index 1da5126f98..67408a6b7b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReductionSite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64UaddlvReductionSite.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CntReductionSite
+ 
+ set_option Elab.async false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64Uaddlv.ReductionSite
+ 
+ abbrev site := Arm64Cnt.ReductionSite.site
+@@ -84,3 +86,5 @@ theorem retained (upper : Bool) (le : CC.TempEnv) (value : CC.Val) (id : CC.Iden
+   Arm64Cnt.ReductionSite.retained upper le value id different
+ 
+ end KProgFormal.ClightRefinement.Arm64Uaddlv.ReductionSite
++
++end
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
+index ce8f195583..e168750420 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean
+@@ -9,17 +9,17 @@ private def primitives : CC.Stmt → List CC.Stmt
+   | .Sbreak => []
+   | other => [other]
+ private def commands (slot : Fin 6) : List CC.Stmt := primitives (X86CallFrameStages.clear slot)
+-private theorem nine (slot : Fin 6) : (commands slot).length = 9 := by
++private theorem eight (slot : Fin 6) : (commands slot).length = 8 := by
+   have alternatives : ∀ i : Fin 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide +kernel
+   rcases alternatives slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+-private def command (slot : Fin 6) (i : Fin 9) : CC.Stmt :=
+-  (commands slot)[i.val]'(by rw [nine]; exact i.isLt)
++private def command (slot : Fin 6) (i : Fin 8) : CC.Stmt :=
++  (commands slot)[i.val]'(by rw [eight]; exact i.isLt)
+ private theorem cases6 : ∀ i : Fin 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide +kernel
+ private def setIdent : CC.Stmt → Option CC.Ident
+   | .Sset id _ => some id
+   | .Sbuiltin (some id) _ _ _ => some id
+   | _ => none
+-private def ident (slot : Fin 6) (index : Fin 9)
++private def ident (slot : Fin 6) (index : Fin 8)
+     (present : (setIdent (command slot index)).isSome) : CC.Ident :=
+   (setIdent (command slot index)).get present
+ 
+@@ -27,42 +27,41 @@ def readIdent (slot : Fin 6) : CC.Ident := ident slot 0 (by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl)
+ def wordIdent (slot : Fin 6) : CC.Ident := ident slot 1 (by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl)
+-def valueIdent (slot : Fin 6) : CC.Ident := ident slot 2 (by
++def valueIdent (slot : Fin 6) : CC.Ident := ident slot 1 (by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl)
+-def writeIdent (slot : Fin 6) : CC.Ident := ident slot 5 (by
++def writeIdent (slot : Fin 6) : CC.Ident := ident slot 4 (by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl)
+-def pointerIdent (slot : Fin 6) : CC.Ident := ident slot 7 (by
++def pointerIdent (slot : Fin 6) : CC.Ident := ident slot 6 (by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl)
+ def load (slot : Fin 6) : CC.Stmt := command slot 1
+-def store (slot : Fin 6) : CC.Stmt := command slot 6
+-def clearPointer (slot : Fin 6) : CC.Stmt := command slot 8
+-private def wordTy : CC.Ty := CC.tptr (CC.tvolatile CC.tulong)
++def store (slot : Fin 6) : CC.Stmt := command slot 5
++def clearPointer (slot : Fin 6) : CC.Stmt := command slot 7
++private def wordTy : CC.Ty := CC.tptr CC.tulong
+ private def pointerTy : CC.Ty := CC.tptr (CC.tvolatile (CC.tptr CC.tvoid))
+-private def wordAddress (slot : Fin 6) (id : CC.Ident) : CC.Expr :=
+-  .Eaddrof (.Ederef (.Ebinop .Oadd (.Etempvar id wordTy)
++private def wordPointer (slot : Fin 6) (id : CC.Ident) : CC.Expr :=
++  .Ebinop .Oadd (.Etempvar id wordTy)
+     (.Ebinop .Oshr (.Econst_int (CC.Integers.Int.repr slot.val) CC.tint)
+-      (.Econst_int (CC.Integers.Int.repr 4) CC.tint) CC.tint) wordTy)
+-    (CC.tvolatile CC.tulong)) wordTy
++      (.Econst_int (CC.Integers.Int.repr 4) CC.tint) CC.tint) wordTy
+ private def pointerAddress (slot : Fin 6) : CC.Expr :=
+   .Eaddrof (.Ederef (.Etempvar (pointerIdent slot) pointerTy)
+     (CC.tvolatile (CC.tptr CC.tvoid))) pointerTy
+ 
+-/-- The original two loops retain their nesting and all nine primitive commands. -/
++/-- The original two loops retain their nesting and all eight primitive commands. -/
+ theorem source (slot : Fin 6) : X86CallFrameStages.clear slot =
+     .Sloop (.Ssequence
+-      (.Sloop (.Ssequence (.Ssequence (.Ssequence (command slot 0) (command slot 1)) (command slot 2))
+-        (.Ssequence (command slot 3) (.Ssequence (command slot 4)
+-          (.Ssequence (command slot 5) (command slot 6))))) .Sbreak)
+-      (.Ssequence (command slot 7) (command slot 8))) .Sbreak := by
++      (.Sloop (.Ssequence (.Ssequence (command slot 0) (command slot 1))
++        (.Ssequence (command slot 2) (.Ssequence (command slot 3)
++          (.Ssequence (command slot 4) (command slot 5))))) .Sbreak)
++      (.Ssequence (command slot 6) (command slot 7))) .Sbreak := by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+ 
+ theorem load_source (slot : Fin 6) : load slot =
+-    .Sbuiltin (some (wordIdent slot)) (.EF_vload .Mint64) [wordTy] [wordAddress slot (readIdent slot)] := by
++    .Sset (wordIdent slot) (.Ederef (wordPointer slot (readIdent slot)) CC.tulong) := by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+ 
+ theorem store_source (slot : Fin 6) : store slot =
+-    .Sbuiltin none (.EF_vstore .Mint64) [wordTy,CC.tvolatile CC.tulong]
+-      [wordAddress slot (writeIdent slot),.Etempvar (valueIdent slot) CC.tulong] := by
++    .Sassign (.Ederef (wordPointer slot (writeIdent slot)) CC.tulong)
++      (.Etempvar (valueIdent slot) CC.tulong) := by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+ 
+ theorem clearPointer_source (slot : Fin 6) : clearPointer slot =
+@@ -70,46 +69,42 @@ theorem clearPointer_source (slot : Fin 6) : clearPointer slot =
+       [pointerAddress slot,.Econst_int 0 CC.tint] := by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+ 
+-private theorem word_address (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
++private theorem word_pointer (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+     (slot : Fin 6) (id : CC.Ident) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+     (ptr : le.get id = some (.Vptr block offset)) :
+-    CC.doEvalExpr ge e le m (wordAddress slot id) = some (.Vptr block offset) := by
++    CC.doEvalExpr ge e le m (wordPointer slot id) = some (.Vptr block offset) := by
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl
+-  all_goals simp only [wordAddress,wordTy,CC.doEvalExpr,CC.doEvalLvalue,ptr]
++  all_goals simp only [wordPointer,wordTy,CC.doEvalExpr,ptr]
+   all_goals change some (CC.Val.Vptr block (offset + 0)) = _
+   all_goals exact congrArg (fun n => some (CC.Val.Vptr block n)) (BitVec.add_zero offset)
+ 
+-/-- A shared tag-word read is the exported volatile builtin on a nonvolatile block. -/
++/-- The exported ordinary load reads the shared numeric tag word. -/
+ theorem load_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+     (m : CC.Mem) (k : CC.Cont) (slot : Fin 6) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+     (word : BitVec 64) (ptr : le.get (readIdent slot) = some (.Vptr block offset))
+-    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile block = false)
+     (read : CC.Mem.load .Mint64 m block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong word)) :
+     CC.Step2 ge (.State function (load slot) k e le m) CC.E0
+       (.State function .Sskip k e (le.set (wordIdent slot) (.Vlong word)) m) := by
+   rw [load_source]
+-  apply CC.Step.builtin (vargs := [.Vptr block offset]) (vres := .Vlong word)
+-  · apply CC.doEvalExprlist_sound
+-    simp only [CC.doEvalExprlist,word_address ge e le m slot (readIdent slot) block offset ptr]
+-    rfl
+-  · exact CC.VolatileLoadSem.intro _ _ _ _ _ _ (.nonvol _ _ _ _ _ nonvolatile read)
++  apply CC.doStep_sound
++  simp only [CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,
++    word_pointer ge e le m slot (readIdent slot) block offset ptr,
++    CC.doDerefLoc,CC.accessMode,CC.tulong,CC.Mem.loadv,read]
+ 
+-/-- The word store preserves the exact updated numeric word supplied by the source. -/
++/-- The exported ordinary assignment stores the exact updated numeric word. -/
+ theorem store_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+     (before after : CC.Mem) (k : CC.Cont) (slot : Fin 6) (block : CC.Block) (offset : CC.Integers.Ptrofs)
+     (word : BitVec 64) (ptr : le.get (writeIdent slot) = some (.Vptr block offset))
+     (value : le.get (valueIdent slot) = some (.Vlong word))
+-    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile block = false)
+     (written : CC.Mem.store .Mint64 before block (CC.Integers.Ptrofs.unsigned offset) (.Vlong word) = some after) :
+     CC.Step2 ge (.State function (store slot) k e le before) CC.E0
+       (.State function .Sskip k e le after) := by
+   rw [store_source]
+-  apply CC.Step.builtin (vargs := [.Vptr block offset,.Vlong word]) (vres := .Vundef)
+-  · apply CC.doEvalExprlist_sound
+-    simp only [CC.doEvalExprlist,word_address ge e le before slot (writeIdent slot) block offset ptr,
+-      CC.doEvalExpr,value]
+-    rfl
+-  · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _ (.nonvol _ _ _ _ _ _ nonvolatile written)
++  apply CC.doStep_sound
++  simp only [CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,
++    word_pointer ge e le before slot (writeIdent slot) block offset ptr,value,
++    CC.typeof,CC.Cop.semCast,CC.Cop.classifyCast,CC.tulong,
++    CC.doAssignLoc,CC.accessMode,CC.Mem.storev,CC.Archi.ptr64,ite_true,written]
+ 
+ /-- The pointer clearing builtin stores the original null pointer with Mint64. -/
+ theorem clearPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+@@ -128,9 +123,8 @@ theorem clearPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
+ 
+ 
+ /-- The numeric assignments copied from the original clearing loop. -/
+-def copyWord (slot : Fin 6) : CC.Stmt := command slot 2
+-def maskWord (slot : Fin 6) : CC.Stmt := command slot 3
+-def insertZero (slot : Fin 6) : CC.Stmt := command slot 4
++def maskWord (slot : Fin 6) : CC.Stmt := command slot 2
++def insertZero (slot : Fin 6) : CC.Stmt := command slot 3
+ 
+ def clearedWord (slot : Fin 6) (word : BitVec 64) : BitVec 64 :=
+   word &&& ~~~((15#64) <<< (4 * slot.val))
+@@ -142,7 +136,6 @@ private def shiftExpr (slot : Fin 6) : CC.Expr :=
+     (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint
+ 
+ private theorem numeric_source (slot : Fin 6) :
+-    copyWord slot = .Sset (valueIdent slot) (.Etempvar (wordIdent slot) (CC.tvolatile CC.tulong)) ∧
+     maskWord slot = .Sset (valueIdent slot)
+       (.Ebinop .Oand (.Etempvar (valueIdent slot) CC.tulong)
+         (.Eunop .Onotint (.Ebinop .Oshl (.Econst_long (CC.Integers.Int64.repr 15) CC.tulong)
+@@ -153,18 +146,7 @@ private theorem numeric_source (slot : Fin 6) :
+           (.Ebinop .Oand (.Econst_int 0 CC.tuint)
+             (.Econst_int (CC.Integers.Int.repr 15) CC.tuint) CC.tuint) CC.tulong)
+           (shiftExpr slot) CC.tulong) CC.tulong) := by
+-  rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> exact ⟨rfl,rfl,rfl⟩
+-
+-/-- The volatile read result becomes the source's numeric working word. -/
+-theorem copyWord_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+-    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (word : BitVec 64)
+-    (read : le.get (wordIdent slot) = some (.Vlong word)) :
+-    InternalRun ge 1 (.State function (copyWord slot) k e le memory)
+-      (.State function .Sskip k e (le.set (valueIdent slot) (.Vlong word)) memory) := by
+-  rw [(numeric_source slot).1]
+-  apply internalRun_of_steps
+-  all_goals simp only [steps,InternalPath,InternalState,CC.doStep,CC.doEvalExpr,read,
+-    CC.E0,CC.Eapp,true_and,List.nil_append]
++  rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl <;> exact ⟨rfl,rfl⟩
+ 
+ /-- The source mask clears exactly the selected four-bit tag in the working word. -/
+ theorem maskWord_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+@@ -172,7 +154,7 @@ theorem maskWord_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le
+     (read : le.get (valueIdent slot) = some (.Vlong word)) :
+     InternalRun ge 1 (.State function (maskWord slot) k e le memory)
+       (.State function .Sskip k e (le.set (valueIdent slot) (.Vlong (clearedWord slot word))) memory) := by
+-  rw [(numeric_source slot).2.1]
++  rw [(numeric_source slot).1]
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals apply internalRun_of_steps
+   all_goals simp +decide [steps,InternalPath,InternalState,CC.doStep,CC.doEvalExpr,CC.typeof,
+@@ -190,7 +172,7 @@ theorem insertZero_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (l
+     (read : le.get (valueIdent slot) = some (.Vlong word)) :
+     InternalRun ge 1 (.State function (insertZero slot) k e le memory)
+       (.State function .Sskip k e (le.set (valueIdent slot) (.Vlong word)) memory) := by
+-  rw [(numeric_source slot).2.2]
++  rw [(numeric_source slot).2]
+   rcases cases6 slot with rfl | rfl | rfl | rfl | rfl | rfl
+   all_goals apply internalRun_of_steps
+   all_goals simp +decide [steps,InternalPath,InternalState,CC.doStep,CC.doEvalExpr,CC.typeof,
+@@ -204,8 +186,8 @@ theorem insertZero_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (l
+ 
+ /-- Original pointer-reading assignments retain their source-specific temporary names. -/
+ def readWordPointer (slot : Fin 6) : CC.Stmt := command slot 0
+-def writeWordPointer (slot : Fin 6) : CC.Stmt := command slot 5
+-def readPointer (slot : Fin 6) : CC.Stmt := command slot 7
++def writeWordPointer (slot : Fin 6) : CC.Stmt := command slot 4
++def readPointer (slot : Fin 6) : CC.Stmt := command slot 6
+ 
+ private def bindingsTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr
+ private def valueTy : CC.Ty := .Tstruct X86_program_profile_bpf._x86_sim_inline_value CC.noattr
+@@ -346,11 +328,11 @@ theorem readPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (
+     CC.E0,CC.Eapp,true_and,List.nil_append]
+   all_goals rfl
+ 
+-/-- Temporaries after all seven commands in the shared-word loop. -/
++/-- Temporaries after all six commands in the shared-word loop. -/
+ def wordTemps (le : CC.TempEnv) (slot : Fin 6) (block : CC.Block)
+     (offset : CC.Integers.Ptrofs) (word : BitVec 64) : CC.TempEnv :=
+-  (((((le.set (readIdent slot) (.Vptr block offset)).set (wordIdent slot) (.Vlong word)).set
+-    (valueIdent slot) (.Vlong word)).set (valueIdent slot) (.Vlong (clearedWord slot word))).set
++  ((((le.set (readIdent slot) (.Vptr block offset)).set (wordIdent slot) (.Vlong word)).set
++    (valueIdent slot) (.Vlong (clearedWord slot word))).set
+     (valueIdent slot) (.Vlong (clearedWord slot word))).set (writeIdent slot) (.Vptr block offset)
+ 
+ /-- Final temporaries include the pointer read after the shared-word store. -/
+@@ -419,8 +401,8 @@ private theorem loop_run {ge : CC.CGenv} {function : CC.Function} {e : CC.Env}
+       (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
+   exact star_trans enter.sound (star_trans (run _) leave.sound)
+ 
+-/-- Both original nested loops compose the nine commands, including the three
+-volatile builtins, with the source's exact numeric shared-word update. -/
++/-- Both original nested loops compose the eight commands, including the pointer
++clearing builtin, with the source's exact numeric shared-word update. -/
+ theorem execute_stores (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
+     (before middle after : CC.Mem) (k : CC.Cont) (slot : Fin 6)
+     (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)
+@@ -443,14 +425,13 @@ theorem execute_stores (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le
+       (.State function .Sskip k e (temps le slot tagBlock pointerBlock tagOffset pointerOffset word) after) := by
+   let l0 := le.set (readIdent slot) (.Vptr tagBlock tagOffset)
+   let l1 := l0.set (wordIdent slot) (.Vlong word)
+-  let l2 := l1.set (valueIdent slot) (.Vlong word)
+-  let l3 := l2.set (valueIdent slot) (.Vlong (clearedWord slot word))
++  let l3 := l1.set (valueIdent slot) (.Vlong (clearedWord slot word))
+   let l4 := l3.set (valueIdent slot) (.Vlong (clearedWord slot word))
+   let l5 := l4.set (writeIdent slot) (.Vptr tagBlock tagOffset)
+   let l6 := l5.set (pointerIdent slot) (.Vptr pointerBlock pointerOffset)
+   rcases safe_names slot with ⟨h0,h1,h2,h3,h4,hvw,h5,h6,h7,h8,h9⟩
+   have binding4 : l4.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+-    simp only [l4,l3,l2,l1,l0,CC.PTree.gso _ _ _ _ (Ne.symm h0),
++    simp only [l4,l3,l1,l0,CC.PTree.gso _ _ _ _ (Ne.symm h0),
+       CC.PTree.gso _ _ _ _ (Ne.symm h1),CC.PTree.gso _ _ _ _ (Ne.symm h2),bindingRead]
+   have binding5 : l5.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+     simp only [l5,CC.PTree.gso _ _ _ _ (Ne.symm h3),binding4]
+@@ -463,37 +444,34 @@ theorem execute_stores (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le
+   have s1 : Runs ge function e (command slot 1) l0 before l1 before := by
+     intro cont
+     exact .step _ _ _ _ _ _ (load_step ge function e l0 before cont slot tagBlock tagOffset word
+-      (CC.PTree.gss ..) tagNonvolatile wordRead) (.refl _) rfl
+-  have s2 : Runs ge function e (command slot 2) l1 before l2 before := by
+-    intro cont
+-    exact (copyWord_step ge function e l1 before cont slot word (CC.PTree.gss ..)).sound
+-  have s3 : Runs ge function e (command slot 3) l2 before l3 before := by
++      (CC.PTree.gss ..) wordRead) (.refl _) rfl
++  have s3 : Runs ge function e (command slot 2) l1 before l3 before := by
+     intro cont
+-    exact (maskWord_step ge function e l2 before cont slot word (CC.PTree.gss ..)).sound
+-  have s4 : Runs ge function e (command slot 4) l3 before l4 before := by
++    exact (maskWord_step ge function e l1 before cont slot word (CC.PTree.gss ..)).sound
++  have s4 : Runs ge function e (command slot 3) l3 before l4 before := by
+     intro cont
+     exact (insertZero_step ge function e l3 before cont slot (clearedWord slot word) (CC.PTree.gss ..)).sound
+-  have s5 : Runs ge function e (command slot 5) l4 before l5 before := by
++  have s5 : Runs ge function e (command slot 4) l4 before l5 before := by
+     intro cont
+     exact (writeWordPointer_step ge function e l4 before cont slot binding tagBlock tagOffset
+       bindings values binding4 tagRead).sound
+-  have s6 : Runs ge function e (command slot 6) l5 before l5 middle := by
++  have s6 : Runs ge function e (command slot 5) l5 before l5 middle := by
+     intro cont
+     have value : l5.get (valueIdent slot) = some (.Vlong (clearedWord slot word)) := by
+       simp only [l5,l4,CC.PTree.gso _ _ _ _ (Ne.symm hvw),CC.PTree.gss]
+     exact .step _ _ _ _ _ _ (store_step ge function e l5 before middle cont slot tagBlock tagOffset
+-      (clearedWord slot word) (CC.PTree.gss ..) value tagNonvolatile tagStored) (.refl _) rfl
+-  have s7 : Runs ge function e (command slot 7) l5 middle l6 middle := by
++      (clearedWord slot word) (CC.PTree.gss ..) value tagStored) (.refl _) rfl
++  have s7 : Runs ge function e (command slot 6) l5 middle l6 middle := by
+     intro cont
+     exact (readPointer_step ge function e l5 middle cont slot binding pointerBlock pointerOffset
+       bindings values binding5 keptPointer).sound
+-  have s8 : Runs ge function e (command slot 8) l6 middle l6 after := by
++  have s8 : Runs ge function e (command slot 7) l6 middle l6 after := by
+     intro cont
+     exact .step _ _ _ _ _ _ (clearPointer_step ge function e l6 middle after cont slot pointerBlock
+       pointerOffset (CC.PTree.gss ..) pointerNonvolatile pointerStored) (.refl _) rfl
+   rw [source]
+   exact loop_run (sequence_run
+-    (loop_run (sequence_run (sequence_run (sequence_run s0 s1) s2)
++    (loop_run (sequence_run (sequence_run s0 s1)
+       (sequence_run s3 (sequence_run s4 (sequence_run s5 s6)))))
+     (sequence_run s7 s8)) k
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
+index 7989668203..fc663ea525 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean
+@@ -60,7 +60,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
+     (boundary : CC.isCallCont k = true) :
+     ∃ trace final, CC.Star (CC.Step2 ge)
+-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
++      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
+         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
+         (writerAllocation ge.genv_cenv caller).1 le memory) trace
+       (.Returnstate .Vundef k final) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
+index 388e3a726d..3b2c519048 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean
+@@ -57,7 +57,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
+     (boundary : CC.isCallCont k = true) :
+     ∃ trace final, CC.Star (CC.Step2 ge)
+-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
++      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
+         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
+         (writerAllocation ge.genv_cenv caller).1 le memory) trace
+       (.Returnstate .Vundef k final) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean
+index 0a3a5dd851..8411019a0e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerCacheAllocation.lean
+@@ -4,7 +4,7 @@ noncomputable section
+ 
+ namespace KProgFormal.ClightRefinement.X86ProducerCacheAllocation
+ 
+-/-- Every slot uses the actual shared volatile tag-word array. -/
++/-- Every slot uses the actual shared numeric tag-word array. -/
+ def tagName (_slot : Fin 6) : CC.Ident :=
+   X86_program_profile_bpf.___x86_stack_value_tagw
+ 
+@@ -30,7 +30,7 @@ private theorem declarations :
+       CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∈
+         X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+     ∀ slot : Fin 6,
+-      (tagName slot, CC.tarray (CC.tvolatile CC.tulong) 1) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
++      (tagName slot, CC.tarray CC.tulong 1) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+       (pointerName slot, CC.tvolatile (CC.tptr CC.tvoid)) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars := by
+   decide +kernel
+ 
+@@ -50,7 +50,7 @@ theorem owned (ce : CC.CompositeEnv) (before : CC.Mem) :
+       some (cache, CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr) ∧
+     (allocation ce before).1.get X86_program_profile_bpf.___x86_inline_bindings =
+       some (binding, CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∧
+-    (∀ slot, (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray (CC.tvolatile CC.tulong) 1) ∧
++    (∀ slot, (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray CC.tulong 1) ∧
+       (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tvolatile (CC.tptr CC.tvoid))) ∧
+     (∀ slot, (places.tag slot).2 = 0 ∧ (places.pointer slot).2 = 0) ∧
+     binding ≠ cache ∧ X86CallFrameComplete.Outside places cache ∧
+@@ -72,7 +72,7 @@ theorem owned (ce : CC.CompositeEnv) (before : CC.Mem) :
+     fun slot => allocated_local_binding allocated declarations.1 (declarations.2.2.2 slot).2
+   let places : X86CallFrameComplete.Places :=
+     ⟨fun _ => (tagBlock, 0), fun slot => (Classical.choose (pointerBindings slot), 0)⟩
+-  have tags (slot : Fin 6) : (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray (CC.tvolatile CC.tulong) 1) :=
++  have tags (slot : Fin 6) : (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray CC.tulong 1) :=
+     tagBinding
+   have pointers (slot : Fin 6) : (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tvolatile (CC.tptr CC.tvoid)) :=
+     Classical.choose_spec (pointerBindings slot)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean
+index 5f0d078e63..ca9e5b346f 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostSource.lean
+@@ -6,7 +6,7 @@ open X86ProducerHeaderSource (producer)
+ 
+ def row (i : Fin 7) : Fin 19 := if i.val = 0 then 8 else ⟨i.val + 1, by omega⟩
+ def storeType (i : Fin 7) : CC.Ty :=
+-  if i.val = 0 then CC.tvolatile CC.tulong else CC.tvolatile (CC.tptr CC.tvoid)
++  if i.val = 0 then CC.tulong else CC.tvolatile (CC.tptr CC.tvoid)
+ def address (i : Fin 7) : CC.Expr :=
+   if i.val = 0 then .Eaddrof
+     (.Ederef (.Ebinop .Oadd
+@@ -15,8 +15,14 @@ def address (i : Fin 7) : CC.Expr :=
+   else .Eaddrof
+     (.Evar (X86ProducerHeaderSource.localName (row i)) (X86ProducerHeaderSource.localType (row i)))
+     (CC.tptr (storeType i))
+-def assignment (i : Fin 7) : CC.Stmt := .Sbuiltin none (.EF_vstore .Mint64)
+-  [CC.tptr (storeType i), storeType i] [address i, .Econst_int 0 CC.tint]
++def assignment (i : Fin 7) : CC.Stmt :=
++  if i.val = 0 then .Sassign
++    (.Ederef (.Ebinop .Oadd
++      (.Evar (X86ProducerHeaderSource.localName (row i)) (X86ProducerHeaderSource.localType (row i)))
++      (.Econst_int 0 CC.tint) (CC.tptr (storeType i))) (storeType i))
++    (.Econst_int 0 CC.tint)
++  else .Sbuiltin none (.EF_vstore .Mint64)
++    [CC.tptr (storeType i), storeType i] [address i, .Econst_int 0 CC.tint]
+ def chunk (_i : Fin 7) : CC.Chunk := .Mint64
+ def value (_i : Fin 7) : CC.Val := .Vlong 0
+ 
+@@ -45,7 +51,7 @@ def finalTemps (le : CC.TempEnv) : CC.TempEnv :=
+     X86_program_profile_bpf.___x86_sim_helper_ctx (.Vlong 0)).set
+     X86_program_profile_bpf.___x86_sim_helper_abi_base (.Vlong 0)
+ 
+-/-- The shared tag word and six pointers retain their original volatile stores. -/
++/-- The shared tag word uses its ordinary assignment and the six pointers retain their volatile stores. -/
+ theorem source_ghosts : ghostStart = (List.ofFn assignment).foldr CC.Stmt.Ssequence afterGhosts := by rfl
+ 
+ /-- The genuine two context-temporary assignments precede the ghost writes. -/
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostStore.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostStore.lean
+index bad4ca3eee..eb7370102a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostStore.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerGhostStore.lean
+@@ -82,7 +82,7 @@ private theorem address_eval (before memory : CC.Mem) (le : CC.TempEnv)
+   by_cases zero : i.val = 0
+   · simp only [address, zero, ite_true, CC.doEvalExpr, CC.doEvalLvalue,
+       CC.lvalOfVar, (locals i).binding]
+-    have ty : localType (row i) = CC.tarray (CC.tvolatile CC.tulong) 1 := by
++    have ty : localType (row i) = CC.tarray CC.tulong 1 := by
+       simp only [row, zero, ite_true]
+       rfl
+     simp only [ty, CC.doDerefLoc, CC.accessMode]
+@@ -96,7 +96,7 @@ or independent block-disjointness premise is supplied. -/
+ theorem local_bindings (before : CC.Mem) : Nonempty (Locals before) :=
+   ⟨fun i => Classical.choice (X86ProducerHeaderLocals.source_local ge.genv_cenv before (row i))⟩
+ 
+-/-- Each genuine volatile tag-word/null-pointer store is constructed from the same
++/-- Each genuine tag-word/null-pointer store is constructed from the same
+ allocated local rights, with exact readback, name-derived other-ghost frame,
+ all other blocks, caller frame, permissions and frontier. -/
+ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : CC.Stmt)
+@@ -131,20 +131,45 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
+   have assigned : CC.Step2 ge
+       (.State producer (assignment i) (.Kseq rest k) (allocation ge.genv_cenv before).1 le memory) CC.E0
+       (.State producer .Sskip (.Kseq rest k) (allocation ge.genv_cenv before).1 le after) := by
+-    unfold assignment
+-    apply CC.Step.builtin (vargs := [.Vptr (locals i).block 0, .Vlong 0]) (vres := .Vundef)
+-    · apply CC.doEvalExprlist_sound
+-      simp only [CC.doEvalExprlist, address_eval before memory le locals i, CC.doEvalExpr]
+-      have addressType : CC.typeof (address i) = CC.tptr (storeType i) := by
+-        unfold address
+-        split <;> rfl
+-      have ty : ∀ i : Fin 7, CC.Cop.semCast (.Vint 0) CC.tint (storeType i) memory = some (.Vlong 0) := by
+-        intro j
+-        by_cases zero : j.val = 0 <;> simp only [storeType, zero, ite_true, ite_false] <;> rfl
+-      rw [addressType]
+-      simp only [CC.typeof, ty]
+-      rfl
+-    · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _ (.nonvol _ _ _ _ _ _ (nonvolatile _) stored)
++    by_cases zero : i.val = 0
++    · have index : i = 0 := Fin.ext zero
++      subst i
++      apply CC.doStep_sound
++      have bound := (locals 0).binding
++      change (allocation ge.genv_cenv before).1.get X86_program_profile_bpf.___x86_stack_value_tagw =
++        some ((locals 0).block,CC.tarray CC.tulong 1) at bound
++      change CC.doStep ge (.State producer
++        (.Sassign (.Ederef (.Ebinop .Oadd
++          (.Evar X86_program_profile_bpf.___x86_stack_value_tagw (CC.tarray CC.tulong 1))
++          (.Econst_int 0 CC.tint) (CC.tptr CC.tulong)) CC.tulong)
++          (.Econst_int 0 CC.tint)) (.Kseq rest k) (allocation ge.genv_cenv before).1 le memory) = _
++      simp only [CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,bound,
++        CC.doDerefLoc,CC.doAssignLoc,CC.accessMode,CC.typeof,CC.Cop.semBinaryOperation,
++        CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
++        CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntLong,CC.tarray,CC.tulong,
++        CC.tint,CC.tptr,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Mem.storev,
++        CC.sizeof,CC.Archi.ptr64,ite_true,ite_false]
++      change (match CC.Mem.store .Mint64 memory (locals 0).block 0 (.Vlong 0) with
++        | some m => some (CC.E0,CC.State.State producer .Sskip (.Kseq rest k)
++            (allocation ge.genv_cenv before).1 le m)
++        | none => none) = _
++      simp only [chunk,value] at stored
++      rw [stored]
++    ·
++      simp only [assignment,zero,ite_false]
++      apply CC.Step.builtin (vargs := [.Vptr (locals i).block 0, .Vlong 0]) (vres := .Vundef)
++      · apply CC.doEvalExprlist_sound
++        simp only [CC.doEvalExprlist, address_eval before memory le locals i, CC.doEvalExpr]
++        have addressType : CC.typeof (address i) = CC.tptr (storeType i) := by
++          unfold address
++          split <;> rfl
++        have ty : ∀ i : Fin 7, CC.Cop.semCast (.Vint 0) CC.tint (storeType i) memory = some (.Vlong 0) := by
++          intro j
++          by_cases zero : j.val = 0 <;> simp only [storeType, zero, ite_true, ite_false] <;> rfl
++        rw [addressType]
++        simp only [CC.typeof, ty]
++        rfl
++      · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _ (.nonvol _ _ _ _ _ _ (nonvolatile _) stored)
+   refine ⟨after, ?_, stored, ?_, ?_, ?_, FrameBelow.store (locals i).fresh stored,
+     CC.Mem.store_access stored, CC.Mem.store_nextblock stored⟩
+   · exact .step _ _ _ _ _ _ (CC.doStep_sound ge _ _ _ rfl)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderRhs.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderRhs.lean
+index c1d1cc43b3..cf970ef9bd 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderRhs.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderRhs.lean
+@@ -6,7 +6,7 @@ open X86ProducerCacheAllocation (allocation)
+ 
+ /-- Every actual initializer RHS evaluates to the address of the corresponding
+ allocated source object. The first row uses the real GPR-union array field;
+-row eight decays the volatile shared tag-word array. -/
++row eight decays the numeric shared tag-word array. -/
+ theorem rhs_pointer (ge : CC.CGenv) (before memory : CC.Mem) (le : CC.TempEnv)
+     (i : Fin 19) (source : SourceLocal ge.genv_cenv before i)
+     (registers : CC.Composite)
+@@ -39,10 +39,10 @@ theorem rhs_pointer (ge : CC.CGenv) (before memory : CC.Mem) (le : CC.TempEnv)
+       subst i
+       have bound := source.binding
+       change (allocation ge.genv_cenv before).1.get X86_program_profile_bpf.___x86_stack_value_tagw =
+-        some (source.block, CC.tarray (CC.tvolatile CC.tulong) 1) at bound
++        some (source.block, CC.tarray CC.tulong 1) at bound
+       change CC.doEvalExpr ge (allocation ge.genv_cenv before).1 le memory
+         (.Evar X86_program_profile_bpf.___x86_stack_value_tagw
+-          (CC.tarray (CC.tvolatile CC.tulong) 1)) = _
++          (CC.tarray CC.tulong 1)) = _
+       simp only [CC.doEvalExpr, CC.lvalOfVar, bound, CC.doDerefLoc, CC.accessMode, CC.tarray]
+       rfl
+     · simp only [rhs, nonzero, tagWord, ite_false, CC.doEvalExpr, CC.doEvalLvalue,
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderSource.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderSource.lean
+index afb8d9f9d1..40e42a286e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderSource.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderSource.lean
+@@ -22,12 +22,12 @@ noncomputable def localType (i : Fin 19) : CC.Ty :=
+   if i.val = 0 then .Tunion X86_program_profile_bpf._x86_sim_register_cells CC.noattr
+   else if i.val = 1 then .Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr
+   else if i.val < 8 then CC.tvolatile (CC.tptr CC.tvoid)
+-  else if i.val = 8 then CC.tarray (CC.tvolatile CC.tulong) 1
++  else if i.val = 8 then CC.tarray CC.tulong 1
+   else if i.val = 9 ∨ 16 ≤ i.val then CC.tulong else CC.tuchar
+ 
+ noncomputable def pointerType (i : Fin 19) : CC.Ty :=
+   if i.val = 0 then CC.tptr (.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)
+-  else if i.val = 8 then CC.tptr (CC.tvolatile CC.tulong)
++  else if i.val = 8 then CC.tptr CC.tulong
+   else CC.tptr (localType i)
+ 
+ noncomputable def fieldName (i : Fin 19) : CC.Ident :=
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean
+index be30201a4f..f51749f058 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean
+@@ -12,7 +12,7 @@ def ghosts {ce : CC.CompositeEnv} {before : CC.Mem}
+   ⟨fun slot => ((sources (tagRow slot)).block, 0), fun slot => ((sources (pointerRow slot)).block, 0)⟩
+ 
+ private theorem row_types : ∀ slot : Fin 6,
+-    localType (tagRow slot) = CC.tarray (CC.tvolatile CC.tulong) 1 ∧
++    localType (tagRow slot) = CC.tarray CC.tulong 1 ∧
+     localType (pointerRow slot) = CC.tvolatile (CC.tptr CC.tvoid) := by decide +kernel
+ private theorem source_names : ∀ slot : Fin 6,
+     localName (tagRow slot) ≠ localName (pointerRow slot) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean
+index 839538a6b7..280f71e324 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteComplete.lean
+@@ -117,7 +117,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (separate : binding ≠ stack) (available : Available ge binding stack base)
+     (view : View memory binding stack base) (core : Core le binding slot old next) :
+     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
+-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory) trace
++      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le memory) trace
+       (.State function .Sskip k e finalTemps after) ∧
+     View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps 8 ∧
+     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after := by
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean
+index 912ab55944..5508a5dc80 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ReleaseByteCompleteFrame.lean
+@@ -130,7 +130,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+     (separate : binding ≠ stack) (available : PreservingInputs ge binding stack base next)
+     (view : View memory binding stack base) (core : Core le binding slot old next) :
+     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
+-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory) trace
++      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le memory) trace
+       (.State function .Sskip k e finalTemps after) ∧
+     View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps 8 ∧
+     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after ∧ AboveFrame stack base next memory after := by
