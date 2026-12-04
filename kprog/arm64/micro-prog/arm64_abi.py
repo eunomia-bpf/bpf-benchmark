@@ -154,6 +154,10 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     def remember_write(location, width):
         if stack_accesses is None or location is False or width < 32:
             return
+        # Dynamic low-word stores retain architectural bytes without a
+        # representative. Only constant stack indexes produce this tag in B.
+        if width == 32 and location is None:
+            return
         # An unknown read only needs representatives that a full write can
         # produce. Include aligned words inside unaligned private copies too.
         destinations = location.offsets if isinstance(location, PointerAlternatives) else {location}

@@ -215,7 +215,7 @@ static volatile union {
             (VALUE) = (__u32)(VALUE); \
         } } } while (0)
 #define ARM64_SIM_L_STACK_SCALAR32_WRITE(INDEX, WIDTH, VALUE) \
-    do { if ((WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0) { \
+    do { if (__builtin_constant_p(INDEX) && (WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0) { \
         ARM64_SIM_L_STACK_POINTER_SAVE((INDEX)>>3, (__u32)(VALUE)); \
         ARM64_SIM_L_TAG_SET((INDEX)>>3, ARM64_SIM_STACK_SAVED_SCALAR32); \
     } } while (0)
