@@ -48,3 +48,83 @@ retained comparisons updated
   },
   "controller_stopped_with_pending": false
 }
+{
+  "time": "2026-12-04T04:45:11.489571+00:00",
+  "task": "xcensus18",
+  "source_commit": "252f7ed9822c22cf9d1bf84ffff1127d948164e3",
+  "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+  "complete": true,
+  "generated_requests": 385,
+  "generation_source_identity_checked": true,
+  "one_load_claim_protocol": true,
+  "processes": {
+    "generation.pid": {
+      "pid": 3353533,
+      "state": "exited",
+      "active": false
+    },
+    "generation-worker.pid": {
+      "pid": 3353539,
+      "state": "exited",
+      "active": false
+    },
+    "controller.pid": {
+      "pid": 3520167,
+      "state": "exited",
+      "active": false
+    },
+    "finish.pid": {
+      "pid": 3520168,
+      "state": "S",
+      "active": true
+    },
+    "guest-launch.pid": {
+      "pid": 3523401,
+      "state": "exited",
+      "active": false
+    }
+  },
+  "expected_finish": "2026-12-04T05:15:00Z (load continuation scheduling estimate; load worktree expires around 07:41Z)",
+  "raw": "/workspaces/kprog-raw/xcensus18",
+  "counts": {
+    "total": 385,
+    "before_landed_accepted": 234,
+    "accepted": 225,
+    "refused": 158,
+    "losses": 10,
+    "generation-error": 2,
+    "gains": 1
+  },
+  "controller_stopped_with_pending": false
+}
+ .../20261204T0137Z-fixed-master/README.md          |  18 +-
+ .../20261204T0137Z-fixed-master/audit.json         |  26 +-
+ .../20261204T0137Z-fixed-master/contexts.jsonl.gz  | Bin 25832 -> 26006 bytes
+ .../20261204T0137Z-fixed-master/continuation.log   |   3 +
+ .../20261204T0137Z-fixed-master/continue-load.sh   |   5 +
+ .../20261204T0137Z-fixed-master/controller-end.txt |   1 +
+ .../controller-initial.pid                         |   1 +
+ .../20261204T0137Z-fixed-master/counts.tsv         |  14 +-
+ .../20261204T0137Z-fixed-master/decisions.jsonl.gz | Bin 91322 -> 130700 bytes
+ .../20261204T0137Z-fixed-master/file-sha256.tsv    |  43 +-
+ .../finalization-end.txt                           |   1 +
+ .../finish-continuation.log                        |  50 ++
+ .../20261204T0137Z-fixed-master/finish-initial.pid |   1 +
+ .../20261204T0137Z-fixed-master/finish.sh          |   2 +-
+ .../generation-error-causes.json                   |  64 +++
+ .../inner-shapes.jsonl.gz                          | Bin 2912 -> 2912 bytes
+ .../load-attempts.jsonl                            | 184 +++++++
+ .../load-tools-20261204T044334Z.json               |  21 +
+ .../20261204T0137Z-fixed-master/load.py            |   2 +-
+ .../20261204T0137Z-fixed-master/pending.tsv        | 274 -----------
+ .../20261204T0137Z-fixed-master/processes.json     |   9 +-
+ .../20261204T0137Z-fixed-master/report.py          |   7 +-
+ .../20261204T0137Z-fixed-master/result.md          |  18 +-
+ .../20261204T0137Z-fixed-master/transitions.tsv    |  10 +
+ .../20261204T0137Z-fixed-master/verdicts.tsv       | 548 ++++++++++-----------
+ .../vindex-operations.jsonl                        | 546 ++++++++++++++++++++
+ .../vlog-20261204T044334Z.tsv                      | 184 +++++++
+ .../20261204T0137Z-fixed-master/vlog-summary.tsv   | 185 +++++++
+ .../worktree-cleanup.log                           |   2 +
+ 29 files changed, 1613 insertions(+), 606 deletions(-)
+commit.sh: pushed 44bd04dd9652892ea132ede5f85f167dd2d20474
