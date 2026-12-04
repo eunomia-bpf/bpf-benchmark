@@ -645,6 +645,63 @@ theorem tail_tag_body_execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   have written := tail_tag_store e l4 memory after k block tailTagWord (CC.PTree.gss ..) payload stored
   exact ⟨after, stored, ((enteredBody.trans normalized).trans address).trans written⟩
 
+noncomputable def tailSlotFive : CC.Stmt := by
+  run_tac do
+    let mut term ← Lean.Elab.Term.elabTerm (← `(tailPointerStores)) none
+    for _ in [:5] do
+      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do
+        throwError "original PUSH pointer-store sequence changed"
+      term := node.getAppArgs[1]!
+    Lean.Elab.Tactic.closeMainGoal `actual_push_slot_five term
+
+private noncomputable def tailSlotCondition (slot : Int) : CC.Expr :=
+  .Ebinop .Oeq (.Etempvar X86_program_profile_bpf.___x86_sv_at CC.tulong)
+    (.Ebinop .Omul (.Ecast (.Econst_int (CC.Integers.Int.repr slot) CC.tint) CC.tulong)
+      (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tulong) CC.tint
+
+private theorem skip_slot (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (condition : CC.Expr) (typed : CC.typeof condition = CC.tint) (body rest : CC.Stmt)
+    (test : CC.doEvalExpr ge e le memory condition = some (.Vint 0)) :
+    InternalRun ge 6
+      (.State handler (.Ssequence (.Sloop (.Sifthenelse condition body .Sskip) .Sbreak) rest) k e le memory)
+      (.State handler rest k e le memory) := by
+  refine .step trivial (CC.doStep_sound ge _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound ge _ _ _ rfl) ?_
+  refine .step (mid := .State handler .Sskip
+    (.Kloop1 (.Sifthenelse condition body .Sskip) .Sbreak (.Kseq rest k)) e le memory)
+    trivial (CC.doStep_sound ge _ _ _ ?_) ?_
+  . simp only [CC.doStep,test,typed]
+    rfl
+  refine .step trivial (CC.doStep_sound ge _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound ge _ _ _ rfl) ?_
+  exact .step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)
+
+theorem tail_skip_pointer_slots (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (index : le.get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64))) :
+    InternalRun ge 30 (.State handler tailPointerStores k e le memory)
+      (.State handler tailSlotFive k e le memory) := by
+  have test0 : CC.doEvalExpr ge e le memory (tailSlotCondition 0) = some (.Vint 0) := by
+    simp only [tailSlotCondition,CC.doEvalExpr,index]
+    rfl
+  have test1 : CC.doEvalExpr ge e le memory (tailSlotCondition 1) = some (.Vint 0) := by
+    simp only [tailSlotCondition,CC.doEvalExpr,index]
+    rfl
+  have test2 : CC.doEvalExpr ge e le memory (tailSlotCondition 2) = some (.Vint 0) := by
+    simp only [tailSlotCondition,CC.doEvalExpr,index]
+    rfl
+  have test3 : CC.doEvalExpr ge e le memory (tailSlotCondition 3) = some (.Vint 0) := by
+    simp only [tailSlotCondition,CC.doEvalExpr,index]
+    rfl
+  have test4 : CC.doEvalExpr ge e le memory (tailSlotCondition 4) = some (.Vint 0) := by
+    simp only [tailSlotCondition,CC.doEvalExpr,index]
+    rfl
+  refine (skip_slot e le memory k (tailSlotCondition 0) rfl _ _ test0).trans (m := 24) ?_
+  refine (skip_slot e le memory k (tailSlotCondition 1) rfl _ _ test1).trans (m := 18) ?_
+  refine (skip_slot e le memory k (tailSlotCondition 2) rfl _ _ test2).trans (m := 12) ?_
+  refine (skip_slot e le memory k (tailSlotCondition 3) rfl _ _ test3).trans (m := 6) ?_
+  exact skip_slot e le memory k (tailSlotCondition 4) rfl _ _ test4
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
