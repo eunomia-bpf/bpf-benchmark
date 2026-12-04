@@ -172,8 +172,9 @@ static volatile union {
 #ifndef ARM64_SIM_STACK_POINTER_TYPE
 #define ARM64_SIM_STACK_POINTER_TYPE(I) __u64
 #endif
-/* The matching store writes a representative before setting its tag. */
-#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) ARM64_SIM_STACK_POINTER_TYPE(I) ARM64_SIM_L_STACK_POINTER_NAME(I);
+/* Untagged cells are unobservable. Define their initial representative so
+ * merged live ranges can be spilled before the matching tag is tested. */
+#define ARM64_SIM_L_STACK_POINTER_DECLARE(I) ARM64_SIM_STACK_POINTER_TYPE(I) ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
 #define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
     if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
