@@ -1,0 +1,396 @@
+diff --git a/kprog/arm64/micro-prog/arm64_abi.py b/kprog/arm64/micro-prog/arm64_abi.py
+index 684b1686e1..75b192dc70 100644
+--- a/kprog/arm64/micro-prog/arm64_abi.py
++++ b/kprog/arm64/micro-prog/arm64_abi.py
+@@ -103,6 +103,10 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+ 
+     by_addr = {i.addr: i for i in insns}
+     following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
++    entries = {value for choices in targets.values() for kind, value in choices if kind == 'code'}
++    for i in insns:
++        if i.mnemonic == 'b' or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz','cbnz','tbz','tbnz'}:
++            if not i.reloc_symbol: entries.add(decode.branch_target(i.operands[-1]))
+     bits, aliases = [0] * 64, [None] * 64
+     for register in [0, 30, 31]: bits[register] = FULL
+     aliases[0], aliases[30], aliases[31] = False, False, 0
+@@ -115,10 +119,13 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+     payload_slots = set()
+     layout_unknown = False
+     copy_reads = []
++    representative_writes = set()
++    unknown_read_words = {}
++    known_read_words = {}
+     active = None
+     definitions = set()
+ 
+-    def remember_read(location, width):
++    def remember_read(location, width, bounds=None):
+         if stack_reads is None or location is False or width < 64:
+             return
+         if isinstance(location, PointerAlternatives):
+@@ -126,10 +133,17 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+                 remember_read(offset, width)
+         elif location is None:
+             stack_reads.add(None)
++            # Whole saved words retain a representative until an overlapping
++            # store or complete helper write removes their provenance.
++            unknown_read_words.setdefault(active, set()).update(
++                p for p in incoming.pointers if p % 8 == 0 and
++                any(incoming.opaque.get(p+j, 255) for j in range(8)) and
++                (bounds is None or bounds[0] <= p <= bounds[1]))
+             if stack_accesses is not None:
+                 stack_accesses[active]["reads"].add(None)
+         elif location % 8 == 0:
+             words = set(range(location, location + width // 8, 8))
++            known_read_words.setdefault(active, set()).update(words & incoming.pointers.keys())
+             stack_reads.update(words)
+             if stack_accesses is not None:
+                 stack_accesses[active]["reads"].update(words)
+@@ -137,6 +151,15 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+     def remember_write(location, width):
+         if stack_accesses is None or location is False or width < 64:
+             return
++        # An unknown read only needs representatives that a full write can
++        # produce. Include aligned words inside unaligned private copies too.
++        destinations = location.offsets if isinstance(location, PointerAlternatives) else {location}
++        for destination in destinations:
++            if destination is None:
++                representative_writes.add(None)
++            elif type(destination) is int:
++                representative_writes.update(range((destination+7)//8*8,
++                                                   (destination+width//8)//8*8, 8))
+         if isinstance(location, PointerAlternatives):
+             words = {p + i for p in location.offsets if p % 8 == 0
+                      for i in range(0, width // 8, 8)}
+@@ -197,7 +220,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+                 pointer = None if isinstance(incoming.aliases[register], PointerAlternatives) and constant is None else False
+             aliases[register] = pointer if width == 64 else False
+             constants[register] = constant & ((1 << width)-1) if constant is not None else None
+-            maxima[register] = constants[register]
++            maxima[register] = constants[register] if constants[register] is not None else (1 << width)-1 if width < 64 else None
+             ghost[register] = (any(incoming.ghost[q[0]] for arg in args[1:] if (q := ri(arg)) and q[0] is not None) if may_payload is None else may_payload) if width == 64 else False
+ 
+         def address(mem):
+@@ -218,7 +241,15 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+             if (type(read_location) is int and width == 64 and
+                     all(opaque.get(read_location+j, 255) == 0 for j in range(8))):
+                 read_location = False
+-            remember_read(read_location, width)
++            bounds = None
++            if read_location is None and raw(mem.index) is not None and mem.mod in {'ARM64_MOD_NONE', 'ARM64_MOD_UXTW'}:
++                origin = incoming.aliases[ri(raw(mem.base))[0]]
++                maximum = incoming.maxima[ri(raw(mem.index))[0]]
++                if mem.mod == 'ARM64_MOD_UXTW':
++                    maximum = min(maximum, 0xffffffff) if maximum is not None else 0xffffffff
++                if type(origin) is int and maximum is not None and maximum << mem.shift < (1 << 32):
++                    bounds = origin, origin + (maximum << mem.shift) + width//8
++            remember_read(read_location, width, bounds)
+             if type(location) is int:
+                 return (sum(opaque.get(location+j, 255) << (8*j) for j in range(width//8)),
+                         pointers.get(location, False) if width == 64 else False)
+@@ -377,6 +408,8 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+             if op == 'orr' and width == 64 and immediate < 16:
+                 pointer = origin | immediate if type(origin) is int else None if isinstance(origin, PointerAlternatives) else origin
+             write(args[0], value, pointer)
++            if op in {'and', 'ands'} and ri(args[0])[0] is not None:
++                maxima[ri(args[0])[0]] = immediate
+             if op in {'ands','bics'}:
+                 # C and V are defined zero; Z needs every result bit, N only MSB.
+                 flags = C | V
+@@ -395,6 +428,11 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+                     source = ri(args[1])
+                     origin = incoming.aliases[source[0]] if source and source[0] is not None else False
+                     delta = decode.parse_shifted_imm(args,2)
++                    maximum = incoming.maxima[source[0]] if source and source[0] is not None else None
++                    width = ri(args[0])[1]
++                    if maximum is not None and delta >= 0 and op in {'add', 'adds'} and maximum + delta < 1 << width:
++                        # Round upwards so induction bounds reach a fixed point quickly.
++                        maxima[ri(args[0])[0]] = (1 << (maximum + delta).bit_length()) - 1
+                     aliases[ri(args[0])[0]] = shifted_pointer(origin, delta if op in {'add','adds'} else -delta) if ri(args[0])[1] == 64 else False
+ 
+         if type(aliases[31]) is int:
+@@ -467,7 +505,10 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+                             if origins and length is None:
+                                 remember_read(None, 64)
+                             elif length is not None:
+-                                copy_reads.extend((addr, origin, origin + length) for origin in origins)
++                                copy_reads.extend((addr, origin, origin + length, {
++                                    p for p in incoming.pointers if p % 8 == 0 and
++                                    any(incoming.opaque.get(p+j, 255) for j in range(8))})
++                                                  for origin in origins)
+                         if source is not False or incoming.ghost[source_arg]:
+                             start = incoming.aliases[effect[0]]
+                             if start is False and incoming.ghost[effect[0]]:
+@@ -546,19 +587,58 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
+                 if kind == 'code': push(context,target,state)
+         elif op == 'b': push(context,decode.branch_target(args[0]),state)
+         else:
++            taken, fallthrough = state, state
++            previous = by_addr.get(addr-4)
++            if addr not in entries and op in {'b.cc', 'b.cs', 'b.ls', 'b.hi'} and previous is not None and previous.mnemonic == 'cmp':
++                lhs, rhs = previous.operands[:2]
++                left = ri(lhs)
++                right = ri(rhs)
++                bound = (decode.parse_shifted_imm(previous.operands, 1) if rhs.startswith('#') else
++                         incoming.maxima[right[0]] if right and right[0] is not None else None)
++                if (left and left[0] is not None and bound is not None and
++                        (left[1] == 64 or incoming.maxima[left[0]] is not None and incoming.maxima[left[0]] < 1 << 32)):
++                    limit = bound - (op in {'b.cc', 'b.cs'})
++                    values = list(state.maxima)
++                    old = values[left[0]]
++                    values[left[0]] = min(old, max(0, limit)) if old is not None else max(0, limit)
++                    # For ADD Wtmp,Windex,#n; CMP Wtmp,Wbound, retain
++                    # the full index bound only when the addition cannot wrap.
++                    step = by_addr.get(addr-8)
++                    if (step is not None and step.mnemonic == 'add' and step.operands[0] == lhs
++                            and previous.addr not in entries and lhs.startswith('w') and step.operands[1] != lhs
++                            and step.operands[2].startswith('#')
++                            and op in {'b.ls', 'b.hi'}):
++                        source = ri(step.operands[1])
++                        delta = decode.parse_shifted_imm(step.operands, 2)
++                        maximum = incoming.maxima[source[0]] if source and source[0] is not None else None
++                        if maximum is not None and delta >= 0 and maximum + delta < 1 << 32:
++                            values[source[0]] = min(maximum, max(0, bound-delta))
++                    refined = State(state.defined,state.aliases,state.flags,state.opaque,state.pointers,
++                                    state.constants,state.ghost,state.ghost_memory,tuple(values))
++                    if op in {'b.cc', 'b.ls'}: taken = refined
++                    else: fallthrough = refined
+             if op.startswith('b.') or op in {'cbz','cbnz','tbz','tbnz'}:
+-                push(context,decode.branch_target(args[-1]),state)
+-            push(context,next_pc,state)
++                push(context,decode.branch_target(args[-1]),taken)
++            push(context,next_pc,fallthrough)
+         if stack_accesses is not None:
+             record = stack_accesses[active]
+             record['kills'] = definitions if 'kills' not in record else record['kills'] & definitions
+     if stack_reads is not None:
+-        for pc, start, end in copy_reads:
+-            words = {position for position in set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
++        for pc, start, end, available in copy_reads:
++            words = {position for position in (set(range((stack_min // 8) * 8, stack_max + 8, 8)) | payload_slots
++                                      if layout_unknown or None in representative_writes else available)
+                      if start <= position and position + 8 <= end}
++            known_read_words.setdefault(pc, set()).update(words)
+             stack_reads.update(words)
+             if stack_accesses is not None:
+                 stack_accesses[pc]['reads'].update(words)
+     if source_states is not None:
+         source_states.update(states)
++    if stack_reads is not None and stack_accesses is not None and None not in representative_writes and not layout_unknown:
++        # A fixed read after an overlapping or helper write uses architectural
++        # bytes. Only still-saved complete words need auxiliary storage.
++        stack_reads.clear()
++        for pc, access in stack_accesses.items():
++            access["reads"] = known_read_words.get(pc, set()) | unknown_read_words.get(pc, set())
++            stack_reads.update(access["reads"])
+     return stack_min, stack_max, None if layout_unknown else sorted(payload_slots)
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 7602b62e29..5dc3503895 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -701,7 +701,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
+         read_offsets = {i * 8 - stack_bias for i in range((stack_bytes + 7) // 8)
+                         if None in stack_reads or i * 8 - stack_bias in stack_reads}
+-        cells = color_stack_words(stack_accesses, read_offsets)
++        stack_live_after = {}
++        cells = color_stack_words(stack_accesses, read_offsets, stack_live_after)
+         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
+                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
+                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
+@@ -809,18 +810,32 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+         for index, insn in enumerate(insns):
+             if insn.addr in fused:
+                 continue
++            start, already_fused = len(lines), set(fused)
+             lines.append(f"{label(insn.addr)}:")
+-            if ranges.append_access_range(lines, index, fused):
+-                continue
+-            if append_bounded_copy(lines, index, fused, isa=sys.modules[__name__],
+-                                   insns=insns, incoming=incoming,
+-                                   headlen_incoming=headlen_incoming, all_addrs=all_addrs):
+-                continue
+-            if ranges.append_compare_range(lines, index, fused):
+-                continue
+-            calls.append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
+-                        targets_by_addr.get(insn.addr),
+-                        rodata_idents, reloc_idents)
++            if not (ranges.append_access_range(lines, index, fused) or
++                    append_bounded_copy(lines, index, fused, isa=sys.modules[__name__],
++                                        insns=insns, incoming=incoming,
++                                        headlen_incoming=headlen_incoming, all_addrs=all_addrs) or
++                    ranges.append_compare_range(lines, index, fused)):
++                calls.append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
++                                  targets_by_addr.get(insn.addr),
++                                  rodata_idents, reloc_idents)
++            if uses_stack:
++                # Keep auxiliary stores only for values used by this operation or its successors.
++                covered = {insn.addr} | (fused - already_fused)
++                reads = set().union(*(stack_accesses.get(pc, dict(reads={None}))['reads']
++                                      for pc in covered))
++                live_reads = read_offsets if None in reads else reads
++                writes = set().union(*((stack_live_after.get(pc, read_offsets) | live_reads) &
++                    (read_offsets if None in (at := stack_accesses.get(pc, dict(writes={None}))['writes']) else at)
++                    for pc in covered))
++                bindings = []
++                for operation, offsets in [('READ', reads), ('WRITE', writes)]:
++                    binding = f"ARM64_SIM_STACK_POINTER_{operation}_BINDINGS"
++                    selected = " ".join(f"M({(off + stack_bias) // 8},{cell})"
++                                        for off, cell in cells.items() if None in offsets or off in offsets)
++                    bindings.extend([f"#undef {binding}", f"#define {binding}(M) " + selected])
++                lines[start:start] = bindings
+     if linked_exit:
+         lines.extend([
+             "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, ARM64_SIM_L_READ_REG(ARM64_X7), ARM64_WIDTH_64);",
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 3cab8c3d90..8d731830ef 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -166,8 +166,14 @@ static volatile union {
+ #define ARM64_SIM_L_STACK_POINTER_READ_AT(I, CELL) \
+     if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(CELL);
+ #ifdef ARM64_SIM_STACK_POINTER_BINDINGS
+-#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_SAVE_AT)
+-#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_BINDINGS(ARM64_SIM_L_STACK_POINTER_READ_AT)
++#ifndef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS
++#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ARM64_SIM_STACK_POINTER_BINDINGS(M)
++#endif
++#define ARM64_SIM_L_STACK_POINTER_SAVES() ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(ARM64_SIM_L_STACK_POINTER_SAVE_AT)
++#ifndef ARM64_SIM_STACK_POINTER_READ_BINDINGS
++#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ARM64_SIM_STACK_POINTER_BINDINGS(M)
++#endif
++#define ARM64_SIM_L_STACK_POINTER_READS() ARM64_SIM_STACK_POINTER_READ_BINDINGS(ARM64_SIM_L_STACK_POINTER_READ_AT)
+ #else
+ #define ARM64_SIM_L_STACK_POINTER_SAVE_ONE(I) ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, I)
+ #define ARM64_SIM_L_STACK_POINTER_READ_ONE(I) ARM64_SIM_L_STACK_POINTER_READ_AT(I, I)
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index c04b98b429..6ee9f52267 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -234,7 +234,7 @@ def compact_mir_debug(text):
+                    else remap(line) + '\n' for line in text.splitlines())
+ 
+ 
+-def color_stack_words(accesses, words):
++def color_stack_words(accesses, words, live_after=None):
+     """Share auxiliary cells only when their native values cannot overlap.
+ 
+     Each possible write conflicts with every value live across that write and
+@@ -271,6 +271,9 @@ def color_stack_words(accesses, words):
+             for parent in parents[pc] - queued:
+                 queue.append(parent)
+                 queued.add(parent)
++    if live_after is not None:
++        live_after.update({pc: {word for word in words if live & bits[word]}
++                           for pc, live in after.items()})
+     neighbors = [0] * len(words)
+     def connect(left, right):
+         while left:
+@@ -623,6 +626,97 @@ def prefer_loop_exit_fallthrough(document):
+         b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n', changes
+ 
+ 
++def reuse_frame_storage(document):
++    """Reuse direct private frame cells across disjoint machine lifetimes."""
++    head, body = document.split('body:             |', 1)
++    declarations = {int(m[1]): m[0] for m in re.finditer(
++        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [48], alignment: [48],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n',head,re.M)}
++    access = re.compile(r'\s*(?:(?:(?:STD|STW32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm) -?\d+), %stack\.(\d+), 0|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32) %stack\.(\d+), 0)(?:, debug-location !\d+)?(?: :: .*)?')
++    eligible = set(declarations)
++    observed = set()
++    sizes={slot:int(re.search(r'size: (\d+)',declaration)[1]) for slot,declaration in declarations.items()}
++    for line in body.splitlines():
++        refs = set(map(int,re.findall(r'%stack\.(\d+)',line)))
++        if not refs:continue
++        match = access.fullmatch(line)
++        if match and all(sizes.get(slot, 0) >= (8 if re.search(r'\b(?:STD|STD_imm|LDD)\b',line) else 4) for slot in refs):observed |= refs
++        else:eligible -= refs
++    slots = sorted(eligible & observed)
++    if len(slots)<2:return document,[]
++    bits={slot:1<<i for i,slot in enumerate(slots)}
++    blocks=machine_blocks(body)
++    effects={};uses={};kills={};parents={n:set() for n in blocks}
++    for number,b in blocks.items():
++        sequence=[];read=written=0
++        for line in b['lines']:
++            match=access.fullmatch(line)
++            if not match:continue
++            slot=int(match[1] or match[2]);bit=bits.get(slot,0)
++            if not bit:continue
++            store=match[1] is not None
++            full = store and (sizes[slot]==4 or line.lstrip().startswith(('STD ','STD_imm ')))
++            sequence.append((store,full,bit))
++            if full:written|=bit
++            elif not store:read|=bit & ~written
++        effects[number]=sequence;uses[number]=read;kills[number]=written
++        for target in b['successors']:parents[target].add(number)
++    before=dict.fromkeys(blocks,0);after=dict(before);queue=deque(blocks);queued=set(queue)
++    while queue:
++        number=queue.popleft();queued.remove(number)
++        live=0
++        for target in blocks[number]['successors']:live|=before[target]
++        after[number]=live;incoming=uses[number]|(live & ~kills[number])
++        if incoming!=before[number]:
++            before[number]=incoming
++            for parent in parents[number]-queued:queue.append(parent);queued.add(parent)
++    neighbors=[0]*len(slots)
++    def connect(bit,others):
++        others &= ~bit;neighbors[bit.bit_length()-1]|=others
++        while others:
++            other=others & -others;others-=other
++            neighbors[other.bit_length()-1]|=bit
++    for number,sequence in effects.items():
++        live=after[number]
++        for store,full,bit in reversed(sequence):
++            connect(bit,live)
++            live=(live & ~bit) if full else live if store else (live|bit)
++    # A read without a full reaching definition keeps its original private slot.
++    full_mask=(1<<len(slots))-1
++    initialized=dict.fromkeys(blocks,full_mask)
++    queue=deque(blocks);queued=set(queue)
++    entry=next(iter(blocks))
++    while queue:
++        number=queue.popleft();queued.remove(number)
++        incoming=full_mask if parents[number] and number!=entry else 0
++        for parent in parents[number]:incoming &= initialized[parent]
++        outgoing=incoming|kills[number]
++        if outgoing!=initialized[number]:
++            initialized[number]=outgoing
++            for target in set(blocks[number]['successors'])-queued:queue.append(target);queued.add(target)
++    unknown=0
++    for number,sequence in effects.items():
++        current=full_mask if parents[number] and number!=entry else 0
++        for parent in parents[number]:current &= initialized[parent]
++        for store,full,bit in sequence:
++            if full:current|=bit
++            elif not store and not current & bit:unknown|=bit
++    while unknown:
++        bit=unknown & -unknown;unknown-=bit;connect(bit,full_mask)
++    colors={}
++    for i in sorted(range(len(slots)),key=lambda i:(-neighbors[i].bit_count(),i)):
++        unavailable={colors[j] for j in colors if neighbors[i] & (1<<j)}
++        color=0
++        while color in unavailable:color+=1
++        colors[i]=color
++    representatives={};mapping={}
++    for i in sorted(range(len(slots)), key=lambda i:-sizes[slots[i]]):
++        slot=slots[i];mapping[slot]=representatives.setdefault(colors[i],slot)
++    changed=[dict(slot=slot,storage=target) for slot,target in mapping.items() if slot!=target]
++    for change in changed:head=head.replace(declarations[change['slot']],'',1)
++    body=re.sub(r'%stack\.(\d+)',lambda m:'%stack.'+str(mapping.get(int(m[1]),int(m[1]))),body)
++    return head+'body:             |'+body,changed
++
++
+ def automatic(path, normalizations=None):
+     documents = path.read_text().split('\n---\n')
+     records = []
+@@ -673,6 +767,9 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+         for index, document in enumerate(documents):
+             if 'body:             |' not in document:
+                 continue
++            document, reused = reuse_frame_storage(document)
++            if reused:
++                changes.append(dict(document=index, reused_frame_cells=reused))
+             documents[index], layout = prefer_loop_exit_fallthrough(document)
+             if layout:
+                 changes.append(dict(document=index, loop_exit_layout=layout))

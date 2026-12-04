@@ -1,0 +1,8 @@
+64e86609335896e7ac20dc8c690510e59941c22d Continue authorized arm64 frame verification across UTC midnight
+4a9cd46c1ed3faa6de6b2f2af1cc6309985c6d79 Reuse arm64 private frame cells across disjoint lifetimes
+6858c8dbf5c3fd6c16dda933dfe7cfbc1bf1c7bf Save arm64 auxiliary stack values only across live reads
+29f529dccbbc20f6831de039a5de36db33647224 Select arm64 auxiliary representatives at each native read
+ea1159bef1c1811b3de036898f5881bb181d3e2f End fixed-read auxiliary lifetimes at overwritten arm64 saved words
+4fb5255064836c8f2e3107dec6012534d83dcb5a Retain unsigned copy bounds in arm64 auxiliary stack lifetimes
+7e8dae429081d505813cb93c0689cb1765aac331 End unknown-read lifetimes at invalidated arm64 saved words
+f141570eda1fbbb45f944a840dd3f57abe7ff9c8 Limit arm64 unknown-read cells to possible full writes
