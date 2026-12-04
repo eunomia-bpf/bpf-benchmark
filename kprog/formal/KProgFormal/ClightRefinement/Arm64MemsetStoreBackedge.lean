@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetStoreExecution
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetStoreBackedge
 
 open Arm64ProgramEntryAllocation (world)
@@ -55,12 +57,12 @@ private theorem store_source : Arm64MemsetLossSetup.afterStore = .Ssequence root
 private theorem rest_source : rest = .Ssequence read guard := rfl
 private theorem selected_source : selected = .Ssequence init loop := rfl
 private theorem loop_source : loop = .Sloop body increment := rfl
-private theorem body_source : body = .Ssequence Arm64Program.s_kprog_arm64_program_memset_78
-  Arm64Program.s_kprog_arm64_program_memset_100 := rfl
+private theorem body_source : body = .Ssequence Arm64Program.s_kprog_arm64_program_memset_87
+  Arm64Program.s_kprog_arm64_program_memset_108 := rfl
 
 def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body increment (.Kloop1 lossBody .Sbreak k)
 def temps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv :=
-  (((le.set Arm64Program._t'98 (.Vptr sp 0)).set Arm64Program._t'99 (.Vlong 0)).set
+  (((le.set Arm64Program._t'101 (.Vptr sp 0)).set Arm64Program._t'102 (.Vlong 0)).set
     Arm64Program.___a64_loss_i (.Vint 0))
 
 private noncomputable def entryComposite : CC.Composite :=
@@ -85,7 +87,7 @@ private theorem root_step (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (pointer : CC.Mem.load CC.Mptr m entry 40 = some (.Vptr sp 0)) :
     CC.doStep world (.State handler root k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'98 (.Vptr sp 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'101 (.Vptr sp 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.typeconv,CC.removeAttributes,CC.tattr,CC.doDerefLoc,CC.accessMode,
     CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -95,14 +97,14 @@ private theorem root_step (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv) (k : CC.Co
 
 private theorem read_step (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (sp : CC.Block) (observed : CC.Mem.load .Mint64 m sp 0 = some (.Vlong 0)) :
-    CC.doStep world (.State handler read k e (le.set Arm64Program._t'98 (.Vptr sp 0)) m) =
+    CC.doStep world (.State handler read k e (le.set Arm64Program._t'101 (.Vptr sp 0)) m) =
       some (CC.E0,.State handler .Sskip k e
-        ((le.set Arm64Program._t'98 (.Vptr sp 0)).set Arm64Program._t'99 (.Vlong 0)) m) := by
+        ((le.set Arm64Program._t'101 (.Vptr sp 0)).set Arm64Program._t'102 (.Vlong 0)) m) := by
   simp only [read,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.PTree.gss,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tlong,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m sp 0 with
     | some value => some (CC.E0,CC.State.State handler .Sskip k e
-        ((le.set Arm64Program._t'98 (CC.Val.Vptr sp 0)).set Arm64Program._t'99 value) m)
+        ((le.set Arm64Program._t'101 (CC.Val.Vptr sp 0)).set Arm64Program._t'102 value) m)
     | none => none) = _
   rw [observed]
 
@@ -111,14 +113,14 @@ private theorem negative : ∀ i : Fin 16,
 
 private theorem select_loss (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong (Arm64MemsetStoreRoute.lossOffset i)))
-    (hsp : le.get Arm64Program._t'99 = some (.Vlong 0)) :
+    (hsp : le.get Arm64Program._t'102 = some (.Vlong 0)) :
     InternalRun world 8 (.State handler guard (.Kloop1 lossBody .Sbreak k) e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_100 (continuation k) e
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_108 (continuation k) e
         (le.set Arm64Program.___a64_loss_i (.Vint 0)) m) := by
   have neg : CC.Integers.MI.lt (Arm64MemsetStoreRoute.lossOffset i) (0#64) = true := negative i
   apply internalRun_of_steps
   all_goals simp +decide [InternalPath,InternalState,steps,guard,selected_source,loop_source,body_source,init,increment,
-    Arm64Program.s_kprog_arm64_program_memset_78,continuation,CC.doStep,CC.doEvalExpr,hoff,hsp,
+    Arm64Program.s_kprog_arm64_program_memset_87,continuation,CC.doStep,CC.doEvalExpr,hoff,hsp,
     CC.PTree.gss,CC.PTree.gso,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,
     CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.boolVal,CC.Cop.classifyBool,
     CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.typeof,CC.typeconv,CC.removeAttributes,
@@ -138,11 +140,11 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (observed : CC.Mem.load .Mint64 m sp 0 = some (.Vlong 0)) :
     InternalRun world 17
       (.State handler .Sskip (Arm64MemsetStoreRoute.continuation (Arm64MemsetLossSetup.continuation k)) e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_100 (continuation k) e (temps le sp) m) := by
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_108 (continuation k) e (temps le sp) m) := by
   have spRun : InternalRun world 6
       (.State handler Arm64MemsetLossSetup.afterStore (.Kloop1 lossBody .Sbreak k) e le m)
       (.State handler guard (.Kloop1 lossBody .Sbreak k) e
-        ((le.set Arm64Program._t'98 (.Vptr sp 0)).set Arm64Program._t'99 (.Vlong 0)) m) := by
+        ((le.set Arm64Program._t'101 (.Vptr sp 0)).set Arm64Program._t'102 (.Vlong 0)) m) := by
     rw [store_source,rest_source]
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step trivial (CC.doStep_sound _ _ _ _ (root_step m e le _ entry sp hentry pointer)) ?_
@@ -150,7 +152,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step trivial (CC.doStep_sound _ _ _ _ (read_step m e le _ sp observed)) ?_
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-  have off : (((le.set Arm64Program._t'98 (.Vptr sp 0)).set Arm64Program._t'99 (.Vlong 0))).get
+  have off : (((le.set Arm64Program._t'101 (.Vptr sp 0)).set Arm64Program._t'102 (.Vlong 0))).get
       Arm64Program.___a64_loss_off = some (.Vlong (Arm64MemsetStoreRoute.lossOffset i)) := by
     simpa +decide only [CC.PTree.gso] using hoff
   exact ((store_exit e le m k).trans spRun).trans
@@ -184,7 +186,7 @@ theorem with_stores {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal init
     (tagBytes : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned m view.tags.block (j.val : Int) = some (.Vint 0)) :
     ∃ tagged after,
       CC.Star (CC.Step2 world) (.State handler Arm64MemsetLossSetup.store (Arm64MemsetLossSetup.continuation k) e le m) CC.E0
-        (.State handler Arm64Program.s_kprog_arm64_program_memset_100 (continuation k) e
+        (.State handler Arm64Program.s_kprog_arm64_program_memset_108 (continuation k) e
           (temps (Arm64MemsetStoreExecution.temps view le i byte) storage.sp.block) after) ∧
       CC.Mem.store .Mint64 m view.tags.block 8 (.Vlong 0) = some tagged ∧
       CC.Mem.store .Mint8unsigned tagged view.stack.block ((Arm64MemsetStoreExecution.index i).val : Int)
