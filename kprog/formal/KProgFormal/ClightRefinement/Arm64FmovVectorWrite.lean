@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64FmovStoreEntry
 import KProgFormal.ClightRefinement.Arm64FmovVectorMemory
 
 set_option Elab.async false
+
+noncomputable section
 set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64Fmov.VectorWrite
@@ -42,7 +44,7 @@ private def highStore : CC.Stmt := by run_tac cachePart (← `(pieces.highStore)
 theorem source : DestinationSite.vectorStores =
     .Ssequence (.Ssequence choice (.Ssequence lowPointer lowStore)) (.Ssequence highPointer highStore) := rfl
 
-private def pointerKey (high : Bool) : CC.Ident := if high then Arm64Program._t'2848 else Arm64Program._t'2849
+private def pointerKey (high : Bool) : CC.Ident := if high then Arm64Program._t'2891 else Arm64Program._t'2892
 private def pointer (high : Bool) : CC.Stmt := if high then highPointer else lowPointer
 private def field (high : Bool) : CC.Ident := if high then Arm64Program._vector_hi else Arm64Program._vector_lo
 private def fieldOffset (high : Bool) : Int := if high then 352 else 96
@@ -96,8 +98,8 @@ private theorem pointer_step (high : Bool) (e : CC.Env) (le : CC.TempEnv) (m : C
 
 private theorem low_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem)
     (k : CC.Cont) (vb : CC.Block) (value : BitVec 64)
-    (ptr : le.get Arm64Program._t'2849 = some (.Vptr vb (CC.Integers.Ptrofs.repr 48)))
-    (word : le.get Arm64Program._t'2798 = some (.Vlong value))
+    (ptr : le.get Arm64Program._t'2892 = some (.Vptr vb (CC.Integers.Ptrofs.repr 48)))
+    (word : le.get Arm64Program._t'2841 = some (.Vlong value))
     (written : CC.Mem.store .Mint64 before vb 48 (.Vlong value) = some after) :
     CC.Step2 world (.State Arm64Nop.handler lowStore k e le before) CC.E0
       (.State Arm64Nop.handler .Sskip k e le after) := by
@@ -112,7 +114,7 @@ private theorem low_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (befo
 
 private theorem high_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem)
     (k : CC.Cont) (vb : CC.Block)
-    (ptr : le.get Arm64Program._t'2848 = some (.Vptr vb (CC.Integers.Ptrofs.repr 56)))
+    (ptr : le.get Arm64Program._t'2891 = some (.Vptr vb (CC.Integers.Ptrofs.repr 56)))
     (written : CC.Mem.store .Mint64 before vb 56 (.Vlong 0) = some after) :
     CC.Step2 world (.State Arm64Nop.handler highStore k e le before) CC.E0
       (.State Arm64Nop.handler .Sskip k e le after) := by
@@ -127,8 +129,8 @@ private theorem high_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (bef
   rw [written]
 
 def temps (le : CC.TempEnv) (vb : CC.Block) (value : BitVec 64) : CC.TempEnv :=
-  ((le.set Arm64Program._t'2798 (.Vlong value)).set Arm64Program._t'2849 (.Vptr vb (CC.Integers.Ptrofs.repr 48))).set
-    Arm64Program._t'2848 (.Vptr vb (CC.Integers.Ptrofs.repr 56))
+  ((le.set Arm64Program._t'2841 (.Vlong value)).set Arm64Program._t'2892 (.Vptr vb (CC.Integers.Ptrofs.repr 48))).set
+    Arm64Program._t'2891 (.Vptr vb (CC.Integers.Ptrofs.repr 56))
 
 set_option hygiene false in
 /-- Execute the original choice, both real pointer loads and both assignments
@@ -220,8 +222,8 @@ theorem retained (le : CC.TempEnv) (vb : CC.Block) (value : BitVec 64) :
     ∀ id ∈ Arm64Fmov.Numeric.retained ++ [Arm64Program.___a64_fmov_result],
       (temps le vb value).get id = le.get id := by
   intro id inside
-  have distinct : ∀ key ∈ [Arm64Program._t'2798,Arm64Program._t'2849,Arm64Program._t'2848], key ≠ id := by
-    have outside : ∀ key ∈ [Arm64Program._t'2798,Arm64Program._t'2849,Arm64Program._t'2848],
+  have distinct : ∀ key ∈ [Arm64Program._t'2841,Arm64Program._t'2892,Arm64Program._t'2891], key ≠ id := by
+    have outside : ∀ key ∈ [Arm64Program._t'2841,Arm64Program._t'2892,Arm64Program._t'2891],
         key ∉ Arm64Fmov.Numeric.retained ++ [Arm64Program.___a64_fmov_result] := by decide +kernel
     intro key member same
     exact (outside key member) (same.symm ▸ inside)
