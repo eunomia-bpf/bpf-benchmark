@@ -209,17 +209,23 @@ static volatile union {
 #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
     do { (OUTPUT) = __a64_stack_pointers[(INDEX)]; } while (0)
 #endif
+#ifndef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE
+#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 1
+#endif
+#ifndef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT
+#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) 1
+#endif
 /* A low-word scalar representative retains its range. Its tag never
  * applies to a wider read, which continues to use architectural bytes. */
 #define ARM64_SIM_L_STACK_SCALAR32_READ(VALUE, INDEX, WIDTH) \
-    do { if ((WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0) { \
+    do { if (ARM64_SIM_STACK_SCALAR32_READ_ACTIVE && (WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0) { \
         __u8 __a64_s32_tag; ARM64_SIM_L_TAG_GET_INTO(__a64_s32_tag, (INDEX)>>3); \
         if (__a64_s32_tag == ARM64_SIM_STACK_SAVED_SCALAR32) { \
             ARM64_SIM_L_STACK_POINTER_READ_INTO((VALUE), (INDEX)>>3); \
             (VALUE) = (__u32)(VALUE); \
         } } } while (0)
 #define ARM64_SIM_L_STACK_SCALAR32_WRITE(INDEX, WIDTH, VALUE) \
-    do { if (__builtin_constant_p(INDEX) && (WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0) { \
+    do { if (__builtin_constant_p(INDEX) && (WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0 && ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT((INDEX)>>3)) { \
         ARM64_SIM_L_STACK_POINTER_SAVE((INDEX)>>3, (__u32)(VALUE)); \
         ARM64_SIM_L_TAG_SET((INDEX)>>3, ARM64_SIM_STACK_SAVED_SCALAR32); \
     } } while (0)

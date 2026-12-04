@@ -836,7 +836,13 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                 writes = set().union(*((stack_live_after.get(pc, read_offsets) | live_reads) &
                     (read_offsets if None in (at := stack_accesses.get(pc, dict(writes={None}))['writes']) else at)
                     for pc in covered))
-                bindings = []
+                scalar32_writes = " || ".join(
+                    f"((__u64)(INDEX) == {(off + stack_bias) // 8}ULL)"
+                    for off in cells if off in writes) or "0"
+                bindings = ["#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+                            f"#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE {int(bool(reads))}",
+                            "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+                            f"#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) ({scalar32_writes})"]
                 for operation, offsets in [('READ', reads), ('WRITE', writes)]:
                     binding = f"ARM64_SIM_STACK_POINTER_{operation}_BINDINGS"
                     selected = " ".join(f"M({(off + stack_bias) // 8},{cell})"
