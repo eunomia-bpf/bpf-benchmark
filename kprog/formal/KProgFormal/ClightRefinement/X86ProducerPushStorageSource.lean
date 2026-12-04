@@ -74,16 +74,16 @@ theorem source : X86ProducerPushStackSource.storage = .Sloop body .Sbreak ∧
     fastLoop = .Sloop fastBody .Sbreak ∧
     fastBody = .Ssequence indexSet (.Ssequence (.Ssequence (.Ssequence guardCall alignTest) flagSet) branch) := ⟨rfl,rfl,rfl,rfl⟩
 
-theorem inputs_source : first = .Sset X86_program_profile_bpf._t'232 X86ProducerPushRspSource.headerRead ∧
-    second = .Sset X86_program_profile_bpf._t'233 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'232) ∧
+theorem inputs_source : first = .Sset X86_program_profile_bpf._t'272 X86ProducerPushRspSource.headerRead ∧
+    second = .Sset X86_program_profile_bpf._t'273 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'272) ∧
     lossSet = .Sset X86_program_profile_bpf.___x86_loss_off
-      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'233 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) := ⟨rfl,rfl,rfl⟩
+      (.Ecast (.Ecast (.Etempvar X86_program_profile_bpf._t'273 (CC.tptr CC.tvoid)) CC.tlong) CC.tlong) := ⟨rfl,rfl,rfl⟩
 
-theorem width_source : widthCall = .Scall (some X86_program_profile_bpf._t'25)
+theorem width_source : widthCall = .Scall (some X86_program_profile_bpf._t'19)
     (.Evar X86_program_profile_bpf._x86_width_effective (.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
     [.Etempvar X86_program_profile_bpf.___x86_l_pp_width CC.tuchar] ∧
-    widthSave = .Sset X86_program_profile_bpf.___x86_loss_width (.Ecast (.Etempvar X86_program_profile_bpf._t'25 CC.tuchar) CC.tuchar) ∧
-    guardCall = .Scall (some X86_program_profile_bpf._t'39)
+    widthSave = .Sset X86_program_profile_bpf.___x86_loss_width (.Ecast (.Etempvar X86_program_profile_bpf._t'19 CC.tuchar) CC.tuchar) ∧
+    guardCall = .Scall (some X86_program_profile_bpf._t'33)
       (.Evar X86_program_profile_bpf._x86_width_effective (.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
       [.Etempvar X86_program_profile_bpf.___x86_loss_width CC.tuchar] := ⟨rfl,rfl,rfl⟩
 
