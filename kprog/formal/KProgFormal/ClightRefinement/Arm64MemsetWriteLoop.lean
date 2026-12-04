@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetIterationEntry
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetWriteLoop
 
 open Arm64Producer Arm64ProducerRegisterStorage
