@@ -1,0 +1,219 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 479f941890..b096d66cf6 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -841,7 +841,162 @@ def reuse_frame_storage(document):
+     return head+'body:             |'+body,changed
+ 
+ 
+-def automatic(path, normalizations=None):
++def rematerialize_constant_spills(document):
++    """Replace private full-width constant spills after CFG constant propagation."""
++    head, body = document.split('body:             |', 1)
++    declarations = {int(m[1]): m[0] for m in re.finditer(
++        r"^  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n", head, re.M)}
++    sizes = {slot: int(re.search(r'size: (\d+)', text)[1])
++             for slot, text in declarations.items()}
++    access = re.compile(r'\s*(?:(STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0|'
++                        r'(?:dead )?\$[rw](\d+) = (LDD|LDW32) %stack\.(\d+), 0)'
++                        r'(?:, debug-location !\d+)?')
++    eligible = set(declarations)
++    for line in body.splitlines():
++        refs = set(map(int, re.findall(r'%stack\.(\d+)', line)))
++        match = access.fullmatch(line)
++        if not match or any(sizes.get(slot) != (8 if (match[1] or match[5]) in
++                {'STD', 'LDD'} else 4) for slot in refs):
++            eligible -= refs
++    blocks = machine_blocks(body)
++    if not blocks or not eligible:
++        return document, []
++    parents = {n: set() for n in blocks}
++    for number, block in blocks.items():
++        for target in block['successors']:
++            parents[target].add(number)
++    entry = next(iter(blocks))
++    before, after = {}, {}
++
++    def transfer(state, line):
++        old = dict(state)
++        match = access.fullmatch(line)
++        if match and match[1] and int(match[3]) in eligible:
++            register, slot = int(match[2]), int(match[3])
++            state.pop(('s', slot), None)
++            if ('r', register) in old:
++                state['s', slot] = old['r', register] & ((1 << (64 if match[1] == 'STD' else 32))-1)
++        _, definitions = register_effects(line)
++        for register in definitions:
++            state.pop(('r', register), None)
++        defined = re.match(r'\s*(?:dead )?\$([rw])(\d+) = (\w+) (.*)', line)
++        if not defined:
++            return
++        lane, register, op, operands = defined.groups()
++        value = None
++        immediate = re.fullmatch(r'(-?\d+)(?:, debug-location !\d+)?', operands)
++        if op in {'MOV_ri', 'MOV_ri_32', 'LD_imm64'} and immediate:
++            value = int(immediate[1])
++        elif op in {'COPY', 'MOV_rr', 'MOV_rr_32'}:
++            source = re.fullmatch(r'(?:killed )?\$[rw](\d+)(?:, debug-location !\d+)?', operands)
++            if source:
++                value = old.get(('r', int(source[1])))
++        elif match and match[5] and int(match[6]) in eligible:
++            value = old.get(('s', int(match[6])))
++        if value is not None:
++            state['r', int(register)] = value & ((1 << (32 if lane == 'w' else 64))-1)
++
++    queue, queued = deque([entry]), {entry}
++    while queue:
++        number = queue.popleft()
++        queued.remove(number)
++        incoming = [after[p] for p in parents[number] if p in after]
++        if number == entry:
++            incoming.append({})
++        if not incoming:
++            continue
++        state = {key: value for key, value in incoming[0].items()
++                 if all(other.get(key) == value for other in incoming[1:])}
++        before[number] = dict(state)
++        for line in blocks[number]['lines']:
++            transfer(state, line)
++        if number not in after or after[number] != state:
++            after[number] = state
++            for target in set(blocks[number]['successors'])-queued:
++                queue.append(target)
++                queued.add(target)
++    values = {slot: set() for slot in eligible}
++    for number, block in blocks.items():
++        state = dict(before.get(number, {}))
++        for line in block['lines']:
++            match = access.fullmatch(line)
++            if match and match[1] and int(match[3]) in values:
++                values[int(match[3])].add(state.get(('r', int(match[2]))))
++            if match and match[5] and int(match[6]) in values:
++                # A read must have a full initialized reaching definition.
++                values[int(match[6])].add(state.get(('s', int(match[6]))))
++            transfer(state, line)
++    constants = {slot: next(iter(v)) for slot, v in values.items()
++                 if len(v) == 1 and None not in v}
++    constants = {slot: value for slot, value in constants.items()
++                 if sizes[slot] == 4 or value < (1 << 31) or value >= (1 << 64)-(1 << 31)}
++    if not constants:
++        return document, []
++    lines = []
++    for line in body.splitlines():
++        match = access.fullmatch(line)
++        slot = int(match[3] or match[6]) if match else None
++        if slot not in constants:
++            lines.append(line)
++        elif match[5]:
++            value = constants[slot]
++            width = sizes[slot]*8
++            if value >= 1 << (width-1):
++                value -= 1 << width
++            lines.append(re.sub(r'(LDD|LDW32) %stack\.\d+, 0',
++                                ('MOV_ri' if width == 64 else 'MOV_ri_32')+' '+str(value), line))
++    for slot in constants:
++        head = head.replace(declarations[slot], '', 1)
++    return head+'body:             |'+'\n'.join(lines)+'\n', sorted(constants)
++
++
++def allocated_frame_bytes(document):
++    """Conservative aligned extent of the pre-PEI frame objects."""
++    head = document.split('body:             |', 1)[0]
++    extent = 0
++    for size, alignment in re.findall(r'type: (?:default|spill-slot),[^\n]*size: (\d+), alignment: (\d+),', head):
++        size, alignment = int(size), int(alignment)
++        extent = (extent+alignment-1)//alignment*alignment+size
++    return (extent+7)//8*8
++
++
++def automatic(path, normalizations=None, *, oversized=None, legacy=None):
++    documents = path.read_text().split('\n---\n')
++    records = []
++    for index, document in enumerate(documents):
++        if 'body:             |' not in document:
++            continue
++        if oversized is not None and index not in oversized:
++            documents[index] = legacy[index]
++            continue
++        initial_frame = allocated_frame_bytes(document)
++        document, rematerialized = rematerialize_constant_spills(document)
++        constant_frame = allocated_frame_bytes(document)
++        document, layout = prefer_loop_exit_fallthrough(document)
++        if normalizations is not None and layout:
++            normalizations.append(dict(document=index, loop_exit_layout=layout))
++        document, dead_addresses = remove_dead_frame_addresses(document)
++        if normalizations is not None and dead_addresses:
++            normalizations.append(dict(document=index, dead_frame_addresses=dead_addresses))
++        document, narrowed = narrow_scalar_storage(document)
++        if normalizations is not None and narrowed:
++            normalizations.append(dict(document=index, slots=narrowed))
++        document, reused = reuse_frame_storage(document)
++        if normalizations is not None:
++            normalizations.append(dict(document=index, rematerialized=rematerialized, reused_frame_cells=reused, frame_before=initial_frame, frame_after_constants=constant_frame, frame_after_compaction=allocated_frame_bytes(document)))
++        head = document.split('body:             |', 1)[0]
++        slots = {int(i): (int(n), int(a)) for i, n, a in re.findall(
++            r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: (\d+), alignment: (\d+),', head)}
++        eligible = sorted(slot for slot, shape in slots.items() if shape == (4, 8))
++        for low, high in zip(eligible[-2::-2], eligible[::-2]):
++            document, changes = lower_text(document, low, high, require_final=False,
++                                          reuse_dead_source=True, save_live_scratch=True)
++            records.append(dict(document=index, low=low, high=high, changes=changes))
++        documents[index] = document
++    return '\n---\n'.join(documents), records
++
++
++def legacy_automatic(path, normalizations=None):
+     documents = path.read_text().split('\n---\n')
+     records = []
+     for index, document in enumerate(documents):
+@@ -881,27 +1036,34 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+     tool([clang, *flags, '-c', lowered, '-mllvm',
+           '-stop-before=prologepilog', '-o', before], before)
+     changes = []
++    shaped = source.with_suffix('.packed.mir')
+     if arch == 'x86':
+-        shaped = source.with_suffix('.packed.mir')
+-        run([sys.executable, ROOT / 'kprog/verifier_shaping.py', before, shaped])
+-        backend = ['-O1']
++        legacy_output, _ = legacy_automatic(before)
+     else:
+-        shaped = source.with_suffix('.ordered.mir')
+-        documents = before.read_text().split('\n---\n')
+-        for index, document in enumerate(documents):
+-            if 'body:             |' not in document:
+-                continue
+-            document, reused = reuse_frame_storage(document)
+-            if reused:
+-                changes.append(dict(document=index, reused_frame_cells=reused))
+-            documents[index], layout = prefer_loop_exit_fallthrough(document)
+-            if layout:
+-                changes.append(dict(document=index, loop_exit_layout=layout))
+-        shaped.write_text(compact_mir_debug('\n---\n'.join(documents)))
+-        backend = ['-O2']
++        legacy_documents = before.read_text().split('\n---\n')
++        for index, document in enumerate(legacy_documents):
++            if 'body:             |' in document:
++                document, _ = reuse_frame_storage(document)
++                legacy_documents[index], _ = prefer_loop_exit_fallthrough(document)
++        legacy_output = compact_mir_debug('\n---\n'.join(legacy_documents))
++    shaped.write_text(legacy_output)
++    backend = ['-O1' if arch == 'x86' else '-O2']
+     llc = shutil.which('llc-18') or str(ROOT / 'llc-18')
+     if compiler_state is not None:
+         llc = 'llc-18'
++    layout = source.with_suffix('.layout.mir')
++    tool([llc, *backend, '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096',
++          '-start-before=prologepilog', '-stop-after=prologepilog', shaped,
++          '-o', layout], layout)
++    sizes = {index: int(re.search(r'^  stackSize:\s+(\d+)', document, re.M)[1])
++             for index, document in enumerate(layout.read_text().split('\n---\n'))
++             if 'body:             |' in document}
++    oversized = {index for index, size in sizes.items() if size > 512}
++    if oversized:
++        output, _ = automatic(before, changes, oversized=oversized,
++                              legacy=legacy_output.split('\n---\n'))
++        shaped.write_text(output)
++    changes.append(dict(allocated_frames=sizes))
+     command = [llc, *backend, '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096']
+     if arch == 'arm64':
+         command.append('-basic-block-sections=labels')
