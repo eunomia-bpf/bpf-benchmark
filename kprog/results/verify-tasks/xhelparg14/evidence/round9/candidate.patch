@@ -1,0 +1,43 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..a3bbad7d34 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -82,6 +82,26 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+     }
+     return ((__u64)completed << 8) | value;
+ }
++/* Typed map copies retain the native byte accesses and first-zero exit. */
++static __attribute__((noinline)) __u64 x86_sim_bpf_copy_map_bytes(
++    struct x86_sim_bpf_byte_span *dest, const struct x86_sim_bpf_byte_span *source,
++    __u64 bound)
++{
++    __u32 limit = (__u32)bound & 4095U, completed = 0;
++    __u8 value = 0;
++    int position;
++    bpf_for(position, 0, limit) {
++        __u32 cursor = (__u32)position;
++        asm volatile("" : "+r"(cursor));
++        cursor %= 4095U;
++        value = ((const volatile __u8 *)source->byte)[cursor];
++        ((volatile __u8 *)dest->byte)[cursor] = value;
++        completed = cursor + 1U;
++        if (!value) break;
++    }
++    return ((__u64)completed << 8) | value;
++}
++
+ #define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { \
+         __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
+@@ -93,6 +113,11 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+             (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
+                 X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
+             (HANDLED) = 1; \
++        } else if (X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_MAP_VALUE && \
++                   X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE) { \
++            (RESULT) = x86_sim_bpf_copy_map_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
++                X86_SIM_L_READ_REG_PTR(SOURCE), __x86_copy_limit); \
++            (HANDLED) = 1; \
+         } \
+     } while (0)
+ #else

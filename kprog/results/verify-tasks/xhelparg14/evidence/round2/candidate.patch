@@ -1,0 +1,50 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..b4c8272230 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -60,11 +60,11 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+ #define KPROG_X86_LOOP_SHAPING_H
+ #if defined(__bpf__) || defined(__BPF__)
+ struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
+-/* Pass 2 proves the native count; each byte uses the same recovered load.
+- * The helper clears the byte on error. Keep the native first-zero exit and
++/* Pass 2 proves the native count. Map sources retain direct byte loads;
++ * scalar sources retain recovered loads. Keep the native first-zero exit and
+  * the stock numeric iterator with the same native induction values. */
+-static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+-    struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
++static __attribute__((noinline)) __u64 x86_sim_bpf_copy_bytes(
++    struct x86_sim_bpf_byte_span *dest, const void *source, __u64 bound, __u8 source_tag)
+ {
+     __u32 limit = (__u32)bound & 4095U, completed = 0;
+     __u8 value = 0;
+@@ -74,8 +74,11 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+         asm volatile("" : "+r"(cursor));
+         /* Native positions are below a bound of at most 4095. */
+         cursor %= 4095U;
+-        (void)bpf_probe_read_kernel(&value, sizeof(value),
+-            (const void *)(long)(source + cursor));
++        if (source_tag == X86_SIM_TAG_MAP_VALUE)
++            value = ((const volatile __u8 *)source)[cursor];
++        else
++            (void)bpf_probe_read_kernel(&value, sizeof(value),
++                (const void *)(long)((__u64)(unsigned long)source + cursor));
+         ((volatile __u8 *)dest->byte)[cursor] = value;
+         completed = cursor + 1U;
+         if (!value) break;
+@@ -86,12 +89,13 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+     do { \
+         __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
+         int __x86_copy_contract = \
+-            X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR && \
++            (X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR || \
++             X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_MAP_VALUE) && \
+             X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
+         (HANDLED) = 0; \
+         if (__x86_copy_contract) { \
+             (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
+-                X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
++                X86_SIM_L_READ_REG_PTR(SOURCE), __x86_copy_limit, X86_SIM_L_REG_TAG(SOURCE)); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)

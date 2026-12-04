@@ -1,0 +1,40 @@
+Retained round6 B152049 follows P+0x2b29: movzx edx,BYTE PTR [rbp+rcx*1].
+The recorded source is a bufs map value; the existing scalar-source contract does not select its iterator representation.
+P+0x2b2e writes the byte, P+0x2b34 tests it, P+0x2b36 continues only when nonzero.
+
+2b18: cmp    rcx,0xfff
+2b1f: je     2c96 <trace_security_sb_mount+0x2c96>
+2b25: lea    rax,[rcx+0x1]
+2b29: movzx  edx,BYTE PTR [rbp+rcx*1+0x0]
+2b2e: mov    BYTE PTR [rdi+rcx*1],dl
+2b31: mov    rcx,rax
+2b34: test   dl,dl
+2b36: jne    2b18 <trace_security_sb_mount+0x2b18>
+2b38: jmp    2b47 <trace_security_sb_mount+0x2b47>
+
+152057: (56) if w2 != 0x4 goto pc+3   ; R2=0
+152061: (bc) w3 = w7                  ; R3=6 R7=6
+152062: (54) w3 &= 255                ; R3=6
+152063: (bf) r2 = r6                  ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+152064: (56) if w3 != 0x4 goto pc+2   ; R3=6
+152024: (55) if r4 != 0xfff goto pc+1         ; R4=2438
+152026: (79) r1 = *(u64 *)(r10 -320)          ; R1=0x600000000 R10=fp0 fp-320=0x600000000
+152027: (77) r1 >>= 32                ; R1=6
+152028: (bf) r9 = r4                  ; R4=2438 R9=2438
+152029: (56) if w1 != 0x0 goto pc+16          ; R1=6
+152046: (16) if w1 == 0x0 goto pc+7   ; R1=6
+152047: (79) r1 = *(u64 *)(r10 -288)          ; R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-288=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+152048: (0f) r1 += r4                 ; R1=map_value(map=bufs,ks=4,vs=32768,off=2438,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=2438
+152049: (71) r5 = *(u8 *)(r1 +0)      ; R1=map_value(map=bufs,ks=4,vs=32768,off=2438,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+152050: (54) w5 &= 255                ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+152051: (bc) w5 = w5                  ; R5=scalar(id=619679,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+152052: (b4) w1 = 0                   ; R1=0
+152053: (63) *(u32 *)(r10 -280) = r1          ; R1=0 R10=fp0 fp-280=????0
+152054: (61) r2 = *(u32 *)(r10 -280)          ; R2=0 R10=fp0 fp-280=????0
+152055: (54) w2 &= 255                ; R2=0
+152056: (bf) r1 = r5                  ; R1=scalar(id=619679,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5=scalar(id=619679,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+152057: (56) if w2 != 0x4 goto pc+3   ; R2=0
+152061: (bc) w3 = w7                  ; R3=6 R7=6
+152062: (54) w3 &= 255                ; R3=6
+152063: (bf) r2 = r6                  ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+152064: (56) if w3 != 0x4 goto pc+2   ; R3=6

@@ -1,0 +1,47 @@
+x86_kvm_corpus_20261201_143829_608812-post-dn41Tr.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=346
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -352) = r0       ; R0=0 R10=fp0 fp-352=0
+2: (7b) *(u64 *)(r10 -560) = r0
+invalid write to stack R10 off=-560 size=8
+verification time 33587 usec
+stack depth 352
+processed 3 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=282
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -624) = r0
+invalid write to stack R10 off=-624 size=8
+verification time 18097 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=470
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -344) = r0       ; R0=0 R10=fp0 fp-344=0
+2: (7b) *(u64 *)(r10 -504) = r0       ; R0=0 R10=fp0 fp-504=0
+3: (7b) *(u64 *)(r10 -512) = r0       ; R0=0 R10=fp0 fp-512=0
+4: (7b) *(u64 *)(r10 -520) = r0
+invalid write to stack R10 off=-520 size=8
+verification time 37349 usec
+stack depth 512
+processed 5 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

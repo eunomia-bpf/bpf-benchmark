@@ -1,0 +1,74 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..b398571569 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -63,8 +63,9 @@ struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
+ /* Pass 2 proves the native count; each byte uses the same recovered load.
+  * The helper clears the byte on error. Keep the native first-zero exit and
+  * the stock numeric iterator with the same native induction values. */
+-static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+-    struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
++static __attribute__((always_inline)) inline __u32 x86_sim_bpf_copy_bytes(
++    struct x86_sim_bpf_byte_span *dest, const void *source, __u32 bound,
++    __u8 source_tag)
+ {
+     __u32 limit = (__u32)bound & 4095U, completed = 0;
+     __u8 value = 0;
+@@ -74,27 +75,18 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+         asm volatile("" : "+r"(cursor));
+         /* Native positions are below a bound of at most 4095. */
+         cursor %= 4095U;
+-        (void)bpf_probe_read_kernel(&value, sizeof(value),
+-            (const void *)(long)(source + cursor));
++        if (source_tag == X86_SIM_TAG_MAP_VALUE)
++            value = ((const volatile __u8 *)source)[cursor];
++        else
++            (void)bpf_probe_read_kernel(&value, sizeof(value),
++                (const void *)(long)((__u64)(unsigned long)source + cursor));
+         ((volatile __u8 *)dest->byte)[cursor] = value;
+         completed = cursor + 1U;
+         if (!value) break;
+     }
+-    return ((__u64)completed << 8) | value;
++    return (completed << 8) | value;
+ }
+-#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+-    do { \
+-        __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
+-        int __x86_copy_contract = \
+-            X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR && \
+-            X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
+-        (HANDLED) = 0; \
+-        if (__x86_copy_contract) { \
+-            (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
+-                X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
+-            (HANDLED) = 1; \
+-        } \
+-    } while (0)
++#define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST)     do {         __u64 __x86_copy_limit = (BOUND) & 4095ULL;         int __x86_copy_contract =             (X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR ||              X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_MAP_VALUE) &&             X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE;         (HANDLED) = 0;         if (__x86_copy_contract) {             (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST),                 X86_SIM_L_READ_REG_PTR(SOURCE), __x86_copy_limit, X86_SIM_L_REG_TAG(SOURCE));             (HANDLED) = 1;         }     } while (0)
+ #else
+ #define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { (HANDLED) = 0; } while (0)
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 6768b980e4..5a4e585137 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1765,11 +1765,15 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
+     branch = window[1]
+     limit = f'{bound}ULL' if isinstance(bound, int) else f'X86_SIM_L_READ_REG({bound})'
+     left, right = ('__x86_count', limit) if isinstance(bound, int) else (limit, '__x86_count')
+-    lines.extend(['	{', '		int __x86_copy_handled;', '		__u64 __x86_copy_result;',
++    lines.extend(['	{', '		int __x86_copy_handled;', '		__u32 __x86_copy_result;',
+         f'		X86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, {limit}, {source}, {dest});',
+         '		if (__x86_copy_handled) {',
+-        '			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;',
+-        '			__u64 __x86_byte = __x86_copy_result & 255ULL;',
++        '			__u32 __x86_count = (__x86_copy_result >> 8) & 4095U;',
++        '			__u32 __x86_byte = __x86_copy_result & 255U;',
++        f'			__u32 __x86_bound = ({limit}) & 4095U;',
++        '			/* Native count stays within bound; a nonzero last byte exhausts it. */',
++        '			__x86_count %= __x86_bound + 1U;',
++        '			if (__x86_byte) __x86_count = __x86_bound;',
+         f'			X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);',
+         '			if (__x86_count) {'])
+     if temp is not None:
