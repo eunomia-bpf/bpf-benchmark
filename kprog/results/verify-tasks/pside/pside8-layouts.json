@@ -1,0 +1,176 @@
+[
+  {
+    "arch": "x86",
+    "btf": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+    "layouts": {
+      "sk_buff": [
+        {
+          "name": "sk",
+          "offset": 24,
+          "size": 8,
+          "kind": 2,
+          "type_id": 1034
+        },
+        {
+          "name": "_skb_refdst",
+          "offset": 88,
+          "size": 8,
+          "kind": 1,
+          "type_id": 96747
+        },
+        {
+          "name": "_sk_redir",
+          "offset": 88,
+          "size": 8,
+          "kind": 1,
+          "type_id": 96747
+        },
+        {
+          "name": "mark",
+          "offset": 168,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63899
+        },
+        {
+          "name": "reserved_tailroom",
+          "offset": 168,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63899
+        },
+        {
+          "name": "inner_protocol",
+          "offset": 172,
+          "size": 2,
+          "kind": 1,
+          "type_id": 56821
+        },
+        {
+          "name": "inner_ipproto",
+          "offset": 172,
+          "size": 1,
+          "kind": 1,
+          "type_id": 63901
+        },
+        {
+          "name": "inner_transport_header",
+          "offset": 174,
+          "size": 2,
+          "kind": 1,
+          "type_id": 63898
+        }
+      ],
+      "__sk_buff": [
+        {
+          "name": "mark",
+          "offset": 8,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63899
+        },
+        {
+          "name": "family",
+          "offset": 88,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63899
+        },
+        {
+          "name": "sk",
+          "offset": 168,
+          "size": 8,
+          "kind": 2,
+          "type_id": 21069
+        }
+      ]
+    }
+  },
+  {
+    "arch": "arm64",
+    "btf": "/workspaces/kprog-raw/verify-arm64-20261202/inputs/arm64-kernel-btf.bin",
+    "layouts": {
+      "sk_buff": [
+        {
+          "name": "sk",
+          "offset": 24,
+          "size": 8,
+          "kind": 2,
+          "type_id": 918
+        },
+        {
+          "name": "_skb_refdst",
+          "offset": 88,
+          "size": 8,
+          "kind": 1,
+          "type_id": 94806
+        },
+        {
+          "name": "_sk_redir",
+          "offset": 88,
+          "size": 8,
+          "kind": 1,
+          "type_id": 94806
+        },
+        {
+          "name": "mark",
+          "offset": 168,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63252
+        },
+        {
+          "name": "reserved_tailroom",
+          "offset": 168,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63252
+        },
+        {
+          "name": "inner_protocol",
+          "offset": 172,
+          "size": 2,
+          "kind": 1,
+          "type_id": 56815
+        },
+        {
+          "name": "inner_ipproto",
+          "offset": 172,
+          "size": 1,
+          "kind": 1,
+          "type_id": 63254
+        },
+        {
+          "name": "inner_transport_header",
+          "offset": 174,
+          "size": 2,
+          "kind": 1,
+          "type_id": 63251
+        }
+      ],
+      "__sk_buff": [
+        {
+          "name": "mark",
+          "offset": 8,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63252
+        },
+        {
+          "name": "family",
+          "offset": 88,
+          "size": 4,
+          "kind": 1,
+          "type_id": 63252
+        },
+        {
+          "name": "sk",
+          "offset": 168,
+          "size": 8,
+          "kind": 2,
+          "type_id": 6319
+        }
+      ]
+    }
+  }
+]

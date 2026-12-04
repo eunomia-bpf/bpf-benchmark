@@ -94,3 +94,29 @@ files, and `pside4-inventory.json` under `/workspaces/kprog-raw/pside/`.
 Resolve the physical guard input/path and recovered read before assigning
 a final P-side refusal class. Then continue the remaining named inventory.
 No generation or load process remains from this step.
+
+## Physical field and helper contract audit, pside8
+
+Both target BTFs describe a 232-byte sk_buff. The real sk pointer is at24.
+The 8-byte native read at168 covers the mark/reserved_tailroom union,
+the inner-protocol union and inner_transport_header. Its bytes168..175
+are inside that object. This establishes the read's byte interval and the
+checker's field-width boundary. A complete admitted native input/path
+counterexample remains unresolved for post-Kz5ys3, post-v5OkZx,
+post-Xpuai5 and post-l4q9XW.
+
+P passes the nonzero result to bpf_sk_fullsock, whose argument contract is
+ARG_PTR_TO_SOCK_COMMON. The ordinary raw eBPF instruction arrays instead
+read public __sk_buff family/sk fields at88/168. pside8-layouts.json and
+pside8-instruction-evidence.txt preserve target layouts, source instruction
+prefixes, linked native instructions with helper relocations, and short
+retained checker windows. A future faithful scalar read must preserve
+physical bytes and the following helper's type contract.
+
+pside8-inventory.tsv records all62 named requests with their retained
+source/log and next question. Retained accepted counts before/after:
+x86 Tetragon0/17, Tracee0/15, Cilium3/8, OTel0/1; arm64 Tetragon0/15,
+Tracee0/6. These are the inherited62-request snapshot, with zero new
+generations and zero new loads in pside8. No production change landed.
+result.md names the exact continuation and files. The task worktree was
+dropped with no source changes; no background process remains.

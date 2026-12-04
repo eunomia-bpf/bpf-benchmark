@@ -1,0 +1,480 @@
+x86 sk_buff sizeof=232
+{"kind": 2, "name": "sk", "offset": 24, "size": 8, "type_id": 1034}
+{"kind": 1, "name": "_skb_refdst", "offset": 88, "size": 8, "type_id": 96747}
+{"kind": 1, "name": "_sk_redir", "offset": 88, "size": 8, "type_id": 96747}
+{"kind": 1, "name": "mark", "offset": 168, "size": 4, "type_id": 63899}
+{"kind": 1, "name": "reserved_tailroom", "offset": 168, "size": 4, "type_id": 63899}
+{"kind": 1, "name": "inner_protocol", "offset": 172, "size": 2, "type_id": 56821}
+{"kind": 1, "name": "inner_ipproto", "offset": 172, "size": 1, "type_id": 63901}
+{"kind": 1, "name": "inner_transport_header", "offset": 174, "size": 2, "type_id": 63898}
+x86 __sk_buff sizeof=192
+{"kind": 1, "name": "mark", "offset": 8, "size": 4, "type_id": 63899}
+{"kind": 1, "name": "family", "offset": 88, "size": 4, "type_id": 63899}
+{"kind": 2, "name": "sk", "offset": 168, "size": 8, "type_id": 21069}
+arm64 sk_buff sizeof=232
+{"kind": 2, "name": "sk", "offset": 24, "size": 8, "type_id": 918}
+{"kind": 1, "name": "_skb_refdst", "offset": 88, "size": 8, "type_id": 94806}
+{"kind": 1, "name": "_sk_redir", "offset": 88, "size": 8, "type_id": 94806}
+{"kind": 1, "name": "mark", "offset": 168, "size": 4, "type_id": 63252}
+{"kind": 1, "name": "reserved_tailroom", "offset": 168, "size": 4, "type_id": 63252}
+{"kind": 1, "name": "inner_protocol", "offset": 172, "size": 2, "type_id": 56815}
+{"kind": 1, "name": "inner_ipproto", "offset": 172, "size": 1, "type_id": 63254}
+{"kind": 1, "name": "inner_transport_header", "offset": 174, "size": 2, "type_id": 63251}
+arm64 __sk_buff sizeof=192
+{"kind": 1, "name": "mark", "offset": 8, "size": 4, "type_id": 63252}
+{"kind": 1, "name": "family", "offset": 88, "size": 4, "type_id": 63252}
+{"kind": 2, "name": "sk", "offset": 168, "size": 8, "type_id": 6319}
+
+REQUEST post-Xpuai5 arm64 cgroup_skb_egress
+original source is raw bpf_insn array: bytes=28816 sha256=78fb04235f93e39d10a0d07f2ce266621c2f09049481a96985afc383cc41c3cd
+source B0 code=bf dst=6 src=1 off=0 imm=0
+source B1 code=b7 dst=7 src=0 off=0 imm=1
+source B2 code=61 dst=1 src=6 off=88 imm=0
+source B3 code=47 dst=1 src=0 off=0 imm=8
+source B4 code=15 dst=1 src=0 off=1 imm=10
+source B5 code=05 dst=0 src=0 off=3042 imm=0
+source B6 code=79 dst=1 src=6 off=168 imm=0
+source B7 code=15 dst=1 src=0 off=3040 imm=0
+source B8 code=85 dst=0 src=0 off=0 imm=95
+source B9 code=15 dst=0 src=0 off=3038 imm=0
+source B10 code=b7 dst=1 src=0 off=0 imm=0
+source B11 code=7b dst=10 src=1 off=-48 imm=0
+source B12 code=7b dst=10 src=1 off=-56 imm=0
+source B13 code=7b dst=10 src=1 off=-64 imm=0
+source B14 code=7b dst=10 src=1 off=-72 imm=0
+source B15 code=7b dst=10 src=1 off=-80 imm=0
+source B16 code=7b dst=10 src=1 off=-88 imm=0
+source B17 code=7b dst=10 src=1 off=-96 imm=0
+source B18 code=7b dst=10 src=1 off=-104 imm=0
+source B19 code=7b dst=10 src=1 off=-112 imm=0
+source B20 code=7b dst=10 src=1 off=-120 imm=0
+source B21 code=7b dst=10 src=6 off=-176 imm=0
+source B22 code=61 dst=6 src=6 off=88 imm=0
+source B23 code=15 dst=6 src=0 off=3 imm=10
+source B24 code=55 dst=6 src=0 off=3023 imm=2
+source B25 code=b7 dst=8 src=0 off=0 imm=20
+source B26 code=05 dst=0 src=0 off=1 imm=0
+source B27 code=b7 dst=8 src=0 off=0 imm=40
+source B28 code=b7 dst=9 src=0 off=0 imm=0
+source B29 code=bf dst=3 src=10 off=0 imm=0
+source B30 code=07 dst=3 src=0 off=0 imm=-120
+source B31 code=79 dst=1 src=10 off=-176 imm=0
+source B32 code=b7 dst=2 src=0 off=0 imm=0
+source B33 code=bf dst=4 src=8 off=0 imm=0
+source B34 code=b7 dst=5 src=0 off=0 imm=1
+
+/workspaces/kprog-raw/pside/pside7-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <cgroup_skb_egress>:
+       0: b9405808     	ldr	w8, [x0, #0x58]
+       4: 321d0108     	orr	w8, w8, #0x8
+       8: 7100291f     	cmp	w8, #0xa
+       c: 540002e1     	b.ne	0x68 <cgroup_skb_egress+0x68>
+      10: d103c3ff     	sub	sp, sp, #0xf0
+      14: a90b67fe     	stp	x30, x25, [sp, #0xb0]
+      18: a90c5ff8     	stp	x24, x23, [sp, #0xc0]
+      1c: a90d57f6     	stp	x22, x21, [sp, #0xd0]
+      20: a90e4ff4     	stp	x20, x19, [sp, #0xe0]
+      24: aa0003f3     	mov	x19, x0
+      28: f9405400     	ldr	x0, [x0, #0xa8]
+      2c: b4000220     	cbz	x0, 0x70 <cgroup_skb_egress+0x70>
+      30: 94000000     	bl	0x30 <cgroup_skb_egress+0x30>
+		0000000000000030:  R_AARCH64_CALL26	bpf_sk_fullsock
+      34: b4000f40     	cbz	x0, 0x21c <cgroup_skb_egress+0x21c>
+      38: b9405a74     	ldr	w20, [x19, #0x58]
+      3c: a907ffff     	stp	xzr, xzr, [sp, #0x78]
+      40: 71000a9f     	cmp	w20, #0x2
+      44: a906ffff     	stp	xzr, xzr, [sp, #0x68]
+      48: a905ffff     	stp	xzr, xzr, [sp, #0x58]
+      4c: a904ffff     	stp	xzr, xzr, [sp, #0x48]
+      50: a903ffff     	stp	xzr, xzr, [sp, #0x38]
+      54: 540001c0     	b.eq	0x8c <cgroup_skb_egress+0x8c>
+      58: 71002a9f     	cmp	w20, #0xa
+      5c: 54000e01     	b.ne	0x21c <cgroup_skb_egress+0x21c>
+      60: 52800515     	mov	w21, #0x28              // =40
+      64: 1400000b     	b	0x90 <cgroup_skb_egress+0x90>
+      68: 52800020     	mov	w0, #0x1                // =1
+      6c: d65f03c0     	ret
+      70: 52800020     	mov	w0, #0x1                // =1
+      74: a94e4ff4     	ldp	x20, x19, [sp, #0xe0]
+      78: a94d57f6     	ldp	x22, x21, [sp, #0xd0]
+      7c: a94c5ff8     	ldp	x24, x23, [sp, #0xc0]
+      80: a94b67fe     	ldp	x30, x25, [sp, #0xb0]
+      84: 9103c3ff     	add	sp, sp, #0xf0
+      88: d65f03c0     	ret
+      8c: 52800295     	mov	w21, #0x14              // =20
+      90: 9100e3e2     	add	x2, sp, #0x38
+      94: aa1303e0     	mov	x0, x19
+      98: 2a1f03e1     	mov	w1, wzr
+      9c: 2a1503e3     	mov	w3, w21
+/workspaces/kprog-raw/pside/physicalarm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz	refused	B96	access beyond struct (anon) at off 0 size 8	processed=86	stack=136
+73: (47) r2 |= 184549376              ; R2=0xb0b0b0b
+74: (7b) *(u64 *)(r10 -56) = r2       ; R2=0xb0b0b0b R10=fp0 fp-56=0xb0b0b0b
+75: (79) r1 = *(u64 *)(r10 -96)       ; R1=scalar(id=2) R10=fp0 fp-96=scalar(id=2)
+76: (7b) *(u64 *)(r4 +224) = r1       ; R1=scalar(id=2) R4=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+77: (18) r1 = 0xffffff00ffffffff      ; R1=0xffffff00ffffffff
+79: (79) r2 = *(u64 *)(r10 -56)       ; R2=0xb0b0b0b R10=fp0 fp-56=0xb0b0b0b
+80: (5f) r2 &= r1                     ; R1=0xffffff00ffffffff R2=0xb0b0b0b
+81: (18) r5 = 0xb00000000             ; R5=0xb00000000
+83: (4f) r2 |= r5                     ; R2=0xb0b0b0b0b R5=0xb00000000
+84: (7b) *(u64 *)(r10 -56) = r2       ; R2=0xb0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b
+85: (79) r1 = *(u64 *)(r10 -88)       ; R1=scalar(id=1) R10=fp0 fp-88=scalar(id=1)
+86: (7b) *(u64 *)(r4 +232) = r1       ; R1=scalar(id=1) R4=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+87: (18) r1 = 0xffff00ffffffffff      ; R1=0xffff00ffffffffff
+89: (79) r2 = *(u64 *)(r10 -56)       ; R2=0xb0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b
+90: (bf) r6 = r2                      ; R2=0xb0b0b0b0b R6=0xb0b0b0b0b
+91: (5f) r6 &= r1                     ; R1=0xffff00ffffffffff R6=0xb0b0b0b0b
+92: (18) r1 = 0xb0000000000           ; R1=0xb0000000000
+94: (4f) r6 |= r1                     ; R1=0xb0000000000 R6=0xb0b0b0b0b0b
+95: (7b) *(u64 *)(r10 -56) = r6       ; R6=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b
+96: (79) r1 = *(u64 *)(r0 +168)
+access beyond struct (anon) at off 0 size 8
+verification time 82551 usec
+stack depth 136
+processed 86 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+REQUEST post-l4q9XW arm64 cgroup_skb_ingress
+original source is raw bpf_insn array: bytes=28816 sha256=6b769dbd5acd16b59a7b024703983dba2bd3432eba50da394a7fd0f40b12e14f
+source B0 code=bf dst=6 src=1 off=0 imm=0
+source B1 code=b7 dst=7 src=0 off=0 imm=1
+source B2 code=61 dst=1 src=6 off=88 imm=0
+source B3 code=47 dst=1 src=0 off=0 imm=8
+source B4 code=15 dst=1 src=0 off=1 imm=10
+source B5 code=05 dst=0 src=0 off=3042 imm=0
+source B6 code=79 dst=1 src=6 off=168 imm=0
+source B7 code=15 dst=1 src=0 off=3040 imm=0
+source B8 code=85 dst=0 src=0 off=0 imm=95
+source B9 code=15 dst=0 src=0 off=3038 imm=0
+source B10 code=b7 dst=1 src=0 off=0 imm=0
+source B11 code=7b dst=10 src=1 off=-48 imm=0
+source B12 code=7b dst=10 src=1 off=-56 imm=0
+source B13 code=7b dst=10 src=1 off=-64 imm=0
+source B14 code=7b dst=10 src=1 off=-72 imm=0
+source B15 code=7b dst=10 src=1 off=-80 imm=0
+source B16 code=7b dst=10 src=1 off=-88 imm=0
+source B17 code=7b dst=10 src=1 off=-96 imm=0
+source B18 code=7b dst=10 src=1 off=-104 imm=0
+source B19 code=7b dst=10 src=1 off=-112 imm=0
+source B20 code=7b dst=10 src=1 off=-120 imm=0
+source B21 code=7b dst=10 src=6 off=-176 imm=0
+source B22 code=61 dst=6 src=6 off=88 imm=0
+source B23 code=15 dst=6 src=0 off=3 imm=10
+source B24 code=55 dst=6 src=0 off=3023 imm=2
+source B25 code=b7 dst=8 src=0 off=0 imm=20
+source B26 code=05 dst=0 src=0 off=1 imm=0
+source B27 code=b7 dst=8 src=0 off=0 imm=40
+source B28 code=b7 dst=9 src=0 off=0 imm=0
+source B29 code=bf dst=3 src=10 off=0 imm=0
+source B30 code=07 dst=3 src=0 off=0 imm=-120
+source B31 code=79 dst=1 src=10 off=-176 imm=0
+source B32 code=b7 dst=2 src=0 off=0 imm=0
+source B33 code=bf dst=4 src=8 off=0 imm=0
+source B34 code=b7 dst=5 src=0 off=0 imm=1
+
+/workspaces/kprog-raw/pside/pside7-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <cgroup_skb_ingress>:
+       0: b9405808     	ldr	w8, [x0, #0x58]
+       4: 321d0108     	orr	w8, w8, #0x8
+       8: 7100291f     	cmp	w8, #0xa
+       c: 540002e1     	b.ne	0x68 <cgroup_skb_ingress+0x68>
+      10: d103c3ff     	sub	sp, sp, #0xf0
+      14: a90b67fe     	stp	x30, x25, [sp, #0xb0]
+      18: a90c5ff8     	stp	x24, x23, [sp, #0xc0]
+      1c: a90d57f6     	stp	x22, x21, [sp, #0xd0]
+      20: a90e4ff4     	stp	x20, x19, [sp, #0xe0]
+      24: aa0003f3     	mov	x19, x0
+      28: f9405400     	ldr	x0, [x0, #0xa8]
+      2c: b4000220     	cbz	x0, 0x70 <cgroup_skb_ingress+0x70>
+      30: 94000000     	bl	0x30 <cgroup_skb_ingress+0x30>
+		0000000000000030:  R_AARCH64_CALL26	bpf_sk_fullsock
+      34: b4000f40     	cbz	x0, 0x21c <cgroup_skb_ingress+0x21c>
+      38: b9405a74     	ldr	w20, [x19, #0x58]
+      3c: a907ffff     	stp	xzr, xzr, [sp, #0x78]
+      40: 71000a9f     	cmp	w20, #0x2
+      44: a906ffff     	stp	xzr, xzr, [sp, #0x68]
+      48: a905ffff     	stp	xzr, xzr, [sp, #0x58]
+      4c: a904ffff     	stp	xzr, xzr, [sp, #0x48]
+      50: a903ffff     	stp	xzr, xzr, [sp, #0x38]
+      54: 540001c0     	b.eq	0x8c <cgroup_skb_ingress+0x8c>
+      58: 71002a9f     	cmp	w20, #0xa
+      5c: 54000e01     	b.ne	0x21c <cgroup_skb_ingress+0x21c>
+      60: 52800515     	mov	w21, #0x28              // =40
+      64: 1400000b     	b	0x90 <cgroup_skb_ingress+0x90>
+      68: 52800020     	mov	w0, #0x1                // =1
+      6c: d65f03c0     	ret
+      70: 52800020     	mov	w0, #0x1                // =1
+      74: a94e4ff4     	ldp	x20, x19, [sp, #0xe0]
+      78: a94d57f6     	ldp	x22, x21, [sp, #0xd0]
+      7c: a94c5ff8     	ldp	x24, x23, [sp, #0xc0]
+      80: a94b67fe     	ldp	x30, x25, [sp, #0xb0]
+      84: 9103c3ff     	add	sp, sp, #0xf0
+      88: d65f03c0     	ret
+      8c: 52800295     	mov	w21, #0x14              // =20
+      90: 9100e3e2     	add	x2, sp, #0x38
+      94: aa1303e0     	mov	x0, x19
+      98: 2a1f03e1     	mov	w1, wzr
+      9c: 2a1503e3     	mov	w3, w21
+/workspaces/kprog-raw/pside/physicalarm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz	refused	B96	access beyond struct (anon) at off 0 size 8	processed=86	stack=136
+73: (47) r2 |= 184549376              ; R2=0xb0b0b0b
+74: (7b) *(u64 *)(r10 -56) = r2       ; R2=0xb0b0b0b R10=fp0 fp-56=0xb0b0b0b
+75: (79) r1 = *(u64 *)(r10 -96)       ; R1=scalar(id=2) R10=fp0 fp-96=scalar(id=2)
+76: (7b) *(u64 *)(r4 +224) = r1       ; R1=scalar(id=2) R4=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+77: (18) r1 = 0xffffff00ffffffff      ; R1=0xffffff00ffffffff
+79: (79) r2 = *(u64 *)(r10 -56)       ; R2=0xb0b0b0b R10=fp0 fp-56=0xb0b0b0b
+80: (5f) r2 &= r1                     ; R1=0xffffff00ffffffff R2=0xb0b0b0b
+81: (18) r5 = 0xb00000000             ; R5=0xb00000000
+83: (4f) r2 |= r5                     ; R2=0xb0b0b0b0b R5=0xb00000000
+84: (7b) *(u64 *)(r10 -56) = r2       ; R2=0xb0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b
+85: (79) r1 = *(u64 *)(r10 -88)       ; R1=scalar(id=1) R10=fp0 fp-88=scalar(id=1)
+86: (7b) *(u64 *)(r4 +232) = r1       ; R1=scalar(id=1) R4=map_value(map=.bss.kprog_stac,ks=4,vs=240)
+87: (18) r1 = 0xffff00ffffffffff      ; R1=0xffff00ffffffffff
+89: (79) r2 = *(u64 *)(r10 -56)       ; R2=0xb0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b
+90: (bf) r6 = r2                      ; R2=0xb0b0b0b0b R6=0xb0b0b0b0b
+91: (5f) r6 &= r1                     ; R1=0xffff00ffffffffff R6=0xb0b0b0b0b
+92: (18) r1 = 0xb0000000000           ; R1=0xb0000000000
+94: (4f) r6 |= r1                     ; R1=0xb0000000000 R6=0xb0b0b0b0b0b
+95: (7b) *(u64 *)(r10 -56) = r6       ; R6=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b
+96: (79) r1 = *(u64 *)(r0 +168)
+access beyond struct (anon) at off 0 size 8
+verification time 60660 usec
+stack depth 136
+processed 86 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+REQUEST post-Kz5ys3 x86 cgroup_skb_ingress
+original source is raw bpf_insn array: bytes=28816 sha256=50d046d5849c51f8bf1b0b5b6cc70d6e98eeec3fa9f9c804af04a0c99f72f6ed
+source B0 code=bf dst=6 src=1 off=0 imm=0
+source B1 code=b7 dst=7 src=0 off=0 imm=1
+source B2 code=61 dst=1 src=6 off=88 imm=0
+source B3 code=47 dst=1 src=0 off=0 imm=8
+source B4 code=15 dst=1 src=0 off=1 imm=10
+source B5 code=05 dst=0 src=0 off=3042 imm=0
+source B6 code=79 dst=1 src=6 off=168 imm=0
+source B7 code=15 dst=1 src=0 off=3040 imm=0
+source B8 code=85 dst=0 src=0 off=0 imm=95
+source B9 code=15 dst=0 src=0 off=3038 imm=0
+source B10 code=b7 dst=1 src=0 off=0 imm=0
+source B11 code=7b dst=10 src=1 off=-48 imm=0
+source B12 code=7b dst=10 src=1 off=-56 imm=0
+source B13 code=7b dst=10 src=1 off=-64 imm=0
+source B14 code=7b dst=10 src=1 off=-72 imm=0
+source B15 code=7b dst=10 src=1 off=-80 imm=0
+source B16 code=7b dst=10 src=1 off=-88 imm=0
+source B17 code=7b dst=10 src=1 off=-96 imm=0
+source B18 code=7b dst=10 src=1 off=-104 imm=0
+source B19 code=7b dst=10 src=1 off=-112 imm=0
+source B20 code=7b dst=10 src=1 off=-120 imm=0
+source B21 code=7b dst=10 src=6 off=-176 imm=0
+source B22 code=61 dst=6 src=6 off=88 imm=0
+source B23 code=15 dst=6 src=0 off=3 imm=10
+source B24 code=55 dst=6 src=0 off=3023 imm=2
+source B25 code=b7 dst=8 src=0 off=0 imm=20
+source B26 code=05 dst=0 src=0 off=1 imm=0
+source B27 code=b7 dst=8 src=0 off=0 imm=40
+source B28 code=b7 dst=9 src=0 off=0 imm=0
+source B29 code=bf dst=3 src=10 off=0 imm=0
+source B30 code=07 dst=3 src=0 off=0 imm=-120
+source B31 code=79 dst=1 src=10 off=-176 imm=0
+source B32 code=b7 dst=2 src=0 off=0 imm=0
+source B33 code=bf dst=4 src=8 off=0 imm=0
+source B34 code=b7 dst=5 src=0 off=0 imm=1
+
+/workspaces/kprog-raw/pside/pside7-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <cgroup_skb_ingress>:
+       0: 55                           	pushq	%rbp
+       1: 41 57                        	pushq	%r15
+       3: 41 56                        	pushq	%r14
+       5: 41 55                        	pushq	%r13
+       7: 41 54                        	pushq	%r12
+       9: 53                           	pushq	%rbx
+       a: 48 81 ec b8 00 00 00         	subq	$0xb8, %rsp
+      11: 8b 47 58                     	movl	0x58(%rdi), %eax
+      14: bd 01 00 00 00               	movl	$0x1, %ebp
+      19: 83 c8 08                     	orl	$0x8, %eax
+      1c: 83 f8 0a                     	cmpl	$0xa, %eax
+      1f: 0f 85 c3 00 00 00            	jne	0xe8 <cgroup_skb_ingress+0xe8>
+      25: 48 89 fb                     	movq	%rdi, %rbx
+      28: 48 8b bf a8 00 00 00         	movq	0xa8(%rdi), %rdi
+      2f: 48 85 ff                     	testq	%rdi, %rdi
+      32: 0f 84 b0 00 00 00            	je	0xe8 <cgroup_skb_ingress+0xe8>
+      38: e8 00 00 00 00               	callq	0x3d <cgroup_skb_ingress+0x3d>
+		0000000000000039:  R_X86_64_PLT32	bpf_sk_fullsock-0x4
+      3d: 48 85 c0                     	testq	%rax, %rax
+      40: 0f 84 a2 00 00 00            	je	0xe8 <cgroup_skb_ingress+0xe8>
+      46: 48 c7 84 24 80 00 00 00 00 00 00 00  	movq	$0x0, 0x80(%rsp)
+      52: 48 c7 44 24 78 00 00 00 00   	movq	$0x0, 0x78(%rsp)
+      5b: 48 c7 44 24 70 00 00 00 00   	movq	$0x0, 0x70(%rsp)
+      64: 48 c7 44 24 68 00 00 00 00   	movq	$0x0, 0x68(%rsp)
+      6d: 48 c7 44 24 60 00 00 00 00   	movq	$0x0, 0x60(%rsp)
+      76: 48 c7 44 24 58 00 00 00 00   	movq	$0x0, 0x58(%rsp)
+      7f: 48 c7 44 24 50 00 00 00 00   	movq	$0x0, 0x50(%rsp)
+      88: 48 c7 44 24 48 00 00 00 00   	movq	$0x0, 0x48(%rsp)
+      91: 48 c7 44 24 40 00 00 00 00   	movq	$0x0, 0x40(%rsp)
+      9a: 48 c7 44 24 38 00 00 00 00   	movq	$0x0, 0x38(%rsp)
+      a3: 44 8b 73 58                  	movl	0x58(%rbx), %r14d
+      a7: 41 83 fe 02                  	cmpl	$0x2, %r14d
+      ab: 74 13                        	je	0xc0 <cgroup_skb_ingress+0xc0>
+      ad: bd 01 00 00 00               	movl	$0x1, %ebp
+      b2: 41 83 fe 0a                  	cmpl	$0xa, %r14d
+      b6: 75 30                        	jne	0xe8 <cgroup_skb_ingress+0xe8>
+      b8: 41 bf 28 00 00 00            	movl	$0x28, %r15d
+      be: eb 06                        	jmp	0xc6 <cgroup_skb_ingress+0xc6>
+      c0: 41 bf 14 00 00 00            	movl	$0x14, %r15d
+      c6: 48 8d 54 24 38               	leaq	0x38(%rsp), %rdx
+      cb: bd 01 00 00 00               	movl	$0x1, %ebp
+/workspaces/kprog-raw/pside/physicalx-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz	refused	B64	access beyond struct (anon) at off 0 size 8	processed=62	stack=128
+44: (7b) *(u64 *)(r10 -72) = r3       ; R3=scalar(id=3) R10=fp0 fp-72=scalar(id=3)
+45: (7a) *(u64 *)(r10 -64) = 0        ; R10=fp0 fp-64=0
+46: (7b) *(u64 *)(r10 -64) = r2       ; R2=scalar(id=2) R10=fp0 fp-64=scalar(id=2)
+47: (7a) *(u64 *)(r10 -56) = 0        ; R10=fp0 fp-56=0
+48: (7b) *(u64 *)(r10 -56) = r1       ; R1=scalar(id=1) R10=fp0 fp-56=scalar(id=1)
+49: (b7) r1 = -48                     ; R1=-48
+50: (0f) r1 += r5                     ; R1=scalar() R5=scalar(id=4)
+51: (bf) r7 = r0                      ; R0=trusted_ptr_sk_buff() R7=trusted_ptr_sk_buff()
+52: (bf) r8 = r0                      ; R0=trusted_ptr_sk_buff() R8=trusted_ptr_sk_buff()
+53: (07) r8 += 88                     ; R8=trusted_ptr_sk_buff(off=88)
+54: (61) r1 = *(u32 *)(r8 +0)         ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_sk_buff(off=88)
+55: (bc) w1 = w1                      ; R1=scalar(id=8,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+56: (44) w1 |= 8                      ; R1=scalar(smin=umin=umin32=8,smax=umax=0xffffffff,smin32=0x80000008,var_off=(0x8; 0xfffffff7))
+57: (bc) w1 = w1                      ; R1=scalar(id=9,smin=umin=umin32=8,smax=umax=0xffffffff,smin32=0x80000008,var_off=(0x8; 0xfffffff7))
+58: (18) r9 = 0x9999990000000         ; R9=0x9999990000000
+60: (b4) w0 = 1                       ; R0=1
+61: (56) if w1 != 0xa goto pc+73      ; R1=10
+62: (bf) r1 = r7                      ; R1=trusted_ptr_sk_buff() R7=trusted_ptr_sk_buff()
+63: (07) r1 += 168                    ; R1=trusted_ptr_sk_buff(off=168)
+64: (79) r1 = *(u64 *)(r1 +0)
+access beyond struct (anon) at off 0 size 8
+verification time 1594 usec
+stack depth 128
+processed 62 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+REQUEST post-v5OkZx x86 cgroup_skb_egress
+original source is raw bpf_insn array: bytes=28816 sha256=032cab1623b8d2b05440734ad7371452875b114817d0adff600eb5699732dd4f
+source B0 code=bf dst=6 src=1 off=0 imm=0
+source B1 code=b7 dst=7 src=0 off=0 imm=1
+source B2 code=61 dst=1 src=6 off=88 imm=0
+source B3 code=47 dst=1 src=0 off=0 imm=8
+source B4 code=15 dst=1 src=0 off=1 imm=10
+source B5 code=05 dst=0 src=0 off=3042 imm=0
+source B6 code=79 dst=1 src=6 off=168 imm=0
+source B7 code=15 dst=1 src=0 off=3040 imm=0
+source B8 code=85 dst=0 src=0 off=0 imm=95
+source B9 code=15 dst=0 src=0 off=3038 imm=0
+source B10 code=b7 dst=1 src=0 off=0 imm=0
+source B11 code=7b dst=10 src=1 off=-48 imm=0
+source B12 code=7b dst=10 src=1 off=-56 imm=0
+source B13 code=7b dst=10 src=1 off=-64 imm=0
+source B14 code=7b dst=10 src=1 off=-72 imm=0
+source B15 code=7b dst=10 src=1 off=-80 imm=0
+source B16 code=7b dst=10 src=1 off=-88 imm=0
+source B17 code=7b dst=10 src=1 off=-96 imm=0
+source B18 code=7b dst=10 src=1 off=-104 imm=0
+source B19 code=7b dst=10 src=1 off=-112 imm=0
+source B20 code=7b dst=10 src=1 off=-120 imm=0
+source B21 code=7b dst=10 src=6 off=-176 imm=0
+source B22 code=61 dst=6 src=6 off=88 imm=0
+source B23 code=15 dst=6 src=0 off=3 imm=10
+source B24 code=55 dst=6 src=0 off=3023 imm=2
+source B25 code=b7 dst=8 src=0 off=0 imm=20
+source B26 code=05 dst=0 src=0 off=1 imm=0
+source B27 code=b7 dst=8 src=0 off=0 imm=40
+source B28 code=b7 dst=9 src=0 off=0 imm=0
+source B29 code=bf dst=3 src=10 off=0 imm=0
+source B30 code=07 dst=3 src=0 off=0 imm=-120
+source B31 code=79 dst=1 src=10 off=-176 imm=0
+source B32 code=b7 dst=2 src=0 off=0 imm=0
+source B33 code=bf dst=4 src=8 off=0 imm=0
+source B34 code=b7 dst=5 src=0 off=0 imm=1
+
+/workspaces/kprog-raw/pside/pside7-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <cgroup_skb_egress>:
+       0: 55                           	pushq	%rbp
+       1: 41 57                        	pushq	%r15
+       3: 41 56                        	pushq	%r14
+       5: 41 55                        	pushq	%r13
+       7: 41 54                        	pushq	%r12
+       9: 53                           	pushq	%rbx
+       a: 48 81 ec b8 00 00 00         	subq	$0xb8, %rsp
+      11: 8b 47 58                     	movl	0x58(%rdi), %eax
+      14: bd 01 00 00 00               	movl	$0x1, %ebp
+      19: 83 c8 08                     	orl	$0x8, %eax
+      1c: 83 f8 0a                     	cmpl	$0xa, %eax
+      1f: 0f 85 c3 00 00 00            	jne	0xe8 <cgroup_skb_egress+0xe8>
+      25: 48 89 fb                     	movq	%rdi, %rbx
+      28: 48 8b bf a8 00 00 00         	movq	0xa8(%rdi), %rdi
+      2f: 48 85 ff                     	testq	%rdi, %rdi
+      32: 0f 84 b0 00 00 00            	je	0xe8 <cgroup_skb_egress+0xe8>
+      38: e8 00 00 00 00               	callq	0x3d <cgroup_skb_egress+0x3d>
+		0000000000000039:  R_X86_64_PLT32	bpf_sk_fullsock-0x4
+      3d: 48 85 c0                     	testq	%rax, %rax
+      40: 0f 84 a2 00 00 00            	je	0xe8 <cgroup_skb_egress+0xe8>
+      46: 48 c7 84 24 80 00 00 00 00 00 00 00  	movq	$0x0, 0x80(%rsp)
+      52: 48 c7 44 24 78 00 00 00 00   	movq	$0x0, 0x78(%rsp)
+      5b: 48 c7 44 24 70 00 00 00 00   	movq	$0x0, 0x70(%rsp)
+      64: 48 c7 44 24 68 00 00 00 00   	movq	$0x0, 0x68(%rsp)
+      6d: 48 c7 44 24 60 00 00 00 00   	movq	$0x0, 0x60(%rsp)
+      76: 48 c7 44 24 58 00 00 00 00   	movq	$0x0, 0x58(%rsp)
+      7f: 48 c7 44 24 50 00 00 00 00   	movq	$0x0, 0x50(%rsp)
+      88: 48 c7 44 24 48 00 00 00 00   	movq	$0x0, 0x48(%rsp)
+      91: 48 c7 44 24 40 00 00 00 00   	movq	$0x0, 0x40(%rsp)
+      9a: 48 c7 44 24 38 00 00 00 00   	movq	$0x0, 0x38(%rsp)
+      a3: 44 8b 73 58                  	movl	0x58(%rbx), %r14d
+      a7: 41 83 fe 02                  	cmpl	$0x2, %r14d
+      ab: 74 13                        	je	0xc0 <cgroup_skb_egress+0xc0>
+      ad: bd 01 00 00 00               	movl	$0x1, %ebp
+      b2: 41 83 fe 0a                  	cmpl	$0xa, %r14d
+      b6: 75 30                        	jne	0xe8 <cgroup_skb_egress+0xe8>
+      b8: 41 bf 28 00 00 00            	movl	$0x28, %r15d
+      be: eb 06                        	jmp	0xc6 <cgroup_skb_egress+0xc6>
+      c0: 41 bf 14 00 00 00            	movl	$0x14, %r15d
+      c6: 48 8d 54 24 38               	leaq	0x38(%rsp), %rdx
+      cb: bd 01 00 00 00               	movl	$0x1, %ebp
+/workspaces/kprog-raw/pside/physicalx-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz	refused	B64	access beyond struct (anon) at off 0 size 8	processed=62	stack=128
+44: (7b) *(u64 *)(r10 -72) = r3       ; R3=scalar(id=3) R10=fp0 fp-72=scalar(id=3)
+45: (7a) *(u64 *)(r10 -64) = 0        ; R10=fp0 fp-64=0
+46: (7b) *(u64 *)(r10 -64) = r2       ; R2=scalar(id=2) R10=fp0 fp-64=scalar(id=2)
+47: (7a) *(u64 *)(r10 -56) = 0        ; R10=fp0 fp-56=0
+48: (7b) *(u64 *)(r10 -56) = r1       ; R1=scalar(id=1) R10=fp0 fp-56=scalar(id=1)
+49: (b7) r1 = -48                     ; R1=-48
+50: (0f) r1 += r5                     ; R1=scalar() R5=scalar(id=4)
+51: (bf) r7 = r0                      ; R0=trusted_ptr_sk_buff() R7=trusted_ptr_sk_buff()
+52: (bf) r8 = r0                      ; R0=trusted_ptr_sk_buff() R8=trusted_ptr_sk_buff()
+53: (07) r8 += 88                     ; R8=trusted_ptr_sk_buff(off=88)
+54: (61) r1 = *(u32 *)(r8 +0)         ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=trusted_ptr_sk_buff(off=88)
+55: (bc) w1 = w1                      ; R1=scalar(id=8,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+56: (44) w1 |= 8                      ; R1=scalar(smin=umin=umin32=8,smax=umax=0xffffffff,smin32=0x80000008,var_off=(0x8; 0xfffffff7))
+57: (bc) w1 = w1                      ; R1=scalar(id=9,smin=umin=umin32=8,smax=umax=0xffffffff,smin32=0x80000008,var_off=(0x8; 0xfffffff7))
+58: (18) r9 = 0x9999990000000         ; R9=0x9999990000000
+60: (b4) w0 = 1                       ; R0=1
+61: (56) if w1 != 0xa goto pc+73      ; R1=10
+62: (bf) r1 = r7                      ; R1=trusted_ptr_sk_buff() R7=trusted_ptr_sk_buff()
+63: (07) r1 += 168                    ; R1=trusted_ptr_sk_buff(off=168)
+64: (79) r1 = *(u64 *)(r1 +0)
+access beyond struct (anon) at off 0 size 8
+verification time 1973 usec
+stack depth 128
+processed 62 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+Kernel primary-source contract (repository source read in this session):
+net/core/filter.c:1889-1899 bpf_sk_fullsock calls sk_fullsock(sk), ARG_PTR_TO_SOCK_COMMON.
+include/linux/skmsg.h:589-637 BPF_F_STRPARSER=2, _sk_redir aliases _skb_refdst, redirect_clear sets0.
+net/core/skmsg.c:1109-1134 sk_psock_strp_read drops dst, clears redirection, runs stream verdict, then sets strparser.
+kernel/bpf/cgroup.c:1574-1625 cgroup run saves skb->sk, sets skb->sk=sk, invokes program with physical skb, restores skb->sk.
+kprog/x86/native_lab/native_link/src/x86.rs:1872-1905 memory-to-GPR reads with destination other than RSP have zero-on-fault recovery.
+The strparser setter alone is not a complete path to a cgroup skb invocation. No such path is established here.
+The physical object has size232. Bytes168..175 lie inside the object; the field-boundary rejection does not establish allocation overflow.
+A read of the same physical bytes through a recovered scalar probe does not create socket-pointer provenance. No verifier verdict for that candidate was obtained here.
