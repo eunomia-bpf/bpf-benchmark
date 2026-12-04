@@ -1,0 +1,9 @@
+141916: (18) r1 = 0xffff0000c2df5b30          ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+141918: (79) r1 = *(u64 *)(r1 +0)     ; R1=scalar()
+141919: (73) *(u8 *)(r2 +16) = r1     ; R1=scalar() R2=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+141920: (b4) w1 = 0                   ; R1=0
+141921: (63) *(u32 *)(r10 -592) = r1
+invalid write to stack R10 off=-592 size=4
+verification time 131241 usec
+stack depth 408
+processed 30536 insns (limit 16777216) max_states_per_insn 3 total_states 1169 peak_states 1169 mark_read 0
