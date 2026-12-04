@@ -583,6 +583,68 @@ theorem tail_tag_normalize (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k :
     tailTagWord, CC.E0, CC.Eapp, List.nil_append, true_and]
   all_goals rfl
 
+/-- Execute the actual tag-word body from its current header and writable storage. -/
+theorem tail_tag_body_execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+    (k : CC.Cont) (binding block : CC.Block)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block 0))
+    (word : CC.Mem.load .Mint64 memory block 0 = some (.Vlong 0))
+    (tag : le.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)))
+    (writable : CC.Mem.validAccess memory .Mint64 block 0 .Writable = true) :
+    ∃ after, CC.Mem.store .Mint64 memory block 0 (.Vlong tailTagWord) = some after ∧
+    InternalRun ge 16
+      (.State handler X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68 k e le memory)
+      (.State handler .Sskip k e
+        ((tailTagTemps ((le.set X86_program_profile_bpf._t'235 (.Vptr block 0)).set
+          X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0))).set
+            X86_program_profile_bpf._t'234 (.Vptr block 0)) after) := by
+  let l0 := le.set X86_program_profile_bpf._t'235 (.Vptr block 0)
+  let l2 := l0.set X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0)
+  let l3 := tailTagTemps l2
+  let l4 := l3.set X86_program_profile_bpf._t'234 (.Vptr block 0)
+  let loadExpr : CC.Expr := .Ederef
+    (.Ebinop .Oadd (.Etempvar X86_program_profile_bpf._t'235 (CC.tptr CC.tulong))
+      (.Ebinop .Oshr (.Econst_int (CC.Integers.Int.repr 5) CC.tint)
+        (.Econst_int (CC.Integers.Int.repr 4) CC.tint) CC.tint) (CC.tptr CC.tulong)) CC.tulong
+  have source : X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68 =
+      .Ssequence (.Ssequence
+        (.Sset X86_program_profile_bpf._t'235 X86ProducerPushMetadataClearSource.tagExpression)
+        (.Sset X86_program_profile_bpf.___x86_nb_w__11 loadExpr)) tailTagUpdate := rfl
+  have eval := X86ProducerPushMetadataClearAddress.tag_value e le memory binding block 0 bound header
+  have loaded : CC.doEvalExpr ge e l0 memory loadExpr = some (.Vlong 0) := by
+    simp only [loadExpr, l0, CC.doEvalExpr, CC.PTree.gss]
+    exact word
+  have enteredBody : InternalRun ge 6
+      (.State handler X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68 k e le memory)
+      (.State handler tailTagUpdate k e l2 memory) := by
+    rw [source]
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, eval,
+      loaded, l0, l2, CC.E0, CC.Eapp, List.nil_append, true_and]
+  have tag' : l2.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)) := by
+    simpa +decide only [l2, l0, CC.PTree.gso] using tag
+  have normalized := tail_tag_normalize e l2 memory k (CC.PTree.gss ..) tag'
+  have bound' : l3.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+    simpa +decide only [l3, tailTagTemps, l2, l0, CC.PTree.gso] using bound
+  have eval' := X86ProducerPushMetadataClearAddress.tag_value e l3 memory binding block 0 bound' header
+  have afterSource : tailTagAfterUpdate = .Ssequence
+      (.Sset X86_program_profile_bpf._t'234 X86ProducerPushMetadataClearSource.tagExpression)
+      tailTagWrite := rfl
+  have address : InternalRun ge 3 (.State handler tailTagAfterUpdate k e l3 memory)
+      (.State handler tailTagWrite k e l4 memory) := by
+    rw [afterSource]
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, eval', l4,
+      CC.E0, CC.Eapp, List.nil_append, true_and]
+  obtain ⟨after, stored⟩ : ∃ after, CC.Mem.store .Mint64 memory block 0
+      (.Vlong tailTagWord) = some after := by
+    simp only [CC.Mem.store, writable, ite_true]
+    exact ⟨_, rfl⟩
+  have payload : l4.get X86_program_profile_bpf.___x86_nb_w__11 = some (.Vlong tailTagWord) := by
+    simp +decide only [l4, l3, tailTagTemps, CC.PTree.gso, CC.PTree.gss]
+  have written := tail_tag_store e l4 memory after k block tailTagWord (CC.PTree.gss ..) payload stored
+  exact ⟨after, stored, ((enteredBody.trans normalized).trans address).trans written⟩
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
