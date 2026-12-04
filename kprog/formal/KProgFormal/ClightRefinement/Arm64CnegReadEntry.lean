@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ProgramEntrySelectCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Cneg.ReadEntry
 
 private structure Pieces where
