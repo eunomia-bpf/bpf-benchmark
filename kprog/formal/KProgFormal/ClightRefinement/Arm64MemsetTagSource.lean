@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetTagWrite
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetTagSource
 
 open Arm64ProgramEntryAllocation (world)
@@ -43,7 +45,7 @@ private def mathTemps (le : CC.TempEnv) (i : Fin 160) : CC.TempEnv :=
     Arm64Program.___ts__1 (.Vint ((((BitVec.ofNat 64 i.val >>> 3) &&& (7#64)) * (8#64)).setWidth 32))
 
 def preparedTemps (le : CC.TempEnv) (i : Fin 160) (tags : CC.Block) : CC.TempEnv :=
-  ((mathTemps le i).set Arm64Program._t'136 (.Vptr tags 0)).set
+  ((mathTemps le i).set Arm64Program._t'139 (.Vptr tags 0)).set
     Arm64Program.___tp__1 (.Vptr tags ((BitVec.ofNat 64 i.val >>> 3) &&& ~~~(7#64)))
 
 def continuation (k : CC.Cont) : CC.Cont := .Kloop1 Arm64MemsetTagWrite.body .Sbreak k
@@ -73,7 +75,7 @@ theorem prepared (le : CC.TempEnv) (i : Fin 160) (tags : CC.Block) :
         Lean.Elab.Tactic.evalTactic (← `(tactic| exact congrArg
           (fun value : BitVec 64 => some (CC.Val.Vptr tags value)) (packing i).2))
   · have pointerOther : Arm64Program.___tp__1 ≠ Arm64Program.___ts__1 := by decide +kernel
-    have headerOther : Arm64Program._t'136 ≠ Arm64Program.___ts__1 := by decide +kernel
+    have headerOther : Arm64Program._t'139 ≠ Arm64Program.___ts__1 := by decide +kernel
     simp only [preparedTemps,mathTemps,CC.PTree.gso _ _ _ _ pointerOther,
       CC.PTree.gso _ _ _ _ headerOther,CC.PTree.gss,(packing i).1]
 
@@ -116,7 +118,7 @@ private theorem header_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags 0)) :
     CC.doStep world (.State handler header k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'136 (.Vptr tags 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'139 (.Vptr tags 0)) m) := by
   simp only [header,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tulong,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -153,7 +155,7 @@ private theorem address_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : C
       change BitVec.ofNat 64 (BitVec.ofNat 64 i.val >>> 3).toNat = _
       rw [BitVec.ofNat_toNat,BitVec.setWidth_eq]
     apply congrArg (fun value : BitVec 64 =>
-      ((mathTemps le i).set Arm64Program._t'136 (.Vptr tags 0)).set Arm64Program.___tp__1 (.Vptr tags value))
+      ((mathTemps le i).set Arm64Program._t'139 (.Vptr tags 0)).set Arm64Program.___tp__1 (.Vptr tags value))
     change (0#64) + (1#64) * (BitVec.ofNat 64 ((i.val % 2^64) >>> 3) &&& ~~~(7#64)) =
       ((BitVec.ofNat 64 i.val >>> 3) &&& ~~~(7#64))
     rw [natural,BitVec.one_mul,BitVec.zero_add]
