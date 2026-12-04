@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64CntPath
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Cnt.Dispatch
 
 private structure Gate where
@@ -381,3 +383,5 @@ theorem body_dispatch_uaddlv (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
   exact ⟨_,le',by simpa only [CC.callCont] using (enter.trans helper).trans choose,width,kept⟩
 
 end KProgFormal.ClightRefinement.Arm64Cnt.Dispatch
+
+end
