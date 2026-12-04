@@ -1,0 +1,11 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+  "parent": "f6a1724a2660de1986d090badc706ce89da779c0",
+  "candidate": "b135caacbea65c973a02d705183c402440126bcf",
+  "method": "Replay the sole generator delta between b135caacbe parent and the captured source: auxiliary stack representative initializers in the compiler preprocessed input. Original LLVM parser settings.",
+  "initializers_removed": 17,
+  "post_preprocessed_sha256": "e94a45e9e2cf269ebd8c26d346c5b40a75c66aae7635f340d54001daed4712a3",
+  "parent_preprocessed_sha256": "fe64f78edf5d50605dfaeee58dce059ea3435eccf02f5a4b8012f84b744fe2ad",
+  "status": "generation-error",
+  "error": "CalledProcessError: Command '['/usr/bin/llc-18', '-O2', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096', '-basic-block-sections=labels', '-start-before=prologepilog', '-filetype=obj', '/var/tmp/kprog-tmp/aregen/history/prior.ordered.mir', '-o', '/var/tmp/kprog-tmp/aregen/history/prior.bpf.o']' returned non-zero exit status 1."
+}
