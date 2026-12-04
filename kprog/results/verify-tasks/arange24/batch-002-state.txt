@@ -1,0 +1,25 @@
+25694: (79) r1 = *(u64 *)(r7 +0)      ; R1=scalar() R7=map_value(map=kprog_unspec,ks=4,vs=8) refs=1392039
+25695: (15) if r1 == 0x0 goto pc+5    ; R1=scalar(umin=1) refs=1392039
+25696: (79) r1 = *(u64 *)(r10 -256)   ; R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-256=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1392039
+25697: (0f) r1 += r6                  ; R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff)) R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) refs=1392039
+25698: (72) *(u8 *)(r1 +0) = 0        ; R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff)) refs=1392039
+25699: (b4) w1 = 0                    ; R1=0 refs=1392039
+25700: (05) goto pc+13
+25714: (64) w6 <<= 8                  ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffd00,var_off=(0x0; 0xfff00)) refs=1392039
+25715: (4c) w6 |= w1                  ; R1=0 R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00)) refs=1392039
+25716: (04) w6 += 256                 ; R6=scalar(smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0x100000,var_off=(0x0; 0x1fff00)) refs=1392039
+25717: (bf) r9 = r6                   ; R6=scalar(id=1392381,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0x100000,var_off=(0x0; 0x1fff00)) R9=scalar(id=1392381,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0x100000,var_off=(0x0; 0x1fff00)) refs=1392039
+25718: (05) goto pc-46
+25673: (bf) r1 = r10                  ; R1=fp0 R10=fp0 refs=1392039
+25674: (07) r1 += -8                  ; R1=fp-8 refs=1392039
+25675: (85) call bpf_iter_num_destroy#69612   ;
+25676: (bf) r1 = r9                   ; R1=scalar(id=1392381,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0x100000,var_off=(0x0; 0x1fff00)) R9=scalar(id=1392381,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0x100000,var_off=(0x0; 0x1fff00))
+25677: (57) r1 &= 255                 ; R1=0
+25678: (77) r9 >>= 8                  ; R9=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))
+25679: (57) r9 &= 4095                ; R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+25680: (15) if r9 == 0x0 goto pc+85   ; R9=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+BPF program is too large. Processed 16777217 insn
+verification time 35340494 usec
+stack depth 320
+processed 16777217 insns (limit 16777216) max_states_per_insn 167 total_states 1433410 peak_states 13622 mark_read 0
+

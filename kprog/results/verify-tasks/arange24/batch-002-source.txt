@@ -1,0 +1,16 @@
+23296: #undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS
+23297: #define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) 
+23298: arm64_l_20ec:
+23299:     {
+23300:         int __a64_copy_handled;
+23301:         __u64 __a64_copy_result;
+23302:         ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, ARM64_X15, ARM64_X14, ARM64_X8);
+23303:         if (__a64_copy_handled) {
+23304:             __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;
+23305:             __u64 __a64_copy_byte = __a64_copy_result & 255ULL;
+23306:             ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_count, ARM64_WIDTH_64);
+23307:             if (__a64_copy_count) {
+23308:                 ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X17, __a64_copy_count, ARM64_WIDTH_64);
+23309:                 ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_8);
+23310:                 if (!__a64_copy_byte) {
+23311:                     ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X18, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);
