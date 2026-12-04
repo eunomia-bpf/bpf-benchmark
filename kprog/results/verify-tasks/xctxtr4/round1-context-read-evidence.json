@@ -1,0 +1,182 @@
+[
+  {
+    "post": "post-4ZLWnI",
+    "status": "refused",
+    "B": "/workspaces/kprog-raw/xctxtr4/gen/x86_kvm_corpus_20261201_143829_608812-post-4ZLWnI/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xctxtr4/verdicts-20261204T073014Z/x86_kvm_corpus_20261201_143829_608812-post-4ZLWnI.log.gz",
+    "B_index": 209546,
+    "refusal": {
+      "instruction": "r1 = *(u8 *)(r3 + 0x0)",
+      "location": [
+        "/var/tmp/kprog-tmp/xctxtr4/x86_kvm_corpus_20261201_143829_608812-post-4ZLWnI/cache/.build-2e8c67a8f3e00b708e003cce12c5748328b9644331fe63d6babec15ea605df77-ogy4hqe1/generated/trusted_x86.bpf.c",
+        11577
+      ],
+      "P_instruction": "/* 0x2d87: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+    },
+    "reads": [
+      {
+        "B_index": 207376,
+        "instruction": "r3 = *(u32 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x2d0b: mov    ecx,DWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "B_index": 225121,
+        "instruction": "r1 = *(u64 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x3008: mov    rax,QWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 8
+      }
+    ],
+    "source_commit": "0d247574c4df701e90ba28ef1ff39a45549e1479",
+    "context": "/workspaces/kprog-raw/xctxtr4/contexts/x86_kvm_corpus_20261201_143829_608812-post-4ZLWnI.json",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594"
+  },
+  {
+    "post": "post-Hj0Glo",
+    "status": "refused",
+    "B": "/workspaces/kprog-raw/xctxtr4/gen/x86_kvm_corpus_20261201_143829_608812-post-Hj0Glo/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xctxtr4/verdicts-20261204T073014Z/x86_kvm_corpus_20261201_143829_608812-post-Hj0Glo.log.gz",
+    "B_index": 209546,
+    "refusal": {
+      "instruction": "r1 = *(u8 *)(r3 + 0x0)",
+      "location": [
+        "/var/tmp/kprog-tmp/xctxtr4/x86_kvm_corpus_20261201_143829_608812-post-Hj0Glo/cache/.build-0424a0c7a0f71239f75bcb6c918a0c34642dc709935d63149b641f3e6d149ed0-mkudjcgz/generated/trusted_x86.bpf.c",
+        11577
+      ],
+      "P_instruction": "/* 0x2d87: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+    },
+    "reads": [
+      {
+        "B_index": 207376,
+        "instruction": "r3 = *(u32 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x2d0b: mov    ecx,DWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "B_index": 225121,
+        "instruction": "r1 = *(u64 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x3008: mov    rax,QWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 8
+      }
+    ],
+    "source_commit": "0d247574c4df701e90ba28ef1ff39a45549e1479",
+    "context": "/workspaces/kprog-raw/xctxtr4/contexts/x86_kvm_corpus_20261201_143829_608812-post-Hj0Glo.json",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594"
+  },
+  {
+    "post": "post-KQGAIV",
+    "status": "refused",
+    "B": "/workspaces/kprog-raw/xctxtr4/gen/x86_kvm_corpus_20261201_143829_608812-post-KQGAIV/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xctxtr4/verdicts-20261204T073014Z/x86_kvm_corpus_20261201_143829_608812-post-KQGAIV.log.gz",
+    "B_index": 209546,
+    "refusal": {
+      "instruction": "r1 = *(u8 *)(r3 + 0x0)",
+      "location": [
+        "/var/tmp/kprog-tmp/xctxtr4/x86_kvm_corpus_20261201_143829_608812-post-KQGAIV/cache/.build-457856c386ed47a0ca8d1f47724aa4fe855944fa97a89b8607591bd6d479d2dc-9wnzvm18/generated/trusted_x86.bpf.c",
+        11577
+      ],
+      "P_instruction": "/* 0x2d87: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+    },
+    "reads": [
+      {
+        "B_index": 207376,
+        "instruction": "r3 = *(u32 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x2d0b: mov    ecx,DWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "B_index": 225121,
+        "instruction": "r1 = *(u64 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x3008: mov    rax,QWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 8
+      }
+    ],
+    "source_commit": "0d247574c4df701e90ba28ef1ff39a45549e1479",
+    "context": "/workspaces/kprog-raw/xctxtr4/contexts/x86_kvm_corpus_20261201_143829_608812-post-KQGAIV.json",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594"
+  },
+  {
+    "post": "post-YJ8DaN",
+    "status": "refused",
+    "B": "/workspaces/kprog-raw/xctxtr4/gen/x86_kvm_corpus_20261201_143829_608812-post-YJ8DaN/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xctxtr4/verdicts-20261204T073255Z/x86_kvm_corpus_20261201_143829_608812-post-YJ8DaN.log.gz",
+    "B_index": 209546,
+    "refusal": {
+      "instruction": "r1 = *(u8 *)(r3 + 0x0)",
+      "location": [
+        "/var/tmp/kprog-tmp/xctxtr4/x86_kvm_corpus_20261201_143829_608812-post-YJ8DaN/cache/.build-b258fc3883d3103bdfb9a04c48a43f8fd45525c014b6db47d297be52c90323de-1sw2a7yl/generated/trusted_x86.bpf.c",
+        11577
+      ],
+      "P_instruction": "/* 0x2d87: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+    },
+    "reads": [
+      {
+        "B_index": 207376,
+        "instruction": "r3 = *(u32 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x2d0b: mov    ecx,DWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "B_index": 225121,
+        "instruction": "r1 = *(u64 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x3008: mov    rax,QWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 8
+      }
+    ],
+    "source_commit": "0d247574c4df701e90ba28ef1ff39a45549e1479",
+    "context": "/workspaces/kprog-raw/xctxtr4/contexts/x86_kvm_corpus_20261201_143829_608812-post-YJ8DaN.json",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594"
+  },
+  {
+    "post": "post-t7hfL4",
+    "status": "refused",
+    "B": "/workspaces/kprog-raw/xctxtr4/gen/x86_kvm_corpus_20261201_143829_608812-post-t7hfL4/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xctxtr4/verdicts-20261204T073255Z/x86_kvm_corpus_20261201_143829_608812-post-t7hfL4.log.gz",
+    "B_index": 209546,
+    "refusal": {
+      "instruction": "r1 = *(u8 *)(r3 + 0x0)",
+      "location": [
+        "/var/tmp/kprog-tmp/xctxtr4/x86_kvm_corpus_20261201_143829_608812-post-t7hfL4/cache/.build-e4bc4d27f38f5433b81a24f35776fda24c6fa95b129372223785931c865bc1ca-4ogmba1h/generated/trusted_x86.bpf.c",
+        11577
+      ],
+      "P_instruction": "/* 0x2d87: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+    },
+    "reads": [
+      {
+        "B_index": 207376,
+        "instruction": "r3 = *(u32 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x2d0b: mov    ecx,DWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "B_index": 225121,
+        "instruction": "r1 = *(u64 *)(r1 + 0x50)",
+        "P_instruction": "/* 0x3008: mov    rax,QWORD PTR [rbx] */",
+        "offset": 80,
+        "width": 8
+      }
+    ],
+    "source_commit": "0d247574c4df701e90ba28ef1ff39a45549e1479",
+    "context": "/workspaces/kprog-raw/xctxtr4/contexts/x86_kvm_corpus_20261201_143829_608812-post-t7hfL4.json",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594"
+  }
+]

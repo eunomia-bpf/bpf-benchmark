@@ -1,0 +1,20 @@
+212596: (71) r1 = *(u8 *)(r1 +0)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+212597: (57) r1 &= 255                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+212598: (79) r3 = *(u64 *)(r10 -288)          ; R3=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-288=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+212599: (0f) r3 += r2                 ; R2=1786 R3=map_value(map=event_data_map,ks=4,vs=32536,off=1928,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+212600: (73) *(u8 *)(r3 +0) = r1      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=map_value(map=event_data_map,ks=4,vs=32536,off=1928,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))
+212601: (bc) w3 = w1                  ; R1=scalar(id=613990,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=scalar(id=613990,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+212602: (bc) w3 = w3                  ; R3=scalar(id=613990,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+212603: (07) r0 += 1                  ; R0=1787
+212604: (55) if r1 != 0x0 goto pc+1   ; R1=0
+212605: (05) goto pc+1
+212607: (b4) w6 = 0                   ; R6=0
+212608: (15) if r1 == 0x0 goto pc-3227        ; R1=0
+209382: (7b) *(u64 *)(r10 -368) = r7          ; R7=map_value(map=io_file_path_ca,ks=24,vs=4096) R10=fp0 fp-368=map_value(map=io_file_path_ca,ks=24,vs=4096)
+209383: (bc) w2 = w6                  ; R2=0 R6=0
+209384: (54) w2 &= 255
+BPF program is too large. Processed 16777217 insn
+verification time 35507435 usec
+stack depth 472
+processed 16777217 insns (limit 16777216) max_states_per_insn 98 total_states 1121005 peak_states 12935 mark_read 0
+

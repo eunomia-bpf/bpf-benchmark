@@ -1,0 +1,20 @@
+209496: (b4) w1 = 1                   ; R1=1
+209497: (56) if w2 != 0x0 goto pc+16          ; R2=6
+209514: (16) if w1 == 0x0 goto pc+331         ; R1=1
+209515: (b4) w1 = 1                   ; R1=1
+209516: (61) r2 = *(u32 *)(r10 -384)          ; R2=6 R10=fp0 fp-384=mmmm6
+209517: (54) w2 &= 255                ; R2=6
+209518: (56) if w2 != 0x0 goto pc+16          ; R2=6
+209535: (16) if w1 == 0x0 goto pc+310         ; R1=1
+209536: (61) r2 = *(u32 *)(r10 -384)          ; R2=6 R10=fp0 fp-384=mmmm6
+209537: (54) w2 &= 255                ; R2=6
+209538: (bf) r1 = r7                  ; R1=map_value(map=bufs,ks=4,vs=32768) R7=map_value(map=bufs,ks=4,vs=32768)
+209539: (56) if w2 != 0x4 goto pc+4   ; R2=6
+209544: (bf) r3 = r6                  ; R3=1854 R6=1854
+209545: (0f) r3 += r1                 ; R1=map_value(map=bufs,ks=4,vs=32768) R3=map_value(map=bufs,ks=4,vs=32768,off=1854)
+209546: (71) r1 = *(u8 *)(r3 +0)
+BPF program is too large. Processed 16777217 insn
+verification time 23253373 usec
+stack depth 480
+processed 16777217 insns (limit 16777216) max_states_per_insn 47 total_states 508706 peak_states 9282 mark_read 0
+
