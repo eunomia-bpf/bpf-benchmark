@@ -1,0 +1,614 @@
+{
+  "task": "pside20",
+  "time_utc": "2026-12-04T18:48:27.810964+00:00",
+  "predecessor": "7a18da4422",
+  "worktree_base": "08063e6ea773bc8fe56c2bcc82e01d85d23a3420",
+  "shared_head_at_audit": "415e612d052b46bd668ce54370dc25add73708e8",
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+  "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+  "source_evidence": [
+    {
+      "path": "vendor/linux-framework/net/core/sock.c",
+      "first_line": 2203,
+      "last_line": 2229,
+      "sha256": "7ae7b8d93883fc0c0dca26503e33216fe237b538be2348af69979a54af34a0cd",
+      "text": "2203: static void sock_copy(struct sock *nsk, const struct sock *osk)\n2204: {\n2205: \tconst struct proto *prot = READ_ONCE(osk->sk_prot);\n2206: #ifdef CONFIG_SECURITY_NETWORK\n2207: \tvoid *sptr = nsk->sk_security;\n2208: #endif\n2209: \n2210: \t/* If we move sk_tx_queue_mapping out of the private section,\n2211: \t * we must check if sk_tx_queue_clear() is called after\n2212: \t * sock_copy() in sk_clone_lock().\n2213: \t */\n2214: \tBUILD_BUG_ON(offsetof(struct sock, sk_tx_queue_mapping) <\n2215: \t\t     offsetof(struct sock, sk_dontcopy_begin) ||\n2216: \t\t     offsetof(struct sock, sk_tx_queue_mapping) >=\n2217: \t\t     offsetof(struct sock, sk_dontcopy_end));\n2218: \n2219: \tmemcpy(nsk, osk, offsetof(struct sock, sk_dontcopy_begin));\n2220: \n2221: \tunsafe_memcpy(&nsk->sk_dontcopy_end, &osk->sk_dontcopy_end,\n2222: \t\t      prot->obj_size - offsetof(struct sock, sk_dontcopy_end),\n2223: \t\t      /* alloc is larger than struct, see sk_prot_alloc() */);\n2224: \n2225: #ifdef CONFIG_SECURITY_NETWORK\n2226: \tnsk->sk_security = sptr;\n2227: \tsecurity_sk_clone(osk, nsk);\n2228: #endif\n2229: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock.c",
+      "first_line": 2438,
+      "last_line": 2462,
+      "sha256": "7ae7b8d93883fc0c0dca26503e33216fe237b538be2348af69979a54af34a0cd",
+      "text": "2438: static void sk_init_common(struct sock *sk)\n2439: {\n2440: \tskb_queue_head_init(&sk->sk_receive_queue);\n2441: \tskb_queue_head_init(&sk->sk_write_queue);\n2442: \tskb_queue_head_init(&sk->sk_error_queue);\n2443: \n2444: \trwlock_init(&sk->sk_callback_lock);\n2445: \tlockdep_set_class_and_name(&sk->sk_receive_queue.lock,\n2446: \t\t\taf_rlock_keys + sk->sk_family,\n2447: \t\t\taf_family_rlock_key_strings[sk->sk_family]);\n2448: \tlockdep_set_class_and_name(&sk->sk_write_queue.lock,\n2449: \t\t\taf_wlock_keys + sk->sk_family,\n2450: \t\t\taf_family_wlock_key_strings[sk->sk_family]);\n2451: \tlockdep_set_class_and_name(&sk->sk_error_queue.lock,\n2452: \t\t\taf_elock_keys + sk->sk_family,\n2453: \t\t\taf_family_elock_key_strings[sk->sk_family]);\n2454: \tif (sk->sk_kern_sock)\n2455: \t\tlockdep_set_class_and_name(&sk->sk_callback_lock,\n2456: \t\t\taf_kern_callback_keys + sk->sk_family,\n2457: \t\t\taf_family_kern_clock_key_strings[sk->sk_family]);\n2458: \telse\n2459: \t\tlockdep_set_class_and_name(&sk->sk_callback_lock,\n2460: \t\t\taf_callback_keys + sk->sk_family,\n2461: \t\t\taf_family_clock_key_strings[sk->sk_family]);\n2462: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock.c",
+      "first_line": 2473,
+      "last_line": 2487,
+      "sha256": "7ae7b8d93883fc0c0dca26503e33216fe237b538be2348af69979a54af34a0cd",
+      "text": "2473: struct sock *sk_clone(const struct sock *sk, const gfp_t priority,\n2474: \t\t      bool lock)\n2475: {\n2476: \tstruct proto *prot = READ_ONCE(sk->sk_prot);\n2477: \tstruct sk_filter *filter;\n2478: \tbool is_charged = true;\n2479: \tstruct sock *newsk;\n2480: \n2481: \tnewsk = sk_prot_alloc(prot, priority, sk->sk_family);\n2482: \tif (!newsk)\n2483: \t\tgoto out;\n2484: \n2485: \tsock_copy(newsk, sk);\n2486: \n2487: \tnewsk->sk_prot_creator = prot;"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock.c",
+      "first_line": 2504,
+      "last_line": 2528,
+      "sha256": "7ae7b8d93883fc0c0dca26503e33216fe237b538be2348af69979a54af34a0cd",
+      "text": "2504: \tsk_node_init(&newsk->sk_node);\n2505: \tsock_lock_init(newsk);\n2506: \n2507: \tif (lock)\n2508: \t\tbh_lock_sock(newsk);\n2509: \n2510: \tnewsk->sk_backlog.head\t= newsk->sk_backlog.tail = NULL;\n2511: \tnewsk->sk_backlog.len = 0;\n2512: \n2513: \tatomic_set(&newsk->sk_rmem_alloc, 0);\n2514: \n2515: \trefcount_set(&newsk->sk_wmem_alloc, SK_WMEM_ALLOC_BIAS);\n2516: \n2517: \tatomic_set(&newsk->sk_omem_alloc, 0);\n2518: \tsk_init_common(newsk);\n2519: \n2520: \tnewsk->sk_dst_cache\t= NULL;\n2521: \tnewsk->sk_dst_pending_confirm = 0;\n2522: \tnewsk->sk_wmem_queued\t= 0;\n2523: \tnewsk->sk_forward_alloc = 0;\n2524: \tnewsk->sk_reserved_mem  = 0;\n2525: \tDEBUG_NET_WARN_ON_ONCE(newsk->sk_drop_counters);\n2526: \tsk_drops_reset(newsk);\n2527: \tnewsk->sk_send_head\t= NULL;\n2528: \tnewsk->sk_userlocks\t= sk->sk_userlocks & ~SOCK_BINDPORT_LOCK;"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock.c",
+      "first_line": 2562,
+      "last_line": 2576,
+      "sha256": "7ae7b8d93883fc0c0dca26503e33216fe237b538be2348af69979a54af34a0cd",
+      "text": "2562: \tRCU_INIT_POINTER(newsk->sk_reuseport_cb, NULL);\n2563: \n2564: \tif (bpf_sk_storage_clone(sk, newsk))\n2565: \t\tgoto free;\n2566: \n2567: \t/* Clear sk_user_data if parent had the pointer tagged\n2568: \t * as not suitable for copying when cloning.\n2569: \t */\n2570: \tif (sk_user_data_is_nocopy(newsk))\n2571: \t\tnewsk->sk_user_data = NULL;\n2572: \n2573: \tnewsk->sk_err\t   = 0;\n2574: \tnewsk->sk_err_soft = 0;\n2575: \tnewsk->sk_priority = 0;\n2576: \tnewsk->sk_incoming_cpu = raw_smp_processor_id();"
+    },
+    {
+      "path": "vendor/linux-framework/include/net/sock.h",
+      "first_line": 440,
+      "last_line": 450,
+      "sha256": "2973ed4665cfee2712a851a5bd977140ea34aa63b659f4e335a1e3044591c9d8",
+      "text": "440: \tstruct sk_filter __rcu\t*sk_filter;\n441: \tunion {\n442: \t\tstruct socket_wq __rcu\t*sk_wq;\n443: \t\t/* private: */\n444: \t\tstruct socket_wq\t*sk_wq_raw;\n445: \t\t/* public: */\n446: \t};\n447: \n448: \tvoid\t\t\t(*sk_data_ready)(struct sock *sk);\n449: \tlong\t\t\tsk_rcvtimeo;\n450: \tint\t\t\tsk_rcvlowat;"
+    },
+    {
+      "path": "vendor/linux-framework/include/net/sock.h",
+      "first_line": 568,
+      "last_line": 575,
+      "sha256": "2973ed4665cfee2712a851a5bd977140ea34aa63b659f4e335a1e3044591c9d8",
+      "text": "568: \tu8\t\t\tsk_bpf_cb_flags;\n569: \n570: \tvoid\t\t\t*sk_user_data;\n571: #ifdef CONFIG_SECURITY\n572: \tvoid\t\t\t*sk_security;\n573: #endif\n574: \tstruct sock_cgroup_data\tsk_cgrp_data;\n575: \tvoid\t\t\t(*sk_state_change)(struct sock *sk);"
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/inet_connection_sock.c",
+      "first_line": 1187,
+      "last_line": 1196,
+      "sha256": "ce31dc02210f846789664bb58858c3c46ff748ed05b276b145ac203c9a7a0033",
+      "text": "1187: static void inet_clone_ulp(const struct request_sock *req, struct sock *newsk,\n1188: \t\t\t   const gfp_t priority)\n1189: {\n1190: \tstruct inet_connection_sock *icsk = inet_csk(newsk);\n1191: \n1192: \tif (!icsk->icsk_ulp_ops)\n1193: \t\treturn;\n1194: \n1195: \ticsk->icsk_ulp_ops->clone(req, newsk, priority);\n1196: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/inet_connection_sock.c",
+      "first_line": 1206,
+      "last_line": 1262,
+      "sha256": "ce31dc02210f846789664bb58858c3c46ff748ed05b276b145ac203c9a7a0033",
+      "text": "1206: struct sock *inet_csk_clone_lock(const struct sock *sk,\n1207: \t\t\t\t const struct request_sock *req,\n1208: \t\t\t\t const gfp_t priority)\n1209: {\n1210: \tstruct sock *newsk = sk_clone_lock(sk, priority);\n1211: \tstruct inet_connection_sock *newicsk;\n1212: \tconst struct inet_request_sock *ireq;\n1213: \tstruct inet_sock *newinet;\n1214: \n1215: \tif (!newsk)\n1216: \t\treturn NULL;\n1217: \n1218: \tnewicsk = inet_csk(newsk);\n1219: \tnewinet = inet_sk(newsk);\n1220: \tireq = inet_rsk(req);\n1221: \n1222: \tnewicsk->icsk_bind_hash = NULL;\n1223: \tnewicsk->icsk_bind2_hash = NULL;\n1224: \n1225: \tnewinet->inet_dport = ireq->ir_rmt_port;\n1226: \tnewinet->inet_num = ireq->ir_num;\n1227: \tnewinet->inet_sport = htons(ireq->ir_num);\n1228: \n1229: \tnewsk->sk_bound_dev_if = ireq->ir_iif;\n1230: \n1231: \tnewsk->sk_daddr = ireq->ir_rmt_addr;\n1232: \tnewsk->sk_rcv_saddr = ireq->ir_loc_addr;\n1233: \tnewinet->inet_saddr = ireq->ir_loc_addr;\n1234: \n1235: #if IS_ENABLED(CONFIG_IPV6)\n1236: \tnewsk->sk_v6_daddr = ireq->ir_v6_rmt_addr;\n1237: \tnewsk->sk_v6_rcv_saddr = ireq->ir_v6_loc_addr;\n1238: #endif\n1239: \n1240: \t/* listeners have SOCK_RCU_FREE, not the children */\n1241: \tsock_reset_flag(newsk, SOCK_RCU_FREE);\n1242: \n1243: \tinet_sk(newsk)->mc_list = NULL;\n1244: \n1245: \tnewsk->sk_mark = inet_rsk(req)->ir_mark;\n1246: \tatomic64_set(&newsk->sk_cookie,\n1247: \t\t     atomic64_read(&inet_rsk(req)->ir_cookie));\n1248: \n1249: \tnewicsk->icsk_retransmits = 0;\n1250: \tnewicsk->icsk_backoff\t  = 0;\n1251: \tnewicsk->icsk_probes_out  = 0;\n1252: \tnewicsk->icsk_probes_tstamp = 0;\n1253: \n1254: \t/* Deinitialize accept_queue to trap illegal accesses. */\n1255: \tmemset(&newicsk->icsk_accept_queue, 0,\n1256: \t       sizeof(newicsk->icsk_accept_queue));\n1257: \n1258: \tinet_sk_set_state(newsk, TCP_SYN_RECV);\n1259: \n1260: \tinet_clone_ulp(req, newsk, priority);\n1261: \n1262: \tsecurity_inet_csk_clone(newsk, req);"
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_minisocks.c",
+      "first_line": 548,
+      "last_line": 560,
+      "sha256": "c5a5aed83cdda041200935f8b9355290aededca862b60fa5f76f7fb5bf8b96bf",
+      "text": "548:  */\n549: struct sock *tcp_create_openreq_child(const struct sock *sk,\n550: \t\t\t\t      struct request_sock *req,\n551: \t\t\t\t      struct sk_buff *skb)\n552: {\n553: \tstruct sock *newsk = inet_csk_clone_lock(sk, req, GFP_ATOMIC);\n554: \tconst struct inet_request_sock *ireq = inet_rsk(req);\n555: \tstruct tcp_request_sock *treq = tcp_rsk(req);\n556: \tstruct inet_connection_sock *newicsk;\n557: \tconst struct tcp_sock *oldtp;\n558: \tstruct tcp_sock *newtp;\n559: \tu32 seq;\n560: "
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_minisocks.c",
+      "first_line": 658,
+      "last_line": 675,
+      "sha256": "c5a5aed83cdda041200935f8b9355290aededca862b60fa5f76f7fb5bf8b96bf",
+      "text": "658: \tif (skb->len >= TCP_MSS_DEFAULT + newtp->tcp_header_len)\n659: \t\tnewicsk->icsk_ack.last_seg_size = skb->len - newtp->tcp_header_len;\n660: \tnewtp->rx_opt.mss_clamp = req->mss;\n661: \ttcp_ecn_openreq_child(newsk, req, skb);\n662: \tnewtp->fastopen_req = NULL;\n663: \tRCU_INIT_POINTER(newtp->fastopen_rsk, NULL);\n664: \n665: \tnewtp->bpf_chg_cc_inprogress = 0;\n666: \ttcp_bpf_clone(sk, newsk);\n667: \n668: \t__TCP_INC_STATS(sock_net(sk), TCP_MIB_PASSIVEOPENS);\n669: \n670: \txa_init_flags(&newsk->sk_user_frags, XA_FLAGS_ALLOC1);\n671: \n672: \treturn newsk;\n673: }\n674: EXPORT_SYMBOL(tcp_create_openreq_child);\n675: "
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_bpf.c",
+      "first_line": 709,
+      "last_line": 759,
+      "sha256": "1490a8708bb704e17c004f34fc991d89549296481a48cd115274f8068a490f67",
+      "text": "709: int tcp_bpf_update_proto(struct sock *sk, struct sk_psock *psock, bool restore)\n710: {\n711: \tint family = sk->sk_family == AF_INET6 ? TCP_BPF_IPV6 : TCP_BPF_IPV4;\n712: \tint config = psock->progs.msg_parser   ? TCP_BPF_TX   : TCP_BPF_BASE;\n713: \n714: \tif (psock->progs.stream_verdict || psock->progs.skb_verdict) {\n715: \t\tconfig = (config == TCP_BPF_TX) ? TCP_BPF_TXRX : TCP_BPF_RX;\n716: \t}\n717: \n718: \tif (restore) {\n719: \t\tif (inet_csk_has_ulp(sk)) {\n720: \t\t\t/* TLS does not have an unhash proto in SW cases,\n721: \t\t\t * but we need to ensure we stop using the sock_map\n722: \t\t\t * unhash routine because the associated psock is being\n723: \t\t\t * removed. So use the original unhash handler.\n724: \t\t\t */\n725: \t\t\tWRITE_ONCE(sk->sk_prot->unhash, psock->saved_unhash);\n726: \t\t\ttcp_update_ulp(sk, psock->sk_proto, psock->saved_write_space);\n727: \t\t} else {\n728: \t\t\tWRITE_ONCE(sk->sk_write_space, psock->saved_write_space);\n729: \t\t\t/* Pairs with lockless read in sk_clone_lock() */\n730: \t\t\tsock_replace_proto(sk, psock->sk_proto);\n731: \t\t}\n732: \t\treturn 0;\n733: \t}\n734: \n735: \tif (sk->sk_family == AF_INET6) {\n736: \t\tif (tcp_bpf_assert_proto_ops(psock->sk_proto))\n737: \t\t\treturn -EINVAL;\n738: \n739: \t\ttcp_bpf_check_v6_needs_rebuild(psock->sk_proto);\n740: \t}\n741: \n742: \t/* Pairs with lockless read in sk_clone_lock() */\n743: \tsock_replace_proto(sk, &tcp_bpf_prots[family][config]);\n744: \treturn 0;\n745: }\n746: EXPORT_SYMBOL_GPL(tcp_bpf_update_proto);\n747: \n748: /* If a child got cloned from a listening socket that had tcp_bpf\n749:  * protocol callbacks installed, we need to restore the callbacks to\n750:  * the default ones because the child does not inherit the psock state\n751:  * that tcp_bpf callbacks expect.\n752:  */\n753: void tcp_bpf_clone(const struct sock *sk, struct sock *newsk)\n754: {\n755: \tstruct proto *prot = newsk->sk_prot;\n756: \n757: \tif (is_insidevar(prot, tcp_bpf_prots))\n758: \t\tnewsk->sk_prot = sk->sk_prot_creator;\n759: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock_map.c",
+      "first_line": 189,
+      "last_line": 215,
+      "sha256": "5bbb02efb52031c3f6bfbac145649142d9de025f2ebf960138af0ec488e618f5",
+      "text": "189: static int sock_map_init_proto(struct sock *sk, struct sk_psock *psock)\n190: {\n191: \tif (!sk->sk_prot->psock_update_sk_prot)\n192: \t\treturn -EINVAL;\n193: \tpsock->psock_update_sk_prot = sk->sk_prot->psock_update_sk_prot;\n194: \treturn sk->sk_prot->psock_update_sk_prot(sk, psock, false);\n195: }\n196: \n197: static struct sk_psock *sock_map_psock_get_checked(struct sock *sk)\n198: {\n199: \tstruct sk_psock *psock;\n200: \n201: \trcu_read_lock();\n202: \tpsock = sk_psock(sk);\n203: \tif (psock) {\n204: \t\tif (sk->sk_prot->close != sock_map_close) {\n205: \t\t\tpsock = ERR_PTR(-EBUSY);\n206: \t\t\tgoto out;\n207: \t\t}\n208: \n209: \t\tif (!refcount_inc_not_zero(&psock->refcnt))\n210: \t\t\tpsock = ERR_PTR(-EBUSY);\n211: \t}\n212: out:\n213: \trcu_read_unlock();\n214: \treturn psock;\n215: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock_map.c",
+      "first_line": 261,
+      "last_line": 321,
+      "sha256": "5bbb02efb52031c3f6bfbac145649142d9de025f2ebf960138af0ec488e618f5",
+      "text": "261: \tpsock = sock_map_psock_get_checked(sk);\n262: \tif (IS_ERR(psock)) {\n263: \t\tret = PTR_ERR(psock);\n264: \t\tgoto out_progs;\n265: \t}\n266: \n267: \tif (psock) {\n268: \t\tif ((msg_parser && READ_ONCE(psock->progs.msg_parser)) ||\n269: \t\t    (stream_parser  && READ_ONCE(psock->progs.stream_parser)) ||\n270: \t\t    (skb_verdict && READ_ONCE(psock->progs.skb_verdict)) ||\n271: \t\t    (skb_verdict && READ_ONCE(psock->progs.stream_verdict)) ||\n272: \t\t    (stream_verdict && READ_ONCE(psock->progs.skb_verdict)) ||\n273: \t\t    (stream_verdict && READ_ONCE(psock->progs.stream_verdict))) {\n274: \t\t\tsk_psock_put(sk, psock);\n275: \t\t\tret = -EBUSY;\n276: \t\t\tgoto out_progs;\n277: \t\t}\n278: \t} else {\n279: \t\tpsock = sk_psock_init(sk, map->numa_node);\n280: \t\tif (IS_ERR(psock)) {\n281: \t\t\tret = PTR_ERR(psock);\n282: \t\t\tgoto out_progs;\n283: \t\t}\n284: \t}\n285: \n286: \tif (msg_parser)\n287: \t\tpsock_set_prog(&psock->progs.msg_parser, msg_parser);\n288: \tif (stream_parser)\n289: \t\tpsock_set_prog(&psock->progs.stream_parser, stream_parser);\n290: \tif (stream_verdict)\n291: \t\tpsock_set_prog(&psock->progs.stream_verdict, stream_verdict);\n292: \tif (skb_verdict)\n293: \t\tpsock_set_prog(&psock->progs.skb_verdict, skb_verdict);\n294: \n295: \t/* msg_* and stream_* programs references tracked in psock after this\n296: \t * point. Reference dec and cleanup will occur through psock destructor\n297: \t */\n298: \tret = sock_map_init_proto(sk, psock);\n299: \tif (ret < 0) {\n300: \t\tsk_psock_put(sk, psock);\n301: \t\tgoto out;\n302: \t}\n303: \n304: \twrite_lock_bh(&sk->sk_callback_lock);\n305: \tif (stream_parser && stream_verdict && !psock->saved_data_ready) {\n306: \t\tif (sk_is_tcp(sk))\n307: \t\t\tret = sk_psock_init_strp(sk, psock);\n308: \t\telse\n309: \t\t\tret = -EOPNOTSUPP;\n310: \t\tif (ret) {\n311: \t\t\twrite_unlock_bh(&sk->sk_callback_lock);\n312: \t\t\tsk_psock_put(sk, psock);\n313: \t\t\tgoto out;\n314: \t\t}\n315: \t\tsk_psock_start_strp(sk, psock);\n316: \t} else if (!stream_parser && stream_verdict && !psock->saved_data_ready) {\n317: \t\tsk_psock_start_verdict(sk,psock);\n318: \t} else if (!stream_verdict && skb_verdict && !psock->saved_data_ready) {\n319: \t\tsk_psock_start_verdict(sk, psock);\n320: \t}\n321: \twrite_unlock_bh(&sk->sk_callback_lock);"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock_map.c",
+      "first_line": 521,
+      "last_line": 550,
+      "sha256": "5bbb02efb52031c3f6bfbac145649142d9de025f2ebf960138af0ec488e618f5",
+      "text": "521: static bool sock_map_op_okay(const struct bpf_sock_ops_kern *ops)\n522: {\n523: \treturn ops->op == BPF_SOCK_OPS_PASSIVE_ESTABLISHED_CB ||\n524: \t       ops->op == BPF_SOCK_OPS_ACTIVE_ESTABLISHED_CB ||\n525: \t       ops->op == BPF_SOCK_OPS_TCP_LISTEN_CB;\n526: }\n527: \n528: static bool sock_map_redirect_allowed(const struct sock *sk)\n529: {\n530: \tif (sk_is_tcp(sk))\n531: \t\treturn sk->sk_state != TCP_LISTEN;\n532: \telse\n533: \t\treturn sk->sk_state == TCP_ESTABLISHED;\n534: }\n535: \n536: static bool sock_map_sk_is_suitable(const struct sock *sk)\n537: {\n538: \treturn !!sk->sk_prot->psock_update_sk_prot;\n539: }\n540: \n541: static bool sock_map_sk_state_allowed(const struct sock *sk)\n542: {\n543: \tif (sk_is_tcp(sk))\n544: \t\treturn (1 << sk->sk_state) & (TCPF_ESTABLISHED | TCPF_LISTEN);\n545: \tif (sk_is_stream_unix(sk))\n546: \t\treturn (1 << sk->sk_state) & TCPF_ESTABLISHED;\n547: \tif (sk_is_vsock(sk) &&\n548: \t    (sk->sk_type == SOCK_STREAM || sk->sk_type == SOCK_SEQPACKET))\n549: \t\treturn (1 << sk->sk_state) & TCPF_ESTABLISHED;\n550: \treturn true;"
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/skmsg.h",
+      "first_line": 296,
+      "last_line": 300,
+      "sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "text": "296: static inline struct sk_psock *sk_psock(const struct sock *sk)\n297: {\n298: \treturn __rcu_dereference_sk_user_data_with_flags(sk,\n299: \t\t\t\t\t\t\t SK_USER_DATA_PSOCK);\n300: }"
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/skmsg.h",
+      "first_line": 488,
+      "last_line": 515,
+      "sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "text": "488: static inline struct sk_psock *sk_psock_get(struct sock *sk)\n489: {\n490: \tstruct sk_psock *psock;\n491: \n492: \trcu_read_lock();\n493: \tpsock = sk_psock(sk);\n494: \tif (psock && !refcount_inc_not_zero(&psock->refcnt))\n495: \t\tpsock = NULL;\n496: \trcu_read_unlock();\n497: \treturn psock;\n498: }\n499: \n500: void sk_psock_drop(struct sock *sk, struct sk_psock *psock);\n501: \n502: static inline void sk_psock_put(struct sock *sk, struct sk_psock *psock)\n503: {\n504: \tif (refcount_dec_and_test(&psock->refcnt))\n505: \t\tsk_psock_drop(sk, psock);\n506: }\n507: \n508: static inline void sk_psock_data_ready(struct sock *sk, struct sk_psock *psock)\n509: {\n510: \tread_lock_bh(&sk->sk_callback_lock);\n511: \tif (psock->saved_data_ready)\n512: \t\tpsock->saved_data_ready(sk);\n513: \telse\n514: \t\tsk->sk_data_ready(sk);\n515: \tread_unlock_bh(&sk->sk_callback_lock);"
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/skmsg.h",
+      "first_line": 547,
+      "last_line": 554,
+      "sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "text": "547: int sk_psock_tls_strp_read(struct sk_psock *psock, struct sk_buff *skb);\n548: \n549: static inline bool sk_psock_strp_enabled(struct sk_psock *psock)\n550: {\n551: \tif (!psock)\n552: \t\treturn false;\n553: \treturn !!psock->saved_data_ready;\n554: }"
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/skmsg.h",
+      "first_line": 588,
+      "last_line": 640,
+      "sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "text": "588: \n589: #if IS_ENABLED(CONFIG_NET_SOCK_MSG)\n590: \n591: #define BPF_F_STRPARSER\t(1UL << 1)\n592: \n593: /* We only have two bits so far. */\n594: #define BPF_F_PTR_MASK ~(BPF_F_INGRESS | BPF_F_STRPARSER)\n595: \n596: static inline bool skb_bpf_strparser(const struct sk_buff *skb)\n597: {\n598: \tunsigned long sk_redir = skb->_sk_redir;\n599: \n600: \treturn sk_redir & BPF_F_STRPARSER;\n601: }\n602: \n603: static inline void skb_bpf_set_strparser(struct sk_buff *skb)\n604: {\n605: \tskb->_sk_redir |= BPF_F_STRPARSER;\n606: }\n607: \n608: static inline bool skb_bpf_ingress(const struct sk_buff *skb)\n609: {\n610: \tunsigned long sk_redir = skb->_sk_redir;\n611: \n612: \treturn sk_redir & BPF_F_INGRESS;\n613: }\n614: \n615: static inline void skb_bpf_set_ingress(struct sk_buff *skb)\n616: {\n617: \tskb->_sk_redir |= BPF_F_INGRESS;\n618: }\n619: \n620: static inline void skb_bpf_set_redir(struct sk_buff *skb, struct sock *sk_redir,\n621: \t\t\t\t     bool ingress)\n622: {\n623: \tskb->_sk_redir = (unsigned long)sk_redir;\n624: \tif (ingress)\n625: \t\tskb->_sk_redir |= BPF_F_INGRESS;\n626: }\n627: \n628: static inline struct sock *skb_bpf_redirect_fetch(const struct sk_buff *skb)\n629: {\n630: \tunsigned long sk_redir = skb->_sk_redir;\n631: \n632: \treturn (struct sock *)(sk_redir & BPF_F_PTR_MASK);\n633: }\n634: \n635: static inline void skb_bpf_redirect_clear(struct sk_buff *skb)\n636: {\n637: \tskb->_sk_redir = 0;\n638: }\n639: #endif /* CONFIG_NET_SOCK_MSG */\n640: #endif /* _LINUX_SKMSG_H */"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 544,
+      "last_line": 585,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "544: static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,\n545: \t\t\t\t\tu32 off, u32 len,\n546: \t\t\t\t\tstruct sk_psock *psock,\n547: \t\t\t\t\tstruct sock *sk,\n548: \t\t\t\t\tstruct sk_msg *msg,\n549: \t\t\t\t\tbool take_ref)\n550: {\n551: \tint num_sge, copied;\n552: \n553: \t/* skb_to_sgvec will fail when the total number of fragments in\n554: \t * frag_list and frags exceeds MAX_MSG_FRAGS. For example, the\n555: \t * caller may aggregate multiple skbs.\n556: \t */\n557: \tnum_sge = skb_to_sgvec(skb, msg->sg.data, off, len);\n558: \tif (num_sge < 0) {\n559: \t\t/* skb linearize may fail with ENOMEM, but lets simply try again\n560: \t\t * later if this happens. Under memory pressure we don't want to\n561: \t\t * drop the skb. We need to linearize the skb so that the mapping\n562: \t\t * in skb_to_sgvec can not error.\n563: \t\t * Note that skb_linearize requires the skb not to be shared.\n564: \t\t */\n565: \t\tif (skb_linearize(skb))\n566: \t\t\treturn -EAGAIN;\n567: \n568: \t\tnum_sge = skb_to_sgvec(skb, msg->sg.data, off, len);\n569: \t\tif (unlikely(num_sge < 0))\n570: \t\t\treturn num_sge;\n571: \t}\n572: \n573: #if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)\n574: \tpsock->ingress_bytes += len;\n575: #endif\n576: \tcopied = len;\n577: \tmsg->sg.start = 0;\n578: \tmsg->sg.size = copied;\n579: \tmsg->sg.end = num_sge;\n580: \tmsg->skb = take_ref ? skb_get(skb) : skb;\n581: \n582: \tsk_psock_queue_msg(psock, msg);\n583: \tsk_psock_data_ready(sk, psock);\n584: \treturn copied;\n585: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 624,
+      "last_line": 656,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "624: static int sk_psock_skb_ingress_self(struct sk_psock *psock, struct sk_buff *skb,\n625: \t\t\t\t     u32 off, u32 len, bool take_ref)\n626: {\n627: \tstruct sk_msg *msg = alloc_sk_msg(GFP_ATOMIC);\n628: \tstruct sock *sk = psock->sk;\n629: \tint err;\n630: \n631: \tif (unlikely(!msg))\n632: \t\treturn -EAGAIN;\n633: \tskb_set_owner_r(skb, sk);\n634: \n635: \t/* This is used in tcp_bpf_recvmsg_parser() to determine whether the\n636: \t * data originates from the socket's own protocol stack. No need to\n637: \t * refcount sk because msg's lifetime is bound to sk via the ingress_msg.\n638: \t */\n639: \tmsg->sk = sk;\n640: \terr = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, take_ref);\n641: \tif (err < 0)\n642: \t\tkfree(msg);\n643: \treturn err;\n644: }\n645: \n646: static int sk_psock_handle_skb(struct sk_psock *psock, struct sk_buff *skb,\n647: \t\t\t       u32 off, u32 len, bool ingress)\n648: {\n649: \tif (!ingress) {\n650: \t\tif (!sock_writeable(psock->sk))\n651: \t\t\treturn -EAGAIN;\n652: \t\treturn skb_send_sock(psock->sk, skb, off, len);\n653: \t}\n654: \n655: \treturn sk_psock_skb_ingress(psock, skb, off, len);\n656: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 670,
+      "last_line": 744,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "670: static void sk_psock_backlog(struct work_struct *work)\n671: {\n672: \tstruct delayed_work *dwork = to_delayed_work(work);\n673: \tstruct sk_psock *psock = container_of(dwork, struct sk_psock, work);\n674: \tstruct sk_psock_work_state *state = &psock->work_state;\n675: \tstruct sk_buff *skb = NULL;\n676: \tu32 len = 0, off = 0;\n677: \tbool ingress;\n678: \tint ret;\n679: \n680: \t/* If sk is quickly removed from the map and then added back, the old\n681: \t * psock should not be scheduled, because there are now two psocks\n682: \t * pointing to the same sk.\n683: \t */\n684: \tif (!sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED))\n685: \t\treturn;\n686: \n687: \t/* Increment the psock refcnt to synchronize with close(fd) path in\n688: \t * sock_map_close(), ensuring we wait for backlog thread completion\n689: \t * before sk_socket freed. If refcnt increment fails, it indicates\n690: \t * sock_map_close() completed with sk_socket potentially already freed.\n691: \t */\n692: \tif (!sk_psock_get(psock->sk))\n693: \t\treturn;\n694: \tmutex_lock(&psock->work_mutex);\n695: \twhile ((skb = skb_peek(&psock->ingress_skb))) {\n696: \t\tlen = skb->len;\n697: \t\toff = 0;\n698: \t\tif (skb_bpf_strparser(skb)) {\n699: \t\t\tstruct strp_msg *stm = strp_msg(skb);\n700: \n701: \t\t\toff = stm->offset;\n702: \t\t\tlen = stm->full_len;\n703: \t\t}\n704: \n705: \t\t/* Resume processing from previous partial state */\n706: \t\tif (unlikely(state->len)) {\n707: \t\t\tlen = state->len;\n708: \t\t\toff = state->off;\n709: \t\t}\n710: \n711: \t\tingress = skb_bpf_ingress(skb);\n712: \t\tskb_bpf_redirect_clear(skb);\n713: \t\tdo {\n714: \t\t\tret = -EIO;\n715: \t\t\tif (!sock_flag(psock->sk, SOCK_DEAD))\n716: \t\t\t\tret = sk_psock_handle_skb(psock, skb, off,\n717: \t\t\t\t\t\t\t  len, ingress);\n718: \t\t\tif (ret <= 0) {\n719: \t\t\t\tif (ret == -EAGAIN) {\n720: \t\t\t\t\tsk_psock_skb_state(psock, state, len, off);\n721: \t\t\t\t\t/* Restore redir info we cleared before */\n722: \t\t\t\t\tskb_bpf_set_redir(skb, psock->sk, ingress);\n723: \t\t\t\t\t/* Delay slightly to prioritize any\n724: \t\t\t\t\t * other work that might be here.\n725: \t\t\t\t\t */\n726: \t\t\t\t\tif (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED))\n727: \t\t\t\t\t\tschedule_delayed_work(&psock->work, 1);\n728: \t\t\t\t\tgoto end;\n729: \t\t\t\t}\n730: \t\t\t\t/* Hard errors break pipe and stop xmit. */\n731: \t\t\t\tsk_psock_report_error(psock, ret ? -ret : EPIPE);\n732: \t\t\t\tsk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);\n733: \t\t\t\tgoto end;\n734: \t\t\t}\n735: \t\t\toff += ret;\n736: \t\t\tlen -= ret;\n737: \t\t} while (len);\n738: \n739: \t\t/* The entire skb sent, clear state */\n740: \t\tsk_psock_skb_state(psock, state, 0, 0);\n741: \t\tskb = skb_dequeue(&psock->ingress_skb);\n742: \t\tkfree_skb(skb);\n743: \t}\n744: end:"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 749,
+      "last_line": 800,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "749: struct sk_psock *sk_psock_init(struct sock *sk, int node)\n750: {\n751: \tstruct sk_psock *psock;\n752: \tstruct proto *prot;\n753: \n754: \twrite_lock_bh(&sk->sk_callback_lock);\n755: \n756: \tif (sk_is_inet(sk) && inet_csk_has_ulp(sk)) {\n757: \t\tpsock = ERR_PTR(-EINVAL);\n758: \t\tgoto out;\n759: \t}\n760: \n761: \tif (sk->sk_user_data) {\n762: \t\tpsock = ERR_PTR(-EBUSY);\n763: \t\tgoto out;\n764: \t}\n765: \n766: \tpsock = kzalloc_node(sizeof(*psock), GFP_ATOMIC | __GFP_NOWARN, node);\n767: \tif (!psock) {\n768: \t\tpsock = ERR_PTR(-ENOMEM);\n769: \t\tgoto out;\n770: \t}\n771: \n772: \tprot = READ_ONCE(sk->sk_prot);\n773: \tpsock->sk = sk;\n774: \tpsock->eval = __SK_NONE;\n775: \tpsock->sk_proto = prot;\n776: \tpsock->saved_unhash = prot->unhash;\n777: \tpsock->saved_destroy = prot->destroy;\n778: \tpsock->saved_close = prot->close;\n779: \tpsock->saved_write_space = sk->sk_write_space;\n780: \n781: \tINIT_LIST_HEAD(&psock->link);\n782: \tspin_lock_init(&psock->link_lock);\n783: \n784: \tINIT_DELAYED_WORK(&psock->work, sk_psock_backlog);\n785: \tmutex_init(&psock->work_mutex);\n786: \tINIT_LIST_HEAD(&psock->ingress_msg);\n787: \tspin_lock_init(&psock->ingress_lock);\n788: \tskb_queue_head_init(&psock->ingress_skb);\n789: \n790: \tsk_psock_set_state(psock, SK_PSOCK_TX_ENABLED);\n791: \trefcount_set(&psock->refcnt, 1);\n792: \n793: \t__rcu_assign_sk_user_data_with_flags(sk, psock,\n794: \t\t\t\t\t     SK_USER_DATA_NOCOPY |\n795: \t\t\t\t\t     SK_USER_DATA_PSOCK);\n796: \tsock_hold(sk);\n797: \n798: out:\n799: \twrite_unlock_bh(&sk->sk_callback_lock);\n800: \treturn psock;"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 888,
+      "last_line": 903,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "888: void sk_psock_drop(struct sock *sk, struct sk_psock *psock)\n889: {\n890: \twrite_lock_bh(&sk->sk_callback_lock);\n891: \tsk_psock_restore_proto(sk, psock);\n892: \trcu_assign_sk_user_data(sk, NULL);\n893: \tif (psock->progs.stream_parser)\n894: \t\tsk_psock_stop_strp(sk, psock);\n895: \telse if (psock->progs.stream_verdict || psock->progs.skb_verdict)\n896: \t\tsk_psock_stop_verdict(sk, psock);\n897: \twrite_unlock_bh(&sk->sk_callback_lock);\n898: \n899: \tsk_psock_stop(psock);\n900: \n901: \tINIT_RCU_WORK(&psock->rwork, sk_psock_destroy);\n902: \tqueue_rcu_work(system_percpu_wq, &psock->rwork);\n903: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 957,
+      "last_line": 1028,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "957: static int sk_psock_skb_redirect(struct sk_psock *from, struct sk_buff *skb)\n958: {\n959: \tstruct sk_psock *psock_other;\n960: \tstruct sock *sk_other;\n961: \n962: \tsk_other = skb_bpf_redirect_fetch(skb);\n963: \t/* This error is a buggy BPF program, it returned a redirect\n964: \t * return code, but then didn't set a redirect interface.\n965: \t */\n966: \tif (unlikely(!sk_other)) {\n967: \t\tskb_bpf_redirect_clear(skb);\n968: \t\tsock_drop(from->sk, skb);\n969: \t\treturn -EIO;\n970: \t}\n971: \tpsock_other = sk_psock(sk_other);\n972: \t/* This error indicates the socket is being torn down or had another\n973: \t * error that caused the pipe to break. We can't send a packet on\n974: \t * a socket that is in this state so we drop the skb.\n975: \t */\n976: \tif (!psock_other || sock_flag(sk_other, SOCK_DEAD)) {\n977: \t\tskb_bpf_redirect_clear(skb);\n978: \t\tsock_drop(from->sk, skb);\n979: \t\treturn -EIO;\n980: \t}\n981: \tspin_lock_bh(&psock_other->ingress_lock);\n982: \tif (!sk_psock_test_state(psock_other, SK_PSOCK_TX_ENABLED)) {\n983: \t\tspin_unlock_bh(&psock_other->ingress_lock);\n984: \t\tskb_bpf_redirect_clear(skb);\n985: \t\tsock_drop(from->sk, skb);\n986: \t\treturn -EIO;\n987: \t}\n988: \n989: \tskb_queue_tail(&psock_other->ingress_skb, skb);\n990: \tschedule_delayed_work(&psock_other->work, 0);\n991: \tspin_unlock_bh(&psock_other->ingress_lock);\n992: \treturn 0;\n993: }\n994: \n995: static void sk_psock_tls_verdict_apply(struct sk_buff *skb,\n996: \t\t\t\t       struct sk_psock *from, int verdict)\n997: {\n998: \tswitch (verdict) {\n999: \tcase __SK_REDIRECT:\n1000: \t\tsk_psock_skb_redirect(from, skb);\n1001: \t\tbreak;\n1002: \tcase __SK_PASS:\n1003: \tcase __SK_DROP:\n1004: \tdefault:\n1005: \t\tbreak;\n1006: \t}\n1007: }\n1008: \n1009: int sk_psock_tls_strp_read(struct sk_psock *psock, struct sk_buff *skb)\n1010: {\n1011: \tstruct bpf_prog *prog;\n1012: \tint ret = __SK_PASS;\n1013: \n1014: \trcu_read_lock();\n1015: \tprog = READ_ONCE(psock->progs.stream_verdict);\n1016: \tif (likely(prog)) {\n1017: \t\tskb->sk = psock->sk;\n1018: \t\tskb_dst_drop(skb);\n1019: \t\tskb_bpf_redirect_clear(skb);\n1020: \t\tret = bpf_prog_run_pin_on_cpu(prog, skb);\n1021: \t\tret = sk_psock_map_verd(ret, skb_bpf_redirect_fetch(skb));\n1022: \t\tskb->sk = NULL;\n1023: \t}\n1024: \tsk_psock_tls_verdict_apply(skb, psock, ret);\n1025: \trcu_read_unlock();\n1026: \treturn ret;\n1027: }\n1028: EXPORT_SYMBOL_GPL(sk_psock_tls_strp_read);"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 1108,
+      "last_line": 1136,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "1108: #if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)\n1109: static void sk_psock_strp_read(struct strparser *strp, struct sk_buff *skb)\n1110: {\n1111: \tstruct sk_psock *psock;\n1112: \tstruct bpf_prog *prog;\n1113: \tint ret = __SK_DROP;\n1114: \tstruct sock *sk;\n1115: \n1116: \trcu_read_lock();\n1117: \tsk = strp->sk;\n1118: \tpsock = sk_psock(sk);\n1119: \tif (unlikely(!psock)) {\n1120: \t\tsock_drop(sk, skb);\n1121: \t\tgoto out;\n1122: \t}\n1123: \tprog = READ_ONCE(psock->progs.stream_verdict);\n1124: \tif (likely(prog)) {\n1125: \t\tskb->sk = sk;\n1126: \t\tskb_dst_drop(skb);\n1127: \t\tskb_bpf_redirect_clear(skb);\n1128: \t\tret = bpf_prog_run_pin_on_cpu(prog, skb);\n1129: \t\tskb_bpf_set_strparser(skb);\n1130: \t\tret = sk_psock_map_verd(ret, skb_bpf_redirect_fetch(skb));\n1131: \t\tskb->sk = NULL;\n1132: \t}\n1133: \tsk_psock_verdict_apply(psock, skb, ret);\n1134: out:\n1135: \trcu_read_unlock();\n1136: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 1161,
+      "last_line": 1222,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "1161: static void sk_psock_strp_data_ready(struct sock *sk)\n1162: {\n1163: \tstruct sk_psock *psock;\n1164: \n1165: \ttrace_sk_data_ready(sk);\n1166: \n1167: \trcu_read_lock();\n1168: \tpsock = sk_psock(sk);\n1169: \tif (likely(psock)) {\n1170: \t\tif (tls_sw_has_ctx_rx(sk)) {\n1171: \t\t\tpsock->saved_data_ready(sk);\n1172: \t\t} else {\n1173: \t\t\tread_lock_bh(&sk->sk_callback_lock);\n1174: \t\t\tstrp_data_ready(&psock->strp);\n1175: \t\t\tread_unlock_bh(&sk->sk_callback_lock);\n1176: \t\t}\n1177: \t}\n1178: \trcu_read_unlock();\n1179: }\n1180: \n1181: int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)\n1182: {\n1183: \tint ret;\n1184: \n1185: \tstatic const struct strp_callbacks cb = {\n1186: \t\t.rcv_msg\t= sk_psock_strp_read,\n1187: \t\t.read_sock_done\t= sk_psock_strp_read_done,\n1188: \t\t.parse_msg\t= sk_psock_strp_parse,\n1189: \t};\n1190: \n1191: \tret = strp_init(&psock->strp, sk, &cb);\n1192: \tif (!ret)\n1193: \t\tsk_psock_set_state(psock, SK_PSOCK_RX_STRP_ENABLED);\n1194: \n1195: \tif (sk_is_tcp(sk)) {\n1196: \t\tpsock->strp.cb.read_sock = tcp_bpf_strp_read_sock;\n1197: \t\tpsock->copied_seq = tcp_sk(sk)->copied_seq;\n1198: \t}\n1199: \treturn ret;\n1200: }\n1201: \n1202: void sk_psock_start_strp(struct sock *sk, struct sk_psock *psock)\n1203: {\n1204: \tif (psock->saved_data_ready)\n1205: \t\treturn;\n1206: \n1207: \tpsock->saved_data_ready = sk->sk_data_ready;\n1208: \tWRITE_ONCE(sk->sk_data_ready, sk_psock_strp_data_ready);\n1209: \tWRITE_ONCE(sk->sk_write_space, sk_psock_write_space);\n1210: }\n1211: \n1212: void sk_psock_stop_strp(struct sock *sk, struct sk_psock *psock)\n1213: {\n1214: \tpsock_set_prog(&psock->progs.stream_parser, NULL);\n1215: \n1216: \tif (!psock->saved_data_ready)\n1217: \t\treturn;\n1218: \n1219: \tWRITE_ONCE(sk->sk_data_ready, psock->saved_data_ready);\n1220: \tWRITE_ONCE(psock->saved_data_ready, NULL);\n1221: \tstrp_stop(&psock->strp);\n1222: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 1236,
+      "last_line": 1313,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "1236: static int sk_psock_verdict_recv(struct sock *sk, struct sk_buff *skb)\n1237: {\n1238: \tstruct sk_psock *psock;\n1239: \tstruct bpf_prog *prog;\n1240: \tint ret = __SK_DROP;\n1241: \tint len = skb->len;\n1242: \n1243: \trcu_read_lock();\n1244: \tpsock = sk_psock(sk);\n1245: \tif (unlikely(!psock)) {\n1246: \t\tlen = 0;\n1247: \t\ttcp_eat_skb(sk, skb);\n1248: \t\tsock_drop(sk, skb);\n1249: \t\tgoto out;\n1250: \t}\n1251: \tprog = READ_ONCE(psock->progs.stream_verdict);\n1252: \tif (!prog)\n1253: \t\tprog = READ_ONCE(psock->progs.skb_verdict);\n1254: \tif (likely(prog)) {\n1255: \t\tskb_dst_drop(skb);\n1256: \t\tskb_bpf_redirect_clear(skb);\n1257: \t\tret = bpf_prog_run_pin_on_cpu(prog, skb);\n1258: \t\tret = sk_psock_map_verd(ret, skb_bpf_redirect_fetch(skb));\n1259: \t}\n1260: \tret = sk_psock_verdict_apply(psock, skb, ret);\n1261: \tif (ret < 0)\n1262: \t\tlen = ret;\n1263: out:\n1264: \trcu_read_unlock();\n1265: \treturn len;\n1266: }\n1267: \n1268: static void sk_psock_verdict_data_ready(struct sock *sk)\n1269: {\n1270: \tstruct socket *sock = sk->sk_socket;\n1271: \tconst struct proto_ops *ops;\n1272: \tint copied;\n1273: \n1274: \ttrace_sk_data_ready(sk);\n1275: \n1276: \tif (unlikely(!sock))\n1277: \t\treturn;\n1278: \tops = READ_ONCE(sock->ops);\n1279: \tif (!ops || !ops->read_skb)\n1280: \t\treturn;\n1281: \tcopied = ops->read_skb(sk, sk_psock_verdict_recv);\n1282: \tif (copied >= 0) {\n1283: \t\tstruct sk_psock *psock;\n1284: \n1285: \t\trcu_read_lock();\n1286: \t\tpsock = sk_psock(sk);\n1287: \t\tif (psock)\n1288: \t\t\tsk_psock_data_ready(sk, psock);\n1289: \t\trcu_read_unlock();\n1290: \t}\n1291: }\n1292: \n1293: void sk_psock_start_verdict(struct sock *sk, struct sk_psock *psock)\n1294: {\n1295: \tif (psock->saved_data_ready)\n1296: \t\treturn;\n1297: \n1298: \tpsock->saved_data_ready = sk->sk_data_ready;\n1299: \tWRITE_ONCE(sk->sk_data_ready, sk_psock_verdict_data_ready);\n1300: \tWRITE_ONCE(sk->sk_write_space, sk_psock_write_space);\n1301: }\n1302: \n1303: void sk_psock_stop_verdict(struct sock *sk, struct sk_psock *psock)\n1304: {\n1305: \tpsock_set_prog(&psock->progs.stream_verdict, NULL);\n1306: \tpsock_set_prog(&psock->progs.skb_verdict, NULL);\n1307: \n1308: \tif (!psock->saved_data_ready)\n1309: \t\treturn;\n1310: \n1311: \tWRITE_ONCE(sk->sk_data_ready, psock->saved_data_ready);\n1312: \tpsock->saved_data_ready = NULL;\n1313: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_ulp.c",
+      "first_line": 34,
+      "last_line": 56,
+      "sha256": "07fb9e4fc8bd1be8c1cddb420f89bac76f522a404e8ddba3adbb004f31dabf7e",
+      "text": "34: static const struct tcp_ulp_ops *__tcp_ulp_find_autoload(const char *name)\n35: {\n36: \tconst struct tcp_ulp_ops *ulp = NULL;\n37: \n38: \trcu_read_lock();\n39: \tulp = tcp_ulp_find(name);\n40: \n41: #ifdef CONFIG_MODULES\n42: \tif (!ulp && capable(CAP_NET_ADMIN)) {\n43: \t\trcu_read_unlock();\n44: \t\trequest_module(\"tcp-ulp-%s\", name);\n45: \t\trcu_read_lock();\n46: \t\tulp = tcp_ulp_find(name);\n47: \t}\n48: #endif\n49: \tif (!ulp || !try_module_get(ulp->owner))\n50: \t\tulp = NULL;\n51: \n52: \trcu_read_unlock();\n53: \treturn ulp;\n54: }\n55: \n56: /* Attach new upper layer protocol to the list"
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_ulp.c",
+      "first_line": 103,
+      "last_line": 155,
+      "sha256": "07fb9e4fc8bd1be8c1cddb420f89bac76f522a404e8ddba3adbb004f31dabf7e",
+      "text": "103: void tcp_update_ulp(struct sock *sk, struct proto *proto,\n104: \t\t    void (*write_space)(struct sock *sk))\n105: {\n106: \tstruct inet_connection_sock *icsk = inet_csk(sk);\n107: \n108: \tif (icsk->icsk_ulp_ops->update)\n109: \t\ticsk->icsk_ulp_ops->update(sk, proto, write_space);\n110: }\n111: \n112: void tcp_cleanup_ulp(struct sock *sk)\n113: {\n114: \tstruct inet_connection_sock *icsk = inet_csk(sk);\n115: \n116: \t/* No sock_owned_by_me() check here as at the time the\n117: \t * stack calls this function, the socket is dead and\n118: \t * about to be destroyed.\n119: \t */\n120: \tif (!icsk->icsk_ulp_ops)\n121: \t\treturn;\n122: \n123: \tif (icsk->icsk_ulp_ops->release)\n124: \t\ticsk->icsk_ulp_ops->release(sk);\n125: \tmodule_put(icsk->icsk_ulp_ops->owner);\n126: \n127: \ticsk->icsk_ulp_ops = NULL;\n128: }\n129: \n130: static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)\n131: {\n132: \tstruct inet_connection_sock *icsk = inet_csk(sk);\n133: \tint err;\n134: \n135: \terr = -EEXIST;\n136: \tif (icsk->icsk_ulp_ops)\n137: \t\tgoto out_err;\n138: \n139: \tif (sk->sk_socket)\n140: \t\tclear_bit(SOCK_SUPPORT_ZC, &sk->sk_socket->flags);\n141: \n142: \terr = -ENOTCONN;\n143: \tif (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)\n144: \t\tgoto out_err;\n145: \n146: \terr = ulp_ops->init(sk);\n147: \tif (err)\n148: \t\tgoto out_err;\n149: \n150: \ticsk->icsk_ulp_ops = ulp_ops;\n151: \treturn 0;\n152: out_err:\n153: \tmodule_put(ulp_ops->owner);\n154: \treturn err;\n155: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_main.c",
+      "first_line": 131,
+      "last_line": 139,
+      "sha256": "77c01c4e899bb15fa574c6a51e3fc486a8c454d6ff0ced2706cd3d297c9fc41f",
+      "text": "131: void update_sk_prot(struct sock *sk, struct tls_context *ctx)\n132: {\n133: \tint ip_ver = sk->sk_family == AF_INET6 ? TLSV6 : TLSV4;\n134: \n135: \tWRITE_ONCE(sk->sk_prot,\n136: \t\t   &tls_prots[ip_ver][ctx->tx_conf][ctx->rx_conf]);\n137: \tWRITE_ONCE(sk->sk_socket->ops,\n138: \t\t   &tls_proto_ops[ip_ver][ctx->tx_conf][ctx->rx_conf]);\n139: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_main.c",
+      "first_line": 735,
+      "last_line": 761,
+      "sha256": "77c01c4e899bb15fa574c6a51e3fc486a8c454d6ff0ced2706cd3d297c9fc41f",
+      "text": "735: \t\tconf = TLS_HW;\n736: \t\tif (!rc) {\n737: \t\t\tTLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);\n738: \t\t\tTLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);\n739: \t\t} else {\n740: \t\t\trc = tls_set_sw_offload(sk, 0,\n741: \t\t\t\t\t\tupdate ? crypto_info : NULL);\n742: \t\t\tif (rc)\n743: \t\t\t\tgoto err_crypto_info;\n744: \n745: \t\t\tif (update) {\n746: \t\t\t\tTLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);\n747: \t\t\t} else {\n748: \t\t\t\tTLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);\n749: \t\t\t\tTLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);\n750: \t\t\t}\n751: \t\t\tconf = TLS_SW;\n752: \t\t}\n753: \t\tif (!update)\n754: \t\t\ttls_sw_strparser_arm(sk, ctx);\n755: \t}\n756: \n757: \tif (tx)\n758: \t\tctx->tx_conf = conf;\n759: \telse\n760: \t\tctx->rx_conf = conf;\n761: \tupdate_sk_prot(sk, ctx);"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_main.c",
+      "first_line": 913,
+      "last_line": 960,
+      "sha256": "77c01c4e899bb15fa574c6a51e3fc486a8c454d6ff0ced2706cd3d297c9fc41f",
+      "text": "913: struct tls_context *tls_ctx_create(struct sock *sk)\n914: {\n915: \tstruct inet_connection_sock *icsk = inet_csk(sk);\n916: \tstruct tls_context *ctx;\n917: \n918: \tctx = kzalloc_obj(*ctx, GFP_ATOMIC);\n919: \tif (!ctx)\n920: \t\treturn NULL;\n921: \n922: \tmutex_init(&ctx->tx_lock);\n923: \tctx->sk_proto = READ_ONCE(sk->sk_prot);\n924: \tctx->sk = sk;\n925: \t/* Release semantic of rcu_assign_pointer() ensures that\n926: \t * ctx->sk_proto is visible before changing sk->sk_prot in\n927: \t * update_sk_prot(), and prevents reading uninitialized value in\n928: \t * tls_{getsockopt, setsockopt}. Note that we do not need a\n929: \t * read barrier in tls_{getsockopt,setsockopt} as there is an\n930: \t * address dependency between sk->sk_proto->{getsockopt,setsockopt}\n931: \t * and ctx->sk_proto.\n932: \t */\n933: \trcu_assign_pointer(icsk->icsk_ulp_data, ctx);\n934: \treturn ctx;\n935: }\n936: \n937: static void build_proto_ops(struct proto_ops ops[TLS_NUM_CONFIG][TLS_NUM_CONFIG],\n938: \t\t\t    const struct proto_ops *base)\n939: {\n940: \tops[TLS_BASE][TLS_BASE] = *base;\n941: \n942: \tops[TLS_SW  ][TLS_BASE] = ops[TLS_BASE][TLS_BASE];\n943: \tops[TLS_SW  ][TLS_BASE].splice_eof\t= tls_sw_splice_eof;\n944: \n945: \tops[TLS_BASE][TLS_SW  ] = ops[TLS_BASE][TLS_BASE];\n946: \tops[TLS_BASE][TLS_SW  ].splice_read\t= tls_sw_splice_read;\n947: \tops[TLS_BASE][TLS_SW  ].poll\t\t= tls_sk_poll;\n948: \tops[TLS_BASE][TLS_SW  ].read_sock\t= tls_sw_read_sock;\n949: \n950: \tops[TLS_SW  ][TLS_SW  ] = ops[TLS_SW  ][TLS_BASE];\n951: \tops[TLS_SW  ][TLS_SW  ].splice_read\t= tls_sw_splice_read;\n952: \tops[TLS_SW  ][TLS_SW  ].poll\t\t= tls_sk_poll;\n953: \tops[TLS_SW  ][TLS_SW  ].read_sock\t= tls_sw_read_sock;\n954: \n955: #ifdef CONFIG_TLS_DEVICE\n956: \tops[TLS_HW  ][TLS_BASE] = ops[TLS_BASE][TLS_BASE];\n957: \n958: \tops[TLS_HW  ][TLS_SW  ] = ops[TLS_BASE][TLS_SW  ];\n959: \n960: \tops[TLS_BASE][TLS_HW  ] = ops[TLS_BASE][TLS_SW  ];"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_main.c",
+      "first_line": 979,
+      "last_line": 1045,
+      "sha256": "77c01c4e899bb15fa574c6a51e3fc486a8c454d6ff0ced2706cd3d297c9fc41f",
+      "text": "979: \t\tmutex_lock(&tcpv6_prot_mutex);\n980: \t\tif (likely(prot != saved_tcpv6_prot)) {\n981: \t\t\tbuild_protos(tls_prots[TLSV6], prot);\n982: \t\t\tbuild_proto_ops(tls_proto_ops[TLSV6],\n983: \t\t\t\t\tsk->sk_socket->ops);\n984: \t\t\tsmp_store_release(&saved_tcpv6_prot, prot);\n985: \t\t}\n986: \t\tmutex_unlock(&tcpv6_prot_mutex);\n987: \t}\n988: \n989: \tif (ip_ver == TLSV4 &&\n990: \t    unlikely(prot != smp_load_acquire(&saved_tcpv4_prot))) {\n991: \t\tmutex_lock(&tcpv4_prot_mutex);\n992: \t\tif (likely(prot != saved_tcpv4_prot)) {\n993: \t\t\tbuild_protos(tls_prots[TLSV4], prot);\n994: \t\t\tbuild_proto_ops(tls_proto_ops[TLSV4],\n995: \t\t\t\t\tsk->sk_socket->ops);\n996: \t\t\tsmp_store_release(&saved_tcpv4_prot, prot);\n997: \t\t}\n998: \t\tmutex_unlock(&tcpv4_prot_mutex);\n999: \t}\n1000: }\n1001: \n1002: static void build_protos(struct proto prot[TLS_NUM_CONFIG][TLS_NUM_CONFIG],\n1003: \t\t\t const struct proto *base)\n1004: {\n1005: \tprot[TLS_BASE][TLS_BASE] = *base;\n1006: \tprot[TLS_BASE][TLS_BASE].setsockopt\t= tls_setsockopt;\n1007: \tprot[TLS_BASE][TLS_BASE].getsockopt\t= tls_getsockopt;\n1008: \tprot[TLS_BASE][TLS_BASE].disconnect\t= tls_disconnect;\n1009: \tprot[TLS_BASE][TLS_BASE].close\t\t= tls_sk_proto_close;\n1010: \n1011: \tprot[TLS_SW][TLS_BASE] = prot[TLS_BASE][TLS_BASE];\n1012: \tprot[TLS_SW][TLS_BASE].sendmsg\t\t= tls_sw_sendmsg;\n1013: \tprot[TLS_SW][TLS_BASE].splice_eof\t= tls_sw_splice_eof;\n1014: \n1015: \tprot[TLS_BASE][TLS_SW] = prot[TLS_BASE][TLS_BASE];\n1016: \tprot[TLS_BASE][TLS_SW].recvmsg\t\t  = tls_sw_recvmsg;\n1017: \tprot[TLS_BASE][TLS_SW].sock_is_readable   = tls_sw_sock_is_readable;\n1018: \tprot[TLS_BASE][TLS_SW].close\t\t  = tls_sk_proto_close;\n1019: \n1020: \tprot[TLS_SW][TLS_SW] = prot[TLS_SW][TLS_BASE];\n1021: \tprot[TLS_SW][TLS_SW].recvmsg\t\t= tls_sw_recvmsg;\n1022: \tprot[TLS_SW][TLS_SW].sock_is_readable   = tls_sw_sock_is_readable;\n1023: \tprot[TLS_SW][TLS_SW].close\t\t= tls_sk_proto_close;\n1024: \n1025: #ifdef CONFIG_TLS_DEVICE\n1026: \tprot[TLS_HW][TLS_BASE] = prot[TLS_BASE][TLS_BASE];\n1027: \tprot[TLS_HW][TLS_BASE].sendmsg\t\t= tls_device_sendmsg;\n1028: \tprot[TLS_HW][TLS_BASE].splice_eof\t= tls_device_splice_eof;\n1029: \n1030: \tprot[TLS_HW][TLS_SW] = prot[TLS_BASE][TLS_SW];\n1031: \tprot[TLS_HW][TLS_SW].sendmsg\t\t= tls_device_sendmsg;\n1032: \tprot[TLS_HW][TLS_SW].splice_eof\t\t= tls_device_splice_eof;\n1033: \n1034: \tprot[TLS_BASE][TLS_HW] = prot[TLS_BASE][TLS_SW];\n1035: \n1036: \tprot[TLS_SW][TLS_HW] = prot[TLS_SW][TLS_SW];\n1037: \n1038: \tprot[TLS_HW][TLS_HW] = prot[TLS_HW][TLS_SW];\n1039: #endif\n1040: #ifdef CONFIG_TLS_TOE\n1041: \tprot[TLS_HW_RECORD][TLS_HW_RECORD] = *base;\n1042: \tprot[TLS_HW_RECORD][TLS_HW_RECORD].hash\t\t= tls_toe_hash;\n1043: \tprot[TLS_HW_RECORD][TLS_HW_RECORD].unhash\t= tls_toe_unhash;\n1044: #endif\n1045: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_main.c",
+      "first_line": 1047,
+      "last_line": 1101,
+      "sha256": "77c01c4e899bb15fa574c6a51e3fc486a8c454d6ff0ced2706cd3d297c9fc41f",
+      "text": "1047: static int tls_init(struct sock *sk)\n1048: {\n1049: \tstruct tls_context *ctx;\n1050: \tint rc = 0;\n1051: \n1052: \ttls_build_proto(sk);\n1053: \n1054: #ifdef CONFIG_TLS_TOE\n1055: \tif (tls_toe_bypass(sk))\n1056: \t\treturn 0;\n1057: #endif\n1058: \n1059: \t/* The TLS ulp is currently supported only for TCP sockets\n1060: \t * in ESTABLISHED state.\n1061: \t * Supporting sockets in LISTEN state will require us\n1062: \t * to modify the accept implementation to clone rather then\n1063: \t * share the ulp context.\n1064: \t */\n1065: \tif (sk->sk_state != TCP_ESTABLISHED)\n1066: \t\treturn -ENOTCONN;\n1067: \n1068: \t/* allocate tls context */\n1069: \twrite_lock_bh(&sk->sk_callback_lock);\n1070: \tctx = tls_ctx_create(sk);\n1071: \tif (!ctx) {\n1072: \t\trc = -ENOMEM;\n1073: \t\tgoto out;\n1074: \t}\n1075: \n1076: \tctx->tx_conf = TLS_BASE;\n1077: \tctx->rx_conf = TLS_BASE;\n1078: \tctx->tx_max_payload_len = TLS_MAX_PAYLOAD_SIZE;\n1079: \tupdate_sk_prot(sk, ctx);\n1080: out:\n1081: \twrite_unlock_bh(&sk->sk_callback_lock);\n1082: \treturn rc;\n1083: }\n1084: \n1085: static void tls_update(struct sock *sk, struct proto *p,\n1086: \t\t       void (*write_space)(struct sock *sk))\n1087: {\n1088: \tstruct tls_context *ctx;\n1089: \n1090: \tWARN_ON_ONCE(sk->sk_prot == p);\n1091: \n1092: \tctx = tls_get_ctx(sk);\n1093: \tif (likely(ctx)) {\n1094: \t\tctx->sk_write_space = write_space;\n1095: \t\tctx->sk_proto = p;\n1096: \t} else {\n1097: \t\t/* Pairs with lockless read in sk_clone_lock(). */\n1098: \t\tWRITE_ONCE(sk->sk_prot, p);\n1099: \t\tsk->sk_write_space = write_space;\n1100: \t}\n1101: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_main.c",
+      "first_line": 1230,
+      "last_line": 1237,
+      "sha256": "77c01c4e899bb15fa574c6a51e3fc486a8c454d6ff0ced2706cd3d297c9fc41f",
+      "text": "1230: static struct tcp_ulp_ops tcp_tls_ulp_ops __read_mostly = {\n1231: \t.name\t\t\t= \"tls\",\n1232: \t.owner\t\t\t= THIS_MODULE,\n1233: \t.init\t\t\t= tls_init,\n1234: \t.update\t\t\t= tls_update,\n1235: \t.get_info\t\t= tls_get_info,\n1236: \t.get_info_size\t\t= tls_get_info_size,\n1237: };"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "first_line": 2031,
+      "last_line": 2086,
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "text": "2031: int tls_sw_recvmsg(struct sock *sk,\n2032: \t\t   struct msghdr *msg,\n2033: \t\t   size_t len,\n2034: \t\t   int flags,\n2035: \t\t   int *addr_len)\n2036: {\n2037: \tstruct tls_context *tls_ctx = tls_get_ctx(sk);\n2038: \tstruct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);\n2039: \tstruct tls_prot_info *prot = &tls_ctx->prot_info;\n2040: \tssize_t decrypted = 0, async_copy_bytes = 0;\n2041: \tstruct sk_psock *psock;\n2042: \tunsigned char control = 0;\n2043: \tsize_t flushed_at = 0;\n2044: \tstruct strp_msg *rxm;\n2045: \tstruct tls_msg *tlm;\n2046: \tssize_t copied = 0;\n2047: \tssize_t peeked = 0;\n2048: \tbool async = false;\n2049: \tint target, err;\n2050: \tbool is_kvec = iov_iter_is_kvec(&msg->msg_iter);\n2051: \tbool is_peek = flags & MSG_PEEK;\n2052: \tbool rx_more = false;\n2053: \tbool released = true;\n2054: \tbool bpf_strp_enabled;\n2055: \tbool zc_capable;\n2056: \n2057: \tif (unlikely(flags & MSG_ERRQUEUE))\n2058: \t\treturn sock_recv_errqueue(sk, msg, len, SOL_IP, IP_RECVERR);\n2059: \n2060: \terr = tls_rx_reader_lock(sk, ctx, flags & MSG_DONTWAIT);\n2061: \tif (err < 0)\n2062: \t\treturn err;\n2063: \tpsock = sk_psock_get(sk);\n2064: \tbpf_strp_enabled = sk_psock_strp_enabled(psock);\n2065: \n2066: \t/* If crypto failed the connection is broken */\n2067: \terr = ctx->async_wait.err;\n2068: \tif (err)\n2069: \t\tgoto end;\n2070: \n2071: \t/* Process pending decrypted records. It must be non-zero-copy */\n2072: \terr = process_rx_list(ctx, msg, &control, 0, len, is_peek, &rx_more);\n2073: \tif (err < 0)\n2074: \t\tgoto end;\n2075: \n2076: \t/* process_rx_list() will set @control if it processed any records */\n2077: \tcopied = err;\n2078: \tif (len <= copied || rx_more ||\n2079: \t    (control && control != TLS_RECORD_TYPE_DATA))\n2080: \t\tgoto end;\n2081: \n2082: \ttarget = sock_rcvlowat(sk, flags & MSG_WAITALL, len);\n2083: \tlen = len - copied;\n2084: \n2085: \tzc_capable = !bpf_strp_enabled && !is_kvec && !is_peek &&\n2086: \t\tctx->zc_capable;"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "first_line": 2154,
+      "last_line": 2205,
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "text": "2154: \t\trxm = strp_msg(darg.skb);\n2155: \t\tchunk = rxm->full_len;\n2156: \t\ttls_rx_rec_done(ctx);\n2157: \n2158: \t\tif (!darg.zc) {\n2159: \t\t\tbool partially_consumed = chunk > len;\n2160: \t\t\tstruct sk_buff *skb = darg.skb;\n2161: \n2162: \t\t\tDEBUG_NET_WARN_ON_ONCE(darg.skb == ctx->strp.anchor);\n2163: \n2164: \t\t\tif (async) {\n2165: \t\t\t\t/* TLS 1.2-only, to_decrypt must be text len */\n2166: \t\t\t\tchunk = min_t(int, to_decrypt, len);\n2167: \t\t\t\tasync_copy_bytes += chunk;\n2168: put_on_rx_list:\n2169: \t\t\t\tdecrypted += chunk;\n2170: \t\t\t\tlen -= chunk;\n2171: \t\t\t\t__skb_queue_tail(&ctx->rx_list, skb);\n2172: \t\t\t\tif (unlikely(control != TLS_RECORD_TYPE_DATA))\n2173: \t\t\t\t\tbreak;\n2174: \t\t\t\tcontinue;\n2175: \t\t\t}\n2176: \n2177: \t\t\tif (bpf_strp_enabled) {\n2178: \t\t\t\treleased = true;\n2179: \t\t\t\terr = sk_psock_tls_strp_read(psock, skb);\n2180: \t\t\t\tif (err != __SK_PASS) {\n2181: \t\t\t\t\trxm->offset = rxm->offset + rxm->full_len;\n2182: \t\t\t\t\trxm->full_len = 0;\n2183: \t\t\t\t\tif (err == __SK_DROP)\n2184: \t\t\t\t\t\tconsume_skb(skb);\n2185: \t\t\t\t\tcontinue;\n2186: \t\t\t\t}\n2187: \t\t\t}\n2188: \n2189: \t\t\tif (partially_consumed)\n2190: \t\t\t\tchunk = len;\n2191: \n2192: \t\t\terr = skb_copy_datagram_msg(skb, rxm->offset,\n2193: \t\t\t\t\t\t    msg, chunk);\n2194: \t\t\tif (err < 0)\n2195: \t\t\t\tgoto put_on_rx_list_err;\n2196: \n2197: \t\t\tif (is_peek) {\n2198: \t\t\t\tpeeked += chunk;\n2199: \t\t\t\tgoto put_on_rx_list;\n2200: \t\t\t}\n2201: \n2202: \t\t\tif (partially_consumed) {\n2203: \t\t\t\trxm->offset += chunk;\n2204: \t\t\t\trxm->full_len -= chunk;\n2205: \t\t\t\tgoto put_on_rx_list;"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "first_line": 2328,
+      "last_line": 2405,
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "text": "2328: int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,\n2329: \t\t     sk_read_actor_t read_actor)\n2330: {\n2331: \tstruct tls_context *tls_ctx = tls_get_ctx(sk);\n2332: \tstruct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);\n2333: \tstruct tls_prot_info *prot = &tls_ctx->prot_info;\n2334: \tstruct strp_msg *rxm = NULL;\n2335: \tstruct sk_buff *skb = NULL;\n2336: \tstruct sk_psock *psock;\n2337: \tsize_t flushed_at = 0;\n2338: \tbool released = true;\n2339: \tstruct tls_msg *tlm;\n2340: \tssize_t copied = 0;\n2341: \tssize_t decrypted;\n2342: \tint err, used;\n2343: \n2344: \tpsock = sk_psock_get(sk);\n2345: \tif (psock) {\n2346: \t\tsk_psock_put(sk, psock);\n2347: \t\treturn -EINVAL;\n2348: \t}\n2349: \terr = tls_rx_reader_acquire(sk, ctx, true);\n2350: \tif (err < 0)\n2351: \t\treturn err;\n2352: \n2353: \t/* If crypto failed the connection is broken */\n2354: \terr = ctx->async_wait.err;\n2355: \tif (err)\n2356: \t\tgoto read_sock_end;\n2357: \n2358: \tdecrypted = 0;\n2359: \tdo {\n2360: \t\tif (!skb_queue_empty(&ctx->rx_list)) {\n2361: \t\t\tskb = __skb_dequeue(&ctx->rx_list);\n2362: \t\t\trxm = strp_msg(skb);\n2363: \t\t\ttlm = tls_msg(skb);\n2364: \t\t} else {\n2365: \t\t\tstruct tls_decrypt_arg darg;\n2366: \n2367: \t\t\terr = tls_rx_rec_wait(sk, NULL, true, released);\n2368: \t\t\tif (err <= 0)\n2369: \t\t\t\tgoto read_sock_end;\n2370: \n2371: \t\t\tmemset(&darg.inargs, 0, sizeof(darg.inargs));\n2372: \n2373: \t\t\terr = tls_rx_one_record(sk, NULL, &darg);\n2374: \t\t\tif (err < 0) {\n2375: \t\t\t\ttls_err_abort(sk, -EBADMSG);\n2376: \t\t\t\tgoto read_sock_end;\n2377: \t\t\t}\n2378: \n2379: \t\t\treleased = tls_read_flush_backlog(sk, prot, INT_MAX,\n2380: \t\t\t\t\t\t\t  0, decrypted,\n2381: \t\t\t\t\t\t\t  &flushed_at);\n2382: \t\t\tskb = darg.skb;\n2383: \t\t\trxm = strp_msg(skb);\n2384: \t\t\ttlm = tls_msg(skb);\n2385: \t\t\tdecrypted += rxm->full_len;\n2386: \n2387: \t\t\ttls_rx_rec_done(ctx);\n2388: \t\t}\n2389: \n2390: \t\t/* read_sock does not support reading control messages */\n2391: \t\tif (tlm->control != TLS_RECORD_TYPE_DATA) {\n2392: \t\t\terr = -EINVAL;\n2393: \t\t\tgoto read_sock_requeue;\n2394: \t\t}\n2395: \n2396: \t\tused = read_actor(desc, skb, rxm->offset, rxm->full_len);\n2397: \t\tif (used <= 0) {\n2398: \t\t\tif (!copied)\n2399: \t\t\t\terr = used;\n2400: \t\t\tgoto read_sock_requeue;\n2401: \t\t}\n2402: \t\tcopied += used;\n2403: \t\tif (used < rxm->full_len) {\n2404: \t\t\trxm->offset += used;\n2405: \t\t\trxm->full_len -= used;"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "first_line": 2500,
+      "last_line": 2528,
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "text": "2500: void tls_rx_msg_ready(struct tls_strparser *strp)\n2501: {\n2502: \tstruct tls_sw_context_rx *ctx;\n2503: \n2504: \tctx = container_of(strp, struct tls_sw_context_rx, strp);\n2505: \tctx->saved_data_ready(strp->sk);\n2506: }\n2507: \n2508: static void tls_data_ready(struct sock *sk)\n2509: {\n2510: \tstruct tls_context *tls_ctx = tls_get_ctx(sk);\n2511: \tstruct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);\n2512: \tstruct sk_psock *psock;\n2513: \tgfp_t alloc_save;\n2514: \n2515: \ttrace_sk_data_ready(sk);\n2516: \n2517: \talloc_save = sk->sk_allocation;\n2518: \tsk->sk_allocation = GFP_ATOMIC;\n2519: \ttls_strp_data_ready(&ctx->strp);\n2520: \tsk->sk_allocation = alloc_save;\n2521: \n2522: \tpsock = sk_psock_get(sk);\n2523: \tif (psock) {\n2524: \t\tif (!list_empty(&psock->ingress_msg))\n2525: \t\t\tctx->saved_data_ready(sk);\n2526: \t\tsk_psock_put(sk, psock);\n2527: \t}\n2528: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "first_line": 2580,
+      "last_line": 2599,
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "text": "2580: void tls_sw_release_resources_rx(struct sock *sk)\n2581: {\n2582: \tstruct tls_context *tls_ctx = tls_get_ctx(sk);\n2583: \tstruct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);\n2584: \n2585: \tif (ctx->aead_recv) {\n2586: \t\t__skb_queue_purge(&ctx->rx_list);\n2587: \t\tcrypto_free_aead(ctx->aead_recv);\n2588: \t\ttls_strp_stop(&ctx->strp);\n2589: \t\t/* If tls_sw_strparser_arm() was not called (cleanup paths)\n2590: \t\t * we still want to tls_strp_stop(), but sk->sk_data_ready was\n2591: \t\t * never swapped.\n2592: \t\t */\n2593: \t\tif (ctx->saved_data_ready) {\n2594: \t\t\twrite_lock_bh(&sk->sk_callback_lock);\n2595: \t\t\tsk->sk_data_ready = ctx->saved_data_ready;\n2596: \t\t\twrite_unlock_bh(&sk->sk_callback_lock);\n2597: \t\t}\n2598: \t}\n2599: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "first_line": 2678,
+      "last_line": 2687,
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "text": "2678: void tls_sw_strparser_arm(struct sock *sk, struct tls_context *tls_ctx)\n2679: {\n2680: \tstruct tls_sw_context_rx *rx_ctx = tls_sw_ctx_rx(tls_ctx);\n2681: \n2682: \twrite_lock_bh(&sk->sk_callback_lock);\n2683: \trx_ctx->saved_data_ready = sk->sk_data_ready;\n2684: \tsk->sk_data_ready = tls_data_ready;\n2685: \twrite_unlock_bh(&sk->sk_callback_lock);\n2686: }\n2687: "
+    },
+    {
+      "path": "vendor/linux-framework/net/mptcp/subflow.c",
+      "first_line": 1964,
+      "last_line": 2002,
+      "sha256": "6d7cbf30bca5c7742fd7bf59d7350bdf6a3ae417ca524876bddaa17e0aa17e1a",
+      "text": "1964: static int subflow_ulp_init(struct sock *sk)\n1965: {\n1966: \tstruct inet_connection_sock *icsk = inet_csk(sk);\n1967: \tstruct mptcp_subflow_context *ctx;\n1968: \tstruct tcp_sock *tp = tcp_sk(sk);\n1969: \tint err = 0;\n1970: \n1971: \t/* disallow attaching ULP to a socket unless it has been\n1972: \t * created with sock_create_kern()\n1973: \t */\n1974: \tif (!sk->sk_kern_sock) {\n1975: \t\terr = -EOPNOTSUPP;\n1976: \t\tgoto out;\n1977: \t}\n1978: \n1979: \tctx = subflow_create_ctx(sk, GFP_KERNEL);\n1980: \tif (!ctx) {\n1981: \t\terr = -ENOMEM;\n1982: \t\tgoto out;\n1983: \t}\n1984: \n1985: \tpr_debug(\"subflow=%p, family=%d\\n\", ctx, sk->sk_family);\n1986: \n1987: \ttp->is_mptcp = 1;\n1988: \tctx->icsk_af_ops = icsk->icsk_af_ops;\n1989: \ticsk->icsk_af_ops = subflow_default_af_ops(sk);\n1990: \tctx->tcp_state_change = sk->sk_state_change;\n1991: \tctx->tcp_error_report = sk->sk_error_report;\n1992: \n1993: \tWARN_ON_ONCE(sk->sk_data_ready != sock_def_readable);\n1994: \tWARN_ON_ONCE(sk->sk_write_space != sk_stream_write_space);\n1995: \n1996: \tsk->sk_data_ready = subflow_data_ready;\n1997: \tsk->sk_write_space = subflow_write_space;\n1998: \tsk->sk_state_change = subflow_state_change;\n1999: \tsk->sk_error_report = subflow_error_report;\n2000: out:\n2001: \treturn err;\n2002: }"
+    },
+    {
+      "path": "vendor/linux-framework/net/mptcp/subflow.c",
+      "first_line": 2035,
+      "last_line": 2058,
+      "sha256": "6d7cbf30bca5c7742fd7bf59d7350bdf6a3ae417ca524876bddaa17e0aa17e1a",
+      "text": "2035: static void subflow_ulp_clone(const struct request_sock *req,\n2036: \t\t\t      struct sock *newsk,\n2037: \t\t\t      const gfp_t priority)\n2038: {\n2039: \tstruct mptcp_subflow_request_sock *subflow_req = mptcp_subflow_rsk(req);\n2040: \tstruct mptcp_subflow_context *old_ctx = mptcp_subflow_ctx(newsk);\n2041: \tstruct mptcp_subflow_context *new_ctx;\n2042: \n2043: \tif (!tcp_rsk(req)->is_mptcp ||\n2044: \t    (!subflow_req->mp_capable && !subflow_req->mp_join)) {\n2045: \t\tsubflow_ulp_fallback(newsk, old_ctx);\n2046: \t\treturn;\n2047: \t}\n2048: \n2049: \tnew_ctx = subflow_create_ctx(newsk, priority);\n2050: \tif (!new_ctx) {\n2051: \t\tsubflow_ulp_fallback(newsk, old_ctx);\n2052: \t\treturn;\n2053: \t}\n2054: \n2055: \tnew_ctx->conn_finished = 1;\n2056: \tnew_ctx->icsk_af_ops = old_ctx->icsk_af_ops;\n2057: \tnew_ctx->tcp_state_change = old_ctx->tcp_state_change;\n2058: \tnew_ctx->tcp_error_report = old_ctx->tcp_error_report;"
+    },
+    {
+      "path": "vendor/linux-framework/net/mptcp/subflow.c",
+      "first_line": 2118,
+      "last_line": 2124,
+      "sha256": "6d7cbf30bca5c7742fd7bf59d7350bdf6a3ae417ca524876bddaa17e0aa17e1a",
+      "text": "2118: static struct tcp_ulp_ops subflow_ulp_ops __read_mostly = {\n2119: \t.name\t\t= \"mptcp\",\n2120: \t.owner\t\t= THIS_MODULE,\n2121: \t.init\t\t= subflow_ulp_init,\n2122: \t.release\t= subflow_ulp_release,\n2123: \t.clone\t\t= subflow_ulp_clone,\n2124: };"
+    },
+    {
+      "path": "vendor/linux-framework/net/xfrm/espintcp.c",
+      "first_line": 454,
+      "last_line": 505,
+      "sha256": "5a6c696ad417b23192a4e21c3f641bf87146dafb10806cef8977cb6377f1d35b",
+      "text": "454: static int espintcp_init_sk(struct sock *sk)\n455: {\n456: \tstruct inet_connection_sock *icsk = inet_csk(sk);\n457: \tstruct strp_callbacks cb = {\n458: \t\t.rcv_msg = espintcp_rcv,\n459: \t\t.parse_msg = espintcp_parse,\n460: \t};\n461: \tstruct espintcp_ctx *ctx;\n462: \tint err;\n463: \n464: \t/* sockmap is not compatible with espintcp */\n465: \tif (sk->sk_user_data)\n466: \t\treturn -EBUSY;\n467: \n468: \tctx = kzalloc_obj(*ctx);\n469: \tif (!ctx)\n470: \t\treturn -ENOMEM;\n471: \n472: \terr = strp_init(&ctx->strp, sk, &cb);\n473: \tif (err)\n474: \t\tgoto free;\n475: \n476: \t__sk_dst_reset(sk);\n477: \n478: \tstrp_check_rcv(&ctx->strp);\n479: \tskb_queue_head_init(&ctx->ike_queue);\n480: \tskb_queue_head_init(&ctx->out_queue);\n481: \n482: \tif (sk->sk_family == AF_INET) {\n483: \t\tsk->sk_prot = &espintcp_prot;\n484: \t\tsk->sk_socket->ops = &espintcp_ops;\n485: \t} else {\n486: \t\tmutex_lock(&tcpv6_prot_mutex);\n487: \t\tif (!espintcp6_prot.recvmsg)\n488: \t\t\tbuild_protos(&espintcp6_prot, &espintcp6_ops, sk->sk_prot, sk->sk_socket->ops);\n489: \t\tmutex_unlock(&tcpv6_prot_mutex);\n490: \n491: \t\tsk->sk_prot = &espintcp6_prot;\n492: \t\tsk->sk_socket->ops = &espintcp6_ops;\n493: \t}\n494: \tctx->saved_data_ready = sk->sk_data_ready;\n495: \tctx->saved_write_space = sk->sk_write_space;\n496: \tctx->saved_destruct = sk->sk_destruct;\n497: \tsk->sk_data_ready = espintcp_data_ready;\n498: \tsk->sk_write_space = espintcp_write_space;\n499: \tsk->sk_destruct = espintcp_destruct;\n500: \trcu_assign_pointer(icsk->icsk_ulp_data, ctx);\n501: \tINIT_WORK(&ctx->work, espintcp_tx_work);\n502: \n503: \t/* avoid using task_frag */\n504: \tsk->sk_allocation = GFP_ATOMIC;\n505: \tsk->sk_use_task_frag = false;"
+    },
+    {
+      "path": "vendor/linux-framework/net/xfrm/espintcp.c",
+      "first_line": 578,
+      "last_line": 584,
+      "sha256": "5a6c696ad417b23192a4e21c3f641bf87146dafb10806cef8977cb6377f1d35b",
+      "text": "578: static struct tcp_ulp_ops espintcp_ulp __read_mostly = {\n579: \t.name = \"espintcp\",\n580: \t.owner = THIS_MODULE,\n581: \t.init = espintcp_init_sk,\n582: };\n583: \n584: void __init espintcp_init(void)"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "first_line": 412,
+      "last_line": 476,
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "text": "412: int __sk_msg_recvmsg(struct sock *sk, struct sk_psock *psock, struct msghdr *msg,\n413: \t\t     int len, int flags, int *copied_from_self)\n414: {\n415: \tstruct iov_iter *iter = &msg->msg_iter;\n416: \tint peek = flags & MSG_PEEK;\n417: \tstruct sk_msg *msg_rx;\n418: \tint i, copied = 0;\n419: \tbool from_self;\n420: \n421: \tmsg_rx = sk_psock_peek_msg(psock);\n422: \tif (copied_from_self)\n423: \t\t*copied_from_self = 0;\n424: \n425: \twhile (copied != len) {\n426: \t\tstruct scatterlist *sge;\n427: \n428: \t\tif (unlikely(!msg_rx))\n429: \t\t\tbreak;\n430: \n431: \t\tfrom_self = msg_rx->sk == sk;\n432: \t\ti = msg_rx->sg.start;\n433: \t\tdo {\n434: \t\t\tstruct page *page;\n435: \t\t\tint copy;\n436: \n437: \t\t\tsge = sk_msg_elem(msg_rx, i);\n438: \t\t\tcopy = sge->length;\n439: \t\t\tpage = sg_page(sge);\n440: \t\t\tif (copied + copy > len)\n441: \t\t\t\tcopy = len - copied;\n442: \t\t\tif (copy)\n443: \t\t\t\tcopy = copy_page_to_iter(page, sge->offset, copy, iter);\n444: \t\t\tif (!copy) {\n445: \t\t\t\tcopied = copied ? copied : -EFAULT;\n446: \t\t\t\tgoto out;\n447: \t\t\t}\n448: \n449: \t\t\tcopied += copy;\n450: \t\t\tif (from_self && copied_from_self)\n451: \t\t\t\t*copied_from_self += copy;\n452: \n453: \t\t\tif (likely(!peek)) {\n454: \t\t\t\tsge->offset += copy;\n455: \t\t\t\tsge->length -= copy;\n456: \t\t\t\tif (!msg_rx->skb) {\n457: \t\t\t\t\tsk_mem_uncharge(sk, copy);\n458: \t\t\t\t\tatomic_sub(copy, &sk->sk_rmem_alloc);\n459: \t\t\t\t}\n460: \t\t\t\tmsg_rx->sg.size -= copy;\n461: \t\t\t\tsk_psock_msg_len_add(psock, -copy);\n462: \n463: \t\t\t\tif (!sge->length) {\n464: \t\t\t\t\tsk_msg_iter_var_next(i);\n465: \t\t\t\t\tif (!msg_rx->skb)\n466: \t\t\t\t\t\tput_page(page);\n467: \t\t\t\t}\n468: \t\t\t} else {\n469: \t\t\t\t/* Lets not optimize peek case if copy_page_to_iter\n470: \t\t\t\t * didn't copy the entire length lets just break.\n471: \t\t\t\t */\n472: \t\t\t\tif (copy != sge->length)\n473: \t\t\t\t\tgoto out;\n474: \t\t\t\tsk_msg_iter_var_next(i);\n475: \t\t\t}\n476: "
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "first_line": 2090,
+      "last_line": 2154,
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "text": "2090: \t\tint to_decrypt, chunk;\n2091: \n2092: \t\terr = tls_rx_rec_wait(sk, psock, flags & MSG_DONTWAIT,\n2093: \t\t\t\t      released);\n2094: \t\tif (err <= 0) {\n2095: \t\t\tif (psock) {\n2096: \t\t\t\tchunk = sk_msg_recvmsg(sk, psock, msg, len,\n2097: \t\t\t\t\t\t       flags);\n2098: \t\t\t\tif (chunk > 0) {\n2099: \t\t\t\t\tdecrypted += chunk;\n2100: \t\t\t\t\tlen -= chunk;\n2101: \t\t\t\t\tcontinue;\n2102: \t\t\t\t}\n2103: \t\t\t}\n2104: \t\t\tgoto recv_end;\n2105: \t\t}\n2106: \n2107: \t\tmemset(&darg.inargs, 0, sizeof(darg.inargs));\n2108: \n2109: \t\trxm = strp_msg(tls_strp_msg(ctx));\n2110: \t\ttlm = tls_msg(tls_strp_msg(ctx));\n2111: \n2112: \t\tto_decrypt = rxm->full_len - prot->overhead_size;\n2113: \n2114: \t\tif (zc_capable && to_decrypt <= len &&\n2115: \t\t    tlm->control == TLS_RECORD_TYPE_DATA)\n2116: \t\t\tdarg.zc = true;\n2117: \n2118: \t\t/* Do not use async mode if record is non-data */\n2119: \t\tif (tlm->control == TLS_RECORD_TYPE_DATA && !bpf_strp_enabled)\n2120: \t\t\tdarg.async = ctx->async_capable;\n2121: \t\telse\n2122: \t\t\tdarg.async = false;\n2123: \n2124: \t\terr = tls_rx_one_record(sk, msg, &darg);\n2125: \t\tif (err < 0) {\n2126: \t\t\ttls_err_abort(sk, -EBADMSG);\n2127: \t\t\tgoto recv_end;\n2128: \t\t}\n2129: \n2130: \t\tasync |= darg.async;\n2131: \n2132: \t\t/* If the type of records being processed is not known yet,\n2133: \t\t * set it to record type just dequeued. If it is already known,\n2134: \t\t * but does not match the record type just dequeued, go to end.\n2135: \t\t * We always get record type here since for tls1.2, record type\n2136: \t\t * is known just after record is dequeued from stream parser.\n2137: \t\t * For tls1.3, we disable async.\n2138: \t\t */\n2139: \t\terr = tls_record_content_type(msg, tls_msg(darg.skb), &control);\n2140: \t\tif (err <= 0) {\n2141: \t\t\tDEBUG_NET_WARN_ON_ONCE(darg.zc);\n2142: \t\t\ttls_rx_rec_done(ctx);\n2143: put_on_rx_list_err:\n2144: \t\t\t__skb_queue_tail(&ctx->rx_list, darg.skb);\n2145: \t\t\tgoto recv_end;\n2146: \t\t}\n2147: \n2148: \t\t/* periodically flush backlog, and feed strparser */\n2149: \t\treleased = tls_read_flush_backlog(sk, prot, len, to_decrypt,\n2150: \t\t\t\t\t\t  decrypted + copied,\n2151: \t\t\t\t\t\t  &flushed_at);\n2152: \n2153: \t\t/* TLS 1.3 may have updated the length by more than overhead */\n2154: \t\trxm = strp_msg(darg.skb);"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_strp.c",
+      "first_line": 42,
+      "last_line": 65,
+      "sha256": "d7b355e0a9b28b98dc2e80c2a513462cdad88aa842942c3affdcb40e70a23c8d",
+      "text": "42: tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,\n43: \t\t  int offset, int len)\n44: {\n45: \tstruct sk_buff *skb;\n46: \tint i, err;\n47: \n48: \tskb = alloc_skb_with_frags(0, len, TLS_PAGE_ORDER,\n49: \t\t\t\t   &err, strp->sk->sk_allocation);\n50: \tif (!skb)\n51: \t\treturn NULL;\n52: \n53: \tfor (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {\n54: \t\tskb_frag_t *frag = &skb_shinfo(skb)->frags[i];\n55: \n56: \t\tWARN_ON_ONCE(skb_copy_bits(in_skb, offset,\n57: \t\t\t\t\t   skb_frag_address(frag),\n58: \t\t\t\t\t   skb_frag_size(frag)));\n59: \t\toffset += skb_frag_size(frag);\n60: \t}\n61: \n62: \tskb->len = len;\n63: \tskb->data_len = len;\n64: \tskb_copy_header(skb, in_skb);\n65: \treturn skb;"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_strp.c",
+      "first_line": 145,
+      "last_line": 184,
+      "sha256": "d7b355e0a9b28b98dc2e80c2a513462cdad88aa842942c3affdcb40e70a23c8d",
+      "text": "145: int tls_strp_msg_hold(struct tls_strparser *strp, struct sk_buff_head *dst)\n146: {\n147: \tstruct skb_shared_info *shinfo = skb_shinfo(strp->anchor);\n148: \n149: \tif (strp->copy_mode) {\n150: \t\tstruct sk_buff *skb;\n151: \n152: \t\tWARN_ON_ONCE(!shinfo->nr_frags);\n153: \n154: \t\t/* We can't skb_clone() the anchor, it gets wiped by unpause */\n155: \t\tskb = alloc_skb(0, strp->sk->sk_allocation);\n156: \t\tif (!skb)\n157: \t\t\treturn -ENOMEM;\n158: \n159: \t\t__skb_queue_tail(dst, strp->anchor);\n160: \t\tstrp->anchor = skb;\n161: \t} else {\n162: \t\tstruct sk_buff *iter, *clone;\n163: \t\tint chunk, len, offset;\n164: \n165: \t\toffset = strp->stm.offset;\n166: \t\tlen = strp->stm.full_len;\n167: \t\titer = shinfo->frag_list;\n168: \n169: \t\twhile (len > 0) {\n170: \t\t\tif (iter->len <= offset) {\n171: \t\t\t\toffset -= iter->len;\n172: \t\t\t\tgoto next;\n173: \t\t\t}\n174: \n175: \t\t\tchunk = iter->len - offset;\n176: \t\t\toffset = 0;\n177: \n178: \t\t\tclone = skb_clone(iter, strp->sk->sk_allocation);\n179: \t\t\tif (!clone)\n180: \t\t\t\treturn -ENOMEM;\n181: \t\t\t__skb_queue_tail(dst, clone);\n182: \n183: \t\t\tlen -= chunk;\n184: next:"
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_strp.c",
+      "first_line": 461,
+      "last_line": 482,
+      "sha256": "d7b355e0a9b28b98dc2e80c2a513462cdad88aa842942c3affdcb40e70a23c8d",
+      "text": "461: static void tls_strp_load_anchor_with_queue(struct tls_strparser *strp, int len)\n462: {\n463: \tstruct tcp_sock *tp = tcp_sk(strp->sk);\n464: \tstruct sk_buff *first;\n465: \tu32 offset;\n466: \n467: \tfirst = tcp_recv_skb(strp->sk, tp->copied_seq, &offset);\n468: \tif (WARN_ON_ONCE(!first))\n469: \t\treturn;\n470: \n471: \t/* Bestow the state onto the anchor */\n472: \tstrp->anchor->len = offset + len;\n473: \tstrp->anchor->data_len = offset + len;\n474: \tstrp->anchor->truesize = offset + len;\n475: \n476: \tskb_shinfo(strp->anchor)->frag_list = first;\n477: \n478: \tskb_copy_header(strp->anchor, first);\n479: \tstrp->anchor->destructor = NULL;\n480: \n481: \tstrp->stm.offset = offset;\n482: }"
+    },
+    {
+      "path": "vendor/linux-framework/drivers/net/ovpn/tcp.c",
+      "first_line": 62,
+      "last_line": 91,
+      "sha256": "bb0d5b70ad8f3f7ef49e8ea815a9fc5633f03a0ca3bd7a61186eeab64df74b88",
+      "text": "62: \n63: /* queue skb for sending to userspace via recvmsg on the socket */\n64: static void ovpn_tcp_to_userspace(struct ovpn_peer *peer, struct sock *sk,\n65: \t\t\t\t  struct sk_buff *skb)\n66: {\n67: \tskb_set_owner_r(skb, sk);\n68: \tmemset(skb->cb, 0, sizeof(skb->cb));\n69: \tskb_queue_tail(&peer->tcp.user_queue, skb);\n70: \tpeer->tcp.sk_cb.sk_data_ready(sk);\n71: }\n72: \n73: static struct sk_buff *ovpn_tcp_skb_packet(const struct ovpn_peer *peer,\n74: \t\t\t\t\t   struct sk_buff *orig_skb,\n75: \t\t\t\t\t   const int pkt_len, const int pkt_off)\n76: {\n77: \tstruct sk_buff *ovpn_skb;\n78: \tint err;\n79: \n80: \t/* create a new skb with only the content of the current packet */\n81: \tovpn_skb = netdev_alloc_skb(peer->ovpn->dev, pkt_len);\n82: \tif (unlikely(!ovpn_skb))\n83: \t\tgoto err;\n84: \n85: \tskb_copy_header(ovpn_skb, orig_skb);\n86: \terr = skb_copy_bits(orig_skb, pkt_off, skb_put(ovpn_skb, pkt_len),\n87: \t\t\t    pkt_len);\n88: \tif (unlikely(err)) {\n89: \t\tnet_warn_ratelimited(\"%s: skb_copy_bits failed for peer %u\\n\",\n90: \t\t\t\t     netdev_name(peer->ovpn->dev), peer->id);\n91: \t\tkfree_skb(ovpn_skb);"
+    },
+    {
+      "path": "vendor/linux-framework/drivers/net/ovpn/tcp.c",
+      "first_line": 509,
+      "last_line": 559,
+      "sha256": "bb0d5b70ad8f3f7ef49e8ea815a9fc5633f03a0ca3bd7a61186eeab64df74b88",
+      "text": "509: int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,\n510: \t\t\t   struct ovpn_peer *peer)\n511: {\n512: \tstruct strp_callbacks cb = {\n513: \t\t.rcv_msg = ovpn_tcp_rcv,\n514: \t\t.parse_msg = ovpn_tcp_parse,\n515: \t};\n516: \tint ret;\n517: \n518: \t/* make sure no pre-existing encapsulation handler exists */\n519: \tif (ovpn_sock->sk->sk_user_data)\n520: \t\treturn -EBUSY;\n521: \trcu_assign_sk_user_data(ovpn_sock->sk, ovpn_sock);\n522: \n523: \t/* only a fully connected socket is expected. Connection should be\n524: \t * handled in userspace\n525: \t */\n526: \tif (ovpn_sock->sk->sk_state != TCP_ESTABLISHED) {\n527: \t\tnet_err_ratelimited(\"%s: provided TCP socket is not in ESTABLISHED state: %d\\n\",\n528: \t\t\t\t    netdev_name(peer->ovpn->dev),\n529: \t\t\t\t    ovpn_sock->sk->sk_state);\n530: \t\tret = -EINVAL;\n531: \t\tgoto err;\n532: \t}\n533: \n534: \tret = strp_init(&peer->tcp.strp, ovpn_sock->sk, &cb);\n535: \tif (ret < 0) {\n536: \t\tDEBUG_NET_WARN_ON_ONCE(1);\n537: \t\tgoto err;\n538: \t}\n539: \n540: \tINIT_WORK(&peer->tcp.defer_del_work, ovpn_tcp_peer_del_work);\n541: \n542: \t__sk_dst_reset(ovpn_sock->sk);\n543: \tskb_queue_head_init(&peer->tcp.user_queue);\n544: \tskb_queue_head_init(&peer->tcp.out_queue);\n545: \n546: \t/* save current CBs so that they can be restored upon socket release */\n547: \tpeer->tcp.sk_cb.sk_data_ready = ovpn_sock->sk->sk_data_ready;\n548: \tpeer->tcp.sk_cb.sk_write_space = ovpn_sock->sk->sk_write_space;\n549: \tpeer->tcp.sk_cb.prot = ovpn_sock->sk->sk_prot;\n550: \tpeer->tcp.sk_cb.ops = ovpn_sock->sk->sk_socket->ops;\n551: \n552: \t/* assign our static CBs and prot/ops */\n553: \tovpn_sock->sk->sk_data_ready = ovpn_tcp_data_ready;\n554: \tovpn_sock->sk->sk_write_space = ovpn_tcp_write_space;\n555: \n556: \tif (ovpn_sock->sk->sk_family == AF_INET) {\n557: \t\tovpn_sock->sk->sk_prot = &ovpn_tcp_prot;\n558: \t\tovpn_sock->sk->sk_socket->ops = &ovpn_tcp_ops;\n559: \t} else {"
+    }
+  ],
+  "records": [
+    {
+      "request": "post-Kz5ys3",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_ingress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_ingress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_ingress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 705 usec",
+      "B_digest": "7b55b2edd271ff4df8ffd9bede4360644c9a2ba2b661d8c5ae2020415c995ad0",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "9d60ae0f2fa681dac1de6936dd7ae8e7b5477ff9882b8d6c307f802943cbe1a9",
+        "B_sha256": "8e39d60f61b1640ec1abf6ded55ae150a45cd0e00724f7bc4c0a19c3982ad6e0",
+        "context_sha256": "1259010c43db86ad4eb2bf848cf99bb2dafab1c130fa05641fe11c515fc7f40e",
+        "log_sha256": "789d294a0d95c1e4f042ce98de69f434a46f09fdbc423ce1a104e462ad15f38a"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "7b55b2edd271ff4df8ffd9bede4360644c9a2ba2b661d8c5ae2020415c995ad0",
+        "key": "c60114b645dc2c9fc8912b27e424cb56929ef254b6b95d14a5b55c259089cc7d",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+        "task": "pside9b"
+      }
+    },
+    {
+      "request": "post-v5OkZx",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_egress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_egress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_egress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 417 usec",
+      "B_digest": "9606a7ecb55db95943f263e6a8905673a6342baad2ce74b5277c6a29919c74d7",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "de64daeb8cf2852c102bc54cf7275de514405b26afed499d85d42b356d431f32",
+        "B_sha256": "bea901e1c8d73215af2f892503b1c55c43d2e582cf3b3fca92b8e2c691a5f9e1",
+        "context_sha256": "485b09a1e6676adc983feeb93d3bf295395c9b9dfe4c5a6dc16c633ac75c17f7",
+        "log_sha256": "735d97ff318367afc830508221e8d430b5313543fa675817f7ea28fda869154e"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "9606a7ecb55db95943f263e6a8905673a6342baad2ce74b5277c6a29919c74d7",
+        "key": "c205e495f597d425fcc072caf0e6a99cbdf8dfcc7884a488311258169214faad",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+        "task": "pside9b"
+      }
+    },
+    {
+      "request": "post-Xpuai5",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_egress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_egress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_egress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 960 usec",
+      "B_digest": "9e8eff455b07b155a12b83fae74de273234c6945089374686d682bb077adc8e1",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "ec225fe1fb19d678ec49bd41e4ea1691d767dfb72f49e51bee2d0eb3a0ee944f",
+        "B_sha256": "9d203c5f23d9b4544aa3e3b367129723c95b6017f3d5d0fd76c8d9647088e26d",
+        "context_sha256": "a5d28a8102d32965c593c474d8549c8f65573d3c2fcf394d79a89d9c912dce31",
+        "log_sha256": "2d6931db2867c12d5d1b6ae3441162a9b2b9dc6488594530dfcd034830239640"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "9e8eff455b07b155a12b83fae74de273234c6945089374686d682bb077adc8e1",
+        "key": "11df9076c1e04ba04cd706eedaf3831b8902c4f1e94b318ca2d49dcb8c5d2c32",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+        "task": "pside9b"
+      }
+    },
+    {
+      "request": "post-l4q9XW",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_ingress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_ingress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_ingress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 1009 usec",
+      "B_digest": "a156d3fefb3c55194034b00689e744277d779c0da3c55bc733d02a5e987053a3",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "cbffb4336a2c24a618ed6de2c64a932194f736fc69ceb832d1869ed26635beb5",
+        "B_sha256": "8c596e4fb3b2cc20516bace9cbeb390c42bafd4b13168f95e0ce8c8ac93c52b5",
+        "context_sha256": "8a0a71b22b52ca54674b5691da02eddfd61626257a83556f2946b9a72f05c30c",
+        "log_sha256": "485f778439952adaa47fb44c6ef1900fae47b6b87c5d139002d127396e9257de"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "a156d3fefb3c55194034b00689e744277d779c0da3c55bc733d02a5e987053a3",
+        "key": "f7939e0292bb315cabc4f95cf88225ff4be541ae6d329d6c681f8dbbfb26288b",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+        "task": "pside9b"
+      }
+    }
+  ],
+  "counts": {
+    "tracee": {
+      "x86": {
+        "before_accepted": 0,
+        "after_accepted": 0,
+        "named": 2
+      },
+      "arm64": {
+        "before_accepted": 0,
+        "after_accepted": 0,
+        "named": 2
+      }
+    }
+  },
+  "production_changes": 0,
+  "program_generations": 0,
+  "program_loads": 0,
+  "background_jobs": [],
+  "status": "incomplete-global-proof",
+  "inventories": {
+    "ulp-registrations": {
+      "command": [
+        "git",
+        "grep",
+        "-n",
+        "tcp_register_ulp(",
+        "--",
+        "net"
+      ],
+      "raw_path": "/workspaces/kprog-raw/pside20/ulp-registrations.txt",
+      "sha256": "b30abb6dfe6c04fc313ca66cde791c8d77d7e930584e6cfde2184b712d732cd4",
+      "line_count": 4,
+      "scope": "Tracked in-tree registration sites; not external modules or an exhaustive runtime-history proof."
+    }
+  },
+  "audit_script": {
+    "path": "/workspaces/kprog-raw/pside20/audit.py",
+    "sha256": "011784764a7a59dffbbc5dcac488033f4e40c115155fe5e2aa0235099c43e7a5"
+  },
+  "findings": [
+    {
+      "id": "clone-initial-state",
+      "fact": "sock_copy copies sk_data_ready and sk_user_data; sk_clone reinitializes receive/write/error queues, backlog and send_head, then clears NOCOPY user_data. sk_psock_init installs NOCOPY|PSOCK. The initial clone has no inherited parent psock through sk_user_data. tcp_bpf_clone restores the named protocol-array case without restoring sk_data_ready.",
+      "limit": "This initial-state fact does not prove closure through a later fresh attachment or every other saved-callback owner."
+    },
+    {
+      "id": "clone-callback-entry",
+      "fact": "With no new psock, inherited sk_psock_strp_data_ready has no parser call. The inherited verdict callback can call read_skb; its sk_psock_verdict_recv actor checks psock and drops the skb when absent. sock_map_link allocates fresh psock state and saves the current callback on a new attachment.",
+      "limit": "A later attachment cannot be treated as restoration of the parent saved_data_ready; its actual callback and header lifetime remains a separate case."
+    },
+    {
+      "id": "reverse-tls-install",
+      "fact": "__tcp_set_ulp checks ULP presence; tls_init requires ESTABLISHED, stores the current protocol and installs a TLS context. TLS RX arm saves the current callback and installs tls_data_ready. The setters contain no symmetric psock exclusion. tls_data_ready invokes the TLS parser and can invoke its saved callback; the psock parser callback delegates to psock.saved_data_ready when TLS RX exists.",
+      "limit": "These are named function transitions, not a claim that every concurrent install/remove history has been closed."
+    },
+    {
+      "id": "tls-readers",
+      "fact": "tls_sw_read_sock returns -EINVAL when sk_psock_get succeeds. tls_sw_recvmsg can consume psock messages via sk_msg_recvmsg, whose receiver copies scatterlist pages into the user iterator. Its decrypted-record path invokes sk_psock_tls_strp_read, which sets skb.sk, drops destination state, clears physical88, runs the stream verdict and clears skb.sk. That TLS verdict adapter does not call skb_bpf_set_strparser; it queues redirects through sk_psock_skb_redirect. The queue worker clears physical88 before skb_send_sock and overwrites retry redirection without the parser flag.",
+      "limit": "The physical88 clear at the TLS verdict boundary is local. It does not prove all upstream sources of retained/copied headers at every admitted cgroup entry."
+    },
+    {
+      "id": "tls-header-aliases",
+      "fact": "TLS header-copy paths preserve scalar metadata: tls_strp_skb_copy calls skb_copy_header; tls_strp_load_anchor_with_queue takes first from tcp_recv_skb and copies its header into the anchor; tls_strp_msg_hold transfers an anchor in copy mode or clones input headers in the other mode.",
+      "limit": "Fresh or distinct header identity cannot replace source-of-word and alias reasoning."
+    },
+    {
+      "id": "other-ulp-boundaries",
+      "fact": "The tracked net tree has registration calls for TLS, MPTCP and ESP-in-TCP. ESP-in-TCP rejects existing sk_user_data. MPTCP init requires sk_kern_sock and registers a clone callback. TLS has no clone callback, while __tcp_set_ulp rejects a non-cloning ULP on a listener. OVPN TCP attachment, a header-copy caller, rejects existing sk_user_data and requires ESTABLISHED.",
+      "limit": "MPTCP cannot be excluded for the entire admitted domain merely from the user-socket restriction. The tracked registration inventory does not define loaded external modules."
+    },
+    {
+      "id": "restoration-order",
+      "fact": "sk_psock_drop restores the protocol, clears sk_user_data and restores its saved data_ready under the callback lock. TLS RX release independently restores its saved callback under that lock. tcp_bpf_update_proto routes the existing-ULP protocol restoration through tcp_update_ulp/tls_update.",
+      "limit": "Separate lock-protected restoration bodies do not prove their entire overlapping lifetime or retained-header closure."
+    }
+  ],
+  "obligation": {
+    "guard": "load_u32(ctx+88) in {2,10} and load_u64(ctx+168)!=0",
+    "required": "Complete guard exclusion on all admitted entries, or socket provenance for the same bytes168..175 on every helper-reaching entry.",
+    "status": "No complete proof and no concrete admitted history satisfying both conditions established.",
+    "next": "Close fresh-psock attachment after inherited callbacks, overlapping psock/TLS restoration, and the same-header producer/copy/consumer induction for physical88; retain arbitrary allowed scalar mark writes."
+  },
+  "finalization_script": {
+    "path": "/workspaces/kprog-raw/pside20/finalize.py",
+    "sha256": "6ac579dbe87b3c8eda4d00f43393a8520edef824f3849a6df9e8208a1f9c58e8"
+  }
+}
