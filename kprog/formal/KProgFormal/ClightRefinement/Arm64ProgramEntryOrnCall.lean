@@ -13,7 +13,7 @@ def arguments (b : CC.Block) : List CC.Val :=
   [.Vptr b 0, .Vint (53#32), .Vlong (7#64), .Vlong (6#64),
     .Vlong (3#64), .Vlong (255#64), .Vint (4#32), .Vint (65792#32), .Vlong (0#64)]
 
-def initialTemps (b : CC.Block) : CC.TempEnv :=
+noncomputable def initialTemps (b : CC.Block) : CC.TempEnv :=
   (((((((((CC.createUndefTemps Arm64Nop.handler.fn_temps).set Arm64Program._entry (.Vptr b 0)).set
     Arm64Program._op (.Vint (53#32))).set Arm64Program._dst (.Vlong (7#64))).set
     Arm64Program._src (.Vlong (6#64))).set Arm64Program._src2 (.Vlong (3#64))).set
