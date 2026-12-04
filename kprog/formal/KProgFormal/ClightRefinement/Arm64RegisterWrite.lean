@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerGprInputs
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64RegisterWrite
 
 open Arm64Producer
@@ -436,3 +438,5 @@ theorem Result.other_cell {m before after : CC.Mem} {entry : HeaderLocal m}
         (.inl (storage.cells_distinct tags false j i (.inr different))))
 
 end KProgFormal.ClightRefinement.Arm64RegisterWrite
+
+end

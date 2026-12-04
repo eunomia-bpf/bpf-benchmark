@@ -331,7 +331,8 @@ theorem readPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (
 /-- Temporaries after all six commands in the shared-word loop. -/
 def wordTemps (le : CC.TempEnv) (slot : Fin 6) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (word : BitVec 64) : CC.TempEnv :=
-  ((((le.set (readIdent slot) (.Vptr block offset)).set (wordIdent slot) (.Vlong word)).set (valueIdent slot) (.Vlong (clearedWord slot word))).set
+  ((((le.set (readIdent slot) (.Vptr block offset)).set (wordIdent slot) (.Vlong word)).set
+    (valueIdent slot) (.Vlong (clearedWord slot word))).set
     (valueIdent slot) (.Vlong (clearedWord slot word))).set (writeIdent slot) (.Vptr block offset)
 
 /-- Final temporaries include the pointer read after the shared-word store. -/
@@ -400,8 +401,8 @@ private theorem loop_run {ge : CC.CGenv} {function : CC.Function} {e : CC.Env}
       (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
   exact star_trans enter.sound (star_trans (run _) leave.sound)
 
-/-- Both original nested loops compose the eight commands, including the three
-volatile builtins, with the source's exact numeric shared-word update. -/
+/-- Both original nested loops compose the eight commands, including the pointer
+clearing builtin, with the source's exact numeric shared-word update. -/
 theorem execute_stores (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
     (before middle after : CC.Mem) (k : CC.Cont) (slot : Fin 6)
     (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)
