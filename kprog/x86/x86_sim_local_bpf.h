@@ -2138,6 +2138,11 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 		__u64 __x86_l_lhs = X86_SIM_L_READ_REG(DST);             \
 		__u64 __x86_l_rhs = X86_SIM_L_READ_MEM_VALUE((SRC), (AUX),\
 			(IMM), __x86_l_width, 0);                         \
+        struct x86_sim_stack_value __x86_alu_rhs_saved={0}; \
+        if (__x86_l_width==X86_WIDTH_64 && ((SRC)==X86_RSP || X86_SIM_L_REG_TAG(SRC)==X86_SIM_TAG_STACK)) \
+            __x86_alu_rhs_saved=X86_SIM_L_STACK_VALUES_READ( \
+                X86_SIM_L_STACK_INDEX((__s64)(long)X86_SIM_L_REG_VALUE(SRC)+ \
+                    X86_SIM_L_MEM_OFFSET(AUX,x86_simm(IMM))),__x86_l_width); \
 		__u64 __x86_l_result;                                    \
 		if (KPROG_X86_ALU_USES_SBB_HANDLER(__x86_l_alu)) {        \
 			__u8 __x86_l_borrow = __x86_cf;                   \
@@ -2157,6 +2162,15 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 			X86_SIM_L_SET_ALU_FLAGS(__x86_l_lhs, __x86_l_rhs,  \
 				__x86_l_result, __x86_l_alu, __x86_l_width);\
 		}                                                         \
+        if (__x86_l_width==X86_WIDTH_64 && (DST)!=X86_RSP && \
+            X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(DST)) && !X86_SIM_L_MEMORY_TAG(__x86_alu_rhs_saved.tag) && \
+            (__x86_l_alu==X86_ALU_ADD || __x86_l_alu==X86_ALU_SUB)) \
+            X86_SIM_L_WRITE_REG_PTR_TAG(DST,KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(DST), \
+                __x86_l_alu==X86_ALU_ADD ? __x86_l_rhs : -__x86_l_rhs),X86_SIM_L_REG_TAG(DST)); \
+        else if (__x86_l_width==X86_WIDTH_64 && (DST)!=X86_RSP && __x86_l_alu==X86_ALU_ADD && \
+            X86_SIM_L_REG_TAG(DST)==X86_SIM_TAG_SCALAR && X86_SIM_L_MEMORY_TAG(__x86_alu_rhs_saved.tag)) \
+            X86_SIM_L_WRITE_REG_PTR_TAG(DST,KPROG_PTR_ADD64_BITS(__x86_alu_rhs_saved.pointer,__x86_l_lhs),__x86_alu_rhs_saved.tag); \
+        else \
 		X86_SIM_L_WRITE_REG_WIDTH((DST), __x86_l_result,          \
 					  __x86_l_width);                    \
 	} while (0)
@@ -2270,13 +2284,22 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 			X86_SIM_L_SET_ALU_FLAGS(__x86_l_lhs, __x86_l_rhs,  \
 				__x86_l_result, __x86_l_alu, __x86_l_width); \
 		}                                                         \
+        const __s64 __x86_l_meta_disp=__x86_l_disp; \
 		X86_SIM_L_BARRIER_VAR(__x86_l_disp);                     \
 		if (KPROG_X86_REG_PRESENT(DST))                           \
 			__x86_l_base_ptr = X86_SIM_L_READ_REG_PTR(DST);    \
-		if ((DST) == X86_RSP)                                     \
+		if ((DST) == X86_RSP) {                                   \
+            __u64 __x86_alu_index=X86_SIM_L_STACK_INDEX((__s64)(long)__x86_l_base_ptr+__x86_l_meta_disp); \
+            struct x86_sim_stack_value __x86_alu_saved=X86_SIM_L_STACK_VALUES_READ(__x86_alu_index,__x86_l_width); \
 			X86_SIM_L_STACK_WRITE(                            \
 				(__s64)(long)__x86_l_base_ptr + __x86_l_disp,\
 				__x86_l_width, __x86_l_result);          \
+            if (__x86_l_width==X86_WIDTH_64 && X86_SIM_L_MEMORY_TAG(__x86_alu_saved.tag) && \
+                (__x86_l_alu==X86_ALU_ADD || __x86_l_alu==X86_ALU_SUB)) \
+                X86_SIM_L_STACK_VALUES_SAVE(__x86_alu_index,__x86_l_width, \
+                    KPROG_PTR_ADD64_BITS(__x86_alu_saved.pointer, \
+                        __x86_l_alu==X86_ALU_ADD ? __x86_l_rhs : -__x86_l_rhs),__x86_alu_saved.tag); \
+        } \
 		else {                                                    \
 			void *__x86_l_addr = KPROG_PTR_ADD64_BITS(__x86_l_base_ptr, __x86_l_disp);               \
 			X86_SIM_L_WRITE_MEM_VALUE((DST),__x86_l_disp,__x86_l_addr,                \
