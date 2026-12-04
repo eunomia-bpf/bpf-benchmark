@@ -2384,6 +2384,24 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
             offset += n << scale
         return origin + ((offset + (1 << 63)) % (1 << 64) - (1 << 63))
 
+    # A zero-based indexed initializer stores its byte before testing it.
+    # Its fallthrough therefore establishes a zero inside its finite interval.
+    zero_edges = {}
+    for n in range(7, len(insns)):
+        init, cmp, jump, load, store, inc, test, back = insns[n-7:n+1]
+        if [x.mnemonic for x in (init, cmp, jump, load, store, inc, test, back)] != ['xor', 'cmp', 'je', 'movzx', 'mov', 'inc', 'test', 'jne']: continue
+        cursor = isa.reg_info(init.operands[0]); byte = isa.reg_info(store.operands[1])
+        if cursor is None or byte is None or init.operands[0] != init.operands[1] or cursor[1] not in {32, 64}: continue
+        if isa.reg_info(cmp.operands[0]) != (cursor[0], 64, 0) or not isa.is_int(cmp.operands[1]) or isa.reg_info(inc.operands[0]) != (cursor[0], 64, 0): continue
+        limit = isa.parse_int(cmp.operands[1])
+        if not 0 < limit < 4096 or test.operands != (store.operands[1], store.operands[1]) or isa.reg_info(load.operands[0]) != (byte[0], 32, 0) or isa.operand_width(store.operands[0]) != 8: continue
+        base, index, scale, off = isa.parse_mem_terms(store.operands[0]); s = states.get(store.addr)
+        if s is None or base != 'X86_RSP' or index != cursor[0] or scale != 0 or type(s.aliases[ri[base]]) is not int: continue
+        if byte[0] == cursor[0] or isa.branch_target(back.operands[0]) != cmp.addr or parents[cmp.addr] != {init.addr, back.addr}: continue
+        window = [cmp, jump, load, store, inc, test, back]
+        if any(parents[y.addr] != {x.addr} or x.end_addr != y.addr for x, y in zip(window, window[1:])): continue
+        zero_edges[back.addr] = (s.aliases[ri[base]] + off, limit)
+
     folds = {}
     for copy in copies.values():
         window, bound, counter, temp, byte, source, destination, save, after = copy
@@ -2422,8 +2440,10 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
                 memory = [a for a in i.operands if isa.is_mem(a)]
                 if not memory or i.mnemonic in {'cmp', 'test', 'lea'}: return fact
                 if not isa.is_mem(i.operands[0]):
-                    return fact if i.mnemonic in {'mov', 'movabs', 'movzx', 'movsx', 'movsxd'} else False
-                if i.mnemonic not in {'mov', 'movabs'}: return False
+                    return fact if i.mnemonic in {'mov', 'movabs', 'movzx', 'movsx', 'movsxd', 'add', 'adc', 'sub', 'sbb', 'and', 'or', 'xor', 'imul'} else False
+                if i.mnemonic not in {'mov', 'movabs'}:
+                    at = location(i, i.operands[0]); size = isa.operand_width(i.operands[0]) // 8
+                    return fact if not overlaps(at, size) else False
                 at = location(i, i.operands[0]); size = isa.operand_width(i.operands[0]) // 8
                 if overlaps(at, size): fact = False
                 if i.mnemonic == 'mov' and isa.is_int(i.operands[1]) and type(at) is int:
@@ -2449,6 +2469,9 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
                                 and type(location(store, store.operands[0])) is int
                                 and overlaps(location(store, store.operands[0]), 1)):
                             value = True
+                    if pc in zero_edges and dest == next_.get(pc):
+                        at, size = zero_edges[pc]
+                        if origin <= at and at + size <= origin + last + 1: value = True
                     merged = value if dest not in facts else facts[dest] and value
                     if dest not in facts or merged != facts[dest]: facts[dest] = merged; queue.append(dest)
             if facts.get(load.addr):
