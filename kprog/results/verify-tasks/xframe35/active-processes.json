@@ -1,0 +1,31 @@
+{
+  "root_pid": 4101899,
+  "processes": [
+    {
+      "pid": 4101901,
+      "parent": 4101899,
+      "elapsed": "22:56",
+      "state": "Sl",
+      "rss_kb": 19040,
+      "command": "kprog/verify/gen.py /workspaces/kprog-raw/xframe31/pilots.tsv /workspaces/kprog-raw/xframe35/gen /var/tmp/kprog-tmp/xframe35 2"
+    },
+    {
+      "pid": 4101995,
+      "parent": 4101901,
+      "elapsed": "22:56",
+      "state": "S",
+      "rss_kb": 116124,
+      "command": "/var/tmp/kprog-worktrees/kprog-xframe35/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/metadata.json /var/tmp/kprog-tmp/xframe35/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/generated /var/tmp/kprog-worktrees/kprog-xframe35/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe35/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache"
+    },
+    {
+      "pid": 4122148,
+      "parent": 4101995,
+      "elapsed": "00:40",
+      "state": "R",
+      "rss_kb": 1203888,
+      "command": "-O1 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/xframe35/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache/.build-6b88e928283665fe94384337f299192d5c099a5c124e60ca07db0ebdff7c0c25-b4upy7cy/generated/trusted_x86.bpf.packed.mir -o /var/tmp/kprog-tmp/xframe35/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache/.build-6b88e928283665fe94384337f299192d5c099a5c124e60ca07db0ebdff7c0c25-b4upy7cy/generated/trusted_x86.bpf.o"
+    }
+  ],
+  "expected_finish_utc": "2026-12-04T13:12:00Z",
+  "expected_finish_basis": "estimate from preceding compilation and frame layout stages"
+}
