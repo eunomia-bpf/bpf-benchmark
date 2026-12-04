@@ -64,8 +64,8 @@ theorem stage_source : ∀ i : Fin 6, stage i = .Sloop (body i) .Sbreak := by
   have cases : ∀ i : Fin 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide +kernel
   rcases cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
 
-theorem flag_names : flag 0 = X86_program_profile_bpf._t'14 ∧ flag 1 = X86_program_profile_bpf._t'16 ∧
-    flag 2 = X86_program_profile_bpf._t'18 ∧ flag 3 = X86_program_profile_bpf._t'20 ∧
-    flag 4 = X86_program_profile_bpf._t'22 ∧ flag 5 = X86_program_profile_bpf._t'24 := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+theorem flag_names : flag 0 = X86_program_profile_bpf._t'13 ∧ flag 1 = X86_program_profile_bpf._t'14 ∧
+    flag 2 = X86_program_profile_bpf._t'15 ∧ flag 3 = X86_program_profile_bpf._t'16 ∧
+    flag 4 = X86_program_profile_bpf._t'17 ∧ flag 5 = X86_program_profile_bpf._t'18 := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 end KProgFormal.ClightRefinement.X86ProducerPushMetadataSource
