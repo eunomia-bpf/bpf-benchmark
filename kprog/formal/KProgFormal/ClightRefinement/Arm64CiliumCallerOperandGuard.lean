@@ -9,6 +9,8 @@ open Arm64CiliumCallerLink (procedure ge)
 private structure Parts where
   guard : CC.Stmt
   after : CC.Stmt
+  body : CC.Stmt
+  increment : CC.Stmt
   condition : CC.Expr
 
 private noncomputable def parts : Parts := by
@@ -17,15 +19,18 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual initial operand guard changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_149)) none
-    let outer ← peel original ``CC.Stmt.Ssequence 2
-    let loop ← peel outer[0]! ``CC.Stmt.Sloop 2
-    let sequence ← peel loop[0]! ``CC.Stmt.Ssequence 2
+    let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerWidthPrefix.next)) none
+    let loop ← peel original ``CC.Stmt.Sloop 2
+    let outer ← peel loop[0]! ``CC.Stmt.Ssequence 2
+    let guardLoop ← peel outer[0]! ``CC.Stmt.Sloop 2
+    let sequence ← peel guardLoop[0]! ``CC.Stmt.Ssequence 2
     let inner ← peel sequence[0]! ``CC.Stmt.Ssequence 2
     let first ← peel inner[0]! ``CC.Stmt.Sifthenelse 3
     Lean.Elab.Tactic.closeMainGoal `actual_operand_guard
-      (← Lean.Meta.mkAppM ``Parts.mk #[outer[0]!,outer[1]!,first[0]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[outer[0]!,outer[1]!,loop[0]!,loop[1]!,first[0]!])
 
+noncomputable def body : CC.Stmt := parts.body
+noncomputable def increment : CC.Stmt := parts.increment
 noncomputable def guard : CC.Stmt := parts.guard
 noncomputable def after : CC.Stmt := parts.after
 noncomputable def condition : CC.Expr := parts.condition
@@ -33,7 +38,8 @@ noncomputable def unsupported : CC.Stmt := .Sloop
   (.Scall none (.Evar _arm64_sim_unsupported_opcode
     (.Tfunction [] CC.tvoid CC.cc_default)) []) .Sbreak
 
-theorem source : s_trusted_arm64_arm64_sim_xdp_149 = .Ssequence guard after := rfl
+theorem source : body = .Ssequence guard after := rfl
+theorem next_source : Arm64CiliumCallerWidthPrefix.next = .Sloop body increment := rfl
 theorem guard_source : guard = .Sloop
     (.Ssequence
       (.Ssequence
@@ -87,9 +93,9 @@ theorem guard_execute_in (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memo
 theorem execute_in (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     InternalRun world 15 (.State procedure Arm64CiliumCallerWidthPrefix.next k e le memory)
       (.State procedure after
-        (.Kloop1 s_trusted_arm64_arm64_sim_xdp_149 s_trusted_arm64_arm64_sim_xdp_150 k)
+        (.Kloop1 body increment k)
         e (resultEnv le) memory) := by
-  let rest := CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_149 s_trusted_arm64_arm64_sim_xdp_150 k
+  let rest := CC.Cont.Kloop1 body increment k
   have leave : InternalRun world 1
       (.State procedure .Sskip (.Kseq after rest) e (resultEnv le) memory)
       (.State procedure after rest e (resultEnv le) memory) :=
@@ -114,7 +120,7 @@ theorem guard_execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.C
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     InternalRun ge 15 (.State procedure Arm64CiliumCallerWidthPrefix.next k e le memory)
       (.State procedure after
-        (.Kloop1 s_trusted_arm64_arm64_sim_xdp_149 s_trusted_arm64_arm64_sim_xdp_150 k)
+        (.Kloop1 body increment k)
         e (resultEnv le) memory) :=
   execute_in ge e le memory k
 
