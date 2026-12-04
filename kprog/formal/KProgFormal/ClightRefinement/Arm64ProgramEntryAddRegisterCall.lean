@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.Arm64ProgramEntryAddCall
 
+noncomputable section
+
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
