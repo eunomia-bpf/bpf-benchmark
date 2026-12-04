@@ -1,0 +1,26 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index d8db0b37a4..e7d88db145 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -393,12 +393,18 @@ static volatile union {
+         __u8 *__a64_fill_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
+         __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL; \
+         int __a64_fill_position; \
+-        bpf_for(__a64_fill_position, 0, (MAXIMUM) / 8) { \
++        bpf_for(__a64_fill_position, 0, (MAXIMUM) / 64) { \
+             __u64 __a64_fill_index = (__u32)__a64_fill_position; \
+-            if (__a64_fill_index >= (__a64_fill_len >> 3)) break; \
+-            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_index * 8, ARM64_WIDTH_64, __a64_fill_word); \
++            if (__a64_fill_index >= (__a64_fill_len >> 6)) break; \
++            _Pragma("unroll") \
++            for (__u64 __a64_fill_j = 0; __a64_fill_j < 64; __a64_fill_j += 8) \
++                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_index * 64 + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
+         } \
+         _Pragma("unroll") \
++        for (__u64 __a64_fill_j = 0; __a64_fill_j < 56; __a64_fill_j += 8) \
++            if (__a64_fill_j < (__a64_fill_len & 56ULL)) \
++                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~63ULL) + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
++        _Pragma("unroll") \
+         for (__u64 __a64_fill_j = 0; __a64_fill_j < 7; ++__a64_fill_j) \
+             if (__a64_fill_j < (__a64_fill_len & 7ULL)) \
+                 ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~7ULL) + __a64_fill_j, ARM64_WIDTH_8, __a64_fill_byte); \

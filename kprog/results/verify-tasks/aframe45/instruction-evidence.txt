@@ -1,0 +1,22 @@
+batch-001 29f87edfb9c5c89677d4d8bd0e48cee0d67ecda9 /var/tmp/kprog-tmp/aframe45/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-a759f88dba0364c210018a59f7203b19af481dc61d0a71b4336b891fc6d22a9f-0bhxij7e/generated/trusted_arm64.bpf.c:12326 arm64_l_1128:
+19461: (bc) w8 = w1                   ; R1=scalar(id=220,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R8=scalar(id=220,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+19462: (04) w8 += -1                  ; R8=scalar(id=220-1,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))
+19463: (bc) w1 = w8                   ; R1=scalar(id=223,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R8=scalar(id=223,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))
+19464: (bc) w1 = w1                   ; R1=scalar(id=223,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))
+19465: (7b) *(u64 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=8
+verification time 16129 usec
+stack depth 512
+processed 5859 insns (limit 16777216) max_states_per_insn 1 total_states 449 peak_states 449 mark_read 0
+
+batch-002 fad70972e389515416b991dd32b18e8c2803cb76 /var/tmp/kprog-tmp/aframe45/groups/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-a759f88dba0364c210018a59f7203b19af481dc61d0a71b4336b891fc6d22a9f-os6hjg3t/generated/trusted_arm64.bpf.c:12326 arm64_l_1128:
+19570: (bc) w8 = w1                   ; R1=scalar(id=234,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R8=scalar(id=234,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+19571: (04) w8 += -1                  ; R8=scalar(id=234-1,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))
+19572: (bc) w1 = w8                   ; R1=scalar(id=235,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R8=scalar(id=235,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))
+19573: (bc) w1 = w1                   ; R1=scalar(id=235,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))
+19574: (7b) *(u64 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=8
+verification time 15586 usec
+stack depth 512
+processed 5861 insns (limit 16777216) max_states_per_insn 1 total_states 449 peak_states 449 mark_read 0
+
