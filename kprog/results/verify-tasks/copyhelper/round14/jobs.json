@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-04T08:35:42.071763+00:00",
+  "workspace": [
+    "3769075       1 Ss      4850 python3 /workspaces/kprog-raw/copyhelper6/round11/load-arm64.py",
+    "3769085 3769075 Sl      4850 qemu-system-aarch64 -M virt -accel tcg,thread=multi -cpu max -smp 2 -m 3G -nographic -no-reboot -kernel /workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image -fsdev local,id=rootfs,path=/workspaces/repository/.cache/qemu-arm64-root,security_model=none,multidevs=remap,readonly=on -device virtio-9p-device,fsdev=rootfs,mount_tag=/dev/root -fsdev local,id=ws,path=/workspaces,security_model=none,multidevs=remap -device virtio-9p-device,fsdev=ws,mount_tag=ws -append console=ttyAMA0 root=/dev/root rootfstype=9p rootflags=trans=virtio,version=9p2000.L,access=any ro init=/verify-init loglevel=4 panic=30 oops=panic raid=noautodetect verifyjob=/workspaces/kprog-raw/copyhelper6/round11/verdicts-arm64.arm64-first-load.job.sh",
+    "3793440       1 Ss      3832 bash /workspaces/kprog-raw/copyhelper6/round12/generate.sh",
+    "3793443 3793440 Sl      3832 python3 kprog/verify/gen.py /workspaces/kprog-raw/copyhelper6/round12/arm64-requests.tsv /workspaces/kprog-raw/copyhelper6/round12/gen-arm64 /var/tmp/kprog-tmp/copyhelper12-arm64 1",
+    "3804137       1 Ss      3345 python3 /workspaces/kprog-raw/copyhelper6/round12/transfer.py",
+    "3805712       1 Ss      3280 bash /workspaces/kprog-raw/copyhelper6/round12/await-package-arm64.sh",
+    "3807001       1 Ss      3218 python3 /workspaces/kprog-raw/copyhelper6/round12/collect-arm64.py"
+  ],
+  "arm64_generated": 22,
+  "arm64_total": 29,
+  "arm64_generation_estimate": "2026-12-04T08:56:01.417828+00:00",
+  "spark_client_pid": 1306503,
+  "spark_client": "/home/yunwei37/kprog-verify/copyhelper12/spark-client.py"
+}

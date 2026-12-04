@@ -1,0 +1,38 @@
+/workspaces/kprog-raw/copyhelper6/round11/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LfbSoQ.log.gz	refused	B144555	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=408
+144547: (54) w3 &= 255                ; R3=6
+144548: (bc) w0 = w3                  ; R0=6 R3=6
+144549: (04) w0 += -1                 ; R0=5
+144550: (bc) w4 = w9                  ; R4=6 R9=6
+144551: (a6) if w0 < 0x4 goto pc+3    ; R0=5
+144552: (bc) w4 = w9                  ; R4=6 R9=6
+144553: (16) if w3 == 0x6 goto pc+1   ; R3=6
+144555: (bf) r3 = r1
+BPF program is too large. Processed 16777217 insn
+verification time 21216479 usec
+stack depth 408
+
+/workspaces/kprog-raw/copyhelper6/round12/verdicts/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz	refused	B1	invalid write to stack R10 off=-520 size=8	processed=2	stack=0
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=282
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -520) = r0
+invalid write to stack R10 off=-520 size=8
+verification time 76920 usec
+stack depth 0
+
+/workspaces/kprog-raw/copyhelper6/round12/verdicts/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz	refused	B1	invalid write to stack R10 off=-520 size=8	processed=2	stack=0
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=283
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -520) = r0
+invalid write to stack R10 off=-520 size=8
+verification time 154386 usec
+stack depth 0
+
