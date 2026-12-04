@@ -1,0 +1,68 @@
+[
+  {
+    "post": "post-BGQq50",
+    "B": "/workspaces/kprog-raw/copyhelper32/generated32/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o",
+    "source_commit": "786d60a3a325bdac55f960083e2f985d89d81447",
+    "log": "/workspaces/kprog-raw/copyhelper32/verdicts32/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50.log.gz",
+    "refusing_B": "B15450",
+    "reason": "15451: (1d) if r6 == r8 goto pc+14 BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "416",
+    "excerpt": [
+      "15428: (7b) *(u64 *)(r10 -320) = r1   ; R1=scalar(id=1353350) R10=fp0 fp-320=scalar(id=1353350)",
+      "15429: (56) if w9 != 0x0 goto pc+19   ; R9=0",
+      "15430: (05) goto pc+16",
+      "15447: (b4) w1 = 0                    ; R1=0",
+      "15448: (63) *(u32 *)(r10 -336) = r1   ; R1=0 R10=fp0 fp-336=mmmm0",
+      "15449: (79) r1 = *(u64 *)(r10 -160)   ; R1=scalar(id=1353351,umin=4072,umax=0xffffffffffffffe7) R10=fp0 fp-160=scalar(id=1353351,umin=4072,umax=0xffffffffffffffe7)",
+      "15450: (0f) r6 += r1                  ; R1=scalar(id=1353351,umin=4072,umax=0xffffffffffffffe7) R6=scalar(umin=4072,umax=0xffffffffffffffe7)",
+      "15451: (1d) if r6 == r8 goto pc+14 BPF program is too large. Processed 16777217 insn",
+      "verification time 33142446 usec",
+      "stack depth 416",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 81 total_states 1475387 peak_states 13433 mark_read 0"
+    ],
+    "source_line": 28029,
+    "native_label": "arm64_l_24fc:",
+    "source_excerpt": [
+      "\t/* 0x24f8: cmp x25, x8; 0x24fc: b.eq 251c <trace_ret_kernel_write+0x251c> */",
+      "arm64_l_24fc:",
+      "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_REG, ARM64_X25, ARM64_X8, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_EQ, arm64_l_251c);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+    ],
+    "numeric_path_iterators": 0
+  },
+  {
+    "post": "post-H1lcV9",
+    "B": "/workspaces/kprog-raw/copyhelper32/generated32/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o",
+    "source_commit": "786d60a3a325bdac55f960083e2f985d89d81447",
+    "log": "/workspaces/kprog-raw/copyhelper32/verdicts32/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9.log.gz",
+    "refusing_B": "B14150",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "208",
+    "excerpt": [
+      "14132: (79) r1 = *(u64 *)(r10 -128)   ; R1=scalar(id=1152295) R10=fp0 fp-128=scalar(id=1152295)",
+      "14133: (1d) if r6 == r1 goto pc+12 14146: R0=scalar() R1=scalar(id=1152295,smin=smin32=-24,smax=smax32=4071) R2=1 R6=scalar(smin=smin32=-24,smax=smax32=4071) R7=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R8=scalar() R9=1 R10=fp0 fp-8=0??????? fp-16=mmmmmmmm fp-24=0 fp-32=0xb0bbbbbbb0c0b6b fp-40=0xbbbbbbbbba fp-48=mmmm1 fp-56=mmmm1 fp-64=mmmm1 fp-72=scalar(smin=0x80000000000000a8,smax=167) fp-80=scalar() fp-88=scalar(smin=smin32=-24,smax=smax32=4071) fp-96=map_value(map=bufs,ks=4,vs=32768) fp-104=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-112=scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff6014,smax32=16356,var_off=(0x0; 0xffffffff)) fp-120=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-128=scalar(id=1152295,smin=smin32=-24,smax=smax32=4071) fp-136=scalar() fp-144=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-152=mmmm0 fp-160=scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef) fp-168=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-176=mmmm1 fp-184=map_value(map=task_info_map,ks=4,vs=200) fp-192=mmmm1 fp-200=scalar(id=1150778,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) fp-208=scalar(id=1150778,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+      "14146: (5d) if r6 != r8 goto pc-8900          ; R6=scalar(smin=smin32=-24,smax=smax32=4071) R8=scalar(smin=smin32=-24,smax=smax32=4071)",
+      "14147: (61) r1 = *(u32 *)(r10 -152)   ; R1=0 R10=fp0 fp-152=mmmm0",
+      "14148: (16) if w1 == 0x4 goto pc+61   ; R1=0",
+      "14149: (79) r1 = *(u64 *)(r10 -80)    ; R1=scalar(id=1152298) R10=fp0 fp-80=scalar(id=1152298)",
+      "14150: (61) r2 = *(u32 *)(r10 -152)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 23818402 usec",
+      "stack depth 208",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 45 total_states 1545066 peak_states 10855 mark_read 0"
+    ],
+    "source_line": 26419,
+    "native_label": "arm64_l_22d8:",
+    "source_excerpt": [
+      "\t/* 0x22d4: cmp x9, x11; 0x22d8: b.eq 11ac <trace_fd_install+0x11ac> */",
+      "arm64_l_22d8:",
+      "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_REG, ARM64_X9, ARM64_X11, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_EQ, arm64_l_11ac);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+    ],
+    "numeric_path_iterators": 0
+  }
+]

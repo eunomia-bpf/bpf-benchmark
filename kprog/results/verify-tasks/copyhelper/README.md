@@ -49,3 +49,5 @@ The 27 distinct remaining targets and the accepted control were regenerated. [Ro
 [Round 30](round30/result.md) records map-value nullability propagation, 42240 load-routing and 62208 fault-routing comparisons, two indexed first-load processing-limit refusals, unchanged 20/43 cohort counts, and source non-stack address facts. The candidate is saved unlanded.
 
 [Round 31](round31/result.md) records must-nonstack access dispatch, 69264 dispatch and 42240 load-routing comparisons, two changed B with indexed first-load processing-limit refusals, unchanged 20/43 cohort counts, and source mappings at 0x2550 and 0x2700. The candidate commits are saved unlanded.
+
+[Round 32](round32/result.md) records nonstack metadata and recovered-fault dispatch, 25056 metadata/fault, 69264 access-dispatch and 42240 load-routing comparisons, two indexed first-load processing-limit refusals, unchanged 20/43 cohort counts, and comparison-site mappings at 0x24fc and 0x22d8. The production candidate is saved unlanded.
