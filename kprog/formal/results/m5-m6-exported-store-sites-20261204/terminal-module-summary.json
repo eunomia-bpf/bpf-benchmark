@@ -1,0 +1,100 @@
+{
+  "lake-current": {
+    "X86ProducerPushExit": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "Arm64CiliumCallerReturnMaterialize": {
+      "line": 101,
+      "first_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "errors": 1
+    },
+    "Arm64CiliumCallerMOVReturnCache": {
+      "line": 259,
+      "first_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "errors": 1
+    },
+    "Arm64MemsetByteWrite": {
+      "line": 18,
+      "first_error": "original memset volatile byte lane changed",
+      "errors": 17
+    }
+  },
+  "lake-final": {
+    "Arm64MemsetTagWrite": {
+      "line": 20,
+      "first_error": "original memset tag read-modify-write changed",
+      "errors": 22
+    },
+    "Arm64MemsetByteLane": {
+      "line": 17,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program.___kprog_a64_bl_lane', which is 'noncomputable'",
+      "errors": 32
+    },
+    "X86ProducerPushExit": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "Arm64CiliumCallerMOVStoreTag": {
+      "line": 62,
+      "first_error": "Type mismatch",
+      "errors": 2
+    },
+    "Arm64CiliumCallerStoreTag": {
+      "line": 62,
+      "first_error": "Type mismatch",
+      "errors": 2
+    }
+  },
+  "lake-last": {
+    "Arm64MemsetByteLane": {
+      "line": 17,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program.___kprog_a64_bl_lane', which is 'noncomputable'",
+      "errors": 32
+    },
+    "Arm64MemsetTagSource": {
+      "line": 16,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._t'139', which is 'noncomputable'",
+      "errors": 23
+    },
+    "X86ProducerPushExit": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "Arm64CiliumCallerMOVStoreTag": {
+      "line": 62,
+      "first_error": "Type mismatch",
+      "errors": 2
+    },
+    "Arm64CiliumCallerStoreTag": {
+      "line": 62,
+      "first_error": "Type mismatch",
+      "errors": 2
+    }
+  },
+  "lake-close": {
+    "X86ProducerPushExit": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "Arm64CiliumCallerMOVMemoryWriterGuard": {
+      "line": 47,
+      "first_error": "Type mismatch",
+      "errors": 6
+    },
+    "Arm64CiliumCallerMemoryWriterGuard": {
+      "line": 46,
+      "first_error": "Type mismatch",
+      "errors": 6
+    },
+    "Arm64MemsetTagSource": {
+      "line": 16,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._t'139', which is 'noncomputable'",
+      "errors": 23
+    }
+  }
+}
