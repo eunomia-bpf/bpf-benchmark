@@ -867,6 +867,7 @@ do { \
 			if (__a64_str_width >= ARM64_WIDTH_64)\
 				__a64_str_value |= (__u64)__a64_stack.b[__a64_str_index + 7] << 56;\
 		}                                                          \
+		ARM64_SIM_L_STACK_SCALAR32_READ(__a64_str_value, __a64_str_index, __a64_str_width); \
 		(OUTPUT) = __a64_str_value;                                 \
 	} while (0)
 
@@ -890,7 +891,7 @@ do { \
 			ARM64_SIM_L_TAG_GET_INTO(__a64_srt_tag,                    \
 				KPROG_ARM64_STACK_WORD_INDEX(__a64_srt_index));\
 		}                                                          \
-		(OUTPUT) = __a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR ? ARM64_SIM_TAG_SCALAR : __a64_srt_tag;                                             \
+		(OUTPUT) = (__a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR || __a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR32) ? ARM64_SIM_TAG_SCALAR : __a64_srt_tag;                                             \
 	} while (0)
 
 #define ARM64_SIM_L_STACK_READ_TAG(OFF, WIDTH) \
@@ -958,6 +959,7 @@ do { \
 			KPROG_ARM64_BYTE_AT_INTO(__a64_stack.b[__a64_stw_index + 7], \
 				7, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE());\
 		}                                                         \
+		ARM64_SIM_L_STACK_SCALAR32_WRITE(__a64_stw_index, __a64_stw_width, __a64_stw_value); \
 	} while (0)
 
 #define ARM64_SIM_L_STACK_WRITE(OFF, WIDTH, VALUE)                          \
@@ -2295,7 +2297,7 @@ do { \
                             ARM64_SIM_L_TAG_GET_INTO(__a64_mt_tag, __a64_mt_src >> 3); \
                             if (__a64_mt_tag == ARM64_SIM_TAG_STACK || __a64_mt_tag == ARM64_SIM_TAG_RETURN) \
                                 ARM64_SIM_L_STACK_PAYLOAD_STORE(__a64_mt_at >> 3, ARM64_SIM_L_STACK_PAYLOAD_LOAD(__a64_mt_src >> 3)); \
-                            if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_mt_tag)) { \
+                            if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_mt_tag) || __a64_mt_tag == ARM64_SIM_STACK_SAVED_SCALAR32) { \
                                 __u64 __a64_mt_pointer; \
                                 ARM64_SIM_L_STACK_POINTER_READ_INTO(__a64_mt_pointer, __a64_mt_src >> 3); \
                                 ARM64_SIM_L_STACK_POINTER_SAVE(__a64_mt_at >> 3, __a64_mt_pointer); \

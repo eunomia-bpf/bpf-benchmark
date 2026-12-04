@@ -126,7 +126,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     definitions = set()
 
     def remember_read(location, width, bounds=None):
-        if stack_reads is None or location is False or width < 64:
+        if stack_reads is None or location is False or width < 32:
             return
         if isinstance(location, PointerAlternatives):
             for offset in location.offsets:
@@ -149,7 +149,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 stack_accesses[active]["reads"].update(words)
 
     def remember_write(location, width):
-        if stack_accesses is None or location is False or width < 64:
+        if stack_accesses is None or location is False or width < 32:
             return
         # An unknown read only needs representatives that a full write can
         # produce. Include aligned words inside unaligned private copies too.
@@ -159,7 +159,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 representative_writes.add(None)
             elif type(destination) is int:
                 representative_writes.update(range((destination+7)//8*8,
-                                                   (destination+width//8)//8*8, 8))
+                                                   (destination+width//8-(4 if width == 32 else 8))//8*8+8, 8))
         if isinstance(location, PointerAlternatives):
             words = {p + i for p in location.offsets if p % 8 == 0
                      for i in range(0, width // 8, 8)}
@@ -299,7 +299,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 byte = (value >> (8*index)) & 255
                 if byte == 255: opaque.pop(location+index, None)
                 else: opaque[location+index] = byte
-            if width == 64: pointers[location] = pointer
+            if width in {32, 64} and location % 8 == 0: pointers[location] = pointer if width == 64 else False
 
 
 

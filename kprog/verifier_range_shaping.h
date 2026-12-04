@@ -138,20 +138,15 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define KPROG_ARM64_RANGE_SHAPING_H
 
 #if defined(__bpf__) || defined(__BPF__)
-/* All stack tags are in [0, 11], so a nibble retains their complete value. */
-#ifndef ARM64_SIM_STACK_TAG_SLOTS
-#define ARM64_SIM_STACK_TAG_SLOTS(CAPACITY) KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)
-#define ARM64_SIM_STACK_TAG_PRESENT(INDEX) 1
-#define ARM64_SIM_STACK_TAG_INDEX(INDEX) (INDEX)
-#endif
+/* All stack tags are in [0, 12], so a nibble retains their complete value. */
 #undef ARM64_SIM_TAG_STORAGE_BYTES
 #undef ARM64_SIM_L_TAG_WORD_PTR
 #undef ARM64_SIM_L_TAG_GET_INTO
 #undef ARM64_SIM_L_TAG_SET
-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((ARM64_SIM_STACK_TAG_SLOTS(CAPACITY)+15U)&~15U)/2U)
+#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+15U)&~15U)/2U)
 #define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)&~15ULL)/2U])
-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); if (ARM64_SIM_STACK_TAG_PRESENT(__ti)) { __ti=ARM64_SIM_STACK_TAG_INDEX(__ti); (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&15U)*4U))&15U); } else (OUTPUT)=0; } while (0)
-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u8 __tt=(TAG); if (ARM64_SIM_STACK_TAG_PRESENT(__ti)) { __ti=ARM64_SIM_STACK_TAG_INDEX(__ti); __u32 __ts=(__ti&15U)*4U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)__tt<<__ts); } } while (0)
+#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&15U)*4U))&15U); } while (0)
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&15U)*4U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
 /* Architectural bytes live in a private verification map. Typed pointer
  * representatives remain local so the stock verifier retains their types.
  * Code addresses (saved link registers) keep a local representative too, so
@@ -165,6 +160,7 @@ static volatile union {
 /* This stack-only tag records a full scalar store in a local cell.
  * Register provenance remains SCALAR; partial/helper writes clear the tag. */
 #define ARM64_SIM_STACK_SAVED_SCALAR 11U
+#define ARM64_SIM_STACK_SAVED_SCALAR32 12U
 #define ARM64_SIM_L_STACK_POINTER_TAG(TAG) \
     ((TAG) == ARM64_SIM_STACK_SAVED_SCALAR || (TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_PACKET || \
      (TAG) == ARM64_SIM_TAG_PACKET_END || (TAG) == ARM64_SIM_TAG_MAP_PTR || \
@@ -209,12 +205,29 @@ static volatile union {
 #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
     do { (OUTPUT) = __a64_stack_pointers[(INDEX)]; } while (0)
 #endif
+/* A low-word scalar representative retains its range. Its tag never
+ * applies to a wider read, which continues to use architectural bytes. */
+#define ARM64_SIM_L_STACK_SCALAR32_READ(VALUE, INDEX, WIDTH) \
+    do { if ((WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0) { \
+        __u8 __a64_s32_tag; ARM64_SIM_L_TAG_GET_INTO(__a64_s32_tag, (INDEX)>>3); \
+        if (__a64_s32_tag == ARM64_SIM_STACK_SAVED_SCALAR32) { \
+            ARM64_SIM_L_STACK_POINTER_READ_INTO((VALUE), (INDEX)>>3); \
+            (VALUE) = (__u32)(VALUE); \
+        } } } while (0)
+#define ARM64_SIM_L_STACK_SCALAR32_WRITE(INDEX, WIDTH, VALUE) \
+    do { if ((WIDTH) == ARM64_WIDTH_32 && ((INDEX)&7U) == 0) { \
+        ARM64_SIM_L_STACK_POINTER_SAVE((INDEX)>>3, (__u32)(VALUE)); \
+        ARM64_SIM_L_TAG_SET((INDEX)>>3, ARM64_SIM_STACK_SAVED_SCALAR32); \
+    } } while (0)
 #else
 #define ARM64_SIM_L_DECLARE_STACK_BYTES() \
     volatile union { __u8 b[ARM64_SIM_STACK_BYTES]; \
         __u64 q[KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES)]; } __a64_stack
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS()
 #define ARM64_SIM_STACK_SAVED_SCALAR ARM64_SIM_TAG_SCALAR
+#define ARM64_SIM_STACK_SAVED_SCALAR32 ARM64_SIM_TAG_SCALAR
+#define ARM64_SIM_L_STACK_SCALAR32_READ(VALUE, INDEX, WIDTH) ((void)0)
+#define ARM64_SIM_L_STACK_SCALAR32_WRITE(INDEX, WIDTH, VALUE) ((void)0)
 #define ARM64_SIM_L_STACK_POINTER_TAG(TAG) 0
 #define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) ((void)0)
 #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) ((void)0)
@@ -242,6 +255,8 @@ static volatile union {
              __u64 __a64_sc_v = *__a64_sc_p; \
              __u64 __a64_sc_x = __a64_sc_v ^ (0x1111111111111111ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
              __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7777777777777777ULL) + 0x7777777777777777ULL) | __a64_sc_x | 0x7777777777777777ULL); \
+             __a64_sc_x = __a64_sc_v ^ (0x1111111111111111ULL * ARM64_SIM_STACK_SAVED_SCALAR32); \
+             __a64_sc_z |= ~(((__a64_sc_x & 0x7777777777777777ULL) + 0x7777777777777777ULL) | __a64_sc_x | 0x7777777777777777ULL); \
              __a64_sc_z = (__a64_sc_z >> 3) * 15ULL; \
              *__a64_sc_p = __a64_sc_v & ~__a64_sc_z; \
          } } while (0)

@@ -710,16 +710,6 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                       " ".join(f"M({i})" for i in sorted(set(cells.values()))),
                       "#define ARM64_SIM_STACK_POINTER_BINDINGS(M) " +
                       " ".join(f"M({(off + stack_bias) // 8},{cell})" for off, cell in cells.items())])
-        # A tag is observable only at a stack-word read. Unknown reads retain
-        # the complete layout; finite read sets use an injective dense index.
-        tag_indexes = sorted((off + stack_bias) // 8 for off in read_offsets)
-        tag_present = " || ".join(f"((__u64)(INDEX) == {index}ULL)" for index in tag_indexes) or "0"
-        tag_rank = " + ".join(f"((__u64)(INDEX) > {index}ULL)" for index in tag_indexes) or "0ULL"
-        lines.extend([
-            f"#define ARM64_SIM_STACK_TAG_SLOTS(CAPACITY) {max(1, len(tag_indexes))}U",
-            f"#define ARM64_SIM_STACK_TAG_PRESENT(INDEX) ({tag_present})",
-            f"#define ARM64_SIM_STACK_TAG_INDEX(INDEX) ({tag_rank})",
-        ])
         if payload_offsets is not None:
             # Keep only private stack/outer-return identity payloads. Unknown
             # alias/copy extents use the complete layout from the C header.
