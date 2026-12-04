@@ -62,7 +62,7 @@ theorem execute (world : CC.CGenv)
       Reference.AArch64.pc (Arm64CiliumCallerNativeConfigNext.after native) = Reference.AArch64.pc native+4#64 := by
   let landedK := Arm64CiliumCallerConfigHalfNext.landing (CC.callCont k)
   let loopK := CC.Cont.Kloop1 Arm64CiliumCallerConfigNextWidth.body .Sbreak landedK
-  let bodyK := CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_1516 .Sbreak loopK
+  let bodyK := CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_1521 .Sbreak loopK
   let prepared := Arm64CiliumCallerConfigNextWidth.resultEnv le
   have actualWidth : prepared.get ___a64_l_width__10 = some (.Vint 8) := CC.PTree.gss _ _ _
   obtain ⟨written,count,reached,source,word,tag,step,pcAfter⟩ := Arm64CiliumCallerConfigNextPair.execute
@@ -76,10 +76,10 @@ theorem execute (world : CC.CGenv)
   have entered := Arm64CiliumCallerConfigNextWidth.enter world e le before landedK
   have widthRun := Arm64CiliumCallerConfigNextWidth.execute world e le before landedK widthCallee
     widthFree widthSymbol widthFunction
-  have tailSource : Arm64CiliumCallerConfigNextWidth.tail = .Sloop s_trusted_arm64_arm64_sim_xdp_1516 .Sbreak := rfl
+  have tailSource : Arm64CiliumCallerConfigNextWidth.tail = .Sloop s_trusted_arm64_arm64_sim_xdp_1521 .Sbreak := rfl
   have bodyEntry : InternalRun world 1
       (.State procedure Arm64CiliumCallerConfigNextWidth.tail loopK e prepared before)
-      (.State procedure s_trusted_arm64_arm64_sim_xdp_1516 bodyK e prepared before) := by
+      (.State procedure s_trusted_arm64_arm64_sim_xdp_1521 bodyK e prepared before) := by
     rw [tailSource]
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   have finish : InternalRun world 4 (.State procedure .Sskip bodyK e reached written.after)
