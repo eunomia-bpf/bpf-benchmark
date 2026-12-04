@@ -1,0 +1,15 @@
+diff --git a/kprog/x86/verifier_shaping.h b/kprog/x86/verifier_shaping.h
+index b7cf8d7445..664228d07a 100644
+--- a/kprog/x86/verifier_shaping.h
++++ b/kprog/x86/verifier_shaping.h
+@@ -15,6 +15,10 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
+         !shift && !sign_extend) {
+         __s64 offset = (__s64)((__u64)(long)X86_SIM_L_REG_VALUE(base) +
+             (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement));
++        /* Keep loop address formation inside the STACK type arm. */
++#if defined(__bpf__) || defined(__BPF__)
++        asm volatile("%0 = %0" : "+r"(offset));
++#endif
+         __u64 value = X86_SIM_L_STACK_READ(offset, X86_WIDTH_8);
+         X86_SIM_L_WRITE_REG_WIDTH(dst, value, X86_WIDTH_32);
+         return 1;

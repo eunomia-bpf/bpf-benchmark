@@ -1,0 +1,25 @@
+; LBB0_7618():
+; /var/tmp/kprog-tmp/xptrptr/candidate2/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/cache/.build-398de981dd408f80f19b257bbd61cfd28f8282990c7f33a314ae7dc81b58a8da-sbdejh19/generated/trusted_x86.bpf.c:8449
+   26477:	16 01 c8 00 00 00 00 00	if w1 == 0x0 goto +0xc8 <LBB0_7685>
+   26478:	bc 72 00 00 00 00 00 00	w2 = w7
+   26479:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+   26480:	bf 91 00 00 00 00 00 00	r1 = r9
+; /var/tmp/kprog-tmp/xptrptr/candidate2/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/cache/.build-398de981dd408f80f19b257bbd61cfd28f8282990c7f33a314ae7dc81b58a8da-sbdejh19/generated/trusted_x86.bpf.c:8449
+   26481:	56 02 04 00 04 00 00 00	if w2 != 0x4 goto +0x4 <LBB0_7621>
+   26482:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+   26484:	07 01 00 00 e8 00 00 00	r1 += 0xe8
+   26485:	0f 91 00 00 00 00 00 00	r1 += r9
+
+0000000000033bb0 <LBB0_7621>:
+; LBB0_7621():
+; /var/tmp/kprog-tmp/xptrptr/candidate2/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/cache/.build-398de981dd408f80f19b257bbd61cfd28f8282990c7f33a314ae7dc81b58a8da-sbdejh19/generated/trusted_x86.bpf.c:8449
+   26486:	bf 83 00 00 00 00 00 00	r3 = r8
+   26487:	0f 13 00 00 00 00 00 00	r3 += r1
+   26488:	71 34 00 00 00 00 00 00	r4 = *(u8 *)(r3 + 0x0)
+   26489:	56 02 08 00 04 00 00 00	if w2 != 0x4 goto +0x8 <LBB0_7624>
+   26490:	18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r2 = 0x0 ll
+   26492:	07 02 00 00 e8 00 00 00	r2 += 0xe8
+   26493:	1f 23 00 00 00 00 00 00	r3 -= r2
+   26494:	65 03 03 00 17 ff ff ff	if r3 s> -0xe9 goto +0x3 <LBB0_7624>
+   26495:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+   26497:	79 14 00 00 00 00 00 00	r4 = *(u64 *)(r1 + 0x0)

@@ -1,0 +1,24 @@
+x86_l_1f23:
+	/* 0x1f23: mov    r8,QWORD PTR [rsp+0x20] */
+	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R8, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(32ULL))) {
+		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R8, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL);
+	}
+x86_l_1f28:
+	/* 0x1f28: cmp    rcx,0xfff */
+	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_64, 0, 4095ULL);
+x86_l_1f2f:
+	/* 0x1f2f: je     1fb1 <sched_process_exec_event_submit_tail+0x1fb1> */
+	X86_SIM_X86_JCC(X86_CC_E, 0x1f2f, 0x1fb1, x86_l_1fb1);
+x86_l_1f35:
+	/* 0x1f35: lea    rax,[rcx+0x1] */
+	X86_SIM_RUN_OP(X86_OP_LEA, X86_RAX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 1ULL);
+x86_l_1f39:
+	/* 0x1f39: movzx  esi,BYTE PTR [rdx+rcx*1] */
+	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {
+		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RDX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);
+	}
+x86_l_1f3d:
+	/* 0x1f3d: mov    BYTE PTR [rdi+rcx*1],sil */
+	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RSI, X86_WIDTH_8, X86_MEM_AUX(X86_RCX, 0), 0ULL);
+x86_l_1f41:
+	/* 0x1f41: mov    rcx,rax */

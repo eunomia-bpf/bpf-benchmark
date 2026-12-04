@@ -1,0 +1,15 @@
+  tail call void @llvm.dbg.value(metadata i64 %43338, metadata !364, metadata !DIExpression(DW_OP_LLVM_fragment, 0, 64)), !dbg !27330
+  tail call void @llvm.dbg.value(metadata i8 0, metadata !364, metadata !DIExpression(DW_OP_LLVM_fragment, 64, 8)), !dbg !27330
+  call void @llvm.dbg.label(metadata !12791), !dbg !39253
+  br i1 %43192, label %43339, label %43354, !dbg !39254
+
+43339:                                            ; preds = %43336
+  %43340 = add i64 %43334, %43184, !dbg !39254
+  %43341 = getelementptr i8, ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 1, i32 0, i64 0), i64 %43340, !dbg !39254
+  %43342 = load i8, ptr %43341, align 1, !dbg !39254, !tbaa !27667
+  %43343 = zext i8 %43342 to i64, !dbg !39254
+  %43344 = icmp slt i64 %43340, -232, !dbg !39254
+  br i1 %43344, label %43345, label %43348, !dbg !39254
+
+43345:                                            ; preds = %43339
+  %43346 = load volatile i64, ptr @kprog_unspecified_input, align 8, !dbg !39254, !tbaa !27611

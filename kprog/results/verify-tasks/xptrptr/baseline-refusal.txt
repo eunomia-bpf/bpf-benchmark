@@ -1,0 +1,43 @@
+25766: (65) if r1 s> 0xffffffff goto pc+61    ; R1=map_value(map=task_info_map,ks=4,vs=200,off=52)
+25767: (b7) r1 = 0                    ; R1=0
+25768: (7b) *(u64 *)(r10 -248) = r1   ; R1=0 R10=fp0 fp-248=0
+25769: (b4) w3 = 0                    ; R3=0
+25770: (18) r1 = 0xffff8a6e0480b530   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+25772: (79) r2 = *(u64 *)(r1 +32)     ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=232) R2=scalar()
+25773: (79) r1 = *(u64 *)(r10 -232)   ; R1=0x619690090000 R10=fp0 fp-232=0x619690090000
+25774: (bc) w4 = w1                   ; R1=0x619690090000 R4=0x90090000
+25775: (74) w4 >>= 16                 ; R4=0x9009
+25776: (54) w4 &= 15                  ; R4=9
+25777: (04) w4 += -1                  ; R4=8
+25778: (26) if w4 > 0x8 goto pc+5     ; R4=8
+25779: (79) r3 = *(u64 *)(r10 -40)    ; R3=scalar(id=82,umin=0x7fffffffffffffa8,umax=0xffffffffffffffa7) R10=fp0 fp-40=scalar(id=82,umin=0x7fffffffffffffa8,umax=0xffffffffffffffa7)
+25780: (7b) *(u64 *)(r10 -248) = r3   ; R3=scalar(id=82,umin=0x7fffffffffffffa8,umax=0xffffffffffffffa7) R10=fp0 fp-248=scalar(id=82,umin=0x7fffffffffffffa8,umax=0xffffffffffffffa7)
+25781: (79) r3 = *(u64 *)(r10 -232)   ; R3=0x619690090000 R10=fp0 fp-232=0x619690090000
+25782: (74) w3 >>= 16                 ; R3=0x9009
+25783: (54) w3 &= 15                  ; R3=9
+25784: (16) if w3 == 0x0 goto pc+536          ; R3=9
+25785: (b4) w2 = 0                    ; R2=0
+25786: (63) *(u32 *)(r10 -304) = r2   ; R2=0 R10=fp0 fp-304=????0
+25787: (16) if w3 == 0x9 goto pc+536          ; R3=9
+26324: (bc) w3 = w8                   ; R3=0x99900000 R8=0x9999999900000
+26325: (54) w3 &= -268435456          ; R3=0x90000000
+26326: (b4) w2 = 1                    ; R2=1
+26327: (b4) w9 = 1                    ; R9=1
+26328: (56) if w3 != 0xa0000000 goto pc+1     ; R3=0x90000000
+26330: (b4) w3 = 1                    ; R3=1
+26331: (a6) if w1 < 0x10000000 goto pc+1      ; R1=0x619690090000
+26332: (b4) w3 = 0                    ; R3=0
+26333: (54) w1 &= -268435456          ; R1=0x90000000
+26334: (b4) w4 = 1                    ; R4=1
+26335: (56) if w1 != 0xa0000000 goto pc+1     ; R1=0x90000000
+26337: (a6) if w8 < 0x10000000 goto pc+1      ; R8=0x9999999900000
+26338: (b4) w2 = 0                    ; R2=0
+26339: (18) r5 = 0xffff8a6e0480b530   ; R5=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+26341: (7b) *(u64 *)(r10 -200) = r0   ; R0=map_value(map=task_info_map,ks=4,vs=200,off=52) R10=fp0 fp-200=map_value(map=task_info_map,ks=4,vs=200,off=52)
+26342: (bf) r1 = r0                   ; R0=map_value(map=task_info_map,ks=4,vs=200,off=52) R1=map_value(map=task_info_map,ks=4,vs=200,off=52)
+26343: (0f) r1 += r5
+R1 pointer += pointer prohibited
+verification time 17310 usec
+stack depth 440
+processed 926 insns (limit 16777216) max_states_per_insn 0 total_states 68 peak_states 68 mark_read 0
+
