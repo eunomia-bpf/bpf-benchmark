@@ -107,6 +107,8 @@ private structure TailTagParts where
   after : CC.Stmt
   call : CC.Stmt
   widen : CC.Stmt
+  normalize : CC.Stmt
+  rest : CC.Stmt
 
 private noncomputable def tailTagParts : TailTagParts := by
   run_tac do
@@ -118,9 +120,10 @@ private noncomputable def tailTagParts : TailTagParts := by
     let tag ← shape rest.getAppArgs[0]! ``CC.Stmt.Ssequence 2
     let select ← shape tag.getAppArgs[0]! ``CC.Stmt.Sifthenelse 3
     let branch ← shape select.getAppArgs[2]! ``CC.Stmt.Ssequence 2
+    let after ← shape rest.getAppArgs[1]! ``CC.Stmt.Ssequence 2
     Lean.Elab.Tactic.closeMainGoal `actual_push_tail_tag_selection
       (← Lean.Meta.mkAppM ``TailTagParts.mk #[tag.getAppArgs[0]!, tag.getAppArgs[1]!, rest.getAppArgs[1]!,
-        branch.getAppArgs[0]!, branch.getAppArgs[1]!])
+        branch.getAppArgs[0]!, branch.getAppArgs[1]!, after.getAppArgs[0]!, after.getAppArgs[1]!])
 
 noncomputable def tailTagCall : CC.Stmt := tailTagParts.call
 noncomputable def tailTagControl (k : CC.Cont) : CC.Cont :=
@@ -168,6 +171,30 @@ theorem tail_tag_execute (layout : X86RegisterReadValue.Layout ge)
     binding cells helper 0 0 source bound lookup unshadowed header current
   rw [← tail_tag_call_source] at called
   exact entered.trans called
+
+noncomputable def tailAfterTag : CC.Stmt := tailTagParts.rest
+noncomputable def tailScalarTemps (le : CC.TempEnv) : CC.TempEnv :=
+  ((le.set X86_program_profile_bpf._t'57 (.Vint 0)).set
+    X86_program_profile_bpf.___x86_sv_tag (.Vint 0)).set
+    X86_program_profile_bpf.___x86_sv_tag (.Vint (9#32))
+
+/-- The actual scalar tag result is copied, narrowed and normalized to tag 9. -/
+theorem tail_tag_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (read : le.get X86_program_profile_bpf._t'58 = some (.Vint 0)) :
+    InternalRun ge 9 (.State handler .Sskip (tailTagControl k) e le memory)
+      (.State handler tailAfterTag k e (tailScalarTemps le) memory) := by
+  have widen : CC.Cop.semCast (.Vint 0) CC.tuchar CC.tuint memory = some (.Vint 0) := rfl
+  have narrow : CC.Cop.semCast (.Vint 0) CC.tuint CC.tuchar memory = some (.Vint 0) := rfl
+  have nine : CC.Cop.semCast (.Vint (CC.Integers.Int.repr 9)) CC.tuint CC.tuchar memory = some (.Vint (9#32)) := rfl
+  have compare : CC.Cop.semBinaryOperation ge.genv_cenv .Oeq (.Vint 0) CC.tuchar
+      (.Vint (CC.Integers.Int.repr 0)) CC.tuint memory = some (.Vint (1#32)) := rfl
+  have selected : CC.Cop.boolVal (.Vint (1#32)) CC.tint memory = some true := rfl
+  apply internalRun_of_steps
+  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, tailTagControl, tailTagParts,
+    tailAfterTag, tailScalarTemps, CC.doEvalExpr, CC.typeof, read, CC.PTree.gss, CC.PTree.gso,
+    widen, narrow, nine, compare, selected, ite_true,
+    CC.E0, CC.Eapp, List.nil_append, true_and]
+  all_goals rfl
 
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
