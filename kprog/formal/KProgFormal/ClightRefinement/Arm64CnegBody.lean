@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64CnegDispatch
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Cneg.Body
 
 /-- Original arguments retained across dispatch, CNEG execution and loop exit. -/
