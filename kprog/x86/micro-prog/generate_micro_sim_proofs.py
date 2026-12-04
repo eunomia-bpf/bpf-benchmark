@@ -1551,6 +1551,7 @@ def render_program(name: str, insns: list[NativeInsn],
     captures = {fact['copy']: fact for fact in components.values()}
     caps = x86_unsigned_caps(insns, isa=sys.modules[__name__]) if not subfunctions else {}
     cap_skips = {addr for cap in caps.values() for addr in cap[:2]}
+    cap_skips.update(i.addr for cap in caps.values() if len(cap) > 4 for i in cap[4:6])
     for pc in captures:
         lines.append(f"	__u32 __x86_component_{pc:x}_space = 0, __x86_component_{pc:x}_request = 0;")
     for insn in insns:

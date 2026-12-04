@@ -1971,12 +1971,56 @@ def x86_unsigned_caps(insns, *, isa):
         if register is None or register[1] != 32 or not 0 <= limit < 2**32:
             continue
         caps[compare.addr] = (branch.addr, move.addr, register[0], limit)
+    # A 16-bit cursor cap may also write its backing cell before joining
+    # at MOVZX. Fold the whole single-entry region so LLVM sees the same
+    # bounded scalar on both edges, rather than a merged partial register.
+    for load, compare, branch, store, move, join in zip(
+            insns, insns[1:], insns[2:], insns[3:], insns[4:], insns[5:]):
+        if ([i.mnemonic for i in (load, compare, branch, store, move, join)] !=
+                ['movzx', 'cmp', 'jb', 'mov', 'mov', 'movzx']
+                or any(len(i.operands) != 2 for i in (load, compare, store, move, join))
+                or len(branch.operands) != 1
+                or any(i.addr in incoming for i in (compare, branch, store, move))
+                or isa.branch_target(branch.operands[0]) != join.addr
+                or any(i is not branch and i.mnemonic.startswith('j') and i.operands
+                       and isa.has_direct_branch_target(i.operands[0])
+                       and isa.branch_target(i.operands[0]) == join.addr for i in insns)
+                or compare.operands[0] != load.operands[0]
+                or move.operands[0] != load.operands[1]
+                or join.operands[1] != move.operands[0]
+                or not store.operands[0].startswith('WORD PTR [')
+                or not all(isa.is_int(x) for x in
+                           (compare.operands[1], store.operands[1], move.operands[1]))):
+            continue
+        source, output = isa.reg_info(load.operands[1]), isa.reg_info(join.operands[0])
+        tested = isa.reg_info(compare.operands[0])
+        limit = isa.parse_int(move.operands[1])
+        if (source is None or output is None or tested is None
+                or source[1:] != (16, 0) or output[1:] != (32, 0)
+                or tested[1:] != (32, 0) or source[0] != output[0]
+                or not 0 <= limit < 65535
+                or isa.parse_int(compare.operands[1]) != limit + 1
+                or isa.parse_int(store.operands[1]) != limit):
+            continue
+        caps[compare.addr] = (branch.addr, move.addr, output[0], limit,
+                              store, join, tested[0])
     return caps
 
 
 def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
     """Keep CMP flags and express the existing JB/MOV as one unsigned minimum."""
-    branch, move, register, limit = cap
+    branch, move, register, limit = cap[:4]
+    if len(cap) > 4:
+        store, join, tested = cap[4:]
+        isa.append_step(lines, insn, rodata_idents=rodata_idents)
+        lines.extend(['	{',
+            f'		__u32 __x86_cap = (__u32)X86_SIM_L_READ_REG({tested});',
+            f'		if (__x86_cap > {limit}U) {{'])
+        isa.append_step(lines, store, rodata_idents=rodata_idents)
+        lines.extend([f'			__x86_cap = {limit}U;', '		}',
+            f'		X86_SIM_L_WRITE_REG_WIDTH({register}, __x86_cap, X86_WIDTH_32);',
+            '	}'])
+        return
     isa.append_step(lines, insn, rodata_idents=rodata_idents)
     lines.extend([
         f'	/* 0x{branch:x}: unsigned cap; 0x{move:x}: native upper bound. */',
