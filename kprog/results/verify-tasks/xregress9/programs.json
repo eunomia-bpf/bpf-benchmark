@@ -1,0 +1,305 @@
+[
+  {
+    "app": "otel",
+    "post": "post-PGLO7u",
+    "generation_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+    "B": "/workspaces/kprog-raw/xregress9/tag-storage/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/trusted_x86.bpf.o",
+    "B_sha256": "628d1e13c1c42c25ed3eb16d785a66ad81ac5975bed366d5d6143d968c6d4476",
+    "frames": [
+      {
+        "copy_tag_storage": false,
+        "tag_word_storage": false,
+        "frames": [
+          528
+        ]
+      },
+      {
+        "copy_tag_storage": true,
+        "tag_word_storage": false,
+        "frames": [
+          528
+        ]
+      },
+      {
+        "copy_tag_storage": false,
+        "tag_word_storage": true,
+        "frames": [
+          488
+        ]
+      }
+    ],
+    "native_proof_equal": true,
+    "verdict": "accepted",
+    "mode": "first-load",
+    "log": "/workspaces/kprog-raw/xregress9/tag-storage-verdicts/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u.log.gz",
+    "comparisons": [
+      {
+        "reference": "/workspaces/kprog-raw/xcensus10/gen/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/trusted_x86.bpf.o",
+        "rc": 0,
+        "stdout": "different: rel .relperf_event sec perf_event\n",
+        "stderr": ""
+      },
+      {
+        "reference": "/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/trusted_x86.bpf.o",
+        "rc": 0,
+        "stdout": "different: rel .relperf_event sec perf_event\n",
+        "stderr": ""
+      },
+      {
+        "reference": "/workspaces/kprog-raw/xregress9/master/x86_kvm_corpus_20261201_143228_292165-post-PGLO7u/trusted_x86.bpf.o",
+        "rc": 0,
+        "stdout": "different: rel .relperf_event sec perf_event\n",
+        "stderr": ""
+      }
+    ],
+    "production_commit": "6c84a006e66f33926369ad9b6a50df5bef847538",
+    "context": "/workspaces/kprog-raw/xregress9/context.json",
+    "verify_commit": "42c8a4e20588abd5a92d2b5e6d229fc002de437f",
+    "verify_binary_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-PGLO7u",
+      "entry": "perf_unwind_hotspot",
+      "status": "generated",
+      "seconds": 773.1,
+      "source_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff_end": "",
+      "attempt": 1
+    }
+  },
+  {
+    "app": "tracee",
+    "post": "post-GGEWu5",
+    "generation_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+    "B": "/workspaces/kprog-raw/xregress9/tag-cohort/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/trusted_x86.bpf.o",
+    "B_sha256": "b75d1d74c6fbddd4ff9342187f6642b2e4ceadd5f75feb40cedd9b31f8e1dcab",
+    "frames": [
+      {
+        "copy_tag_storage": false,
+        "tag_word_storage": false,
+        "frames": [
+          600
+        ]
+      },
+      {
+        "copy_tag_storage": true,
+        "tag_word_storage": false,
+        "frames": [
+          504
+        ]
+      }
+    ],
+    "native_proof_equal": true,
+    "verdict": "accepted",
+    "mode": "first-load",
+    "log": "/workspaces/kprog-raw/xregress9/tag-cohort-verdicts/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5.log.gz",
+    "comparisons": [
+      {
+        "reference": "/workspaces/kprog-raw/xregress4/value-fill/gen/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/trusted_x86.bpf.o",
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted\n"
+      },
+      {
+        "reference": "/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5/trusted_x86.bpf.o",
+        "comparison": "different: btf rel .relkprobe/trusted sec .rodata sec kprobe/trusted\n"
+      }
+    ],
+    "production_commit": "6c84a006e66f33926369ad9b6a50df5bef847538",
+    "context": "/workspaces/kprog-raw/xregress4/value-fill/contexts/x86_kvm_corpus_20261201_143829_608812-post-GGEWu5.json",
+    "verify_commit": "1cf2ba037550d7507f11ce20a6fcd2260204a696",
+    "verify_binary_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-GGEWu5",
+      "entry": "trace_set_fs_pwd",
+      "status": "generated",
+      "seconds": 226.5,
+      "source_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff_end": "",
+      "attempt": 1
+    }
+  },
+  {
+    "app": "tracee",
+    "post": "post-lWi6aF",
+    "generation_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+    "B": "/workspaces/kprog-raw/xregress9/tag-cohort/x86_kvm_corpus_20261201_143829_608812-post-lWi6aF/trusted_x86.bpf.o",
+    "B_sha256": "c8d7f49a4383d42112eb82a16392c52c80b3570a45604534c4df70a3a98e4da7",
+    "frames": [
+      {
+        "copy_tag_storage": false,
+        "tag_word_storage": false,
+        "frames": [
+          432
+        ]
+      }
+    ],
+    "native_proof_equal": true,
+    "verdict": "accepted",
+    "mode": "first-load",
+    "log": "/workspaces/kprog-raw/xregress9/tag-cohort-verdicts/x86_kvm_corpus_20261201_143829_608812-post-lWi6aF.log.gz",
+    "comparisons": [
+      {
+        "reference": "/workspaces/kprog-raw/xregress4/value-fill/gen/x86_kvm_corpus_20261201_143829_608812-post-lWi6aF/trusted_x86.bpf.o",
+        "comparison": "different: rel .relraw_tracepoint/trusted sec raw_tracepoint/trusted\n"
+      },
+      {
+        "reference": "/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-lWi6aF/trusted_x86.bpf.o",
+        "comparison": "different: btf rel .relraw_tracepoint/trusted sec .rodata sec raw_tracepoint/trusted\n"
+      }
+    ],
+    "production_commit": "6c84a006e66f33926369ad9b6a50df5bef847538",
+    "context": "/workspaces/kprog-raw/xregress4/value-fill/contexts/x86_kvm_corpus_20261201_143829_608812-post-lWi6aF.json",
+    "verify_commit": "1cf2ba037550d7507f11ce20a6fcd2260204a696",
+    "verify_binary_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-lWi6aF",
+      "entry": "tracepoint__exec_test",
+      "status": "generated",
+      "seconds": 1051.6,
+      "source_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff_end": "",
+      "attempt": 1
+    }
+  },
+  {
+    "app": "tracee",
+    "post": "post-q5UtGl",
+    "generation_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+    "B": "/workspaces/kprog-raw/xregress9/tag-cohort/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl/trusted_x86.bpf.o",
+    "B_sha256": "ad38c2d71f316e28bec4a414ffcfe49258b6c75cb2e5a20a4f7c93972afa70b8",
+    "frames": [
+      {
+        "copy_tag_storage": false,
+        "tag_word_storage": false,
+        "frames": [
+          720
+        ]
+      },
+      {
+        "copy_tag_storage": true,
+        "tag_word_storage": false,
+        "frames": [
+          480
+        ]
+      }
+    ],
+    "native_proof_equal": true,
+    "verdict": "accepted",
+    "mode": "first-load",
+    "log": "/workspaces/kprog-raw/xregress9/tag-cohort-verdicts/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl.log.gz",
+    "comparisons": [
+      {
+        "reference": "/workspaces/kprog-raw/xregress4/value-fill/gen/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl/trusted_x86.bpf.o",
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted\n"
+      },
+      {
+        "reference": "/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl/trusted_x86.bpf.o",
+        "comparison": "different: btf rel .relkprobe/trusted sec .rodata sec kprobe/trusted\n"
+      }
+    ],
+    "production_commit": "6c84a006e66f33926369ad9b6a50df5bef847538",
+    "context": "/workspaces/kprog-raw/xregress4/value-fill/contexts/x86_kvm_corpus_20261201_143829_608812-post-q5UtGl.json",
+    "verify_commit": "1cf2ba037550d7507f11ce20a6fcd2260204a696",
+    "verify_binary_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-q5UtGl",
+      "entry": "trace___debugfs_create_file",
+      "status": "generated",
+      "seconds": 131.4,
+      "source_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff_end": "",
+      "attempt": 1
+    }
+  },
+  {
+    "app": "tracee",
+    "post": "post-rPCXXl",
+    "generation_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+    "B": "/workspaces/kprog-raw/xregress9/tag-cohort/x86_kvm_corpus_20261201_143829_608812-post-rPCXXl/trusted_x86.bpf.o",
+    "B_sha256": "bcfbe0cb490834c68138a0281499b9eeaa29d2fc5149bc178fe7c20da50bfd5f",
+    "frames": [
+      {
+        "copy_tag_storage": false,
+        "tag_word_storage": false,
+        "frames": [
+          480
+        ]
+      }
+    ],
+    "native_proof_equal": true,
+    "verdict": "accepted",
+    "mode": "first-load",
+    "log": "/workspaces/kprog-raw/xregress9/tag-cohort-verdicts/x86_kvm_corpus_20261201_143829_608812-post-rPCXXl.log.gz",
+    "comparisons": [
+      {
+        "reference": "/workspaces/kprog-raw/xregress4/value-fill/gen/x86_kvm_corpus_20261201_143829_608812-post-rPCXXl/trusted_x86.bpf.o",
+        "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted\n"
+      },
+      {
+        "reference": "/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-rPCXXl/trusted_x86.bpf.o",
+        "comparison": "different: btf rel .relkprobe/trusted sec .rodata sec kprobe/trusted\n"
+      }
+    ],
+    "production_commit": "6c84a006e66f33926369ad9b6a50df5bef847538",
+    "context": "/workspaces/kprog-raw/xregress4/value-fill/contexts/x86_kvm_corpus_20261201_143829_608812-post-rPCXXl.json",
+    "verify_commit": "1cf2ba037550d7507f11ce20a6fcd2260204a696",
+    "verify_binary_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143829_608812",
+      "app": "tracee",
+      "post": "post-rPCXXl",
+      "entry": "trace_filp_close",
+      "status": "generated",
+      "seconds": 71.8,
+      "source_commit": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "c526e6518609dd6306ac73b324440a720d469ff0",
+      "source_diff_end": "",
+      "attempt": 1
+    }
+  }
+]

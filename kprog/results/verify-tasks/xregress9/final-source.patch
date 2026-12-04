@@ -1,0 +1,76 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index f6cf2b8010..7fcf967742 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -267,3 +267,4 @@ kprog/verifier_shaping.py	2026-12-04	Continuation of the authorized arm64 auxili
+ kprog/verifier_shaping.py	2026-12-04	Current pside task: public __sk_buff layout and equivalent native byte guards; /workspaces/kprog-raw/pside/masked5-verdicts and armhigh2-verdicts accept both Tracee entries on each ISA. Design: faithful ISA representation for the stock checker.	pside
+ kprog/arm64/trusted_specializer.py	2026-12-04	Current pside task: public __sk_buff layout and equivalent native byte guards; /workspaces/kprog-raw/pside/masked5-verdicts and armhigh2-verdicts accept both Tracee entries on each ISA. Design: faithful ISA representation for the stock checker.	pside
+ kprog/x86/x86_sim_local_bpf.h	2026-12-04	Authorized xregress5 compiler frame regression; /workspaces/kprog-raw/xregress5/baseline.json and candidate/source.patch; preserve RSP affine arithmetic and mixed-tag type arms.	xregress5
++kprog/x86/x86_sim_inline.h	2026-12-04	Authorized post-PGLO7u private tag frame repair; /workspaces/kprog-raw/xregress9/bisect-result.json and master-vlog.tsv B1 offset -528; design step 2 faithful interpreter specialization.	xregress9
+diff --git a/kprog/x86/trusted_specializer.py b/kprog/x86/trusted_specializer.py
+index d46f76fbbf..0bed1ee09e 100644
+--- a/kprog/x86/trusted_specializer.py
++++ b/kprog/x86/trusted_specializer.py
+@@ -47,7 +47,8 @@ PIECE_SOURCE_BYTES = 1 << 18
+ PIECE_MARK = "#pragma kprog_preprocessed_piece"
+ 
+ 
+-def preprocess_simulator(clang, source: Path, run, *, copy_tag_storage=False) -> Path:
++def preprocess_simulator(clang, source: Path, run, *, copy_tag_storage=False,
++                         tag_word_storage=False) -> Path:
+     lines = source.read_text().split("\n")
+     first = next(i for i, line in enumerate(lines) if INSTRUCTION_LABEL.fullmatch(line))
+     bounds, start, size = [], first, 0
+@@ -61,6 +62,8 @@ def preprocess_simulator(clang, source: Path, run, *, copy_tag_storage=False) ->
+     preamble = "#line 1 " + location + "\n" + "\n".join(lines[:first]) + "\n"
+     if copy_tag_storage:
+         preamble = "#define KPROG_X86_COPY_TAG_STORAGE 1\n" + preamble
++    if tag_word_storage:
++        preamble = "#define KPROG_X86_TAG_WORD_STORAGE 1\n" + preamble
+     preprocessed = source.with_suffix(".i")
+     # Keep one expanded piece live, rather than every piece plus a joined copy.
+     # In particular, the parent must not retain the full B while clang optimizes it.
+@@ -82,8 +85,10 @@ def preprocess_simulator(clang, source: Path, run, *, copy_tag_storage=False) ->
+ 
+ def compile_simulator(clang, source: Path, obj: Path, run, *, bounds_compiler=None) -> None:
+     choices = []
+-    for copy_tag_storage in (False, True):
+-        preprocessed = preprocess_simulator(clang, source, run, copy_tag_storage=copy_tag_storage)
++    # Choose private metadata storage by its compiled frame, keeping fitting B.
++    for copy_tag_storage, tag_word_storage in ((False, False), (True, False), (False, True)):
++        preprocessed = preprocess_simulator(clang, source, run,
++            copy_tag_storage=copy_tag_storage, tag_word_storage=tag_word_storage)
+         initial = source.with_suffix('.bounds-input.bc')
+         run([clang, *COMPILE_FLAGS, '-emit-llvm', '-c', preprocessed, '-o', initial])
+         compile_simulator_from_frontend(clang, source, obj, run,
+@@ -96,9 +101,10 @@ def compile_simulator(clang, source: Path, obj: Path, run, *, bounds_compiler=No
+         frame.unlink()
+         if not sizes:
+             raise ValueError('Missing x86 machine frame sizes')
+-        choices.append(dict(copy_tag_storage=copy_tag_storage, frames=sizes))
++        choices.append(dict(copy_tag_storage=copy_tag_storage,
++                            tag_word_storage=tag_word_storage, frames=sizes))
+         source.with_suffix('.frame-choice.json').write_text(json.dumps(choices))
+-        if max(sizes) <= 512 or copy_tag_storage:
++        if max(sizes) <= 512 or tag_word_storage:
+             break
+ 
+ 
+diff --git a/kprog/x86/x86_sim_inline.h b/kprog/x86/x86_sim_inline.h
+index 9fc82196a8..6f81ae1297 100644
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -21,8 +21,12 @@ struct x86_sim_inline_bindings {
+     union x86_sim_stack_mem *stack;
+     struct x86_sim_inline_value values[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)];
+ #ifdef X86_SIM_STACK_VALUE_WORDS
+-    /* Private tag words have no external writer; let specialization fold them. */
++    /* Preserve storage when scalarizing private tags exceeds the BPF frame. */
++#ifdef KPROG_X86_TAG_WORD_STORAGE
++    volatile __u64 *tagw;
++#else
+     __u64 *tagw;
++#endif
+ #endif
+     __u64 *native_stack_base;
+     __u8 *cf;
