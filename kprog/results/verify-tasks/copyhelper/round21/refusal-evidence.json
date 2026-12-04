@@ -1,0 +1,50 @@
+[
+  {
+    "post": "post-H1lcV9",
+    "B": "/workspaces/kprog-raw/copyhelper21/generated3/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o",
+    "source_commit": "2325ef39282794b6c94f8c7ae793162bc724487f",
+    "log": "/workspaces/kprog-raw/copyhelper21/verdicts2/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9.log.gz",
+    "refusing_B": "B16209",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "216",
+    "excerpt": [
+      "16208: (b7) r2 = 1                    ; R2=1 refs=1286436",
+      "16209: (85) call bpf_probe_read_kernel#113",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 21613236 usec"
+    ]
+  },
+  {
+    "post": "post-BGQq50",
+    "B": "/workspaces/kprog-raw/copyhelper21/generated3/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o",
+    "source_commit": "2325ef39282794b6c94f8c7ae793162bc724487f",
+    "log": "/workspaces/kprog-raw/copyhelper21/verdicts3/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50.log.gz",
+    "refusing_B": "B43586",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "424",
+    "excerpt": [
+      "43363: (55) if r1 != 0x0 goto pc+222 43586: R0=scalar() R1=scalar(umin=1) R6=scalar() R7=scalar(id=1119747,smax=-9,umin=0x8000000000000000,umax=0xfffffffffffffff7,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R8=0 R9=0 R10=fp0 fp-8=mmmmmmmm fp-24=0 fp-32=187 fp-40=0xbbbbbbba0b000000 fp-48=0xb00000000bbbbbb fp-56=0xb0cb66bb66b60000 fp-64=???????0 fp-72=scalar() fp-80=map_value(map=event_data_map,ks=4,vs=32536) fp-88=map_value(map=task_info_map,ks=4,vs=200) fp-96=mmmm0 fp-104=scalar(smin=0x8000000000000120,smax=159) fp-112=6 fp-120=scalar() fp-128=scalar() fp-136=mmmm0 fp-144=scalar() fp-152=scalar(umin=1) fp-160=map_value(map=config_map,ks=4,vs=272) fp-168=0 fp-176=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-184=ctx() fp-192=1 fp-200=map_value(map=event_data_map,ks=4,vs=32536,off=32140) fp-208=scalar() fp-216=0 fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=28672) fp-232=map_value(map=bufs,ks=4,vs=32768) fp-240=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-248=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-256=map_value(map=event_data_map,ks=4,vs=32536,off=56) fp-264=map_value(map=event_data_map,ks=4,vs=32536,off=48) fp-272=map_value(map=event_data_map,ks=4,vs=32536,off=104) fp-280=map_value(map=event_data_map,ks=4,vs=32536,off=96) fp-288=map_value(map=event_data_map,ks=4,vs=32536,off=24) fp-296=map_value(map=event_data_map,ks=4,vs=32536,off=88) fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=80) fp-312=map_value(map=event_data_map,ks=4,vs=32536,off=32) fp-320=mmmm0 fp-328=0 fp-336=scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-344=scalar() fp-352=mmmm0 fp-360=0 fp-368=0 fp-376=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) fp-384=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-392=????0 fp-400=scalar() fp-408=scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16354,var_off=(0x0; 0xffffffff)) fp-416=mmmm0 fp-424=mmmm0",
+      "43586: (79) r1 = *(u64 *)(r10 -328)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 30060663 usec"
+    ]
+  },
+  {
+    "post": "post-HH7346",
+    "B": "/workspaces/kprog-raw/copyhelper21/generated/arm64_qemu_corpus_19700101_000002_713901-post-HH7346/trusted_arm64.bpf.o",
+    "source_commit": "b824e2114057cef3a45ed4feb4cd1471a04e7597",
+    "log": "/workspaces/kprog-raw/copyhelper18/remaining19-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-HH7346.log.gz",
+    "refusing_B": "B376",
+    "reason": "R3 !read_ok",
+    "processed": "1006119",
+    "stack": "376",
+    "excerpt": [
+      "292: (55) if r2 != 0x0 goto pc+83 376: R0=scalar() R1=0xffffffff R2=0x200000 R6=scalar(umin=0x7fffffffffffffcc,umax=0xffffffffffffffcb) R7=map_value(map=.bss.kprog_stac,ks=4,vs=288) R8=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-16=????mmmm fp-24=0 fp-32=0xbbbb fp-40=0xbbbbba0b00000000 fp-48=0x6600000000 fp-64=map_value(map=event_data_map,ks=4,vs=32536) fp-72=scalar() fp-80=0 fp-88=scalar() fp-96=scalar() fp-104=ctx() fp-112=map_value(map=config_map,ks=4,vs=272) fp-120=map_value(map=event_data_map,ks=4,vs=32536,off=32140) fp-128=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-144=map_value(map=event_data_map,ks=4,vs=32536,off=16) fp-176=map_value(map=event_data_map,ks=4,vs=32536,off=36) fp-184=map_value(map=event_data_map,ks=4,vs=32536,off=56) fp-192=map_value(map=event_data_map,ks=4,vs=32536,off=48) fp-200=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-208=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=104) fp-232=map_value(map=event_data_map,ks=4,vs=32536,off=96) fp-240=map_value(map=event_data_map,ks=4,vs=32536,off=24) fp-256=map_value(map=event_data_map,ks=4,vs=32536,off=88) fp-264=map_value(map=event_data_map,ks=4,vs=32536,off=80) fp-272=map_value(map=event_data_map,ks=4,vs=32536,off=32)",
+      "376: (7b) *(u64 *)(r10 -136) = r3",
+      "R3 !read_ok",
+      "verification time 1839477 usec"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+B generated at 8edc23b6d220396f56b7472750c67d9124b43289
+285: (07) r1 += -16                   ; R1=fp-16
+286: (b7) r2 = 4                      ; R2=4
+287: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-16=????mmmm
+288: (18) r1 = 0xffffffff             ; R1=0xffffffff
+290: (61) r2 = *(u32 *)(r10 -16)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm
+291: (57) r2 &= 2097152               ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x200000,var_off=(0x0; 0x200000))
+292: (55) if r2 != 0x0 goto pc+83 376: R0=scalar() R1=0xffffffff R2=0x200000 R6=scalar(umin=0x7fffffffffffffcc,umax=0xffffffffffffffcb) R7=map_value(map=.bss.kprog_stac,ks=4,vs=288) R8=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-16=????mmmm fp-24=0 fp-32=0xbbbb fp-40=0xbbbbba0b00000000 fp-48=0x6600000000 fp-64=map_value(map=event_data_map,ks=4,vs=32536) fp-72=scalar() fp-80=0 fp-88=scalar() fp-96=scalar() fp-104=ctx() fp-112=map_value(map=config_map,ks=4,vs=272) fp-120=map_value(map=event_data_map,ks=4,vs=32536,off=32140) fp-128=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-144=map_value(map=event_data_map,ks=4,vs=32536,off=16) fp-176=map_value(map=event_data_map,ks=4,vs=32536,off=36) fp-184=map_value(map=event_data_map,ks=4,vs=32536,off=56) fp-192=map_value(map=event_data_map,ks=4,vs=32536,off=48) fp-200=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-208=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=104) fp-232=map_value(map=event_data_map,ks=4,vs=32536,off=96) fp-240=map_value(map=event_data_map,ks=4,vs=32536,off=24) fp-256=map_value(map=event_data_map,ks=4,vs=32536,off=88) fp-264=map_value(map=event_data_map,ks=4,vs=32536,off=80) fp-272=map_value(map=event_data_map,ks=4,vs=32536,off=32)
+376: (7b) *(u64 *)(r10 -136) = r3
+R3 !read_ok
+verification time 1839477 usec
+stack depth 376
+Generated native source correspondence: 0x124 loads w8 from stack +120; logical stack word 15 uses auxiliary cell 9 of type __u64. Later native 64-bit reads of this stack word are present. The present result does not establish a P-side semantic defect.
