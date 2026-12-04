@@ -2421,18 +2421,23 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
             value = isa.parse_int(i.operands[1])
             lasts.update(at+j-origin for j in range(size) if (value >> (8*j)) & 255 == 0
                          and 0 <= at+j-origin < bound and at+j < 0)
-        for last in sorted(lasts):
+        # Keep an exact zero even when earlier bytes of the interval change.
+        for last, exact in ((last, exact) for last in sorted(lasts) for exact in (False, True)):
             def overlaps(at, size):
-                return at is None or type(at) is int and at <= origin+last and at+size > origin
+                return at is None or type(at) is int and at <= origin+last and at+size > (origin+last if exact else origin)
 
             def transfer(i, fact):
                 s = states.get(i.addr)
                 if s is None: return False
                 if i.mnemonic == 'call':
-                    if i.reloc_symbol in {'bpf_map_lookup_elem', 'bpf_map_delete_elem', 'bpf_perf_event_output'}: return fact
+                    if i.reloc_symbol in {'bpf_map_lookup_elem', 'bpf_map_delete_elem', 'bpf_map_update_elem',
+                                          'bpf_perf_event_output', 'bpf_get_current_task', 'bpf_get_current_task_btf',
+                                          'bpf_get_current_pid_tgid', 'bpf_get_current_uid_gid', 'bpf_get_current_cgroup_id',
+                                          'bpf_ktime_get_boot_ns', 'bpf_get_smp_processor_id', 'bpf_task_pt_regs',
+                                          'bpf_get_stackid'}: return fact
                     if i.reloc_symbol in {'bpf_probe_read', 'bpf_probe_read_user', 'bpf_probe_read_kernel',
                                           'bpf_probe_read_str', 'bpf_probe_read_user_str', 'bpf_probe_read_kernel_str',
-                                          'memset', 'memcpy'} and external(s, 'X86_RDI'): return fact
+                                          'memset', 'memcpy', 'bpf_get_current_comm'} and external(s, 'X86_RDI'): return fact
                     return False
                 dst = isa.reg_info(i.operands[0]) if i.operands else None
                 if dst and dst[0] == 'X86_RSP' and i.mnemonic not in {'cmp', 'test'}: return False
@@ -2448,7 +2453,7 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
                 if overlaps(at, size): fact = False
                 if i.mnemonic == 'mov' and isa.is_int(i.operands[1]) and type(at) is int:
                     value = isa.parse_int(i.operands[1])
-                    if any(origin <= at+j <= origin+last and (value >> (8*j)) & 255 == 0 for j in range(size)): fact = True
+                    if any((origin+last if exact else origin) <= at+j <= origin+last and (value >> (8*j)) & 255 == 0 for j in range(size)): fact = True
                 return fact
 
             facts = {insns[0].addr: False}; queue = deque(facts)
@@ -2471,7 +2476,7 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
                             value = True
                     if pc in zero_edges and dest == next_.get(pc):
                         at, size = zero_edges[pc]
-                        if origin <= at and at + size <= origin + last + 1: value = True
+                        if (origin+last if exact else origin) <= at and at + size <= origin + last + 1: value = True
                     merged = value if dest not in facts else facts[dest] and value
                     if dest not in facts or merged != facts[dest]: facts[dest] = merged; queue.append(dest)
             if facts.get(load.addr):
