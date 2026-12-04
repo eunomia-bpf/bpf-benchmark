@@ -1,0 +1,7 @@
+# Task result
+
+Tracee named cohort: before 0 accepted / 5 refused; candidate 0 accepted / 5 refused; generation errors 0. All five changed B objects were compared, claimed, loaded once, and durably indexed. Candidate 696eb2464f was saved and dropped; production landed: none. All background generation and observation jobs have finished.
+
+Exact next step: implement source-preserving affine address recovery across native LEA and the subsequent MOV_LOAD, then generate the five requests and compare each against this receipt's retained candidate B before any first load. Start from kprog/verifier_shaping.py (fault_recovered_load and x86_affine_ranges), kprog/x86/trusted_specializer.py (decoded instruction lists and rendering), and kprog/x86/x86_sim_local_bpf.h (X86_SIM_L_MOV_LOAD and X86_SIM_L_CTX_FIXED_LOAD). Read context-access-evidence.json and programs.tsv first. P uses native offsets 0x2cf7 and 0x2d01; entry context is retained in R12 from offset 0x11. Preserve the byte interval [80,84) and account for control-flow joins and writes to the involved registers.
+
+Blocker to acceptance: the typed-load barrier starts after the simulated register already contains context plus 80. No infrastructure blocker remains. Existing source candidate and diff are saved at /workspaces/kprog-raw/worktrees-saved/kprog-xctxtr-20261204T063340Z. There are no running task PIDs or expected completion times.

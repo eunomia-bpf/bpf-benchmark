@@ -1,0 +1,102 @@
+[
+  {
+    "post": "post-4ZLWnI",
+    "entry": "trace_ret_vfs_writev",
+    "entry_base_evidence": [
+      "11:\t49 89 fc             \tmov    r12,rdi"
+    ],
+    "lea_instructions": [
+      "2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]",
+      "2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]"
+    ],
+    "load_instructions": [
+      "2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]"
+    ],
+    "spans": [
+      "    2ced:\t79 1e                \tjns    2d0d <trace_ret_vfs_writev+0x2d0d>\n    2cef:\t48 8b 01             \tmov    rax,QWORD PTR [rcx]\n    2cf2:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2cfc:\t48 85 c0             \ttest   rax,rax\n    2cff:\t74 1a                \tje     2d1b <trace_ret_vfs_writev+0x2d1b>\n    2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]\n    2d03:\t48 29 c8             \tsub    rax,rcx\n    2d06:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_writev+0x2d1b>",
+      "    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_writev+0x2d1b>\n    2d0d:\t48 c7 44 24 38 00 00 \tmov    QWORD PTR [rsp+0x38],0x0\n    2d14:\t00 00 \n    2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2d1b:\t41 0f b7 86 8a 7d 00 \tmovzx  eax,WORD PTR [r14+0x7d8a]\n    2d22:\t00 \n    2d23:\t48 3d ff 7c 00 00    \tcmp    rax,0x7cff\n    2d29:\t0f 87 d6 00 00 00    \tja     2e05 <trace_ret_vfs_writev+0x2e05>\n    2d2f:\t48 8b 54 24 50       \tmov    rdx,QWORD PTR [rsp+0x50]\n    2d34:\t41 c6 84 06 89 00 00 \tmov    BYTE PTR [r14+rax*1+0x89],0x0"
+    ],
+    "context_offset": 80,
+    "access_width_bytes": 4
+  },
+  {
+    "post": "post-Hj0Glo",
+    "entry": "trace_ret_vfs_read",
+    "entry_base_evidence": [
+      "11:\t49 89 fc             \tmov    r12,rdi"
+    ],
+    "lea_instructions": [
+      "2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]",
+      "2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]"
+    ],
+    "load_instructions": [
+      "2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]"
+    ],
+    "spans": [
+      "    2ced:\t79 1e                \tjns    2d0d <trace_ret_vfs_read+0x2d0d>\n    2cef:\t48 8b 01             \tmov    rax,QWORD PTR [rcx]\n    2cf2:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2cfc:\t48 85 c0             \ttest   rax,rax\n    2cff:\t74 1a                \tje     2d1b <trace_ret_vfs_read+0x2d1b>\n    2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]\n    2d03:\t48 29 c8             \tsub    rax,rcx\n    2d06:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_read+0x2d1b>",
+      "    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_read+0x2d1b>\n    2d0d:\t48 c7 44 24 38 00 00 \tmov    QWORD PTR [rsp+0x38],0x0\n    2d14:\t00 00 \n    2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2d1b:\t41 0f b7 86 8a 7d 00 \tmovzx  eax,WORD PTR [r14+0x7d8a]\n    2d22:\t00 \n    2d23:\t48 3d ff 7c 00 00    \tcmp    rax,0x7cff\n    2d29:\t0f 87 d6 00 00 00    \tja     2e05 <trace_ret_vfs_read+0x2e05>\n    2d2f:\t48 8b 54 24 50       \tmov    rdx,QWORD PTR [rsp+0x50]\n    2d34:\t41 c6 84 06 89 00 00 \tmov    BYTE PTR [r14+rax*1+0x89],0x0"
+    ],
+    "context_offset": 80,
+    "access_width_bytes": 4
+  },
+  {
+    "post": "post-KQGAIV",
+    "entry": "trace_ret_vfs_readv",
+    "entry_base_evidence": [
+      "11:\t49 89 fc             \tmov    r12,rdi"
+    ],
+    "lea_instructions": [
+      "2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]",
+      "2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]"
+    ],
+    "load_instructions": [
+      "2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]"
+    ],
+    "spans": [
+      "    2ced:\t79 1e                \tjns    2d0d <trace_ret_vfs_readv+0x2d0d>\n    2cef:\t48 8b 01             \tmov    rax,QWORD PTR [rcx]\n    2cf2:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2cfc:\t48 85 c0             \ttest   rax,rax\n    2cff:\t74 1a                \tje     2d1b <trace_ret_vfs_readv+0x2d1b>\n    2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]\n    2d03:\t48 29 c8             \tsub    rax,rcx\n    2d06:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_readv+0x2d1b>",
+      "    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_readv+0x2d1b>\n    2d0d:\t48 c7 44 24 38 00 00 \tmov    QWORD PTR [rsp+0x38],0x0\n    2d14:\t00 00 \n    2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2d1b:\t41 0f b7 86 8a 7d 00 \tmovzx  eax,WORD PTR [r14+0x7d8a]\n    2d22:\t00 \n    2d23:\t48 3d ff 7c 00 00    \tcmp    rax,0x7cff\n    2d29:\t0f 87 d6 00 00 00    \tja     2e05 <trace_ret_vfs_readv+0x2e05>\n    2d2f:\t48 8b 54 24 50       \tmov    rdx,QWORD PTR [rsp+0x50]\n    2d34:\t41 c6 84 06 89 00 00 \tmov    BYTE PTR [r14+rax*1+0x89],0x0"
+    ],
+    "context_offset": 80,
+    "access_width_bytes": 4
+  },
+  {
+    "post": "post-YJ8DaN",
+    "entry": "trace_ret_kernel_write",
+    "entry_base_evidence": [
+      "11:\t49 89 fc             \tmov    r12,rdi"
+    ],
+    "lea_instructions": [
+      "2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]",
+      "2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]"
+    ],
+    "load_instructions": [
+      "2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]"
+    ],
+    "spans": [
+      "    2ced:\t79 1e                \tjns    2d0d <trace_ret_kernel_write+0x2d0d>\n    2cef:\t48 8b 01             \tmov    rax,QWORD PTR [rcx]\n    2cf2:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2cfc:\t48 85 c0             \ttest   rax,rax\n    2cff:\t74 1a                \tje     2d1b <trace_ret_kernel_write+0x2d1b>\n    2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]\n    2d03:\t48 29 c8             \tsub    rax,rcx\n    2d06:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_kernel_write+0x2d1b>",
+      "    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_kernel_write+0x2d1b>\n    2d0d:\t48 c7 44 24 38 00 00 \tmov    QWORD PTR [rsp+0x38],0x0\n    2d14:\t00 00 \n    2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2d1b:\t41 0f b7 86 8a 7d 00 \tmovzx  eax,WORD PTR [r14+0x7d8a]\n    2d22:\t00 \n    2d23:\t48 3d ff 7c 00 00    \tcmp    rax,0x7cff\n    2d29:\t0f 87 d6 00 00 00    \tja     2e05 <trace_ret_kernel_write+0x2e05>\n    2d2f:\t48 8b 54 24 50       \tmov    rdx,QWORD PTR [rsp+0x50]\n    2d34:\t41 c6 84 06 89 00 00 \tmov    BYTE PTR [r14+rax*1+0x89],0x0"
+    ],
+    "context_offset": 80,
+    "access_width_bytes": 4
+  },
+  {
+    "post": "post-t7hfL4",
+    "entry": "trace_ret_vfs_write",
+    "entry_base_evidence": [
+      "11:\t49 89 fc             \tmov    r12,rdi"
+    ],
+    "lea_instructions": [
+      "2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]",
+      "2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]"
+    ],
+    "load_instructions": [
+      "2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]"
+    ],
+    "spans": [
+      "    2ced:\t79 1e                \tjns    2d0d <trace_ret_vfs_write+0x2d0d>\n    2cef:\t48 8b 01             \tmov    rax,QWORD PTR [rcx]\n    2cf2:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2cf7:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2cfc:\t48 85 c0             \ttest   rax,rax\n    2cff:\t74 1a                \tje     2d1b <trace_ret_vfs_write+0x2d1b>\n    2d01:\t8b 0b                \tmov    ecx,DWORD PTR [rbx]\n    2d03:\t48 29 c8             \tsub    rax,rcx\n    2d06:\t48 89 44 24 38       \tmov    QWORD PTR [rsp+0x38],rax\n    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_write+0x2d1b>",
+      "    2d0b:\teb 0e                \tjmp    2d1b <trace_ret_vfs_write+0x2d1b>\n    2d0d:\t48 c7 44 24 38 00 00 \tmov    QWORD PTR [rsp+0x38],0x0\n    2d14:\t00 00 \n    2d16:\t49 8d 5c 24 50       \tlea    rbx,[r12+0x50]\n    2d1b:\t41 0f b7 86 8a 7d 00 \tmovzx  eax,WORD PTR [r14+0x7d8a]\n    2d22:\t00 \n    2d23:\t48 3d ff 7c 00 00    \tcmp    rax,0x7cff\n    2d29:\t0f 87 d6 00 00 00    \tja     2e05 <trace_ret_vfs_write+0x2e05>\n    2d2f:\t48 8b 54 24 50       \tmov    rdx,QWORD PTR [rsp+0x50]\n    2d34:\t41 c6 84 06 89 00 00 \tmov    BYTE PTR [r14+rax*1+0x89],0x0"
+    ],
+    "context_offset": 80,
+    "access_width_bytes": 4
+  }
+]
