@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetReleaseLoop
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetReleaseStore
 
 open Arm64ProgramEntryAllocation (world)
