@@ -142,7 +142,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (noError : read_err native.machine = .None)
     (fetched : fetch_inst (read_pc native.machine) native.machine = some Arm64MemsetByteNative.instruction.encoding) :
     ∃ tagged after profileAfter, ∃ nativeAfter : Reference.AArch64.State,
-      CC.Star (CC.Step2 world) (.State handler Arm64Program.s_kprog_arm64_program_memset_77 k e le m) CC.E0
+      CC.Star (CC.Step2 world) (.State handler Arm64MemsetByteGates.stage k e le m) CC.E0
         (.State handler .Sskip k e (Arm64MemsetStackWrite.temps le i tags stack word value) after) ∧
       CC.Mem.store .Mint64 m tags (Arm64MemsetTagWrite.offset (Arm64MemsetTagSource.tagOf i))
         (.Vlong (Arm64MemsetTagWrite.cleared (Arm64MemsetTagSource.tagOf i) word)) = some tagged ∧
