@@ -1,0 +1,33 @@
+{
+  "request": "post-DtnFwf",
+  "B": 28307,
+  "generated_line": 28209,
+  "preceding_native_label": "arm64_l_2810:",
+  "near_source": [
+    "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+    "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+    "arm64_l_2810:",
+    "\t/* 0x2810: ldr x11, [x8] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X11, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "\tgoto arm64_l_2814;",
+    "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+    "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+    "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT"
+  ],
+  "B_excerpt": [
+    "   28303:\tif r0 != 0x0 goto -0x12 <LBB_END0_5058>",
+    "   28304:\tgoto -0x7 <LBB_END0_5060>",
+    "",
+    "0000000000037488 <LBB_END0_5062>:",
+    "; LBB_END0_5062():",
+    "   28305:\tr1 = r10",
+    "; /var/tmp/kprog-worktrees/kprog-arange17/kprog/arm64/../formal/c/VerifierLoopShaping.h:50",
+    "   28306:\tr1 += -0x10",
+    "   28307:\tcall -0x1",
+    "; /var/tmp/kprog-worktrees/kprog-arange17/kprog/arm64/../formal/c/VerifierLoopShaping.h:60",
+    "   28308:\tr6 <<= 0x8",
+    "   28309:\tr6 |= r7",
+    "   28310:\tr1 = r6",
+    "   28311:\tr1 &= 0xff"
+  ]
+}

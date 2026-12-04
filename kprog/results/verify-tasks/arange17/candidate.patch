@@ -1,0 +1,157 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index d9c91d82e9..bf735f8cac 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -41,7 +41,7 @@ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+     } while (0)
+ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+-    __u64 source, __u64 bound)
++    __u64 source, __u64 bound, int scalar_address)
+ {
+     __u32 limit = (__u32)bound & 4095U;
+     __u32 index = 0;
+@@ -50,7 +50,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     bpf_for(next, 0, limit) {
+         index = (__u32)next;
+         __u64 address = source + index;
+-        if (address < 4096ULL || ARM64_SIM_L_UNSPECIFIED())
++        if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
+             value = 0;
+         else
+             bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
+@@ -73,7 +73,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+             void *__a64_copy_dest; __u64 __a64_copy_source; \
+             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
+             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
+-            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit); \
++            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, 1); \
+             asm volatile("" : "+r"(RESULT)); \
+             (HANDLED) = 1; \
+         } \
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index e6c94e9d4d..d8db0b37a4 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -363,4 +363,49 @@ static volatile union {
+ #define ARM64_SIM_A64_CMP_GT(OP, LHS, RHS, WIDTH, AUX, IMM, LABEL) \
+     ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, ARM64_COND_GT, LABEL)
+ 
++/* Pass 2: native non-stack provenance selects the existing direct store arm. */
++#define ARM64_SIM_L_NONSTACK_GROUPED_MEMSET() \
++    do { \
++        __u8 __a64_fill_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
++        __u64 __a64_fill_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
++        __u8 *__a64_fill_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
++        __u64 __a64_fill_i = 0, __a64_fill_bulk = __a64_fill_len & ~7ULL; \
++        __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL; \
++        for (; __a64_fill_i < (__a64_fill_len & ~63ULL); __a64_fill_i += 64) { \
++            _Pragma("unroll") \
++            for (__u64 __a64_fill_j = 0; __a64_fill_j < 64; __a64_fill_j += 8) \
++                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_i + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
++        } \
++        for (__u64 __a64_fill_j = 0; __a64_fill_j < (__a64_fill_len & 56ULL); __a64_fill_j += 8) \
++            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~63ULL) + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
++        for (__a64_fill_i = 0; __a64_fill_i < (__a64_fill_len & 7ULL); ++__a64_fill_i) \
++            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_bulk + __a64_fill_i, ARM64_WIDTH_8, __a64_fill_byte); \
++        ARM64_SIM_L_HELPER_CLOBBERS(); \
++    } while (0)
++
++
++/* The native layout maximum contains every word position of this fill. */
++#if defined(__bpf__) || defined(__BPF__)
++#define ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(MAXIMUM) \
++    do { \
++        __u8 __a64_fill_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
++        __u64 __a64_fill_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
++        __u8 *__a64_fill_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
++        __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL; \
++        int __a64_fill_position; \
++        bpf_for(__a64_fill_position, 0, (MAXIMUM) / 8) { \
++            __u64 __a64_fill_index = (__u32)__a64_fill_position; \
++            if (__a64_fill_index >= (__a64_fill_len >> 3)) break; \
++            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_index * 8, ARM64_WIDTH_64, __a64_fill_word); \
++        } \
++        _Pragma("unroll") \
++        for (__u64 __a64_fill_j = 0; __a64_fill_j < 7; ++__a64_fill_j) \
++            if (__a64_fill_j < (__a64_fill_len & 7ULL)) \
++                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~7ULL) + __a64_fill_j, ARM64_WIDTH_8, __a64_fill_byte); \
++        ARM64_SIM_L_HELPER_CLOBBERS(); \
++    } while (0)
++#else
++#define ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(MAXIMUM) ARM64_SIM_L_NONSTACK_GROUPED_MEMSET()
++#endif
++
+ #endif
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 479f941890..4e02b81f61 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1117,6 +1117,15 @@ class Arm64RangeProvenance:
+         self.loads = {g[3]: g for g in guards}
+         self.intervals = self.map_value_intervals(insns, bindings, targets_by_addr)
+         self.zero_tails = self.stack_string_zero_tails(source_states or {})
++        # False is the native layout analysis's must fact for non-stack values.
++        # Packet ABI writes have separate storage semantics.
++        self.nonstack_fills = {pc for (context, pc), state in (source_states or {}).items()
++                              if state.aliases[0] is False} if not packet and not any(
++                                  context for context, _ in (source_states or {})) else set()
++
++        self.nonstack_fill_bounds = {pc: state.maxima[2] for (context, pc), state in (source_states or {}).items()
++                                     if pc in self.nonstack_fills and state.maxima[2] is not None
++                                     and state.maxima[2] <= (1 << 23)}
+ 
+     def stack_string_zero_tails(self, source_states):
+         """Pass 2: propagate native terminating-zero facts into byte-copy values.
+@@ -1668,6 +1677,13 @@ class Arm64RangeProvenance:
+ 
+     def append_access_range(self, lines, index, fused):
+         insn = self.insns[index]
++        if (insn.mnemonic == "bl" and insn.reloc_symbol == "memset"
++                and insn.addr in self.nonstack_fills):
++            lines.extend([f"	ARM64_SIM_A64_LINK(0x{insn.addr + 4:x}ULL);",
++                          (f"	ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET({self.nonstack_fill_bounds[insn.addr]});"
++                           if insn.addr in self.nonstack_fill_bounds else
++                           "	ARM64_SIM_L_NONSTACK_GROUPED_MEMSET();")])
++            return True
+         if insn.addr in self.zero_tails:
+             counter, byte, last = self.zero_tails[insn.addr]
+             lines.extend([
+@@ -2112,7 +2128,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                           f'        if (!__a64_copy_handled && ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR &&',
+                           f'            ARM64_SIM_L_REG_TAG({destination}) == ARM64_SIM_TAG_MAP_VALUE) {{',
+                           '            __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
+-                          f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL);',
++                          f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL, 1);',
+                           '            __a64_copy_handled = 1;',
+                           '        }',
+                           '        if (__a64_copy_handled) {',
+@@ -2165,6 +2181,28 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+             # Resolve these invariant pointers once, retaining byte order and
+             # the normal null-map read fault. Custom fault models use the
+             # instruction-by-instruction representation below.
++            if limit <= 4095:
++                # The scalar recovered-read path has the same byte order and
++                # first-zero exit; its invariant tags are selected once.
++                lines.extend(['#if defined(ARM64_SIM_L_DEFAULT_READ_FAULT) && (defined(__bpf__) || defined(__BPF__))',
++                              f'    if ((ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR ||',
++                              f'         (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_ABI && __a64_sim_abi_kind == ARM64_SIM_ABI_KIND_RAW)) &&',
++                              f'        ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
++                              '        __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
++                              f'            ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)}), ARM64_SIM_L_READ_REG_RAW({isa.reg_const(src_base)}), {limit}ULL,',
++                              f'            ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR);',
++                              '        __u64 __a64_copy_count = __a64_copy_result >> 8;',
++                              '        __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
++                              f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
++                              f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
++                              f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_32);',
++                              '        if (!__a64_copy_byte) {',
++                              f'            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
++                              f'            goto {isa.label(back.addr + 4)};',
++                              '        }',
++                              f'        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, {limit}ULL, ARM64_WIDTH_64);',
++                              f'        goto {isa.label(isa.branch_target(branch.operands[0]))};',
++                              '    }', '#endif'])
+             copy_loop = [f'            while (__a64_copy_count < {limit}ULL) {{']
+             if limit <= 1 << 23:
+                 copy_loop = ['#if defined(__bpf__) || defined(__BPF__)',
