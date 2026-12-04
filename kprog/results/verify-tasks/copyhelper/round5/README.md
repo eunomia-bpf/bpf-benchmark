@@ -14,4 +14,6 @@ Phase identity files name the verification launcher commit, actual verify-b bina
 
 No P, kernel, checker, benchmark entry or performance setting changed. No performance run occurred. Raw B, input archives and full logs remain under /workspaces/kprog-raw/copyhelper/round5. checker-evidence.tar.gz contains the recorded register/branch windows, contexts and new load logs. runtime-state.json names any unfinished jobs.
 
-Current candidate observations: {'refused': 11, 'claimed-for-first-load': 17, 'pending-first-load': 2}
+Final state: all 30 arm64 B have verdicts, two accepted and 28 refused. post-3Uazo3 and control post-MK9IhI remain accepted; no new target acceptance was gained. The 25 changed canonical keys received first loads, three unchanged pairs reused verdicts and two aliases resolved by lookup. The post-store pilot's three distinct keys are retained separately. Every actual observation is indexed, and no background job remains. baseline-before-after.tsv records the latest pre-task artifact baseline against this candidate; its x86 rows reuse unchanged source. The three production candidates remain saved, and the receipt is the only master change from this task.
+
+Current candidate observations: {'refused': 28, 'accepted': 2}
