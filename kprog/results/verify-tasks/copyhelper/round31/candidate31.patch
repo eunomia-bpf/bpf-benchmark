@@ -1,0 +1,143 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 14804a9f9a..6039c8f41f 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -212,7 +212,6 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
+             if (__a64_fault_tag == ARM64_SIM_TAG_MAP_VALUE) { \
+                 void *__a64_fault_pointer; \
+                 ARM64_SIM_L_READ_REG_PTR_INTO(__a64_fault_pointer, (BASE)); \
+-                ARM64_SIM_L_ADDRESS_OPACITY(__a64_fault_pointer); \
+                 __a64_fault_result = __a64_fault_pointer == (void *)0; \
+             } else if (__a64_fault_tag != ARM64_SIM_TAG_STACK && \
+                 __a64_fault_tag != ARM64_SIM_TAG_RELOC_ADDR && \
+@@ -1074,13 +1073,13 @@ do { \
+ 	       (OFFSET) <= 32767)                                       \
+ 		if ((OFFSET) < 0)                                       \
+ 			__asm__ volatile("%0 = *(u64 *)(%1 %2)"            \
+-				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET) : "memory"); \
++				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET), "m"(*(const __u8 (*)[8])((const __u8 *)(BASE) + (OFFSET)))); \
+ 		else                                                    \
+ 			__asm__ volatile("%0 = *(u64 *)(%1 + %2)"          \
+-				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET) : "memory"); \
++				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET), "m"(*(const __u8 (*)[8])((const __u8 *)(BASE) + (OFFSET)))); \
+ 	   else                                                        \
+ 		__asm__ volatile("%0 = *(u64 *)(%1 + 0)"                  \
+-			: "=r"(__a64_ptr_result) : "r"((__u8 *)(BASE) + (OFFSET)) : "memory"); \
++			: "=r"(__a64_ptr_result) : "r"((__u8 *)(BASE) + (OFFSET)), "m"(*(const __u8 (*)[8])((const __u8 *)(BASE) + (OFFSET)))); \
+ 	   (OUTPUT) = __a64_ptr_result; } while (0)
+ #elif defined(__COMPCERT__)
+ #define ARM64_SIM_L_LOAD_PTR_AT_INTO(OUTPUT, BASE, OFFSET) \
+@@ -1358,10 +1357,13 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
+ 
+ /* The generic memory dispatch retains stack observation, typed pointer loads,
+  * relocation-offset rejection and ordinary native-width loads. */
++/* Set only for a native access whose source layout excludes stack storage. */
++#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)
++
+ #define ARM64_SIM_L_MEM_READ_DISPATCH_INTO(OUTPUT, BASE, OFF, WIDTH, SOURCE) \
+     do { \
+         __u64 __a64_mrd_value; \
+-        switch (SOURCE) { \
++        switch ((BASE) == ARM64_SIM_L_KNOWN_NONSTACK_BASE && (SOURCE) == KPROG_ARM64_MEM_SRC_STACK ? KPROG_ARM64_MEM_SRC_NORMAL_LOAD : (SOURCE)) { \
+         case KPROG_ARM64_MEM_SRC_STACK: { \
+             __s64 __a64_mrd_base; \
+             if (KPROG_ARM64_MEM_BASE_SRC((BASE) == ARM64_SP) == KPROG_ARM64_MEM_BASE_SRC_SP_REGISTER) \
+@@ -1553,7 +1555,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
+ 			((BASE) == ARM64_SP), __a64_mwr_tag);            \
+ 		if (__a64_sim_abi_kind == KPROG_ABI_KIND_SKB && __a64_mwr_tag == ARM64_SIM_TAG_ABI) { \
+             ARM64_SIM_L_SKB_WRITE((BASE), __a64_mwr_off, (WIDTH), (VALUE)); \
+-        } else if (__a64_mwr_arm == KPROG_ARM64_MEM_WRITE_ARM_STACK) {  \
++        } else if ((BASE) != ARM64_SIM_L_KNOWN_NONSTACK_BASE && __a64_mwr_arm == KPROG_ARM64_MEM_WRITE_ARM_STACK) {  \
+ 		__u8 __a64_mwr_bsrc = KPROG_ARM64_MEM_BASE_SRC(       \
+ 			(BASE) == ARM64_SP);                             \
+ 		__s64 __a64_mwr_base = __a64_sp; \
+@@ -1989,20 +1991,21 @@ extern __u64 bpf_arm64_native_lab_atomic16(__u16 *word, __u64 value, __u32 opera
+ #define ARM64_SIM_L_LOAD_STEP(OP, DST, BASE, INDEX, AUX, IMM, WIDTH) \
+     do { \
+         int __a64_load_fault; ARM64_SIM_L_READ_FAULT_CALL_INTO(__a64_load_fault, (BASE), (INDEX), (AUX), (IMM)); \
+-        if (__a64_load_fault) { ARM64_SIM_L_CLEAR_READ_DEST(DST); break; } \
+-        ARM64_SIM_L_WRITEBACK_OVERLAP((BASE), (DST), (AUX)); \
+-        ARM64_SIM_L_MEM_PRE((BASE), (AUX), (IMM)); \
+-        __u64 __a64_load_value; __u8 __a64_load_tag; \
+-        ARM64_SIM_L_MEM_READ_INTO(__a64_load_value, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
+-        ARM64_SIM_L_MEM_READ_TAG_INTO(__a64_load_tag, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
+-        __u64 __a64_load_preserve; \
+-        KPROG_ARM64_LOAD_TAG_PRESERVE_INTO(__a64_load_preserve, (OP), __a64_load_tag, (WIDTH), ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+-        if (__a64_load_preserve) { \
+-            __u64 __a64_load_payload; \
+-            ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_load_payload, (BASE), (INDEX), (AUX), (IMM), 0, __a64_load_value, __a64_load_tag); \
+-            ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)__a64_load_payload, __a64_load_tag); \
+-        } else ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_load_value, (WIDTH)); \
+-        ARM64_SIM_L_MEM_POST((BASE), (AUX), (IMM)); \
++        __u64 __a64_load_value = 0, __a64_load_preserve = 0; \
++        __u8 __a64_load_tag = ARM64_SIM_TAG_SCALAR; \
++        if (!__a64_load_fault) { \
++            ARM64_SIM_L_WRITEBACK_OVERLAP((BASE), (DST), (AUX)); \
++            ARM64_SIM_L_MEM_PRE((BASE), (AUX), (IMM)); \
++            ARM64_SIM_L_MEM_READ_INTO(__a64_load_value, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
++            ARM64_SIM_L_MEM_READ_TAG_INTO(__a64_load_tag, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
++            KPROG_ARM64_LOAD_TAG_PRESERVE_INTO(__a64_load_preserve, (OP), __a64_load_tag, (WIDTH), ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
++            if (__a64_load_preserve || (WIDTH) == ARM64_WIDTH_64) \
++                ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_load_value, (BASE), (INDEX), (AUX), (IMM), 0, __a64_load_value, __a64_load_tag); \
++        } \
++        if (__a64_load_preserve || (WIDTH) == ARM64_WIDTH_64) \
++            ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)__a64_load_value, __a64_load_tag); \
++        else ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_load_value, (WIDTH)); \
++        if (!__a64_load_fault) ARM64_SIM_L_MEM_POST((BASE), (AUX), (IMM)); \
+     } while (0)
+ #define ARM64_SIM_L_LDRSX_STEP(OP, DST, BASE, INDEX, AUX, IMM, WIDTH) \
+     do { \
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index c2699484ba..63f59c43f7 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -79,7 +79,6 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
+             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
+             (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR); \
+-            asm volatile("" : "+r"(RESULT)); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index a9e246fe7b..bf1f5f83e9 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1162,6 +1162,10 @@ class Arm64RangeProvenance:
+                               if state.aliases[0] is False} if not packet and not any(
+                                   context for context, _ in (source_states or {})) else set()
+ 
++        self.nonstack_states = {pc: state for (context, pc), state in (source_states or {}).items()
++                                if not context} if not any(
++                                    context for context, _ in (source_states or {})) else {}
++
+         self.nonstack_fill_bounds = {pc: state.maxima[2] for (context, pc), state in (source_states or {}).items()
+                                      if pc in self.nonstack_fills and state.maxima[2] is not None
+                                      and state.maxima[2] <= (1 << 23)}
+@@ -1945,9 +1949,25 @@ class Arm64RangeProvenance:
+                 f'		ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, {dst}, {lhs}, {rhs}, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);',
+             ])
+             return True
++        # A must-nonstack base excludes only the stack dispatch arm. All
++        # other tags retain the ordinary instruction and recovery routes.
++        if insn.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
++                             'str', 'strb', 'strh'} and len(insn.operands) == 2:
++            state = self.nonstack_states.get(insn.addr)
++            if state is not None and insn.operands[1].endswith(']'):
++                base = self.isa.parse_mem(insn.operands, 1).base
++                if base.startswith('ARM64_X'):
++                    register = int(base.removeprefix('ARM64_X'))
++                    if state.aliases[register] is False and not state.ghost[register]:
++                        lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
++                                      f'#define ARM64_SIM_L_KNOWN_NONSTACK_BASE {base}'])
++                        self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
++                                    self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
++                        lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
++                                      '#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)'])
++                        return True
+         return False
+ 
+-
+     def append_compare_range(self, lines, index, fused):
+         insn = self.insns[index]
+         # Recognized headlen guards must emit their bounded data pointer.
