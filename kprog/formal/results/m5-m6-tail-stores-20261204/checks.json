@@ -1,0 +1,759 @@
+{
+  "mov-r30-tag": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Tag"
+    ],
+    "exit": 0,
+    "seconds": 2.68,
+    "peak_pss_kib": 2014479,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "e60234da87978ff204326b9c48b71cfffa0160f4232ca8ae7db6318ca2b1f9b8"
+  },
+  "tag-store3": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 0,
+    "seconds": 7.04,
+    "peak_pss_kib": 2797201,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "06578a7a1207397185d43eee80da6017b4dc69fd",
+    "log_sha256": "6176ca377f8479e242d0150f24725e3b7f115828ff39a85aeb26ff75b40ec708"
+  },
+  "tail-effects": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 1,
+    "seconds": 11.61,
+    "peak_pss_kib": 2795246,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "71ac56cccc4c4a1d058c3e4259e9af6a708b0caaf3867ba3619c340d8d2007b8"
+  },
+  "lake-second": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 266.51,
+    "peak_pss_kib": 7824580,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "fc6af28d5348b0d4f453c8e794c8bf3c4630378f6f163d5e1c510bf7a73477ff"
+  },
+  "fmov-body": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64FmovBody"
+    ],
+    "exit": 0,
+    "seconds": 1.57,
+    "peak_pss_kib": 1791339,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "59c9d34591467779339b4824c2bc0a296a4a4e41",
+    "log_sha256": "5f066a3343d4393337c2a72a8f2cc23afbace87fee70537be36c605c4208c013"
+  },
+  "make-final": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 18.58,
+    "peak_pss_kib": 2464357,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "2661eadee90bf73c90b12a17158258e2c7e43ae9",
+    "log_sha256": "fc85c47ba22a5269ab2ca533df53f1f1039c34aa649ff89396d79346483b8867"
+  },
+  "make-full": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 8.6,
+    "peak_pss_kib": 2000219,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8bb5f0be93f5ec87b02736035b1b11879b859a34",
+    "log_sha256": "c4457580dd0ac560ae2ce4b5f699f19bec5fe5bb4ef1c0e84490fbf6b099d7aa"
+  },
+  "provider": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerReturnProvider"
+    ],
+    "exit": 0,
+    "seconds": 1.03,
+    "peak_pss_kib": 833012,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8647506aeafdd710bbe76288bdb7f2e14897b361",
+    "log_sha256": "0dadbd19cd46148672325205611f6b21eded7abb96ceafb14c17fb5600c5e586"
+  },
+  "resource": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64ProgramEntryResourceTransport"
+    ],
+    "exit": 0,
+    "seconds": 1.04,
+    "peak_pss_kib": 832346,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8647506aeafdd710bbe76288bdb7f2e14897b361",
+    "log_sha256": "9c22a8c02266ef8f61c0ec686db14f128acaa404872429667f60bbdcdda8f2e5"
+  },
+  "make-second": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 55.55,
+    "peak_pss_kib": 4541993,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "1b72be2b2fa5f7f8ac1cf6b0065c44256673d62e1472cabacc9599a6e1ffaa25"
+  },
+  "pointer-store": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 0,
+    "seconds": 6.52,
+    "peak_pss_kib": 2793002,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8bb5f0be93f5ec87b02736035b1b11879b859a34",
+    "log_sha256": "fcee278b5960c161bf69ab140a5ea01f73d8c9ad31e626bf579d2e6e4c553de7"
+  },
+  "r30-tag": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerR30Tag"
+    ],
+    "exit": 0,
+    "seconds": 2.69,
+    "peak_pss_kib": 2012881,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "99eb1fc4bde68e4f07092d52129dc8e89daa4b5146656a6884189e529f479b83"
+  },
+  "r30": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerR30Word"
+    ],
+    "exit": 0,
+    "seconds": 1.03,
+    "peak_pss_kib": 832813,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "b22a64495c37b2b11a2955925d190e6c1d398a4b82c943d3096a4184690ac7f4"
+  },
+  "lake-final": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 18.52,
+    "peak_pss_kib": 2443213,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "2661eadee90bf73c90b12a17158258e2c7e43ae9",
+    "log_sha256": "1c6db6ce50bb60eabe82112bc532534a0732795a332e1580b3f2d098419ebfc2"
+  },
+  "memset": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64MemsetSource"
+    ],
+    "exit": 0,
+    "seconds": 12.71,
+    "peak_pss_kib": 2791483,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "24b66dc77e359e1e8125f66e39d97487d2ec5fd19bc1c3c866d76e33b3d13ba9"
+  },
+  "inspect": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal90/inspect.lean"
+    ],
+    "exit": 1,
+    "seconds": 1.57,
+    "peak_pss_kib": 1851250,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8bb5f0be93f5ec87b02736035b1b11879b859a34",
+    "log_sha256": "f97d57b76786ef3ffba83dc29f624c7a36c92d416898288a677a65a54f92fdb5"
+  },
+  "tag-normalize": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 1,
+    "seconds": 8.78,
+    "peak_pss_kib": 2795108,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "3acbd4ec2a55f1bdd38df2ddfbfad69a9c5b77af20ff73adeeb58651aa044e7f"
+  },
+  "make-third": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 157.39,
+    "peak_pss_kib": 7828068,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8647506aeafdd710bbe76288bdb7f2e14897b361",
+    "log_sha256": "1dc70f9132b37d45f66e62587ee2e68443cdd3172cda61beca24102f0cd9f7d2"
+  },
+  "mov-provider": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnProvider"
+    ],
+    "exit": 0,
+    "seconds": 1.03,
+    "peak_pss_kib": 833784,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8647506aeafdd710bbe76288bdb7f2e14897b361",
+    "log_sha256": "daa1009f81273305142c330dcb36c2fc75762aadb5dc3bda2428de25de44649b"
+  },
+  "lake-full": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 8.61,
+    "peak_pss_kib": 1986096,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8bb5f0be93f5ec87b02736035b1b11879b859a34",
+    "log_sha256": "d510490b8b895bd435475ea8561ece106e2eb1de3f0de9f7bfcfc9d99bf0a920"
+  },
+  "tail-effects3": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 1,
+    "seconds": 116.58,
+    "peak_pss_kib": 2797229,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "116641d92326d794027c55cd76b84e5568e82f3e",
+    "log_sha256": "3bcef404f1a1bde5bdc357e13300cd6c7493f5fd3f8423bb263d04e74e04767d"
+  },
+  "writer": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerSPWriterCall"
+    ],
+    "exit": 0,
+    "seconds": 26.39,
+    "peak_pss_kib": 7805157,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "ebb219d5a0e92d9ef384f0f15bb9163acbcf2451",
+    "log_sha256": "8b607bc22ec6fe5f6ec445cc5fd4b27b600672f89ad6f2eeeeba05365df20b01"
+  },
+  "tag-store": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 1,
+    "seconds": 7.13,
+    "peak_pss_kib": 3134240,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "59c9d34591467779339b4824c2bc0a296a4a4e41",
+    "log_sha256": "5e586ba5c4ace8474e6b6649548487986037806c8774763b564ee324c6759604"
+  },
+  "tag-shape": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal90/inspect.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.57,
+    "peak_pss_kib": 1857326,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "3a65b572f02cfc7775b50af0e7263b6c0be7490d",
+    "log_sha256": "502c1e75ed87bacf69887e6d057620570cbbb86f82c1fa9f26d3f4a4a3aee0f0"
+  },
+  "slot5": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal90/inspect.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.57,
+    "peak_pss_kib": 1879789,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8bb5f0be93f5ec87b02736035b1b11879b859a34",
+    "log_sha256": "4ebd6aa575efe6091190bf0ed24b10e0ee9bc0acbac47610f26b6bf201e4a9fb"
+  },
+  "memset-loop": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64MemsetLoop"
+    ],
+    "exit": 0,
+    "seconds": 1.04,
+    "peak_pss_kib": 833404,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8647506aeafdd710bbe76288bdb7f2e14897b361",
+    "log_sha256": "2076aa26a00d24e00908aab881a31eddf49b9a8a2f5cb8c195912d50b8f4a5ce"
+  },
+  "tail-effects2": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 1,
+    "seconds": 11.6,
+    "peak_pss_kib": 2792802,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "f6a1724a2660de1986d090badc706ce89da779c0",
+    "log_sha256": "34188ab946a33c2a46d7cc652ea06d74861b3f72285618fa9305b6ca90952d33"
+  },
+  "lake-third": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 163.88,
+    "peak_pss_kib": 7841844,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8647506aeafdd710bbe76288bdb7f2e14897b361",
+    "log_sha256": "67be1d53acac99ac301e6439ebcd94a74f6d128dbe2391e79dd3821f43275599"
+  },
+  "tag-body": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 1,
+    "seconds": 8.84,
+    "peak_pss_kib": 2797617,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8647506aeafdd710bbe76288bdb7f2e14897b361",
+    "log_sha256": "3b54580eb91eed6a2f9568088bb7f08743a8f239b48aa6d436cb69e4114e17f0"
+  },
+  "tag-store2": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 1,
+    "seconds": 7.08,
+    "peak_pss_kib": 2794748,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "06578a7a1207397185d43eee80da6017b4dc69fd",
+    "log_sha256": "4b3f7db64f16430716d01cafe608677b7707072c4bc3526e5119baf1b49a3799"
+  },
+  "slot5c": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal90/inspect.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.58,
+    "peak_pss_kib": 1893799,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8bb5f0be93f5ec87b02736035b1b11879b859a34",
+    "log_sha256": "7ae69fe52b95e3f16c186243da3cd3b5f74f6a24ca9a3b13854d25303712da92"
+  },
+  "writer-entry": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerSPWriterEntry"
+    ],
+    "exit": 0,
+    "seconds": 5.38,
+    "peak_pss_kib": 1975359,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "06578a7a1207397185d43eee80da6017b4dc69fd",
+    "log_sha256": "cbd40173d8182cf23f9b8d7f11fb41efc28727b7bd7adcea81a67c96b85214ed"
+  },
+  "mov-r30": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVR30Word"
+    ],
+    "exit": 0,
+    "seconds": 1.02,
+    "peak_pss_kib": 833485,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c2d0b815377ffdbc593d29d97157f88228690d51",
+    "log_sha256": "ed9e1b3efb677e3bc58fda90be2efa7ecd32b62a41490ea0a628d0eef3020132"
+  },
+  "slot5b": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal90/inspect.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.57,
+    "peak_pss_kib": 1570147,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8bb5f0be93f5ec87b02736035b1b11879b859a34",
+    "log_sha256": "0a80bfaf0e02a757b4d6a3d934f088fcf2c6550c9fbbdb8d3a36160e0c09e002"
+  },
+  "tag-body2": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 0,
+    "seconds": 9.47,
+    "peak_pss_kib": 2796918,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "f1b27b6741a45a3a0b2caf5ab740988d4a67c7fe",
+    "log_sha256": "36e9bd2cd9cc965b047f9a2cc615d3e225e2572d8d2f43f613996cd665fc0603"
+  },
+  "tail-effects4": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerPushExitSource"
+    ],
+    "exit": 0,
+    "seconds": 8.76,
+    "peak_pss_kib": 2798513,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "116641d92326d794027c55cd76b84e5568e82f3e",
+    "log_sha256": "5b863608a0cdb6b9312cbe1f2d8e5f943bdde37d4e9f381ab2ea105414c847e6"
+  },
+  "linked-sp": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedSPCall"
+    ],
+    "exit": 0,
+    "seconds": 2.08,
+    "peak_pss_kib": 1557503,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "06578a7a1207397185d43eee80da6017b4dc69fd",
+    "log_sha256": "7af661d61c580c464a597055da8145d321af46bf666a9400a137803e94a81dbc"
+  },
+  "fmov": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64FmovDispatch"
+    ],
+    "exit": 0,
+    "seconds": 17.58,
+    "peak_pss_kib": 2485030,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "ebb219d5a0e92d9ef384f0f15bb9163acbcf2451",
+    "log_sha256": "c92de1d5810e9a9fd1fed8d39fc757c5a4f663bdbcd6194e917240911c43dc5a"
+  }
+}
