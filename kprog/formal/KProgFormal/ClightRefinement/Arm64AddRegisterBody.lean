@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediatePointer
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddRegisterBody
 open Arm64AddImmediate
 
