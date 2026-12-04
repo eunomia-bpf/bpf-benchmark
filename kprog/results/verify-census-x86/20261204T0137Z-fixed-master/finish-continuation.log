@@ -1,0 +1,50 @@
+retained comparisons updated
+{
+  "time": "2026-12-04T04:45:10.882897+00:00",
+  "task": "xcensus18",
+  "source_commit": "252f7ed9822c22cf9d1bf84ffff1127d948164e3",
+  "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+  "complete": true,
+  "generated_requests": 385,
+  "generation_source_identity_checked": true,
+  "one_load_claim_protocol": true,
+  "processes": {
+    "generation.pid": {
+      "pid": 3353533,
+      "state": "exited",
+      "active": false
+    },
+    "generation-worker.pid": {
+      "pid": 3353539,
+      "state": "exited",
+      "active": false
+    },
+    "controller.pid": {
+      "pid": 3520167,
+      "state": "exited",
+      "active": false
+    },
+    "finish.pid": {
+      "pid": 3520168,
+      "state": "S",
+      "active": true
+    },
+    "guest-launch.pid": {
+      "pid": 3523401,
+      "state": "exited",
+      "active": false
+    }
+  },
+  "expected_finish": "2026-12-04T05:15:00Z (load continuation scheduling estimate; load worktree expires around 07:41Z)",
+  "raw": "/workspaces/kprog-raw/xcensus18",
+  "counts": {
+    "total": 385,
+    "before_landed_accepted": 234,
+    "accepted": 225,
+    "refused": 158,
+    "losses": 10,
+    "generation-error": 2,
+    "gains": 1
+  },
+  "controller_stopped_with_pending": false
+}
