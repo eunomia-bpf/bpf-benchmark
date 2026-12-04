@@ -66,16 +66,16 @@ noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
 /-- Keep both real context branches and all original switch cases in the source. -/
 theorem source : readTail = .Ssequence dispatch tail ∧
     dispatch = .Ssequence xdpGuard
-      (.Sifthenelse (.Etempvar _t'1399 CC.tint) xdpCold
-        (.Ssequence abiGuard (.Sifthenelse (.Etempvar _t'1398 CC.tint) abiCold (.Sloop body .Sbreak)))) ∧
+      (.Sifthenelse (.Etempvar _t'1405 CC.tint) xdpCold
+        (.Ssequence abiGuard (.Sifthenelse (.Etempvar _t'1404 CC.tint) abiCold (.Sloop body .Sbreak)))) ∧
     expression = .Etempvar ___a64_memory_source__6 CC.tuchar ∧
     CC.seqOfLabeledStatement (CC.selectSwitch 3 cases) = .Ssequence fallback .Sskip := ⟨rfl,rfl,rfl,rfl⟩
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq .Sskip (.Kswitch (.Kseq setMemory (.Kloop1 body .Sbreak (.Kseq tail k))))
 private noncomputable def afterXDP (le : CC.TempEnv) (xdp : BitVec 8) : CC.TempEnv :=
-  (le.set _t'13262 (.Vint (xdp.setWidth 32))).set _t'1399 (.Vint (0#32))
+  (le.set _t'13300 (.Vint (xdp.setWidth 32))).set _t'1405 (.Vint (0#32))
 noncomputable def resultEnv (le : CC.TempEnv) (xdp abi : BitVec 8) : CC.TempEnv :=
-  ((afterXDP le xdp).set _t'13254 (.Vint (abi.setWidth 32))).set _t'1398 (.Vint (0#32))
+  ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))).set _t'1404 (.Vint (0#32))
 
 private theorem byte_read (e : CC.Env) (memory : CC.Mem) (block : CC.Block) (id : CC.Ident) (value : BitVec 8)
     (binding : e.get id = some (block,CC.tuchar))
@@ -95,8 +95,8 @@ private theorem abi_values (memory : CC.Mem) : ∀ value : BitVec 8,
     some (CC.Val.Vint (if value == (1#8) then 1 else (0#32)))
   decide +kernel
 private theorem abi_compare (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec 8)
-    (read : le.get _t'13254 = some (.Vint (value.setWidth 32))) :
-    CC.doEvalExpr world e le memory (.Ebinop .Oeq (.Etempvar _t'13254 CC.tuchar)
+    (read : le.get _t'13292 = some (.Vint (value.setWidth 32))) :
+    CC.doEvalExpr world e le memory (.Ebinop .Oeq (.Etempvar _t'13292 CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) =
       some (.Vint (if value == (1#8) then 1 else (0#32))) := by
   simp only [CC.doEvalExpr,read,CC.typeof]
@@ -129,15 +129,15 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (selected : le.get ___a64_memory_source__6 = some (.Vint 3)) :
     InternalRun world 21 (.State procedure readTail k e le memory)
       (.State procedure fallback (continuation k) e (resultEnv le xdp abi) memory) := by
-  have abiEvaluation := abi_compare world e ((afterXDP le xdp).set _t'13254 (.Vint (abi.setWidth 32))) memory abi (CC.PTree.gss _ _ _)
+  have abiEvaluation := abi_compare world e ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))) memory abi (CC.PTree.gss _ _ _)
   simp only [afterXDP] at abiEvaluation
-  have tagXdpRead : (le.set _t'13262 (.Vint (xdp.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) :=
-    (CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13262 ≠ ___a64_memory_tag__6)).trans tag
-  have tagAbiRead : ((afterXDP le xdp).set _t'13254 (.Vint (abi.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) := by
+  have tagXdpRead : (le.set _t'13300 (.Vint (xdp.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) :=
+    (CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13300 ≠ ___a64_memory_tag__6)).trans tag
+  have tagAbiRead : ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) := by
     simp (disch := decide +kernel) only [afterXDP,CC.PTree.gso]
     exact tag
-  have tagXdpEvaluation := tag_eq1 world e (le.set _t'13262 (.Vint (xdp.setWidth 32))) memory tagXdpRead
-  have tagAbiEvaluation := tag_eq1 world e ((afterXDP le xdp).set _t'13254 (.Vint (abi.setWidth 32))) memory tagAbiRead
+  have tagXdpEvaluation := tag_eq1 world e (le.set _t'13300 (.Vint (xdp.setWidth 32))) memory tagXdpRead
+  have tagAbiEvaluation := tag_eq1 world e ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))) memory tagAbiRead
   simp only [afterXDP] at tagAbiEvaluation
   rw [source.1,source.2.1]
   cases xdpCase : (xdp != (0#8)) <;> cases abiCase : (abi == (1#8))
