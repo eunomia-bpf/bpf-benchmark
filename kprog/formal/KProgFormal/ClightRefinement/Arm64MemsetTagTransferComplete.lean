@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetTagTransferStore
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetTagTransferComplete
 
 open Arm64Producer
