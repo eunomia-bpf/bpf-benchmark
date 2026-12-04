@@ -739,6 +739,58 @@ theorem tail_skip_pointer_slots (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   refine (skip_slot e le memory k (tailSlotCondition 3) rfl _ _ test3).trans (m := 6) ?_
   exact skip_slot e le memory k (tailSlotCondition 4) rfl _ _ test4
 
+/-- Compose the actual scalar-tag normalization, width selection and five
+unselected pointer slots up to the original slot-5 pointer/tag stores. -/
+theorem tail_scalar_to_slot (layout : X86RegisterReadValue.Layout ge)
+    (binding cells helper : CC.Block) (k : CC.Cont) (frame memory : CC.Mem)
+    (le : CC.TempEnv) (word : BitVec 64)
+    (source : le.get X86_program_profile_bpf._src = some (.Vint (3#32)))
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (rsp : CC.Mem.load CC.Mptr memory cells 64 = some (.Vlong X86ProducerPushRspStore.nextRsp))
+    (lookup : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_reg_tag = some helper ∧
+      CC.Genv.findFunctPtr ge.genv_genv helper =
+        some (.Internal X86_program_profile_bpf.f_x86_sim_inline_reg_tag))
+    (unshadowed : (allocation frame).1.get X86_program_profile_bpf._x86_sim_inline_reg_tag = none)
+    (tag : CC.Mem.load .Mint8unsigned memory cells 56 = some (X86Width.argument (0#8)))
+    (width : le.get X86_program_profile_bpf.___x86_l_pp_width = some (.Vint (8#32)))
+    (current : CC.Mem.load CC.Mptr memory cells 48 = some (.Vlong word)) :
+    InternalRun ge 115
+      (.State handler .Sskip (X86ProducerPushRspSource.control binding k frame) (allocation frame).1 le memory)
+      (.State handler tailSlotFive
+        (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k frame))
+        (allocation frame).1
+        (tailPointerTemps
+          (tailWidthTemps (tailRspTemps
+            (tailScalarTemps ((tailTemps le cells).set X86_program_profile_bpf._t'58
+              (X86Width.argument (0#8)))) cells)) cells word) memory) := by
+  let scalarLe := tailScalarTemps ((tailTemps le cells).set X86_program_profile_bpf._t'58
+    (X86Width.argument (0#8)))
+  let control := CC.Cont.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k frame)
+  have first := tail_scalar_prefix layout binding cells helper k frame memory (allocation frame).1 le
+    source bound header rsp lookup unshadowed tag
+  have boundScalar : scalarLe.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+    simpa +decide only [scalarLe,tailScalarTemps,tailTemps,tailReadTemps,tailFirstTemps,CC.PTree.gso] using bound
+  have indexScalar : scalarLe.get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64)) := by
+    simp +decide only [scalarLe,tailScalarTemps,tailTemps,CC.PTree.gso,CC.PTree.gss]
+  have widthScalar : scalarLe.get X86_program_profile_bpf.___x86_l_pp_width = some (.Vint (8#32)) := by
+    simpa +decide only [scalarLe,tailScalarTemps,tailTemps,tailReadTemps,tailFirstTemps,CC.PTree.gso] using width
+  have toPointer := tail_to_pointer frame memory scalarLe control binding cells boundScalar header rsp indexScalar widthScalar
+  let chosenLe := tailWidthTemps (tailRspTemps scalarLe cells)
+  have chosen : chosenLe.get X86_program_profile_bpf._t'60 = some (.Vint (1#32)) := CC.PTree.gss ..
+  have sourceChosen : chosenLe.get X86_program_profile_bpf._src = some (.Vint (3#32)) := by
+    simpa +decide only [chosenLe,tailWidthTemps,tailRspTemps,scalarLe,tailScalarTemps,
+      tailTemps,tailReadTemps,tailFirstTemps,CC.PTree.gso] using source
+  have boundChosen : chosenLe.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+    simpa +decide only [chosenLe,tailWidthTemps,tailRspTemps,CC.PTree.gso] using boundScalar
+  have select := tail_pointer_select (allocation frame).1 chosenLe memory control binding cells word
+    chosen sourceChosen boundChosen header current
+  have indexChosen : (tailPointerTemps chosenLe cells word).get X86_program_profile_bpf.___x86_sv_at =
+      some (.Vlong (40#64)) := by
+    simpa +decide only [tailPointerTemps,chosenLe,tailWidthTemps,tailRspTemps,CC.PTree.gso] using indexScalar
+  have skipped := tail_skip_pointer_slots (allocation frame).1 (tailPointerTemps chosenLe cells word) memory control indexChosen
+  exact ((first.trans toPointer).trans select).trans skipped
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
