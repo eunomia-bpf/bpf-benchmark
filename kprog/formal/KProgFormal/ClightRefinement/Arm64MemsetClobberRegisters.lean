@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetClobberRegisters
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetClobberEntry (helper)
 
@@ -154,5 +156,7 @@ theorem returned (i : Fin 18) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (valu
 theorem returned_entry (i : Fin 18) (le : CC.TempEnv) (value : BitVec 64) :
     (valueTemps i le value).get Arm64Program._entry = le.get Arm64Program._entry := by
   exact CC.PTree.gso _ _ _ _ (key_names i).1
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetClobberRegisters
