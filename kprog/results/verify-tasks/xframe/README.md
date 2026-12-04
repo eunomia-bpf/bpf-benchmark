@@ -79,3 +79,8 @@ four first checker loads, and the post-JnVyYp generation error. All four
 loads refused stack writes beyond -512; named application counts stay at
 Tetragon 0 accepted / 50 refused / 1 generation error and Tracee
 0 accepted / 9 refused. The candidate was saved and the worktree removed.
+
+
+## Compact-frame pilot closeout (xframe20)
+
+The [completed pilot receipt](xframe20/README.md) records five generated B objects, five first checker refusals, the historical post-Gx6qG2 acceptance provenance, and the saved/dropped candidate. The [next step](xframe20/result.md) starts from the preserved source and refusal evidence.

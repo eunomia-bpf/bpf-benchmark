@@ -1,0 +1,78 @@
+{
+  "time": "2026-12-04T00:56:19.592341+00:00",
+  "production_landed": 0,
+  "candidate_base": "fc1c506f7228f32c1619bd483994c2153c601a00",
+  "pilot_attempts": [
+    [
+      "post-MtIuQx",
+      "refused",
+      "B48",
+      "invalid write to stack R10 off=-520 size=8",
+      "processed=49",
+      "stack=512"
+    ],
+    [
+      "post-cFmuAG",
+      "refused",
+      "B48",
+      "invalid write to stack R10 off=-520 size=8",
+      "processed=49",
+      "stack=512"
+    ],
+    [
+      "post-EFJCpH",
+      "refused",
+      "B486813",
+      "BPF program is too large. Processed 16777217 insn",
+      "processed=16777217",
+      "stack=408"
+    ],
+    [
+      "post-Gx6qG2",
+      "refused",
+      "B181016",
+      "R3 invalid mem access 'map_value_or_null'",
+      "processed=29862",
+      "stack=440"
+    ],
+    [
+      "post-JnVyYp",
+      "refused",
+      "B1",
+      "invalid write to stack R10 off=-608 size=8",
+      "processed=2",
+      "stack=0"
+    ]
+  ],
+  "counts": [
+    [
+      "tetragon",
+      51,
+      14,
+      36,
+      1,
+      14,
+      36,
+      1,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      "tracee",
+      9,
+      0,
+      9,
+      0,
+      0,
+      9,
+      0,
+      0,
+      2,
+      0,
+      0
+    ]
+  ],
+  "active": []
+}

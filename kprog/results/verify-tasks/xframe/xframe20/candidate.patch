@@ -1,0 +1,177 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 7129dbbfc1..39dd0bee47 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -40,7 +40,7 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+ #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+-    __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
++    volatile __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+ #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
+ #else
+diff --git a/kprog/x86/x86_sim_inline.h b/kprog/x86/x86_sim_inline.h
+index 9fc82196a8..2957e16db6 100644
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -17,12 +17,18 @@ struct x86_sim_inline_value { void *volatile *pointer; };
+ struct x86_sim_inline_value { __u8 *tag; void **pointer; };
+ #endif
+ struct x86_sim_inline_bindings {
++#ifdef X86_SIM_L_COMPACT_REGISTERS
++    volatile struct x86_sim_local_gpr_cell *cells;
++    union x86_sim_gpr *rax;
++    __u64 *regtags;
++#else
+     struct x86_sim_gpr_cell *cells;
++#endif
+     union x86_sim_stack_mem *stack;
+     struct x86_sim_inline_value values[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)];
+ #ifdef X86_SIM_STACK_VALUE_WORDS
+-    /* Private tag words have no external writer; let specialization fold them. */
+-    __u64 *tagw;
++    /* Whole private tag words retain one storage location across dispatch. */
++    volatile __u64 *tagw;
+ #endif
+     __u64 *native_stack_base;
+     __u8 *cf;
+@@ -57,9 +63,16 @@ struct x86_sim_inline_bindings {
+     } } while (0)
+ #endif
+ 
++#ifdef X86_SIM_L_COMPACT_REGISTERS
++#define X86_SIM_INLINE_REG_TAGS_INIT .rax=&__x86_rax, .regtags=&__x86_local_reg_tags,
++#else
++#define X86_SIM_INLINE_REG_TAGS_INIT
++#endif
++
+ #define X86_SIM_BIND_INLINE() \
+     struct x86_sim_inline_bindings __x86_inline_bindings = { \
+         .cells=__x86_gpr_cells, .stack=&__x86_stack_mem, \
++        X86_SIM_INLINE_REG_TAGS_INIT \
+         X86_SIM_INLINE_VALUES_INIT \
+         .native_stack_base=&__x86_native_stack_base, \
+         .cf=&__x86_cf, \
+@@ -79,9 +92,19 @@ struct x86_sim_inline_bindings {
+     }; \
+     X86_SIM_INLINE_VALUES_BIND()
+ 
++#ifdef X86_SIM_L_COMPACT_REGISTERS
++#pragma push_macro("__x86_local_reg_tags")
++#undef __x86_local_reg_tags
++#define __x86_local_reg_tags (*__x86_bind->regtags)
++#endif
++
+ #pragma push_macro("__x86_rax")
+ #undef __x86_rax
++#ifdef X86_SIM_L_COMPACT_REGISTERS
++#define __x86_rax (*__x86_bind->rax)
++#else
+ #define __x86_rax (__x86_bind->cells[0].value)
++#endif
+ #pragma push_macro("__x86_rcx")
+ #undef __x86_rcx
+ #define __x86_rcx (__x86_bind->cells[1].value)
+@@ -648,6 +671,9 @@ x86_sim_inline_recover(const struct x86_sim_inline_bindings *__x86_bind,
+ #pragma pop_macro("__x86_rdx")
+ #pragma pop_macro("__x86_rcx")
+ #pragma pop_macro("__x86_rax")
++#ifdef X86_SIM_L_COMPACT_REGISTERS
++#pragma pop_macro("__x86_local_reg_tags")
++#endif
+ 
+ #undef X86_SIM_RUN_OP
+ #define X86_SIM_RUN_OP(OP, DST, SRC, FLAGS, AUX, IMM) \
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 0e18945ca7..005ad7513d 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -332,8 +332,6 @@ _Static_assert(KPROG_X86_GPR_CELL(X86_R15) == 15U,
+  * a sixteen-arm dispatch every time an instruction reads or writes a GPR.
+  * Both views occupy the same cells, including each value's provenance tag. */
+ struct x86_sim_gpr_cell { union x86_sim_gpr value; __u8 tag; };
+-#define X86_SIM_L_REG_TAG_GET(N) (__x86_gpr_cells[(N)].tag)
+-#define X86_SIM_L_REG_TAG_SET(N, T) do { __x86_gpr_cells[(N)].tag=(T); } while (0)
+ #define X86_SIM_L_STATE_REG_FIELD(REG, NAME) \
+     union x86_sim_gpr NAME; __u8 NAME##_tag;
+ #define X86_SIM_L_REGISTER_VIEWS \
+@@ -341,6 +339,28 @@ struct x86_sim_gpr_cell { union x86_sim_gpr value; __u8 tag; };
+     struct x86_sim_gpr_cell gpr_cells[KPROG_X86_GPR_COUNT];
+ union x86_sim_register_cells { X86_SIM_L_REGISTER_VIEWS };
+ 
++#if (defined(__bpf__) || defined(__BPF__)) && !defined(X86_SIM_USE_STATE_STRUCT) && defined(X86_SIM_STACK_VALUE_WORDS)
++#define X86_SIM_L_COMPACT_REGISTERS 1
++/* Full-width cells retain types across dispatch joins. RAX stays an ordinary
++ * local so unused helper returns disappear. Tags use one private packed word. */
++#define X86_SIM_L_LOCAL_REG_FIELD(REG, NAME) union x86_sim_gpr NAME;
++struct x86_sim_local_gpr_cell { union x86_sim_gpr value; };
++union x86_sim_local_register_cells {
++    struct { X86_SIM_L_FOR_EACH_GPR(X86_SIM_L_LOCAL_REG_FIELD) };
++    struct x86_sim_local_gpr_cell gpr_cells[KPROG_X86_GPR_COUNT];
++};
++#define X86_SIM_L_DECLARE_REGISTER_STORAGE() \
++    volatile union x86_sim_local_register_cells __x86_local_gprs; \
++    union x86_sim_gpr __x86_local_rax; \
++    __u64 __x86_local_reg_tags=0
++#define X86_SIM_L_REG_TAG_GET(N) X86_SIM_L_NIBBLE_GET(__x86_local_reg_tags, (N))
++#define X86_SIM_L_REG_TAG_SET(N, T) X86_SIM_L_NIBBLE_SET(__x86_local_reg_tags, (N), (T))
++#else
++#define X86_SIM_L_DECLARE_REGISTER_STORAGE() union x86_sim_register_cells __x86_local_gprs
++#define X86_SIM_L_REG_TAG_GET(N) (__x86_gpr_cells[(N)].tag)
++#define X86_SIM_L_REG_TAG_SET(N, T) do { __x86_gpr_cells[(N)].tag=(T); } while (0)
++#endif
++
+ #define X86_SIM_L_DECLARE_REG(REG, NAME) \
+     __x86_##NAME.ptr = (REG) == X86_RSP ? (void *)0 : (void *)X86_SIM_L_UNSPECIFIED(); \
+     X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(REG), X86_SIM_TAG_SCALAR);
+@@ -391,7 +411,11 @@ struct x86_sim_state {
+ #define X86_SIM_L_REGISTER_STORAGE __x86_local_gprs
+ #endif
+ #define __x86_gpr_cells (X86_SIM_L_REGISTER_STORAGE.gpr_cells)
++#ifdef X86_SIM_L_COMPACT_REGISTERS
++#define __x86_rax (__x86_local_rax)
++#else
+ #define __x86_rax (X86_SIM_L_REGISTER_STORAGE.rax)
++#endif
+ #define __x86_rcx (X86_SIM_L_REGISTER_STORAGE.rcx)
+ #define __x86_rdx (X86_SIM_L_REGISTER_STORAGE.rdx)
+ #define __x86_rbx (X86_SIM_L_REGISTER_STORAGE.rbx)
+@@ -447,7 +471,7 @@ struct x86_sim_state {
+ #define X86_SIM_L_UNSPECIFIED() NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_UNSPECIFIED)
+ 
+ #define X86_SIM_L_DECLARE_STATE()                                           \
+-    union x86_sim_register_cells __x86_local_gprs; \
++    X86_SIM_L_DECLARE_REGISTER_STORAGE(); \
+ 	X86_SIM_L_DECLARE_STACK_VALUES();                                  \
+ 	__u8 __x86_sim_is_xdp = 0;                 \
+ 	void *__x86_sim_helper_ctx = (void *)0;                            \
+@@ -475,9 +499,18 @@ struct x86_sim_state {
+ 
+ /* Check the full operand before narrowing to the generated byte index:
+  * negative values and e.g. 0x100000008 must not alias a valid register. */
++#ifdef X86_SIM_L_COMPACT_REGISTERS
++#define X86_SIM_L_CELL_READ(N) ((N)==X86_RAX ? __x86_rax.ptr : __x86_gpr_cells[(N)].value.ptr)
++#define X86_SIM_L_CELL_WRITE(N, P) \
++    do { if ((N)==X86_RAX) __x86_rax.ptr=(P); else __x86_gpr_cells[(N)].value.ptr=(P); } while (0)
++#else
++#define X86_SIM_L_CELL_READ(N) (__x86_gpr_cells[(N)].value.ptr)
++#define X86_SIM_L_CELL_WRITE(N, P) do { __x86_gpr_cells[(N)].value.ptr=(P); } while (0)
++#endif
++
+ #define X86_SIM_L_REG_VALUE(REG) \
+     ((__u64)(REG) < KPROG_X86_GPR_COUNT \
+-        ? __x86_gpr_cells[KPROG_X86_GPR_CELL(REG)].value.ptr : (void *)0)
++        ? X86_SIM_L_CELL_READ(KPROG_X86_GPR_CELL(REG)) : (void *)0)
+ 
+ /* Numeric entry address is distinct from the private arena's offset zero.
+  * Both BPF and host use the existing explicit ABI2 entry input. Routing
+@@ -623,7 +656,7 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
+ #define X86_SIM_L_STORE_REG_CELL(REG, POINTER, TAG) \
+     do { const __u64 __x86_store_reg = (REG); \
+          if (__x86_store_reg < KPROG_X86_GPR_COUNT) { \
+-             __x86_gpr_cells[KPROG_X86_GPR_CELL(__x86_store_reg)].value.ptr = (POINTER); \
++             X86_SIM_L_CELL_WRITE(KPROG_X86_GPR_CELL(__x86_store_reg), (POINTER)); \
+              X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(__x86_store_reg), (TAG)); \
+          } \
+     } while (0)
