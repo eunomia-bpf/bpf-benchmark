@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CntReductionSite
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Uaddlv.ReductionSite
 
 abbrev site := Arm64Cnt.ReductionSite.site
@@ -84,3 +86,5 @@ theorem retained (upper : Bool) (le : CC.TempEnv) (value : CC.Val) (id : CC.Iden
   Arm64Cnt.ReductionSite.retained upper le value id different
 
 end KProgFormal.ClightRefinement.Arm64Uaddlv.ReductionSite
+
+end

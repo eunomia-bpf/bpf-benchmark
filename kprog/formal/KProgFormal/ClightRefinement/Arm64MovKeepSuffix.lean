@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MovImmediateSuffix
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MovKeep
 
 open Arm64NumericProgram
@@ -459,3 +461,5 @@ theorem zr_writer_call (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
   simpa only [CC.callCont] using (enter.trans read).trans finish
 
 end KProgFormal.ClightRefinement.Arm64MovKeep
+
+end

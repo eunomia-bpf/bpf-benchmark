@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64ReadNone
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MovImmediate.Suffix
 
 open Arm64NumericProgram
@@ -273,3 +275,5 @@ theorem scalar_zr {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
   exact (call.trans write).trans (after_writer e (writerTemps le value) before)
 
 end KProgFormal.ClightRefinement.Arm64MovImmediate.Suffix
+
+end

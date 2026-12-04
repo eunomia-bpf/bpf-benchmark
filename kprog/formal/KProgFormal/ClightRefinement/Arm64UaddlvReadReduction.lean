@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64UaddlvReductionNative
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Uaddlv.ReadReduction
 
 def temps (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs)
@@ -72,3 +74,5 @@ theorem opcode (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integer
     (by cases upper <;> decide +kernel) (by cases upper <;> decide +kernel)
 
 end KProgFormal.ClightRefinement.Arm64Uaddlv.ReadReduction
+
+end

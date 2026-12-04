@@ -82,7 +82,7 @@ private theorem address_eval (before memory : CC.Mem) (le : CC.TempEnv)
   by_cases zero : i.val = 0
   · simp only [address, zero, ite_true, CC.doEvalExpr, CC.doEvalLvalue,
       CC.lvalOfVar, (locals i).binding]
-    have ty : localType (row i) = CC.tarray (CC.tvolatile CC.tulong) 1 := by
+    have ty : localType (row i) = CC.tarray CC.tulong 1 := by
       simp only [row, zero, ite_true]
       rfl
     simp only [ty, CC.doDerefLoc, CC.accessMode]
@@ -96,7 +96,7 @@ or independent block-disjointness premise is supplied. -/
 theorem local_bindings (before : CC.Mem) : Nonempty (Locals before) :=
   ⟨fun i => Classical.choice (X86ProducerHeaderLocals.source_local ge.genv_cenv before (row i))⟩
 
-/-- Each genuine volatile tag-word/null-pointer store is constructed from the same
+/-- Each genuine tag-word/null-pointer store is constructed from the same
 allocated local rights, with exact readback, name-derived other-ghost frame,
 all other blocks, caller frame, permissions and frontier. -/
 theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : CC.Stmt)
@@ -131,20 +131,45 @@ theorem write (before memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (rest : C
   have assigned : CC.Step2 ge
       (.State producer (assignment i) (.Kseq rest k) (allocation ge.genv_cenv before).1 le memory) CC.E0
       (.State producer .Sskip (.Kseq rest k) (allocation ge.genv_cenv before).1 le after) := by
-    unfold assignment
-    apply CC.Step.builtin (vargs := [.Vptr (locals i).block 0, .Vlong 0]) (vres := .Vundef)
-    · apply CC.doEvalExprlist_sound
-      simp only [CC.doEvalExprlist, address_eval before memory le locals i, CC.doEvalExpr]
-      have addressType : CC.typeof (address i) = CC.tptr (storeType i) := by
-        unfold address
-        split <;> rfl
-      have ty : ∀ i : Fin 7, CC.Cop.semCast (.Vint 0) CC.tint (storeType i) memory = some (.Vlong 0) := by
-        intro j
-        by_cases zero : j.val = 0 <;> simp only [storeType, zero, ite_true, ite_false] <;> rfl
-      rw [addressType]
-      simp only [CC.typeof, ty]
-      rfl
-    · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _ (.nonvol _ _ _ _ _ _ (nonvolatile _) stored)
+    by_cases zero : i.val = 0
+    · have index : i = 0 := Fin.ext zero
+      subst i
+      apply CC.doStep_sound
+      have bound := (locals 0).binding
+      change (allocation ge.genv_cenv before).1.get X86_program_profile_bpf.___x86_stack_value_tagw =
+        some ((locals 0).block,CC.tarray CC.tulong 1) at bound
+      change CC.doStep ge (.State producer
+        (.Sassign (.Ederef (.Ebinop .Oadd
+          (.Evar X86_program_profile_bpf.___x86_stack_value_tagw (CC.tarray CC.tulong 1))
+          (.Econst_int 0 CC.tint) (CC.tptr CC.tulong)) CC.tulong)
+          (.Econst_int 0 CC.tint)) (.Kseq rest k) (allocation ge.genv_cenv before).1 le memory) = _
+      simp only [CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,bound,
+        CC.doDerefLoc,CC.doAssignLoc,CC.accessMode,CC.typeof,CC.Cop.semBinaryOperation,
+        CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
+        CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntLong,CC.tarray,CC.tulong,
+        CC.tint,CC.tptr,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Mem.storev,
+        CC.sizeof,CC.Archi.ptr64,ite_true,ite_false]
+      change (match CC.Mem.store .Mint64 memory (locals 0).block 0 (.Vlong 0) with
+        | some m => some (CC.E0,CC.State.State producer .Sskip (.Kseq rest k)
+            (allocation ge.genv_cenv before).1 le m)
+        | none => none) = _
+      simp only [chunk,value] at stored
+      rw [stored]
+    ·
+      simp only [assignment,zero,ite_false]
+      apply CC.Step.builtin (vargs := [.Vptr (locals i).block 0, .Vlong 0]) (vres := .Vundef)
+      · apply CC.doEvalExprlist_sound
+        simp only [CC.doEvalExprlist, address_eval before memory le locals i, CC.doEvalExpr]
+        have addressType : CC.typeof (address i) = CC.tptr (storeType i) := by
+          unfold address
+          split <;> rfl
+        have ty : ∀ i : Fin 7, CC.Cop.semCast (.Vint 0) CC.tint (storeType i) memory = some (.Vlong 0) := by
+          intro j
+          by_cases zero : j.val = 0 <;> simp only [storeType, zero, ite_true, ite_false] <;> rfl
+        rw [addressType]
+        simp only [CC.typeof, ty]
+        rfl
+      · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _ (.nonvol _ _ _ _ _ _ (nonvolatile _) stored)
   refine ⟨after, ?_, stored, ?_, ?_, ?_, FrameBelow.store (locals i).fresh stored,
     CC.Mem.store_access stored, CC.Mem.store_nextblock stored⟩
   · exact .step _ _ _ _ _ _ (CC.doStep_sound ge _ _ _ rfl)
