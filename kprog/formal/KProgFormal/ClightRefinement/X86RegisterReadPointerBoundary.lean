@@ -35,7 +35,7 @@ theorem qword_prefix (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
   apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState, CC.doStep, tests, prepared,
-      X86_program_profile_bpf.s_x86_sim_inline_read_reg_5,
+      X86_program_profile_bpf.s_x86_sim_inline_read_reg_4,
       CC.doEvalExpr, CC.typeof, width, X86ShiftLeft.argument, X86.Size.bytes, X86.Size.mask,
       CC.PTree.gss, CC.PTree.gso, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
       CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,

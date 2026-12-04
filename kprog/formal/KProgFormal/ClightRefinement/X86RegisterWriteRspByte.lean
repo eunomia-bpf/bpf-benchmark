@@ -10,17 +10,17 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
 private noncomputable def materialize : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 with | .Ssequence first _ => first | _ => .Sskip))
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with | .Ssequence first _ => first | _ => .Sskip))
 noncomputable def afterMaterialize : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 with | .Ssequence _ rest => rest | _ => .Sskip))
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with | .Ssequence _ rest => rest | _ => .Sskip))
 
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 = .Ssequence materialize afterMaterialize := rfl
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 = .Ssequence materialize afterMaterialize := rfl
 
 noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)
     (value nativeBase : BitVec 64) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'163 (.Vlong value)).set
-    X86_program_profile_bpf._t'164 (.Vptr baseBlock baseOffset)).set
-    X86_program_profile_bpf._t'165 (.Vlong nativeBase)
+  ((le.set X86_program_profile_bpf._t'161 (.Vlong value)).set
+    X86_program_profile_bpf._t'162 (.Vptr baseBlock baseOffset)).set
+    X86_program_profile_bpf._t'163 (.Vlong nativeBase)
 
 /-- The real byte writer first materializes its RSP local using the
 actual native-base header and word. No tag restriction is needed for this
@@ -41,7 +41,7 @@ theorem run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       some (.Vlong nativeBase))
     (stored : CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value + nativeBase)) = some after) :
     InternalRun ge 13
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 k e le memory)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le memory)
       (.State function afterMaterialize k e
         (temps le baseBlock baseOffset value nativeBase) after) := by
   have localAddress : CC.lvalOfVar ge e X86_program_profile_bpf.___x86_wr_cell__2

@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerFlags
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 def vectorTypeFor (tag : CC.Ident) : CC.Ty := .Tstruct tag CC.noattr
@@ -474,3 +476,5 @@ theorem lr_and_first_vector (m before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
   exact ⟨block, ready, binding, lrRun.trans call, read, others, frame, finalAccess, next⟩
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end
