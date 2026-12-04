@@ -1,0 +1,127 @@
+{
+  "lake": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 244.48,
+    "peak_pss_kib": 7870984,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "2816b6fc982d23a521f3f42166d8c1c8c9a483d1"
+  },
+  "reductions": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CntHigh",
+      "KProgFormal.ClightRefinement.Arm64UaddlvHigh",
+      "KProgFormal.ClightRefinement.Arm64CntVectorWrite"
+    ],
+    "exit": 0,
+    "seconds": 13.64,
+    "peak_pss_kib": 2289942,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "55bc38d885e4886b2f37e2e9e3cc84048c07000e"
+  },
+  "witnesses": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal79/Query.lean"
+    ],
+    "exit": 1,
+    "seconds": 1.61,
+    "peak_pss_kib": 831447,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "2816b6fc982d23a521f3f42166d8c1c8c9a483d1"
+  },
+  "scalar": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64AddImmediate",
+      "KProgFormal.ClightRefinement.Arm64MovImmediateLinkedRead",
+      "KProgFormal.ClightRefinement.Arm64MovImmediateOrdinaryCall"
+    ],
+    "exit": 0,
+    "seconds": 7.64,
+    "peak_pss_kib": 2545919,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "ce1460a9f173d59fb3c9fd8fe2185ed19a68712c"
+  },
+  "caller-producer": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVPrefix",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerOperandGuard",
+      "KProgFormal.ClightRefinement.X86ProducerPushBody",
+      "KProgFormal.ClightRefinement.X86ProducerSubTemporaries",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedABIBase",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHelperEntry",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedHelperSetup",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkedStackHelperEntry",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerWidthPrefix"
+    ],
+    "exit": 1,
+    "seconds": 161.67,
+    "peak_pss_kib": 7852186,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "54a1460a205c2867860ed38dd869ffb4168b78a0"
+  },
+  "check": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 126.11,
+    "peak_pss_kib": 7874585,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "0a8a2de82dd8a611dbafece6fdddde0a53c17592"
+  }
+}
