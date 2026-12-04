@@ -1,0 +1,254 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "candidate": "b5cb7348cb",
+    "placement": "after helper",
+    "frame_bytes": 672,
+    "deepest_slots": [
+      {
+        "pre_id": 513,
+        "post_id": 81,
+        "size": 4,
+        "offset": -672,
+        "kind": "spill-slot",
+        "references": [
+          {
+            "machine": "STW32 killed $w2, %stack.513, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.506, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.481, 0",
+              "$w3 = LDW32 %stack.507, 0",
+              "$w2 = LDW32 %stack.482, 0",
+              "STW32 killed $w2, %stack.513, 0",
+              "$w2 = LDW32 %stack.483, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w2, %stack.513, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.506, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.481, 0",
+              "$w3 = LDW32 %stack.507, 0",
+              "$w2 = LDW32 %stack.482, 0",
+              "STW32 killed $w2, %stack.513, 0",
+              "$w2 = LDW32 %stack.483, 0"
+            ]
+          },
+          {
+            "machine": "$w1 = LDW32 %stack.513, 0, debug-location !404318",
+            "origin": [
+              {
+                "line": 18163,
+                "pc": "0x1444",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "$r2 = LDD %stack.1, 0, debug-location !404318 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !386243)",
+              "$r3 = LD_imm64 -4026531841, debug-location !404318",
+              "$r2 = AND_rr killed $r2, killed $r3, debug-location !404318",
+              "STD killed $r2, %stack.1, 0, debug-location !404318 :: (volatile store (s64) into %ir.1, !tbaa !386243)",
+              "$w1 = LDW32 %stack.513, 0, debug-location !404318",
+              "JNE_ri_32 killed $w1, 0, %bb.35872, debug-location !404318"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "candidate": "b5cb7348cb",
+    "placement": "after helper",
+    "frame_bytes": 680,
+    "deepest_slots": [
+      {
+        "pre_id": 519,
+        "post_id": 82,
+        "size": 4,
+        "offset": -680,
+        "kind": "spill-slot",
+        "references": [
+          {
+            "machine": "STW32 killed $w2, %stack.519, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.513, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.488, 0",
+              "$w3 = LDW32 %stack.514, 0",
+              "$w2 = LDW32 %stack.489, 0",
+              "STW32 killed $w2, %stack.519, 0",
+              "$w2 = LDW32 %stack.490, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w2, %stack.519, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.513, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.488, 0",
+              "$w3 = LDW32 %stack.514, 0",
+              "$w2 = LDW32 %stack.489, 0",
+              "STW32 killed $w2, %stack.519, 0",
+              "$w2 = LDW32 %stack.490, 0"
+            ]
+          },
+          {
+            "machine": "$w1 = LDW32 %stack.519, 0, debug-location !408056",
+            "origin": [
+              {
+                "line": 18488,
+                "pc": "0x1494",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "$r2 = LDD %stack.1, 0, debug-location !408056 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !389851)",
+              "$r3 = LD_imm64 -4026531841, debug-location !408056",
+              "$r2 = AND_rr killed $r2, killed $r3, debug-location !408056",
+              "STD killed $r2, %stack.1, 0, debug-location !408056 :: (volatile store (s64) into %ir.1, !tbaa !389851)",
+              "$w1 = LDW32 %stack.519, 0, debug-location !408056",
+              "JNE_ri_32 killed $w1, 0, %bb.35887, debug-location !408056"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "candidate": "efcecae97e",
+    "placement": "within helper",
+    "frame_bytes": 672,
+    "deepest_slots": [
+      {
+        "pre_id": 513,
+        "post_id": 81,
+        "size": 4,
+        "offset": -672,
+        "kind": "spill-slot",
+        "references": [
+          {
+            "machine": "STW32 killed $w2, %stack.513, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.506, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.481, 0",
+              "$w3 = LDW32 %stack.507, 0",
+              "$w2 = LDW32 %stack.482, 0",
+              "STW32 killed $w2, %stack.513, 0",
+              "$w2 = LDW32 %stack.483, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w2, %stack.513, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.506, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.481, 0",
+              "$w3 = LDW32 %stack.507, 0",
+              "$w2 = LDW32 %stack.482, 0",
+              "STW32 killed $w2, %stack.513, 0",
+              "$w2 = LDW32 %stack.483, 0"
+            ]
+          },
+          {
+            "machine": "$w1 = LDW32 %stack.513, 0, debug-location !404304",
+            "origin": [
+              {
+                "line": 18051,
+                "pc": "0x1444",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "$r2 = LDD %stack.1, 0, debug-location !404304 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !386243)",
+              "$r3 = LD_imm64 -4026531841, debug-location !404304",
+              "$r2 = AND_rr killed $r2, killed $r3, debug-location !404304",
+              "STD killed $r2, %stack.1, 0, debug-location !404304 :: (volatile store (s64) into %ir.1, !tbaa !386243)",
+              "$w1 = LDW32 %stack.513, 0, debug-location !404304",
+              "JNE_ri_32 killed $w1, 0, %bb.35872, debug-location !404304"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "candidate": "efcecae97e",
+    "placement": "within helper",
+    "frame_bytes": 680,
+    "deepest_slots": [
+      {
+        "pre_id": 519,
+        "post_id": 82,
+        "size": 4,
+        "offset": -680,
+        "kind": "spill-slot",
+        "references": [
+          {
+            "machine": "STW32 killed $w2, %stack.519, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.513, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.488, 0",
+              "$w3 = LDW32 %stack.514, 0",
+              "$w2 = LDW32 %stack.489, 0",
+              "STW32 killed $w2, %stack.519, 0",
+              "$w2 = LDW32 %stack.490, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w2, %stack.519, 0",
+            "origin": [],
+            "context": [
+              "STW32 killed $w1, %stack.513, 0",
+              "$w1 = COPY killed $w6",
+              "$w6 = LDW32 %stack.488, 0",
+              "$w3 = LDW32 %stack.514, 0",
+              "$w2 = LDW32 %stack.489, 0",
+              "STW32 killed $w2, %stack.519, 0",
+              "$w2 = LDW32 %stack.490, 0"
+            ]
+          },
+          {
+            "machine": "$w1 = LDW32 %stack.519, 0, debug-location !408042",
+            "origin": [
+              {
+                "line": 18376,
+                "pc": "0x1494",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "$r2 = LDD %stack.1, 0, debug-location !408042 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !389851)",
+              "$r3 = LD_imm64 -4026531841, debug-location !408042",
+              "$r2 = AND_rr killed $r2, killed $r3, debug-location !408042",
+              "STD killed $r2, %stack.1, 0, debug-location !408042 :: (volatile store (s64) into %ir.1, !tbaa !389851)",
+              "$w1 = LDW32 %stack.519, 0, debug-location !408042",
+              "JNE_ri_32 killed $w1, 0, %bb.35887, debug-location !408042"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

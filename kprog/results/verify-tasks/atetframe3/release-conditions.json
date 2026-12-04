@@ -1,0 +1,162 @@
+{
+  "conditions": [
+    {
+      "request": "post-JJoagQ",
+      "target_block": 35861,
+      "reaching_stores": 232,
+      "definitions": {
+        "$w1 = MOV_ri_32 1": 184,
+        "$w1 = MOV_ri_32 0": 48
+      }
+    },
+    {
+      "request": "post-JJoagQ",
+      "target_block": 35862,
+      "reaching_stores": 232,
+      "definitions": {
+        "$w1 = MOV_ri_32 1": 184,
+        "$w1 = MOV_ri_32 0": 48
+      }
+    },
+    {
+      "request": "post-BZEDvA",
+      "target_block": 35876,
+      "reaching_stores": 232,
+      "definitions": {
+        "$w1 = MOV_ri_32 1": 184,
+        "$w1 = MOV_ri_32 0": 48
+      }
+    },
+    {
+      "request": "post-BZEDvA",
+      "target_block": 35877,
+      "reaching_stores": 232,
+      "definitions": {
+        "$w1 = MOV_ri_32 1": 184,
+        "$w1 = MOV_ri_32 0": 48
+      }
+    }
+  ],
+  "source_SP": [
+    {
+      "value": "%81360",
+      "definition": "add i64 %.103737756.fr, -48, !dbg !393890",
+      "C_line": 17909,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X30, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_PRE), 18446744073709551568ULL);"
+    },
+    {
+      "value": "%.103737756.fr",
+      "definition": "freeze i64 %.103737756, !dbg !393890",
+      "C_line": 17909,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X30, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_PRE), 18446744073709551568ULL);"
+    },
+    {
+      "value": "%.103737756",
+      "definition": "phi i64 [ %7757, %.critedge833592 ], [ %36391, %.critedge834921 ], [ %54411, %.thread848602 ], [ %54411, %.thread848618 ], [ %54411, %55396 ], [ %54411, %55393 ], [ %54411, %.thread848602.thread ], !dbg !386460",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%7757",
+      "definition": "add i64 %.4737657, -16, !dbg !388485",
+      "C_line": 5107,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X30, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_PRE), 18446744073709551600ULL);"
+    },
+    {
+      "value": "%36391",
+      "definition": "add i64 %.4737657, -32, !dbg !393384",
+      "C_line": 9674,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 32ULL);"
+    },
+    {
+      "value": "%54411",
+      "definition": "add i64 %.4737657, -16, !dbg !387574",
+      "C_line": 11317,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X30, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_PRE), 18446744073709551600ULL);"
+    },
+    {
+      "value": "%.4737657",
+      "definition": "phi i64 [ %.14737667, %.thread844684 ], [ -112, %.preheader872455 ], !dbg !386460",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%.14737667",
+      "definition": "phi i64 [ %.13737666845134, %2482 ], [ %.4737657, %2470 ], [ %.4737657, %1913 ], [ %.4737657, %1901 ], [ %.4737657, %1919 ], [ %.4737657, %1848 ], [ %.4737657, %1853 ], [ %.4737657, %.thread844606 ], [ %.4737657, %1924 ], [ %.4737657, %1939 ], [ %.4737657, %1940 ], [ %.4737657, %2458 ], !dbg !386460",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%.13737666845134",
+      "definition": "phi i64 [ %.13737666, %2478 ], [ %.13737666, %2475 ], [ %.13737666.ph, %.thread845075 ], [ %.13737666.ph877141, %.thread877156 ]",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%.13737666",
+      "definition": "phi i64 [ %10946, %12533 ], [ %10946, %12533 ], [ %55671, %57258 ], !dbg !386460",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%.13737666.ph",
+      "definition": "phi i64 [ %.4737657, %61377 ], [ %.4737657, %59698 ], [ %.4737657, %63049 ], [ %.4737657, %52731 ], [ %.4737657, %51052 ], [ %.4737657, %54403 ], [ %.4737657, %46937 ], [ %.4737657, %45257 ], [ %47027, %48614 ], [ %.4737657, %10414 ], [ %.4737657, %16652 ], [ %.4737657, %14973 ], [ %.4737657, %18324 ], [ %.4737657, %10414 ], [ %.4737657, %2455 ], [ %.7737660, %1941 ]",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%.13737666.ph877141",
+      "definition": "phi i64 [ %39397, %40983 ], [ %37519, %39106 ], [ %41232, %42818 ]",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%10946",
+      "definition": "add i64 %.26737679.fr, 16, !dbg !389171",
+      "C_line": 6039,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);"
+    },
+    {
+      "value": "%55671",
+      "definition": "add i64 %.83737736878162.fr, 16, !dbg !395171",
+      "C_line": 12041,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);"
+    },
+    {
+      "value": "%47027",
+      "definition": "add i64 %.68737721.fr, 16, !dbg !394407",
+      "C_line": 10852,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X30, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);"
+    },
+    {
+      "value": "%.7737660",
+      "definition": "phi i64 [ %30707, %32293 ], [ %.4737657, %23694 ], [ %.4737657, %36387 ], [ %.4737657, %34336 ], [ %.4737657, %25680 ], [ %.4737657, %29663 ], [ %.4737657, %27669 ], !dbg !386460",
+      "C_line": 0,
+      "C": ""
+    },
+    {
+      "value": "%39397",
+      "definition": "add i64 %.103737756.fr, 32, !dbg !393970",
+      "C_line": 10308,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 32ULL);"
+    },
+    {
+      "value": "%37519",
+      "definition": "add i64 %.56737709.fr, 32, !dbg !393735",
+      "C_line": 10018,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 32ULL);"
+    },
+    {
+      "value": "%41232",
+      "definition": "add i64 %.123737776.fr, 32, !dbg !394135",
+      "C_line": 10424,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 32ULL);"
+    },
+    {
+      "value": "%.26737679.fr",
+      "definition": "freeze i64 %.26737679, !dbg !389171",
+      "C_line": 6039,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);"
+    }
+  ]
+}
