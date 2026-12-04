@@ -1,0 +1,15 @@
+
+/workspaces/kprog-raw/arange23/gen2/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <tracepoint__module__module_load>:
+    29a8:      	add	x12, x25, #0x20
+    29ac:      	tbz	x12, #0x3f, 0x29dc <tracepoint__module__module_load+0x29dc>
+    29b0:      	ldr	x8, [x12]
+    29b4:      	ldr	x12, [x12, #0x8]
+    29b8:      	b	0x29e4 <tracepoint__module__module_load+0x29e4>
+    29bc:      	cmp	x25, x8
+    29c0:      	b.ne	0xe60 <tracepoint__module__module_load+0xe60>
+    29c4:      	cmp	x9, x11
+    29c8:      	b.eq	0xe60 <tracepoint__module__module_load+0xe60>
