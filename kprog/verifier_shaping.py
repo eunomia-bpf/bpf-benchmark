@@ -1068,6 +1068,42 @@ def x86_affine_ranges(text, bodies, *, isa):
             if stop < 0: stop = len(text)
             section = text[begin:stop]
             text = text[:begin] + section.replace(operation, replacement, 1) + text[stop:]
+    # (a | b) >> 32 == 0 is exactly a <= UINT32_MAX && b <= UINT32_MAX.
+    # Keep the two facts on their original registers across a low-word read.
+    for body in bodies:
+        for move, combine, shift, branch in zip(body, body[1:], body[2:], body[3:]):
+            if ([i.mnemonic for i in (move, combine, shift, branch)] !=
+                    ['mov', 'or', 'shr', 'je'] or
+                    any(i.addr in incoming for i in (combine, shift, branch)) or
+                    any(len(i.operands) != 2 for i in (move, combine, shift))):
+                continue
+            scratch = isa.reg_info(move.operands[0])
+            left = isa.reg_info(move.operands[1])
+            right = isa.reg_info(combine.operands[1])
+            if (scratch is None or left is None or right is None or
+                    any(r[1:] != (64, 0) for r in (scratch, left, right)) or
+                    scratch[0] in {left[0], right[0]} or
+                    isa.reg_info(combine.operands[0]) != scratch or
+                    isa.reg_info(shift.operands[0]) != scratch or
+                    not isa.is_int(shift.operands[1]) or
+                    isa.parse_int(shift.operands[1]) != 32):
+                continue
+            target = (branch.reloc_target if branch.reloc_target is not None
+                      else isa.branch_target(branch.operands[0]))
+            pattern = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\(X86_CC_E, '
+                       rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
+            replacement = '\n'.join([
+                '\t{',
+                f'\t\t__u64 __x86_left = X86_SIM_L_READ_REG({left[0]});',
+                f'\t\t__u64 __x86_right = X86_SIM_L_READ_REG({right[0]});',
+                '\t\tif (__x86_left <= 4294967295ULL) {',
+                '\t\t\tasm volatile("" : : "r"(__x86_left));',
+                f'\t\t\tif (__x86_right <= 4294967295ULL) goto x86_l_{target:x};',
+                '\t\t}',
+                '\t}',
+            ])
+            text = re.sub(pattern, lambda match: replacement, text)
+
     return text
 
 
