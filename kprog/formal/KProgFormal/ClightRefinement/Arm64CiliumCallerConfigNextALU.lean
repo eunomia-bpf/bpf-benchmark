@@ -26,7 +26,7 @@ private noncomputable def parts : Parts := by
       let node <- Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual label34 ALU source changed"
       pure node.getAppArgs
-    let mut rest <- Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1521)) none
+    let mut rest <- Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1512)) none
     let mut fields : Array Lean.Expr := #[]
     for _ in [:6] do
       let row <- peel rest ``CC.Stmt.Ssequence 2
@@ -56,7 +56,7 @@ noncomputable def operation : CC.Stmt := by run_tac cache (← `(parts.op))
 noncomputable def tag : CC.Stmt := by run_tac cache (← `(parts.tag))
 noncomputable def tests : CC.Stmt := by run_tac cache (← `(parts.tests))
 
-theorem source : s_trusted_arm64_arm64_sim_xdp_1521 =
+theorem source : s_trusted_arm64_arm64_sim_xdp_1512 =
     .Ssequence width (.Ssequence lhs (.Ssequence rhs
       (.Ssequence operation (.Ssequence tag (.Ssequence aluLoop tests))))) := rfl
 
