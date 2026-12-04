@@ -1,0 +1,53 @@
+{
+  "source_commit": "2dead7e560d736fff96c67e1034448ea1524f08e",
+  "verify_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "log": "/workspaces/kprog-raw/xtetfilter3/verdicts-0/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "loop_comparisons": 39,
+  "first_loop_comparisons": [
+    {
+      "B": 30655,
+      "bound": "scalar(id=234,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=12,var_off=(0x0; 0xc))",
+      "induction": "4"
+    },
+    {
+      "B": 30655,
+      "bound": "4",
+      "induction": "8"
+    }
+  ],
+  "last_loop_comparisons": [
+    {
+      "B": 30655,
+      "bound": "4",
+      "induction": "152"
+    },
+    {
+      "B": 30655,
+      "bound": "4",
+      "induction": "156"
+    }
+  ],
+  "refusal_tail": [
+    "33436: (18) r1 = 0xffff8f30859cf130   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280)",
+    "33438: (07) r1 += 280                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)",
+    "33439: (b7) r2 = -64                  ; R2=-64",
+    "33440: (0f) r1 += r2                  ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=216) R2=-64",
+    "33441: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()",
+    "33442: (79) r4 = *(u64 *)(r10 -24)    ; R4=0x9999000000000000 R10=fp0 fp-24=0x9999000000000000",
+    "33443: (18) r2 = 0xf00000000000       ; R2=0xf00000000000",
+    "33445: (5f) r4 &= r2                  ; R2=0xf00000000000 R4=0",
+    "33446: (b7) r2 = 0                    ; R2=0",
+    "33447: (b4) w3 = 0                    ; R3=0",
+    "33448: (15) if r4 == 0x0 goto pc+11   ; R4=0",
+    "33460: (16) if w3 == 0x0 goto pc+4    ; R3=0",
+    "33465: (b4) w4 = 0                    ; R4=0",
+    "33466: (bf) r2 = r1                   ; R1=scalar(id=175368) R2=scalar(id=175368)",
+    "33467: (54) w4 &= 255                 ; R4=0",
+    "33468: (56) if w4 != 0x4 goto pc+5    ; R4=0",
+    "33474: (18) r1 = 0xffff8f30838bf400   ; R1=map_ptr(map=execve_map,ks=4,vs=896)",
+    "33476: (85) call bpf_map_lookup_elem#1",
+    "R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_"
+  ],
+  "processed_instructions": 1643608,
+  "stack_bytes": 496
+}

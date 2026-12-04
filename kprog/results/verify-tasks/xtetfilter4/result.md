@@ -1,0 +1,9 @@
+Completed the assigned candidate generation/comparison/first-load step using retained predecessor output. Tetragon named cohort: accepted 0/8 before, 0/8 after; eight indexed refusals; one shared B/context key and one prior first load, with seven reused verdicts. This continuation performed zero generation and zero loads.
+
+Production candidate 2dead7e560d736fff96c67e1034448ea1524f08e (28 lines in kprog/verifier_shaping.py) remains unlanded. The worktree was saved to /workspaces/kprog-raw/worktrees-saved/kprog-xtetfilter3-20261204T191321Z/ and removed.
+
+Exact next step: in a new task worktree, trace the loop bound loaded at B30653 from fp-440, its native RCX/R13 producers at P0x16b1..16fc and restoration at P0x1d1c, and RBX's induction at P0x1d30..1d3b. Implement a semantics-preserving lowering that retains their loop relation. The ordered-equality candidate alone still permits abstract bound 4 / induction 156, and the saved-pointer reload at simulated stack offset 216 is scalar at B33441. Generate only these eight still-refused requests, compare each new B with the retained candidate objects, claim and load changed B once, and land on named-cohort gain.
+
+Start files: saved candidate patch; kprog/verifier_shaping.py; /workspaces/kprog-raw/xtetfilter3/{requests.tsv,validate.py,validation.json,source.json,continuation-evidence.json,gen/}; /workspaces/kprog-raw/xtetfilter1/{P-proof.dis,P-filter.dis,render-audit.py,loop-audit.py,loop-bound-stores.txt,loop-branches.txt}. The candidate disassembly is /var/tmp/kprog-tmp/xtetfilter3/audit/B-lines.dis (scratch); the retained regular proof object is gen/*-post-13aOPX/trusted_x86.proof.o on the PVC.
+
+Blocker: the loop relation still loses the pointer type under the standard checker. No resource or transport blocker remains. No background jobs/PIDs remain; no expected finish time is pending.
