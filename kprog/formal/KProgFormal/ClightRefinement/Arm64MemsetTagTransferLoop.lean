@@ -183,7 +183,7 @@ private theorem selector_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
     (.step safe (CC.doStep_sound _ _ _ _ (picked_step e le m k i hat)) (.refl _))
 
 private def storeTest : CC.Expr := .Etempvar Arm64Program._t'81 CC.tint
-private def storeBranch : CC.Stmt := by
+def storeBranch : CC.Stmt := by
   run_tac do
     let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(storeGuard)) none))
     unless node.isAppOfArity ``CC.Stmt.Sifthenelse 3 do throwError "tag transfer store guard changed"
