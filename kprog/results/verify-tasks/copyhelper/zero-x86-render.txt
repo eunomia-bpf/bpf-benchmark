@@ -1,0 +1,15 @@
+	{
+	if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {
+		void *__fill_destination = X86_SIM_L_READ_REG_PTR(X86_RDI);
+		__u64 __fill_value = X86_SIM_L_READ_REG(X86_RSI);
+		__u32 __fill_count = X86_SIM_L_READ_REG(X86_RDX);
+		static const __u8 __fill_zero[4096] = {0};
+		if (__fill_count)
+			bpf_probe_read_kernel(__fill_destination, __fill_count, __fill_zero);
+		X86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __fill_destination, X86_SIM_TAG_MAP_VALUE);
+		X86_SIM_L_STACK_VALUES_CALL_FRAME();
+		X86_SIM_L_HELPER_REGISTER_CLOBBERS();
+	} else {
+		X86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);
+	}
+	}

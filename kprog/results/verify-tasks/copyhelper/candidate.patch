@@ -1,0 +1,61 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 2fa99aeb82..879e2d94fc 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2210,6 +2210,7 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+     """Pass 4: retain proven small native memset counts with a numeric iterator."""
+     bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
+     calls = {}
++    scalar = x86_scalar_facts(insns, isa=isa)
+     for index, i in enumerate(insns):
+         if i.mnemonic != 'call' or i.reloc_symbol != 'memset':
+             continue
+@@ -2222,9 +2223,13 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+             '\t\tvoid *__fill_destination = X86_SIM_L_READ_REG_PTR(X86_RDI);',
+             '\t\t__u64 __fill_value = X86_SIM_L_READ_REG(X86_RSI);',
+             '\t\t__u32 __fill_count = X86_SIM_L_READ_REG(X86_RDX);',
+-            '\t\tint __fill_index;',
+-            '\t\tbpf_for(__fill_index, 0, __fill_count)',
+-            '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);',
++            *([f'\t\tstatic const __u8 __fill_zero[{max(1, bound)}] = {{0}};',
++               '\t\tif (__fill_count)',
++               '\t\t\tbpf_probe_read_kernel(__fill_destination, __fill_count, __fill_zero);']
++              if scalar(i.addr, 'X86_RSI') == (0, 0) else [
++               '\t\tint __fill_index;',
++               '\t\tbpf_for(__fill_index, 0, __fill_count)',
++               '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);']),
+             '\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __fill_destination, X86_SIM_TAG_MAP_VALUE);',
+             '\t\tX86_SIM_L_STACK_VALUES_CALL_FRAME();',
+             '\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();',
+@@ -2916,7 +2921,30 @@ class Arm64CallReturnShaping:
+         if op == "bl":
+             if insn.reloc_symbol in {"memcpy", "memset"}:
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+-                lines.append(f"\tARM64_SIM_LIBC_{insn.reloc_symbol.upper()}();")
++                if insn.reloc_symbol == "memset":
++                    # The compiler selects this representation only when native
++                    # facts prove a bounded zero fill into map storage. The
++                    # checker still checks the complete destination extent.
++                    lines.extend([
++                        '#if defined(__bpf__) || defined(__BPF__)',
++                        '\t{',
++                        '\t\t__u64 __fill_length = ARM64_SIM_L_READ_REG(ARM64_X2);',
++                        '\t\tint __fill_contract = ARM64_SIM_L_REG_TAG(ARM64_X0) == ARM64_SIM_TAG_MAP_VALUE &&',
++                        '\t\t\t(__u8)ARM64_SIM_L_READ_REG(ARM64_X1) == 0 && __fill_length <= 4096ULL;',
++                        '\t\tif (__builtin_constant_p(__fill_contract) && __fill_contract) {',
++                        '\t\t\tstatic const __u8 __fill_zero[4096] = {0};',
++                        '\t\t\tif (__fill_length)',
++                        '\t\t\t\tbpf_probe_read_kernel(ARM64_SIM_L_READ_REG_PTR(ARM64_X0), __fill_length, __fill_zero);',
++                        '\t\t\tARM64_SIM_L_MEMORY_TAG_TRANSFER((__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X0), ARM64_SIM_TAG_MAP_VALUE, 0, ARM64_SIM_TAG_SCALAR, __fill_length, 0);',
++                        '\t\t\tARM64_SIM_L_HELPER_CLOBBERS();',
++                        '\t\t} else { ARM64_SIM_LIBC_MEMSET(); }',
++                        '\t}',
++                        '#else',
++                        '\tARM64_SIM_LIBC_MEMSET();',
++                        '#endif',
++                    ])
++                else:
++                    lines.append("\tARM64_SIM_LIBC_MEMCPY();")
+                 return
+             if self.isa.is_kfunc_symbol(insn.reloc_symbol):
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")

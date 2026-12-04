@@ -1,0 +1,25 @@
+# Bounded native zero-fill lowering
+
+Production commit: `621e8be26b80ff989aacfcbd31f0cbf22eea3791`.
+Validation-scope commit: `1226d898419a38419198ef517033feaf87844136`.
+Generation used `3f7beaaf03d56c85ab8077b0a7f3726ee24dfaba`, rebased and landed by `wt.sh land copyhelper`; `landing.json` records both identities. Loads used kprog/verify commit `508fd438b146880fc4b7de0b44b8087745cb7257`.
+
+The generator lowers proven zero-valued native memset calls into reads from zeroed read-only storage. x86 retains its existing native count proof and map-destination selection. arm64 selects the helper representation only when the compiler proves a map destination, zero byte and a length at most 4096; other calls keep their native loop representation. Destination extent remains checked by the stock checker. Native return values, memory-tag effects and register clobbers are retained.
+
+Design: `kprog/docs/design.md`, validation step 2, specializes the faithful interpreter I to P, compiles B and submits B to the stock verifier. The change adds 32 production lines and removes 4; the validation-scope record adds one line. The kernel, native input P and performance setup remain at their recorded versions.
+
+| Target application | Requests | Accepted before | Accepted after | Refused after |
+| --- | ---: | ---: | ---: | ---: |
+| x86 Tracee | 8 | 0 | 1 | 7 |
+| x86 Tetragon | 2 | 0 | 0 | 2 |
+| arm64 Tracee | 23 | 0 | 0 | 23 |
+
+The separate accepted arm64 Tracee control `post-MK9IhI` remains accepted (1/1 before and after), with 4,786,880 processed instructions and a 184-byte frame. The x86 gain is `post-ByqAD8`: accepted after 4,188,008 processed instructions with a 440-byte frame. These counts cover this task's requests; application-wide counts belong to the master's census.
+
+All 34 requests generated B. The 18 analysis-limit requests in aptr8 are covered. Executable-section comparisons against retained B are recorded in the phase identity files. Every changed executable first passed the shared verdict-index lookup; index hits retained their verdicts. There were 33 actual loads: 24 arm64 and 9 x86. `post-vGBOlO` reused the equivalent B and matching loader context of `post-fg2gAp`; both records identify that retained load. Each actual load was added to the shared index.
+
+The semantic check exercised 16,392 zero-fill and retained-fill cases: bytes, untouched suffix, zero length, helper selection, memory-tag transfer and clobbers. x86 zero and nonzero selection cases are retained. Two copy counterexamples record the distinct first-zero exit and per-byte recovered-fault behavior. Their bulk-copy replacement changes bytes, so those copies retain their original operations.
+
+The remaining target verdicts are 7 auxiliary-frame refusals, 2 private-stack source-read range refusals, 2 map-offset range refusals and 21 analysis-limit refusals. `programs.tsv` gives every verdict, B index, processed count, object, log and reuse mode. `instruction-reasons.tsv` maps each refusal to the instruction evidence; `checker-evidence.tar.gz` contains the register/branch windows, source-line mappings, loader receipts, contexts and compressed checker logs. The phase identity files record load inputs and hashes, and `native-input-identities.json` records the unchanged native inputs.
+
+Start the follow-up from `result.md` and the current master. Raw inputs and generated B remain under `/workspaces/kprog-raw/copyhelper/`.
