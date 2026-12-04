@@ -1,0 +1,142 @@
+diff --git a/kprog/arm64/trusted_specializer.py b/kprog/arm64/trusted_specializer.py
+index dc0b472ef9..5bbd39936f 100644
+--- a/kprog/arm64/trusted_specializer.py
++++ b/kprog/arm64/trusted_specializer.py
+@@ -27,7 +27,7 @@ _SPEC.loader.exec_module(gen)
+ sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
+ from inline_scalar import pid_source
+ from inline_array import lookup_source, dynamic_lookup_source
+-from verifier_shaping import shape_program, arm64_masked_ranges
++from verifier_shaping import shape_program, arm64_masked_ranges, skb_scalar_read_shaping
+ 
+ def b_flags(*, sysroot=None) -> list:
+     """The B compile flags shared by generation and the checked native leg."""
+@@ -77,6 +77,8 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+     header = '#include ' + json.dumps(str(ROOT / "kprog/arm64/arm64_sim_local_bpf.h"))
+     text = text.replace('#include "../arm64_sim_local_bpf.h"',
+                         header)
++    if kind in {'tc', 'cgroup_skb'}:
++        text = skb_scalar_read_shaping(text, os.environ.get('KPROG_KERNEL_BTF', '/sys/kernel/btf/vmlinux'), arch='arm64')
+     source.write_text(text)
+     obj = output_dir / (name + ".bpf.o")
+     frontend = source.with_suffix(".frontend.bc")
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 8070d5a4c5..6d5b4aef0c 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -250,6 +250,93 @@ def fault_recovered_load(insn, indent, *, isa):
+     return None
+ 
+ 
++
++def skb_scalar_crossings(kernel_btf):
++    """Native-width reads spanning scalar BTF fields keep their physical bytes."""
++    import ctypes as c
++    from kernel_function_abi import KernelTypes, Type
++    kt = KernelTypes(kernel_btf)
++    leaves, pointers = [], []
++    def walk(identity, offset=0):
++        identity, t = kt.base(identity)
++        kind = t.info >> 24 & 31
++        size = kt.lib.btf__resolve_size(kt.btf, identity)
++        if kind in {1, 6, 19}:
++            leaves.append((offset, offset + size))
++        elif kind == 2:
++            pointers.append((offset, offset + size))
++        elif kind in {4, 5}:
++            members = (c.c_uint32 * ((t.info & 65535) * 3)).from_address(c.addressof(t) + c.sizeof(Type))
++            for n in range(t.info & 65535):
++                _, ti, bits = members[n*3:n*3+3]
++                walk(ti, offset + ((bits & 0xffffff) if t.info >> 31 else bits) // 8)
++    try:
++        identity = kt.lib.btf__find_by_name_kind(kt.btf, b'sk_buff', 4)
++        if identity < 0:
++            raise ValueError('target kernel has no sk_buff BTF')
++        walk(identity)
++        covered = {b for a, z in leaves for b in range(a, z)}
++        covered -= {b for a, z in pointers for b in range(a, z)}
++        return [(off, width) for off in sorted(covered) for width in (2, 4, 8)
++                if all(b in covered for b in range(off, off + width))
++                and not any(a <= off and off + width <= z for a, z in leaves)]
++    finally:
++        kt.close()
++
++
++def skb_scalar_read_shaping(text, kernel_btf, *, arch):
++    """Pass 2: recovered reads cross scalar fields without changing their bytes.
++
++    This is B-only; the native load, its width and its recovery entry stay intact.
++    Scalar probe output supplies no socket-pointer provenance to later helpers.
++    """
++    crossings = skb_scalar_crossings(kernel_btf)
++    lines = ['#if defined(__bpf__) || defined(__BPF__)',
++             'static __always_inline int __kprog_skb_crossing(__s64 off, __u8 width) {',
++             'switch (((__u64)off << 4) | width) {']
++    lines += [f'case {(off << 4) | width}ULL:' for off, width in crossings]
++    lines += ['return 1; default: return 0; } }']
++    if arch == 'x86':
++        name = 'X86_SIM_L_SKB_NATIVE_READ'
++        header = ROOT / 'kprog/x86/x86_sim_local_bpf.h'
++        wrapper = r"""
++#define X86_SIM_L_SKB_NATIVE_READ(BASE, OFF, WIDTH) \
++ ({ __u64 __cross_value = 0; \
++    __s64 __cross_off = (__s64)((__u64)(long)(BASE) - (__u64)(long)__x86_sim_helper_abi_base + (__u64)(OFF)); \
++    if (__x86_sim_abi_kind == KPROG_ABI_KIND_SKB && __kprog_skb_crossing(__cross_off, (WIDTH))) \
++      bpf_probe_read_kernel(&__cross_value, (WIDTH), (const __u8 *)(BASE) + (OFF)); \
++    else __cross_value = X86_SIM_L_SKB_NATIVE_READ_DIRECT(BASE, OFF, WIDTH); \
++    __cross_value; })
++"""
++    else:
++        name = 'ARM64_SIM_L_SKB_READ_INTO'
++        header = ROOT / 'kprog/arm64/arm64_sim_local_bpf.h'
++        wrapper = r"""
++#define ARM64_SIM_L_SKB_READ_INTO(OUTPUT, BASE, OFF, WIDTH) \
++ do { __s64 __cross_off; ARM64_SIM_L_SKB_OFFSET_INTO(__cross_off, (BASE), (OFF)); \
++    if (__kprog_skb_crossing(__cross_off, (WIDTH))) { \
++      void *__cross_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__cross_pointer, (BASE)); \
++      __u64 __cross_value = 0; \
++      bpf_probe_read_kernel(&__cross_value, (WIDTH), (const __u8 *)__cross_pointer + (OFF)); \
++      (OUTPUT) = __cross_value; \
++    } else ARM64_SIM_L_SKB_READ_INTO_DIRECT(OUTPUT, BASE, OFF, WIDTH); \
++ } while (0)
++"""
++    source_lines = header.read_text().splitlines()
++    starts = [n for n, line in enumerate(source_lines) if line.startswith('#define ' + name + '(')]
++    if len(starts) != 1:
++        raise ValueError('missing native skb read macro: ' + name)
++    start = end = starts[0]
++    while source_lines[end].endswith(chr(92)):
++        end += 1
++    original = '\n'.join(source_lines[start:end+1])
++    lines += [original.replace(name, name + '_DIRECT', 1), '#undef ' + name, wrapper, '#endif']
++    marker = '#include ' + json.dumps(str(header))
++    if text.count(marker) != 1:
++        raise ValueError('missing simulator header for skb read shaping')
++    return text.replace(marker, marker + '\n' + '\n'.join(lines), 1)
++
++
+ def memory_access_typing(frontend, lowered, run, *, arch, bounds_compiler=None):
+     command = [bounds_compiler or packet_bounds_compiler(), frontend, '-o', lowered]
+     if arch == 'arm64':
+diff --git a/kprog/x86/trusted_specializer.py b/kprog/x86/trusted_specializer.py
+index d46f76fbbf..b836faf205 100644
+--- a/kprog/x86/trusted_specializer.py
++++ b/kprog/x86/trusted_specializer.py
+@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(ROOT / "kprog"))
+ from trusted_generation import context_kind, declarations, validate_native, native_map_label, packet_bounds_compiler
+ from kernel_function_abi import describe as kernel_functions
+-from verifier_shaping import shape_program, x86_affine_ranges, x86_range_identity_declarations
++from verifier_shaping import shape_program, x86_affine_ranges, x86_range_identity_declarations, skb_scalar_read_shaping
+ sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
+ from inline_array import lookup_source, dynamic_lookup_source
+ from inline_scalar import pid_source
+@@ -145,6 +145,8 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+                         '#include ' + json.dumps(str(ROOT / "kprog/x86/x86_sim_local_bpf.h")))
+     marker = chr(10) + 'x86_l_'
+     text = text.replace(marker, chr(10) + chr(10).join(x86_range_identity_declarations()) + 'x86_l_', 1)
++    if kind in {'tc', 'cgroup_skb'}:
++        text = skb_scalar_read_shaping(text, kernel_btf, arch='x86')
+     source.write_text(text)
+     obj = output_dir / (name + ".bpf.o")
+     # The stock wrapper supplies the input representation used by B.

@@ -1,41 +1,52 @@
-# Physical skb audit continuation
+# Physical skb candidate closure and remaining audit
 
-This step remains incomplete. Production commits: none. New generations: 0.
-New loads: 0. No generation, load or guest process was started. No P or B
-source was changed. The empty task worktree is dropped at closeout.
+The four-request candidate generation/comparison/first-load step is closed.
+The complete 62-request audit remains incomplete. Production commits: none.
+No B was generated or loaded in this continuation. The inherited pside9
+attempts include four generation errors, four completed B and four first
+loads. Each candidate/context still has exactly one indexed load. All four
+native proof objects are byte-identical to the retained physical-entry P.
 
-The four physical-context Tracee requests retain refusal under the pside7
-source correction 19a5fb6e36: post-Kz5ys3 and post-v5OkZx at B64 (62
-processed, stack128); post-Xpuai5 and post-l4q9XW at B96 (86 processed,
-stack136). The final whole-P classes remain unresolved. Their refusal
-identifies a typed-field width boundary, with no established native
-allocation-bound counterexample.
+post-Kz5ys3 and post-v5OkZx: candidate refused at B67, processed65,
+stack128. post-Xpuai5 and post-l4q9XW: candidate refused at B106,
+processed96, stack136. All read bytes168..175 and then fail the socket
+argument type requirement of bpf_sk_fullsock. Retained physical-entry B
+at19a5fb6e36 and candidate B at546f11a260 plus the saved patch keep their
+separate refusals. Historical public-context B keep their acceptance.
 
-New primary evidence: both target BTFs have sk_buff size232, the real sk
-pointer at24, mark/reserved_tailroom at168, inner_protocol/inner_ipproto at172
-and inner_transport_header at174. P reads bytes168..175. The interval is
-inside the skb object. P then passes the nonzero word to bpf_sk_fullsock:
-x86 P0x28 read -> P0x2f/32 null branch -> P0x38 call; arm64 P0x28 read ->
-P0x2c null branch -> P0x30 call. The helper requires ARG_PTR_TO_SOCK_COMMON.
-Ordinary source.bpf.o is a raw bpf_insn array, not an ELF; its first35
-instructions are decoded in pside8-instruction-evidence.txt. Its offsets88
-and168 are public __sk_buff family and sk, unlike P's physical fields.
+The tested same-byte form gains no acceptance; the worktree is dropped.
+Saved delta: /workspaces/kprog-raw/worktrees-saved/kprog-pside-20261204T054245Z/.
+The receipt also preserves pside9-candidate.patch, whose SHA-256 is
+390951c8cc3df5a50b86249c2649536ce3cdf16280ea5f6914a95563591c9241.
+The verification-tool source is508fd438b146880fc4b7de0b44b8087745cb7257.
 
-Next step: resolve the complete admitted physical skb path to the guard
-low32(skb+88) in {2,10}, including the lifetime of _sk_redir relative to
-cgroup ingress/egress. Start with pside8-layouts.json,
-pside8-instruction-evidence.txt and raw pside7-entry-runtime.txt. A
-strparser bit setter is not by itself such a path. If a faithful recovered
-8-byte scalar read is needed, implement it in the memory-shaping pass of
-kprog/verifier_shaping.py (x86 fault_recovered_load and Arm64CallReturnShaping.append),
-preserving bytes168..175 and the next helper's type requirement; generate,
-bsame, claim and load each changed B once. Do not substitute public sk
-bytes or cast the physical scalar word into socket provenance.
+The next step is the admitted physical skb guard proof. Start with
+pside11-analysis.md, pside11-entry-source-evidence.txt,
+pside8-layouts.json, pside8-instruction-evidence.txt and raw
+/workspaces/kprog-raw/pside/pside7-entry-runtime.txt. Trace the offset88
+union lifetime across all cgroup ingress/egress entry paths, including
+skmsg direct-ingress and backlog transitions and preceding attached
+programs. The inspected test-run path leaves it zero; that fact alone
+does not supply a full attachment-domain invariant. If the guard is
+reachable, record the admitted input and full path to the socket argument;
+if excluded, establish the complete invariant and its ordinary-checker
+representation. Preserve bytes168..175 and the helper's existing contract.
+Do not load the saved candidate again: it already has its one verdict.
 
-The other58 inventory entries keep their retained records and pending
-questions. Start with pside8-inventory.tsv and raw pside7-audit.json. Counts
-are the 62-request retained snapshot, not new master census measurements:
-x86 Tetragon0/17, Tracee0/15, Cilium3/8, OTel0/1; arm64 Tetragon0/15,
-Tracee0/6, unchanged before/after. The in-progress xcensus18 fixed-master
-snapshot has pending-load rows and does not replace these retained records.
-No final unsafe-P classification is added in this step.
+Then continue the other55 pending requests from pside11-inventory.tsv,
+its instruction evidence and the per-request next_step. Start from current
+master through wt.sh for any next compiler change. The three accepted
+Cilium requests keep their retained verdicts. No full unsafe-P class was
+added without an admitted native input/path. Current blockers are the
+complete physical-entry guard invariant and the remaining native
+input/path or compiler representation proofs in that inventory.
+
+Retained physical-entry cohort counts, before -> after: x86 Tetragon0/17
+->0/17, Tracee0/15 ->0/15, Cilium3/8 ->3/8, OTel0/1 ->0/1; arm64
+Tetragon0/15 ->0/15, Tracee0/6 ->0/6. Total3/62 ->3/62. These are task
+cohort counts, not a new master census.
+
+No background generation, load or guest process remains from this task.
+Expected finish times: none. New continuation records are in
+/workspaces/kprog-raw/pside10/; candidate records remain under
+/workspaces/kprog-raw/pside/.

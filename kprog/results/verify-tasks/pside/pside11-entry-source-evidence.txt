@@ -1,0 +1,815 @@
+Repository source 42c8a4e20588abd5a92d2b5e6d229fc002de437f
+Kernel source 7647a62dea39f0515785a55c1afd64ba8b1456bf
+
+kprog/x86/README.md
+79: packet-plus-length to packet-end propagation must remain absent.
+80: 
+81: The entry ABI is represented by `X86_SIM_ENTRY_XDP(ctx)` /
+82: `X86_SIM_ENTRY_SKB(ctx)`. `bpf_cast_to_kern_ctx` supplies the native XDP
+83: context address in `RDI`; helper calls retain the original verifier context.
+84: Native 64-bit `data`/`data_end`/`data_meta` reads at offsets 0/8/16 use the
+85: corresponding live typed BPF fields, including offset aliases. Other native
+86: reads use the shared physical memory primitive at their original width.
+87: XDP helpers need no cached-field refresh. For skb programs,
+88: `bpf_cast_to_kern_ctx` supplies the actual kernel skb object
+89: for native memory accesses. Its len/data_len and other ordinary fields keep
+90: their real values and widths. Native packet fields at0xd0/0x50 select the live
+91: typed BPF data/data_end fields; qdisc cb storage at0x30 selects live cb bytes.
+92: Register aliases use the same actual kernel address. Helpers translate its
+93: exact base to the original BPF context; every other address retains its bits.
+94: The shared context relation performs exact-base translation directly.
+95: Native tc_index134/u16, priority144/u32 and mark168/u32 accesses select
+96: the corresponding live scalar fields. Partial byte/word writes merge the
+97: original native field bits; MOV and arithmetic memory writers share this route.
+98: Other fields keep actual kernel memory access and stock permissions.
+
+kprog/x86/x86_sim_local_bpf.h
+502: #define X86_SIM_ENTRY_SKB(CTX)                                               \
+503: 	struct x86_sim_skb_abi __x86_sim_abi = {0};                 \
+504: 	struct __sk_buff *__x86_sim_skb_ctx = (CTX);                      \
+505: 	const __u8 __x86_sim_abi_kind = KPROG_ABI_KIND_SKB;              \
+506: 	X86_SIM_L_DECLARE_STATE();                                           \
+507: 	X86_SIM_L_DECLARE_STACK();                                           \
+508: 	__x86_native_stack_base = X86_SIM_L_ENTRY_STACK_BASE();             \
+509: 	__x86_sim_helper_ctx = (void *)(CTX);                            \
+510: 	__x86_sim_helper_abi_base = bpf_cast_to_kern_ctx((void *)(CTX));                        \
+511: 	__x86_rdi.ptr = __x86_sim_helper_abi_base;                                     \
+512: 	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDI), X86_SIM_TAG_ABI)
+513: 
+
+vendor/linux-framework/include/linux/bpf-cgroup.h
+191: #define BPF_CGROUP_RUN_PROG_INET_INGRESS(sk, skb)			      \
+192: ({									      \
+193: 	int __ret = 0;							      \
+194: 	if (cgroup_bpf_enabled(CGROUP_INET_INGRESS) &&			      \
+195: 	    cgroup_bpf_sock_enabled(sk, CGROUP_INET_INGRESS) && sk &&	      \
+196: 	    sk_fullsock(sk))						      \
+197: 		__ret = __cgroup_bpf_run_filter_skb(sk, skb,		      \
+198: 						    CGROUP_INET_INGRESS); \
+199: 									      \
+200: 	__ret;								      \
+201: })
+202: 
+203: #define BPF_CGROUP_RUN_PROG_INET_EGRESS(sk, skb)			       \
+204: ({									       \
+205: 	int __ret = 0;							       \
+206: 	if (cgroup_bpf_enabled(CGROUP_INET_EGRESS) && sk) {		       \
+207: 		typeof(sk) __sk = sk_to_full_sk(sk);			       \
+208: 		if (__sk && __sk == skb_to_full_sk(skb) &&	       \
+209: 		    cgroup_bpf_sock_enabled(__sk, CGROUP_INET_EGRESS))	       \
+210: 			__ret = __cgroup_bpf_run_filter_skb(__sk, skb,	       \
+211: 						      CGROUP_INET_EGRESS); \
+212: 	}								       \
+213: 	__ret;								       \
+214: })
+215: 
+216: #define BPF_CGROUP_RUN_SK_PROG(sk, atype)				       \
+217: ({									       \
+
+vendor/linux-framework/kernel/bpf/cgroup.c
+1561: int __cgroup_bpf_run_filter_skb(struct sock *sk,
+1562: 				struct sk_buff *skb,
+1563: 				enum cgroup_bpf_attach_type atype)
+1564: {
+1565: 	unsigned int offset = -skb_network_offset(skb);
+1566: 	struct sock *save_sk;
+1567: 	void *saved_data_end;
+1568: 	struct cgroup *cgrp;
+1569: 	int ret;
+1570: 
+1571: 	if (sk->sk_family != AF_INET && sk->sk_family != AF_INET6)
+1572: 		return 0;
+1573: 
+1574: 	cgrp = sock_cgroup_ptr(&sk->sk_cgrp_data);
+1575: 	save_sk = skb->sk;
+1576: 	skb->sk = sk;
+1577: 	__skb_push(skb, offset);
+1578: 
+1579: 	/* compute pointers for the bpf prog */
+1580: 	bpf_compute_and_save_data_end(skb, &saved_data_end);
+1581: 
+1582: 	if (atype == CGROUP_INET_EGRESS) {
+1583: 		u32 flags = 0;
+1584: 		bool cn;
+1585: 
+1586: 		ret = bpf_prog_run_array_cg(&cgrp->bpf, atype, skb,
+1587: 					    __bpf_prog_run_save_cb, 0, &flags);
+1588: 
+1589: 		/* Return values of CGROUP EGRESS BPF programs are:
+
+vendor/linux-framework/kernel/bpf/cgroup.c
+1609: 		else
+1610: 			ret = (cn ? NET_XMIT_DROP : ret);
+1611: 	} else {
+1612: 		ret = bpf_prog_run_array_cg(&cgrp->bpf, atype,
+1613: 					    skb, __bpf_prog_run_save_cb, 0,
+1614: 					    NULL);
+1615: 		if (ret && !IS_ERR_VALUE((long)ret))
+1616: 			ret = -EFAULT;
+1617: 	}
+1618: 	bpf_restore_data_end(skb, saved_data_end);
+1619: 	__skb_pull(skb, offset);
+1620: 	skb->sk = save_sk;
+1621: 
+1622: 	return ret;
+1623: }
+1624: EXPORT_SYMBOL(__cgroup_bpf_run_filter_skb);
+1625: 
+
+vendor/linux-framework/net/core/filter.c
+134: int sk_filter_trim_cap(struct sock *sk, struct sk_buff *skb,
+135: 		       unsigned int cap, enum skb_drop_reason *reason)
+136: {
+137: 	int err;
+138: 	struct sk_filter *filter;
+139: 
+140: 	/*
+141: 	 * If the skb was allocated from pfmemalloc reserves, only
+142: 	 * allow SOCK_MEMALLOC sockets to use it as this socket is
+143: 	 * helping free memory
+144: 	 */
+145: 	if (skb_pfmemalloc(skb) && !sock_flag(sk, SOCK_MEMALLOC)) {
+146: 		NET_INC_STATS(sock_net(sk), LINUX_MIB_PFMEMALLOCDROP);
+147: 		*reason = SKB_DROP_REASON_PFMEMALLOC;
+148: 		return -ENOMEM;
+149: 	}
+150: 	err = BPF_CGROUP_RUN_PROG_INET_INGRESS(sk, skb);
+151: 	if (err) {
+152: 		*reason = SKB_DROP_REASON_SOCKET_FILTER;
+153: 		return err;
+154: 	}
+155: 
+156: 	err = security_sock_rcv_skb(sk, skb);
+
+vendor/linux-framework/net/core/filter.c
+1889: BPF_CALL_1(bpf_sk_fullsock, struct sock *, sk)
+1890: {
+1891: 	return sk_fullsock(sk) ? (unsigned long)sk : (unsigned long)NULL;
+1892: }
+1893: 
+1894: static const struct bpf_func_proto bpf_sk_fullsock_proto = {
+1895: 	.func		= bpf_sk_fullsock,
+1896: 	.gpl_only	= false,
+1897: 	.ret_type	= RET_PTR_TO_SOCKET_OR_NULL,
+1898: 	.arg1_type	= ARG_PTR_TO_SOCK_COMMON,
+1899: };
+1900: 
+1901: static inline int sk_skb_try_make_writable(struct sk_buff *skb,
+
+vendor/linux-framework/net/core/filter.c
+9957: 	case offsetof(struct __sk_buff, family):
+9958: 		BUILD_BUG_ON(sizeof_field(struct sock_common, skc_family) != 2);
+9959: 
+9960: 		*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct sk_buff, sk),
+9961: 				      si->dst_reg, si->src_reg,
+9962: 				      offsetof(struct sk_buff, sk));
+9963: 		*insn++ = BPF_LDX_MEM(BPF_H, si->dst_reg, si->dst_reg,
+9964: 				      bpf_target_off(struct sock_common,
+9965: 						     skc_family,
+9966: 						     2, target_size));
+9967: 		break;
+
+vendor/linux-framework/net/core/filter.c
+10098: 	case offsetof(struct __sk_buff, sk):
+10099: 		*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct sk_buff, sk),
+10100: 				      si->dst_reg, si->src_reg,
+10101: 				      offsetof(struct sk_buff, sk));
+10102: 		break;
+10103: 	case offsetof(struct __sk_buff, hwtstamp):
+10104: 		BUILD_BUG_ON(sizeof_field(struct skb_shared_hwtstamps, hwtstamp) != 8);
+
+vendor/linux-framework/net/bpf/test_run.c
+875: static int convert___skb_to_skb(struct sk_buff *skb, struct __sk_buff *__skb)
+876: {
+877: 	struct qdisc_skb_cb *cb = (struct qdisc_skb_cb *)skb->cb;
+878: 
+879: 	if (!__skb)
+880: 		return 0;
+881: 
+882: 	/* make sure the fields we don't use are zeroed */
+883: 	if (!range_is_zero(__skb, 0, offsetof(struct __sk_buff, mark)))
+884: 		return -EINVAL;
+885: 
+886: 	/* mark is allowed */
+887: 
+888: 	if (!range_is_zero(__skb, offsetofend(struct __sk_buff, mark),
+889: 			   offsetof(struct __sk_buff, priority)))
+890: 		return -EINVAL;
+891: 
+892: 	/* priority is allowed */
+893: 	/* ingress_ifindex is allowed */
+894: 	/* ifindex is allowed */
+895: 
+896: 	if (!range_is_zero(__skb, offsetofend(struct __sk_buff, ifindex),
+897: 			   offsetof(struct __sk_buff, cb)))
+898: 		return -EINVAL;
+899: 
+900: 	/* cb is allowed */
+901: 
+902: 	if (!range_is_zero(__skb, offsetofend(struct __sk_buff, cb),
+903: 			   offsetof(struct __sk_buff, data_end)))
+904: 		return -EINVAL;
+905: 
+906: 	/* data_end is allowed, but not copied to skb */
+907: 
+908: 	if (!range_is_zero(__skb, offsetofend(struct __sk_buff, data_end),
+909: 			   offsetof(struct __sk_buff, tstamp)))
+910: 		return -EINVAL;
+911: 
+912: 	/* tstamp is allowed */
+913: 	/* wire_len is allowed */
+914: 	/* gso_segs is allowed */
+915: 
+916: 	if (!range_is_zero(__skb, offsetofend(struct __sk_buff, gso_segs),
+917: 			   offsetof(struct __sk_buff, gso_size)))
+918: 		return -EINVAL;
+919: 
+920: 	/* gso_size is allowed */
+921: 
+922: 	if (!range_is_zero(__skb, offsetofend(struct __sk_buff, gso_size),
+923: 			   offsetof(struct __sk_buff, hwtstamp)))
+924: 		return -EINVAL;
+925: 
+926: 	/* hwtstamp is allowed */
+927: 
+928: 	if (!range_is_zero(__skb, offsetofend(struct __sk_buff, hwtstamp),
+929: 			   sizeof(struct __sk_buff)))
+930: 		return -EINVAL;
+931: 
+932: 	skb->mark = __skb->mark;
+933: 	skb->priority = __skb->priority;
+934: 	skb->skb_iif = __skb->ingress_ifindex;
+935: 	skb->tstamp = __skb->tstamp;
+
+vendor/linux-framework/net/bpf/test_run.c
+936: 	memcpy(&cb->data, __skb->cb, QDISC_CB_PRIV_LEN);
+937: 
+938: 	if (__skb->wire_len == 0) {
+939: 		cb->pkt_len = skb->len;
+940: 	} else {
+941: 		if (__skb->wire_len < skb->len ||
+942: 		    __skb->wire_len > GSO_LEGACY_MAX_SIZE)
+943: 			return -EINVAL;
+944: 		cb->pkt_len = __skb->wire_len;
+945: 	}
+946: 
+947: 	if (__skb->gso_segs > GSO_MAX_SEGS)
+948: 		return -EINVAL;
+949: 
+950: 	/* Currently GSO type is zero/unset. If this gets extended with
+951: 	 * a small list of accepted GSO types in future, the filter for
+952: 	 * an unset GSO type in bpf_clone_redirect() can be lifted.
+953: 	 */
+954: 	skb_shinfo(skb)->gso_segs = __skb->gso_segs;
+955: 	skb_shinfo(skb)->gso_size = __skb->gso_size;
+956: 	skb_shinfo(skb)->hwtstamps.hwtstamp = __skb->hwtstamp;
+957: 
+958: 	return 0;
+959: }
+960: 
+961: static void convert_skb_to___skb(struct sk_buff *skb, struct __sk_buff *__skb)
+
+vendor/linux-framework/net/bpf/test_run.c
+987: {
+988: 	bool is_l2 = false, is_direct_pkt_access = false, is_lwt = false;
+989: 	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+990: 	struct net *net = current->nsproxy->net_ns;
+991: 	struct net_device *dev = net->loopback_dev;
+992: 	u32 headroom = NET_SKB_PAD + NET_IP_ALIGN;
+993: 	u32 linear_sz = kattr->test.data_size_in;
+994: 	u32 repeat = kattr->test.repeat;
+995: 	struct __sk_buff *ctx = NULL;
+996: 	struct sk_buff *skb = NULL;
+997: 	struct sock *sk = NULL;
+998: 	u32 retval, duration;
+999: 	int hh_len = ETH_HLEN;
+1000: 	void *data = NULL;
+1001: 	int ret;
+1002: 
+1003: 	if ((kattr->test.flags & ~BPF_F_TEST_SKB_CHECKSUM_COMPLETE) ||
+1004: 	    kattr->test.cpu || kattr->test.batch_size)
+1005: 		return -EINVAL;
+1006: 
+1007: 	if (kattr->test.data_size_in < ETH_HLEN)
+1008: 		return -EINVAL;
+1009: 
+1010: 	switch (prog->type) {
+1011: 	case BPF_PROG_TYPE_SCHED_CLS:
+1012: 	case BPF_PROG_TYPE_SCHED_ACT:
+1013: 		is_direct_pkt_access = true;
+1014: 		is_l2 = true;
+1015: 		break;
+1016: 	case BPF_PROG_TYPE_LWT_IN:
+1017: 	case BPF_PROG_TYPE_LWT_OUT:
+1018: 	case BPF_PROG_TYPE_LWT_XMIT:
+1019: 		is_lwt = true;
+1020: 		fallthrough;
+1021: 	case BPF_PROG_TYPE_CGROUP_SKB:
+1022: 		is_direct_pkt_access = true;
+1023: 		break;
+1024: 	default:
+1025: 		break;
+1026: 	}
+1027: 
+
+vendor/linux-framework/net/bpf/test_run.c
+1057: 	if (!sk) {
+1058: 		ret = -ENOMEM;
+1059: 		goto out;
+1060: 	}
+1061: 	sock_init_data(NULL, sk);
+1062: 
+1063: 	skb = slab_build_skb(data);
+1064: 	if (!skb) {
+1065: 		ret = -ENOMEM;
+1066: 		goto out;
+1067: 	}
+1068: 	skb->sk = sk;
+1069: 
+1070: 	data = NULL; /* data released via kfree_skb */
+1071: 
+1072: 	skb_reserve(skb, NET_SKB_PAD + NET_IP_ALIGN);
+1073: 	__skb_put(skb, linear_sz);
+1074: 
+1075: 	if (unlikely(kattr->test.data_size_in > linear_sz)) {
+1076: 		void __user *data_in = u64_to_user_ptr(kattr->test.data_in);
+1077: 		struct skb_shared_info *sinfo = skb_shinfo(skb);
+
+vendor/linux-framework/net/bpf/test_run.c
+1119: 	skb_reset_network_header(skb);
+1120: 
+1121: 	switch (skb->protocol) {
+1122: 	case htons(ETH_P_IP):
+1123: 		sk->sk_family = AF_INET;
+1124: 		if (sizeof(struct iphdr) <= skb_headlen(skb)) {
+1125: 			sk->sk_rcv_saddr = ip_hdr(skb)->saddr;
+1126: 			sk->sk_daddr = ip_hdr(skb)->daddr;
+1127: 		}
+1128: 		break;
+1129: #if IS_ENABLED(CONFIG_IPV6)
+1130: 	case htons(ETH_P_IPV6):
+1131: 		sk->sk_family = AF_INET6;
+1132: 		if (sizeof(struct ipv6hdr) <= skb_headlen(skb)) {
+1133: 			sk->sk_v6_rcv_saddr = ipv6_hdr(skb)->saddr;
+1134: 			sk->sk_v6_daddr = ipv6_hdr(skb)->daddr;
+1135: 		}
+1136: 		break;
+1137: #endif
+1138: 	default:
+1139: 		break;
+1140: 	}
+1141: 
+1142: 	if (is_l2)
+1143: 		__skb_push(skb, hh_len);
+1144: 	if (is_direct_pkt_access)
+1145: 		bpf_compute_data_pointers(skb);
+1146: 
+1147: 	ret = convert___skb_to_skb(skb, ctx);
+1148: 	if (ret)
+1149: 		goto out;
+1150: 
+1151: 	if (kattr->test.flags & BPF_F_TEST_SKB_CHECKSUM_COMPLETE) {
+1152: 		const int off = skb_network_offset(skb);
+1153: 		int len = skb->len - off;
+1154: 
+1155: 		skb->csum = skb_checksum(skb, off, len, 0);
+1156: 		skb->ip_summed = CHECKSUM_COMPLETE;
+1157: 	}
+1158: 
+1159: 	ret = bpf_test_run(prog, skb, repeat, &retval, &duration, false);
+1160: 	if (ret)
+1161: 		goto out;
+1162: 	if (!is_l2) {
+
+vendor/linux-framework/net/core/skbuff.c
+316: static inline void skbuff_clear(struct sk_buff *skb)
+317: {
+318: 	/* Replace memset(skb, 0, offsetof(struct sk_buff, tail))
+319: 	 * with two smaller memset(), with a barrier() between them.
+320: 	 * This forces the compiler to inline both calls.
+321: 	 */
+322: 	BUILD_BUG_ON(offsetof(struct sk_buff, tail) <= 128);
+323: 	memset(skb, 0, 128);
+324: 	barrier();
+325: 	memset((void *)skb + 128, 0, offsetof(struct sk_buff, tail) - 128);
+326: }
+327: 
+
+vendor/linux-framework/net/core/skbuff.c
+435: struct sk_buff *slab_build_skb(void *data)
+436: {
+437: 	struct sk_buff *skb;
+438: 	unsigned int size;
+439: 
+440: 	skb = kmem_cache_alloc(net_hotdata.skbuff_cache,
+441: 			       GFP_ATOMIC | __GFP_NOWARN);
+442: 	if (unlikely(!skb))
+443: 		return NULL;
+444: 
+445: 	skbuff_clear(skb);
+446: 	data = __slab_build_skb(data, &size);
+447: 	__finalize_skb_around(skb, data, size);
+448: 
+449: 	return skb;
+450: }
+
+vendor/linux-framework/net/core/skbuff.c
+589: 	if (!gfp_pfmemalloc_allowed(flags))
+590: 		return NULL;
+591: 	if (!obj_size)
+592: 		return kmem_cache_alloc_node(net_hotdata.skb_small_head_cache,
+593: 					     flags, node);
+594: 	return kmalloc_node_track_caller(obj_size, flags, node);
+595: }
+596: 
+597: /*
+598:  * kmalloc_reserve is a wrapper around kmalloc_node_track_caller that tells
+599:  * the caller if emergency pfmemalloc reserves are being used. If it is and
+600:  * the socket is later found to be SOCK_MEMALLOC then PFMEMALLOC reserves
+601:  * may be used. Otherwise, the packet data may be discarded until enough
+602:  * memory is free
+603:  */
+604: static void *kmalloc_reserve(unsigned int *size, gfp_t flags, int node,
+605: 			     struct sk_buff *skb)
+606: {
+607: 	size_t obj_size;
+608: 	void *obj;
+609: 
+610: 	obj_size = SKB_HEAD_ALIGN(*size);
+611: 	if (obj_size <= SKB_SMALL_HEAD_CACHE_SIZE &&
+612: 	    !(flags & KMALLOC_NOT_NORMAL_BITS)) {
+613: 		obj = kmem_cache_alloc_node(net_hotdata.skb_small_head_cache,
+614: 				flags | __GFP_NOMEMALLOC | __GFP_NOWARN,
+615: 				node);
+616: 		*size = SKB_SMALL_HEAD_CACHE_SIZE;
+617: 		if (likely(obj))
+618: 			goto out;
+619: 		/* Try again but now we are using pfmemalloc reserves */
+
+vendor/linux-framework/net/core/skbuff.c
+3410: int skb_send_sock_locked(struct sock *sk, struct sk_buff *skb, int offset,
+3411: 			 int len)
+3412: {
+3413: 	return __skb_send_sock(sk, skb, offset, len, sendmsg_locked, 0);
+3414: }
+3415: EXPORT_SYMBOL_GPL(skb_send_sock_locked);
+3416: 
+3417: int skb_send_sock_locked_with_flags(struct sock *sk, struct sk_buff *skb,
+3418: 				    int offset, int len, int flags)
+3419: {
+3420: 	return __skb_send_sock(sk, skb, offset, len, sendmsg_locked, flags);
+3421: }
+3422: EXPORT_SYMBOL_GPL(skb_send_sock_locked_with_flags);
+3423: 
+3424: /* Send skb data on a socket. Socket must be unlocked. */
+3425: int skb_send_sock(struct sock *sk, struct sk_buff *skb, int offset, int len)
+3426: {
+3427: 	return __skb_send_sock(sk, skb, offset, len, sendmsg_unlocked, 0);
+3428: }
+3429: 
+
+vendor/linux-framework/include/linux/skmsg.h
+591: #define BPF_F_STRPARSER	(1UL << 1)
+592: 
+593: /* We only have two bits so far. */
+594: #define BPF_F_PTR_MASK ~(BPF_F_INGRESS | BPF_F_STRPARSER)
+595: 
+596: static inline bool skb_bpf_strparser(const struct sk_buff *skb)
+597: {
+598: 	unsigned long sk_redir = skb->_sk_redir;
+599: 
+600: 	return sk_redir & BPF_F_STRPARSER;
+601: }
+602: 
+603: static inline void skb_bpf_set_strparser(struct sk_buff *skb)
+604: {
+605: 	skb->_sk_redir |= BPF_F_STRPARSER;
+606: }
+607: 
+608: static inline bool skb_bpf_ingress(const struct sk_buff *skb)
+609: {
+610: 	unsigned long sk_redir = skb->_sk_redir;
+611: 
+612: 	return sk_redir & BPF_F_INGRESS;
+613: }
+614: 
+615: static inline void skb_bpf_set_ingress(struct sk_buff *skb)
+616: {
+617: 	skb->_sk_redir |= BPF_F_INGRESS;
+618: }
+619: 
+620: static inline void skb_bpf_set_redir(struct sk_buff *skb, struct sock *sk_redir,
+621: 				     bool ingress)
+622: {
+623: 	skb->_sk_redir = (unsigned long)sk_redir;
+624: 	if (ingress)
+625: 		skb->_sk_redir |= BPF_F_INGRESS;
+626: }
+627: 
+628: static inline struct sock *skb_bpf_redirect_fetch(const struct sk_buff *skb)
+629: {
+630: 	unsigned long sk_redir = skb->_sk_redir;
+631: 
+632: 	return (struct sock *)(sk_redir & BPF_F_PTR_MASK);
+633: }
+634: 
+635: static inline void skb_bpf_redirect_clear(struct sk_buff *skb)
+636: {
+637: 	skb->_sk_redir = 0;
+638: }
+
+vendor/linux-framework/net/core/skmsg.c
+540: 
+541: 	return alloc_sk_msg(GFP_KERNEL);
+542: }
+543: 
+544: static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
+545: 					u32 off, u32 len,
+546: 					struct sk_psock *psock,
+547: 					struct sock *sk,
+548: 					struct sk_msg *msg,
+549: 					bool take_ref)
+550: {
+551: 	int num_sge, copied;
+552: 
+553: 	/* skb_to_sgvec will fail when the total number of fragments in
+554: 	 * frag_list and frags exceeds MAX_MSG_FRAGS. For example, the
+555: 	 * caller may aggregate multiple skbs.
+556: 	 */
+557: 	num_sge = skb_to_sgvec(skb, msg->sg.data, off, len);
+558: 	if (num_sge < 0) {
+559: 		/* skb linearize may fail with ENOMEM, but lets simply try again
+560: 		 * later if this happens. Under memory pressure we don't want to
+561: 		 * drop the skb. We need to linearize the skb so that the mapping
+562: 		 * in skb_to_sgvec can not error.
+563: 		 * Note that skb_linearize requires the skb not to be shared.
+564: 		 */
+565: 		if (skb_linearize(skb))
+566: 			return -EAGAIN;
+567: 
+568: 		num_sge = skb_to_sgvec(skb, msg->sg.data, off, len);
+569: 		if (unlikely(num_sge < 0))
+570: 			return num_sge;
+571: 	}
+572: 
+573: #if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)
+574: 	psock->ingress_bytes += len;
+575: #endif
+576: 	copied = len;
+577: 	msg->sg.start = 0;
+578: 	msg->sg.size = copied;
+579: 	msg->sg.end = num_sge;
+580: 	msg->skb = take_ref ? skb_get(skb) : skb;
+581: 
+582: 	sk_psock_queue_msg(psock, msg);
+583: 	sk_psock_data_ready(sk, psock);
+584: 	return copied;
+585: }
+586: 
+587: static int sk_psock_skb_ingress_self(struct sk_psock *psock, struct sk_buff *skb,
+588: 				     u32 off, u32 len, bool take_ref);
+589: 
+590: static int sk_psock_skb_ingress(struct sk_psock *psock, struct sk_buff *skb,
+591: 				u32 off, u32 len)
+592: {
+593: 	struct sock *sk = psock->sk;
+594: 	struct sk_msg *msg;
+595: 	int err;
+596: 
+597: 	/* If we are receiving on the same sock skb->sk is already assigned,
+598: 	 * skip memory accounting and owner transition seeing it already set
+599: 	 * correctly.
+600: 	 */
+601: 	if (unlikely(skb->sk == sk))
+602: 		return sk_psock_skb_ingress_self(psock, skb, off, len, true);
+603: 	msg = sk_psock_create_ingress_msg(sk, skb);
+604: 	if (!msg)
+605: 		return -EAGAIN;
+606: 
+607: 	/* This will transition ownership of the data from the socket where
+608: 	 * the BPF program was run initiating the redirect to the socket
+609: 	 * we will eventually receive this data on. The data will be released
+610: 	 * from skb_consume found in __tcp_bpf_recvmsg() after its been copied
+611: 	 * into user buffers.
+612: 	 */
+613: 	skb_set_owner_r(skb, sk);
+614: 	err = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, true);
+615: 	if (err < 0)
+616: 		kfree(msg);
+617: 	return err;
+618: }
+
+vendor/linux-framework/net/core/skmsg.c
+695: 	while ((skb = skb_peek(&psock->ingress_skb))) {
+696: 		len = skb->len;
+697: 		off = 0;
+698: 		if (skb_bpf_strparser(skb)) {
+699: 			struct strp_msg *stm = strp_msg(skb);
+700: 
+701: 			off = stm->offset;
+702: 			len = stm->full_len;
+703: 		}
+704: 
+705: 		/* Resume processing from previous partial state */
+706: 		if (unlikely(state->len)) {
+707: 			len = state->len;
+708: 			off = state->off;
+709: 		}
+710: 
+711: 		ingress = skb_bpf_ingress(skb);
+712: 		skb_bpf_redirect_clear(skb);
+713: 		do {
+714: 			ret = -EIO;
+715: 			if (!sock_flag(psock->sk, SOCK_DEAD))
+716: 				ret = sk_psock_handle_skb(psock, skb, off,
+717: 							  len, ingress);
+718: 			if (ret <= 0) {
+719: 				if (ret == -EAGAIN) {
+720: 					sk_psock_skb_state(psock, state, len, off);
+721: 					/* Restore redir info we cleared before */
+722: 					skb_bpf_set_redir(skb, psock->sk, ingress);
+723: 					/* Delay slightly to prioritize any
+724: 					 * other work that might be here.
+725: 					 */
+726: 					if (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED))
+727: 						schedule_delayed_work(&psock->work, 1);
+
+vendor/linux-framework/net/core/skmsg.c
+960: 	struct sock *sk_other;
+961: 
+962: 	sk_other = skb_bpf_redirect_fetch(skb);
+963: 	/* This error is a buggy BPF program, it returned a redirect
+964: 	 * return code, but then didn't set a redirect interface.
+965: 	 */
+966: 	if (unlikely(!sk_other)) {
+967: 		skb_bpf_redirect_clear(skb);
+968: 		sock_drop(from->sk, skb);
+969: 		return -EIO;
+970: 	}
+971: 	psock_other = sk_psock(sk_other);
+972: 	/* This error indicates the socket is being torn down or had another
+973: 	 * error that caused the pipe to break. We can't send a packet on
+974: 	 * a socket that is in this state so we drop the skb.
+975: 	 */
+976: 	if (!psock_other || sock_flag(sk_other, SOCK_DEAD)) {
+977: 		skb_bpf_redirect_clear(skb);
+978: 		sock_drop(from->sk, skb);
+979: 		return -EIO;
+980: 	}
+981: 	spin_lock_bh(&psock_other->ingress_lock);
+982: 	if (!sk_psock_test_state(psock_other, SK_PSOCK_TX_ENABLED)) {
+983: 		spin_unlock_bh(&psock_other->ingress_lock);
+984: 		skb_bpf_redirect_clear(skb);
+985: 		sock_drop(from->sk, skb);
+986: 		return -EIO;
+987: 	}
+988: 
+989: 	skb_queue_tail(&psock_other->ingress_skb, skb);
+990: 	schedule_delayed_work(&psock_other->work, 0);
+991: 	spin_unlock_bh(&psock_other->ingress_lock);
+992: 	return 0;
+993: }
+
+vendor/linux-framework/net/core/skmsg.c
+1038: 	case __SK_PASS:
+1039: 		err = -EIO;
+1040: 		sk_other = psock->sk;
+1041: 		if (sock_flag(sk_other, SOCK_DEAD) ||
+1042: 		    !sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED))
+1043: 			goto out_free;
+1044: 
+1045: 		skb_bpf_set_ingress(skb);
+1046: 
+1047: 		/* If the queue is empty then we can submit directly
+1048: 		 * into the msg queue. If its not empty we have to
+1049: 		 * queue work otherwise we may get OOO data. Otherwise,
+1050: 		 * if sk_psock_skb_ingress errors will be handled by
+1051: 		 * retrying later from workqueue.
+1052: 		 */
+1053: 		if (skb_queue_empty(&psock->ingress_skb)) {
+1054: 			len = skb->len;
+1055: 			off = 0;
+1056: 			if (skb_bpf_strparser(skb)) {
+1057: 				struct strp_msg *stm = strp_msg(skb);
+1058: 
+1059: 				off = stm->offset;
+1060: 				len = stm->full_len;
+1061: 			}
+1062: 			err = sk_psock_skb_ingress_self(psock, skb, off, len, false);
+1063: 		}
+1064: 		if (err < 0) {
+1065: 			spin_lock_bh(&psock->ingress_lock);
+1066: 			if (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED)) {
+1067: 				skb_queue_tail(&psock->ingress_skb, skb);
+1068: 				schedule_delayed_work(&psock->work, 0);
+1069: 				err = 0;
+1070: 			}
+1071: 			spin_unlock_bh(&psock->ingress_lock);
+1072: 			if (err < 0)
+1073: 				goto out_free;
+1074: 		}
+1075: 		break;
+1076: 	case __SK_REDIRECT:
+1077: 		tcp_eat_skb(psock->sk, skb);
+1078: 		err = sk_psock_skb_redirect(psock, skb);
+1079: 		break;
+1080: 	case __SK_DROP:
+1081: 	default:
+1082: out_free:
+1083: 		skb_bpf_redirect_clear(skb);
+1084: 		tcp_eat_skb(psock->sk, skb);
+1085: 		sock_drop(psock->sk, skb);
+1086: 	}
+
+vendor/linux-framework/net/core/skmsg.c
+1113: 	int ret = __SK_DROP;
+1114: 	struct sock *sk;
+1115: 
+1116: 	rcu_read_lock();
+1117: 	sk = strp->sk;
+1118: 	psock = sk_psock(sk);
+1119: 	if (unlikely(!psock)) {
+1120: 		sock_drop(sk, skb);
+1121: 		goto out;
+1122: 	}
+1123: 	prog = READ_ONCE(psock->progs.stream_verdict);
+1124: 	if (likely(prog)) {
+1125: 		skb->sk = sk;
+1126: 		skb_dst_drop(skb);
+1127: 		skb_bpf_redirect_clear(skb);
+1128: 		ret = bpf_prog_run_pin_on_cpu(prog, skb);
+1129: 		skb_bpf_set_strparser(skb);
+1130: 		ret = sk_psock_map_verd(ret, skb_bpf_redirect_fetch(skb));
+1131: 		skb->sk = NULL;
+1132: 	}
+1133: 	sk_psock_verdict_apply(psock, skb, ret);
+1134: out:
+1135: 	rcu_read_unlock();
+1136: }
+1137: 
+
+vendor/linux-framework/include/linux/skbuff.h
+918: 	char			cb[48] __aligned(8);
+919: 
+920: 	union {
+921: 		struct {
+922: 			unsigned long	_skb_refdst;
+923: 			void		(*destructor)(struct sk_buff *skb);
+924: 		};
+925: 		struct list_head	tcp_tsorted_anchor;
+926: #ifdef CONFIG_NET_SOCK_MSG
+927: 		unsigned long		_sk_redir;
+928: #endif
+929: 	};
+
+vendor/linux-framework/include/linux/skbuff.h
+1183:  * When in doubt, prefer skb_dst_drop() over skb_dstref_steal() to correctly
+1184:  * handle dst_entry reference counting.
+1185:  *
+1186:  * Returns: original skb dst_entry.
+1187:  */
+1188: static inline unsigned long skb_dstref_steal(struct sk_buff *skb)
+1189: {
+1190: 	unsigned long refdst = skb->_skb_refdst;
+1191: 
+1192: 	skb->_skb_refdst = 0;
+1193: 	return refdst;
+1194: }
+1195: 
+1196: /**
+1197:  * skb_dstref_restore() - restore skb dst_entry removed via skb_dstref_steal()
+1198:  * @skb: buffer
+1199:  * @refdst: dst entry from a call to skb_dstref_steal()
+1200:  */
+1201: static inline void skb_dstref_restore(struct sk_buff *skb, unsigned long refdst)
+1202: {
+1203: 	skb_dst_check_unset(skb);
+1204: 	skb->_skb_refdst = refdst;
+1205: }
+1206: 
+
+vendor/linux-framework/include/linux/skbuff.h
+1215: static inline void skb_dst_set(struct sk_buff *skb, struct dst_entry *dst)
+1216: {
+1217: 	skb_dst_check_unset(skb);
+1218: 	skb->slow_gro |= !!dst;
+1219: 	skb->_skb_refdst = (unsigned long)dst;
+1220: }
+1221: 
+1222: /**
+1223:  * skb_dst_set_noref - sets skb dst, hopefully, without taking reference
+1224:  * @skb: buffer
+1225:  * @dst: dst entry
+1226:  *
+1227:  * Sets skb dst, assuming a reference was not taken on dst.
+1228:  * If dst entry is cached, we do not take reference and dst_release
+1229:  * will be avoided by refdst_drop. If dst entry is not cached, we take
+1230:  * reference, so that last dst_release can destroy the dst immediately.
+1231:  */
+1232: static inline void skb_dst_set_noref(struct sk_buff *skb, struct dst_entry *dst)
+1233: {
+1234: 	skb_dst_check_unset(skb);
+1235: 	WARN_ON(!rcu_read_lock_held() && !rcu_read_lock_bh_held());
+1236: 	skb->slow_gro |= !!dst;
+1237: 	skb->_skb_refdst = (unsigned long)dst | SKB_DST_NOREF;
+1238: }

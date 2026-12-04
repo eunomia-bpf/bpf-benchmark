@@ -120,3 +120,50 @@ Tracee0/6. These are the inherited62-request snapshot, with zero new
 generations and zero new loads in pside8. No production change landed.
 result.md names the exact continuation and files. The task worktree was
 dropped with no source changes; no background process remains.
+
+
+## Same-byte candidate closure, pside11
+
+The inherited physical-field candidate was checked against its retained
+artifacts and closed with four first-load refusals. Production commits:
+none. This continuation generated and loaded zero B; pside9 generated four
+B and loaded each once, following four earlier generation errors. All
+four canonical B comparisons differ from the retained physical-entry B;
+all four native proof products are byte-identical. The current verdict
+index reports exactly one load per candidate/context. The verification
+source is `508fd438b146880fc4b7de0b44b8087745cb7257`.
+
+The candidate at base `546f11a260` reads the physical bytes168..175 with
+bpf_probe_read_kernel. Both x86 requests are refused at B67, processed65,
+stack128. Both arm64 requests are refused at B106, processed96, stack136.
+Each refusal is `R1 type=scalar expected=sock_common, sock, tcp_sock,
+xdp_sock` at bpf_sk_fullsock. That helper's socket type requirement remains
+intact. The complete candidate patch, source, P, B, load context and logs
+are retained in `pside9-evidence.tar.gz`; `pside11-candidate-validation.json`
+records the read-only comparison and index checks.
+
+The candidate gained no acceptance, so the worktree was dropped. Its
+production delta is 93 inserted and two deleted lines, saved at
+`/workspaces/kprog-raw/worktrees-saved/kprog-pside-20261204T054245Z/` and in
+`pside9-candidate.patch`. Master received no compiler change from this step.
+
+The checked test-run setup leaves skb+88 zero, making P's first guard
+false on that setup. The full cgroup attachment-domain lifetime proof
+remains open. The detailed source ranges and helper/context-conversion
+comparison are in `pside11-entry-source-evidence.txt` and
+`pside11-analysis.md`. The guard and the same-byte helper refusal remain
+distinct; no complete unsafe-P input/path is claimed for the four.
+
+`pside11-inventory.tsv` retains all62 requests, their native instruction
+evidence and exact next step. Three Cilium requests remain accepted on
+landed source;59 whole-P classifications remain pending. Accepted counts
+in this physical-entry task inventory are unchanged before/after: x86
+Tetragon0/17, Tracee0/15, Cilium3/8, OTel0/1; arm64 Tetragon0/15, Tracee0/6.
+`pside11-counts.tsv` records them. These are retained request-cohort counts;
+application census totals remain in the coordinator's census. Historical
+public-context acceptances remain recorded with their original B.
+
+Continuation output is `/workspaces/kprog-raw/pside10/`; inherited
+candidate output is `/workspaces/kprog-raw/pside/`. No background generation,
+load or guest process remains from this task. `result.md` names the next
+entry-contract step and the files needed to resume.
