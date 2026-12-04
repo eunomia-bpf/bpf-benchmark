@@ -422,6 +422,48 @@ theorem tail_pointer_select (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k 
     CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Val.ofBool,CC.Val.Vtrue,CC.Val.Vfalse,
     CC.Eapp,CC.E0]
 
+/-- Select the original slot-5 volatile pointer write from the six store branches. -/
+noncomputable def tailPointerWrite : CC.Stmt := by
+  run_tac do
+    let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) := do
+      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      unless node.isAppOfArity ctor arity do throwError "actual PUSH pointer write changed"
+      pure node.getAppArgs
+    let mut rest ← Lean.Elab.Term.elabTerm (← `(tailPointerStores)) none
+    for _ in [:5] do
+      let seq ← peel rest ``CC.Stmt.Ssequence 2
+      rest := seq[1]!
+    let loop ← peel rest ``CC.Stmt.Sloop 2
+    let branch ← peel loop[0]! ``CC.Stmt.Sifthenelse 3
+    let body ← peel branch[1]! ``CC.Stmt.Ssequence 2
+    let write ← peel body[0]! ``CC.Stmt.Ssequence 2
+    Lean.Elab.Tactic.closeMainGoal `actual_push_pointer_write write[1]!
+
+/-- The original pointer write stores the selected payload in the reached heap. -/
+theorem tail_pointer_store (e : CC.Env) (le : CC.TempEnv)
+    (before after : CC.Mem) (k : CC.Cont) (block : CC.Block)
+    (offset : CC.Integers.Ptrofs) (word : BitVec 64)
+    (pointer : le.get X86_program_profile_bpf._t'236 = some (.Vptr block offset))
+    (payload : le.get X86_program_profile_bpf.___x86_sv_pointer = some (.Vlong word))
+    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile block = false)
+    (written : CC.Mem.store .Mint64 before block (CC.Integers.Ptrofs.unsigned offset)
+      (.Vlong word) = some after) :
+    CC.Step2 ge (.State handler tailPointerWrite k e le before) CC.E0
+      (.State handler .Sskip k e le after) := by
+  change CC.Step2 ge (.State handler (.Sbuiltin none (.EF_vstore .Mint64)
+    [CC.tptr (CC.tvolatile (CC.tptr CC.tvoid)), CC.tvolatile (CC.tptr CC.tvoid)]
+    [.Eaddrof (.Ederef (.Etempvar X86_program_profile_bpf._t'236
+      (CC.tptr (CC.tvolatile (CC.tptr CC.tvoid)))) (CC.tvolatile (CC.tptr CC.tvoid)))
+      (CC.tptr (CC.tvolatile (CC.tptr CC.tvoid))),
+     .Etempvar X86_program_profile_bpf.___x86_sv_pointer (CC.tptr CC.tvoid)]) k e le before) CC.E0
+    (.State handler .Sskip k e le after)
+  apply CC.Step.builtin (vargs := [.Vptr block offset, .Vlong word]) (vres := .Vundef)
+  · apply CC.doEvalExprlist_sound
+    simp only [CC.doEvalExprlist, CC.doEvalExpr, CC.doEvalLvalue, pointer, payload]
+    rfl
+  · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _
+      (.nonvol _ _ _ _ _ _ nonvolatile written)
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
