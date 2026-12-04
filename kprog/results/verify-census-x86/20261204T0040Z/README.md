@@ -1,6 +1,6 @@
 # x86 request census
 
-Snapshot 2026-12-04T01:20:34.603269+00:00. The primary table covers the 385 requests accepted or refused in 1140Z. supplemental-requests.tsv preserves the other six requests. Each accepted request keeps its accepted B, source commit, verification utility commit and task receipt. source_evidence distinguishes original gen.json identities from historical source identities recovered from committed task records. A later different B keeps its separate verdict in the refresh columns. The 2250Z source snapshot had 189 accepted; its task ledger already contained 230 accepted request ids.
+Snapshot 2026-12-04T01:21:34.483328+00:00. The primary table covers the 385 requests accepted or refused in 1140Z. supplemental-requests.tsv preserves the other six requests. Each accepted request keeps its accepted B, source commit, verification utility commit and task receipt. source_evidence distinguishes original gen.json identities from historical source identities recovered from committed task records. A later different B keeps its separate verdict in the refresh columns. The 2250Z source snapshot had 189 accepted; its task ledger already contained 230 accepted request ids.
 
 | Application | 12-02 | 1140Z | Before session | Accepted/total | Refresh complete | Pending generation | Pending first load |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -9,12 +9,12 @@ Snapshot 2026-12-04T01:20:34.603269+00:00. The primary table covers the 385 requ
 | katran | 0 | 1 | 1 | 1/1 | 0 | 0 | 0 |
 | otel | 2 | 12 | 12 | 12/14 | 2 | 0 | 0 |
 | tetragon | 17 | 50 | 64 | 64/116 | 66 | 0 | 0 |
-| tracee | 17 | 39 | 67 | 90/165 | 125 | 0 | 0 |
-| Total | 88 | 183 | 228 | 251/385 | 201 | 0 | 0 |
+| tracee | 17 | 39 | 67 | 91/165 | 125 | 0 | 0 |
+| Total | 88 | 183 | 228 | 252/385 | 201 | 0 | 0 |
 
 First loads in this continuation: 126; {'refused': 84, 'accepted': 42}. bsame canonical comparisons retain matching B verdicts. Shared vindex lookup precedes every batch, duplicate B/context keys have one representative, and completed loads are added to the shared index. Load records retain the actual verification utility commit and binary/kernel hashes. No production changes.
 
-accepted-B-comparisons.tsv flags 17 accepted request ids whose retained accepted B differs from the generated census B, and names a later source commit where the accepted B changed when ancestry establishes that order. A different predecessor B generated before the accepted source is recorded separately. The current_master_B column states which comparisons were generated at this session head; predecessor generations retain their own source. Requests outside the refused set retain prior generation provenance.
+accepted-B-comparisons.tsv flags 19 accepted request ids whose retained accepted B differs from the generated census B, and names a later source commit where the accepted B changed when ancestry establishes that order. A different predecessor B generated before the accepted source is recorded separately. The current_master_B column states which comparisons were generated at this session head; predecessor generations retain their own source. Requests outside the refused set retain prior generation provenance.
 
 Both BCC regressions, post-12BpXc and post-hrK7nx, originated at 5703027559f9294c387e51a8d321792429d81815 and were fixed by 9f8266388d7db0ea95c1b0c9b70ae99e2932c2a3. The 25-request BCC generation/load batch and bisection are in kprog/results/verify-tasks/xcensus6/README.md and points.jsonl.
 

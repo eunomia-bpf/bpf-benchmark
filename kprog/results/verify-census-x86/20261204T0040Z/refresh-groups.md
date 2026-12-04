@@ -154,7 +154,7 @@ post-ymB6y0
 
 access beyond struct (anon) at off 0 size 8
 
-post-Kz5ys3
+post-Kz5ys3 (retained accepted B)
 
 ## tracee; 11
 

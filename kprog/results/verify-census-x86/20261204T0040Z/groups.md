@@ -150,12 +150,6 @@ R8 min value is outside of the allowed memory range
 
 post-ymB6y0
 
-## tracee; 1
-
-access beyond struct (anon) at off 0 size 8
-
-post-Kz5ys3
-
 ## tracee; 10
 
 invalid write to stack R10 off=-520 size=8

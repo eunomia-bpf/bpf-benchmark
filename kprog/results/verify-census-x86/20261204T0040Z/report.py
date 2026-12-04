@@ -109,7 +109,7 @@ for folder in (P/'gen',R/'gen'):
 write('generation-errors.tsv',failures,['post','app','source_commit','seconds','gen_json','generation_log','returncode','command','stderr','error'])
 (O/'generation.jsonl').write_text(''.join(json.dumps(dict(gen_json=p,generation=g))+'\n' for p,g in sorted(gends.items())))
 (O/'loader-records.jsonl').write_text(''.join(json.dumps(dict(loader_json=p,record=g))+'\n' for p,g in sorted(vds.items())))
-for pattern in ('*.py','*.sh','load-tools-*.json','vlog-*.tsv','*lookups.jsonl','*adds.jsonl','load-attempts.jsonl','migration.json','provenance-check.json','source-commit.txt','compiler.sha256','generation-start.txt','generation-end.txt','generation.rc'):
+for pattern in ('*.py','*.sh','load-tools-*.json','vlog-*.tsv','*lookups.jsonl','*adds.jsonl','load-attempts.jsonl','migration.json','recent-origins.json','provenance-check.json','source-commit.txt','compiler.sha256','generation-start.txt','generation-end.txt','generation.rc'):
  for p in R.glob(pattern):
   if p.is_file():shutil.copyfile(p,O/p.name)
 if (R/'contexts').exists():shutil.copytree(R/'contexts',O/'contexts',dirs_exist_ok=True)

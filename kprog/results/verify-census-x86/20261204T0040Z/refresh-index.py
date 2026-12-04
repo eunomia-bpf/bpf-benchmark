@@ -3,6 +3,7 @@ import subprocess,json
 P=Path('/workspaces/kprog-raw/xcensus14');R=Path('/workspaces/kprog-raw/xcensus16')
 subprocess.run(['python3',str(P/'refresh-index.py')],stdin=subprocess.DEVNULL,check=True)
 a=json.loads((P/'retained-index.json').read_text())
+a+=json.loads((R/'recent-origins.json').read_text())
 # Read each completed first load from its recorded generation directory.
 for p in R.glob('load-tools-*.json'):
  d=json.loads(p.read_text());vd=Path(d['verdict_dir'])
