@@ -1,0 +1,60 @@
+{
+  "baseline_source": "cab3b0c38fec7666242d24a734dd196fc426e71e",
+  "landed_baseline_source": "ab347fe6ef5aeeb717bc5da74f5fcaffb51b10bb",
+  "candidate_base": "869e6ae1af",
+  "source_interval": [
+    0,
+    4
+  ],
+  "map_value_size": 25632,
+  "field_offset": 24224,
+  "access_width": 4,
+  "byte_interval": [
+    24224,
+    24243
+  ],
+  "groups": [
+    {
+      "request": "post-BZEDvA",
+      "entry": "generic_kprobe_filter_arg",
+      "P": [
+        "0x174 ldr w8,[x0]",
+        "0x178 cmp w8,#4",
+        "0x17c b.hi 0xf0",
+        "0x180 add x10,x20,x8,lsl #2",
+        "0x184 ldr w10,[x10,x29]"
+      ],
+      "B_refusal": 5586,
+      "B_guard": 5516,
+      "B_copy": [
+        5513,
+        5514,
+        5515
+      ],
+      "R3_offset_max": "0x3fffffffc",
+      "stack": 424
+    },
+    {
+      "request": "post-JJoagQ",
+      "entry": "generic_retkprobe_filter_arg",
+      "P": [
+        "0x128 ldr w8,[x0]",
+        "0x12c cmp w8,#4",
+        "0x130 b.hi 0xb4",
+        "0x134 add x10,x20,x8,lsl #2",
+        "0x138 ldr w10,[x10,x29]"
+      ],
+      "B_refusal": 5498,
+      "stack": 432,
+      "B_guard": 5427,
+      "B_copy": [
+        5424,
+        5425,
+        5426
+      ],
+      "R3_offset_max": "0x3fffffffc"
+    }
+  ],
+  "cause": "The scalar address copy is zero-extended by a 64-bit left/right shift pair before the separate 32-bit comparison. The checker does not transfer the comparison range to that copy.",
+  "candidate": "Emit the existing native W-register move representation for every arm64 program; use a 32-bit move for width-32 operations, preserving their zero extension and source bytes."
+}

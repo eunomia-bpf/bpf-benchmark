@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "broad",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "source_commit": "df3d607bb353af728d38f3ff77f31fb557b50494",
+    "B": "/workspaces/kprog-raw/atetr3/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "previous_B": "/workspaces/kprog-raw/aregen/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "index_key": "cb62633c1e3f10c8aed4ca884eb7c65230b07e76ac05c90a8eef0bcff344594c",
+    "verdict": "refused",
+    "matching_loads": 1,
+    "verify_commit": "ce8ef45e8a6885195d31d391e1746d7aa0812847"
+  },
+  {
+    "stage": "broad",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "source_commit": "df3d607bb353af728d38f3ff77f31fb557b50494",
+    "B": "/workspaces/kprog-raw/atetr3/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "previous_B": "/workspaces/kprog-raw/aregen/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "index_key": "435a554b0c814a67e0a85c321768b429559c4e011c6c09c4833a692408863ab1",
+    "verdict": "refused",
+    "matching_loads": 1,
+    "verify_commit": "ce8ef45e8a6885195d31d391e1746d7aa0812847"
+  },
+  {
+    "stage": "narrow",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "source_commit": "bf5b5a6717dff12f09ac58ce88b8b5a8a6fc9351",
+    "B": "/workspaces/kprog-raw/atetr3/narrow/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "previous_B": "/workspaces/kprog-raw/atetr3/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "index_key": "5a87ea2164c4d2c0b136c55e8c7a141524f64bb3d2d746ae79eb97e5d9f34dfe",
+    "verdict": "refused",
+    "matching_loads": 1,
+    "verify_commit": "dca5f7ff8ced03f03c9e414e1466398332adce3d"
+  },
+  {
+    "stage": "narrow",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "source_commit": "bf5b5a6717dff12f09ac58ce88b8b5a8a6fc9351",
+    "B": "/workspaces/kprog-raw/atetr3/narrow/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "previous_B": "/workspaces/kprog-raw/atetr3/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "index_key": "806e27c71889d6fb85ef118fb25d3d6749bbafc27c1ac2799b0c39c4ed3b8735",
+    "verdict": "refused",
+    "matching_loads": 1,
+    "verify_commit": "dca5f7ff8ced03f03c9e414e1466398332adce3d"
+  },
+  {
+    "stage": "local",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "source_commit": "1a25643059cb26679a5614bf0eaf391b68f3c4b3",
+    "B": "/workspaces/kprog-raw/atetr3/local/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "previous_B": "/workspaces/kprog-raw/atetr3/narrow/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "index_key": "0a09898d4d96158a3da1a20243de5c0f88ed8a2e8c55e2c2655d387248ee8e85",
+    "verdict": "refused",
+    "matching_loads": 1,
+    "verify_commit": "097e76006ed21e10c3b76f78ca92cbb52e37eb9d"
+  },
+  {
+    "stage": "local",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "source_commit": "1a25643059cb26679a5614bf0eaf391b68f3c4b3",
+    "B": "/workspaces/kprog-raw/atetr3/local/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "previous_B": "/workspaces/kprog-raw/atetr3/narrow/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "index_key": "391a1fa5004199991343bd6f9d2aac2ba52aa0cac0e0d1e0e15be6779ed8f67f",
+    "verdict": "refused",
+    "matching_loads": 1,
+    "verify_commit": "097e76006ed21e10c3b76f78ca92cbb52e37eb9d"
+  }
+]
