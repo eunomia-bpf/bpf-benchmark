@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediateOperands
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Compare.Operands
 
 private structure Pieces where
