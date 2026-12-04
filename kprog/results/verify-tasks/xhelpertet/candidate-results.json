@@ -1,1 +1,250 @@
-{}
+{
+  "post-A3LRBC": {
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-A3LRBC",
+      "entry": "generic_kprobe_process_event",
+      "status": "generated",
+      "seconds": 2411.8,
+      "source_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "candidate_commit": "3f64313f27",
+    "task": "xhelpertet",
+    "comparison": {
+      "rc": 0,
+      "stdout": "different: btf rel .relkprobe/trusted sec kprobe/trusted\n",
+      "stderr": ""
+    },
+    "claim": {
+      "rc": 1,
+      "stdout": "{\"claimed\":true,\"key\":\"3b5b5e2a831a99b8853d80edbbdb66909f29d8d71601751f3e25bd9a9a27b9e8\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-A3LRBC\",\"task\":\"xhelpertet\",\"time\":\"2026-12-04T08:45:34.444854+00:00\"}\n",
+      "stderr": ""
+    },
+    "verify_source_commit": "b8fccc9fee69e695a3fa60bfebddad723361d735",
+    "verify_source_sha256": {
+      "kprog/verify/run_guest.sh": "cbfa2aced099592d55f1f33ec2a2e4e641a7449e3924655ea2b7d6efff9e9aef",
+      "kprog/verify/verify_guest.py": "4bb1c6cb6dbdfc42c9f867f41fcb5f2e096ab91f1931fb2e55982a89781042a2"
+    },
+    "guest_rc": 0,
+    "load": {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-A3LRBC",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_event",
+      "rc": 2,
+      "status": "refused"
+    },
+    "status": "refused",
+    "log": "/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC.log.gz",
+    "add": {
+      "rc": 0,
+      "stdout": "{\"B_digest\":\"38db930e077f50310a911d6b472fa7e4b2a9a93256511faa1690762f035afebb\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tetragon\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"CONFIG_ITER_NUM\\\":\\\"01\\\",\\\"PARENTS_MAP_ENABLED\\\":\\\"00\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":1152,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"CONFIG_ITER_NUM\\\",\\\"value_offset\\\":0,\\\"value_size\\\":2},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"buffer_heap_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4352},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":736},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"data_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"fdinstall_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4104},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":13,\\\"name\\\":\\\"kprobe_calls\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"process_call_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":25632},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"retprobe_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":24},{\\\"key_size\\\":8,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":32000,\\\"name\\\":\\\"socktrack_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":16},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":4,\\\"max_entries\\\":4,\\\"name\\\":\\\"tcpmon_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_conf_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":48},{\\\"key_size\\\":12,\\\"map_flags\\\":0,\\\"map_type\\\":10,\\\"max_entries\\\":1024,\\\"name\\\":\\\"tg_errmetrics_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_ipv6_ext_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":8},{\\\"key_size\\\":0,\\\"map_flags\\\":0,\\\"map_type\\\":27,\\\"max_entries\\\":262144,\\\"name\\\":\\\"tg_rb_events\\\",\\\"value_offset\\\":null,\\\"value_size\\\":0},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_stats_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":14336}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_164031_677736-post-A3LRBC\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"217119c2bd995fc130502080692412176ca2a7c1ec817f343ef325162307a424\",\"key\":\"3b5b5e2a831a99b8853d80edbbdb66909f29d8d71601751f3e25bd9a9a27b9e8\",\"log\":\"/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC.log.gz\",\"object\":\"/workspaces/kprog-raw/xhelpertet/candidate-gen/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-A3LRBC\",\"task\":\"xhelpertet\",\"time\":\"2026-12-04T08:45:40.521400+00:00\",\"verdict\":\"refused\"}\n",
+      "stderr": ""
+    }
+  },
+  "post-FSFcR6": {
+    "request": "post-FSFcR6",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-FSFcR6",
+      "entry": "generic_kprobe_process_event",
+      "status": "generated",
+      "seconds": 2287.1,
+      "source_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "task": "xhelpertet",
+    "comparison": {
+      "rc": 0,
+      "stdout": "different: btf rel .relkprobe/trusted sec kprobe/trusted\n",
+      "stderr": ""
+    },
+    "claim": {
+      "rc": 1,
+      "stdout": "{\"claimed\":true,\"key\":\"43aad65743c7b0d868988fa8c17cf9b7b227678f176f33ef8a687826755bb5c5\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-FSFcR6\",\"task\":\"xhelpertet\",\"time\":\"2026-12-04T09:03:28.639119+00:00\"}\n",
+      "stderr": ""
+    },
+    "verify_source_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "verify_source_sha256": {
+      "kprog/verify/run_guest.sh": "cbfa2aced099592d55f1f33ec2a2e4e641a7449e3924655ea2b7d6efff9e9aef",
+      "kprog/verify/verify_guest.py": "4bb1c6cb6dbdfc42c9f867f41fcb5f2e096ab91f1931fb2e55982a89781042a2"
+    },
+    "guest_rc": 0,
+    "load": {
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-FSFcR6",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_event",
+      "rc": 2,
+      "status": "refused"
+    },
+    "status": "refused",
+    "log": "/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6.log.gz",
+    "add": {
+      "rc": 0,
+      "stdout": "{\"B_digest\":\"38db930e077f50310a911d6b472fa7e4b2a9a93256511faa1690762f035afebb\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tetragon\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"CONFIG_ITER_NUM\\\":\\\"01\\\",\\\"PARENTS_MAP_ENABLED\\\":\\\"00\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":1152,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"CONFIG_ITER_NUM\\\",\\\"value_offset\\\":0,\\\"value_size\\\":2},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"buffer_heap_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4352},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":736},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"data_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"fdinstall_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4104},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":13,\\\"name\\\":\\\"kprobe_calls\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"process_call_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":25632},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"retprobe_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":24},{\\\"key_size\\\":8,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"socktrack_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":16},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":4,\\\"max_entries\\\":4,\\\"name\\\":\\\"tcpmon_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_conf_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":48},{\\\"key_size\\\":12,\\\"map_flags\\\":0,\\\"map_type\\\":10,\\\"max_entries\\\":1024,\\\"name\\\":\\\"tg_errmetrics_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_ipv6_ext_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":8},{\\\"key_size\\\":0,\\\"map_flags\\\":0,\\\"map_type\\\":27,\\\"max_entries\\\":262144,\\\"name\\\":\\\"tg_rb_events\\\",\\\"value_offset\\\":null,\\\"value_size\\\":0},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_stats_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":14336}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_164031_677736-post-FSFcR6\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"97ac173a3a1ab009ad0b0ff24fc708c1a4ff1f68a48906ddb656ce54b4f052db\",\"key\":\"43aad65743c7b0d868988fa8c17cf9b7b227678f176f33ef8a687826755bb5c5\",\"log\":\"/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6.log.gz\",\"object\":\"/workspaces/kprog-raw/xhelpertet/candidate-gen/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-FSFcR6\",\"task\":\"xhelpertet\",\"time\":\"2026-12-04T09:03:57.336652+00:00\",\"verdict\":\"refused\"}\n",
+      "stderr": ""
+    }
+  },
+  "post-JQ9EHS": {
+    "request": "post-JQ9EHS",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-JQ9EHS",
+      "entry": "generic_kprobe_process_event",
+      "status": "generated",
+      "seconds": 3315.1,
+      "source_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "task": "xhelpertet",
+    "comparison": {
+      "rc": 0,
+      "stdout": "different: btf rel .relkprobe/trusted sec kprobe/trusted\n",
+      "stderr": ""
+    },
+    "claim": {
+      "rc": 0,
+      "stdout": "{\"B_digest\":\"38db930e077f50310a911d6b472fa7e4b2a9a93256511faa1690762f035afebb\",\"context\":\"{\\\"app\\\":\\\"tetragon\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"CONFIG_ITER_NUM\\\":\\\"01\\\",\\\"PARENTS_MAP_ENABLED\\\":\\\"00\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":1152,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"CONFIG_ITER_NUM\\\",\\\"value_offset\\\":0,\\\"value_size\\\":2},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"buffer_heap_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4352},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":736},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"data_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"fdinstall_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4104},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":13,\\\"name\\\":\\\"kprobe_calls\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"process_call_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":25632},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"retprobe_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":24},{\\\"key_size\\\":8,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"socktrack_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":16},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":4,\\\"max_entries\\\":4,\\\"name\\\":\\\"tcpmon_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_conf_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":48},{\\\"key_size\\\":12,\\\"map_flags\\\":0,\\\"map_type\\\":10,\\\"max_entries\\\":1024,\\\"name\\\":\\\"tg_errmetrics_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_ipv6_ext_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":8},{\\\"key_size\\\":0,\\\"map_flags\\\":0,\\\"map_type\\\":27,\\\"max_entries\\\":262144,\\\"name\\\":\\\"tg_rb_events\\\",\\\"value_offset\\\":null,\\\"value_size\\\":0},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_stats_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":14336}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_164031_677736-post-FSFcR6\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"97ac173a3a1ab009ad0b0ff24fc708c1a4ff1f68a48906ddb656ce54b4f052db\",\"key\":\"43aad65743c7b0d868988fa8c17cf9b7b227678f176f33ef8a687826755bb5c5\",\"log\":\"/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6.log.gz\",\"match\":true,\"matching_loads\":1,\"object\":\"/workspaces/kprog-raw/xhelpertet/candidate-gen/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-FSFcR6\",\"task\":\"xhelpertet\",\"time\":\"2026-12-04T09:03:57.336652+00:00\",\"verdict\":\"refused\"}\n",
+      "stderr": ""
+    },
+    "status": "refused",
+    "verdict_handling": "index-retained",
+    "log": "/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-FSFcR6.log.gz"
+  },
+  "post-LcbOEZ": {
+    "request": "post-LcbOEZ",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-LcbOEZ",
+      "entry": "generic_kprobe_process_event",
+      "status": "generated",
+      "seconds": 3377.0,
+      "source_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "task": "xhelpertet",
+    "comparison": {
+      "rc": 0,
+      "stdout": "different: btf rel .relkprobe/trusted sec kprobe/trusted\n",
+      "stderr": ""
+    },
+    "claim": {
+      "rc": 0,
+      "stdout": "{\"B_digest\":\"38db930e077f50310a911d6b472fa7e4b2a9a93256511faa1690762f035afebb\",\"context\":\"{\\\"app\\\":\\\"tetragon\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"CONFIG_ITER_NUM\\\":\\\"01\\\",\\\"PARENTS_MAP_ENABLED\\\":\\\"00\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":1152,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"CONFIG_ITER_NUM\\\",\\\"value_offset\\\":0,\\\"value_size\\\":2},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"buffer_heap_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4352},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":736},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"data_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"fdinstall_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4104},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":13,\\\"name\\\":\\\"kprobe_calls\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"process_call_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":25632},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"retprobe_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":24},{\\\"key_size\\\":8,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":32000,\\\"name\\\":\\\"socktrack_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":16},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":4,\\\"max_entries\\\":4,\\\"name\\\":\\\"tcpmon_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_conf_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":48},{\\\"key_size\\\":12,\\\"map_flags\\\":0,\\\"map_type\\\":10,\\\"max_entries\\\":1024,\\\"name\\\":\\\"tg_errmetrics_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_ipv6_ext_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":8},{\\\"key_size\\\":0,\\\"map_flags\\\":0,\\\"map_type\\\":27,\\\"max_entries\\\":262144,\\\"name\\\":\\\"tg_rb_events\\\",\\\"value_offset\\\":null,\\\"value_size\\\":0},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_stats_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":14336}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_164031_677736-post-A3LRBC\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"217119c2bd995fc130502080692412176ca2a7c1ec817f343ef325162307a424\",\"key\":\"3b5b5e2a831a99b8853d80edbbdb66909f29d8d71601751f3e25bd9a9a27b9e8\",\"log\":\"/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC.log.gz\",\"match\":true,\"matching_loads\":1,\"object\":\"/workspaces/kprog-raw/xhelpertet/candidate-gen/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-A3LRBC\",\"task\":\"xhelpertet\",\"time\":\"2026-12-04T08:45:40.521400+00:00\",\"verdict\":\"refused\"}\n",
+      "stderr": ""
+    },
+    "status": "refused",
+    "verdict_handling": "index-retained",
+    "log": "/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC.log.gz"
+  },
+  "post-DuDiAg": {
+    "request": "post-DuDiAg",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-DuDiAg",
+      "entry": "generic_kprobe_process_event",
+      "status": "generated",
+      "seconds": 2278.7,
+      "source_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "task": "xhelpertet",
+    "comparison": {
+      "rc": 0,
+      "stdout": "different: btf rel .relkprobe/trusted sec kprobe/trusted\n",
+      "stderr": ""
+    },
+    "claim": {
+      "rc": 0,
+      "stdout": "{\"B_digest\":\"38db930e077f50310a911d6b472fa7e4b2a9a93256511faa1690762f035afebb\",\"context\":\"{\\\"app\\\":\\\"tetragon\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"CONFIG_ITER_NUM\\\":\\\"01\\\",\\\"PARENTS_MAP_ENABLED\\\":\\\"00\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":1152,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"CONFIG_ITER_NUM\\\",\\\"value_offset\\\":0,\\\"value_size\\\":2},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"buffer_heap_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4352},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":736},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"data_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"fdinstall_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4104},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":13,\\\"name\\\":\\\"kprobe_calls\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"process_call_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":25632},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"retprobe_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":24},{\\\"key_size\\\":8,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":32000,\\\"name\\\":\\\"socktrack_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":16},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":4,\\\"max_entries\\\":4,\\\"name\\\":\\\"tcpmon_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_conf_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":48},{\\\"key_size\\\":12,\\\"map_flags\\\":0,\\\"map_type\\\":10,\\\"max_entries\\\":1024,\\\"name\\\":\\\"tg_errmetrics_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_ipv6_ext_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":8},{\\\"key_size\\\":0,\\\"map_flags\\\":0,\\\"map_type\\\":27,\\\"max_entries\\\":262144,\\\"name\\\":\\\"tg_rb_events\\\",\\\"value_offset\\\":null,\\\"value_size\\\":0},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_stats_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":14336}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_164031_677736-post-A3LRBC\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"217119c2bd995fc130502080692412176ca2a7c1ec817f343ef325162307a424\",\"key\":\"3b5b5e2a831a99b8853d80edbbdb66909f29d8d71601751f3e25bd9a9a27b9e8\",\"log\":\"/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC.log.gz\",\"match\":true,\"matching_loads\":1,\"object\":\"/workspaces/kprog-raw/xhelpertet/candidate-gen/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-A3LRBC\",\"task\":\"xhelpertet\",\"time\":\"2026-12-04T08:45:40.521400+00:00\",\"verdict\":\"refused\"}\n",
+      "stderr": ""
+    },
+    "status": "refused",
+    "verdict_handling": "index-retained",
+    "log": "/workspaces/kprog-raw/xhelpertet/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-A3LRBC.log.gz"
+  },
+  "post-PHtzZr": {
+    "request": "post-PHtzZr",
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "status": "generation-stopped",
+    "reason": "Source preserved and worktree dropped after five candidate refusals; no candidate verdict recorded for this request."
+  },
+  "post-TwlW9v": {
+    "request": "post-TwlW9v",
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "status": "generation-stopped",
+    "reason": "Source preserved and worktree dropped after five candidate refusals; no candidate verdict recorded for this request."
+  },
+  "post-V9UXHn": {
+    "request": "post-V9UXHn",
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "status": "not-generated",
+    "reason": "Source preserved and worktree dropped after five candidate refusals; no candidate verdict recorded for this request."
+  },
+  "post-ZI3mEr": {
+    "request": "post-ZI3mEr",
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "status": "not-generated",
+    "reason": "Source preserved and worktree dropped after five candidate refusals; no candidate verdict recorded for this request."
+  },
+  "post-bcL5ql": {
+    "request": "post-bcL5ql",
+    "candidate_commit": "3f64313f27120fb6f7c35b40254cd8168651d1b2",
+    "status": "not-generated",
+    "reason": "Source preserved and worktree dropped after five candidate refusals; no candidate verdict recorded for this request."
+  }
+}

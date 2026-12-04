@@ -1,27 +1,7 @@
 {
-  "snapshot_utc": "2026-12-04T08:40:02.520875+00:00",
-  "jobs": [
-    {
-      "pid": 3837406,
-      "role": "pilot generation",
-      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xhelpertet/pilot.tsv /workspaces/kprog-raw/xhelpertet/candidate-gen /var/tmp/kprog-tmp/xhelpertet/candidate 1 "
-    },
-    {
-      "pid": 3842786,
-      "role": "pilot comparison and first-load watcher",
-      "command": "python3 /workspaces/kprog-raw/xhelpertet/verify-after.py "
-    },
-    {
-      "pid": 3856744,
-      "role": "remaining generation: two workers",
-      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xhelpertet/remaining.tsv /workspaces/kprog-raw/xhelpertet/candidate-gen /var/tmp/kprog-tmp/xhelpertet/remaining 2 "
-    },
-    {
-      "pid": 3857654,
-      "role": "remaining comparison and first-load watcher",
-      "command": "python3 /workspaces/kprog-raw/xhelpertet/verify-remaining.py "
-    }
-  ],
-  "expected_finish_utc": "2026-12-04T10:00:00Z to 2026-12-04T10:50:00Z (estimate; depends on generation stages)",
-  "worktree_reaper_deadline_utc": "2026-12-04T10:55:00Z"
+  "snapshot_utc": "2026-12-04T10:24:53.684299+00:00",
+  "jobs": [],
+  "finished_utc": "2026-12-04T10:24:53.684299+00:00",
+  "worktree_outcome": "dropped",
+  "preserved_source": "/workspaces/kprog-raw/worktrees-saved/kprog-xhelpertet-20261204T102403Z"
 }

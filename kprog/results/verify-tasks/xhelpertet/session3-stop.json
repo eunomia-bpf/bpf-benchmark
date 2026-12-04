@@ -1,0 +1,42 @@
+{
+  "time_utc": "2026-12-04T10:23:44.688964+00:00",
+  "reason": "Candidate verdicts establish a stack frame beyond 512 bytes before the helper condition; preserve source and record the next cause.",
+  "processes": [
+    {
+      "pid": 3856744,
+      "pgid": 3856744,
+      "state": "S",
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xhelpertet/remaining.tsv /workspaces/kprog-raw/xhelpertet/candidate-gen /var/tmp/kprog-tmp/xhelpertet/remaining 2 "
+    },
+    {
+      "pid": 3857654,
+      "pgid": 3857654,
+      "state": "S",
+      "command": "python3 /workspaces/kprog-raw/xhelpertet/verify-remaining.py "
+    },
+    {
+      "pid": 3948626,
+      "pgid": 3856744,
+      "state": "S",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-xhelpertet/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-PHtzZr/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-PHtzZr/metadata.json /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-PHtzZr/generated /var/tmp/kprog-worktrees/kprog-xhelpertet/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-PHtzZr/cache "
+    },
+    {
+      "pid": 3949812,
+      "pgid": 3856744,
+      "state": "S",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-xhelpertet/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-TwlW9v/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-TwlW9v/metadata.json /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-TwlW9v/generated /var/tmp/kprog-worktrees/kprog-xhelpertet/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-TwlW9v/cache "
+    },
+    {
+      "pid": 3973267,
+      "pgid": 3856744,
+      "state": "R",
+      "command": "/usr/bin/python3 /var/tmp/kprog-worktrees/kprog-xhelpertet/kprog/verifier_shaping.py /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-PHtzZr/cache/.build-e1ab8f3b806956e89539e2839ffc6b205705ae004745adb6afb2f3042703e130-c68vntrx/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-PHtzZr/cache/.build-e1ab8f3b806956e89539e2839ffc6b205705ae004745adb6afb2f3042703e130-c68vntrx/generated/trusted_x86.bpf.packed.mir "
+    },
+    {
+      "pid": 3973802,
+      "pgid": 3856744,
+      "state": "R",
+      "command": "/usr/bin/python3 /var/tmp/kprog-worktrees/kprog-xhelpertet/kprog/verifier_shaping.py /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-TwlW9v/cache/.build-30b1680531eee09ac717c3db3339d444c5e612faa3818b50675f3cbb37fd9941-xa4hf4op/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/xhelpertet/remaining/x86_kvm_corpus_20261201_164031_677736-post-TwlW9v/cache/.build-30b1680531eee09ac717c3db3339d444c5e612faa3818b50675f3cbb37fd9941-xa4hf4op/generated/trusted_x86.bpf.packed.mir "
+    }
+  ]
+}

@@ -58,5 +58,5 @@ Expected remaining completion: 2026-12-04 10:00-10:50 UTC (estimate). Worktree r
 Blocker: candidate generation and first verdicts are pending. Existing stack-read host check reports the baseline null-pointer error as well.
 '''
 (d/'result.md').write_text(text)
-Path('/workspaces/.agent-state/kprog-lanes/coordinator/cx/xhelpertet2/result.md').write_text(text)
+Path('/workspaces/.agent-state/kprog-lanes/coordinator/cx/xhelpertet3/result.md').write_text(text)
 print(json.dumps({'candidate_accepted':accepted,'pending':pending,'jobs':[x['pid'] for x in jobs],'receipt':str(d)}))
