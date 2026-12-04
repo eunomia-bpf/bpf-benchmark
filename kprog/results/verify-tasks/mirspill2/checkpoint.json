@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-04T10:20:29.856253+00:00",
+  "recorded": "2026-12-04T10:23:05.133856+00:00",
   "candidate_commit": "e35c51e74983dc0048c9d1cb77c6fa19ec97138a",
   "candidate_sha256": "c4e9c3470cd60c2efdfc65f0c4136869ed6ab325a621412cc72b3cabd548e070",
   "production_landed": false,
@@ -13,7 +13,20 @@
       "after": "0/2"
     }
   },
-  "layer12_verdicts": [
+  "observations": [
+    {
+      "arch": "x86",
+      "post": "post-EFJCpH",
+      "app": "tetragon",
+      "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "verify_guest_sha256": "4bb1c6cb6dbdfc42c9f867f41fcb5f2e096ab91f1931fb2e55982a89781042a2",
+      "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+      "mode": "first-load",
+      "status": "refused",
+      "object": "/workspaces/kprog-raw/mirspill2/gen-layer3-v4-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/trusted_x86.bpf.o",
+      "log": "/workspaces/kprog-raw/mirspill2/layer3/verdicts-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH.log.gz",
+      "context": "/workspaces/kprog-raw/mirspill2/layer3/post-EFJCpH-x86-context.json"
+    },
     {
       "arch": "arm64",
       "post": "post-TNNfTY",
@@ -84,11 +97,10 @@
     }
   ],
   "active_processes": [
-    "3899477 Ss      01:04:39 bash /workspaces/kprog-raw/mirspill/generate-v2.sh",
-    "3904694 Ss      01:01:03 python3 /workspaces/kprog-raw/mirspill/load.py x86",
-    "3904695 Ss      01:01:03 python3 /workspaces/kprog-raw/mirspill/load.py arm64",
-    "3905492 Ss      01:00:22 python3 /workspaces/kprog-raw/mirspill/metrics.py",
-    "3934354 R          34:46 /usr/bin/llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/mirspill/v2-arm64/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-f02c300d724810d3be714c1af64c730340edfe6c5c7cf8b458326100c0f5e8f7-cp7c8lhu/generated/trusted_arm64.bpf.packed.mir -o /var/tmp/kprog-tmp/mirspill/v2-arm64/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-f02c300d724810d3be714c1af64c730340edfe6c5c7cf8b458326100c0f5e8f7-cp7c8lhu/generated/trusted_arm64.bpf.o",
-    "3969731 Ss         00:31 python3 /workspaces/kprog-raw/mirspill2/finish-EFJCpH.py"
+    "3899477 Ss      01:07:15 bash /workspaces/kprog-raw/mirspill/generate-v2.sh",
+    "3904694 Ss      01:03:38 python3 /workspaces/kprog-raw/mirspill/load.py x86",
+    "3904695 Ss      01:03:38 python3 /workspaces/kprog-raw/mirspill/load.py arm64",
+    "3905492 Ss      01:02:58 python3 /workspaces/kprog-raw/mirspill/metrics.py",
+    "3934354 R          37:21 /usr/bin/llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/mirspill/v2-arm64/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-f02c300d724810d3be714c1af64c730340edfe6c5c7cf8b458326100c0f5e8f7-cp7c8lhu/generated/trusted_arm64.bpf.packed.mir -o /var/tmp/kprog-tmp/mirspill/v2-arm64/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-f02c300d724810d3be714c1af64c730340edfe6c5c7cf8b458326100c0f5e8f7-cp7c8lhu/generated/trusted_arm64.bpf.o"
   ]
 }
