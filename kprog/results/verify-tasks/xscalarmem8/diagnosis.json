@@ -1,0 +1,83 @@
+[
+  {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "P_origin_pc": "0x32c",
+    "P_origin_instruction": "cmp QWORD PTR [rax+0xa0],0x2b",
+    "cause": "P loads ctx[0] as a scalar. A sign or low-address predicate provides no readable-object provenance for the subsequent native memory access.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem3/materialized-verdicts/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+    "retained_B_index": 437,
+    "retained_B_instruction": "437: (79) r1 = *(u64 *)(r1 +0)"
+  },
+  {
+    "request": "post-2kO4j3",
+    "app": "tracee",
+    "P_origin_pc": "0x1727",
+    "P_origin_instruction": "call memset",
+    "cause": "The native memset translation reaches arena offset 280 in a 280-byte value. The typed stack base is retained; the interval refusal remains.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_143829_608812-post-2kO4j3/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-2kO4j3.log.gz",
+    "retained_B_index": 12124,
+    "retained_B_instruction": "12124: (73) *(u8 *)(r3 +0) = r5",
+    "additional_P_evidence": "P0x1617 loads ecx from memory. P0x16b3 subtracts 2; P0x16b6/16b9 uses a signed upper bound of 108; P0x1723 copies ecx into the unsigned memset count edx. A negative signed count is a large unsigned count at the call. The retained B reaches destination offset 50 plus index 230, equal to arena size 280."
+  },
+  {
+    "request": "post-E1L3Uy",
+    "app": "tracee",
+    "cause": "Accepted; the prior pointer provenance is retained.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_143829_608812-post-E1L3Uy/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-E1L3Uy.log.gz",
+    "retained_B_index": null
+  },
+  {
+    "request": "post-JnbpzZ",
+    "app": "tracee",
+    "P_origin_pc": "0x3aa2",
+    "P_origin_instruction": "movzx byte memory operand",
+    "cause": "The native byte read reaches proc_info_map offset 368 in a 368-byte value. The map-pointer type is retained; the interval refusal remains.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_143829_608812-post-JnbpzZ/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-JnbpzZ.log.gz",
+    "retained_B_index": 34932,
+    "retained_B_instruction": "34932: (71) r1 = *(u8 *)(r2 +0)",
+    "additional_P_evidence": "P0x3a95 compares the copy index with 4095 before P0x3aa2 reads source[index]. The retained path reaches source base offset 280 plus index 88, equal to value size 368."
+  },
+  {
+    "request": "post-Ud1RYD",
+    "app": "tracee",
+    "cause": "Accepted; the prior pointer provenance is retained.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_143829_608812-post-Ud1RYD/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Ud1RYD.log.gz",
+    "retained_B_index": null
+  },
+  {
+    "request": "post-iXPAA7",
+    "app": "tracee",
+    "cause": "Accepted; the prior pointer provenance is retained.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_143829_608812-post-iXPAA7/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-iXPAA7.log.gz",
+    "retained_B_index": null
+  },
+  {
+    "request": "post-HqyBGr",
+    "app": "tetragon",
+    "P_origin_pc": "0x820",
+    "P_origin_instruction": "div r12d",
+    "cause": "P0x820 divides by a potentially zero divisor. The native-fault path is retained and the standard checker refuses it.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_164031_677736-post-HqyBGr/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_164031_677736-post-HqyBGr.log.gz",
+    "retained_B_index": 1472,
+    "retained_B_instruction": "1472: (7b) *(u64 *)(r0 +0) = r0"
+  },
+  {
+    "request": "post-XmfnDb",
+    "app": "tracee",
+    "P_origin_pc": "0x5c75",
+    "P_origin_instruction": "mov BYTE PTR [rdi+r8],r10b",
+    "cause": "The earlier store retained map-pointer typing but had an interval ending at offset 260 in a 260-byte value. The P0x5c19 comparison len < 256 became a zero-mask test in the earlier B, leaving the source length at umax=0xffffffff. The candidate preserves numeric comparisons; its first refusal is the processed-instruction limit of 16777217.",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem5/candidate/x86_kvm_corpus_20261201_143829_608812-post-XmfnDb/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-XmfnDb.log.gz",
+    "retained_B_index": 354242,
+    "retained_B_instruction": "354242: (b4) w7 = 0"
+  }
+]
