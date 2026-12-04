@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyReadCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyStoreIndex
 
 open Arm64ProgramEntryAllocation (world)
@@ -56,7 +58,7 @@ private theorem layout :
     CC.fieldOffset world.genv_cenv Arm64Program._bias entryComposite.co_members = .OK (672,.Full) := by
   constructor <;> decide +kernel
 
-private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'158 (.Vlong 96)
+private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'161 (.Vlong 96)
 def temps (le : CC.TempEnv) (off : BitVec 64) : CC.TempEnv :=
   (biasTemps le).set Arm64Program.___a64_stw_index (.Vlong ((96#64)+off))
 
@@ -76,7 +78,7 @@ private theorem index_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong off)) :
     CC.doStep world (.State handler index k e (biasTemps le) m) =
       some (CC.E0,.State handler .Sskip k e (temps le off) m) := by
-  have other : Arm64Program._t'158 ≠ Arm64Program.___a64_loss_off := by decide +kernel
+  have other : Arm64Program._t'161 ≠ Arm64Program.___a64_loss_off := by decide +kernel
   simp only [index,CC.doStep,CC.doEvalExpr,biasTemps,CC.PTree.gss,CC.PTree.gso _ _ _ _ other,hoff,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
     CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
@@ -110,7 +112,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
 theorem kept (le : CC.TempEnv) (off : BitVec 64) (id : CC.Ident)
-    (indexOther : Arm64Program.___a64_stw_index ≠ id) (biasOther : Arm64Program._t'158 ≠ id) :
+    (indexOther : Arm64Program.___a64_stw_index ≠ id) (biasOther : Arm64Program._t'161 ≠ id) :
     (temps le off).get id = le.get id := by
   simp only [temps,biasTemps,CC.PTree.gso _ _ _ _ indexOther,CC.PTree.gso _ _ _ _ biasOther]
 
