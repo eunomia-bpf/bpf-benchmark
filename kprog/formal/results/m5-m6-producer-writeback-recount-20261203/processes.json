@@ -1,0 +1,82 @@
+{
+  "utc": "2026-12-04T00:40:01.735630+00:00",
+  "processes": [
+    {
+      "pid": 3178151,
+      "ppid": 1,
+      "stat": "Ss",
+      "elapsed_seconds": 3067,
+      "command": "bash /workspaces/kprog-raw/formal76/next3.sh"
+    },
+    {
+      "pid": 3178917,
+      "ppid": 3178151,
+      "stat": "S",
+      "elapsed_seconds": 3040,
+      "command": "bash /workspaces/kprog-raw/formal76/build.sh lake lake build"
+    },
+    {
+      "pid": 3178918,
+      "ppid": 3178917,
+      "stat": "S",
+      "elapsed_seconds": 3040,
+      "command": "python3 /workspaces/kprog-raw/formal76/monitor.py lake lake build"
+    },
+    {
+      "pid": 3178920,
+      "ppid": 3178918,
+      "stat": "Ssl",
+      "elapsed_seconds": 3040,
+      "command": "lake build"
+    },
+    {
+      "pid": 3182226,
+      "ppid": 1,
+      "stat": "Ss",
+      "elapsed_seconds": 2948,
+      "command": "bash /workspaces/kprog-raw/formal76/after-lake.sh"
+    },
+    {
+      "pid": 3230565,
+      "ppid": 1,
+      "stat": "Ss",
+      "elapsed_seconds": 1136,
+      "command": "bash /workspaces/kprog-raw/formal76/next7.sh"
+    },
+    {
+      "pid": 3255515,
+      "ppid": 3178920,
+      "stat": "Sl",
+      "elapsed_seconds": 23,
+      "command": "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean -DElab.async=false -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.setup.json --json"
+    },
+    {
+      "pid": 3255661,
+      "ppid": 3178920,
+      "stat": "S",
+      "elapsed_seconds": 14,
+      "command": "/bin/bash /workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge3.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge3.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge3.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge3.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge3.setup.json --json"
+    },
+    {
+      "pid": 3255663,
+      "ppid": 3255661,
+      "stat": "S",
+      "elapsed_seconds": 14,
+      "command": "flock -x 8"
+    },
+    {
+      "pid": 3256092,
+      "ppid": 3230565,
+      "stat": "S",
+      "elapsed_seconds": 1,
+      "command": "sleep 2"
+    },
+    {
+      "pid": 3256094,
+      "ppid": 3182226,
+      "stat": "S",
+      "elapsed_seconds": 1,
+      "command": "sleep 2"
+    }
+  ]
+}

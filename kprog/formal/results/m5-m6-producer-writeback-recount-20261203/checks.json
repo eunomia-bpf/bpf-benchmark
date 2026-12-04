@@ -1,0 +1,171 @@
+{
+  "dependents": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64MemcpyLinkWriter",
+      "KProgFormal.ClightRefinement.Arm64ProducerRegisters",
+      "KProgFormal.ClightRefinement.X86LogicFlagOrder",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfWrite",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadSequence",
+      "KProgFormal.ClightRefinement.X86RegisterReadValue"
+    ],
+    "exit": 0,
+    "seconds": 417.75,
+    "peak_pss_kib": 6254313,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "542bfd3351817330ee79b4e58934d768130e25fb"
+  },
+  "witnesses": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal76/Query.lean"
+    ],
+    "exit": 1,
+    "seconds": 1.61,
+    "peak_pss_kib": 471343,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "d5ac98942b67eedc8b61b4873b95e777874d35fa"
+  },
+  "link": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkSite"
+    ],
+    "exit": 0,
+    "seconds": 9.48,
+    "peak_pss_kib": 2492760,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "a0efe759aa9b58a8a3a3d303441cb6f2022e4a00"
+  },
+  "consumers": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86RegisterReadTag",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfResultTag",
+      "KProgFormal.ClightRefinement.X86FullWidthStorage",
+      "KProgFormal.ClightRefinement.X86RegisterWriteRspRelease",
+      "KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseSelect"
+    ],
+    "exit": 0,
+    "seconds": 1067.68,
+    "peak_pss_kib": 1769403,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "f22ece2fcfc53a4ae35917dde4265af04c3a8f01"
+  },
+  "x86b": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ShiftWriteback"
+    ],
+    "exit": 0,
+    "seconds": 26.8,
+    "peak_pss_kib": 2011680,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "a0efe759aa9b58a8a3a3d303441cb6f2022e4a00"
+  },
+  "x86": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86LogicFlagStores",
+      "KProgFormal.ClightRefinement.X86ShiftWriteback"
+    ],
+    "exit": 1,
+    "seconds": 40.85,
+    "peak_pss_kib": 2014103,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "5906dd48b07480d61ae8406d205ed9d607b1991f"
+  },
+  "witnesses2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal76/Query.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.09,
+    "peak_pss_kib": 551143,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "10be8c0309c74c4ca3343df7da19b8a0f662b71a"
+  },
+  "bindings": {
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.Arm64ProducerInputs",
+      "KProgFormal.ClightRefinement.Arm64MemcpyLinkCall",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataRead",
+      "KProgFormal.ClightRefinement.Arm64CiliumCallerLinkSite"
+    ],
+    "exit": 1,
+    "seconds": 94.86,
+    "peak_pss_kib": 7398212,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "5906dd48b07480d61ae8406d205ed9d607b1991f"
+  }
+}
