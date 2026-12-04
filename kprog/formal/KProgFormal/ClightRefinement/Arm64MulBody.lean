@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MulProduct
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Mul.Body
 
 /-- The original scalar writer edge, without replacing the call by its result. -/
