@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetClobberVectorsComplete
 
+noncomputable section
+
 open Arm64Producer
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetClobberEntry (helper)
@@ -196,5 +198,7 @@ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     execute packet (vectorInputs gprs flags) (Arm64MemsetReleaseTagLoop.restCont (Arm64MemsetClobberEntry.callCont before outerLe k))
   exact ⟨after,nextLe,gprs,flags,values,CC.Eapp firstTrace secondTrace,current,star_trans flagRun vectors,
     frame.trans vectorFrame,vectorAccess.trans access,vectorNext.trans next⟩
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetClobberVectorsComplete
