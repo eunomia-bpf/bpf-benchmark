@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MulOperands
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Mul.Product
 
 private structure Pieces where
