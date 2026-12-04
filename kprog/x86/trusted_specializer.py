@@ -146,6 +146,17 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
         exit_addr=exit_addr, rodata16=rodata, program_section=metadata["section"],
         trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset")) for m in metadata["maps"]],
         kernel_functions=functions_abi)
+    # Native perf-event entry receives bpf_perf_event_data_kern. Its first
+    # field is the regs pointer; the public verifier context embeds registers.
+    # The standard context cast retains the native address and its BTF type.
+    if metadata["prog_type"] == 7:
+        text = text.replace('X86_SIM_ENTRY_RAW(ctx);',
+            'X86_SIM_ENTRY_RAW(ctx);\n'
+            '    __x86_sim_helper_abi_base = bpf_cast_to_kern_ctx(ctx);\n'
+            '    __x86_rdi.ptr = __x86_sim_helper_abi_base;', 1)
+        text = 'extern void *bpf_cast_to_kern_ctx(void *) __attribute__((section(".ksyms")));\n' + text
+        text = text.replace("X86_SIM_L_CTX_FIXED_LOAD(ctx,",
+                            "X86_SIM_L_CTX_FIXED_LOAD(__x86_sim_helper_abi_base,")
     text = x86_affine_ranges(text, [instructions, *functions.values()], isa=gen)
     text = text.replace('#include "../x86_sim_local_bpf.h"',
                         '#include ' + json.dumps(str(ROOT / "kprog/x86/x86_sim_local_bpf.h")))
