@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerGprView
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ProducerVectorView
 
 open Arm64Producer
@@ -115,3 +117,5 @@ theorem producer_vectors_initialized (m before : CC.Mem) (le : CC.TempEnv) (k : 
   exact vectorsBefore vectors.block vectors.binding high i
 
 end KProgFormal.ClightRefinement.Arm64ProducerVectorView
+
+end

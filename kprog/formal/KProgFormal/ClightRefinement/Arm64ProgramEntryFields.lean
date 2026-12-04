@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProgramEntryExpressions
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ProgramEntryFields
 
 open Arm64ProgramEntryAllocation (world)
@@ -185,3 +187,5 @@ theorem allocated_header (initial m : CC.Mem) (sourceTemps actualTemps : CC.Temp
       (by decide +kernel) (by decide +kernel) (base.trans independent)⟩
 
 end KProgFormal.ClightRefinement.Arm64ProgramEntryFields
+
+end
