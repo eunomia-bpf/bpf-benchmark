@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerHeader
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 private def nullVectorParts : List CC.Stmt × CC.Stmt := by
@@ -302,3 +304,5 @@ theorem header_and_null_vector_caches (m before : CC.Mem) (le : CC.TempEnv) (k :
   header_and_null_vector_caches_bound ge rfl m before le k access
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end
