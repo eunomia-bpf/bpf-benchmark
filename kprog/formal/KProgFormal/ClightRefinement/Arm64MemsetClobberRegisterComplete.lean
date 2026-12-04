@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetClobberRegisterComplete
 
+noncomputable section
+
 open Arm64Producer
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetClobberEntry (helper)
@@ -166,5 +168,7 @@ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     execute packet registerInputs (Arm64MemsetReleaseTagLoop.restCont (Arm64MemsetClobberEntry.callCont before outerLe k))
   exact ⟨after,nextLe,values,CC.Eapp firstTrace secondTrace,current,star_trans release registers,
     frame.trans registerFrame,registerAccess.trans access,registerNext.trans next⟩
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetClobberRegisterComplete
