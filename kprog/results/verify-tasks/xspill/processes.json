@@ -1,11 +1,19 @@
 {
+  "snapshot": "2026-12-04T01:15:18.336688+00:00",
   "roots": {
     "default": 3172068,
     "probe": 3251565,
     "probe-extra": 3232412,
     "selection": 3239885,
-    "Gx6qG2": 3235567,
-    "resume-probe": 3246793
+    "remaining-small-selection": 3274394,
+    "remaining-small-load": 3289448,
+    "final-load": 3315342
+  },
+  "active_roots": {
+    "default": 3172068,
+    "probe-extra": 3232412,
+    "selection": 3239885,
+    "final-load": 3315342
   },
   "live": {
     "3172068": {
@@ -38,20 +46,15 @@
       "state": "S",
       "cmd": "python3 /workspaces/kprog-raw/xspill/compile-selected.py "
     },
-    "3251565": {
+    "3315342": {
       "ppid": 1,
       "state": "S",
-      "cmd": "python3 /workspaces/kprog-raw/xspill/probe.py "
+      "cmd": "bash /workspaces/kprog-raw/xspill/load-final.sh "
     },
-    "3260523": {
-      "ppid": 3232412,
-      "state": "R",
-      "cmd": "/usr/lib/llvm-18/bin/clang -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -c /var/tmp/kprog-tmp/xspill/default-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/cache/8d8163bca19260c4c2aea1486b69a8dd58397e787e463554923a7bd83d8ae032/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xspill/probe/post-EFJCpH/sink.before.mir -mllvm -disable-spill-hoist -mllvm -sink-insts-to-avoid-spills "
-    },
-    "3260636": {
-      "ppid": 3251565,
-      "state": "R",
-      "cmd": "/usr/lib/llvm-18/bin/clang -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -c /var/tmp/kprog-tmp/xspill/probe/post-JnVyYp/input.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xspill/probe/post-JnVyYp/ilpmin.before.mir -mllvm -enable-misched=true -mllvm -misched=ilpmin "
+    "3322253": {
+      "ppid": 3315342,
+      "state": "S",
+      "cmd": "sleep 5 "
     }
   }
 }

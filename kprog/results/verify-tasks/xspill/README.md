@@ -13,3 +13,7 @@ The committed arm64 receipt is arm64/README.md; the x86 baseline receipt is x86-
 The new arm64 trial B have 0 accepted / 5 refused (four first loads and one retained match). The new x86 default B have 0 accepted / 4 refused. Historical acceptances remain attached to their original B. Full-application counts are maintained by the coordinator census.
 
 The source P and stock checker remain unchanged. No timing run occurred.
+
+## Continuation 2026-12-04
+
+The latest state is in result.md. The allocated spill/IR handoff for xframe20 is spill-origins/README.md; the selected x86 first-load results are x86-selected/README.md. Production changes: 0. The post-JnVyYp primary matrix is complete at a minimum of 9224 pre-packing MIR bytes. processes.json records current task PIDs.

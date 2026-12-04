@@ -1,41 +1,31 @@
-# xspill session result
+# xspill continuation result
 
-Snapshot: 2026-12-04T00:41:50.309127+00:00. Source worktree: /var/tmp/kprog-worktrees/kprog-xspill, HEAD 5906dd48b07480d61ae8406d205ed9d607b1991f. The worktree is clean. Production changes: 0. It remains active for pending compiler jobs and has not been landed or dropped.
+Snapshot 2026-12-04T01:15:18.336688+00:00. Source worktree HEAD 5906dd48b07480d61ae8406d205ed9d607b1991f; production changes: 0. Worktree path /var/tmp/kprog-worktrees/kprog-xspill; present: True.
 
-Committed milestones:
-- a5049016aabbd34fa62959c4bc614964edaf2d67: arm64 compiler options, four first loads, one retained verdict.
-- 5bb76cd06e38a3767b85d5bab1721860b89373f3: four x86 default B first loads and refusal evidence.
+Commits from this continuation:
+- 8bf07b2bc0c0187cbbf31984bb873c0ca9844e3a: allocated spill-value and originating-IR records for all ten pilots; input for xframe20 in spill-origins/README.md.
+- d917786edbc7ff2250d9f954217dc6a7d5311d1e: selected x86 B, bsame comparisons, index queries, two first loads and their frame refusals.
+- ed2137cf68d4f3224089b32730350d3e458443bf: distinguish retained-same comparison from shared-index reuse.
 
-Named retained acceptance counts before -> after this session:
-- x86 Tetragon: 1/3 -> 1/3 (post-Gx6qG2 retains its earlier accepted version).
+Named retained accepted requests before -> after:
+- x86 Tetragon: 1/3 -> 1/3.
 - x86 Tracee: 0/2 -> 0/2.
-- arm64 Tracee: 1/5 -> 1/5 (post-bVURI0 retains its earlier accepted version).
-Application-wide counts come from the coordinator census; no census was run here.
+- arm64 Tracee: 1/5 -> 1/5.
+Application-wide counts remain the coordinator census's responsibility. Every historical acceptance remains attached to its B; this continuation lands 0 production changes.
 
-The arm64 selected trials are 0 accepted / 5 refused, from four new loads and one retained matching verdict. The four x86 default trials are 0 accepted / 4 refused. Each B keeps its own verdict. post-Gx6qG2 direct-llc trial: refused. See Gx6qG2-vlog.tsv.
+The two new loads: post-EFJCpH list-burr B refused at B2, fp-640 size 8, processed 3; post-MtIuQx direct-llc B refused at B1, fp-656 size 8, processed 2. Their final maximum direct frame accesses are 808 and 968 bytes (default 848 and 1000). post-Gx6qG2's selected B kept its matching retained refusal. post-cFmuAG selected default B kept an indexed refusal. The verification source commit is 508fd438b146880fc4b7de0b44b8087745cb7257; hashes and branch/register evidence are in x86-selected/.
 
-The post-Gx6qG2 direct-llc trial reduced direct B frame access from 1312 to 1136 bytes at source 5906dd48b0; its B17 fp-520 refusal and processed=18 are recorded in Gx6qG2-vlog.tsv.
+post-EFJCpH completed 8 primary and 3 supplemental measurements. post-JnVyYp completed 8/8 primary and 0/3 supplemental measurements. Its minimum primary MIR frame is 9224 bytes under no-licm, versus 13608 default. These are pre-packing MIR measurements; final B has its own result. The final selected-B journal is pending.
 
-Compiler measurements at this snapshot:
-- post-EFJCpH: primary 8/8, supplemental 1/3.
-- post-Gx6qG2: primary 8/8, supplemental 3/3.
-- post-MtIuQx: primary 8/8, supplemental 3/3.
-- post-cFmuAG: primary 8/8, supplemental 3/3.
-- post-JnVyYp: primary 1/8, supplemental 0/3.
+The spill origin receipt covers 11636 allocated spill bytes. x86 Tracee mask-result first-store families contribute 312/336 bytes for post-MtIuQx/post-cFmuAG. post-JnVyYp's largest first-store families are constants 1720, OR_rr_32 1248, AND_rr_32 1236, incoming values 1072 and AND_ri_32 1016. arm64 first-store unspecified-input loads occupy 40 bytes per pilot, with pointer-offset ADD families 40-176 bytes. Per-slot JSON retains IR candidates, operand definitions and machine lines; reused slots and ambiguous SSA matches are explicit.
 
-The x86 measurement rows describe MIR before the existing spill packing. The arm64 rows describe the final allocated frame. Final B are emitted through the existing full frame pipeline. post-JnVyYp frame accounting is queued with a 65536-byte accounting cap for MIR output only; ordinary object generation retains its 4096-byte compiler limit and stock loads retain the kernel's 512-byte bound. Its default MIR input has 48 default objects (384 bytes), 1653 spill objects (7416 bytes), and 214 lifetime-start/end lines.
+Exact next step and files:
+1. Read /workspaces/kprog-raw/xspill/default-x86.log and default.exit. The retained default post-JnVyYp generation is still owned by generate.sh/generate.py while it runs. Its spill-storage pass is PID 3207263 when present in processes.json. It has 1452 four-byte alignment-eight slots, or 726 pair passes.
+2. Read probe-resumed.log, probe-extra.log and post-JnVyYp-extra-options.json. probe-extra.py continues its supplemental trials after the default generation publishes its record; compile-selected.py then materializes the selected B. Each completed row keeps its own measurement.
+3. load-final.sh is already waiting for selection.done. It compares every selected B via bsame.py, queries vindex, loads a miss once, adds the verdict, and writes final-load.done plus final-verdicts.json/final-vlog.tsv. Inspect that journal before any further load. Request errors and first-load errors require their actual correction; retained B keep their verdict.
+4. A B that meets the default-frame >512 size gate and gains acceptance permits the corresponding option change in kprog/verifier_shaping.py::frame_allocation, followed by generation from that source, comparison, one first load for each new B, production commit and wt.sh land xspill. Otherwise record the refusals and compiler errors, wait for this task's jobs to exit, then wt.sh drop xspill and commit the final receipt with csub/commit.sh. The generator and checker remain unchanged at this snapshot.
+5. xframe20 starts its independent source-shape work from kprog/results/verify-tasks/xspill/spill-origins/README.md and per-request JSON; this task's source files remain in the existing xspill worktree.
 
-Next step:
-1. Read /workspaces/kprog-raw/xspill/Gx6qG2.log and its Gx6qG2-verdict.json. Continue the first comparison/load only if its journal has not completed; completed B use the shared verdict index.
-2. Continue /workspaces/kprog-raw/xspill/probe.log and probe-resumed.log, probe-extra.log, and default-x86.log. Primary and supplemental option rows are post-REQUEST-options.json and post-REQUEST-extra-options.json. The primary measurement resumes from completed rows after post-EFJCpH finishes.
-3. After extra-probe.done and default.exit, compile-selected.py materializes the best measured remaining choices and writes selection.done. It reuses already selected requests. Compare each new B with the most recent retained B using bsame.py, query vindex before a first load, then add its actual verdict.
-4. On an accepted gain with no accepted loss among affected B, implement the measured choice in the worktree's kprog/verifier_shaping.py::frame_allocation with the requested default-frame >512 gate, generate the pilots from that source with kprog/verify/gen.py, compare, load each new B once, commit with the design sentence and land through wt.sh. Otherwise record final refusals, drop xspill after its jobs end, and commit the final receipt.
+Active root PIDs at the snapshot: default=3172068; probe-extra=3232412; selection=3239885; final-load=3315342. processes.json names every live descendant and its full command. Default post-JnVyYp completion time remains unknown because its current pair pass has no progress journal. Its supplemental options normally take about 4-5 minutes each; selected compilation and loading follow those records. The worktree TTL expires at 2026-12-04T02:41:49Z. Preserve its files while these PIDs are active, and hand off before that TTL.
 
-No production fallback has passed the acceptance condition in this snapshot. The remaining obstacle is B's compiler-private frame and unfinished compilation. The checker, kernel and P remain unchanged. No timing run occurred.
-
-Active roots and children are in processes.json. Root PIDs: {"Gx6qG2": 3235567, "default": 3172068, "probe": 3251565, "probe-extra": 3232412, "resume-probe": 3246793, "selection": 3239885}.
-Estimated completion from the observed option times: primary post-EFJCpH about 00:40 UTC; post-JnVyYp generation and option rows about 00:55-01:30 UTC; remaining selection about 01:30-01:50 UTC on 2026-12-04. These are estimates, not completion records. The Gx6qG2 selected trial completed at this snapshot. The xspill worktree was created at 2026-12-03T23:41:49.390280+00:00 and must be landed or dropped before its three-hour TTL at 2026-12-04T02:41:49.390280+00:00.
-
-The Gx6qG2 wrapper temporarily owns a stopped supplementary compiler while it emits and loads its B; its EXIT trap resumes only that PID. Leave that ownership intact. All active generation and load work stays at three processes or fewer, on CPUs 8-19, with 6 GiB process limits.
-
-Raw artifacts, contexts, original/default/selected B, comparison records and verifier logs remain under /workspaces/kprog-raw/xspill/. Compiler products needed by pending jobs remain under /var/tmp/kprog-tmp/xspill/. The Spark guest completed and its transfer server was stopped.
+The source P and checker are unchanged. No benchmark timing run occurred. Raw outputs, B, contexts and logs remain under /workspaces/kprog-raw/xspill/; compiler intermediates are under /var/tmp/kprog-tmp/xspill/.
