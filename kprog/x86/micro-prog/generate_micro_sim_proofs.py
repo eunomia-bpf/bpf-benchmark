@@ -18,7 +18,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_idents, is_helper_symbol
 
-from x86_abi import check_definedness
+from x86_abi import check_definedness, EntryPointer
 import kfunc_codegen
 from verifier_shaping import X86CallReturnShaping
 from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls, x86_scalar_copy_loops, x86_stack_string_zero_tails, append_x86_scalar_copy, x86_component_remainders, append_x86_component_sub, x86_unsigned_caps, append_x86_unsigned_cap, x86_dead_copy_flags
@@ -1554,7 +1554,27 @@ def render_program(name: str, insns: list[NativeInsn],
     cap_skips.update(i.addr for cap in caps.values() if len(cap) > 4 for i in cap[4:6])
     for pc in captures:
         lines.append(f"	__u32 __x86_component_{pc:x}_space = 0, __x86_component_{pc:x}_request = 0;")
+    # A fixed context read uses the immutable entry base when every native
+    # call context proves the same effective byte address, including spills.
+    context_states = {}
+    for (_, pc), state in source_states.items():
+        context_states.setdefault(pc, []).append(state)
+    regs = (*dict.fromkeys(r[0] for r in REGS.values()), 'X86_XMM0')
     for insn in insns:
+        if kind == 'raw' and insn.mnemonic == 'mov' and len(insn.operands) == 2 and not insn.reloc_symbol:
+            dst = reg_info(insn.operands[0])
+            if dst and dst[1:] in {(32, 0), (64, 0)} and is_mem(insn.operands[1]) and operand_width(insn.operands[1]) == dst[1]:
+                base, index, _, offset = parse_mem_terms(insn.operands[1])
+                states = context_states.get(insn.addr, [])
+                if base in regs and index == 'X86_REG_NONE' and states:
+                    origins = [s.aliases[regs.index(base)] for s in states]
+                    if all(isinstance(v, EntryPointer) and v == origins[0] for v in origins):
+                        offset = (origins[0].offset + offset + (1 << 63)) % (1 << 64) - (1 << 63)
+                        if -32768 <= offset <= 32767:
+                            lines.extend([f'x86_l_{insn.addr:x}:',
+                                f'	/* 0x{insn.addr:x}: {c_comment(insn.raw)} */',
+                                f'	X86_SIM_L_WRITE_REG_WIDTH({dst[0]}, X86_SIM_L_CTX_FIXED_LOAD(ctx, {offset}, {WIDTH_CONST[dst[1]]}), {WIDTH_CONST[dst[1]]});'])
+                            continue
         if insn.addr in captures:
             fact = captures[insn.addr]
             name = f"__x86_component_{insn.addr:x}"

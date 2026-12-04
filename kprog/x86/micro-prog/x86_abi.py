@@ -22,13 +22,17 @@ class PointerAlternatives:
     offsets: frozenset[int]
     external: bool
 
+@dataclass(frozen=True)
+class EntryPointer:
+    offset: int
+
 @dataclass
 class State:
     defined: tuple[int, ...]
-    aliases: tuple[int | bool | frozenset[ReturnAddress] | PointerAlternatives | None, ...]
+    aliases: tuple[int | bool | frozenset[ReturnAddress] | PointerAlternatives | EntryPointer | None, ...]
     flags: int
     opaque: dict[int, int]
-    pointers: dict[int, int | bool | frozenset[ReturnAddress] | PointerAlternatives | None]
+    pointers: dict[int, int | bool | frozenset[ReturnAddress] | PointerAlternatives | EntryPointer | None]
     constants: tuple[int | None, ...]
     tags: tuple[int, ...] = ()
     cell_tags: dict[int, int] = field(default_factory=dict)
@@ -109,7 +113,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
     defined = [0] * len(regs)
     aliases = [None] * len(regs)
     defined[ri('rdi')[0]] = defined[rsp] = FULL
-    aliases[ri('rdi')[0]], aliases[rsp] = (False, 0)
+    aliases[ri('rdi')[0]], aliases[rsp] = (False if packet_abi else EntryPointer(0), 0)
     outer_return = frozenset({ReturnAddress((), None)})
     # X86_SIM_L_DECLARE_REG starts every register as an unspecified scalar; the
     # entry sets the ABI tag on rdi and rsp addresses the private stack.
@@ -137,7 +141,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 return value
             if type(value) is int:
                 return PointerAlternatives(frozenset({value}), False)
-            if value is False:
+            if value is False or isinstance(value, EntryPointer):
                 return PointerAlternatives(frozenset(), True)
             return None
         left, right = (alternatives(a), alternatives(b))
@@ -154,6 +158,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
     def offset_pointer(value, displacement):
         def shifted(offset):
             return ((offset + displacement + (1 << 63)) & FULL) - (1 << 63)
+        if isinstance(value, EntryPointer):
+            return EntryPointer(shifted(value.offset))
         if type(value) is int:
             return shifted(value)
         if isinstance(value, PointerAlternatives):
@@ -195,7 +201,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
         reg, width, shift = parsed
         return state.defined[reg] >> shift & (1 << width) - 1
     def remember_stack_read(location):
-        if stack_value_reads is None or location is False:
+        if stack_value_reads is None or location is False or isinstance(location, EntryPointer):
             return
         if isinstance(location, PointerAlternatives):
             stack_value_reads.update(location.offsets)
@@ -296,7 +302,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 disp -= 1 << 64
             if ix != 'X86_REG_NONE':
                 iv = incoming.constants[index[ix]]
-                if base != 'X86_REG_NONE' and (type(alias[index[base]]) is int or isinstance(alias[index[base]], PointerAlternatives)):
+                if base != 'X86_REG_NONE' and (type(alias[index[base]]) is int or isinstance(alias[index[base]], (PointerAlternatives, EntryPointer))):
                     return offset_pointer(alias[index[base]], (iv << scale) + disp) if iv is not None else None
                 if incoming.aliases[index[ix]] is not False:
                     return None
@@ -330,7 +336,10 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
             return read_alias(address(operand), width)
 
         def store(operand, width, value=FULL, pointer=False, src_tags=None):
+            nonlocal pointers
             location = address(operand)
+            if isinstance(location, EntryPointer):
+                location = False
             if src_tags is None:
                 # Arithmetic on memory leaves a value; every other store form
                 # (xchg, xadd, string moves) may move a tagged value.
@@ -380,6 +389,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                             opaque[target + j] = byte
                 return
             if type(location) is not int:
+                if location is None:
+                    pointers = {p: v for p, v in pointers.items() if not isinstance(v, EntryPointer)}
                 return
             for p in list(pointers):
                 if p < location + width // 8 and p + 8 > location:
@@ -424,6 +435,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                         constant -= 1 << src[1]
                 elif decode.is_int(args[1]) and insn.reloc_symbol is None:
                     constant = decode.parse_int(args[1])
+                if isinstance(pointer, EntryPointer) and (op not in {'mov', 'movabs'} or (src and src[1:] != (64, 0))):
+                    pointer = False
                 write(args[0], value, pointer, constant)
             elif decode.is_mem(args[0]):
                 width = decode.operand_width(args[0], src[1] if src else 64)
@@ -443,13 +456,19 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
             offset = alias[rsp]
             alias[rsp] = offset - size if type(offset) is int else None
             at = alias[rsp] if type(alias[rsp]) is int else 0
+            if type(alias[rsp]) is not int:
+                pointers = {p: v for p, v in pointers.items() if not isinstance(v, EntryPointer)}
+                pointer = False
             for j in range(size):
                 byte = value >> 8 * j & 255
                 if byte != 255:
                     opaque[at + j] = byte
                 else:
                     opaque.pop(at + j, None)
-            pointers[at] = pointer
+            for p in list(pointers):
+                if isinstance(pointers[p], EntryPointer) and p < at + size and p + 8 > at:
+                    del pointers[p]
+            pointers[at] = pointer if size == 8 else False
             if stack_value_offsets is not None and size == 8:
                 stack_value_offsets.add(at if type(alias[rsp]) is int else None)
             stored_out.add(at if type(alias[rsp]) is int else None, loaded_tags(args[0]) if decode.is_mem(args[0]) else tag_of(args[0]))
@@ -608,7 +627,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                     write(args[0], result, constant=0 if zero else None)
                 else:
                     store(args[0], width, result)
-                if width == 64 and (type(old) is int or isinstance(old, PointerAlternatives)) and decode.is_int(args[1]):
+                if width == 64 and (type(old) is int or isinstance(old, (PointerAlternatives, EntryPointer))) and decode.is_int(args[1]):
                     delta = decode.parse_int(args[1])
                     if delta >= 1 << 63:
                         delta -= 1 << 64
@@ -830,6 +849,15 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                             incoming.aliases[ri(arg_regs[HELPER_COPY_SOURCES[name]])[0]] is not False):
                         # Cells copied out of the stack land at offsets no store named.
                         stored_out.unknown |= stored_out.everything()
+                    params = helper_prototypes()[name].arguments if name not in {'memcpy', 'memset'} else 'void *, const void *, unsigned long' if name == 'memcpy' else 'void *, int, unsigned long'
+                    for n, param in enumerate([] if params == 'void' else params.split(',')):
+                        if n >= len(arg_regs) or '*' not in param or 'const' in param.split():
+                            continue
+                        start = incoming.aliases[ri(arg_regs[n])[0]]
+                        precise = (effect is not None and n == effect[0] and
+                                   type(start) is int and incoming.constants[ri(arg_regs[effect[1]])[0]] is not None)
+                        if not precise and (start is None or type(start) is int or isinstance(start, PointerAlternatives)):
+                            saved = {p: v for p, v in saved.items() if not isinstance(v, EntryPointer)}
                     effects.append(State(state.defined, state.aliases, state.flags, written, saved, state.constants, state.tags, {}))
                 effect = effects[0]
                 for branch in effects[1:]:

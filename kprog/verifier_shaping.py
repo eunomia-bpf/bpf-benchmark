@@ -2622,6 +2622,27 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
                      and not (dead_flags[1] and 'X86_SIM_L_SET_SUB_FLAGS' in line)]
 
 
+    # The recognized loop starts at zero and has no interior entry. When both
+    # exit flag values are dead, carry the induction value directly in C;
+    # preserve the original byte load/store and all visible exit registers.
+    if isinstance(bound, int) and save is None and all(dead_flags):
+        simple = window[2].mnemonic == 'movzx'
+        load, store = window[2:4] if simple else window[3:5]
+        lines.extend(['	{', '		__u64 __x86_count = 0;',
+                      f'		while (__x86_count < {bound}ULL) {{',
+                      f'			X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);'])
+        isa.append_step(lines, load, indent='			')
+        isa.append_step(lines, store, indent='			')
+        lines.append('			++__x86_count;')
+        if temp is not None:
+            lines.append(f'			X86_SIM_L_WRITE_REG_WIDTH({temp}, __x86_count, X86_WIDTH_64);')
+        lines.extend([f'			X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);',
+                      f'			if (!(X86_SIM_L_READ_REG({byte}) & 255ULL))',
+                      f'				goto x86_l_{after:x};',
+                      '		}',
+                      f'		goto x86_l_{isa.branch_target(branch.operands[0]):x};', '	}'])
+
+
 def x86_dead_copy_flags(insns, copies, *, isa):
     """Pass 4: omit exit flag values overwritten before any native use."""
     by={i.addr:n for n,i in enumerate(insns)}
