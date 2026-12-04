@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyReadSource
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyReadOffset
 variable {world : CC.CGenv}
 open Arm64MemcpyReadCall (reader)
