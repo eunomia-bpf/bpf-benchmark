@@ -682,6 +682,63 @@ theorem tail_tag_body_execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   have written := tail_tag_store e l4 memory after k block tailTagWord (CC.PTree.gss ..) payload stored
   exact ⟨after, stored, ((enteredBody.trans normalized).trans address).trans written⟩
 
+/-- The original pointer and shared tag-word stores carry their reached heap forward. -/
+theorem tail_pointer_tag_execute (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (k : CC.Cont) (binding pointerBlock tagBlock : CC.Block)
+    (offset : CC.Integers.Ptrofs) (word : BitVec 64)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (pointer : CC.Mem.load CC.Mptr memory binding 56 = some (.Vptr pointerBlock offset))
+    (payload : le.get X86_program_profile_bpf.___x86_sv_pointer = some (.Vlong word))
+    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
+    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock
+      (CC.Integers.Ptrofs.unsigned offset) .Writable = true)
+    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock 0))
+    (zero : CC.Mem.load .Mint64 memory tagBlock 0 = some (.Vlong 0))
+    (tag : le.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)))
+    (tagWritable : CC.Mem.validAccess memory .Mint64 tagBlock 0 .Writable = true)
+    (notBinding : binding ≠ pointerBlock) (different : tagBlock ≠ pointerBlock) :
+    ∃ middle after,
+      CC.Mem.store .Mint64 memory pointerBlock (CC.Integers.Ptrofs.unsigned offset)
+        (.Vlong word) = some middle ∧
+      CC.Mem.store .Mint64 middle tagBlock 0 (.Vlong tailTagWord) = some after ∧
+      CC.Star (CC.Step2 ge)
+        (.State handler (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67
+          X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68) k e le memory) CC.E0
+        (.State handler .Sskip k e
+          ((tailTagTemps (((le.set X86_program_profile_bpf._t'236 (.Vptr pointerBlock offset)).set
+            X86_program_profile_bpf._t'235 (.Vptr tagBlock 0)).set
+            X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0))).set
+            X86_program_profile_bpf._t'234 (.Vptr tagBlock 0)) after) ∧
+      after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+  let le' := le.set X86_program_profile_bpf._t'236 (.Vptr pointerBlock offset)
+  let tagBody := X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68
+  obtain ⟨middle, pointerStored, pointerRun, pointerRead⟩ :=
+    tail_pointer_write_execute e le memory (.Kseq tagBody k) binding pointerBlock offset word
+      bound pointer payload nonvolatile pointerWritable
+  have header' := (CC.Mem.load_store_other pointerStored CC.Mptr binding 64 (.inl notBinding)).trans header
+  have zero' := (CC.Mem.load_store_other pointerStored .Mint64 tagBlock 0 (.inl different)).trans zero
+  have bound' : le'.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+    simpa +decide only [le', CC.PTree.gso] using bound
+  have tag' : le'.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)) := by
+    simpa +decide only [le', CC.PTree.gso] using tag
+  have writable' := (CC.Mem.validAccess_store_eq pointerStored .Mint64 tagBlock 0 .Writable).trans tagWritable
+  obtain ⟨after, tagStored, tagRun⟩ := tail_tag_body_execute e le' middle k binding tagBlock
+    bound' header' zero' tag' writable'
+  have enter : InternalRun ge 1
+      (.State handler (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67 tagBody) k e le memory)
+      (.State handler X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67 (.Kseq tagBody k) e le memory) := by
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, CC.E0, CC.Eapp, List.nil_append, true_and]
+  have next : InternalRun ge 1
+      (.State handler .Sskip (.Kseq tagBody k) e le' middle)
+      (.State handler tagBody k e le' middle) := by
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, CC.E0, CC.Eapp, List.nil_append, true_and]
+  exact ⟨middle, after, pointerStored, tagStored,
+    star_trans (star_trans enter.sound pointerRun) (star_trans next.sound tagRun.sound),
+    (CC.Mem.store_access tagStored).trans (CC.Mem.store_access pointerStored),
+    (CC.Mem.store_nextblock tagStored).trans (CC.Mem.store_nextblock pointerStored)⟩
+
 noncomputable def tailSlotFive : CC.Stmt := by
   run_tac do
     let mut term ← Lean.Elab.Term.elabTerm (← `(tailPointerStores)) none
