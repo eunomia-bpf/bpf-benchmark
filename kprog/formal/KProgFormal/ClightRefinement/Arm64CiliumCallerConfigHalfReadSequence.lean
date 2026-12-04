@@ -60,7 +60,7 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
     (localBinding : e.get ___kprog_c_load_value__89 = some (dst,CC.tushort)) :
     ∃ effect : Arm64CiliumCallerConfigHalfCopy.Stores memory src dst,
       effect.lo = .Byte lo ∧ effect.hi = .Byte hi ∧
-      CC.Star (CC.Step2 world) (.State procedure s_trusted_arm64_arm64_sim_xdp_1510 k e le memory) CC.E0
+      CC.Star (CC.Step2 world) (.State procedure s_trusted_arm64_arm64_sim_xdp_1501 k e le memory) CC.E0
         (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest k e
           (resultEnv le tagCell cell src xdp abi lo hi) effect.after) := by
   let ready := Arm64CiliumCallerConfigHalfPre.resultEnv le
