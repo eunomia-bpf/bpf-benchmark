@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetWriteLoop
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetTagTransfer
 
 open Arm64ProgramEntryAllocation (world)
@@ -85,10 +87,10 @@ private theorem initialized_source : initialized = .Ssequence iSet loop := rfl
 
 def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak (.Kseq clobbers k)
 private noncomputable def tagCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some Arm64Program._t'80) handler (Arm64MemsetSource.allocation before).1 le (.Kseq guard (continuation k))
-private def tagTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'80 (.Vint 4)
+  .Kcall (some Arm64Program._t'82) handler (Arm64MemsetSource.allocation before).1 le (.Kseq guard (continuation k))
+private def tagTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'82 (.Vint 4)
 private noncomputable def pointerCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some Arm64Program._t'68) handler (Arm64MemsetSource.allocation before).1 (tagTemps le)
+  .Kcall (some Arm64Program._t'70) handler (Arm64MemsetSource.allocation before).1 (tagTemps le)
     (.Kseq pointerTail (.Kseq remainder (continuation k)))
 
 private theorem unshadowed (before : CC.Mem) :
@@ -106,7 +108,7 @@ private theorem tag_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEnv
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0)) :
     CC.Step2 world (.State handler tagCall k (Arm64MemsetSource.allocation before).1 le m) CC.E0
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_tag) [.Vptr entry 0,.Vlong 0]
-        (.Kcall (some Arm64Program._t'80) handler (Arm64MemsetSource.allocation before).1 le k) m) := by
+        (.Kcall (some Arm64Program._t'82) handler (Arm64MemsetSource.allocation before).1 le k) m) := by
   have binding :
       CC.Genv.findSymbol world.genv_genv Arm64Program._kprog_arm64_program_tag = some (CC.Positive.ofNat 65) ∧
       CC.Genv.findFunctPtr world.genv_genv (CC.Positive.ofNat 65) =
@@ -130,7 +132,7 @@ private theorem pointer_step (before m : CC.Mem) (entry : CC.Block) (le : CC.Tem
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0)) :
     CC.Step2 world (.State handler pointerCall k (Arm64MemsetSource.allocation before).1 le m) CC.E0
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_pointer) [.Vptr entry 0,.Vlong 0]
-        (.Kcall (some Arm64Program._t'68) handler (Arm64MemsetSource.allocation before).1 le k) m) := by
+        (.Kcall (some Arm64Program._t'70) handler (Arm64MemsetSource.allocation before).1 le k) m) := by
   have binding :
       CC.Genv.findSymbol world.genv_genv Arm64Program._kprog_arm64_program_pointer = some (CC.Positive.ofNat 104) ∧
       CC.Genv.findFunctPtr world.genv_genv (CC.Positive.ofNat 104) =
@@ -204,7 +206,7 @@ private theorem bias_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (bias : CC.Mem.load .Mint64 m entry 672 = some (.Vlong 96)) :
     CC.doStep world (.State handler biasRead k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'92 (.Vlong 96)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'95 (.Vlong 96)) m) := by
   simp only [biasRead,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tlong,CC.tattr,CC.typeconv,CC.removeAttributes,CC.doDerefLoc,CC.accessMode,
     CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned,CC.Mem.loadv]
@@ -212,7 +214,7 @@ private theorem bias_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,bias]
 
 def temps (le : CC.TempEnv) : CC.TempEnv :=
-  (((((tagTemps le).set Arm64Program._t'68 (.Vlong (-32#64))).set Arm64Program._t'92 (.Vlong 96)).set
+  (((((tagTemps le).set Arm64Program._t'70 (.Vlong (-32#64))).set Arm64Program._t'95 (.Vlong 96)).set
     Arm64Program.___a64_mt_dst (.Vlong 64)).set Arm64Program.___a64_mt_len (.Vlong 16)).set
       Arm64Program.___a64_mt_i (.Vlong 0)
 
@@ -222,8 +224,8 @@ private theorem after_pointer (before m : CC.Mem) (entry : CC.Block) (le : CC.Te
     (bias : CC.Mem.load .Mint64 m entry 672 = some (.Vlong 96)) :
     InternalRun world 13 (.Returnstate (.Vlong (-32#64)) (pointerCont before le k) m)
       (.State handler loop (continuation k) (Arm64MemsetSource.allocation before).1 (temps le) m) := by
-  let l1 := (tagTemps le).set Arm64Program._t'68 (.Vlong (-32#64))
-  let l2 := l1.set Arm64Program._t'92 (.Vlong 96)
+  let l1 := (tagTemps le).set Arm64Program._t'70 (.Vlong (-32#64))
+  let l2 := l1.set Arm64Program._t'95 (.Vlong 96)
   let l3 := l2.set Arm64Program.___a64_mt_dst (.Vlong 64)
   let l4 := l3.set Arm64Program.___a64_mt_len (.Vlong 16)
   have entry1 : l1.get Arm64Program._entry = some (.Vptr entry 0) := by
@@ -291,30 +293,30 @@ theorem observations (le : CC.TempEnv) :
   · have other0 : Arm64Program.___a64_mt_i ≠ Arm64Program._entry := by decide +kernel
     have other1 : Arm64Program.___a64_mt_len ≠ Arm64Program._entry := by decide +kernel
     have other2 : Arm64Program.___a64_mt_dst ≠ Arm64Program._entry := by decide +kernel
-    have other3 : Arm64Program._t'92 ≠ Arm64Program._entry := by decide +kernel
-    have other4 : Arm64Program._t'68 ≠ Arm64Program._entry := by decide +kernel
-    have other5 : Arm64Program._t'80 ≠ Arm64Program._entry := by decide +kernel
+    have other3 : Arm64Program._t'95 ≠ Arm64Program._entry := by decide +kernel
+    have other4 : Arm64Program._t'70 ≠ Arm64Program._entry := by decide +kernel
+    have other5 : Arm64Program._t'82 ≠ Arm64Program._entry := by decide +kernel
     simp only [temps,tagTemps,CC.PTree.gss,CC.PTree.gso _ _ _ _ other0,CC.PTree.gso _ _ _ _ other1,CC.PTree.gso _ _ _ _ other2,CC.PTree.gso _ _ _ _ other3,CC.PTree.gso _ _ _ _ other4,CC.PTree.gso _ _ _ _ other5]
   · have other0 : Arm64Program.___a64_mt_i ≠ Arm64Program.___a64_lib_i := by decide +kernel
     have other1 : Arm64Program.___a64_mt_len ≠ Arm64Program.___a64_lib_i := by decide +kernel
     have other2 : Arm64Program.___a64_mt_dst ≠ Arm64Program.___a64_lib_i := by decide +kernel
-    have other3 : Arm64Program._t'92 ≠ Arm64Program.___a64_lib_i := by decide +kernel
-    have other4 : Arm64Program._t'68 ≠ Arm64Program.___a64_lib_i := by decide +kernel
-    have other5 : Arm64Program._t'80 ≠ Arm64Program.___a64_lib_i := by decide +kernel
+    have other3 : Arm64Program._t'95 ≠ Arm64Program.___a64_lib_i := by decide +kernel
+    have other4 : Arm64Program._t'70 ≠ Arm64Program.___a64_lib_i := by decide +kernel
+    have other5 : Arm64Program._t'82 ≠ Arm64Program.___a64_lib_i := by decide +kernel
     simp only [temps,tagTemps,CC.PTree.gss,CC.PTree.gso _ _ _ _ other0,CC.PTree.gso _ _ _ _ other1,CC.PTree.gso _ _ _ _ other2,CC.PTree.gso _ _ _ _ other3,CC.PTree.gso _ _ _ _ other4,CC.PTree.gso _ _ _ _ other5]
   · have other0 : Arm64Program.___a64_mt_i ≠ Arm64Program.___a64_lib_len := by decide +kernel
     have other1 : Arm64Program.___a64_mt_len ≠ Arm64Program.___a64_lib_len := by decide +kernel
     have other2 : Arm64Program.___a64_mt_dst ≠ Arm64Program.___a64_lib_len := by decide +kernel
-    have other3 : Arm64Program._t'92 ≠ Arm64Program.___a64_lib_len := by decide +kernel
-    have other4 : Arm64Program._t'68 ≠ Arm64Program.___a64_lib_len := by decide +kernel
-    have other5 : Arm64Program._t'80 ≠ Arm64Program.___a64_lib_len := by decide +kernel
+    have other3 : Arm64Program._t'95 ≠ Arm64Program.___a64_lib_len := by decide +kernel
+    have other4 : Arm64Program._t'70 ≠ Arm64Program.___a64_lib_len := by decide +kernel
+    have other5 : Arm64Program._t'82 ≠ Arm64Program.___a64_lib_len := by decide +kernel
     simp only [temps,tagTemps,CC.PTree.gss,CC.PTree.gso _ _ _ _ other0,CC.PTree.gso _ _ _ _ other1,CC.PTree.gso _ _ _ _ other2,CC.PTree.gso _ _ _ _ other3,CC.PTree.gso _ _ _ _ other4,CC.PTree.gso _ _ _ _ other5]
   · have other0 : Arm64Program.___a64_mt_i ≠ Arm64Program.___a64_lib_byte := by decide +kernel
     have other1 : Arm64Program.___a64_mt_len ≠ Arm64Program.___a64_lib_byte := by decide +kernel
     have other2 : Arm64Program.___a64_mt_dst ≠ Arm64Program.___a64_lib_byte := by decide +kernel
-    have other3 : Arm64Program._t'92 ≠ Arm64Program.___a64_lib_byte := by decide +kernel
-    have other4 : Arm64Program._t'68 ≠ Arm64Program.___a64_lib_byte := by decide +kernel
-    have other5 : Arm64Program._t'80 ≠ Arm64Program.___a64_lib_byte := by decide +kernel
+    have other3 : Arm64Program._t'95 ≠ Arm64Program.___a64_lib_byte := by decide +kernel
+    have other4 : Arm64Program._t'70 ≠ Arm64Program.___a64_lib_byte := by decide +kernel
+    have other5 : Arm64Program._t'82 ≠ Arm64Program.___a64_lib_byte := by decide +kernel
     simp only [temps,tagTemps,CC.PTree.gss,CC.PTree.gso _ _ _ _ other0,CC.PTree.gso _ _ _ _ other1,CC.PTree.gso _ _ _ _ other2,CC.PTree.gso _ _ _ _ other3,CC.PTree.gso _ _ _ _ other4,CC.PTree.gso _ _ _ _ other5]
   · have other0 : Arm64Program.___a64_mt_i ≠ Arm64Program.___a64_mt_dst := by decide +kernel
     have other1 : Arm64Program.___a64_mt_len ≠ Arm64Program.___a64_mt_dst := by decide +kernel
