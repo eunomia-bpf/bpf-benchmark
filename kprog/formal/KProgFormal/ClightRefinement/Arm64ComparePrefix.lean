@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CompareRhs
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Compare.Prefix
 
 private theorem checked_load {frontier : CC.Block} {chunk : CC.Chunk} {m : CC.Mem}
