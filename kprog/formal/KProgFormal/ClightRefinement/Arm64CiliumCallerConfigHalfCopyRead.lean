@@ -25,8 +25,8 @@ private noncomputable def readStmt : CC.Stmt := by run_tac cache (← `(parts.re
 private noncomputable def extendStmt : CC.Stmt := by run_tac cache (← `(parts.extend))
 
 theorem source : Arm64CiliumCallerConfigHalfCopy.tail = .Ssequence readStmt extendStmt ∧
-    readStmt = .Sset _t'13220 (.Evar ___kprog_c_load_value__89 CC.tushort) ∧
-    extendStmt = .Sset ___kprog_a64_lb_value__20 (.Ecast (.Etempvar _t'13220 CC.tushort) CC.tulong) := ⟨rfl,rfl,rfl⟩
+    readStmt = .Sset _t'13258 (.Evar ___kprog_c_load_value__89 CC.tushort) ∧
+    extendStmt = .Sset ___kprog_a64_lb_value__20 (.Ecast (.Etempvar _t'13258 CC.tushort) CC.tulong) := ⟨rfl,rfl,rfl⟩
 
 /-- The unsigned halfword decoded from the two original packet bytes. -/
 def word (lo hi : CC.Byte) : CC.Integers.Int :=
@@ -36,7 +36,7 @@ theorem decode_bytes (lo hi : CC.Byte) :
     CC.decodeVal .Mint16unsigned [.Byte lo,.Byte hi] = .Vint (word lo hi) := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) (lo hi : CC.Byte) : CC.TempEnv :=
-  (le.set _t'13220 (.Vint (word lo hi))).set ___kprog_a64_lb_value__20 (.Vlong (widened lo hi))
+  (le.set _t'13258 (.Vint (word lo hi))).set ___kprog_a64_lb_value__20 (.Vlong (widened lo hi))
 
 private theorem read_value {before : CC.Mem} {src dst : CC.Block}
     (effect : Arm64CiliumCallerConfigHalfCopy.Stores before src dst) (lo hi : CC.Byte)
@@ -49,8 +49,8 @@ private theorem read_value {before : CC.Mem} {src dst : CC.Block}
   rw [low,high,decode_bytes] at actual
   exact actual
 private theorem extend_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (lo hi : CC.Byte)
-    (read : le.get _t'13220 = some (.Vint (word lo hi))) :
-    CC.doEvalExpr world e le memory (.Ecast (.Etempvar _t'13220 CC.tushort) CC.tulong) =
+    (read : le.get _t'13258 = some (.Vint (word lo hi))) :
+    CC.doEvalExpr world e le memory (.Ecast (.Etempvar _t'13258 CC.tushort) CC.tulong) =
       some (.Vlong (widened lo hi)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -68,7 +68,7 @@ theorem execute {before : CC.Mem} {src dst : CC.Block}
   all_goals
     simp only [source.1,source.2.1,source.2.2,steps,InternalPath,InternalState,CC.doStep,
       read_value world effect lo hi low high e binding,
-      extend_value world e (le.set _t'13220 (.Vint (word lo hi))) effect.after lo hi (CC.PTree.gss _ _ _),
+      extend_value world e (le.set _t'13258 (.Vint (word lo hi))) effect.after lo hi (CC.PTree.gss _ _ _),
       resultEnv,CC.PTree.gss,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem value (le : CC.TempEnv) (lo hi : CC.Byte) :
