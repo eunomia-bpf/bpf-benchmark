@@ -1184,7 +1184,8 @@ class Arm64RangeProvenance:
                         if i.reloc_symbol in {'bpf_map_lookup_elem', 'bpf_map_delete_elem', 'bpf_perf_event_output'}:
                             return fact
                         if i.reloc_symbol in {'bpf_probe_read', 'bpf_probe_read_user', 'bpf_probe_read_kernel',
-                                              'bpf_probe_read_str', 'bpf_probe_read_user_str', 'bpf_probe_read_kernel_str'}:
+                                              'bpf_probe_read_str', 'bpf_probe_read_user_str', 'bpf_probe_read_kernel_str',
+                                              'memset', 'memcpy'}:
                             st = states.get(i.addr)
                             return fact and st is not None and st.aliases[0] is False and not st.ghost[0]
                         return False
