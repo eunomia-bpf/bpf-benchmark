@@ -1,0 +1,182 @@
+{
+  "time": "2026-12-04T11:10:57.594001+00:00",
+  "source_commit": "0a6e5c7ee545393a314f1a5b39c0bcf7b614c3ad",
+  "source_sha256": "8d045fb91a665b78ff6f37056724794fec9af4154afc7c467e1c198dedee078a",
+  "load_plan": [
+    {
+      "post": "post-EFJCpH",
+      "arch": "x86",
+      "app": "tetragon",
+      "key": "x86_kvm_corpus_20261201_164031_677736-post-EFJCpH",
+      "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "verify_guest_sha256": "4bb1c6cb6dbdfc42c9f867f41fcb5f2e096ab91f1931fb2e55982a89781042a2",
+      "generation": {
+        "run": "x86_kvm_corpus_20261201_164031_677736",
+        "app": "tetragon",
+        "post": "post-EFJCpH",
+        "entry": "generic_kprobe_filter_arg",
+        "status": "generated",
+        "seconds": 468.0,
+        "source_commit": "ed2137cf68d4f3224089b32730350d3e458443bf",
+        "source_diff": " 1 file changed, 2 insertions(+), 2 deletions(-)",
+        "tool_sha256": {
+          "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+          "packet-bounds": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257"
+        },
+        "error": "",
+        "error_head": "",
+        "source_commit_end": "ed2137cf68d4f3224089b32730350d3e458443bf",
+        "source_diff_end": " 1 file changed, 2 insertions(+), 2 deletions(-)",
+        "attempt": 1,
+        "shaping_commit": "0a6e5c7ee545393a314f1a5b39c0bcf7b614c3ad",
+        "shaping_sha256": "8d045fb91a665b78ff6f37056724794fec9af4154afc7c467e1c198dedee078a",
+        "retained_metadata": "/workspaces/kprog-raw/xframe21/gen/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/artifacts.json",
+        "retained_mir": "/var/tmp/kprog-tmp/mirspill3/final/x86/post-EFJCpH/arena.mir"
+      },
+      "object": "/workspaces/kprog-raw/mirspill3/final/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/trusted_x86.bpf.o",
+      "comparison": "same ac4c36aca87f07dd97aec0fff84abe0e21a2d68cc2b4c969a0ddfac4ea55e096",
+      "prior": {
+        "key": "d6346797fd229b24b9f4e2333304d5fdf27a24550ee7332091e84254382a10c9",
+        "B_digest": "ac4c36aca87f07dd97aec0fff84abe0e21a2d68cc2b4c969a0ddfac4ea55e096",
+        "context_digest": "51fc8fbf4258c9a00bbc1e32d91c8f6fbde0be8b06fc285d6843d1c0b74ab28f",
+        "verdict": "refused",
+        "log": "/workspaces/kprog-raw/mirspill2/layer3/verdicts-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH.log.gz",
+        "request": "x86_kvm_corpus_20261201_164031_677736-post-EFJCpH",
+        "task": "mirspill2",
+        "time": "2026-12-04T10:22:00.982710+00:00",
+        "object": "/workspaces/kprog-raw/mirspill2/gen-layer3-v4-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/trusted_x86.bpf.o",
+        "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-EFJCpH\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}"
+      },
+      "mode": "retained-same",
+      "status": "refused"
+    }
+  ],
+  "baseline": [
+    {
+      "post": "post-EFJCpH",
+      "direct_stack_extent": 888,
+      "retained": {
+        "key": "d6346797fd229b24b9f4e2333304d5fdf27a24550ee7332091e84254382a10c9",
+        "B_digest": "ac4c36aca87f07dd97aec0fff84abe0e21a2d68cc2b4c969a0ddfac4ea55e096",
+        "context_digest": "51fc8fbf4258c9a00bbc1e32d91c8f6fbde0be8b06fc285d6843d1c0b74ab28f",
+        "verdict": "refused",
+        "log": "/workspaces/kprog-raw/mirspill2/layer3/verdicts-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH.log.gz",
+        "request": "x86_kvm_corpus_20261201_164031_677736-post-EFJCpH",
+        "task": "mirspill2",
+        "time": "2026-12-04T10:22:00.982710+00:00",
+        "object": "/workspaces/kprog-raw/mirspill2/gen-layer3-v4-x86/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH/trusted_x86.bpf.o",
+        "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-EFJCpH\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}"
+      }
+    },
+    {
+      "post": "post-TNNfTY",
+      "direct_stack_extent": 520,
+      "retained": {
+        "key": "e0895133502a78d2dd3417b5dd18b9444f024015a8d813e6c12771fad2fc3660",
+        "B_digest": "11383a129b1732da2e11e41f8185a80a16f8209c54f669cf6304c0b2316566f1",
+        "context_digest": "e790277e9efcdf8dcde46a4f6d82c201ffea97278ba59effdfe78fee45690250",
+        "verdict": "refused",
+        "log": "/workspaces/kprog-raw/mirspill2/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+        "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+        "task": "mirspill2",
+        "time": "2026-12-04T10:01:41.474460+00:00",
+        "object": "/workspaces/kprog-raw/mirspill/gen-v2-arm64/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+        "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"data_filter_exact_version\":{\"key_size\":256,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"value_size\":16},\"data_filter_prefix_version\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1024,\"value_size\":16},\"data_filter_suffix_version\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1024,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"args_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"bufs\",\"value_offset\":null,\"value_size\":32768},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"data_filter_bufs\",\"value_offset\":null,\"value_size\":256},{\"key_size\":8,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"data_filter_exact_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"data_filter_lpm_bufs\",\"value_offset\":null,\"value_size\":260},{\"key_size\":8,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"data_filter_prefix_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":8,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"data_filter_suffix_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":24,\"map_flags\":0,\"map_type\":9,\"max_entries\":5,\"name\":\"io_file_path_cache_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}"
+      }
+    },
+    {
+      "post": "post-MtIuQx",
+      "direct_stack_extent": 656,
+      "retained": {
+        "key": "767f29adf5dca57971dd526a01acd954b3fd4acbccb81c3013b4eab58f132f1d",
+        "B_digest": "adca3729d48b0685916c4462ba8852ce68e7da25bd5ac9beb646fe8d36abf51f",
+        "context_digest": "11249c5cf64fe67e219666184dd83520cca7b8d69e2b0ca5b73aea6e0191fb9b",
+        "verdict": "refused",
+        "log": "/workspaces/kprog-raw/mirspill2/verdicts-x86/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx.log.gz",
+        "request": "x86_kvm_corpus_20261201_143829_608812-post-MtIuQx",
+        "task": "mirspill2",
+        "time": "2026-12-04T10:01:36.169336+00:00",
+        "object": "/workspaces/kprog-raw/mirspill/gen-v2-x86/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o",
+        "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"data_filter_exact_version\":{\"key_size\":256,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"value_size\":16},\"data_filter_prefix_version\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1024,\"value_size\":16},\"data_filter_suffix_version\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1024,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"args_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"bufs\",\"value_offset\":null,\"value_size\":32768},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"data_filter_bufs\",\"value_offset\":null,\"value_size\":256},{\"key_size\":8,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"data_filter_exact_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"data_filter_lpm_bufs\",\"value_offset\":null,\"value_size\":260},{\"key_size\":8,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"data_filter_prefix_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":8,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"data_filter_suffix_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":24,\"map_flags\":0,\"map_type\":9,\"max_entries\":5,\"name\":\"io_file_path_cache_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-MtIuQx\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}"
+      }
+    },
+    {
+      "post": "post-JJoagQ",
+      "direct_stack_extent": 680,
+      "retained": {
+        "key": "0435904b483e5b22d3c3845cce85fe818a557578cc97a77302c400c3dde68500",
+        "B_digest": "516d5eea245fb8bb3ddd7ad9d39e3c43b95f52c5bf727b5a8a57797723abd81a",
+        "context_digest": "586469d091a4b6c4e0fe0f832c3a4e4663251c82bedac0a5b5a4c09fcf74a46d",
+        "verdict": "refused",
+        "log": "/workspaces/kprog-raw/acensus24/results/acensus24-003/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+        "task": "acensus24",
+        "time": "2026-12-04T09:42:31.285081+00:00",
+        "object": "/workspaces/kprog-raw/acensus24/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"retkprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}"
+      }
+    }
+  ],
+  "checks": [
+    "scalar passed",
+    "pointer passed",
+    "unknown passed",
+    "guard passed",
+    "address passed",
+    "helper passed",
+    "alias passed",
+    "partial passed",
+    "uninitialized passed",
+    "address_taken passed",
+    "alias_kill passed",
+    "scalar_flags passed",
+    "512-byte identity passed",
+    "identity passed",
+    "empty passed",
+    "identity-pointer passed",
+    "identity-bound passed",
+    "arena-read passed",
+    "arena-offset passed",
+    "unknown-read passed",
+    "alu32-result passed",
+    "alu64-address passed",
+    "asm-map-read passed",
+    "asm-unknown-read passed",
+    "asm-data-store passed",
+    "unused-helper-register passed",
+    "actual-helper-register passed",
+    "stack-reloaded-map-address passed"
+  ],
+  "raw_directory": "/workspaces/kprog-raw/mirspill3",
+  "new_loads": 0,
+  "counts": {
+    "named": {
+      "tetragon": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "tracee": [
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "inherited": {
+      "tetragon": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "tracee": [
+        0,
+        2,
+        0,
+        2
+      ]
+    }
+  }
+}
