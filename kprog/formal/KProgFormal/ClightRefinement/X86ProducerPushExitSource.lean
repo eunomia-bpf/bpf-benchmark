@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerPushRspStore
 import KProgFormal.ClightRefinement.X86ProducerPushPointerRead
 import KProgFormal.ClightRefinement.X86RegisterTagSite
+import KProgFormal.ClightRefinement.X86ProducerEffectiveWidth
 
 namespace KProgFormal.ClightRefinement.X86ProducerPushExitSource
 open X86ProducerLayout (ge)
@@ -195,6 +196,114 @@ theorem tail_tag_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC
     widen, narrow, nine, compare, selected, ite_true,
     CC.E0, CC.Eapp, List.nil_append, true_and]
   all_goals rfl
+
+private structure TailReloadParts where
+  first : CC.Stmt
+  second : CC.Stmt
+  guard : CC.Stmt
+  choice : CC.Stmt
+
+private noncomputable def tailReloadParts : TailReloadParts := by
+  run_tac do
+    let shape (e : Lean.Expr) := do
+      let n ← Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
+      unless n.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "actual PUSH tail reload changed"
+      pure n
+    let outer ← shape (← Lean.Elab.Term.elabTerm (← `(tailAfterTag)) none)
+    let reload ← shape outer.getAppArgs[0]!
+    let rest ← shape reload.getAppArgs[1]!
+    Lean.Elab.Tactic.closeMainGoal `actual_push_tail_reload
+      (← Lean.Meta.mkAppM ``TailReloadParts.mk
+        #[reload.getAppArgs[0]!, rest.getAppArgs[0]!, rest.getAppArgs[1]!, outer.getAppArgs[1]!])
+
+noncomputable def tailRspGuard : CC.Stmt := tailReloadParts.guard
+noncomputable def tailPointerChoice : CC.Stmt := tailReloadParts.choice
+noncomputable def tailRspTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv :=
+  (le.set X86_program_profile_bpf._t'256 (.Vptr cells 0)).set
+    X86_program_profile_bpf._t'257 (.Vlong X86ProducerPushRspStore.nextRsp)
+
+theorem tail_rsp_source : tailAfterTag = .Ssequence
+    (.Ssequence (.Sset X86_program_profile_bpf._t'256 X86ProducerPushRspSource.headerRead)
+      (.Ssequence (.Sset X86_program_profile_bpf._t'257
+        (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'256)) tailRspGuard))
+    tailPointerChoice := rfl
+
+/-- Reload the current RSP through the original binding and register cell. -/
+theorem tail_rsp_reload (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (binding cells : CC.Block)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (rsp : CC.Mem.load CC.Mptr memory cells 64 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
+    InternalRun ge 7 (.State handler tailAfterTag k e le memory)
+      (.State handler tailRspGuard (.Kseq tailPointerChoice k) e (tailRspTemps le cells) memory) := by
+  have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
+  have pointer : (le.set X86_program_profile_bpf._t'256 (.Vptr cells 0)).get
+      X86_program_profile_bpf._t'256 = some (.Vptr cells 0) := CC.PTree.gss _ _ _
+  have h2 := X86ProducerPushPointerRead.scalar e
+    (le.set X86_program_profile_bpf._t'256 (.Vptr cells 0)) memory cells _ _ pointer rsp
+  apply internalRun_of_steps
+  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, tail_rsp_source, tailRspTemps,
+    h1, h2, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+noncomputable def tailBound : CC.Expr :=
+  match tailRspGuard with | .Sifthenelse condition _ _ => condition | _ => .Econst_int 0 CC.tint
+noncomputable def tailWidthSetup : CC.Stmt :=
+  match tailRspGuard with | .Sifthenelse _ yes _ => yes | _ => .Sskip
+noncomputable def tailWidthAbsent : CC.Stmt :=
+  match tailRspGuard with | .Sifthenelse _ _ no => no | _ => .Sskip
+
+theorem tail_bound_source : tailRspGuard =
+    .Sifthenelse tailBound tailWidthSetup tailWidthAbsent := rfl
+
+/-- The reloaded scalar RSP satisfies the original signed interval bound. -/
+theorem tail_rsp_bound (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (index : le.get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64)))
+    (rsp : le.get X86_program_profile_bpf._t'257 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
+    InternalRun ge 1 (.State handler tailRspGuard k e le memory)
+      (.State handler tailWidthSetup k e le memory) := by
+  have value : CC.doEvalExpr ge e le memory tailBound = some (.Vint (1#32)) := by
+    simp only [tailBound, tailRspGuard, tailReloadParts, CC.doEvalExpr, index, rsp]
+    rfl
+  apply internalRun_of_steps
+  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, tail_bound_source, value]
+  all_goals trivial
+
+noncomputable def tailWidthSave : CC.Stmt :=
+  match tailWidthSetup with | .Ssequence _ save => save | _ => .Sskip
+noncomputable def tailWidthTemps (le : CC.TempEnv) : CC.TempEnv :=
+  (le.set X86_program_profile_bpf._t'61 (.Vint (8#32))).set X86_program_profile_bpf._t'60 (.Vint (1#32))
+
+theorem tail_width_source : tailWidthSetup = .Ssequence
+    (X86ProducerEffectiveWidth.statement X86_program_profile_bpf._t'61
+      X86_program_profile_bpf.___x86_l_pp_width) tailWidthSave := rfl
+
+/-- The actual width call and comparison select the original pointer branch. -/
+theorem tail_width_execute (frame memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+    (read : le.get X86_program_profile_bpf.___x86_l_pp_width = some (.Vint (8#32))) :
+    InternalRun ge 11 (.State handler tailWidthSetup k (X86ProducerPushBody.allocation frame).1 le memory)
+      (.State handler .Sskip k (X86ProducerPushBody.allocation frame).1 (tailWidthTemps le) memory) := by
+  have opened : InternalRun ge 1
+      (.State handler tailWidthSetup k (X86ProducerPushBody.allocation frame).1 le memory)
+      (.State handler (X86ProducerEffectiveWidth.statement X86_program_profile_bpf._t'61
+        X86_program_profile_bpf.___x86_l_pp_width) (.Kseq tailWidthSave k)
+        (X86ProducerPushBody.allocation frame).1 le memory) := by
+    rw [tail_width_source]
+    exact .step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)
+  have called := X86ProducerEffectiveWidth.invoke frame memory le (.Kseq tailWidthSave k)
+    X86_program_profile_bpf._t'61 X86_program_profile_bpf.___x86_l_pp_width read
+  have compare : CC.Cop.semBinaryOperation ge.genv_cenv .Oeq (.Vint (8#32)) CC.tuchar
+      (.Vint (CC.Integers.Int.repr 8)) CC.tuint memory = some (.Vint (1#32)) := rfl
+  have cast : CC.Cop.semCast (.Vint (1#32)) CC.tint CC.tbool memory = some (.Vint (1#32)) := rfl
+  have saved : InternalRun ge 2
+      (.State handler .Sskip (.Kseq tailWidthSave k) (X86ProducerPushBody.allocation frame).1
+        (le.set X86_program_profile_bpf._t'61 (.Vint (8#32))) memory)
+      (.State handler .Sskip k (X86ProducerPushBody.allocation frame).1 (tailWidthTemps le) memory) := by
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, tailWidthSave,
+      tailWidthSetup, tailRspGuard, tailReloadParts, CC.doEvalExpr, CC.PTree.gss, CC.typeof,
+      tailWidthTemps, compare, cast, CC.E0, CC.Eapp, List.nil_append, true_and]
+    all_goals rfl
+  exact (opened.trans called).trans saved
 
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
