@@ -15,7 +15,7 @@ def inputs : List CC.Ident :=
 
 private theorem read_outside : ∀ upper, ∀ id ∈ inputs,
     id ≠ ReductionSite.resultKey upper ∧
-    id ≠ (if upper then Arm64Program._t'2878 else Arm64Program._t'2876) ∧
+    id ≠ (if upper then Arm64Program._t'2889 else Arm64Program._t'2887) ∧
     id ≠ ReductionSite.inputKey upper := by decide +kernel
 
 private theorem read_kept (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs)
@@ -26,7 +26,7 @@ private theorem read_kept (upper : Bool) (le : CC.TempEnv) (vb : CC.Block) (vo :
     (read_outside upper id inside).2.1 (read_outside upper id inside).2.2
 
 private theorem high_outside : ∀ id ∈ inputs,
-    Arm64Program.___a64_red_hi ≠ id ∧ Arm64Program._t'2832 ≠ id := by decide +kernel
+    Arm64Program.___a64_red_hi ≠ id ∧ Arm64Program._t'2843 ≠ id := by decide +kernel
 
 private theorem high_kept (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs)
     (value : BitVec 64) (id : CC.Ident) (inside : id ∈ inputs) :
@@ -43,6 +43,7 @@ private theorem saved_high (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.P
   exact Arm64Cnt.ReadEntry.retained false le vb vo value Arm64Program.___a64_red_hi
     (by decide +kernel) (by decide +kernel)
 
+set_option maxRecDepth 10000 in
 /-- Compose the complete original UADDLV branch, high first and then low,
 with all three real stores derived from original vector allocation permissions.
 The actual input words follow from storage and full register representation. -/
@@ -120,8 +121,8 @@ theorem execute {initial before : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
     ((((enter.trans highRun).trans lowEnter).trans lowRun).trans storeEnter).trans writeRun,
     effect,writable,?_⟩
   intro id inside
-  have outside : ∀ id ∈ inputs, id ≠ Arm64Program._t'2875 ∧ id ≠ Arm64Program._t'2871 ∧
-      id ≠ Arm64Program._t'2872 ∧ id ≠ Arm64Program._t'2873 ∧ id ≠ Arm64Program._t'2870 := by decide +kernel
+  have outside : ∀ id ∈ inputs, id ≠ Arm64Program._t'2886 ∧ id ≠ Arm64Program._t'2882 ∧
+      id ≠ Arm64Program._t'2883 ∧ id ≠ Arm64Program._t'2884 ∧ id ≠ Arm64Program._t'2881 := by decide +kernel
   exact (VectorWrite.retained lowTemps _ _ id (outside id inside).1 (outside id inside).2.1
     (outside id inside).2.2.1 (outside id inside).2.2.2.1 (outside id inside).2.2.2.2).trans
     ((read_kept false highTemps _ _ lo id inside).trans (high_kept le _ _ hi id inside))

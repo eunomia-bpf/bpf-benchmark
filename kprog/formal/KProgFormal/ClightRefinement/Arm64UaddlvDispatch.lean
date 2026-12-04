@@ -5,7 +5,7 @@ set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64Uaddlv.Dispatch
 
-abbrev continuation := Arm64Cnt.Dispatch.continuation
+noncomputable abbrev continuation := Arm64Cnt.Dispatch.continuation
 abbrev body_source := Arm64Cnt.Dispatch.body_source
 
 /-- The original shared source cache and linked width call reach the same

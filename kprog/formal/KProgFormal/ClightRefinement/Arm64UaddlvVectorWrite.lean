@@ -15,7 +15,7 @@ abbrev highChoice := Arm64Cnt.VectorWrite.highChoice
 
 private def field (upper : Bool) : CC.Ident := if upper then Arm64Program._vector_hi else Arm64Program._vector_lo
 private def fieldOffset (upper : Bool) : Int := if upper then 352 else 96
-private def valueKey (upper : Bool) : CC.Ident := if upper then Arm64Program.___a64_red_hi else Arm64Program._t'2834
+private def valueKey (upper : Bool) : CC.Ident := if upper then Arm64Program.___a64_red_hi else Arm64Program._t'2845
 private def pointer (key : CC.Ident) (upper : Bool) : CC.Stmt :=
   .Sset key
     (.Ederef (.Ebinop .Oadd
@@ -24,12 +24,12 @@ private def pointer (key : CC.Ident) (upper : Bool) : CC.Stmt :=
       (.Econst_int (CC.Integers.Int.repr 0) CC.tint) (CC.tptr (CC.tptr CC.tulong))) (CC.tptr CC.tulong))
 
 private def word : CC.Stmt :=
-  .Sset Arm64Program._t'2873 (.Ederef (.Etempvar Arm64Program._t'2872 (CC.tptr CC.tulong)) CC.tulong)
+  .Sset Arm64Program._t'2884 (.Ederef (.Etempvar Arm64Program._t'2883 (CC.tptr CC.tulong)) CC.tulong)
 private def assign (key : CC.Ident) (rhs : CC.Expr) : CC.Stmt :=
   .Sassign (.Ederef (.Etempvar key (CC.tptr CC.tulong)) CC.tulong) rhs
-private def lowValue : CC.Expr := .Etempvar Arm64Program._t'2834 CC.tulong
+private def lowValue : CC.Expr := .Etempvar Arm64Program._t'2845 CC.tulong
 private def sumValue : CC.Expr :=
-  .Ebinop .Oadd (.Etempvar Arm64Program._t'2873 CC.tulong)
+  .Ebinop .Oadd (.Etempvar Arm64Program._t'2884 CC.tulong)
     (.Etempvar Arm64Program.___a64_red_hi CC.tulong) CC.tulong
 private def zeroValue : CC.Expr := .Econst_int (CC.Integers.Int.repr 0) CC.tint
 private def condition : CC.Expr :=
@@ -37,18 +37,18 @@ private def condition : CC.Expr :=
     (.Econst_int (CC.Integers.Int.repr 36) CC.tuint) CC.tint
 private def sumWrites : CC.Stmt :=
   .Ssequence
-    (.Ssequence (pointer Arm64Program._t'2871 false)
-      (.Ssequence (pointer Arm64Program._t'2872 false)
-        (.Ssequence word (assign Arm64Program._t'2871 sumValue))))
-    (.Ssequence (pointer Arm64Program._t'2870 true) (assign Arm64Program._t'2870 zeroValue))
+    (.Ssequence (pointer Arm64Program._t'2882 false)
+      (.Ssequence (pointer Arm64Program._t'2883 false)
+        (.Ssequence word (assign Arm64Program._t'2882 sumValue))))
+    (.Ssequence (pointer Arm64Program._t'2881 true) (assign Arm64Program._t'2881 zeroValue))
 
 /-- The statements are the actual shared branch: partial low store, original
 opcode choice, two low pointers, low reload, accumulation store, then high zero. -/
 theorem source : lowPath = .Ssequence (.Ssequence (Arm64Cnt.ReductionSite.readPrefix false) lowWrites) highChoice ∧
-    lowWrites = .Ssequence (pointer Arm64Program._t'2875 false) (assign Arm64Program._t'2875 lowValue) ∧
+    lowWrites = .Ssequence (pointer Arm64Program._t'2886 false) (assign Arm64Program._t'2886 lowValue) ∧
     highChoice = .Sifthenelse condition
-      (.Ssequence (pointer Arm64Program._t'2874 true)
-        (assign Arm64Program._t'2874 (.Etempvar Arm64Program.___a64_red_hi CC.tulong))) sumWrites := by
+      (.Ssequence (pointer Arm64Program._t'2885 true)
+        (assign Arm64Program._t'2885 (.Etempvar Arm64Program.___a64_red_hi CC.tulong))) sumWrites := by
   constructor
   · run_tac Arm64ProgramEntryLinked.sourceEquality
   constructor
@@ -95,16 +95,16 @@ private theorem pointer_step (key : CC.Ident) (upper : Bool) (e : CC.Env) (le : 
 
 private theorem word_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
     (m : CC.Mem) (k : CC.Cont) (vb : CC.Block) (value : BitVec 64)
-    (ptr : le.get Arm64Program._t'2872 = some (.Vptr vb (CC.Integers.Ptrofs.repr 0)))
+    (ptr : le.get Arm64Program._t'2883 = some (.Vptr vb (CC.Integers.Ptrofs.repr 0)))
     (loaded : CC.Mem.load .Mint64 m vb 0 = some (.Vlong value)) :
     CC.Step2 world (.State Arm64Nop.handler word k e le m) CC.E0
-      (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2873 (.Vlong value)) m) := by
+      (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2884 (.Vlong value)) m) := by
   apply CC.doStep_sound
   simp only [word,CC.doStep,CC.doEvalExpr,ptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m vb 0 with
     | some value => some (CC.E0,CC.State.State Arm64Nop.handler .Sskip k e
-        (le.set Arm64Program._t'2873 value) m)
+        (le.set Arm64Program._t'2884 value) m)
     | none => none) = _
   rw [loaded]
 
@@ -134,11 +134,11 @@ private theorem assign_step (key : CC.Ident) (upper : Bool) (rhs : CC.Expr)
   rw [offset,written]
 
 def temps (le : CC.TempEnv) (vb : CC.Block) (low : BitVec 64) : CC.TempEnv :=
-  ((((le.set Arm64Program._t'2875 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
-    Arm64Program._t'2871 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
-    Arm64Program._t'2872 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
-    Arm64Program._t'2873 (.Vlong low)).set
-    Arm64Program._t'2870 (.Vptr vb (CC.Integers.Ptrofs.repr 8))
+  ((((le.set Arm64Program._t'2886 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
+    Arm64Program._t'2882 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
+    Arm64Program._t'2883 (.Vptr vb (CC.Integers.Ptrofs.repr 0))).set
+    Arm64Program._t'2884 (.Vlong low)).set
+    Arm64Program._t'2881 (.Vptr vb (CC.Integers.Ptrofs.repr 8))
 
 set_option hygiene false in
 /-- Execute every original pointer, reload and all three real assignments,
@@ -147,7 +147,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
     (b vb : CC.Block) (lowValue64 highValue64 : BitVec 64)
     (entry : le.get Arm64Program._entry = some (.Vptr b 0))
     (op : le.get Arm64Program._op = some (.Vint (37#32)))
-    (lowResult : le.get Arm64Program._t'2834 = some (.Vlong lowValue64))
+    (lowResult : le.get Arm64Program._t'2845 = some (.Vlong lowValue64))
     (highResult : le.get Arm64Program.___a64_red_hi = some (.Vlong highValue64))
     (low : CC.Mem.loadv CC.Mptr before (.Vptr b (CC.Integers.Ptrofs.repr 96)) =
       some (.Vptr vb (CC.Integers.Ptrofs.repr 0)))
@@ -190,7 +190,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
         if stmt.isAppOfArity ``pointer 2 then
           let key := stmt.getAppArgs[0]!
           let upper := stmt.getAppArgs[1]!.isConstOf ``Bool.true
-          let original := key.isConstOf ``Arm64Program._t'2875
+          let original := key.isConstOf ``Arm64Program._t'2886
           Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
           Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
           if upper then
@@ -212,8 +212,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
           continue
         if stmt.isAppOfArity ``assign 2 then
           let key := stmt.getAppArgs[0]!
-          let isZero := key.isConstOf ``Arm64Program._t'2870
-          let isLow := key.isConstOf ``Arm64Program._t'2875
+          let isZero := key.isConstOf ``Arm64Program._t'2881
+          let isLow := key.isConstOf ``Arm64Program._t'2886
           Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
           Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
           if isZero then
@@ -244,7 +244,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
       Lean.Elab.Tactic.evalTactic (← `(tactic| simp +decide only [CC.doStep,condition,CC.doEvalExpr,
-        CC.PTree.gso Arm64Program._t'2875 Arm64Program._op _ _ (by decide +kernel),op,CC.typeof,
+        CC.PTree.gso Arm64Program._t'2886 Arm64Program._op _ _ (by decide +kernel),op,CC.typeof,
         CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semBinarith,CC.Cop.classifyBinarith,
         CC.Cop.binarithType,CC.Cop.boolVal,CC.Cop.classifyBool,CC.typeconv,CC.removeAttributes,
         CC.tattr,CC.tuint,CC.tint,CC.Integers.Int.cmpu,CC.Integers.MI.cmpu,
@@ -254,8 +254,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (before after : CC.Mem) (k : CC.C
     unless finished do throwError "actual UADDLV store continuation did not finish"
 
 theorem retained (le : CC.TempEnv) (vb : CC.Block) (low : BitVec 64) (id : CC.Ident)
-    (a : id ≠ Arm64Program._t'2875) (b : id ≠ Arm64Program._t'2871)
-    (c : id ≠ Arm64Program._t'2872) (d : id ≠ Arm64Program._t'2873) (e : id ≠ Arm64Program._t'2870) :
+    (a : id ≠ Arm64Program._t'2886) (b : id ≠ Arm64Program._t'2882)
+    (c : id ≠ Arm64Program._t'2883) (d : id ≠ Arm64Program._t'2884) (e : id ≠ Arm64Program._t'2881) :
     (temps le vb low).get id = le.get id := by
   unfold temps
   rw [CC.PTree.gso _ _ _ _ e.symm,CC.PTree.gso _ _ _ _ d.symm,
