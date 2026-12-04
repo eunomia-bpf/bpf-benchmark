@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetTagRead
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetArmSelect
 
 open Arm64ProgramEntryAllocation (world)
