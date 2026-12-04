@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ComparePrefix
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Compare.Math
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
