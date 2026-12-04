@@ -10,7 +10,7 @@ open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetSource (handler)
 
 /-- The actual temporary environment after the tag4 arm selection. -/
-def beforeTemps (entry table cell : CC.Block) (mark : BitVec 32) : CC.TempEnv :=
+noncomputable def beforeTemps (entry table cell : CC.Block) (mark : BitVec 32) : CC.TempEnv :=
   Arm64MemsetArmSelect.temps (Arm64MemsetTagRead.finalTemps (Arm64MemsetStackSetup.temps
     (Arm64MemsetLoop.initializedTemps entry (mark.setWidth 64) (16#64)) 0) table cell (4#8))
 
@@ -50,7 +50,7 @@ theorem original {initial before pointerWritten markWritten markAfter constantWr
     (k : CC.Cont) :
     ∃ current : Arm64ProducerRegisterStorage.Storage initial (Arm64MemsetSource.allocation constantAfter).2 entry,
       InternalRun world 298 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
-        (.State handler Arm64Program.s_kprog_arm64_program_memset_103
+        (.State handler Arm64Program.s_kprog_arm64_program_memset_115
           (Arm64MemsetTagRead.continuation
             (Arm64MemsetLoop.writeCont (.Kseq Arm64MemsetLoop.effects (Arm64MemsetSource.continuation k))))
           (Arm64MemsetSource.allocation constantAfter).1
