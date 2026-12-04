@@ -587,8 +587,9 @@ do { \
     const __u8 __x86_rd_shift = (SRC_SHIFT); \
     void *__x86_rd_ptr = X86_SIM_L_REG_VALUE(__x86_rd_reg); \
     __u64 __x86_rd_value = (__u64)(long)__x86_rd_ptr; \
+    /* RSP is an offset; preserve its affine relation to the entry base. */ \
     if (__x86_rd_reg == X86_RSP) \
-        X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_rd_value); \
+        __x86_rd_value += __x86_native_stack_base; \
     else { \
         __u8 __x86_rd_tag; \
         X86_SIM_L_REG_TAG_INTO(__x86_rd_tag, __x86_rd_reg); \
