@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ConditionEq
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ConditionAll
 
 abbrev handler := Arm64Program.f_kprog_arm64_program_condition
@@ -106,3 +108,5 @@ theorem body0 (world : CC.CGenv) (m : CC.Mem) (k : CC.Cont)
 
 
 end KProgFormal.ClightRefinement.Arm64ConditionAll
+
+end

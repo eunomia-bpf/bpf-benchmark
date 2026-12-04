@@ -4,7 +4,7 @@ noncomputable section
 
 namespace KProgFormal.ClightRefinement.X86ProducerCacheAllocation
 
-/-- Every slot uses the actual shared volatile tag-word array. -/
+/-- Every slot uses the actual shared numeric tag-word array. -/
 def tagName (_slot : Fin 6) : CC.Ident :=
   X86_program_profile_bpf.___x86_stack_value_tagw
 
@@ -30,7 +30,7 @@ private theorem declarations :
       CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∈
         X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
     ∀ slot : Fin 6,
-      (tagName slot, CC.tarray (CC.tvolatile CC.tulong) 1) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
+      (tagName slot, CC.tarray CC.tulong 1) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars ∧
       (pointerName slot, CC.tvolatile (CC.tptr CC.tvoid)) ∈ X86_program_profile_bpf.f_x86_program_profile_x86_sim_xdp.fn_vars := by
   decide +kernel
 
@@ -50,7 +50,7 @@ theorem owned (ce : CC.CompositeEnv) (before : CC.Mem) :
       some (cache, CC.Ty.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr) ∧
     (allocation ce before).1.get X86_program_profile_bpf.___x86_inline_bindings =
       some (binding, CC.Ty.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr) ∧
-    (∀ slot, (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray (CC.tvolatile CC.tulong) 1) ∧
+    (∀ slot, (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray CC.tulong 1) ∧
       (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tvolatile (CC.tptr CC.tvoid))) ∧
     (∀ slot, (places.tag slot).2 = 0 ∧ (places.pointer slot).2 = 0) ∧
     binding ≠ cache ∧ X86CallFrameComplete.Outside places cache ∧
@@ -72,7 +72,7 @@ theorem owned (ce : CC.CompositeEnv) (before : CC.Mem) :
     fun slot => allocated_local_binding allocated declarations.1 (declarations.2.2.2 slot).2
   let places : X86CallFrameComplete.Places :=
     ⟨fun _ => (tagBlock, 0), fun slot => (Classical.choose (pointerBindings slot), 0)⟩
-  have tags (slot : Fin 6) : (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray (CC.tvolatile CC.tulong) 1) :=
+  have tags (slot : Fin 6) : (allocation ce before).1.get (tagName slot) = some ((places.tag slot).1, CC.tarray CC.tulong 1) :=
     tagBinding
   have pointers (slot : Fin 6) : (allocation ce before).1.get (pointerName slot) = some ((places.pointer slot).1, CC.tvolatile (CC.tptr CC.tvoid)) :=
     Classical.choose_spec (pointerBindings slot)

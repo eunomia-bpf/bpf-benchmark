@@ -6,7 +6,7 @@ open X86ProducerCacheAllocation (allocation)
 
 /-- Every actual initializer RHS evaluates to the address of the corresponding
 allocated source object. The first row uses the real GPR-union array field;
-row eight decays the volatile shared tag-word array. -/
+row eight decays the numeric shared tag-word array. -/
 theorem rhs_pointer (ge : CC.CGenv) (before memory : CC.Mem) (le : CC.TempEnv)
     (i : Fin 19) (source : SourceLocal ge.genv_cenv before i)
     (registers : CC.Composite)
@@ -39,10 +39,10 @@ theorem rhs_pointer (ge : CC.CGenv) (before memory : CC.Mem) (le : CC.TempEnv)
       subst i
       have bound := source.binding
       change (allocation ge.genv_cenv before).1.get X86_program_profile_bpf.___x86_stack_value_tagw =
-        some (source.block, CC.tarray (CC.tvolatile CC.tulong) 1) at bound
+        some (source.block, CC.tarray CC.tulong 1) at bound
       change CC.doEvalExpr ge (allocation ge.genv_cenv before).1 le memory
         (.Evar X86_program_profile_bpf.___x86_stack_value_tagw
-          (CC.tarray (CC.tvolatile CC.tulong) 1)) = _
+          (CC.tarray CC.tulong 1)) = _
       simp only [CC.doEvalExpr, CC.lvalOfVar, bound, CC.doDerefLoc, CC.accessMode, CC.tarray]
       rfl
     · simp only [rhs, nonzero, tagWord, ite_false, CC.doEvalExpr, CC.doEvalLvalue,

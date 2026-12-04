@@ -57,7 +57,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned ((cellOffset + 64) + 8)) .Writable = true)
     (boundary : CC.isCallCont k = true) :
     ∃ trace final, CC.Star (CC.Step2 ge)
-      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109
+      (.State X86_program_profile_bpf.f_x86_sim_inline_arm_ALU_REG X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont (X86AluEntry.continuation k)))
         (writerAllocation ge.genv_cenv caller).1 le memory) trace
       (.Returnstate .Vundef k final) ∧

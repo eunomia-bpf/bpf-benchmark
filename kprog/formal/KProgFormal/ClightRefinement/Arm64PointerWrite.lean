@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CacheLocalFrame
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64PointerWrite
 
 open Arm64Producer
@@ -488,3 +490,5 @@ theorem execute_sp_store_layout (world : CC.CGenv) (layout : GprLayout world)
       exact InternalRun.step trivial (.skip_call _ _ _ _ _ _ hk rfl) (InternalRun.refl _)))
 
 end KProgFormal.ClightRefinement.Arm64PointerWrite
+
+end

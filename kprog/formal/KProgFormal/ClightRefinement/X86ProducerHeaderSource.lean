@@ -22,12 +22,12 @@ noncomputable def localType (i : Fin 19) : CC.Ty :=
   if i.val = 0 then .Tunion X86_program_profile_bpf._x86_sim_register_cells CC.noattr
   else if i.val = 1 then .Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr
   else if i.val < 8 then CC.tvolatile (CC.tptr CC.tvoid)
-  else if i.val = 8 then CC.tarray (CC.tvolatile CC.tulong) 1
+  else if i.val = 8 then CC.tarray CC.tulong 1
   else if i.val = 9 ∨ 16 ≤ i.val then CC.tulong else CC.tuchar
 
 noncomputable def pointerType (i : Fin 19) : CC.Ty :=
   if i.val = 0 then CC.tptr (.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)
-  else if i.val = 8 then CC.tptr (CC.tvolatile CC.tulong)
+  else if i.val = 8 then CC.tptr CC.tulong
   else CC.tptr (localType i)
 
 noncomputable def fieldName (i : Fin 19) : CC.Ident :=
