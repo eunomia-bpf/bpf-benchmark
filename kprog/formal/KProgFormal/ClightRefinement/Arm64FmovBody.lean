@@ -4,7 +4,7 @@ set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64Fmov.Body
 
-def inputs : List CC.Ident :=
+noncomputable def inputs : List CC.Ident :=
   [Arm64Program._entry,Arm64Program._dst,Arm64Program._src,Arm64Program._src2,
    Arm64Program._src3,Arm64Program._flags,Arm64Program._aux,Arm64Program._op,Arm64Program._imm]
 
