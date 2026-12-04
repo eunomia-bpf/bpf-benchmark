@@ -503,8 +503,8 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, 
             if not selected:
                 rewritten.append(line)
                 continue
-            store = re.fullmatch(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?', line)
-            load = re.fullmatch(r'\s*(?:dead )?\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !\d+)?', line)
+            store = re.fullmatch(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?', line)
+            load = re.fullmatch(r'\s*(?:dead )?\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?', line)
             if not (store or load) or len(selected) != 1:
                 raise ValueError(f'Unsupported selected spill access: {line}')
             replacement = []
@@ -2620,7 +2620,6 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
     """Pass 4: retain proven small native memset counts with a numeric iterator."""
     bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
     calls = {}
-    scalar = x86_scalar_facts(insns, isa=isa)
     for index, i in enumerate(insns):
         if i.mnemonic != 'call' or i.reloc_symbol != 'memset':
             continue
@@ -2633,13 +2632,10 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
             '\t\tvoid *__fill_destination = X86_SIM_L_READ_REG_PTR(X86_RDI);',
             '\t\t__u64 __fill_value = X86_SIM_L_READ_REG(X86_RSI);',
             '\t\t__u32 __fill_count = X86_SIM_L_READ_REG(X86_RDX);',
-            *([f'\t\tstatic const __u8 __fill_zero[{max(1, bound)}] = {{0}};',
-               '\t\tif (__fill_count)',
-               '\t\t\tbpf_probe_read_kernel(__fill_destination, __fill_count, __fill_zero);']
-              if scalar(i.addr, 'X86_RSI') == (0, 0) else [
-               '\t\tint __fill_index;',
-               '\t\tbpf_for(__fill_index, 0, __fill_count)',
-               '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);']),
+            # Preserve the native fill value in the checker's map state.
+            '\t\tint __fill_index;',
+            '\t\tbpf_for(__fill_index, 0, __fill_count)',
+            '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);',
             '\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __fill_destination, X86_SIM_TAG_MAP_VALUE);',
             '\t\tX86_SIM_L_STACK_VALUES_CALL_FRAME();',
             '\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();',

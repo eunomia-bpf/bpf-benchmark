@@ -47,7 +47,7 @@ PIECE_SOURCE_BYTES = 1 << 18
 PIECE_MARK = "#pragma kprog_preprocessed_piece"
 
 
-def preprocess_simulator(clang, source: Path, run) -> Path:
+def preprocess_simulator(clang, source: Path, run, *, copy_tag_storage=False) -> Path:
     lines = source.read_text().split("\n")
     first = next(i for i, line in enumerate(lines) if INSTRUCTION_LABEL.fullmatch(line))
     bounds, start, size = [], first, 0
@@ -59,6 +59,8 @@ def preprocess_simulator(clang, source: Path, run) -> Path:
     bounds.append((start, len(lines)))
     location = json.dumps(str(source))
     preamble = "#line 1 " + location + "\n" + "\n".join(lines[:first]) + "\n"
+    if copy_tag_storage:
+        preamble = "#define KPROG_X86_COPY_TAG_STORAGE 1\n" + preamble
     preprocessed = source.with_suffix(".i")
     # Keep one expanded piece live, rather than every piece plus a joined copy.
     # In particular, the parent must not retain the full B while clang optimizes it.
@@ -79,11 +81,25 @@ def preprocess_simulator(clang, source: Path, run) -> Path:
 
 
 def compile_simulator(clang, source: Path, obj: Path, run, *, bounds_compiler=None) -> None:
-    preprocessed = preprocess_simulator(clang, source, run)
-    initial = source.with_suffix('.bounds-input.bc')
-    run([clang, *COMPILE_FLAGS, '-emit-llvm', '-c', preprocessed, '-o', initial])
-    compile_simulator_from_frontend(clang, source, obj, run,
-        frontend=initial, bounds_compiler=bounds_compiler or packet_bounds_compiler())
+    choices = []
+    for copy_tag_storage in (False, True):
+        preprocessed = preprocess_simulator(clang, source, run, copy_tag_storage=copy_tag_storage)
+        initial = source.with_suffix('.bounds-input.bc')
+        run([clang, *COMPILE_FLAGS, '-emit-llvm', '-c', preprocessed, '-o', initial])
+        compile_simulator_from_frontend(clang, source, obj, run,
+            frontend=initial, bounds_compiler=bounds_compiler or packet_bounds_compiler())
+        frame = source.with_suffix('.frame.mir')
+        run(['llc-18', '-O1', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096',
+             '-start-before=prologepilog', '-stop-after=prologepilog',
+             source.with_suffix('.packed.mir'), '-o', frame])
+        sizes = list(map(int, re.findall(r'^  stackSize: +(\d+)$', frame.read_text(), re.M)))
+        frame.unlink()
+        if not sizes:
+            raise ValueError('Missing x86 machine frame sizes')
+        choices.append(dict(copy_tag_storage=copy_tag_storage, frames=sizes))
+        source.with_suffix('.frame-choice.json').write_text(json.dumps(choices))
+        if max(sizes) <= 512 or copy_tag_storage:
+            break
 
 
 def compile_simulator_from_frontend(clang, source: Path, obj: Path, run, *,

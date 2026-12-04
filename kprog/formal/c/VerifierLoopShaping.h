@@ -82,6 +82,19 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
     }
     return ((__u64)completed << 8) | value;
 }
+/* Materialize unresolved private metadata across fused copies without
+ * changing the tag values available to specialization. */
+#if defined(X86_SIM_STACK_VALUE_WORDS) && defined(KPROG_X86_COPY_TAG_STORAGE)
+#define X86_SIM_L_COPY_TAG_STORAGE() \
+    do { \
+        _Pragma("unroll") \
+        for (__u32 __x86_tag_word = 0; __x86_tag_word < X86_SIM_L_SV_TAGWORDS; ++__x86_tag_word) \
+            if (!__builtin_constant_p(X86_SIM_L_SV_TAGWORD(__x86_tag_word))) \
+                asm volatile("" : "+m"(X86_SIM_L_SV_TAGWORD(__x86_tag_word))); \
+    } while (0)
+#else
+#define X86_SIM_L_COPY_TAG_STORAGE() do { } while (0)
+#endif
 #define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
     do { \
         __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
@@ -90,8 +103,10 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
             X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
         (HANDLED) = 0; \
         if (__x86_copy_contract) { \
+            X86_SIM_L_COPY_TAG_STORAGE(); \
             (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
                 X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
+            X86_SIM_L_COPY_TAG_STORAGE(); \
             (HANDLED) = 1; \
         } \
     } while (0)
