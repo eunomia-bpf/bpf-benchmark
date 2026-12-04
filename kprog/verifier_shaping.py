@@ -2325,12 +2325,26 @@ def x86_scalar_copy_loops(insns, *, isa):
         if i.mnemonic.startswith('j') and i.operands and isa.has_direct_branch_target(i.operands[0]):
             incoming.setdefault(isa.branch_target(i.operands[0]), set()).add(i.addr)
     ranges = x86_scalar_facts(insns, isa=isa)
+    header_moves = not any(isa.is_indirect_branch(i) for i in insns)
     copies = {}
     for n, init in enumerate(insns):
         if init.mnemonic != 'xor' or len(init.operands) != 2 or init.operands[0] != init.operands[1]:
             continue
+        # Register moves before the header preserve the zero induction value.
+        # They still execute normally before the fused copy.
+        header = n + 1
+        counter_init = isa.reg_info(init.operands[0])
+        if counter_init is None:
+            continue
+        while header_moves and header < len(insns):
+            move = insns[header]
+            dst = isa.reg_info(move.operands[0]) if move.operands else None
+            if (move.mnemonic != 'mov' or dst is None
+                    or dst[0] == counter_init[0] or move.addr in incoming):
+                break
+            header += 1
         window = []
-        for i in insns[n + 1:]:
+        for i in insns[header:]:
             window.append(i)
             if i.mnemonic.startswith('j') and len(window) > 2:
                 break
@@ -2359,6 +2373,9 @@ def x86_scalar_copy_loops(insns, *, isa):
             constant = isa.parse_int(compare.operands[1])
         else:
             bound, counter = map(isa.reg_info, compare.operands)
+        if any(isa.reg_info(i.operands[0])[0] == bound[0]
+               for i in insns[n + 1:header]):
+            continue
         temp = (None, 64, 0) if simple else isa.reg_info(step.operands[0])
         byte = isa.reg_info(load.operands[0])
         registers = (bound, counter, byte) if simple else (bound, counter, temp, byte)
@@ -2396,10 +2413,10 @@ def x86_scalar_copy_loops(insns, *, isa):
             rb,ri,rs,rd = isa.parse_mem_terms(restore.operands[1])
             if rb != 'X86_RSP' or ri != 'X86_REG_NONE': continue
             save = ('stack', *restore.operands)
-        if n + 1 + len(window) >= len(insns): continue
+        if header + len(window) >= len(insns): continue
         extent = (constant, constant) if fixed else ranges(init.addr,bound[0])
         if extent is None or not 0 <= extent[0] <= extent[1] <= 4095: continue
-        copies[compare.addr] = (window, constant if fixed else bound[0],counter[0],temp[0],byte[0],sb,db,save if stack_restored else (save[0] if save else None),insns[n + 1 + len(window)].addr)
+        copies[compare.addr] = (window, constant if fixed else bound[0],counter[0],temp[0],byte[0],sb,db,save if stack_restored else (save[0] if save else None),insns[header + len(window)].addr)
     return copies
 
 
