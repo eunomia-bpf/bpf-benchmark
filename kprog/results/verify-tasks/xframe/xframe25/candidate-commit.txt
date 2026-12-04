@@ -1,0 +1,16 @@
+commit a3195240865e76956cdeb0dddf8815ef364d6765
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Fri Dec 4 05:49:57 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Fri Dec 4 05:49:57 2026 +0000
+
+    Preserve x86 auxiliary stack lifetimes before frame allocation
+    
+    Follow kprog/docs/design.md verification step 2: specialize the faithful
+    interpreter to P and compile B for the standard checker. Read a named
+    representative only under its live tag; saves still write its value before
+    the tag. Invalidation ends the representative lifetime by clearing its tag.
+    Reuse private x86 frame cells across the existing disjoint machine lifetimes.
+    
+    The stack-cell tag and invocation-stack host checks pass. Per-request
+    verification remains in progress before landing.

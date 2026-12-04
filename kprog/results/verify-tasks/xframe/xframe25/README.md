@@ -1,0 +1,13 @@
+# X86 auxiliary-frame continuation
+
+Snapshot: 2026-12-04T06:39:17.402525+00:00. Production candidate `a3195240865e76956cdeb0dddf8815ef364d6765` remains committed in `/var/tmp/kprog-worktrees/kprog-xframe`. This continuation landed no production change. The candidate changes `kprog/verifier_range_shaping.h` and `kprog/verifier_shaping.py`, +10/-1 lines, following design verification step 2: specialize the faithful interpreter to P and compile B for the standard checker. `candidate.patch` retains the exact change and `candidate-commit.txt` its commit message.
+
+The predecessor's queue contains 60 requests. This continuation prepared the six additional Tracee requests from the task prompt, their baseline first errors and input hashes. `all-requests.tsv` contains all 66 named requests. The six additional inputs are distinct from the original queue and from each other. Their generation has not started.
+
+Recorded landed-source cohort counts remain Tetragon 14 accepted / 36 refused / 1 generation error and Tracee 0 accepted / 15 refused / 0 generation errors, before and after this continuation. Candidate completion is a separate count: 14/66. `counts.json` and `programs.tsv` distinguish these counts from historical and transitional verdicts. Application-wide counts come from the coordinator census.
+
+Existing first-verdict records remain in `decisions.json`; their source identities and log summaries are retained per request. In particular, post-NJvQpp records a source transition from `38325a1ea1` to the candidate, rather than a generation entirely at the committed candidate. The source witnesses and both generation identities stay with that verdict. The inherited controller completed 1 first load(s) of B generated entirely at the candidate during this continuation. Equivalent B/context results were resolved through read-only index lookup; no repeated load was requested. The completed post-5K7kE9 candidate first-load verdict is refused at B1, FP-696, after 2 processed instructions; its thirteen matching requests reuse the indexed verdict.
+
+The inherited stack-cell tag and invocation-stack host checks passed; their output is retained in `lifetimes24-tests.log`. Verification-source commit is `508fd438b146880fc4b7de0b44b8087745cb7257`. The frozen native input and standard checker were unchanged. No performance run occurred.
+
+Raw generation and first-load records remain in `/workspaces/kprog-raw/xframe23/`. This continuation's request preparation and snapshot scripts remain in `/workspaces/kprog-raw/xframe24/`. `result.md` identifies the active jobs, pending work and worktree deadline.

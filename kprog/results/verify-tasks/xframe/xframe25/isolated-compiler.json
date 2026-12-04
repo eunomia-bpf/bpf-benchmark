@@ -1,0 +1,21 @@
+{
+  "sha256": "34d246c543ad05ea44c7313cead2489db7429249afcec367929c814b8ea35257",
+  "source_sha256": "db3d3a0ccd33de7ae428efbc512601934229c90c38b64b25b40802b9f635232b",
+  "path": "/var/tmp/kprog-worktrees/kprog-xframe/runner/build-llvmbpf/native_loader/packet-bounds",
+  "command": [
+    "taskset",
+    "-c",
+    "8-19",
+    "g++",
+    "-isystem",
+    "/usr/lib/llvm-18/include",
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++20",
+    "/var/tmp/kprog-worktrees/kprog-xframe/kprog/x86/packet_bounds_ir.cpp",
+    "-o",
+    "/var/tmp/kprog-worktrees/kprog-xframe/runner/build-llvmbpf/native_loader/packet-bounds",
+    "/usr/lib/llvm-18/lib/libLLVM-18.so"
+  ],
+  "time": 1796361146.6497188
+}

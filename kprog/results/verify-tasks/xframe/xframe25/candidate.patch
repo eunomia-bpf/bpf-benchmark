@@ -1,0 +1,46 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 8d731830ef..b8e6f8d903 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -38,7 +38,7 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+ #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+ #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+-#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
++#define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I);
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+     __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+@@ -55,12 +55,18 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+     _Pragma("unroll") \
+     for (__u32 __x86_sv_i=0; __x86_sv_i<KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES); ++__x86_sv_i) { OP(__x86_sv_i) }
+ #endif
++#ifdef X86_SIM_STACK_VALUE_WORDS
++/* A representative is read only under a live tag; saves write it first. */
++#define X86_SIM_L_SV_CLEAR_ONE(I) \
++    do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); } while(0);
++#else
+ /* Pass 2: invalidation assigns the same empty cell for every incoming tag.
+  * Scalar-tagged cells already have a zero representative. Assigning that
+  * value again keeps their invariant without a separate tag-dispatch path. */
+ #define X86_SIM_L_SV_CLEAR_ONE(I) \
+     do { X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); \
+          X86_SIM_L_SV_PTR(I)=0; } while(0);
++#endif
+ #define X86_SIM_L_STACK_VALUES_CLEAR() do { X86_SIM_L_SV_EACH(X86_SIM_L_SV_CLEAR_ONE) } while(0)
+ /* The touched cells come from two scalars per site: the cell holding the
+  * first byte (index >> 3) and the end of the range. Each cell then compares
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 8070d5a4c5..5916d965d8 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -834,6 +834,9 @@ def automatic(path, normalizations=None):
+         document, narrowed = narrow_scalar_storage(document)
+         if normalizations is not None and narrowed:
+             normalizations.append(dict(document=index, slots=narrowed))
++        document, reused = reuse_frame_storage(document)
++        if normalizations is not None and reused:
++            normalizations.append(dict(document=index, reused_frame_cells=reused))
+         head = document.split('body:             |', 1)[0]
+         slots = {int(i): (int(n), int(a)) for i, n, a in re.findall(
+             r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: (\d+), alignment: (\d+),', head)}
