@@ -10,6 +10,8 @@ open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetClobberEntry (helper)
 open Arm64MemsetReleaseTagLoop (loop)
 
+noncomputable section
+
 structure Invariant {initial seed : CC.Mem} {entry : HeaderLocal initial}
     (base : Arm64MemsetHeaderView.View initial seed entry) (abi : TailLocal initial 6)
     (byte : BitVec 8) (outerLe : CC.TempEnv) (n : Nat) (m : CC.Mem) (le : CC.TempEnv) where
@@ -213,5 +215,7 @@ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     execute packet (Arm64MemsetClobberEntry.callCont before outerLe k)
   refine ⟨after,nextLe,trace,current,?_,reads,frame.trans tagFrame,tagAccess.trans access,tagNext.trans next⟩
   simpa only [CC.E0,CC.Eapp,List.append_nil] using star_trans bytes tags
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetReleaseTagComplete
