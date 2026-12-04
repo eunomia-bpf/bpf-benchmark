@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetStart
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetByteWrite
 
 open Arm64ProgramEntryAllocation (world)
@@ -16,23 +18,33 @@ private structure Parts where
 
 private def parts : Parts := by
   run_tac do
-    let peel (term : Lean.Expr) (ctor : Lean.Name) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
+    let root ← Lean.Elab.Term.elabTerm (← `(handler.fn_body)) none
+    let target ← Lean.Elab.Term.elabTerm (← `(Arm64Program._t'137)) none
+    let mut pending : Array (Lean.Expr × Option Lean.Expr) := #[(root,none)]
+    while !pending.isEmpty do
+      let (term, enclosing) := pending.back!
+      pending := pending.pop
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
-      unless actual.isAppOfArity ctor 2 do
-        throwError "original memset volatile byte lane changed"
-      pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_77)) none) ``CC.Stmt.Ssequence
-    let rest ← peel root[1]! ``CC.Stmt.Ssequence
-    let overlap ← peel rest[1]! ``CC.Stmt.Ssequence
-    let bytes ← peel overlap[1]! ``CC.Stmt.Ssequence
-    let loop ← peel bytes[0]! ``CC.Stmt.Sloop
-    let lane ← peel loop[0]! ``CC.Stmt.Ssequence
-    let value ← peel lane[1]! ``CC.Stmt.Ssequence
-    let shift ← peel value[1]! ``CC.Stmt.Ssequence
-    let tail ← peel shift[1]! ``CC.Stmt.Ssequence
-    let store ← peel tail[1]! ``CC.Stmt.Ssequence
-    Lean.Elab.Tactic.closeMainGoal `actual_memset_volatile_byte
-      (← Lean.Meta.mkAppM ``Parts.mk #[bytes[0]!,tail[1]!,store[0]!,store[1]!])
+      let args := actual.getAppArgs
+      if actual.isAppOfArity ``CC.Stmt.Ssequence 2 then
+        let first ← Lean.Meta.withTransparency .all (Lean.Meta.whnf args[0]!)
+        let last ← Lean.Meta.withTransparency .all (Lean.Meta.whnf args[1]!)
+        if first.isAppOfArity ``CC.Stmt.Sset 2 && last.isAppOfArity ``CC.Stmt.Sbuiltin 4 then
+          if ← Lean.Meta.withTransparency .all (Lean.Meta.isDefEq first.getAppArgs[0]! target) then
+            let some loop := enclosing | throwError "memset byte store has no enclosing loop"
+            Lean.Elab.Tactic.closeMainGoal `actual_memset_volatile_byte
+              (← Lean.Meta.mkAppM ``Parts.mk #[loop,term,args[0]!,args[1]!])
+            return
+        pending := pending.push (args[1]!,enclosing) |>.push (args[0]!,enclosing)
+      else if actual.isAppOfArity ``CC.Stmt.Sloop 2 then
+        pending := pending.push (args[1]!,some term) |>.push (args[0]!,some term)
+      else if actual.isAppOfArity ``CC.Stmt.Sifthenelse 3 then
+        pending := pending.push (args[2]!,enclosing) |>.push (args[1]!,enclosing)
+      else if actual.isAppOfArity ``CC.Stmt.Sswitch 2 then
+        pending := pending.push (args[1]!,enclosing)
+      else if actual.isAppOfArity ``CC.LStmts.LScons 3 then
+        pending := pending.push (args[2]!,enclosing) |>.push (args[1]!,enclosing)
+    throwError "original memset byte store not found"
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
@@ -111,7 +123,7 @@ private theorem layout :
   constructor <;> decide +kernel
 
 def temps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv :=
-  le.set Arm64Program._t'134 (.Vptr stack 0)
+  le.set Arm64Program._t'137 (.Vptr stack 0)
 
 private theorem header_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry stack : CC.Block)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
