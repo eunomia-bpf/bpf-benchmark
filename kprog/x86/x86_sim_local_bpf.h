@@ -2646,6 +2646,10 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 			__x86_l_rhs = x86_store_imm_value((IMM),           \
 							  __x86_l_width);   \
 		}                                                          \
+		/* Keep power-of-two bounds as comparisons rather than mask tests. */ \
+		if (!(OP_IS_TEST) && !(RHS_IS_REG) && __x86_l_rhs && \
+		    !(__x86_l_rhs & (__x86_l_rhs - 1))) \
+		    KPROG_C_VALUE_BARRIER_VAR(__x86_l_rhs); \
 		if (KPROG_X86_CMPOP_FLAG_KIND(OP_IS_TEST) ==               \
 		    KPROG_X86_CMPOP_FLAGS_LOGIC)                           \
 			X86_SIM_L_SET_LOGIC_FLAGS(                         \
