@@ -11,7 +11,15 @@ noncomputable def widthCall : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_31
 noncomputable def setWidth : CC.Stmt :=
   .Sset ___a64_l_width (.Ecast (.Etempvar _t'133 CC.tuchar) CC.tuchar)
 noncomputable def next : CC.Stmt :=
-  .Sloop s_trusted_arm64_arm64_sim_xdp_149 s_trusted_arm64_arm64_sim_xdp_150
+  by
+    run_tac do
+      let mut node ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerVectorPointerLoopSource.after)) none
+      for index in [0, 1, 0] do
+        node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf node)
+        node := node.getAppArgs[index]!
+      node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf node)
+      unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "actual first instruction body changed"
+      Lean.Elab.Tactic.closeMainGoal `actual_first_instruction_next node.getAppArgs[1]!
 noncomputable def body : CC.Stmt := .Ssequence (.Ssequence widthCall setWidth) next
 noncomputable def loop : CC.Stmt := .Sloop body .Sbreak
 noncomputable def rest : CC.Stmt := by
