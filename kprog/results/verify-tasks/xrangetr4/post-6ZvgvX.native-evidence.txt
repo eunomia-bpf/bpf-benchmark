@@ -1,0 +1,30 @@
+0xca8: test rax, rax
+0xcab: jns cb9 <tracepoint__cgroup__cgroup_attach_task+0xcb9>
+0xcad: mov rcx, QWORD PTR [rax]
+  pointers {'X86_RSP': (-232, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 67), 'X86_R14': (False, 65)}
+0xcb0: mov QWORD PTR [rsp+0x40], rcx
+  pointers {'X86_RSP': (-232, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 67), 'X86_R14': (False, 65)}
+0xcb5: mov rax, QWORD PTR [rax+0x8]
+0xcb9: movzx eax, WORD PTR [r14+0x7d8a]
+0xcc1: cmp rax, 0x7cff
+0xcc7: ja eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+0xccd: mov BYTE PTR [r14+rax*1+0x89], 0x0
+0xcd6: movzx esi, WORD PTR [r14+0x7d8a]
+0xdd6: test rax, rax
+0xdd9: jns e0a <tracepoint__cgroup__cgroup_attach_task+0xe0a>
+0xddb: lea rcx, [rsp+0x40]
+  pointers {'X86_RSP': (-232, 17), 'X86_RDI': (False, 67), 'X86_R13': (False, 67), 'X86_R14': (False, 65)}
+0xde0: test rcx, rcx
+0xde3: jns e5d <tracepoint__cgroup__cgroup_attach_task+0xe5d>
+0xde5: xor edx, edx
+0xde7: cmp rdx, 0xfff
+0xdee: je e96 <tracepoint__cgroup__cgroup_attach_task+0xe96>
+0xdf4: lea rax, [rdx+0x1]
+0xdf8: movzx esi, BYTE PTR [rcx+rdx*1]
+  pointers {'X86_RSP': (-232, 17), 'X86_RDI': (False, 67), 'X86_R13': (False, 67), 'X86_R14': (False, 65)}
+0xdfc: mov BYTE PTR [rdi+rdx*1], sil
+0xe00: mov rdx, rax
+0xe03: test sil, sil
+0xe06: jne de7 <tracepoint__cgroup__cgroup_attach_task+0xde7>
+0xe08: jmp e19 <tracepoint__cgroup__cgroup_attach_task+0xe19>
+0xe0a: lea rdx, [rsp+0x40]

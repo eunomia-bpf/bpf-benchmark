@@ -1,0 +1,121 @@
+0xf50: jns 1171 <trace_security_file_ioctl+0x1171>
+0xf56: xor edx, edx
+0xf58: xor esi, esi
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xf5a: cmp rsi, 0x3f
+0xf5e: je 1207 <trace_security_file_ioctl+0x1207>
+0xf64: movzx edi, BYTE PTR [rcx+rsi*1]
+0xf68: mov BYTE PTR [rsp+rsi*1+0xa0], dil
+0xf70: inc rsi
+0xf73: test dil, dil
+0xfeb: test rdx, rdx
+0xfee: jns 100f <trace_security_file_ioctl+0x100f>
+0xff0: xor edi, edi
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xff2: cmp rdi, 0x3f
+0xff6: je 1071 <trace_security_file_ioctl+0x1071>
+0xff8: movzx r8d, BYTE PTR [rdx+rdi*1]
+0xffd: mov BYTE PTR [rsp+rdi*1+0xa0], r8b
+0x1005: inc rdi
+0x1008: test r8b, r8b
+0x1063: mov QWORD PTR [rsp+0xa0], 0x0
+0x106f: jmp 1087 <trace_security_file_ioctl+0x1087>
+0x1071: mov BYTE PTR [rsp+0xdf], 0x0
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (False, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x1079: cmp BYTE PTR [rsp+0xa0], 0x0
+0x1081: jne 1214 <trace_security_file_ioctl+0x1214>
+0x1087: add rsi, 0xfffffffffffffff8
+0x108b: test rsi, rsi
+0x108e: jns 1214 <trace_security_file_ioctl+0x1214>
+0x1094: mov rdx, QWORD PTR [rsi]
+0x10ba: test rdx, rdx
+0x10bd: jns 10e5 <trace_security_file_ioctl+0x10e5>
+0x10bf: xor edi, edi
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x10c1: cmp rdi, 0x3f
+0x10c5: je 14de <trace_security_file_ioctl+0x14de>
+0x10cb: movzx r8d, BYTE PTR [rdx+rdi*1]
+0x10d0: mov BYTE PTR [rsp+rdi*1+0xa0], r8b
+0x10d8: inc rdi
+0x10db: test r8b, r8b
+0x11e0: jns 1171 <trace_security_file_ioctl+0x1171>
+0x11e2: xor edx, edx
+0x11e4: xor esi, esi
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x11e6: cmp rsi, 0x3f
+0x11ea: je 1207 <trace_security_file_ioctl+0x1207>
+0x11ec: movzx edi, BYTE PTR [rcx+rsi*1]
+0x11f0: mov BYTE PTR [rsp+rsi*1+0xa0], dil
+0x11f8: inc rsi
+0x11fb: test dil, dil
+0x1200: mov ecx, 0x1
+0x1205: jmp 1216 <trace_security_file_ioctl+0x1216>
+0x1207: mov BYTE PTR [rsp+0xdf], 0x0
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x120f: mov ecx, 0x1
+0x1214: xor edx, edx
+0x1216: add rax, 0x18
+0x121a: xor esi, esi
+0x121c: test rax, rax
+0x121f: jns 1226 <trace_security_file_ioctl+0x1226>
+0x1406: jns 14ad <trace_security_file_ioctl+0x14ad>
+0x140c: mov eax, DWORD PTR [rax]
+0x140e: mov DWORD PTR [rdi], eax
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x1410: jmp 1426 <trace_security_file_ioctl+0x1426>
+0x1412: lea rdx, [rsp+0x4c]
+0x1417: mov esi, 0x4
+0x141c: call 1421 <trace_security_file_ioctl+0x1421>
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x1421: test rax, rax
+0x1424: js 13d6 <trace_security_file_ioctl+0x13d6>
+0x1426: add r15d, 0x5
+0x142a: mov WORD PTR [r14+0x7d8a], r15w
+0x1432: inc BYTE PTR [r14+0x88]
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (None, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x1439: movzx eax, r15w
+0x143d: cmp eax, 0x7cff
+0x1442: ja 153f <trace_security_file_ioctl+0x153f>
+0x1448: mov BYTE PTR [r14+rax*1+0x89], 0x1
+0x1451: movzx eax, WORD PTR [r14+0x7d8a]
+0x1459: mov WORD PTR [r14+0x7d8e], ax
+0x14a9: jne 148e <trace_security_file_ioctl+0x148e>
+0x14ab: jmp 14c7 <trace_security_file_ioctl+0x14c7>
+0x14ad: mov DWORD PTR [rdi], 0x0
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x14b3: jmp 13d6 <trace_security_file_ioctl+0x13d6>
+0x14b8: lea rdx, [rsp+0x30]
+0x14bd: mov esi, 0x1000
+0x14c2: call 14c7 <trace_security_file_ioctl+0x14c7>
+0x14c7: mov rcx, rax
+0x14ca: test eax, eax
+0x14d7: call 14dc <trace_security_file_ioctl+0x14dc>
+0x14dc: jmp 153f <trace_security_file_ioctl+0x153f>
+0x14de: mov BYTE PTR [rsp+0xdf], 0x0
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (False, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x14e6: add rsi, 0x50
+0x14ea: test rsi, rsi
+0x14ed: jns 1214 <trace_security_file_ioctl+0x1214>
+0x14f3: mov rdx, QWORD PTR [rsi]
+0x14f6: jmp 1216 <trace_security_file_ioctl+0x1216>
+0x14fb: mov BYTE PTR [rdi+0xfff], 0x0
+0x151b: ja 153f <trace_security_file_ioctl+0x153f>
+0x151d: mov DWORD PTR [rdx+r14*1+0x8a], eax
+0x1525: add cx, WORD PTR [r14+0x7d8a]
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (None, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x152d: add ecx, 0x5
+0x1530: mov WORD PTR [r14+0x7d8a], cx
+0x1538: inc BYTE PTR [r14+0x88]
+0x153f: movzx r15d, WORD PTR [r14+0x7d8a]
+0x1547: cmp r15, 0x7cff
+0x154e: ja 1797 <trace_security_file_ioctl+0x1797>
+0x1712: je 1753 <trace_security_file_ioctl+0x1753>
+0x1714: lea rax, [rdx+0x1]
+0x1718: movzx esi, BYTE PTR [rcx+rdx*1]
+  pointers {'X86_RSP': (-344, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x171c: mov BYTE PTR [rdi+rdx*1], sil
+0x1720: mov rdx, rax
+0x1723: test sil, sil
+0x1726: jne 170b <trace_security_file_ioctl+0x170b>
+0x1728: jmp 173c <trace_security_file_ioctl+0x173c>
+0x172a: lea rdx, [rsp+0xa0]
