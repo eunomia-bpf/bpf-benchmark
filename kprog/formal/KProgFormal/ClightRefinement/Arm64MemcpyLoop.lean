@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpyLoop
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpySource (handler)
 
@@ -169,4 +171,6 @@ theorem exit_current (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
   exact exit.trans (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
 
 end Current
+end
+
 end KProgFormal.ClightRefinement.Arm64MemcpyLoop
