@@ -2,81 +2,41 @@
   {
     "pid": "122547",
     "ppid": "1",
-    "elapsed_seconds": "1386",
+    "elapsed_seconds": "7699",
     "state": "Ss",
-    "rss_kib": "3460",
+    "rss_kib": "3396",
     "command": "bash /workspaces/kprog-raw/xcensus22/generate.sh"
   },
   {
     "pid": "122550",
     "ppid": "122547",
-    "elapsed_seconds": "1386",
+    "elapsed_seconds": "7699",
     "state": "Sl",
-    "rss_kib": "19456",
+    "rss_kib": "27112",
     "command": "python3 -u kprog/verify/gen.py /workspaces/kprog-raw/xcensus22/requests.tsv /workspaces/kprog-raw/xcensus22/gen /var/tmp/kprog-tmp/xcensus22 3"
-  },
-  {
-    "pid": "122726",
-    "ppid": "122550",
-    "elapsed_seconds": "1385",
-    "state": "S",
-    "rss_kib": "107496",
-    "command": "python3 /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-5K7kE9/generated/request.native.o generic_kprobe_filter_arg /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-5K7kE9/metadata.json /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/generated /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/cache"
-  },
-  {
-    "pid": "122727",
-    "ppid": "122550",
-    "elapsed_seconds": "1385",
-    "state": "S",
-    "rss_kib": "108164",
-    "command": "python3 /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-0s9h2j/generated/request.native.o generic_retkprobe_filter_arg /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-0s9h2j/metadata.json /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/generated /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache"
-  },
-  {
-    "pid": "122728",
-    "ppid": "122550",
-    "elapsed_seconds": "1385",
-    "state": "S",
-    "rss_kib": "135272",
-    "command": "python3 /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/metadata.json /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/generated /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache"
   },
   {
     "pid": "124698",
     "ppid": "1",
-    "elapsed_seconds": "1285",
+    "elapsed_seconds": "7598",
     "state": "Ss",
-    "rss_kib": "3468",
+    "rss_kib": "3420",
     "command": "bash /workspaces/kprog-raw/xcensus22/controller.sh"
   },
   {
-    "pid": "146064",
-    "ppid": "122726",
-    "elapsed_seconds": "130",
-    "state": "R",
-    "rss_kib": "1374380",
-    "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/cache/.build-3365a1d261e082dce378f6b2b70cf7b35e3efd9c47bcabc58f71c9aad948cce8-4ixs3chr/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/cache/.build-3365a1d261e082dce378f6b2b70cf7b35e3efd9c47bcabc58f71c9aad948cce8-4ixs3chr/generated/trusted_x86.bpf.before.mir"
+    "pid": "251076",
+    "ppid": "122550",
+    "elapsed_seconds": "1715",
+    "state": "S",
+    "rss_kib": "162836",
+    "command": "python3 /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-iHEGcn/generated/request.native.o lkm_seeker_modtree_loop /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-iHEGcn/metadata.json /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/generated /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/cache"
   },
   {
-    "pid": "146364",
-    "ppid": "122727",
-    "elapsed_seconds": "106",
+    "pid": "285217",
+    "ppid": "251076",
+    "elapsed_seconds": "329",
     "state": "R",
-    "rss_kib": "1372684",
-    "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-081358c77481d46774e9bedb7956c7c651e75c3fb29ec107942d74bfaf8da5f8-_znqtvzv/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-081358c77481d46774e9bedb7956c7c651e75c3fb29ec107942d74bfaf8da5f8-_znqtvzv/generated/trusted_x86.bpf.before.mir"
-  },
-  {
-    "pid": "146770",
-    "ppid": "122728",
-    "elapsed_seconds": "75",
-    "state": "R",
-    "rss_kib": "1696224",
-    "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache/.build-76450123a2f49002443a63d41eb865b9a498854a1826468cce4ec24f4c9b0b25-pwbfzlan/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache/.build-76450123a2f49002443a63d41eb865b9a498854a1826468cce4ec24f4c9b0b25-pwbfzlan/generated/trusted_x86.bpf.before.mir"
-  },
-  {
-    "pid": "149250",
-    "ppid": "124698",
-    "elapsed_seconds": "0",
-    "state": "R",
-    "rss_kib": "31788",
-    "command": "python3 /workspaces/kprog-raw/xcensus22/load.py"
+    "rss_kib": "1980128",
+    "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xcensus22/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xcensus22/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/cache/.build-dcb48e692d46b7153abe99576ec08da76bcf60fd707e25e0b04ba68eadeadd36-fp775x7j/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/xcensus22/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/cache/.build-dcb48e692d46b7153abe99576ec08da76bcf60fd707e25e0b04ba68eadeadd36-fp775x7j/generated/trusted_x86.bpf.bounds-input.bc"
   }
 ]
