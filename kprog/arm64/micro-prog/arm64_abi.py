@@ -27,7 +27,7 @@ class State:
     aliases: tuple[int | bool | PointerAlternatives | None, ...]
     flags: int
     opaque: dict[int, int]
-    pointers: dict[int, int | bool | PointerAlternatives | None]
+    pointers: dict[int, int | bool | str | PointerAlternatives | None]
     constants: tuple[int | None, ...]
     ghost: tuple[bool, ...]
     ghost_memory: frozenset[int]
@@ -137,13 +137,16 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             # store or complete helper write removes their provenance.
             unknown_read_words.setdefault(active, set()).update(
                 p for p in incoming.pointers if p % 8 == 0 and
+                (incoming.pointers[p] != "scalar32" if width >= 64 else incoming.pointers[p] is None or incoming.pointers[p] == "scalar32") and
                 any(incoming.opaque.get(p+j, 255) for j in range(8)) and
                 (bounds is None or bounds[0] <= p <= bounds[1]))
             if stack_accesses is not None:
                 stack_accesses[active]["reads"].add(None)
         elif location % 8 == 0:
             words = set(range(location, location + width // 8, 8))
-            known_read_words.setdefault(active, set()).update(words & incoming.pointers.keys())
+            known_read_words.setdefault(active, set()).update(
+                p for p in words & incoming.pointers.keys()
+                if (incoming.pointers[p] != "scalar32" if width >= 64 else incoming.pointers[p] is None or incoming.pointers[p] == "scalar32"))
             stack_reads.update(words)
             if stack_accesses is not None:
                 stack_accesses[active]["reads"].update(words)
@@ -252,7 +255,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             remember_read(read_location, width, bounds)
             if type(location) is int:
                 return (sum(opaque.get(location+j, 255) << (8*j) for j in range(width//8)),
-                        pointers.get(location, False) if width == 64 else False)
+                        (False if pointers.get(location) == "scalar32" else pointers.get(location, False)) if width == 64 else False)
             if isinstance(location, PointerAlternatives):
                 choices = [load(offset, width) for offset in location.offsets]
                 if location.external: choices.append(((1 << width)-1, False))
@@ -299,7 +302,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
                 byte = (value >> (8*index)) & 255
                 if byte == 255: opaque.pop(location+index, None)
                 else: opaque[location+index] = byte
-            if width in {32, 64} and location % 8 == 0: pointers[location] = pointer if width == 64 else False
+            if width in {32, 64} and location % 8 == 0: pointers[location] = pointer if width == 64 else "scalar32"
 
 
 
