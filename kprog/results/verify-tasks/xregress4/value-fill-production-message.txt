@@ -1,0 +1,7 @@
+Select x86 tag storage by frame size and preserve native fill values
+
+Follow kprog/docs/design.md verification: specialize the faithful interpreter to P before the stock verifier checks B. Keep scalarized private tag words for fitting machine frames, and materialize unresolved words around fused copies for frames above 512 bytes. Preserve compile-time tag words and native operations in both representations.
+
+Express bounded x86 fills with explicit stores so the native fill value remains available in the checker's map state. Recognize inline debug locations on selected packed spills.
+
+All four named Tracee programs are accepted; checker stacks are 504, 456, 480 and 432 bytes. Native proof objects match their retained predecessors.

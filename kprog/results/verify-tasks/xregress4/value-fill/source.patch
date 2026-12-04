@@ -1,0 +1,141 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index f036794fa5..14f2f5180f 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -1,4 +1,7 @@
+ # path	open-until (UTC date)	evidence: run path and log line	who
++kprog/x86/trusted_specializer.py	2026-12-04	Authorized xregress4 frame repair: select fused-copy private tag storage only for a generated machine frame above 512 bytes; retain existing representations for the xbig pair.	xregress4
++kprog/verifier_shaping.py	2026-12-04	Authorized xregress4 frame repair: copy-cells post-rPCXXl generation reports an inline DILocation on a selected LDW32 spill.	xregress4
++kprog/formal/c/VerifierLoopShaping.h	2026-12-04	Authorized xregress4 repair: 8630a1ba44 grows post-GGEWu5 and post-q5UtGl frames; preserve private tag constants and fused-copy cell storage.	xregress4
+ kprog/x86/packet_bounds_ir.cpp	2026-11-21	Actual archived Cilium12/36/48 freshness-20261119T234440Z/12/freshness.log blocks equivalent packet reloads on kprog_unspecified_input volatile reads and canonical tc_classid72 store; frozen filter.c9886 maps classid into skb.cb. freshness-before-20261119T234555Z/run.log asserts private_choice while both packet reads remain. Preserve private choices/class stores and share only proven equal data values.	PERF 2026-11-19T23:46:50Z
+ # Landed 2026-11-17/18 with hooks skipped (recorded here, closed): kprog/libnativeloader/src/native_loader.cpp, native_loader_data_layout.hpp, kprog/fidelity/, bpfopt/shim/, runner/libs/rejit.py by omp in 8dba0e0bd, 9b94b7c61, 23e75dcf7, 47491721e; evidence in each commit body.
+ vendor/bpf/write_native_manifest.py	2026-11-21	kprog/results/helper-context-query-20261117: control run 200918_730425 binds bpf_perf_event_output/bpf_get_stack in four BCC entries where the eBPF arm runs the _tp/_raw_tp variants (query run 201313_668398); each entry gets kernel_helper_context true	coordinator 2026-11-18T03:52:57Z
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..9ab0f6d4cf 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -82,6 +82,19 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+     }
+     return ((__u64)completed << 8) | value;
+ }
++/* Materialize unresolved private metadata across fused copies without
++ * changing the tag values available to specialization. */
++#if defined(X86_SIM_STACK_VALUE_WORDS) && defined(KPROG_X86_COPY_TAG_STORAGE)
++#define X86_SIM_L_COPY_TAG_STORAGE() \
++    do { \
++        _Pragma("unroll") \
++        for (__u32 __x86_tag_word = 0; __x86_tag_word < X86_SIM_L_SV_TAGWORDS; ++__x86_tag_word) \
++            if (!__builtin_constant_p(X86_SIM_L_SV_TAGWORD(__x86_tag_word))) \
++                asm volatile("" : "+m"(X86_SIM_L_SV_TAGWORD(__x86_tag_word))); \
++    } while (0)
++#else
++#define X86_SIM_L_COPY_TAG_STORAGE() do { } while (0)
++#endif
+ #define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { \
+         __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
+@@ -90,8 +103,10 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+             X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
+         (HANDLED) = 0; \
+         if (__x86_copy_contract) { \
++            X86_SIM_L_COPY_TAG_STORAGE(); \
+             (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
+                 X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
++            X86_SIM_L_COPY_TAG_STORAGE(); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 898064756d..b73362917b 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -552,8 +552,8 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False,
+             if not selected:
+                 rewritten.append(line)
+                 continue
+-            store = re.fullmatch(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?', line)
+-            load = re.fullmatch(r'\s*(?:dead )?\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !\d+)?', line)
++            store = re.fullmatch(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?', line)
++            load = re.fullmatch(r'\s*(?:dead )?\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?', line)
+             if not (store or load) or len(selected) != 1:
+                 raise ValueError(f'Unsupported selected spill access: {line}')
+             replacement = []
+@@ -2668,7 +2668,6 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+     """Pass 4: retain proven small native memset counts with a numeric iterator."""
+     bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
+     calls = {}
+-    scalar = x86_scalar_facts(insns, isa=isa)
+     for index, i in enumerate(insns):
+         if i.mnemonic != 'call' or i.reloc_symbol != 'memset':
+             continue
+@@ -2681,13 +2680,10 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+             '\t\tvoid *__fill_destination = X86_SIM_L_READ_REG_PTR(X86_RDI);',
+             '\t\t__u64 __fill_value = X86_SIM_L_READ_REG(X86_RSI);',
+             '\t\t__u32 __fill_count = X86_SIM_L_READ_REG(X86_RDX);',
+-            *([f'\t\tstatic const __u8 __fill_zero[{max(1, bound)}] = {{0}};',
+-               '\t\tif (__fill_count)',
+-               '\t\t\tbpf_probe_read_kernel(__fill_destination, __fill_count, __fill_zero);']
+-              if scalar(i.addr, 'X86_RSI') == (0, 0) else [
+-               '\t\tint __fill_index;',
+-               '\t\tbpf_for(__fill_index, 0, __fill_count)',
+-               '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);']),
++            # Preserve the native fill value in the checker's map state.
++            '\t\tint __fill_index;',
++            '\t\tbpf_for(__fill_index, 0, __fill_count)',
++            '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);',
+             '\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __fill_destination, X86_SIM_TAG_MAP_VALUE);',
+             '\t\tX86_SIM_L_STACK_VALUES_CALL_FRAME();',
+             '\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();',
+diff --git a/kprog/x86/trusted_specializer.py b/kprog/x86/trusted_specializer.py
+index 8324432270..449e52cd65 100644
+--- a/kprog/x86/trusted_specializer.py
++++ b/kprog/x86/trusted_specializer.py
+@@ -47,7 +47,7 @@ PIECE_SOURCE_BYTES = 1 << 18
+ PIECE_MARK = "#pragma kprog_preprocessed_piece"
+ 
+ 
+-def preprocess_simulator(clang, source: Path, run) -> Path:
++def preprocess_simulator(clang, source: Path, run, *, copy_tag_storage=False) -> Path:
+     lines = source.read_text().split("\n")
+     first = next(i for i, line in enumerate(lines) if INSTRUCTION_LABEL.fullmatch(line))
+     bounds, start, size = [], first, 0
+@@ -59,6 +59,8 @@ def preprocess_simulator(clang, source: Path, run) -> Path:
+     bounds.append((start, len(lines)))
+     location = json.dumps(str(source))
+     preamble = "#line 1 " + location + "\n" + "\n".join(lines[:first]) + "\n"
++    if copy_tag_storage:
++        preamble = "#define KPROG_X86_COPY_TAG_STORAGE 1\n" + preamble
+     preprocessed = source.with_suffix(".i")
+     # Keep one expanded piece live, rather than every piece plus a joined copy.
+     # In particular, the parent must not retain the full B while clang optimizes it.
+@@ -79,11 +81,25 @@ def preprocess_simulator(clang, source: Path, run) -> Path:
+ 
+ 
+ def compile_simulator(clang, source: Path, obj: Path, run, *, bounds_compiler=None) -> None:
+-    preprocessed = preprocess_simulator(clang, source, run)
+-    initial = source.with_suffix('.bounds-input.bc')
+-    run([clang, *COMPILE_FLAGS, '-emit-llvm', '-c', preprocessed, '-o', initial])
+-    compile_simulator_from_frontend(clang, source, obj, run,
+-        frontend=initial, bounds_compiler=bounds_compiler or packet_bounds_compiler())
++    choices = []
++    for copy_tag_storage in (False, True):
++        preprocessed = preprocess_simulator(clang, source, run, copy_tag_storage=copy_tag_storage)
++        initial = source.with_suffix('.bounds-input.bc')
++        run([clang, *COMPILE_FLAGS, '-emit-llvm', '-c', preprocessed, '-o', initial])
++        compile_simulator_from_frontend(clang, source, obj, run,
++            frontend=initial, bounds_compiler=bounds_compiler or packet_bounds_compiler())
++        frame = source.with_suffix('.frame.mir')
++        run(['llc-18', '-O1', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096',
++             '-start-before=prologepilog', '-stop-after=prologepilog',
++             source.with_suffix('.packed.mir'), '-o', frame])
++        sizes = list(map(int, re.findall(r'^  stackSize: +(\d+)$', frame.read_text(), re.M)))
++        frame.unlink()
++        if not sizes:
++            raise ValueError('Missing x86 machine frame sizes')
++        choices.append(dict(copy_tag_storage=copy_tag_storage, frames=sizes))
++        source.with_suffix('.frame-choice.json').write_text(json.dumps(choices))
++        if max(sizes) <= 512 or copy_tag_storage:
++            break
+ 
+ 
+ def compile_simulator_from_frontend(clang, source: Path, obj: Path, run, *,
