@@ -1,0 +1,29 @@
+
+/workspaces/kprog-raw/xreadok/current/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_task_prctl>:
+    4e95: 89 c5                        	movl	%eax, %ebp
+    4e97: 41 81 fc 00 40 00 00         	cmpl	$0x4000, %r12d          # imm = 0x4000
+    4e9e: 0f 85 2c 2b 00 00            	jne	0x79d0 <trace_security_task_prctl+0x79d0>
+    4ea4: 48 83 c5 20                  	addq	$0x20, %rbp
+    4ea8: 48 85 ed                     	testq	%rbp, %rbp
+    4eab: 79 0a                        	jns	0x4eb7 <trace_security_task_prctl+0x4eb7>
+    4ead: 48 8b 4d 00                  	movq	(%rbp), %rcx
+    4eb1: 48 8b 4d 08                  	movq	0x8(%rbp), %rcx
+    4eb5: eb 02                        	jmp	0x4eb9 <trace_security_task_prctl+0x4eb9>
+    4eb7: 31 c9                        	xorl	%ecx, %ecx
+    4eb9: 48 85 c9                     	testq	%rcx, %rcx
+    4ebc: 48 8b 6c 24 30               	movq	0x30(%rsp), %rbp
+    4ec1: 79 23                        	jns	0x4ee6 <trace_security_task_prctl+0x4ee6>
+    4ec3: 45 31 e4                     	xorl	%r12d, %r12d
+    4ec6: 31 d2                        	xorl	%edx, %edx
+    4ec8: 48 81 fa ff 0f 00 00         	cmpq	$0xfff, %rdx            # imm = 0xFFF
+    4ecf: 74 32                        	je	0x4f03 <trace_security_task_prctl+0x4f03>
+    4ed1: 0f b6 34 11                  	movzbl	(%rcx,%rdx), %esi
+    4ed5: 40 88 34 10                  	movb	%sil, (%rax,%rdx)
+    4ed9: 48 ff c2                     	incq	%rdx
+    4edc: 40 84 f6                     	testb	%sil, %sil
+    4edf: 75 e7                        	jne	0x4ec8 <trace_security_task_prctl+0x4ec8>
+    4ee1: e9 06 2b 00 00               	jmp	0x79ec <trace_security_task_prctl+0x79ec>

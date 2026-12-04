@@ -1,0 +1,26 @@
+[
+  {
+    "cmd": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py",
+      "/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+      "/workspaces/kprog-raw/xreadok/current/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o"
+    ],
+    "rc": 0,
+    "stdout": "different: btf rel .relkprobe/trusted sec .rodata sec kprobe/trusted\n",
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "python3",
+      "/workspaces/.agent-state/kprog-lanes/coordinator/tools/vindex.py",
+      "claim",
+      "/workspaces/kprog-raw/xreadok/current/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+      "/workspaces/kprog-raw/xcensus18/contexts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.json",
+      "xreadok"
+    ],
+    "rc": 1,
+    "stdout": "{\"claimed\":true,\"key\":\"1d669f00e7e429de171ada336c7f4b50e8570625afd5e0b94e3a8debfc4ecf60\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-LSEu4v\",\"task\":\"xreadok\",\"time\":\"2026-12-04T05:56:53.091801+00:00\"}\n",
+    "stderr": ""
+  }
+]

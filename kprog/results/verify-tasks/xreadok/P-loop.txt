@@ -1,0 +1,19 @@
+
+/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_task_prctl>:
+    1b77: 48 85 c0                     	testq	%rax, %rax
+    1b7a: 79 e2                        	jns	0x1b5e <trace_security_task_prctl+0x1b5e>
+    1b7c: 45 31 f6                     	xorl	%r14d, %r14d
+    1b7f: 31 c9                        	xorl	%ecx, %ecx
+    1b81: 48 81 f9 ff 0f 00 00         	cmpq	$0xfff, %rcx            # imm = 0xFFF
+    1b88: 74 14                        	je	0x1b9e <trace_security_task_prctl+0x1b9e>
+    1b8a: 0f b6 14 08                  	movzbl	(%rax,%rcx), %edx
+    1b8e: 88 54 0d 00                  	movb	%dl, (%rbp,%rcx)
+    1b92: 48 ff c1                     	incq	%rcx
+    1b95: 84 d2                        	testb	%dl, %dl
+    1b97: 75 e8                        	jne	0x1b81 <trace_security_task_prctl+0x1b81>
+    1b99: e9 84 19 00 00               	jmp	0x3522 <trace_security_task_prctl+0x3522>
+    1b9e: c6 85 ff 0f 00 00 00         	movb	$0x0, 0xfff(%rbp)
