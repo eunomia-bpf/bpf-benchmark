@@ -51,7 +51,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "actual label30 load prefix changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1510)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1501)) none
     let r1 ← peel original
     let r2 ← peel r1[1]!
     let r3 ← peel r2[1]!
@@ -65,19 +65,19 @@ noncomputable def overlap : CC.Stmt := by run_tac cache (← `(parts.overlap))
 noncomputable def pre : CC.Stmt := by run_tac cache (← `(parts.pre))
 noncomputable def access : CC.Stmt := by run_tac cache (← `(parts.access))
 
-theorem source : s_trusted_arm64_arm64_sim_xdp_1510 =
+theorem source : s_trusted_arm64_arm64_sim_xdp_1501 =
     .Ssequence guard (.Ssequence overlap (.Ssequence pre access)) := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set _t'1340 (.Vint 0)).set _t'1341 (.Vint 0)).set _t'1342 (.Vint 0)).set
-    _t'1343 (.Vlong 0) |>.set ___a64_l_pp__10 (.Vlong 0)
+  (((le.set _t'1346 (.Vint 0)).set _t'1347 (.Vint 0)).set _t'1348 (.Vint 0)).set
+    _t'1349 (.Vlong 0) |>.set ___a64_l_pp__10 (.Vlong 0)
 
 /-- With a zero fault answer the original overlap and pre-writeback tests
 reach the packet access body on the same heap. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (clear : le.get ___a64_load_fault__2 = some (.Vint 0)) :
     ∃ n, InternalRun world n
-      (.State procedure s_trusted_arm64_arm64_sim_xdp_1510 k e le memory)
+      (.State procedure s_trusted_arm64_arm64_sim_xdp_1501 k e le memory)
       (.State procedure access k e (resultEnv le) memory) := by
   half_walk [source,guard,overlap,pre] [] [clear]
 
