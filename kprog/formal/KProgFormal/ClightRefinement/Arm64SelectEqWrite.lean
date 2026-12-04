@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64SelectWrite
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Select
 
 /-- The actual condition and path-result temporaries before CSEL writeback. -/
