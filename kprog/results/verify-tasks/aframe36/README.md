@@ -1,0 +1,19 @@
+# Arm64 auxiliary-frame recovery
+
+Landed `0a8a2de82dd8a611dbafece6fdddde0a53c17592` with `wt.sh land aframe35`; the worktree was removed. The ten saved aframe32 commits were applied, with the existing freeze-open rows preserved. A one-line volatile allocation trial was checked and ordinary private local allocation was retained. Production delta: 83 insertions and 19 deletions in four generator files, plus one freeze-open record. Native P, checker and performance settings have zero changes.
+
+The six requested B were generated at `2fc5ce7ff6e29827521bffdfe23a622a0e1386b7`. Five matched the most recent retained B and reused their indexed verdicts. `post-Rs1pDZ` differed, received one claim and one load, and was added to the shared index: accepted, 8,498,695 processed instructions, stack depth 184. All six native proof objects match their retained counterparts. The four changed generator files are byte-identical at the final candidate and after rebase; `landing-source-equivalence.json` records their hashes.
+
+Named cohort counts (accepted/refused): Tetragon 0/33 before and 0/33 after; Tracee 5/20 before and 5/20 after. These are the 58-request frame cohort, not whole-application census totals. `programs.tsv` preserves each request's retained or new verdict. The six regenerated requests finish at 5 accepted and 1 refused. The remaining 52 cohort requests retain their baseline verdicts.
+
+`post-TNNfTY` retains the stock refusal at B55072: processed 16,777,217 instructions (limit 16,777,216), stack depth 504. Its prior retained record refused an invalid write at -520. The volatile candidate matches indexed aframe34 batch-011 B: refused at B16033, invalid write at -520 size 4, processed 5,203 instructions. It was not loaded again. Its first generation attempt and the completed second attempt remain in the raw directory. The generator repeated that request after its dependency identity changed; both outputs are retained. Packaging initially raced the move to attempt-1, made no claim, and the final output was looked up successfully. Remaining volatile generation was stopped with its exact owned PIDs recorded in `volatile-generation-stop.json`.
+
+Existing live32, randomized scalar32 and mixed-width value checks passed. Existing read recovery checks covered 156 forms. The stock load used verify_guest source commit `2bd897813666ac8b475ef08c9d874681cc8c03e8` and verify-b SHA-256 `9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e`. `identity.json`, the contexts and Spark image identity preserve the load inputs. One Spark guest was used. No timing run occurred.
+
+## Next step
+
+Continue `post-TNNfTY` from `/workspaces/kprog-raw/aframe36/gen-recovered/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o` and `/workspaces/kprog-raw/aframe32/verdicts/batch-012/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz`. Inspect the bounded zero-fill loop at B55072-B55076 and its incoming states. Start with `kprog/verifier_shaping.py`, `kprog/arm64/micro-prog/generate_micro_sim_proofs.py` and `kprog/arm64/micro-prog/arm64_abi.py`. Keep the complete 32-bit spill value and the 504-byte frame. This receipt makes no P-side attribution for the processing-limit refusal. Other cohort refusals remain in `programs.tsv` and the baseline logs.
+
+Raw outputs: `/workspaces/kprog-raw/aframe36/`. Generation and comparison jobs have ended; the task guest received its finish marker. Final guest shutdown and scratch cleanup are recorded separately below.
+
+The task guest completed batch-001 and shut down with driver exit 0 (`spark-shutdown.txt`). All five recorded generation/packaging processes are absent. Removed rebuildable compiler products and check binaries under `/var/tmp/kprog-tmp/aframe36`; raw inputs, outputs, attempts, archives and logs remain under `/workspaces/kprog-raw/aframe36/`. No background job remains.

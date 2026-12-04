@@ -1,0 +1,12 @@
+757405efe32b92b2c83f957b989efdbaa7dc2d9d Pack arm64 auxiliary stack tags into complete four-bit  values
+b265fcbf838b7e357324a14010e4cb516ef16fe4 Index arm64 auxiliary tags by their complete read set
+0b225d6310bdcae5b9eb89739d33dd273d9dcca0 Retain arm64 low-word scalar bounds in auxiliary stack  cells
+c734394af649fb50a944581483d8fc7c211f232e Separate arm64 auxiliary read sets by saved scalar  width
+1a3c8a2b0da91475d99f7eb5e1f309d4d1b874f2 Keep dynamic arm64 low-word writes in architectural  byte storage
+4d56c070134b59adcf78b815264ab831013c6495 Size arm64 scalar-only auxiliary cells to their  complete read width
+dd7ae4d108e264ebb0550b1e09f99bb4f22b2bb5 Keep arm64 auxiliary representatives in ordinary local  storage
+8336dbdd8d193e9bd4e9d1b9142dd4611661364f Keep full-width arm64 auxiliary representatives  volatile
+d742df781d1c79f0b6702c93019322828e0bd22b Limit arm64 low-word representatives to live auxiliary  reads
+2fc5ce7ff6e29827521bffdfe23a622a0e1386b7 Allocate live arm64 auxiliary scalar cells as ordinary  locals
+9d5c07979a02c2a15fecdec8b210d3d3748be8bb Retain volatile storage for width-sized arm64 auxiliary cells
+6b5d0d6eb6eab2eea8e21d27b59215a1a1fd7c29 Keep width-sized arm64 representatives in register-allocatable locals

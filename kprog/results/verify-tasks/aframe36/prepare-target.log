@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py", line 62, in <module>
+    (da, pa), (db, pb) = canon(sys.argv[1]), canon(sys.argv[2])
+                                             ^^^^^^^^^^^^^^^^^^
+  File "/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py", line 41, in canon
+    with _open(path) as f:
+         ^^^^^^^^^^^
+  File "/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py", line 12, in _open
+    return open(path, 'rb')
+           ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/kprog-raw/aframe36/gen-volatile/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o'
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/aframe36/pack.py", line 13, in <module>
+    comparison=subprocess.check_output(['python3',str(vindex.BSAME),str(old),str(obj)],text=True,stdin=subprocess.DEVNULL).strip()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py', '/workspaces/kprog-raw/aframe36/gen-recovered/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o', '/workspaces/kprog-raw/aframe36/gen-volatile/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o']' returned non-zero exit status 1.

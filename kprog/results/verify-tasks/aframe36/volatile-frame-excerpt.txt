@@ -1,0 +1,40 @@
+14285: (56) if w6 != 0x4 goto pc+2    ; R6=0
+14288: (bf) r1 = r4                   ; R1=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R4=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+14289: (56) if w6 != 0xa goto pc+2    ; R6=0
+14292: (63) *(u32 *)(r10 -472) = r2   ; R2=0 R10=fp0 fp-472=????0
+14293: (56) if w9 != 0x4 goto pc+2    ; R9=0
+14296: (bf) r2 = r8                   ; R2=0 R8=0
+14297: (56) if w9 != 0xa goto pc+2    ; R9=0
+14300: (07) r0 += -16                 ; R0=scalar(smin=-16,smax=0x7fffffffffffffef)
+14301: (63) *(u32 *)(r10 -152) = r7   ; R7=0 R10=fp0 fp-152=mmmm0
+14302: (1d) if r1 == r2 goto pc+31    ; R1=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=0
+14303: (56) if w6 != 0x4 goto pc+2    ; R6=0
+14306: (bf) r1 = r4                   ; R1=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R4=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+14307: (56) if w6 != 0xa goto pc+2    ; R6=0
+14310: (61) r7 = *(u32 *)(r10 -456)   ; R7=0 R10=fp0 fp-456=????0
+14311: (16) if w7 == 0xa goto pc+4    ; R7=0
+14312: (79) r2 = *(u64 *)(r10 -448)   ; R2=0 R10=fp0 fp-448=0
+14313: (56) if w7 != 0x4 goto pc+9    ; R7=0
+14323: (1d) if r1 == r2 goto pc+10    ; R1=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=0
+14324: (bf) r9 = r4                   ; R4=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R9=scalar(id=163,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+14325: (07) r9 += 32                  ; R9=scalar(id=163+32,smin=0x8000000000000020,smax=31)
+14326: (16) if w6 == 0x4 goto pc+59   ; R6=0
+14327: (16) if w6 == 0x0 goto pc+1576         ; R6=0
+15904: (65) if r9 s> 0xffffffff goto pc-1514          ; R4=scalar(id=163,smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R9=scalar(id=163+32,smin=0x8000000000000020,smax=-1,umin=0x8000000000000020,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-432=scalar(id=163,smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+15905: (7b) *(u64 *)(r10 -496) = r3   ; R3=0 R10=fp0 fp-496=0
+15906: (b4) w1 = 0                    ; R1=0
+15907: (63) *(u32 *)(r10 -504) = r1   ; R1=0 R10=fp0 fp-504=????0
+15908: (b7) r1 = 0                    ; R1=0
+15909: (7b) *(u64 *)(r10 -480) = r1   ; R1=0 R10=fp0 fp-480=0
+15910: (18) r1 = 0xffff000004448730   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+15912: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+15913: (63) *(u32 *)(r10 -128) = r6   ; R6=0 R10=fp0 fp-128=mmmm0
+15914: (55) if r1 != 0x0 goto pc+401          ; R1=0
+15915: (56) if w6 != 0x4 goto pc+116          ; R6=0
+16032: (b4) w1 = 0                    ; R1=0
+16033: (63) *(u32 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=4
+verification time 14898 usec
+stack depth 504
+processed 5203 insns (limit 16777216) max_states_per_insn 1 total_states 382 peak_states 382 mark_read 0
+

@@ -1,0 +1,20 @@
+{
+  "reason": "Target B has the retained batch-011 stack refusal; candidate excluded from landing.",
+  "processes": [
+    {
+      "pid": 3556342,
+      "ppid": 1,
+      "args": "python3 -u kprog/verify/gen.py /workspaces/kprog-raw/aframe32/scalar32.tsv /workspaces/kprog-raw/aframe36/gen-volatile /var/tmp/kprog-tmp/aframe36/volatile 1"
+    },
+    {
+      "pid": 3571723,
+      "ppid": 3556342,
+      "args": "python3 /var/tmp/kprog-worktrees/kprog-aframe35/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-NseALb/generated/request.native.o trace_security_socket_listen /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-NseALb/metadata.json /var/tmp/kprog-tmp/aframe36/volatile/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/generated /var/tmp/kprog-worktrees/kprog-aframe35/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/aframe36/volatile/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/cache"
+    },
+    {
+      "pid": 3571742,
+      "ppid": 3571723,
+      "args": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-aframe35/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /var/tmp/kprog-worktrees/kprog-aframe35/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-aframe35/vendor/libbpf/src --sysroot=/var/tmp/kprog-worktrees/kprog-aframe35/.cache/qemu-arm64-root -I /var/tmp/kprog-worktrees/kprog-aframe35/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/aframe36/volatile/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/cache/.build-1095382d642c24331a173c7d6467f7bd82e881bbc3edd68053a6c4ce53194225-36b67bpg/generated/trusted_arm64.bpf.c -o /var/tmp/kprog-tmp/aframe36/volatile/arm64_qemu_corpus_19700101_000002_713901-post-NseALb/cache/.build-1095382d642c24331a173c7d6467f7bd82e881bbc3edd68053a6c4ce53194225-36b67bpg/generated/trusted_arm64.bpf.frontend.bc"
+    }
+  ]
+}
