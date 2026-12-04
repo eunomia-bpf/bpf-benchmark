@@ -6,6 +6,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferSource
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpySource (handler)
 
@@ -56,5 +58,7 @@ theorem leave (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
       (.State handler clobbers k e le m) :=
   .step trivial (CC.doStep_sound _ _ _ _ rfl)
     (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemcpyTransferSource
