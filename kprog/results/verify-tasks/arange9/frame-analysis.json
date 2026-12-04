@@ -1,0 +1,54 @@
+{
+  "before": {
+    "declarations": 82,
+    "eligible": 80,
+    "debug_eligible": 80,
+    "sizes": {
+      "8": 82
+    },
+    "exclusions": [
+      {
+        "slot": 0,
+        "uses": [
+          "$r1 = MOV_rr %stack.0",
+          "$w1 = LDW32 %stack.0, 0, implicit-def $r1, debug-location !380985 :: (dereferenceable load (s32) from %ir.2, align 8)",
+          "$r1 = MOV_rr %stack.0"
+        ]
+      },
+      {
+        "slot": 16,
+        "uses": [
+          "$r1 = MOV_rr %stack.16",
+          "$w1 = LDW32 %stack.16, 0, implicit-def $r1, debug-location !381323 :: (dereferenceable load (s32) from %ir.18, align 8)",
+          "$r1 = MOV_rr %stack.16"
+        ]
+      }
+    ]
+  },
+  "ordered": {
+    "declarations": 82,
+    "eligible": 80,
+    "debug_eligible": 80,
+    "sizes": {
+      "8": 82
+    },
+    "exclusions": [
+      {
+        "slot": 0,
+        "uses": [
+          "$r1 = MOV_rr %stack.0",
+          "$w1 = LDW32 %stack.0, 0, implicit-def $r1, debug-location !380985 :: (dereferenceable load (s32) from %ir.2, align 8)",
+          "$r1 = MOV_rr %stack.0"
+        ]
+      },
+      {
+        "slot": 16,
+        "uses": [
+          "$r1 = MOV_rr %stack.16",
+          "$w1 = LDW32 %stack.16, 0, implicit-def $r1, debug-location !381323 :: (dereferenceable load (s32) from %ir.18, align 8)",
+          "$r1 = MOV_rr %stack.16"
+        ]
+      }
+    ]
+  }
+}
