@@ -1,5 +1,5 @@
 from pathlib import Path
-import datetime,hashlib,json,os,subprocess,sys
+import datetime,hashlib,json,os,subprocess,sys,re
 sys.path.insert(0,'/workspaces/.agent-state/kprog-lanes/coordinator/tools')
 from vindex import request_context
 R=Path('/workspaces/kprog-raw/xcensus16')
@@ -42,12 +42,35 @@ def retained(d,hit):
    if not vp.is_file():continue
    origins.append(dict(loader_json=str(vp),verifier_log=str(lp),source_commit=g['source_commit'],verify_commit=u,receipt=str(raw),gen_json=str(gp)))
    break
+ if not origins:
+  # Phase identity files explicitly bind the object and log to the verification utility.
+  base=Path('/workspaces/repository/kprog/results/verify-tasks')/hit['task']
+  for ip in sorted(base.glob('*identity.json')):
+   identity=json.loads(ip.read_text())
+   if not isinstance(identity,dict) or not identity.get('verify_commit'):continue
+   for entry in identity.get('records',[]):
+    if entry.get('B')!=hit['object'] or entry.get('log')!=hit['log']:continue
+    gp=Path(hit['object']).parent/'gen.json';g=json.loads(gp.read_text());lp=Path(hit['log']);vp=lp.with_suffix('').with_suffix('.json')
+    assert json.loads(vp.read_text())['status']==hit['verdict']
+    assert identity['verify_b_sha256']==json.loads(hit['context'])['verify_b_sha256']
+    origins.append(dict(loader_json=str(vp),verifier_log=str(lp),source_commit=g['source_commit'],verify_commit=identity['verify_commit'],receipt=str(base.relative_to('/workspaces/repository')),gen_json=str(gp),utility_evidence=str(ip.relative_to('/workspaces/repository'))))
+    break
+   if origins:break
+ if not origins:
+  readme=Path('/workspaces/repository/kprog/results/verify-tasks')/hit['task']/'README.md'
+  if readme.is_file():
+   text=' '.join(readme.read_text().split())
+   utilities=re.findall(r'verification tool source is commit `([0-9a-f]{40})`',text)
+   if len(set(utilities))==1:
+    gp=Path(hit['object']).parent/'gen.json';g=json.loads(gp.read_text());lp=Path(hit['log']);vp=lp.with_suffix('').with_suffix('.json')
+    assert json.loads(vp.read_text())['status']==hit['verdict']
+    origins.append(dict(loader_json=str(vp),verifier_log=str(lp),source_commit=g['source_commit'],verify_commit=utilities[0],receipt=str(readme.parent.relative_to('/workspaces/repository')),gen_json=str(gp),utility_evidence=str(readme.relative_to('/workspaces/repository'))))
  if not origins:raise RuntimeError('retained hit requires source/utility provenance: '+json.dumps(hit))
 
  origin=origins[0]
  g=json.loads(Path(d['current_gen_json']).read_text())
  # The origin B source remains separate from the current equivalent generated B.
- rec=dict(post=d['post'],key=d['key'],object=str(Path(d['current_gen_json']).parent/'trusted_x86.bpf.o'),gen_json=d['current_gen_json'],loader_json=origin['loader_json'],verifier_log=hit['log'],status=hit['verdict'],verify_commit=origin['verify_commit'],source_commit=g['source_commit'],receipt=';'.join(sorted(set(origin['receipt'].split(';')+[str(R)]))),mtime=Path(hit['log']).stat().st_mtime,vindex_origin=hit,loaded_source_commit=origin.get('loaded_source_commit',origin['source_commit']),loaded_gen_json=origin.get('loaded_gen_json',origin['gen_json']))
+ rec=dict(post=d['post'],key=d['key'],object=str(Path(d['current_gen_json']).parent/'trusted_x86.bpf.o'),gen_json=d['current_gen_json'],loader_json=origin['loader_json'],verifier_log=hit['log'],status=hit['verdict'],verify_commit=origin['verify_commit'],source_commit=g['source_commit'],receipt=';'.join(sorted(set(origin['receipt'].split(';')+[str(R)]))),mtime=Path(hit['log']).stat().st_mtime,vindex_origin=hit,utility_evidence=origin.get('utility_evidence',origin['receipt']),loaded_source_commit=origin.get('loaded_source_commit',origin['source_commit']),loaded_gen_json=origin.get('loaded_gen_json',origin['gen_json']))
  append('vindex-retained.jsonl',rec)
 def gate(candidates,reqs):
  selected=[];deferred=[];keys=set()

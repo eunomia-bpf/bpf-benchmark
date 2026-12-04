@@ -78,11 +78,11 @@ invalid write to stack R10 off=-720 size=8
 
 post-lVqhBV, post-lhWYB9
 
-## tracee; 1
+## tracee; 2
 
 BPF program is too large. Processed 16777217 insn
 
-post-KItSY6
+post-KItSY6, post-lWi6aF
 
 ## tracee; 1
 
@@ -90,17 +90,17 @@ R0 invalid mem access 'scalar'
 
 post-JnbpzZ
 
-## tracee; 1
+## tracee; 2
 
 R1 invalid mem access 'scalar'
 
-post-Ud1RYD
+post-Ud1RYD, post-iXPAA7
 
-## tracee; 2
+## tracee; 3
 
 R1 min value is outside of the allowed memory range
 
-post-1JRXvY, post-MvJzrl
+post-1JRXvY, post-MvJzrl, post-nSmuIH
 
 ## tracee; 1
 
@@ -108,11 +108,11 @@ R2 max value is outside of the allowed memory range
 
 post-8wjan3
 
-## tracee; 6
+## tracee; 10
 
 R2 min value is outside of the allowed memory range
 
-post-2m5FnS, post-6ZvgvX, post-9DzzgJ, post-GZE1UT, post-Gx7hFK, post-ei9IjK
+post-2m5FnS, post-6ZvgvX, post-9DzzgJ, post-GZE1UT, post-Gx7hFK, post-ei9IjK, post-fQC7PG, post-i1uoaS, post-nQ2pqw, post-y674rb
 
 ## tracee; 1
 
@@ -120,11 +120,11 @@ R3 invalid mem access 'scalar'
 
 post-E1L3Uy
 
-## tracee; 2
+## tracee; 4
 
 R3 min value is outside of the allowed memory range
 
-post-AbkoOn, post-ZnDwkv
+post-AbkoOn, post-ZnDwkv, post-rgPk8n, post-wupDSy
 
 ## tracee; 1
 
@@ -140,33 +140,57 @@ post-BGAWas
 
 ## tracee; 1
 
+R5 pointer += pointer prohibited
+
+post-jFjsww
+
+## tracee; 1
+
+R8 min value is outside of the allowed memory range
+
+post-ymB6y0
+
+## tracee; 1
+
 access beyond struct (anon) at off 0 size 8
 
 post-Kz5ys3
 
-## tracee; 6
+## tracee; 11
 
 invalid write to stack R10 off=-520 size=8
 
-post-DEtKbV, post-JY7oJH, post-LfbSoQ, post-MpoXtp, post-QdfpaU, post-WUIHro
+post-DEtKbV, post-JY7oJH, post-LfbSoQ, post-MpoXtp, post-QdfpaU, post-WUIHro, post-jzdLBT, post-q5UtGl (retained accepted B), post-r1qK3U, post-rk8fi9, post-wUO07P
 
-## tracee; 1
+## tracee; 3
 
 invalid write to stack R10 off=-528 size=8
 
-post-dQdoo5
+post-dQdoo5, post-fsr1yA, post-p5bwh4
 
-## tracee; 2
+## tracee; 3
 
 invalid write to stack R10 off=-536 size=8
 
-post-FTyIru, post-O6Ccyo (retained accepted B)
+post-FTyIru, post-O6Ccyo (retained accepted B), post-f1QzvV
+
+## tracee; 2
+
+invalid write to stack R10 off=-544 size=8
+
+post-fwrGw1, post-g3rXmG
 
 ## tracee; 1
 
 invalid write to stack R10 off=-552 size=8
 
 post-dn41Tr
+
+## tracee; 1
+
+invalid write to stack R10 off=-560 size=8
+
+post-iHEGcn
 
 ## tracee; 1
 
@@ -186,11 +210,11 @@ invalid write to stack R10 off=-592 size=8
 
 post-FThtYp, post-GGEWu5 (retained accepted B)
 
-## tracee; 1
+## tracee; 2
 
 invalid write to stack R10 off=-608 size=8
 
-post-Wywo8J
+post-Wywo8J, post-t7hfL4
 
 ## tracee; 1
 
@@ -204,11 +228,17 @@ invalid write to stack R10 off=-624 size=8
 
 post-3EJcuD, post-4ZLWnI, post-Hj0Glo, post-KQGAIV, post-XmfnDb, post-YJ8DaN
 
-## tracee; 1
+## tracee; 2
+
+invalid write to stack R10 off=-640 size=8
+
+post-vEQ3SG, post-x5cCW4
+
+## tracee; 2
 
 invalid write to stack R10 off=-688 size=8
 
-post-LYc4yz
+post-LYc4yz, post-gsRvro
 
 ## tracee; 1
 
@@ -227,6 +257,12 @@ post-7vL5se
 invalid write to stack R10 off=-752 size=8
 
 post-0Zd0KG, post-AkiUJ2
+
+## tracee; 1
+
+invalid write to stack R10 off=-776 size=8
+
+post-fBBMk9
 
 ## tracee; 2
 

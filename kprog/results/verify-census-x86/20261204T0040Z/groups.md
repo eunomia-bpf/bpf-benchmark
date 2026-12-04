@@ -78,11 +78,11 @@ invalid write to stack R10 off=-720 size=8
 
 post-lVqhBV, post-lhWYB9
 
-## tracee; 2
+## tracee; 3
 
 BPF program is too large. Processed 16777217 insn
 
-post-6o79DM, post-KItSY6
+post-6o79DM, post-KItSY6, post-lWi6aF
 
 ## tracee; 1
 
@@ -94,19 +94,13 @@ post-JnbpzZ
 
 R1 invalid mem access 'scalar'
 
-post-Ud1RYD, post-jFjsww
+post-Ud1RYD, post-iXPAA7
 
 ## tracee; 3
 
 R1 min value is outside of the allowed memory range
 
-post-1JRXvY, post-MvJzrl, post-rgPk8n
-
-## tracee; 14
-
-R2 invalid mem access 'scalar'
-
-post-fwrGw1, post-g3rXmG, post-gqPAGx, post-jzdLBT, post-nQ2pqw, post-nSmuIH, post-nsrlzF, post-o8cHqn, post-p5bwh4, post-qyCXeq, post-r1qK3U, post-rk8fi9, post-wUO07P, post-wupDSy
+post-1JRXvY, post-MvJzrl, post-nSmuIH
 
 ## tracee; 1
 
@@ -114,41 +108,29 @@ R2 max value is outside of the allowed memory range
 
 post-8wjan3
 
-## tracee; 9
+## tracee; 10
 
 R2 min value is outside of the allowed memory range
 
-post-2m5FnS, post-6ZvgvX, post-9DzzgJ, post-GZE1UT, post-Gx7hFK, post-ei9IjK, post-fQC7PG, post-i1uoaS, post-y674rb
+post-2m5FnS, post-6ZvgvX, post-9DzzgJ, post-GZE1UT, post-Gx7hFK, post-ei9IjK, post-fQC7PG, post-i1uoaS, post-nQ2pqw, post-y674rb
 
-## tracee; 4
+## tracee; 1
 
 R3 invalid mem access 'scalar'
 
-post-E1L3Uy, post-f1QzvV, post-gsRvro, post-t7hfL4
+post-E1L3Uy
 
-## tracee; 2
+## tracee; 4
 
 R3 min value is outside of the allowed memory range
 
-post-AbkoOn, post-ZnDwkv
+post-AbkoOn, post-ZnDwkv, post-rgPk8n, post-wupDSy
 
-## tracee; 2
+## tracee; 1
 
 R4 invalid mem access 'scalar'
 
-post-2kO4j3, post-faiGAS
-
-## tracee; 1
-
-R4 min value is outside of the allowed memory range
-
-post-ymB6y0
-
-## tracee; 1
-
-R5 invalid mem access 'scalar'
-
-post-iXPAA7
+post-2kO4j3
 
 ## tracee; 1
 
@@ -158,45 +140,57 @@ post-BGAWas
 
 ## tracee; 1
 
-R9 invalid mem access 'scalar'
+R5 pointer += pointer prohibited
 
-post-vEQ3SG
+post-jFjsww
 
-## tracee; 2
+## tracee; 1
+
+R8 min value is outside of the allowed memory range
+
+post-ymB6y0
+
+## tracee; 1
 
 access beyond struct (anon) at off 0 size 8
 
-post-Kz5ys3, post-v5OkZx
+post-Kz5ys3
 
-## tracee; 1
-
-invalid write to stack R10 off=-520 size=4
-
-post-x5cCW4
-
-## tracee; 8
+## tracee; 10
 
 invalid write to stack R10 off=-520 size=8
 
-post-DEtKbV, post-JY7oJH, post-LfbSoQ, post-MpoXtp, post-QdfpaU, post-WUIHro, post-fBBMk9, post-fsr1yA
+post-DEtKbV, post-JY7oJH, post-LfbSoQ, post-MpoXtp, post-QdfpaU, post-WUIHro, post-jzdLBT, post-r1qK3U, post-rk8fi9, post-wUO07P
 
-## tracee; 1
+## tracee; 3
 
 invalid write to stack R10 off=-528 size=8
 
-post-dQdoo5
+post-dQdoo5, post-fsr1yA, post-p5bwh4
 
-## tracee; 1
+## tracee; 2
 
 invalid write to stack R10 off=-536 size=8
 
-post-FTyIru
+post-FTyIru, post-f1QzvV
+
+## tracee; 2
+
+invalid write to stack R10 off=-544 size=8
+
+post-fwrGw1, post-g3rXmG
 
 ## tracee; 1
 
 invalid write to stack R10 off=-552 size=8
 
 post-dn41Tr
+
+## tracee; 1
+
+invalid write to stack R10 off=-560 size=8
+
+post-iHEGcn
 
 ## tracee; 1
 
@@ -210,17 +204,17 @@ invalid write to stack R10 off=-584 size=8
 
 post-LSEu4v, post-Sx01ES, post-ZxiWE9
 
-## tracee; 2
+## tracee; 1
 
 invalid write to stack R10 off=-592 size=8
 
-post-FThtYp, post-iHEGcn
+post-FThtYp
 
-## tracee; 1
+## tracee; 2
 
 invalid write to stack R10 off=-608 size=8
 
-post-Wywo8J
+post-Wywo8J, post-t7hfL4
 
 ## tracee; 1
 
@@ -234,11 +228,17 @@ invalid write to stack R10 off=-624 size=8
 
 post-3EJcuD, post-4ZLWnI, post-Hj0Glo, post-KQGAIV, post-XmfnDb, post-YJ8DaN
 
-## tracee; 1
+## tracee; 2
+
+invalid write to stack R10 off=-640 size=8
+
+post-vEQ3SG, post-x5cCW4
+
+## tracee; 2
 
 invalid write to stack R10 off=-688 size=8
 
-post-LYc4yz
+post-LYc4yz, post-gsRvro
 
 ## tracee; 1
 
@@ -258,6 +258,12 @@ invalid write to stack R10 off=-752 size=8
 
 post-0Zd0KG, post-AkiUJ2
 
+## tracee; 1
+
+invalid write to stack R10 off=-776 size=8
+
+post-fBBMk9
+
 ## tracee; 2
 
 invalid write to stack R10 off=-952 size=8
@@ -269,10 +275,4 @@ post-MtIuQx, post-NJvQpp
 invalid write to stack R10 off=-960 size=8
 
 post-cFmuAG
-
-## tracee; 1
-
-verifier bug: backtracking idx -1
-
-post-lWi6aF
 
