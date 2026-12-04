@@ -339,6 +339,89 @@ theorem tail_to_pointer (frame memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
     .step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)
   exact ((reload.trans checked).trans called).trans entered
 
+private structure TailPointerParts where
+  condition : CC.Expr
+  select : CC.Stmt
+  copy : CC.Stmt
+  stores : CC.Stmt
+  alternative : CC.Stmt
+
+private noncomputable def tailPointerParts : TailPointerParts := by
+  run_tac do
+    let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) := do
+      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      unless node.isAppOfArity ctor arity do throwError "actual PUSH pointer selection changed"
+      pure node.getAppArgs
+    let choice ← peel (← Lean.Elab.Term.elabTerm (← `(tailPointerChoice)) none) ``CC.Stmt.Sifthenelse 3
+    let yes ← peel choice[1]! ``CC.Stmt.Ssequence 2
+    let reads ← peel yes[0]! ``CC.Stmt.Ssequence 2
+    Lean.Elab.Tactic.closeMainGoal `actual_push_pointer_selection
+      (← Lean.Meta.mkAppM ``TailPointerParts.mk #[choice[0]!,reads[0]!,reads[1]!,yes[1]!,choice[2]!])
+
+private def cachePointerPart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
+  let term ← Lean.Elab.Term.elabTerm source none
+  Lean.Elab.Tactic.closeMainGoal `actual_push_pointer_part
+    (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
+private noncomputable def tailPointerCondition : CC.Expr := by run_tac cachePointerPart (← `(tailPointerParts.condition))
+private noncomputable def tailPointerSelect : CC.Stmt := by run_tac cachePointerPart (← `(tailPointerParts.select))
+private noncomputable def tailPointerCopy : CC.Stmt := by run_tac cachePointerPart (← `(tailPointerParts.copy))
+noncomputable def tailPointerStores : CC.Stmt := by run_tac cachePointerPart (← `(tailPointerParts.stores))
+private noncomputable def tailPointerAlternative : CC.Stmt := by run_tac cachePointerPart (← `(tailPointerParts.alternative))
+
+theorem tail_pointer_source : tailPointerChoice = .Sifthenelse tailPointerCondition
+    (.Ssequence (.Ssequence tailPointerSelect tailPointerCopy) tailPointerStores) tailPointerAlternative := rfl
+
+noncomputable def tailPointerTemps (le : CC.TempEnv) (cells : CC.Block) (word : BitVec 64) : CC.TempEnv :=
+  (((((le.set X86_program_profile_bpf._t'252 (.Vptr cells 0)).set
+    X86_program_profile_bpf._t'253 (.Vlong word)).set X86_program_profile_bpf._t'59 (.Vlong word)).set
+    X86_program_profile_bpf._t'59 (.Vlong word)).set X86_program_profile_bpf.___x86_sv_pointer (.Vlong word))
+
+/-- The original pointer branch reads source register 3 and reaches the original stores. -/
+theorem tail_pointer_select (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (binding cells : CC.Block) (word : BitVec 64)
+    (chosen : le.get X86_program_profile_bpf._t'60 = some (.Vint (1#32)))
+    (source : le.get X86_program_profile_bpf._src = some (.Vint (3#32)))
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (current : CC.Mem.load CC.Mptr memory cells 48 = some (.Vlong word)) :
+    InternalRun ge 18 (.State handler tailPointerChoice k e le memory)
+      (.State handler tailPointerStores k e (tailPointerTemps le cells word) memory) := by
+  have tableAddress := X86RegisterReadValue.table_address ge X86ProducerPushReadValue.layout binding 0
+  have valueAddress := X86RegisterReadValue.value_address ge X86ProducerPushReadValue.layout cells (48#64)
+  have pointerAddress := X86RegisterReadValue.pointer_address ge X86ProducerPushReadValue.layout cells (48#64)
+  have add := X86RegisterReadValue.cell_add ge X86ProducerPushReadValue.layout memory cells 0 (3 : Fin 16)
+  change CC.lvalOfField ge (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
+    X86_program_profile_bpf._cells (.Vptr binding (0#64)) = some (binding,(0#64),.Full) at tableAddress
+  change CC.Cop.semAdd ge.genv_cenv (.Vptr cells (0#64))
+    (.Tpointer (.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr) CC.noattr)
+    (.Vint (3#32)) CC.tuchar memory = some (.Vptr cells (48#64)) at add
+  dsimp only [CC.tuchar] at add
+  have structAccess (name : CC.Ident) : CC.accessMode (.Tstruct name CC.noattr) = .By_copy := rfl
+  have unionAccess : CC.accessMode (.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr) = .By_copy := rfl
+  have ptrAccess (ty : CC.Ty) : CC.accessMode (.Tpointer ty CC.noattr) = .By_value CC.Mptr := rfl
+  rw [tail_pointer_source]
+  apply internalRun_of_steps
+  all_goals simp +decide [steps, InternalPath, InternalState, CC.doStep,
+    tailPointerCondition,tailPointerSelect,tailPointerCopy,tailPointerTemps,
+    CC.doEvalExpr,CC.doDerefLoc,CC.typeof,CC.tptr,CC.PTree.gss,CC.PTree.gso,
+    chosen,source,bound,header,current,tableAddress,valueAddress,pointerAddress,CC.Mem.loadv,
+    X86RegisterReadValue.table_address ge X86ProducerPushReadValue.layout,
+    X86RegisterReadValue.value_address ge X86ProducerPushReadValue.layout,
+    X86RegisterReadValue.pointer_address ge X86ProducerPushReadValue.layout,
+    X86RegisterReadEntry.byte_long_cast,X86RegisterReadEntry.byte_cast,
+    add,structAccess,unionAccess,ptrAccess,
+    CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,
+    CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
+    CC.Integers.Int.cmpu,CC.Integers.Int.cmp,CC.Integers.Int64.cmpu,CC.Integers.Int64.cmp,
+    CC.Integers.MI.cmpu,CC.Integers.MI.cmp,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned,
+    CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,
+    CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.Cop.castIntLong,
+    CC.Cop.boolVal,CC.Cop.classifyBool,CC.typeconv,CC.removeAttributes,CC.tattr,
+    CC.tuchar,CC.tuint,CC.tint,CC.tulong,CC.Integers.Int.eq,CC.Integers.MI.eq,
+    CC.Integers.Int.zero,CC.Integers.MI.zero,CC.Integers.Int.one,CC.Integers.MI.one,
+    CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Val.ofBool,CC.Val.Vtrue,CC.Val.Vfalse,
+    CC.Eapp,CC.E0]
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
