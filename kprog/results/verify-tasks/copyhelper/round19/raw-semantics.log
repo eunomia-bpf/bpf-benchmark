@@ -1,0 +1,12 @@
+/var/tmp/kprog-tmp/copyhelper18-semantics/check.c:7: warning: "__always_inline" redefined
+    7 | #define __always_inline inline __attribute__((always_inline))
+      | 
+In file included from /usr/include/features.h:502,
+                 from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdint.h:26,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:9,
+                 from /var/tmp/kprog-tmp/copyhelper18-semantics/check.c:2:
+/usr/include/x86_64-linux-gnu/sys/cdefs.h:441: note: this is the location of the previous definition
+  441 | # define __always_inline __inline __attribute__ ((__always_inline__))
+      | 
+25431 raw-ABI baseline/candidate byte-copy cases passed: bounds, zero stops, recovered faults, overlap, count and destination bytes
