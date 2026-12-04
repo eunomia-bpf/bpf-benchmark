@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64OrnRhsCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Orn.Numeric
 
 /-- Original caller inputs and the materialized operand survive the numeric suffix. -/
