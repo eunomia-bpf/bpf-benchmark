@@ -1,7 +1,7 @@
 {
-  "utc": "2026-12-04T09:30:16.821496+00:00",
+  "utc": "2026-12-04T11:21:45.811919+00:00",
   "pinned_source": "dbab1b11742c1bbe2c18c86433da1383269231f1",
-  "current_master": "2f3988b5e4bed2124cf3b2b05bd18b105edc1c48",
+  "current_master": "5ffc71eaed7e819e21b9e1f93b8c8028b2074139",
   "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
   "counts": [
     {
@@ -68,39 +68,39 @@
       "accepted": 66,
       "refused": 48,
       "selected": 48,
-      "generated": 7,
-      "first_loads": 4,
-      "reused": 3,
-      "pending": 41,
+      "generated": 48,
+      "first_loads": 7,
+      "reused": 41,
+      "pending": 0,
       "generation_errors": 0
     },
     {
       "app": "tracee",
       "with_P": 154,
       "previous_census_accepted": 78,
-      "merged_before_accepted": 95,
-      "accepted": 95,
-      "refused": 59,
+      "merged_before_accepted": 96,
+      "accepted": 98,
+      "refused": 56,
       "selected": 58,
-      "generated": 0,
-      "first_loads": 0,
-      "reused": 0,
-      "pending": 58,
-      "generation_errors": 0
+      "generated": 58,
+      "first_loads": 29,
+      "reused": 26,
+      "pending": 3,
+      "generation_errors": 3
     },
     {
       "app": "total",
       "with_P": 325,
       "previous_census_accepted": 200,
-      "merged_before_accepted": 218,
-      "accepted": 218,
-      "refused": 107,
+      "merged_before_accepted": 219,
+      "accepted": 221,
+      "refused": 104,
       "selected": 106,
-      "generated": 7,
-      "first_loads": 4,
-      "reused": 3,
-      "pending": 99,
-      "generation_errors": 0
+      "generated": 106,
+      "first_loads": 36,
+      "reused": 67,
+      "pending": 3,
+      "generation_errors": 3
     }
   ],
   "imports": [
@@ -409,6 +409,25 @@
       }
     },
     {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO",
+      "post": "post-DVhNxO",
+      "source_commit": "6c2ab2d0ae5422629c286b41dab98124632761c7",
+      "landed_commit": "612f2d54ccddbcbb624f9fc908e25454bd4a758e",
+      "receipt": "kprog/results/verify-tasks/arange17/README.md",
+      "index": {
+        "key": "d211cd0eaa2be10e5f2c6526e4d528a1222d858529bd1af2bd43971e1056c669",
+        "B_digest": "c1eb1ddc97044d4b695218113bfd2f5dce4fa1340f5d96334993a5f1ba094e0d",
+        "context_digest": "78bb527a6d3539269c4f6cb95f7cfbd84864b20a9d1a2e56b6527d621e678d30",
+        "verdict": "accepted",
+        "log": "/workspaces/kprog-raw/arange14/verdicts17/arm64_qemu_corpus_19700101_000002_713901-v17-post-DVhNxO.log.gz",
+        "request": "arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO",
+        "task": "arange17",
+        "time": "2026-12-04T08:59:10.725256+00:00",
+        "object": "/workspaces/kprog-raw/arange14/gen17/arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO/trusted_arm64.bpf.o",
+        "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"args_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}"
+      }
+    },
+    {
       "request": "arm64_qemu_corpus_19700101_000002_713901-post-7M3lwH",
       "post": "post-7M3lwH",
       "source_commit": "5b5e1ac7e0678b4de6655cfbf2f6a05e83358e2a",
@@ -447,28 +466,28 @@
       }
     }
   ],
-  "retained_candidate_acceptances": [
-    {
-      "request": "arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO",
-      "post": "post-DVhNxO",
-      "verdict": "accepted",
-      "source_commit": "6c2ab2d0ae5422629c286b41dab98124632761c7",
-      "B": "/workspaces/kprog-raw/arange14/gen17/arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO/trusted_arm64.bpf.o",
-      "log": "/workspaces/kprog-raw/arange14/verdicts17/arm64_qemu_corpus_19700101_000002_713901-v17-post-DVhNxO.log.gz",
-      "task": "arange17",
-      "reason": "retained candidate acceptance; landing association pending"
-    }
-  ],
+  "retained_candidate_acceptances": [],
   "generation_status": {
-    "generated": 7
+    "generated": 103,
+    "error": 3
   },
   "record_status": {
-    "refused": 7
+    "refused": 101,
+    "generation-error": 3,
+    "accepted": 2
   },
   "pids": {
     "generate": "3896963",
     "driver": "3898288",
     "server": "3896968"
   },
-  "background_complete": false
+  "background_complete": true,
+  "closeout": {
+    "utc": "2026-12-04T11:23:26.763010+00:00",
+    "indexed_decisions": 103,
+    "missing_index_decisions": 0,
+    "collected_batches": 32,
+    "pending_generation_errors": 3,
+    "remaining_processes": 0
+  }
 }

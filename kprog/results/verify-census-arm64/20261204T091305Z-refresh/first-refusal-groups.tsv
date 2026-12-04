@@ -1,20 +1,14 @@
 app	first_refusal	count
 tetragon	BPF program is too large. Processed 16777217 insn	2
-tetragon	R1 max value is outside of the allowed memory range	13
-tetragon	R3 max value is outside of the allowed memory range	1
+tetragon	R1 max value is outside of the allowed memory range	15
 tetragon	R3 unbounded memory access, make sure to bounds check any such access	16
-tetragon	invalid write to stack R10 off=-1096 size=8	1
 tetragon	math between map_value pointer and 4294967168 is not allowed	15
-tracee	000; 0x7fffffffffffffff))	1
-tracee	BPF program is too large. Processed 16777217 insn	35
-tracee	R1 max value is outside of the allowed memory range	1
-tracee	R1 tried to subtract pointer from scalar	6
-tracee	R2 max value is outside of the allowed memory range	4
-tracee	R2 min value is outside of the allowed memory range	1
-tracee	R3 min value is outside of the allowed memory range	2
+tracee	0: R1=ctx() R10=fp0	1
+tracee	BPF program is too large. Processed 16777217 insn	39
+tracee	R1 max value is outside of the allowed memory range	3
+tracee	R1 tried to subtract pointer from scalar	7
+tracee	R2 max value is outside of the allowed memory range	1
+tracee	R3 min value is outside of the allowed memory range	1
 tracee	R4 min value is outside of the allowed memory range	1
-tracee	ff)) fp-336=scalar() fp-344=scalar(smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-352=????1 fp-360=????1 fp-368=0 fp-376=scalar(smin=-16,	1
-tracee	invalid write to stack R10 off=-520 size=8	2
-tracee	invalid write to stack R10 off=-528 size=8	1
-tracee	invalid write to stack R10 off=-592 size=8	2
+tracee	invalid write to stack R10 off=-520 size=8	1
 tracee	write into map forbidden, value_size=19 off=18 size=1	2

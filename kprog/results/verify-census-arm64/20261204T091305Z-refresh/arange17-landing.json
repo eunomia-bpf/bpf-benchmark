@@ -1,0 +1,17 @@
+{
+  "landed_head": "3eb9689e61",
+  "production_commits": {
+    "Hoist arm64 scalar byte-copy dispatch into numeric iteration": "612f2d54ccddbcbb624f9fc908e25454bd4a758e",
+    "Preserve raw ABI recovered-read copies with numeric iteration": "1f7c6f6c4360bef42e4d0e553483c61fb9e19042",
+    "Use native fill maxima for arm64 numeric word iteration": "3eb9689e611dcb4ebb7f3416279a2eda6ae12ab9"
+  },
+  "landed_source_sha256": {
+    "kprog/verifier_shaping.py": "b54bf3148cd0a8dae01013f38c3f7c571ca79e810e05c8c83767ffe8c1b46b58",
+    "kprog/verifier_range_shaping.h": "85b85569df150fd7185ef7b4a4cfd81c8cf8682099745c58ad6d6bef658d373f",
+    "kprog/formal/c/VerifierLoopShaping.h": "18b45517bf9d7f680d3924cb7947778f098eb67ec4aec23e2bb85229a5b673b4"
+  },
+  "source_differences_from_generation": [
+    "kprog/formal/c/VerifierLoopShaping.h"
+  ],
+  "note": "The shared helper also carries the concurrently landed fixed iterator extent. Observed verdicts retain their original generated B and candidate source commit."
+}
