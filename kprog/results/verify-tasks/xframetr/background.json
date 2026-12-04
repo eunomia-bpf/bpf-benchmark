@@ -1,0 +1,17 @@
+[
+  {
+    "job": "generation",
+    "pid": 3579956,
+    "state": "Ss         25:56 bash /workspaces/kprog-raw/xframetr/generate.sh"
+  },
+  {
+    "job": "observe",
+    "pid": 3590399,
+    "state": "Ss         20:19 python3 -u /workspaces/kprog-raw/xframetr/observe.py"
+  },
+  {
+    "job": "guest",
+    "pid": 3622563,
+    "state": "S          00:07 /opt/virtme-ng/bin/python3 /usr/local/bin/vng --run /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage --cpus 2 --memory 4G --user root --rwdir /workspaces/kprog-raw/xframetr/verdicts-20261204T054240Z --exec mount -t debugfs none /sys/kernel/debug; insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko; python3 -I /workspaces/repository/kprog/verify/verify_guest.py /workspaces/kprog-raw/xframetr/load-20261204T054240Z.tsv /workspaces/kprog-raw/xframetr/gen /workspaces/kprog-raw/xframetr/verdicts-20261204T054240Z 2 /workspaces/kprog-raw/xframetr/verdicts-20261204T054240Z/inner"
+  }
+]

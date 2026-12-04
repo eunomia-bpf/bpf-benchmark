@@ -1,0 +1,156 @@
+post-0Zd0KG
+142774: (56) if w1 != 0x0 goto pc+2   ; R1=1
+142777: (04) w0 += 1                  ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+142778: (bc) w0 = w0                  ; R0=scalar(id=428,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+142779: (54) w0 &= 4095               ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142780: (bc) w0 = w0                  ; R0=scalar(id=429,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142781: (79) r9 = *(u64 *)(r10 -320)          ; R9=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-320=map_value(map=bufs,ks=4,vs=32768)
+142782: (16) if w0 == 0x0 goto pc+1   ; R0=scalar(id=429,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142783: (05) goto pc+1
+142785: (bc) w1 = w0                  ; R0=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R1=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142786: (bc) w1 = w1                  ; R1=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142787: (84) w1 = -w1                 ; R1=scalar(smin=umin=umin32=0xfffff001,smax=umax=0xffffffff,smin32=-4095,smax32=-1,var_off=(0xfffff000; 0xfff))
+142788: (bc) w1 = w1                  ; R1=scalar(id=431,smin=umin=umin32=0xfffff001,smax=umax=0xffffffff,smin32=-4095,smax32=-1,var_off=(0xfffff000; 0xfff))
+142789: (54) w1 &= 16383              ; R1=scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))
+142790: (bc) w1 = w1                  ; R1=scalar(id=432,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))
+142791: (0f) r1 += r9                 ; R1=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) R9=map_value(map=bufs,ks=4,vs=32768)
+142792: (7b) *(u64 *)(r10 -392) = r1          ; R1=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) R10=fp0 fp-392=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))
+142793: (61) r2 = *(u32 *)(r10 -504)          ; R2=0 R10=fp0 fp-504=????0
+142794: (54) w2 &= 255                ; R2=0
+142795: (79) r3 = *(u64 *)(r10 -464)          ; R3=scalar(id=433) R10=fp0 fp-464=scalar(id=433)
+142796: (bf) r1 = r3                  ; R1=scalar(id=433) R3=scalar(id=433)
+142797: (bf) r8 = r0                  ; R0=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R8=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142798: (56) if w2 != 0x4 goto pc+3   ; R2=0
+142802: (b7) r2 = 16384               ; R2=16384
+142803: (7b) *(u64 *)(r10 -528) = r2
+invalid write to stack R10 off=-528 size=8
+
+post-4ZLWnI
+193693: (5f) r4 &= r3                 ; R3=0xffffffff0fffffff R4=0x960906669169
+193694: (67) r2 <<= 28                ; R2=0x90000000
+193695: (4f) r4 |= r2                 ; R2=0x90000000 R4=0x960996669169
+193696: (7b) *(u64 *)(r10 -40) = r4   ; R4=0x960996669169 R10=fp0 fp-40=0x960996669169
+193697: (7a) *(u64 *)(r10 -104) = 0   ; R10=fp0 fp-104=0
+193698: (7b) *(u64 *)(r10 -104) = r9          ; R9=scalar(id=897) R10=fp0 fp-104=scalar(id=897)
+193699: (79) r2 = *(u64 *)(r10 -352)          ; R2=ctx() R10=fp0 fp-352=ctx()
+193700: (07) r2 += 80                 ; R2=ctx(off=80)
+193701: (7b) *(u64 *)(r10 -304) = r2          ; R2=ctx(off=80) R10=fp0 fp-304=ctx(off=80)
+193702: (bf) r2 = r9                  ; R2=scalar(id=897) R9=scalar(id=897)
+193703: (56) if w1 != 0x4 goto pc+3   ; R1=0
+193707: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+193708: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+193709: (15) if r2 == 0x0 goto pc+380         ; R2=scalar(id=897,umin=1) R9=scalar(id=897,umin=1) fp-104=scalar(id=897,umin=1)
+193710: (61) r8 = *(u32 *)(r10 -328)          ; R8=1 R10=fp0 fp-328=mmmm1
+193711: (54) w8 &= 255                ; R8=1
+193712: (56) if w8 != 0x0 goto pc+11          ; R8=1
+193724: (16) if w8 == 0x0 goto pc+3187        ; R8=1
+193725: (61) r1 = *(u32 *)(r10 -328)          ; R1=1 R10=fp0 fp-328=mmmm1
+193726: (54) w1 &= 255                ; R1=1
+193727: (79) r2 = *(u64 *)(r10 -304)          ; R2=ctx(off=80) R10=fp0 fp-304=ctx(off=80)
+193728: (56) if w1 != 0x4 goto pc+5   ; R1=1
+193734: (56) if w1 != 0x1 goto pc+2934        ; R1=1
+193735: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+
+post-7vL5se
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=283
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -568) = r0
+invalid write to stack R10 off=-568 size=8
+
+post-AkiUJ2
+142774: (56) if w1 != 0x0 goto pc+2   ; R1=1
+142777: (04) w0 += 1                  ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+142778: (bc) w0 = w0                  ; R0=scalar(id=428,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+142779: (54) w0 &= 4095               ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142780: (bc) w0 = w0                  ; R0=scalar(id=429,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142781: (79) r9 = *(u64 *)(r10 -320)          ; R9=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-320=map_value(map=bufs,ks=4,vs=32768)
+142782: (16) if w0 == 0x0 goto pc+1   ; R0=scalar(id=429,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142783: (05) goto pc+1
+142785: (bc) w1 = w0                  ; R0=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R1=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142786: (bc) w1 = w1                  ; R1=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142787: (84) w1 = -w1                 ; R1=scalar(smin=umin=umin32=0xfffff001,smax=umax=0xffffffff,smin32=-4095,smax32=-1,var_off=(0xfffff000; 0xfff))
+142788: (bc) w1 = w1                  ; R1=scalar(id=431,smin=umin=umin32=0xfffff001,smax=umax=0xffffffff,smin32=-4095,smax32=-1,var_off=(0xfffff000; 0xfff))
+142789: (54) w1 &= 16383              ; R1=scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))
+142790: (bc) w1 = w1                  ; R1=scalar(id=432,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))
+142791: (0f) r1 += r9                 ; R1=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) R9=map_value(map=bufs,ks=4,vs=32768)
+142792: (7b) *(u64 *)(r10 -392) = r1          ; R1=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) R10=fp0 fp-392=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))
+142793: (61) r2 = *(u32 *)(r10 -504)          ; R2=0 R10=fp0 fp-504=????0
+142794: (54) w2 &= 255                ; R2=0
+142795: (79) r3 = *(u64 *)(r10 -464)          ; R3=scalar(id=433) R10=fp0 fp-464=scalar(id=433)
+142796: (bf) r1 = r3                  ; R1=scalar(id=433) R3=scalar(id=433)
+142797: (bf) r8 = r0                  ; R0=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R8=scalar(id=430,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+142798: (56) if w2 != 0x4 goto pc+3   ; R2=0
+142802: (b7) r2 = 16384               ; R2=16384
+142803: (7b) *(u64 *)(r10 -528) = r2
+invalid write to stack R10 off=-528 size=8
+
+post-Hj0Glo
+193693: (5f) r4 &= r3                 ; R3=0xffffffff0fffffff R4=0x960906669169
+193694: (67) r2 <<= 28                ; R2=0x90000000
+193695: (4f) r4 |= r2                 ; R2=0x90000000 R4=0x960996669169
+193696: (7b) *(u64 *)(r10 -40) = r4   ; R4=0x960996669169 R10=fp0 fp-40=0x960996669169
+193697: (7a) *(u64 *)(r10 -104) = 0   ; R10=fp0 fp-104=0
+193698: (7b) *(u64 *)(r10 -104) = r9          ; R9=scalar(id=897) R10=fp0 fp-104=scalar(id=897)
+193699: (79) r2 = *(u64 *)(r10 -352)          ; R2=ctx() R10=fp0 fp-352=ctx()
+193700: (07) r2 += 80                 ; R2=ctx(off=80)
+193701: (7b) *(u64 *)(r10 -304) = r2          ; R2=ctx(off=80) R10=fp0 fp-304=ctx(off=80)
+193702: (bf) r2 = r9                  ; R2=scalar(id=897) R9=scalar(id=897)
+193703: (56) if w1 != 0x4 goto pc+3   ; R1=0
+193707: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+193708: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+193709: (15) if r2 == 0x0 goto pc+380         ; R2=scalar(id=897,umin=1) R9=scalar(id=897,umin=1) fp-104=scalar(id=897,umin=1)
+193710: (61) r8 = *(u32 *)(r10 -328)          ; R8=1 R10=fp0 fp-328=mmmm1
+193711: (54) w8 &= 255                ; R8=1
+193712: (56) if w8 != 0x0 goto pc+11          ; R8=1
+193724: (16) if w8 == 0x0 goto pc+3187        ; R8=1
+193725: (61) r1 = *(u32 *)(r10 -328)          ; R1=1 R10=fp0 fp-328=mmmm1
+193726: (54) w1 &= 255                ; R1=1
+193727: (79) r2 = *(u64 *)(r10 -304)          ; R2=ctx(off=80) R10=fp0 fp-304=ctx(off=80)
+193728: (56) if w1 != 0x4 goto pc+5   ; R1=1
+193734: (56) if w1 != 0x1 goto pc+2934        ; R1=1
+193735: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+
+post-KQGAIV
+193693: (5f) r4 &= r3                 ; R3=0xffffffff0fffffff R4=0x960906669169
+193694: (67) r2 <<= 28                ; R2=0x90000000
+193695: (4f) r4 |= r2                 ; R2=0x90000000 R4=0x960996669169
+193696: (7b) *(u64 *)(r10 -40) = r4   ; R4=0x960996669169 R10=fp0 fp-40=0x960996669169
+193697: (7a) *(u64 *)(r10 -104) = 0   ; R10=fp0 fp-104=0
+193698: (7b) *(u64 *)(r10 -104) = r9          ; R9=scalar(id=897) R10=fp0 fp-104=scalar(id=897)
+193699: (79) r2 = *(u64 *)(r10 -352)          ; R2=ctx() R10=fp0 fp-352=ctx()
+193700: (07) r2 += 80                 ; R2=ctx(off=80)
+193701: (7b) *(u64 *)(r10 -304) = r2          ; R2=ctx(off=80) R10=fp0 fp-304=ctx(off=80)
+193702: (bf) r2 = r9                  ; R2=scalar(id=897) R9=scalar(id=897)
+193703: (56) if w1 != 0x4 goto pc+3   ; R1=0
+193707: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+193708: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+193709: (15) if r2 == 0x0 goto pc+380         ; R2=scalar(id=897,umin=1) R9=scalar(id=897,umin=1) fp-104=scalar(id=897,umin=1)
+193710: (61) r8 = *(u32 *)(r10 -328)          ; R8=1 R10=fp0 fp-328=mmmm1
+193711: (54) w8 &= 255                ; R8=1
+193712: (56) if w8 != 0x0 goto pc+11          ; R8=1
+193724: (16) if w8 == 0x0 goto pc+3187        ; R8=1
+193725: (61) r1 = *(u32 *)(r10 -328)          ; R1=1 R10=fp0 fp-328=mmmm1
+193726: (54) w1 &= 255                ; R1=1
+193727: (79) r2 = *(u64 *)(r10 -304)          ; R2=ctx(off=80) R10=fp0 fp-304=ctx(off=80)
+193728: (56) if w1 != 0x4 goto pc+5   ; R1=1
+193734: (56) if w1 != 0x1 goto pc+2934        ; R1=1
+193735: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+
+post-LYc4yz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(7) .native_lab.rodata
+verifier log capacity=536870912 required=282
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -528) = r0
+invalid write to stack R10 off=-528 size=8
