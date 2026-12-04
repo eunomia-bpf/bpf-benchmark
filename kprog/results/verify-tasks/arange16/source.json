@@ -1,0 +1,111 @@
+{
+  "base": "088a5fa7fd",
+  "candidate_commits": [
+    "a52b79d765",
+    "13720ced15",
+    "d4242cf54f",
+    "5062f372a3"
+  ],
+  "candidate_head": "5062f372a3032decb8469d3f4abb37c5b75740de",
+  "production_landed": false,
+  "counts": {
+    "tetragon": {
+      "requests": 31,
+      "accepted_before": 0,
+      "accepted_after": 0
+    },
+    "tracee": {
+      "requests": 13,
+      "accepted_before": 2,
+      "accepted_after": 2
+    }
+  },
+  "new_loads": 4,
+  "verify_tool_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+  "source_files": {
+    "kprog/verifier_shaping.py": "62e83ab88590600d53dd6e500a8c5061fa478f17d52e2d8028eb2c22b61d7e9a",
+    "kprog/verifier_range_shaping.h": "537225d28114a3fea065941d23f9cb1a08f67c6d0671ef7d0d9b15be288981eb"
+  },
+  "raw": "/workspaces/kprog-raw/arange14",
+  "background_processes": [],
+  "generations": {
+    "gen4/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DtnFwf",
+      "entry": "tracepoint__module__module_load",
+      "status": "generated",
+      "seconds": 203.9,
+      "source_commit": "13720ced1589ae1cd2224445a6e158ef79372c09",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "13720ced1589ae1cd2224445a6e158ef79372c09",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "gen4/arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DVhNxO",
+      "entry": "trace_ret_do_init_module",
+      "status": "generated",
+      "seconds": 261.8,
+      "source_commit": "13720ced1589ae1cd2224445a6e158ef79372c09",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "13720ced1589ae1cd2224445a6e158ef79372c09",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "gen5/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DtnFwf",
+      "entry": "tracepoint__module__module_load",
+      "status": "generated",
+      "seconds": 198.9,
+      "source_commit": "5062f372a3032decb8469d3f4abb37c5b75740de",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "5062f372a3032decb8469d3f4abb37c5b75740de",
+      "source_diff_end": "",
+      "attempt": 2
+    },
+    "gen5/arm64_qemu_corpus_19700101_000002_713901-post-DVhNxO/gen.json": {
+      "run": "arm64_qemu_corpus_19700101_000002_713901",
+      "app": "tracee",
+      "post": "post-DVhNxO",
+      "entry": "trace_ret_do_init_module",
+      "status": "generated",
+      "seconds": 217.0,
+      "source_commit": "5062f372a3032decb8469d3f4abb37c5b75740de",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "5062f372a3032decb8469d3f4abb37c5b75740de",
+      "source_diff_end": "",
+      "attempt": 2
+    }
+  },
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-arange14-20261204T084627Z"
+}
