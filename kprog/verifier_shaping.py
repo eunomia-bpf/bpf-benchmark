@@ -1123,6 +1123,10 @@ class Arm64RangeProvenance:
                               if state.aliases[0] is False} if not packet and not any(
                                   context for context, _ in (source_states or {})) else set()
 
+        self.nonstack_fill_bounds = {pc: state.maxima[2] for (context, pc), state in (source_states or {}).items()
+                                     if pc in self.nonstack_fills and state.maxima[2] is not None
+                                     and state.maxima[2] <= (1 << 23)}
+
     def stack_string_zero_tails(self, source_states):
         """Pass 2: propagate native terminating-zero facts into byte-copy values.
 
@@ -1676,7 +1680,9 @@ class Arm64RangeProvenance:
         if (insn.mnemonic == "bl" and insn.reloc_symbol == "memset"
                 and insn.addr in self.nonstack_fills):
             lines.extend([f"	ARM64_SIM_A64_LINK(0x{insn.addr + 4:x}ULL);",
-                          "	ARM64_SIM_L_NONSTACK_GROUPED_MEMSET();"])
+                          (f"	ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET({self.nonstack_fill_bounds[insn.addr]});"
+                           if insn.addr in self.nonstack_fill_bounds else
+                           "	ARM64_SIM_L_NONSTACK_GROUPED_MEMSET();")])
             return True
         if insn.addr in self.zero_tails:
             counter, byte, last = self.zero_tails[insn.addr]
