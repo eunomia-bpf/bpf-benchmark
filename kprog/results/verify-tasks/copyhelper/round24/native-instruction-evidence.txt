@@ -1,0 +1,12 @@
+arm64_sim_local_bpf.h at 4cb50c611f
+1401: arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
+1402:                             __s64 displacement, __u8 width)
+1403: {
+1404:     const void *address = (const __u8 *)base + displacement;
+1405:     if (width == ARM64_WIDTH_64) {
+1406:         bpf_probe_read_kernel(value, sizeof(__u64), address);
+1407:         return *value;
+1408:     } else if (width >= ARM64_WIDTH_32) {
+1409:         bpf_probe_read_kernel(value, sizeof(__u32), address);
+1410:         return *(__u32 *)value;
+1411:     } else if (width >= ARM64_WIDTH_16) {

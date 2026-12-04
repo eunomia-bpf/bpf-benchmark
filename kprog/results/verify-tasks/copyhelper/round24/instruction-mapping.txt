@@ -1,0 +1,54 @@
+post-H1lcV9
+
+/workspaces/kprog-raw/copyhelper23/candidate24-generated/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000027e38 <LBB_END0_4713>:
+; LBB_END0_4713():
+; /var/tmp/kprog-tmp/copyhelper24/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-59d6085f0b31dac47f01e04746a83640162da1b8d53acdf582e69f35ed62e1a9-o8pcsmv5/generated/trusted_arm64.bpf.c:26453
+   20423:	61 a2 38 ff 00 00 00 00	r2 = *(u32 *)(r10 - 0xc8)
+   20424:	16 02 07 00 00 00 00 00	if w2 == 0x0 goto +0x7 <LBB_END0_4715>
+
+0000000000027e48 <LBB_END0_4714>:
+; LBB0_4715():
+   20425:	bf a1 00 00 00 00 00 00	r1 = r10
+; /var/tmp/kprog-worktrees/kprog-copyhelper23/kprog/arm64/arm64_sim_local_bpf.h:1406
+   20426:	07 01 00 00 f0 ff ff ff	r1 += -0x10
+   20427:	b7 02 00 00 08 00 00 00	r2 = 0x8
+   20428:	79 a3 58 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0xa8)
+   20429:	85 00 00 00 71 00 00 00	call 0x71
+   20430:	b4 06 00 00 01 00 00 00	w6 = 0x1
+   20431:	05 00 dc 00 00 00 00 00	goto +0xdc <LBB_END0_4769>
+
+0000000000027e80 <LBB_END0_4715>:
+; LBB_END0_4715():
+; /var/tmp/kprog-tmp/copyhelper24/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-59d6085f0b31dac47f01e04746a83640162da1b8d53acdf582e69f35ed62e1a9-o8pcsmv5/generated/trusted_arm64.bpf.c:26453
+   20432:	54 01 00 00 01 00 00 00	w1 &= 0x1
+
+post-BGQq50
+
+/workspaces/kprog-raw/copyhelper23/candidate24-generated/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000000531e8 <LBB_END0_11185>:
+; LBB_END0_11185():
+; /var/tmp/kprog-worktrees/kprog-copyhelper23/kprog/arm64/../formal/c/VerifierLoopShaping.h:58
+   42561:	79 a1 a0 fe 00 00 00 00	r1 = *(u64 *)(r10 - 0x160)
+   42562:	0f 71 00 00 00 00 00 00	r1 += r7
+   42563:	71 a9 ff ff 00 00 00 00	r9 = *(u8 *)(r10 - 0x1)
+   42564:	73 91 00 00 00 00 00 00	*(u8 *)(r1 + 0x0) = r9
+   42565:	56 09 02 00 00 00 00 00	if w9 != 0x0 goto +0x2 <LBB_END0_11187>
+
+0000000000053230 <LBB_END0_11186>:
+; LBB_END0_11186():
+   42566:	04 07 00 00 01 00 00 00	w7 += 0x1
+   42567:	05 00 05 00 00 00 00 00	goto +0x5 <LBB_END0_11188>
+
+0000000000053240 <LBB_END0_11187>:
+; LBB_END0_11187():
+   42568:	bf a1 00 00 00 00 00 00	r1 = r10
+; /var/tmp/kprog-worktrees/kprog-copyhelper23/kprog/arm64/../formal/c/VerifierLoopShaping.h:51
+   42569:	07 01 00 00 f0 ff ff ff	r1 += -0x10
+   42570:	85 10 00 00 ff ff ff ff	call -0x1

@@ -1,0 +1,33 @@
+commit 4cb50c611f9bbc0fc27437346e5a357228349cbd
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Fri Dec 4 13:45:08 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Fri Dec 4 13:45:08 2026 +0000
+
+    Track completed arm64 copy bytes at the store
+    
+    Design: a faithful ISA interpreter preserves observable memory accesses and control flow. Derive the result count from completed byte stores while retaining the native bound, per-byte fault recovery and zero stopping rule.
+
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index b2e6a11f7b..253dec1b08 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -44,7 +44,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     __u64 source, __u64 bound, int scalar_address)
+ {
+     __u32 limit = (__u32)bound & 4095U;
+-    __u32 completed = limit;
++    __u32 completed = 0;
+     __u8 value = 0;
+     int next;
+     /* The numeric iterator visits exactly the native bounded positions. */
+@@ -56,7 +56,8 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+         else
+             bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
+         dest->byte[cursor] = value;
+-        if (!value) { completed = cursor + 1U; break; }
++        completed = cursor + 1U;
++        if (!value) break;
+     }
+     return ((__u64)completed << 8) | value;
+ }

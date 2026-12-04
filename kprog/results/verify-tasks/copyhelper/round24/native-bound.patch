@@ -1,0 +1,28 @@
+commit 34ded24ed5394b29b47e5eb43d21ffe39df92ac3
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Fri Dec 4 13:33:54 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Fri Dec 4 13:33:54 2026 +0000
+
+    Use the native bound for arm64 byte-copy iteration
+    
+    Design: a faithful ISA interpreter preserves observable memory accesses and control flow. Use the proven byte limit as the numeric iterator extent; keep per-byte recovered reads, zero stops, returned counts and stores.
+
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index c2699484ba..b2e6a11f7b 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -47,11 +47,9 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     __u32 completed = limit;
+     __u8 value = 0;
+     int next;
+-    /* The fixed iterator extent contains every native position; the native
+-     * bound still selects the exact prefix before any byte is read or written. */
+-    bpf_for(next, 0, 4095) {
++    /* The numeric iterator visits exactly the native bounded positions. */
++    bpf_for(next, 0, limit) {
+         __u32 cursor = (__u32)next;
+-        if (cursor >= limit) break;
+         __u64 address = source + cursor;
+         if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
+             value = 0;
