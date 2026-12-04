@@ -1,0 +1,23 @@
+post-7ApPqO
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=347
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -472) = r0       ; R0=0 R10=fp0 fp-472=0
+2: (7b) *(u64 *)(r10 -544) = r0
+invalid write to stack R10 off=-544 size=8
+verification time 157260 usec
+
+post-vH7E0H
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=347
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -448) = r0       ; R0=0 R10=fp0 fp-448=0
+2: (7b) *(u64 *)(r10 -552) = r0
+invalid write to stack R10 off=-552 size=8
+verification time 177024 usec

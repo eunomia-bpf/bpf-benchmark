@@ -1,0 +1,60 @@
+[
+  {
+    "representative": "post-7ApPqO",
+    "members": [
+      "post-7ApPqO",
+      "post-8hwEv5",
+      "post-8y1jru",
+      "post-Ne4c5g",
+      "post-S4GUrE",
+      "post-TKR3a4",
+      "post-TTHgJp",
+      "post-VENoHO",
+      "post-Vqo72S",
+      "post-bGvZb9",
+      "post-bJ20Ns"
+    ],
+    "source": "cb17c64dae900182908e27d0c51cb7a3df1ecd53",
+    "object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-7ApPqO/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall13/current-verdicts/x86_kvm_corpus_20261201_164031_677736-post-7ApPqO.log.gz",
+    "P_pointer_origin": "0x25 call; 0x2a test RAX; 0x33 MOV RAX,R14",
+    "P_instruction": "0x443: MOVL R12D,0x5f00(R14)",
+    "B_refusal": 489407,
+    "B_restore_load": 345105,
+    "B_restore_spill": 345106,
+    "B_spill_offset": -208,
+    "BTF_handler": "X86_SIM_RUN_OP(X86_OP_POP, X86_R14, X86_REG_NONE, X86_WIDTH_64, 0, 0)",
+    "loss": "POP R14 reads the simulated-stack byte storage and produces scalar; the spill feeds the address of the later store.",
+    "current_source_restoration": "e38ac0620c4 added typed metadata restoration to POP; current candidate verdict pending",
+    "evidence_files": [
+      "historical-pointer-loss.txt",
+      "historical-B345105-mapping.txt",
+      "historical-r4-tail.txt",
+      "historical-spill-208-tail.txt"
+    ]
+  },
+  {
+    "representative": "post-vH7E0H",
+    "members": [
+      "post-vH7E0H"
+    ],
+    "source": "fd5d4dd9c68e56c6be2551f590acf43a48a33347",
+    "object": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall8/gen/x86_kvm_corpus_20261201_164031_677736-post-vH7E0H/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall13/current-verdicts/x86_kvm_corpus_20261201_164031_677736-post-vH7E0H.log.gz",
+    "P_pointer_origin": "0x25 call; 0x2a test RAX; 0x33 MOV RAX,R14",
+    "P_instruction": "0x3e7: MOVL R12D,0x5f00(R14)",
+    "B_refusal": 471834,
+    "B_restore_load": 335139,
+    "B_restore_spill": 335140,
+    "B_spill_offset": -152,
+    "BTF_handler": "X86_SIM_RUN_OP(X86_OP_POP, X86_R14, X86_REG_NONE, X86_WIDTH_64, 0, 0)",
+    "loss": "POP R14 reads the simulated-stack byte storage and produces scalar; the spill feeds the address of the later store.",
+    "current_source_restoration": "e38ac0620c4 added typed metadata restoration to POP; current candidate verdict pending",
+    "evidence_files": [
+      "historical-vH7E0H-pointer-loss.txt",
+      "historical-B335139-mapping.txt",
+      "historical-vH7E0H-spill-tail.txt",
+      "historical-vH7E0H-address-tail.txt"
+    ]
+  }
+]

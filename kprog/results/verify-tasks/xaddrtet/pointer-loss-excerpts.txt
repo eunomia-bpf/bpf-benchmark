@@ -1,0 +1,29 @@
+historical-pointer-loss.txt
+345054: (c5) if r3 s< 0xffffffc1 goto pc+6    ; R3=-120
+345061: (c5) if r3 s< 0xffffffc9 goto pc+6    ; R3=-120
+345068: (bf) r4 = r8                  ; R4=-128 R8=-128
+345069: (07) r4 += 256                ; R4=128
+345070: (55) if r2 != 0x0 goto pc+1   ; R2=0
+345071: (05) goto pc+30
+345102: (18) r1 = 0xffff8ce68448a930          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+345104: (0f) r1 += r4                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=128) R4=128
+345105: (79) r1 = *(u64 *)(r1 +0)     ; R1=scalar()
+345106: (7b) *(u64 *)(r10 -208) = r1          ; R1=scalar(id=913) R10=fp0 fp-208=scalar(id=913)
+
+historical-vH7E0H-pointer-loss.txt
+335104: (55) if r2 != 0x0 goto pc+1   ; R2=0
+335105: (05) goto pc+30
+335136: (18) r1 = 0xffff8ce684489930          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+335138: (0f) r1 += r4                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=128) R4=128
+335139: (79) r1 = *(u64 *)(r1 +0)     ; R1=scalar()
+335140: (7b) *(u64 *)(r10 -152) = r1          ; R1=scalar(id=1002) R10=fp0 fp-152=scalar(id=1002)
+
+historical-vH7E0H-address-tail.txt
+394: (67) r1 <<= 32                   ; R1=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+395: (77) r1 >>= 32                   ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+396: (15) if r1 == 0x1 goto pc+1      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+404: (15) if r1 == 0x1 goto pc+1      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+416: (15) if r1 == 0x4 goto pc+3      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+471656: (79) r1 = *(u64 *)(r10 -152)          ; R1=scalar(id=1006) R10=fp0 fp-152=scalar(id=1006)
+471657: (07) r1 += 24320              ; R1=scalar(id=1006+24320)
+471834: (63) *(u32 *)(r1 +0) = r0

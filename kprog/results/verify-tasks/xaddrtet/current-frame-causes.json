@@ -1,0 +1,30 @@
+[
+  {
+    "post": "post-7ApPqO",
+    "source_commit": "cf4b3148cb5d95c2c4d2bfe595d52d7e8a0bb687",
+    "verdict": "refused",
+    "B_index": 2,
+    "instruction": "2: (7b) *(u64 *)(r10 -544) = r0",
+    "first_error": "invalid write to stack R10 off=-544 size=8",
+    "most_negative_direct_fp_offset": -864,
+    "processed_instructions": 3,
+    "object": "/workspaces/kprog-raw/xaddrtet/gen/x86_kvm_corpus_20261201_164031_677736-post-7ApPqO/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xaddrtet/verdicts/x86_kvm_corpus_20261201_164031_677736-post-7ApPqO.log.gz",
+    "cause": "stack frame > 512 B",
+    "historical_pointer_restore_reached": false
+  },
+  {
+    "post": "post-vH7E0H",
+    "source_commit": "cf4b3148cb5d95c2c4d2bfe595d52d7e8a0bb687",
+    "verdict": "refused",
+    "B_index": 2,
+    "instruction": "2: (7b) *(u64 *)(r10 -552) = r0",
+    "first_error": "invalid write to stack R10 off=-552 size=8",
+    "most_negative_direct_fp_offset": -880,
+    "processed_instructions": 3,
+    "object": "/workspaces/kprog-raw/xaddrtet/gen/x86_kvm_corpus_20261201_164031_677736-post-vH7E0H/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xaddrtet/verdicts/x86_kvm_corpus_20261201_164031_677736-post-vH7E0H.log.gz",
+    "cause": "stack frame > 512 B",
+    "historical_pointer_restore_reached": false
+  }
+]
