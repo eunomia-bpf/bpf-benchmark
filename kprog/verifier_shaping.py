@@ -54,6 +54,28 @@ def memory_map_declarations(names, idents, referenced, *, arch):
     return lines
 
 
+def readonly_copy_declarations(objects):
+    """Carry the next-zero extent and immutable object identity into byte copies."""
+    lines = []
+    for name, data in objects:
+        end = None
+        lengths = [0] * len(data)
+        for offset in range(len(data) - 1, -1, -1):
+            if data[offset] == 0: end = offset
+            if end is not None and end - offset < 4095:
+                lengths[offset] = end - offset + 1
+        lines.append(f'static const __u32 {name}_copy_length[] = {{' + ','.join(map(str, lengths)) + '};')
+    lines.extend(['#undef ARM64_SIM_L_READONLY_COPY_LENGTH_INTO',
+                  '#define ARM64_SIM_L_READONLY_COPY_LENGTH_INTO(OUTPUT, PTR) \\',
+                  '    do { (OUTPUT) = 0; \\'])
+    for name, data in objects:
+        offset = f'((__u64)(long)(PTR) - (__u64)(long){name})'
+        lines.extend([f'        if (__builtin_constant_p({offset}) && {offset} < {len(data)}ULL) \\',
+                      f'            (OUTPUT) = {name}_copy_length[{offset}]; \\'])
+    lines.append('    } while (0)')
+    return lines
+
+
 def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
     """Represent immutable native bytes as finite C values at their exact offsets.
 
@@ -2084,10 +2106,16 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
             limit = isa.parse_imm(bound)
             lines.extend(['#if defined(ARM64_SIM_L_DEFAULT_READ_FAULT) && (defined(__bpf__) || defined(__BPF__))',
                           '    {',
-                          f'        if (ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR &&',
+                          '        int __a64_copy_handled = 0;',
+                          '        __u64 __a64_copy_result = 0;',
+                          f'        ARM64_SIM_L_COPY_READONLY8_INTO(__a64_copy_handled, __a64_copy_result, {limit}ULL, {source}, {destination});',
+                          f'        if (!__a64_copy_handled && ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR &&',
                           f'            ARM64_SIM_L_REG_TAG({destination}) == ARM64_SIM_TAG_MAP_VALUE) {{',
-                          '            __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
+                          '            __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
                           f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL);',
+                          '            __a64_copy_handled = 1;',
+                          '        }',
+                          '        if (__a64_copy_handled) {',
                           '            __u64 __a64_copy_count = __a64_copy_result >> 8;',
                           '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
                           f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',

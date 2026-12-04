@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "kprog"))
 from arm64_abi import collect_layout
 from verifier_shaping import Arm64CallReturnShaping
-from verifier_shaping import (arm64_stack_aliases_excluded, Arm64RangeProvenance, append_bounded_copy, color_stack_words,
+from verifier_shaping import (readonly_copy_declarations, arm64_stack_aliases_excluded, Arm64RangeProvenance, append_bounded_copy, color_stack_words,
                               memory_map_bindings, memory_map_declarations)
 calls = Arm64CallReturnShaping(sys.modules[__name__])
 OUT_DIR = Path(__file__).resolve().parent
@@ -758,6 +758,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         lines.append('static const char __arm64_source_map_metadata[] SEC(".native_lab.source_maps") = ' + json.dumps(metadata) + ';')
     rodata_idents = rodata_ident_map(rodata16)
     rodata_objects = []
+    readonly_bytes = []
     for index, (symbol, ident) in enumerate(rodata_idents.items()):
         value = rodata16[symbol]
         if not isinstance(value, bytes):
@@ -768,8 +769,10 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         section_name = f".rodata.native.{index}"
         values = ", ".join(f"0x{byte:02x}" for byte in value)
         lines.append(f'static const __u8 {ident}[{len(value)}] SEC("{section_name}") __attribute__((aligned(16))) = {{{values}}};')
+        readonly_bytes.append((ident, value))
         rodata_objects.append(dict(proof_section=section_name, proof_symbol=ident,
                                    native_symbol=symbol, size=len(value)))
+    lines.extend(readonly_copy_declarations(readonly_bytes))
     if rodata_idents:
         metadata = json.dumps(dict(version=1, objects=rodata_objects), separators=(",", ":"))
         lines.append('static const char __arm64_rodata_metadata[] SEC(".native_lab.rodata") = '

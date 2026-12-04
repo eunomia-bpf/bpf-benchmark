@@ -8,6 +8,37 @@
 struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
 /* The caller proves the length contract and the checker checks the complete
  * destination extent. Each byte retains its independent native fault choice. */
+/* Immutable relocated bytes cannot alias a mutable map destination. Read the
+ * native prefix once, after retaining each native recovered-read outcome. */
+#ifndef ARM64_SIM_L_READONLY_COPY_LENGTH_INTO
+#define ARM64_SIM_L_READONLY_COPY_LENGTH_INTO(OUTPUT, PTR) do { (OUTPUT) = 0; } while (0)
+#endif
+#define ARM64_SIM_L_COPY_READONLY8_INTO(HANDLED, RESULT, LIMIT, SOURCE, DEST) \
+    do { \
+        const __u8 *__a64_ro_src = ARM64_SIM_L_READ_REG_PTR(SOURCE); \
+        __u32 __a64_ro_size; \
+        ARM64_SIM_L_READONLY_COPY_LENGTH_INTO(__a64_ro_size, __a64_ro_src); \
+        if (ARM64_SIM_L_REG_TAG(SOURCE) == ARM64_SIM_TAG_RODATA_ADDR && \
+            ARM64_SIM_L_REG_TAG(DEST) == ARM64_SIM_TAG_MAP_VALUE && \
+            __a64_ro_size) { \
+            __u64 __a64_ro_limit = (LIMIT); \
+            __u32 __a64_ro_count = 0; __u8 __a64_ro_byte = 0; \
+            _Pragma("unroll") \
+            for (__u32 __a64_ro_i = 0; __a64_ro_i < __a64_ro_size; ++__a64_ro_i) { \
+                if (__a64_ro_i >= __a64_ro_limit) break; \
+                __a64_ro_byte = ARM64_SIM_L_UNSPECIFIED() ? 0 : __a64_ro_src[__a64_ro_i]; \
+                ++__a64_ro_count; \
+                if (!__a64_ro_byte) break; \
+            } \
+            __u8 *__a64_ro_dst = ARM64_SIM_L_READ_REG_PTR(DEST); \
+            __u32 __a64_ro_prefix = __a64_ro_count - (__a64_ro_count && !__a64_ro_byte); \
+            if (__a64_ro_prefix) \
+                bpf_probe_read_kernel(__a64_ro_dst, __a64_ro_prefix, __a64_ro_src); \
+            if (__a64_ro_count && !__a64_ro_byte) __a64_ro_dst[__a64_ro_prefix] = 0; \
+            (RESULT) = ((__u64)__a64_ro_count << 8) | __a64_ro_byte; \
+            (HANDLED) = 1; \
+        } \
+    } while (0)
 static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
     __u64 source, __u64 bound)
@@ -37,7 +68,8 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
         int __a64_copy_contract = __a64_copy_limit <= 4095ULL && \
             __a64_copy_stag == ARM64_SIM_TAG_SCALAR && __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
         (HANDLED) = 0; \
-        if (__a64_copy_contract) { \
+        ARM64_SIM_L_COPY_READONLY8_INTO(HANDLED, RESULT, __a64_copy_limit, SOURCE, DEST); \
+        if (!(HANDLED) && __a64_copy_contract) { \
             void *__a64_copy_dest; __u64 __a64_copy_source; \
             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
