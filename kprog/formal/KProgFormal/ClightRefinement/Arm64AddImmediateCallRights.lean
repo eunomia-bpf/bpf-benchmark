@@ -1,6 +1,8 @@
 import KProgFormal.ClightRefinement.Arm64AddImmediateBody
 import KProgFormal.ClightRefinement.Arm64MovImmediateCall
 
+noncomputable section
+
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
