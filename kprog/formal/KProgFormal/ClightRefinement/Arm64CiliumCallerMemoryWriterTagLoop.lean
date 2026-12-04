@@ -14,7 +14,7 @@ noncomputable def index : CC.Stmt := .Sset ___ti
     (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong)
 noncomputable def shift : CC.Stmt := by
   run_tac do
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_78)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerMemoryWriterTag.shifted)) none
     let shifted ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
     unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do
       throwError "actual caller tag shift changed"
@@ -38,7 +38,7 @@ theorem values (le : CC.TempEnv) :
   simp +decide only [inputEnv,indexEnv,CC.PTree.gss,CC.PTree.gso]
 
 theorem tag_frame (le : CC.TempEnv) :
-    (inputEnv le).get ___a64_store_tag = le.get ___a64_store_tag := by
+    (inputEnv le).get ___a64_stw_tag = le.get ___a64_stw_tag := by
   simp +decide only [inputEnv,indexEnv,CC.PTree.gso]
 
 private theorem index_step {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem)
@@ -76,7 +76,7 @@ The numeric tag word remains an explicit current memory resource. -/
 theorem advance {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64) (access : before.access = (allocation m).2.access)
     (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
-    (tag : le.get ___a64_store_tag = some (.Vint (10#32)))
+    (tag : le.get ___a64_stw_tag = some (.Vint (10#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
     ∃ result : Arm64CiliumCallerMemoryWriterTag.Store (before := before) header original,
       CC.Star (CC.Step2 ge) (.State procedure statement k (allocation m).1 le before)
@@ -101,11 +101,9 @@ theorem incoming_tag {m : CC.Mem}
     (tagCells : Arm64CiliumCallerInitializers.Cells true m) (le : CC.TempEnv) (base : BitVec 64) :
     (Arm64CiliumCallerMemoryWriterUnmaterialize.resultEnv
       (Arm64CiliumCallerMemoryWriterUnmaterialize.incomingEnv wordCells tagCells le base) base).get
-      ___a64_store_tag = some (.Vint (10#32)) := by
-  rw [Arm64CiliumCallerMemoryWriterUnmaterialize.temp_frame _ base ___a64_store_tag
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)]
-  exact Arm64CiliumCallerMemoryWriterUnmaterialize.incoming_tag wordCells tagCells le base
+      ___a64_stw_tag = some (.Vint (10#32)) := by
+  simp +decide only [Arm64CiliumCallerMemoryWriterUnmaterialize.resultEnv,
+    Arm64CiliumCallerMemoryWriterUnmaterialize.preparedEnv,CC.PTree.gso,CC.PTree.gss]
 
 /-- The actual final tag store preserves the concrete data word and payload. -/
 theorem data_values {m before : CC.Mem} {header : Storage m} {base original : BitVec 64}
@@ -120,7 +118,7 @@ theorem data_values {m before : CC.Mem} {header : Storage m} {base original : Bi
   · exact (Arm64CiliumCallerMemoryWriterTag.bound_frame tag (header.binding 1)
       (by decide +kernel) .Mint64 0).trans payload.read
 
-/-- Compose the actual167-step cache/word prefix, real payload store and
+/-- Compose the actual174-step cache/word prefix, real payload store and
 the complete original tag loop. All three concrete stores are retained. -/
 theorem from_payload {m supplied : CC.Mem} {locals : Arm64CiliumCallerDefaults.Locals m}
     {base original : BitVec 64}
