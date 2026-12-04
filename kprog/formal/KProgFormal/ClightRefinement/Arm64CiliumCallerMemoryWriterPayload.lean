@@ -218,13 +218,14 @@ theorem incoming_index {m : CC.Mem} (wordCells : Arm64CiliumCallerInitializers.C
       ___a64_stw_index = some (.Vlong (0#64)) := by
   rw [Arm64CiliumCallerMemoryWriterUnmaterialize.temp_frame _ base ___a64_stw_index
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)]
   unfold Arm64CiliumCallerMemoryWriterUnmaterialize.incomingEnv
   rw [Arm64CiliumCallerMemoryWriterMask.temp_frame _ base ___a64_stw_index
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
   exact Arm64CiliumCallerMemoryWriterAddress.index_zero _ base
 
-/-- Compose the actual167 internal steps with the real payload builtin and
+/-- Compose the actual174 internal steps with the real payload builtin and
 its loop continuation using Star/E0, preserving both concrete store witnesses. -/
 theorem from_word {m supplied : CC.Mem} {locals : Arm64CiliumCallerDefaults.Locals m} {base : BitVec 64}
     (cache : Arm64CiliumCallerReturnMemory.Store (supplied := supplied) locals base)
