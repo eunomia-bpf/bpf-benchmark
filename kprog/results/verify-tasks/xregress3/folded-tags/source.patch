@@ -1,0 +1,100 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 228bdabac3..66625258b0 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -256,3 +256,4 @@ kprog/formal/c/VerifierLoopShaping.h	2026-12-03	Authorized vlink10 pass-4 bounde
+ kprog/formal/c/VerifierCallShaping.h	2026-12-03	Authorized vlink11 pass-5 call/return migration; /workspaces/kprog-raw/vlink/pass5-vlink11-20261203 source equality and twenty-request B comparison; design Boundary Rules faithful native calls and returns.	vlink11
+ kprog/arm64/micro-prog/test_read_recovery.py	2026-12-03	Authorized vlink11 pass-5 migration: update existing recovery renderer call to shared owner; 156 existing forms passed, /workspaces/kprog-raw/vlink/pass5-vlink11-20261203/read-recovery.json.	vlink11
+ kprog/x86/x86_sim_inline.h	2026-12-03	xbig private tag-word binding: post-lWi6aF generated B has 1217190 instructions; /workspaces/kprog-raw/xbig/final-regions.json attributes expansion to private stack metadata. Preserve tag values while allowing specialization of nonvolatile local words.	xbig
++kprog/x86/x86_sim_inline.h	2026-12-04	Authorized xregress3 frame regression: 8630a1ba44 grows post-GGEWu5 512 to 600 and post-q5UtGl 456 to 704; preserve explicit private B tag storage and xbig gains.	xregress3
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index c04b98b429..dd37bb000a 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2364,6 +2364,7 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+     """Pass 4: retain proven small native memset counts with a numeric iterator."""
+     bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
+     calls = {}
++    scalar = x86_scalar_facts(insns, isa=isa)
+     for index, i in enumerate(insns):
+         if i.mnemonic != 'call' or i.reloc_symbol != 'memset':
+             continue
+@@ -2376,9 +2377,13 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+             '\t\tvoid *__fill_destination = X86_SIM_L_READ_REG_PTR(X86_RDI);',
+             '\t\t__u64 __fill_value = X86_SIM_L_READ_REG(X86_RSI);',
+             '\t\t__u32 __fill_count = X86_SIM_L_READ_REG(X86_RDX);',
+-            '\t\tint __fill_index;',
+-            '\t\tbpf_for(__fill_index, 0, __fill_count)',
+-            '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);',
++            *([f'\t\tstatic const __u8 __fill_zero[{max(1, bound)}] = {{0}};',
++               '\t\tif (__fill_count)',
++               '\t\t\tbpf_probe_read_kernel(__fill_destination, __fill_count, __fill_zero);']
++              if scalar(i.addr, 'X86_RSI') == (0, 0) else [
++               '\t\tint __fill_index;',
++               '\t\tbpf_for(__fill_index, 0, __fill_count)',
++               '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);']),
+             '\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __fill_destination, X86_SIM_TAG_MAP_VALUE);',
+             '\t\tX86_SIM_L_STACK_VALUES_CALL_FRAME();',
+             '\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();',
+@@ -3070,7 +3075,30 @@ class Arm64CallReturnShaping:
+         if op == "bl":
+             if insn.reloc_symbol in {"memcpy", "memset"}:
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+-                lines.append(f"\tARM64_SIM_LIBC_{insn.reloc_symbol.upper()}();")
++                if insn.reloc_symbol == "memset":
++                    # The compiler selects this representation only when native
++                    # facts prove a bounded zero fill into map storage. The
++                    # checker still checks the complete destination extent.
++                    lines.extend([
++                        '#if defined(__bpf__) || defined(__BPF__)',
++                        '\t{',
++                        '\t\t__u64 __fill_length = ARM64_SIM_L_READ_REG(ARM64_X2);',
++                        '\t\tint __fill_contract = ARM64_SIM_L_REG_TAG(ARM64_X0) == ARM64_SIM_TAG_MAP_VALUE &&',
++                        '\t\t\t(__u8)ARM64_SIM_L_READ_REG(ARM64_X1) == 0 && __fill_length <= 4096ULL;',
++                        '\t\tif (__builtin_constant_p(__fill_contract) && __fill_contract) {',
++                        '\t\t\tstatic const __u8 __fill_zero[4096] = {0};',
++                        '\t\t\tif (__fill_length)',
++                        '\t\t\t\tbpf_probe_read_kernel(ARM64_SIM_L_READ_REG_PTR(ARM64_X0), __fill_length, __fill_zero);',
++                        '\t\t\tARM64_SIM_L_MEMORY_TAG_TRANSFER((__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X0), ARM64_SIM_TAG_MAP_VALUE, 0, ARM64_SIM_TAG_SCALAR, __fill_length, 0);',
++                        '\t\t\tARM64_SIM_L_HELPER_CLOBBERS();',
++                        '\t\t} else { ARM64_SIM_LIBC_MEMSET(); }',
++                        '\t}',
++                        '#else',
++                        '\tARM64_SIM_LIBC_MEMSET();',
++                        '#endif',
++                    ])
++                else:
++                    lines.append("\tARM64_SIM_LIBC_MEMCPY();")
+                 return
+             if self.isa.is_kfunc_symbol(insn.reloc_symbol):
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+diff --git a/kprog/x86/x86_sim_inline.h b/kprog/x86/x86_sim_inline.h
+index 9fc82196a8..622cd09865 100644
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -230,6 +230,15 @@ struct x86_sim_inline_bindings {
+ #pragma push_macro("X86_SIM_L_SV_TAGWORD")
+ #undef X86_SIM_L_SV_TAGWORD
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_bind->tagw[(K)])
++#if defined(__bpf__) || defined(__BPF__)
++/* Fold known tags; keep unresolved tag reads in their private cells. */
++#pragma push_macro("X86_SIM_L_SV_TAG_GET")
++#undef X86_SIM_L_SV_TAG_GET
++#define X86_SIM_L_SV_TAG_GET(I) \
++    (__builtin_constant_p(X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))) ? \
++     X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I)) : \
++     X86_SIM_L_NIBBLE_GET(*(volatile __u64 *)&X86_SIM_L_SV_TAGWORD((I) >> 4), (I)))
++#endif
+ #else
+ #pragma push_macro("X86_SIM_L_SV_TAG")
+ #undef X86_SIM_L_SV_TAG
+@@ -595,6 +604,9 @@ x86_sim_inline_recover(const struct x86_sim_inline_bindings *__x86_bind,
+ #endif
+ #pragma pop_macro("X86_SIM_L_SV_PTR")
+ #ifdef X86_SIM_STACK_VALUE_WORDS
++#if defined(__bpf__) || defined(__BPF__)
++#pragma pop_macro("X86_SIM_L_SV_TAG_GET")
++#endif
+ #pragma pop_macro("X86_SIM_L_SV_TAGWORD")
+ #else
+ #pragma pop_macro("X86_SIM_L_SV_TAG")

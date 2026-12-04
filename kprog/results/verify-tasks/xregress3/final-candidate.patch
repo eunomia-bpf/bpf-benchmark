@@ -1,0 +1,95 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 228bdabac3..d3ab0c27b3 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -1,4 +1,5 @@
+ # path	open-until (UTC date)	evidence: run path and log line	who
++kprog/verifier_shaping.py	2026-12-04	Authorized xregress3 frame repair: 8630a1ba44 grows post-GGEWu5 and post-q5UtGl; retain unresolved private tag storage across fused native copies and preserve xbig acceptances.	xregress3
+ kprog/x86/packet_bounds_ir.cpp	2026-11-21	Actual archived Cilium12/36/48 freshness-20261119T234440Z/12/freshness.log blocks equivalent packet reloads on kprog_unspecified_input volatile reads and canonical tc_classid72 store; frozen filter.c9886 maps classid into skb.cb. freshness-before-20261119T234555Z/run.log asserts private_choice while both packet reads remain. Preserve private choices/class stores and share only proven equal data values.	PERF 2026-11-19T23:46:50Z
+ # Landed 2026-11-17/18 with hooks skipped (recorded here, closed): kprog/libnativeloader/src/native_loader.cpp, native_loader_data_layout.hpp, kprog/fidelity/, bpfopt/shim/, runner/libs/rejit.py by omp in 8dba0e0bd, 9b94b7c61, 23e75dcf7, 47491721e; evidence in each commit body.
+ vendor/bpf/write_native_manifest.py	2026-11-21	kprog/results/helper-context-query-20261117: control run 200918_730425 binds bpf_perf_event_output/bpf_get_stack in four BCC entries where the eBPF arm runs the _tp/_raw_tp variants (query run 201313_668398); each entry gets kernel_helper_context true	coordinator 2026-11-18T03:52:57Z
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index c04b98b429..0597e45629 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2280,6 +2280,12 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
+         # Other native loops retain their existing scalar loop representation.
+         iterator_bound = x86_copy_iterator_bound(insns, index, back, isa=isa, targets=targets, bound_at=bound_at)
+         copy_function = 'x86_sim_bpf_copy_scalar8' + ('_iter' if iterator_bound is not None else '')
++        tag_storage = [
++            '#pragma unroll',
++            '\t\t\tfor (__u32 __x86_tag_word = 0; __x86_tag_word < X86_SIM_L_SV_TAGWORDS; ++__x86_tag_word)',
++            '\t\t\t\tif (!__builtin_constant_p(X86_SIM_L_SV_TAGWORD(__x86_tag_word)))',
++            '\t\t\t\t\tasm volatile("" : "+m"(X86_SIM_L_SV_TAGWORD(__x86_tag_word)));',
++        ]
+         # Unswitch the existing type dispatch: these bases and tags are invariant.
+         branches[init.addr] = '\n'.join([
+             f'\tX86_SIM_RUN_OP(X86_OP_ALU_REG, {counter[0]}, {counter[0]}, X86_WIDTH_32, X86_ALU_XOR, 0);',
+@@ -2288,8 +2294,10 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
+             f'\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG({source[0]}) == X86_SIM_TAG_SCALAR && '
+             f'X86_SIM_L_REG_TAG({destination[0]}) == X86_SIM_TAG_MAP_VALUE;',
+             '\t\tif (__x86_copy_typed) {',
++            *tag_storage,
+             f'\t\t\t__u64 __x86_copy_result = {copy_function}(X86_SIM_L_READ_REG_PTR({destination[0]}), '
+             f'X86_SIM_L_READ_REG({source[0]}), (__u32)X86_SIM_L_READ_REG({bound[0]}));',
++            *tag_storage,
+             '\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;',
+             '\t\t\t__u64 __x86_copy_byte = __x86_copy_result & 255U;',
+             f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter[0]}, __x86_copy_count, X86_WIDTH_64);',
+@@ -2364,6 +2372,7 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+     """Pass 4: retain proven small native memset counts with a numeric iterator."""
+     bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
+     calls = {}
++    scalar = x86_scalar_facts(insns, isa=isa)
+     for index, i in enumerate(insns):
+         if i.mnemonic != 'call' or i.reloc_symbol != 'memset':
+             continue
+@@ -2376,9 +2385,13 @@ def x86_bounded_fill_calls(insns, *, isa, incoming=()):
+             '\t\tvoid *__fill_destination = X86_SIM_L_READ_REG_PTR(X86_RDI);',
+             '\t\t__u64 __fill_value = X86_SIM_L_READ_REG(X86_RSI);',
+             '\t\t__u32 __fill_count = X86_SIM_L_READ_REG(X86_RDX);',
+-            '\t\tint __fill_index;',
+-            '\t\tbpf_for(__fill_index, 0, __fill_count)',
+-            '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);',
++            *([f'\t\tstatic const __u8 __fill_zero[{max(1, bound)}] = {{0}};',
++               '\t\tif (__fill_count)',
++               '\t\t\tbpf_probe_read_kernel(__fill_destination, __fill_count, __fill_zero);']
++              if scalar(i.addr, 'X86_RSI') == (0, 0) else [
++               '\t\tint __fill_index;',
++               '\t\tbpf_for(__fill_index, 0, __fill_count)',
++               '\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);']),
+             '\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __fill_destination, X86_SIM_TAG_MAP_VALUE);',
+             '\t\tX86_SIM_L_STACK_VALUES_CALL_FRAME();',
+             '\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();',
+@@ -3070,7 +3083,30 @@ class Arm64CallReturnShaping:
+         if op == "bl":
+             if insn.reloc_symbol in {"memcpy", "memset"}:
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")
+-                lines.append(f"\tARM64_SIM_LIBC_{insn.reloc_symbol.upper()}();")
++                if insn.reloc_symbol == "memset":
++                    # The compiler selects this representation only when native
++                    # facts prove a bounded zero fill into map storage. The
++                    # checker still checks the complete destination extent.
++                    lines.extend([
++                        '#if defined(__bpf__) || defined(__BPF__)',
++                        '\t{',
++                        '\t\t__u64 __fill_length = ARM64_SIM_L_READ_REG(ARM64_X2);',
++                        '\t\tint __fill_contract = ARM64_SIM_L_REG_TAG(ARM64_X0) == ARM64_SIM_TAG_MAP_VALUE &&',
++                        '\t\t\t(__u8)ARM64_SIM_L_READ_REG(ARM64_X1) == 0 && __fill_length <= 4096ULL;',
++                        '\t\tif (__builtin_constant_p(__fill_contract) && __fill_contract) {',
++                        '\t\t\tstatic const __u8 __fill_zero[4096] = {0};',
++                        '\t\t\tif (__fill_length)',
++                        '\t\t\t\tbpf_probe_read_kernel(ARM64_SIM_L_READ_REG_PTR(ARM64_X0), __fill_length, __fill_zero);',
++                        '\t\t\tARM64_SIM_L_MEMORY_TAG_TRANSFER((__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X0), ARM64_SIM_TAG_MAP_VALUE, 0, ARM64_SIM_TAG_SCALAR, __fill_length, 0);',
++                        '\t\t\tARM64_SIM_L_HELPER_CLOBBERS();',
++                        '\t\t} else { ARM64_SIM_LIBC_MEMSET(); }',
++                        '\t}',
++                        '#else',
++                        '\tARM64_SIM_LIBC_MEMSET();',
++                        '#endif',
++                    ])
++                else:
++                    lines.append("\tARM64_SIM_LIBC_MEMCPY();")
+                 return
+             if self.isa.is_kfunc_symbol(insn.reloc_symbol):
+                 lines.append(f"\tARM64_SIM_A64_LINK(0x{next_addr:x}ULL);")

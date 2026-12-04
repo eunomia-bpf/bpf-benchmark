@@ -1,0 +1,5 @@
+Incomplete: 8630a1ba44 is the adjacent frame-growth commit; the production fix has not landed. Tracee retained counts stay 4/4 -> 4/4. Last candidate: target pair 2/2 accepted; xbig compatibility pair 1/2 accepted. post-lWi6aF refuses at B1053864 after 8846 processed instructions: verifier bug: backtracking idx -1.
+
+Exact next step: finish local fused-copy tag storage repair in kprog/verifier_shaping.py while preserving constant tag facts, target frames <=512 and both xbig acceptances. Start from README.md, final-candidate.patch, loop-tags/{source.patch,frames.json,comparisons-final.json,vlog.tsv} and /workspaces/kprog-raw/xregress3/loop-tags/gen/. The private binding is in kprog/x86/x86_sim_inline.h. The generation-free MIR reuse preflight remains 600/712 bytes; its records are reuse-preflight.json and reuse-preflight.log.
+
+Worktree saved and removed: /workspaces/kprog-raw/worktrees-saved/kprog-xregress3-20261204T010610Z/. Generation and loads have completed. Pending PIDs and expected finish times: none. Production commits: none.
