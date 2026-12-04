@@ -1,0 +1,24 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index f036794fa5..b2213f2075 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -263,3 +263,4 @@ kprog/verifier_range_shaping.h	2026-12-04	Continuation of the authorized arm64 a
+ kprog/verifier_shaping.py	2026-12-04	Continuation of the authorized arm64 auxiliary-frame task across UTC midnight; /workspaces/kprog-raw/aframe22/aframe26/verdicts-reuse31/arm64_qemu_corpus_19700101_000002_713901-post-bVURI0.log.gz accepts after direct-frame lifetime reuse; named cohort first-verdict records in kprog/results/verify-tasks/aframe31/. Verification representation only.	frame task
+ kprog/verifier_shaping.py	2026-12-04	Current pside task: public __sk_buff layout and equivalent native byte guards; /workspaces/kprog-raw/pside/masked5-verdicts and armhigh2-verdicts accept both Tracee entries on each ISA. Design: faithful ISA representation for the stock checker.	pside
+ kprog/arm64/trusted_specializer.py	2026-12-04	Current pside task: public __sk_buff layout and equivalent native byte guards; /workspaces/kprog-raw/pside/masked5-verdicts and armhigh2-verdicts accept both Tracee entries on each ISA. Design: faithful ISA representation for the stock checker.	pside
++kprog/x86/x86_sim_local_bpf.h	2026-12-04	Authorized xregress5 compiler frame regression; /workspaces/kprog-raw/xregress5/baseline.json and candidate/source.patch; preserve RSP affine arithmetic and mixed-tag type arms.	xregress5
+diff --git a/kprog/x86/x86_sim_local_bpf.h b/kprog/x86/x86_sim_local_bpf.h
+index 0e18945ca7..7a58cf993a 100644
+--- a/kprog/x86/x86_sim_local_bpf.h
++++ b/kprog/x86/x86_sim_local_bpf.h
+@@ -587,8 +587,9 @@ do { \
+     const __u8 __x86_rd_shift = (SRC_SHIFT); \
+     void *__x86_rd_ptr = X86_SIM_L_REG_VALUE(__x86_rd_reg); \
+     __u64 __x86_rd_value = (__u64)(long)__x86_rd_ptr; \
++    /* RSP is an offset; preserve its affine relation to the entry base. */ \
+     if (__x86_rd_reg == X86_RSP) \
+-        X86_SIM_L_STACK_ADD_NATIVE_BASE(__x86_rd_value); \
++        __x86_rd_value += __x86_native_stack_base; \
+     else { \
+         __u8 __x86_rd_tag; \
+         X86_SIM_L_REG_TAG_INTO(__x86_rd_tag, __x86_rd_reg); \
