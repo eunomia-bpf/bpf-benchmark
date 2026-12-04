@@ -21,3 +21,5 @@ The final post-BCcnzN B differs and was claimed and loaded once. The final post-
 Generation base f22ece2fcfc53a4ae35917dde4265af04c3a8f01 plus minimal6/source.patch. Verification tools commit 508fd438b146880fc4b7de0b44b8087745cb7257. Raw generation, contexts, claims, logs, source snapshots and checks: /workspaces/kprog-raw/arange3/minimal6/. The stock arm64 guest ran on spark1 KVM. Both generation jobs and guest drivers finished with exit 0.
 
 Prior unlanded experiments remain in /workspaces/kprog-raw/arange3/pre-arange6.patch and numbered raw directories. Their changes were excluded from the production commit. The arange3 worktree was removed on landing.
+
+The next word-width candidate is generating in a separate arange6 worktree; PID, expected finish, retained patch and first-load procedure are in result.md. Its pending results are excluded from the counts above.
