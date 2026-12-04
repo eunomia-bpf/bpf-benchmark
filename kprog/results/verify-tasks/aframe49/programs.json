@@ -1,0 +1,62 @@
+[
+  {
+    "batch": "batch-001",
+    "request": "post-TNNfTY",
+    "app": "tracee",
+    "source_commit": "8fbc949f3850ab256abc0595092874e79acc5589",
+    "comparison": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "kind": "new-B",
+    "verdict": "refused",
+    "refusing_B": 49053,
+    "stack": "480+0",
+    "processed": 16777217,
+    "B_object": "/workspaces/kprog-raw/aframe48/gen-function/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/aframe48/load-results/batch-001/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+    "verify_tool_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403"
+  },
+  {
+    "batch": "batch-002",
+    "request": "post-TNNfTY",
+    "app": "tracee",
+    "source_commit": "f518e31a60f5e336a119204aa52a44df29892200",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "kind": "new-B",
+    "verdict": "refused",
+    "refusing_B": 54498,
+    "stack": "480+0",
+    "processed": 16777217,
+    "B_object": "/workspaces/kprog-raw/aframe48/gen-exit/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/aframe48/load-results/batch-002/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+    "verify_tool_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403"
+  },
+  {
+    "batch": "batch-003",
+    "request": "post-TNNfTY",
+    "app": "tracee",
+    "source_commit": "45b95e76910cfa2077650677d2800eddc595ea3d",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "kind": "new-B",
+    "verdict": "refused",
+    "refusing_B": 56549,
+    "stack": "480+0",
+    "processed": 16777217,
+    "B_object": "/workspaces/kprog-raw/aframe48/gen-exits/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/aframe48/load-results/batch-003/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+    "verify_tool_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403"
+  },
+  {
+    "batch": "batch-004",
+    "request": "post-TNNfTY",
+    "app": "tracee",
+    "source_commit": "864cc229af2a31f45622c5b6a92414242bb3dd88",
+    "comparison": "same 3e1b164114837afede9d0e30fbd868c2f1552d59e0699518de87fe548c8a721e",
+    "kind": "retained-index",
+    "verdict": "refused",
+    "refusing_B": 56549,
+    "stack": "480+0",
+    "processed": 16777217,
+    "B_object": "/workspaces/kprog-raw/aframe48/gen-disjoint/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/aframe48/load-results/batch-003/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+    "verify_tool_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403"
+  }
+]
