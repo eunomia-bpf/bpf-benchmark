@@ -31,11 +31,23 @@ def retained(d,hit):
    at=json.loads(line);lp=Path(at['verdict_dir'])/(at['key']+'.log.gz')
    if str(lp)==hit['log']:
     origins.append(dict(loader_json=str(lp.with_suffix('').with_suffix('.json')),verifier_log=str(lp),source_commit=at['source_commit'],verify_commit=at['verify_commit'],receipt=str(R),gen_json=str(Path(at['generation_dir'])/at['key']/'gen.json')))
+ if not origins:
+  obj=Path(hit['object']);gp=obj.parent/'gen.json';raw=obj.parent.parent.parent
+  for name in ('verify-commit.txt','verification-commit.txt'):
+   utility=raw/name
+   if not gp.is_file() or not utility.is_file():continue
+   g=json.loads(gp.read_text());u=utility.read_text().strip()
+   if len(u)!=40 or any(c not in '0123456789abcdef' for c in u):continue
+   lp=Path(hit['log']);vp=lp.with_suffix('').with_suffix('.json') if lp.suffix=='.gz' else lp.with_suffix('.json')
+   if not vp.is_file():continue
+   origins.append(dict(loader_json=str(vp),verifier_log=str(lp),source_commit=g['source_commit'],verify_commit=u,receipt=str(raw),gen_json=str(gp)))
+   break
  if not origins:raise RuntimeError('retained hit requires source/utility provenance: '+json.dumps(hit))
+
  origin=origins[0]
  g=json.loads(Path(d['current_gen_json']).read_text())
  # The origin B source remains separate from the current equivalent generated B.
- rec=dict(post=d['post'],key=d['key'],object=str(Path(d['current_gen_json']).parent/'trusted_x86.bpf.o'),gen_json=d['current_gen_json'],loader_json=origin['loader_json'],verifier_log=hit['log'],status=hit['verdict'],verify_commit=origin['verify_commit'],source_commit=g['source_commit'],receipt=str(R),mtime=Path(hit['log']).stat().st_mtime,vindex_origin=hit,loaded_source_commit=origin.get('loaded_source_commit',origin['source_commit']),loaded_gen_json=origin.get('loaded_gen_json',origin['gen_json']))
+ rec=dict(post=d['post'],key=d['key'],object=str(Path(d['current_gen_json']).parent/'trusted_x86.bpf.o'),gen_json=d['current_gen_json'],loader_json=origin['loader_json'],verifier_log=hit['log'],status=hit['verdict'],verify_commit=origin['verify_commit'],source_commit=g['source_commit'],receipt=';'.join(sorted(set(origin['receipt'].split(';')+[str(R)]))),mtime=Path(hit['log']).stat().st_mtime,vindex_origin=hit,loaded_source_commit=origin.get('loaded_source_commit',origin['source_commit']),loaded_gen_json=origin.get('loaded_gen_json',origin['gen_json']))
  append('vindex-retained.jsonl',rec)
 def gate(candidates,reqs):
  selected=[];deferred=[];keys=set()

@@ -24,7 +24,7 @@ for gen in sorted({str(Path(d['current_gen_json']).parent.parent) for d in ready
  if not xs:continue
  stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');req=R/f'load-{stamp}.tsv';out=R/f'verdicts-{stamp}';req.write_text(''.join(reqs[d['post']]+'\n' for d in xs));out.mkdir()
  files=['verify_guest.py','verify_b.cpp','inner_shapes.py','run_guest.sh']
- def hashes():return {f:hashlib.sha256((M/'kprog/verify'/f).read_bytes()).hexdigest() for f in files}
+ def hashes():return dict({f:hashlib.sha256((M/'kprog/verify'/f).read_bytes()).hexdigest() for f in files},verify_b_binary=hashlib.sha256(Path('/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b').read_bytes()).hexdigest())
  utility=subprocess.check_output(['git','-C',str(M),'log','-1','--format=%H','--','kprog/verify'],text=True).strip();before=hashes();rec=dict(verify_commit=utility,before=before,posts=[d['post'] for d in xs],request_file=str(req),verdict_dir=str(out),generation_dir=gen)
  (R/f'load-tools-{stamp}.json').write_text(json.dumps(rec,indent=2))
  with (R/'load-attempts.jsonl').open('a') as f:
