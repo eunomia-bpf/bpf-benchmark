@@ -1,0 +1,44 @@
+[
+  {
+    "command": [
+      "llvm-as-18",
+      "-non-global-value-max-name-size=4096",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.ll",
+      "-o",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.bc"
+    ],
+    "rc": 0,
+    "error": ""
+  },
+  {
+    "command": [
+      "opt-18",
+      "-discard-value-names",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.stripped.bc"
+    ],
+    "rc": 0,
+    "error": ""
+  },
+  {
+    "command": [
+      "llvm-dis-18",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.stripped.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.stripped.ll"
+    ],
+    "rc": 0,
+    "error": ""
+  },
+  {
+    "command": [
+      "llvm-as-18",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.stripped.ll",
+      "-o",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.roundtrip.bc"
+    ],
+    "rc": 0,
+    "error": ""
+  }
+]

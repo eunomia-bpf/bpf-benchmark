@@ -1,0 +1,11 @@
+# Arm64 MIR local value names
+
+Snapshot 2026-12-04T14:08:42.165923+00:00. Production candidate cab3b0c38fec7666242d24a734dd196fc426e71e remains in /var/tmp/kprog-worktrees/kprog-aregen.
+
+Production change: kprog/verifier_shaping.py, four insertions and one deletion. The arm64 MIR reader preserves complete local value names using LLVM's unsigned maximum name size. A captured affected request has 202985 distinct IR value definitions. Two names have lengths 1030 and 1029 and share their first 1024 characters. LLVM's default parser truncation reports a duplicate definition. The same ordered MIR compiles with complete names. The compiler fixture records the corresponding original failure and successful parse. Source P, generated operations, the standard checker and performance paths have zero changes.
+
+The old and new frontend pipelines produce identical frontend bitcode for post-7Jk1zZ (SHA-256 be45d9c3e89a8572ae8660591516b614f7737f58c52805db02c7b533dd7e6c20). This rules out 590469645a's pipeline delta for this request. Its generated C contains zero counted-region iterator markers. The remaining generator-source delta from b135caacbe parent to the captured source is kprog/verifier_range_shaping.h. history.py replays that exact auxiliary representative initializer delta in the compiler preprocessed input, with the original MIR reader settings. Historical replay status: pending. Culprit-associated retained acceptance post-HH7346 comparison status: pending.
+
+Named Tetragon requests: 3/8 generated, 0 accepted, 3 refused, 0 generation errors, 5 pending. Baseline at 06578a7a1207397185d43eee80da6017b4dc69fd has 8 generation errors. The older B refusals remain with their objects and commits. All changed named B are compared with bsame.py and pass through vindex claim/add. Equivalent B/context pairs reuse the existing verdict without another load. Counts cover these eight requests; the coordinator census owns application totals. Verification source: cab3b0c38fec7666242d24a734dd196fc426e71e; each guest archive records binary hashes, kernel identity and archive members.
+
+Raw data, processes and scripts: /workspaces/kprog-raw/aregen/. The original arefresh jobs are left running. No performance run occurred. programs.tsv, counts.tsv, vlog.tsv and evidence.tar.gz preserve the snapshot.

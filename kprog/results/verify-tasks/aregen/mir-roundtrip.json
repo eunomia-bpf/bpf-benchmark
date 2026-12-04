@@ -1,0 +1,49 @@
+[
+  {
+    "command": [
+      "clang-18",
+      "-target",
+      "bpf",
+      "-O2",
+      "-c",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.bc",
+      "-mllvm",
+      "-stop-before=prologepilog",
+      "-o",
+      "/var/tmp/kprog-tmp/aregen/evidence/named.mir"
+    ],
+    "rc": 0,
+    "error": "warning: overriding the module target triple with bpf [-Woverride-module]\n1 warning generated.\n"
+  },
+  {
+    "command": [
+      "llc-18",
+      "-march=bpf",
+      "-start-before=prologepilog",
+      "-filetype=obj",
+      "/var/tmp/kprog-tmp/aregen/evidence/named.mir",
+      "-o",
+      "/var/tmp/kprog-tmp/aregen/evidence/named.o"
+    ],
+    "rc": 0,
+    "error": ""
+  },
+  {
+    "command": [
+      "clang-18",
+      "-target",
+      "bpf",
+      "-O2",
+      "-c",
+      "/var/tmp/kprog-tmp/aregen/evidence/names.bc",
+      "-mllvm",
+      "-stop-before=prologepilog",
+      "-mllvm",
+      "-discard-value-names",
+      "-o",
+      "/var/tmp/kprog-tmp/aregen/evidence/discarded.mir"
+    ],
+    "rc": 1,
+    "error": "clang (LLVM option parsing): Unknown command line argument '-discard-value-names'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--lto-discard-value-names'?\n"
+  }
+]
