@@ -1,0 +1,71 @@
+0xd19: test rcx, rcx
+0xd1c: jns cb5 <trace_tracepoint_probe_register_prio_may_exist+0xcb5>
+0xd1e: xor edx, edx
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xd20: cmp rdx, 0x3f
+0xd24: je d3c <trace_tracepoint_probe_register_prio_may_exist+0xd3c>
+0xd26: movzx esi, BYTE PTR [rcx+rdx*1]
+0xd2a: mov BYTE PTR [rsp+rdx*1+0xd0], sil
+0xd32: inc rdx
+0xd35: test sil, sil
+0xd38: jne d20 <trace_tracepoint_probe_register_prio_may_exist+0xd20>
+0xd3a: jmp d44 <trace_tracepoint_probe_register_prio_may_exist+0xd44>
+0xd3c: mov BYTE PTR [rsp+0x10f], 0x0
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (None, 1), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xd44: mov QWORD PTR [rsp+0xa8], 0x0
+0xd50: mov DWORD PTR [rsp+0x2c], 0x0
+0xd58: lea rdx, [rax+0x4]
+0xd5c: xor ecx, ecx
+0xd5e: test rdx, rdx
+0xd61: jns d65 <trace_tracepoint_probe_register_prio_may_exist+0xd65>
+0xf2c: jns fe5 <trace_tracepoint_probe_register_prio_may_exist+0xfe5>
+0xf32: mov eax, DWORD PTR [rax]
+0xf34: mov DWORD PTR [rdi], eax
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xf36: jmp f4c <trace_tracepoint_probe_register_prio_may_exist+0xf4c>
+0xf38: lea rdx, [rsp+0x5c]
+0xf3d: mov esi, 0x4
+0xf42: call f47 <trace_tracepoint_probe_register_prio_may_exist+0xf47>
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xf47: test rax, rax
+0xf4a: js efc <trace_tracepoint_probe_register_prio_may_exist+0xefc>
+0xf4c: add r15d, 0x5
+0xf50: mov WORD PTR [r14+0x7d8a], r15w
+0xf58: inc BYTE PTR [r14+0x88]
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (None, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xf5f: movzx eax, r15w
+0xf63: cmp eax, 0x7cff
+0xf68: ja 106b <trace_tracepoint_probe_register_prio_may_exist+0x106b>
+0xf6e: mov BYTE PTR [r14+rax*1+0x89], 0x1
+0xf77: movzx eax, WORD PTR [r14+0x7d8a]
+0xf7f: mov WORD PTR [r14+0x7d8e], ax
+0xfdb: mov eax, 0xffffffff
+0xfe0: jmp 1b5 <trace_tracepoint_probe_register_prio_may_exist+0x1b5>
+0xfe5: mov DWORD PTR [rdi], 0x0
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0xfeb: jmp efc <trace_tracepoint_probe_register_prio_may_exist+0xefc>
+0xff0: lea rdx, [rsp+0x30]
+0xff5: mov esi, 0x1000
+0xffa: call fff <trace_tracepoint_probe_register_prio_may_exist+0xfff>
+0xfff: mov rcx, rax
+0x1002: test eax, eax
+0x1015: ja 106b <trace_tracepoint_probe_register_prio_may_exist+0x106b>
+0x1017: mov DWORD PTR [rdx+r14*1+0x8a], eax
+0x101f: add cx, WORD PTR [r14+0x7d8a]
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (None, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x1027: add ecx, 0x5
+0x102a: mov WORD PTR [r14+0x7d8a], cx
+0x1032: inc BYTE PTR [r14+0x88]
+0x1039: jmp 106b <trace_tracepoint_probe_register_prio_may_exist+0x106b>
+0x103b: mov edx, 0x1000
+0x1040: xor esi, esi
+0x123e: je 12b2 <trace_tracepoint_probe_register_prio_may_exist+0x12b2>
+0x1240: lea rax, [rdx+0x1]
+0x1244: movzx esi, BYTE PTR [rcx+rdx*1]
+  pointers {'X86_RSP': (-360, 17), 'X86_RDI': (False, 83), 'X86_R13': (False, 83), 'X86_R14': (False, 65)}
+0x1248: mov BYTE PTR [rdi+rdx*1], sil
+0x124c: mov rdx, rax
+0x124f: test sil, sil
+0x1252: jne 1237 <trace_tracepoint_probe_register_prio_may_exist+0x1237>
+0x1254: jmp 1268 <trace_tracepoint_probe_register_prio_may_exist+0x1268>
+0x1256: lea rdx, [rsp+0xd0]
