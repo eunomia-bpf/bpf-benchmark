@@ -37,7 +37,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
         int __a64_copy_contract = __a64_copy_limit <= 4095ULL && \
             __a64_copy_stag == ARM64_SIM_TAG_SCALAR && __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
         (HANDLED) = 0; \
-        if (__builtin_constant_p(__a64_copy_contract) && __a64_copy_contract) { \
+        if (__a64_copy_contract) { \
             void *__a64_copy_dest; __u64 __a64_copy_source; \
             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
