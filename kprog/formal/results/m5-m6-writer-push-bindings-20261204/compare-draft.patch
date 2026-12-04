@@ -1,0 +1,79 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CompareDispatch.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CompareDispatch.lean
+index 4981b40bc2..3932db60dd 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CompareDispatch.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CompareDispatch.lean
+@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MulDispatch
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64Compare.Dispatch
+ 
+ private structure Pieces where
+@@ -177,6 +179,7 @@ private theorem enter_width_bound (world : CC.CGenv) (widthBlock : CC.Block)
+       CC.Integers.Ptrofs.eq, CC.Integers.Ptrofs.zero, CC.Integers.MI.eq]
+   exact internalRun_of_steps execution.2 execution.1
+ 
++set_option maxHeartbeats 2000000 in
+ set_option hygiene false in
+ private theorem after_width (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+     (k : CC.Cont) (narrow : Bool) (op : le.get Arm64Program._op = some (.Vint (23#32))) :
+@@ -186,26 +189,37 @@ private theorem after_width (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m
+       (.State Arm64Nop.handler branch (continuation k) e (temps le narrow) m) := by
+   cases narrow <;>
+     run_tac do
+-      for _ in [:108] do
+-        Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
+-        Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
+-        Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
+-        Lean.Elab.Tactic.evalTactic (← `(tactic| simp +decide only [CC.doStep, CC.setOpttemp,
+-          widthCont, continuation, widthSet, nopGate, adrpGate, movGate, movkGate, aluGate, shiftGate, mulGate, unaryGate, cnegGate, extrevGate, bitfieldGate, subsGate, addsGate, cmnImmGate, cmnRegGate, cmpGate, nopCondition, adrpTest, adrpCondition, movTest, movCondition, movkCondition, aluTest, aluCondition, shiftTest, shiftCondition, mulTest, mulCondition, unaryTest, unaryCondition, cnegCondition, extrevTest, extrevCondition, bitfieldCondition, subsTest, subsCondition, addsTest, addsCondition, cmnImmCondition, cmnRegCondition, cmpTest, cmpCondition,
+-          Arm64Program.s_kprog_arm64_program_execute_27, Arm64Program.s_kprog_arm64_program_execute_28,
+-          flags, temps, Arm64Nop.resultEnv, Arm64Width.result, Arm64Width.argument,
+-          CC.PTree.gss, CC.PTree.gso, op, CC.doEvalExpr, CC.typeof,
+-          CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+-          CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast,
+-          CC.Cop.castIntInt, CC.Cop.castIntLong, CC.Cop.boolVal, CC.Cop.classifyBool,
+-          CC.typeconv, CC.removeAttributes, CC.tattr, CC.tuchar, CC.tuint, CC.tint, CC.tulong, CC.tbool,
+-          CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+-          CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.repr, CC.Integers.MI.repr,
+-          CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.Integers.Int.unsigned,
+-          CC.Integers.MI.unsigned, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
+-          CC.Integers.MI.one, CC.E0, CC.Eapp, List.nil_append, List.append_nil,
+-          ite_true, ite_false, eq_self, Bool.false_eq_true, Bool.true_eq_false] <;> try rfl))
+-      Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
++      let advance := do
++        for _ in [:18] do
++          Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
++          Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
++          Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
++          Lean.Elab.Tactic.evalTactic (← `(tactic| simp +decide only [CC.doStep, CC.setOpttemp,
++            widthCont, continuation, widthSet, nopGate, adrpGate, movGate, movkGate, aluGate, shiftGate, mulGate, unaryGate, cnegGate, extrevGate, bitfieldGate, subsGate, addsGate, cmnImmGate, cmnRegGate, cmpGate, nopCondition, adrpTest, adrpCondition, movTest, movCondition, movkCondition, aluTest, aluCondition, shiftTest, shiftCondition, mulTest, mulCondition, unaryTest, unaryCondition, cnegCondition, extrevTest, extrevCondition, bitfieldCondition, subsTest, subsCondition, addsTest, addsCondition, cmnImmCondition, cmnRegCondition, cmpTest, cmpCondition,
++            Arm64Program.s_kprog_arm64_program_execute_27, Arm64Program.s_kprog_arm64_program_execute_28,
++            flags, temps, Arm64Nop.resultEnv, Arm64Width.result, Arm64Width.argument,
++            CC.PTree.gss, CC.PTree.gso, op, CC.doEvalExpr, CC.typeof,
++            CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
++            CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast,
++            CC.Cop.castIntInt, CC.Cop.castIntLong, CC.Cop.boolVal, CC.Cop.classifyBool,
++            CC.typeconv, CC.removeAttributes, CC.tattr, CC.tuchar, CC.tuint, CC.tint, CC.tulong, CC.tbool,
++            CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
++            CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.repr, CC.Integers.MI.repr,
++            CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.Integers.Int.unsigned,
++            CC.Integers.MI.unsigned, CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero,
++            CC.Integers.MI.one, CC.E0, CC.Eapp, List.nil_append, List.append_nil,
++            ite_true, ite_false, eq_self, Bool.false_eq_true, Bool.true_eq_false] <;> try rfl))
++        Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
++      for remaining in [90, 72, 54, 36, 18] do
++        Lean.logInfo m!"CMP segment {((108 : Nat) - remaining)} start"
++        let n := Lean.Syntax.mkNumLit (toString remaining)
++        Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.trans (n := 18) (m := $n)))
++        let goals ← Lean.Elab.Tactic.getGoals
++        Lean.Elab.Tactic.setGoals [goals.head!]
++        advance
++        Lean.logInfo m!"CMP segment {((108 : Nat) - remaining)} done"
++        Lean.Elab.Tactic.setGoals goals.tail!
++      advance
+ 
+ /-- Opcode23 reaches the original CMP branch for W and X widths, through the
+ actual width call and every preceding gate. Memory and all other inputs remain arbitrary. -/

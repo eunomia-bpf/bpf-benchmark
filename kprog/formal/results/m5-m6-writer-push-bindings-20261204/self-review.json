@@ -1,0 +1,18 @@
+{
+  "scope": "Twelve proof modules only; production source delta zero.",
+  "diffstat": ".../ClightRefinement/Arm64AddImmediatePointer.lean |  2 ++\n .../ClightRefinement/Arm64AddRegisterPrefix.lean   |  2 ++\n .../Arm64CiliumCallerConfigNextImmediate.lean      |  6 ++---\n .../Arm64CiliumCallerConfigNextRead.lean           |  8 +++----\n .../Arm64CiliumCallerWriterGuard.lean              | 26 +++++++++++-----------\n .../ClightRefinement/Arm64MulOperands.lean         |  2 ++\n .../ClightRefinement/Arm64MulPrefix.lean           |  2 ++\n .../ClightRefinement/Arm64MulProduct.lean          |  2 ++\n .../X86ProducerPushCacheAddress.lean               | 10 ++++-----\n .../X86ProducerPushMetadataSource.lean             |  6 ++---\n .../X86ProducerPushStackSetup.lean                 | 12 +++++-----\n .../X86ProducerPushStorageSource.lean              | 12 +++++-----\n 12 files changed, 50 insertions(+), 40 deletions(-)",
+  "new_admissions": false,
+  "new_complete_obligations": {
+    "O1": 0,
+    "O2": 0,
+    "O4": 0
+  },
+  "focused_checks_pass": true,
+  "remaining_modules": [
+    "Arm64CompareDispatch",
+    "X86ProducerPushExitSource",
+    "X86ProducerPushMetadataClearSource",
+    "Arm64CiliumCallerTables"
+  ],
+  "full_checks_pass": false
+}
