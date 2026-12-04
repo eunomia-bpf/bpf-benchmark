@@ -1,0 +1,17 @@
+Retained B from round6; no new load.
+4625: (05) goto pc+70
+4696: (76) if w9 s>= 0x2 goto pc+31   ; R9=3679
+4728: (67) r9 <<= 32                  ; R9=0xe5f00000000
+4729: (77) r9 >>= 32                  ; R9=3679
+4730: (05) goto pc+7
+4738: (bc) w1 = w4                    ; R1=16324 R4=16324
+4739: (04) w1 += -1                   ; R1=16323
+4740: (57) r1 &= 32767                ; R1=16323
+4741: (bf) r2 = r0                    ; R0=map_value(map=bufs,ks=4,vs=32768) R2=map_value(map=bufs,ks=4,vs=32768)
+4742: (0f) r2 += r1                   ; R1=16323 R2=map_value(map=bufs,ks=4,vs=32768,off=16323)
+4743: (61) r3 = *(u32 *)(r10 -72)     ; R3=19 R10=fp0 fp-72=mmmm19
+4744: (04) w3 += 1
+BPF program is too large. Processed 16777217 insn
+verification time 22322615 usec
+stack depth 344
+processed 16777217 insns (limit 16777216) max_states_per_insn 27 total_states 760439 peak_states 2187 mark_read 0

@@ -1,0 +1,9 @@
+# Continuation
+
+Status: input-chain tracing complete; requested compiler fix incomplete. Production changes=0, new B=0, new loads=0. No reservation, transfer or background process exists, so no PID or expected finish time applies. The clean task worktree copyhelper10 is dropped; receipts are committed separately.
+
+Exact next step: start at kprog/verifier_shaping.py:2241 and kprog/formal/c/VerifierLoopShaping.h:42. Implement a prefix-preserving copy representation, or derive an explicit static source/range certificate from the existing input contract before selecting a wider read. The parent/input chain is now fully retained in post-tOqwks-input-chain.txt; redoing that trace is unnecessary. Any candidate must preserve first-zero stopping, recovered-zero stopping, count, final byte, untouched destination suffix and forward-overlap effects. The numeric qstr length and source address-class test supply none of the missing string-content or fault-prefix facts by themselves. A kernel source-contract argument must establish these facts rather than assume them from a C struct name.
+
+Blocker: no equivalent bulk-helper substitution was established for the inspected scalar-source loop under its current lowering contract. Direct bulk reads and the kernel string helper have the prefix differences recorded in README.md. The existing processing-limit refusal is retained as a complexity observation, not a semantic reason to decline P.
+
+After a sound implementation, generate the affected named requests in a fresh task worktree; compare each B with the most recent retained artifact using bsame.py; use vindex claim/add for genuinely new B/context keys and load each once. Land only on a named-cohort gain without a lost acceptance. Historical accepted B/context observations in round9/indexed-observations.json remain accepted. Counts here retain the historical round9 cohort: arm64 Tracee 2/28, arm64 Tetragon 0/2, x86 Tracee 2/9, x86 Tetragon 0/2.
