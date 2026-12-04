@@ -212,7 +212,8 @@ theorem from_unmaterialize {m supplied : CC.Mem}
       ___a64_stw_index = some (.Vlong (0#64)) :=
     (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.temp_frame le base ___a64_stw_index
       (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans index
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel)).trans index
   obtain ⟨payload,written⟩ := advance header writable
     (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.resultEnv le base) carried
     (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.values le base).1 k
