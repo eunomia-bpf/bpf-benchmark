@@ -1,8 +1,104 @@
-import KProgFormal.ClightRefinement.X86ProducerPushRspSource
+import KProgFormal.ClightRefinement.X86ProducerPushRspStore
+import KProgFormal.ClightRefinement.X86ProducerPushPointerRead
 
 namespace KProgFormal.ClightRefinement.X86ProducerPushExitSource
 open X86ProducerLayout (ge)
 open X86ProducerPushBody (handler)
+
+private structure TailParts where
+  body : CC.Stmt
+  setup : CC.Stmt
+  rest : CC.Stmt
+  first : CC.Stmt
+  second : CC.Stmt
+  third : CC.Stmt
+  index : CC.Expr
+
+private noncomputable def tailParts : TailParts := by
+  run_tac do
+    let shape (e : Lean.Expr) (ctor : Lean.Name) (arity : Nat) := do
+      let n ← Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
+      unless n.isAppOfArity ctor arity do throwError "actual PUSH tail setup changed"
+      pure n
+    let loop ← shape (← Lean.Elab.Term.elabTerm (← `(X86ProducerPushRspSource.stackTail)) none) ``CC.Stmt.Sloop 2
+    let body ← shape loop.getAppArgs[0]! ``CC.Stmt.Ssequence 2
+    let setup ← shape body.getAppArgs[0]! ``CC.Stmt.Ssequence 2
+    let pair ← shape setup.getAppArgs[1]! ``CC.Stmt.Ssequence 2
+    let third ← shape pair.getAppArgs[1]! ``CC.Stmt.Sset 2
+    Lean.Elab.Tactic.closeMainGoal `actual_push_tail_setup
+      (← Lean.Meta.mkAppM ``TailParts.mk #[loop.getAppArgs[0]!, body.getAppArgs[0]!, body.getAppArgs[1]!,
+        setup.getAppArgs[0]!, pair.getAppArgs[0]!, pair.getAppArgs[1]!, third.getAppArgs[1]!])
+
+noncomputable def tailBody : CC.Stmt := tailParts.body
+noncomputable def tailSetup : CC.Stmt := tailParts.setup
+noncomputable def tailRest : CC.Stmt := tailParts.rest
+noncomputable def tailFirst : CC.Stmt := tailParts.first
+noncomputable def tailSecond : CC.Stmt := tailParts.second
+noncomputable def tailThird : CC.Stmt := tailParts.third
+noncomputable def tailIndex : CC.Expr := tailParts.index
+
+theorem tail_source : X86ProducerPushRspSource.stackTail = .Sloop tailBody .Sbreak ∧
+    tailBody = .Ssequence tailSetup tailRest ∧
+    tailSetup = .Ssequence tailFirst (.Ssequence tailSecond tailThird) ∧
+    tailFirst = .Sset X86_program_profile_bpf._t'258 X86ProducerPushRspSource.headerRead ∧
+    tailSecond = .Sset X86_program_profile_bpf._t'259
+      (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'258) ∧
+    tailThird = .Sset X86_program_profile_bpf.___x86_sv_at tailIndex := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+noncomputable def tailFirstTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv :=
+  le.set X86_program_profile_bpf._t'258 (.Vptr cells 0)
+noncomputable def tailReadTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv :=
+  (tailFirstTemps le cells).set X86_program_profile_bpf._t'259 (.Vlong X86ProducerPushRspStore.nextRsp)
+noncomputable def tailTemps (le : CC.TempEnv) (cells : CC.Block) : CC.TempEnv :=
+  (tailReadTemps le cells).set X86_program_profile_bpf.___x86_sv_at (.Vlong (40#64))
+
+/-- The actual three tail assignments preserve the complete current memory. -/
+theorem tail_setup (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (binding cells : CC.Block)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (rsp : CC.Mem.load CC.Mptr memory cells 64 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
+    InternalRun ge 7 (.State handler tailSetup k e le memory)
+      (.State handler .Sskip k e (tailTemps le cells) memory) := by
+  have h1 := X86ProducerPushRspAddress.header_value e le memory binding cells bound header
+  have pointer : (tailFirstTemps le cells).get X86_program_profile_bpf._t'258 = some (.Vptr cells 0) :=
+    CC.PTree.gss _ _ _
+  have h2 := X86ProducerPushPointerRead.scalar e (tailFirstTemps le cells) memory cells _ _ pointer rsp
+  have word : (tailReadTemps le cells).get X86_program_profile_bpf._t'259 =
+      some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
+  have index : CC.doEvalExpr ge e (tailReadTemps le cells) memory tailIndex = some (.Vlong (40#64)) := by
+    simp only [tailIndex, tailParts, CC.doEvalExpr, word]
+    rfl
+  dsimp only [tailFirstTemps, tailReadTemps] at h2 index
+  apply internalRun_of_steps
+  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, tail_source.2.2.1,
+    tail_source.2.2.2.1, tail_source.2.2.2.2.1, tail_source.2.2.2.2.2,
+    h1, h2, index, tailTemps, tailReadTemps, tailFirstTemps, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+/-- The genuine sequence and loop frames enter the actual tail setup. -/
+theorem enter_tail (binding : CC.Block) (k : CC.Cont) (memory current : CC.Mem)
+    (e : CC.Env) (le : CC.TempEnv) :
+    InternalRun ge 3 (.State handler .Sskip (X86ProducerPushRspSource.control binding k memory) e le current)
+      (.State handler tailSetup
+        (.Kseq tailRest (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k memory))) e le current) := by
+  apply internalRun_of_steps
+  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, X86ProducerPushRspSource.control,
+    tail_source.1, tail_source.2.1, CC.E0, CC.Eapp, List.nil_append, true_and]
+
+/-- Execute the original tail entry and setup with the reached current heap. -/
+theorem tail_prefix (binding cells : CC.Block) (k : CC.Cont) (memory current : CC.Mem)
+    (e : CC.Env) (le : CC.TempEnv)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr current binding 0 = some (.Vptr cells 0))
+    (rsp : CC.Mem.load CC.Mptr current cells 64 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :
+    InternalRun ge 11 (.State handler .Sskip (X86ProducerPushRspSource.control binding k memory) e le current)
+      (.State handler tailRest (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k memory))
+        e (tailTemps le cells) current) := by
+  have entered := enter_tail binding k memory current e le
+  have setup := tail_setup e le current
+    (.Kseq tailRest (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k memory)))
+    binding cells bound header rsp
+  exact entered.trans (setup.trans (.step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)))
 
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
@@ -16,7 +112,7 @@ noncomputable def bodies (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : 
     let arguments ← #[`binding,`k,`memory].mapM fun name => do
       let some argument := context.findFromUserName? name | throwError "missing actual PUSH exit argument"
       pure (Lean.mkFVar argument.fvarId)
-    let mut current ← Lean.Meta.mkAppM ``X86ProducerPushRspSource.control arguments
+    let mut current ← Lean.Meta.mkAppM ``X86ProducerPushRspSource.returnControl arguments
     let mut rows : Array Lean.Expr := #[]
     let stop ← Lean.Elab.Term.elabTerm (← `(CC.Stmt.Sbreak)) none
     while true do
@@ -30,7 +126,7 @@ noncomputable def bodies (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : 
       (← Lean.Meta.mkListLit (Lean.mkConst ``CC.Stmt) rows.toList)
 
 theorem source (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
-    X86ProducerPushRspSource.control binding k memory = chain (bodies binding k memory) k := rfl
+    X86ProducerPushRspSource.returnControl binding k memory = chain (bodies binding k memory) k := rfl
 
 theorem finish_loop (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (body : CC.Stmt) (k : CC.Cont) :
     InternalRun ge 2 (.State handler .Sskip (.Kloop1 body .Sbreak k) e le memory)
