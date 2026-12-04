@@ -69,14 +69,16 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
         ARM64_SIM_L_REG_TAG_INTO(__a64_copy_dtag, (DEST)); \
         __u64 __a64_copy_limit = ARM64_SIM_L_READ_REG(BOUND); \
         int __a64_copy_contract = __a64_copy_limit <= 4095ULL && \
-            __a64_copy_stag == ARM64_SIM_TAG_SCALAR && __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
+            (__a64_copy_stag == ARM64_SIM_TAG_SCALAR || \
+             (__a64_copy_stag == ARM64_SIM_TAG_ABI && __a64_sim_abi_kind == ARM64_SIM_ABI_KIND_RAW)) && \
+            __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
         (HANDLED) = 0; \
         ARM64_SIM_L_COPY_READONLY8_INTO(HANDLED, RESULT, __a64_copy_limit, SOURCE, DEST); \
         if (!(HANDLED) && __a64_copy_contract) { \
             void *__a64_copy_dest; __u64 __a64_copy_source; \
             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
-            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, 1); \
+            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR); \
             asm volatile("" : "+r"(RESULT)); \
             (HANDLED) = 1; \
         } \
