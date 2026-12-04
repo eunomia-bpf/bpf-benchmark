@@ -111,55 +111,6 @@ def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
 
 
 
-def x86_context_layout(text, *, kind):
-    """Pass 1: retain the public __sk_buff layout of a cgroup skb entry."""
-    if kind != 'cgroup_skb':
-        return text
-    declarations = [
-        '#undef X86_SIM_L_SKB_READ_DECL',
-        '#define X86_SIM_L_SKB_READ_DECL(BASE, OFF, WIDTH) '
-        '__u64 __x86_sr_value = X86_SIM_L_CTX_FIXED_LOAD('
-        'X86_SIM_L_READ_REG_PTR(BASE), (OFF), (WIDTH));',
-        '#undef X86_SIM_L_SKB_WRITE',
-        '#define X86_SIM_L_SKB_WRITE(BASE, OFF, WIDTH, VALUE) '
-        'X86_SIM_L_STORE_ADDR((__u8 *)X86_SIM_L_READ_REG_PTR(BASE) + '
-        '(OFF), (WIDTH), (VALUE))',
-    ]
-    marker = '#include "' + str(ROOT / 'kprog/x86/x86_sim_inline.h') + '"'
-    text = text.replace(marker, '\n'.join(declarations) + '\n' + marker, 1)
-    return text.replace('X86_SIM_ENTRY_SKB(ctx);',
-        'X86_SIM_ENTRY_SKB(ctx);\n'
-        '\t__x86_sim_helper_abi_base = ctx;\n'
-        '\t__x86_rdi.ptr = ctx;', 1)
-
-
-
-def arm64_context_layout(text, *, kind):
-    """Pass 1: read a cgroup skb entry through its public context layout."""
-    if kind != 'cgroup_skb':
-        return text
-    declarations = [
-        '#undef ARM64_SIM_L_SKB_READ_INTO',
-        '#define ARM64_SIM_L_SKB_READ_INTO(OUTPUT, BASE, OFF, WIDTH) '
-        'do { void *__a64_public; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_public, BASE); '
-        '(OUTPUT) = (WIDTH)==1 ? (__u64)*(volatile const __u8 *)((const __u8 *)__a64_public+(OFF)) : '
-        '(WIDTH)==2 ? (__u64)*(volatile const __u16 *)((const __u8 *)__a64_public+(OFF)) : '
-        '(WIDTH)==4 ? (__u64)*(volatile const __u32 *)((const __u8 *)__a64_public+(OFF)) : '
-        '(__u64)*(volatile const __u64 *)((const __u8 *)__a64_public+(OFF)); } while (0)',
-        '#undef ARM64_SIM_L_SKB_WRITE',
-        '#define ARM64_SIM_L_SKB_WRITE(BASE, OFF, WIDTH, VALUE) '
-        'do { void *__a64_public; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_public, BASE); '
-        'ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_public+(OFF), WIDTH, VALUE); } while (0)',
-    ]
-    marker = '#include "../arm64_sim_local_bpf.h"'
-    text = text.replace(marker, marker + '\n' + '\n'.join(declarations), 1)
-    return text.replace('ARM64_SIM_ENTRY_SKB(ctx);',
-        'ARM64_SIM_ENTRY_SKB(ctx);\n'
-        '\t__a64_sim_helper_abi_base = ctx;\n'
-        '\t__a64_x0.ptr = ctx;', 1)
-
-
-
 def arm64_masked_ranges(text, functions, *, isa):
     """Pass 2: retain a masked unsigned guard through a native UBFIZ."""
     original = text
