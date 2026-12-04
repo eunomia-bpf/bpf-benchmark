@@ -1,0 +1,44 @@
+post-BGQq50
+
+/workspaces/kprog-raw/copyhelper34/generated34/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000014d00 <LBB_END0_2511>:
+; LBB_END0_2511():
+   10656:	b7 07 00 00 00 00 00 00	r7 = 0x0
+   10657:	79 a2 60 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0xa0)
+   10658:	7b 2a 40 ff 00 00 00 00	*(u64 *)(r10 - 0xc0) = r2
+   10659:	65 01 42 00 ff ff ff ff	if r1 s> -0x1 goto +0x42 <LBB_END0_2534>
+
+0000000000014d20 <LBB_END0_2512>:
+; LBB0_2513():
+; /var/tmp/kprog-tmp/copyhelper34/generation/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-25da35e4478a79dfcaa09148766d8caa843fbf6ba461aa64b29057eb7f8e4adb-8otmhkv9/generated/trusted_arm64.bpf.c:22478
+   10660:	61 a1 28 ff 00 00 00 00	r1 = *(u32 *)(r10 - 0xd8)
+   10661:	16 01 09 00 00 00 00 00	if w1 == 0x0 goto +0x9 <LBB_END0_2516>
+
+0000000000014d30 <LBB_END0_2513>:
+; LBB0_2514():
+; /var/tmp/kprog-tmp/copyhelper34/generation/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-25da35e4478a79dfcaa09148766d8caa843fbf6ba461aa64b29057eb7f8e4adb-8otmhkv9/generated/trusted_arm64.bpf.c:22478
+   10662:	61 a1 28 ff 00 00 00 00	r1 = *(u32 *)(r10 - 0xd8)
+
+
+post-H1lcV9
+
+/workspaces/kprog-raw/copyhelper34/generated34/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+000000000001fb70 <LBB_END0_3772>:
+; LBB0_3773():
+; /var/tmp/kprog-tmp/copyhelper34/generation/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-a7446196d14144b330a21de511cb311b1201cd841948bcfa752a8ec5ad4afaf3-vwuduz38/generated/trusted_arm64.bpf.c:29280
+   16238:	61 a1 40 ff 00 00 00 00	r1 = *(u32 *)(r10 - 0xc0)
+   16239:	26 01 05 00 06 00 00 00	if w1 > 0x6 goto +0x5 <LBB_END0_3774>
+
+000000000001fb80 <LBB_END0_3773>:
+; LBB0_3774():
+   16240:	b4 01 00 00 01 00 00 00	w1 = 0x1
+   16241:	61 a4 40 ff 00 00 00 00	r4 = *(u32 *)(r10 - 0xc0)
+   16242:	6c 41 00 00 00 00 00 00	w1 <<= w4
+   16243:	54 01 00 00 6c 00 00 00	w1 &= 0x6c
+   16244:	56 01 0a 00 00 00 00 00	if w1 != 0x0 goto +0xa <LBB_END0_3777>
