@@ -1,0 +1,25 @@
+28197: (1c) w0 -= w6                  ; R0=scalar(smin=umin=smin32=umin32=4100,smax=umax=smax32=umax32=16379,var_off=(0x0; 0x3fff)) R6=scalar(id=1301528,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+28198: (7b) *(u64 *)(r10 -280) = r0   ; R0=scalar(id=1301553,smin=umin=smin32=umin32=4100,smax=umax=smax32=umax32=16379,var_off=(0x0; 0x3fff)) R10=fp0 fp-280=scalar(id=1301553,smin=umin=smin32=umin32=4100,smax=umax=smax32=umax32=16379,var_off=(0x0; 0x3fff))
+28199: (16) if w2 == 0xb goto pc+1    ; R2=6
+28200: (bc) w4 = w5                   ; R4=6 R5=6
+28201: (57) r3 &= 32767               ; R3=scalar(smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16380,var_off=(0x2000; 0x1fff))
+28202: (16) if w4 == 0x0 goto pc+41   ; R4=6
+28203: (16) if w4 == 0xa goto pc+1    ; R4=6
+28204: (56) if w4 != 0x4 goto pc+1    ; R4=6
+28206: (56) if w2 != 0x4 goto pc+37   ; R2=6
+28244: (0f) r1 += r3                  ; R1=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16380,var_off=(0x2000; 0x1fff)) R3=scalar(smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16380,var_off=(0x2000; 0x1fff))
+28245: (b7) r2 = 47                   ; R2=47
+28246: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16380,var_off=(0x2000; 0x1fff)) R2=47
+28247: (79) r1 = *(u64 *)(r10 -304)   ; R1=scalar(id=1301554) R10=fp0 fp-304=scalar(id=1301554)
+28248: (7b) *(u64 *)(r10 -312) = r1   ; R1=scalar(id=1301554) R10=fp0 fp-312=scalar(id=1301554)
+28249: (79) r1 = *(u64 *)(r10 -112)   ; R1=scalar(id=1301555) R10=fp0 fp-112=scalar(id=1301555)
+28250: (7b) *(u64 *)(r10 -160) = r1   ; R1=scalar(id=1301555) R10=fp0 fp-160=scalar(id=1301555)
+28251: (b7) r1 = 0                    ; R1=0
+28252: (7b) *(u64 *)(r10 -112) = r1   ; R1=0 R10=fp0 fp-112=0
+28253: (b7) r6 = 0                    ; R6=0
+28254: (79) r1 = *(u64 *)(r10 -296)
+BPF program is too large. Processed 16777217 insn
+verification time 37294258 usec
+stack depth 312
+processed 16777217 insns (limit 16777216) max_states_per_insn 124 total_states 1515799 peak_states 13578 mark_read 0
+
