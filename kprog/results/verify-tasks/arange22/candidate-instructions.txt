@@ -1,0 +1,45 @@
+; LBB0_4443():
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:51
+   25603:	r8 = *(u32 *)(r0 + 0x0)
+   25604:	if w8 >= w9 goto +0x22 <LBB_END0_4450>
+
+0000000000032028 <LBB_END0_4443>:
+; LBB0_4444():
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:55
+   25605:	r3 = r8
+   25606:	r3 += r7
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:54
+   25607:	*(u8 *)(r10 - 0x9) = 0x0
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:56
+   25608:	if r3 < 0x1000 goto +0x4 <LBB_END0_4445>
+
+0000000000032048 <LBB_END0_4444>:
+; LBB0_4445():
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:56
+   25609:	r1 = 0x0 ll
+   25611:	r1 = *(u64 *)(r1 + 0x0)
+   25612:	if r1 == 0x0 goto +0x6 <LBB_END0_4446>
+
+0000000000032068 <LBB_END0_4445>:
+; LBB_END0_4445():
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:60
+   25613:	r1 = *(u64 *)(r10 - 0x108)
+   25614:	r1 += r8
+   25615:	*(u8 *)(r1 + 0x0) = 0x0
+   25616:	w1 = 0x0
+   25617:	w8 += 0x1
+   25618:	goto +0xc <LBB_END0_4448>
+
+0000000000032098 <LBB_END0_4446>:
+; LBB_END0_4446():
+   25619:	r1 = r10
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:59
+   25620:	r1 += -0x9
+   25621:	r2 = 0x1
+   25622:	call 0x71
+; /var/tmp/kprog-worktrees/kprog-arange22/kprog/arm64/../formal/c/VerifierLoopShaping.h:60
+   25623:	r2 = *(u64 *)(r10 - 0x108)
+   25624:	r2 += r8
+   25625:	r1 = *(u8 *)(r10 - 0x9)
+   25626:	*(u8 *)(r2 + 0x0) = r1
+   25627:	w8 += 0x1

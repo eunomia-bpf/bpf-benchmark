@@ -1,0 +1,37 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index c2699484ba..41e466f06c 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -44,23 +44,26 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     __u64 source, __u64 bound, int scalar_address)
+ {
+     __u32 limit = (__u32)bound & 4095U;
+-    __u32 completed = limit;
+-    __u8 value = 0;
++    __u64 result = 0;
+     int next;
+-    /* The fixed iterator extent contains every native position; the native
+-     * bound still selects the exact prefix before any byte is read or written. */
++    /* Retain the native prefix and publish its result only at a native exit.
++     * A byte from a continuing iteration is dead before the next read. */
+     bpf_for(next, 0, 4095) {
+         __u32 cursor = (__u32)next;
+         if (cursor >= limit) break;
++        __u8 value = 0;
+         __u64 address = source + cursor;
+         if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
+             value = 0;
+         else
+             bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
+         dest->byte[cursor] = value;
+-        if (!value) { completed = cursor + 1U; break; }
++        if (!value || cursor + 1U == limit) {
++            result = ((__u64)(cursor + 1U) << 8) | value;
++            break;
++        }
+     }
+-    return ((__u64)completed << 8) | value;
++    return result;
+ }
+ #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { \

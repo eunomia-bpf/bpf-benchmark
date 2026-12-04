@@ -1,0 +1,7 @@
+# Continuation
+
+Tracee post-DtnFwf remains refused; this step's count is 0/1 -> 0/1. The two distinct B were each loaded once and their observations indexed. No production commit landed. Candidate a17fa9e196 is saved in /workspaces/kprog-raw/worktrees-saved/kprog-arange22-20261204T170902Z; candidate.patch is also in this receipt.
+
+Exact next step: create the next task worktree at then-current master, regenerate only post-DtnFwf, compare against the most recent retained B and consult the verdict index. Continue the copy-state analysis at candidate B25617/B25618 (native block P0x20ec, generated line 23302): inspect the live iterator state and copy result entering the common exit, and choose an equivalent representation that reduces distinct states across successive native path components. Start from candidate-inline.txt, candidate-instructions.txt, candidate-native.txt, native-20ec.txt, predecessor-state.txt, candidate.patch and context.json here; raw B and source are /workspaces/kprog-raw/arange22/gen2/ and /var/tmp/kprog-tmp/arange22/sources2/trusted_arm64.bpf.c. The three earlier accepted cohort requests keep their existing records. Other refused groups remain for continuation after this request.
+
+No P-side semantic refusal is established. The current blocker is the stock checker's 16777216-instruction processing limit. Both generation jobs and Spark loads completed; guest driver rc=0. No background PID, pending reservation or expected finish time remains.

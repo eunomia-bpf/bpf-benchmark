@@ -1,0 +1,13 @@
+# Arm64 scalar-copy exit representation
+
+Named step: post-DtnFwf. Tracee accepted/request count 0/1 before and 0/1 after. Other applications were neither generated nor loaded. Earlier accepted requests retain their records without regeneration or reload.
+
+B at 869e6ae1af was generated from current master, compared against the latest retained B, reserved, and loaded once: refused at B25121; processed 16777217 instructions; stack depth 320; max_states_per_insn 128; total_states 1433080; peak_states 13094. The nearest source operation is P0x1f20, strb w15,[x8,x14]; the stopping instruction is a generated frame load.
+
+Candidate a17fa9e196 publishes the scalar-copy count and byte only at a native exit. Continuing iterations keep their byte local. Its production change is 9 inserted and 6 removed lines in the existing VerifierLoopShaping.h. Design sentence: specialize the faithful interpreter to P and let the stock checker analyze B. Native byte reads, early-zero exit, exact prefix and result are retained. The host differential check passed 49152 cases covering every bound 0..4095, byte/first-zero and recovered-read choices, extent, packed result and read-choice count.
+
+B at a17fa9e196 differs from both the latest retained B and the new baseline B. It was reserved and loaded once: refused at B25618; processed 16777217 instructions; stack depth 320; max_states_per_insn 184; total_states 1378550; peak_states 13065. B25617/25618 belongs to arm64_sim_bpf_copy_scalar8 at VerifierLoopShaping.h:60, inlined at generated line 23302, native block P0x20ec. candidate-inline.txt and native-20ec.txt retain the mapping and native instructions. The predecessor P0x1e44/B24715 incoming state is retained in predecessor-state.txt.
+
+Both observations are in the shared verdict index. Verification-tool commit: 508fd438b146880fc4b7de0b44b8087745cb7257; exact verify-b SHA-256 is in context.json. No semantic refusal in P was proved. No production change landed because the named request remained refused. The candidate commit and patch are saved at /workspaces/kprog-raw/worktrees-saved/kprog-arange22-20261204T170902Z.
+
+The initial baseline invocation stopped before verify-b execution because the transferred executable lacked its file mode; correcting that mode produced the single baseline load. The candidate queue initially observed its transfer before completion; restarting this task's guest after completion produced the single candidate load. Both retained verdicts and full compressed logs are preserved. Guest driver exited 0 after the finish signal. Generation, loads and index additions are complete; no task job or claim remains. P, the standard checker and performance workloads have zero changes. No performance run occurred.
