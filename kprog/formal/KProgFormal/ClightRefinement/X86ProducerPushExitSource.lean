@@ -848,6 +848,89 @@ theorem tail_scalar_to_slot (layout : X86RegisterReadValue.Layout ge)
   have skipped := tail_skip_pointer_slots (allocation frame).1 (tailPointerTemps chosenLe cells word) memory control indexChosen
   exact ((first.trans toPointer).trans select).trans skipped
 
+/-- The original slot-5 condition and both store loops reach their post-store heap. -/
+theorem tail_slot_five_execute (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (k : CC.Cont) (binding pointerBlock tagBlock : CC.Block)
+    (offset : CC.Integers.Ptrofs) (word : BitVec 64)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (pointer : CC.Mem.load CC.Mptr memory binding 56 = some (.Vptr pointerBlock offset))
+    (payload : le.get X86_program_profile_bpf.___x86_sv_pointer = some (.Vlong word))
+    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
+    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock
+      (CC.Integers.Ptrofs.unsigned offset) .Writable = true)
+    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock 0))
+    (zero : CC.Mem.load .Mint64 memory tagBlock 0 = some (.Vlong 0))
+    (tag : le.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)))
+    (tagWritable : CC.Mem.validAccess memory .Mint64 tagBlock 0 .Writable = true)
+    (index : le.get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64)))
+    (notBinding : binding ≠ pointerBlock) (different : tagBlock ≠ pointerBlock) :
+    ∃ middle after,
+      CC.Mem.store .Mint64 memory pointerBlock (CC.Integers.Ptrofs.unsigned offset)
+        (.Vlong word) = some middle ∧
+      CC.Mem.store .Mint64 middle tagBlock 0 (.Vlong tailTagWord) = some after ∧
+      CC.Star (CC.Step2 ge)
+        (.State handler tailSlotFive k e le memory) CC.E0
+        (.State handler .Sskip k e
+          ((tailTagTemps (((le.set X86_program_profile_bpf._t'236 (.Vptr pointerBlock offset)).set
+            X86_program_profile_bpf._t'235 (.Vptr tagBlock 0)).set
+            X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0))).set
+            X86_program_profile_bpf._t'234 (.Vptr tagBlock 0)) after) ∧
+      after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+  let le' := le.set X86_program_profile_bpf._t'236 (.Vptr pointerBlock offset)
+  let tagBody := X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68
+  let loopBody := CC.Stmt.Sifthenelse (tailSlotCondition 5)
+    (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67 (.Sloop tagBody .Sbreak)) .Sskip
+  let outer := CC.Cont.Kloop1 loopBody .Sbreak k
+  have test : CC.doEvalExpr ge e le memory (tailSlotCondition 5) = some (.Vint 1) := by
+    simp only [tailSlotCondition, CC.doEvalExpr, index]
+    rfl
+  obtain ⟨middle, pointerStored, pointerRun, pointerRead⟩ :=
+    tail_pointer_write_execute e le memory (.Kseq (.Sloop tagBody .Sbreak) outer) binding pointerBlock offset word
+      bound pointer payload nonvolatile pointerWritable
+  have header' := (CC.Mem.load_store_other pointerStored CC.Mptr binding 64 (.inl notBinding)).trans header
+  have zero' := (CC.Mem.load_store_other pointerStored .Mint64 tagBlock 0 (.inl different)).trans zero
+  have bound' : le'.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+    simpa +decide only [le', CC.PTree.gso] using bound
+  have tag' : le'.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)) := by
+    simpa +decide only [le', CC.PTree.gso] using tag
+  have writable' := (CC.Mem.validAccess_store_eq pointerStored .Mint64 tagBlock 0 .Writable).trans tagWritable
+  obtain ⟨after, tagStored, tagRun⟩ := tail_tag_body_execute e le' middle (.Kloop1 tagBody .Sbreak outer) binding tagBlock
+    bound' header' zero' tag' writable'
+  have enter : InternalRun ge 3
+      (.State handler tailSlotFive k e le memory)
+      (.State handler X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67
+        (.Kseq (.Sloop tagBody .Sbreak) outer) e le memory) := by
+    have source : tailSlotFive = .Sloop loopBody .Sbreak := rfl
+    rw [source]
+    refine .step trivial (CC.doStep_sound ge _ _ _ rfl) ?_
+    refine .step (mid := .State handler (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67
+      (.Sloop tagBody .Sbreak)) outer e le memory) trivial (CC.doStep_sound ge _ _ _ ?_) ?_
+    · simp only [CC.doStep, loopBody]
+      rw [test]
+      rfl
+    exact .step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)
+  have next : InternalRun ge 2
+      (.State handler .Sskip (.Kseq (.Sloop tagBody .Sbreak) outer) e le' middle)
+      (.State handler tagBody (.Kloop1 tagBody .Sbreak outer) e le' middle) := by
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, CC.E0, CC.Eapp, List.nil_append, true_and]
+  have finish : InternalRun ge 4
+      (.State handler .Sskip (.Kloop1 tagBody .Sbreak outer) e
+        ((tailTagTemps ((le'.set X86_program_profile_bpf._t'235 (.Vptr tagBlock 0)).set
+          X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0))).set
+            X86_program_profile_bpf._t'234 (.Vptr tagBlock 0)) after)
+      (.State handler .Sskip k e
+        ((tailTagTemps ((le'.set X86_program_profile_bpf._t'235 (.Vptr tagBlock 0)).set
+          X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0))).set
+            X86_program_profile_bpf._t'234 (.Vptr tagBlock 0)) after) := by
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, outer,
+      CC.E0, CC.Eapp, List.nil_append, true_and]
+  exact ⟨middle, after, pointerStored, tagStored,
+    star_trans (star_trans enter.sound pointerRun) (star_trans next.sound (star_trans tagRun.sound finish.sound)),
+    (CC.Mem.store_access tagStored).trans (CC.Mem.store_access pointerStored),
+    (CC.Mem.store_nextblock tagStored).trans (CC.Mem.store_nextblock pointerStored)⟩
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
