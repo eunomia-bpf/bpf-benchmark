@@ -1,0 +1,376 @@
+{
+  "task": "xdivscalar2",
+  "investigation_base": "35f6eecb02f3b9e3a9ed20e59a294ee621289a01",
+  "read_at_utc": "2026-12-04T18:13:45.840884+00:00",
+  "source_pins": {
+    "vendor/linux-framework": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+    "vendor/repos/cilium": "1b721c2964e7799cab3e18c38066905ea240fa34",
+    "vendor/repos/opentelemetry-ebpf-profiler": "2689a430a04318cb69f79f76adcba10dd40bb218"
+  },
+  "sources": [
+    {
+      "path": "vendor/linux-framework/kernel/bpf/hashtab.c",
+      "sha256": "dc977a5295b65f1c457127d09344343bb1fe7ab4264c3f0610e64b39ea5a9fc4",
+      "line_ranges": [
+        [
+          1073,
+          1100
+        ],
+        [
+          1138,
+          1146
+        ],
+        [
+          1237,
+          1261
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "sha256": "df4d48544144fe49d94cb42067fda80ddd3fc90916a2ee4eadf64d68a5b574cf",
+      "line_ranges": [
+        [
+          990,
+          1000
+        ],
+        [
+          1774,
+          1805
+        ]
+      ]
+    },
+    {
+      "path": "vendor/bpf/cilium/bpf/lib/lb.h",
+      "sha256": "d73e0af5251087a4dd29ffd3870649e6579ad25b5b3dd65059e235eff0567d0b",
+      "line_ranges": [
+        [
+          75,
+          106
+        ],
+        [
+          275,
+          282
+        ],
+        [
+          1884,
+          1903
+        ]
+      ]
+    },
+    {
+      "path": "vendor/repos/cilium/pkg/loadbalancer/reconciler/bpf_reconciler.go",
+      "sha256": "636cec8dd76cdd72d6bb7feb480ebbb1afa4cb622c22e4f1eb8099b1f237be0e",
+      "line_ranges": [
+        [
+          883,
+          891
+        ],
+        [
+          974,
+          1003
+        ],
+        [
+          1060,
+          1066
+        ],
+        [
+          1162,
+          1175
+        ],
+        [
+          1183,
+          1202
+        ]
+      ]
+    },
+    {
+      "path": "vendor/repos/cilium/pkg/loadbalancer/maps/types.go",
+      "sha256": "8e6098e6665b252059095e55007b4939fb5809214a4d2a78f943de4287d2c654",
+      "line_ranges": [
+        [
+          194,
+          210
+        ],
+        [
+          219,
+          224
+        ]
+      ]
+    },
+    {
+      "path": "vendor/repos/cilium/pkg/loadbalancer/maps/lbmaps.go",
+      "sha256": "d2a70d520efce1fd5b3786ce660c118e5b558a06fcc8bfb84fa6d1f00e0f7d49",
+      "line_ranges": [
+        [
+          565,
+          574
+        ]
+      ]
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c",
+      "sha256": "f3f69d90179da916713e25a4860b0b3eb7b969bcaa20d15d4356ce075f304555",
+      "line_ranges": [
+        [
+          8,
+          15
+        ],
+        [
+          55,
+          74
+        ],
+        [
+          124,
+          138
+        ],
+        [
+          168,
+          198
+        ],
+        [
+          210,
+          224
+        ],
+        [
+          233,
+          247
+        ]
+      ]
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/types.h",
+      "sha256": "6a39f6fb9571cccf7a97275f14a4c506d1a32c0865c398eaa90976a8baf3470f",
+      "line_ranges": [
+        [
+          462,
+          494
+        ]
+      ]
+    },
+    {
+      "path": "vendor/repos/opentelemetry-ebpf-profiler/interpreter/ruby/ruby.go",
+      "sha256": "729ff132a17d7363e95bee623436d61e3762187dd6d28be2c6c4baf7eacdd38f",
+      "line_ranges": [
+        [
+          209,
+          222
+        ],
+        [
+          960,
+          970
+        ]
+      ]
+    },
+    {
+      "path": "vendor/repos/opentelemetry-ebpf-profiler/processmanager/ebpf/ebpf.go",
+      "sha256": "16f0ef053d8768d65440eed0adf74a37a0f66016d3f59be139490bfd7914044f",
+      "line_ranges": [
+        [
+          165,
+          184
+        ]
+      ]
+    }
+  ],
+  "compiled_sources_match_writer_revisions": [
+    {
+      "compiled_source": "vendor/bpf/cilium/bpf/lib/lb.h",
+      "writer_tree_source": "vendor/repos/cilium/bpf/lib/lb.h",
+      "equal": true
+    },
+    {
+      "compiled_source": "vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c",
+      "writer_tree_source": "vendor/repos/opentelemetry-ebpf-profiler/support/ebpf/ruby_tracer.ebpf.c",
+      "equal": true
+    },
+    {
+      "compiled_source": "vendor/bpf/otel/support/ebpf/types.h",
+      "writer_tree_source": "vendor/repos/opentelemetry-ebpf-profiler/support/ebpf/types.h",
+      "equal": true
+    }
+  ],
+  "maps": [
+    {
+      "request": "post-PuYq2a",
+      "metadata": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709/details/shim-logs/kprog-verdicts/post-PuYq2a/metadata.json",
+      "map": [
+        {
+          "name": "cilium_lb4_services_v2",
+          "map_type": 1,
+          "key_size": 12,
+          "value_size": 12,
+          "max_entries": 65536,
+          "map_flags": 128,
+          "value_offset": null
+        }
+      ]
+    },
+    {
+      "request": "post-a8QccF",
+      "metadata": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709/details/shim-logs/kprog-verdicts/post-a8QccF/metadata.json",
+      "map": [
+        {
+          "name": "cilium_lb4_services_v2",
+          "map_type": 1,
+          "key_size": 12,
+          "value_size": 12,
+          "max_entries": 65536,
+          "map_flags": 128,
+          "value_offset": null
+        }
+      ]
+    },
+    {
+      "request": "post-e5xyPj",
+      "metadata": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709/details/shim-logs/kprog-verdicts/post-e5xyPj/metadata.json",
+      "map": [
+        {
+          "name": "cilium_lb4_services_v2",
+          "map_type": 1,
+          "key_size": 12,
+          "value_size": 12,
+          "max_entries": 65536,
+          "map_flags": 128,
+          "value_offset": null
+        }
+      ]
+    },
+    {
+      "request": "post-jh6Quu",
+      "metadata": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709/details/shim-logs/kprog-verdicts/post-jh6Quu/metadata.json",
+      "map": [
+        {
+          "name": "cilium_lb4_services_v2",
+          "map_type": 1,
+          "key_size": 12,
+          "value_size": 12,
+          "max_entries": 65536,
+          "map_flags": 128,
+          "value_offset": null
+        }
+      ]
+    },
+    {
+      "request": "post-m1VTfF",
+      "metadata": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_172035_497709/details/shim-logs/kprog-verdicts/post-m1VTfF/metadata.json",
+      "map": [
+        {
+          "name": "cilium_lb4_services_v2",
+          "map_type": 1,
+          "key_size": 12,
+          "value_size": 12,
+          "max_entries": 65536,
+          "map_flags": 128,
+          "value_offset": null
+        }
+      ]
+    },
+    {
+      "request": "post-Odott1",
+      "metadata": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143228_292165/details/shim-logs/kprog-verdicts/post-Odott1/metadata.json",
+      "map": [
+        {
+          "name": "ruby_procs",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 40,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "request": "post-PuYq2a",
+      "app": "cilium",
+      "B": "/workspaces/kprog-raw/xdivscalar1/gen/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xdivscalar1/contexts/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a.json",
+      "source_commit": "18ea42918c0aed5e7ce8c59f1efaedb76e5c13ac",
+      "comparison": "same 540535f4ff160d287ac51fb1917d7cc1c851cef320bde7cc133f82246fa7c4ca",
+      "retained_verdict": "refused",
+      "retained_log": "/workspaces/kprog-raw/xcensus19/verdicts-20261204T075520Z/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a.log.gz",
+      "retained_index_key": "7ef76fb7a2bf927103c50523cb8a4851aff78ac2fe664b9f202ff61e6a32d3cb",
+      "retained_B": "/workspaces/kprog-raw/xcensus19/gen/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a/trusted_x86.bpf.o",
+      "retained_task": "xcensus19",
+      "cause": "mutable_preallocated_hash_value"
+    },
+    {
+      "request": "post-a8QccF",
+      "app": "cilium",
+      "B": "/workspaces/kprog-raw/xdivscalar1/gen/x86_kvm_corpus_20261201_172035_497709-post-a8QccF/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xdivscalar1/contexts/x86_kvm_corpus_20261201_172035_497709-post-a8QccF.json",
+      "source_commit": "18ea42918c0aed5e7ce8c59f1efaedb76e5c13ac",
+      "comparison": "different: rel .relclassifier sec classifier",
+      "retained_verdict": "refused",
+      "retained_log": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall17/rotate/verdicts/x86_kvm_corpus_20261201_172035_497709-post-a8QccF.log.gz",
+      "retained_index_key": "a297c8eada077688b646c27898e4382dc806f437428e618be205e5c501006d23",
+      "retained_B": "/workspaces/kprog-raw/verify-fix-small-20261202/vfsmall17/rotate/gen/x86_kvm_corpus_20261201_172035_497709-post-a8QccF/trusted_x86.bpf.o",
+      "retained_task": "vindex2",
+      "cause": "mutable_preallocated_hash_value"
+    },
+    {
+      "request": "post-e5xyPj",
+      "app": "cilium",
+      "B": "/workspaces/kprog-raw/xdivscalar1/gen/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xdivscalar1/contexts/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj.json",
+      "source_commit": "18ea42918c0aed5e7ce8c59f1efaedb76e5c13ac",
+      "comparison": "same 825433a6a33ccee89d2337fbeb5ec32bff31356ebeb6420d777ded500743981d",
+      "retained_verdict": "refused",
+      "retained_log": "/workspaces/kprog-raw/xcensus19/verdicts-20261204T075520Z/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj.log.gz",
+      "retained_index_key": "40d13f0317059e7ce5b4d32c8f16714c6e2c3cf7e1cb527662b49b7b18830f50",
+      "retained_B": "/workspaces/kprog-raw/xcensus19/gen/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj/trusted_x86.bpf.o",
+      "retained_task": "xcensus19",
+      "cause": "mutable_preallocated_hash_value"
+    },
+    {
+      "request": "post-jh6Quu",
+      "app": "cilium",
+      "B": "/workspaces/kprog-raw/xdivscalar1/gen/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xdivscalar1/contexts/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu.json",
+      "source_commit": "18ea42918c0aed5e7ce8c59f1efaedb76e5c13ac",
+      "comparison": "same 540535f4ff160d287ac51fb1917d7cc1c851cef320bde7cc133f82246fa7c4ca",
+      "retained_verdict": "refused",
+      "retained_log": "/workspaces/kprog-raw/xcensus19/verdicts-20261204T075520Z/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu.log.gz",
+      "retained_index_key": "de0fdb0690430eafd6850bb742507f3712f3a2f009f2aba4a54cdbc6bd48a093",
+      "retained_B": "/workspaces/kprog-raw/xcensus19/gen/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu/trusted_x86.bpf.o",
+      "retained_task": "xcensus19",
+      "cause": "mutable_preallocated_hash_value"
+    },
+    {
+      "request": "post-m1VTfF",
+      "app": "cilium",
+      "B": "/workspaces/kprog-raw/xdivscalar1/gen/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xdivscalar1/contexts/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF.json",
+      "source_commit": "18ea42918c0aed5e7ce8c59f1efaedb76e5c13ac",
+      "comparison": "same 825433a6a33ccee89d2337fbeb5ec32bff31356ebeb6420d777ded500743981d",
+      "retained_verdict": "refused",
+      "retained_log": "/workspaces/kprog-raw/xcensus19/verdicts-20261204T075520Z/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF.log.gz",
+      "retained_index_key": "8cdd10104079503af8c0f5c0d63642c90aa9f1b03943b138411b4068784511bd",
+      "retained_B": "/workspaces/kprog-raw/xcensus19/gen/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF/trusted_x86.bpf.o",
+      "retained_task": "xcensus19",
+      "cause": "mutable_preallocated_hash_value"
+    },
+    {
+      "request": "post-Odott1",
+      "app": "otel",
+      "B": "/workspaces/kprog-raw/xdivscalar1/gen/x86_kvm_corpus_20261201_143228_292165-post-Odott1/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xdivscalar1/contexts/x86_kvm_corpus_20261201_143228_292165-post-Odott1.json",
+      "source_commit": "18ea42918c0aed5e7ce8c59f1efaedb76e5c13ac",
+      "comparison": "same 2916920066170f5d9f3ab26a4b3ee92ae1fa1d756f7d31c73d76b57d2fb5e67d",
+      "retained_verdict": "refused",
+      "retained_log": "/workspaces/kprog-raw/xcensus19/verdicts-20261204T075520Z/x86_kvm_corpus_20261201_143228_292165-post-Odott1.log.gz",
+      "retained_index_key": "74dff88784e9f213108057b4bb40d1846a47bc2f069ebd67c11debb755780feb",
+      "retained_B": "/workspaces/kprog-raw/xcensus19/gen/x86_kvm_corpus_20261201_143228_292165-post-Odott1/trusted_x86.bpf.o",
+      "retained_task": "xcensus19",
+      "cause": "divisor_nonzero_not_in_static_map_contract"
+    }
+  ],
+  "new_generations": 0,
+  "new_loads": 0,
+  "production_lines": 0,
+  "test_lines": 0,
+  "evidence_kind": "source-derived contract histories; no runtime fault execution"
+}

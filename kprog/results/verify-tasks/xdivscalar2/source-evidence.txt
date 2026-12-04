@@ -1,0 +1,513 @@
+Source excerpts read during xdivscalar2. SHA-256 and source revisions: records.json.
+
+vendor/linux-framework/kernel/bpf/hashtab.c:1073-1100
+1073: static struct htab_elem *alloc_htab_elem(struct bpf_htab *htab, void *key,
+1074: 					 void *value, u32 key_size, u32 hash,
+1075: 					 bool percpu, bool onallcpus,
+1076: 					 struct htab_elem *old_elem, u64 map_flags)
+1077: {
+1078: 	u32 size = htab->map.value_size;
+1079: 	bool prealloc = htab_is_prealloc(htab);
+1080: 	struct htab_elem *l_new, **pl_new;
+1081: 	void __percpu *pptr;
+1082: 
+1083: 	if (prealloc) {
+1084: 		if (old_elem) {
+1085: 			/* if we're updating the existing element,
+1086: 			 * use per-cpu extra elems to avoid freelist_pop/push
+1087: 			 */
+1088: 			pl_new = this_cpu_ptr(htab->extra_elems);
+1089: 			l_new = *pl_new;
+1090: 			*pl_new = old_elem;
+1091: 		} else {
+1092: 			struct pcpu_freelist_node *l;
+1093: 
+1094: 			l = __pcpu_freelist_pop(&htab->freelist);
+1095: 			if (!l)
+1096: 				return ERR_PTR(-E2BIG);
+1097: 			l_new = container_of(l, struct htab_elem, fnode);
+1098: 			bpf_map_inc_elem_count(&htab->map);
+1099: 		}
+1100: 	} else {
+
+vendor/linux-framework/kernel/bpf/hashtab.c:1138-1146
+1138: 	} else if (fd_htab_map_needs_adjust(htab)) {
+1139: 		size = round_up(size, 8);
+1140: 		memcpy(htab_elem_value(l_new, key_size), value, size);
+1141: 	} else {
+1142: 		copy_map_value(&htab->map, htab_elem_value(l_new, key_size), value);
+1143: 	}
+1144: 
+1145: 	l_new->hash = hash;
+1146: 	return l_new;
+
+vendor/linux-framework/kernel/bpf/hashtab.c:1237-1261
+1237: 	l_new = alloc_htab_elem(htab, key, value, key_size, hash, false, false,
+1238: 				l_old, map_flags);
+1239: 	if (IS_ERR(l_new)) {
+1240: 		/* all pre-allocated elements are in use or memory exhausted */
+1241: 		ret = PTR_ERR(l_new);
+1242: 		goto err;
+1243: 	}
+1244: 
+1245: 	/* add new element to the head of the list, so that
+1246: 	 * concurrent search will find it before old elem
+1247: 	 */
+1248: 	hlist_nulls_add_head_rcu(&l_new->hash_node, head);
+1249: 	if (l_old) {
+1250: 		hlist_nulls_del_rcu(&l_old->hash_node);
+1251: 
+1252: 		/* l_old has already been stashed in htab->extra_elems, free
+1253: 		 * its special fields before it is available for reuse.
+1254: 		 */
+1255: 		if (htab_is_prealloc(htab))
+1256: 			check_and_free_fields(htab, l_old);
+1257: 	}
+1258: 	htab_unlock_bucket(b, flags);
+1259: 	if (l_old && !htab_is_prealloc(htab))
+1260: 		free_htab_elem(htab, l_old);
+1261: 	return 0;
+
+vendor/linux-framework/kernel/bpf/syscall.c:990-1000
+990: static fmode_t map_get_sys_perms(struct bpf_map *map, struct fd f)
+991: {
+992: 	fmode_t mode = fd_file(f)->f_mode;
+993: 
+994: 	/* Our file permissions may have been overridden by global
+995: 	 * map permissions facing syscall side.
+996: 	 */
+997: 	if (READ_ONCE(map->frozen))
+998: 		mode &= ~FMODE_CAN_WRITE;
+999: 	return mode;
+1000: }
+
+vendor/linux-framework/kernel/bpf/syscall.c:1774-1805
+1774: static int map_update_elem(union bpf_attr *attr, bpfptr_t uattr)
+1775: {
+1776: 	bpfptr_t ukey = make_bpfptr(attr->key, uattr.is_kernel);
+1777: 	bpfptr_t uvalue = make_bpfptr(attr->value, uattr.is_kernel);
+1778: 	struct bpf_map *map;
+1779: 	void *key, *value;
+1780: 	u32 value_size;
+1781: 	int err;
+1782: 
+1783: 	if (CHECK_ATTR(BPF_MAP_UPDATE_ELEM))
+1784: 		return -EINVAL;
+1785: 
+1786: 	CLASS(fd, f)(attr->map_fd);
+1787: 	map = __bpf_map_get(f);
+1788: 	if (IS_ERR(map))
+1789: 		return PTR_ERR(map);
+1790: 	bpf_map_write_active_inc(map);
+1791: 	if (!(map_get_sys_perms(map, f) & FMODE_CAN_WRITE)) {
+1792: 		err = -EPERM;
+1793: 		goto err_put;
+1794: 	}
+1795: 
+1796: 	err = bpf_map_check_op_flags(map, attr->flags, ~0);
+1797: 	if (err)
+1798: 		goto err_put;
+1799: 
+1800: 	key = ___bpf_copy_key(ukey, map->key_size);
+1801: 	if (IS_ERR(key)) {
+1802: 		err = PTR_ERR(key);
+1803: 		goto err_put;
+1804: 	}
+1805: 
+
+vendor/bpf/cilium/bpf/lib/lb.h:75-106
+75: struct lb4_service {
+76: 	union {
+77: 		/* Non-master entry: backend ID in lb4_backends */
+78: 		__u32 backend_id;
+79: 		/* For master entry:
+80: 		 * - Upper  8 bits: load balancer algorithm,
+81: 		 *                  values:
+82: 		 *                     1 - random
+83: 		 *                     2 - maglev
+84: 		 * - Lower 24 bits: timeout in seconds
+85: 		 * Note: We don't use bitfield here given storage is
+86: 		 * compiler implementation dependent and the map needs
+87: 		 * to be populated from Go.
+88: 		 */
+89: 		__u32 affinity_timeout;
+90: 		/* For master entry: proxy port in host byte order,
+91: 		 * only when flags2 & SVC_FLAG_L7_LOADBALANCER is set.
+92: 		 */
+93: 		__u32 l7_lb_proxy_port;
+94: 	};
+95: 	/* For the service frontend, count denotes number of service backend
+96: 	 * slots (otherwise zero).
+97: 	 */
+98: 	__u16 count;
+99: 	__u16 rev_nat_index;	/* Reverse NAT ID in lb4_reverse_nat */
+100: 	__u8 flags;
+101: 	__u8 flags2;
+102: 	/* For the service frontend, qcount denotes number of service backend
+103: 	 * slots under quarantine (otherwise zero).
+104: 	 */
+105: 	__u16 qcount;
+106: };
+
+vendor/bpf/cilium/bpf/lib/lb.h:275-282
+275: struct {
+276: 	__uint(type, BPF_MAP_TYPE_HASH);
+277: 	__type(key, struct lb4_key);
+278: 	__type(value, struct lb4_service);
+279: 	__uint(pinning, LIBBPF_PIN_BY_NAME);
+280: 	__uint(max_entries, CILIUM_LB_SERVICE_MAP_MAX_ENTRIES);
+281: 	__uint(map_flags, CONDITIONAL_PREALLOC | BPF_F_RDONLY_PROG_COND);
+282: } cilium_lb4_services_v2 __section_maps_btf;
+
+vendor/bpf/cilium/bpf/lib/lb.h:1884-1903
+1884: 	cilium_dbg_lb(ctx, DBG_LB4_LOOKUP_BACKEND_SLOT_V2_FAIL,
+1885: 		      key->backend_slot, key->dport);
+1886: 	return NULL;
+1887: }
+1888: 
+1889: #if defined(LB_SELECTION_PER_SERVICE) || LB_SELECTION == LB_SELECTION_RANDOM
+1890: static __always_inline __u32
+1891: lb4_select_backend_id_random(struct __ctx_buff *ctx,
+1892: 			     struct lb4_key *key,
+1893: 			     const struct ipv4_ct_tuple *tuple __maybe_unused,
+1894: 			     const struct lb4_service *svc)
+1895: {
+1896: 	/* Backend slot 0 is always reserved for the service frontend. */
+1897: 	__u16 slot = (get_prandom_u32() % svc->count) + 1;
+1898: 	const struct lb4_service *be = lb4_lookup_backend_slot(ctx, key, slot);
+1899: 
+1900: 	return be ? be->backend_id : 0;
+1901: }
+1902: #endif /* LB_SELECTION_PER_SERVICE || LB_SELECTION == LB_SELECTION_RANDOM */
+1903: 
+
+vendor/repos/cilium/pkg/loadbalancer/reconciler/bpf_reconciler.go:883-891
+883: 		if err := ops.deleteAffinityMatch(feID, orphanState.id); err != nil {
+884: 			return fmt.Errorf("delete affinity match: %w", err)
+885: 		}
+886: 		ops.releaseBackend(orphanState.id, orphanState.addr)
+887: 	}
+888: 
+889: 	activeCount, terminatingCount, inactiveCount := 0, 0, 0
+890: 
+891: 	// Update backends that are new or changed.
+
+vendor/repos/cilium/pkg/loadbalancer/reconciler/bpf_reconciler.go:974-1003
+974: 			state = loadbalancer.BackendStateQuarantined
+975: 		}
+976: 
+977: 		switch state {
+978: 		case loadbalancer.BackendStateActive:
+979: 			activeCount++
+980: 		case loadbalancer.BackendStateTerminating:
+981: 			terminatingCount++
+982: 		default:
+983: 			inactiveCount++
+984: 		}
+985: 
+986: 		slotID++
+987: 	}
+988: 	backendCount := slotID - 1
+989: 
+990: 	if activeCount == 0 {
+991: 		// If there are no active backends we can use the terminating backends.
+992: 		// https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/1669-proxy-terminating-endpoints
+993: 		activeCount = terminatingCount
+994: 	} else {
+995: 		inactiveCount += terminatingCount
+996: 	}
+997: 
+998: 	// Update Maglev
+999: 	if ops.useMaglev(fe) {
+1000: 		ops.log.Debug("Update Maglev", logfields.FrontendID, feID)
+1001: 		if err := ops.updateMaglev(fe, feID, orderedBackends[:activeCount]); err != nil {
+1002: 			return err
+1003: 		}
+
+vendor/repos/cilium/pkg/loadbalancer/reconciler/bpf_reconciler.go:1060-1066
+1060: 		logfields.Count, backendCount,
+1061: 		logfieldActiveCount, activeCount,
+1062: 		logfieldTerminatingCount, terminatingCount,
+1063: 		logfieldInactiveCount, inactiveCount)
+1064: 	if err := ops.upsertMaster(svcKey, svcVal, fe, activeCount, inactiveCount); err != nil {
+1065: 		return fmt.Errorf("upsert service master: %w", err)
+1066: 	}
+
+vendor/repos/cilium/pkg/loadbalancer/reconciler/bpf_reconciler.go:1162-1175
+1162: func (ops *BPFOps) upsertService(svcKey maps.ServiceKey, svcVal maps.ServiceValue) error {
+1163: 	var err error
+1164: 	svcKey = svcKey.ToNetwork()
+1165: 	svcVal = svcVal.ToNetwork()
+1166: 
+1167: 	err = ops.LBMaps.UpdateService(svcKey, svcVal)
+1168: 	if errors.Is(err, unix.E2BIG) {
+1169: 		return fmt.Errorf("Unable to update service entry %+v => %+v: "+
+1170: 			"Unable to update element for LB bpf map: "+
+1171: 			"You can resize it with the flag \"--%s\". "+
+1172: 			"The resizing might break existing connections to services",
+1173: 			svcKey, svcVal, loadbalancer.LBMapEntriesName)
+1174: 	}
+1175: 	return err
+
+vendor/repos/cilium/pkg/loadbalancer/reconciler/bpf_reconciler.go:1183-1202
+1183: func (ops *BPFOps) upsertMaster(svcKey maps.ServiceKey, svcVal maps.ServiceValue, fe *loadbalancer.Frontend, activeBackends, inactiveBackends int) error {
+1184: 	svcVal.SetCount(activeBackends)
+1185: 	svcVal.SetQCount(inactiveBackends)
+1186: 	svcKey.SetBackendSlot(0)
+1187: 	svcVal.SetBackendID(0)
+1188: 	svcVal.SetLbAlg(ops.lbAlgorithm(fe))
+1189: 
+1190: 	svc := fe.Service
+1191: 
+1192: 	// Set the SessionAffinity/L7ProxyPort. These re-use the "backend ID".
+1193: 	if svc.SessionAffinity {
+1194: 		if err := svcVal.SetSessionAffinityTimeoutSec(uint32(svc.SessionAffinityTimeout.Seconds())); err != nil {
+1195: 			return err
+1196: 		}
+1197: 	}
+1198: 	if svc.ProxyRedirect.Redirects(fe.ServicePort) {
+1199: 		svcVal.SetL7LBProxyPort(svc.ProxyRedirect.ProxyPort)
+1200: 	}
+1201: 	return ops.upsertService(svcKey, svcVal)
+1202: }
+
+vendor/repos/cilium/pkg/loadbalancer/maps/types.go:194-210
+194: 	n.Port = byteorder.HostToNetwork16(n.Port)
+195: 	return &n
+196: }
+197: 
+198: // ToHost converts Service4Key to host byte order.
+199: func (k *Service4Key) ToHost() ServiceKey {
+200: 	h := *k
+201: 	h.Port = byteorder.NetworkToHost16(h.Port)
+202: 	return &h
+203: }
+204: 
+205: // Service4Value must match 'struct lb4_service' in "bpf/lib/common.h".
+206: type Service4Value struct {
+207: 	BackendID uint32 `align:"$union0"`
+208: 	Count     uint16 `align:"count"`
+209: 	RevNat    uint16 `align:"rev_nat_index"`
+210: 	Flags     uint8  `align:"flags"`
+
+vendor/repos/cilium/pkg/loadbalancer/maps/types.go:219-224
+219: 	return fmt.Sprintf("%d %d[%d] (%d) [0x%x 0x%x]", sHost.BackendID, sHost.Count, sHost.QCount, sHost.RevNat, sHost.Flags, sHost.Flags2)
+220: }
+221: 
+222: func (s *Service4Value) SetCount(count int)   { s.Count = uint16(count) }
+223: func (s *Service4Value) GetCount() int        { return int(s.Count) }
+224: func (s *Service4Value) SetQCount(count int)  { s.QCount = uint16(count) }
+
+vendor/repos/cilium/pkg/loadbalancer/maps/lbmaps.go:565-574
+565: func (r *BPFLBMaps) UpdateService(key ServiceKey, value ServiceValue) error {
+566: 	switch key.(type) {
+567: 	case *Service4Key:
+568: 		return r.service4Map.Update(key, value)
+569: 	case *Service6Key:
+570: 		return r.service6Map.Update(key, value)
+571: 	default:
+572: 		panic("unknown ServiceKey")
+573: 	}
+574: }
+
+vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c:8-15
+8: // Map from Ruby process IDs to a structure containing addresses of variables
+9: // we require in order to build the stack trace
+10: struct ruby_procs_t {
+11:   __uint(type, BPF_MAP_TYPE_HASH);
+12:   __type(key, pid_t);
+13:   __type(value, RubyProcInfo);
+14:   __uint(max_entries, 1024);
+15: } ruby_procs SEC(".maps");
+
+vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c:55-74
+55:   const RubyProcInfo *rubyinfo,
+56:   const void *current_ctx_addr,
+57:   int *next_unwinder)
+58: {
+59:   if (!current_ctx_addr) {
+60:     *next_unwinder = get_next_unwinder_after_interpreter();
+61:     return ERR_OK;
+62:   }
+63: 
+64:   Trace *trace = &record->trace;
+65: 
+66:   *next_unwinder = PROG_UNWIND_STOP;
+67: 
+68:   // stack_ptr points to the frame of the Ruby VM call stack that will be unwound next
+69:   void *stack_ptr        = record->rubyUnwindState.stack_ptr;
+70:   // last_stack_frame points to the last frame on the Ruby VM stack we want to process
+71:   void *last_stack_frame = record->rubyUnwindState.last_stack_frame;
+72: 
+73:   if (!stack_ptr || !last_stack_frame) {
+74:     // stack_ptr_current points to the current frame in the Ruby VM call stack
+
+vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c:124-138
+124:   s64 n;
+125: 
+126:   UNROLL for (u32 i = 0; i < FRAMES_PER_WALK_RUBY_STACK; ++i)
+127:   {
+128:     pc        = 0;
+129:     iseq_addr = NULL;
+130: 
+131:     bpf_probe_read_user(&iseq_addr, sizeof(iseq_addr), (void *)(stack_ptr + rubyinfo->iseq));
+132:     bpf_probe_read_user(&pc, sizeof(pc), (void *)(stack_ptr + rubyinfo->pc));
+133:     // If iseq or pc is 0, then this frame represents a registered hook.
+134:     // https://github.com/ruby/ruby/blob/5445e0435260b449decf2ac16f9d09bae3cafe72/vm.c#L1960
+135:     if (pc == 0 || iseq_addr == NULL) {
+136:       // Ruby frames without a PC or iseq are special frames and do not hold information
+137:       // we can use further on. So we either skip them or ask the native unwinder to continue.
+138: 
+
+vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c:168-198
+168: 
+169:     if (bpf_probe_read_user(&iseq_body, sizeof(iseq_body), (void *)(iseq_addr + rubyinfo->body))) {
+170:       DEBUG_PRINT("ruby: failed to get iseq body");
+171:       increment_metric(metricID_UnwindRubyErrReadIseqBody);
+172:       return ERR_RUBY_READ_ISEQ_BODY;
+173:     }
+174: 
+175:     if (bpf_probe_read_user(
+176:           &iseq_encoded, sizeof(iseq_encoded), (void *)(iseq_body + rubyinfo->iseq_encoded))) {
+177:       DEBUG_PRINT("ruby: failed to get iseq encoded");
+178:       increment_metric(metricID_UnwindRubyErrReadIseqEncoded);
+179:       return ERR_RUBY_READ_ISEQ_ENCODED;
+180:     }
+181: 
+182:     if (bpf_probe_read_user(
+183:           &iseq_size, sizeof(iseq_size), (void *)(iseq_body + rubyinfo->iseq_size))) {
+184:       DEBUG_PRINT("ruby: failed to get iseq size");
+185:       increment_metric(metricID_UnwindRubyErrReadIseqSize);
+186:       return ERR_RUBY_READ_ISEQ_SIZE;
+187:     }
+188: 
+189:     // To get the line number iseq_encoded is subtracted from pc. This result also represents the
+190:     // size of the current instruction sequence. If the calculated size of the instruction sequence
+191:     // is greater than the value in iseq_encoded we don't report this pc to user space.
+192:     //
+193:     // https://github.com/ruby/ruby/blob/5445e0435260b449decf2ac16f9d09bae3cafe72/vm_backtrace.c#L47-L48
+194:     n = (pc - iseq_encoded) / rubyinfo->size_of_value;
+195:     if (n > iseq_size || n < 0) {
+196:       DEBUG_PRINT("ruby: skipping invalid instruction sequence");
+197:       goto skip;
+198:     }
+
+vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c:210-224
+210:   skip:
+211:     if (last_stack_frame <= stack_ptr) {
+212:       // We have processed all frames in the Ruby VM and can stop here.
+213:       *next_unwinder = PROG_UNWIND_NATIVE;
+214:       return ERR_OK;
+215:     }
+216:     stack_ptr += rubyinfo->size_of_control_frame_struct;
+217:   }
+218:   *next_unwinder = PROG_UNWIND_RUBY;
+219: 
+220: save_state:
+221:   // Store the current progress in the Ruby unwind state so we can continue walking the stack
+222:   // after the tail call.
+223:   record->rubyUnwindState.stack_ptr        = stack_ptr;
+224:   record->rubyUnwindState.last_stack_frame = last_stack_frame;
+
+vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c:233-247
+233:   if (!record)
+234:     return -1;
+235: 
+236:   int unwinder           = get_next_unwinder_after_interpreter();
+237:   ErrorCode error        = ERR_OK;
+238:   u32 pid                = record->trace.pid;
+239:   RubyProcInfo *rubyinfo = bpf_map_lookup_elem(&ruby_procs, &pid);
+240:   if (!rubyinfo) {
+241:     DEBUG_PRINT("No Ruby introspection data");
+242:     error = ERR_RUBY_NO_PROC_INFO;
+243:     increment_metric(metricID_UnwindRubyErrNoProcInfo);
+244:     goto exit;
+245:   }
+246: 
+247:   increment_metric(metricID_UnwindRubyAttempts);
+
+vendor/bpf/otel/support/ebpf/types.h:462-494
+462: // RubyProcInfo is a container for the data needed to build a stack trace for a Ruby process.
+463: typedef struct RubyProcInfo {
+464:   // version of the Ruby interpreter.
+465:   u32 version;
+466: 
+467:   // tls_offset holds TLS base + ruby_current_ec tls symbol, as an offset from tpbase
+468:   u64 current_ec_tpbase_tls_offset;
+469: 
+470:   // current_ctx_ptr holds the address of the symbol ruby_current_execution_context_ptr.
+471:   u64 current_ctx_ptr;
+472: 
+473:   // Offsets and sizes of Ruby internal structs
+474: 
+475:   // rb_execution_context_struct offsets:
+476:   u8 vm_stack, vm_stack_size, cfp;
+477: 
+478:   // rb_control_frame_struct offsets:
+479:   u8 pc, iseq, ep, size_of_control_frame_struct;
+480: 
+481:   // rb_iseq_struct offsets:
+482:   u8 body;
+483: 
+484:   // rb_iseq_constant_body:
+485:   u8 iseq_type, iseq_encoded, iseq_size;
+486: 
+487:   // size_of_value holds the size of the macro VALUE as defined in
+488:   // https://github.com/ruby/ruby/blob/5445e0435260b449decf2ac16f9d09bae3cafe72/vm_core.h#L1136
+489:   u8 size_of_value;
+490: 
+491:   // rb_ractor_struct offset:
+492:   u16 running_ec;
+493: 
+494: } RubyProcInfo;
+
+vendor/repos/opentelemetry-ebpf-profiler/interpreter/ruby/ruby.go:209-222
+209: 
+210: 		Body: r.vmStructs.iseq_struct.body,
+211: 
+212: 		Iseq_size:    r.vmStructs.iseq_constant_body.size,
+213: 		Iseq_encoded: r.vmStructs.iseq_constant_body.encoded,
+214: 
+215: 		Size_of_value: r.vmStructs.size_of_value,
+216: 
+217: 		Running_ec: r.vmStructs.rb_ractor_struct.running_ec,
+218: 	}
+219: 
+220: 	if err := ebpf.UpdateProcData(libpf.Ruby, pid, unsafe.Pointer(&cdata)); err != nil {
+221: 		return nil, err
+222: 	}
+
+vendor/repos/opentelemetry-ebpf-profiler/interpreter/ruby/ruby.go:960-970
+960: 
+961: 	vms.succ_index_table_struct.small_block_ranks = 8
+962: 	vms.succ_index_table_struct.block_bits = 16
+963: 	vms.succ_index_table_struct.succ_part = 48
+964: 	vms.succ_index_table_struct.size_of_succ_dict_block = 80
+965: 	vms.size_of_immediate_table = 54
+966: 
+967: 	vms.size_of_value = 8
+968: 
+969: 	if version >= rubyVersion(3, 0, 0) {
+970: 		if version >= rubyVersion(3, 3, 0) {
+
+vendor/repos/opentelemetry-ebpf-profiler/processmanager/ebpf/ebpf.go:165-184
+165: // UpdateProcData adds the given PID specific data to the specified interpreter data eBPF map.
+166: func (impl *ebpfMapsImpl) UpdateProcData(typ libpf.InterpreterType, pid libpf.PID,
+167: 	data unsafe.Pointer,
+168: ) error {
+169: 	log.Debugf("Loading symbol addresses into eBPF map for PID %d type %d",
+170: 		pid, typ)
+171: 	ebpfMap, err := impl.getInterpreterTypeMap(typ)
+172: 	if err != nil {
+173: 		return err
+174: 	}
+175: 
+176: 	pid32 := uint32(pid)
+177: 	if err := ebpfMap.Update(unsafe.Pointer(&pid32), data, cebpf.UpdateAny); err != nil {
+178: 		return fmt.Errorf("failed to add %v info: %s", typ, err)
+179: 	}
+180: 	return nil
+181: }
+182: 
+183: // DeleteProcData removes the given PID specific data of the specified interpreter data eBPF map.
+184: func (impl *ebpfMapsImpl) DeleteProcData(typ libpf.InterpreterType, pid libpf.PID) error {
