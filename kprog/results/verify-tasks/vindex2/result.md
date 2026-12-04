@@ -1,0 +1,3 @@
+Completed atomic claims and historical backfill. Production: 20f4467d087c8ae3e17b97c236b8eafb15707fc9. Historical linked paths: 1035 -> 3500 of 14176; remaining 10676. Zero B loads; acceptance counts unchanged at the named census reference. Concurrency and retained-lookup checks passed.
+
+Next: claim before the next first load and add its observation. Historical follow-up starts at kprog/results/verify-tasks/vindex2/unlinked-groups.tsv and all-unmatched.json.gz, acquiring the exact missing phase input named per group; no new load is needed for backfill. Remaining gaps are historical evidence dependencies. No background jobs remain. The task worktree was landed and removed.
