@@ -1,0 +1,4382 @@
+{
+  "source": "/var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-5K7kE9/cache/.build-25d73a9ab0ddfd5aa9d4b9b320578cee21061804bb67fd4bb53222c978f44327-09shozx1/generated/trusted_x86.bpf.before.mir",
+  "low": null,
+  "high": null,
+  "changes": [
+    {
+      "document": 1,
+      "low": 345,
+      "high": 346,
+      "changes": [
+        {
+          "block": 155784,
+          "original": "STW32 killed $w4, %stack.345, 0",
+          "scratch": [
+            0,
+            8
+          ]
+        },
+        {
+          "block": 155788,
+          "original": "STW32 killed $w2, %stack.346, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 155840,
+          "original": "$w1 = LDW32 %stack.346, 0"
+        },
+        {
+          "block": 155840,
+          "original": "$w2 = LDW32 %stack.345, 0"
+        },
+        {
+          "block": 157152,
+          "original": "STW32 killed $w2, %stack.345, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 157204,
+          "original": "$w1 = LDW32 %stack.345, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 343,
+      "high": 344,
+      "changes": [
+        {
+          "block": 155776,
+          "original": "STW32 killed $w1, %stack.343, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 155780,
+          "original": "STW32 killed $w2, %stack.344, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 155840,
+          "original": "$w2 = LDW32 %stack.344, 0"
+        },
+        {
+          "block": 155840,
+          "original": "$w2 = LDW32 %stack.343, 0"
+        },
+        {
+          "block": 157144,
+          "original": "STW32 killed $w2, %stack.343, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 157148,
+          "original": "STW32 killed $w4, %stack.344, 0",
+          "scratch": [
+            0,
+            8
+          ]
+        },
+        {
+          "block": 157204,
+          "original": "$w2 = LDW32 %stack.344, 0"
+        },
+        {
+          "block": 157204,
+          "original": "$w2 = LDW32 %stack.343, 0"
+        },
+        {
+          "block": 158514,
+          "original": "STW32 killed $w5, %stack.343, 0",
+          "scratch": [
+            6,
+            5
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.343, 0"
+        },
+        {
+          "block": 159761,
+          "original": "STW32 killed $w5, %stack.343, 0",
+          "scratch": [
+            6,
+            5
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.343, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 341,
+      "high": 342,
+      "changes": [
+        {
+          "block": 155768,
+          "original": "STW32 killed $w7, %stack.341, 0",
+          "scratch": [
+            0,
+            7
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 155772,
+          "original": "STW32 killed $w1, %stack.342, 0",
+          "scratch": [
+            0,
+            1
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 155840,
+          "original": "$w1 = LDW32 %stack.342, 0"
+        },
+        {
+          "block": 155840,
+          "original": "$w2 = LDW32 %stack.341, 0"
+        },
+        {
+          "block": 157136,
+          "original": "STW32 killed $w1, %stack.341, 0",
+          "scratch": [
+            0,
+            1
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 157140,
+          "original": "STW32 killed $w1, %stack.342, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 157204,
+          "original": "$w2 = LDW32 %stack.342, 0"
+        },
+        {
+          "block": 157204,
+          "original": "$w1 = LDW32 %stack.341, 0"
+        },
+        {
+          "block": 158504,
+          "original": "STW32 killed $w4, %stack.341, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 158512,
+          "original": "STW32 killed $w5, %stack.342, 0",
+          "scratch": [
+            6,
+            5
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.342, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.341, 0"
+        },
+        {
+          "block": 159751,
+          "original": "STW32 killed $w4, %stack.341, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 159759,
+          "original": "STW32 killed $w5, %stack.342, 0",
+          "scratch": [
+            6,
+            5
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.342, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.341, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 339,
+      "high": 340,
+      "changes": [
+        {
+          "block": 155760,
+          "original": "STW32 killed $w1, %stack.340, 0",
+          "scratch": [
+            0,
+            1
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 155770,
+          "original": "STW32 killed $w1, %stack.339, 0",
+          "scratch": [
+            0,
+            1
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 155834,
+          "original": "$w6 = LDW32 %stack.340, 0"
+        },
+        {
+          "block": 155840,
+          "original": "$w2 = LDW32 %stack.339, 0"
+        },
+        {
+          "block": 157124,
+          "original": "STW32 killed $w1, %stack.339, 0",
+          "scratch": [
+            0,
+            1
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 157132,
+          "original": "STW32 killed $w7, %stack.340, 0",
+          "scratch": [
+            0,
+            7
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 157198,
+          "original": "$w6 = LDW32 %stack.339, 0"
+        },
+        {
+          "block": 157204,
+          "original": "$w2 = LDW32 %stack.340, 0"
+        },
+        {
+          "block": 158502,
+          "original": "STW32 killed $w4, %stack.339, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 158552,
+          "original": "STW32 killed $w4, %stack.340, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.340, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.339, 0"
+        },
+        {
+          "block": 159749,
+          "original": "STW32 killed $w4, %stack.339, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 159799,
+          "original": "STW32 killed $w4, %stack.340, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.340, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.339, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 332,
+      "high": 338,
+      "changes": [
+        {
+          "block": 155754,
+          "original": "STW32 killed $w6, %stack.332, 0",
+          "scratch": [
+            0,
+            6
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 155760,
+          "original": "STW32 killed $w6, %stack.338, 0",
+          "scratch": [
+            1,
+            6
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 155840,
+          "original": "$w1 = LDW32 %stack.338, 0"
+        },
+        {
+          "block": 155840,
+          "original": "$w1 = LDW32 %stack.332, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.332, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.332, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w4, %stack.332, 0",
+          "scratch": [
+            1,
+            5
+          ]
+        },
+        {
+          "block": 155980,
+          "original": "$w5 = LDW32 %stack.332, 0, debug-location !11595"
+        },
+        {
+          "block": 157108,
+          "original": "STW32 killed $w7, %stack.332, 0",
+          "scratch": [
+            1,
+            9
+          ]
+        },
+        {
+          "block": 157134,
+          "original": "STW32 killed $w1, %stack.338, 0",
+          "scratch": [
+            0,
+            1
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 157204,
+          "original": "$w2 = LDW32 %stack.338, 0"
+        },
+        {
+          "block": 157204,
+          "original": "$w8 = LDW32 %stack.332, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.332, 0",
+          "scratch": [
+            9,
+            1
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 157356,
+          "original": "$w4 = LDW32 %stack.332, 0, debug-location !11746"
+        },
+        {
+          "block": 158530,
+          "original": "STW32 killed $w7, %stack.338, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 158550,
+          "original": "STW32 killed $w0, %stack.332, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.338, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.332, 0"
+        },
+        {
+          "block": 159777,
+          "original": "STW32 killed $w7, %stack.338, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 159797,
+          "original": "STW32 killed $w0, %stack.332, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.338, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.332, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 329,
+      "high": 330,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.330, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.329, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143865,
+          "original": "$w4 = LDW32 %stack.330, 0"
+        },
+        {
+          "block": 143868,
+          "original": "$w4 = LDW32 %stack.329, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.330, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.329, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143984,
+          "original": "$w4 = LDW32 %stack.330, 0"
+        },
+        {
+          "block": 143987,
+          "original": "$w4 = LDW32 %stack.329, 0"
+        },
+        {
+          "block": 155816,
+          "original": "STW32 killed $w1, %stack.329, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155817,
+          "original": "STW32 killed $w1, %stack.329, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155818,
+          "original": "STW32 killed $w1, %stack.330, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155819,
+          "original": "STW32 killed $w1, %stack.330, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w7, %stack.330, 0",
+          "scratch": [
+            1,
+            8
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w8, %stack.329, 0",
+          "scratch": [
+            1,
+            9
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w8 = LDW32 %stack.329, 0"
+        },
+        {
+          "block": 155842,
+          "original": "$w7 = LDW32 %stack.330, 0"
+        },
+        {
+          "block": 155938,
+          "original": "$w4 = LDW32 %stack.329, 0, debug-location !11595"
+        },
+        {
+          "block": 155940,
+          "original": "$w4 = LDW32 %stack.330, 0, debug-location !11595"
+        },
+        {
+          "block": 157102,
+          "original": "STW32 killed $w7, %stack.330, 0",
+          "scratch": [
+            6,
+            9
+          ]
+        },
+        {
+          "block": 157184,
+          "original": "STW32 killed $w1, %stack.329, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157185,
+          "original": "STW32 killed $w1, %stack.329, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157204,
+          "original": "$w8 = LDW32 %stack.330, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.330, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.330, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w5, %stack.329, 0",
+          "scratch": [
+            1,
+            7
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w5 = LDW32 %stack.329, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w4, %stack.330, 0",
+          "scratch": [
+            1,
+            5
+          ]
+        },
+        {
+          "block": 157306,
+          "original": "$w1 = LDW32 %stack.329, 0, debug-location !11746"
+        },
+        {
+          "block": 157344,
+          "original": "$w5 = LDW32 %stack.330, 0, debug-location !11746"
+        },
+        {
+          "block": 158470,
+          "original": "STW32 killed $w3, %stack.329, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158476,
+          "original": "STW32 killed $w0, %stack.330, 0",
+          "scratch": [
+            4,
+            7
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.329, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.330, 0"
+        },
+        {
+          "block": 159717,
+          "original": "STW32 killed $w3, %stack.329, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159723,
+          "original": "STW32 killed $w0, %stack.330, 0",
+          "scratch": [
+            4,
+            7
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.329, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.330, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 326,
+      "high": 328,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.326, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.328, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143862,
+          "original": "$w4 = LDW32 %stack.326, 0"
+        },
+        {
+          "block": 143871,
+          "original": "$w4 = LDW32 %stack.328, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.326, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.328, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143981,
+          "original": "$w4 = LDW32 %stack.326, 0"
+        },
+        {
+          "block": 143990,
+          "original": "$w4 = LDW32 %stack.328, 0"
+        },
+        {
+          "block": 155794,
+          "original": "STW32 killed $w6, %stack.326, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155795,
+          "original": "STW32 killed $w6, %stack.326, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155798,
+          "original": "STW32 killed $w6, %stack.328, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155799,
+          "original": "STW32 killed $w6, %stack.328, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w0, %stack.328, 0",
+          "scratch": [
+            1,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w3, %stack.326, 0",
+          "scratch": [
+            1,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w3 = LDW32 %stack.326, 0"
+        },
+        {
+          "block": 155842,
+          "original": "$w0 = LDW32 %stack.328, 0"
+        },
+        {
+          "block": 155954,
+          "original": "$w5 = LDW32 %stack.326, 0, debug-location !11595"
+        },
+        {
+          "block": 155962,
+          "original": "$w5 = LDW32 %stack.328, 0, debug-location !11595"
+        },
+        {
+          "block": 157162,
+          "original": "STW32 killed $w6, %stack.326, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157163,
+          "original": "STW32 killed $w6, %stack.326, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157182,
+          "original": "STW32 killed $w1, %stack.328, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157183,
+          "original": "STW32 killed $w1, %stack.328, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w0, %stack.326, 0",
+          "scratch": [
+            1,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w7, %stack.328, 0",
+          "scratch": [
+            1,
+            8
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w0 = LDW32 %stack.326, 0"
+        },
+        {
+          "block": 157206,
+          "original": "$w7 = LDW32 %stack.328, 0"
+        },
+        {
+          "block": 157304,
+          "original": "$w4 = LDW32 %stack.328, 0, debug-location !11746"
+        },
+        {
+          "block": 157326,
+          "original": "$w5 = LDW32 %stack.326, 0, debug-location !11746"
+        },
+        {
+          "block": 158428,
+          "original": "STW32 killed $w6, %stack.326, 0",
+          "scratch": [
+            5,
+            9
+          ]
+        },
+        {
+          "block": 158466,
+          "original": "STW32 killed $w3, %stack.328, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158562,
+          "original": "$w2 = LDW32 %stack.326, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.328, 0"
+        },
+        {
+          "block": 159675,
+          "original": "STW32 killed $w6, %stack.326, 0",
+          "scratch": [
+            5,
+            9
+          ]
+        },
+        {
+          "block": 159713,
+          "original": "STW32 killed $w3, %stack.328, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159809,
+          "original": "$w2 = LDW32 %stack.326, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.328, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 324,
+      "high": 325,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.325, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.324, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143877,
+          "original": "$w4 = LDW32 %stack.325, 0"
+        },
+        {
+          "block": 143880,
+          "original": "$w4 = LDW32 %stack.324, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.325, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.324, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143996,
+          "original": "$w4 = LDW32 %stack.325, 0"
+        },
+        {
+          "block": 143999,
+          "original": "$w4 = LDW32 %stack.324, 0"
+        },
+        {
+          "block": 155790,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155791,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155792,
+          "original": "STW32 killed $w6, %stack.325, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155793,
+          "original": "STW32 killed $w6, %stack.325, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w6, %stack.325, 0",
+          "scratch": [
+            1,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.324, 0",
+          "scratch": [
+            1,
+            5
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.324, 0"
+        },
+        {
+          "block": 155842,
+          "original": "$w6 = LDW32 %stack.325, 0"
+        },
+        {
+          "block": 155946,
+          "original": "$w4 = LDW32 %stack.324, 0, debug-location !11595"
+        },
+        {
+          "block": 155950,
+          "original": "$w5 = LDW32 %stack.325, 0, debug-location !11595"
+        },
+        {
+          "block": 157158,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157159,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157160,
+          "original": "STW32 killed $w6, %stack.325, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157161,
+          "original": "STW32 killed $w6, %stack.325, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w4, %stack.325, 0",
+          "scratch": [
+            1,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w3, %stack.324, 0",
+          "scratch": [
+            1,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w3 = LDW32 %stack.324, 0"
+        },
+        {
+          "block": 157206,
+          "original": "$w4 = LDW32 %stack.325, 0"
+        },
+        {
+          "block": 157318,
+          "original": "$w5 = LDW32 %stack.324, 0, debug-location !11746"
+        },
+        {
+          "block": 157322,
+          "original": "$w5 = LDW32 %stack.325, 0, debug-location !11746"
+        },
+        {
+          "block": 158446,
+          "original": "STW32 killed $w2, %stack.325, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158508,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            6
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 158509,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            6
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 158564,
+          "original": "$w5 = LDW32 %stack.325, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.324, 0"
+        },
+        {
+          "block": 159693,
+          "original": "STW32 killed $w2, %stack.325, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159755,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            6
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 159756,
+          "original": "STW32 killed $w6, %stack.324, 0",
+          "scratch": [
+            0,
+            6
+          ],
+          "reuses_dead_source": true,
+          "saved_live_registers": [
+            {
+              "register": 0,
+              "slot": 346
+            }
+          ]
+        },
+        {
+          "block": 159811,
+          "original": "$w5 = LDW32 %stack.325, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.324, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 322,
+      "high": 323,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.323, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.322, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143883,
+          "original": "$w4 = LDW32 %stack.323, 0"
+        },
+        {
+          "block": 143886,
+          "original": "$w4 = LDW32 %stack.322, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.323, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.322, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 144002,
+          "original": "$w4 = LDW32 %stack.323, 0"
+        },
+        {
+          "block": 144005,
+          "original": "$w4 = LDW32 %stack.322, 0"
+        },
+        {
+          "block": 155834,
+          "original": "STW32 killed $w1, %stack.322, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 155835,
+          "original": "STW32 killed $w1, %stack.322, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 155836,
+          "original": "STW32 killed $w1, %stack.323, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 155837,
+          "original": "STW32 killed $w1, %stack.323, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.323, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.323, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.322, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.322, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.322, 0",
+          "scratch": [
+            3,
+            4
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.322, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w4, %stack.323, 0",
+          "scratch": [
+            1,
+            5
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w4 = LDW32 %stack.323, 0"
+        },
+        {
+          "block": 155972,
+          "original": "$w5 = LDW32 %stack.322, 0, debug-location !11595"
+        },
+        {
+          "block": 155976,
+          "original": "$w5 = LDW32 %stack.323, 0, debug-location !11595"
+        },
+        {
+          "block": 157154,
+          "original": "STW32 killed $w6, %stack.322, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157155,
+          "original": "STW32 killed $w6, %stack.322, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157156,
+          "original": "STW32 killed $w6, %stack.323, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157157,
+          "original": "STW32 killed $w6, %stack.323, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w6, %stack.323, 0",
+          "scratch": [
+            1,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.322, 0",
+          "scratch": [
+            1,
+            5
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.322, 0"
+        },
+        {
+          "block": 157206,
+          "original": "$w6 = LDW32 %stack.323, 0"
+        },
+        {
+          "block": 157310,
+          "original": "$w4 = LDW32 %stack.322, 0, debug-location !11746"
+        },
+        {
+          "block": 157314,
+          "original": "$w5 = LDW32 %stack.323, 0, debug-location !11746"
+        },
+        {
+          "block": 158496,
+          "original": "STW32 killed $w7, %stack.322, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 158497,
+          "original": "STW32 killed $w7, %stack.322, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 158504,
+          "original": "STW32 killed $w4, %stack.323, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 158505,
+          "original": "STW32 killed $w4, %stack.323, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 158570,
+          "original": "$w9 = LDW32 %stack.323, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.322, 0"
+        },
+        {
+          "block": 159743,
+          "original": "STW32 killed $w7, %stack.322, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 159744,
+          "original": "STW32 killed $w7, %stack.322, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 159751,
+          "original": "STW32 killed $w4, %stack.323, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 159752,
+          "original": "STW32 killed $w4, %stack.323, 0",
+          "scratch": [
+            6,
+            4
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 159817,
+          "original": "$w9 = LDW32 %stack.323, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.322, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 320,
+      "high": 321,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.321, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.320, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143889,
+          "original": "$w4 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 143892,
+          "original": "$w4 = LDW32 %stack.320, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.321, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.320, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 144008,
+          "original": "$w4 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 144011,
+          "original": "$w4 = LDW32 %stack.320, 0"
+        },
+        {
+          "block": 155830,
+          "original": "STW32 killed $w1, %stack.320, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155831,
+          "original": "STW32 killed $w1, %stack.320, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155832,
+          "original": "STW32 killed $w1, %stack.321, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155833,
+          "original": "STW32 killed $w1, %stack.321, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.321, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.320, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.320, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.320, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.320, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.321, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 155960,
+          "original": "$w5 = LDW32 %stack.320, 0, debug-location !11595"
+        },
+        {
+          "block": 155968,
+          "original": "$w5 = LDW32 %stack.321, 0, debug-location !11595"
+        },
+        {
+          "block": 157198,
+          "original": "STW32 killed $w1, %stack.320, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 157199,
+          "original": "STW32 killed $w1, %stack.320, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 157200,
+          "original": "STW32 killed $w1, %stack.321, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 157201,
+          "original": "STW32 killed $w1, %stack.321, 0",
+          "scratch": [
+            2,
+            4
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.321, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.320, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.320, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.320, 0",
+          "scratch": [
+            3,
+            4
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.320, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w4, %stack.321, 0",
+          "scratch": [
+            1,
+            5
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w4 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 157336,
+          "original": "$w5 = LDW32 %stack.320, 0, debug-location !11746"
+        },
+        {
+          "block": 157340,
+          "original": "$w5 = LDW32 %stack.321, 0, debug-location !11746"
+        },
+        {
+          "block": 158482,
+          "original": "STW32 killed $w4, %stack.320, 0",
+          "scratch": [
+            5,
+            6
+          ]
+        },
+        {
+          "block": 158483,
+          "original": "STW32 killed $w4, %stack.320, 0",
+          "scratch": [
+            5,
+            6
+          ]
+        },
+        {
+          "block": 158492,
+          "original": "STW32 killed $w2, %stack.321, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 158493,
+          "original": "STW32 killed $w2, %stack.321, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.320, 0"
+        },
+        {
+          "block": 159729,
+          "original": "STW32 killed $w4, %stack.320, 0",
+          "scratch": [
+            5,
+            6
+          ]
+        },
+        {
+          "block": 159730,
+          "original": "STW32 killed $w4, %stack.320, 0",
+          "scratch": [
+            5,
+            6
+          ]
+        },
+        {
+          "block": 159739,
+          "original": "STW32 killed $w2, %stack.321, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 159740,
+          "original": "STW32 killed $w2, %stack.321, 0",
+          "scratch": [
+            4,
+            6
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.321, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.320, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 318,
+      "high": 319,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w1, %stack.319, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.318, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143895,
+          "original": "$w4 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 143907,
+          "original": "$w4 = LDW32 %stack.318, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w1, %stack.319, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.318, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 144014,
+          "original": "$w4 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 144026,
+          "original": "$w4 = LDW32 %stack.318, 0"
+        },
+        {
+          "block": 155826,
+          "original": "STW32 killed $w1, %stack.318, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155827,
+          "original": "STW32 killed $w1, %stack.318, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155828,
+          "original": "STW32 killed $w1, %stack.319, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155829,
+          "original": "STW32 killed $w1, %stack.319, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.319, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.318, 0",
+          "scratch": [
+            2,
+            5
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.318, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.318, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.318, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.319, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 155952,
+          "original": "$w5 = LDW32 %stack.318, 0, debug-location !11595"
+        },
+        {
+          "block": 155956,
+          "original": "$w5 = LDW32 %stack.319, 0, debug-location !11595"
+        },
+        {
+          "block": 157194,
+          "original": "STW32 killed $w1, %stack.318, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157195,
+          "original": "STW32 killed $w1, %stack.318, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157196,
+          "original": "STW32 killed $w1, %stack.319, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157197,
+          "original": "STW32 killed $w1, %stack.319, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.319, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.318, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.318, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.318, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.318, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.319, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 157324,
+          "original": "$w5 = LDW32 %stack.318, 0, debug-location !11746"
+        },
+        {
+          "block": 157332,
+          "original": "$w5 = LDW32 %stack.319, 0, debug-location !11746"
+        },
+        {
+          "block": 158470,
+          "original": "STW32 killed $w3, %stack.318, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158471,
+          "original": "STW32 killed $w9, %stack.318, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158478,
+          "original": "STW32 killed $w0, %stack.319, 0",
+          "scratch": [
+            4,
+            7
+          ]
+        },
+        {
+          "block": 158479,
+          "original": "STW32 killed $w0, %stack.319, 0",
+          "scratch": [
+            4,
+            7
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.318, 0"
+        },
+        {
+          "block": 159717,
+          "original": "STW32 killed $w3, %stack.318, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159718,
+          "original": "STW32 killed $w9, %stack.318, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159725,
+          "original": "STW32 killed $w0, %stack.319, 0",
+          "scratch": [
+            4,
+            7
+          ]
+        },
+        {
+          "block": 159726,
+          "original": "STW32 killed $w0, %stack.319, 0",
+          "scratch": [
+            4,
+            7
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.318, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 316,
+      "high": 317,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.317, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.316, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143910,
+          "original": "$w4 = LDW32 %stack.317, 0"
+        },
+        {
+          "block": 143913,
+          "original": "$w4 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.317, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.316, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 144029,
+          "original": "$w4 = LDW32 %stack.317, 0"
+        },
+        {
+          "block": 144032,
+          "original": "$w4 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 155822,
+          "original": "STW32 killed $w1, %stack.316, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155823,
+          "original": "STW32 killed $w1, %stack.316, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155824,
+          "original": "STW32 killed $w1, %stack.317, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155825,
+          "original": "STW32 killed $w1, %stack.317, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.317, 0",
+          "scratch": [
+            2,
+            5
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.317, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.316, 0",
+          "scratch": [
+            5,
+            7
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.316, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.317, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.317, 0"
+        },
+        {
+          "block": 155944,
+          "original": "$w3 = LDW32 %stack.316, 0, debug-location !11595"
+        },
+        {
+          "block": 155948,
+          "original": "$w5 = LDW32 %stack.317, 0, debug-location !11595"
+        },
+        {
+          "block": 157190,
+          "original": "STW32 killed $w1, %stack.316, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157191,
+          "original": "STW32 killed $w1, %stack.316, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157192,
+          "original": "STW32 killed $w1, %stack.317, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157193,
+          "original": "STW32 killed $w1, %stack.317, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.317, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.317, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.316, 0",
+          "scratch": [
+            2,
+            5
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.316, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.317, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.317, 0"
+        },
+        {
+          "block": 157316,
+          "original": "$w5 = LDW32 %stack.316, 0, debug-location !11746"
+        },
+        {
+          "block": 157320,
+          "original": "$w5 = LDW32 %stack.317, 0, debug-location !11746"
+        },
+        {
+          "block": 158462,
+          "original": "STW32 killed $w9, %stack.316, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158463,
+          "original": "STW32 killed $w9, %stack.316, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158466,
+          "original": "STW32 killed $w3, %stack.317, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158467,
+          "original": "STW32 killed $w3, %stack.317, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.317, 0"
+        },
+        {
+          "block": 159709,
+          "original": "STW32 killed $w9, %stack.316, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159710,
+          "original": "STW32 killed $w9, %stack.316, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159713,
+          "original": "STW32 killed $w3, %stack.317, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159714,
+          "original": "STW32 killed $w3, %stack.317, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.316, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.317, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 314,
+      "high": 315,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.315, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.314, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143916,
+          "original": "$w4 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 143922,
+          "original": "$w4 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.315, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.314, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 144035,
+          "original": "$w4 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 144041,
+          "original": "$w4 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 155812,
+          "original": "STW32 killed $w6, %stack.314, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155813,
+          "original": "STW32 killed $w6, %stack.314, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155814,
+          "original": "STW32 killed $w6, %stack.315, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155815,
+          "original": "STW32 killed $w6, %stack.315, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.314, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.314, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.315, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 155988,
+          "original": "$w5 = LDW32 %stack.314, 0, debug-location !11595"
+        },
+        {
+          "block": 155990,
+          "original": "$w5 = LDW32 %stack.315, 0, debug-location !11595"
+        },
+        {
+          "block": 157186,
+          "original": "STW32 killed $w1, %stack.314, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157187,
+          "original": "STW32 killed $w1, %stack.314, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157188,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157189,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            2,
+            5
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.314, 0",
+          "scratch": [
+            5,
+            7
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.314, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 157308,
+          "original": "$w3 = LDW32 %stack.314, 0, debug-location !11746"
+        },
+        {
+          "block": 157312,
+          "original": "$w5 = LDW32 %stack.315, 0, debug-location !11746"
+        },
+        {
+          "block": 158442,
+          "original": "STW32 killed $w7, %stack.314, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158460,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158461,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158552,
+          "original": "dead $w2 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w8 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 159689,
+          "original": "STW32 killed $w7, %stack.314, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159707,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159708,
+          "original": "STW32 killed $w1, %stack.315, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159799,
+          "original": "dead $w2 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.315, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w8 = LDW32 %stack.314, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 312,
+      "high": 313,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.313, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.312, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143925,
+          "original": "$w4 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 143928,
+          "original": "$w4 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.313, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.312, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 144044,
+          "original": "$w4 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 144047,
+          "original": "$w4 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 155808,
+          "original": "STW32 killed $w6, %stack.312, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155809,
+          "original": "STW32 killed $w6, %stack.312, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155810,
+          "original": "STW32 killed $w6, %stack.313, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155811,
+          "original": "STW32 killed $w6, %stack.313, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.313, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.312, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.312, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.313, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 155982,
+          "original": "$w3 = LDW32 %stack.312, 0, debug-location !11595"
+        },
+        {
+          "block": 155984,
+          "original": "$w4 = LDW32 %stack.313, 0, debug-location !11595"
+        },
+        {
+          "block": 157176,
+          "original": "STW32 killed $w6, %stack.312, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157177,
+          "original": "STW32 killed $w6, %stack.312, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157178,
+          "original": "STW32 killed $w6, %stack.313, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157179,
+          "original": "STW32 killed $w6, %stack.313, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.313, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.312, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.312, 0",
+          "scratch": [
+            2,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.313, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 157352,
+          "original": "$w1 = LDW32 %stack.312, 0, debug-location !11746"
+        },
+        {
+          "block": 157354,
+          "original": "$w4 = LDW32 %stack.313, 0, debug-location !11746"
+        },
+        {
+          "block": 158450,
+          "original": "STW32 killed $w8, %stack.313, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 158454,
+          "original": "STW32 killed $w6, %stack.312, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 158548,
+          "original": "dead $w2 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 158550,
+          "original": "dead $w2 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w6 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w4 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 159697,
+          "original": "STW32 killed $w8, %stack.313, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 159701,
+          "original": "STW32 killed $w6, %stack.312, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 159795,
+          "original": "dead $w2 = LDW32 %stack.312, 0"
+        },
+        {
+          "block": 159797,
+          "original": "dead $w2 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w6 = LDW32 %stack.313, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w4 = LDW32 %stack.312, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 310,
+      "high": 311,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.311, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.310, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143931,
+          "original": "$w4 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 143934,
+          "original": "$w4 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.311, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.310, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 144050,
+          "original": "$w4 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 144053,
+          "original": "$w4 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 155804,
+          "original": "STW32 killed $w6, %stack.310, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155805,
+          "original": "STW32 killed $w6, %stack.310, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155806,
+          "original": "STW32 killed $w6, %stack.311, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155807,
+          "original": "STW32 killed $w6, %stack.311, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.311, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.310, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.310, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.311, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 155974,
+          "original": "$w5 = LDW32 %stack.310, 0, debug-location !11595"
+        },
+        {
+          "block": 155978,
+          "original": "$w5 = LDW32 %stack.311, 0, debug-location !11595"
+        },
+        {
+          "block": 157172,
+          "original": "STW32 killed $w6, %stack.310, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157173,
+          "original": "STW32 killed $w6, %stack.310, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157174,
+          "original": "STW32 killed $w6, %stack.311, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157175,
+          "original": "STW32 killed $w6, %stack.311, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.311, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.310, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.310, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.311, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 157346,
+          "original": "$w5 = LDW32 %stack.310, 0, debug-location !11746"
+        },
+        {
+          "block": 157348,
+          "original": "$w5 = LDW32 %stack.311, 0, debug-location !11746"
+        },
+        {
+          "block": 158430,
+          "original": "STW32 killed $w4, %stack.310, 0",
+          "scratch": [
+            5,
+            9
+          ]
+        },
+        {
+          "block": 158432,
+          "original": "STW32 killed $w4, %stack.311, 0",
+          "scratch": [
+            5,
+            9
+          ]
+        },
+        {
+          "block": 158546,
+          "original": "dead $w2 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 158560,
+          "original": "dead $w2 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w0 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 159677,
+          "original": "STW32 killed $w4, %stack.310, 0",
+          "scratch": [
+            5,
+            9
+          ]
+        },
+        {
+          "block": 159679,
+          "original": "STW32 killed $w4, %stack.311, 0",
+          "scratch": [
+            5,
+            9
+          ]
+        },
+        {
+          "block": 159793,
+          "original": "dead $w2 = LDW32 %stack.311, 0"
+        },
+        {
+          "block": 159807,
+          "original": "dead $w2 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.310, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w0 = LDW32 %stack.311, 0"
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 308,
+      "high": 309,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.309, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.308, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143937,
+          "original": "$w4 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 143940,
+          "original": "$w3 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.309, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.308, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 144056,
+          "original": "$w4 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 144059,
+          "original": "$w3 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 155800,
+          "original": "STW32 killed $w6, %stack.308, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155801,
+          "original": "STW32 killed $w6, %stack.308, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155802,
+          "original": "STW32 killed $w6, %stack.309, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155803,
+          "original": "STW32 killed $w6, %stack.309, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.309, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.308, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.308, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.309, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 155966,
+          "original": "$w5 = LDW32 %stack.308, 0, debug-location !11595"
+        },
+        {
+          "block": 155970,
+          "original": "$w5 = LDW32 %stack.309, 0, debug-location !11595"
+        },
+        {
+          "block": 157168,
+          "original": "STW32 killed $w6, %stack.308, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157169,
+          "original": "STW32 killed $w6, %stack.308, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157170,
+          "original": "STW32 killed $w6, %stack.309, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157171,
+          "original": "STW32 killed $w6, %stack.309, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.309, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.308, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.308, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.309, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 157338,
+          "original": "$w5 = LDW32 %stack.308, 0, debug-location !11746"
+        },
+        {
+          "block": 157342,
+          "original": "$w5 = LDW32 %stack.309, 0, debug-location !11746"
+        },
+        {
+          "block": 158418,
+          "original": "STW32 killed $w2, %stack.309, 0",
+          "scratch": [
+            4,
+            5
+          ]
+        },
+        {
+          "block": 158484,
+          "original": "STW32 killed $w2, %stack.308, 0",
+          "scratch": [
+            4,
+            5
+          ]
+        },
+        {
+          "block": 158512,
+          "original": "dead $w5 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 158550,
+          "original": "$w8 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w2 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 158570,
+          "original": "STW32 killed $w8, %stack.308, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 159665,
+          "original": "STW32 killed $w2, %stack.309, 0",
+          "scratch": [
+            4,
+            5
+          ]
+        },
+        {
+          "block": 159731,
+          "original": "STW32 killed $w2, %stack.308, 0",
+          "scratch": [
+            4,
+            5
+          ]
+        },
+        {
+          "block": 159759,
+          "original": "dead $w5 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 159797,
+          "original": "$w8 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.308, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w2 = LDW32 %stack.309, 0"
+        },
+        {
+          "block": 159817,
+          "original": "STW32 killed $w8, %stack.308, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 306,
+      "high": 307,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.307, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 $w2, %stack.306, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143898,
+          "original": "$w4 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 143901,
+          "original": "$w4 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.307, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 $w2, %stack.306, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 144017,
+          "original": "$w4 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 144020,
+          "original": "$w4 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 155680,
+          "original": "STW32 killed $w1, %stack.306, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155788,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155789,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155841,
+          "original": "STW32 killed $w5, %stack.306, 0",
+          "scratch": [
+            1,
+            5
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.306, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w1, %stack.307, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w1 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w2, %stack.307, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 155842,
+          "original": "$w2 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 155842,
+          "original": "STW32 killed $w5, %stack.306, 0",
+          "scratch": [
+            1,
+            5
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 155842,
+          "original": "$w5 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 155964,
+          "original": "$w5 = LDW32 %stack.307, 0, debug-location !11595"
+        },
+        {
+          "block": 155986,
+          "original": "$w5 = LDW32 %stack.306, 0, debug-location !11595"
+        },
+        {
+          "block": 157164,
+          "original": "STW32 killed $w6, %stack.306, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157165,
+          "original": "STW32 killed $w6, %stack.306, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157166,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157167,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.307, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.306, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.306, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.307, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 157330,
+          "original": "$w5 = LDW32 %stack.306, 0, debug-location !11746"
+        },
+        {
+          "block": 157334,
+          "original": "$w5 = LDW32 %stack.307, 0, debug-location !11746"
+        },
+        {
+          "block": 158448,
+          "original": "STW32 killed $w2, %stack.306, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 158482,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            4,
+            5
+          ]
+        },
+        {
+          "block": 158532,
+          "original": "$w7 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 158552,
+          "original": "$w6 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w1 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w9 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 158570,
+          "original": "STW32 killed $w7, %stack.306, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 159695,
+          "original": "STW32 killed $w2, %stack.306, 0",
+          "scratch": [
+            0,
+            4
+          ]
+        },
+        {
+          "block": 159729,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            4,
+            5
+          ]
+        },
+        {
+          "block": 159779,
+          "original": "$w7 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 159799,
+          "original": "$w6 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w1 = LDW32 %stack.306, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w9 = LDW32 %stack.307, 0"
+        },
+        {
+          "block": 159817,
+          "original": "STW32 killed $w7, %stack.306, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "STW32 killed $w6, %stack.307, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "low": 301,
+      "high": 304,
+      "changes": [
+        {
+          "block": 143847,
+          "original": "STW32 killed $w2, %stack.301, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143847,
+          "original": "STW32 killed $w2, %stack.304, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143867,
+          "original": "$w5 = LDW32 %stack.301, 0, debug-location !11020"
+        },
+        {
+          "block": 143919,
+          "original": "$w4 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 143966,
+          "original": "STW32 killed $w2, %stack.301, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143966,
+          "original": "STW32 killed $w2, %stack.304, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 143986,
+          "original": "$w5 = LDW32 %stack.301, 0, debug-location !11085"
+        },
+        {
+          "block": 144038,
+          "original": "$w4 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 155680,
+          "original": "STW32 killed $w1, %stack.304, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 155732,
+          "original": "STW32 killed $w7, %stack.301, 0",
+          "scratch": [
+            6,
+            7
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 155840,
+          "original": "$w8 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 156826,
+          "original": "STW32 killed $w1, %stack.301, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 156890,
+          "original": "$w3 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 156941,
+          "original": "$w1 = LDW32 %stack.304, 0, debug-location !11706"
+        },
+        {
+          "block": 156995,
+          "original": "$w4 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 157042,
+          "original": "STW32 killed $w2, %stack.304, 0",
+          "scratch": [
+            0,
+            3
+          ]
+        },
+        {
+          "block": 157042,
+          "original": "$w2 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 157096,
+          "original": "STW32 killed $w7, %stack.301, 0",
+          "scratch": [
+            6,
+            7
+          ],
+          "reuses_dead_source": true
+        },
+        {
+          "block": 157152,
+          "original": "STW32 killed $w6, %stack.304, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157153,
+          "original": "STW32 killed $w6, %stack.304, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157204,
+          "original": "$w8 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w1, %stack.304, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w1 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 157206,
+          "original": "STW32 killed $w2, %stack.304, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 157206,
+          "original": "$w2 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 157328,
+          "original": "$w5 = LDW32 %stack.304, 0, debug-location !11746"
+        },
+        {
+          "block": 158186,
+          "original": "STW32 killed $w8, %stack.301, 0",
+          "scratch": [
+            0,
+            1
+          ]
+        },
+        {
+          "block": 158305,
+          "original": "$w8 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 158440,
+          "original": "STW32 killed $w4, %stack.304, 0",
+          "scratch": [
+            0,
+            5
+          ]
+        },
+        {
+          "block": 158526,
+          "original": "STW32 killed $w3, %stack.301, 0",
+          "scratch": [
+            5,
+            6
+          ]
+        },
+        {
+          "block": 158552,
+          "original": "$w0 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w2 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 158570,
+          "original": "$w2 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 158570,
+          "original": "STW32 killed $w0, %stack.304, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "STW32 killed $w3, %stack.301, 0",
+          "scratch": [
+            1,
+            4
+          ]
+        },
+        {
+          "block": 158570,
+          "original": "$w3 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 159687,
+          "original": "STW32 killed $w4, %stack.304, 0",
+          "scratch": [
+            0,
+            5
+          ]
+        },
+        {
+          "block": 159773,
+          "original": "STW32 killed $w3, %stack.301, 0",
+          "scratch": [
+            5,
+            6
+          ]
+        },
+        {
+          "block": 159799,
+          "original": "$w0 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w2 = LDW32 %stack.301, 0"
+        },
+        {
+          "block": 159817,
+          "original": "$w2 = LDW32 %stack.304, 0"
+        },
+        {
+          "block": 159817,
+          "original": "STW32 killed $w0, %stack.304, 0",
+          "scratch": [
+            1,
+            3
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "STW32 killed $w3, %stack.301, 0",
+          "scratch": [
+            1,
+            4
+          ]
+        },
+        {
+          "block": 159817,
+          "original": "$w3 = LDW32 %stack.301, 0"
+        }
+      ]
+    }
+  ],
+  "narrowed_scalar_slots": [
+    {
+      "document": 1,
+      "loop_exit_layout": [
+        {
+          "block": 326,
+          "exiting": 6,
+          "continuing": 327
+        },
+        {
+          "block": 428,
+          "exiting": 104,
+          "continuing": 429
+        },
+        {
+          "block": 643,
+          "exiting": 104,
+          "continuing": 644
+        },
+        {
+          "block": 7831,
+          "exiting": 104,
+          "continuing": 7832
+        },
+        {
+          "block": 14873,
+          "exiting": 104,
+          "continuing": 14874
+        },
+        {
+          "block": 14883,
+          "exiting": 6,
+          "continuing": 134
+        },
+        {
+          "block": 265009,
+          "exiting": 265013,
+          "continuing": 265010
+        }
+      ]
+    },
+    {
+      "document": 1,
+      "slots": [
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        332
+      ]
+    }
+  ],
+  "scope": "Compiler-private spill storage transformation; actual stock verification follows."
+}

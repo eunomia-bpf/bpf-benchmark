@@ -1,0 +1,119 @@
+[
+  {
+    "pid": 3534143,
+    "ppid": 1,
+    "stat": "Ss",
+    "elapsed": "02:17:05",
+    "cpu_time": "00:00:00",
+    "rss_kib": 3436,
+    "command": "bash /workspaces/kprog-raw/xframe23/refresh.sh"
+  },
+  {
+    "pid": 3534146,
+    "ppid": 3534143,
+    "stat": "S",
+    "elapsed": "02:17:05",
+    "cpu_time": "00:00:00",
+    "rss_kib": 21284,
+    "command": "python3 /workspaces/kprog-raw/xframe23/refresh.py"
+  },
+  {
+    "pid": 3548538,
+    "ppid": 1,
+    "stat": "Ss",
+    "elapsed": "02:07:56",
+    "cpu_time": "00:00:00",
+    "rss_kib": 3556,
+    "command": "bash /workspaces/kprog-raw/xframe23/generate-tracee.sh"
+  },
+  {
+    "pid": 3548541,
+    "ppid": 3548538,
+    "stat": "Sl",
+    "elapsed": "02:07:56",
+    "cpu_time": "00:00:00",
+    "rss_kib": 21404,
+    "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe23/tracee.tsv /workspaces/kprog-raw/xframe23/gen /var/tmp/kprog-tmp/xframe23-tracee 1"
+  },
+  {
+    "pid": 3555301,
+    "ppid": 1,
+    "stat": "Ss",
+    "elapsed": "02:04:53",
+    "cpu_time": "00:00:01",
+    "rss_kib": 12640,
+    "command": "python3 /workspaces/kprog-raw/xframe23/load-watch.py"
+  },
+  {
+    "pid": 3624864,
+    "ppid": 1,
+    "stat": "Ss",
+    "elapsed": "01:22:56",
+    "cpu_time": "00:00:05",
+    "rss_kib": 40540,
+    "command": "python3 /workspaces/kprog-raw/xframe23/source-witness24.py"
+  },
+  {
+    "pid": 3639541,
+    "ppid": 1,
+    "stat": "Ss",
+    "elapsed": "01:14:37",
+    "cpu_time": "00:00:00",
+    "rss_kib": 17676,
+    "command": "python3 /workspaces/kprog-raw/xframe23/accepted24.py"
+  },
+  {
+    "pid": 3649656,
+    "ppid": 1,
+    "stat": "Ss",
+    "elapsed": "01:09:44",
+    "cpu_time": "00:00:05",
+    "rss_kib": 79216,
+    "command": "python3 /workspaces/kprog-raw/xframe23/reuse-generated24.py"
+  },
+  {
+    "pid": 3747920,
+    "ppid": 3534146,
+    "stat": "Sl",
+    "elapsed": "08:58",
+    "cpu_time": "00:00:00",
+    "rss_kib": 18684,
+    "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe23/current.tsv /workspaces/kprog-raw/xframe23/gen /var/tmp/kprog-tmp/xframe23 1"
+  },
+  {
+    "pid": 3747966,
+    "ppid": 3747920,
+    "stat": "S",
+    "elapsed": "08:57",
+    "cpu_time": "00:00:04",
+    "rss_kib": 93624,
+    "command": "python3 /var/tmp/kprog-worktrees/kprog-xframe/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-DNdLhD/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-DNdLhD/metadata.json /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/generated /var/tmp/kprog-worktrees/kprog-xframe/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/cache"
+  },
+  {
+    "pid": 3758263,
+    "ppid": 3747966,
+    "stat": "R",
+    "elapsed": "00:08",
+    "cpu_time": "00:00:08",
+    "rss_kib": 826192,
+    "command": "llc-18 -O1 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -stop-after=prologepilog /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/cache/.build-70bb888ec9a3ac3920efe51f53bda42a261240f281c94a6408b19f593af402d5-5rjn_v2m/generated/trusted_x86.bpf.packed.mir -o /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/cache/.build-70bb888ec9a3ac3920efe51f53bda42a261240f281c94a6408b19f593af402d5-5rjn_v2m/generated/trusted_x86.bpf.frame.mir"
+  },
+  {
+    "pid": 3758380,
+    "ppid": 3548541,
+    "stat": "S",
+    "elapsed": "00:04",
+    "cpu_time": "00:00:01",
+    "rss_kib": 56340,
+    "command": "python3 /var/tmp/kprog-worktrees/kprog-xframe/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-fsr1yA/generated/request.native.o trace_security_socket_accept /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-fsr1yA/metadata.json /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/generated /var/tmp/kprog-worktrees/kprog-xframe/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/cache"
+  },
+  {
+    "pid": 3758437,
+    "ppid": 3758380,
+    "stat": "R",
+    "elapsed": "00:01",
+    "cpu_time": "00:00:01",
+    "rss_kib": 204224,
+    "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/cache/.build-9edb7b5319416a0a1eda7005ee8fea538c6cc52cb7bcd7ad7aef0e32596fadcb-24ze89rd/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-fsr1yA/cache/.build-9edb7b5319416a0a1eda7005ee8fea538c6cc52cb7bcd7ad7aef0e32596fadcb-24ze89rd/generated/trusted_x86.bpf.bounds-input.bc"
+  }
+]
