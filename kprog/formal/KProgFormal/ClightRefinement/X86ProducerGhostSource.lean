@@ -6,7 +6,7 @@ open X86ProducerHeaderSource (producer)
 
 def row (i : Fin 7) : Fin 19 := if i.val = 0 then 8 else ⟨i.val + 1, by omega⟩
 def storeType (i : Fin 7) : CC.Ty :=
-  if i.val = 0 then CC.tvolatile CC.tulong else CC.tvolatile (CC.tptr CC.tvoid)
+  if i.val = 0 then CC.tulong else CC.tvolatile (CC.tptr CC.tvoid)
 def address (i : Fin 7) : CC.Expr :=
   if i.val = 0 then .Eaddrof
     (.Ederef (.Ebinop .Oadd
@@ -15,8 +15,14 @@ def address (i : Fin 7) : CC.Expr :=
   else .Eaddrof
     (.Evar (X86ProducerHeaderSource.localName (row i)) (X86ProducerHeaderSource.localType (row i)))
     (CC.tptr (storeType i))
-def assignment (i : Fin 7) : CC.Stmt := .Sbuiltin none (.EF_vstore .Mint64)
-  [CC.tptr (storeType i), storeType i] [address i, .Econst_int 0 CC.tint]
+def assignment (i : Fin 7) : CC.Stmt :=
+  if i.val = 0 then .Sassign
+    (.Ederef (.Ebinop .Oadd
+      (.Evar (X86ProducerHeaderSource.localName (row i)) (X86ProducerHeaderSource.localType (row i)))
+      (.Econst_int 0 CC.tint) (CC.tptr (storeType i))) (storeType i))
+    (.Econst_int 0 CC.tint)
+  else .Sbuiltin none (.EF_vstore .Mint64)
+    [CC.tptr (storeType i), storeType i] [address i, .Econst_int 0 CC.tint]
 def chunk (_i : Fin 7) : CC.Chunk := .Mint64
 def value (_i : Fin 7) : CC.Val := .Vlong 0
 
@@ -45,7 +51,7 @@ def finalTemps (le : CC.TempEnv) : CC.TempEnv :=
     X86_program_profile_bpf.___x86_sim_helper_ctx (.Vlong 0)).set
     X86_program_profile_bpf.___x86_sim_helper_abi_base (.Vlong 0)
 
-/-- The shared tag word and six pointers retain their original volatile stores. -/
+/-- The shared tag word uses its ordinary assignment and the six pointers retain their volatile stores. -/
 theorem source_ghosts : ghostStart = (List.ofFn assignment).foldr CC.Stmt.Ssequence afterGhosts := by rfl
 
 /-- The genuine two context-temporary assignments precede the ghost writes. -/

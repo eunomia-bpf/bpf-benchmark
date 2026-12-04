@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MovImmediate
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MovImmediate.Dispatch
 
 open Arm64NumericProgram
@@ -94,8 +96,8 @@ def flags (narrow : Bool) : BitVec 8 := if narrow then 4 else 8
 private def widthWord (narrow : Bool) : BitVec 64 := if narrow then 4 else 8
 
 def dispatchEnv (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set
-    Arm64Program._t'2836 (.Vint 1)
+  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2869 (.Vint 0)).set
+    Arm64Program._t'2868 (.Vint 1)
 
 def scalarEnv (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
   (dispatchEnv le narrow).set Arm64Program._t'5 (.Vlong 0)
@@ -304,8 +306,8 @@ private def alternative : CC.Stmt := by run_tac cacheFollowing 2
 private theorem following_source : following = .Sifthenelse test branch alternative := rfl
 
 def temps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set
-    Arm64Program._t'2836 (.Vint 0)
+  ((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2869 (.Vint 0)).set
+    Arm64Program._t'2868 (.Vint 0)
 
 set_option hygiene false in
 private theorem after_width (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (narrow : Bool)
@@ -422,3 +424,5 @@ theorem call_dispatch (m : CC.Mem) (ignored : Arm64Nop.IgnoredArguments) (narrow
 end Keep
 
 end KProgFormal.ClightRefinement.Arm64MovImmediate.Dispatch
+
+end

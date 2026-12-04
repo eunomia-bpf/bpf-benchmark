@@ -12,7 +12,7 @@ def ghosts {ce : CC.CompositeEnv} {before : CC.Mem}
   ⟨fun slot => ((sources (tagRow slot)).block, 0), fun slot => ((sources (pointerRow slot)).block, 0)⟩
 
 private theorem row_types : ∀ slot : Fin 6,
-    localType (tagRow slot) = CC.tarray (CC.tvolatile CC.tulong) 1 ∧
+    localType (tagRow slot) = CC.tarray CC.tulong 1 ∧
     localType (pointerRow slot) = CC.tvolatile (CC.tptr CC.tvoid) := by decide +kernel
 private theorem source_names : ∀ slot : Fin 6,
     localName (tagRow slot) ≠ localName (pointerRow slot) ∧
