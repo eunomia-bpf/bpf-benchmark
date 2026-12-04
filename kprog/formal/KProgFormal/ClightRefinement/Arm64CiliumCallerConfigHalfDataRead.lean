@@ -57,12 +57,12 @@ noncomputable def resultEnv (le : CC.TempEnv) (lo hi : CC.Byte) : CC.TempEnv :=
 The accepted executions and source AST are unchanged. -/
 theorem select_env (le : CC.TempEnv) (xdp abi : BitVec 8) :
     Arm64CiliumCallerConfigHalfDataSelect.resultEnv le xdp abi =
-      (((le.set _t'13262 (.Vint (xdp.setWidth 32))).set _t'1399 (.Vint (0#32))).set
-        _t'13254 (.Vint (abi.setWidth 32))).set _t'1398 (.Vint (0#32)) := rfl
+      (((le.set _t'13300 (.Vint (xdp.setWidth 32))).set _t'1405 (.Vint (0#32))).set
+        _t'13292 (.Vint (abi.setWidth 32))).set _t'1404 (.Vint (0#32)) := rfl
 theorem pointer_env (le : CC.TempEnv) (cell src : CC.Block) :
     Arm64CiliumCallerConfigHalfDataPointer.resultEnv le cell src =
-      ((((((((le.set ___a64_l_reg__214 (.Vlong (9#64))).set _t'13222 (.Vptr cell 0)).set
-        _t'13223 (.Vptr src 0)).set _t'1397 (.Vptr src 0)).set _t'1397 (.Vptr src 0)).set
+      ((((((((le.set ___a64_l_reg__214 (.Vlong (9#64))).set _t'13260 (.Vptr cell 0)).set
+        _t'13261 (.Vptr src 0)).set _t'1403 (.Vptr src 0)).set _t'1403 (.Vptr src 0)).set
         ___a64_mrd_pointer__27 (.Vptr src 0)).set ___kprog_a64_lb_addr__20 (.Vptr src 0)).set
         ___kprog_a64_lb_width__20 (.Vint (2#32))) := rfl
 
