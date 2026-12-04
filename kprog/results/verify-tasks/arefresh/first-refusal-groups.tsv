@@ -1,6 +1,9 @@
 application	verdict	first_refusal	count
-tetragon	generation-error	11269:5: multiple definition of local value	1
-tetragon	generation-error	11419:5: multiple definition of local value	7
-tetragon	generation-pending		18
-tetragon	refused	R1 max value is outside of the allowed memory range	7
-tracee	generation-pending		15
+tetragon	generation-error	11269:5: multiple definition of local value	2
+tetragon	generation-error	11419:5: multiple definition of local value	14
+tetragon	refused	BPF program is too large. Processed 16777217 insn	2
+tetragon	refused	R1 max value is outside of the allowed memory range	15
+tracee	refused	BPF program is too large. Processed 16777217 insn	5
+tracee	refused	R1 max value is outside of the allowed memory range	2
+tracee	refused	R1 tried to subtract pointer from scalar	7
+tracee	refused	invalid write to stack R10 off=-520 size=8	1
