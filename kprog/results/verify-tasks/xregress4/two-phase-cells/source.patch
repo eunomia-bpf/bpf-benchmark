@@ -1,0 +1,77 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index f036794fa5..165a502e80 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -1,4 +1,6 @@
+ # path	open-until (UTC date)	evidence: run path and log line	who
++kprog/verifier_shaping.py	2026-12-04	Authorized xregress4 frame repair: copy-cells post-rPCXXl generation reports an inline DILocation on a selected LDW32 spill.	xregress4
++kprog/formal/c/VerifierLoopShaping.h	2026-12-04	Authorized xregress4 repair: 8630a1ba44 grows post-GGEWu5 and post-q5UtGl frames; preserve private tag constants and fused-copy cell storage.	xregress4
+ kprog/x86/packet_bounds_ir.cpp	2026-11-21	Actual archived Cilium12/36/48 freshness-20261119T234440Z/12/freshness.log blocks equivalent packet reloads on kprog_unspecified_input volatile reads and canonical tc_classid72 store; frozen filter.c9886 maps classid into skb.cb. freshness-before-20261119T234555Z/run.log asserts private_choice while both packet reads remain. Preserve private choices/class stores and share only proven equal data values.	PERF 2026-11-19T23:46:50Z
+ # Landed 2026-11-17/18 with hooks skipped (recorded here, closed): kprog/libnativeloader/src/native_loader.cpp, native_loader_data_layout.hpp, kprog/fidelity/, bpfopt/shim/, runner/libs/rejit.py by omp in 8dba0e0bd, 9b94b7c61, 23e75dcf7, 47491721e; evidence in each commit body.
+ vendor/bpf/write_native_manifest.py	2026-11-21	kprog/results/helper-context-query-20261117: control run 200918_730425 binds bpf_perf_event_output/bpf_get_stack in four BCC entries where the eBPF arm runs the _tp/_raw_tp variants (query run 201313_668398); each entry gets kernel_helper_context true	coordinator 2026-11-18T03:52:57Z
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index cfa1b80b70..f3296bcc13 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -82,6 +82,35 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+     }
+     return ((__u64)completed << 8) | value;
+ }
++/* Materialize unresolved tags across a fused copy and retain each nibble
++ * that specialization already knows, including mixed constant/dynamic words. */
++#ifdef X86_SIM_STACK_VALUE_WORDS
++#define X86_SIM_L_COPY_TAG_STORAGE() \
++    do { \
++        __u64 __x86_tag_mask[X86_SIM_L_SV_TAGWORDS] = {0}; \
++        __u64 __x86_tag_bits[X86_SIM_L_SV_TAGWORDS] = {0}; \
++        _Pragma("unroll") \
++        for (__u32 __x86_tag_word = 0; __x86_tag_word < X86_SIM_L_SV_TAGWORDS; ++__x86_tag_word) { \
++            _Pragma("unroll") \
++            for (__u32 __x86_tag_nibble = 0; __x86_tag_nibble < 16; ++__x86_tag_nibble) \
++                if (__builtin_constant_p(X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD(__x86_tag_word), __x86_tag_nibble))) { \
++                    __x86_tag_mask[__x86_tag_word] |= 15ULL << (__x86_tag_nibble * 4); \
++                    __x86_tag_bits[__x86_tag_word] |= (__u64)X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD(__x86_tag_word), __x86_tag_nibble) << (__x86_tag_nibble * 4); \
++                } \
++        } \
++        _Pragma("unroll") \
++        for (__u32 __x86_tag_word = 0; __x86_tag_word < X86_SIM_L_SV_TAGWORDS; ++__x86_tag_word) \
++            if (__x86_tag_mask[__x86_tag_word] != ~0ULL) \
++                asm volatile("" : "+m"(X86_SIM_L_SV_TAGWORD(__x86_tag_word))); \
++        _Pragma("unroll") \
++        for (__u32 __x86_tag_word = 0; __x86_tag_word < X86_SIM_L_SV_TAGWORDS; ++__x86_tag_word) \
++            if (__x86_tag_mask[__x86_tag_word]) \
++                X86_SIM_L_SV_TAGWORD(__x86_tag_word) = \
++                    (X86_SIM_L_SV_TAGWORD(__x86_tag_word) & ~__x86_tag_mask[__x86_tag_word]) | __x86_tag_bits[__x86_tag_word]; \
++    } while (0)
++#else
++#define X86_SIM_L_COPY_TAG_STORAGE() do { } while (0)
++#endif
+ #define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { \
+         __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
+@@ -90,8 +119,10 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+             X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
+         (HANDLED) = 0; \
+         if (__x86_copy_contract) { \
++            X86_SIM_L_COPY_TAG_STORAGE(); \
+             (RESULT) = x86_sim_bpf_copy_bytes(X86_SIM_L_READ_REG_PTR(DEST), \
+                 X86_SIM_L_READ_REG(SOURCE), __x86_copy_limit); \
++            X86_SIM_L_COPY_TAG_STORAGE(); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 898064756d..ebe92dc3e9 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -552,8 +552,8 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False,
+             if not selected:
+                 rewritten.append(line)
+                 continue
+-            store = re.fullmatch(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?', line)
+-            load = re.fullmatch(r'\s*(?:dead )?\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !\d+)?', line)
++            store = re.fullmatch(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?', line)
++            load = re.fullmatch(r'\s*(?:dead )?\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?', line)
+             if not (store or load) or len(selected) != 1:
+                 raise ValueError(f'Unsupported selected spill access: {line}')
+             replacement = []
