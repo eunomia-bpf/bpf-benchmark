@@ -31,3 +31,5 @@ Next: Prove the actual pointer store for stack offset 40 and shared tag-word upd
 Start from kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushExitSource.lean and X86ProducerPushExit.lean, and the latest terminal-module-summary.json. Raw logs and scripts: /workspaces/kprog-raw/formal89.
 Background launchers and child PIDs, current states and expected finish UTC: background-jobs.json. This receipt is a snapshot; the PVC logs hold later results.
 Unrelated dirty packaging.json preserved.
+
+All task checks have finished. Background jobs remaining: none. Latest make-third modules: Arm64FmovDispatch, X86ProducerPushExit, Arm64CiliumCallerSPWriterCall.
