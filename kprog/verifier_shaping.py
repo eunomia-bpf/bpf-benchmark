@@ -2622,25 +2622,26 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
                      and not (dead_flags[1] and 'X86_SIM_L_SET_SUB_FLAGS' in line)]
 
 
-    # The recognized loop starts at zero and has no interior entry. When both
-    # exit flag values are dead, carry the induction value directly in C;
-    # preserve the original byte load/store and all visible exit registers.
+    # Hoist loop-invariant map-value dispatch out of the recognized copy.
+    # Its zero induction and dead exit flags leave only the byte operations
+    # and the original visible exit registers to carry through each iteration.
     if isinstance(bound, int) and save is None and all(dead_flags):
-        simple = window[2].mnemonic == 'movzx'
-        load, store = window[2:4] if simple else window[3:5]
-        lines.extend(['	{', '		__u64 __x86_count = 0;',
-                      f'		while (__x86_count < {bound}ULL) {{',
-                      f'			X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);'])
-        isa.append_step(lines, load, indent='			')
-        isa.append_step(lines, store, indent='			')
-        lines.append('			++__x86_count;')
+        lines.extend(['	{',
+                      f'		if (X86_SIM_L_REG_TAG({source}) == X86_SIM_TAG_MAP_VALUE && X86_SIM_L_REG_TAG({dest}) == X86_SIM_TAG_MAP_VALUE) {{',
+                      f'			const __u8 *__x86_src = X86_SIM_L_READ_REG_PTR({source});',
+                      f'			__u8 *__x86_dst = X86_SIM_L_READ_REG_PTR({dest});',
+                      '			__u64 __x86_count = 0;',
+                      f'			while (__x86_count < {bound}ULL) {{',
+                      '				__u64 __x86_byte = KPROG_X86_MEM_LOAD(__x86_src + __x86_count, X86_WIDTH_8);',
+                      '				KPROG_X86_MEM_STORE(__x86_dst + __x86_count, X86_WIDTH_8, __x86_byte);',
+                      '				++__x86_count;'])
         if temp is not None:
-            lines.append(f'			X86_SIM_L_WRITE_REG_WIDTH({temp}, __x86_count, X86_WIDTH_64);')
-        lines.extend([f'			X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);',
-                      f'			if (!(X86_SIM_L_READ_REG({byte}) & 255ULL))',
-                      f'				goto x86_l_{after:x};',
-                      '		}',
-                      f'		goto x86_l_{isa.branch_target(branch.operands[0]):x};', '	}'])
+            lines.append(f'				X86_SIM_L_WRITE_REG_WIDTH({temp}, __x86_count, X86_WIDTH_64);')
+        lines.extend([f'				X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);',
+                      f'				X86_SIM_L_WRITE_REG_WIDTH({byte}, __x86_byte, X86_WIDTH_32);',
+                      '				if (!__x86_byte)', f'					goto x86_l_{after:x};',
+                      '			}', f'			goto x86_l_{isa.branch_target(branch.operands[0]):x};',
+                      '		}', '	}'])
 
 
 def x86_dead_copy_flags(insns, copies, *, isa):
