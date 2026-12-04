@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetTagWords
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetStoreExecution
 
 open Arm64ProgramEntryAllocation (world)
