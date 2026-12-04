@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.Arm64MemsetByteGates
 
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
+noncomputable section
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetLaneGates
 
@@ -99,9 +100,9 @@ private theorem final_source : tail 6 = unit 6 := rfl
 theorem source : Arm64MemsetByteGates.afterByte = tail 0 := rfl
 
 def temps (le : CC.TempEnv) : CC.TempEnv :=
-  (((((((le.set Arm64Program._t'38 (.Vint 1)).set Arm64Program._t'39 (.Vint 1)).set
-    Arm64Program._t'40 (.Vint 1)).set Arm64Program._t'41 (.Vint 1)).set
-    Arm64Program._t'42 (.Vint 1)).set Arm64Program._t'43 (.Vint 1)).set Arm64Program._t'44 (.Vint 1))
+  (((((((le.set (key 0) (.Vint 1)).set (key 1) (.Vint 1)).set
+    (key 2) (.Vint 1)).set (key 3) (.Vint 1)).set
+    (key 4) (.Vint 1)).set (key 5) (.Vint 1)).set (key 6) (.Vint 1))
 
 private theorem test_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1)) :
