@@ -1,0 +1,113 @@
+{
+  "candidate": "cd5893478a",
+  "candidate_source_sha256": "14019aa8564ea3c4a19286b420cfec0444cafb21f083fe38815814d1228ddf24",
+  "cached_source_sha256": "60453e2de4ba8d97e7e55e0807eae377446ce6da8c2fc42ace46aaa6292105ba",
+  "snapshots": [
+    {
+      "path": "/workspaces/kprog-raw/xframe31/xframe41/mir-snapshots/post-6yvtCV-meta-u32-reused.mir.gz",
+      "source_bytes": 231950837,
+      "source_sha256": "2a1aa7954714eb02a883eb9f7560ce27a9794424ca982283780e00d44e2ade02",
+      "compressed_bytes": 26211980
+    },
+    {
+      "path": "/workspaces/kprog-raw/xframe31/xframe41/mir-snapshots/post-6yvtCV-meta-u8-reused.mir.gz",
+      "source_bytes": 231939420,
+      "source_sha256": "cba9e6563858374b22ab4ab928aa8efb002e306dc3d47513e908bc2d8753dea2",
+      "compressed_bytes": 26210311
+    },
+    {
+      "path": "/workspaces/kprog-raw/xframe31/xframe41/mir-snapshots/post-6yvtCV-webs.mir.gz",
+      "source_bytes": 243100849,
+      "source_sha256": "1e60bae533bad71e073e531467c99a2b7d0245405d64a4f4570e97b6b3626bbd",
+      "compressed_bytes": 26674325
+    },
+    {
+      "path": "/workspaces/kprog-raw/xframe31/xframe41/mir-snapshots/post-MtIuQx-meta-u32-reused.mir.gz",
+      "source_bytes": 116821433,
+      "source_sha256": "f65744610d912b43fbf46d10bc71c92cf6e8aec7a479c606ccb8d30069832ece",
+      "compressed_bytes": 14842498
+    },
+    {
+      "path": "/workspaces/kprog-raw/xframe31/xframe41/mir-snapshots/post-MtIuQx-meta-u8-reused.mir.gz",
+      "source_bytes": 116817381,
+      "source_sha256": "10099360e6a72250077e81b4464290d3e2171807037814e326f0ba6909807b22",
+      "compressed_bytes": 14842534
+    },
+    {
+      "path": "/workspaces/kprog-raw/xframe31/xframe41/mir-snapshots/post-MtIuQx-webs.mir.gz",
+      "source_bytes": 118858191,
+      "source_sha256": "cb89588846a7905aab339dd1b9c6d260a56040359853bf6328904fac6599176d",
+      "compressed_bytes": 14926527
+    }
+  ],
+  "volatile": [
+    {
+      "request": "post-MtIuQx",
+      "baseline": {
+        "count": 264724,
+        "normalized_sha256": "c39434a87cbf6287cbb1c6eb8404ea3c00c9088b4c290f9fe9fb4ba6aa633b73"
+      },
+      "split": {
+        "count": 264724,
+        "normalized_sha256": "c39434a87cbf6287cbb1c6eb8404ea3c00c9088b4c290f9fe9fb4ba6aa633b73"
+      },
+      "variants": {
+        "8": {
+          "count": 264724,
+          "normalized_sha256": "ffea9c3a2422a443c10f96fc850b5d8d1821dcbf07688fe5ee182d445f42f74a"
+        },
+        "32": {
+          "count": 264724,
+          "normalized_sha256": "1e859a5b47776297b2916e245aded4811734c61c44453806ee7df58e530d252e"
+        }
+      }
+    },
+    {
+      "request": "post-6yvtCV",
+      "baseline": {
+        "count": 637368,
+        "normalized_sha256": "3dce3c9d7192eb6ba7e8e1e583d3a3abd46e339b789f680a09fc5458750634bb"
+      },
+      "split": {
+        "count": 637368,
+        "normalized_sha256": "3dce3c9d7192eb6ba7e8e1e583d3a3abd46e339b789f680a09fc5458750634bb"
+      },
+      "variants": {
+        "8": {
+          "count": 637368,
+          "normalized_sha256": "751603865e959133b8e97da1c89c7d3f5f530d49e062d6fbedf1f17320b50488"
+        },
+        "32": {
+          "count": 637368,
+          "normalized_sha256": "ab11fad6a582860b88c66fa6130c613c9568f1dc44d8484e27272dd1be5a39d2"
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "object": "/workspaces/kprog-raw/xframe31/xframe41/post-MtIuQx-meta-u8-reused.o",
+      "prior": "/workspaces/kprog-raw/xframe31/xframe40/pruned/post-MtIuQx-meta-u32-reused.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "analysis_source": "cached-liveout patch"
+    },
+    {
+      "object": "/workspaces/kprog-raw/xframe31/xframe41/post-MtIuQx-meta-u32-reused.o",
+      "prior": "/workspaces/kprog-raw/xframe31/xframe40/pruned/post-MtIuQx-meta-u32-reused.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "analysis_source": "cached-liveout patch"
+    },
+    {
+      "object": "/workspaces/kprog-raw/xframe31/xframe41/post-6yvtCV-meta-u8-reused.o",
+      "prior": "/workspaces/kprog-raw/xframe31/xframe40/pruned/post-6yvtCV-meta-u32-reused.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "analysis_source": "cached-liveout patch"
+    },
+    {
+      "object": "/workspaces/kprog-raw/xframe31/xframe41/post-6yvtCV-meta-u32-reused.o",
+      "prior": "/workspaces/kprog-raw/xframe31/xframe40/pruned/post-6yvtCV-meta-u32-reused.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "analysis_source": "candidate"
+    }
+  ]
+}
