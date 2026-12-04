@@ -1,0 +1,21 @@
+149646: (56) if w2 != 0x4 goto pc+3   ; R2=0
+149650: (61) r3 = *(u32 *)(r10 -488)          ; R3=0 R10=fp0 fp-488=mmmm0
+149651: (54) w3 &= 255                ; R3=0
+149652: (79) r2 = *(u64 *)(r10 -480)          ; R2=scalar(id=423) R10=fp0 fp-480=scalar(id=423)
+149653: (56) if w3 != 0x4 goto pc+3   ; R3=0
+149657: (1d) if r1 == r2 goto pc+42   ; R0=scalar(id=419,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R1=scalar(id=419,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=scalar(id=423) fp-400=scalar(id=419,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-480=scalar(id=423)
+149658: (bf) r7 = r0                  ; R0=scalar(id=419,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=scalar(id=419,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+149659: (07) r7 += 32                 ; R7=scalar(id=419+32,smin=0x8000000000000020,smax=31)
+149660: (bc) w2 = w4                  ; R2=0 R4=0
+149661: (54) w2 &= 255                ; R2=0
+149662: (bf) r1 = r7                  ; R1=scalar(id=424,smin=0x8000000000000020,smax=31) R7=scalar(id=424,smin=0x8000000000000020,smax=31)
+149663: (56) if w2 != 0x4 goto pc+3   ; R2=0
+149667: (b4) w2 = 0                   ; R2=0
+149668: (63) *(u32 *)(r10 -512) = r2          ; R2=0 R10=fp0 fp-512=????0
+149669: (b7) r0 = 0                   ; R0=0
+149670: (b4) w9 = 0                   ; R9=0
+149671: (b7) r8 = 0                   ; R8=0
+149672: (65) if r1 s> 0xffffffff goto pc+915          ; R1=scalar(id=424,smin=0x8000000000000020,smax=-1,umin=0x8000000000000020,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=scalar(id=424,smin=0x8000000000000020,smax=-1,umin=0x8000000000000020,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+149673: (7b) *(u64 *)(r10 -528) = r5
+invalid write to stack R10 off=-528 size=8
+verification time 268923 usec

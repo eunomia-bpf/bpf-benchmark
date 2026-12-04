@@ -1,0 +1,21 @@
+19516: (bf) r3 = r9                   ; R3=map_value(map=task_info_map,ks=4,vs=200) R9=map_value(map=task_info_map,ks=4,vs=200)
+19517: (56) if w4 != 0x4 goto pc+3    ; R4=6
+19521: (79) r5 = *(u64 *)(r10 -296)   ; R5=0x9999990 R10=fp0 fp-296=0x9999990
+19522: (57) r5 &= 268435440           ; R5=0x9999990
+19523: (b4) w6 = -112                 ; R6=0xffffff90
+19524: (16) if w4 == 0x0 goto pc+2    ; R4=6
+19525: (61) r6 = *(u32 *)(r10 -336)   ; R6=6 R10=fp0 fp-336=????6
+19526: (64) w6 <<= 4                  ; R6=96
+19527: (bf) r7 = r5                   ; R5=0x9999990 R7=0x9999990
+19528: (79) r4 = *(u64 *)(r10 -408)   ; R4=9 R10=fp0 fp-408=9
+19529: (4f) r7 |= r4                  ; R4=9 R7=0x9999999
+19530: (18) r4 = 0xffff898781f09930   ; R4=map_value(map=.bss.kprog_stac,ks=4,vs=312)
+19532: (7b) *(u64 *)(r4 +8) = r3      ; R3=map_value(map=task_info_map,ks=4,vs=200) R4=map_value(map=.bss.kprog_stac,ks=4,vs=312)
+19533: (7a) *(u64 *)(r10 -16) = 0     ; R10=fp0 fp-16=0
+19534: (7b) *(u64 *)(r10 -16) = r9    ; R9=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-16=map_value(map=task_info_map,ks=4,vs=200)
+19535: (54) w8 &= 255                 ; R8=0
+19536: (7b) *(u64 *)(r10 -280) = r7   ; R7=0x9999999 R10=fp0 fp-280=0x9999999
+19537: (16) if w8 == 0x0 goto pc+340          ; R8=0
+19878: (7b) *(u64 *)(r10 -520) = r5
+invalid write to stack R10 off=-520 size=8
+verification time 32291 usec

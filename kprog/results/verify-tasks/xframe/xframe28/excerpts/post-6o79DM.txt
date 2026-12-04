@@ -1,0 +1,21 @@
+2523: (7b) *(u64 *)(r10 -40) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=76) R10=fp0 fp-40=map_value(map=event_data_map,ks=4,vs=32536,off=76)
+2524: (7b) *(u64 *)(r3 +56) = r8      ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=248) R8=map_value(map=task_info_map,ks=4,vs=200)
+2525: (7a) *(u64 *)(r10 -56) = 0      ; R10=fp0 fp-56=0
+2526: (7b) *(u64 *)(r10 -56) = r8     ; R8=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-56=map_value(map=task_info_map,ks=4,vs=200)
+2527: (7a) *(u64 *)(r10 -160) = 0     ; R10=fp0 fp-160=0
+2528: (7b) *(u64 *)(r10 -160) = r6    ; R6=scalar(id=63) R10=fp0 fp-160=scalar(id=63)
+2529: (7a) *(u64 *)(r10 -48) = 0      ; R10=fp0 fp-48=0
+2530: (7b) *(u64 *)(r3 +168) = r6     ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=248) R6=scalar(id=63)
+2531: (79) r1 = *(u64 *)(r10 -304)    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+2532: (7b) *(u64 *)(r3 +48) = r1      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R3=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+2533: (b4) w3 = 6                     ; R3=6
+2534: (63) *(u32 *)(r10 -264) = r3    ; R3=6 R10=fp0 fp-264=mmmm6
+2535: (7b) *(u64 *)(r10 -48) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-48=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+2536: (bf) r3 = r2                    ; R2=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+2537: (07) r3 += 120                  ; R3=map_value(map=event_data_map,ks=4,vs=32536,off=120)
+2538: (7b) *(u64 *)(r10 -432) = r3    ; R3=map_value(map=event_data_map,ks=4,vs=32536,off=120) R10=fp0 fp-432=map_value(map=event_data_map,ks=4,vs=32536,off=120)
+2539: (bf) r3 = r2                    ; R2=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+2540: (07) r3 += 91                   ; R3=map_value(map=event_data_map,ks=4,vs=32536,off=91)
+2541: (7b) *(u64 *)(r10 -584) = r3
+invalid write to stack R10 off=-584 size=8
+verification time 204372 usec

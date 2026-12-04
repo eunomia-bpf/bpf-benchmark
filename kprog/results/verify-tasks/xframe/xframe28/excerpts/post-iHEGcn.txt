@@ -1,0 +1,21 @@
+164: (bf) r1 = r2                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R2=map_value(map=event_data_map,ks=4,vs=32536)
+165: (07) r1 += 76                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=76)
+166: (7b) *(u64 *)(r8 +112) = r1      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=76) R8=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+167: (7a) *(u64 *)(r10 -112) = 0      ; R10=fp0 fp-112=0
+168: (7b) *(u64 *)(r10 -112) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=76) R10=fp0 fp-112=map_value(map=event_data_map,ks=4,vs=32536,off=76)
+169: (7a) *(u64 *)(r10 -104) = 0      ; R10=fp0 fp-104=0
+170: (79) r1 = *(u64 *)(r10 -288)     ; R1=ctx() R10=fp0 fp-288=ctx()
+171: (7b) *(u64 *)(r10 -104) = r1     ; R1=ctx() R10=fp0 fp-104=ctx()
+172: (7b) *(u64 *)(r8 +104) = r1      ; R1=ctx() R8=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+173: (7a) *(u64 *)(r10 -128) = 0      ; R10=fp0 fp-128=0
+174: (bf) r3 = r2                     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R3=map_value(map=event_data_map,ks=4,vs=32536)
+175: (07) r3 += 32138                 ; R3=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+176: (7b) *(u64 *)(r8 +128) = r3      ; R3=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R8=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+177: (bf) r4 = r2                     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R4=map_value(map=event_data_map,ks=4,vs=32536)
+178: (07) r4 += 120                   ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=120)
+179: (7b) *(u64 *)(r10 -448) = r4     ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=120) R10=fp0 fp-448=map_value(map=event_data_map,ks=4,vs=32536,off=120)
+180: (bf) r4 = r2                     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R4=map_value(map=event_data_map,ks=4,vs=32536)
+181: (07) r4 += 91                    ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=91)
+182: (7b) *(u64 *)(r10 -560) = r4
+invalid write to stack R10 off=-560 size=8
+verification time 94760 usec

@@ -1,0 +1,9 @@
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=283
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -720) = r0
+invalid write to stack R10 off=-720 size=8
+verification time 369883 usec

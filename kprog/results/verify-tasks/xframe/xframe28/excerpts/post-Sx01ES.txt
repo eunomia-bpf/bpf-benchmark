@@ -1,0 +1,21 @@
+365: (7b) *(u64 *)(r3 +160) = r1      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R3=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+366: (7a) *(u64 *)(r10 -152) = 0      ; R10=fp0 fp-152=0
+367: (7b) *(u64 *)(r10 -152) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=60) R10=fp0 fp-152=map_value(map=event_data_map,ks=4,vs=32536,off=60)
+368: (bf) r1 = r2                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R2=map_value(map=event_data_map,ks=4,vs=32536)
+369: (07) r1 += 76                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=76)
+370: (7b) *(u64 *)(r3 +128) = r1      ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=76) R3=map_value(map=.bss.kprog_stac,ks=4,vs=248)
+371: (7a) *(u64 *)(r10 -120) = 0      ; R10=fp0 fp-120=0
+372: (7b) *(u64 *)(r10 -120) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=76) R10=fp0 fp-120=map_value(map=event_data_map,ks=4,vs=32536,off=76)
+373: (7b) *(u64 *)(r10 -304) = r4     ; R4=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+374: (7b) *(u64 *)(r3 +8) = r4        ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=248) R4=map_value(map=event_data_map,ks=4,vs=32536,off=32138)
+375: (7a) *(u64 *)(r10 -128) = 0      ; R10=fp0 fp-128=0
+376: (7b) *(u64 *)(r3 +136) = r7      ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=248) R7=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+377: (7b) *(u64 *)(r10 -128) = r7     ; R7=scalar(id=17,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-128=scalar(id=17,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+378: (bf) r1 = r2                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R2=map_value(map=event_data_map,ks=4,vs=32536)
+379: (07) r1 += 120                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=120)
+380: (7b) *(u64 *)(r10 -464) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=120) R10=fp0 fp-464=map_value(map=event_data_map,ks=4,vs=32536,off=120)
+381: (bf) r1 = r2                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R2=map_value(map=event_data_map,ks=4,vs=32536)
+382: (07) r1 += 91                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=91)
+383: (7b) *(u64 *)(r10 -592) = r1
+invalid write to stack R10 off=-592 size=8
+verification time 233871 usec
