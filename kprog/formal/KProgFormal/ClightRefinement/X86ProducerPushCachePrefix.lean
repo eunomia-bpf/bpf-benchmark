@@ -14,7 +14,7 @@ noncomputable def temps {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
     (metadata : X86ProducerPushMetadataPrefix.Result rsp) : CC.TempEnv :=
   (X86ProducerPushStorageSelect.secondCertificate rsp (control ready) metadata.after).output.set
-    X86_program_profile_bpf._t'231 (.Vptr (ready.sources 1).block 0)
+    X86_program_profile_bpf._t'271 (.Vptr (ready.sources 1).block 0)
 
 structure Result {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
