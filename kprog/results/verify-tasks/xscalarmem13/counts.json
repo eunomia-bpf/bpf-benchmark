@@ -1,0 +1,53 @@
+{
+  "scope": "original seven requests; accepted retained requests are not regenerated or loaded",
+  "before": {
+    "tracee": {
+      "accepted": 3,
+      "total": 5
+    },
+    "otel": {
+      "accepted": 0,
+      "total": 1
+    },
+    "tetragon": {
+      "accepted": 0,
+      "total": 1
+    }
+  },
+  "after": {
+    "tracee": {
+      "accepted": 3,
+      "total": 5
+    },
+    "otel": {
+      "accepted": 0,
+      "total": 1
+    },
+    "tetragon": {
+      "accepted": 1,
+      "total": 1
+    }
+  },
+  "named_refused_cohort": {
+    "tracee": {
+      "before": 0,
+      "after": 0,
+      "total": 2
+    },
+    "otel": {
+      "before": 0,
+      "after": 0,
+      "total": 1
+    },
+    "tetragon": {
+      "before": 0,
+      "after": 1,
+      "total": 1
+    }
+  },
+  "generated": 1,
+  "same_retained": 0,
+  "new_loads": 1,
+  "new_acceptances": 1,
+  "retained_without_generation": 3
+}
