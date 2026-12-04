@@ -709,7 +709,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         if scalar32_cells:
             narrow = " || ".join(f"((I) == {cell})" for cell in sorted(scalar32_cells))
             lines.append("#define ARM64_SIM_STACK_POINTER_TYPE(I) " +
-                         f"__typeof__(__builtin_choose_expr({narrow}, (__u32)0, *(volatile __u64 *)0))")
+                         f"__typeof__(__builtin_choose_expr({narrow}, (__u32)0, (__u64)0))")
         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
