@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetClobberVectors
 
+noncomputable section
+
 open Arm64Producer Arm64ProducerRegisterStorage
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetClobberEntry (helper)
@@ -228,5 +230,7 @@ theorem entry_retained (i : Fin 64) (le : CC.TempEnv) (value : BitVec 64) (block
     (temps i le value block).get Arm64Program._entry = le.get Arm64Program._entry := by
   unfold temps
   rw [CC.PTree.gso _ _ _ _ (key_names i).2.1,CC.PTree.gso _ _ _ _ (key_names i).1]
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetClobberVectors
