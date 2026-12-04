@@ -973,4 +973,48 @@ theorem finish (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (rows : List CC.
   | cons body rest ih =>
     simpa only [chain, List.length_cons, Nat.mul_succ, Nat.add_comm] using (finish_loop e le memory body (chain rest k)).trans ih
 
+/-- The actual slot-5 heap and temporaries survive every remaining original loop exit. -/
+theorem tail_slot_five_finish (e : CC.Env) (le : CC.TempEnv)
+    (frame memory : CC.Mem) (k : CC.Cont) (binding pointerBlock tagBlock : CC.Block)
+    (offset : CC.Integers.Ptrofs) (word : BitVec 64)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (pointer : CC.Mem.load CC.Mptr memory binding 56 = some (.Vptr pointerBlock offset))
+    (payload : le.get X86_program_profile_bpf.___x86_sv_pointer = some (.Vlong word))
+    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
+    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock
+      (CC.Integers.Ptrofs.unsigned offset) .Writable = true)
+    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock 0))
+    (zero : CC.Mem.load .Mint64 memory tagBlock 0 = some (.Vlong 0))
+    (tag : le.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)))
+    (tagWritable : CC.Mem.validAccess memory .Mint64 tagBlock 0 .Writable = true)
+    (index : le.get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64)))
+    (notBinding : binding ≠ pointerBlock) (different : tagBlock ≠ pointerBlock) :
+    ∃ middle after,
+      CC.Mem.store .Mint64 memory pointerBlock (CC.Integers.Ptrofs.unsigned offset)
+        (.Vlong word) = some middle ∧
+      CC.Mem.store .Mint64 middle tagBlock 0 (.Vlong tailTagWord) = some after ∧
+      CC.Star (CC.Step2 ge)
+        (.State handler tailSlotFive
+          (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k frame)) e le memory) CC.E0
+        (.State handler .Sskip k e
+          ((tailTagTemps (((le.set X86_program_profile_bpf._t'236 (.Vptr pointerBlock offset)).set
+            X86_program_profile_bpf._t'235 (.Vptr tagBlock 0)).set
+            X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0))).set
+            X86_program_profile_bpf._t'234 (.Vptr tagBlock 0)) after) ∧
+      after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+  let route := X86ProducerPushRspSource.returnControl binding k frame
+  obtain ⟨middle, after, pointerStored, tagStored, run, access, frontier⟩ :=
+    tail_slot_five_execute e le memory (.Kloop1 tailBody .Sbreak route)
+      binding pointerBlock tagBlock offset word bound pointer payload nonvolatile pointerWritable
+      header zero tag tagWritable index notBinding different
+  let finalLe := ((tailTagTemps (((le.set X86_program_profile_bpf._t'236 (.Vptr pointerBlock offset)).set
+    X86_program_profile_bpf._t'235 (.Vptr tagBlock 0)).set
+    X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0))).set
+    X86_program_profile_bpf._t'234 (.Vptr tagBlock 0))
+  have first := finish_loop e finalLe after tailBody route
+  have last := finish e finalLe after (bodies binding k frame) k
+  rw [← source] at last
+  exact ⟨middle, after, pointerStored, tagStored,
+    star_trans run (star_trans first.sound last.sound), access, frontier⟩
+
 end KProgFormal.ClightRefinement.X86ProducerPushExitSource
