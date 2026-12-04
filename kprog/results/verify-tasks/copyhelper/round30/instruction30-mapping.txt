@@ -1,0 +1,44 @@
+post-BGQq50
+
+/workspaces/kprog-raw/copyhelper30/generated30/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000056ac8 <LBB_END0_10998>:
+; LBB_END0_10998():
+   44377:	79 a2 a0 fe 00 00 00 00	r2 = *(u64 *)(r10 - 0x160)
+; /var/tmp/kprog-tmp/copyhelper30/generation30/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-957ee8ac7148b1ba321c3f3967552b8b64b450a3d5db3483d1f7505baa1c59d2-14d1n707/generated/trusted_arm64.bpf.c:29816
+   44378:	79 a1 68 fe 00 00 00 00	r1 = *(u64 *)(r10 - 0x198)
+   44379:	0f 12 00 00 00 00 00 00	r2 += r1
+   44380:	b7 01 00 00 00 00 00 00	r1 = 0x0
+   44381:	73 12 00 00 00 00 00 00	*(u8 *)(r2 + 0x0) = r1
+
+0000000000056af0 <LBB_END0_10999>:
+; LBB_END0_10999():
+   44382:	79 a1 70 fe 00 00 00 00	r1 = *(u64 *)(r10 - 0x190)
+   44383:	c6 01 f9 07 02 00 00 00	if w1 s< 0x2 goto +0x7f9 <LBB_END0_11545>
+
+
+post-H1lcV9
+
+/workspaces/kprog-raw/copyhelper30/generated30/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000017500 <LBB_END0_2323>:
+; LBB0_2324():
+; /var/tmp/kprog-worktrees/kprog-copyhelper30/kprog/arm64/arm64_sim_local_bpf.h:1405
+   11939:	bf 83 00 00 00 00 00 00	r3 = r8
+   11940:	85 00 00 00 71 00 00 00	call 0x71
+; /var/tmp/kprog-worktrees/kprog-copyhelper30/kprog/arm64/arm64_sim_local_bpf.h:1406
+   11941:	79 a6 f0 ff 00 00 00 00	r6 = *(u64 *)(r10 - 0x10)
+   11942:	05 00 4b 00 00 00 00 00	goto +0x4b <LBB_END0_2341>
+
+0000000000017538 <LBB_END0_2324>:
+; LBB_END0_2324():
+   11943:	79 a1 c8 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x38)
+   11944:	5d 16 7b e6 00 00 00 00	if r6 != r1 goto -0x1985 <LBB_END0_936>
+
+0000000000017548 <LBB_END0_2325>:
+; LBB0_2326():
+   11945:	79 a1 68 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x98)

@@ -45,3 +45,5 @@ The 27 distinct remaining targets and the accepted control were regenerated. [Ro
 [Round 28](round28/result.md) records full-width and recovered-fault destination convergence, 42240 semantic comparisons, two retained equivalent-bytecode refusals, two new indexed first loads, and the unchanged 20/43 cohort. Three candidate commits were saved unlanded with instruction evidence for native 0x2534 and 0x1fa8.
 
 [Round 29](round29/result.md) records packed copy-result range propagation, 42240 load-routing semantic comparisons, two changed B with indexed first-load processing-limit refusals, the unchanged 20/43 cohort, and native instruction mappings at 0x2198 and 0x27e4. The committed candidate is saved unlanded.
+
+[Round 30](round30/result.md) records map-value nullability propagation, 42240 load-routing and 62208 fault-routing comparisons, two indexed first-load processing-limit refusals, unchanged 20/43 cohort counts, and source non-stack address facts. The candidate is saved unlanded.
