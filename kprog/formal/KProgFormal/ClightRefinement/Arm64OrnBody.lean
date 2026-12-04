@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64OrnDispatch
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Orn.Body
 
 /-- Original arguments retained across dispatch, ORN execution and loop exit. -/
