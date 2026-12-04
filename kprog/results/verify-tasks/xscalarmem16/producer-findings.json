@@ -1,0 +1,41 @@
+[
+  {
+    "request": "post-p6cqdZ",
+    "fact": "The perf-event kernel entry initializes ctx.regs to the readable register object. Public BPF context embeds the register view; its offset zero is not the physical regs pointer.",
+    "evidence": [
+      "kernel/events/core.c:10591-10608",
+      "include/linux/perf_event.h:1170-1174",
+      "kernel/trace/bpf_trace.c:1894-1901"
+    ],
+    "candidate_results": [
+      "9143865a59: refused B424; trusted kernel context supplied to helper expecting public ctx; processed 178; stack 192",
+      "ebea9140b0: refused B442; helper pairing works, B433 loads regs as scalar; processed 194; stack 200"
+    ],
+    "remaining": "Establish the generated load type for the regs BTF field or project the physical register object into the corresponding public context view without changing P reads."
+  },
+  {
+    "request": "post-2kO4j3",
+    "fact": "Kernel-created non-null unix_address lengths come from validated address construction or autobind. A socket may still have no address. This prevents a universal count >= 2 fact.",
+    "writers": [
+      "af_unix.c:unix_create_addr assigns addr->len = addr_len",
+      "af_unix.c:unix_autobind assigns offset(sun_path)+6",
+      "net/core/sock.c:sk_alloc uses __GFP_ZERO for the unbound socket object"
+    ],
+    "source_derived_history": "An unbound socket has addr == NULL; the native kernel-read helper clears the count destination for the resulting non-kernel source address. The count may be zero before P subtracts two. This history was derived from source, not executed.",
+    "remaining": "Retain the interval refusal; no producer-based lower bound is justified."
+  },
+  {
+    "request": "post-JnbpzZ",
+    "fact": "Completed application writers preserve a terminator in the 64-byte interpreter.pathname field beginning at +280. This alone does not constrain every legal map value.",
+    "writers": [
+      "context.h:init_proc_info_scratch zeroes proc_info, then inserts BPF_NOEXIST",
+      "tracee.bpf.c:fork path inserts the parent proc_info into the child entry",
+      "tracee.bpf.c:load_elf_phdrs writes interpreter.pathname with bounded native string helper; adjacent id fields have separate stores",
+      "native-helpers.h:__native_read_kernel_str copies at most size-1 bytes and writes zero; the non-kernel source path clears the destination",
+      "kernel/bpf/syscall.c:map_update_elem copies a caller-supplied whole map value and dispatches bpf_map_update_value",
+      "kernel/bpf/hashtab.c:htab_lru_map_update_elem copies the supplied value into the LRU hash entry"
+    ],
+    "source_derived_history": "The recorded proc_info_map has map_flags=0 and value_size=368. A permitted whole-value update through an open writable map fd can replace pathname and the remaining +280..+367 bytes with a value lacking a terminator. This permitted input history was derived from source, not executed.",
+    "remaining": "Retain the interval refusal. The stock checker cannot assume termination from the completed application writers alone."
+  }
+]

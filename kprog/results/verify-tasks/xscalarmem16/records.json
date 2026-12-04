@@ -1,0 +1,95 @@
+[
+  {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "B": "/workspaces/kprog-raw/xscalarmem15/current16/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "source_commit": "6f3a8cda0197405eabbfaa23a5e445b78e85c138",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem14/current/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem3/materialized-verdicts/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+    "comparison": "same 8a9e56367297f453e0e5df3894941c8ddb507495da0cc7b219a2e8ade2ae6b3d",
+    "status": "refused",
+    "new_loads": 0
+  },
+  {
+    "request": "post-2kO4j3",
+    "app": "tracee",
+    "B": "/workspaces/kprog-raw/xscalarmem15/current16/x86_kvm_corpus_20261201_143829_608812-post-2kO4j3/trusted_x86.bpf.o",
+    "source_commit": "6f3a8cda0197405eabbfaa23a5e445b78e85c138",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem14/current/x86_kvm_corpus_20261201_143829_608812-post-2kO4j3/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-2kO4j3.log.gz",
+    "comparison": "same 60f3810c8cee174249a6c7dd7d1cace551914a3283b5f1b7906d38c11f3f2e7a",
+    "status": "refused",
+    "new_loads": 0
+  },
+  {
+    "request": "post-JnbpzZ",
+    "app": "tracee",
+    "B": "/workspaces/kprog-raw/xscalarmem15/current16/x86_kvm_corpus_20261201_143829_608812-post-JnbpzZ/trusted_x86.bpf.o",
+    "source_commit": "6f3a8cda0197405eabbfaa23a5e445b78e85c138",
+    "retained_B": "/workspaces/kprog-raw/xscalarmem14/current/x86_kvm_corpus_20261201_143829_608812-post-JnbpzZ/trusted_x86.bpf.o",
+    "retained_log": "/workspaces/kprog-raw/xscalarmem12/current-verdicts/x86_kvm_corpus_20261201_143829_608812-post-JnbpzZ.log.gz",
+    "comparison": "same 386f0dbb80c6bdaec6283318e865dbb8453c09b7eb087f4b58c6db9c3630bd4c",
+    "status": "refused",
+    "new_loads": 0
+  },
+  {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "B": "/workspaces/kprog-raw/xscalarmem15/candidate16/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "source_commit": "9143865a59",
+    "context": "/workspaces/kprog-raw/xscalarmem15/candidate16-context.json",
+    "comparison": "different: btf rel .relperf_event sec perf_event",
+    "status": "refused",
+    "log": "/workspaces/kprog-raw/xscalarmem15/verdicts16/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+    "summary": "/workspaces/kprog-raw/xscalarmem15/verdicts16/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz\trefused\tB424\tR1 type=trusted_ptr_ expected=ctx\tprocessed=178\tstack=192",
+    "claim": {
+      "rc": 1,
+      "stdout": "{\"claimed\":true,\"key\":\"e16410ed76b496766182102754557947dc5990abdec7435faf259dd91d865c05\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ\",\"task\":\"xscalarmem16\",\"time\":\"2026-12-04T19:12:56.011126+00:00\"}\n",
+      "stderr": ""
+    },
+    "index_add": {
+      "B_digest": "585cff795bd7fa12725c61ac6129c46ebdd7b6f9f311069bde40320c7f33332f",
+      "added": true,
+      "context": "{\"app\":\"otel\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"filter_error_frames\":\"00\",\"filter_idle_frames\":\"00\",\"inverse_pac_mask\":\"0000000000000000\",\"off_cpu_threshold\":\"00000000\",\"stack_ptregs_offset\":\"00000000\",\"task_stack_offset\":\"00000000\",\"tpbase_offset\":\"0000000000000000\",\"with_debug_output\":\"00000000\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_idle_frames\",\"value_offset\":1,\"value_size\":44},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":2,\"name\":\"inhibit_events\",\"value_offset\":null,\"value_size\":1},{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":32,\"name\":\"interpreter_offsets\",\"value_offset\":null,\"value_size\":40},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":16384,\"name\":\"kernel_stackmap\",\"value_offset\":null,\"value_size\":1016},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":99,\"name\":\"metrics\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"per_cpu_records\",\"value_offset\":null,\"value_size\":5000},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":10,\"name\":\"perf_progs\",\"value_offset\":null,\"value_size\":4},{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":65536,\"name\":\"pid_events\",\"value_offset\":null,\"value_size\":1},{\"key_size\":16,\"map_flags\":1,\"map_type\":11,\"max_entries\":1048576,\"name\":\"pid_page_to_mapping_info\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":4,\"name\":\"report_events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":65536,\"name\":\"reported_pids\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"stack_ptregs_offset\",\"value_offset\":36,\"value_size\":44},{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"task_stack_offset\",\"value_offset\":32,\"value_size\":44},{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"with_debug_output\",\"value_offset\":40,\"value_size\":44}],\"prog_type\":7,\"request\":\"x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+      "context_digest": "f7fa91f7e276089ede7cd45c4a1de46ca787ce8ab989f7eb13351f22a58862ef",
+      "key": "e16410ed76b496766182102754557947dc5990abdec7435faf259dd91d865c05",
+      "log": "/workspaces/kprog-raw/xscalarmem15/verdicts16/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+      "object": "/workspaces/kprog-raw/xscalarmem15/candidate16/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+      "request": "x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ",
+      "task": "xscalarmem16",
+      "time": "2026-12-04T19:13:21.381309+00:00",
+      "verdict": "refused"
+    },
+    "new_loads": 1
+  },
+  {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "B": "/workspaces/kprog-raw/xscalarmem15/candidate16b/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "source_commit": "ebea9140b0",
+    "context": "/workspaces/kprog-raw/xscalarmem15/candidate16-context.json",
+    "comparison": "different: rel .relperf_event sec perf_event",
+    "status": "refused",
+    "log": "/workspaces/kprog-raw/xscalarmem15/verdicts16b/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+    "summary": "/workspaces/kprog-raw/xscalarmem15/verdicts16b/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz\trefused\tB442\tR1 invalid mem access 'scalar'\tprocessed=194\tstack=200",
+    "claim": {
+      "rc": 1,
+      "stdout": "{\"claimed\":true,\"key\":\"9c10694b02011277ec7dd26519ddc9c014641fa592b596223b5bc7a84b8ace89\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ\",\"task\":\"xscalarmem16\",\"time\":\"2026-12-04T19:15:28.210804+00:00\"}\n",
+      "stderr": ""
+    },
+    "index_add": {
+      "B_digest": "10a6721ee1d3d57930c7fb3498ee27fc5105de29ed35823b375fd9caa1897d04",
+      "added": true,
+      "context": "{\"app\":\"otel\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"filter_error_frames\":\"00\",\"filter_idle_frames\":\"00\",\"inverse_pac_mask\":\"0000000000000000\",\"off_cpu_threshold\":\"00000000\",\"stack_ptregs_offset\":\"00000000\",\"task_stack_offset\":\"00000000\",\"tpbase_offset\":\"0000000000000000\",\"with_debug_output\":\"00000000\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_idle_frames\",\"value_offset\":1,\"value_size\":44},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":2,\"name\":\"inhibit_events\",\"value_offset\":null,\"value_size\":1},{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":32,\"name\":\"interpreter_offsets\",\"value_offset\":null,\"value_size\":40},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":16384,\"name\":\"kernel_stackmap\",\"value_offset\":null,\"value_size\":1016},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":99,\"name\":\"metrics\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"per_cpu_records\",\"value_offset\":null,\"value_size\":5000},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":10,\"name\":\"perf_progs\",\"value_offset\":null,\"value_size\":4},{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":65536,\"name\":\"pid_events\",\"value_offset\":null,\"value_size\":1},{\"key_size\":16,\"map_flags\":1,\"map_type\":11,\"max_entries\":1048576,\"name\":\"pid_page_to_mapping_info\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":4,\"name\":\"report_events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":65536,\"name\":\"reported_pids\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"stack_ptregs_offset\",\"value_offset\":36,\"value_size\":44},{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"task_stack_offset\",\"value_offset\":32,\"value_size\":44},{\"key_size\":4,\"map_flags\":128,\"map_type\":2,\"max_entries\":1,\"name\":\"with_debug_output\",\"value_offset\":40,\"value_size\":44}],\"prog_type\":7,\"request\":\"x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+      "context_digest": "f7fa91f7e276089ede7cd45c4a1de46ca787ce8ab989f7eb13351f22a58862ef",
+      "key": "9c10694b02011277ec7dd26519ddc9c014641fa592b596223b5bc7a84b8ace89",
+      "log": "/workspaces/kprog-raw/xscalarmem15/verdicts16b/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+      "object": "/workspaces/kprog-raw/xscalarmem15/candidate16b/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+      "request": "x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ",
+      "task": "xscalarmem16",
+      "time": "2026-12-04T19:15:57.130709+00:00",
+      "verdict": "refused"
+    },
+    "new_loads": 1
+  }
+]

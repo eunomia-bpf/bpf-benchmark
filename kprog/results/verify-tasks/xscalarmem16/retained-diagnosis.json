@@ -1,0 +1,35 @@
+[
+  {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "P_origin_pc": "0x32c",
+    "P_origin_instruction": "cmp QWORD PTR [rax+0xa0],0x2b",
+    "B_index": 437,
+    "B_instruction": "437: (79) r1 = *(u64 *)(r1 +0)",
+    "B": "/workspaces/kprog-raw/xscalarmem14/current/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xscalarmem3/materialized-verdicts/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+    "cause": "P loads ctx[0] as a scalar. A sign or low-address predicate provides no readable-object provenance for the subsequent native memory access."
+  },
+  {
+    "request": "post-2kO4j3",
+    "app": "tracee",
+    "P_origin_pc": "0x1727",
+    "P_origin_instruction": "call memset",
+    "B_index": 12124,
+    "B_instruction": "12124: (73) *(u8 *)(r3 +0) = r5",
+    "B": "/workspaces/kprog-raw/xscalarmem14/current/x86_kvm_corpus_20261201_143829_608812-post-2kO4j3/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xscalarmem5/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-2kO4j3.log.gz",
+    "cause": "The native memset translation reaches arena offset 280 in a 280-byte value. The typed stack base is retained; the interval refusal remains."
+  },
+  {
+    "request": "post-JnbpzZ",
+    "app": "tracee",
+    "P_origin_pc": "0x3aa2",
+    "P_origin_instruction": "movzx byte memory operand",
+    "B_index": 38223,
+    "B_instruction": "38223: (71) r9 = *(u8 *)(r1 +0)",
+    "B": "/workspaces/kprog-raw/xscalarmem14/current/x86_kvm_corpus_20261201_143829_608812-post-JnbpzZ/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xscalarmem12/current-verdicts/x86_kvm_corpus_20261201_143829_608812-post-JnbpzZ.log.gz",
+    "cause": "The map-pointer type remains proc_info_map, size 368, base offset 280. The native string-copy loop permits indices through 4094; B retains that interval and the checker refuses the upper offset 4374. The available source extent is 88 bytes. No source fact establishing a terminator within those 88 bytes was found."
+  }
+]
