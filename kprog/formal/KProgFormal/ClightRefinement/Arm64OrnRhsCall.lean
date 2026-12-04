@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64ModifiedLslOneCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Orn.RhsCall
 
 private structure Pieces where
