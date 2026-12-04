@@ -7,6 +7,7 @@ metadata's recorded shape and globals (map-in-map outer maps with the inner temp
 INNER_DIR/<run>-<post>.json from inner_shapes.py), then run
 verify-b (verify_b.cpp: the loader library's verify-only path, B relocated against those maps, bpf_prog_load, no native image) and write
 OUT_DIR/<run>-<post>.json (rc, errno line) and OUT_DIR/<run>-<post>.log.gz (loader stdout/stderr, verifier log in full).
+Each OUT_DIR serves one invocation; existing results or a prior invocation cause an error before any load.
 """
 import ctypes as c, gzip, json, os, subprocess, sys
 import concurrent.futures as cf
@@ -99,11 +100,25 @@ def one(row, gen, out, inner_dir):
         f.write('--- stdout\n' + p.stdout + '--- stderr\n' + p.stderr)
     (Path(out) / (key + '.json')).write_text(json.dumps(rec))
 
+def prepare_output(rows, out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    keys = [f'{r[0]}-{r[2]}' for r in rows]
+    if len(keys) != len(set(keys)):
+        raise SystemExit('duplicate request in guest run')
+    if any(out.glob('*.json')) or any(out.glob('*.log.gz')):
+        raise SystemExit(f'{out}: existing guest results; use a fresh output directory')
+    try:
+        with (out / '.verify-guest-run').open('x') as f:
+            f.write(chr(10).join(keys) + chr(10))
+    except FileExistsError:
+        raise SystemExit(f'{out}: prior guest invocation; use a fresh output directory')
+
 if __name__ == '__main__':
     req, gen, out, workers, inner_dir = sys.argv[1:6]
-    Path(out).mkdir(parents=True, exist_ok=True)
     rows = [l.rstrip('\n').split('\t') for l in Path(req).read_text().splitlines()]
-    rows = [r for r in rows if r[3] and not (Path(out) / f'{r[0]}-{r[2]}.json').exists()]
+    rows = [r for r in rows if r[3]]
+    prepare_output(rows, out)
     with cf.ThreadPoolExecutor(int(workers)) as pool:
         for i, _ in enumerate(pool.map(lambda r: one(r, gen, out, inner_dir), rows)):
             print(i + 1, len(rows), flush=True)
