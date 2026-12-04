@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MulOperands
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Mul.Prefix
 
 def afterLhs (le : CC.TempEnv) (narrow : Bool) (lhs : BitVec 64) : CC.TempEnv :=
