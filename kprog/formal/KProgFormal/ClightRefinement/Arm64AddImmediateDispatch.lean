@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediate
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddImmediate.Dispatch
 
 private structure Pieces where
@@ -82,15 +84,15 @@ private def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSet (.Kseq nopGate (
 def flags (narrow : Bool) : BitVec 8 := if narrow then 4 else 8
 
 def temps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set
-    Arm64Program._t'2836 (.Vint 0)).set Arm64Program._t'2833 (.Vint 1)).set
-    Arm64Program._t'2834 (.Vint 1)).set Arm64Program._t'2835 (.Vint 1)
+  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2869 (.Vint 0)).set
+    Arm64Program._t'2868 (.Vint 0)).set Arm64Program._t'2865 (.Vint 1)).set
+    Arm64Program._t'2866 (.Vint 1)).set Arm64Program._t'2867 (.Vint 1)
 
 /-- Opcode7 follows the same original ALU gate with both earlier comparisons false. -/
 def registerTemps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set
-    Arm64Program._t'2836 (.Vint 0)).set Arm64Program._t'2833 (.Vint 0)).set
-    Arm64Program._t'2834 (.Vint 0)).set Arm64Program._t'2835 (.Vint 1)
+  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2869 (.Vint 0)).set
+    Arm64Program._t'2868 (.Vint 0)).set Arm64Program._t'2865 (.Vint 0)).set
+    Arm64Program._t'2866 (.Vint 0)).set Arm64Program._t'2867 (.Vint 1)
 
 private theorem enter_width_bound (world : CC.CGenv) (widthBlock : CC.Block)
     (widthBinding : CC.Genv.findSymbol world.genv_genv Arm64Program._arm64_width_effective = some widthBlock ∧
@@ -236,3 +238,5 @@ theorem body_dispatch_register (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : 
 
 end Linked
 end KProgFormal.ClightRefinement.Arm64AddImmediate.Dispatch
+
+end
