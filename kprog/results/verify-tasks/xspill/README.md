@@ -17,3 +17,7 @@ The source P and stock checker remain unchanged. No timing run occurred.
 ## Continuation 2026-12-04
 
 The latest state is in result.md. The allocated spill/IR handoff for xframe20 is spill-origins/README.md; the selected x86 first-load results are x86-selected/README.md. Production changes: 0. The post-JnVyYp primary matrix is complete at a minimum of 9224 pre-packing MIR bytes. processes.json records current task PIDs.
+
+## Compiler-option closure
+
+The step is complete; see closeout/README.md and result.md. All 80 primary and 30 supplemental option measurements are recorded. None meets 512 bytes. The final selection queries reuse four x86 refusals, and this session performs zero loads. The unchanged task worktree was dropped after the pending measurements ended. The next work starts from spill-origins/README.md and its per-request value witnesses.

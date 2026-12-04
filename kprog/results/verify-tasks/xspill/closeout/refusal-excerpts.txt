@@ -1,0 +1,160 @@
+/workspaces/kprog-raw/xspill/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping section(5) .llvm_bb_addr_map (size 225871)
+libbpf: elf: skipping relo section(6) .rel.llvm_bb_addr_map for section(5) .llvm_bb_addr_map
+libbpf: elf: skipping unrecognized data section(8) .native_lab.rodata
+verifier log capacity=536870912 required=236
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (7b) *(u64 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=8
+verification time 9535 usec
+stack depth 0
+processed 1 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+/workspaces/kprog-raw/xspill/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-X3O2c5.log.gz
+212: (15) if r9 == 0x0 goto pc+1      ; R9=map_value(map=event_data_map,ks=4,vs=32536)
+213: (05) goto pc+1
+215: (0f) r6 += r7                    ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=300) R7=300
+216: (18) r1 = 0xffff000006660400     ; R1=map_ptr(map=config_map,ks=4,vs=272)
+218: (bf) r2 = r6                     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=300) R6=map_value(map=.bss.kprog_stac,ks=4,vs=384,off=300)
+219: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=20,map=config_map,ks=4,vs=272)
+220: (15) if r0 == 0x0 goto pc+1      ; R0=map_value(map=config_map,ks=4,vs=272)
+221: (05) goto pc+1
+223: (7b) *(u64 *)(r10 -456) = r0     ; R0=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-456=map_value(map=config_map,ks=4,vs=272)
+224: (bf) r1 = r9                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+225: (07) r1 += 136                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=136)
+226: (b7) r6 = 0                      ; R6=0
+227: (7b) *(u64 *)(r10 -560) = r1
+invalid write to stack R10 off=-560 size=8
+verification time 9733 usec
+stack depth 504
+processed 197 insns (limit 16777216) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+
+
+/workspaces/kprog-raw/xspill/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz
+175: (7b) *(u64 *)(r2 +0) = r1        ; R1=-1 R2=map_value(map=event_data_map,ks=4,vs=32536,off=32188)
+176: (bf) r2 = r9                     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+177: (07) r2 += 32196                 ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=32196)
+178: (7b) *(u64 *)(r10 -464) = r2     ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=32196) R10=fp0 fp-464=map_value(map=event_data_map,ks=4,vs=32536,off=32196)
+179: (7b) *(u64 *)(r2 +0) = r1        ; R1=-1 R2=map_value(map=event_data_map,ks=4,vs=32536,off=32196)
+180: (bf) r7 = r9                     ; R7=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+181: (07) r7 += 16                    ; R7=map_value(map=event_data_map,ks=4,vs=32536,off=16)
+182: (85) call bpf_get_current_task#35        ; R0=scalar()
+183: (7b) *(u64 *)(r10 -376) = r7     ; R7=map_value(map=event_data_map,ks=4,vs=32536,off=16) R10=fp0 fp-376=map_value(map=event_data_map,ks=4,vs=32536,off=16)
+184: (7b) *(u64 *)(r7 +0) = r6        ; R6=0 R7=map_value(map=event_data_map,ks=4,vs=32536,off=16)
+185: (bf) r1 = r9                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R9=map_value(map=event_data_map,ks=4,vs=32536)
+186: (07) r1 += 24                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=24)
+187: (7b) *(u64 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=8
+verification time 4624 usec
+stack depth 464
+processed 172 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+
+
+/workspaces/kprog-raw/aptr/aptr6j-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-RMTm3H.log.gz
+184: (7b) *(u64 *)(r1 +0) = r7        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=104) R7=0
+185: (bf) r1 = r6                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+186: (07) r1 += 24                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=24)
+187: (7b) *(u64 *)(r1 +0) = r7        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=24) R7=0
+188: (bf) r1 = r6                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+189: (07) r1 += 32                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32)
+190: (7b) *(u64 *)(r1 +0) = r7        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32) R7=0
+191: (bf) r8 = r6                     ; R6=map_value(map=event_data_map,ks=4,vs=32536) R8=map_value(map=event_data_map,ks=4,vs=32536)
+192: (07) r8 += 40                    ; R8=map_value(map=event_data_map,ks=4,vs=32536,off=40)
+193: (7b) *(u64 *)(r8 +0) = r7        ; R7=0 R8=map_value(map=event_data_map,ks=4,vs=32536,off=40)
+194: (bf) r1 = r6                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+195: (07) r1 += 48                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=48)
+196: (7b) *(u64 *)(r10 -536) = r1
+invalid write to stack R10 off=-536 size=8
+verification time 699 usec
+stack depth 512
+processed 181 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+
+
+/workspaces/kprog-raw/xspill/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-bVURI0.log.gz
+198: (bf) r1 = r6                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+199: (07) r1 += 56                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=56)
+200: (7b) *(u64 *)(r10 -504) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=56) R10=fp0 fp-504=map_value(map=event_data_map,ks=4,vs=32536,off=56)
+201: (7b) *(u64 *)(r1 +0) = r7        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=56) R7=0
+202: (bf) r1 = r6                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+203: (07) r1 += 64                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=64)
+204: (7b) *(u64 *)(r1 +0) = r7        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=64) R7=0
+205: (bf) r1 = r6                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+206: (07) r1 += 72                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=72)
+207: (7b) *(u64 *)(r1 +0) = r7        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=72) R7=0
+208: (bf) r1 = r6                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R6=map_value(map=event_data_map,ks=4,vs=32536)
+209: (07) r1 += 80                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=80)
+210: (7b) *(u64 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=8
+verification time 676 usec
+stack depth 512
+processed 195 insns (limit 16777216) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+
+
+/workspaces/kprog-raw/xspill/verdicts-x86-remaining-small/x86_kvm_corpus_20261201_164031_677736-post-EFJCpH.log.gz
+--- stdout
+--- stderr
+verifier log capacity=536870912 required=347
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -448) = r0       ; R0=0 R10=fp0 fp-448=0
+2: (7b) *(u64 *)(r10 -640) = r0
+invalid write to stack R10 off=-640 size=8
+verification time 141254 usec
+stack depth 448
+processed 3 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+/workspaces/kprog-raw/xspill/verdicts-x86-selected/x86_kvm_corpus_20261201_164031_677736-post-Gx6qG2.log.gz
+5: (7b) *(u64 *)(r10 -416) = r0       ; R0=0 R10=fp0 fp-416=0
+6: (7b) *(u64 *)(r10 -424) = r0       ; R0=0 R10=fp0 fp-424=0
+7: (7b) *(u64 *)(r10 -432) = r0       ; R0=0 R10=fp0 fp-432=0
+8: (7b) *(u64 *)(r10 -440) = r0       ; R0=0 R10=fp0 fp-440=0
+9: (7b) *(u64 *)(r10 -448) = r0       ; R0=0 R10=fp0 fp-448=0
+10: (7b) *(u64 *)(r10 -456) = r0      ; R0=0 R10=fp0 fp-456=0
+11: (7b) *(u64 *)(r10 -464) = r0      ; R0=0 R10=fp0 fp-464=0
+12: (7b) *(u64 *)(r10 -472) = r0      ; R0=0 R10=fp0 fp-472=0
+13: (7b) *(u64 *)(r10 -480) = r0      ; R0=0 R10=fp0 fp-480=0
+14: (7b) *(u64 *)(r10 -496) = r0      ; R0=0 R10=fp0 fp-496=0
+15: (7b) *(u64 *)(r10 -504) = r0      ; R0=0 R10=fp0 fp-504=0
+16: (7b) *(u64 *)(r10 -512) = r0      ; R0=0 R10=fp0 fp-512=0
+17: (7b) *(u64 *)(r10 -520) = r0
+invalid write to stack R10 off=-520 size=8
+verification time 42958 usec
+stack depth 512
+processed 18 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+/workspaces/kprog-raw/xspill/verdicts-x86-remaining-small/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=282
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -656) = r0
+invalid write to stack R10 off=-656 size=8
+verification time 76609 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+
+/workspaces/kprog-raw/xspill/verdicts-x86/x86_kvm_corpus_20261201_143829_608812-post-cFmuAG.log.gz
+--- stdout
+--- stderr
+libbpf: elf: skipping unrecognized data section(6) .native_lab.rodata
+verifier log capacity=536870912 required=282
+refused: service simulator verification failed before native compilation: Permission denied
+0: R1=ctx() R10=fp0
+0: (b7) r0 = 0                        ; R0=0
+1: (7b) *(u64 *)(r10 -976) = r0
+invalid write to stack R10 off=-976 size=8
+verification time 77792 usec
+stack depth 0
+processed 2 insns (limit 16777216) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
