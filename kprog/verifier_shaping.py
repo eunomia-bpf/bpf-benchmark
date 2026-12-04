@@ -2122,7 +2122,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                           f'        if (!__a64_copy_handled && ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR &&',
                           f'            ARM64_SIM_L_REG_TAG({destination}) == ARM64_SIM_TAG_MAP_VALUE) {{',
                           '            __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
-                          f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL);',
+                          f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL, 1);',
                           '            __a64_copy_handled = 1;',
                           '        }',
                           '        if (__a64_copy_handled) {',
@@ -2179,10 +2179,12 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 # The scalar recovered-read path has the same byte order and
                 # first-zero exit; its invariant tags are selected once.
                 lines.extend(['#if defined(ARM64_SIM_L_DEFAULT_READ_FAULT) && (defined(__bpf__) || defined(__BPF__))',
-                              f'    if (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR &&',
+                              f'    if ((ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR ||',
+                              f'         (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_ABI && __a64_sim_abi_kind == ARM64_SIM_ABI_KIND_RAW)) &&',
                               f'        ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
                               '        __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
-                              f'            ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)}), ARM64_SIM_L_READ_REG_RAW({isa.reg_const(src_base)}), {limit}ULL);',
+                              f'            ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)}), ARM64_SIM_L_READ_REG_RAW({isa.reg_const(src_base)}), {limit}ULL,',
+                              f'            ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR);',
                               '        __u64 __a64_copy_count = __a64_copy_result >> 8;',
                               '        __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
                               f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',

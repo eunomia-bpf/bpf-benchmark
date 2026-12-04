@@ -41,7 +41,7 @@ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
     } while (0)
 static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
-    __u64 source, __u64 bound)
+    __u64 source, __u64 bound, int scalar_address)
 {
     __u32 limit = (__u32)bound & 4095U;
     __u32 index = 0;
@@ -54,7 +54,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
         if (cursor >= limit) break;
         index = cursor;
         __u64 address = source + index;
-        if (address < 4096ULL || ARM64_SIM_L_UNSPECIFIED())
+        if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
             value = 0;
         else
             bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
@@ -77,7 +77,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
             void *__a64_copy_dest; __u64 __a64_copy_source; \
             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
-            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit); \
+            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, 1); \
             asm volatile("" : "+r"(RESULT)); \
             (HANDLED) = 1; \
         } \
