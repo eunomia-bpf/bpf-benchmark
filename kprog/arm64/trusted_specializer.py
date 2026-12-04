@@ -82,13 +82,20 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
     frontend = source.with_suffix(".frontend.bc")
     clang = os.environ.get("CLANG") or str(ROOT / "kprog/stock-path/bin/clang")
     compiler_state = os.environ.get("KPROG_TRUSTED_COMPILE_STATE")
-    frontend_command = [clang, *b_flags(), "-emit-llvm", "-c", source, "-o", frontend]
-    if compiler_state is None:
-        run(frontend_command)
-    else:
-        run([sys.executable, ROOT / "kprog/trusted_compile.py", "exec",
-             "--state", compiler_state, "--output", frontend.with_suffix(".compiler.json"),
-             "--", *frontend_command])
+    # Simplify the generated CFG before SROA promotes simulator state. This
+    # avoids constructing PHIs for the frontend's redundant label blocks.
+    unoptimized = source.with_suffix(".unoptimized.bc")
+    frontend_commands = [
+        [clang, *b_flags(), "-Xclang", "-disable-llvm-passes", "-emit-llvm", "-c", source, "-o", unoptimized],
+        ["opt-18", "-passes=function(simplifycfg),default<O2>", unoptimized, "-o", frontend],
+    ]
+    for frontend_command in frontend_commands:
+        if compiler_state is None:
+            run(frontend_command)
+        else:
+            run([sys.executable, ROOT / "kprog/trusted_compile.py", "exec",
+                 "--state", compiler_state, "--output", Path(frontend_command[-1]).with_suffix(".compiler.json"),
+                 "--", *frontend_command])
     layout = shape_program(clang, source, frontend, obj, run, arch='arm64',
                            flags=b_flags(), bounds_compiler=bounds_compiler,
                            compiler_state=compiler_state)
