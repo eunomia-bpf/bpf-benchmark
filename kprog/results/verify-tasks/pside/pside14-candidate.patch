@@ -1,0 +1,33 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index fe5fa1332a..f6f283a035 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -270,3 +270,4 @@ kprog/x86/x86_sim_local_bpf.h	2026-12-04	Authorized xregress5 compiler frame reg
+ kprog/x86/packet_bounds_ir.cpp	2026-12-04	Cilium post-CevLy1/post-Hh0ydh/post-PyuQ7G packet guards: 73496cd690 lane-mask assembly is register-only but current_headlen treats it as an SKB mutation; xregress8 retained source-pair loads and register windows under /workspaces/kprog-raw/xregress8/.	xregress8
+ kprog/arm64/arm64_sim_local_bpf.h	2026-12-04	Authorized arm64 auxiliary-frame continuation: /workspaces/kprog-raw/aframe32/verdicts/batch-002/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz B53883 loses the native 32-byte CSEL bound through a 32-bit stack spill; retain exact scalar representatives in B.	frame task
+ kprog/x86/x86_sim_inline.h	2026-12-04	Authorized post-PGLO7u private tag frame repair; /workspaces/kprog-raw/xregress9/bisect-result.json and master-vlog.tsv B1 offset -528; design step 2 faithful interpreter specialization.	xregress9
++kprog/x86/verifier_shaping.h	2026-12-04	pside12 recovered indexed map reads: pside11-inventory.tsv post-zoQSF2 P0xfcb and post-13aOPX P0xce4 carry native GPR recovery; design Boundary Rules faithful fault behavior.	pside12
+diff --git a/kprog/x86/verifier_shaping.h b/kprog/x86/verifier_shaping.h
+index b7cf8d7445..465d9fda4e 100644
+--- a/kprog/x86/verifier_shaping.h
++++ b/kprog/x86/verifier_shaping.h
+@@ -1,6 +1,7 @@
+ /* Verifier-shaping memory lowering in the x86 inline binding scope. */
+ /* Called only for a decoded load carrying the linker's GPR recovery entry.
+- * Preserve typed reads; a scalar read has the same zero-on-fault helper result.
++ * Indexed map payload reads and scalar reads keep their zero-on-fault result.
++ * Other typed reads retain their pointer representation.
+  * A fault clears the entire destination, including for partial-register MOVs. */
+ static __always_inline __attribute__((nodebug)) int
+ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
+@@ -20,7 +21,9 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
+         return 1;
+     }
+     if (base == X86_RSP || !KPROG_X86_REG_PRESENT(base) ||
+-        X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR)
++        (X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_SCALAR &&
++         (X86_SIM_L_REG_TAG(base) != X86_SIM_TAG_MAP_VALUE ||
++          !KPROG_X86_MEM_INDEX_PRESENT(X86_MEM_AUX_INDEX(aux)))))
+         return 0;
+     __u64 address = KPROG_X86_REG_PRESENT(base) ? X86_SIM_L_READ_REG(base) : 0;
+     address += (__u64)X86_SIM_L_MEM_OFFSET(aux, displacement);
