@@ -1,0 +1,80 @@
+[
+  [
+    "3534143",
+    "1",
+    "S",
+    "bash /workspaces/kprog-raw/xframe23/refresh.sh"
+  ],
+  [
+    "3534146",
+    "3534143",
+    "S",
+    "python3 /workspaces/kprog-raw/xframe23/refresh.py"
+  ],
+  [
+    "3548538",
+    "1",
+    "S",
+    "bash /workspaces/kprog-raw/xframe23/generate-tracee.sh"
+  ],
+  [
+    "3548541",
+    "3548538",
+    "S",
+    "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe23/tracee.tsv /workspaces/kprog-raw/xframe23/gen /var/tmp/kprog-tmp/xframe23-tracee 1"
+  ],
+  [
+    "3555301",
+    "1",
+    "S",
+    "python3 /workspaces/kprog-raw/xframe23/load-watch.py"
+  ],
+  [
+    "3624864",
+    "1",
+    "S",
+    "python3 /workspaces/kprog-raw/xframe23/source-witness24.py"
+  ],
+  [
+    "3639541",
+    "1",
+    "S",
+    "python3 /workspaces/kprog-raw/xframe23/accepted24.py"
+  ],
+  [
+    "3649656",
+    "1",
+    "S",
+    "python3 /workspaces/kprog-raw/xframe23/reuse-generated24.py"
+  ],
+  [
+    "3747920",
+    "3534146",
+    "S",
+    "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe23/current.tsv /workspaces/kprog-raw/xframe23/gen /var/tmp/kprog-tmp/xframe23 1"
+  ],
+  [
+    "3747966",
+    "3747920",
+    "S",
+    "python3 /var/tmp/kprog-worktrees/kprog-xframe/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-DNdLhD/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-DNdLhD/metadata.json /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/generated /var/tmp/kprog-worktrees/kprog-xframe/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/cache"
+  ],
+  [
+    "3760600",
+    "3548541",
+    "S",
+    "python3 /var/tmp/kprog-worktrees/kprog-xframe/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-iHEGcn/generated/request.native.o lkm_seeker_modtree_loop /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-iHEGcn/metadata.json /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/generated /var/tmp/kprog-worktrees/kprog-xframe/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/cache"
+  ],
+  [
+    "3760756",
+    "3760600",
+    "R",
+    "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/cache/.build-aea3cb80dceae67bf49d8f9b9b622c5b5b0ec994361f7edf1ea54198ff06925e-ckv8obsj/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/xframe23-tracee/x86_kvm_corpus_20261201_143829_608812-post-iHEGcn/cache/.build-aea3cb80dceae67bf49d8f9b9b622c5b5b0ec994361f7edf1ea54198ff06925e-ckv8obsj/generated/trusted_x86.bpf.bounds-input.bc"
+  ],
+  [
+    "3762785",
+    "3747966",
+    "R",
+    "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/cache/.build-70bb888ec9a3ac3920efe51f53bda42a261240f281c94a6408b19f593af402d5-5rjn_v2m/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xframe23/x86_kvm_corpus_20261201_164031_677736-post-DNdLhD/cache/.build-70bb888ec9a3ac3920efe51f53bda42a261240f281c94a6408b19f593af402d5-5rjn_v2m/generated/trusted_x86.bpf.before.mir"
+  ]
+]
