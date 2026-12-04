@@ -1,0 +1,57 @@
+4708: x86_l_12dd:
+4709: 	/* 0x12dd: mov    rbp,QWORD PTR [rsp+0x20] */
+4710: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBP, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(32ULL))) {
+4711: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBP, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL);
+4712: 	}
+4713: x86_l_12e2:
+4714: 	/* 0x12e2: jns    12c1 <tracepoint__module__module_load+0x12c1> */
+4715: 	X86_SIM_X86_JCC(X86_CC_NS, 0x12e2, 0x12c1, x86_l_12c1);
+4716: x86_l_12e4:
+4717: 	/* 0x12e4: xor    r12d,r12d */
+4718: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R12, X86_R12, X86_WIDTH_32, X86_ALU_XOR, 0);
+4719: x86_l_12e7:
+4720: 	/* 0x12e7: xor    ecx,ecx */
+4721: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);
+4722: x86_l_12e9:
+4723: 	/* 0x12e9: mov    rdx,QWORD PTR [rsp+0x48] */
+4724: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(72ULL))) {
+4725: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 72ULL);
+4726: 	}
+4727: x86_l_12ee:
+4728: 	/* 0x12ee: cmp    rcx,0xfff */
+4729: 	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_64, 0, 4095ULL);
+4730: x86_l_12f5:
+4731: 	/* 0x12f5: je     130c <tracepoint__module__module_load+0x130c> */
+4732: 	X86_SIM_X86_JCC(X86_CC_E, 0x12f5, 0x130c, x86_l_130c);
+4733: x86_l_12f7:
+4734: 	/* 0x12f7: movzx  esi,BYTE PTR [rax+rcx*1] */
+4735: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RAX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {
+4736: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);
+4737: 	}
+4738: x86_l_12fb:
+4739: 	/* 0x12fb: mov    BYTE PTR [rbx+rcx*1],sil */
+4740: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RBX, X86_RSI, X86_WIDTH_8, X86_MEM_AUX(X86_RCX, 0), 0ULL);
+4741: x86_l_12ff:
+4742: 	/* 0x12ff: inc    rcx */
+4743: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_64, X86_ALU_INC, 1);
+4744: x86_l_1302:
+4745: 	/* 0x1302: test   sil,sil */
+4746: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RSI, X86_RSI, X86_WIDTH_8, 0, 0);
+4747: x86_l_1305:
+4748: 	/* 0x1305: jne    12ee <tracepoint__module__module_load+0x12ee> */
+4749: 	X86_SIM_X86_JCC(X86_CC_NE, 0x1305, 0x12ee, x86_l_12ee);
+4750: x86_l_1307:
+4751: 	/* 0x1307: jmp    2b05 <tracepoint__module__module_load+0x2b05> */
+4752: 	X86_SIM_X86_JMP(0x1307, 0x2b05, x86_l_2b05);
+4753: x86_l_130c:
+4754: 	/* 0x130c: mov    BYTE PTR [rbx+0xfff],0x0 */
+4755: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RBX, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 17587891077120ULL);
+4756: x86_l_1313:
+4757: 	/* 0x1313: xor    r12d,r12d */
+4758: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R12, X86_R12, X86_WIDTH_32, X86_ALU_XOR, 0);
+4759: x86_l_1316:
+4760: 	/* 0x1316: jmp    2b05 <tracepoint__module__module_load+0x2b05> */
+4761: 	X86_SIM_X86_JMP(0x1316, 0x2b05, x86_l_2b05);
+4762: x86_l_131b:
+4763: 	/* 0x131b: cmp    rsi,rdi */
+4764: 	X86_SIM_RUN_OP(X86_OP_CMP_REG, X86_RSI, X86_RDI, X86_WIDTH_64, 0, 0);
