@@ -1,0 +1,27 @@
+    {
+        int __a64_copy_handled;
+        __u64 __a64_copy_result;
+        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, ARM64_X13, ARM64_X12, ARM64_X8);
+        if (__a64_copy_handled) {
+            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;
+            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;
+            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X14, __a64_copy_count, ARM64_WIDTH_64);
+            if (__a64_copy_count) {
+                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X15, __a64_copy_count, ARM64_WIDTH_64);
+                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_byte, ARM64_WIDTH_8);
+                if (!__a64_copy_byte) {
+                    ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);
+                    goto arm64_l_a8260;
+                }
+            }
+            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X13), __a64_copy_count, ARM64_WIDTH_64);
+            goto arm64_l_a8188;
+        }
+    }
+arm64_l_a8244:
+    {
+        __u64 __a64_copy_bound = ARM64_SIM_L_READ_REG(ARM64_X13);
+        __u64 __a64_copy_index = ARM64_SIM_L_READ_REG(ARM64_X14);
+        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_bound, __a64_copy_index, ARM64_WIDTH_64);
+        if (__a64_copy_index >= __a64_copy_bound) goto arm64_l_a8188;
+    }
