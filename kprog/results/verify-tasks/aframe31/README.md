@@ -11,3 +11,7 @@ The rebase preserves master's source_states export and its caller in the range a
 The offline half-cell analysis produced the same frame allocations as the landed reuse pass for post-TNNfTY and post-X3O2c5; halves31-probe.json retains those observations. It has no production change.
 
 handoff.json groups every request: 44 range/pointer requests for arange, 8 instruction-capacity requests for alimit, 1 frame requests, and 5 accepted requests. The six asubptr requests are grouped by their actual first refusal. Latest refusing-instruction windows are in verdicts/*-refusal.txt.
+
+The measured B objects come from ccdcddf7485a2ce6d5632d691186f6597c7866fb. The final landing also includes master's concurrent copy-helper change in verifier_shaping.py; completion.json records both source hashes. The next census compares B generated from landed master with the retained B and obtains first verdicts only for changed objects.
+
+latest-refusals/ contains the current refusing-instruction windows. verdicts/post-RMTm3H-refusal.txt and verdicts/post-X3O2c5-refusal.txt retain the pre-rebase frame windows; post-RMTm3H is accepted in the measured combined-source run, and post-X3O2c5 now has a range refusal.

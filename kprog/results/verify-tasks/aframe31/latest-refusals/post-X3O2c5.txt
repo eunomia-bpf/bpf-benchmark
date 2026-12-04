@@ -1,0 +1,33 @@
+15653: (b7) r2 = 32                   ; R2=32
+15654: (7b) *(u64 *)(r10 -280) = r2   ; R2=32 R10=fp0 fp-280=32
+15655: (bf) r2 = r1                   ; R1=scalar(id=204,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R2=scalar(id=204,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+15656: (77) r2 >>= 8                  ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+15657: (26) if w2 > 0x7c goto pc+439          ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=124,var_off=(0x0; 0x7f))
+15658: (18) r2 = 0xffff0000057e6530   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384)
+15660: (79) r5 = *(u64 *)(r2 +120)    ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=384) R5=scalar()
+15661: (77) r6 >>= 56                 ; R6=6
+15662: (15) if r6 == 0xb goto pc+6    ; R6=6
+15663: (26) if w6 > 0x9 goto pc+7     ; R6=6
+15664: (b4) w3 = 1                    ; R3=1
+15665: (6c) w3 <<= w6                 ; R3=64 R6=6
+15666: (54) w3 &= 622                 ; R3=64
+15667: (56) if w3 != 0x0 goto pc+1    ; R3=64
+15669: (79) r2 = *(u64 *)(r2 +120)    ; R2=scalar()
+15670: (79) r5 = *(u64 *)(r10 -104)   ; R5=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-104=map_value(map=bufs,ks=4,vs=32768)
+15671: (b4) w2 = 0                    ; R2=0
+15672: (15) if r6 == 0xb goto pc+1    ; R6=6
+15673: (bc) w2 = w6                   ; R2=6 R6=6
+15674: (0f) r1 += r8                  ; R1=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R8=map_value(map=event_data_map,ks=4,vs=32536)
+15675: (16) if w2 == 0x0 goto pc+19   ; R2=6
+15676: (16) if w2 == 0xa goto pc+1    ; R2=6
+15677: (56) if w2 != 0x4 goto pc+18   ; R2=6
+15696: (7b) *(u64 *)(r10 -304) = r5   ; R5=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-304=map_value(map=bufs,ks=4,vs=32768)
+15697: (07) r1 += 137                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+15698: (b7) r2 = 0                    ; R2=0
+15699: (73) *(u8 *)(r1 +0) = r2
+invalid access to map value, value_size=32536 off=65672 size=1
+R1 max value is outside of the allowed memory range
+verification time 15054 usec
+stack depth 504
+processed 4792 insns (limit 16777216) max_states_per_insn 1 total_states 320 peak_states 320 mark_read 0
+

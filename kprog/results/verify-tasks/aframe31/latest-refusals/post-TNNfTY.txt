@@ -1,0 +1,33 @@
+16716: (79) r0 = *(u64 *)(r10 -480)   ; R0=scalar(id=182,smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-480=scalar(id=182,smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+16717: (bf) r5 = r6                   ; R5=scalar(id=189,smin=-16,smax=0x7fffffffffffffef) R6=scalar(id=189,smin=-16,smax=0x7fffffffffffffef)
+16718: (79) r4 = *(u64 *)(r10 -80)    ; R4=scalar() R10=fp0 fp-80=mmmmmmmm
+16719: (54) w7 &= 1                   ; R7=0
+16720: (56) if w7 != 0x0 goto pc+139          ; R7=0
+16721: (05) goto pc+255
+16977: (b4) w6 = 1                    ; R6=1
+16978: (b4) w1 = 0                    ; R1=0
+16979: (63) *(u32 *)(r10 -480) = r1   ; R1=0 R10=fp0 fp-480=mmmm0
+16980: (56) if w9 != 0x0 goto pc+5    ; R9=0
+16981: (b4) w6 = 5                    ; R6=5
+16982: (61) r1 = *(u32 *)(r10 -128)   ; R1=0 R10=fp0 fp-128=mmmm0
+16983: (54) w1 &= 255                 ; R1=0
+16984: (16) if w1 == 0x7 goto pc+1    ; R1=0
+16985: (05) goto pc+137
+17123: (b4) w9 = 0                    ; R9=0
+17124: (b4) w1 = 0                    ; R1=0
+17125: (63) *(u32 *)(r10 -480) = r1   ; R1=0 R10=fp0 fp-480=mmmm0
+17126: (bf) r7 = r4                   ; R4=scalar(id=190) R7=scalar(id=190)
+17127: (61) r1 = *(u32 *)(r10 -504)   ; R1=0 R10=fp0 fp-504=????0
+17128: (56) if w1 != 0x0 goto pc-139          ; R1=0
+17129: (61) r1 = *(u32 *)(r10 -128)   ; R1=0 R10=fp0 fp-128=mmmm0
+17130: (54) w1 &= 255                 ; R1=0
+17131: (16) if w1 == 0x7 goto pc+17   ; R1=0
+17132: (16) if w1 == 0x4 goto pc+16   ; R1=0
+17133: (56) if w1 != 0x0 goto pc+8    ; R1=0
+17134: (b7) r1 = 0                    ; R1=0
+17135: (7b) *(u64 *)(r10 -520) = r1
+invalid write to stack R10 off=-520 size=8
+verification time 15079 usec
+stack depth 512
+processed 5583 insns (limit 16777216) max_states_per_insn 1 total_states 421 peak_states 421 mark_read 0
+

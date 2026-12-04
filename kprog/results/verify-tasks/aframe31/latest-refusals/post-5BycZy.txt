@@ -1,0 +1,33 @@
+13386: (07) r3 += 120                 ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120)
+13387: (57) r2 &= 1                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+13388: (bc) w0 = w9                   ; R0=6 R9=6
+13389: (15) if r2 == 0x0 goto pc+1    ; R2=1
+13390: (06) gotol pc+875
+14266: (b7) r1 = -6015                ; R1=-6015
+14267: (7f) r1 >>= r8                 ; R1=scalar() R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=63,var_off=(0x0; 0x3f))
+14268: (57) r1 &= 1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+14269: (15) if r1 == 0x0 goto pc+1    ; R1=1
+14270: (06) gotol pc+15475
+29746: (63) *(u32 *)(r10 -368) = r0   ; R0=6 R10=fp0 fp-368=mmmm6
+29747: (7b) *(u64 *)(r10 -264) = r3   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-264=map_value(map=task_info_map,ks=4,vs=200,off=120)
+29748: (54) w7 &= 255                 ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+29749: (16) if w7 == 0xb goto pc+196          ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+29750: (16) if w7 == 0xf goto pc+4285         ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+29751: (79) r3 = *(u64 *)(r10 -264)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-264=map_value(map=task_info_map,ks=4,vs=200,off=120)
+29752: (61) r0 = *(u32 *)(r10 -368)   ; R0=6 R10=fp0 fp-368=mmmm6
+29753: (79) r6 = *(u64 *)(r10 -208)   ; R6=scalar(id=154,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-208=scalar(id=154,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+29754: (56) if w7 != 0xd goto pc-15483        ; R7=13
+29755: (bc) w3 = w0                   ; R0=6 R3=6
+29756: (54) w3 &= 255                 ; R3=6
+29757: (16) if w3 == 0x4 goto pc+2064         ; R3=6
+29758: (b7) r1 = 0                    ; R1=0
+29759: (79) r2 = *(u64 *)(r10 -248)   ; R2=scalar(id=155) R10=fp0 fp-248=scalar(id=155)
+29760: (16) if w3 == 0xa goto pc+1    ; R3=6
+29761: (b7) r2 = 0                    ; R2=0
+29762: (79) r3 = *(u64 *)(r10 -264)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-264=map_value(map=task_info_map,ks=4,vs=200,off=120)
+29763: (1f) r1 -= r3
+R1 tried to subtract pointer from scalar
+verification time 7063 usec
+stack depth 376
+processed 3074 insns (limit 16777216) max_states_per_insn 0 total_states 193 peak_states 193 mark_read 0
+
