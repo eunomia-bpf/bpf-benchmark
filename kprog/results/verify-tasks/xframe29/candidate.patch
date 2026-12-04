@@ -1,0 +1,14 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index b654d43117..305a053f01 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -864,6 +864,9 @@ def automatic(path, normalizations=None):
+             document, changes = lower_text(document, low, high, require_final=False,
+                                           reuse_dead_source=True, save_live_scratch=True)
+             records.append(dict(document=index, low=low, high=high, changes=changes))
++        document, reused = reuse_frame_storage(document)
++        if normalizations is not None and reused:
++            normalizations.append(dict(document=index, reused_frame_cells=reused))
+         documents[index] = document
+     return '\n---\n'.join(documents), records
+ 

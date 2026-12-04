@@ -1,0 +1,11 @@
+# Exact next step
+
+Continue the existing /var/tmp/kprog-worktrees/kprog-xframe29 worktree; do not create a replacement while generation is active. Raw files are /workspaces/kprog-raw/xframe29/. Read state.json and inspect generate.exit and the last three lines of generate.log. Generation shell PID 3826369 and driver PID 3826371 remain owned by this task; inspect their current descendants before deciding that generation finished. Estimated completion is 2026-12-04T08:35:00Z. No load is pending or running at this checkpoint.
+
+Once generate.exit is 0, execute python3 /workspaces/kprog-raw/xframe29/load-pilots.py < /dev/null. It compares each final B with bsame first, reuses identical retained B without a load, and claims vindex before each different B's first load, then adds its verdict. The driver's decision files prevent repetition. It records the verification-tool commit and binary fingerprints. Run it with setsid/nohup and poll if a guest is needed.
+
+If neither pilot gains acceptance, commit the three-line candidate with plain git commit in this worktree (describe the faithful-interpreter sentence at kprog/docs/design.md:70-73), save/drop with coordinator/wt.sh drop xframe29, and finish the no-gain receipt. Do not land this candidate without a named acceptance gain. If a pilot gains, evaluate only the remaining named refused requests from frame-causes.tsv before landing. Retain all previous acceptances without generation or load.
+
+For the next distinct frame reduction, start at kprog/x86/micro-prog/generate_micro_sim_proofs.py:1461-1471 (stack_value_offsets, stack_value_reads, and representative enumeration), kprog/verifier_range_shaping.h:41/62, and kprog/verifier_shaping.py:753/844. Investigate which native stack read/write facts require representatives before another lifetime-colouring candidate. Tag-guarded lifetimes and volatile packed tags were already recorded in the inherited xframe28 receipt. post-LSEu4v's processing-limit evidence and the saved xreadok2 change remain separate inputs recorded by that receipt.
+
+Refresh this receipt from final decision files and commit it with csub/commit.sh. No production change has landed at this checkpoint. The remaining technical problem is the standard checker's frame bound.

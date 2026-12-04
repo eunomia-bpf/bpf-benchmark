@@ -1,0 +1,13 @@
+{
+  "base": "cf4b3148cb5d95c2c4d2bfe595d52d7e8a0bb687",
+  "diff": "diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py\nindex b654d43117..305a053f01 100644\n--- a/kprog/verifier_shaping.py\n+++ b/kprog/verifier_shaping.py\n@@ -864,6 +864,9 @@ def automatic(path, normalizations=None):\n             document, changes = lower_text(document, low, high, require_final=False,\n                                           reuse_dead_source=True, save_live_scratch=True)\n             records.append(dict(document=index, low=low, high=high, changes=changes))\n+        document, reused = reuse_frame_storage(document)\n+        if normalizations is not None and reused:\n+            normalizations.append(dict(document=index, reused_frame_cells=reused))\n         documents[index] = document\n     return '\\n---\\n'.join(documents), records\n \n",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xframe29",
+  "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+  "production_delta": {
+    "additions": 3,
+    "deletions": 0
+  },
+  "generated": [
+    "x86_kvm_corpus_20261201_143829_608812-post-MtIuQx"
+  ]
+}

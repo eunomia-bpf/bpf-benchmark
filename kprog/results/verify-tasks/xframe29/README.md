@@ -1,0 +1,9 @@
+# xframe29 private frame-cell reuse
+
+The candidate applies the existing direct-private-cell lifetime allocator after x86 narrow-spill packing. Production diff: +3/-0 lines in kprog/verifier_shaping.py. The candidate follows kprog/docs/design.md, lines 70-73: use the faithful target-ISA interpreter with the standard abstract-interpretation check. P, the kernel and the checker have zero changes. No performance run occurred. No production change landed.
+
+The named cohort retains 14 Tetragon and 18 Tracee refusals. application-counts.tsv gives named-cohort before/after counts. frame-causes.tsv preserves each request's prior B, source commit, log, refusing instruction and cause: 31 frame-limit refusals and one processing-limit refusal. These retained observations remain associated with their recorded B. Other programs were neither generated nor loaded.
+
+Two pilots were submitted to kprog/verify/gen.py from this task worktree. post-MtIuQx completed; bsame reports identical B to the retained version (digest 13bcb6a7b9a124ec826d16fdaae4f8e31104bfad149abaf766ca8def448bfca3). Its refusal carries forward with zero loads. Its deepest direct R10 offset is -640 and its B has 542470 instructions. The captured frame-shaping reports show zero cells reused for both pilots. post-MtIuQx's packed MIR has 124 declared 4/8-byte cells, 123 eligible direct-access cells, and zero reused cells. eligibility.json and frame-observations.json preserve the compact observations.
+
+post-6yvtCV generation is pending at this checkpoint. state.json gives the active PIDs and expected finish time. The worktree remains in place for its running compiler. source.json identifies the pinned source and verification-tool commit; candidate.patch preserves the change. No second-pilot verdict or changed-B acceptance is claimed. The first next step is in result.md.
