@@ -904,7 +904,10 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
         llc = 'llc-18'
     command = [llc, *backend, '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096']
     if arch == 'arm64':
-        command.append('-basic-block-sections=labels')
+        # MIR's embedded IR can have collision suffixes beyond LLVM's name limit.
+        # Preserve the full local names when parsing it back.
+        command.extend(['-basic-block-sections=labels',
+                        '-non-global-value-max-name-size=4294967295'])
     tool([*command, '-start-before=prologepilog', '-filetype=obj', shaped, '-o', obj], obj)
     return changes
 
