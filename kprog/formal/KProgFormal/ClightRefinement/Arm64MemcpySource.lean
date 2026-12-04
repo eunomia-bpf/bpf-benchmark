@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpySource
 
+noncomputable section
+
 open Arm64Producer
 open Arm64ProgramEntryAllocation (world)
 
@@ -169,5 +171,7 @@ theorem current_length {initial seed before : CC.Mem} {entry : HeaderLocal initi
   apply enter_length
   have position : (Arm64MemsetClobberRegisters.declaration 1).reg.val = 2 := rfl
   simpa +decide [Arm64MemcpyLengthState.words,position] using prior.registers (1 : Fin 18) (by decide)
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemcpySource
