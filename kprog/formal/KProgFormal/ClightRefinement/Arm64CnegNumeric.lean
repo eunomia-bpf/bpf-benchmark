@@ -11,7 +11,7 @@ private theorem full_mask (word : BitVec 64) : word &&& BitVec.ofInt 64 (-1) = w
   exact BitVec.and_allOnes
 
 /-- Original caller inputs and the materialized operand survive the numeric suffix. -/
-def retained : List CC.Ident :=
+noncomputable def retained : List CC.Ident :=
   [Arm64Program._entry,Arm64Program._dst,Arm64Program._src,Arm64Program._src2,
     Arm64Program._src3,Arm64Program._flags,Arm64Program._aux,Arm64Program._op,
     Arm64Program.___a64_l_width,Arm64Program.___kprog_a64_cneg_op,
@@ -25,7 +25,7 @@ private structure Pieces where
   choose : CC.Stmt
   copy : CC.Stmt
 
-private def pieces : Pieces := by
+private noncomputable def pieces : Pieces := by
   run_tac do
     let peel (term : Lean.Expr) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -43,19 +43,19 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_cneg_numeric_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
-private def widthSet : CC.Stmt := by run_tac cachePart (← `(pieces.widthSet))
-private def maskChoice : CC.Stmt := by run_tac cachePart (← `(pieces.maskChoice))
-private def maskSet : CC.Stmt := by run_tac cachePart (← `(pieces.maskSet))
-private def init : CC.Stmt := by run_tac cachePart (← `(pieces.init))
-private def choose : CC.Stmt := by run_tac cachePart (← `(pieces.choose))
-private def copy : CC.Stmt := by run_tac cachePart (← `(pieces.copy))
-private def rest : CC.Stmt := .Ssequence init (.Ssequence choose copy)
-private def widthPrefix : CC.Stmt := .Ssequence widthSet (.Ssequence (.Ssequence maskChoice maskSet) rest)
+private noncomputable def widthSet : CC.Stmt := by run_tac cachePart (← `(pieces.widthSet))
+private noncomputable def maskChoice : CC.Stmt := by run_tac cachePart (← `(pieces.maskChoice))
+private noncomputable def maskSet : CC.Stmt := by run_tac cachePart (← `(pieces.maskSet))
+private noncomputable def init : CC.Stmt := by run_tac cachePart (← `(pieces.init))
+private noncomputable def choose : CC.Stmt := by run_tac cachePart (← `(pieces.choose))
+private noncomputable def copy : CC.Stmt := by run_tac cachePart (← `(pieces.copy))
+private noncomputable def rest : CC.Stmt := .Ssequence init (.Ssequence choose copy)
+private noncomputable def widthPrefix : CC.Stmt := .Ssequence widthSet (.Ssequence (.Ssequence maskChoice maskSet) rest)
 
 /-- Original width/mask preparation and switch/result-copy suffix. -/
 theorem source : Condition.after = widthPrefix := rfl
 
-private def preparedTemps (le : CC.TempEnv) : CC.TempEnv :=
+private noncomputable def preparedTemps (le : CC.TempEnv) : CC.TempEnv :=
   (((((le.set Arm64Program.___kprog_a64_cneg_width (.Vlong (8#64))).set
     Arm64Program._t'57 (.Vlong (BitVec.ofInt 64 (-1)))).set
     Arm64Program._t'57 (.Vlong (BitVec.ofInt 64 (-1)))).set
@@ -76,7 +76,7 @@ private theorem get_kept (key id : CC.Ident) (value : CC.Val) (le : CC.TempEnv)
   intro equal
   exact outside (equal.symm ▸ inside)
 
-private def finalTemps (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
+private noncomputable def finalTemps (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
   ((((preparedTemps le).set Arm64Program.___kprog_a64_cneg_result (.Vlong 0)).set
     Arm64Program._t'58 (.Vlong value)).set Arm64Program.___kprog_a64_cneg_result (.Vlong value)).set
     Arm64Program.___a64_l_result__3 (.Vlong value)
@@ -116,10 +116,10 @@ private theorem initialized_mask (le : CC.TempEnv) (value : CC.Val) :
     ((CC.PTree.gso _ _ _ _ (by decide +kernel :
       Arm64Program.___kprog_a64_cneg_result ≠ Arm64Program.___kprog_a64_cneg_wmask)).trans (CC.PTree.gss _ _ _))
 
-private def negativeSet : CC.Stmt := .Sset Arm64Program._t'58
+private noncomputable def negativeSet : CC.Stmt := .Sset Arm64Program._t'58
   (.Ecast (.Ecast (.Ebinop .Osub (.Econst_long (0#64) CC.tulong)
     (.Etempvar Arm64Program.___kprog_a64_cneg_value CC.tulong) CC.tulong) CC.tulong) CC.tulong)
-private def positiveSet : CC.Stmt := .Sset Arm64Program._t'58
+private noncomputable def positiveSet : CC.Stmt := .Sset Arm64Program._t'58
   (.Ecast (.Etempvar Arm64Program.___kprog_a64_cneg_value CC.tulong) CC.tulong)
 private theorem value_source : Arm64Program.s_kprog_arm64_program_execute_35 =
     .Sifthenelse (.Etempvar Arm64Program.___kprog_a64_cneg_taken CC.tint) negativeSet positiveSet := rfl
@@ -156,7 +156,7 @@ private structure SwitchPieces where
   action : CC.Stmt
   fallthrough : CC.Stmt
 
-private def switchPieces : SwitchPieces := by
+private noncomputable def switchPieces : SwitchPieces := by
   run_tac do
     let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf
       (← Lean.Elab.Term.elabTerm (← `(choose)) none))
@@ -169,16 +169,16 @@ private def switchPieces : SwitchPieces := by
     Lean.Elab.Tactic.closeMainGoal `actual_cneg_case65 (← Lean.Meta.mkAppM ``SwitchPieces.mk
       #[actual.getAppArgs[0]!,labels,selected.getAppArgs[0]!,selected.getAppArgs[1]!])
 
-private def selector : CC.Expr := by run_tac cachePart (← `(switchPieces.selector))
-private def labels : CC.LStmts := by run_tac cachePart (← `(switchPieces.labels))
-private def case65 : CC.Stmt := by run_tac cachePart (← `(switchPieces.action))
-private def fallthrough : CC.Stmt := by run_tac cachePart (← `(switchPieces.fallthrough))
+private noncomputable def selector : CC.Expr := by run_tac cachePart (← `(switchPieces.selector))
+private noncomputable def labels : CC.LStmts := by run_tac cachePart (← `(switchPieces.labels))
+private noncomputable def case65 : CC.Stmt := by run_tac cachePart (← `(switchPieces.action))
+private noncomputable def fallthrough : CC.Stmt := by run_tac cachePart (← `(switchPieces.fallthrough))
 private theorem choose_source : choose = .Sswitch selector labels := rfl
 private theorem chosen_source : CC.seqOfLabeledStatement (CC.selectSwitch 65 labels) =
     .Ssequence case65 fallthrough := rfl
 private theorem selector_source : selector = .Etempvar Arm64Program.___kprog_a64_cneg_op CC.tulong := rfl
 
-private def andSet : CC.Stmt := .Sset Arm64Program.___kprog_a64_cneg_result
+private noncomputable def andSet : CC.Stmt := .Sset Arm64Program.___kprog_a64_cneg_result
   (.Ebinop .Oand (.Etempvar Arm64Program._t'58 CC.tulong)
     (.Etempvar Arm64Program.___kprog_a64_cneg_wmask CC.tulong) CC.tulong)
 private theorem case_source : case65 =
