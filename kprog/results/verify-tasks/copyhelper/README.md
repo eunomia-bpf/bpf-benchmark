@@ -39,3 +39,5 @@ The 27 distinct remaining targets and the accepted control were regenerated. [Ro
 [Round 24](round24/result.md) records the inherited native-bound candidate and completed-count candidate, two first loads at the new source commit, the unchanged 20/43 cohort count, and the source locations for the remaining processing limits. Both candidate commits are saved for continuation.
 
 [Round 25](round25/result.md) records the completed-position count candidate, 25431 semantic comparisons, two indexed first loads, native instruction mappings and the unchanged 20/43 cohort. The unlanded candidate is saved for continuation.
+
+[Round 26](round26/result.md) records the independent arm64 byte-copy cursor range candidate, 25431 semantic comparisons, two indexed first loads, the unchanged 20/43 cohort and native pointer-read mappings at 0x2618 and 0x2650. The unlanded four-line candidate is saved for continuation.
