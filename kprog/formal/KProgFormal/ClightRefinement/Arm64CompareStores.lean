@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CompareMath
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Compare.Stores
 open Arm64Producer
 open Arm64ProducerRegisterStorage
@@ -36,7 +38,7 @@ theorem source : Math.stores = .Ssequence (code 0) (.Ssequence (code 1) (.Sseque
 def flagIndex (i : Fin 4) : Fin 4 := [1,0,2,3][i]
 def field (i : Fin 4) : CC.Ident := [Arm64Program._z,Arm64Program._n,Arm64Program._c,Arm64Program._v][i]
 def offset (i : Fin 4) : CC.Z := [72,64,80,88][i]
-def temporary (i : Fin 4) : CC.Ident := [Arm64Program._t'7038,Arm64Program._t'7037,Arm64Program._t'7036,Arm64Program._t'7035][i]
+def temporary (i : Fin 4) : CC.Ident := [Arm64Program._t'7157,Arm64Program._t'7156,Arm64Program._t'7155,Arm64Program._t'7154][i]
 private theorem four_cases : ∀ i : Fin 4, i=0 ∨ i=1 ∨ i=2 ∨ i=3 := by decide +kernel
 
 private def expression (i : Fin 4) : CC.Expr :=
