@@ -111,6 +111,157 @@ def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
 
 
 
+def x86_context_layout(text, *, kind):
+    """Pass 1: retain the public __sk_buff layout of a cgroup skb entry."""
+    if kind != 'cgroup_skb':
+        return text
+    declarations = [
+        '#undef X86_SIM_L_SKB_READ_DECL',
+        '#define X86_SIM_L_SKB_READ_DECL(BASE, OFF, WIDTH) '
+        '__u64 __x86_sr_value = X86_SIM_L_CTX_FIXED_LOAD('
+        'X86_SIM_L_READ_REG_PTR(BASE), (OFF), (WIDTH));',
+        '#undef X86_SIM_L_SKB_WRITE',
+        '#define X86_SIM_L_SKB_WRITE(BASE, OFF, WIDTH, VALUE) '
+        'X86_SIM_L_STORE_ADDR((__u8 *)X86_SIM_L_READ_REG_PTR(BASE) + '
+        '(OFF), (WIDTH), (VALUE))',
+    ]
+    marker = '#include "' + str(ROOT / 'kprog/x86/x86_sim_inline.h') + '"'
+    text = text.replace(marker, '\n'.join(declarations) + '\n' + marker, 1)
+    return text.replace('X86_SIM_ENTRY_SKB(ctx);',
+        'X86_SIM_ENTRY_SKB(ctx);\n'
+        '\t__x86_sim_helper_abi_base = ctx;\n'
+        '\t__x86_rdi.ptr = ctx;', 1)
+
+
+
+def arm64_context_layout(text, *, kind):
+    """Pass 1: read a cgroup skb entry through its public context layout."""
+    if kind != 'cgroup_skb':
+        return text
+    declarations = [
+        '#undef ARM64_SIM_L_SKB_READ_INTO',
+        '#define ARM64_SIM_L_SKB_READ_INTO(OUTPUT, BASE, OFF, WIDTH) '
+        'do { void *__a64_public; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_public, BASE); '
+        '(OUTPUT) = (WIDTH)==1 ? (__u64)*(volatile const __u8 *)((const __u8 *)__a64_public+(OFF)) : '
+        '(WIDTH)==2 ? (__u64)*(volatile const __u16 *)((const __u8 *)__a64_public+(OFF)) : '
+        '(WIDTH)==4 ? (__u64)*(volatile const __u32 *)((const __u8 *)__a64_public+(OFF)) : '
+        '(__u64)*(volatile const __u64 *)((const __u8 *)__a64_public+(OFF)); } while (0)',
+        '#undef ARM64_SIM_L_SKB_WRITE',
+        '#define ARM64_SIM_L_SKB_WRITE(BASE, OFF, WIDTH, VALUE) '
+        'do { void *__a64_public; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_public, BASE); '
+        'ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_public+(OFF), WIDTH, VALUE); } while (0)',
+    ]
+    marker = '#include "../arm64_sim_local_bpf.h"'
+    text = text.replace(marker, marker + '\n' + '\n'.join(declarations), 1)
+    return text.replace('ARM64_SIM_ENTRY_SKB(ctx);',
+        'ARM64_SIM_ENTRY_SKB(ctx);\n'
+        '\t__a64_sim_helper_abi_base = ctx;\n'
+        '\t__a64_x0.ptr = ctx;', 1)
+
+
+
+def arm64_masked_ranges(text, functions, *, isa):
+    """Pass 2: retain a masked unsigned guard through a native UBFIZ."""
+    original = text
+    for body in functions.values():
+        if any(i.mnemonic in {'br', 'blr'} for i in body):
+            continue
+        incoming = set()
+        for i in body:
+            if i.mnemonic in {'b', 'bl'} or i.mnemonic.startswith('b.'):
+                incoming.add(isa.branch_target(i.operands[0]))
+            elif i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                incoming.add(isa.branch_target(i.operands[-1]))
+        for maskop, cmp, branch, shift in zip(body, body[1:], body[2:], body[3:]):
+            if ([i.mnemonic for i in (maskop, cmp, branch, shift)] !=
+                    ['and', 'cmp', 'b.cc', 'ubfiz'] or
+                    any(i.addr in incoming for i in (cmp, branch, shift)) or
+                    [len(i.operands) for i in (maskop, cmp, shift)] != [3, 2, 4]):
+                continue
+            dst, source, immediate = maskop.operands
+            if (not dst.startswith('w') or not source.startswith('w') or
+                    dst == source or cmp.operands[0] != dst or
+                    shift.operands[:2] != (source, source) or
+                    not all(v.startswith('#') for v in
+                        (immediate, cmp.operands[1], *shift.operands[2:]))):
+                continue
+            mask, limit, count, width = map(isa.parse_imm,
+                (immediate, cmp.operands[1], *shift.operands[2:]))
+            full = mask | 1
+            if (mask <= 0 or mask & 1 or full & (full + 1) or
+                    limit <= 0 or limit > mask or limit & 1 or
+                    count <= 0 or width <= 0 or count + width > 32 or full >= 1 << width):
+                continue
+            position = body.index(maskop)
+            if position < 4:
+                continue
+            load, highmask, highcmp, highbranch = body[position-4:position]
+            if ([i.mnemonic for i in (load, highmask, highcmp, highbranch)] !=
+                    ['ldrb', 'and', 'cmp', 'b.ne'] or
+                    any(i.addr in incoming for i in (highmask, highcmp, highbranch, maskop)) or
+                    load.operands[0] != source or len(highmask.operands) != 3 or
+                    highmask.operands[:2] != (dst, source) or
+                    highcmp.operands[0] != dst or
+                    not all(v.startswith('#') for v in (highmask.operands[2], highcmp.operands[1]))):
+                continue
+            upper_mask = isa.parse_imm(highmask.operands[2])
+            high = isa.parse_imm(highcmp.operands[1])
+            if upper_mask != (255 ^ full) or high & ~upper_mask:
+                continue
+            target = isa.branch_target(branch.operands[0])
+            high_target = isa.branch_target(highbranch.operands[0])
+            reg, compared = isa.reg_const(source), isa.reg_const(dst)
+            high_guard = (f'	ARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, {compared}, '
+                          f'ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), '
+                          f'{high}ULL, ARM64_COND_NE, arm64_l_{high_target:x});')
+            if high_guard not in text:
+                continue
+            guard = (f'\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, {compared}, '
+                     f'ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), '
+                     f'{limit}ULL, ARM64_COND_CC, arm64_l_{target:x});')
+            operation = (f'\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, {reg}, {reg}, '
+                         f'ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, '
+                         f'ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFIZ, {count}, {width}), 0);')
+            if guard not in text or operation not in text:
+                continue
+            variable = f'__a64_masked_{branch.addr:x}'
+            replacement = '\n'.join([
+                '	{',
+                f'		__u32 {variable} = ARM64_SIM_L_READ_REG({reg});',
+                f'		asm volatile("%0 = %0" : "+r"({variable}));',
+                f'		ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({compared}), {high}U, ARM64_WIDTH_32);',
+                f'		if ({variable} < {high}U) goto arm64_l_{high_target:x};',
+                f'		asm volatile("" : : "r"({variable}));',
+                f'		if ({variable} > {high | full}U) goto arm64_l_{high_target:x};',
+            ])
+            text = text.replace(high_guard, replacement, 1)
+            replacement = '\n'.join([
+                f'		{variable} &= {full}U;',
+                f'		ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({compared}), {limit}U, ARM64_WIDTH_32);',
+                f'		if ({variable} < {limit}U) goto arm64_l_{target:x};',
+            ])
+            text = text.replace(guard, replacement, 1)
+            value = f'({(high & ((1 << width) - 1)) << count}U | ({variable} << {count}))'
+            replacement = f'		ARM64_SIM_L_WRITE_REG_WIDTH({reg}, {value}, ARM64_WIDTH_32);\n\t}}'
+            begin = text.index(f'arm64_l_{shift.addr:x}:')
+            stop = text.find('\narm64_l_', begin + 1)
+            if stop < 0: stop = len(text)
+            text = text[:begin] + text[begin:stop].replace(operation, replacement, 1) + text[stop:]
+    if text != original:
+        declarations = [
+            '#if defined(__bpf__) || defined(__BPF__)',
+            '#undef KPROG_ARM64_APPLY_WIDTH',
+            '#define KPROG_ARM64_APPLY_WIDTH(VALUE, WIDTH) '
+            '((WIDTH)==ARM64_WIDTH_32 ? '
+            '({ __u32 __a64_word=(VALUE); asm volatile("%0 = %0" : "+w"(__a64_word)); (__u64)__a64_word; }) : '
+            '((VALUE) & KPROG_ARM64_WIDTH_MASK(WIDTH)))',
+            '#endif',
+        ]
+        marker = '#include "../arm64_sim_local_bpf.h"'
+        text = text.replace(marker, marker + '\n' + '\n'.join(declarations), 1)
+    return text
+
+
 def x86_address_provenance_declarations():
     """Pass 2: a scale-one index can supply the effective address's pointer."""
     return [
@@ -885,6 +1036,62 @@ def x86_affine_ranges(text, bodies, *, isa):
                 '\t}',
             ])
             text = re.sub(pattern, lambda match: replacement, text)
+
+    # A byte guard can drop bit zero when its threshold is even. Keep the
+    # complete low-bit value through the immediately following byte shift.
+    # The original comparison and architectural byte result are unchanged.
+    for body in bodies:
+        for move, maskop, cmp, branch, shift in zip(
+                body, body[1:], body[2:], body[3:], body[4:]):
+            if ([i.mnemonic for i in (move, maskop, cmp, branch, shift)] !=
+                    ['mov', 'and', 'cmp', 'jb', 'shl'] or
+                    any(i.addr in incoming for i in (maskop, cmp, branch, shift)) or
+                    any(len(i.operands) != 2 for i in (move, maskop, cmp, shift)) or
+                    any(not isa.is_int(i.operands[1]) for i in (maskop, cmp, shift))):
+                continue
+            source, copied = isa.reg_info(move.operands[1]), isa.reg_info(move.operands[0])
+            lane = isa.reg_info(maskop.operands[0])
+            if (source is None or copied is None or lane is None or
+                    source[1:] != (32, 0) or copied[1:] != (32, 0) or
+                    source[0] == copied[0] or lane != (copied[0], 8, 0) or
+                    isa.reg_info(cmp.operands[0]) != lane or
+                    isa.reg_info(shift.operands[0]) != (source[0], 8, 0) or
+                    shift.effects.flags_written):
+                continue
+            mask, limit, count = (isa.parse_int(i.operands[1]) for i in (maskop, cmp, shift))
+            full = mask | 1
+            if (mask <= 0 or mask > 254 or mask & 1 or full & (full + 1) or
+                    limit <= 0 or limit > mask or limit & 1 or
+                    count <= 0 or count >= 8 or full << count > 255):
+                continue
+            target = (branch.reloc_target if branch.reloc_target is not None
+                      else isa.branch_target(branch.operands[0]))
+            variable = f'__x86_masked_{branch.addr:x}'
+            guard = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\(X86_CC_B, '
+                     rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
+            operation = (f'\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, {source[0]}, '
+                         f'X86_REG_NONE, X86_WIDTH_8, X86_ALU_SHL, {count}ULL);')
+            if not re.search(guard, text) or operation not in text:
+                continue
+            replacement = '\n'.join([
+                '\t{',
+                f'\t\t__u32 {variable} = X86_SIM_L_READ_REG({source[0]});',
+                f'\t\tasm volatile("%0 = %0" : "+r"({variable}));',
+                f'\t\t{variable} &= {full}U;',
+                f'\t\tif ({variable} < {limit}U) goto x86_l_{target:x};',
+            ])
+            text = re.sub(guard, lambda match: replacement, text, count=1)
+            # High byte bits and the guarded low bits occupy disjoint lanes.
+            value = (f'((X86_SIM_L_READ_REG({source[0]}) << {count}) & '
+                     f'{255 ^ (full << count)}U) | ({variable} << {count})')
+            replacement = (f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({source[0]}, '
+                           f'{value}, X86_WIDTH_8, 0);\n\t}}')
+            # Select this native instruction, rather than another equal shift.
+            begin = text.index(f'x86_l_{shift.addr:x}:')
+            stop = text.find('\nx86_l_', begin + 1)
+            if stop < 0: stop = len(text)
+            section = text[begin:stop]
+            text = text[:begin] + section.replace(operation, replacement, 1) + text[stop:]
     return text
 
 

@@ -27,7 +27,7 @@ _SPEC.loader.exec_module(gen)
 sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
 from inline_scalar import pid_source
 from inline_array import lookup_source, dynamic_lookup_source
-from verifier_shaping import shape_program
+from verifier_shaping import shape_program, arm64_context_layout, arm64_masked_ranges
 
 def b_flags(*, sysroot=None) -> list:
     """The B compile flags shared by generation and the checked native leg."""
@@ -73,6 +73,8 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
     text = gen.render_program(name, entry_symbol, functions, kind, rodata16=rodata,
         linked_exit=True, program_section=metadata["section"],
         trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset"), map_type=m["map_type"], value_size=m["value_size"]) for m in metadata["maps"]])
+    text = arm64_context_layout(text, kind=kind)
+    text = arm64_masked_ranges(text, functions, isa=gen)
     header = '#include ' + json.dumps(str(ROOT / "kprog/arm64/arm64_sim_local_bpf.h"))
     text = text.replace('#include "../arm64_sim_local_bpf.h"',
                         header)
