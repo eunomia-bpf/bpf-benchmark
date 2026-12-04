@@ -1,0 +1,7 @@
+# Fixed iterator prefix representation
+
+The existing copy contracts bound the native count to 0..4095. In the candidate each numeric iterator produces positions 0..4094. Before reading a source byte or writing a destination byte, the native count comparison selects precisely positions below the count. A zero count performs no byte operation. At a positive count, a nonzero byte advances the completed count; a zero byte is written once and then stops. Recovered-zero reads keep that same exit. The arm64 low-address and independent recovered-read choices retain their original arms.
+
+Each iteration retains one read before one write at the same native addresses. Forward and backward overlap therefore retain sequential effects. At loop exit the returned count and last byte are the original completed count and value. No byte beyond that prefix is written. The x86 cursor normalization is unchanged. The numeric iterator extent changes the static representation of the existing bound; it supplies no new source readability or separation assumption.
+
+The host fixture compares both candidate primitives with a sequential recovered-byte reference, comparing the complete surrounding allocation and packed return value. Its 37,986 cases cover counts 0..17 and 4095, source/destination shifts, early zero positions and recovered faults. No bulk read is substituted. The design sentence is kprog/docs/design.md:569-571, requiring observable operations to have a faithful checkable representation.
