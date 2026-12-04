@@ -2034,6 +2034,24 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
 
 def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+    if insns[index].mnemonic != 'cmp':
+        return False
+    # Alignment NOPs between native definitions and the loop have no effect.
+    # Keep any externally entered NOP in the window so it cannot match.
+    left, right = index, index + 1
+    for _ in range(2):
+        if left:
+            left -= 1
+            while left and insns[left].mnemonic == 'nop' and insns[left].addr not in incoming:
+                left -= 1
+    for _ in range(7):
+        while right < len(insns) and insns[right].mnemonic == 'nop' and insns[right].addr not in incoming:
+            right += 1
+        if right < len(insns): right += 1
+    padding = {i.addr for i in insns[left:right] if i.mnemonic == 'nop' and i.addr not in incoming}
+    current = insns[index].addr
+    insns = [i for i in insns[left:right] if i.addr not in padding]
+    index = next(n for n, i in enumerate(insns) if i.addr == current)
     # Native compilers also increment the counter after the store. Retain
     # that first-zero/count contract with the same recovered byte reads.
     fixed = insns[index - 1:index + 7] if index else []
@@ -2058,7 +2076,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 and back.addr + 4 in all_addrs
                 and headlen_incoming.get(compare.addr) == {back.addr}
                 and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
-                and all(i.addr == init.addr + 4 * j for j, i in enumerate(fixed))
+                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
                 and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
                         {isa.reg_const(counter), isa.reg_const(byte)} for i in (load, store))):
             source, destination = (isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0])
@@ -2109,7 +2127,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 and isa.branch_target(branch.operands[0]) not in {i.addr for i in fixed}
                 and headlen_incoming.get(compare.addr) == {back.addr}
                 and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
-                and all(i.addr == init.addr + 4 * j for j, i in enumerate(fixed))
+                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
                 and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
                         {isa.reg_const(r) for r in (counter, next_reg, byte)} for i in (load, store))):
             limit = isa.parse_imm(bound)
@@ -2182,7 +2200,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 and isa.branch_target(branch.operands[0]) not in {i.addr for i in window}
                 and headlen_incoming.get(compare.addr) == {back.addr}
                 and all(i.addr not in incoming for i in window[1:] if i is not compare)
-                and all(i.addr == init.addr + 4 * j for j, i in enumerate(window))):
+                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(window, window[1:]))):
             if (test.operands[1].startswith('#') and isa.parse_imm(test.operands[1]) == 255
                     and back.addr + 4 in all_addrs
                     and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
