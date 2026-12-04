@@ -1,0 +1,87 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index c2699484ba..2b685cbd0c 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -44,23 +44,31 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     __u64 source, __u64 bound, int scalar_address)
+ {
+     __u32 limit = (__u32)bound & 4095U;
+-    __u32 completed = limit;
+-    __u8 value = 0;
++    __u64 result = 0;
+     int next;
+-    /* The fixed iterator extent contains every native position; the native
+-     * bound still selects the exact prefix before any byte is read or written. */
++    /* Retain the native prefix and publish its result only at a native exit.
++     * A byte from a continuing iteration is dead before the next read. */
+     bpf_for(next, 0, 4095) {
++        /* Native iterator positions are below limit <= 4095. */
+         __u32 cursor = (__u32)next;
+         if (cursor >= limit) break;
++        __u8 value = 0;
+         __u64 address = source + cursor;
+         if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
+             value = 0;
+         else
+             bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
+         dest->byte[cursor] = value;
+-        if (!value) { completed = cursor + 1U; break; }
++        if (!value) {
++            result = (__u64)(cursor + 1U) << 8;
++            break;
++        }
++        if (cursor + 1U == limit) {
++            result = ((__u64)limit << 8) | value;
++            break;
++        }
+     }
+-    return ((__u64)completed << 8) | value;
++    return result;
+ }
+ #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
+     do { \
+@@ -79,7 +87,6 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
+             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
+             (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR); \
+-            asm volatile("" : "+r"(RESULT)); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index a9e246fe7b..b87ddcf6f1 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2319,17 +2319,25 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                               '        __u64 __a64_copy_result;',
+                               f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',
+                               '        if (__a64_copy_handled) {',
+-                              '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
+                               '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
++                              # Keep the two native exits separate through register lowering.
++                              '            if (__a64_copy_byte) {',
++                              f'                __u64 __a64_copy_count = ARM64_SIM_L_READ_REG({isa.reg_const(bound)});',
++                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
++                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
++                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
++                              '                ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, __a64_copy_count, ARM64_WIDTH_64);',
++                              f'                goto {isa.label(isa.branch_target(branch.operands[0]))};',
++                              '            }',
++                              '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
+                               f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                               '            if (__a64_copy_count) {',
+                               f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+-                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
+-                              '                if (!__a64_copy_byte) {',
+-                              f'                    ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+-                              f'                    goto {isa.label(back.addr + 4)};',
+-                              '                }', '            }',
+-                              f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), __a64_copy_count, ARM64_WIDTH_64);',
++                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, 0, ARM64_WIDTH_8);',
++                              f'                ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
++                              f'                goto {isa.label(back.addr + 4)};',
++                              '            }',
++                              f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), ARM64_WIDTH_64);',
+                               f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                               '        }', '    }'])
+             lines.extend([f'{isa.label(branch.addr)}:', '    {',

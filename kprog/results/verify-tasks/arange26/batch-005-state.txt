@@ -1,0 +1,25 @@
+22510: (18) r3 = 0xffff000005373130   ; R3=map_value(map=.rodata.native.,ks=4,vs=247)
+22512: (0f) r3 += r6                  ; R3=map_value(map=.rodata.native.,ks=4,vs=247,off=3253) R6=3253
+22513: (07) r3 += 31                  ; R3=map_value(map=.rodata.native.,ks=4,vs=247,off=3284)
+22514: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+22515: (07) r1 += -8                  ; R1=fp-8
+22516: (b7) r2 = 1                    ; R2=1
+22517: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+22518: (71) r1 = *(u8 *)(r10 -8)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-8=mmmmmmmm
+22519: (57) r1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+22520: (79) r2 = *(u64 *)(r10 -136)   ; R2=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-136=map_value(map=bufs,ks=4,vs=32768)
+22521: (0f) r2 += r6                  ; R2=map_value(map=bufs,ks=4,vs=32768,off=3253) R6=3253
+22522: (73) *(u8 *)(r2 +0) = r1       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=bufs,ks=4,vs=32768,off=3253)
+22523: (b4) w2 = 1                    ; R2=1
+22524: (55) if r1 != 0x0 goto pc+1 22526: R0=scalar() R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=1 R6=3253 R7=1 R8=scalar(id=1468191,umin=0x7fffffffffffffb8,umax=0xffffffffffffffb7) R9=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-8=mmmmmmmm fp-24=0 fp-32=0xbbbbbbbbba0b0000 fp-40=0xb0c16661166b0 fp-48=map_value(map=event_data_map,ks=4,vs=32536) fp-56=map_value(map=task_info_map,ks=4,vs=200) fp-64=1 fp-72=scalar(id=1468183) fp-80=scalar() fp-88=scalar() fp-96=map_value(map=config_map,ks=4,vs=272) fp-104=ctx() fp-112=scalar(id=1468183) fp-120=6 fp-128=1 fp-136=map_value(map=bufs,ks=4,vs=32768) fp-144=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-152=map_value(map=event_data_map,ks=4,vs=32536,off=28672) fp-160=map_value(map=proc_info_map,ks=4,vs=368) fp-168=map_value(map=event_data_map,ks=4,vs=32536,off=32140) fp-176=map_value(map=event_data_map,ks=4,vs=32536,off=56) fp-184=map_value(map=event_data_map,ks=4,vs=32536,off=48) fp-192=map_value(map=event_data_map,ks=4,vs=32536,off=104) fp-200=map_value(map=event_data_map,ks=4,vs=32536,off=96) fp-208=map_value(map=event_data_map,ks=4,vs=32536,off=24) fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-224=map_value(map=event_data_map,ks=4,vs=32536,off=88) fp-232=map_value(map=event_data_map,ks=4,vs=32536,off=80) fp-240=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-248=map_value(map=event_data_map,ks=4,vs=32536,off=32) fp-256=scalar(id=1468191,umin=0x7fffffffffffffb8,umax=0xffffffffffffffb7) fp-264=6 fp-272=scalar() fp-280=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))
+22526: (07) r6 += 1                   ; R6=3254
+22527: (79) r7 = *(u64 *)(r10 -64)    ; R7=1 R10=fp0 fp-64=1
+22528: (79) r8 = *(u64 *)(r10 -256)   ; R8=scalar(id=1468191,umin=0x7fffffffffffffb8,umax=0xffffffffffffffb7) R10=fp0 fp-256=scalar(id=1468191,umin=0x7fffffffffffffb8,umax=0xffffffffffffffb7)
+22529: (15) if r2 == 0x0 goto pc+1    ; R2=1
+22530: (06) gotol pc-29
+22502: (b4) w4 = 6
+BPF program is too large. Processed 16777217 insn
+verification time 36632121 usec
+stack depth 320
+processed 16777217 insns (limit 16777216) max_states_per_insn 204 total_states 1460109 peak_states 13119 mark_read 0
+

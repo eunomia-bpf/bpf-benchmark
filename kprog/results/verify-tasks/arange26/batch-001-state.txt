@@ -1,0 +1,25 @@
+28620: (b7) r1 = 0                    ; R1=0
+28621: (7b) *(u64 *)(r10 -296) = r1   ; R1=0 R10=fp0 fp-296=0
+28622: (79) r3 = *(u64 *)(r10 -312)   ; R3=scalar(id=1462692) R10=fp0 fp-312=scalar(id=1462692)
+28623: (07) r3 += 24                  ; R3=scalar(id=1462692+24)
+28624: (7b) *(u64 *)(r10 -160) = r1   ; R1=0 R10=fp0 fp-160=0
+28625: (65) if r3 s> 0xffffffff goto pc+12    ; R3=scalar(id=1462692+24,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-312=scalar(id=1462692,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7)
+28626: (18) r1 = 0xffff000006042d30   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+28628: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+28629: (b7) r2 = 0                    ; R2=0
+28630: (7b) *(u64 *)(r10 -160) = r2   ; R2=0 R10=fp0 fp-160=0
+28631: (55) if r1 != 0x0 goto pc+6    ; R1=0
+28632: (bf) r1 = r10                  ; R1=fp0 R10=fp0
+28633: (07) r1 += -8                  ; R1=fp-8
+28634: (b7) r2 = 8                    ; R2=8
+28635: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+28636: (79) r1 = *(u64 *)(r10 -8)     ; R1=scalar() R10=fp0 fp-8=mmmmmmmm
+28637: (7b) *(u64 *)(r10 -160) = r1   ; R1=scalar(id=1462693) R10=fp0 fp-160=scalar(id=1462693)
+28638: (79) r1 = *(u64 *)(r10 -312)   ; R1=scalar(id=1462692,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7) R10=fp0 fp-312=scalar(id=1462692,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7)
+28639: (07) r1 += 16                  ; R1=scalar(id=1462692+16,umin=0x7ffffffffffffff8,umax=0xfffffffffffffff7)
+28640: (bf) r3 = r1                   ; R1=scalar(id=1462694,umin=0x7ffffffffffffff8,umax=0xfffffffffffffff7) R3=scalar(id=1462694,umin=0x7ffffffffffffff8,umax=0xfffffffffffffff7)
+28641: (65) if r1 s> 0xffffffff goto pc+1 BPF program is too large. Processed 16777217 insn
+verification time 35629096 usec
+stack depth 320
+processed 16777217 insns (limit 16777216) max_states_per_insn 189 total_states 1459711 peak_states 13618 mark_read 0
+
