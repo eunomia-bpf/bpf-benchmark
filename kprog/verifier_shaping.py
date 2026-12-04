@@ -2626,7 +2626,7 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
     # Its zero induction and dead exit flags leave only the byte operations
     # and the original visible exit registers to carry through each iteration.
     if isinstance(bound, int) and save is None and all(dead_flags):
-        lines.extend(['	{',
+        lines.extend(['#if defined(__bpf__) || defined(__BPF__)', '	{',
                       f'		if (X86_SIM_L_REG_TAG({source}) == X86_SIM_TAG_MAP_VALUE && X86_SIM_L_REG_TAG({dest}) == X86_SIM_TAG_MAP_VALUE) {{',
                       f'			const __u8 *__x86_src = X86_SIM_L_READ_REG_PTR({source});',
                       f'			__u8 *__x86_dst = X86_SIM_L_READ_REG_PTR({dest});',
@@ -2642,7 +2642,7 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
                       f'				X86_SIM_L_WRITE_REG_WIDTH({byte}, __x86_byte, X86_WIDTH_32);',
                       '				if (!__x86_byte)', f'					goto x86_l_{after:x};',
                       '			}', f'			goto x86_l_{isa.branch_target(branch.operands[0]):x};',
-                      '		}', '	}'])
+                      '		}', '	}', '#endif'])
 
 
 def x86_dead_copy_flags(insns, copies, *, isa):
