@@ -12,7 +12,7 @@ private structure Pieces where
   qword : CC.Stmt
 
 private noncomputable def pieces : Pieces :=
-  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with
+  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 with
   | .Ssequence first (.Sifthenelse firstTest word
       (.Ssequence second (.Sifthenelse secondTest dword qword))) =>
       ⟨first, firstTest, word, second, secondTest, dword, qword⟩
@@ -35,7 +35,7 @@ noncomputable def qword : CC.Stmt := by run_tac cachePart (← `(pieces.qword))
 
 /-- The complete original branch identity binds both leaves to the exported
 production handler; source shape changes invalidate this proof. -/
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 =
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 =
     .Ssequence first (.Sifthenelse firstTest word
       (.Ssequence second (.Sifthenelse secondTest dword qword))) := rfl
 
@@ -58,7 +58,7 @@ theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =
       some (X86ShiftLeft.argument (if narrow then .d else .q))) :
     InternalRun ge 26
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le memory)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le memory)
       (.State function (if narrow then dword else qword) k e (selectionTemps le narrow) memory) := by
   rw [source]
   cases narrow <;> apply internalRun_of_steps
@@ -189,7 +189,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (permission : CC.Mem.validAccess memory CC.Mptr block 0 .Writable = true) :
     ∃ after, CC.Mem.store CC.Mptr memory block 0 (.Vlong (result narrow value)) = some after ∧
       InternalRun ge (26 + (if narrow then 10 else 7))
-        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le memory)
+        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le memory)
         (.State function .Sskip k e (temps (selectionTemps le narrow) narrow value) after) ∧
       CC.Mem.load CC.Mptr after block 0 = some (.Vlong (result narrow value)) ∧
       after.access = memory.access ∧ after.nextblock = memory.nextblock ∧

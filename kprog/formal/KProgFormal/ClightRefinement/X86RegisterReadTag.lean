@@ -38,8 +38,8 @@ noncomputable def tagTemps (le : CC.TempEnv) (index : Fin 16) (block : CC.Block)
     (offset : CC.Integers.Ptrofs) (tag : BitVec 8) : CC.TempEnv :=
   ((((le.set X86_program_profile_bpf.___x86_tag_reg
     (.Vlong ((X86RegisterReadValue.registerByte index).setWidth 64))).set
-      X86_program_profile_bpf._t'9 (.Vptr block offset)).set
-      X86_program_profile_bpf._t'10 (X86Width.argument tag)).set
+      X86_program_profile_bpf._t'8 (.Vptr block offset)).set
+      X86_program_profile_bpf._t'9 (X86Width.argument tag)).set
       X86_program_profile_bpf._t'3 (X86Width.argument tag)).set
       X86_program_profile_bpf.___x86_rd_tag (X86Width.argument tag)
 
