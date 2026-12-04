@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediateDispatch
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Mul.Dispatch
 
 private structure Pieces where
@@ -102,7 +104,7 @@ def flags (narrow : Bool) : BitVec 8 := if narrow then 4 else 8
 
 /-- Exact actual short-circuit comparison temporaries for opcode12. -/
 def temps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  (((((((((((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2837 (.Vint 0)).set Arm64Program._t'2836 (.Vint 0)).set Arm64Program._t'2833 (.Vint 0)).set Arm64Program._t'2834 (.Vint 0)).set Arm64Program._t'2835 (.Vint 0)).set Arm64Program._t'2832 (.Vint 0)).set Arm64Program._t'2825 (.Vint 0)).set Arm64Program._t'2826 (.Vint 1)).set Arm64Program._t'2827 (.Vint 1)).set Arm64Program._t'2828 (.Vint 1)).set Arm64Program._t'2829 (.Vint 1)).set Arm64Program._t'2830 (.Vint 1)).set Arm64Program._t'2831 (.Vint 1)
+  (((((((((((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2880 (.Vint 0)).set Arm64Program._t'2879 (.Vint 0)).set Arm64Program._t'2876 (.Vint 0)).set Arm64Program._t'2877 (.Vint 0)).set Arm64Program._t'2878 (.Vint 0)).set Arm64Program._t'2875 (.Vint 0)).set Arm64Program._t'2868 (.Vint 0)).set Arm64Program._t'2869 (.Vint 1)).set Arm64Program._t'2870 (.Vint 1)).set Arm64Program._t'2871 (.Vint 1)).set Arm64Program._t'2872 (.Vint 1)).set Arm64Program._t'2873 (.Vint 1)).set Arm64Program._t'2874 (.Vint 1)
 
 private theorem enter_width_bound (world : CC.CGenv) (widthBlock : CC.Block)
     (widthBinding : CC.Genv.findSymbol world.genv_genv Arm64Program._arm64_width_effective = some widthBlock ∧
@@ -191,3 +193,5 @@ theorem body_dispatch (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) 
 
 end Linked
 end KProgFormal.ClightRefinement.Arm64Mul.Dispatch
+
+end
