@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyStackSetup
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyDestinationTag
 
 open Arm64ProgramEntryAllocation (world)
@@ -84,7 +86,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 8 = some (.Vptr table 0)) :
     CC.doStep world (.State handler root k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'181 (.Vptr table 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'184 (.Vptr table 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -93,11 +95,11 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 8 = some (.Vptr table 0) from read]
 
 private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (table cell : CC.Block)
-    (hroot : le.get Arm64Program._t'181 = some (.Vptr table 0))
+    (hroot : le.get Arm64Program._t'184 = some (.Vptr table 0))
     (hreg : le.get Arm64Program.___a64_l_reg__3 = some (.Vlong 0))
     (read : CC.Mem.load CC.Mptr m table 0 = some (.Vptr cell 0)) :
     CC.doStep world (.State handler slot k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'182 (.Vptr cell 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'185 (.Vptr cell 0)) m) := by
   simp only [slot,CC.doStep,CC.doEvalExpr,hroot,hreg,CC.doEvalLvalue,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
     CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,
@@ -107,25 +109,25 @@ private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     CC.Integers.Ptrofs.add,CC.Integers.Ptrofs.mul,CC.Integers.Ptrofs.repr,CC.Integers.MI.add,CC.Integers.MI.mul,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,ite_true,ite_false]
   change (match CC.Mem.load .Mint64 m table 0 with
-    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'182 value) m)
+    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'185 value) m)
     | none => none) = _
   rw [show CC.Mem.load .Mint64 m table 0 = some (.Vptr cell 0) from read]
 
 private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (cell : CC.Block) (tag : BitVec 8)
-    (hptr : le.get Arm64Program._t'182 = some (.Vptr cell 0))
+    (hptr : le.get Arm64Program._t'185 = some (.Vptr cell 0))
     (read : CC.Mem.load .Mint8unsigned m cell 0 = some (.Vint (tag.setWidth 32))) :
     CC.doStep world (.State handler byte k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'183 (.Vint (tag.setWidth 32))) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'186 (.Vint (tag.setWidth 32))) m) := by
   simp only [byte,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tuchar,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint8unsigned m cell 0 with
-    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'183 value) m)
+    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'186 value) m)
     | none => none) = _
   rw [read]
 
 def temps (le : CC.TempEnv) (table cell : CC.Block) (tag : BitVec 8) : CC.TempEnv :=
-  (((((le.set Arm64Program._t'181 (.Vptr table 0)).set Arm64Program._t'182 (.Vptr cell 0)).set
-    Arm64Program._t'183 (.Vint (tag.setWidth 32))).set Arm64Program._t'18 (.Vint (tag.setWidth 32))).set
+  (((((le.set Arm64Program._t'184 (.Vptr table 0)).set Arm64Program._t'185 (.Vptr cell 0)).set
+    Arm64Program._t'186 (.Vint (tag.setWidth 32))).set Arm64Program._t'18 (.Vint (tag.setWidth 32))).set
     Arm64Program._t'18 (.Vint (tag.setWidth 32)))
 
 /-- Execute both original R0 guards, the actual table/slot/byte loads and
@@ -138,12 +140,12 @@ theorem read (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry ta
     (value : CC.Mem.load .Mint8unsigned m cell 0 = some (.Vint (tag.setWidth 32))) :
     InternalRun world 15 (.State handler Arm64MemcpyStackSetup.tagRead k e le m)
       (.State handler .Sskip k e (temps le table cell tag) m) := by
-  let l1 := le.set Arm64Program._t'181 (.Vptr table 0)
-  let l2 := l1.set Arm64Program._t'182 (.Vptr cell 0)
-  let l3 := l2.set Arm64Program._t'183 (.Vint (tag.setWidth 32))
+  let l1 := le.set Arm64Program._t'184 (.Vptr table 0)
+  let l2 := l1.set Arm64Program._t'185 (.Vptr cell 0)
+  let l3 := l2.set Arm64Program._t'186 (.Vint (tag.setWidth 32))
   let l4 := l3.set Arm64Program._t'18 (.Vint (tag.setWidth 32))
   have rootReg : l1.get Arm64Program.___a64_l_reg__3 = some (.Vlong 0) := by
-    have other : Arm64Program._t'181 ≠ Arm64Program.___a64_l_reg__3 := by decide +kernel
+    have other : Arm64Program._t'184 ≠ Arm64Program.___a64_l_reg__3 := by decide +kernel
     simpa only [l1,CC.PTree.gso _ _ _ _ other] using hreg
   refine .step (mid := .State handler rest k e le m) trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [Arm64MemcpyStackSetup.tagRead,CC.doStep,CC.doEvalExpr,hreg]
@@ -255,8 +257,8 @@ theorem complete {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial
 
 private theorem kept (le : CC.TempEnv) (table cell : CC.Block) (tag : BitVec 8) (key : CC.Ident)
     (out : Arm64Program.___a64_mwr_tag ≠ key)
-    (t18 : Arm64Program._t'18 ≠ key) (t183 : Arm64Program._t'183 ≠ key)
-    (t182 : Arm64Program._t'182 ≠ key) (t181 : Arm64Program._t'181 ≠ key) :
+    (t18 : Arm64Program._t'18 ≠ key) (t183 : Arm64Program._t'186 ≠ key)
+    (t182 : Arm64Program._t'185 ≠ key) (t181 : Arm64Program._t'184 ≠ key) :
     (finalTemps le table cell tag).get key = le.get key := by
   simp only [finalTemps,temps,CC.PTree.gso _ _ _ _ out,CC.PTree.gso _ _ _ _ t18,
     CC.PTree.gso _ _ _ _ t183,CC.PTree.gso _ _ _ _ t182,CC.PTree.gso _ _ _ _ t181]
@@ -271,8 +273,8 @@ theorem inputs (le : CC.TempEnv) (i : BitVec 64) (table cell : CC.Block) (tag : 
     (finalTemps (Arm64MemcpyStackSetup.temps le i) table cell tag).get Arm64Program.___a64_mwr_off = some (.Vlong i) ∧
     (finalTemps (Arm64MemcpyStackSetup.temps le i) table cell tag).get Arm64Program.___a64_mwr_tag = some (.Vint (tag.setWidth 32)) := by
   have keep (key : CC.Ident) (out : Arm64Program.___a64_mwr_tag ≠ key)
-      (t18 : Arm64Program._t'18 ≠ key) (t183 : Arm64Program._t'183 ≠ key)
-      (t182 : Arm64Program._t'182 ≠ key) (t181 : Arm64Program._t'181 ≠ key) :=
+      (t18 : Arm64Program._t'18 ≠ key) (t183 : Arm64Program._t'186 ≠ key)
+      (t182 : Arm64Program._t'185 ≠ key) (t181 : Arm64Program._t'184 ≠ key) :=
     kept (Arm64MemcpyStackSetup.temps le i) table cell tag key out t18 t183 t182 t181
   refine ⟨?_,?_,?_,?_,?_,?_⟩
   · exact (keep _ (by decide) (by decide) (by decide) (by decide) (by decide)).trans
