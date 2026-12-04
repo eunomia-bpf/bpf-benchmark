@@ -10,10 +10,10 @@ open Arm64ProducerRegisterStorage (Storage)
 /-- The actual modifier result is masked again by the original SUB macro. -/
 def rhsValue (rhs : BitVec 64) (narrow : Bool) : BitVec 64 := Arm64Modified.Modifier.result rhs narrow
 
-def branchTemps (le : CC.TempEnv) (lhs rhs : BitVec 64) (narrow : Bool) (blocks : Fin 4 → CC.Block) : CC.TempEnv :=
+noncomputable def branchTemps (le : CC.TempEnv) (lhs rhs : BitVec 64) (narrow : Bool) (blocks : Fin 4 → CC.Block) : CC.TempEnv :=
   Stores.temps (Math.temps (Prefix.temps le lhs rhs narrow) lhs (rhsValue rhs narrow) narrow) blocks
 
-def finalTemps (le : CC.TempEnv) (lhs rhs : BitVec 64) (narrow : Bool) (blocks : Fin 4 → CC.Block) : CC.TempEnv :=
+noncomputable def finalTemps (le : CC.TempEnv) (lhs rhs : BitVec 64) (narrow : Bool) (blocks : Fin 4 → CC.Block) : CC.TempEnv :=
   branchTemps (Dispatch.temps le narrow) lhs rhs narrow blocks
 
 /-- Both real scalar operand calls and the complete original flag loop. No
