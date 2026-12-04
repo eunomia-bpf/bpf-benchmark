@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetStackRoute
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetStackAction
 
 open Arm64ProgramEntryAllocation (world)
@@ -28,12 +30,12 @@ at64/72 and2 at the other14 offsets. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (index i))) :
-    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memset_29 k e le m)
+    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memset_32 k e le m)
       (.State handler .Sskip k e (temps le i) m) := by
   rcases cases16 i with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals
     apply internalRun_of_steps
-    · simp +decide [Arm64Program.s_kprog_arm64_program_memset_29,InternalPath,InternalState,steps,
+    · simp +decide [Arm64Program.s_kprog_arm64_program_memset_32,InternalPath,InternalState,steps,
         CC.doStep,CC.doEvalExpr,hwidth,hindex,index,CC.PTree.gss,CC.PTree.gso,
         CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
         CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,
@@ -43,7 +45,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
         CC.Integers.Int.cmpu,CC.Integers.Int.cmp,CC.Integers.MI.cmpu,CC.Integers.MI.cmp,
         CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Integers.Int.unsigned,CC.Integers.Int64.unsigned,
         CC.Integers.MI.unsigned,CC.Integers.Int.signed,CC.Integers.MI.signed]
-    · simp +decide [Arm64Program.s_kprog_arm64_program_memset_29,steps,temps,action,aligned,
+    · simp +decide [Arm64Program.s_kprog_arm64_program_memset_32,steps,temps,action,aligned,
         CC.doStep,CC.doEvalExpr,hwidth,hindex,index,CC.PTree.gss,CC.PTree.gso,
         CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
         CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,
