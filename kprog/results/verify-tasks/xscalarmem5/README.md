@@ -1,0 +1,3 @@
+The xscalarmem5 interval-preservation step landed as 7f5c4b7ab2411058ad59d2d715050903f59a5f92 (4 added production lines). Named master-to-candidate acceptances: Tracee 2/7 to 3/7, OTel 0/1 to 0/1, Tetragon 0/1 to 0/1. All three acceptances from the preceding receipt are accepted by the candidate B.
+
+See result.md for the next step, programs.tsv for per-request verdicts, diagnosis.json for P/B causes and compact excerpts, and native-identities.json for the nine unchanged P hashes. Each record points to the persistent B, context and checker log under /workspaces/kprog-raw/. The actual loads used the recorded verification-tool revision. Raw scripts, comparisons, unit checks and the landing log are in /workspaces/kprog-raw/xscalarmem5/.
