@@ -1,0 +1,13 @@
+      19:	c7 84 24 9c 00 00 00 	mov    DWORD PTR [rsp+0x9c],0x0
+     cb0:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+     ddb:	48 8d 4c 24 40       	lea    rcx,[rsp+0x40]
+     de5:	31 d2                	xor    edx,edx
+     de7:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+     dee:	0f 84 a2 00 00 00    	je     e96 <tracepoint__cgroup__cgroup_attach_task+0xe96>
+     df4:	48 8d 42 01          	lea    rax,[rdx+0x1]
+     df8:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+     dfc:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+     e00:	48 89 c2             	mov    rdx,rax
+     e03:	40 84 f6             	test   sil,sil
+     e06:	75 df                	jne    de7 <tracepoint__cgroup__cgroup_attach_task+0xde7>
+     e08:	eb 0f                	jmp    e19 <tracepoint__cgroup__cgroup_attach_task+0xe19>

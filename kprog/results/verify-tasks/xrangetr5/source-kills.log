@@ -1,0 +1,9 @@
+candidate 2 proven False kills [('0x4b1', 'mov', ('WORD PTR [rsp+0x40]', 'r13w'))]
+candidate 3 proven False kills [('0x4b1', 'mov', ('WORD PTR [rsp+0x40]', 'r13w'))]
+candidate 92 proven False kills [('0xd1', 'call', ('d6 <tracepoint__cgroup__cgroup_attach_task+0xd6>',)), ('0x4b1', 'mov', ('WORD PTR [rsp+0x40]', 'r13w'))]
+candidate 93 proven False kills [('0xd1', 'call', ('d6 <tracepoint__cgroup__cgroup_attach_task+0xd6>',)), ('0x4b1', 'mov', ('WORD PTR [rsp+0x40]', 'r13w'))]
+candidate 94 proven False kills [('0xd1', 'call', ('d6 <tracepoint__cgroup__cgroup_attach_task+0xd6>',)), ('0x4b1', 'mov', ('WORD PTR [rsp+0x40]', 'r13w'))]
+candidate 95 proven False kills [('0xd1', 'call', ('d6 <tracepoint__cgroup__cgroup_attach_task+0xd6>',)), ('0x4b1', 'mov', ('WORD PTR [rsp+0x40]', 'r13w'))]
+source -168 stack -232 available 168 copy_limit 4095 zero_fold None
+literal zero candidates: [{"pc": "0x19", "offset": 92, "size": 4, "value": "0x0", "zero_offsets": [92, 93, 94, 95]}, {"pc": "0x2fa", "offset": 0, "size": 4, "value": "0x2d8", "zero_offsets": [2, 3]}]
+overlapping final qword store: {'pc': '0xcb0', 'offset': 0, 'size': 8, 'value': 'rcx'}
