@@ -108,11 +108,11 @@ R1 type=scalar expected=ctx
 
 post-3EJcuD, post-71y6fh, post-dn41Tr, post-oQtfDS
 
-## tracee; refused; 6
+## tracee; refused; 5
 
 R1 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
 
-post-7t9BDI, post-GGEWu5, post-GJJQGA, post-LfbSoQ, post-O6Ccyo, post-q5UtGl
+post-7t9BDI, post-GGEWu5, post-GJJQGA, post-O6Ccyo, post-q5UtGl
 
 ## tracee; refused; 1
 
@@ -162,11 +162,11 @@ R4 max value is outside of the allowed memory range
 
 post-2m5FnS
 
-## tracee; refused; 4
+## tracee; refused; 3
 
 R4 min value is outside of the allowed memory range
 
-post-ByqAD8, post-ZnDwkv, post-q9evfW, post-ymB6y0
+post-ZnDwkv, post-q9evfW, post-ymB6y0
 
 ## tracee; refused; 4
 
@@ -222,11 +222,11 @@ invalid write to stack R10 off=-520 size=4
 
 post-FTyIru, post-MtIuQx, post-NJvQpp, post-x5cCW4
 
-## tracee; refused; 4
+## tracee; refused; 5
 
 invalid write to stack R10 off=-520 size=8
 
-post-6o79DM, post-cFmuAG, post-fBBMk9, post-fsr1yA
+post-6o79DM, post-LfbSoQ, post-cFmuAG, post-fBBMk9, post-fsr1yA
 
 ## tracee; refused; 1
 

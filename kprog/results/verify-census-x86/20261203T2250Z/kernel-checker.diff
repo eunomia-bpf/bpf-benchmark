@@ -1,0 +1,37 @@
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 05b34a6355b0..cd734658c5fb 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1657,4 +1657,5 @@ struct bpf_stream_stage {
+ struct bpf_prog_aux {
+ 	atomic64_t refcnt;
++	struct bpf_native_image *native_image;
+ 	u32 used_map_cnt;
+ 	u32 used_btf_cnt;
+@@ -2253,5 +2254,5 @@ struct bpf_array {
+ int bpf_array_get_next_key(struct bpf_map *map, void *key, void *next_key);
+ 
+-#define BPF_COMPLEXITY_LIMIT_INSNS      1000000 /* yes. 1M insns */
++#define BPF_COMPLEXITY_LIMIT_INSNS      16777216 /* 16M insns */
+ #define MAX_TAIL_CALL_CNT 33
+ 
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 159b25f8269d..d0cf3e6fbb83 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -193,5 +193,5 @@ struct bpf_verifier_stack_elem {
+ };
+ 
+-#define BPF_COMPLEXITY_LIMIT_JMP_SEQ	8192
++#define BPF_COMPLEXITY_LIMIT_JMP_SEQ	65536
+ #define BPF_COMPLEXITY_LIMIT_STATES	64
+ 
+@@ -23072,4 +23072,8 @@ static int fixup_call_args(struct bpf_verifier_env *env)
+ 	int err = 0;
+ 
++	/* B has been verified; the architecture JIT emits the program's image. */
++	if (env->prog->aux->native_image)
++		return 0;
++
+ 	if (env->prog->jit_requested &&
+ 	    !bpf_prog_is_offloaded(env->prog->aux)) {
