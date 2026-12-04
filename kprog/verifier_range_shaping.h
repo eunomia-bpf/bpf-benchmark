@@ -139,14 +139,19 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 
 #if defined(__bpf__) || defined(__BPF__)
 /* All stack tags are in [0, 11], so a nibble retains their complete value. */
+#ifndef ARM64_SIM_STACK_TAG_SLOTS
+#define ARM64_SIM_STACK_TAG_SLOTS(CAPACITY) KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)
+#define ARM64_SIM_STACK_TAG_PRESENT(INDEX) 1
+#define ARM64_SIM_STACK_TAG_INDEX(INDEX) (INDEX)
+#endif
 #undef ARM64_SIM_TAG_STORAGE_BYTES
 #undef ARM64_SIM_L_TAG_WORD_PTR
 #undef ARM64_SIM_L_TAG_GET_INTO
 #undef ARM64_SIM_L_TAG_SET
-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+15U)&~15U)/2U)
+#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((ARM64_SIM_STACK_TAG_SLOTS(CAPACITY)+15U)&~15U)/2U)
 #define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)&~15ULL)/2U])
-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&15U)*4U))&15U); } while (0)
-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&15U)*4U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); if (ARM64_SIM_STACK_TAG_PRESENT(__ti)) { __ti=ARM64_SIM_STACK_TAG_INDEX(__ti); (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&15U)*4U))&15U); } else (OUTPUT)=0; } while (0)
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u8 __tt=(TAG); if (ARM64_SIM_STACK_TAG_PRESENT(__ti)) { __ti=ARM64_SIM_STACK_TAG_INDEX(__ti); __u32 __ts=(__ti&15U)*4U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)__tt<<__ts); } } while (0)
 /* Architectural bytes live in a private verification map. Typed pointer
  * representatives remain local so the stock verifier retains their types.
  * Code addresses (saved link registers) keep a local representative too, so
