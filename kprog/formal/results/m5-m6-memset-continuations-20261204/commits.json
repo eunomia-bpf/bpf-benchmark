@@ -1,0 +1,42 @@
+[
+  {
+    "commit": "0e0a83b4390a13662a1b3788b465aea6088f4e8d",
+    "subject": "Migrate memset byte gates to the current exported continuation",
+    "numstat": "30\t8\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetByteGates.lean"
+  },
+  {
+    "commit": "245a6dfcc7572f8cba8fc1273d7421b7801756cc",
+    "subject": "Retain actual memset lane-selector temporaries in the result environment",
+    "numstat": "4\t3\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetLaneGates.lean"
+  },
+  {
+    "commit": "64afa1f91bb6bde4871b11897193c315baff1873",
+    "subject": "Compose stack byte writes from the current memset tag continuation",
+    "numstat": "8\t6\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackWrite.lean"
+  },
+  {
+    "commit": "0f0f4fbddba82de4f97478d60c93d068144905a6",
+    "subject": "Align physical memset correspondence with the reached tag-loop statement",
+    "numstat": "1\t1\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackPhysical.lean"
+  },
+  {
+    "commit": "07c5dfa282f7e7366f88739a4df5d4b019b12cfd",
+    "subject": "Elaborate memset stack setup against the exported source constants",
+    "numstat": "2\t0\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackSetup.lean"
+  },
+  {
+    "commit": "6052fb22f8dd68b7df191f1feb8225c6adfbd17c",
+    "subject": "Migrate memset tag-table reads to the exported load temporaries",
+    "numstat": "15\t13\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetTagRead.lean"
+  },
+  {
+    "commit": "8ebb9138181119714a9a3a011de818f4bcf9f9ea",
+    "subject": "Elaborate memset arm selection against the exported source constants",
+    "numstat": "2\t0\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetArmSelect.lean"
+  },
+  {
+    "commit": "4468bfcf88d63a24b39e7f66d9c4cb926fc8efa2",
+    "subject": "Migrate memset ABI reads and the reached continuation to the current export",
+    "numstat": "13\t11\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetAbiRead.lean"
+  }
+]
