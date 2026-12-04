@@ -1,0 +1,48 @@
+[
+  {
+    "post": "post-BGQq50",
+    "B": "/workspaces/kprog-raw/copyhelper25/generated/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o",
+    "source_commit": "58187ab28d85a98cdb244a5d83bad281ecafd27c",
+    "log": "/workspaces/kprog-raw/copyhelper25/verdicts25/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50.log.gz",
+    "refusing_B": "B21889",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "416",
+    "excerpt": [
+      "21883: (07) r1 += -1                  ; R1=fp-1 refs=992605",
+      "21884: (b7) r2 = 1                    ; R2=1 refs=992605",
+      "21885: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=m??????? refs=992605",
+      "21886: (79) r1 = *(u64 *)(r10 -352)   ; R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-352=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=992605",
+      "21887: (0f) r1 += r7                  ; R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff)) R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) refs=992605",
+      "21888: (71) r6 = *(u8 *)(r10 -1)      ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-8=m??????? refs=992605",
+      "21889: (73) *(u8 *)(r1 +0) = r6",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 27762589 usec",
+      "stack depth 416",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 78 total_states 1454945 peak_states 17522 mark_read 0"
+    ]
+  },
+  {
+    "post": "post-H1lcV9",
+    "B": "/workspaces/kprog-raw/copyhelper25/generated/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o",
+    "source_commit": "58187ab28d85a98cdb244a5d83bad281ecafd27c",
+    "log": "/workspaces/kprog-raw/copyhelper25/verdicts25/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9.log.gz",
+    "refusing_B": "B16349",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "208",
+    "excerpt": [
+      "16338: (56) if w1 != 0x4 goto pc+2    ; R1=0",
+      "16341: (79) r1 = *(u64 *)(r10 -208)   ; R1=scalar(id=1234924) R10=fp0 fp-208=scalar(id=1234924)",
+      "16342: (61) r2 = *(u32 *)(r10 -192)   ; R2=0 R10=fp0 fp-192=mmmm0",
+      "16343: (56) if w2 != 0xa goto pc+3    ; R2=0",
+      "16347: (61) r2 = *(u32 *)(r10 -88)    ; R2=0 R10=fp0 fp-88=mmmm0",
+      "16348: (63) *(u32 *)(r10 -104) = r2   ; R2=0 R10=fp0 fp-104=mmmm0",
+      "16349: (79) r9 = *(u64 *)(r10 -168)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 22138567 usec",
+      "stack depth 208",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 59 total_states 1579456 peak_states 13230 mark_read 0"
+    ]
+  }
+]
