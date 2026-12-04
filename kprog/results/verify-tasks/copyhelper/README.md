@@ -41,3 +41,5 @@ The 27 distinct remaining targets and the accepted control were regenerated. [Ro
 [Round 25](round25/result.md) records the completed-position count candidate, 25431 semantic comparisons, two indexed first loads, native instruction mappings and the unchanged 20/43 cohort. The unlanded candidate is saved for continuation.
 
 [Round 26](round26/result.md) records the independent arm64 byte-copy cursor range candidate, 25431 semantic comparisons, two indexed first loads, the unchanged 20/43 cohort and native pointer-read mappings at 0x2618 and 0x2650. The unlanded four-line candidate is saved for continuation.
+
+[Round 28](round28/result.md) records full-width and recovered-fault destination convergence, 42240 semantic comparisons, two retained equivalent-bytecode refusals, two new indexed first loads, and the unchanged 20/43 cohort. Three candidate commits were saved unlanded with instruction evidence for native 0x2534 and 0x1fa8.

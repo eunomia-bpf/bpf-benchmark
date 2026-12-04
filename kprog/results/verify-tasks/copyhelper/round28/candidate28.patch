@@ -1,0 +1,57 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 14804a9f9a..0a4ce7472f 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -1074,13 +1074,13 @@ do { \
+ 	       (OFFSET) <= 32767)                                       \
+ 		if ((OFFSET) < 0)                                       \
+ 			__asm__ volatile("%0 = *(u64 *)(%1 %2)"            \
+-				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET) : "memory"); \
++				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET), "m"(*(const __u8 (*)[8])((const __u8 *)(BASE) + (OFFSET)))); \
+ 		else                                                    \
+ 			__asm__ volatile("%0 = *(u64 *)(%1 + %2)"          \
+-				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET) : "memory"); \
++				: "=r"(__a64_ptr_result) : "r"(BASE), "i"(OFFSET), "m"(*(const __u8 (*)[8])((const __u8 *)(BASE) + (OFFSET)))); \
+ 	   else                                                        \
+ 		__asm__ volatile("%0 = *(u64 *)(%1 + 0)"                  \
+-			: "=r"(__a64_ptr_result) : "r"((__u8 *)(BASE) + (OFFSET)) : "memory"); \
++			: "=r"(__a64_ptr_result) : "r"((__u8 *)(BASE) + (OFFSET)), "m"(*(const __u8 (*)[8])((const __u8 *)(BASE) + (OFFSET)))); \
+ 	   (OUTPUT) = __a64_ptr_result; } while (0)
+ #elif defined(__COMPCERT__)
+ #define ARM64_SIM_L_LOAD_PTR_AT_INTO(OUTPUT, BASE, OFFSET) \
+@@ -1989,20 +1989,21 @@ extern __u64 bpf_arm64_native_lab_atomic16(__u16 *word, __u64 value, __u32 opera
+ #define ARM64_SIM_L_LOAD_STEP(OP, DST, BASE, INDEX, AUX, IMM, WIDTH) \
+     do { \
+         int __a64_load_fault; ARM64_SIM_L_READ_FAULT_CALL_INTO(__a64_load_fault, (BASE), (INDEX), (AUX), (IMM)); \
+-        if (__a64_load_fault) { ARM64_SIM_L_CLEAR_READ_DEST(DST); break; } \
+-        ARM64_SIM_L_WRITEBACK_OVERLAP((BASE), (DST), (AUX)); \
+-        ARM64_SIM_L_MEM_PRE((BASE), (AUX), (IMM)); \
+-        __u64 __a64_load_value; __u8 __a64_load_tag; \
+-        ARM64_SIM_L_MEM_READ_INTO(__a64_load_value, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
+-        ARM64_SIM_L_MEM_READ_TAG_INTO(__a64_load_tag, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
+-        __u64 __a64_load_preserve; \
+-        KPROG_ARM64_LOAD_TAG_PRESERVE_INTO(__a64_load_preserve, (OP), __a64_load_tag, (WIDTH), ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+-        if (__a64_load_preserve) { \
+-            __u64 __a64_load_payload; \
+-            ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_load_payload, (BASE), (INDEX), (AUX), (IMM), 0, __a64_load_value, __a64_load_tag); \
+-            ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)__a64_load_payload, __a64_load_tag); \
+-        } else ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_load_value, (WIDTH)); \
+-        ARM64_SIM_L_MEM_POST((BASE), (AUX), (IMM)); \
++        __u64 __a64_load_value = 0, __a64_load_preserve = 0; \
++        __u8 __a64_load_tag = ARM64_SIM_TAG_SCALAR; \
++        if (!__a64_load_fault) { \
++            ARM64_SIM_L_WRITEBACK_OVERLAP((BASE), (DST), (AUX)); \
++            ARM64_SIM_L_MEM_PRE((BASE), (AUX), (IMM)); \
++            ARM64_SIM_L_MEM_READ_INTO(__a64_load_value, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
++            ARM64_SIM_L_MEM_READ_TAG_INTO(__a64_load_tag, (BASE), (INDEX), (AUX), (IMM), 0, (WIDTH)); \
++            KPROG_ARM64_LOAD_TAG_PRESERVE_INTO(__a64_load_preserve, (OP), __a64_load_tag, (WIDTH), ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
++            if (__a64_load_preserve || (WIDTH) == ARM64_WIDTH_64) \
++                ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_load_value, (BASE), (INDEX), (AUX), (IMM), 0, __a64_load_value, __a64_load_tag); \
++        } \
++        if (__a64_load_preserve || (WIDTH) == ARM64_WIDTH_64) \
++            ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)__a64_load_value, __a64_load_tag); \
++        else ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_load_value, (WIDTH)); \
++        if (!__a64_load_fault) ARM64_SIM_L_MEM_POST((BASE), (AUX), (IMM)); \
+     } while (0)
+ #define ARM64_SIM_L_LDRSX_STEP(OP, DST, BASE, INDEX, AUX, IMM, WIDTH) \
+     do { \
