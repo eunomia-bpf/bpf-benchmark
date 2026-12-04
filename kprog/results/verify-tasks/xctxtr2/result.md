@@ -1,0 +1,9 @@
+Task xctxtr2 result
+
+Tracee named cohort: before 0 accepted / 5 refused; candidate 0 accepted / 5 refused; generation errors 0. Every changed B was compared with bsame.py, claimed, loaded once, and added to the durable verdict index. Native-object hashes agree for all five. Candidate 64f252da77 (+8/-1 including the freeze record) was saved and dropped; production landed: none.
+
+Cause: preserving affine LEA arithmetic alone leaves an advanced context pointer in the simulated register cell. All five new B first refuse at B206902 (context+80, 32-bit read, processed 12817, frame 472). P reads bytes [80,84) at native 0x2d01 following LEA 0x2cf7. The stock checker keeps its refusal.
+
+Exact next step: extend the entry-base must-fact analysis to native stack spills/reloads and aliases, then lower a proven context read using the immutable entry base and its accumulated constant displacement. Start from /workspaces/kprog-raw/xctxtr2/context-prototype.patch, kprog/x86/micro-prog/x86_abi.py (State, joined, read_memory/store, call effects), kprog/verifier_shaping.py (x86_context_addresses prototype, fault_recovered_load), and kprog/x86/trusted_specializer.py. The prototype currently tracks full-width MOV/LEA/add/sub, joins, helper caller-save writes, and direct branches, but produces zero rewritten reads because R12 is restored from [rsp+0x10]. entry-base-spill-evidence.json lists the native definitions. Preserve stack-store width/overlap effects and unknown-call writes before admitting a fixed read. Regenerate the five using the resulting candidate, compare against programs.tsv B, claim/load changed B once, and land only on a gain.
+
+Saved candidate and uncommitted prototype: /workspaces/kprog-raw/worktrees-saved/kprog-xctxtr2-20261204T065217Z. Raw records: /workspaces/kprog-raw/xctxtr2/. There are no running task jobs, pending loads, or expected finish times. There is no infrastructure blocker; acceptance awaits the stack-spill affine relation.

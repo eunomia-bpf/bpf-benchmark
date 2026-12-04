@@ -1,0 +1,114 @@
+post-4ZLWnI
+206864: (79) r2 = *(u64 *)(r10 -360)          ; R2=ctx() R10=fp0 fp-360=ctx()
+206865: (07) r2 += 80                 ; R2=ctx(off=80)
+206866: (7b) *(u64 *)(r10 -328) = r2          ; R2=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206867: (bf) r2 = r0                  ; R0=scalar(id=927) R2=scalar(id=927)
+206868: (56) if w1 != 0x4 goto pc+3   ; R1=0
+206872: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+206873: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+206874: (15) if r2 == 0x0 goto pc+380         ; R0=scalar(id=927,umin=1) R2=scalar(id=927,umin=1) fp-104=scalar(id=927,umin=1)
+206875: (61) r6 = *(u32 *)(r10 -336)          ; R6=1 R10=fp0 fp-336=mmmm1
+206876: (54) w6 &= 255                ; R6=1
+206877: (56) if w6 != 0x0 goto pc+13          ; R6=1
+206891: (16) if w6 == 0x0 goto pc+3202        ; R6=1
+206892: (61) r1 = *(u32 *)(r10 -336)          ; R1=1 R10=fp0 fp-336=mmmm1
+206893: (54) w1 &= 255                ; R1=1
+206894: (79) r3 = *(u64 *)(r10 -328)          ; R3=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206895: (bf) r2 = r3                  ; R2=ctx(off=80) R3=ctx(off=80)
+206896: (56) if w1 != 0x4 goto pc+4   ; R1=1
+206901: (56) if w1 != 0x1 goto pc+2947        ; R1=1
+206902: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+verification time 255075 usec
+
+post-Hj0Glo
+206864: (79) r2 = *(u64 *)(r10 -360)          ; R2=ctx() R10=fp0 fp-360=ctx()
+206865: (07) r2 += 80                 ; R2=ctx(off=80)
+206866: (7b) *(u64 *)(r10 -328) = r2          ; R2=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206867: (bf) r2 = r0                  ; R0=scalar(id=927) R2=scalar(id=927)
+206868: (56) if w1 != 0x4 goto pc+3   ; R1=0
+206872: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+206873: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+206874: (15) if r2 == 0x0 goto pc+380         ; R0=scalar(id=927,umin=1) R2=scalar(id=927,umin=1) fp-104=scalar(id=927,umin=1)
+206875: (61) r6 = *(u32 *)(r10 -336)          ; R6=1 R10=fp0 fp-336=mmmm1
+206876: (54) w6 &= 255                ; R6=1
+206877: (56) if w6 != 0x0 goto pc+13          ; R6=1
+206891: (16) if w6 == 0x0 goto pc+3202        ; R6=1
+206892: (61) r1 = *(u32 *)(r10 -336)          ; R1=1 R10=fp0 fp-336=mmmm1
+206893: (54) w1 &= 255                ; R1=1
+206894: (79) r3 = *(u64 *)(r10 -328)          ; R3=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206895: (bf) r2 = r3                  ; R2=ctx(off=80) R3=ctx(off=80)
+206896: (56) if w1 != 0x4 goto pc+4   ; R1=1
+206901: (56) if w1 != 0x1 goto pc+2947        ; R1=1
+206902: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+verification time 170969 usec
+
+post-KQGAIV
+206864: (79) r2 = *(u64 *)(r10 -360)          ; R2=ctx() R10=fp0 fp-360=ctx()
+206865: (07) r2 += 80                 ; R2=ctx(off=80)
+206866: (7b) *(u64 *)(r10 -328) = r2          ; R2=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206867: (bf) r2 = r0                  ; R0=scalar(id=927) R2=scalar(id=927)
+206868: (56) if w1 != 0x4 goto pc+3   ; R1=0
+206872: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+206873: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+206874: (15) if r2 == 0x0 goto pc+380         ; R0=scalar(id=927,umin=1) R2=scalar(id=927,umin=1) fp-104=scalar(id=927,umin=1)
+206875: (61) r6 = *(u32 *)(r10 -336)          ; R6=1 R10=fp0 fp-336=mmmm1
+206876: (54) w6 &= 255                ; R6=1
+206877: (56) if w6 != 0x0 goto pc+13          ; R6=1
+206891: (16) if w6 == 0x0 goto pc+3202        ; R6=1
+206892: (61) r1 = *(u32 *)(r10 -336)          ; R1=1 R10=fp0 fp-336=mmmm1
+206893: (54) w1 &= 255                ; R1=1
+206894: (79) r3 = *(u64 *)(r10 -328)          ; R3=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206895: (bf) r2 = r3                  ; R2=ctx(off=80) R3=ctx(off=80)
+206896: (56) if w1 != 0x4 goto pc+4   ; R1=1
+206901: (56) if w1 != 0x1 goto pc+2947        ; R1=1
+206902: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+verification time 172892 usec
+
+post-YJ8DaN
+206864: (79) r2 = *(u64 *)(r10 -360)          ; R2=ctx() R10=fp0 fp-360=ctx()
+206865: (07) r2 += 80                 ; R2=ctx(off=80)
+206866: (7b) *(u64 *)(r10 -328) = r2          ; R2=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206867: (bf) r2 = r0                  ; R0=scalar(id=927) R2=scalar(id=927)
+206868: (56) if w1 != 0x4 goto pc+3   ; R1=0
+206872: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+206873: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+206874: (15) if r2 == 0x0 goto pc+380         ; R0=scalar(id=927,umin=1) R2=scalar(id=927,umin=1) fp-104=scalar(id=927,umin=1)
+206875: (61) r6 = *(u32 *)(r10 -336)          ; R6=1 R10=fp0 fp-336=mmmm1
+206876: (54) w6 &= 255                ; R6=1
+206877: (56) if w6 != 0x0 goto pc+13          ; R6=1
+206891: (16) if w6 == 0x0 goto pc+3202        ; R6=1
+206892: (61) r1 = *(u32 *)(r10 -336)          ; R1=1 R10=fp0 fp-336=mmmm1
+206893: (54) w1 &= 255                ; R1=1
+206894: (79) r3 = *(u64 *)(r10 -328)          ; R3=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206895: (bf) r2 = r3                  ; R2=ctx(off=80) R3=ctx(off=80)
+206896: (56) if w1 != 0x4 goto pc+4   ; R1=1
+206901: (56) if w1 != 0x1 goto pc+2947        ; R1=1
+206902: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+verification time 93163 usec
+
+post-t7hfL4
+206864: (79) r2 = *(u64 *)(r10 -360)          ; R2=ctx() R10=fp0 fp-360=ctx()
+206865: (07) r2 += 80                 ; R2=ctx(off=80)
+206866: (7b) *(u64 *)(r10 -328) = r2          ; R2=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206867: (bf) r2 = r0                  ; R0=scalar(id=927) R2=scalar(id=927)
+206868: (56) if w1 != 0x4 goto pc+3   ; R1=0
+206872: (79) r3 = *(u64 *)(r10 -264)          ; R3=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-264=map_value(map=event_data_map,ks=4,vs=32536)
+206873: (61) r4 = *(u32 *)(r10 -272)          ; R4=6 R10=fp0 fp-272=mmmm6
+206874: (15) if r2 == 0x0 goto pc+380         ; R0=scalar(id=927,umin=1) R2=scalar(id=927,umin=1) fp-104=scalar(id=927,umin=1)
+206875: (61) r6 = *(u32 *)(r10 -336)          ; R6=1 R10=fp0 fp-336=mmmm1
+206876: (54) w6 &= 255                ; R6=1
+206877: (56) if w6 != 0x0 goto pc+13          ; R6=1
+206891: (16) if w6 == 0x0 goto pc+3202        ; R6=1
+206892: (61) r1 = *(u32 *)(r10 -336)          ; R1=1 R10=fp0 fp-336=mmmm1
+206893: (54) w1 &= 255                ; R1=1
+206894: (79) r3 = *(u64 *)(r10 -328)          ; R3=ctx(off=80) R10=fp0 fp-328=ctx(off=80)
+206895: (bf) r2 = r3                  ; R2=ctx(off=80) R3=ctx(off=80)
+206896: (56) if w1 != 0x4 goto pc+4   ; R1=1
+206901: (56) if w1 != 0x1 goto pc+2947        ; R1=1
+206902: (61) r1 = *(u32 *)(r2 +0)
+dereference of modified ctx ptr R2 off=80 disallowed
+verification time 87486 usec
