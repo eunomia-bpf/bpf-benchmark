@@ -343,7 +343,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 for at in list(cell_tags):
                     if at < location + width // 8 and at + 8 > location:
                         del cell_tags[at]
-                if width == 64:
+                if width == 64 and op in {'mov', 'movabs'} and insn.reloc_symbol is None:
                     cell_tags[location] = src_tags
             elif location is not False or any(
                     incoming.tags[index[r]] & TAG_STACK for r in decode.parse_mem_terms(operand)[:2]
@@ -756,7 +756,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                     if not arg['pointer']:
                         continue
                     start = state.aliases[ri(reg)[0]]
-                    if type(start) is int or start is None or isinstance(start, PointerAlternatives):
+                    if type(start) is int or start is None or isinstance(start, PointerAlternatives) or state.tags[ri(reg)[0]] & TAG_STACK:
                         pointers = {}
                         cell_tags.clear()
                 for reg in CALLER_SAVED:
