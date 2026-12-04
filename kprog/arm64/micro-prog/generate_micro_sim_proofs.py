@@ -24,7 +24,7 @@ sys.path.insert(0, str(REPO_ROOT / "kprog"))
 from arm64_abi import collect_layout
 from verifier_shaping import Arm64CallReturnShaping
 from verifier_shaping import (readonly_copy_declarations, arm64_stack_aliases_excluded, Arm64RangeProvenance, append_bounded_copy, color_stack_words,
-                              memory_map_bindings, memory_map_declarations)
+                              memory_map_bindings, memory_map_declarations, arm64_counted_region_plan)
 calls = Arm64CallReturnShaping(sys.modules[__name__])
 OUT_DIR = Path(__file__).resolve().parent
 MICRO_PROGRAMS = REPO_ROOT / "micro" / "programs"
@@ -817,12 +817,26 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
         for addr in sorted(ranges.loads):
             lines.append(f"\t__u64 __a64_guard_data_{addr:x};")
         fused = set()
-        for index, insn in enumerate(insns):
+        for item in arm64_counted_region_plan(insns, isa=sys.modules[__name__],
+                                               incoming=incoming, predecessors=headlen_incoming):
+            if isinstance(item, str):
+                if item == '#else':
+                    fused.clear()
+                lines.append(item)
+                continue
+            replacement = item[2] if isinstance(item, tuple) and item[0] == 'branch' else None
+            header_line = item[2] if isinstance(item, tuple) and item[0] == 'header' else None
+            index = item[1] if isinstance(item, tuple) else item
+            insn = insns[index]
             if insn.addr in fused:
                 continue
             start, already_fused = len(lines), set(fused)
             lines.append(f"{label(insn.addr)}:")
-            if not (ranges.append_access_range(lines, index, fused) or
+            if header_line:
+                lines.append(header_line)
+            if replacement:
+                lines.append(replacement)
+            elif not (ranges.append_access_range(lines, index, fused) or
                     append_bounded_copy(lines, index, fused, isa=sys.modules[__name__],
                                         insns=insns, incoming=incoming,
                                         headlen_incoming=headlen_incoming, all_addrs=all_addrs) or

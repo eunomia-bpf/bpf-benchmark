@@ -3763,3 +3763,161 @@ class Arm64CallReturnShaping:
                       "ARM64_OP_LOAD_Q0", "ARM64_OP_LDADD", "ARM64_OP_LDSET",
                       "ARM64_OP_LDCLR"}:
             lines.append(f"\tgoto {self.isa.label(insn.addr + 4)};")
+
+
+def arm64_counted_region_plan(insns, *, isa, incoming, predecessors):
+    """Structure a single-entry native counting loop with its exact induction values."""
+    successors = {i.addr: set() for i in insns}
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    for n, i in enumerate(insns):
+        if i.mnemonic not in {'b', 'ret'} and n + 1 < len(insns):
+            successors[i.addr].add(insns[n + 1].addr)
+        if (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
+                i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+            if not i.reloc_symbol:
+                successors[i.addr].add(isa.branch_target(i.operands[-1]))
+    live, todo = set(), [insns[0].addr] if insns else []
+    while todo:
+        pc = todo.pop()
+        if pc in live or pc not in by_addr:
+            continue
+        live.add(pc)
+        todo.extend(successors[pc])
+        i = insns[by_addr[pc]]
+        if i.mnemonic == 'bl' and not i.reloc_symbol:
+            todo.append(isa.branch_target(i.operands[0]))
+    reverse = {i.addr: set() for i in insns}
+    for pc, targets in successors.items():
+        for target in targets:
+            if target in reverse:
+                reverse[target].add(pc)
+    def writes_reg(i, reg):
+        if i.mnemonic in {'bl', 'blr'}:
+            return True
+        destinations = i.operands[:2 if i.mnemonic == 'ldp' else 1] if i.mnemonic in isa.GPR_WRITE_OPS else ()
+        if any(isa.reg_const(r) == reg for r in destinations):
+            return True
+        # A post/pre-index memory base is also a definition.
+        return any('!' in op or (op.startswith('[') and not op.endswith(']'))
+                   for op in i.operands)
+
+    for n in range(1, len(insns) - 2):
+        compare, branch, header = insns[n:n + 3]
+        if branch.mnemonic == 'strb' and n + 3 < len(insns):
+            branch, header = insns[n + 2:n + 4]
+        if (compare.mnemonic != 'cmp' or len(compare.operands) != 2 or
+                branch.mnemonic != 'b.eq' or not compare.operands[0].startswith('w') or
+                not compare.operands[1].startswith('#')):
+            continue
+        bound = isa.parse_imm(compare.operands[1])
+        if not 0 < bound < (1 << 23):
+            continue
+        counter = compare.operands[0]
+        reachable, todo = set(), [header.addr]
+        while todo:
+            pc = todo.pop()
+            if pc in reachable or pc not in by_addr:
+                continue
+            reachable.add(pc)
+            todo.extend(successors[pc])
+        if branch.addr not in reachable:
+            continue
+        nodes, todo = {header.addr}, [branch.addr]
+        while todo:
+            pc = todo.pop()
+            if pc in nodes:
+                continue
+            nodes.add(pc)
+            todo.extend(reverse[pc] & reachable)
+        entries = {(pc, pred) for pc in nodes for pred in (reverse[pc] & live) - nodes}
+        if len(entries) != 1:
+            continue
+        target, entry_pc = next(iter(entries))
+        entry = insns[by_addr[entry_pc]]
+        if (target != header.addr or entry.mnemonic != 'b' or
+                entry_pc in incoming or entry_pc >= min(nodes) or
+                any((predecessors.get(pc, set()) & live) - nodes - {entry_pc} for pc in nodes)):
+            continue
+        # A straight-line zero definition dominates the unique entry.
+        initialized = False
+        reg = isa.reg_const(counter)
+        for earlier in reversed(insns[:by_addr[entry_pc]]):
+            if earlier.mnemonic == 'mov' and earlier.operands == (counter, 'wzr'):
+                initialized = True
+                break
+            if (earlier.addr in incoming or writes_reg(earlier, reg) or
+                    earlier.mnemonic in {'bl', 'blr', 'ret', 'b'}):
+                break
+        if not initialized:
+            continue
+        writes = [insns[by_addr[pc]] for pc in nodes
+                  if writes_reg(insns[by_addr[pc]], reg)]
+        if (len(writes) != 1 or writes[0].mnemonic != 'add' or
+                (writes[0].operands[:2] != (counter, counter) or len(writes[0].operands) != 3 or isa.parse_imm(writes[0].operands[2]) != 1) or
+                any(insns[by_addr[pc]].mnemonic in {'bl', 'blr', 'ret'} for pc in nodes)):
+            continue
+        step = writes[0]
+        # Every route to the equality test passes through its one increment.
+        if not step.addr < compare.addr or any(
+                pc in incoming for pc in nodes if pc != header.addr and
+                predecessors.get(pc, set()) - nodes):
+            continue
+        test_reachable, todo = set(), [header.addr]
+        while todo:
+            pc = todo.pop()
+            if pc == step.addr or pc in test_reachable or pc not in nodes:
+                continue
+            test_reachable.add(pc)
+            todo.extend(successors[pc])
+        if compare.addr in test_reachable:
+            continue
+        # One increment belongs to one outer iteration, including inner cycles.
+        revisited, todo = set(), list(successors[step.addr])
+        while todo:
+            pc = todo.pop()
+            if pc == header.addr or pc in revisited or pc not in nodes:
+                continue
+            revisited.add(pc)
+            todo.extend(successors[pc])
+        if step.addr in revisited:
+            continue
+        exit_pc = isa.branch_target(branch.operands[0])
+        if exit_pc in nodes:
+            continue
+        chosen = nodes | {entry_pc}
+        order = []
+        for k, i in enumerate(insns):
+            if i.addr == entry_pc:
+                order.append('#if defined(__bpf__) || defined(__BPF__)')
+                order.append('{ int __a64_path_iter;')
+                order.append(f'bpf_for(__a64_path_iter, 0, {bound}) {{')
+                order.append(k)
+                for pc in sorted(nodes):
+                    if pc == header.addr:
+                        order.append(('header', by_addr[pc], f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, (__u32)__a64_path_iter, ARM64_WIDTH_32);'))
+                        continue
+                    i = insns[by_addr[pc]]
+                    if i.mnemonic.startswith('b.'):
+                        condition = 'ARM64_COND_' + i.mnemonic[2:].upper()
+                        order.append(('branch', by_addr[pc],
+                                      f'if (ARM64_SIM_L_EVAL_COND({condition})) goto {isa.label(isa.branch_target(i.operands[0]))};'))
+                    else:
+                        order.append(by_addr[pc])
+                    if pc == branch.addr:
+                        order.append('continue;')
+                    elif (by_addr[pc] + 1 < len(insns) and
+                          insns[by_addr[pc] + 1].addr not in nodes and
+                          insns[by_addr[pc]].mnemonic not in {'b', 'ret'}):
+                        order.append(f'goto {isa.label(insns[by_addr[pc] + 1].addr)};')
+                order.extend(['}', f'goto {isa.label(exit_pc)};', '}', '#else'])
+                for pc in sorted(chosen):
+                    order.append(by_addr[pc])
+                    kpc = by_addr[pc]
+                    if (kpc + 1 < len(insns) and insns[kpc + 1].addr not in chosen
+                            and insns[kpc].mnemonic not in {'b', 'ret'}):
+                        order.append(f'goto {isa.label(insns[kpc + 1].addr)};')
+                order.append('#endif')
+            elif i.addr not in chosen:
+                order.append(k)
+        return order
+    return list(range(len(insns)))
