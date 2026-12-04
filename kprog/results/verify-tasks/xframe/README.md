@@ -84,3 +84,7 @@ Tetragon 0 accepted / 50 refused / 1 generation error and Tracee
 ## Compact-frame pilot closeout (xframe20)
 
 The [completed pilot receipt](xframe20/README.md) records five generated B objects, five first checker refusals, the historical post-Gx6qG2 acceptance provenance, and the saved/dropped candidate. The [next step](xframe20/result.md) starts from the preserved source and refusal evidence.
+
+## xframe21 frame pilots
+
+The session checkpoint is in [xframe21/result.md](xframe21/result.md). Four new pilots refuse at the auxiliary frame; post-JnVyYp generation and a queued lifetime candidate remain active. Named retained before/after: Tetragon 14/36/1 accepted/refused/generation-error; Tracee 0/9/0. No production change has landed.
