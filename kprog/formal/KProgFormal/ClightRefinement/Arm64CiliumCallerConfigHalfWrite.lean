@@ -47,7 +47,7 @@ noncomputable def resultEnv (le : CC.TempEnv) (tag : CC.Integers.Int) : CC.TempE
   let a := (le.set ___kprog_a64_lt_op__2 (.Vlong 31)).set ___kprog_a64_lt_tag__2
     (.Vlong (CC.Cop.castIntLong .Unsigned tag))
   let b := (a.set ___kprog_a64_lt_width__2 (.Vlong 2)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
-  let c := (b.set _t'1432 (.Vint 0)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
+  let c := (b.set _t'1439 (.Vint 0)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
   c.set ___a64_load_preserve__2 (.Vlong 0)
 
 /-- The actual width2 preservation test selects the scalar writer for every
@@ -94,7 +94,7 @@ theorem call (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   · rfl
 
 noncomputable def postEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'1450 (.Vlong 0)).set ___a64_l_pp__11 (.Vlong 0)
+  (le.set _t'1457 (.Vlong 0)).set ___a64_l_pp__11 (.Vlong 0)
 
 /-- The original post-writeback test has offset zero for this instruction. -/
 theorem post_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
