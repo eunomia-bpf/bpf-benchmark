@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64ProducerTables
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Producer
 
 structure FlagDeclaration where
@@ -275,3 +277,5 @@ theorem pointer_tables_first_flag (m before : CC.Mem) (le : CC.TempEnv) (k : CC.
   exact tables.trans call
 
 end KProgFormal.ClightRefinement.Arm64Producer
+
+end

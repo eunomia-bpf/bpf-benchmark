@@ -55,7 +55,7 @@ def inputEF : CC.ExtFun := .EF_external "native_lab_entry_input"
 def inputFunction : CC.FunDef := .External inputEF [CC.tuint] CC.tulong CC.cc_default
 
 private noncomputable def afterProvider : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 with
     | .Ssequence _ rest => rest | _ => .Sskip))
 
 noncomputable def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
@@ -73,10 +73,10 @@ theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.Tem
     (symbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._native_lab_entry_input = some input)
     (global : CC.Genv.findFunctPtr ge.genv_genv input = some inputFunction)
     (notLocal : e.get X86_program_profile_bpf._native_lab_entry_input = none) :
-    InternalRun ge 2 (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 k e le memory)
+    InternalRun ge 2 (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory)
       (.Callstate inputFunction [.Vint (6#32)] (continuation function e le k) memory) := by
   apply internalRun_of_steps
-  all_goals simp +decide [steps, InternalPath, InternalState, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113,
+  all_goals simp +decide [steps, InternalPath, InternalState, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114,
     afterProvider, continuation, inputFunction, inputEF, CC.doStep, CC.doEvalExpr, CC.doEvalExprlist,
     CC.doEvalLvalue, CC.lvalOfVar, CC.typeof, CC.doDerefLoc, CC.accessMode,
     CC.Genv.findFunct, symbol, global, notLocal, CC.Cop.classifyFun,
@@ -168,7 +168,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (writable : CC.Mem.validAccess supplied .Mint64 stack
       (CC.Integers.Ptrofs.unsigned (address base slot)) .Writable = true) :
     ∃ after, CC.Star (CC.Step2 ge)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 k e le before)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le before)
       trace (.State function .Sskip k e (temps le value stack base) after) ∧
     CC.Mem.store .Mint64 supplied stack (CC.Integers.Ptrofs.unsigned (address base slot))
       (.Vlong value) = some after ∧

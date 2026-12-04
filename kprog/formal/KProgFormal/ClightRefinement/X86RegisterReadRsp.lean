@@ -40,8 +40,8 @@ theorem base_offset (ge : CC.CGenv)
 
 noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)
     (offset nativeBase : BitVec 64) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'11 (.Vptr baseBlock baseOffset)).set
-    X86_program_profile_bpf._t'12 (.Vlong nativeBase)).set
+  ((le.set X86_program_profile_bpf._t'10 (.Vptr baseBlock baseOffset)).set
+    X86_program_profile_bpf._t'11 (.Vlong nativeBase)).set
     X86_program_profile_bpf.___x86_rd_value (.Vlong (offset + nativeBase))
 
 /-- RSP takes its actual branch, reads the real native-base pointer and word,

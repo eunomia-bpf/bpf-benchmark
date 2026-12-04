@@ -58,7 +58,7 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
         (Arm64CiliumCallerConfigHalfCopyRead.widened lo hi),
       ∃ reached, copied.lo = .Byte lo ∧ copied.hi = .Byte hi ∧
       CC.Star (CC.Step2 world)
-        (.State procedure s_trusted_arm64_arm64_sim_xdp_1505 k e le before) CC.E0
+        (.State procedure s_trusted_arm64_arm64_sim_xdp_1510 k e le before) CC.E0
         (.State procedure .Sskip k e reached written.after) ∧
       CC.Mem.load .Mint64 written.after word13 0 =
         some (.Vlong (Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigHalf.after s profile address) 13)) ∧

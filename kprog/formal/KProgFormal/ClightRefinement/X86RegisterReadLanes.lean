@@ -47,8 +47,8 @@ theorem scalar (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
   cases size <;> apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState, CC.doStep, X86RegisterReadTag.lanes,
+      X86_program_profile_bpf.s_x86_sim_inline_read_reg_3,
       X86_program_profile_bpf.s_x86_sim_inline_read_reg_4,
-      X86_program_profile_bpf.s_x86_sim_inline_read_reg_5,
       length, temps, result, CC.doEvalExpr, CC.typeof, width, shiftRead, word,
       X86ShiftLeft.argument, X86.Size.bytes, X86Width.argument, X86.Value.trunc, X86.Size.mask,
       CC.PTree.gss, CC.PTree.gso, CC.Cop.semBinaryOperation, CC.Cop.semCmp,

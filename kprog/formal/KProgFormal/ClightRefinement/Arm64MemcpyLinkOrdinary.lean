@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyLinkWriter
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyLinkOrdinary
 open Arm64MemcpyLinkProgram (ge writer)
 open Arm64MemcpyLinkWriter (Table allocation temps)
@@ -670,3 +672,5 @@ theorem link {m : CC.Mem} {header : CC.Block} {offset : CC.Integers.Ptrofs}
   exact ⟨w,returned,after,result⟩
 
 end KProgFormal.ClightRefinement.Arm64MemcpyLinkOrdinary
+
+end
