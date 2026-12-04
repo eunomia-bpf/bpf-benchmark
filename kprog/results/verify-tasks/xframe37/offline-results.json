@@ -1,0 +1,113 @@
+{
+  "snapshot": "2026-12-04T14:06:46.540567+00:00",
+  "source_commit": "95eaf16857a35eed2451ae958dc18770ac902a5b",
+  "completed_frames": [
+    {
+      "request": "post-MtIuQx",
+      "source_commit": "95eaf16857",
+      "B": "/workspaces/kprog-raw/xframe36/bindings/gen/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o",
+      "prior_B": "/workspaces/kprog-raw/xframe35/gen/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o",
+      "prior_source_commit": "e034cf78df",
+      "before_bytes": 640,
+      "frame_bytes": 920,
+      "fits": false,
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "loads": 0
+    }
+  ],
+  "analyses": {
+    "post-MtIuQx": {
+      "source": {
+        "source": "/var/tmp/kprog-tmp/xframe37/post-MtIuQx.mir",
+        "origin": "/var/tmp/kprog-tmp/xframe36-bindings/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/cache/.build-9d9b87ceaeef651bd7e42701f3daf4d16694d07a56dbe67a32c09ecfe2db55c4-54mg5ijl/generated/trusted_x86.bpf.before.mir",
+        "mtime": 1796391592130338282,
+        "size": 118890775,
+        "sha256": "8ce24beae6394a515182e537791c92a4fb7eada7c452965549ed3c6f5f28e257"
+      },
+      "constants": {
+        "request": "post-MtIuQx",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-MtIuQx.mir",
+        "constant_slots": [],
+        "stores": 112
+      },
+      "slot-flow": {
+        "request": "post-MtIuQx",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-MtIuQx.mir",
+        "blocks": 153829,
+        "processed": 162985,
+        "eligible_slots": 78,
+        "local": [],
+        "flow": [],
+        "additional": []
+      },
+      "signed-width": {
+        "request": "post-MtIuQx",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-MtIuQx.mir",
+        "signed_slots": [],
+        "unsigned_slots": [],
+        "additional": []
+      },
+      "frame-addresses": {
+        "request": "post-MtIuQx",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-MtIuQx.mir",
+        "frame_address_slots": []
+      }
+    },
+    "post-6yvtCV": {
+      "source": {
+        "source": "/var/tmp/kprog-tmp/xframe37/post-6yvtCV.mir",
+        "origin": "/var/tmp/kprog-tmp/xframe36-bindings/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache/.build-caa0d1ebb3adf7961592a24311c8bc0f3ac66f44a25d5fa1f6ca46223133e3b4-5rb3f57u/generated/trusted_x86.bpf.before.mir",
+        "mtime": 1796391461998494757,
+        "size": 229370444,
+        "sha256": "369d5e05009021902ac3f1d1aaa33e2a1aee2c1ce44e631544976f81cd88dc47"
+      },
+      "constants": {
+        "request": "post-6yvtCV",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-6yvtCV.mir",
+        "constant_slots": [],
+        "stores": 185
+      },
+      "slot-flow": {
+        "request": "post-6yvtCV",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-6yvtCV.mir",
+        "blocks": 328664,
+        "processed": 382425,
+        "eligible_slots": 64,
+        "local": [],
+        "flow": [],
+        "additional": []
+      },
+      "signed-width": {
+        "request": "post-6yvtCV",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-6yvtCV.mir",
+        "signed_slots": [],
+        "unsigned_slots": [],
+        "additional": []
+      },
+      "frame-addresses": {
+        "request": "post-6yvtCV",
+        "source": "/var/tmp/kprog-tmp/xframe37/post-6yvtCV.mir",
+        "frame_address_slots": []
+      }
+    }
+  },
+  "final_reuse": {
+    "request": "post-MtIuQx",
+    "source_commit": "95eaf16857",
+    "prior_object": "/workspaces/kprog-raw/xframe36/bindings/gen/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o",
+    "offline_object": "/var/tmp/kprog-tmp/xframe37-final-reuse/post-MtIuQx.o",
+    "prior_frame_bytes": 920,
+    "frame_bytes": 912,
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "loads": 0,
+    "phase": "offline frame storage reuse",
+    "retained_object": "/workspaces/kprog-raw/xframe31/xframe37/post-MtIuQx-final-reuse.bpf.o",
+    "object_sha256": "fe07a46d7a932dc43100ca3173b8a5249c34cb5a355b776c89871ae45c5b4de7",
+    "storage_changes": [
+      {
+        "slot": 692,
+        "storage": 677
+      }
+    ]
+  }
+}
