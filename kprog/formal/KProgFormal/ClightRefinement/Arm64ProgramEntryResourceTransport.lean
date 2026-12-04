@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetHeaderView
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64ProgramEntryResourceTransport
 
 open Arm64Producer
