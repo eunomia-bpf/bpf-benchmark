@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddRegisterOperands
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddRegisterModifier
 open Arm64AddRegisterOperands (modify readerCont selectedTemps valueSet registerBody rhsBody)
 
