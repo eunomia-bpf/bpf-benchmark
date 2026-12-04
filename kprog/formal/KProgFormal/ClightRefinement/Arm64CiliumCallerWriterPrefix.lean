@@ -18,9 +18,9 @@ noncomputable def guard : CC.Stmt := by
 noncomputable def regSet : CC.Stmt :=
   .Sset ___a64_l_reg__239 (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong)
 noncomputable def lrRead : CC.Stmt :=
-  .Sset _t'13125 (.Evar ___a64_lr CC.tulong)
+  .Sset _t'13163 (.Evar ___a64_lr CC.tulong)
 noncomputable def ptrExpr : CC.Expr :=
-  .Ecast (.Ecast (.Ecast (.Etempvar _t'13125 CC.tulong) CC.tlong)
+  .Ecast (.Ecast (.Ecast (.Etempvar _t'13163 CC.tulong) CC.tlong)
     (CC.tptr CC.tvoid)) (CC.tptr CC.tvoid)
 noncomputable def ptrSet : CC.Stmt := .Sset ___a64_l_next_ptr ptrExpr
 noncomputable def tagSet : CC.Stmt :=
@@ -36,7 +36,7 @@ theorem rest_source : Arm64CiliumCallerWriter.rest = .Ssequence regSet afterReg 
     Lean.Elab.Tactic.replaceMainGoal []
 
 noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set ___a64_l_reg__239 (.Vlong (30#64))).set _t'13125 (.Vlong token)).set
+  (((le.set ___a64_l_reg__239 (.Vlong (30#64))).set _t'13163 (.Vlong token)).set
     ___a64_l_next_ptr (.Vlong token)).set ___a64_l_next_tag (.Vint (9#32))
 
 /-- Twelve original setup steps,using the actual preceding LR store. The
@@ -48,7 +48,7 @@ theorem execute_stored_in (world : CC.CGenv) {m before after : CC.Mem} (lr : Arm
       (.State procedure Arm64CiliumCallerWriter.rest k (allocation m).1 le after)
       (.State procedure guard k (allocation m).1 (temps le) after) := by
   let a := le.set ___a64_l_reg__239 (.Vlong (30#64))
-  let b := a.set _t'13125 (.Vlong token)
+  let b := a.set _t'13163 (.Vlong token)
   let c := b.set ___a64_l_next_ptr (.Vlong token)
   have regValue : CC.EvalExpr world (allocation m).1 le after
       (.Ecast (.Econst_int (30#32) CC.tuint) CC.tulong) (.Vlong (30#64)) :=
@@ -60,7 +60,7 @@ theorem execute_stored_in (world : CC.CGenv) {m before after : CC.Mem} (lr : Arm
       (.value .Mint64 (.Vlong token) rfl (CC.Mem.load_store_same stored))
   have ptrValue : CC.EvalExpr world (allocation m).1 b after ptrExpr (.Vlong token) :=
     .Ecast _ _ _ _ (.Ecast _ _ _ _ (.Ecast _ _ _ _
-      (.Etempvar _t'13125 CC.tulong (.Vlong token) (CC.PTree.gss _ _ _)) rfl) rfl) rfl
+      (.Etempvar _t'13163 CC.tulong (.Vlong token) (CC.PTree.gss _ _ _)) rfl) rfl) rfl
   have tagValue : CC.EvalExpr world (allocation m).1 c after
       (.Ecast (.Econst_int (9#32) CC.tuint) CC.tuchar) (.Vint (9#32)) :=
     .Ecast _ _ _ _ (.Econst_int (9#32) CC.tuint) rfl
@@ -74,7 +74,7 @@ theorem execute_stored_in (world : CC.CGenv) {m before after : CC.Mem} (lr : Arm
   have lrStep : CC.Step2 world
       (.State procedure lrRead (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 a after) CC.E0
       (.State procedure .Sskip (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 b after) :=
-    CC.Step.set procedure _t'13125 (.Evar ___a64_lr CC.tulong)
+    CC.Step.set procedure _t'13163 (.Evar ___a64_lr CC.tulong)
       (.Kseq ptrSet (.Kseq toTag k)) (allocation m).1 a after (.Vlong token)
       lrValue
   have ptrStep : CC.Step2 world
