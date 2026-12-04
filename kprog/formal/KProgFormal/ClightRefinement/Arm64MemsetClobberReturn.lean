@@ -4,6 +4,8 @@ set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetClobberReturn
 
+noncomputable section
+
 open Arm64Producer
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetClobberEntry (helper)
@@ -62,5 +64,7 @@ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
   have returned := restore before after outerLe helperLe k
   refine ⟨after,helperLe,gprs,flags,values,trace,packet,?_,frame,access,next⟩
   simpa only [CC.E0,CC.Eapp,List.append_nil] using star_trans run returned.sound
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetClobberReturn
