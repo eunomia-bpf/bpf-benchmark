@@ -2630,8 +2630,9 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
                       f'		if (X86_SIM_L_REG_TAG({source}) == X86_SIM_TAG_MAP_VALUE && X86_SIM_L_REG_TAG({dest}) == X86_SIM_TAG_MAP_VALUE) {{',
                       f'			const __u8 *__x86_src = X86_SIM_L_READ_REG_PTR({source});',
                       f'			__u8 *__x86_dst = X86_SIM_L_READ_REG_PTR({dest});',
-                      '			__u64 __x86_count = 0;',
-                      f'			while (__x86_count < {bound}ULL) {{',
+                      '			int __x86_position;',
+                      f'			bpf_for(__x86_position, 0, {bound}) {{',
+                      '				__u64 __x86_count = (__u32)__x86_position % 4095U;',
                       '				__u64 __x86_byte = KPROG_X86_MEM_LOAD(__x86_src + __x86_count, X86_WIDTH_8);',
                       '				KPROG_X86_MEM_STORE(__x86_dst + __x86_count, X86_WIDTH_8, __x86_byte);',
                       '				++__x86_count;'])
