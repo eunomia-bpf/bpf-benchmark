@@ -5,7 +5,7 @@ import KProgFormal.ClightRefinement.X86ProducerEffectiveWidth
 
 namespace KProgFormal.ClightRefinement.X86ProducerPushExitSource
 open X86ProducerLayout (ge)
-open X86ProducerPushBody (handler)
+open X86ProducerPushBody (handler allocation)
 
 private structure TailParts where
   body : CC.Stmt
@@ -304,6 +304,40 @@ theorem tail_width_execute (frame memory : CC.Mem) (le : CC.TempEnv) (k : CC.Con
       tailWidthTemps, compare, cast, CC.E0, CC.Eapp, List.nil_append, true_and]
     all_goals rfl
   exact (opened.trans called).trans saved
+
+/-- Original RSP reload, signed guard and width call reach pointer selection. -/
+theorem tail_to_pointer (frame memory : CC.Mem) (le : CC.TempEnv) (k : CC.Cont)
+    (binding cells : CC.Block)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (rsp : CC.Mem.load CC.Mptr memory cells 64 = some (.Vlong X86ProducerPushRspStore.nextRsp))
+    (index : le.get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64)))
+    (width : le.get X86_program_profile_bpf.___x86_l_pp_width = some (.Vint (8#32))) :
+    InternalRun ge 20 (.State handler tailAfterTag k (allocation frame).1 le memory)
+      (.State handler tailPointerChoice k (allocation frame).1
+        (tailWidthTemps (tailRspTemps le cells)) memory) := by
+  have reload := tail_rsp_reload (allocation frame).1 le memory k binding cells bound header rsp
+  have current : (tailRspTemps le cells).get X86_program_profile_bpf._t'257 =
+      some (.Vlong X86ProducerPushRspStore.nextRsp) := CC.PTree.gss _ _ _
+  have ids : X86_program_profile_bpf.___x86_sv_at ≠ X86_program_profile_bpf._t'257 ∧
+      X86_program_profile_bpf.___x86_sv_at ≠ X86_program_profile_bpf._t'256 ∧
+      X86_program_profile_bpf.___x86_l_pp_width ≠ X86_program_profile_bpf._t'257 ∧
+      X86_program_profile_bpf.___x86_l_pp_width ≠ X86_program_profile_bpf._t'256 := by decide +kernel
+  have index' : (tailRspTemps le cells).get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64)) := by
+    exact (CC.PTree.gso _ _ _ _ (Ne.symm ids.1)).trans
+      ((CC.PTree.gso _ _ _ _ (Ne.symm ids.2.1)).trans index)
+  have width' : (tailRspTemps le cells).get X86_program_profile_bpf.___x86_l_pp_width = some (.Vint (8#32)) := by
+    exact (CC.PTree.gso _ _ _ _ (Ne.symm ids.2.2.1)).trans
+      ((CC.PTree.gso _ _ _ _ (Ne.symm ids.2.2.2)).trans width)
+  have checked := tail_rsp_bound (allocation frame).1 (tailRspTemps le cells) memory (.Kseq tailPointerChoice k) index' current
+  have called := tail_width_execute frame memory (tailRspTemps le cells) (.Kseq tailPointerChoice k) width'
+  have entered : InternalRun ge 1
+      (.State handler .Sskip (.Kseq tailPointerChoice k) (allocation frame).1
+        (tailWidthTemps (tailRspTemps le cells)) memory)
+      (.State handler tailPointerChoice k (allocation frame).1
+        (tailWidthTemps (tailRspTemps le cells)) memory) :=
+    .step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)
+  exact ((reload.trans checked).trans called).trans entered
 
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
