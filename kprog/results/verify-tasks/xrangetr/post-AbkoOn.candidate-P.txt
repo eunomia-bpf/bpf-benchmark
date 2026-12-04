@@ -1,0 +1,33 @@
+
+/workspaces/kprog-raw/xrangetr/candidate/x86_kvm_corpus_20261201_143829_608812-post-AbkoOn/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000070ad <syscall__execveat_exit+0x70ad>:
+    70ad:	c7 44 24 20 2e 2e 2e 	mov    DWORD PTR [rsp+0x20],0x2e2e2e
+    70b4:	00 
+    70b5:	0f b7 c8             	movzx  ecx,ax
+    70b8:	81 f9 fd 6c 00 00    	cmp    ecx,0x6cfd
+    70be:	72 09                	jb     70c9 <syscall__execveat_exit+0x70c9>
+    70c0:	66 c7 03 fc 6c       	mov    WORD PTR [rbx],0x6cfc
+    70c5:	66 b8 fc 6c          	mov    ax,0x6cfc
+    70c9:	0f b7 c0             	movzx  eax,ax
+    70cc:	48 8b 4c 24 10       	mov    rcx,QWORD PTR [rsp+0x10]
+    70d1:	48 8d 3c 08          	lea    rdi,[rax+rcx*1]
+    70d5:	48 81 c7 8d 00 00 00 	add    rdi,0x8d
+    70dc:	48 8d 44 24 20       	lea    rax,[rsp+0x20]
+    70e1:	48 85 c0             	test   rax,rax
+    70e4:	0f 89 ca 00 00 00    	jns    71b4 <syscall__execveat_exit+0x71b4>
+    70ea:	48 8d 4c 24 20       	lea    rcx,[rsp+0x20]
+    70ef:	48 85 c9             	test   rcx,rcx
+    70f2:	0f 89 db 00 00 00    	jns    71d3 <syscall__execveat_exit+0x71d3>
+    70f8:	31 d2                	xor    edx,edx
+    70fa:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    7101:	0f 84 e8 00 00 00    	je     71ef <syscall__execveat_exit+0x71ef>
+    7107:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    710b:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    710f:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    7113:	48 89 c2             	mov    rdx,rax
+    7116:	40 84 f6             	test   sil,sil
+    7119:	75 df                	jne    70fa <syscall__execveat_exit+0x70fa>

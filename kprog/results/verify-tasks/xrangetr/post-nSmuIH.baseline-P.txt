@@ -1,0 +1,85 @@
+/workspaces/kprog-raw/xrangetr/current/x86_kvm_corpus_20261201_143829_608812-post-nSmuIH/trusted_x86.proof.o
+    7a31:	75 df                	jne    7a12 <trace_call_usermodehelper+0x7a12>
+    7a33:	e9 a7 00 00 00       	jmp    7adf <trace_call_usermodehelper+0x7adf>
+    7a38:	48 8d 54 24 0c       	lea    rdx,[rsp+0xc]
+    7a3d:	be 04 00 00 00       	mov    esi,0x4
+    7a42:	e8 00 00 00 00       	call   7a47 <trace_call_usermodehelper+0x7a47>
+    7a47:	eb 06                	jmp    7a4f <trace_call_usermodehelper+0x7a4f>
+    7a49:	c7 07 00 00 00 00    	mov    DWORD PTR [rdi],0x0
+    7a4f:	0f b7 44 24 0c       	movzx  eax,WORD PTR [rsp+0xc]
+    7a54:	66 03 03             	add    ax,WORD PTR [rbx]
+    7a57:	83 c0 04             	add    eax,0x4
+    7a5a:	66 89 03             	mov    WORD PTR [rbx],ax
+    7a5d:	c7 44 24 7c 2e 2e 2e 	mov    DWORD PTR [rsp+0x7c],0x2e2e2e
+    7a64:	00 
+    7a65:	0f b7 c8             	movzx  ecx,ax
+    7a68:	81 f9 fd 6c 00 00    	cmp    ecx,0x6cfd
+    7a6e:	72 09                	jb     7a79 <trace_call_usermodehelper+0x7a79>
+    7a70:	66 c7 03 fc 6c       	mov    WORD PTR [rbx],0x6cfc
+    7a75:	66 b8 fc 6c          	mov    ax,0x6cfc
+    7a79:	0f b7 c0             	movzx  eax,ax
+    7a7c:	48 8b 4c 24 18       	mov    rcx,QWORD PTR [rsp+0x18]
+    7a81:	48 8d 3c 08          	lea    rdi,[rax+rcx*1]
+    7a85:	48 81 c7 8d 00 00 00 	add    rdi,0x8d
+    7a8c:	48 8d 44 24 7c       	lea    rax,[rsp+0x7c]
+    7a91:	48 85 c0             	test   rax,rax
+    7a94:	0f 89 c7 00 00 00    	jns    7b61 <trace_call_usermodehelper+0x7b61>
+    7a9a:	48 8d 4c 24 7c       	lea    rcx,[rsp+0x7c]
+    7a9f:	48 85 c9             	test   rcx,rcx
+    7aa2:	0f 89 d8 00 00 00    	jns    7b80 <trace_call_usermodehelper+0x7b80>
+    7aa8:	31 d2                	xor    edx,edx
+    7aaa:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    7ab1:	0f 84 e5 00 00 00    	je     7b9c <trace_call_usermodehelper+0x7b9c>
+    7ab7:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    7abb:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    7abf:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    7ac3:	48 89 c2             	mov    rdx,rax
+    7ac6:	40 84 f6             	test   sil,sil
+    7ac9:	75 df                	jne    7aaa <trace_call_usermodehelper+0x7aaa>
+    7acb:	e9 a0 00 00 00       	jmp    7b70 <trace_call_usermodehelper+0x7b70>
+    7ad0:	48 8d 54 24 20       	lea    rdx,[rsp+0x20]
+    7ad5:	be 00 10 00 00       	mov    esi,0x1000
+    7ada:	e8 00 00 00 00       	call   7adf <trace_call_usermodehelper+0x7adf>
+    7adf:	89 44 24 0c          	mov    DWORD PTR [rsp+0xc],eax
+    7ae3:	85 c0                	test   eax,eax
+    7ae5:	7f 33                	jg     7b1a <trace_call_usermodehelper+0x7b1a>
+    7ae7:	41 b4 26             	mov    r12b,0x26
+    7aea:	e9 9a 93 ff ff       	jmp    e89 <trace_call_usermodehelper+0xe89>
+    7aef:	ba 00 10 00 00       	mov    edx,0x1000
+    7af4:	31 f6                	xor    esi,esi
+    7af6:	e8 00 00 00 00       	call   7afb <trace_call_usermodehelper+0x7afb>
+    7afb:	c7 44 24 0c de ff ff 	mov    DWORD PTR [rsp+0xc],0xffffffde
+    7b02:	ff 
+    7b03:	41 b4 26             	mov    r12b,0x26
+    7b06:	e9 7e 93 ff ff       	jmp    e89 <trace_call_usermodehelper+0xe89>
+    7b0b:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+    7b12:	c7 44 24 0c 00 10 00 	mov    DWORD PTR [rsp+0xc],0x1000
+    7b19:	00 
+    7b1a:	0f b7 03             	movzx  eax,WORD PTR [rbx]
+    7b1d:	41 b4 26             	mov    r12b,0x26
+    7b20:	48 3d fc 7c 00 00    	cmp    rax,0x7cfc
+    7b26:	4c 8b 74 24 10       	mov    r14,QWORD PTR [rsp+0x10]
+    7b2b:	0f 87 5d 93 ff ff    	ja     e8e <trace_call_usermodehelper+0xe8e>
+    7b31:	48 8b 4c 24 18       	mov    rcx,QWORD PTR [rsp+0x18]
+    7b36:	48 8d 3c 01          	lea    rdi,[rcx+rax*1]
+    7b3a:	48 81 c7 89 00 00 00 	add    rdi,0x89
+    7b41:	48 8d 44 24 0c       	lea    rax,[rsp+0xc]
+    7b46:	48 85 c0             	test   rax,rax
+    7b49:	0f 89 98 00 00 00    	jns    7be7 <trace_call_usermodehelper+0x7be7>
+    7b4f:	48 85 c0             	test   rax,rax
+    7b52:	0f 89 a0 00 00 00    	jns    7bf8 <trace_call_usermodehelper+0x7bf8>
+    7b58:	8b 00                	mov    eax,DWORD PTR [rax]
+    7b5a:	89 07                	mov    DWORD PTR [rdi],eax
+    7b5c:	e9 9d 00 00 00       	jmp    7bfe <trace_call_usermodehelper+0x7bfe>
+    7b61:	48 8d 54 24 7c       	lea    rdx,[rsp+0x7c]
+    7b66:	be 00 10 00 00       	mov    esi,0x1000
+    7b6b:	e8 00 00 00 00       	call   7b70 <trace_call_usermodehelper+0x7b70>
+    7b70:	89 44 24 78          	mov    DWORD PTR [rsp+0x78],eax
+    7b74:	85 c0                	test   eax,eax
+    7b76:	7f 33                	jg     7bab <trace_call_usermodehelper+0x7bab>
+    7b78:	40 b5 26             	mov    bpl,0x26
+    7b7b:	e9 75 94 ff ff       	jmp    ff5 <trace_call_usermodehelper+0xff5>
+    7b80:	ba 00 10 00 00       	mov    edx,0x1000
+    7b85:	31 f6                	xor    esi,esi
+    7b87:	e8 00 00 00 00       	call   7b8c <trace_call_usermodehelper+0x7b8c>
+    7b8c:	c7 44 24 78 de ff ff 	mov    DWORD PTR [rsp+0x78],0xffffffde

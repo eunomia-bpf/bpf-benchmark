@@ -1,0 +1,96 @@
+
+/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000c30 <tracepoint__cgroup__cgroup_attach_task+0xc30>:
+     c30:	eb 02                	jmp    c34 <tracepoint__cgroup__cgroup_attach_task+0xc34>
+     c32:	31 c9                	xor    ecx,ecx
+     c34:	4c 09 f9             	or     rcx,r15
+     c37:	4d 21 e5             	and    r13,r12
+     c3a:	49 09 cd             	or     r13,rcx
+     c3d:	4c 21 ed             	and    rbp,r13
+     c40:	4c 8b 6c 24 18       	mov    r13,QWORD PTR [rsp+0x18]
+     c45:	49 8b 86 80 7e 00 00 	mov    rax,QWORD PTR [r14+0x7e80]
+     c4c:	48 85 c0             	test   rax,rax
+     c4f:	74 0f                	je     c60 <tracepoint__cgroup__cgroup_attach_task+0xc60>
+     c51:	48 8b 8c 24 88 00 00 	mov    rcx,QWORD PTR [rsp+0x88]
+     c58:	00 
+     c59:	48 23 41 08          	and    rax,QWORD PTR [rcx+0x8]
+     c5d:	48 09 c5             	or     rbp,rax
+     c60:	49 23 ae f0 7e 00 00 	and    rbp,QWORD PTR [r14+0x7ef0]
+     c67:	49 8b 86 80 00 00 00 	mov    rax,QWORD PTR [r14+0x80]
+     c6e:	48 21 e8             	and    rax,rbp
+     c71:	49 89 86 80 00 00 00 	mov    QWORD PTR [r14+0x80],rax
+     c78:	0f 84 47 08 00 00    	je     14c5 <tracepoint__cgroup__cgroup_attach_task+0x14c5>
+     c7e:	48 8b 84 24 a8 00 00 	mov    rax,QWORD PTR [rsp+0xa8]
+     c85:	00 
+     c86:	48 8b 50 08          	mov    rdx,QWORD PTR [rax+0x8]
+     c8a:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+     c8e:	48 8d b0 f0 0a 00 00 	lea    rsi,[rax+0xaf0]
+     c95:	31 c9                	xor    ecx,ecx
+     c97:	48 85 f6             	test   rsi,rsi
+     c9a:	79 02                	jns    c9e <tracepoint__cgroup__cgroup_attach_task+0xc9e>
+     c9c:	8b 0e                	mov    ecx,DWORD PTR [rsi]
+     c9e:	89 4c 24 24          	mov    DWORD PTR [rsp+0x24],ecx
+     ca2:	48 05 10 0d 00 00    	add    rax,0xd10
+     ca8:	48 85 c0             	test   rax,rax
+     cab:	79 0c                	jns    cb9 <tracepoint__cgroup__cgroup_attach_task+0xcb9>
+     cad:	48 8b 08             	mov    rcx,QWORD PTR [rax]
+     cb0:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+     cb5:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+     cb9:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+     cc0:	00 
+     cc1:	48 3d ff 7c 00 00    	cmp    rax,0x7cff
+     cc7:	0f 87 eb 01 00 00    	ja     eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+     ccd:	41 c6 84 06 89 00 00 	mov    BYTE PTR [r14+rax*1+0x89],0x0
+     cd4:	00 00 
+     cd6:	41 0f b7 b6 8a 7d 00 	movzx  esi,WORD PTR [r14+0x7d8a]
+     cdd:	00 
+     cde:	66 41 89 b6 8c 7d 00 	mov    WORD PTR [r14+0x7d8c],si
+     ce5:	00 
+     ce6:	48 81 fe fb 6c 00 00 	cmp    rsi,0x6cfb
+     ced:	0f 87 a0 00 00 00    	ja     d93 <tracepoint__cgroup__cgroup_attach_task+0xd93>
+     cf3:	4a 8d 3c 2e          	lea    rdi,[rsi+r13*1]
+     cf7:	48 81 c7 8e 00 00 00 	add    rdi,0x8e
+     cfe:	48 85 d2             	test   rdx,rdx
+     d01:	78 52                	js     d55 <tracepoint__cgroup__cgroup_attach_task+0xd55>
+     d03:	be 00 10 00 00       	mov    esi,0x1000
+     d08:	e8 00 00 00 00       	call   d0d <tracepoint__cgroup__cgroup_attach_task+0xd0d>
+			d09: R_X86_64_PLT32	bpf_probe_read_user_str-0x4
+     d0d:	48 89 c1             	mov    rcx,rax
+     d10:	85 c0                	test   eax,eax
+     d12:	7e 77                	jle    d8b <tracepoint__cgroup__cgroup_attach_task+0xd8b>
+     d14:	41 0f b7 b6 8a 7d 00 	movzx  esi,WORD PTR [r14+0x7d8a]
+     d1b:	00 
+     d1c:	48 81 fe fb 6c 00 00 	cmp    rsi,0x6cfb
+     d23:	77 6e                	ja     d93 <tracepoint__cgroup__cgroup_attach_task+0xd93>
+     d25:	42 89 84 36 8a 00 00 	mov    DWORD PTR [rsi+r14*1+0x8a],eax
+     d2c:	00 
+     d2d:	66 41 03 8e 8a 7d 00 	add    cx,WORD PTR [r14+0x7d8a]
+     d34:	00 
+     d35:	83 c1 05             	add    ecx,0x5
+     d38:	66 41 89 8e 8a 7d 00 	mov    WORD PTR [r14+0x7d8a],cx
+     d3f:	00 
+     d40:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+     d47:	89 ce                	mov    esi,ecx
+     d49:	eb 48                	jmp    d93 <tracepoint__cgroup__cgroup_attach_task+0xd93>
+     d4b:	b8 ff ff ff ff       	mov    eax,0xffffffff
+     d50:	e9 74 f4 ff ff       	jmp    1c9 <tracepoint__cgroup__cgroup_attach_task+0x1c9>
+     d55:	48 85 d2             	test   rdx,rdx
+     d58:	79 25                	jns    d7f <tracepoint__cgroup__cgroup_attach_task+0xd7f>
+     d5a:	31 c9                	xor    ecx,ecx
+     d5c:	48 81 f9 ff 0f 00 00 	cmp    rcx,0xfff
+     d63:	0f 84 02 01 00 00    	je     e6b <tracepoint__cgroup__cgroup_attach_task+0xe6b>
+     d69:	48 8d 41 01          	lea    rax,[rcx+0x1]
+     d6d:	0f b6 34 0a          	movzx  esi,BYTE PTR [rdx+rcx*1]
+     d71:	40 88 34 0f          	mov    BYTE PTR [rdi+rcx*1],sil
+     d75:	48 89 c1             	mov    rcx,rax
+     d78:	40 84 f6             	test   sil,sil
+     d7b:	75 df                	jne    d5c <tracepoint__cgroup__cgroup_attach_task+0xd5c>
+     d7d:	eb 8e                	jmp    d0d <tracepoint__cgroup__cgroup_attach_task+0xd0d>
+     d7f:	ba 00 10 00 00       	mov    edx,0x1000
+     d84:	31 f6                	xor    esi,esi
+     d86:	e8 00 00 00 00       	call   d8b <tracepoint__cgroup__cgroup_attach_task+0xd8b>
+			d87: R_X86_64_PLT32	memset-0x4

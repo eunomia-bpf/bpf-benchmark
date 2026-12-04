@@ -1,0 +1,90 @@
+/workspaces/kprog-raw/xrangetr/current/x86_kvm_corpus_20261201_143829_608812-post-MvJzrl/trusted_x86.proof.o
+    6ef1:	75 df                	jne    6ed2 <syscall__execve_enter+0x6ed2>
+    6ef3:	e9 aa 00 00 00       	jmp    6fa2 <syscall__execve_enter+0x6fa2>
+    6ef8:	48 8d 54 24 04       	lea    rdx,[rsp+0x4]
+    6efd:	be 04 00 00 00       	mov    esi,0x4
+    6f02:	e8 00 00 00 00       	call   6f07 <syscall__execve_enter+0x6f07>
+    6f07:	eb 06                	jmp    6f0f <syscall__execve_enter+0x6f0f>
+    6f09:	c7 07 00 00 00 00    	mov    DWORD PTR [rdi],0x0
+    6f0f:	0f b7 44 24 04       	movzx  eax,WORD PTR [rsp+0x4]
+    6f14:	66 03 03             	add    ax,WORD PTR [rbx]
+    6f17:	83 c0 04             	add    eax,0x4
+    6f1a:	66 89 03             	mov    WORD PTR [rbx],ax
+    6f1d:	c7 44 24 10 2e 2e 2e 	mov    DWORD PTR [rsp+0x10],0x2e2e2e
+    6f24:	00 
+    6f25:	0f b7 c8             	movzx  ecx,ax
+    6f28:	81 f9 fd 6c 00 00    	cmp    ecx,0x6cfd
+    6f2e:	72 09                	jb     6f39 <syscall__execve_enter+0x6f39>
+    6f30:	66 c7 03 fc 6c       	mov    WORD PTR [rbx],0x6cfc
+    6f35:	66 b8 fc 6c          	mov    ax,0x6cfc
+    6f39:	0f b7 c0             	movzx  eax,ax
+    6f3c:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+    6f41:	48 8d 3c 08          	lea    rdi,[rax+rcx*1]
+    6f45:	48 81 c7 8d 00 00 00 	add    rdi,0x8d
+    6f4c:	48 8d 44 24 10       	lea    rax,[rsp+0x10]
+    6f51:	48 85 c0             	test   rax,rax
+    6f54:	0f 89 cf 00 00 00    	jns    7029 <syscall__execve_enter+0x7029>
+    6f5a:	48 8d 4c 24 10       	lea    rcx,[rsp+0x10]
+    6f5f:	48 85 c9             	test   rcx,rcx
+    6f62:	0f 89 e0 00 00 00    	jns    7048 <syscall__execve_enter+0x7048>
+    6f68:	31 d2                	xor    edx,edx
+    6f6a:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    6f71:	0f 84 ed 00 00 00    	je     7064 <syscall__execve_enter+0x7064>
+    6f77:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    6f7b:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    6f7f:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    6f83:	48 89 c2             	mov    rdx,rax
+    6f86:	40 84 f6             	test   sil,sil
+    6f89:	75 df                	jne    6f6a <syscall__execve_enter+0x6f6a>
+    6f8b:	e9 a8 00 00 00       	jmp    7038 <syscall__execve_enter+0x7038>
+    6f90:	48 8d 94 24 84 00 00 	lea    rdx,[rsp+0x84]
+    6f97:	00 
+    6f98:	be 00 10 00 00       	mov    esi,0x1000
+    6f9d:	e8 00 00 00 00       	call   6fa2 <syscall__execve_enter+0x6fa2>
+    6fa2:	89 44 24 64          	mov    DWORD PTR [rsp+0x64],eax
+    6fa6:	85 c0                	test   eax,eax
+    6fa8:	7f 33                	jg     6fdd <syscall__execve_enter+0x6fdd>
+    6faa:	40 b5 26             	mov    bpl,0x26
+    6fad:	e9 4e 9d ff ff       	jmp    d00 <syscall__execve_enter+0xd00>
+    6fb2:	ba 00 10 00 00       	mov    edx,0x1000
+    6fb7:	31 f6                	xor    esi,esi
+    6fb9:	e8 00 00 00 00       	call   6fbe <syscall__execve_enter+0x6fbe>
+    6fbe:	c7 44 24 64 de ff ff 	mov    DWORD PTR [rsp+0x64],0xffffffde
+    6fc5:	ff 
+    6fc6:	40 b5 26             	mov    bpl,0x26
+    6fc9:	e9 32 9d ff ff       	jmp    d00 <syscall__execve_enter+0xd00>
+    6fce:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+    6fd5:	c7 44 24 64 00 10 00 	mov    DWORD PTR [rsp+0x64],0x1000
+    6fdc:	00 
+    6fdd:	0f b7 03             	movzx  eax,WORD PTR [rbx]
+    6fe0:	40 b5 26             	mov    bpl,0x26
+    6fe3:	48 3d fc 7c 00 00    	cmp    rax,0x7cfc
+    6fe9:	4c 8b 6c 24 58       	mov    r13,QWORD PTR [rsp+0x58]
+    6fee:	4c 8b 74 24 70       	mov    r14,QWORD PTR [rsp+0x70]
+    6ff3:	0f 87 11 9d ff ff    	ja     d0a <syscall__execve_enter+0xd0a>
+    6ff9:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+    6ffe:	48 8d 3c 01          	lea    rdi,[rcx+rax*1]
+    7002:	48 81 c7 89 00 00 00 	add    rdi,0x89
+    7009:	48 8d 44 24 64       	lea    rax,[rsp+0x64]
+    700e:	48 85 c0             	test   rax,rax
+    7011:	0f 89 93 00 00 00    	jns    70aa <syscall__execve_enter+0x70aa>
+    7017:	48 85 c0             	test   rax,rax
+    701a:	0f 89 9b 00 00 00    	jns    70bb <syscall__execve_enter+0x70bb>
+    7020:	8b 00                	mov    eax,DWORD PTR [rax]
+    7022:	89 07                	mov    DWORD PTR [rdi],eax
+    7024:	e9 98 00 00 00       	jmp    70c1 <syscall__execve_enter+0x70c1>
+    7029:	48 8d 54 24 10       	lea    rdx,[rsp+0x10]
+    702e:	be 00 10 00 00       	mov    esi,0x1000
+    7033:	e8 00 00 00 00       	call   7038 <syscall__execve_enter+0x7038>
+    7038:	89 44 24 04          	mov    DWORD PTR [rsp+0x4],eax
+    703c:	85 c0                	test   eax,eax
+    703e:	7f 33                	jg     7073 <syscall__execve_enter+0x7073>
+    7040:	40 b5 26             	mov    bpl,0x26
+    7043:	e9 45 9e ff ff       	jmp    e8d <syscall__execve_enter+0xe8d>
+    7048:	ba 00 10 00 00       	mov    edx,0x1000
+    704d:	31 f6                	xor    esi,esi
+    704f:	e8 00 00 00 00       	call   7054 <syscall__execve_enter+0x7054>
+    7054:	c7 44 24 04 de ff ff 	mov    DWORD PTR [rsp+0x4],0xffffffde
+    705b:	ff 
+    705c:	40 b5 26             	mov    bpl,0x26
+    705f:	e9 29 9e ff ff       	jmp    e8d <syscall__execve_enter+0xe8d>

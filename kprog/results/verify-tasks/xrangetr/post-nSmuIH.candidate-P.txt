@@ -1,0 +1,33 @@
+
+/workspaces/kprog-raw/xrangetr/candidate/x86_kvm_corpus_20261201_143829_608812-post-nSmuIH/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000007a5d <trace_call_usermodehelper+0x7a5d>:
+    7a5d:	c7 44 24 7c 2e 2e 2e 	mov    DWORD PTR [rsp+0x7c],0x2e2e2e
+    7a64:	00 
+    7a65:	0f b7 c8             	movzx  ecx,ax
+    7a68:	81 f9 fd 6c 00 00    	cmp    ecx,0x6cfd
+    7a6e:	72 09                	jb     7a79 <trace_call_usermodehelper+0x7a79>
+    7a70:	66 c7 03 fc 6c       	mov    WORD PTR [rbx],0x6cfc
+    7a75:	66 b8 fc 6c          	mov    ax,0x6cfc
+    7a79:	0f b7 c0             	movzx  eax,ax
+    7a7c:	48 8b 4c 24 18       	mov    rcx,QWORD PTR [rsp+0x18]
+    7a81:	48 8d 3c 08          	lea    rdi,[rax+rcx*1]
+    7a85:	48 81 c7 8d 00 00 00 	add    rdi,0x8d
+    7a8c:	48 8d 44 24 7c       	lea    rax,[rsp+0x7c]
+    7a91:	48 85 c0             	test   rax,rax
+    7a94:	0f 89 c7 00 00 00    	jns    7b61 <trace_call_usermodehelper+0x7b61>
+    7a9a:	48 8d 4c 24 7c       	lea    rcx,[rsp+0x7c]
+    7a9f:	48 85 c9             	test   rcx,rcx
+    7aa2:	0f 89 d8 00 00 00    	jns    7b80 <trace_call_usermodehelper+0x7b80>
+    7aa8:	31 d2                	xor    edx,edx
+    7aaa:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    7ab1:	0f 84 e5 00 00 00    	je     7b9c <trace_call_usermodehelper+0x7b9c>
+    7ab7:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    7abb:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    7abf:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    7ac3:	48 89 c2             	mov    rdx,rax
+    7ac6:	40 84 f6             	test   sil,sil
+    7ac9:	75 df                	jne    7aaa <trace_call_usermodehelper+0x7aaa>

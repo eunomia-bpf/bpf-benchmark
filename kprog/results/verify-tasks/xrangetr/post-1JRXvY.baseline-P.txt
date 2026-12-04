@@ -1,0 +1,51 @@
+/workspaces/kprog-raw/xrangetr/current/x86_kvm_corpus_20261201_143829_608812-post-1JRXvY/trusted_x86.proof.o
+    16a1:	00 
+    16a2:	48 c7 07 00 00 00 00 	mov    QWORD PTR [rdi],0x0
+    16a9:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+    16b0:	00 
+    16b1:	0f b7 c0             	movzx  eax,ax
+    16b4:	3d ff 7c 00 00       	cmp    eax,0x7cff
+    16b9:	0f 87 d8 00 00 00    	ja     1797 <trace_security_file_ioctl+0x1797>
+    16bf:	41 c6 84 06 89 00 00 	mov    BYTE PTR [r14+rax*1+0x89],0x4
+    16c6:	00 04 
+    16c8:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+    16cf:	00 
+    16d0:	66 41 89 86 94 7d 00 	mov    WORD PTR [r14+0x7d94],ax
+    16d7:	00 
+    16d8:	48 3d fb 6c 00 00    	cmp    rax,0x6cfb
+    16de:	0f 87 b3 00 00 00    	ja     1797 <trace_security_file_ioctl+0x1797>
+    16e4:	4a 8d 3c 28          	lea    rdi,[rax+r13*1]
+    16e8:	48 81 c7 8e 00 00 00 	add    rdi,0x8e
+    16ef:	48 8d 84 24 a0 00 00 	lea    rax,[rsp+0xa0]
+    16f6:	00 
+    16f7:	48 85 c0             	test   rax,rax
+    16fa:	79 2e                	jns    172a <trace_security_file_ioctl+0x172a>
+    16fc:	48 8d 8c 24 a0 00 00 	lea    rcx,[rsp+0xa0]
+    1703:	00 
+    1704:	48 85 c9             	test   rcx,rcx
+    1707:	79 3c                	jns    1745 <trace_security_file_ioctl+0x1745>
+    1709:	31 d2                	xor    edx,edx
+    170b:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    1712:	74 3f                	je     1753 <trace_security_file_ioctl+0x1753>
+    1714:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    1718:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    171c:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    1720:	48 89 c2             	mov    rdx,rax
+    1723:	40 84 f6             	test   sil,sil
+    1726:	75 e3                	jne    170b <trace_security_file_ioctl+0x170b>
+    1728:	eb 12                	jmp    173c <trace_security_file_ioctl+0x173c>
+    172a:	48 8d 94 24 a0 00 00 	lea    rdx,[rsp+0xa0]
+    1731:	00 
+    1732:	be 00 10 00 00       	mov    esi,0x1000
+    1737:	e8 00 00 00 00       	call   173c <trace_security_file_ioctl+0x173c>
+    173c:	48 89 c1             	mov    rcx,rax
+    173f:	85 c0                	test   eax,eax
+    1741:	7f 21                	jg     1764 <trace_security_file_ioctl+0x1764>
+    1743:	eb 52                	jmp    1797 <trace_security_file_ioctl+0x1797>
+    1745:	ba 00 10 00 00       	mov    edx,0x1000
+    174a:	31 f6                	xor    esi,esi
+    174c:	e8 00 00 00 00       	call   1751 <trace_security_file_ioctl+0x1751>
+    1751:	eb 44                	jmp    1797 <trace_security_file_ioctl+0x1797>
+    1753:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+    175a:	b9 00 10 00 00       	mov    ecx,0x1000
+    175f:	b8 00 10 00 00       	mov    eax,0x1000

@@ -1,0 +1,330 @@
+
+/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143829_608812-post-1JRXvY/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001010 <trace_security_file_ioctl+0x1010>:
+    1010:	c7 84 24 d8 00 00 00 	mov    DWORD PTR [rsp+0xd8],0x0
+    1017:	00 00 00 00 
+    101b:	48 c7 84 24 d0 00 00 	mov    QWORD PTR [rsp+0xd0],0x0
+    1022:	00 00 00 00 00 
+    1027:	48 c7 84 24 c8 00 00 	mov    QWORD PTR [rsp+0xc8],0x0
+    102e:	00 00 00 00 00 
+    1033:	48 c7 84 24 c0 00 00 	mov    QWORD PTR [rsp+0xc0],0x0
+    103a:	00 00 00 00 00 
+    103f:	48 c7 84 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],0x0
+    1046:	00 00 00 00 00 
+    104b:	48 c7 84 24 b0 00 00 	mov    QWORD PTR [rsp+0xb0],0x0
+    1052:	00 00 00 00 00 
+    1057:	48 c7 84 24 a8 00 00 	mov    QWORD PTR [rsp+0xa8],0x0
+    105e:	00 00 00 00 00 
+    1063:	48 c7 84 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],0x0
+    106a:	00 00 00 00 00 
+    106f:	eb 16                	jmp    1087 <trace_security_file_ioctl+0x1087>
+    1071:	c6 84 24 df 00 00 00 	mov    BYTE PTR [rsp+0xdf],0x0
+    1078:	00 
+    1079:	80 bc 24 a0 00 00 00 	cmp    BYTE PTR [rsp+0xa0],0x0
+    1080:	00 
+    1081:	0f 85 8d 01 00 00    	jne    1214 <trace_security_file_ioctl+0x1214>
+    1087:	48 83 c6 f8          	add    rsi,0xfffffffffffffff8
+    108b:	48 85 f6             	test   rsi,rsi
+    108e:	0f 89 80 01 00 00    	jns    1214 <trace_security_file_ioctl+0x1214>
+    1094:	48 8b 16             	mov    rdx,QWORD PTR [rsi]
+    1097:	e9 7a 01 00 00       	jmp    1216 <trace_security_file_ioctl+0x1216>
+    109c:	31 c9                	xor    ecx,ecx
+    109e:	48 83 f9 01          	cmp    rcx,0x1
+    10a2:	b9 05 00 00 00       	mov    ecx,0x5
+    10a7:	83 d9 00             	sbb    ecx,0x0
+    10aa:	48 8d 56 40          	lea    rdx,[rsi+0x40]
+    10ae:	48 85 d2             	test   rdx,rdx
+    10b1:	79 05                	jns    10b8 <trace_security_file_ioctl+0x10b8>
+    10b3:	48 8b 12             	mov    rdx,QWORD PTR [rdx]
+    10b6:	eb 02                	jmp    10ba <trace_security_file_ioctl+0x10ba>
+    10b8:	31 d2                	xor    edx,edx
+    10ba:	48 85 d2             	test   rdx,rdx
+    10bd:	79 26                	jns    10e5 <trace_security_file_ioctl+0x10e5>
+    10bf:	31 ff                	xor    edi,edi
+    10c1:	48 83 ff 3f          	cmp    rdi,0x3f
+    10c5:	0f 84 13 04 00 00    	je     14de <trace_security_file_ioctl+0x14de>
+    10cb:	44 0f b6 04 3a       	movzx  r8d,BYTE PTR [rdx+rdi*1]
+    10d0:	44 88 84 3c a0 00 00 	mov    BYTE PTR [rsp+rdi*1+0xa0],r8b
+    10d7:	00 
+    10d8:	48 ff c7             	inc    rdi
+    10db:	45 84 c0             	test   r8b,r8b
+    10de:	75 e1                	jne    10c1 <trace_security_file_ioctl+0x10c1>
+    10e0:	e9 01 04 00 00       	jmp    14e6 <trace_security_file_ioctl+0x14e6>
+    10e5:	48 c7 84 24 d8 00 00 	mov    QWORD PTR [rsp+0xd8],0x0
+    10ec:	00 00 00 00 00 
+    10f1:	48 c7 84 24 d0 00 00 	mov    QWORD PTR [rsp+0xd0],0x0
+    10f8:	00 00 00 00 00 
+    10fd:	48 c7 84 24 c8 00 00 	mov    QWORD PTR [rsp+0xc8],0x0
+    1104:	00 00 00 00 00 
+    1109:	48 c7 84 24 c0 00 00 	mov    QWORD PTR [rsp+0xc0],0x0
+    1110:	00 00 00 00 00 
+    1115:	48 c7 84 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],0x0
+    111c:	00 00 00 00 00 
+    1121:	48 c7 84 24 b0 00 00 	mov    QWORD PTR [rsp+0xb0],0x0
+    1128:	00 00 00 00 00 
+    112d:	48 c7 84 24 a8 00 00 	mov    QWORD PTR [rsp+0xa8],0x0
+    1134:	00 00 00 00 00 
+    1139:	48 c7 84 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],0x0
+    1140:	00 00 00 00 00 
+    1145:	e9 9c 03 00 00       	jmp    14e6 <trace_security_file_ioctl+0x14e6>
+    114a:	41 b8 63 00 00 00    	mov    r8d,0x63
+    1150:	f6 c2 10             	test   dl,0x10
+    1153:	0f 84 47 fd ff ff    	je     ea0 <trace_security_file_ioctl+0xea0>
+    1159:	48 83 c1 18          	add    rcx,0x18
+    115d:	48 85 c9             	test   rcx,rcx
+    1160:	79 71                	jns    11d3 <trace_security_file_ioctl+0x11d3>
+    1162:	48 8b 09             	mov    rcx,QWORD PTR [rcx]
+    1165:	48 85 c9             	test   rcx,rcx
+    1168:	78 70                	js     11da <trace_security_file_ioctl+0x11da>
+    116a:	31 c9                	xor    ecx,ecx
+    116c:	48 85 c9             	test   rcx,rcx
+    116f:	78 71                	js     11e2 <trace_security_file_ioctl+0x11e2>
+    1171:	48 c7 84 24 d8 00 00 	mov    QWORD PTR [rsp+0xd8],0x0
+    1178:	00 00 00 00 00 
+    117d:	48 c7 84 24 d0 00 00 	mov    QWORD PTR [rsp+0xd0],0x0
+    1184:	00 00 00 00 00 
+    1189:	48 c7 84 24 c8 00 00 	mov    QWORD PTR [rsp+0xc8],0x0
+    1190:	00 00 00 00 00 
+    1195:	48 c7 84 24 c0 00 00 	mov    QWORD PTR [rsp+0xc0],0x0
+    119c:	00 00 00 00 00 
+    11a1:	48 c7 84 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],0x0
+    11a8:	00 00 00 00 00 
+    11ad:	48 c7 84 24 b0 00 00 	mov    QWORD PTR [rsp+0xb0],0x0
+    11b4:	00 00 00 00 00 
+    11b9:	48 c7 84 24 a8 00 00 	mov    QWORD PTR [rsp+0xa8],0x0
+    11c0:	00 00 00 00 00 
+    11c5:	48 c7 84 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],0x0
+    11cc:	00 00 00 00 00 
+    11d1:	eb 3c                	jmp    120f <trace_security_file_ioctl+0x120f>
+    11d3:	31 c9                	xor    ecx,ecx
+    11d5:	48 85 c9             	test   rcx,rcx
+    11d8:	79 90                	jns    116a <trace_security_file_ioctl+0x116a>
+    11da:	48 8b 09             	mov    rcx,QWORD PTR [rcx]
+    11dd:	48 85 c9             	test   rcx,rcx
+    11e0:	79 8f                	jns    1171 <trace_security_file_ioctl+0x1171>
+    11e2:	31 d2                	xor    edx,edx
+    11e4:	31 f6                	xor    esi,esi
+    11e6:	48 83 fe 3f          	cmp    rsi,0x3f
+    11ea:	74 1b                	je     1207 <trace_security_file_ioctl+0x1207>
+    11ec:	0f b6 3c 31          	movzx  edi,BYTE PTR [rcx+rsi*1]
+    11f0:	40 88 bc 34 a0 00 00 	mov    BYTE PTR [rsp+rsi*1+0xa0],dil
+    11f7:	00 
+    11f8:	48 ff c6             	inc    rsi
+    11fb:	40 84 ff             	test   dil,dil
+    11fe:	75 e6                	jne    11e6 <trace_security_file_ioctl+0x11e6>
+    1200:	b9 01 00 00 00       	mov    ecx,0x1
+    1205:	eb 0f                	jmp    1216 <trace_security_file_ioctl+0x1216>
+    1207:	c6 84 24 df 00 00 00 	mov    BYTE PTR [rsp+0xdf],0x0
+    120e:	00 
+    120f:	b9 01 00 00 00       	mov    ecx,0x1
+    1214:	31 d2                	xor    edx,edx
+    1216:	48 83 c0 18          	add    rax,0x18
+    121a:	31 f6                	xor    esi,esi
+    121c:	48 85 c0             	test   rax,rax
+    121f:	79 05                	jns    1226 <trace_security_file_ioctl+0x1226>
+    1221:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1224:	eb 02                	jmp    1228 <trace_security_file_ioctl+0x1228>
+    1226:	31 c0                	xor    eax,eax
+    1228:	48 89 94 24 98 00 00 	mov    QWORD PTR [rsp+0x98],rdx
+    122f:	00 
+    1230:	89 4c 24 2c          	mov    DWORD PTR [rsp+0x2c],ecx
+    1234:	48 8d 48 04          	lea    rcx,[rax+0x4]
+    1238:	48 85 c9             	test   rcx,rcx
+    123b:	79 02                	jns    123f <trace_security_file_ioctl+0x123f>
+    123d:	8b 31                	mov    esi,DWORD PTR [rcx]
+    123f:	89 74 24 4c          	mov    DWORD PTR [rsp+0x4c],esi
+    1243:	48 83 c0 50          	add    rax,0x50
+    1247:	31 c9                	xor    ecx,ecx
+    1249:	48 85 c0             	test   rax,rax
+    124c:	79 0e                	jns    125c <trace_security_file_ioctl+0x125c>
+    124e:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1251:	48 8d 50 28          	lea    rdx,[rax+0x28]
+    1255:	48 85 d2             	test   rdx,rdx
+    1258:	78 0d                	js     1267 <trace_security_file_ioctl+0x1267>
+    125a:	eb 0d                	jmp    1269 <trace_security_file_ioctl+0x1269>
+    125c:	31 c0                	xor    eax,eax
+    125e:	48 8d 50 28          	lea    rdx,[rax+0x28]
+    1262:	48 85 d2             	test   rdx,rdx
+    1265:	79 02                	jns    1269 <trace_security_file_ioctl+0x1269>
+    1267:	8b 0a                	mov    ecx,DWORD PTR [rdx]
+    1269:	89 4c 24 48          	mov    DWORD PTR [rsp+0x48],ecx
+    126d:	48 83 c0 04          	add    rax,0x4
+    1271:	48 85 c0             	test   rax,rax
+    1274:	0f 89 d2 00 00 00    	jns    134c <trace_security_file_ioctl+0x134c>
+    127a:	0f b6 08             	movzx  ecx,BYTE PTR [rax]
+    127d:	88 4c 24 30          	mov    BYTE PTR [rsp+0x30],cl
+    1281:	84 c9                	test   cl,cl
+    1283:	0f 84 d5 00 00 00    	je     135e <trace_security_file_ioctl+0x135e>
+    1289:	0f b6 48 01          	movzx  ecx,BYTE PTR [rax+0x1]
+    128d:	88 4c 24 31          	mov    BYTE PTR [rsp+0x31],cl
+    1291:	84 c9                	test   cl,cl
+    1293:	0f 84 c5 00 00 00    	je     135e <trace_security_file_ioctl+0x135e>
+    1299:	0f b6 48 02          	movzx  ecx,BYTE PTR [rax+0x2]
+    129d:	88 4c 24 32          	mov    BYTE PTR [rsp+0x32],cl
+    12a1:	84 c9                	test   cl,cl
+    12a3:	0f 84 b5 00 00 00    	je     135e <trace_security_file_ioctl+0x135e>
+    12a9:	0f b6 48 03          	movzx  ecx,BYTE PTR [rax+0x3]
+    12ad:	88 4c 24 33          	mov    BYTE PTR [rsp+0x33],cl
+    12b1:	84 c9                	test   cl,cl
+    12b3:	0f 84 a5 00 00 00    	je     135e <trace_security_file_ioctl+0x135e>
+    12b9:	0f b6 48 04          	movzx  ecx,BYTE PTR [rax+0x4]
+    12bd:	88 4c 24 34          	mov    BYTE PTR [rsp+0x34],cl
+    12c1:	84 c9                	test   cl,cl
+    12c3:	0f 84 95 00 00 00    	je     135e <trace_security_file_ioctl+0x135e>
+    12c9:	0f b6 48 05          	movzx  ecx,BYTE PTR [rax+0x5]
+    12cd:	88 4c 24 35          	mov    BYTE PTR [rsp+0x35],cl
+    12d1:	84 c9                	test   cl,cl
+    12d3:	0f 84 85 00 00 00    	je     135e <trace_security_file_ioctl+0x135e>
+    12d9:	0f b6 48 06          	movzx  ecx,BYTE PTR [rax+0x6]
+    12dd:	88 4c 24 36          	mov    BYTE PTR [rsp+0x36],cl
+    12e1:	84 c9                	test   cl,cl
+    12e3:	74 79                	je     135e <trace_security_file_ioctl+0x135e>
+    12e5:	0f b6 48 07          	movzx  ecx,BYTE PTR [rax+0x7]
+    12e9:	88 4c 24 37          	mov    BYTE PTR [rsp+0x37],cl
+    12ed:	84 c9                	test   cl,cl
+    12ef:	74 6d                	je     135e <trace_security_file_ioctl+0x135e>
+    12f1:	0f b6 48 08          	movzx  ecx,BYTE PTR [rax+0x8]
+    12f5:	88 4c 24 38          	mov    BYTE PTR [rsp+0x38],cl
+    12f9:	84 c9                	test   cl,cl
+    12fb:	74 61                	je     135e <trace_security_file_ioctl+0x135e>
+    12fd:	0f b6 48 09          	movzx  ecx,BYTE PTR [rax+0x9]
+    1301:	88 4c 24 39          	mov    BYTE PTR [rsp+0x39],cl
+    1305:	84 c9                	test   cl,cl
+    1307:	74 55                	je     135e <trace_security_file_ioctl+0x135e>
+    1309:	0f b6 48 0a          	movzx  ecx,BYTE PTR [rax+0xa]
+    130d:	88 4c 24 3a          	mov    BYTE PTR [rsp+0x3a],cl
+    1311:	84 c9                	test   cl,cl
+    1313:	74 49                	je     135e <trace_security_file_ioctl+0x135e>
+    1315:	0f b6 48 0b          	movzx  ecx,BYTE PTR [rax+0xb]
+    1319:	88 4c 24 3b          	mov    BYTE PTR [rsp+0x3b],cl
+    131d:	84 c9                	test   cl,cl
+    131f:	74 3d                	je     135e <trace_security_file_ioctl+0x135e>
+    1321:	0f b6 48 0c          	movzx  ecx,BYTE PTR [rax+0xc]
+    1325:	88 4c 24 3c          	mov    BYTE PTR [rsp+0x3c],cl
+    1329:	84 c9                	test   cl,cl
+    132b:	74 31                	je     135e <trace_security_file_ioctl+0x135e>
+    132d:	0f b6 48 0d          	movzx  ecx,BYTE PTR [rax+0xd]
+    1331:	88 4c 24 3d          	mov    BYTE PTR [rsp+0x3d],cl
+    1335:	84 c9                	test   cl,cl
+    1337:	74 25                	je     135e <trace_security_file_ioctl+0x135e>
+    1339:	0f b6 40 0e          	movzx  eax,BYTE PTR [rax+0xe]
+    133d:	88 44 24 3e          	mov    BYTE PTR [rsp+0x3e],al
+    1341:	84 c0                	test   al,al
+    1343:	74 19                	je     135e <trace_security_file_ioctl+0x135e>
+    1345:	c6 44 24 3f 00       	mov    BYTE PTR [rsp+0x3f],0x0
+    134a:	eb 12                	jmp    135e <trace_security_file_ioctl+0x135e>
+    134c:	48 c7 44 24 38 00 00 	mov    QWORD PTR [rsp+0x38],0x0
+    1353:	00 00 
+    1355:	48 c7 44 24 30 00 00 	mov    QWORD PTR [rsp+0x30],0x0
+    135c:	00 00 
+    135e:	48 c7 84 24 20 01 00 	mov    QWORD PTR [rsp+0x120],0x0
+    1365:	00 00 00 00 00 
+    136a:	48 c7 84 24 18 01 00 	mov    QWORD PTR [rsp+0x118],0x0
+    1371:	00 00 00 00 00 
+    1376:	48 c7 84 24 10 01 00 	mov    QWORD PTR [rsp+0x110],0x0
+    137d:	00 00 00 00 00 
+    1382:	48 c7 84 24 08 01 00 	mov    QWORD PTR [rsp+0x108],0x0
+    1389:	00 00 00 00 00 
+    138e:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # 1395 <trace_security_file_ioctl+0x1395>
+			1391: R_X86_64_REX_GOTPCRELX	bpf_attach_map-0x4
+    1395:	48 8d 5c 24 48       	lea    rbx,[rsp+0x48]
+    139a:	48 89 de             	mov    rsi,rbx
+    139d:	e8 00 00 00 00       	call   13a2 <trace_security_file_ioctl+0x13a2>
+			139e: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+    13a2:	48 85 c0             	test   rax,rax
+    13a5:	74 08                	je     13af <trace_security_file_ioctl+0x13af>
+    13a7:	48 89 84 24 f8 00 00 	mov    QWORD PTR [rsp+0xf8],rax
+    13ae:	00 
+    13af:	45 0f b7 be 8a 7d 00 	movzx  r15d,WORD PTR [r14+0x7d8a]
+    13b6:	00 
+    13b7:	49 81 ff ff 7c 00 00 	cmp    r15,0x7cff
+    13be:	0f 87 7b 01 00 00    	ja     153f <trace_security_file_ioctl+0x153f>
+    13c4:	43 c6 84 3e 89 00 00 	mov    BYTE PTR [r14+r15*1+0x89],0x0
+    13cb:	00 00 
+    13cd:	41 81 ff fb 7c 00 00 	cmp    r15d,0x7cfb
+    13d4:	76 18                	jbe    13ee <trace_security_file_ioctl+0x13ee>
+    13d6:	45 0f b7 be 8a 7d 00 	movzx  r15d,WORD PTR [r14+0x7d8a]
+    13dd:	00 
+    13de:	41 0f b7 c7          	movzx  eax,r15w
+    13e2:	3d ff 7c 00 00       	cmp    eax,0x7cff
+    13e7:	76 5f                	jbe    1448 <trace_security_file_ioctl+0x1448>
+    13e9:	e9 51 01 00 00       	jmp    153f <trace_security_file_ioctl+0x153f>
+    13ee:	4b 8d 3c 2f          	lea    rdi,[r15+r13*1]
+    13f2:	48 81 c7 8a 00 00 00 	add    rdi,0x8a
+    13f9:	48 8d 44 24 4c       	lea    rax,[rsp+0x4c]
+    13fe:	48 85 c0             	test   rax,rax
+    1401:	79 0f                	jns    1412 <trace_security_file_ioctl+0x1412>
+    1403:	48 85 c0             	test   rax,rax
+    1406:	0f 89 a1 00 00 00    	jns    14ad <trace_security_file_ioctl+0x14ad>
+    140c:	8b 00                	mov    eax,DWORD PTR [rax]
+    140e:	89 07                	mov    DWORD PTR [rdi],eax
+    1410:	eb 14                	jmp    1426 <trace_security_file_ioctl+0x1426>
+    1412:	48 8d 54 24 4c       	lea    rdx,[rsp+0x4c]
+    1417:	be 04 00 00 00       	mov    esi,0x4
+    141c:	e8 00 00 00 00       	call   1421 <trace_security_file_ioctl+0x1421>
+			141d: R_X86_64_PLT32	bpf_probe_read_user-0x4
+    1421:	48 85 c0             	test   rax,rax
+    1424:	78 b0                	js     13d6 <trace_security_file_ioctl+0x13d6>
+    1426:	41 83 c7 05          	add    r15d,0x5
+    142a:	66 45 89 be 8a 7d 00 	mov    WORD PTR [r14+0x7d8a],r15w
+    1431:	00 
+    1432:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+    1439:	41 0f b7 c7          	movzx  eax,r15w
+    143d:	3d ff 7c 00 00       	cmp    eax,0x7cff
+    1442:	0f 87 f7 00 00 00    	ja     153f <trace_security_file_ioctl+0x153f>
+    1448:	41 c6 84 06 89 00 00 	mov    BYTE PTR [r14+rax*1+0x89],0x1
+    144f:	00 01 
+    1451:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+    1458:	00 
+    1459:	66 41 89 86 8e 7d 00 	mov    WORD PTR [r14+0x7d8e],ax
+    1460:	00 
+    1461:	48 3d fb 6c 00 00    	cmp    rax,0x6cfb
+    1467:	0f 87 d2 00 00 00    	ja     153f <trace_security_file_ioctl+0x153f>
+    146d:	4a 8d 3c 28          	lea    rdi,[rax+r13*1]
+    1471:	48 81 c7 8e 00 00 00 	add    rdi,0x8e
+    1478:	48 8d 44 24 30       	lea    rax,[rsp+0x30]
+    147d:	48 85 c0             	test   rax,rax
+    1480:	79 36                	jns    14b8 <trace_security_file_ioctl+0x14b8>
+    1482:	48 8d 4c 24 30       	lea    rcx,[rsp+0x30]
+    1487:	48 85 c9             	test   rcx,rcx
+    148a:	79 44                	jns    14d0 <trace_security_file_ioctl+0x14d0>
+    148c:	31 d2                	xor    edx,edx
+    148e:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    1495:	74 64                	je     14fb <trace_security_file_ioctl+0x14fb>
+    1497:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    149b:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    149f:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    14a3:	48 89 c2             	mov    rdx,rax
+    14a6:	40 84 f6             	test   sil,sil
+    14a9:	75 e3                	jne    148e <trace_security_file_ioctl+0x148e>
+    14ab:	eb 1a                	jmp    14c7 <trace_security_file_ioctl+0x14c7>
+    14ad:	c7 07 00 00 00 00    	mov    DWORD PTR [rdi],0x0
+    14b3:	e9 1e ff ff ff       	jmp    13d6 <trace_security_file_ioctl+0x13d6>
+    14b8:	48 8d 54 24 30       	lea    rdx,[rsp+0x30]
+    14bd:	be 00 10 00 00       	mov    esi,0x1000
+    14c2:	e8 00 00 00 00       	call   14c7 <trace_security_file_ioctl+0x14c7>
+			14c3: R_X86_64_PLT32	bpf_probe_read_user_str-0x4
+    14c7:	48 89 c1             	mov    rcx,rax
+    14ca:	85 c0                	test   eax,eax
+    14cc:	7f 3e                	jg     150c <trace_security_file_ioctl+0x150c>
+    14ce:	eb 6f                	jmp    153f <trace_security_file_ioctl+0x153f>
+    14d0:	ba 00 10 00 00       	mov    edx,0x1000
+    14d5:	31 f6                	xor    esi,esi
+    14d7:	e8 00 00 00 00       	call   14dc <trace_security_file_ioctl+0x14dc>
+			14d8: R_X86_64_PLT32	memset-0x4
+    14dc:	eb 61                	jmp    153f <trace_security_file_ioctl+0x153f>
+    14de:	c6 84 24 df 00 00 00 	mov    BYTE PTR [rsp+0xdf],0x0
+    14e5:	00 
+    14e6:	48 83 c6 50          	add    rsi,0x50
+    14ea:	48 85 f6             	test   rsi,rsi
+    14ed:	0f 89 21 fd ff ff    	jns    1214 <trace_security_file_ioctl+0x1214>
+    14f3:	48 8b 16             	mov    rdx,QWORD PTR [rsi]
+    14f6:	e9 1b fd ff ff       	jmp    1216 <trace_security_file_ioctl+0x1216>
+    14fb:	c6                   	.byte 0xc6
+    14fc:	87 ff                	xchg   edi,edi
+    14fe:	0f                   	.byte 0xf
+	...

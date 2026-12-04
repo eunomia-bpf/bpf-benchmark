@@ -1,0 +1,27 @@
+393649: (56) if w3 != 0x4 goto pc+5   ; R3=6
+393655: (56) if w3 != 0x4 goto pc+140         ; R3=6
+393796: (61) r3 = *(u32 *)(r10 -208)          ; R3=6 R10=fp0 fp-208=mmmm6
+393797: (54) w3 &= 255                ; R3=6
+393798: (56) if w3 != 0x0 goto pc+29          ; R3=6
+393828: (79) r3 = *(u64 *)(r10 -264)          ; R3=107 R10=fp0 fp-264=107
+393829: (0f) r3 += r0                 ; R0=map_value(map=event_data_map,ks=4,vs=32536,off=28041) R3=map_value(map=event_data_map,ks=4,vs=32536,off=28148)
+393830: (73) *(u8 *)(r3 +0) = r2      ; R2=scalar(id=1652,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=map_value(map=event_data_map,ks=4,vs=32536,off=28148)
+393831: (61) r0 = *(u32 *)(r10 -208)          ; R0=6 R10=fp0 fp-208=mmmm6
+393832: (54) w0 &= 255                ; R0=6
+393833: (56) if w0 != 0x4 goto pc+9   ; R0=6
+393843: (79) r0 = *(u64 *)(r10 -264)          ; R0=107 R10=fp0 fp-264=107
+393844: (07) r0 += 1                  ; R0=108
+393845: (57) r2 &= 255                ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+393846: (7b) *(u64 *)(r10 -264) = r0          ; R0=108 R10=fp0 fp-264=108
+393847: (55) if r2 != 0x0 goto pc+1 393849: R0=108 R1=0xffff0fffffffffff R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=map_value(map=event_data_map,ks=4,vs=32536,off=28148) R4=5 R5=0xfffff0ffffffffff R6=0x60999999996600 R7=0x60999999996600 R8=0x9999999106906 R9=map_value(map=event_data_map,ks=4,vs=32536,off=27900) R10=fp0 fp-16=0??????? fp-24=map_value(map=event_data_map,ks=4,vs=32536) fp-32=map_value(map=event_data_map,ks=4,vs=32536) fp-40=scalar(id=1339,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-48=scalar() fp-56=scalar() fp-64=scalar() fp-72=scalar() fp-80=scalar() fp-88=scalar() fp-96=scalar() fp-104=map_value(map=task_info_map,ks=4,vs=200) fp-112=0 fp-120=map_value(map=config_map,ks=4,vs=272) fp-128=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) fp-136=map_value(map=proc_info_map,ks=4,vs=368) fp-144=ctx() fp-152=scalar() fp-160=scalar() fp-168=scalar() fp-176=scalar() fp-184=scalar() fp-192=scalar() fp-200=scalar() fp-208=mmmm6 fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=28041) fp-224=0x9999999106906 fp-232=scalar() fp-240=mmmm6 fp-248=mmmm0 fp-256=0x60999999996600 fp-264=108 fp-272=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) fp-280=map_value(map=event_data_map,ks=4,vs=32536) fp-288=map_value(map=event_data_map,ks=4,vs=32536) fp-296=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) fp-304=scalar(smin=smin32=0,smax=umax=smax32=umax32=31996,var_off=(0x0; 0x7fff)) fp-312=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-320=mmmm6 fp-328=scalar(smin=0,smax=umax=0x7fffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0; 0x7fffffffffffff00)) fp-336=ctx() fp-344=scalar(id=1339,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-352=mmmm0 fp-360=mmmm0 fp-368=scalar(id=1339,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-376=scalar(smin=umin=umin32=37,smax=umax=0x7fffffffffffff25,smin32=0x80000025,smax32=0x7fffff25,umax32=0xffffff25,var_off=(0x25; 0x7fffffffffffff00)) fp-384=mmmm6 fp-392=????0 fp-400=scalar(smin=umin=smin32=umin32=31997,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+393849: (79) r2 = *(u64 *)(r10 -264)          ; R2=108 R10=fp0 fp-264=108
+393850: (55) if r2 != 0xfff goto pc-217       ; R2=108
+393634: (18) r2 = 0xffff8dc58553ad30          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232)
+393636: (79) r3 = *(u64 *)(r10 -264)          ; R3=108 R10=fp0 fp-264=108
+393637: (0f) r2 += r3                 ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=232,off=108) R3=108
+393638: (71) r2 = *(u8 *)(r2 +124)
+invalid access to map value, value_size=232 off=232 size=1
+R2 min value is outside of the allowed memory range
+verification time 568229 usec
+stack depth 416
+processed 33665 insns (limit 16777216) max_states_per_insn 7 total_states 3062 peak_states 2942 mark_read 0

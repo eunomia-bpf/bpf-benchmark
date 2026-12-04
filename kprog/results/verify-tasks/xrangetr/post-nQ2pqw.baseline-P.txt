@@ -1,0 +1,61 @@
+/workspaces/kprog-raw/xrangetr/current/x86_kvm_corpus_20261201_143829_608812-post-nQ2pqw/trusted_x86.proof.o
+    11d5:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+    11dc:	00 
+    11dd:	0f b7 c0             	movzx  eax,ax
+    11e0:	3d ff 7c 00 00       	cmp    eax,0x7cff
+    11e5:	0f 87 e9 00 00 00    	ja     12d4 <trace_tracepoint_probe_register_prio_may_exist+0x12d4>
+    11eb:	41 c6 84 06 89 00 00 	mov    BYTE PTR [r14+rax*1+0x89],0x4
+    11f2:	00 04 
+    11f4:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+    11fb:	00 
+    11fc:	66 41 89 86 94 7d 00 	mov    WORD PTR [r14+0x7d94],ax
+    1203:	00 
+    1204:	48 3d fb 6c 00 00    	cmp    rax,0x6cfb
+    120a:	0f 87 c4 00 00 00    	ja     12d4 <trace_tracepoint_probe_register_prio_may_exist+0x12d4>
+    1210:	48 8d 3c 28          	lea    rdi,[rax+rbp*1]
+    1214:	48 81 c7 8e 00 00 00 	add    rdi,0x8e
+    121b:	48 8d 84 24 d0 00 00 	lea    rax,[rsp+0xd0]
+    1222:	00 
+    1223:	48 85 c0             	test   rax,rax
+    1226:	79 2e                	jns    1256 <trace_tracepoint_probe_register_prio_may_exist+0x1256>
+    1228:	48 8d 8c 24 d0 00 00 	lea    rcx,[rsp+0xd0]
+    122f:	00 
+    1230:	48 85 c9             	test   rcx,rcx
+    1233:	79 6f                	jns    12a4 <trace_tracepoint_probe_register_prio_may_exist+0x12a4>
+    1235:	31 d2                	xor    edx,edx
+    1237:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    123e:	74 72                	je     12b2 <trace_tracepoint_probe_register_prio_may_exist+0x12b2>
+    1240:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    1244:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    1248:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    124c:	48 89 c2             	mov    rdx,rax
+    124f:	40 84 f6             	test   sil,sil
+    1252:	75 e3                	jne    1237 <trace_tracepoint_probe_register_prio_may_exist+0x1237>
+    1254:	eb 12                	jmp    1268 <trace_tracepoint_probe_register_prio_may_exist+0x1268>
+    1256:	48 8d 94 24 d0 00 00 	lea    rdx,[rsp+0xd0]
+    125d:	00 
+    125e:	be 00 10 00 00       	mov    esi,0x1000
+    1263:	e8 00 00 00 00       	call   1268 <trace_tracepoint_probe_register_prio_may_exist+0x1268>
+    1268:	48 89 c1             	mov    rcx,rax
+    126b:	85 c0                	test   eax,eax
+    126d:	7e 65                	jle    12d4 <trace_tracepoint_probe_register_prio_may_exist+0x12d4>
+    126f:	41 0f b7 96 8a 7d 00 	movzx  edx,WORD PTR [r14+0x7d8a]
+    1276:	00 
+    1277:	48 81 fa fb 6c 00 00 	cmp    rdx,0x6cfb
+    127e:	77 54                	ja     12d4 <trace_tracepoint_probe_register_prio_may_exist+0x12d4>
+    1280:	42 89 84 32 8a 00 00 	mov    DWORD PTR [rdx+r14*1+0x8a],eax
+    1287:	00 
+    1288:	66 41 03 8e 8a 7d 00 	add    cx,WORD PTR [r14+0x7d8a]
+    128f:	00 
+    1290:	83 c1 05             	add    ecx,0x5
+    1293:	66 41 89 8e 8a 7d 00 	mov    WORD PTR [r14+0x7d8a],cx
+    129a:	00 
+    129b:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+    12a2:	eb 30                	jmp    12d4 <trace_tracepoint_probe_register_prio_may_exist+0x12d4>
+    12a4:	ba 00 10 00 00       	mov    edx,0x1000
+    12a9:	31 f6                	xor    esi,esi
+    12ab:	e8 00 00 00 00       	call   12b0 <trace_tracepoint_probe_register_prio_may_exist+0x12b0>
+    12b0:	eb 22                	jmp    12d4 <trace_tracepoint_probe_register_prio_may_exist+0x12d4>
+    12b2:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+    12b9:	b9 00 10 00 00       	mov    ecx,0x1000
+    12be:	b8 00 10 00 00       	mov    eax,0x1000

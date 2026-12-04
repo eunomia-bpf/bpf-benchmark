@@ -1,0 +1,71 @@
+/workspaces/kprog-raw/xrangetr/current/x86_kvm_corpus_20261201_143829_608812-post-6ZvgvX/trusted_x86.proof.o
+     d84:	31 f6                	xor    esi,esi
+     d86:	e8 00 00 00 00       	call   d8b <tracepoint__cgroup__cgroup_attach_task+0xd8b>
+     d8b:	41 0f b7 b6 8a 7d 00 	movzx  esi,WORD PTR [r14+0x7d8a]
+     d92:	00 
+     d93:	0f b7 c6             	movzx  eax,si
+     d96:	3d ff 7c 00 00       	cmp    eax,0x7cff
+     d9b:	0f 87 17 01 00 00    	ja     eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+     da1:	41 c6 84 06 89 00 00 	mov    BYTE PTR [r14+rax*1+0x89],0x1
+     da8:	00 01 
+     daa:	41 0f b7 86 8a 7d 00 	movzx  eax,WORD PTR [r14+0x7d8a]
+     db1:	00 
+     db2:	66 41 89 86 8e 7d 00 	mov    WORD PTR [r14+0x7d8e],ax
+     db9:	00 
+     dba:	48 3d fb 6c 00 00    	cmp    rax,0x6cfb
+     dc0:	0f 87 f2 00 00 00    	ja     eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+     dc6:	4a 8d 3c 28          	lea    rdi,[rax+r13*1]
+     dca:	48 81 c7 8e 00 00 00 	add    rdi,0x8e
+     dd1:	48 8d 44 24 40       	lea    rax,[rsp+0x40]
+     dd6:	48 85 c0             	test   rax,rax
+     dd9:	79 2f                	jns    e0a <tracepoint__cgroup__cgroup_attach_task+0xe0a>
+     ddb:	48 8d 4c 24 40       	lea    rcx,[rsp+0x40]
+     de0:	48 85 c9             	test   rcx,rcx
+     de3:	79 78                	jns    e5d <tracepoint__cgroup__cgroup_attach_task+0xe5d>
+     de5:	31 d2                	xor    edx,edx
+     de7:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+     dee:	0f 84 a2 00 00 00    	je     e96 <tracepoint__cgroup__cgroup_attach_task+0xe96>
+     df4:	48 8d 42 01          	lea    rax,[rdx+0x1]
+     df8:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+     dfc:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+     e00:	48 89 c2             	mov    rdx,rax
+     e03:	40 84 f6             	test   sil,sil
+     e06:	75 df                	jne    de7 <tracepoint__cgroup__cgroup_attach_task+0xde7>
+     e08:	eb 0f                	jmp    e19 <tracepoint__cgroup__cgroup_attach_task+0xe19>
+     e0a:	48 8d 54 24 40       	lea    rdx,[rsp+0x40]
+     e0f:	be 00 10 00 00       	mov    esi,0x1000
+     e14:	e8 00 00 00 00       	call   e19 <tracepoint__cgroup__cgroup_attach_task+0xe19>
+     e19:	48 89 c1             	mov    rcx,rax
+     e1c:	85 c0                	test   eax,eax
+     e1e:	0f 8e 94 00 00 00    	jle    eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+     e24:	41 0f b7 96 8a 7d 00 	movzx  edx,WORD PTR [r14+0x7d8a]
+     e2b:	00 
+     e2c:	48 81 fa fb 6c 00 00 	cmp    rdx,0x6cfb
+     e33:	0f 87 7f 00 00 00    	ja     eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+     e39:	42 89 84 32 8a 00 00 	mov    DWORD PTR [rdx+r14*1+0x8a],eax
+     e40:	00 
+     e41:	66 41 03 8e 8a 7d 00 	add    cx,WORD PTR [r14+0x7d8a]
+     e48:	00 
+     e49:	83 c1 05             	add    ecx,0x5
+     e4c:	66 41 89 8e 8a 7d 00 	mov    WORD PTR [r14+0x7d8a],cx
+     e53:	00 
+     e54:	41 fe 86 88 00 00 00 	inc    BYTE PTR [r14+0x88]
+     e5b:	eb 5b                	jmp    eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+     e5d:	ba 00 10 00 00       	mov    edx,0x1000
+     e62:	31 f6                	xor    esi,esi
+     e64:	e8 00 00 00 00       	call   e69 <tracepoint__cgroup__cgroup_attach_task+0xe69>
+     e69:	eb 4d                	jmp    eb8 <tracepoint__cgroup__cgroup_attach_task+0xeb8>
+     e6b:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+     e72:	b9 00 10 00 00       	mov    ecx,0x1000
+     e77:	b8 00 10 00 00       	mov    eax,0x1000
+     e7c:	41 0f b7 b6 8a 7d 00 	movzx  esi,WORD PTR [r14+0x7d8a]
+     e83:	00 
+     e84:	48 81 fe fb 6c 00 00 	cmp    rsi,0x6cfb
+     e8b:	0f 86 94 fe ff ff    	jbe    d25 <tracepoint__cgroup__cgroup_attach_task+0xd25>
+     e91:	e9 fd fe ff ff       	jmp    d93 <tracepoint__cgroup__cgroup_attach_task+0xd93>
+     e96:	c6 87 ff 0f 00 00 00 	mov    BYTE PTR [rdi+0xfff],0x0
+     e9d:	b9 00 10 00 00       	mov    ecx,0x1000
+     ea2:	b8 00 10 00 00       	mov    eax,0x1000
+     ea7:	41 0f b7 96 8a 7d 00 	movzx  edx,WORD PTR [r14+0x7d8a]
+     eae:	00 
+     eaf:	48 81 fa fb 6c 00 00 	cmp    rdx,0x6cfb
