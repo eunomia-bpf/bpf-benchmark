@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetStackBaseBackedge
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetIterationResources
 
 open Arm64Producer
