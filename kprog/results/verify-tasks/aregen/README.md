@@ -9,3 +9,12 @@ The old and new frontend pipelines produce identical frontend bitcode for post-7
 Named Tetragon requests: 8/8 generated, 0 accepted, 8 refused, 0 generation errors, 0 pending. Baseline at 06578a7a1207397185d43eee80da6017b4dc69fd has 8 generation errors. The older B refusals remain with their objects and commits. All changed named B are compared with bsame.py and pass through vindex claim/add. Equivalent B/context pairs reuse the existing verdict without another load. Counts cover these eight requests; the coordinator census owns application totals. Verification source: cab3b0c38fec7666242d24a734dd196fc426e71e; each guest archive records binary hashes, kernel identity and archive members.
 
 Raw data, processes and scripts: /workspaces/kprog-raw/aregen/. The original arefresh jobs are left running. No performance run occurred. programs.tsv, counts.tsv, vlog.tsv and evidence.tar.gz preserve the snapshot.
+
+
+## Generation regression closeout
+
+Snapshot 2026-12-04T14:38:35.844931+00:00. Candidate cab3b0c38fec7666242d24a734dd196fc426e71e. Landed as ab347fe6ef5aeeb717bc5da74f5fcaffb51b10bb.
+
+The arefresh generation-error cohort contains sixteen Tetragon requests at 06578a7a1207397185d43eee80da6017b4dc69fd. The earlier eight retain their generated objects and indexed refusals. This continuation generates only the remaining eight plus the task-specified Tracee request post-HH7346. Counts by application: tetragon {'refused': 16}; tracee {'accepted': 1}. programs.tsv records each object, comparison and verdict. Verification source: cab3b0c38fec7666242d24a734dd196fc426e71e.
+
+The post-HH7346 comparison is `same af9c5f0b7dc3fd7bc3fc6a3b67345747f3fc58808cc73a55de7f96b3762eb809` and its status is accepted, using retained-index. The identical B keeps its accepted verdict without another load. Each other generated B is compared with its retained B and uses the shared claim/add protocol before a first load. New run logs, manifests, contexts and identities are retained in /workspaces/kprog-raw/aregen2/ and evidence-aregen2.tar.gz. Historical replay records in the earlier section remain as recorded; this closeout uses the coordinator's generation-regression landing criterion from the aregen2 task.
