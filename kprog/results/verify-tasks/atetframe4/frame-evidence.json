@@ -1,0 +1,592 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "frame_bytes": 664,
+    "deepest_slots": [
+      {
+        "pre_id": 512,
+        "post_id": 80,
+        "offset": -664,
+        "size": 4,
+        "kind": "spill-slot",
+        "refs": [
+          {
+            "machine": "STW32 killed $w7, %stack.512, 0",
+            "origin": [],
+            "context": [
+              "STD killed $r7, %stack.1, 0, debug-location !406101 :: (volatile store (s64) into %ir.1, !tbaa !386243)",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.506, 0",
+              "$w8 = LDW32 %stack.499, 0",
+              "$w7 = LDW32 %stack.500, 0",
+              "STW32 killed $w7, %stack.512, 0",
+              "$w7 = LDW32 %stack.502, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w7, %stack.512, 0",
+            "origin": [],
+            "context": [
+              "",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.506, 0",
+              "$w8 = LDW32 %stack.499, 0",
+              "$w7 = LDW32 %stack.500, 0",
+              "STW32 killed $w7, %stack.512, 0",
+              "$w7 = LDW32 %stack.502, 0"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.512, 0, debug-location !406101",
+            "origin": [
+              {
+                "line": 20125,
+                "pc": "0x16d0",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "liveins: $r6, $w0, $w1, $w2, $w3, $w4, $w5",
+              "",
+              "$r7 = LDD %stack.1, 0, debug-location !406101 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !386243)",
+              "$r7 = AND_ri killed $r7, -15728641, debug-location !406101",
+              "STD killed $r7, %stack.1, 0, debug-location !406101 :: (volatile store (s64) into %ir.1, !tbaa !386243)",
+              "$w7 = LDW32 %stack.512, 0, debug-location !406101",
+              "JNE_ri_32 killed $w7, 0, %bb.39731, debug-location !406101"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.512, 0, debug-location !406101",
+            "origin": [
+              {
+                "line": 20125,
+                "pc": "0x16d0",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "bb.39730..preheader872587.6:",
+              "successors: %bb.39731(0x40000000), %bb.39732(0x40000000)",
+              "liveins: $r6, $w0, $w1, $w2, $w3, $w4, $w5",
+              "",
+              "$w7 = LDW32 %stack.512, 0, debug-location !406101",
+              "JEQ_ri_32 killed $w7, 0, %bb.39732, debug-location !406101"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w7, %stack.512, 0",
+            "origin": [],
+            "context": [
+              "STD killed $r7, %stack.1, 0, debug-location !406117 :: (volatile store (s64) into %ir.1, !tbaa !386243)",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.506, 0",
+              "$w8 = LDW32 %stack.499, 0",
+              "$w7 = LDW32 %stack.500, 0",
+              "STW32 killed $w7, %stack.512, 0",
+              "$w7 = LDW32 %stack.502, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w7, %stack.512, 0",
+            "origin": [],
+            "context": [
+              "",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.506, 0",
+              "$w8 = LDW32 %stack.499, 0",
+              "$w7 = LDW32 %stack.500, 0",
+              "STW32 killed $w7, %stack.512, 0",
+              "$w7 = LDW32 %stack.502, 0"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.512, 0, debug-location !406117",
+            "origin": [
+              {
+                "line": 20196,
+                "pc": "0x16e4",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "liveins: $w0, $w1, $w2, $w3, $w4, $w5, $w6",
+              "",
+              "$r7 = LDD %stack.1, 0, debug-location !406117 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !386243)",
+              "$r7 = AND_ri killed $r7, -15728641, debug-location !406117",
+              "STD killed $r7, %stack.1, 0, debug-location !406117 :: (volatile store (s64) into %ir.1, !tbaa !386243)",
+              "$w7 = LDW32 %stack.512, 0, debug-location !406117",
+              "JNE_ri_32 killed $w7, 0, %bb.40101, debug-location !406117"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.512, 0, debug-location !406117",
+            "origin": [
+              {
+                "line": 20196,
+                "pc": "0x16e4",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "bb.40100..preheader872584.6:",
+              "successors: %bb.40101(0x40000000), %bb.40102(0x40000000)",
+              "liveins: $w0, $w1, $w2, $w3, $w4, $w5, $w6",
+              "",
+              "$w7 = LDW32 %stack.512, 0, debug-location !406117",
+              "JEQ_ri_32 killed $w7, 0, %bb.40102, debug-location !406117"
+            ]
+          }
+        ]
+      }
+    ],
+    "deepest_B_accesses": [
+      {
+        "B": 215105,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 20125,
+        "origin": {
+          "pc": "0x16d0",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 215142,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20125,
+        "origin": {
+          "pc": "0x16d0",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 215440,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 20196,
+        "origin": {
+          "pc": "0x16e4",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 215475,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20196,
+        "origin": {
+          "pc": "0x16e4",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 220301,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 1422,
+        "origin": {
+          "pc": "0x10c",
+          "native": "b.eq a8 <generic_retkprobe_filter_arg+0xa8>",
+          "C": "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)"
+        }
+      },
+      {
+        "B": 220338,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20125,
+        "origin": {
+          "pc": "0x16d0",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 220471,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 20125,
+        "origin": {
+          "pc": "0x16d0",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 220506,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20196,
+        "origin": {
+          "pc": "0x16e4",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      }
+    ],
+    "reaching_values": [
+      {
+        "request": "post-JJoagQ",
+        "source_slot": 500,
+        "target_block": 39725,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      },
+      {
+        "request": "post-JJoagQ",
+        "source_slot": 500,
+        "target_block": 39726,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      },
+      {
+        "request": "post-JJoagQ",
+        "source_slot": 500,
+        "target_block": 40095,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      },
+      {
+        "request": "post-JJoagQ",
+        "source_slot": 500,
+        "target_block": 40096,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "frame_bytes": 664,
+    "deepest_slots": [
+      {
+        "pre_id": 517,
+        "post_id": 80,
+        "offset": -664,
+        "size": 4,
+        "kind": "spill-slot",
+        "refs": [
+          {
+            "machine": "STW32 killed $w7, %stack.517, 0",
+            "origin": [],
+            "context": [
+              "STD killed $r7, %stack.1, 0, debug-location !409839 :: (volatile store (s64) into %ir.1, !tbaa !389851)",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.511, 0",
+              "$w8 = LDW32 %stack.504, 0",
+              "$w7 = LDW32 %stack.505, 0",
+              "STW32 killed $w7, %stack.517, 0",
+              "$w7 = LDW32 %stack.507, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w7, %stack.517, 0",
+            "origin": [],
+            "context": [
+              "",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.511, 0",
+              "$w8 = LDW32 %stack.504, 0",
+              "$w7 = LDW32 %stack.505, 0",
+              "STW32 killed $w7, %stack.517, 0",
+              "$w7 = LDW32 %stack.507, 0"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.517, 0, debug-location !409839",
+            "origin": [
+              {
+                "line": 20450,
+                "pc": "0x1720",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "liveins: $r6, $w0, $w1, $w2, $w3, $w4, $w5",
+              "",
+              "$r7 = LDD %stack.1, 0, debug-location !409839 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !389851)",
+              "$r7 = AND_ri killed $r7, -15728641, debug-location !409839",
+              "STD killed $r7, %stack.1, 0, debug-location !409839 :: (volatile store (s64) into %ir.1, !tbaa !389851)",
+              "$w7 = LDW32 %stack.517, 0, debug-location !409839",
+              "JNE_ri_32 killed $w7, 0, %bb.39746, debug-location !409839"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.517, 0, debug-location !409839",
+            "origin": [
+              {
+                "line": 20450,
+                "pc": "0x1720",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "bb.39745..preheader878861.6:",
+              "successors: %bb.39746(0x40000000), %bb.39747(0x40000000)",
+              "liveins: $r6, $w0, $w1, $w2, $w3, $w4, $w5",
+              "",
+              "$w7 = LDW32 %stack.517, 0, debug-location !409839",
+              "JEQ_ri_32 killed $w7, 0, %bb.39747, debug-location !409839"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w7, %stack.517, 0",
+            "origin": [],
+            "context": [
+              "STD killed $r7, %stack.1, 0, debug-location !409855 :: (volatile store (s64) into %ir.1, !tbaa !389851)",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.511, 0",
+              "$w8 = LDW32 %stack.504, 0",
+              "$w7 = LDW32 %stack.505, 0",
+              "STW32 killed $w7, %stack.517, 0",
+              "$w7 = LDW32 %stack.507, 0"
+            ]
+          },
+          {
+            "machine": "STW32 killed $w7, %stack.517, 0",
+            "origin": [],
+            "context": [
+              "",
+              "$w7 = MOV_ri_32 0",
+              "STW32 killed $w7, %stack.511, 0",
+              "$w8 = LDW32 %stack.504, 0",
+              "$w7 = LDW32 %stack.505, 0",
+              "STW32 killed $w7, %stack.517, 0",
+              "$w7 = LDW32 %stack.507, 0"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.517, 0, debug-location !409855",
+            "origin": [
+              {
+                "line": 20521,
+                "pc": "0x1734",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "liveins: $w0, $w1, $w2, $w3, $w4, $w5, $w6",
+              "",
+              "$r7 = LDD %stack.1, 0, debug-location !409855 :: (volatile dereferenceable load (s64) from %ir.1, !tbaa !389851)",
+              "$r7 = AND_ri killed $r7, -15728641, debug-location !409855",
+              "STD killed $r7, %stack.1, 0, debug-location !409855 :: (volatile store (s64) into %ir.1, !tbaa !389851)",
+              "$w7 = LDW32 %stack.517, 0, debug-location !409855",
+              "JNE_ri_32 killed $w7, 0, %bb.40116, debug-location !409855"
+            ]
+          },
+          {
+            "machine": "$w7 = LDW32 %stack.517, 0, debug-location !409855",
+            "origin": [
+              {
+                "line": 20521,
+                "pc": "0x1734",
+                "native": "bl 0 <bpf_map_lookup_elem>",
+                "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+              }
+            ],
+            "context": [
+              "",
+              "bb.40115..preheader878858.6:",
+              "successors: %bb.40116(0x40000000), %bb.40117(0x40000000)",
+              "liveins: $w0, $w1, $w2, $w3, $w4, $w5, $w6",
+              "",
+              "$w7 = LDW32 %stack.517, 0, debug-location !409855",
+              "JEQ_ri_32 killed $w7, 0, %bb.40117, debug-location !409855"
+            ]
+          }
+        ]
+      }
+    ],
+    "deepest_B_accesses": [
+      {
+        "B": 215218,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 20450,
+        "origin": {
+          "pc": "0x1720",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 215255,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20450,
+        "origin": {
+          "pc": "0x1720",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 215553,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 20521,
+        "origin": {
+          "pc": "0x1734",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 215588,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20521,
+        "origin": {
+          "pc": "0x1734",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 220414,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 1422,
+        "origin": {
+          "pc": "0x10c",
+          "native": "b 128 <generic_kprobe_filter_arg+0x128>",
+          "C": "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M)"
+        }
+      },
+      {
+        "B": 220451,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20450,
+        "origin": {
+          "pc": "0x1720",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 220584,
+        "offset": -664,
+        "op": 99,
+        "dst": 10,
+        "src": 7,
+        "line": 20450,
+        "origin": {
+          "pc": "0x1720",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      },
+      {
+        "B": 220619,
+        "offset": -664,
+        "op": 97,
+        "dst": 7,
+        "src": 10,
+        "line": 20521,
+        "origin": {
+          "pc": "0x1734",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "C": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+        }
+      }
+    ],
+    "reaching_values": [
+      {
+        "request": "post-BZEDvA",
+        "source_slot": 505,
+        "target_block": 39740,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      },
+      {
+        "request": "post-BZEDvA",
+        "source_slot": 505,
+        "target_block": 39741,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      },
+      {
+        "request": "post-BZEDvA",
+        "source_slot": 505,
+        "target_block": 40110,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      },
+      {
+        "request": "post-BZEDvA",
+        "source_slot": 505,
+        "target_block": 40111,
+        "reaching_stores": 225,
+        "values": {
+          "1": 193,
+          "0": 32
+        }
+      }
+    ]
+  }
+]
