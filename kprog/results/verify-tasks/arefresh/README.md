@@ -1,6 +1,6 @@
 # Arm64 range and frame refresh
 
-Source commit: 06578a7a1207397185d43eee80da6017b4dc69fd. Verification-tool commit: 508fd438b146880fc4b7de0b44b8087745cb7257. Snapshot: 2026-12-04T13:38:45.937182+00:00.
+Source commit: 06578a7a1207397185d43eee80da6017b4dc69fd. Verification-tool commit: 508fd438b146880fc4b7de0b44b8087745cb7257. Snapshot: 2026-12-04T13:41:23.802657+00:00.
 
 The two cohorts contain 58 unique requests. 10 accepted requests retained their verdicts with zero generation and zero load. The remaining 48 requests are generated at the pinned source commit.
 

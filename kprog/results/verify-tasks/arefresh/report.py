@@ -38,7 +38,7 @@ for co in ['arange','aframe','union']:
   counts.append(dict(cohort=co,application=app,total=len(ks),before=before,after=after,pending=pending))
 tsv('counts.tsv',list(counts[0]),counts)
 (D/'vlog-summary.tsv').write_text('\n'.join(summaries)+'\n')
-for n in ['before.json','records.json','jobs.json','source-commit.txt','verify-commit.txt','requests.tsv','generate.sh','setup.py','driver.py','server.py','load.py','report.py','source-audit.json','finalize.py','retained-acceptances.tsv']:
+for n in ['before.json','records.json','jobs.json','source-commit.txt','verify-commit.txt','requests.tsv','generate.sh','setup.py','driver.py','server.py','load.py','report.py','source-audit.json','finalize.py','retained-acceptances.tsv','snapshot.py','finalize.pid']:
  if (R/n).exists():shutil.copyfile(R/n,D/n)
 with tarfile.open(D/'evidence.tar.gz','w:gz') as t:
  for i,log in enumerate(sorted(logs)):t.add(log,arcname=f'logs/{i:03d}-{log.name}',recursive=False)

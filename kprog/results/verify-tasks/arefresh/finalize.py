@@ -24,7 +24,7 @@ D=ROOT/'kprog/results/verify-tasks/arefresh';D.mkdir(parents=True,exist_ok=True)
 import shutil
 for p in (R/'receipt').iterdir():shutil.copyfile(p,D/p.name)
 (R/'final-message.txt').write_text('Record completed arm64 range and frame refresh\n')
-subprocess.run(['bash','/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh','arefresh-final',str(R/'final-message.txt'),'kprog/results/verify-tasks/arefresh'],cwd=ROOT,check=True,stdin=subprocess.DEVNULL)
+subprocess.run(['bash','/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh','arefresh-final',str(R/'final-message.txt'),*[str(p.relative_to(ROOT)) for p in sorted(D.iterdir()) if p.is_file()]],cwd=ROOT,check=True,stdin=subprocess.DEVNULL)
 (R/'finalize.done').write_text(subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True))
 p=Path('/proc/4136325/cmdline')
 if p.exists() and b'/arefresh/server.py' in p.read_bytes():os.kill(4136325,signal.SIGTERM)
