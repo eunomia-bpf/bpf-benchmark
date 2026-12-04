@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetByteWrite
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetTagWrite
 
 open Arm64ProgramEntryAllocation (world)
@@ -18,20 +20,36 @@ private structure Parts where
 
 private def parts : Parts := by
   run_tac do
-    let peel (term : Lean.Expr) (ctor : Lean.Name) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
+    let root ← Lean.Elab.Term.elabTerm (← `(handler.fn_body)) none
+    let target ← Lean.Elab.Term.elabTerm (← `((some Arm64Program._t'36 : Option CC.Ident))) none
+    let mut pending : Array (Lean.Expr × Option Lean.Expr) := #[(root,none)]
+    while !pending.isEmpty do
+      let (term, enclosing) := pending.back!
+      pending := pending.pop
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
-      unless actual.isAppOfArity ctor 2 do
-        throwError "original memset tag read-modify-write changed"
-      pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_77)) none) ``CC.Stmt.Ssequence
-    let loop ← peel root[0]! ``CC.Stmt.Sloop
-    let index ← peel loop[0]! ``CC.Stmt.Ssequence
-    let shift ← peel index[1]! ``CC.Stmt.Ssequence
-    let pointer ← peel shift[1]! ``CC.Stmt.Ssequence
-    let tail ← peel pointer[1]! ``CC.Stmt.Ssequence
-    let read ← peel tail[0]! ``CC.Stmt.Ssequence
-    Lean.Elab.Tactic.closeMainGoal `actual_memset_tag_rmw
-      (← Lean.Meta.mkAppM ``Parts.mk #[root[0]!,loop[0]!,pointer[1]!,read[0]!,read[1]!,tail[1]!])
+      let args := actual.getAppArgs
+      if actual.isAppOfArity ``CC.Stmt.Ssequence 2 then
+        let first ← Lean.Meta.withTransparency .all (Lean.Meta.whnf args[0]!)
+                if first.isAppOfArity ``CC.Stmt.Ssequence 2 then
+          let read ← Lean.Meta.withTransparency .all (Lean.Meta.whnf first.getAppArgs[0]!)
+          if read.isAppOfArity ``CC.Stmt.Sbuiltin 4 then
+            if ← Lean.Meta.withTransparency .all (Lean.Meta.isDefEq read.getAppArgs[0]! target) then
+              let some loop := enclosing | throwError "memset tag store has no enclosing loop"
+              let loopNode ← Lean.Meta.withTransparency .all (Lean.Meta.whnf loop)
+              Lean.Elab.Tactic.closeMainGoal `actual_memset_tag_rmw
+                (← Lean.Meta.mkAppM ``Parts.mk #[loop,loopNode.getAppArgs[0]!,term,
+                  first.getAppArgs[0]!,first.getAppArgs[1]!,args[1]!])
+              return
+        pending := pending.push (args[1]!,enclosing) |>.push (args[0]!,enclosing)
+      else if actual.isAppOfArity ``CC.Stmt.Sloop 2 then
+        pending := pending.push (args[1]!,some term) |>.push (args[0]!,some term)
+      else if actual.isAppOfArity ``CC.Stmt.Sifthenelse 3 then
+        pending := pending.push (args[2]!,enclosing) |>.push (args[1]!,enclosing)
+      else if actual.isAppOfArity ``CC.Stmt.Sswitch 2 then
+        pending := pending.push (args[1]!,enclosing)
+      else if actual.isAppOfArity ``CC.LStmts.LScons 3 then
+        pending := pending.push (args[2]!,enclosing) |>.push (args[1]!,enclosing)
+    throwError "original memset tag store not found"
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
@@ -57,7 +75,7 @@ private def storeArgs : List CC.Expr := by run_tac builtinArgs (← `(store))
 
 theorem source : statement = .Ssequence (.Ssequence load copy) store := rfl
 theorem loop_source : loop = .Sloop body .Sbreak := rfl
-private theorem load_source : load = .Sbuiltin (some Arm64Program._t'35) (.EF_vload .Mint64)
+private theorem load_source : load = .Sbuiltin (some Arm64Program._t'36) (.EF_vload .Mint64)
     [CC.tptr (CC.tvolatile CC.tulong)] loadArgs := rfl
 private theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint64)
     [CC.tptr (CC.tvolatile CC.tulong),CC.tvolatile CC.tulong] storeArgs := rfl
@@ -78,7 +96,7 @@ private theorem shift_data : ∀ tag : Fin 20,
     (CC.Integers.Int64.repr (CC.Integers.Int.unsigned (shift tag))).toNat = 8 * (tag.val % 8) := by decide +kernel
 
 def temps (le : CC.TempEnv) (word : BitVec 64) : CC.TempEnv :=
-  (le.set Arm64Program._t'35 (.Vlong word)).set Arm64Program.___tv__1 (.Vlong word)
+  (le.set Arm64Program._t'36 (.Vlong word)).set Arm64Program.___tv__1 (.Vlong word)
 
 private theorem load_arguments (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (tags : CC.Block) (tag : Fin 20)
     (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag)))) :
@@ -126,7 +144,7 @@ theorem read_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
     (observed : CC.Mem.load .Mint64 m tags (offset tag) = some (.Vlong word)) :
     CC.Step2 world (.State handler load k e le m) CC.E0
-      (.State handler .Sskip k e (le.set Arm64Program._t'35 (.Vlong word)) m) := by
+      (.State handler .Sskip k e (le.set Arm64Program._t'36 (.Vlong word)) m) := by
   rw [load_source]
   apply CC.Step.builtin (vargs := [.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))]) (vres := .Vlong word)
   · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ (load_arguments e le m tags tag pointer)
@@ -183,7 +201,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   have read := read_step e le m readCont tags tag word pointer observed
   have middle : InternalRun world 3
-      (.State handler .Sskip readCont e (le.set Arm64Program._t'35 (.Vlong word)) m)
+      (.State handler .Sskip readCont e (le.set Arm64Program._t'36 (.Vlong word)) m)
       (.State handler store k e (temps le word) m) := by
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step (mid := .State handler .Sskip (.Kseq store k) e (temps le word) m)
@@ -195,7 +213,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (by simpa +decide only [temps,CC.PTree.gso] using bits)
     (by simp only [temps,CC.PTree.gss]) stored
   have oneRead : CC.Star (CC.Step2 world) (.State handler load readCont e le m) CC.E0
-      (.State handler .Sskip readCont e (le.set Arm64Program._t'35 (.Vlong word)) m) :=
+      (.State handler .Sskip readCont e (le.set Arm64Program._t'36 (.Vlong word)) m) :=
     .step _ _ _ _ _ _ read (.refl _) rfl
   have oneWrite : CC.Star (CC.Step2 world) (.State handler store k e (temps le word) m) CC.E0
       (.State handler .Sskip k e (temps le word) after) := .step _ _ _ _ _ _ last (.refl _) rfl
