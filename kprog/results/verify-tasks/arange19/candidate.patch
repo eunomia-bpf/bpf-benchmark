@@ -1,0 +1,43 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index b939c039bc..dc9634ee5b 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -51,6 +51,9 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+      * bound still selects the exact prefix before any byte is read or written. */
+     bpf_for(next, 0, 4095) {
+         __u32 cursor = (__u32)next;
++        asm volatile("" : "+r"(cursor));
++        /* Every native position is in this iterator extent. */
++        cursor &= 4095U;
+         if (cursor >= limit) break;
+         index = cursor;
+         __u64 address = source + index;
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index f3ae18bb91..90b9724dd8 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2093,6 +2093,15 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+     # Native compilers also increment the counter after the store. Retain
+     # that first-zero/count contract with the same recovered byte reads.
+     fixed = insns[index - 1:index + 7] if index else []
++    copy_padding = padding
++    if index >= 2:
++        init, between = insns[index - 2:index]
++        if (init.mnemonic == between.mnemonic == 'mov'
++                and len(between.operands) == 2
++                and isa.reg_const(between.operands[0]) != isa.reg_const(insns[index].operands[0])
++                and between.addr not in incoming):
++            fixed = [init, *insns[index:index + 7]]
++            copy_padding = padding | {between.addr}
+     if ([i.mnemonic for i in fixed] ==
+             ['mov', 'cmp', 'b.eq', 'ldrb', 'strb', 'add', 'tst', 'b.ne']
+             and [len(i.operands) for i in fixed] == [2, 2, 1, 2, 2, 3, 2, 1]):
+@@ -2114,7 +2123,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                 and back.addr + 4 in all_addrs
+                 and headlen_incoming.get(compare.addr) == {back.addr}
+                 and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
+-                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
++                and all(all(pc in copy_padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
+                 and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
+                         {isa.reg_const(counter), isa.reg_const(byte)} for i in (load, store))):
+             source, destination = (isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0])

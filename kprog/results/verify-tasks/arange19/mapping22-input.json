@@ -1,0 +1,58 @@
+{
+  "request": "post-DtnFwf",
+  "previous_B": 28307,
+  "native_pc": "0x27c4",
+  "generated_line": 27982,
+  "source": [
+    "arm64_l_27c4:",
+    "    {",
+    "        int __a64_copy_handled;",
+    "        __u64 __a64_copy_result;",
+    "        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, ARM64_X15, ARM64_X14, ARM64_X8);",
+    "        if (__a64_copy_handled) {",
+    "            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;",
+    "            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;",
+    "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_count, ARM64_WIDTH_64);",
+    "            if (__a64_copy_count) {",
+    "                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X17, __a64_copy_count, ARM64_WIDTH_64);",
+    "                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_8);",
+    "                if (!__a64_copy_byte) {",
+    "                    ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X18, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);",
+    "                    goto arm64_l_27e4;",
+    "                }",
+    "            }"
+  ],
+  "candidate": "22afe98f60",
+  "change": "identity cursor representation retains fixed numeric extent and exact native prefix",
+  "native_proof_object": "/workspaces/kprog-raw/arange14/gen19/arm64_qemu_corpus_19700101_000002_713901-post-DtnFwf/trusted_arm64.proof.o",
+  "native_instructions": [
+    "0x27c4 cmp x15,x16",
+    "0x27c8 b.eq 0x2820",
+    "0x27cc add x17,x16,#1",
+    "0x27d0 ldrb w18,[x14,x16]",
+    "0x27d4 tst w18,#0xff",
+    "0x27d8 strb w18,[x8,x16]",
+    "0x27dc mov x16,x17",
+    "0x27e0 b.ne 0x27c4"
+  ],
+  "new_refusal_mapping": {
+    "B": 22325,
+    "P": "0xdb0",
+    "generated_line": 9837,
+    "loop_head": "0xda4",
+    "source": "kprog/verifier_shaping.py:2095",
+    "unmatched_reason": "independent mov x25,x28 between zero initialization and immediate-bound loop"
+  },
+  "matcher_contract": "An independent register move with no incoming branch preserves the zero-based native counter and executes before the existing copy representation; W/X aliases are checked.",
+  "observed22": {
+    "verdict": "refused",
+    "B": 29370,
+    "processed_instructions": 16777217,
+    "stack": 320,
+    "inline_helper": "VerifierLoopShaping.h:64",
+    "generated_line": 29595,
+    "native_block": "0x2a14",
+    "mapping_source": "B29370-source.txt",
+    "P_side_semantic_refusal_proved": false
+  }
+}
