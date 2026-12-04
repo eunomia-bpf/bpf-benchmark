@@ -4,6 +4,8 @@ set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetReturn
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetSource (handler allocation)
 
@@ -63,5 +65,7 @@ theorem exit (before current : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) (hk : CC.
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   exact .step trivial (.skip_call _ _ _ _ _ _ hk result.freed) (.refl _)
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetReturn
