@@ -703,6 +703,13 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                         if None in stack_reads or i * 8 - stack_bias in stack_reads}
         stack_live_after = {}
         cells = color_stack_words(stack_accesses, read_offsets, stack_live_after)
+        wide_cells = {cells[off] for access in stack_accesses.values() if access.get('wide_read')
+                      for off in (read_offsets if None in access['reads'] else access['reads']) if off in cells}
+        scalar32_cells = set(cells.values()) - wide_cells
+        if scalar32_cells:
+            narrow = " || ".join(f"((I) == {cell})" for cell in sorted(scalar32_cells))
+            lines.append("#define ARM64_SIM_STACK_POINTER_TYPE(I) " +
+                         f"__typeof__(__builtin_choose_expr({narrow}, (__u32)0, (__u64)0))")
         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",

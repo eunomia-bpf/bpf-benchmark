@@ -128,6 +128,8 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
     def remember_read(location, width, bounds=None):
         if stack_reads is None or location is False or width < 32:
             return
+        if stack_accesses is not None and width >= 64:
+            stack_accesses[active]['wide_read'] = True
         if isinstance(location, PointerAlternatives):
             for offset in location.offsets:
                 remember_read(offset, width)
@@ -639,6 +641,7 @@ def collect_layout(insns, targets, decode, stack_reads=None, stack_accesses=None
             stack_reads.update(words)
             if stack_accesses is not None:
                 stack_accesses[pc]['reads'].update(words)
+                stack_accesses[pc]['wide_read'] = True
     if source_states is not None:
         source_states.update(states)
     if stack_reads is not None and stack_accesses is not None and None not in representative_writes and not layout_unknown:
