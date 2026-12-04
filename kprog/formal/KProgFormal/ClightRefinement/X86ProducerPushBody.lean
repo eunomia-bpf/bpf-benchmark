@@ -77,7 +77,7 @@ private theorem declarations : CC.listNorepet (CC.varNames handler.fn_vars) ∧
 theorem allocation_valid (memory : CC.Mem) : CC.AllocVariables ge.genv_cenv CC.emptyEnv memory handler.fn_vars
     (allocation memory).1 (allocation memory).2 := CC.doAllocVariables_sound _ _ _ _ _ _ (Prod.eta (allocation memory)).symm
 
-/-- Genuine body function entry allocates its three original locals and binds
+/-- Genuine body function entry allocates its five original locals and binds
 all eight original parameters; it does not start after an assumed allocation. -/
 theorem entry (memory : CC.Mem) (k : CC.Cont) (binding : CC.Block) :
     InternalRun ge 1 (.Callstate (.Internal handler) (X86ProducerPushDispatch.values binding) k memory)
@@ -93,23 +93,23 @@ theorem entry_frame (memory : CC.Mem) : memory.nextblock.toNat ≤ (allocation m
     FrameBelow memory.nextblock memory (allocation memory).2 :=
   FrameBelow.allocVariables (allocation_valid memory) _ (Nat.le_refl _)
 
-private theorem local_size : handler.fn_vars.length = 3 := rfl
-def localDecl (i : Fin 3) : CC.Ident × CC.Ty := handler.fn_vars[i.val]'(by rw [local_size]; exact i.isLt)
-def localName (i : Fin 3) : CC.Ident := (localDecl i).1
-def localType (i : Fin 3) : CC.Ty := (localDecl i).2
+private theorem local_size : handler.fn_vars.length = 5 := rfl
+def localDecl (i : Fin 5) : CC.Ident × CC.Ty := handler.fn_vars[i.val]'(by rw [local_size]; exact i.isLt)
+def localName (i : Fin 5) : CC.Ident := (localDecl i).1
+def localType (i : Fin 5) : CC.Ty := (localDecl i).2
 
-structure Local (memory : CC.Mem) (i : Fin 3) where
+structure Local (memory : CC.Mem) (i : Fin 5) where
   block : CC.Block
   binding : (allocation memory).1.get (localName i) = some (block, localType i)
   fresh : memory.nextblock.toNat ≤ block.toNat
   owned : block.toNat < (allocation memory).2.nextblock.toNat
   range : CC.Mem.rangePerm (allocation memory).2 block 0 (CC.sizeof ge.genv_cenv (localType i)) .Cur .Freeable = true
 
-private theorem declared : ∀ i : Fin 3, (localName i, localType i) ∈ handler.fn_vars := by decide +kernel
+private theorem declared : ∀ i : Fin 5, (localName i, localType i) ∈ handler.fn_vars := by decide +kernel
 
-/-- All three original local declarations obtain actual allocated bindings,
+/-- All five original local declarations obtain actual allocated bindings,
 freshness/ownership and full declared-range rights from the SAME function entry. -/
-theorem local_storage (memory : CC.Mem) (i : Fin 3) : Nonempty (Local memory i) := by
+theorem local_storage (memory : CC.Mem) (i : Fin 5) : Nonempty (Local memory i) := by
   obtain ⟨block, binding⟩ := allocated_local_binding (allocation_valid memory) declarations.1 (declared i)
   obtain ⟨fresh, owned, range⟩ := (allocated_local_storage (allocation_valid memory)).1 _ _ binding
   exact ⟨⟨block, binding, fresh, owned, range⟩⟩

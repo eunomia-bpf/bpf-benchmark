@@ -1,5 +1,7 @@
 import KProgFormal.ClightRefinement.X86ProducerSubBody
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.X86ProducerSubTemporaries
 open X86ProducerSubBody (handler)
 
@@ -30,21 +32,15 @@ private def cacheChunk (source base : Lean.Syntax) : Lean.Elab.Tactic.TacticM Un
     tree ← normalize tree
   Lean.Elab.Tactic.closeMainGoal `exact_original_sub_undefined_temporaries tree
 
--- The seven declarations are the current export's source chunks.
-private def chunk6 : CC.TempEnv := by
-  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_6)) (← `((CC.PTree.empty : CC.TempEnv)))
-private def chunk5 : CC.TempEnv := by
-  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_5)) (← `(chunk6))
-private def chunk4 : CC.TempEnv := by
-  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_4)) (← `(chunk5))
+-- The four declarations are the current export's source chunks.
 private def chunk3 : CC.TempEnv := by
-  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_3)) (← `(chunk4))
+  run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_3)) (← `((CC.PTree.empty : CC.TempEnv)))
 private def chunk2 : CC.TempEnv := by
   run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_2)) (← `(chunk3))
 private def chunk1 : CC.TempEnv := by
   run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_1)) (← `(chunk2))
 /-- Exact original undefined-temporary map, normalized at the export's own
-seven declaration boundaries. The equality below is checked by the kernel. -/
+four declaration boundaries. The equality below is checked by the kernel. -/
 def undefined : CC.TempEnv := by
   run_tac cacheChunk (← `(X86_program_profile_bpf.l_x86_sim_inline_arm_ALU_IMM_temps_0)) (← `(chunk1))
 
@@ -84,3 +80,5 @@ theorem exact_initial (binding : CC.Block) : cached binding = X86ProducerSubBody
   exact Option.some.inj same
 
 end KProgFormal.ClightRefinement.X86ProducerSubTemporaries
+
+end
