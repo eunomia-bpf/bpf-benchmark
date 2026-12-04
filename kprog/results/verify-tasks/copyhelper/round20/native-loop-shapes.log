@@ -1,0 +1,16 @@
+post-BGQq50 immediate compare branches 38
+{"native_pc": "0x26c", "compare": "w8,#0x3", "branch": "b.ne", "backward": false, "nearby": "strb w8,[x21, #177] | orr w8,w8,#0x2 | cmp w8,#0x3 | b.ne 280 <trace_ret_kernel_write+0x280>"}
+{"native_pc": "0xdc4", "compare": "x9,#0xfff", "branch": "b.eq", "backward": false, "nearby": "mov x9,xzr | mov x25,x22 | cmp x9,#0xfff | b.eq f64 <trace_ret_kernel_write+0xf64>"}
+{"native_pc": "0xec8", "compare": "w13,#0x2", "branch": "b.lt", "backward": false, "nearby": "b ee4 <trace_ret_kernel_write+0xee4> | strb wzr,[x8, x15] | cmp w13,#0x2 | b.lt ef4 <trace_ret_kernel_write+0xef4>"}
+{"native_pc": "0xf40", "compare": "x9,#0xfff", "branch": "b.eq", "backward": false, "nearby": "nop  | nop  | cmp x9,#0xfff | b.eq f64 <trace_ret_kernel_write+0xf64>"}
+{"native_pc": "0x1060", "compare": "w13,#0x2", "branch": "b.lt", "backward": true, "nearby": "b 107c <trace_ret_kernel_write+0x107c> | strb wzr,[x8, x15] | cmp w13,#0x2 | b.lt e7c <trace_ret_kernel_write+0xe7c>"}
+{"native_pc": "0x13ac", "compare": "w13,#0x2", "branch": "b.lt", "backward": false, "nearby": "b 290 <trace_ret_kernel_write+0x290> | strb wzr,[x8, x15] | cmp w13,#0x2 | b.lt 1a3c <trace_ret_kernel_write+0x1a3c>"}
+{"native_pc": "0x1950", "compare": "w13,#0x2", "branch": "b.lt", "backward": true, "nearby": "b 1cc <trace_ret_kernel_write+0x1cc> | strb wzr,[x8, x15] | cmp w13,#0x2 | b.lt e7c <trace_ret_kernel_write+0xe7c>"}
+post-H1lcV9 immediate compare branches 24
+{"native_pc": "0x760", "compare": "w8,#0x3", "branch": "b.ne", "backward": false, "nearby": "strb w8,[x28, #177] | orr w8,w8,#0x2 | cmp w8,#0x3 | b.ne 774 <trace_fd_install+0x774>"}
+{"native_pc": "0x100c", "compare": "w8,#0x8,lsl #12", "branch": "b.ne", "backward": false, "nearby": "ldrh w8,[x8] | and w8,w8,#0xf000 | cmp w8,#0x8,lsl #12 | b.ne 29d0 <trace_fd_install+0x29d0>"}
+{"native_pc": "0x111c", "compare": "x9,#0xfff", "branch": "b.eq", "backward": false, "nearby": "tbz x8,#63,126c <trace_fd_install+0x126c> | mov x9,xzr | cmp x9,#0xfff | b.eq 127c <trace_fd_install+0x127c>"}
+{"native_pc": "0x1200", "compare": "w13,#0x2", "branch": "b.lt", "backward": false, "nearby": "b 121c <trace_fd_install+0x121c> | strb wzr,[x8, x15] | cmp w13,#0x2 | b.lt 122c <trace_fd_install+0x122c>"}
+{"native_pc": "0x124c", "compare": "x9,#0xfff", "branch": "b.eq", "backward": false, "nearby": "tbz x8,#63,126c <trace_fd_install+0x126c> | mov x9,xzr | cmp x9,#0xfff | b.eq 127c <trace_fd_install+0x127c>"}
+{"native_pc": "0x1374", "compare": "w13,#0x2", "branch": "b.lt", "backward": true, "nearby": "b 1390 <trace_fd_install+0x1390> | strb wzr,[x8, x15] | cmp w13,#0x2 | b.lt 11b4 <trace_fd_install+0x11b4>"}
+{"native_pc": "0x15f8", "compare": "w13,#0x2", "branch": "b.lt", "backward": false, "nearby": "b 29d0 <trace_fd_install+0x29d0> | strb wzr,[x8, x15] | cmp w13,#0x2 | b.lt 1828 <trace_fd_install+0x1828>"}
