@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CnegWrite
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Cneg.Path
 
 /-- Original generic-handler inputs retained across this CNEG branch. -/
