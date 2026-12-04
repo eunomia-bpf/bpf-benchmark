@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetIterationAdvance
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetIterationEntry
 
 open Arm64ProgramEntryAllocation (world)
@@ -10,8 +12,8 @@ open Arm64MemsetSource (handler)
 
 private theorem abi_temps (le : CC.TempEnv) (abi : CC.Block) :
     Arm64MemsetAbiRead.temps le abi (2#8) =
-      ((le.set Arm64Program._t'172 (.Vptr abi 0)).set Arm64Program._t'173 (.Vint 2)).set
-        Arm64Program._t'67 (.Vint 0) := rfl
+      ((le.set Arm64Program._t'175 (.Vptr abi 0)).set Arm64Program._t'176 (.Vint 2)).set
+        Arm64Program._t'69 (.Vint 0) := rfl
 
 def tagTemps {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
