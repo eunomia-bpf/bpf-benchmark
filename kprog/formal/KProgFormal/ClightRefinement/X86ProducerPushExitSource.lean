@@ -1,5 +1,6 @@
 import KProgFormal.ClightRefinement.X86ProducerPushRspStore
 import KProgFormal.ClightRefinement.X86ProducerPushPointerRead
+import KProgFormal.ClightRefinement.X86RegisterTagSite
 
 namespace KProgFormal.ClightRefinement.X86ProducerPushExitSource
 open X86ProducerLayout (ge)
@@ -141,6 +142,32 @@ theorem tail_tag_entry (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.
     tailTagCall, tailTagControl, tailTagParts, CC.typeof, condition, falseCondition, Bool.false_eq_true, ite_false,
     CC.E0, CC.Eapp, List.nil_append, true_and]
   all_goals rfl
+
+theorem tail_tag_call_source : tailTagCall =
+    X86RegisterTagSite.statement X86_program_profile_bpf._t'58 X86_program_profile_bpf._src := rfl
+
+/-- The selected original tag helper returns the current register-3 tag and
+preserves the complete heap at the actual tail continuation. -/
+theorem tail_tag_execute (layout : X86RegisterReadValue.Layout ge)
+    (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (binding cells helper : CC.Block) (tag : BitVec 8)
+    (source : le.get X86_program_profile_bpf._src = some (.Vint (3#32)))
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (lookup : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_reg_tag = some helper ∧
+      CC.Genv.findFunctPtr ge.genv_genv helper =
+        some (.Internal X86_program_profile_bpf.f_x86_sim_inline_reg_tag))
+    (unshadowed : e.get X86_program_profile_bpf._x86_sim_inline_reg_tag = none)
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (current : CC.Mem.load .Mint8unsigned memory cells 56 = some (X86Width.argument tag)) :
+    InternalRun ge 27 (.State handler tailRest k e le memory)
+      (.State handler .Sskip (tailTagControl k) e
+        (le.set X86_program_profile_bpf._t'58 (X86Width.argument tag)) memory) := by
+  have entered := tail_tag_entry e le memory k source
+  have called := X86RegisterTagSite.execute ge layout handler e le (tailTagControl k) memory
+    X86_program_profile_bpf._t'58 X86_program_profile_bpf._src (3 : Fin 16) tag
+    binding cells helper 0 0 source bound lookup unshadowed header current
+  rw [← tail_tag_call_source] at called
+  exact entered.trans called
 
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
