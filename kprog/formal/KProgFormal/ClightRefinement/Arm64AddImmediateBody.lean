@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediatePointerCall
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddImmediate.Body
 
 /-- Expand only the exact reached operand temporaries, without changing their source. -/
