@@ -6,25 +6,25 @@ set_option Elab.async false
 namespace KProgFormal.ClightRefinement.Arm64Select.PathCall
 open Arm64ProgramEntryLinked (ge)
 
-private def callStmt : CC.Stmt :=
+private noncomputable def callStmt : CC.Stmt :=
   .Scall (some Arm64Program._t'162)
     (.Evar Arm64Program._kprog_arm64_csel_path
       (.Tfunction [CC.tulong,CC.tulong] CC.tulong CC.cc_default))
     [.Etempvar Arm64Program._op CC.tuint,.Etempvar Arm64Program.___a64_l_width CC.tuchar]
-private def choose : CC.Stmt :=
+private noncomputable def choose : CC.Stmt :=
   .Sifthenelse (.Etempvar Arm64Program._t'162 CC.tulong)
     Arm64Program.s_kprog_arm64_program_execute_128 Arm64Program.s_kprog_arm64_program_execute_129
 
 /-- The real successor of the condition site calls the linked path helper. -/
 theorem source : Condition.after = .Ssequence callStmt choose := rfl
 
-def selected (op : BitVec 32) (width : BitVec 8) : CC.Stmt :=
+noncomputable def selected (op : BitVec 32) (width : BitVec 8) : CC.Stmt :=
   if (op.setWidth 64 == 28#64) && (width.setWidth 64 == 8#64) then
     Arm64Program.s_kprog_arm64_program_execute_128 else Arm64Program.s_kprog_arm64_program_execute_129
 
-def temps (le : CC.TempEnv) (op : BitVec 32) (width : BitVec 8) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (op : BitVec 32) (width : BitVec 8) : CC.TempEnv :=
   le.set Arm64Program._t'162 (Path.result (op.setWidth 64) (width.setWidth 64))
-private def callCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def callCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some Arm64Program._t'162) Arm64Nop.handler e le (.Kseq choose k)
 
 private theorem binding :
