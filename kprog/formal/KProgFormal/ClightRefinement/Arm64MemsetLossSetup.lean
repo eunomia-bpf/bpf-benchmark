@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemsetPointerRoute
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemsetLossSetup
 
 open Arm64ProgramEntryAllocation (world)
@@ -106,10 +108,10 @@ private theorem abi_inputs (entry table cell abi : CC.Block) (mark : BitVec 32) 
     (Arm64MemsetStackRoute.inputTemps entry table cell abi mark).get Arm64Program.___a64_mwr_off = some (.Vlong 0) ∧
     (Arm64MemsetStackRoute.inputTemps entry table cell abi mark).get Arm64Program.___a64_lib_byte =
       some (.Vint ((byte mark).setWidth 32)) := by
-  change (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set Arm64Program._t'172 (.Vptr abi 0)).set
-    Arm64Program._t'173 (.Vint 2) |>.set Arm64Program._t'67 (.Vint 0)).get Arm64Program.___a64_mwr_off = _ ∧
-    (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set Arm64Program._t'172 (.Vptr abi 0)).set
-      Arm64Program._t'173 (.Vint 2) |>.set Arm64Program._t'67 (.Vint 0)).get Arm64Program.___a64_lib_byte = _
+  change (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set Arm64Program._t'175 (.Vptr abi 0)).set
+    Arm64Program._t'176 (.Vint 2) |>.set Arm64Program._t'69 (.Vint 0)).get Arm64Program.___a64_mwr_off = _ ∧
+    (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set Arm64Program._t'175 (.Vptr abi 0)).set
+      Arm64Program._t'176 (.Vint 2) |>.set Arm64Program._t'69 (.Vint 0)).get Arm64Program.___a64_lib_byte = _
   constructor
   · simp +decide only [CC.PTree.gso,Arm64MemsetAbiOriginal.beforeTemps,Arm64MemsetArmSelect.temps,
       Arm64MemsetTagRead.finalTemps,Arm64MemsetTagRead.temps,Arm64MemsetStackSetup.temps,CC.PTree.gss]
