@@ -21,8 +21,12 @@ struct x86_sim_inline_bindings {
     union x86_sim_stack_mem *stack;
     struct x86_sim_inline_value values[KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES)];
 #ifdef X86_SIM_STACK_VALUE_WORDS
-    /* Private tag words have no external writer; let specialization fold them. */
+    /* Preserve storage when scalarizing private tags exceeds the BPF frame. */
+#ifdef KPROG_X86_TAG_WORD_STORAGE
+    volatile __u64 *tagw;
+#else
     __u64 *tagw;
+#endif
 #endif
     __u64 *native_stack_base;
     __u8 *cf;
