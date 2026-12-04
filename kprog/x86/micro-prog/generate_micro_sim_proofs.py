@@ -21,7 +21,7 @@ from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_iden
 from x86_abi import check_definedness
 import kfunc_codegen
 from verifier_shaping import X86CallReturnShaping
-from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls, x86_scalar_copy_loops, append_x86_scalar_copy, x86_component_remainders, append_x86_component_sub, x86_unsigned_caps, append_x86_unsigned_cap, x86_dead_copy_flags
+from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls, x86_scalar_copy_loops, x86_stack_string_zero_tails, append_x86_scalar_copy, x86_component_remainders, append_x86_component_sub, x86_unsigned_caps, append_x86_unsigned_cap, x86_dead_copy_flags
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
                               readonly_load_declarations, fault_recovered_load,
                               x86_address_provenance_declarations)
@@ -1393,10 +1393,11 @@ def render_program(name: str, insns: list[NativeInsn],
     return_sites_by_pc = {}
     stack_value_offsets = set()
     stack_value_reads = set()
+    source_states = {}
     stack_bytes = check_definedness(all_insns, targets, exit_addr,
         sys.modules[__name__], return_sites=native_return_sites,
         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
-        packet_abi=kind != "raw", stack_value_reads=stack_value_reads)
+        packet_abi=kind != "raw", stack_value_reads=stack_value_reads, incoming_states=source_states)
     if kind == "raw":
         if not program_section:
             raise ValueError("raw context requires its real BPF program section")
@@ -1544,6 +1545,7 @@ def render_program(name: str, insns: list[NativeInsn],
     countdown_branches.update(x86_bounded_fill_calls(all_insns,
         isa=sys.modules[__name__], incoming=loop_incoming))
     copies = x86_scalar_copy_loops(insns, isa=sys.modules[__name__]) if not subfunctions else {}
+    zero_tails = x86_stack_string_zero_tails(insns, copies, source_states, isa=sys.modules[__name__])
     dead_copy_flags = x86_dead_copy_flags(insns, copies, isa=sys.modules[__name__])
     components = x86_component_remainders(insns, copies, isa=sys.modules[__name__])
     captures = {fact['copy']: fact for fact in components.values()}
@@ -1583,6 +1585,12 @@ def render_program(name: str, insns: list[NativeInsn],
                              ret_statement=ret_statement,
                              return_targets=return_targets,
                              rodata_idents=rodata_idents, targets=targets)
+        if insn.addr in zero_tails:
+            counter, byte, last = zero_tails[insn.addr]
+            lines.extend([
+                f"	if (X86_SIM_L_READ_REG({counter}) == {last}ULL)",
+                f"		X86_SIM_RUN_OP(X86_OP_MOV_IMM, {byte}, X86_REG_NONE, X86_WIDTH_32, 0, 0ULL);",
+            ])
     if exit_addr is not None:
         lines.append(f"x86_l_{exit_addr:x}:")
         lines.append("\t/* native-link entry fallthrough exit */")

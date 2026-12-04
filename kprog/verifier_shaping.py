@@ -2203,6 +2203,121 @@ def x86_scalar_facts(insns, *, isa):
     return interval
 
 
+def x86_stack_string_zero_tails(insns, copies, states, *, isa):
+    """Pass 2: carry P's local terminating bytes into its byte-copy loop.
+
+    A must fact records a zero somewhere in a fixed stack interval. Reaching
+    the interval's last byte in a zero-based copy proves that byte is zero.
+    Stores through uncertain aliases and calls that may write it kill the fact.
+    """
+    if not copies or any(context for context, _ in states): return {}
+    if any(isa.is_indirect_branch(i) for i in insns): return {}
+    states = {pc: s for (_, pc), s in states.items()}
+    regs = list(dict.fromkeys(r[0] for r in isa.REGS.values()))
+    ri = {r: n for n, r in enumerate(regs)}
+    by = {i.addr: i for i in insns}
+    next_ = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+    positions = {i.addr: n for n, i in enumerate(insns)}
+    parents = {i.addr: set() for i in insns}
+    edges = {}
+    for i in insns:
+        out = [] if i.mnemonic in {'ret', 'jmp'} else [next_.get(i.addr)]
+        if i.mnemonic.startswith('j') and isa.has_direct_branch_target(i.operands[0]):
+            out.append(isa.branch_target(i.operands[0]))
+        edges[i.addr] = [pc for pc in out if pc in by]
+        for pc in edges[i.addr]: parents[pc].add(i.addr)
+
+    def external(s, reg):
+        return s.aliases[ri[reg]] is False and not s.tags[ri[reg]] & (1 << 4)
+
+    def location(i, operand):
+        s = states.get(i.addr)
+        if s is None or i.reloc_symbol: return None
+        base, index, scale, offset = isa.parse_mem_terms(operand)
+        if base == 'X86_REG_NONE': return None
+        origin = s.aliases[ri[base]]
+        if external(s, base):
+            return False if index == 'X86_REG_NONE' or external(s, index) else None
+        if type(origin) is not int: return None
+        if index != 'X86_REG_NONE':
+            n = s.constants[ri[index]]
+            if n is None: return None
+            offset += n << scale
+        return origin + ((offset + (1 << 63)) % (1 << 64) - (1 << 63))
+
+    folds = {}
+    for copy in copies.values():
+        window, bound, counter, temp, byte, source, destination, save, after = copy
+        load = next(i for i in window if i.mnemonic == 'movzx')
+        state = states.get(load.addr)
+        if state is None or not isinstance(bound, int) or not external(state, destination): continue
+        origin = state.aliases[ri[source]]
+        sp = state.aliases[ri['X86_RSP']]
+        if type(origin) is not int or type(sp) is not int or not sp <= origin < 0: continue
+        # P's literal stores supply candidate finite intervals, including a zero
+        # inside a wider immediate store at an unaligned stack address.
+        lasts = set()
+        for i in insns:
+            if i.mnemonic != 'mov' or not isa.is_mem(i.operands[0]) or not isa.is_int(i.operands[1]): continue
+            at = location(i, i.operands[0]); size = isa.operand_width(i.operands[0]) // 8
+            if type(at) is not int: continue
+            value = isa.parse_int(i.operands[1])
+            lasts.update(at+j-origin for j in range(size) if (value >> (8*j)) & 255 == 0
+                         and 0 <= at+j-origin < bound and at+j < 0)
+        for last in sorted(lasts):
+            def overlaps(at, size):
+                return at is None or type(at) is int and at <= origin+last and at+size > origin
+
+            def transfer(i, fact):
+                s = states.get(i.addr)
+                if s is None: return False
+                if i.mnemonic == 'call':
+                    if i.reloc_symbol in {'bpf_map_lookup_elem', 'bpf_map_delete_elem', 'bpf_perf_event_output'}: return fact
+                    if i.reloc_symbol in {'bpf_probe_read', 'bpf_probe_read_user', 'bpf_probe_read_kernel',
+                                          'bpf_probe_read_str', 'bpf_probe_read_user_str', 'bpf_probe_read_kernel_str',
+                                          'memset', 'memcpy'} and external(s, 'X86_RDI'): return fact
+                    return False
+                dst = isa.reg_info(i.operands[0]) if i.operands else None
+                if dst and dst[0] == 'X86_RSP' and i.mnemonic not in {'cmp', 'test'}: return False
+                if i.mnemonic in {'push', 'pop', 'rep'}: return False
+                memory = [a for a in i.operands if isa.is_mem(a)]
+                if not memory or i.mnemonic in {'cmp', 'test', 'lea'}: return fact
+                if not isa.is_mem(i.operands[0]):
+                    return fact if i.mnemonic in {'mov', 'movabs', 'movzx', 'movsx', 'movsxd'} else False
+                if i.mnemonic not in {'mov', 'movabs'}: return False
+                at = location(i, i.operands[0]); size = isa.operand_width(i.operands[0]) // 8
+                if overlaps(at, size): fact = False
+                if i.mnemonic == 'mov' and isa.is_int(i.operands[1]) and type(at) is int:
+                    value = isa.parse_int(i.operands[1])
+                    if any(origin <= at+j <= origin+last and (value >> (8*j)) & 255 == 0 for j in range(size)): fact = True
+                return fact
+
+            facts = {insns[0].addr: False}; queue = deque(facts)
+            while queue:
+                pc = queue.popleft(); i = by[pc]; out = transfer(i, facts[pc])
+                for dest in edges[pc]:
+                    value = out
+                    # An existing byte-store/test/JE path writes a zero before
+                    # leaving an unrolled source-string copy.
+                    n = positions[pc] if i.mnemonic == 'je' else None
+                    if n is not None and n >= 2 and dest == isa.branch_target(i.operands[0]):
+                        store, test = insns[n-2:n]
+                        if (store.mnemonic == 'mov' and isa.is_mem(store.operands[0])
+                                and isa.operand_width(store.operands[0]) == 8
+                                and test.mnemonic == 'test' and test.operands == (store.operands[1], store.operands[1])
+                                and store.end_addr == test.addr and test.end_addr == i.addr
+                                and parents[test.addr] == {store.addr} and parents[i.addr] == {test.addr}
+                                and type(location(store, store.operands[0])) is int
+                                and overlaps(location(store, store.operands[0]), 1)):
+                            value = True
+                    merged = value if dest not in facts else facts[dest] and value
+                    if dest not in facts or merged != facts[dest]: facts[dest] = merged; queue.append(dest)
+            if facts.get(load.addr):
+                folds[load.addr] = (counter, byte, last)
+                break
+    return folds
+
+
 def x86_scalar_copy_loops(insns, *, isa):
     """Pass 4: recognize the native byte-copy loop with its unchanged exits."""
     incoming = {}
