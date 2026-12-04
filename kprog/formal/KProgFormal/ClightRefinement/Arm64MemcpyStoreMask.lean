@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyStoreIndex
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyStoreMask
 
 open Arm64ProgramEntryAllocation (world)
@@ -56,7 +58,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (word 
       (.State handler afterValue k e (temps le word) m) := by
   apply internalRun_of_steps
   all_goals simp +decide [source.1,source.2.1,source.2.2,width,choice,value,temps,
-    Arm64Program.s_kprog_arm64_program_memcpy_31,InternalPath,InternalState,steps,
+    Arm64Program.s_kprog_arm64_program_memcpy_34,InternalPath,InternalState,steps,
     CC.doStep,CC.doEvalExpr,hwidth,hvalue,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
     CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,
