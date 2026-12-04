@@ -1,0 +1,9 @@
+Snapshot 2026-12-04T11:38:10.553795+00:00. Production source 9f8dceae1534c7fdc494a3085f9517c78bb508c3 remains in /var/tmp/kprog-worktrees/kprog-xframe33; task name for wt.sh is xframe33. Raw output /workspaces/kprog-raw/xframe33.
+
+tetragon 0/36 -> 0/36 accepted; tracee 0/19 -> 0/19 accepted. Completed pilot decisions: {}.
+
+Generation root PID 4028326. Active descendant PIDs: 4028326, 4028327, 4028420, 4028422, 4038816, 4039983. Estimated completion 2026-12-04T11:55Z. state.json contains exact process commands and elapsed times. The worktree was created around 11:19Z; its three-hour boundary is around 14:19Z.
+
+Exact next step: inspect generate.exit, load.exit, decisions/, and the short tail of generate.log in the raw directory. Leave the committed generator source fixed while generation is active. generate.sh invokes load-pilots.py after successful generation; that driver locks load.lock, skips completed decisions, measures direct frame bytes before loading, compares against the latest retained B with bsame.py, claims through vindex, loads each changed B once and indexes the verdict. It never reloads an indexed B. If one pilot is ready while the other is generating, one invocation of load-pilots.py can handle the ready pilot under the same lock.
+
+If a pilot gains acceptance, generate only the remaining named refusals from programs.tsv, compare and load each changed B once, then land using wt.sh land xframe33. Retained acceptances keep their verdicts without generation or loading. If neither pilot gains, drop xframe33 after both decisions are durable and indexed; preserve each source/B verdict and choose the next storage reduction from slot-ranking.json, the frame JSON files, kprog/verifier_range_shaping.h and kprog/verifier_shaping.py. Refresh this receipt with python3 /workspaces/kprog-raw/xframe33/build-receipt.py, then commit explicit receipt files through coordinator/csub/commit.sh.

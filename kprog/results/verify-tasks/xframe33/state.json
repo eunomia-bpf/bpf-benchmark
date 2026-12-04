@@ -1,0 +1,58 @@
+{
+  "snapshot": "2026-12-04T11:38:10.553795+00:00",
+  "source": "9f8dceae1534c7fdc494a3085f9517c78bb508c3",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xframe33",
+  "generation_root_pid": 4028326,
+  "active_processes": [
+    {
+      "pid": 4028326,
+      "ppid": 1,
+      "stat": "Ss",
+      "rss_kb": 3440,
+      "elapsed": "12:38",
+      "command": "bash /workspaces/kprog-raw/xframe33/generate.sh"
+    },
+    {
+      "pid": 4028327,
+      "ppid": 4028326,
+      "stat": "Sl",
+      "rss_kb": 21496,
+      "elapsed": "12:38",
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe33/pilots.tsv /workspaces/kprog-raw/xframe33/gen /var/tmp/kprog-tmp/xframe33 2"
+    },
+    {
+      "pid": 4028420,
+      "ppid": 4028327,
+      "stat": "S",
+      "rss_kb": 129884,
+      "elapsed": "12:38",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-xframe33/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/metadata.json /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/generated /var/tmp/kprog-worktrees/kprog-xframe33/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache"
+    },
+    {
+      "pid": 4028422,
+      "ppid": 4028327,
+      "stat": "S",
+      "rss_kb": 90796,
+      "elapsed": "12:37",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-xframe33/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-MtIuQx/generated/request.native.o kernel_write_magic_return /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-MtIuQx/metadata.json /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/generated /var/tmp/kprog-worktrees/kprog-xframe33/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/cache"
+    },
+    {
+      "pid": 4038816,
+      "ppid": 4028420,
+      "stat": "R",
+      "rss_kb": 1088728,
+      "elapsed": "01:31",
+      "command": "/usr/bin/llc-18 -O1 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache/.build-be7f59473b9e2cc5ed7f8e7f16409107f90f6e8a1d181362985f707cdb2549c3-qz2ynz9k/generated/trusted_x86.bpf.packed.mir -o /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/cache/.build-be7f59473b9e2cc5ed7f8e7f16409107f90f6e8a1d181362985f707cdb2549c3-qz2ynz9k/generated/trusted_x86.bpf.o"
+    },
+    {
+      "pid": 4039983,
+      "ppid": 4028422,
+      "stat": "R",
+      "rss_kb": 237476,
+      "elapsed": "00:00",
+      "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe33/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe33/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe33/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/cache/.build-4729629d06f978ce74dfe3e1e360cd453113b30f5052af18c00fde0ad3561f90-05wszha_/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xframe33/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/cache/.build-4729629d06f978ce74dfe3e1e360cd453113b30f5052af18c00fde0ad3561f90-05wszha_/generated/trusted_x86.bpf.before.mir"
+    }
+  ],
+  "decisions": [],
+  "estimated_finish": "2026-12-04T11:55:00Z; generation estimate, inspect live state"
+}

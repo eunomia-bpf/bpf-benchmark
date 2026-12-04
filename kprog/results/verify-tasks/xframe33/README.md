@@ -1,0 +1,9 @@
+# Packed x86 tag storage
+
+Candidate source 9f8dceae1534c7fdc494a3085f9517c78bb508c3 is committed in task worktree /var/tmp/kprog-worktrees/kprog-xframe33. The production delta is +12/-12 across kprog/verifier_range_shaping.h and kprog/x86/x86_sim_inline.h: eight four-bit tags per 32-bit word, with matching inline pointer element types. Each tag keeps its previous numeric value. The native P, standard checker and kernel have zero changes.
+
+The xframe30 inventory ranks constant-store-dominated objects first (437 bytes for post-MtIuQx and 496 bytes for post-6yvtCV). Every such slot also has other producers, so there are zero pure-constant slots in either inventory. The next targeted class is packed OR results: 256 bytes in the Tetragon pilot. slot-ranking.json retains dominant-producer byte counts, distinct from final frame bytes. A UBSan-enabled storage equivalence check passed 68,689,920 comparisons over 1 through 129 logical cells.
+
+tetragon 0/36 -> 0/36 accepted; tracee 0/19 -> 0/19 accepted. programs.tsv preserves all 55 named requests, inherited sources and causes. post-JnVyYp also has an incoming generation-error record alongside its retained refusal. Pilot frame JSON files measure direct R10 access depth before a claim or load. Each changed B is compared with bsame.py, claimed, loaded once if permitted, and added to the shared verdict index.
+
+The first generation attempt was stopped before any load to make the inline tag binding element type match its new storage type. binding-correction-stop.json records only the owned process tree. The replacement generation uses committed source 9f8dceae1534c7fdc494a3085f9517c78bb508c3; attempt-unbound preserves the earlier outputs under the raw directory. Prior xframe31 and xframe32 candidates were saved by wt.sh drop before this task worktree was created.

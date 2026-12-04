@@ -1,0 +1,52 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index d8db0b37a4..c41f70d687 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -26,21 +26,21 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+  * volatile local is one spill/fill pair, which keeps the verifier type) and
+  * its tag as one byte of a shared tag word, not two compiler-managed values
+  * with copies at every join. Tag words are written whole. */
+-/* Tags are below 16: a word holds sixteen of them. A tag word is updated
+- * whole, so a tag known on a path stays a known verifier value. */
+-#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
++/* Tags are below 16. Eight nibbles share a 32-bit word, so updates
++ * and their temporary masks retain a 32-bit representation. */
++#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 7U) * 4U)) & 15U))
+ #define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
+-    do { __u64 __x86_nb_w = (WORD); \
+-         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
+-         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
++    do { __u32 __x86_nb_w = (WORD); \
++         __x86_nb_w &= ~(15U << (((I) & 7U) * 4U)); \
++         __x86_nb_w |= (__u32)((T) & 15U) << (((I) & 7U) * 4U); \
+          (WORD) = __x86_nb_w; } while (0)
+-#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
++#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 7U) / 8U)
+ #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+-#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+-#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
++#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I))
++#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I), (T))
+ #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
+ #define X86_SIM_L_DECLARE_STACK_VALUES() \
+-    __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
++    __u32 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
+ #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
+ #else
+diff --git a/kprog/x86/x86_sim_inline.h b/kprog/x86/x86_sim_inline.h
+index 6f81ae1297..9b0bdd721f 100644
+--- a/kprog/x86/x86_sim_inline.h
++++ b/kprog/x86/x86_sim_inline.h
+@@ -23,9 +23,9 @@ struct x86_sim_inline_bindings {
+ #ifdef X86_SIM_STACK_VALUE_WORDS
+     /* Preserve storage when scalarizing private tags exceeds the BPF frame. */
+ #ifdef KPROG_X86_TAG_WORD_STORAGE
+-    volatile __u64 *tagw;
++    volatile __u32 *tagw;
+ #else
+-    __u64 *tagw;
++    __u32 *tagw;
+ #endif
+ #endif
+     __u64 *native_stack_base;
