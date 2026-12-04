@@ -138,6 +138,15 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define KPROG_ARM64_RANGE_SHAPING_H
 
 #if defined(__bpf__) || defined(__BPF__)
+/* All stack tags are in [0, 11], so a nibble retains their complete value. */
+#undef ARM64_SIM_TAG_STORAGE_BYTES
+#undef ARM64_SIM_L_TAG_WORD_PTR
+#undef ARM64_SIM_L_TAG_GET_INTO
+#undef ARM64_SIM_L_TAG_SET
+#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+15U)&~15U)/2U)
+#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)&~15ULL)/2U])
+#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti) >> ((__ti&15U)*4U))&15U); } while (0)
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&15U)*4U; volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
 /* Architectural bytes live in a private verification map. Typed pointer
  * representatives remain local so the stock verifier retains their types.
  * Code addresses (saved link registers) keep a local representative too, so
@@ -216,19 +225,19 @@ static volatile union {
 
 
 #if (defined(__bpf__) || defined(__BPF__)) && defined(ARM64_SIM_ENABLE_STACK)
-/* Each byte high bit identifies exactly SAVED_SCALAR. Masked addition
- * cannot carry into adjacent bytes; expanding that bit clears only the
- * matching tag. Pass 4 expands independent low bits to bytes with a
+/* Each nibble high bit identifies exactly SAVED_SCALAR. Masked addition
+ * cannot carry into adjacent nibbles; expanding that bit clears only the
+ * matching tag. Pass 4 expands independent low bits to nibbles with a
  * constant multiply, avoiding subtraction borrows across byte ranges.
  * Architectural bytes and representatives remain intact. */
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
     do { _Pragma("unroll") \
          for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
-             volatile arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i); \
+             volatile arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i*2U); \
              __u64 __a64_sc_v = *__a64_sc_p; \
-             __u64 __a64_sc_x = __a64_sc_v ^ (0x0101010101010101ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
-             __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7f7f7f7f7f7f7f7fULL) + 0x7f7f7f7f7f7f7f7fULL) | __a64_sc_x | 0x7f7f7f7f7f7f7f7fULL); \
-             __a64_sc_z = (__a64_sc_z >> 7) * 255ULL; \
+             __u64 __a64_sc_x = __a64_sc_v ^ (0x1111111111111111ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
+             __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7777777777777777ULL) + 0x7777777777777777ULL) | __a64_sc_x | 0x7777777777777777ULL); \
+             __a64_sc_z = (__a64_sc_z >> 3) * 15ULL; \
              *__a64_sc_p = __a64_sc_v & ~__a64_sc_z; \
          } } while (0)
 #else
