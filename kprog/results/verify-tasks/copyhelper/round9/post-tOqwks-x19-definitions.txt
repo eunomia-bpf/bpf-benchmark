@@ -1,0 +1,69 @@
+   a772c:	d360fc08 	lsr	x8, x0, #32
+   a7730:	aa1403f3 	mov	x19, x20
+   a7734:	b9002a80 	str	w0, [x20, #40]
+   a7c3c:	1400000c 	b	a7c6c <trace_security_inode_symlink+0x5ec>
+   a7c40:	92800013 	mov	x19, #0xffffffffffffffff    	// #-1
+   a7c44:	f97f2e88 	ldr	x8, [x20, #32344]
+   a8150:	90000000 	adrp	x0, 408 <sys_enter_init+0xf8>
+   a8154:	a940df93 	ldp	x19, x23, [x28, #8]
+   a8158:	910123e1 	add	x1, sp, #0x48
+   a819c:	4b020318 	sub	w24, w24, w2
+   a81a0:	aa0b03f3 	mov	x19, x11
+   a81a4:	92403908 	and	x8, x8, #0x7fff
+   a81b0:	540011c0 	b.eq	a83e8 <trace_security_inode_symlink+0xd68>  // b.none
+   a81b4:	91006268 	add	x8, x19, #0x18
+   a81b8:	b6f800a8 	tbz	x8, #63, a81cc <trace_security_inode_symlink+0xb4c>
+   a81d4:	540004c0 	b.eq	a826c <trace_security_inode_symlink+0xbec>  // b.none
+   a81d8:	9100826c 	add	x12, x19, #0x20
+   a81dc:	b6f8012c 	tbz	x12, #63, a8200 <trace_security_inode_symlink+0xb80>
+   a85c8:	54fff949 	b.ls	a84f0 <trace_security_inode_symlink+0xe70>  // b.plast
+   a85cc:	f97eea93 	ldr	x19, [x20, #32208]
+   a85d0:	91244269 	add	x9, x19, #0x910
+   a85cc:	f97eea93 	ldr	x19, [x20, #32208]
+   a85d0:	91244269 	add	x9, x19, #0x910
+   a85d4:	aa0903e8 	mov	x8, x9
+   a8604:	b9002e9f 	str	wzr, [x20, #44]
+   a8608:	9124e268 	add	x8, x19, #0x938
+   a860c:	aa0803ea 	mov	x10, x8
+   a86d8:	54000b80 	b.eq	a8848 <trace_security_inode_symlink+0x11c8>  // b.none
+   a86dc:	912d4279 	add	x25, x19, #0xb50
+   a86e0:	b9003a88 	str	w8, [x20, #56]
+   a870c:	b9003280 	str	w0, [x20, #48]
+   a8710:	9128c268 	add	x8, x19, #0xa30
+   a8714:	b7f80ea8 	tbnz	x8, #63, a88e8 <trace_security_inode_symlink+0x1268>
+   a8770:	b9002e88 	str	w8, [x20, #44]
+   a8774:	9124e268 	add	x8, x19, #0x938
+   a8778:	aa0803ea 	mov	x10, x8
+   a886c:	b900229f 	str	wzr, [x20, #32]
+   a8870:	912d4279 	add	x25, x19, #0xb50
+   a8874:	b9003a88 	str	w8, [x20, #56]
+   a88a4:	b9002289 	str	w9, [x20, #32]
+   a88a8:	912d4279 	add	x25, x19, #0xb50
+   a88ac:	b9003a88 	str	w8, [x20, #56]
+   a88dc:	b9003280 	str	w0, [x20, #48]
+   a88e0:	9128c268 	add	x8, x19, #0xa30
+   a88e4:	b6fff1a8 	tbz	x8, #63, a8718 <trace_security_inode_symlink+0x1098>
+   a8c7c:	b40000e0 	cbz	x0, a8c98 <trace_security_inode_symlink+0x1618>
+   a8c80:	f97eea93 	ldr	x19, [x20, #32208]
+   a8c84:	91244268 	add	x8, x19, #0x910
+   a8c80:	f97eea93 	ldr	x19, [x20, #32208]
+   a8c84:	91244268 	add	x8, x19, #0x910
+   a8c88:	aa0803e9 	mov	x9, x8
+   a8c98:	2a1f03e0 	mov	w0, wzr
+   a8c9c:	a94e4ff4 	ldp	x20, x19, [sp, #224]
+   a8ca0:	f9404bfd 	ldr	x29, [sp, #144]
+   a8e70:	b90026e9 	str	w9, [x23, #36]
+   a8e74:	9124e269 	add	x9, x19, #0x938
+   a8e78:	aa0903ea 	mov	x10, x9
+   a8ffc:	b9001ae9 	str	w9, [x23, #24]
+   a9000:	912d4279 	add	x25, x19, #0xb50
+   a9004:	b90032e8 	str	w8, [x23, #48]
+   a9050:	b9002ae0 	str	w0, [x23, #40]
+   a9054:	9128c268 	add	x8, x19, #0xa30
+   a9058:	b6f80068 	tbz	x8, #63, a9064 <trace_security_inode_symlink+0x19e4>
+   a90d8:	91002108 	add	x8, x8, #0x8
+   a90dc:	f9400ff3 	ldr	x19, [sp, #24]
+   a90e0:	b6f80068 	tbz	x8, #63, a90ec <trace_security_inode_symlink+0x1a6c>
+   a9270:	aa1703f6 	mov	x22, x23
+   a9274:	f9400ff3 	ldr	x19, [sp, #24]
+   a9278:	17fff965 	b	a780c <trace_security_inode_symlink+0x18c>
