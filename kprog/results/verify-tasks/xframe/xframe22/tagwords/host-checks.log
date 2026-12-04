@@ -1,0 +1,59 @@
+CHECK test_x86_stack_cell_tags_host
+x86 stack cell tags ok
+CHECK test_stack_output_lifetime_host
+kprog/formal/oracles/test_stack_output_lifetime_host.c: In function 'run':
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+  117 |         if (operation == 1) FILL();
+      | 
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:117: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+  118 |         else if (operation == 2) COPY();
+      | 
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:118: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+  119 |         else HELPER(length);
+      | 
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:119: warning: ignoring '#pragma unroll ' [-Wunknown-pragmas]
+kprog/formal/oracles/test_stack_output_lifetime_host.c:99:21: warning: storing the address of local variable '__x86_stack_mem' in 'expected_output' [-Wdangling-pointer=]
+   99 |     expected_output = (void *)&ARENA[BIAS+offset];
+      |     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from kprog/formal/oracles/test_stack_output_lifetime_host.c:29:
+./kprog/x86/x86_sim_local_bpf.h:473:29: note: '__x86_stack_mem' declared here
+  473 |     union x86_sim_stack_mem __x86_stack_mem
+      |                             ^~~~~~~~~~~~~~~
+./kprog/x86/x86_sim_local_bpf.h:524:9: note: in expansion of macro 'X86_SIM_L_DECLARE_STACK'
+  524 |         X86_SIM_L_DECLARE_STACK();                                       \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+kprog/formal/oracles/test_stack_output_lifetime_host.c:30:17: note: in expansion of macro 'X86_SIM_ENTRY_RAW'
+   30 | #define ENTRY() X86_SIM_ENTRY_RAW((void *)0)
+      |                 ^~~~~~~~~~~~~~~~~
+kprog/formal/oracles/test_stack_output_lifetime_host.c:90:5: note: in expansion of macro 'ENTRY'
+   90 |     ENTRY();
+      |     ^~~~~
+kprog/formal/oracles/test_stack_output_lifetime_host.c:52:14: note: 'expected_output' declared here
+   52 | static void *expected_output;
+      |              ^~~~~~~~~~~~~~~
+output lifetime failure op=0 off=-40 len=0 input=0 error=0 check=1
