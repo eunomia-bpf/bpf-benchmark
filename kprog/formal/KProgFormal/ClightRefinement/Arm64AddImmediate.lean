@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddOperandReads
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddImmediate
 
 /-- This is the existing RHS selection statement from the actual generic handler. -/
@@ -173,3 +175,5 @@ theorem rhs (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (imm : Bit
 
 end Linked
 end KProgFormal.ClightRefinement.Arm64AddImmediate
+
+end

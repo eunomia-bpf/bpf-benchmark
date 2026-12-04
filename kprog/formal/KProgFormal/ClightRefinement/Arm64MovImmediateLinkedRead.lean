@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MovKeepLinkedCall
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MovImmediate.LinkedRead
 
 open Arm64Producer Arm64ProducerRegisterStorage Arm64ProducerEntryView
@@ -118,3 +120,5 @@ theorem scalar_write {initial before supplied : CC.Mem} {entry : HeaderLocal ini
     List.nil_append, List.append_nil] using star_trans toWriter (write.trans finish).sound
 
 end KProgFormal.ClightRefinement.Arm64MovImmediate.LinkedRead
+
+end

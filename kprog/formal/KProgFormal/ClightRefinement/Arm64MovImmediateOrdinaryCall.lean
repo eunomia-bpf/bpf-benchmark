@@ -5,6 +5,8 @@ import KProgFormal.ClightRefinement.Arm64ProgramEntryAllocation
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MovImmediate.OrdinaryCall
 
 open Arm64ProgramEntryAllocation (world)
@@ -104,3 +106,5 @@ theorem execute {initial before : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
   simpa only [Continuation.state,Continuation.extend] using Continuation.run_extend k valid run
 
 end KProgFormal.ClightRefinement.Arm64MovImmediate.OrdinaryCall
+
+end
