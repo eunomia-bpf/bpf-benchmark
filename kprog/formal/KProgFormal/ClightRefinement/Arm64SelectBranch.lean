@@ -7,36 +7,36 @@ set_option linter.unusedSimpArgs false
 namespace KProgFormal.ClightRefinement.Arm64Select.Branch
 open Arm64ProgramEntryLinked (ge)
 
-def source : CC.Stmt := Arm64Program.s_kprog_arm64_program_execute_128
-def sourceName (taken : Bool) : CC.Ident := if taken then Arm64Program._src else Arm64Program._src2
-private def pointerName (taken : Bool) : CC.Ident := if taken then Arm64Program._t'147 else Arm64Program._t'149
-private def tagName (taken : Bool) : CC.Ident := if taken then Arm64Program._t'148 else Arm64Program._t'150
-private def entryType : CC.Ty := CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr)
-private def readTypes : List CC.Ty := [entryType,CC.tulong]
-private def writerTypes : List CC.Ty := [entryType,CC.tulong,CC.tptr CC.tvoid,CC.tuchar]
-private def inputs (taken : Bool) : List CC.Expr :=
+noncomputable def source : CC.Stmt := Arm64Program.s_kprog_arm64_program_execute_128
+noncomputable def sourceName (taken : Bool) : CC.Ident := if taken then Arm64Program._src else Arm64Program._src2
+private noncomputable def pointerName (taken : Bool) : CC.Ident := if taken then Arm64Program._t'147 else Arm64Program._t'149
+private noncomputable def tagName (taken : Bool) : CC.Ident := if taken then Arm64Program._t'148 else Arm64Program._t'150
+private noncomputable def entryType : CC.Ty := CC.tptr (.Tstruct Arm64Program._kprog_arm64_entry CC.noattr)
+private noncomputable def readTypes : List CC.Ty := [entryType,CC.tulong]
+private noncomputable def writerTypes : List CC.Ty := [entryType,CC.tulong,CC.tptr CC.tvoid,CC.tuchar]
+private noncomputable def inputs (taken : Bool) : List CC.Expr :=
   [.Etempvar Arm64Program._entry entryType,.Etempvar (sourceName taken) CC.tulong]
-private def pointerCall (taken : Bool) : CC.Stmt :=
+private noncomputable def pointerCall (taken : Bool) : CC.Stmt :=
   .Scall (some (pointerName taken))
     (.Evar Arm64Program._kprog_arm64_program_pointer (.Tfunction readTypes (CC.tptr CC.tvoid) CC.cc_default)) (inputs taken)
-private def tagCall (taken : Bool) : CC.Stmt :=
+private noncomputable def tagCall (taken : Bool) : CC.Stmt :=
   .Scall (some (tagName taken))
     (.Evar Arm64Program._kprog_arm64_program_tag (.Tfunction readTypes CC.tuint CC.cc_default)) (inputs taken)
-private def writerCall (taken : Bool) : CC.Stmt :=
+private noncomputable def writerCall (taken : Bool) : CC.Stmt :=
   .Scall none (.Evar Arm64Program._kprog_arm64_program_write_pointer (.Tfunction writerTypes CC.tvoid CC.cc_default))
     [.Etempvar Arm64Program._entry entryType,.Etempvar Arm64Program._dst CC.tulong,
      .Etempvar (pointerName taken) (CC.tptr CC.tvoid),.Etempvar (tagName taken) CC.tuint]
-private def selected (taken : Bool) : CC.Stmt := .Ssequence (.Ssequence (pointerCall taken) (tagCall taken)) (writerCall taken)
+private noncomputable def selected (taken : Bool) : CC.Stmt := .Ssequence (.Ssequence (pointerCall taken) (tagCall taken)) (writerCall taken)
 
 /-- Exact source statement and both original branch-specific temporary names. -/
 theorem source_eq : source = .Sifthenelse (.Etempvar Arm64Program.___a64_l_taken CC.tint) (selected true) (selected false) := rfl
 
-private def pointerCont (taken : Bool) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def pointerCont (taken : Bool) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some (pointerName taken)) Arm64Nop.handler e le (.Kseq (tagCall taken) (.Kseq (writerCall taken) k))
-private def tagCont (taken : Bool) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+private noncomputable def tagCont (taken : Bool) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some (tagName taken)) Arm64Nop.handler e le (.Kseq (writerCall taken) k)
 
-def temps (taken : Bool) (le : CC.TempEnv) (value : CC.Val) (tag : BitVec 8) : CC.TempEnv :=
+noncomputable def temps (taken : Bool) (le : CC.TempEnv) (value : CC.Val) (tag : BitVec 8) : CC.TempEnv :=
   (le.set (pointerName taken) value).set (tagName taken) (.Vint (tag.setWidth 32))
 
 private theorem pointer_type : CC.typeOfFundef (.Internal Arm64Program.f_kprog_arm64_program_pointer) =
