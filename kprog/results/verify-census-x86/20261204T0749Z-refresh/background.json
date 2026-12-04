@@ -1,32 +1,114 @@
 {
-  "snapshot_utc": "2026-12-04T08:12:51.103080+00:00",
+  "snapshot_utc": "2026-12-04T10:22:10.471484+00:00",
+  "state": "stopped",
   "processes": {
-    "generate.pid": {
-      "pid": 3820798,
-      "alive": true
+    "3820798": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
     },
-    "generation-worker.pid": {
-      "pid": 3820802,
-      "alive": true
+    "3820802": {
+      "ppid": 3820798,
+      "state": "Tl",
+      "command": "python3"
     },
-    "controller.pid": {
-      "pid": 3832310,
-      "alive": true
+    "3832306": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
     },
-    "supplement.pid": {
-      "pid": 3832306,
-      "alive": true
+    "3832310": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
     },
-    "guest-launch.pid": {
-      "pid": 3824945,
-      "alive": false
+    "3845902": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
+    },
+    "3901526": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3904861": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3905573": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3958111": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3959904": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3962805": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3963952": {
+      "ppid": 3904861,
+      "state": "T",
+      "command": "python3"
+    },
+    "3966279": {
+      "ppid": 3958111,
+      "state": "T",
+      "command": "python3"
+    },
+    "3967472": {
+      "ppid": 3905573,
+      "state": "T",
+      "command": "python3"
+    },
+    "3967905": {
+      "ppid": 3962805,
+      "state": "T",
+      "command": "clang"
+    },
+    "3968125": {
+      "ppid": 3959904,
+      "state": "T",
+      "command": "python3"
+    },
+    "3968220": {
+      "ppid": 3901526,
+      "state": "T",
+      "command": "llc-18"
+    },
+    "3968551": {
+      "ppid": 3845902,
+      "state": "T",
+      "command": "sleep"
+    },
+    "3969001": {
+      "ppid": 3832306,
+      "state": "T",
+      "command": "sleep"
+    },
+    "3969011": {
+      "ppid": 3832310,
+      "state": "T",
+      "command": "sleep"
     }
   },
+  "live_processes": [],
   "worktree": "/var/tmp/kprog-worktrees/kprog-xcensus19",
-  "worktree_created_utc": "2026-12-04T07:49:21Z",
+  "worktree_dropped": false,
   "worktree_ttl_ends_utc": "2026-12-04T10:49:21Z",
   "expected_finish_utc": null,
-  "expected_finish_note": "Current compiler stages are active; the two-hour task allocation ends about 09:49Z. Completion time is not established.",
+  "expected_finish_note": "All census processes stopped; no background generation or load remains.",
   "raw": "/workspaces/kprog-raw/xcensus19",
-  "next_script": "/workspaces/kprog-raw/xcensus19/closeout.sh"
+  "stop_record": "/workspaces/kprog-raw/xcensus19/xcensus20-stop.json"
 }

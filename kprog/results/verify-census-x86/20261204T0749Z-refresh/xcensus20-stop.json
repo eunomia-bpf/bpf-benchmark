@@ -1,0 +1,120 @@
+{
+  "task": "xcensus20",
+  "time_utc": "2026-12-04T10:19:20.038170+00:00",
+  "reason": "Partial census closeout before worktree TTL",
+  "roots": [
+    3845902,
+    3832310,
+    3832306,
+    3820798,
+    3820802
+  ],
+  "processes": {
+    "3820798": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
+    },
+    "3820802": {
+      "ppid": 3820798,
+      "state": "Tl",
+      "command": "python3"
+    },
+    "3832306": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
+    },
+    "3832310": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
+    },
+    "3845902": {
+      "ppid": 1,
+      "state": "Ts",
+      "command": "bash"
+    },
+    "3901526": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3904861": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3905573": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3958111": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3959904": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3962805": {
+      "ppid": 3820802,
+      "state": "T",
+      "command": "python3"
+    },
+    "3963952": {
+      "ppid": 3904861,
+      "state": "T",
+      "command": "python3"
+    },
+    "3966279": {
+      "ppid": 3958111,
+      "state": "T",
+      "command": "python3"
+    },
+    "3967472": {
+      "ppid": 3905573,
+      "state": "T",
+      "command": "python3"
+    },
+    "3967905": {
+      "ppid": 3962805,
+      "state": "T",
+      "command": "clang"
+    },
+    "3968125": {
+      "ppid": 3959904,
+      "state": "T",
+      "command": "python3"
+    },
+    "3968220": {
+      "ppid": 3901526,
+      "state": "T",
+      "command": "llc-18"
+    },
+    "3968551": {
+      "ppid": 3845902,
+      "state": "T",
+      "command": "sleep"
+    },
+    "3969001": {
+      "ppid": 3832306,
+      "state": "T",
+      "command": "sleep"
+    },
+    "3969011": {
+      "ppid": 3832310,
+      "state": "T",
+      "command": "sleep"
+    }
+  },
+  "signals": [
+    "SIGSTOP",
+    "SIGTERM",
+    "SIGKILL"
+  ],
+  "live_after_stop": {}
+}

@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-04T08:12:51.093087+00:00",
+  "time": "2026-12-04T10:22:10.463151+00:00",
   "source_commit": "088a5fa7fd280fcc50f8f5aee4372c2ef6f48bad",
   "retained_acceptances": 280,
   "refresh_requests": 105,
@@ -60,12 +60,12 @@
       "app": "tetragon",
       "total": 116,
       "before_accepted": 65,
-      "accepted": 65,
-      "gained": 0,
-      "refused": 2,
+      "accepted": 66,
+      "gained": 1,
+      "refused": 13,
       "generation-error": 0,
-      "pending-generation": 49,
-      "pending-load": 0,
+      "pending-generation": 27,
+      "pending-load": 10,
       "load-unresolved": 0,
       "refreshed": 51
     },
@@ -84,8 +84,14 @@
     }
   ],
   "decision_counts": {
-    "refused": 9
+    "refused": 20,
+    "pending-load": 10,
+    "accepted": 1
   },
   "generation_done": false,
-  "controller_done": false
+  "controller_done": false,
+  "closeout": "partial-stopped",
+  "decided_refresh": 21,
+  "pending_refresh": 84,
+  "stop_record": "/workspaces/kprog-raw/xcensus19/xcensus20-stop.json"
 }
