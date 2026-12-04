@@ -1,0 +1,38 @@
+Request post-PuYq2a
+B source 18ea42918c0aed5e7ce8c59f1efaedb76e5c13ac
+Log /workspaces/kprog-raw/xcensus19/verdicts-20261204T075520Z/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a.log.gz
+
+Checker window
+1782: (16) if w1 == 0x0 goto pc+638   ; R1=512
+1783: (05) goto pc+5
+1789: (79) r6 = *(u64 *)(r10 -224)    ; R6=map_value(map=cilium_lb4_serv,ks=12,vs=12) R10=fp0 fp-224=map_value(map=cilium_lb4_serv,ks=12,vs=12)
+1790: (07) r6 += 4                    ; R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+1791: (69) r1 = *(u16 *)(r6 +0)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+1792: (57) r1 &= 65535                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+1793: (b4) w2 = 0                     ; R2=0
+1794: (79) r9 = *(u64 *)(r10 -208)    ; R9=0x999999009509cc0 R10=fp0 fp-208=0x999999009509cc0
+1795: (56) if w2 != 0x0 goto pc+1180          ; R2=0
+1796: (15) if r1 == 0x0 goto pc+1179          ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+1797: (85) call bpf_get_prandom_u32#7         ; R0=scalar()
+1798: (69) r1 = *(u16 *)(r6 +0)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)
+1799: (54) w1 &= 65535                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+1800: (bc) w1 = w1                    ; R1=scalar(id=83,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+1801: (bc) w1 = w1                    ; R1=scalar(id=83,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+1802: (56) if w1 != 0x0 goto pc+3     ; R1=0
+1803: (b7) r0 = 0                     ; R0=0
+1804: (7b) *(u64 *)(r0 +0) = r0
+R0 invalid mem access 'scalar'
+
+Native division window
+     91a:	jmp    133d <tail_handle_ipv4_from_netdev+0x133d>
+     91f:	mov    0x99c8(%rip),%rax        # a2ee <tail_handle_ipv4_from_netdev+0xa2ee>
+     926:	movzbl (%rax),%eax
+     929:	cmpw   $0x0,0x4(%r13)
+     92f:	je     d63 <tail_handle_ipv4_from_netdev+0xd63>
+     935:	xor    %r12d,%r12d
+     938:	xor    %eax,%eax
+     93a:	call   a307 <tail_handle_ipv4_from_netdev+0xa307>
+     93f:	movzwl 0x4(%r13),%ecx
+     944:	xor    %edx,%edx
+     946:	div    %ecx
+     948:	inc    %edx
