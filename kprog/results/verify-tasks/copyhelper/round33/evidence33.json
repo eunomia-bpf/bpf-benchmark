@@ -1,0 +1,68 @@
+[
+  {
+    "post": "post-H1lcV9",
+    "B": "/workspaces/kprog-raw/copyhelper33/generated33/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/trusted_arm64.bpf.o",
+    "source_commit": "f53ba527919e65591294cfefad2c30f9ba98b2c8",
+    "log": "/workspaces/kprog-raw/copyhelper33/verdicts33/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9.log.gz",
+    "refusing_B": "B15885",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "208",
+    "excerpt": [
+      "15879: (61) r3 = *(u32 *)(r10 -152)   ; R3=0 R10=fp0 fp-152=mmmm0",
+      "15880: (6c) w2 <<= w3                 ; R2=1 R3=0",
+      "15881: (54) w2 &= 108                 ; R2=0",
+      "15882: (56) if w2 != 0x0 goto pc+7    ; R2=0",
+      "15883: (bf) r1 = r10                  ; R1=fp0 R10=fp0",
+      "15884: (07) r1 += -16                 ; R1=fp-16",
+      "15885: (b7) r2 = 8",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 22063895 usec",
+      "stack depth 208",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 45 total_states 1573700 peak_states 9275 mark_read 0"
+    ],
+    "source_line": 28799,
+    "nearest_generated_source": "/var/tmp/kprog-tmp/copyhelper33/generation31-final/arm64_qemu_corpus_19700101_000002_713901-post-H1lcV9/cache/.build-692b966fff9de869268964e6b38318146988073082a1076640af3401f73c513b-gg1tvyms/generated/trusted_arm64.bpf.c:28799",
+    "native_label": "arm64_l_258c:",
+    "source_excerpt": [
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+      "\t/* 0x258c: ldr x9, [x8] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_2590;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+    ]
+  },
+  {
+    "post": "post-BGQq50",
+    "B": "/workspaces/kprog-raw/copyhelper33/generated33/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o",
+    "source_commit": "f53ba527919e65591294cfefad2c30f9ba98b2c8",
+    "log": "/workspaces/kprog-raw/copyhelper33/verdicts33/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50.log.gz",
+    "refusing_B": "B18225",
+    "reason": "BPF program is too large. Processed 16777217 insn",
+    "processed": "16777217",
+    "stack": "424",
+    "excerpt": [
+      "18219: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()",
+      "18220: (55) if r1 != 0x0 goto pc+57   ; R1=0",
+      "18221: (61) r2 = *(u32 *)(r10 -344)   ; R2=0 R10=fp0 fp-344=mmmm0",
+      "18222: (54) w2 &= 255                 ; R2=0",
+      "18223: (b4) w1 = 0                    ; R1=0",
+      "18224: (16) if w2 == 0x4 goto pc+39   ; R2=0",
+      "18225: (b4) w4 = 1",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 33378245 usec",
+      "stack depth 424",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 114 total_states 1584895 peak_states 11703 mark_read 0"
+    ],
+    "source_line": 30798,
+    "nearest_generated_source": "/var/tmp/kprog-tmp/copyhelper33/generation31-final/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-42beef9a2af465f76bb45cb968252c21ee7aaad4406ab740e243c265f91b7592-mr0k39m6/generated/trusted_arm64.bpf.c:30798",
+    "native_label": "arm64_l_2840:",
+    "source_excerpt": [
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X13",
+      "\t/* 0x2840: ldr x25, [x13] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_2844;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+    ]
+  }
+]
