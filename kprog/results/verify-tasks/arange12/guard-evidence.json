@@ -1,0 +1,28 @@
+{
+  "post-7Jk1zZ": {
+    "native_pc": "0x178",
+    "instructions": [
+      "     170:\t54fffc00 \tb.eq\tf0 <generic_kprobe_filter_arg+0xf0>  // b.none",
+      "     174:\tb9400008 \tldr\tw8, [x0]",
+      "     178:\t7100111f \tcmp\tw8, #0x4",
+      "     17c:\t54fffba8 \tb.hi\tf0 <generic_kprobe_filter_arg+0xf0>  // b.pmore",
+      "     180:\t8b080a8a \tadd\tx10, x20, x8, lsl #2",
+      "     184:\tb87d694a \tldr\tw10, [x10, x29]"
+    ],
+    "baseline_log": "/workspaces/kprog-raw/aframe22/verdicts-entry/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.log.gz",
+    "proof": "/workspaces/kprog-raw/aframe22/gen-entry/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ/trusted_arm64.proof.o"
+  },
+  "post-JJoagQ": {
+    "native_pc": "0x12c",
+    "instructions": [
+      "     124:\t54fffc80 \tb.eq\tb4 <generic_retkprobe_filter_arg+0xb4>  // b.none",
+      "     128:\tb9400008 \tldr\tw8, [x0]",
+      "     12c:\t7100111f \tcmp\tw8, #0x4",
+      "     130:\t54fffc28 \tb.hi\tb4 <generic_retkprobe_filter_arg+0xb4>  // b.pmore",
+      "     134:\t8b080a8a \tadd\tx10, x20, x8, lsl #2",
+      "     138:\tb87d694a \tldr\tw10, [x10, x29]"
+    ],
+    "baseline_log": "/workspaces/kprog-raw/aframe22/verdicts-entry/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+    "proof": "/workspaces/kprog-raw/aframe22/gen-entry/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o"
+  }
+}

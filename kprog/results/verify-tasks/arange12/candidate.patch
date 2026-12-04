@@ -1,0 +1,200 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 8070d5a4c5..7fc4c43f62 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1095,6 +1095,94 @@ class Arm64RangeProvenance:
+         self.loads = {g[3]: g for g in guards}
+         self.intervals = self.map_value_intervals(insns, bindings, targets_by_addr)
+         self.zero_tails = self.stack_string_zero_tails(source_states or {})
++        self.stack_words = self.stack_word_forwarding(source_states or {})
++        # Reused slots preserve bounds across loads without single-use live ranges.
++        uses = list(self.stack_words.values())
++        self.stack_words = {pc: store for pc, store in self.stack_words.items() if uses.count(store) > 1}
++
++    def stack_word_forwarding(self, source_states):
++        """Keep a dominating private W store as the same scalar at its loads.
++
++        A fact names the exact native store defining all four bytes. Joins
++        intersect definitions; overlapping or unknown writes erase them.
++        Recognized helpers preserve the fact only when their destination
++        cannot name the private stack. The original stores remain present.
++        """
++        isa, insns = self.isa, self.insns
++        if not source_states or any(context for context, _ in source_states):
++            return {}
++        if any(i.mnemonic in {'br', 'blr'} or
++               i.mnemonic == 'bl' and not i.reloc_symbol for i in insns):
++            return {}
++        states = {pc: value for (_, pc), value in source_states.items()}
++        by = {i.addr: i for i in insns}
++        def memory(i):
++            n = next((n for n, a in enumerate(i.operands) if a.startswith('[')), None)
++            if n is None: return False, None, 0
++            st = states.get(i.addr)
++            m = isa.parse_mem(i.operands, n)
++            if st is None or m.flags: return None, m, 0
++            r = 31 if m.base == 'ARM64_SP' else int(m.base.removeprefix('ARM64_X'))
++            origin = st.aliases[r]
++            if origin is False:
++                loc = None if st.ghost[r] else False
++            else:
++                loc = origin + m.offset if type(origin) is int and m.index == 'ARM64_REG_NONE' else None
++            if i.mnemonic in {'strb', 'sturb', 'ldrb', 'ldurb'}: size = 1
++            elif i.mnemonic in {'strh', 'sturh', 'ldrh', 'ldurh'}: size = 2
++            else:
++                size = {'q':16, 'd':8, 's':4, 'h':2, 'b':1}.get(i.operands[0][0],
++                         8 if i.operands[0].startswith('x') else 4)
++            return loc, m, size
++        loads = {'ldr','ldrb','ldrh','ldrsb','ldrsh','ldrsw','ldur','ldurb','ldurh','ldursb','ldursh','ldursw','ldp'}
++        stores = {'str','strb','strh','stur','sturb','sturh','stp'}
++        def transfer(i, incoming):
++            out = dict(incoming)
++            if i.mnemonic in {'bl', 'blr'}:
++                if i.reloc_symbol in {'bpf_map_lookup_elem','bpf_map_delete_elem','bpf_perf_event_output'}:
++                    return out
++                if i.reloc_symbol in {'bpf_probe_read','bpf_probe_read_user','bpf_probe_read_kernel',
++                                     'bpf_probe_read_str','bpf_probe_read_user_str','bpf_probe_read_kernel_str',
++                                     'memset','memcpy'}:
++                    st = states.get(i.addr)
++                    if st is not None and st.aliases[0] is False and not st.ghost[0]: return out
++                return {}
++            if any(a in {'sp','wsp'} for a in i.operands[:1]) and i.mnemonic not in {'cmp','cmn'}:
++                return {}
++            loc, mem, size = memory(i)
++            if mem is None: return out
++            if mem.flags: return {}
++            if i.mnemonic in loads: return out
++            if i.mnemonic not in stores or loc is None: return {}
++            if loc is False: return out
++            total = size * (2 if i.mnemonic == 'stp' else 1)
++            out = {off: pc for off, pc in out.items() if off+4 <= loc or loc+total <= off}
++            st = states.get(i.addr)
++            if (i.mnemonic in {'str','stur'} and i.operands[0].startswith('w') and size == 4
++                    and type(st.aliases[31]) is int and st.aliases[31] <= loc and loc+4 <= 0):
++                out[loc] = i.addr
++            return out
++        facts = {insns[0].addr: {}}
++        queue = deque(facts)
++        while queue:
++            pc = queue.popleft(); i = by[pc]; out = transfer(i, facts[pc])
++            edges = [] if i.mnemonic in {'ret','b'} else [pc+4]
++            if i.mnemonic == 'b' or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz','cbnz','tbz','tbnz'}:
++                edges.append(isa.branch_target(i.operands[-1]))
++            for dest in edges:
++                if dest not in by: continue
++                old = facts.get(dest)
++                merged = out if old is None else {k:v for k,v in old.items() if out.get(k) == v}
++                if old != merged:
++                    facts[dest] = dict(merged); queue.append(dest)
++        result = {}
++        for i in insns:
++            if i.mnemonic not in {'ldr','ldur'} or not i.operands[0].startswith('w'): continue
++            loc, mem, size = memory(i)
++            if mem is not None and not mem.flags and type(loc) is int and size == 4:
++                store = facts.get(i.addr, {}).get(loc)
++                if store is not None: result[i.addr] = store
++        return result
+ 
+     def stack_string_zero_tails(self, source_states):
+         """Pass 2: propagate native terminating-zero facts into byte-copy values.
+@@ -1646,6 +1734,19 @@ class Arm64RangeProvenance:
+ 
+     def append_access_range(self, lines, index, fused):
+         insn = self.insns[index]
++        stores = set(self.stack_words.values())
++        if index == 0:
++            lines.extend(f'	__u32 __a64_stack_word_{pc:x};' for pc in sorted(stores))
++        if insn.addr in stores:
++            self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
++                        self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
++            lines.append(f'	__a64_stack_word_{insn.addr:x} = (__u32)ARM64_SIM_L_READ_REG({self.isa.reg_const(insn.operands[0])});')
++            return True
++        if insn.addr in self.stack_words:
++            store = self.stack_words[insn.addr]
++            lines.append(f'	/* 0x{insn.addr:x}: native private word from 0x{store:x}. */')
++            lines.append(f'	ARM64_SIM_L_WRITE_REG_WIDTH({self.isa.reg_const(insn.operands[0])}, __a64_stack_word_{store:x}, ARM64_WIDTH_32);')
++            return True
+         if insn.addr in self.zero_tails:
+             counter, byte, last = self.zero_tails[insn.addr]
+             lines.extend([
+@@ -1820,7 +1921,7 @@ class Arm64RangeProvenance:
+                 and all(r.startswith('w') for r in insn.operands[:3])
+                 and insn.operands[3] in {'cc', 'lo', 'cs', 'hs'}):
+             start = index - 1
+-            while start >= 0 and self.insns[start].mnemonic in {'mov', 'stp'}:
++            while start >= 0 and self.insns[start].mnemonic in {'mov', 'stp', 'ldr', 'ldrh', 'ubfx'}:
+                 start -= 1
+             compare = self.insns[start] if start >= 0 else None
+             middle = self.insns[start + 1:index]
+@@ -1830,7 +1931,10 @@ class Arm64RangeProvenance:
+                     and all(i.addr not in self.incoming for i in self.insns[start + 1:index + 1])
+                     and all(i.addr == compare.addr + 4 * (j + 1)
+                             for j, i in enumerate(self.insns[start + 1:index + 1]))
+-                    and all((i.mnemonic == 'mov' and self.isa.reg_const(i.operands[0]) != self.isa.reg_const(compare.operands[0]))
++                    and all((i.mnemonic in {'mov', 'ubfx', 'ldr', 'ldrh'}
++                                and self.isa.reg_const(i.operands[0]) != self.isa.reg_const(compare.operands[0])
++                                and (i.mnemonic not in {'ldr', 'ldrh'} or
++                                     len(i.operands) == 2 and i.operands[1].endswith(']')))
+                             or (i.mnemonic == 'stp' and len(i.operands) == 3
+                                 and i.operands[2].startswith('[sp') and i.operands[2].endswith(']'))
+                             for i in middle)):
+@@ -1886,6 +1990,44 @@ class Arm64RangeProvenance:
+                                    'b.ge', 'b.lt', 'b.gt', 'b.le'} or
+                     cs_limit > 0 and cs_limit & (cs_limit - 1)) and branch.addr not in self.incoming:
+                 enc = self.isa.encode(insn, self.rodata_idents, self.reloc_idents)
++                # Keep a loaded W index in the same scalar through its native
++                # guard and widened ADD, before LLVM can split the truncation.
++                previous = self.insns[index - 1] if index else None
++                following = self.insns[index + 2] if index + 2 < len(self.insns) else None
++                if (previous and following and previous.mnemonic == 'ldr'
++                        and previous.operands[0] == insn.operands[0]
++                        and insn.operands[0].startswith('w') and insn.operands[1].startswith('#')
++                        and branch.mnemonic == 'b.hi' and insn.addr not in self.incoming
++                        and previous.addr + 4 == insn.addr
++                        and following.mnemonic == 'add' and len(following.operands) == 4
++                        and all(r.startswith('x') for r in following.operands[:2])
++                        and following.operands[2] == 'x' + insn.operands[0][1:]
++                        and following.operands[3].startswith('lsl #')
++                        and following.addr not in self.incoming):
++                    dst, base = map(self.isa.reg_const, following.operands[:2])
++                    amount = self.isa.parse_imm(following.operands[3][4:])
++                    failure = self.isa.label(self.isa.branch_target(branch.operands[0]))
++                    lines.extend([
++                        '\t/* Native W-index guard and its widened address. */',
++                        '\t{',
++                        f'\t\t__u64 __a64_range_word = (__u32)ARM64_SIM_L_READ_REG({enc.dst});',
++                        f'\t\tARM64_SIM_L_SET_SUB_FLAGS(__a64_range_word, {enc.imm}, ARM64_WIDTH_32);',
++                        f'{self.isa.label(branch.addr)}:',
++                        '\t\tasm volatile("" : "+r"(__a64_range_word));',
++                        f'\t\tif (__a64_range_word > {enc.imm}) {{',
++                        f'\t\t\tgoto {failure};',
++                        '\t\t}',
++                        f'{self.isa.label(following.addr)}:',
++                        f'\t\t__u64 __a64_range_offset = (__u64)__a64_range_word << {amount};',
++                        f'\t\t__u8 __a64_range_tag = ARM64_SIM_L_REG_TAG({base});',
++                        '\t\tif (KPROG_ARM64_ALU_USE_POINTER(ARM64_WIDTH_64, ARM64_ALU_ADD, 0, __a64_range_tag == ARM64_SIM_TAG_SCALAR))',
++                        f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_range_offset), KPROG_PTR_ADD64_TAG(__a64_range_tag));',
++                        '\t\telse',
++                        f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_range_offset, ARM64_WIDTH_64);',
++                        '\t}',
++                    ])
++                    fused.update((branch.addr, following.addr))
++                    return True
+                 # Compare a high-bit slice by its equivalent bound on
+                 # the original W value, preserving the slice and CMP flags.
+                 range_source = None
+@@ -1894,9 +2036,11 @@ class Arm64RangeProvenance:
+                     shift_index = index - 1
+                     while shift_index > 0:
+                         between = self.insns[shift_index]
+-                        if (between.addr in self.incoming or between.mnemonic not in
+-                                {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw'} or
+-                                len(between.operands) != 2 or not between.operands[1].endswith(']')):
++                        load = (between.mnemonic in
++                                {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw'} and
++                                len(between.operands) == 2 and between.operands[1].endswith(']'))
++                        select = between.mnemonic == 'csel' and len(between.operands) == 4
++                        if between.addr in self.incoming or not (load or select):
+                             break
+                         shift_index -= 1
+                     shift = self.insns[shift_index]
