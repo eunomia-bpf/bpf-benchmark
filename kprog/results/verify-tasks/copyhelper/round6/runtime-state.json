@@ -1,0 +1,26 @@
+{
+  "snapshot": "2026-12-04T05:49:59.409837+00:00",
+  "processes": {
+    "generate": {
+      "pid": 3570694,
+      "stat": "S",
+      "command": "bash /workspaces/kprog-raw/copyhelper/round6/generate.sh "
+    },
+    "generate-x86": {
+      "pid": 3606671,
+      "stat": "S",
+      "command": "bash /workspaces/kprog-raw/copyhelper/round6/generate-x86.sh "
+    },
+    "generation_pool": {
+      "pid": 3570696,
+      "stat": "S",
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/copyhelper/round6/requests.tsv /workspaces/kprog-raw/copyhelper/round6/gen /var/tmp/kprog-tmp/copyhelper6-gen 3 "
+    }
+  },
+  "transfer_stopped": 3616864,
+  "load_jobs": "finished",
+  "arm64_expected_finish": "2026-12-04T06:15:00Z (estimate)",
+  "x86_expected_finish": "2026-12-04T06:25:00Z (estimate)",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-copyhelper6",
+  "worktree_expiry": "2026-12-04T08:00:41Z"
+}

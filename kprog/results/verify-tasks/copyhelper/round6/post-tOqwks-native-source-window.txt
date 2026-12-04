@@ -1,0 +1,47 @@
+
+/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-tOqwks/generated/request.native.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000a81d0 <trace_security_inode_symlink+0xb50>:
+   a81d0:	eb1f027f 	cmp	x19, xzr
+   a81d4:	540004c0 	b.eq	a826c <trace_security_inode_symlink+0xbec>  // b.none
+   a81d8:	9100826c 	add	x12, x19, #0x20
+   a81dc:	b6f8012c 	tbz	x12, #63, a8200 <trace_security_inode_symlink+0xb80>
+   a81e0:	f9400188 	ldr	x8, [x12]
+   a81e4:	f940058c 	ldr	x12, [x12, #8]
+   a81e8:	d360fd08 	lsr	x8, x8, #32
+   a81ec:	11000508 	add	w8, w8, #0x1
+   a81f0:	12002d02 	and	w2, w8, #0xfff
+   a81f4:	6b020308 	subs	w8, w24, w2
+   a81f8:	54000122 	b.cs	a821c <trace_security_inode_symlink+0xb9c>  // b.hs, b.nlast
+   a81fc:	1400001f 	b	a8278 <trace_security_inode_symlink+0xbf8>
+   a8200:	aa1f03e8 	mov	x8, xzr
+   a8204:	aa1f03ec 	mov	x12, xzr
+   a8208:	d360ffe8 	lsr	x8, xzr, #32
+   a820c:	11000508 	add	w8, w8, #0x1
+   a8210:	12002d02 	and	w2, w8, #0xfff
+   a8214:	6b020308 	subs	w8, w24, w2
+   a8218:	54000303 	b.cc	a8278 <trace_security_inode_symlink+0xbf8>  // b.lo, b.ul, b.last
+   a821c:	34000282 	cbz	w2, a826c <trace_security_inode_symlink+0xbec>
+   a8220:	12003508 	and	w8, w8, #0x3fff
+   a8224:	8b080008 	add	x8, x0, x8
+   a8228:	b6f80ccc 	tbz	x12, #63, a83c0 <trace_security_inode_symlink+0xd40>
+   a822c:	aa1f03ee 	mov	x14, xzr
+   a8230:	5100044d 	sub	w13, w2, #0x1
+   a8234:	d503201f 	nop
+   a8238:	d503201f 	nop
+   a823c:	d503201f 	nop
+   a8240:	eb0e01bf 	cmp	x13, x14
+   a8244:	54fffa20 	b.eq	a8188 <trace_security_inode_symlink+0xb08>  // b.none
+   a8248:	910005cf 	add	x15, x14, #0x1
+   a824c:	386e6990 	ldrb	w16, [x12, x14]
+   a8250:	72001e1f 	tst	w16, #0xff
+   a8254:	382e6910 	strb	w16, [x8, x14]
+   a8258:	aa0f03ee 	mov	x14, x15
+   a825c:	54ffff21 	b.ne	a8240 <trace_security_inode_symlink+0xbc0>  // b.any
+   a8260:	2a0f03e2 	mov	w2, w15
+   a8264:	7100085f 	cmp	w2, #0x2
+   a8268:	54fff96a 	b.ge	a8194 <trace_security_inode_symlink+0xb14>  // b.tcont
+   a826c:	aa1303eb 	mov	x11, x19

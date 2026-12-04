@@ -1,0 +1,224 @@
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 5dc3503895..f180a9fc09 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
+ sys.path.insert(0, str(REPO_ROOT / "kprog"))
+ from arm64_abi import collect_layout
+ from verifier_shaping import Arm64CallReturnShaping
+-from verifier_shaping import (arm64_stack_aliases_excluded, Arm64RangeProvenance, append_bounded_copy, color_stack_words,
++from verifier_shaping import (readonly_copy_declarations, arm64_stack_aliases_excluded, Arm64RangeProvenance, append_bounded_copy, color_stack_words,
+                               memory_map_bindings, memory_map_declarations)
+ calls = Arm64CallReturnShaping(sys.modules[__name__])
+ OUT_DIR = Path(__file__).resolve().parent
+@@ -751,6 +751,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+         lines.append('static const char __arm64_source_map_metadata[] SEC(".native_lab.source_maps") = ' + json.dumps(metadata) + ';')
+     rodata_idents = rodata_ident_map(rodata16)
+     rodata_objects = []
++    readonly_bytes = []
+     for index, (symbol, ident) in enumerate(rodata_idents.items()):
+         value = rodata16[symbol]
+         if not isinstance(value, bytes):
+@@ -761,8 +762,10 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+         section_name = f".rodata.native.{index}"
+         values = ", ".join(f"0x{byte:02x}" for byte in value)
+         lines.append(f'static const __u8 {ident}[{len(value)}] SEC("{section_name}") __attribute__((aligned(16))) = {{{values}}};')
++        readonly_bytes.append((ident, value))
+         rodata_objects.append(dict(proof_section=section_name, proof_symbol=ident,
+                                    native_symbol=symbol, size=len(value)))
++    lines.extend(readonly_copy_declarations(readonly_bytes))
+     if rodata_idents:
+         metadata = json.dumps(dict(version=1, objects=rodata_objects), separators=(",", ":"))
+         lines.append('static const char __arm64_rodata_metadata[] SEC(".native_lab.rodata") = '
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index f6cf2b8010..2943fa11a7 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -267,3 +267,4 @@ kprog/verifier_shaping.py	2026-12-04	Continuation of the authorized arm64 auxili
+ kprog/verifier_shaping.py	2026-12-04	Current pside task: public __sk_buff layout and equivalent native byte guards; /workspaces/kprog-raw/pside/masked5-verdicts and armhigh2-verdicts accept both Tracee entries on each ISA. Design: faithful ISA representation for the stock checker.	pside
+ kprog/arm64/trusted_specializer.py	2026-12-04	Current pside task: public __sk_buff layout and equivalent native byte guards; /workspaces/kprog-raw/pside/masked5-verdicts and armhigh2-verdicts accept both Tracee entries on each ISA. Design: faithful ISA representation for the stock checker.	pside
+ kprog/x86/x86_sim_local_bpf.h	2026-12-04	Authorized xregress5 compiler frame regression; /workspaces/kprog-raw/xregress5/baseline.json and candidate/source.patch; preserve RSP affine arithmetic and mixed-tag type arms.	xregress5
++kprog/formal/c/VerifierLoopShaping.h	2026-12-04	Authorized native copy-loop continuation; /workspaces/kprog-raw/copyhelper/round5/fixed-check.log and contract-check.log preserve per-byte recovery, overlap, bounds, exits and flags; design core idea faithful ISA representation for the stock checker.	copyhelper
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index 9ab0f6d4cf..d9c91d82e9 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -8,6 +8,37 @@
+ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+ /* The caller proves the length contract and the checker checks the complete
+  * destination extent. Each byte retains its independent native fault choice. */
++/* Immutable relocated bytes cannot alias a mutable map destination. Read the
++ * native prefix once, after retaining each native recovered-read outcome. */
++#ifndef ARM64_SIM_L_READONLY_COPY_LENGTH_INTO
++#define ARM64_SIM_L_READONLY_COPY_LENGTH_INTO(OUTPUT, PTR) do { (OUTPUT) = 0; } while (0)
++#endif
++#define ARM64_SIM_L_COPY_READONLY8_INTO(HANDLED, RESULT, LIMIT, SOURCE, DEST) \
++    do { \
++        const __u8 *__a64_ro_src = ARM64_SIM_L_READ_REG_PTR(SOURCE); \
++        __u32 __a64_ro_size; \
++        ARM64_SIM_L_READONLY_COPY_LENGTH_INTO(__a64_ro_size, __a64_ro_src); \
++        if (ARM64_SIM_L_REG_TAG(SOURCE) == ARM64_SIM_TAG_RODATA_ADDR && \
++            ARM64_SIM_L_REG_TAG(DEST) == ARM64_SIM_TAG_MAP_VALUE && \
++            __a64_ro_size) { \
++            __u64 __a64_ro_limit = (LIMIT); \
++            __u32 __a64_ro_count = 0; __u8 __a64_ro_byte = 0; \
++            _Pragma("unroll") \
++            for (__u32 __a64_ro_i = 0; __a64_ro_i < __a64_ro_size; ++__a64_ro_i) { \
++                if (__a64_ro_i >= __a64_ro_limit) break; \
++                __a64_ro_byte = ARM64_SIM_L_UNSPECIFIED() ? 0 : __a64_ro_src[__a64_ro_i]; \
++                ++__a64_ro_count; \
++                if (!__a64_ro_byte) break; \
++            } \
++            __u8 *__a64_ro_dst = ARM64_SIM_L_READ_REG_PTR(DEST); \
++            __u32 __a64_ro_prefix = __a64_ro_count - (__a64_ro_count && !__a64_ro_byte); \
++            if (__a64_ro_prefix) \
++                bpf_probe_read_kernel(__a64_ro_dst, __a64_ro_prefix, __a64_ro_src); \
++            if (__a64_ro_count && !__a64_ro_byte) __a64_ro_dst[__a64_ro_prefix] = 0; \
++            (RESULT) = ((__u64)__a64_ro_count << 8) | __a64_ro_byte; \
++            (HANDLED) = 1; \
++        } \
++    } while (0)
+ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+     __u64 source, __u64 bound)
+@@ -37,7 +68,8 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+         int __a64_copy_contract = __a64_copy_limit <= 4095ULL && \
+             __a64_copy_stag == ARM64_SIM_TAG_SCALAR && __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
+         (HANDLED) = 0; \
+-        if (__builtin_constant_p(__a64_copy_contract) && __a64_copy_contract) { \
++        ARM64_SIM_L_COPY_READONLY8_INTO(HANDLED, RESULT, __a64_copy_limit, SOURCE, DEST); \
++        if (!(HANDLED) && __a64_copy_contract) { \
+             void *__a64_copy_dest; __u64 __a64_copy_source; \
+             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
+             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 8070d5a4c5..7442938175 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -54,6 +54,28 @@ def memory_map_declarations(names, idents, referenced, *, arch):
+     return lines
+ 
+ 
++def readonly_copy_declarations(objects):
++    """Carry the next-zero extent and immutable object identity into byte copies."""
++    lines = []
++    for name, data in objects:
++        end = None
++        lengths = [0] * len(data)
++        for offset in range(len(data) - 1, -1, -1):
++            if data[offset] == 0: end = offset
++            if end is not None and end - offset < 4095:
++                lengths[offset] = end - offset + 1
++        lines.append(f'static const __u32 {name}_copy_length[] = {{' + ','.join(map(str, lengths)) + '};')
++    lines.extend(['#undef ARM64_SIM_L_READONLY_COPY_LENGTH_INTO',
++                  '#define ARM64_SIM_L_READONLY_COPY_LENGTH_INTO(OUTPUT, PTR) \\',
++                  '    do { (OUTPUT) = 0; \\'])
++    for name, data in objects:
++        offset = f'((__u64)(long)(PTR) - (__u64)(long){name})'
++        lines.extend([f'        if (__builtin_constant_p({offset}) && {offset} < {len(data)}ULL) \\',
++                      f'            (OUTPUT) = {name}_copy_length[{offset}]; \\'])
++    lines.append('    } while (0)')
++    return lines
++
++
+ def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
+     """Represent immutable native bytes as finite C values at their exact offsets.
+ 
+@@ -1990,6 +2012,79 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
+ 
+ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
+     """Pass 4: preserve the native byte-copy bound, exits and flags."""
++    if insns[index].mnemonic != 'cmp':
++        return False
++    # Alignment NOPs between native definitions and the loop have no effect.
++    # Keep any externally entered NOP in the window so it cannot match.
++    left, right = index, index + 1
++    for _ in range(2):
++        if left:
++            left -= 1
++            while left and insns[left].mnemonic == 'nop' and insns[left].addr not in incoming:
++                left -= 1
++    for _ in range(7):
++        while right < len(insns) and insns[right].mnemonic == 'nop' and insns[right].addr not in incoming:
++            right += 1
++        if right < len(insns): right += 1
++    padding = {i.addr for i in insns[left:right] if i.mnemonic == 'nop' and i.addr not in incoming}
++    current = insns[index].addr
++    insns = [i for i in insns[left:right] if i.addr not in padding]
++    index = next(n for n, i in enumerate(insns) if i.addr == current)
++    # Native compilers also increment the counter after the store. Retain
++    # that first-zero/count contract with the same recovered byte reads.
++    fixed = insns[index - 1:index + 7] if index else []
++    if ([i.mnemonic for i in fixed] ==
++            ['mov', 'cmp', 'b.eq', 'ldrb', 'strb', 'add', 'tst', 'b.ne']
++            and [len(i.operands) for i in fixed] == [2, 2, 1, 2, 2, 3, 2, 1]):
++        init, compare, branch, load, store, step, test, back = fixed
++        counter, bound = compare.operands
++        byte = load.operands[0]
++        if (counter.startswith('x') and byte.startswith('w') and bound.startswith('#')
++                and 0 < isa.parse_imm(bound) <= 4095
++                and init.operands == (counter, 'xzr')
++                and step.operands[:2] == (counter, counter)
++                and step.operands[2].startswith('#') and isa.parse_imm(step.operands[2]) == 1
++                and store.operands[0] == byte and test.operands[0] == byte
++                and test.operands[1].startswith('#') and isa.parse_imm(test.operands[1]) == 255
++                and load.operands[1].endswith(', ' + counter + ']')
++                and store.operands[1].endswith(', ' + counter + ']')
++                and isa.reg_const(counter) != isa.reg_const(byte)
++                and isa.branch_target(back.operands[0]) == compare.addr
++                and isa.branch_target(branch.operands[0]) not in {i.addr for i in fixed}
++                and back.addr + 4 in all_addrs
++                and headlen_incoming.get(compare.addr) == {back.addr}
++                and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
++                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
++                and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
++                        {isa.reg_const(counter), isa.reg_const(byte)} for i in (load, store))):
++            source, destination = (isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0])
++                                   for i in (load, store))
++            limit = isa.parse_imm(bound)
++            lines.extend(['#if defined(ARM64_SIM_L_DEFAULT_READ_FAULT) && (defined(__bpf__) || defined(__BPF__))',
++                          '    {',
++                          '        int __a64_copy_handled = 0;',
++                          '        __u64 __a64_copy_result = 0;',
++                          f'        ARM64_SIM_L_COPY_READONLY8_INTO(__a64_copy_handled, __a64_copy_result, {limit}ULL, {source}, {destination});',
++                          f'        if (!__a64_copy_handled && ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR &&',
++                          f'            ARM64_SIM_L_REG_TAG({destination}) == ARM64_SIM_TAG_MAP_VALUE) {{',
++                          '            __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
++                          f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL);',
++                          '            __a64_copy_handled = 1;',
++                          '        }',
++                          '        if (__a64_copy_handled) {',
++                          '            __u64 __a64_copy_count = __a64_copy_result >> 8;',
++                          '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
++                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
++                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_32);',
++                          '            if (!__a64_copy_byte) {',
++                          f'                ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
++                          f'                goto {isa.label(back.addr + 4)};',
++                          '            }',
++                          f'            ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, {limit}ULL, ARM64_WIDTH_64);',
++                          f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
++                          '        }', '    }', '#endif'])
++            # The normal instruction representation remains the fallback.
++            return False
+     # The immediate-bound form starts at zero and advances by one only
+     # after the byte test. Its reachable counter cannot pass the equality
+     # exit, so the same exit exposes the upper range to the checker.
+@@ -2016,7 +2111,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                 and isa.branch_target(branch.operands[0]) not in {i.addr for i in fixed}
+                 and headlen_incoming.get(compare.addr) == {back.addr}
+                 and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
+-                and all(i.addr == init.addr + 4 * j for j, i in enumerate(fixed))
++                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
+                 and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
+                         {isa.reg_const(r) for r in (counter, next_reg, byte)} for i in (load, store))):
+             limit = isa.parse_imm(bound)
+@@ -2089,7 +2184,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                 and isa.branch_target(branch.operands[0]) not in {i.addr for i in window}
+                 and headlen_incoming.get(compare.addr) == {back.addr}
+                 and all(i.addr not in incoming for i in window[1:] if i is not compare)
+-                and all(i.addr == init.addr + 4 * j for j, i in enumerate(window))):
++                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(window, window[1:]))):
+             if (test.operands[1].startswith('#') and isa.parse_imm(test.operands[1]) == 255
+                     and back.addr + 4 in all_addrs
+                     and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in

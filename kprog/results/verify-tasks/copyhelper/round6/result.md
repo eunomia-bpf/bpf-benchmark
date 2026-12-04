@@ -1,0 +1,7 @@
+# Exact next step
+
+The named continuation step is complete: all 40 requests have candidate verdicts, the four production changes are landed and pushed through b45e7a3e93, and the task worktree has been removed. No generation, load or transfer job remains running for this task. landing.json maps the generated source's commits to their rebased landed hashes.
+
+Continue from current master, kprog/verifier_shaping.py:append_bounded_copy and readonly_copy_declarations, plus kprog/formal/c/VerifierLoopShaping.h. The next compiler step is to derive the source object/range and page-fault facts for scalar-source copies from P. post-tOqwks-native-source-window.txt identifies the native load through x12; post-tOqwks-refusal-tail.txt and checker-evidence.tar.gz locate its recovered-byte fallback. Retain overlap effects, the first-zero exit, count, last byte and untouched suffix until those source facts justify a bulk representation. post-DdXTqg-refusal-tail.txt identifies the other named processing-limit branch.
+
+The 30 remaining processing limits are the copy/analysis continuation; the 3 stack bounds and 3 destination-range bounds are recorded for the existing frame and range tasks. xhelparg and alimit can continue from the landing. Run the coordinator census against its pinned master to associate the integrated generator with its B; reuse retained B/context verdicts through bsame and vindex, and claim only genuinely new keys. The candidate's 4 accepted / 36 refused observations at 0d763fe4c8 remain preserved separately from later source observations.

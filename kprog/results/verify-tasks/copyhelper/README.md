@@ -27,3 +27,7 @@ Start the follow-up from `result.md` and the current master. Raw inputs and gene
 ## Copy and fill continuation (2026-12-04, round4)
 
 The 27 distinct remaining targets and the accepted control were regenerated. [Round 4](round4/README.md) records the per-application counts, first verdicts, helper semantic checks and candidate disposition. Continue from [round4/result.md](round4/result.md).
+
+## Native copy continuation (2026-12-04, round6)
+
+[Round 6](round6/README.md) records all 40 named request verdicts, the four landed copy-representation commits and their exact source associations. Accepted counts by latest-artifact baseline are arm64 Tracee 2 to 2 of 28, arm64 Tetragon 0 to 0 of 2, x86 Tracee 1 to 2 of 8, and x86 Tetragon 0 to 0 of 2. Continue from [round6/result.md](round6/result.md).
