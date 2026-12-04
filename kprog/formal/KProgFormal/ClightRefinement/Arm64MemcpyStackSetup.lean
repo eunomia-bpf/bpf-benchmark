@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyLoop
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyStackSetup
 
 open Arm64ProgramEntryAllocation (world)
