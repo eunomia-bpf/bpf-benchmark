@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetClobberRegisterStores
 
+noncomputable section
+
 open Arm64Producer
 open Arm64ProducerRegisterStorage
 open Arm64ProgramEntryAllocation (world)
@@ -209,5 +211,7 @@ theorem entry_retained {initial before : CC.Mem} {entry : HeaderLocal initial}
     CC.PTree.gso _ _ _ _ (Arm64MemsetClobberRegisters.key_names i).2.2.1,
     CC.PTree.gso _ _ _ _ (Arm64MemsetClobberRegisters.key_names i).2.1]
   exact Arm64MemsetClobberRegisters.returned_entry i le value
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemsetClobberRegisterStores
