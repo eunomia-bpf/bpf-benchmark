@@ -7,7 +7,7 @@ spec=importlib.util.spec_from_file_location('vi',TOOLS/'vindex.py');vi=importlib
 rows=json.loads((ROOT/'audit-input.json').read_text())
 allrows=json.loads((ROOT/'index-snapshot.json').read_text())
 manifests=[]
-for d in ['copyhelper18','copyhelper21','copyhelper22','copyhelper23','arefresh']:
+for d in ['copyhelper18','copyhelper21','copyhelper22','copyhelper23','arefresh','aregen']:
  for p in (Path('/workspaces/kprog-raw')/d).glob('*identity.json'):
   v=json.loads(p.read_text()); manifests.append((p,v.get('files',{})))
 report=[]
