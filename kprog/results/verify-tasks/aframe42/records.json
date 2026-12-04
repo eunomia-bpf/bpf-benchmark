@@ -168,5 +168,51 @@
       "verdict": "accepted",
       "result_log": "/workspaces/kprog-raw/aframe37/verdicts/batch-047/arm64_qemu_corpus_19700101_000002_713901-post-nTe0IC.log.gz"
     }
+  },
+  "batch-048": {
+    "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ": {
+      "request": "post-7Jk1zZ",
+      "app": "tetragon",
+      "B_object": "/workspaces/kprog-raw/aframe37/gen-range42/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ/trusted_arm64.bpf.o",
+      "baseline_object": "/workspaces/kprog-raw/arange11/gen-wide/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ/trusted_arm64.bpf.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "context": "/workspaces/kprog-raw/aframe37/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.json",
+      "index_lookup": {
+        "claimed": false,
+        "key": "9586adda4a19cd899bb631dab4c74bfb9ca0b6aa30dc2d8dc3d4ac2f80dc2a07",
+        "match": false,
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+        "task": "aframe41",
+        "time": "2026-12-04T07:59:10.337468+00:00"
+      },
+      "source_commit": "8bc86569866ced6c8c1bb7e5c0326886cd8ccd8b",
+      "kind": "new-B",
+      "batch": "batch-048",
+      "verdict": "refused",
+      "result_log": "/workspaces/kprog-raw/aframe37/verdicts/batch-048/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.log.gz"
+    }
+  },
+  "pending": {
+    "source_commit": "8bc86569866ced6c8c1bb7e5c0326886cd8ccd8b",
+    "post-JJoagQ": {
+      "generation_pid": 3831935,
+      "requests": "/workspaces/kprog-raw/aframe37/range42b.tsv",
+      "output": "/workspaces/kprog-raw/aframe37/gen-range42b",
+      "log": "/workspaces/kprog-raw/aframe37/range42b.log"
+    },
+    "final-controls": {
+      "generation_pid": 3826261,
+      "output": "/workspaces/kprog-raw/aframe37/gen-controls48",
+      "log": "/workspaces/kprog-raw/aframe37/controls48.log"
+    },
+    "packaging": {
+      "pid": 3834395,
+      "script": "/workspaces/kprog-raw/aframe37/after-final42.sh",
+      "log": "/workspaces/kprog-raw/aframe37/after-final42.log",
+      "batches": [
+        49,
+        50
+      ]
+    }
   }
 }
