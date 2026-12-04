@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-04T01:42:18.803061+00:00",
+  "processes": [
+    {
+      "pid": 3363467,
+      "ppid": 1,
+      "state": "Ss",
+      "elapsed_seconds": 122,
+      "command": "bash /workspaces/kprog-raw/formal77/terminal-checks.sh"
+    },
+    {
+      "pid": 3363469,
+      "ppid": 3363467,
+      "state": "S",
+      "elapsed_seconds": 122,
+      "command": "bash /workspaces/kprog-raw/formal77/build.sh lake6 lake build"
+    },
+    {
+      "pid": 3363470,
+      "ppid": 3363469,
+      "state": "S",
+      "elapsed_seconds": 122,
+      "command": "python3 /workspaces/kprog-raw/formal77/monitor.py lake6 lake build"
+    },
+    {
+      "pid": 3363473,
+      "ppid": 3363470,
+      "state": "Ssl",
+      "elapsed_seconds": 122,
+      "command": "lake build"
+    },
+    {
+      "pid": 3368072,
+      "ppid": 3363473,
+      "state": "Sl",
+      "elapsed_seconds": 5,
+      "command": "/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean -DElab.async=false -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextCall.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextCall.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextCall.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextCall.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextCall.setup.json --json"
+    },
+    {
+      "pid": 3368098,
+      "ppid": 3363473,
+      "state": "S",
+      "elapsed_seconds": 3,
+      "command": "/bin/bash /workspaces/.agent-state/kprog-lanes/coordinator/cx/formal11/toolchain/bin/lean -j1 /workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.lean -o /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.olean -i /workspaces/repository/kprog/formal/.lake/build/lib/lean/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.ilean -c /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.c --setup /workspaces/repository/kprog/formal/.lake/build/ir/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.setup.json --json"
+    },
+    {
+      "pid": 3368101,
+      "ppid": 3368098,
+      "state": "S",
+      "elapsed_seconds": 3,
+      "command": "flock -x 8"
+    }
+  ]
+}

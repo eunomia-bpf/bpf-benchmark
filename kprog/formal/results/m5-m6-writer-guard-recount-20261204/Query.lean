@@ -1,0 +1,20 @@
+import KProgFormal.ClightRefinement.X86NopNative
+import KProgFormal.ClightRefinement.X86NopDispatch
+import KProgFormal.ClightRefinement.Arm64LinkedNop
+import KProgFormal.ClightRefinement.Arm64NopEntry
+import KProgFormal.ClightRefinement.X86ProducerSubNativeResult
+import KProgFormal.NativeLinkSourceRefinement
+
+#print axioms KProgFormal.ClightRefinement.X86NopNative.execute
+#print axioms KProgFormal.ClightRefinement.X86NopDispatch.refines
+#print axioms KProgFormal.ClightRefinement.Arm64LinkedNop.return_registers_correspond
+#print axioms KProgFormal.ClightRefinement.Arm64Nop.return_flags_correspond
+#print axioms KProgFormal.ClightRefinement.X86ProducerSubNativeResult.execute
+#print axioms KProgFormal.NativeLinkSourceRefinement.source_wire
+
+#check KProgFormal.ClightRefinement.X86NopNative.execute
+#check KProgFormal.ClightRefinement.X86NopDispatch.refines
+#check KProgFormal.ClightRefinement.Arm64LinkedNop.return_registers_correspond
+#check KProgFormal.ClightRefinement.Arm64Nop.return_flags_correspond
+#check KProgFormal.ClightRefinement.X86ProducerSubNativeResult.execute
+#check KProgFormal.NativeLinkSourceRefinement.source_wire

@@ -1,0 +1,113 @@
+{
+  "head": "c5f908d7d4cdf537fe3b80207aca8f097d4ac8c2",
+  "retained_scoped_witnesses": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "new_complete_obligations": {
+    "O1": 0,
+    "O2": 0,
+    "O4": 0
+  },
+  "historical_operation_denominators": {
+    "x86": 75,
+    "arm64": 74
+  },
+  "witnesses": [
+    {
+      "obligation": "O1",
+      "scope": "x86 complete NOP handler",
+      "declaration": "KProgFormal.ClightRefinement.X86NopNative.execute",
+      "file": "KProgFormal/ClightRefinement/X86NopNative.lean",
+      "source_sha256": "3910642ef86ffa7a2629b8e9e7f4955f9491f0b048f282252e11a0254b5de600",
+      "statement_scope": "NOP only; native step is supplied .nop nextPc; GPR/flags represented; C heap unchanged",
+      "current_source_sha256": "3910642ef86ffa7a2629b8e9e7f4955f9491f0b048f282252e11a0254b5de600",
+      "same_source": true,
+      "olean_present": true,
+      "olean_sha256": "168c9085e681adf6c370ff367c912943db423cff48128eae5ae07544593a6b70"
+    },
+    {
+      "obligation": "O2",
+      "scope": "x86 generic dispatcher NOP case",
+      "declaration": "KProgFormal.ClightRefinement.X86NopDispatch.refines",
+      "file": "KProgFormal/ClightRefinement/X86NopDispatch.lean",
+      "source_sha256": "7e1f8d4fb3760f974bfc5673e96f946cf0f48969b0c4481179628f268a8039b6",
+      "statement_scope": "NOP only; actual width-helper and handler symbol bindings are premises; not an all-op dispatcher theorem",
+      "current_source_sha256": "7e1f8d4fb3760f974bfc5673e96f946cf0f48969b0c4481179628f268a8039b6",
+      "same_source": true,
+      "olean_present": true,
+      "olean_sha256": "6a211baee8a20992389de0ac35011b2e667497500c6a30fdc00ace2fc9cf8d9c"
+    },
+    {
+      "obligation": "O1",
+      "scope": "AArch64 linked NOP GPR representation",
+      "declaration": "KProgFormal.ClightRefinement.Arm64LinkedNop.return_registers_correspond",
+      "file": "KProgFormal/ClightRefinement/Arm64LinkedNop.lean",
+      "source_sha256": "a7517d67409d22aa2fe30d5a2950f127d03869dbd7f76fe2f075b4f8e3b68161",
+      "statement_scope": "NOP only; initial GPR representation, origins, fetched NOP and observed return; memory/events/control correspondence stated separately",
+      "current_source_sha256": "a7517d67409d22aa2fe30d5a2950f127d03869dbd7f76fe2f075b4f8e3b68161",
+      "same_source": true,
+      "olean_present": true,
+      "olean_sha256": "df2d974762bbc5bcaf648b1325942dfad7478de7719d830a519ce76545c63b44"
+    },
+    {
+      "obligation": "O1",
+      "scope": "AArch64 NOP flag representation",
+      "declaration": "KProgFormal.ClightRefinement.Arm64Nop.return_flags_correspond",
+      "file": "KProgFormal/ClightRefinement/Arm64NopEntry.lean",
+      "source_sha256": "519493899db725c23d48df75fe96be27f688683016f5e65edf6504380af116a6",
+      "statement_scope": "NOP only; entry flag representation and fetched NOP; not the full implemented operation catalogue",
+      "current_source_sha256": "519493899db725c23d48df75fe96be27f688683016f5e65edf6504380af116a6",
+      "same_source": true,
+      "olean_present": true,
+      "olean_sha256": "176755ed18e8d0ef9c611bdedbddfc9bf125d0924c80944fd4e5459fbc825041"
+    },
+    {
+      "obligation": "O1",
+      "scope": "x86 retained producer SUB saved result",
+      "declaration": "KProgFormal.ClightRefinement.X86ProducerSubNativeResult.execute",
+      "file": "KProgFormal/ClightRefinement/X86ProducerSubNativeResult.lean",
+      "source_sha256": "07e73d80c380d48116df9a04ca69c662558385ebacb89ae90e1b244074dafc74",
+      "statement_scope": "PUSH access domain and initial register view; reaches SUB body Sskip and proves saved RSP number; not SUB writeback/release/return",
+      "current_source_sha256": "07e73d80c380d48116df9a04ca69c662558385ebacb89ae90e1b244074dafc74",
+      "same_source": true,
+      "olean_present": true,
+      "olean_sha256": "7c24b2c03d6a2d96e30b8bc5a34601cab9f2f63cdfc2db370ef37c107722e52d"
+    },
+    {
+      "obligation": "O4",
+      "scope": "link-source wire equality",
+      "declaration": "KProgFormal.NativeLinkSourceRefinement.source_wire",
+      "file": "KProgFormal/NativeLinkSourceRefinement.lean",
+      "source_sha256": "932b692b2d5eaf95b2d26e7714e3a6e1ad8528b72875227193c3af9eb658c139",
+      "statement_scope": "record serialization equality; actual compiler, relocation, executable image and kernel semantics are separate interfaces",
+      "current_source_sha256": "932b692b2d5eaf95b2d26e7714e3a6e1ad8528b72875227193c3af9eb658c139",
+      "same_source": true,
+      "olean_present": true,
+      "olean_sha256": "f142b4d2b27c260905e8fc8bd30dac5cd51989d26138837c9278c66bd4a54f3d"
+    }
+  ],
+  "public_query": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal77/Query.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.58,
+    "peak_pss_kib": 1042842,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "d14d51d9d1117fd39501ce17fc9329b111bfd1c0"
+  },
+  "basis": "The retained six statements have scopes, not all-operation coverage. Library build success is not proof of all 149 universal goals."
+}
