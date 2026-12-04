@@ -21,3 +21,5 @@ decided.tsv names each decided request, its verdict, first refusal, B index, sou
 arange17-landing.json records the retained post-DVhNxO source association. index-reconciliation.tsv reconciles all 103 decisions. evidence.tar.gz retains identities, generation metadata and logs. audit.json and closeout.json record closure. The generator, driver and Spark workers exited; transfer server PID 3896968 was stopped. Workspace and both Sparks have zero census processes.
 
 No production changes or timing runs. The next compiler task starts from the three generation-error paths in pending.tsv.
+
+The completed receipt is committed as 88675664e0498b48e385a7478feb625d6e8687d1. wt.sh dropped acensus24 at 2026-12-04T11:24:41Z, before its 12:11Z TTL. The worktree is absent from disk and the Git worktree registry.
