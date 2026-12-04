@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64OrnWrite
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Orn.Path
 
 def inputs : List CC.Ident :=
