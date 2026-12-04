@@ -777,6 +777,14 @@ static bool current_headlen(Instruction *read,Instruction *compare) {
               if (word->getType()->isIntegerTy(64) && word->getZExtValue()==
                   (uint64_t(NATIVE_LAB_INPUT_ABI)<<32 | NATIVE_LAB_INPUT_UNSPECIFIED<<16 |
                    NATIVE_LAB_INPUT_SRC<<12 | BPF_ALU64 | BPF_MOV | BPF_K)) continue;
+          // The lane mask emitted by carry_low_word_comparisons changes
+          // only its result register and leaves the captured SKB current.
+          if (text=="$0 &= $2" && assembly->getConstraintString()=="=r,0,i" &&
+              call->arg_size()==2 && call->getType()->isIntegerTy(64) &&
+              call->getArgOperand(0)->getType()==call->getType() &&
+              isa<ConstantInt>(call->getArgOperand(1)) &&
+              call->getArgOperand(1)->getType()==call->getType() &&
+              !assembly->isAlignStack() && !assembly->canThrow()) continue;
           if (tied_identity(call,assembly) || skb_cb_store(call,assembly) ||
               skb_cb_read(call,assembly) || (text=="$0 = $0" && assembly->getConstraintString()=="=w,0") ||
               (assembly->getConstraintString()=="=r,r,i,~{memory}" &&
