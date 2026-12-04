@@ -1,0 +1,9 @@
+3571: 	/* 0xed2: test   rdi,rdi */
+3572: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RDI, X86_RDI, X86_WIDTH_64, 0, 0);
+3573: x86_l_ed5:
+3574: 	/* 0xed5: jns    ede <trace_security_mmap_file+0xede> */
+3575: 	X86_SIM_X86_JCC(X86_CC_NS, 0xed5, 0xede, x86_l_ede);
+3576: x86_l_ed7:
+3577: 	/* 0xed7: mov    r8,QWORD PTR [rdi] */
+3578: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R8, X86_RDI, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {
+3579: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R8, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);
