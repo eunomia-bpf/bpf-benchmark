@@ -2034,6 +2034,55 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
 
 def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+    # Native compilers also increment the counter after the store. Retain
+    # that first-zero/count contract with the same recovered byte reads.
+    fixed = insns[index - 1:index + 7] if index else []
+    if ([i.mnemonic for i in fixed] ==
+            ['mov', 'cmp', 'b.eq', 'ldrb', 'strb', 'add', 'tst', 'b.ne']
+            and [len(i.operands) for i in fixed] == [2, 2, 1, 2, 2, 3, 2, 1]):
+        init, compare, branch, load, store, step, test, back = fixed
+        counter, bound = compare.operands
+        byte = load.operands[0]
+        if (counter.startswith('x') and byte.startswith('w') and bound.startswith('#')
+                and 0 < isa.parse_imm(bound) <= 4095
+                and init.operands == (counter, 'xzr')
+                and step.operands[:2] == (counter, counter)
+                and step.operands[2].startswith('#') and isa.parse_imm(step.operands[2]) == 1
+                and store.operands[0] == byte and test.operands[0] == byte
+                and test.operands[1].startswith('#') and isa.parse_imm(test.operands[1]) == 255
+                and load.operands[1].endswith(', ' + counter + ']')
+                and store.operands[1].endswith(', ' + counter + ']')
+                and isa.reg_const(counter) != isa.reg_const(byte)
+                and isa.branch_target(back.operands[0]) == compare.addr
+                and isa.branch_target(branch.operands[0]) not in {i.addr for i in fixed}
+                and back.addr + 4 in all_addrs
+                and headlen_incoming.get(compare.addr) == {back.addr}
+                and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
+                and all(i.addr == init.addr + 4 * j for j, i in enumerate(fixed))
+                and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
+                        {isa.reg_const(counter), isa.reg_const(byte)} for i in (load, store))):
+            source, destination = (isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0])
+                                   for i in (load, store))
+            limit = isa.parse_imm(bound)
+            lines.extend(['#if defined(ARM64_SIM_L_DEFAULT_READ_FAULT) && (defined(__bpf__) || defined(__BPF__))',
+                          '    {',
+                          f'        if (ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR &&',
+                          f'            ARM64_SIM_L_REG_TAG({destination}) == ARM64_SIM_TAG_MAP_VALUE) {{',
+                          '            __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
+                          f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL);',
+                          '            __u64 __a64_copy_count = __a64_copy_result >> 8;',
+                          '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_32);',
+                          '            if (!__a64_copy_byte) {',
+                          f'                ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+                          f'                goto {isa.label(back.addr + 4)};',
+                          '            }',
+                          f'            ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, {limit}ULL, ARM64_WIDTH_64);',
+                          f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                          '        }', '    }', '#endif'])
+            # The normal instruction representation remains the fallback.
+            return False
     # The immediate-bound form starts at zero and advances by one only
     # after the byte test. Its reachable counter cannot pass the equality
     # exit, so the same exit exposes the upper range to the checker.
