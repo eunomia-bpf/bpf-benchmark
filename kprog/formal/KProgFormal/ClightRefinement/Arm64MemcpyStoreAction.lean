@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyStoreMask
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyStoreAction
 
 open Arm64ProgramEntryAllocation (world)
@@ -12,6 +14,7 @@ private structure Parts where
   setup : CC.Stmt
   test : CC.Stmt
   assign : CC.Stmt
+  write : CC.Stmt
 private def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
@@ -20,8 +23,11 @@ private def parts : Parts := by
       pure actual.getAppArgs
     let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyStoreMask.afterValue)) none)
     let setup ← peel root[0]!
+    let branch ← Lean.Meta.withTransparency .all (Lean.Meta.whnf root[1]!)
+    unless branch.isAppOfArity ``CC.Stmt.Sifthenelse 3 do
+      throwError "original memcpy action dispatch changed"
     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_store_action
-      (← Lean.Meta.mkAppM ``Parts.mk #[root[0]!,root[1]!,setup[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[root[0]!,root[1]!,setup[1]!,branch.getAppArgs[2]!])
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_memcpy_store_action_part
@@ -29,8 +35,9 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
 private def setup : CC.Stmt := by run_tac cachePart (← `(parts.setup))
 private def test : CC.Stmt := by run_tac cachePart (← `(parts.test))
 private def assign : CC.Stmt := by run_tac cachePart (← `(parts.assign))
+def write : CC.Stmt := by run_tac cachePart (← `(parts.write))
 theorem source : Arm64MemcpyStoreMask.afterValue = .Ssequence setup test ∧
-    setup = .Ssequence Arm64Program.s_kprog_arm64_program_memcpy_33 assign := ⟨rfl,rfl⟩
+    setup = .Ssequence Arm64Program.s_kprog_arm64_program_memcpy_36 assign := ⟨rfl,rfl⟩
 
 def index (i : Fin 16) : BitVec 64 := BitVec.ofNat 64 (80+i.val)
 def action (i : Fin 16) : BitVec 32 := if i.val=0 ∨ i.val=8 then 1 else 2
@@ -52,12 +59,12 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (index i))) :
     InternalRun world 20 (.State handler Arm64MemcpyStoreMask.afterValue k e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memcpy_81 k e (temps le i) m) := by
+      (.State handler write k e (temps le i) m) := by
   rcases cases16 i with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals
     apply internalRun_of_steps
-    all_goals simp +decide [source.1,source.2,Arm64Program.s_kprog_arm64_program_memcpy_33,
-      assign,test,InternalPath,InternalState,steps,temps,action,aligned,index,
+    all_goals simp +decide [source.1,source.2,Arm64Program.s_kprog_arm64_program_memcpy_36,
+      assign,test,write,InternalPath,InternalState,steps,temps,action,aligned,index,
       CC.doStep,CC.doEvalExpr,hwidth,hindex,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
       CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,
