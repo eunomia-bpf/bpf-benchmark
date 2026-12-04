@@ -1,0 +1,9 @@
+# Exact next step
+
+Generation is complete. Batch-051 reused the indexed batch-050 refusal because bsame.py reports identical B. No claim, load, guest, or background generation remains pending. Workspace generation PID 3857553 ended; the unused Spark1 packaging driver PID 1315491 was stopped before starting a guest. aframe44 was dropped at 2026-12-04T08:38:54Z.
+
+Continue the auxiliary-frame compiler task from saved aframe41 patches at /workspaces/kprog-raw/worktrees-saved/kprog-aframe41-20261204T081324Z. The additional saturation-order candidate is saved in /workspaces/kprog-raw/worktrees-saved/kprog-aframe44-20261204T083854Z and produced identical post-JJoagQ B; prioritize the auxiliary value representation and LLVM spill lifetimes rather than that color ordering.
+
+Start with kprog/arm64/micro-prog/arm64_abi.py collect_layout/remember_read, kprog/arm64/micro-prog/generate_micro_sim_proofs.py per-operation bindings and scalar32_cells, kprog/arm64/arm64_sim_local_bpf.h auxiliary read/write macros, and color_stack_words in kprog/verifier_shaping.py. The retained object is /workspaces/kprog-raw/aframe37/gen-saturation/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o; its baseline and context are in records.json. Its first refusal remains B141921 at -592; direct stack accesses in the retained object extend to -680. post-7Jk1zZ retains its -600 refusal; post-TNNfTY retains its processing-limit refusal with a 504-byte frame. Both were generated and loaded zero times here. The causes remain compiler-side; no P-side semantic cause was established.
+
+After a semantics-preserving storage change, generate named requests still lacking acceptance, compare each changed B with the retained object, and use vindex claim/add for a first load only. Land on a named gain; otherwise retain the next exact per-program cause. Counts remain Tetragon 0/33 and Tracee 5/25.
