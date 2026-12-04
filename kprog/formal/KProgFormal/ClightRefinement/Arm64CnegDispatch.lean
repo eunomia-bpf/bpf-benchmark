@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64CnegPath
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Cneg.Dispatch
 
 private structure Gate where
