@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64ModifiedNone
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Modified.NoneCall
 open Arm64RegisterReads (GprLayout)
 def arguments (b : CC.Block) (ofs : CC.Integers.Ptrofs) (reg : BitVec 64) : List CC.Val :=
