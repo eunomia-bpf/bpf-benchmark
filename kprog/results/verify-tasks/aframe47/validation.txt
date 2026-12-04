@@ -1,0 +1,17 @@
+check-lifetimes.log
+PASS 3884 native instructions; 42795 dead-cell clear sites preserve all live representatives
+check-fill.log
+bounded fill differential: 289344 cases passed, maxima 0/7/8/9/63/64/65/256/368/4095/4096, exact bytes and extent
+check-groups.log
+bounded fill differential: 289344 cases passed, maxima 0/7/8/9/63/64/65/256/368/4095/4096, exact bytes and extent
+check-groups-last-byte.log
+bounded fill differential: 289344 cases passed, maxima 0/7/8/9/63/64/65/256/368/4095/4096, exact bytes and extent
+source-commits.txt
+57e15af0ab Express partial arm64 word blocks from the last byte
+c774dfde23 Group bounded arm64 fills while retaining tail intervals
+4f0968bc00 Retain arm64 fill-tail bounds at exact buffer maxima
+6693b8cc33 Keep auxiliary lifetime clearing in the bytecode specialization
+d0e40995c6 End dead arm64 auxiliary representative lifetimes
+worktree-drop.log
+saved /workspaces/kprog-raw/worktrees-saved/kprog-aframe46-20261204T173224Z
+removed /var/tmp/kprog-worktrees/kprog-aframe46
