@@ -1,0 +1,148 @@
+{
+  "request": "x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ",
+  "app": "otel",
+  "prog_type": 7,
+  "maps": [
+    {
+      "name": "filter_idle_frames",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 44,
+      "max_entries": 1,
+      "map_flags": 128,
+      "value_offset": 1
+    },
+    {
+      "name": "inhibit_events",
+      "map_type": 1,
+      "key_size": 4,
+      "value_size": 1,
+      "max_entries": 2,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "interpreter_offsets",
+      "map_type": 1,
+      "key_size": 8,
+      "value_size": 40,
+      "max_entries": 32,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "kernel_stackmap",
+      "map_type": 7,
+      "key_size": 4,
+      "value_size": 1016,
+      "max_entries": 16384,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "metrics",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 8,
+      "max_entries": 99,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "per_cpu_records",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 5000,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "perf_progs",
+      "map_type": 3,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 10,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "pid_events",
+      "map_type": 1,
+      "key_size": 8,
+      "value_size": 1,
+      "max_entries": 65536,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "pid_page_to_mapping_info",
+      "map_type": 11,
+      "key_size": 16,
+      "value_size": 16,
+      "max_entries": 1048576,
+      "map_flags": 1,
+      "value_offset": null
+    },
+    {
+      "name": "report_events",
+      "map_type": 4,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 4,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "reported_pids",
+      "map_type": 9,
+      "key_size": 4,
+      "value_size": 8,
+      "max_entries": 65536,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "stack_ptregs_offset",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 44,
+      "max_entries": 1,
+      "map_flags": 128,
+      "value_offset": 36
+    },
+    {
+      "name": "task_stack_offset",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 44,
+      "max_entries": 1,
+      "map_flags": 128,
+      "value_offset": 32
+    },
+    {
+      "name": "with_debug_output",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 44,
+      "max_entries": 1,
+      "map_flags": 128,
+      "value_offset": 40
+    }
+  ],
+  "globals": {
+    "filter_error_frames": "00",
+    "filter_idle_frames": "00",
+    "inverse_pac_mask": "0000000000000000",
+    "off_cpu_threshold": "00000000",
+    "stack_ptregs_offset": "00000000",
+    "task_stack_offset": "00000000",
+    "tpbase_offset": "0000000000000000",
+    "with_debug_output": "00000000"
+  },
+  "inner_shapes": {},
+  "expected_attach_type": 0,
+  "attach_btf_id": 0,
+  "simulator_program": "trusted_x86_x86_sim_xdp",
+  "verify_b_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96"
+}

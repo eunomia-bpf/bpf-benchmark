@@ -1,0 +1,73 @@
+{
+  "bpf_perf_event_data_kern": "struct bpf_perf_event_data_kern {\n\tbpf_user_pt_regs_t *       regs;                 /*     0     8 */\n\tstruct perf_sample_data *  data;                 /*     8     8 */\n\tstruct perf_event *        event;                /*    16     8 */\n\n\t/* size: 24, cachelines: 1, members: 3 */\n\t/* last cacheline: 24 bytes */\n};\n\n",
+  "bpf_user_pt_regs_t": "typedef struct pt_regs bpf_user_pt_regs_t;\n\n",
+  "pt_regs": "struct pt_regs {\n\tlong unsigned int          r15;                  /*     0     8 */\n\tlong unsigned int          r14;                  /*     8     8 */\n\tlong unsigned int          r13;                  /*    16     8 */\n\tlong unsigned int          r12;                  /*    24     8 */\n\tlong unsigned int          bp;                   /*    32     8 */\n\tlong unsigned int          bx;                   /*    40     8 */\n\tlong unsigned int          r11;                  /*    48     8 */\n\tlong unsigned int          r10;                  /*    56     8 */\n\t/* --- cacheline 1 boundary (64 bytes) --- */\n\tlong unsigned int          r9;                   /*    64     8 */\n\tlong unsigned int          r8;                   /*    72     8 */\n\tlong unsigned int          ax;                   /*    80     8 */\n\tlong unsigned int          cx;                   /*    88     8 */\n\tlong unsigned int          dx;                   /*    96     8 */\n\tlong unsigned int          si;                   /*   104     8 */\n\tlong unsigned int          di;                   /*   112     8 */\n\tlong unsigned int          orig_ax;              /*   120     8 */\n\t/* --- cacheline 2 boundary (128 bytes) --- */\n\tlong unsigned int          ip;                   /*   128     8 */\n\tunion {\n\t\tu16                cs;                   /*   136     2 */\n\t\tu64                csx;                  /*   136     8 */\n\t\tstruct fred_cs     fred_cs;              /*   136     8 */\n\t};                                               /*   136     8 */\n\tlong unsigned int          flags;                /*   144     8 */\n\tlong unsigned int          sp;                   /*   152     8 */\n\tunion {\n\t\tu16                ss;                   /*   160     2 */\n\t\tu64                ssx;                  /*   160     8 */\n\t\tstruct fred_ss     fred_ss;              /*   160     8 */\n\t};                                               /*   160     8 */\n\n\t/* size: 168, cachelines: 3, members: 21 */\n\t/* last cacheline: 40 bytes */\n};\n\n",
+  "vendor/linux-framework/kernel/bpf/helpers.c": {
+    "first_line": 3093,
+    "sha256": "90d8518feeceea841636f98719889d8afe55fe595009bb873d8b832b39200c0d",
+    "lines": [
+      "__bpf_kfunc void *bpf_cast_to_kern_ctx(void *obj)",
+      "{",
+      "\treturn obj;",
+      "}"
+    ]
+  },
+  "vendor/linux-framework/kernel/trace/bpf_trace.c": {
+    "first_line": 1871,
+    "sha256": "c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9",
+    "lines": [
+      "static u32 pe_prog_convert_ctx_access(enum bpf_access_type type,",
+      "\t\t\t\t      const struct bpf_insn *si,",
+      "\t\t\t\t      struct bpf_insn *insn_buf,",
+      "\t\t\t\t      struct bpf_prog *prog, u32 *target_size)",
+      "{",
+      "\tstruct bpf_insn *insn = insn_buf;",
+      "",
+      "\tswitch (si->off) {",
+      "\tcase offsetof(struct bpf_perf_event_data, sample_period):",
+      "\t\t*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct bpf_perf_event_data_kern,",
+      "\t\t\t\t\t\t       data), si->dst_reg, si->src_reg,",
+      "\t\t\t\t      offsetof(struct bpf_perf_event_data_kern, data));",
+      "\t\t*insn++ = BPF_LDX_MEM(BPF_DW, si->dst_reg, si->dst_reg,",
+      "\t\t\t\t      bpf_target_off(struct perf_sample_data, period, 8,",
+      "\t\t\t\t\t\t     target_size));",
+      "\t\tbreak;",
+      "\tcase offsetof(struct bpf_perf_event_data, addr):",
+      "\t\t*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct bpf_perf_event_data_kern,",
+      "\t\t\t\t\t\t       data), si->dst_reg, si->src_reg,",
+      "\t\t\t\t      offsetof(struct bpf_perf_event_data_kern, data));",
+      "\t\t*insn++ = BPF_LDX_MEM(BPF_DW, si->dst_reg, si->dst_reg,",
+      "\t\t\t\t      bpf_target_off(struct perf_sample_data, addr, 8,",
+      "\t\t\t\t\t\t     target_size));",
+      "\t\tbreak;",
+      "\tdefault:",
+      "\t\t*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct bpf_perf_event_data_kern,",
+      "\t\t\t\t\t\t       regs), si->dst_reg, si->src_reg,",
+      "\t\t\t\t      offsetof(struct bpf_perf_event_data_kern, regs));",
+      "\t\t*insn++ = BPF_LDX_MEM(BPF_SIZEOF(long), si->dst_reg, si->dst_reg,",
+      "\t\t\t\t      si->off);",
+      "\t\tbreak;",
+      "\t}",
+      "",
+      "\treturn insn - insn_buf;"
+    ]
+  },
+  "P": [
+    "       e: 48 89 fb                     \tmov\trbx, rdi",
+    "     329: 48 8b 03                     \tmov\trax, qword ptr [rbx]",
+    "     32c: 48 83 b8 a0 00 00 00 2b      \tcmp\tqword ptr [rax + 0xa0], 0x2b"
+  ],
+  "verdicts": [
+    "434: (79) r6 = *(u64 *)(r7 +0)        ; R6=ptr_pt_regs() R7=trusted_ptr_bpf_perf_event_data_kern()",
+    "435: (bf) r1 = r6                     ; R1=ptr_pt_regs() R6=ptr_pt_regs()",
+    "436: (07) r1 += 160                   ; R1=ptr_pt_regs(off=160)",
+    "1964: (85) call bpf_tail_call#12",
+    "R1 type=trusted_ptr_ expected=ctx",
+    "stack depth 256",
+    "processed 585 insns (limit 16777216) max_states_per_insn 0 total_states 33 peak_states 33 mark_read 0"
+  ],
+  "verdicts2": [
+    "stack depth 248",
+    "processed 5022 insns (limit 16777216) max_states_per_insn 7 total_states 245 peak_states 238 mark_read 0"
+  ]
+}
