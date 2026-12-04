@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediateDispatch
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddRegisterOperands
 
 /-- This is the existing RHS selection statement from the actual generic handler. -/
@@ -297,3 +299,5 @@ theorem rhs_stack {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal i
 
 end Linked
 end KProgFormal.ClightRefinement.Arm64AddRegisterOperands
+
+end

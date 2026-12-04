@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64AddImmediateDispatch
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64AddImmediate.Operands
 
 private structure Pieces where
@@ -214,3 +216,5 @@ theorem evaluate (addresses : Arm64Registers.PointerOrigins) (origins : Referenc
   simpa only [CC.callCont, tailTemps] using (((enter.trans read).trans finishRead).trans rhs).trans leave
 
 end KProgFormal.ClightRefinement.Arm64AddImmediate.Operands
+
+end
