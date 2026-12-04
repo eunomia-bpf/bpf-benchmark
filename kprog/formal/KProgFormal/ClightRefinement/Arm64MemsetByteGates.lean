@@ -2,6 +2,7 @@ import KProgFormal.ClightRefinement.Arm64MemsetTagSource
 
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
+noncomputable section
 
 namespace KProgFormal.ClightRefinement.Arm64MemsetByteGates
 
@@ -9,6 +10,7 @@ open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetSource (handler)
 
 private structure Parts where
+  stage : CC.Stmt
   afterTag : CC.Stmt
   width : CC.Stmt
   last : CC.Stmt
@@ -28,7 +30,26 @@ private def parts : Parts := by
       unless actual.isAppOfArity ``CC.Stmt.Ssequence 2 do
         throwError "original memset width-one gates changed"
       pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_77)) none)
+    let handler ← Lean.Elab.Term.elabTerm (← `(Arm64MemsetSource.handler.fn_body)) none
+    let target ← Lean.Elab.Term.elabTerm (← `(Arm64MemsetTagWrite.loop)) none
+    let mut pending : Array Lean.Expr := #[handler]
+    let mut found : Option Lean.Expr := none
+    while !pending.isEmpty do
+      let term := pending.back!
+      pending := pending.pop
+      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      let args := node.getAppArgs
+      if node.isAppOfArity ``CC.Stmt.Ssequence 2 then
+        if ← Lean.Meta.withTransparency .all (Lean.Meta.isDefEq args[0]! target) then
+          found := some term
+          break
+        pending := pending.push args[1]! |>.push args[0]!
+      else if node.isAppOfArity ``CC.Stmt.Sloop 2 then
+        pending := pending.push args[0]!
+      else if node.isAppOfArity ``CC.Stmt.Sifthenelse 3 then
+        pending := pending.push args[2]! |>.push args[1]!
+    let some stage := found | throwError "original memset tag-loop continuation missing"
+    let root ← peel stage
     let rest ← peel root[1]!
     let width ← peel rest[0]!
     let cross ← peel rest[1]!
@@ -43,13 +64,14 @@ private def parts : Parts := by
       throwError "original width selection and last assignment changed"
     let selection := select.getAppArgs
     Lean.Elab.Tactic.closeMainGoal `actual_memset_byte_gates
-      (← Lean.Meta.mkAppM ``Parts.mk #[root[1]!,width[0]!,width[1]!,cross[0]!,bytes[1]!,guard[0]!,guard[1]!,selection[0]!,selection[1]!,selection[2]!,last.getAppArgs[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[stage,root[1]!,width[0]!,width[1]!,cross[0]!,bytes[1]!,guard[0]!,guard[1]!,selection[0]!,selection[1]!,selection[2]!,last.getAppArgs[1]!])
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_memset_gate_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
+def stage : CC.Stmt := by run_tac cachePart (← `(parts.stage))
 def afterTag : CC.Stmt := by run_tac cachePart (← `(parts.afterTag))
 private def width : CC.Stmt := by run_tac cachePart (← `(parts.width))
 private def last : CC.Stmt := by run_tac cachePart (← `(parts.last))
@@ -64,16 +86,16 @@ private def lastValue : CC.Expr := by run_tac cachePart (← `(parts.lastValue))
 private theorem width_source : width = .Sifthenelse widthTest widthYes widthNo := rfl
 private theorem last_source : last = .Sset Arm64Program.___a64_stw_last lastValue := rfl
 
-private def afterMath : CC.Stmt := .Ssequence crossing (.Ssequence Arm64MemsetByteWrite.byteLoop afterByte)
+private noncomputable def afterMath : CC.Stmt := .Ssequence crossing (.Ssequence Arm64MemsetByteWrite.byteLoop afterByte)
 private theorem crossing_source : crossing = .Sifthenelse crossingTest crossingYes .Sskip := rfl
 
-theorem source : Arm64Program.s_kprog_arm64_program_memset_77 =
+theorem source : stage =
     .Ssequence Arm64MemsetTagWrite.loop afterTag := rfl
 private theorem gates_source : afterTag =
     .Ssequence (.Ssequence width last) (.Ssequence crossing (.Ssequence Arm64MemsetByteWrite.byteLoop afterByte)) := rfl
 
-def temps (le : CC.TempEnv) (index : BitVec 64) : CC.TempEnv :=
-  (le.set Arm64Program._t'36 (.Vint 1)).set Arm64Program.___a64_stw_last (.Vlong index)
+noncomputable def temps (le : CC.TempEnv) (index : BitVec 64) : CC.TempEnv :=
+  (le.set Arm64Program._t'37 (.Vint 1)).set Arm64Program.___a64_stw_last (.Vlong index)
 
 private theorem width_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1)) :
@@ -87,7 +109,7 @@ private theorem width_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
 
 private theorem last_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (index : BitVec 64)
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong index)) :
-    CC.doEvalExpr world e (le.set Arm64Program._t'36 (.Vint 1)) m lastValue = some (.Vlong index) := by
+    CC.doEvalExpr world e (le.set Arm64Program._t'37 (.Vint 1)) m lastValue = some (.Vlong index) := by
   simp +decide [lastValue,CC.doEvalExpr,hindex,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semSub,CC.Cop.classifySub,
     CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
@@ -112,7 +134,7 @@ private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
   · simp only [CC.doStep,width_eval e le m hwidth]
     rfl
   refine .step (mid := .State handler .Sskip
-    (.Kseq last (.Kseq afterMath k)) e (le.set Arm64Program._t'36 (.Vint 1)) m)
+    (.Kseq last (.Kseq afterMath k)) e (le.set Arm64Program._t'37 (.Vint 1)) m)
     trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [widthYes,CC.doStep,CC.doEvalExpr,CC.Cop.semCast,CC.Cop.classifyCast,
       CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tuint,
