@@ -2,7 +2,7 @@ from pathlib import Path
 import datetime,gzip,hashlib,json,re,shutil,subprocess
 D=Path(__file__).resolve().parent;R=Path('/workspaces/repository');OUT=R/'kprog/formal/results/m5-m6-producer-writeback-recount-20261203'
 subprocess.run(['python3',str(D/'recount.py')],check=True)
-for n in ['recount.py','build.sh','monitor.py','package.py','proof-before.json','start-head.txt','replacements.json','Query.lean','next7.sh','write_report.py']:
+for n in ['recount.py','build.sh','monitor.py','package.py','proof-before.json','start-head.txt','replacements.json','Query.lean','next7.sh','write_report.py','continuation.txt']:
  shutil.copy2(D/n,OUT/n)
 for p in D.glob('*.json'):
  v=json.loads(p.read_text())
