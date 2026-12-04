@@ -1,4 +1,5 @@
 import KProgFormal.ClightRefinement.X86ProducerPushRspStore
+import KProgFormal.ClightRefinement.X86ProducerPushMetadataClearAddress
 import KProgFormal.ClightRefinement.X86ProducerPushPointerRead
 import KProgFormal.ClightRefinement.X86RegisterTagSite
 import KProgFormal.ClightRefinement.X86ProducerEffectiveWidth
@@ -464,6 +465,49 @@ theorem tail_pointer_store (e : CC.Env) (le : CC.TempEnv)
   · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _
       (.nonvol _ _ _ _ _ _ nonvolatile written)
 
+/-- Actual address selection and writable rights construct the original pointer write. -/
+theorem tail_pointer_write_execute (e : CC.Env) (le : CC.TempEnv)
+    (memory : CC.Mem) (k : CC.Cont) (binding block : CC.Block)
+    (offset : CC.Integers.Ptrofs) (word : BitVec 64)
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (read : CC.Mem.load CC.Mptr memory binding 56 = some (.Vptr block offset))
+    (payload : le.get X86_program_profile_bpf.___x86_sv_pointer = some (.Vlong word))
+    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile block = false)
+    (writable : CC.Mem.validAccess memory .Mint64 block
+      (CC.Integers.Ptrofs.unsigned offset) .Writable = true) :
+    ∃ after, CC.Mem.store .Mint64 memory block (CC.Integers.Ptrofs.unsigned offset)
+      (.Vlong word) = some after ∧
+    CC.Star (CC.Step2 ge)
+      (.State handler X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67 k e le memory) CC.E0
+      (.State handler .Sskip k e (le.set X86_program_profile_bpf._t'236 (.Vptr block offset)) after) ∧
+    CC.Mem.load .Mint64 after block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong word) := by
+  obtain ⟨after, stored⟩ : ∃ after, CC.Mem.store .Mint64 memory block
+      (CC.Integers.Ptrofs.unsigned offset) (.Vlong word) = some after := by
+    simp only [CC.Mem.store, writable, ite_true]
+    exact ⟨_, rfl⟩
+  have eval := X86ProducerPushMetadataClearAddress.pointer_value e le memory binding block offset bound read
+  have source : X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67 = .Ssequence
+      (.Sset X86_program_profile_bpf._t'236 X86ProducerPushMetadataClearSource.pointerExpression)
+      tailPointerWrite := rfl
+  have entered : InternalRun ge 3
+      (.State handler X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_67 k e le memory)
+      (.State handler tailPointerWrite k e
+        (le.set X86_program_profile_bpf._t'236 (.Vptr block offset)) memory) := by
+    rw [source]
+    apply internalRun_of_steps
+    all_goals simp only [steps, InternalPath, InternalState, CC.doStep, eval,
+      CC.E0, CC.Eapp, List.nil_append, true_and]
+  have payload' : (le.set X86_program_profile_bpf._t'236 (.Vptr block offset)).get
+      X86_program_profile_bpf.___x86_sv_pointer = some (.Vlong word) := by
+    simpa +decide only [CC.PTree.gso] using payload
+  have written := tail_pointer_store e (le.set X86_program_profile_bpf._t'236 (.Vptr block offset))
+    memory after k block offset word (CC.PTree.gss ..) payload' nonvolatile stored
+  have storedRun : CC.Star (CC.Step2 ge)
+      (.State handler tailPointerWrite k e (le.set X86_program_profile_bpf._t'236 (.Vptr block offset)) memory) CC.E0
+      (.State handler .Sskip k e (le.set X86_program_profile_bpf._t'236 (.Vptr block offset)) after) :=
+    .step _ _ _ _ _ _ written (.refl _) rfl
+  exact ⟨after, stored, star_trans entered.sound storedRun, CC.Mem.load_store_same stored⟩
+
 /-- The final assignment of the original slot-5 shared tag-word body. -/
 noncomputable def tailTagWrite : CC.Stmt := by
   run_tac do
@@ -502,6 +546,42 @@ theorem tail_tag_store (e : CC.Env) (le : CC.TempEnv)
     exact payload
   · rfl
   · exact .value (.Vlong word) .Mint64 after rfl written
+
+noncomputable def tailTagUpdate : CC.Stmt := by
+  run_tac do
+    let term ← Lean.Elab.Term.elabTerm
+      (← `(X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68)) none
+    let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+    unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do
+      throwError "actual PUSH tag-word update changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_push_tag_update node.getAppArgs[1]!
+
+noncomputable def tailTagAfterUpdate : CC.Stmt :=
+  match tailTagUpdate with | .Ssequence _ (.Ssequence _ rest) => rest | _ => .Sskip
+
+def tailTagWord : BitVec 64 := (9#64) <<< 20
+noncomputable def tailTagTemps (le : CC.TempEnv) : CC.TempEnv :=
+  (le.set X86_program_profile_bpf.___x86_nb_w__11 (.Vlong 0)).set
+    X86_program_profile_bpf.___x86_nb_w__11 (.Vlong tailTagWord)
+
+/-- The original mask and insert assignments normalize the reached scalar tag to 9. -/
+theorem tail_tag_normalize (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (word : le.get X86_program_profile_bpf.___x86_nb_w__11 = some (.Vlong 0))
+    (tag : le.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32))) :
+    InternalRun ge 6 (.State handler tailTagUpdate k e le memory)
+      (.State handler tailTagAfterUpdate k e (tailTagTemps le) memory) := by
+  apply internalRun_of_steps
+  all_goals simp +decide [steps, InternalPath, InternalState, CC.doStep,
+    tailTagUpdate, tailTagAfterUpdate, tailTagTemps, CC.doEvalExpr, word, tag,
+    CC.PTree.gss, CC.PTree.gso, CC.typeof,
+    CC.Cop.semBinaryOperation, CC.Cop.semUnaryOperation,
+    CC.Cop.semAnd, CC.Cop.semOr, CC.Cop.semShl, CC.Cop.semNotint,
+    CC.Cop.semMul, CC.Cop.semShift, CC.Cop.classifyShift, CC.Cop.classifyNotint,
+    CC.Cop.classifyBinarith, CC.Cop.semBinarith, CC.Cop.binarithType,
+    CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong,
+    CC.typeconv, CC.removeAttributes, CC.tattr, CC.tuchar, CC.tuint, CC.tint, CC.tulong,
+    tailTagWord, CC.E0, CC.Eapp, List.nil_append, true_and]
+  all_goals rfl
 
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
