@@ -14,7 +14,7 @@ noncomputable def index : CC.Stmt := .Sset ___ti
     (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong)
 noncomputable def shift : CC.Stmt := by
   run_tac do
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_78)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerMOVMemoryWriterTag.shifted)) none
     let shifted ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
     unless shifted.isAppOfArity ``CC.Stmt.Ssequence 2 do
       throwError "actual caller tag shift changed"
@@ -38,7 +38,7 @@ theorem values (le : CC.TempEnv) :
   simp +decide only [inputEnv,indexEnv,CC.PTree.gss,CC.PTree.gso]
 
 theorem tag_frame (le : CC.TempEnv) :
-    (inputEnv le).get ___a64_store_tag = le.get ___a64_store_tag := by
+    (inputEnv le).get ___a64_stw_tag = le.get ___a64_stw_tag := by
   simp +decide only [inputEnv,indexEnv,CC.PTree.gso]
 
 private theorem index_step {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem)
@@ -77,7 +77,7 @@ theorem advance {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
     (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
-    (tag : le.get ___a64_store_tag = some (.Vint (10#32)))
+    (tag : le.get ___a64_stw_tag = some (.Vint (10#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
     ∃ result : Arm64CiliumCallerMemoryWriterTag.Store (before := before) header original,
       CC.Star (CC.Step2 ge) (.State procedure statement k (allocation m).1 le before)
@@ -118,7 +118,7 @@ theorem from_payload {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (tagWritable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
     (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
     (payloadValue : le.get ___a64_stw_payload = some (.Vlong (0#64)))
-    (tag : le.get ___a64_store_tag = some (.Vint (10#32)))
+    (tag : le.get ___a64_stw_tag = some (.Vint (10#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
     ∃ payload : Arm64CiliumCallerMemoryWriterPayload.Store (before := before) header,
       ∃ tagsWritten : Arm64CiliumCallerMemoryWriterTag.Store (before := payload.after) header original,
