@@ -7,12 +7,14 @@ def copy(p,name=None):
 before=json.loads((R/'before.json').read_text());decisions={}
 for p in (R/'decisions').glob('*.json'):
  g=json.loads(p.read_text());decisions[g['post']]=g;copy(p,'decision-'+p.name)
-for name in ['before.json','candidate.patch','source-commit.txt','tag-equivalence.log','generate.sh','load-pilots.py','generate.log','generate.pid','generate.exit','load.exit','verify-source.json','vlog-summary.tsv','candidate-frame-objects.json','frame-choices.json']:
+for name in ['before.json','candidate.patch','source-commit.txt','tag-equivalence.log','generate.sh','load-pilots.py','generate.log','generate.pid','generate.exit','load.exit','verify-source.json','vlog-summary.tsv','candidate-frame-objects.json','frame-choices.json','load-ready.log','load-ready.pid']:
  copy(R/name)
 for p in (R/'gen').glob('*/gen.json'):copy(p,p.parent.name+'-generation.json')
 for pattern in ['*-attempt.json','*-claim-error.json','*-guest.log']:
  for p in R.glob(pattern):copy(p)
 for p in (R/'contexts').glob('*.json'):copy(p,'context-'+p.name)
+for pattern in ['*.json','*.log.gz']:
+ for p in (R/'verdicts').glob(pattern):copy(p,'checker-'+p.name)
 frames=[]
 for p in Path('/var/tmp/kprog-tmp/xframe32').glob('*/cache/.build-*/generated/*.frame-choice.json'):
  try:frames.append(dict(request=p.parents[3].name,choices=json.loads(p.read_text()),path=str(p)))

@@ -1,12 +1,12 @@
 from pathlib import Path
-import sys,json,csv,hashlib,subprocess,os
+import sys,json,csv,hashlib,subprocess,os,fcntl
 R=Path('/workspaces/kprog-raw/xframe31/xframe32');W=Path('/var/tmp/kprog-worktrees/kprog-xframe32');M=Path('/workspaces/repository');T=Path('/workspaces/.agent-state/kprog-lanes/coordinator/tools')
 sys.path.insert(0,str(T));import vindex
 
 def call(args,**kw):return subprocess.run(list(map(str,args)),stdin=subprocess.DEVNULL,**kw)
 def save(p,data):p.write_text(json.dumps(data,indent=2))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-assert (R/'generate.exit').read_text().strip()=='0'
+lock=(R/'load.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX)
 for p in ['decisions','contexts','verdicts']:(R/p).mkdir(exist_ok=True)
 verify_commit=call(['git','-C',W,'log','-1','--format=%H','--','kprog/verify'],capture_output=True,text=True,check=True).stdout.strip()
 paths=[W/'kprog/verify/run_guest.sh',M/'kprog/verify/verify_guest.py',M/'kprog/verify/verify_b.cpp',Path('/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b')]
@@ -15,6 +15,8 @@ for post in ['post-6yvtCV','post-MtIuQx']:
  done=R/'decisions'/(post+'.json')
  if done.exists():continue
  row=(R/(post+'.tsv')).read_text().splitlines()[0].split('\t');key=row[0]+'-'+post;gen=R/'gen';dst=gen/key
+ if not (dst/'gen.json').exists():
+  print(post,'generation pending',flush=True);continue
  g=json.loads((dst/'gen.json').read_text());rec=dict(post=post,app=row[1],generation=g,verify_commit=verify_commit)
  if g['status']!='generated':
   rec.update(verdict='generation-error',mode='generation-error');save(done,rec);print(post,'generation-error',g['error'],flush=True);continue
@@ -60,4 +62,5 @@ for post in ['post-6yvtCV','post-MtIuQx']:
   with (R/'vlog-summary.tsv').open('a') as f:f.write(q.stdout)
   print(q.stdout.strip(),flush=True)
  print(post,rec['comparison'],rec['mode'],rec['verdict'],flush=True)
-(R/'load.exit').write_text('0\n')
+if all((R/'decisions'/(p+'.json')).exists() for p in ['post-MtIuQx','post-6yvtCV']):
+ (R/'load.exit').write_text('0\n')

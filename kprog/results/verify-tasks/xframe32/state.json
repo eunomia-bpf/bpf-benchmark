@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-04T09:51:53.651902+00:00",
+  "utc": "2026-12-04T09:55:02.626948+00:00",
   "source_commit": "3c5d3d7a65663215d10c5164f5affb67bfd7a36f",
   "worktree": "/var/tmp/kprog-worktrees/kprog-xframe32",
   "raw": "/workspaces/kprog-raw/xframe31/xframe32",
@@ -21,13 +21,20 @@
       "after_refused": 26
     }
   ],
-  "decisions": {},
+  "decisions": {
+    "post-MtIuQx": {
+      "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "object": "/workspaces/kprog-raw/xframe31/xframe32/gen/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o",
+      "mode": "first-load",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/xframe31/xframe32/verdicts/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx.log.gz"
+    }
+  },
   "generation_shell_pid": 3919290,
   "owned_descendants": [
-    "3919292 3919290       21:04 21364 Sl   python3",
-    "3919386 3919292       21:03 118968 S   python3",
-    "3919387 3919292       21:03 96380 S    python3",
-    "3940853 3919386       00:08 988208 R   python3",
-    "3940920 3919387       00:03 569704 R   llc-18"
+    "3919292 3919290       24:13 21432 Sl   python3",
+    "3919386 3919292       24:12 118968 S   python3",
+    "3945500 3919386       00:07 1136448 R  llc-18"
   ]
 }
