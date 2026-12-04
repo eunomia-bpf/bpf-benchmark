@@ -100,6 +100,48 @@ theorem tail_prefix (binding cells : CC.Block) (k : CC.Cont) (memory current : C
     binding cells bound header rsp
   exact entered.trans (setup.trans (.step trivial (CC.doStep_sound ge _ _ _ rfl) (.refl _)))
 
+private structure TailTagParts where
+  select : CC.Stmt
+  copy : CC.Stmt
+  after : CC.Stmt
+  call : CC.Stmt
+  widen : CC.Stmt
+
+private noncomputable def tailTagParts : TailTagParts := by
+  run_tac do
+    let shape (e : Lean.Expr) (ctor : Lean.Name) (arity : Nat) := do
+      let n ← Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
+      unless n.isAppOfArity ctor arity do throwError "actual PUSH tail tag selection changed"
+      pure n
+    let rest ← shape (← Lean.Elab.Term.elabTerm (← `(tailRest)) none) ``CC.Stmt.Ssequence 2
+    let tag ← shape rest.getAppArgs[0]! ``CC.Stmt.Ssequence 2
+    let select ← shape tag.getAppArgs[0]! ``CC.Stmt.Sifthenelse 3
+    let branch ← shape select.getAppArgs[2]! ``CC.Stmt.Ssequence 2
+    Lean.Elab.Tactic.closeMainGoal `actual_push_tail_tag_selection
+      (← Lean.Meta.mkAppM ``TailTagParts.mk #[tag.getAppArgs[0]!, tag.getAppArgs[1]!, rest.getAppArgs[1]!,
+        branch.getAppArgs[0]!, branch.getAppArgs[1]!])
+
+noncomputable def tailTagCall : CC.Stmt := tailTagParts.call
+noncomputable def tailTagControl (k : CC.Cont) : CC.Cont :=
+  .Kseq tailTagParts.widen (.Kseq tailTagParts.copy (.Kseq tailTagParts.after k))
+
+/-- The actual non-RSP tag selection reaches its genuine helper call. -/
+theorem tail_tag_entry (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (source : le.get X86_program_profile_bpf._src = some (.Vint (3#32))) :
+    InternalRun ge 4 (.State handler tailRest k e le memory)
+      (.State handler tailTagCall (tailTagControl k) e le memory) := by
+  have condition : CC.doEvalExpr ge e le memory
+      (.Ebinop .Oeq (.Etempvar X86_program_profile_bpf._src CC.tuchar)
+        (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint) = some (.Vint (0#32)) := by
+    simp only [CC.doEvalExpr, source]
+    rfl
+  have falseCondition : CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
+  apply internalRun_of_steps
+  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, tailRest, tailParts,
+    tailTagCall, tailTagControl, tailTagParts, CC.typeof, condition, falseCondition, Bool.false_eq_true, ite_false,
+    CC.E0, CC.Eapp, List.nil_append, true_and]
+  all_goals rfl
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
