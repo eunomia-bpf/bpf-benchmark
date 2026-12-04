@@ -1117,6 +1117,11 @@ class Arm64RangeProvenance:
         self.loads = {g[3]: g for g in guards}
         self.intervals = self.map_value_intervals(insns, bindings, targets_by_addr)
         self.zero_tails = self.stack_string_zero_tails(source_states or {})
+        # False is the native layout analysis's must fact for non-stack values.
+        # Packet ABI writes have separate storage semantics.
+        self.nonstack_fills = {pc for (context, pc), state in (source_states or {}).items()
+                              if state.aliases[0] is False} if not packet and not any(
+                                  context for context, _ in (source_states or {})) else set()
 
     def stack_string_zero_tails(self, source_states):
         """Pass 2: propagate native terminating-zero facts into byte-copy values.
@@ -1668,6 +1673,11 @@ class Arm64RangeProvenance:
 
     def append_access_range(self, lines, index, fused):
         insn = self.insns[index]
+        if (insn.mnemonic == "bl" and insn.reloc_symbol == "memset"
+                and insn.addr in self.nonstack_fills):
+            lines.extend([f"	ARM64_SIM_A64_LINK(0x{insn.addr + 4:x}ULL);",
+                          "	ARM64_SIM_L_NONSTACK_GROUPED_MEMSET();"])
+            return True
         if insn.addr in self.zero_tails:
             counter, byte, last = self.zero_tails[insn.addr]
             lines.extend([
@@ -2165,6 +2175,26 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
             # Resolve these invariant pointers once, retaining byte order and
             # the normal null-map read fault. Custom fault models use the
             # instruction-by-instruction representation below.
+            if limit <= 4095:
+                # The scalar recovered-read path has the same byte order and
+                # first-zero exit; its invariant tags are selected once.
+                lines.extend(['#if defined(ARM64_SIM_L_DEFAULT_READ_FAULT) && (defined(__bpf__) || defined(__BPF__))',
+                              f'    if (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR &&',
+                              f'        ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
+                              '        __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
+                              f'            ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)}), ARM64_SIM_L_READ_REG_RAW({isa.reg_const(src_base)}), {limit}ULL);',
+                              '        __u64 __a64_copy_count = __a64_copy_result >> 8;',
+                              '        __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+                              f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                              f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+                              f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_32);',
+                              '        if (!__a64_copy_byte) {',
+                              f'            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+                              f'            goto {isa.label(back.addr + 4)};',
+                              '        }',
+                              f'        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, {limit}ULL, ARM64_WIDTH_64);',
+                              f'        goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                              '    }', '#endif'])
             copy_loop = [f'            while (__a64_copy_count < {limit}ULL) {{']
             if limit <= 1 << 23:
                 copy_loop = ['#if defined(__bpf__) || defined(__BPF__)',

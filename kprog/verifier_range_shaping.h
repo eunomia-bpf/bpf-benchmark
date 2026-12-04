@@ -363,4 +363,24 @@ static volatile union {
 #define ARM64_SIM_A64_CMP_GT(OP, LHS, RHS, WIDTH, AUX, IMM, LABEL) \
     ARM64_SIM_A64_CMP_BRANCH(OP, LHS, RHS, WIDTH, AUX, IMM, ARM64_COND_GT, LABEL)
 
+/* Pass 2: native non-stack provenance selects the existing direct store arm. */
+#define ARM64_SIM_L_NONSTACK_GROUPED_MEMSET() \
+    do { \
+        __u8 __a64_fill_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
+        __u64 __a64_fill_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
+        __u8 *__a64_fill_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
+        __u64 __a64_fill_i = 0, __a64_fill_bulk = __a64_fill_len & ~7ULL; \
+        __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL; \
+        for (; __a64_fill_i < (__a64_fill_len & ~63ULL); __a64_fill_i += 64) { \
+            _Pragma("unroll") \
+            for (__u64 __a64_fill_j = 0; __a64_fill_j < 64; __a64_fill_j += 8) \
+                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_i + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
+        } \
+        for (__u64 __a64_fill_j = 0; __a64_fill_j < (__a64_fill_len & 56ULL); __a64_fill_j += 8) \
+            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~63ULL) + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
+        for (__a64_fill_i = 0; __a64_fill_i < (__a64_fill_len & 7ULL); ++__a64_fill_i) \
+            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_bulk + __a64_fill_i, ARM64_WIDTH_8, __a64_fill_byte); \
+        ARM64_SIM_L_HELPER_CLOBBERS(); \
+    } while (0)
+
 #endif
