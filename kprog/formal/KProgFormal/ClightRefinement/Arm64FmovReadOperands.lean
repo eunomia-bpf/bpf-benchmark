@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64FmovReadEntry
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64Fmov.ReadOperands
 
 def inputs : List CC.Ident :=
@@ -11,9 +13,9 @@ def inputs : List CC.Ident :=
 
 private theorem temps_source (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs) (oldLow value : BitVec 64) :
     ReadEntry.valueTemps le vb vo oldLow value =
-    (((((((le.set Arm64Program._t'2796 (.Vlong (3#64))).set Arm64Program.___a64_fmov_index (.Vint (3#32))).set
-      Arm64Program.___kprog_a64_fmov_dir (.Vlong 0)).set Arm64Program._t'2850 (.Vptr vb vo)).set
-      Arm64Program.___kprog_a64_fmov_v0 (.Vlong oldLow)).set Arm64Program._t'2797 (.Vlong value)).set
+    (((((((le.set Arm64Program._t'2839 (.Vlong (3#64))).set Arm64Program.___a64_fmov_index (.Vint (3#32))).set
+      Arm64Program.___kprog_a64_fmov_dir (.Vlong 0)).set Arm64Program._t'2893 (.Vptr vb vo)).set
+      Arm64Program.___kprog_a64_fmov_v0 (.Vlong oldLow)).set Arm64Program._t'2840 (.Vlong value)).set
       Arm64Program.___kprog_a64_fmov_src (.Vlong value)) := rfl
 
 /-- The original assignments establish both operands, dir0 and index3,
