@@ -198,6 +198,43 @@ theorem tail_tag_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC
     CC.E0, CC.Eapp, List.nil_append, true_and]
   all_goals rfl
 
+/-- The exported PUSH tail reaches scalar normalization with its complete heap. -/
+theorem tail_scalar_prefix (layout : X86RegisterReadValue.Layout ge)
+    (binding cells helper : CC.Block) (k : CC.Cont) (frame memory : CC.Mem)
+    (e : CC.Env) (le : CC.TempEnv)
+    (source : le.get X86_program_profile_bpf._src = some (.Vint (3#32)))
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (rsp : CC.Mem.load CC.Mptr memory cells 64 = some (.Vlong X86ProducerPushRspStore.nextRsp))
+    (lookup : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_reg_tag = some helper ∧
+      CC.Genv.findFunctPtr ge.genv_genv helper =
+        some (.Internal X86_program_profile_bpf.f_x86_sim_inline_reg_tag))
+    (unshadowed : e.get X86_program_profile_bpf._x86_sim_inline_reg_tag = none)
+    (tag : CC.Mem.load .Mint8unsigned memory cells 56 = some (X86Width.argument (0#8))) :
+    InternalRun ge 47
+      (.State handler .Sskip (X86ProducerPushRspSource.control binding k frame) e le memory)
+      (.State handler tailAfterTag
+        (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k frame)) e
+        (tailScalarTemps ((tailTemps le cells).set X86_program_profile_bpf._t'58
+          (X86Width.argument (0#8)))) memory) := by
+  have entered := tail_prefix binding cells k frame memory e le bound header rsp
+  have source' : (tailTemps le cells).get X86_program_profile_bpf._src = some (.Vint (3#32)) := by
+    exact (CC.PTree.gso _ _ _ _ (by decide +kernel)).trans
+      ((CC.PTree.gso _ _ _ _ (by decide +kernel)).trans
+        ((CC.PTree.gso _ _ _ _ (by decide +kernel)).trans source))
+  have bound' : (tailTemps le cells).get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+    exact (CC.PTree.gso _ _ _ _ (by decide +kernel)).trans
+      ((CC.PTree.gso _ _ _ _ (by decide +kernel)).trans
+        ((CC.PTree.gso _ _ _ _ (by decide +kernel)).trans bound))
+  have called := tail_tag_execute layout e (tailTemps le cells) memory
+    (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k frame))
+    binding cells helper (0#8) source' bound' lookup unshadowed header tag
+  have normalized := tail_tag_scalar e
+    ((tailTemps le cells).set X86_program_profile_bpf._t'58 (X86Width.argument (0#8))) memory
+    (.Kloop1 tailBody .Sbreak (X86ProducerPushRspSource.returnControl binding k frame))
+    (by exact CC.PTree.gss ..)
+  exact (entered.trans called).trans normalized
+
 private structure TailReloadParts where
   first : CC.Stmt
   second : CC.Stmt
