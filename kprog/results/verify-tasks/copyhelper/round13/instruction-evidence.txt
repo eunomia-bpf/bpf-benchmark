@@ -1,0 +1,17 @@
+Candidate 5b5e1ac7e0, x86 post-LfbSoQ
+144538: (56) if w3 != 0x4 goto pc+5   ; R3=0
+144544: (07) r1 += 138                ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=138)
+144545: (56) if w3 != 0x0 goto pc+8   ; R3=0
+144546: (bc) w3 = w9                  ; R3=6 R9=6
+144547: (54) w3 &= 255                ; R3=6
+144548: (bc) w0 = w3                  ; R0=6 R3=6
+144549: (04) w0 += -1                 ; R0=5
+144550: (bc) w4 = w9                  ; R4=6 R9=6
+144551: (a6) if w0 < 0x4 goto pc+3    ; R0=5
+144552: (bc) w4 = w9                  ; R4=6 R9=6
+144553: (16) if w3 == 0x6 goto pc+1   ; R3=6
+144555: (bf) r3 = r1
+BPF program is too large. Processed 16777217 insn
+verification time 21216479 usec
+stack depth 408
+processed 16777217 insns (limit 16777216) max_states_per_insn 30 total_states 1361488 peak_states 13509 mark_read 0
