@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyDestinationTag
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyArmSelect
 
 open Arm64ProgramEntryAllocation (world)
