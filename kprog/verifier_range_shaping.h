@@ -170,7 +170,7 @@ static volatile union {
 #define ARM64_SIM_L_STACK_POINTER_NAME(I) ARM64_SIM_L_STACK_POINTER_NAME_(I)
 /* Cells observed only as low-word scalars need only their complete 32 bits. */
 #ifndef ARM64_SIM_STACK_POINTER_TYPE
-#define ARM64_SIM_STACK_POINTER_TYPE(I) __u64
+#define ARM64_SIM_STACK_POINTER_TYPE(I) volatile __u64
 #endif
 /* The matching store writes a representative before setting its tag. */
 #define ARM64_SIM_L_STACK_POINTER_DECLARE(I) ARM64_SIM_STACK_POINTER_TYPE(I) ARM64_SIM_L_STACK_POINTER_NAME(I);
