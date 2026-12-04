@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTagSetup
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyByteGates
 
 open Arm64ProgramEntryAllocation (world)
@@ -60,7 +62,7 @@ theorem source : Arm64MemcpyTagSetup.afterTag = .Ssequence (.Ssequence width las
     crossing = .Sifthenelse crossingTest crossingYes .Sskip := ⟨rfl,rfl,rfl,rfl⟩
 
 def temps (le : CC.TempEnv) (index : BitVec 64) : CC.TempEnv :=
-  (le.set Arm64Program._t'39 (.Vint 1)).set Arm64Program.___a64_stw_last (.Vlong index)
+  (le.set Arm64Program._t'40 (.Vint 1)).set Arm64Program.___a64_stw_last (.Vlong index)
 
 private theorem width_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1)) :
@@ -72,7 +74,7 @@ private theorem width_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
   rfl
 private theorem last_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (index : BitVec 64)
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong index)) :
-    CC.doEvalExpr world e (le.set Arm64Program._t'39 (.Vint 1)) m lastValue = some (.Vlong index) := by
+    CC.doEvalExpr world e (le.set Arm64Program._t'40 (.Vint 1)) m lastValue = some (.Vlong index) := by
   simp +decide [lastValue,CC.doEvalExpr,hindex,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semSub,CC.Cop.classifySub,
     CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
@@ -95,7 +97,7 @@ private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
   · simp only [CC.doStep,width_eval e le m hwidth]
     rfl
   refine .step (mid := .State handler .Sskip (.Kseq last (.Kseq afterMath k)) e
-    (le.set Arm64Program._t'39 (.Vint 1)) m) trivial (CC.doStep_sound _ _ _ _ ?_) ?_
+    (le.set Arm64Program._t'40 (.Vint 1)) m) trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [widthYes,CC.doStep,CC.doEvalExpr,CC.Cop.semCast,CC.Cop.classifyCast,
       CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tuint,CC.Integers.Int.repr,CC.Integers.MI.repr]
     rfl
@@ -139,7 +141,7 @@ theorem to_byte (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (index
   exact (math_setup e le m k index hwidth hindex).trans finish
 
 theorem kept (le : CC.TempEnv) (index : BitVec 64) (id : CC.Ident)
-    (lastOther : Arm64Program.___a64_stw_last ≠ id) (widthOther : Arm64Program._t'39 ≠ id) :
+    (lastOther : Arm64Program.___a64_stw_last ≠ id) (widthOther : Arm64Program._t'40 ≠ id) :
     (temps le index).get id = le.get id := by
   simp only [temps,CC.PTree.gso _ _ _ _ lastOther,CC.PTree.gso _ _ _ _ widthOther]
 
