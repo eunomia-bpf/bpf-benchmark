@@ -23,3 +23,7 @@ The semantic check exercised 16,392 zero-fill and retained-fill cases: bytes, un
 The remaining target verdicts are 7 auxiliary-frame refusals, 2 private-stack source-read range refusals, 2 map-offset range refusals and 21 analysis-limit refusals. `programs.tsv` gives every verdict, B index, processed count, object, log and reuse mode. `instruction-reasons.tsv` maps each refusal to the instruction evidence; `checker-evidence.tar.gz` contains the register/branch windows, source-line mappings, loader receipts, contexts and compressed checker logs. The phase identity files record load inputs and hashes, and `native-input-identities.json` records the unchanged native inputs.
 
 Start the follow-up from `result.md` and the current master. Raw inputs and generated B remain under `/workspaces/kprog-raw/copyhelper/`.
+
+## Copy and fill continuation (2026-12-04, round4)
+
+The 27 distinct remaining targets and the accepted control were regenerated. [Round 4](round4/README.md) records the per-application counts, first verdicts, helper semantic checks and candidate disposition. Continue from [round4/result.md](round4/result.md).

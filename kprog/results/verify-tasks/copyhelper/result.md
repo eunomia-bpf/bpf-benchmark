@@ -1,3 +1,5 @@
+Latest continuation: [round4/result.md](round4/result.md).
+
 # Result and continuation
 
 The zero-fill step is complete and landed: production `621e8be26b80ff989aacfcbd31f0cbf22eea3791`, validation scope `1226d898419a38419198ef517033feaf87844136`. The task worktree was removed. The 33 target verdicts and the accepted control are recorded. x86 Tracee gains `post-ByqAD8`; the accepted control remains accepted.

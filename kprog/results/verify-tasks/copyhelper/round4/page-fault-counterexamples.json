@@ -1,0 +1,74 @@
+[
+  {
+    "case": "first-zero",
+    "start": 0,
+    "fault_page": null,
+    "source": [
+      65,
+      0,
+      66,
+      67
+    ],
+    "native_bytes": [
+      65,
+      0,
+      85,
+      85
+    ],
+    "native_count": 2,
+    "bulk_bytes": [
+      65,
+      0,
+      66,
+      67
+    ],
+    "bulk_count": 4,
+    "bulk_equivalent": false
+  },
+  {
+    "case": "page-boundary-fault",
+    "start": 4095,
+    "fault_page": 1,
+    "source": [
+      65,
+      66,
+      67,
+      68
+    ],
+    "native_bytes": [
+      65,
+      0,
+      85,
+      85
+    ],
+    "native_count": 2,
+    "bulk_bytes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bulk_count": 4,
+    "bulk_equivalent": false
+  },
+  {
+    "case": "no-zero-truncation",
+    "start": 0,
+    "fault_page": null,
+    "source": [
+      65,
+      66
+    ],
+    "native_bytes": [
+      65,
+      66
+    ],
+    "native_count": 2,
+    "bulk_bytes": [
+      65,
+      66
+    ],
+    "bulk_count": 2,
+    "bulk_equivalent": true
+  }
+]

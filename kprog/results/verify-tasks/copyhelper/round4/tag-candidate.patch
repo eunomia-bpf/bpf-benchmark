@@ -1,0 +1,26 @@
+commit f0e0b369c0563053dd5929bba7457ba66becd723
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Fri Dec 4 01:19:36 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Fri Dec 4 01:19:36 2026 +0000
+
+    Unswitch native zero-fill map dispatch before helper lowering
+    
+    Design validation step 2: compile-time specialization of trusted interpreter I to P. Prove the zero byte and bounded count independently of the existing destination tag dispatch, then select the helper on its map-value branch. Preserve the scalar fallback, memory-tag transfer and register clobbers.
+
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 898064756d..bcbe60ab6f 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -3387,9 +3387,9 @@ class Arm64CallReturnShaping:
+                         '#if defined(__bpf__) || defined(__BPF__)',
+                         '\t{',
+                         '\t\t__u64 __fill_length = ARM64_SIM_L_READ_REG(ARM64_X2);',
+-                        '\t\tint __fill_contract = ARM64_SIM_L_REG_TAG(ARM64_X0) == ARM64_SIM_TAG_MAP_VALUE &&',
++                        '\t\tint __fill_contract =',
+                         '\t\t\t(__u8)ARM64_SIM_L_READ_REG(ARM64_X1) == 0 && __fill_length <= 4096ULL;',
+-                        '\t\tif (__builtin_constant_p(__fill_contract) && __fill_contract) {',
++                        '\t\tif (__builtin_constant_p(__fill_contract) && __fill_contract && ARM64_SIM_L_REG_TAG(ARM64_X0) == ARM64_SIM_TAG_MAP_VALUE) {',
+                         '\t\t\tstatic const __u8 __fill_zero[4096] = {0};',
+                         '\t\t\tif (__fill_length)',
+                         '\t\t\t\tbpf_probe_read_kernel(ARM64_SIM_L_READ_REG_PTR(ARM64_X0), __fill_length, __fill_zero);',

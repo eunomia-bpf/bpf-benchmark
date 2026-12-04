@@ -1,0 +1,7 @@
+# Continuation
+
+Continue the native first-zero kernel-copy representation for the recorded analysis-limit refusals. Start from the post-rLjXt6 master B16358 zero-fill window and candidate B61578 recovered-read window, the native count/register records, and the saved four-line candidate patch; the candidate changes its zero-fill representation but still reaches the analysis limit. Reuse post-3Uazo3 and post-MK9IhI accepted verdicts. The coordinator census should regenerate current master and compare with these retained objects and the shared index.
+
+Start with round4/programs.tsv, tag-programs.tsv, source-windows.json, tag-source-windows.json and checker-evidence.tar.gz; native copy loops and exact count registers are in its native-copy-windows/ and copy-loop-classification.json. The candidate source is kprog/verifier_shaping.py: Arm64CallReturnShaping, native memset handling. Read kprog/formal/c/VerifierLoopShaping.h and the helper-source-evidence.txt fault behavior before changing copies. Preserve each first-zero exit, returned count, last byte and untouched suffix.
+
+Raw objects, contexts and load archives: /workspaces/kprog-raw/copyhelper/round4/. Source snapshot 8bf07b2bc0c0187cbbf31984bb873c0ca9844e3a; candidate f0e0b369c0563053dd5929bba7457ba66becd723. Candidate disposition: saved by wt.sh drop copyhelper; zero acceptance gain among its changed and equivalent target B. Runtime: all generation and load jobs finished; task worktree removed.

@@ -1,0 +1,64 @@
+include/linux/bpf.h:3380: static __always_inline int
+include/linux/bpf.h:3381: bpf_probe_read_kernel_common(void *dst, u32 size, const void *unsafe_ptr)
+include/linux/bpf.h:3382: {
+include/linux/bpf.h:3383: 	int ret = -EFAULT;
+include/linux/bpf.h:3384: 
+include/linux/bpf.h:3385: 	if (IS_ENABLED(CONFIG_BPF_EVENTS))
+include/linux/bpf.h:3386: 		ret = copy_from_kernel_nofault(dst, unsafe_ptr, size);
+include/linux/bpf.h:3387: 	if (unlikely(ret < 0))
+include/linux/bpf.h:3388: 		memset(dst, 0, size);
+include/linux/bpf.h:3389: 	return ret;
+include/linux/bpf.h:3390: }
+kernel/trace/bpf_trace.c:250: static __always_inline int
+kernel/trace/bpf_trace.c:251: bpf_probe_read_kernel_str_common(void *dst, u32 size, const void *unsafe_ptr)
+kernel/trace/bpf_trace.c:252: {
+kernel/trace/bpf_trace.c:253: 	int ret;
+kernel/trace/bpf_trace.c:254: 
+kernel/trace/bpf_trace.c:255: 	/*
+kernel/trace/bpf_trace.c:256: 	 * The strncpy_from_kernel_nofault() call will likely not fill the
+kernel/trace/bpf_trace.c:257: 	 * entire buffer, but that's okay in this circumstance as we're probing
+kernel/trace/bpf_trace.c:258: 	 * arbitrary memory anyway similar to bpf_probe_read_*() and might
+kernel/trace/bpf_trace.c:259: 	 * as well probe the stack. Thus, memory is explicitly cleared
+kernel/trace/bpf_trace.c:260: 	 * only in error case, so that improper users ignoring return
+kernel/trace/bpf_trace.c:261: 	 * code altogether don't copy garbage; otherwise length of string
+kernel/trace/bpf_trace.c:262: 	 * is returned that can be used for bpf_perf_event_output() et al.
+kernel/trace/bpf_trace.c:263: 	 */
+kernel/trace/bpf_trace.c:264: 	ret = strncpy_from_kernel_nofault(dst, unsafe_ptr, size);
+kernel/trace/bpf_trace.c:265: 	if (unlikely(ret < 0))
+kernel/trace/bpf_trace.c:266: 		memset(dst, 0, size);
+kernel/trace/bpf_trace.c:267: 	return ret;
+kernel/trace/bpf_trace.c:268: }
+mm/maccess.c:86: long strncpy_from_kernel_nofault(char *dst, const void *unsafe_addr, long count)
+mm/maccess.c:87: {
+mm/maccess.c:88: 	const void *src = unsafe_addr;
+mm/maccess.c:89: 
+mm/maccess.c:90: 	if (unlikely(count <= 0))
+mm/maccess.c:91: 		return 0;
+mm/maccess.c:92: 	if (!copy_from_kernel_nofault_allowed(unsafe_addr, count))
+mm/maccess.c:93: 		return -ERANGE;
+mm/maccess.c:94: 
+mm/maccess.c:95: 	pagefault_disable();
+mm/maccess.c:96: 	do {
+mm/maccess.c:97: 		__get_kernel_nofault(dst, src, u8, Efault);
+mm/maccess.c:98: 		dst++;
+mm/maccess.c:99: 		src++;
+mm/maccess.c:100: 	} while (dst[-1] && src - unsafe_addr < count);
+mm/maccess.c:101: 	pagefault_enable();
+mm/maccess.c:102: 
+mm/maccess.c:103: 	dst[-1] = '\0';
+mm/maccess.c:104: 	return src - unsafe_addr;
+mm/maccess.c:105: Efault:
+mm/maccess.c:106: 	pagefault_enable();
+mm/maccess.c:107: 	dst[0] = '\0';
+mm/maccess.c:108: 	return -EFAULT;
+mm/maccess.c:109: }
+mm/maccess.c:110: 
+mm/maccess.c:111: /**
+mm/maccess.c:112:  * copy_from_user_nofault(): safely attempt to read from a user-space location
+mm/maccess.c:113:  * @dst: pointer to the buffer that shall take the data
+mm/maccess.c:114:  * @src: address to read from. This must be a user address.
+mm/maccess.c:115:  * @size: size of the data chunk
+mm/maccess.c:116:  *
+mm/maccess.c:117:  * Safely read from user address @src to the buffer at @dst. If a kernel fault
+mm/maccess.c:118:  * happens, handle that and return -EFAULT.
+mm/maccess.c:119:  */
