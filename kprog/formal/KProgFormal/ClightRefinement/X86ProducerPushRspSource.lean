@@ -5,8 +5,14 @@ open X86ProducerPushBody (handler allocation)
 open X86ProducerLayout (ge)
 
 noncomputable def update : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_3
-noncomputable def stackLoop : CC.Stmt := .Sloop X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_47
-  X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_48
+private def stackPart (index : Nat) : Lean.Elab.Tactic.TacticM Unit := do
+  let original ← Lean.Elab.Term.elabTerm (← `(X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_70)) none
+  let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf original)
+  unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "actual PUSH stack successor changed"
+  Lean.Elab.Tactic.closeMainGoal `actual_push_stack_part node.getAppArgs[index]!
+
+noncomputable def stackLoop : CC.Stmt := by run_tac stackPart 0
+noncomputable def stackTail : CC.Stmt := by run_tac stackPart 1
 
 private structure Parts where
   first : CC.Stmt
@@ -44,12 +50,12 @@ noncomputable def target : CC.Expr := parts.target
 noncomputable def rhs : CC.Expr := parts.rhs
 
 theorem source : update = .Ssequence first (.Ssequence second (.Ssequence third store)) := rfl
-theorem reads : first = .Sset X86_program_profile_bpf._t'254 headerRead ∧
-    second = .Sset X86_program_profile_bpf._t'255 headerRead ∧
-    third = .Sset X86_program_profile_bpf._t'256 currentRead ∧ store = .Sassign target rhs := by
+theorem reads : first = .Sset X86_program_profile_bpf._t'294 headerRead ∧
+    second = .Sset X86_program_profile_bpf._t'295 headerRead ∧
+    third = .Sset X86_program_profile_bpf._t'296 currentRead ∧ store = .Sassign target rhs := by
   exact ⟨rfl,rfl,rfl,rfl⟩
 
-noncomputable def control (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
+noncomputable def returnControl (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
   run_tac Lean.Elab.Tactic.withMainContext do
     let context ← Lean.getLCtx
     let arguments ← #[`binding,`k,`memory].mapM fun name => do
@@ -60,16 +66,19 @@ noncomputable def control (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
     unless node.isAppOfArity ``CC.Cont.Kseq 2 do throwError "original PUSH update continuation changed"
     Lean.Elab.Tactic.closeMainGoal `original_x86_push_rsp_control node.getAppArgs[1]!
 
+noncomputable def control (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont :=
+  .Kseq stackTail (returnControl binding k memory)
+
 theorem following_source (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) :
     X86ProducerPushReadReturn.following binding k memory =
-      .Kseq (.Ssequence update stackLoop) (control binding k memory) := rfl
+      .Kseq (.Ssequence update (.Ssequence stackLoop stackTail)) (returnControl binding k memory) := rfl
 
 /-- Execute the original sequence pops to the genuine RSP update. -/
 theorem enter (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) (value : BitVec 64) :
     InternalRun ge 2
       (.State handler .Sskip (X86ProducerPushReadReturn.following binding k memory) (allocation memory).1
         (X86ProducerPushReadReturn.temps binding k memory value) (allocation memory).2)
-      (.State handler update (.Kseq stackLoop (control binding k memory)) (allocation memory).1
+      (.State handler update (.Kseq (.Ssequence stackLoop stackTail) (returnControl binding k memory)) (allocation memory).1
         (X86ProducerPushReadReturn.temps binding k memory value) (allocation memory).2) := by
   apply internalRun_of_steps
   all_goals simp only [steps, InternalPath, InternalState, CC.doStep, following_source,
