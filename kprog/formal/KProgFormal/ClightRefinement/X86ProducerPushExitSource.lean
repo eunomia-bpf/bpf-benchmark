@@ -464,6 +464,45 @@ theorem tail_pointer_store (e : CC.Env) (le : CC.TempEnv)
   · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _
       (.nonvol _ _ _ _ _ _ nonvolatile written)
 
+/-- The final assignment of the original slot-5 shared tag-word body. -/
+noncomputable def tailTagWrite : CC.Stmt := by
+  run_tac do
+    let mut rest ← Lean.Elab.Term.elabTerm
+      (← `(X86_program_profile_bpf.s_x86_sim_inline_arm_DISP_PUSH_68)) none
+    for _ in [:4] do
+      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf rest)
+      unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do
+        throwError "actual PUSH tag-word write changed"
+      rest := node.getAppArgs[1]!
+    let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf rest)
+    unless node.isAppOfArity ``CC.Stmt.Sassign 2 do
+      throwError "actual PUSH tag-word assignment changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_push_tag_write node
+
+/-- The actual tag-word assignment stores the reached normalized word. -/
+theorem tail_tag_store (e : CC.Env) (le : CC.TempEnv)
+    (before after : CC.Mem) (k : CC.Cont) (block : CC.Block) (word : BitVec 64)
+    (pointer : le.get X86_program_profile_bpf._t'234 = some (.Vptr block 0))
+    (payload : le.get X86_program_profile_bpf.___x86_nb_w__11 = some (.Vlong word))
+    (written : CC.Mem.store .Mint64 before block 0 (.Vlong word) = some after) :
+    InternalRun ge 1 (.State handler tailTagWrite k e le before)
+      (.State handler .Sskip k e le after) := by
+  have source : tailTagWrite = .Sassign
+      (.Ederef (.Ebinop .Oadd (.Etempvar X86_program_profile_bpf._t'234 (CC.tptr CC.tulong))
+        (.Ebinop .Oshr (.Econst_int (CC.Integers.Int.repr 5) CC.tint)
+          (.Econst_int (CC.Integers.Int.repr 4) CC.tint) CC.tint) (CC.tptr CC.tulong)) CC.tulong)
+      (.Etempvar X86_program_profile_bpf.___x86_nb_w__11 CC.tulong) := rfl
+  refine .step trivial ?_ (.refl _)
+  rw [source]
+  apply CC.Step.assign
+  · apply CC.doEvalLvalue_sound
+    simp only [CC.doEvalLvalue, CC.doEvalExpr, pointer]
+    rfl
+  · apply CC.doEvalExpr_sound
+    exact payload
+  · rfl
+  · exact .value (.Vlong word) .Mint64 after rfl written
+
 def chain : List CC.Stmt → CC.Cont → CC.Cont
   | [], k => k
   | body :: rest, k => .Kloop1 body .Sbreak (chain rest k)
