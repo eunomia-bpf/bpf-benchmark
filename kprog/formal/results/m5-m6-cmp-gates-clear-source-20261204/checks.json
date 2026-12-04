@@ -1,0 +1,671 @@
+{
+  "Arm64CompareRhsCall": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64CompareRhsCall.lean"
+    ],
+    "exit": 0,
+    "seconds": 8.23,
+    "peak_pss_kib": 2612059,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c0cc4b1b52f126d5d04fd977a1136be9232ac7b6",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Arm64MulBody": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64MulBody.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.36,
+    "peak_pss_kib": 1958625,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "16f9cec255735e77efeee95dcc8cc9624087e875",
+    "log_sha256": "90ad0460aac08a1d2eb995a46ef045aac4aa46db35ba69f21b7c1458cf5450a6"
+  },
+  "gates": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/gates.lean",
+      "-DmaxHeartbeats=3000000"
+    ],
+    "exit": 1,
+    "seconds": 152.02,
+    "peak_pss_kib": 1977387,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "476155364343eddaa71457087dd7376c8302d441",
+    "log_sha256": "cc0f3d509b2ec86cfa46361cd7794fd333588f342e23f23fdca9143414de30f4"
+  },
+  "make-final": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 15.21,
+    "peak_pss_kib": 2635522,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c0cc4b1b52f126d5d04fd977a1136be9232ac7b6",
+    "log_sha256": "cb1bba3669dd96f4f68b1f09171fd656fb62310570d6bfb865dec1eda0bfbab5"
+  },
+  "cmp-split2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/cmp-candidate.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 1,
+    "seconds": 13.48,
+    "peak_pss_kib": 2107228,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "49629255984fd53babcc5fe0b70d6abac2080c48",
+    "log_sha256": "d6402d2d94f477e9be1c9f94235a830686622214df7520be4c669485ee1bc0d9"
+  },
+  "table-writes2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64CiliumCallerTableWrites.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.71,
+    "peak_pss_kib": 1934097,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "37f43f263166f63b09485e78ac4bec84596f9a2c",
+    "log_sha256": "0c50cb7e3eb065150e5901ff6940c9b5d55920adfc3fbc516afc45d2c793ae8a"
+  },
+  "make-check": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 18.8,
+    "peak_pss_kib": 2345006,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "877cbdbfbc9195f094b8af5fe9670b2363ffea33",
+    "log_sha256": "aa5c333ac90f60bbeaa0a6622e0e19d8d51b93b6f90c48feccf645aa75e68318"
+  },
+  "tables": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/tables-draft.lean"
+    ],
+    "exit": 1,
+    "seconds": 7.7,
+    "peak_pss_kib": 2243890,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "476155364343eddaa71457087dd7376c8302d441",
+    "log_sha256": "b1b743115fd0b53cb43fd909f2a09e083ad23c417e91024770f59c22c40d69d3"
+  },
+  "clear-shape3": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/clear-shape.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.18,
+    "peak_pss_kib": 1067588,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "49629255984fd53babcc5fe0b70d6abac2080c48",
+    "log_sha256": "291f4b232e8a3804cdbea3e27ddbabae3852735e11f72c2336b14a5bc7797134"
+  },
+  "cmp-compact2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/cmp-compact.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 0,
+    "seconds": 9.6,
+    "peak_pss_kib": 1984049,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "49629255984fd53babcc5fe0b70d6abac2080c48",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Arm64CiliumCallerConfigNextPair": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64CiliumCallerConfigNextPair.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.58,
+    "peak_pss_kib": 1766270,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "3baa23d4ce233a5158ded963c3c2145543e43aa9",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "clear-shape2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/clear-shape.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.18,
+    "peak_pss_kib": 1103005,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "49629255984fd53babcc5fe0b70d6abac2080c48",
+    "log_sha256": "c0fbef6fa4e01b83ef72f2ce860c198b84cf1a7bbb2a803088953a9afcfd1631"
+  },
+  "lake-current": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 123.22,
+    "peak_pss_kib": 4003984,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c68b29ba5d20885392ad0bf40cb6f55acc094e23",
+    "log_sha256": "a66e8171b1af30a506d59a6e36add575a65ab240f93e096ab0e80f34abf1d5b5"
+  },
+  "Arm64AddRegisterBody": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64AddRegisterBody.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.38,
+    "peak_pss_kib": 1984799,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "88dee51ace80cd945ddebcfb4946dc124dd478d0",
+    "log_sha256": "7e137debe419ad32abcc94218b7b23b213ac4862820d343712dedf7774961ac8"
+  },
+  "clear-source": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/clear-source.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.61,
+    "peak_pss_kib": 988405,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "37f43f263166f63b09485e78ac4bec84596f9a2c",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "lake-final": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 88.57,
+    "peak_pss_kib": 2788801,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c0cc4b1b52f126d5d04fd977a1136be9232ac7b6",
+    "log_sha256": "88d2130ff59ca18ff5d47b743a69d69e9dcf87cd367aedb43b44d8036637e4d5"
+  },
+  "clear-shape": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/clear-shape.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.14,
+    "peak_pss_kib": 1932465,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "49629255984fd53babcc5fe0b70d6abac2080c48",
+    "log_sha256": "84d2ee09da664ee5c4cd2f8b76da39366e37c52f82bb28c27f08be441179db3f"
+  },
+  "cmp-split3": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/cmp-candidate.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 0,
+    "seconds": 16.92,
+    "peak_pss_kib": 2105194,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "49629255984fd53babcc5fe0b70d6abac2080c48",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cmp-compact": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/cmp-compact.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 1,
+    "seconds": 4.46,
+    "peak_pss_kib": 1959139,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "49629255984fd53babcc5fe0b70d6abac2080c48",
+    "log_sha256": "9dbad089d83d99b86a8502570104934d10ffe3fd427a7f38837396f5cbd039a5"
+  },
+  "probe3": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/probe.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 1,
+    "seconds": 5.49,
+    "peak_pss_kib": 1970114,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "476155364343eddaa71457087dd7376c8302d441",
+    "log_sha256": "33480fd8eb1bc076f8859db41278106340ac46e6242569ec33993fb8cc1326f8"
+  },
+  "make-current": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit": 2,
+    "seconds": 112.31,
+    "peak_pss_kib": 4004336,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "c68b29ba5d20885392ad0bf40cb6f55acc094e23",
+    "log_sha256": "203f3544aa730dc00c765a0e7bf5a6e6d97b30608fc7a9d70e33aa28b5824c0c"
+  },
+  "Arm64CompareOperands": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64CompareOperands.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.14,
+    "peak_pss_kib": 1935528,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "877cbdbfbc9195f094b8af5fe9670b2363ffea33",
+    "log_sha256": "17a5f687d282a2cab50728842d4bed763dd88df7ab07a6d00068e080b1001fe4"
+  },
+  "lake-full": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 1,
+    "seconds": 83.52,
+    "peak_pss_kib": 2781616,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "877cbdbfbc9195f094b8af5fe9670b2363ffea33",
+    "log_sha256": "4feb1af40686edda5d50c6770ae19696843b08ad1034e6cda392243915574d71"
+  },
+  "probe": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/probe.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 1,
+    "seconds": 6.08,
+    "peak_pss_kib": 2015531,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "476155364343eddaa71457087dd7376c8302d441",
+    "log_sha256": "0196e9d656dd6a34035095c1f1682401c8e41edddfcd10199e2e0784b9d63c7a"
+  },
+  "tables2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/tables-draft.lean"
+    ],
+    "exit": 0,
+    "seconds": 8.01,
+    "peak_pss_kib": 1405858,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "476155364343eddaa71457087dd7376c8302d441",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probe2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/probe.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 1,
+    "seconds": 6.08,
+    "peak_pss_kib": 1980951,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "476155364343eddaa71457087dd7376c8302d441",
+    "log_sha256": "de720ac633868364888acf9213fe2c137f4ff3495b54b3c4d0d10b3b3d9950f5"
+  },
+  "next-sequence": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64CiliumCallerConfigNextSequence.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.81,
+    "peak_pss_kib": 1091137,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "37f43f263166f63b09485e78ac4bec84596f9a2c",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cmp-split": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/cmp-candidate.lean",
+      "-DmaxHeartbeats=1000000"
+    ],
+    "exit": 1,
+    "seconds": 11.86,
+    "peak_pss_kib": 2074252,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "476155364343eddaa71457087dd7376c8302d441",
+    "log_sha256": "d1f5aecb7863e10b5d8f5daa6495f2eea0dce6e8be3b096589fbd7795d375020"
+  },
+  "table-writes3": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64CiliumCallerTableWrites.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.24,
+    "peak_pss_kib": 1963190,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "85ffcd4a2f50d785910afd4fdb1fc36e5912cfd9",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "table-writes": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64CiliumCallerTableWrites.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.8,
+    "peak_pss_kib": 1112639,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "37f43f263166f63b09485e78ac4bec84596f9a2c",
+    "log_sha256": "90d0e3db37600dd50387888880568f36c2cfcde51848fd8dc77eb4cefe0b4acf"
+  },
+  "Arm64AddImmediateBody": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64AddImmediateBody.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.7,
+    "peak_pss_kib": 1977172,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "99ae39e30a0daf9da51e4a1c289d44cf81242b47",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Arm64AddImmediatePointerCall": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal84/Arm64AddImmediatePointerCall.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.14,
+    "peak_pss_kib": 1948258,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "81513b94544e9f90c736f253bb35e129fa4f31fb",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
