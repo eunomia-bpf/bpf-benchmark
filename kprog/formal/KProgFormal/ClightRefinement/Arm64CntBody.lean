@@ -4,7 +4,7 @@ set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64Cnt.Body
 
-abbrev inputs := Path.inputs
+noncomputable abbrev inputs := Path.inputs
 
 private theorem leave_loop (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
     InternalRun Arm64ProgramEntryLinked.ge 2
