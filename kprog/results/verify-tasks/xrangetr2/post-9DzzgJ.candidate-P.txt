@@ -1,0 +1,33 @@
+
+/workspaces/kprog-raw/xrangetr/candidate/x86_kvm_corpus_20261201_143829_608812-post-9DzzgJ/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000006f8c <syscall__execve_exit+0x6f8c>:
+    6f8c:	c7 44 24 10 2e 2e 2e 	mov    DWORD PTR [rsp+0x10],0x2e2e2e
+    6f93:	00 
+    6f94:	0f b7 c8             	movzx  ecx,ax
+    6f97:	81 f9 fd 6c 00 00    	cmp    ecx,0x6cfd
+    6f9d:	72 09                	jb     6fa8 <syscall__execve_exit+0x6fa8>
+    6f9f:	66 c7 03 fc 6c       	mov    WORD PTR [rbx],0x6cfc
+    6fa4:	66 b8 fc 6c          	mov    ax,0x6cfc
+    6fa8:	0f b7 c0             	movzx  eax,ax
+    6fab:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+    6fb0:	48 8d 3c 08          	lea    rdi,[rax+rcx*1]
+    6fb4:	48 81 c7 8d 00 00 00 	add    rdi,0x8d
+    6fbb:	48 8d 44 24 10       	lea    rax,[rsp+0x10]
+    6fc0:	48 85 c0             	test   rax,rax
+    6fc3:	0f 89 cf 00 00 00    	jns    7098 <syscall__execve_exit+0x7098>
+    6fc9:	48 8d 4c 24 10       	lea    rcx,[rsp+0x10]
+    6fce:	48 85 c9             	test   rcx,rcx
+    6fd1:	0f 89 e0 00 00 00    	jns    70b7 <syscall__execve_exit+0x70b7>
+    6fd7:	31 d2                	xor    edx,edx
+    6fd9:	48 81 fa ff 0f 00 00 	cmp    rdx,0xfff
+    6fe0:	0f 84 ed 00 00 00    	je     70d3 <syscall__execve_exit+0x70d3>
+    6fe6:	48 8d 42 01          	lea    rax,[rdx+0x1]
+    6fea:	0f b6 34 11          	movzx  esi,BYTE PTR [rcx+rdx*1]
+    6fee:	40 88 34 17          	mov    BYTE PTR [rdi+rdx*1],sil
+    6ff2:	48 89 c2             	mov    rdx,rax
+    6ff5:	40 84 f6             	test   sil,sil
+    6ff8:	75 df                	jne    6fd9 <syscall__execve_exit+0x6fd9>

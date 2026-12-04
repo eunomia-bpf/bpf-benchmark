@@ -1,0 +1,22 @@
+393640: (07) r2 += -108               ; R2=-108
+393641: (65) if r2 s> 0xffffff17 goto pc+4    ; R2=-108
+393646: (bc) w3 = w3                  ; R3=scalar(id=1743,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+393647: (b7) r2 = 0                   ; R2=0
+393648: (79) r0 = *(u64 *)(r10 -264)          ; R0=0 R10=fp0 fp-264=0
+393649: (15) if r0 == 0x3 goto pc+1   ; R0=0
+393650: (bf) r2 = r3                  ; R2=scalar(id=1743,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=scalar(id=1743,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+393651: (61) r3 = *(u32 *)(r10 -208)          ; R3=6 R10=fp0 fp-208=mmmm6
+393652: (54) w3 &= 255                ; R3=6
+393653: (79) r0 = *(u64 *)(r10 -216)          ; R0=map_value(map=event_data_map,ks=4,vs=32536,off=141,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-216=map_value(map=event_data_map,ks=4,vs=32536,off=141,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+393654: (56) if w3 != 0x4 goto pc+5   ; R3=6
+393660: (56) if w3 != 0x4 goto pc+140         ; R3=6
+393801: (61) r3 = *(u32 *)(r10 -208)          ; R3=6 R10=fp0 fp-208=mmmm6
+393802: (54) w3 &= 255                ; R3=6
+393803: (56) if w3 != 0x0 goto pc+29          ; R3=6
+393833: (79) r3 = *(u64 *)(r10 -264)          ; R3=0 R10=fp0 fp-264=0
+393834: (0f) r3 += r0                 ; R0=map_value(map=event_data_map,ks=4,vs=32536,off=141,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R3=map_value(map=event_data_map,ks=4,vs=32536,off=141,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+393835: (73) *(u8 *)(r3 +0) = r2
+invalid access to map value, value_size=32536 off=65676 size=1
+R3 max value is outside of the allowed memory range
+verification time 547071 usec
+stack depth 416
