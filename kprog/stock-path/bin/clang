@@ -1,3 +1,5 @@
 #!/bin/sh
 # BPF compiler for B on the stock path: forces the ordinary-input header.
+# Large simulator CFGs need room for LLVM ScalarEvolution range recursion.
+ulimit -S -s 65536 || exit 1
 exec "${KPROG_REAL_CLANG:-/usr/lib/llvm-18/bin/clang}" -include "$(dirname "$0")/../include/stock_native_input.h" "$@"
