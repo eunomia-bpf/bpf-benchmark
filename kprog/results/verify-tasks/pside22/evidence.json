@@ -1,0 +1,484 @@
+{
+  "task": "pside22",
+  "time_utc": "2026-12-04T19:08:37.542817+00:00",
+  "worktree_task": "pside21",
+  "worktree_base": "7fcb198b2e480f3bdaf806a5eb0567234aabf45b",
+  "shared_head_at_audit": "eb08049535feff802f8a63d1c6491f49bfde563b",
+  "predecessors": [
+    {
+      "path": "kprog/results/verify-tasks/pside20/evidence.json",
+      "sha256": "7fc09211143ba0878876b4d60214560810f38db3fac997ab64b16e4c1c46ea34"
+    },
+    {
+      "path": "kprog/results/verify-tasks/pside16/evidence.json",
+      "sha256": "35e95a393c2aabe3433f69078f4ee280d3b14a820fec49ca404a85ca62eb2508"
+    }
+  ],
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+  "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+  "records": [
+    {
+      "request": "post-Kz5ys3",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_ingress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_ingress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_ingress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 705 usec",
+      "B_digest": "7b55b2edd271ff4df8ffd9bede4360644c9a2ba2b661d8c5ae2020415c995ad0",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "9d60ae0f2fa681dac1de6936dd7ae8e7b5477ff9882b8d6c307f802943cbe1a9",
+        "B_sha256": "8e39d60f61b1640ec1abf6ded55ae150a45cd0e00724f7bc4c0a19c3982ad6e0",
+        "context_sha256": "1259010c43db86ad4eb2bf848cf99bb2dafab1c130fa05641fe11c515fc7f40e",
+        "log_sha256": "789d294a0d95c1e4f042ce98de69f434a46f09fdbc423ce1a104e462ad15f38a"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "7b55b2edd271ff4df8ffd9bede4360644c9a2ba2b661d8c5ae2020415c995ad0",
+        "key": "c60114b645dc2c9fc8912b27e424cb56929ef254b6b95d14a5b55c259089cc7d",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+        "task": "pside9b"
+      },
+      "hashes_match_pside20": true
+    },
+    {
+      "request": "post-v5OkZx",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_egress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_egress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_egress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 417 usec",
+      "B_digest": "9606a7ecb55db95943f263e6a8905673a6342baad2ce74b5277c6a29919c74d7",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "de64daeb8cf2852c102bc54cf7275de514405b26afed499d85d42b356d431f32",
+        "B_sha256": "bea901e1c8d73215af2f892503b1c55c43d2e582cf3b3fca92b8e2c691a5f9e1",
+        "context_sha256": "485b09a1e6676adc983feeb93d3bf295395c9b9dfe4c5a6dc16c633ac75c17f7",
+        "log_sha256": "735d97ff318367afc830508221e8d430b5313543fa675817f7ea28fda869154e"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "9606a7ecb55db95943f263e6a8905673a6342baad2ce74b5277c6a29919c74d7",
+        "key": "c205e495f597d425fcc072caf0e6a99cbdf8dfcc7884a488311258169214faad",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+        "task": "pside9b"
+      },
+      "hashes_match_pside20": true
+    },
+    {
+      "request": "post-Xpuai5",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_egress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_egress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_egress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 960 usec",
+      "B_digest": "9e8eff455b07b155a12b83fae74de273234c6945089374686d682bb077adc8e1",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "ec225fe1fb19d678ec49bd41e4ea1691d767dfb72f49e51bee2d0eb3a0ee944f",
+        "B_sha256": "9d203c5f23d9b4544aa3e3b367129723c95b6017f3d5d0fd76c8d9647088e26d",
+        "context_sha256": "a5d28a8102d32965c593c474d8549c8f65573d3c2fcf394d79a89d9c912dce31",
+        "log_sha256": "2d6931db2867c12d5d1b6ae3441162a9b2b9dc6488594530dfcd034830239640"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "9e8eff455b07b155a12b83fae74de273234c6945089374686d682bb077adc8e1",
+        "key": "11df9076c1e04ba04cd706eedaf3831b8902c4f1e94b318ca2d49dcb8c5d2c32",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+        "task": "pside9b"
+      },
+      "hashes_match_pside20": true
+    },
+    {
+      "request": "post-l4q9XW",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_ingress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_ingress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_ingress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 1009 usec",
+      "B_digest": "a156d3fefb3c55194034b00689e744277d779c0da3c55bc733d02a5e987053a3",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "cbffb4336a2c24a618ed6de2c64a932194f736fc69ceb832d1869ed26635beb5",
+        "B_sha256": "8c596e4fb3b2cc20516bace9cbeb390c42bafd4b13168f95e0ce8c8ac93c52b5",
+        "context_sha256": "8a0a71b22b52ca54674b5691da02eddfd61626257a83556f2946b9a72f05c30c",
+        "log_sha256": "485f778439952adaa47fb44c6ef1900fae47b6b87c5d139002d127396e9257de"
+      },
+      "hashes_match_predecessor": {
+        "P_object": true,
+        "object": true,
+        "context": true,
+        "log": true
+      },
+      "lookup": {
+        "match": true,
+        "verdict": "refused",
+        "B_digest": "a156d3fefb3c55194034b00689e744277d779c0da3c55bc733d02a5e987053a3",
+        "key": "f7939e0292bb315cabc4f95cf88225ff4be541ae6d329d6c681f8dbbfb26288b",
+        "matching_loads": 1,
+        "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+        "task": "pside9b"
+      },
+      "hashes_match_pside20": true
+    }
+  ],
+  "layout_evidence_from_pside16": [
+    {
+      "arch": "x86",
+      "btf": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "layouts": {
+        "sk_buff": [
+          {
+            "name": "sk",
+            "offset": 24,
+            "size": 8,
+            "kind": 2,
+            "type_id": 1034
+          },
+          {
+            "name": "_skb_refdst",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 96747
+          },
+          {
+            "name": "_sk_redir",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 96747
+          },
+          {
+            "name": "mark",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "reserved_tailroom",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "inner_protocol",
+            "offset": 172,
+            "size": 2,
+            "kind": 1,
+            "type_id": 56821
+          },
+          {
+            "name": "inner_ipproto",
+            "offset": 172,
+            "size": 1,
+            "kind": 1,
+            "type_id": 63901
+          },
+          {
+            "name": "inner_transport_header",
+            "offset": 174,
+            "size": 2,
+            "kind": 1,
+            "type_id": 63898
+          }
+        ],
+        "__sk_buff": [
+          {
+            "name": "mark",
+            "offset": 8,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "family",
+            "offset": 88,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "sk",
+            "offset": 168,
+            "size": 8,
+            "kind": 2,
+            "type_id": 21069
+          }
+        ]
+      }
+    },
+    {
+      "arch": "arm64",
+      "btf": "/workspaces/kprog-raw/verify-arm64-20261202/inputs/arm64-kernel-btf.bin",
+      "layouts": {
+        "sk_buff": [
+          {
+            "name": "sk",
+            "offset": 24,
+            "size": 8,
+            "kind": 2,
+            "type_id": 918
+          },
+          {
+            "name": "_skb_refdst",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 94806
+          },
+          {
+            "name": "_sk_redir",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 94806
+          },
+          {
+            "name": "mark",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "reserved_tailroom",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "inner_protocol",
+            "offset": 172,
+            "size": 2,
+            "kind": 1,
+            "type_id": 56815
+          },
+          {
+            "name": "inner_ipproto",
+            "offset": 172,
+            "size": 1,
+            "kind": 1,
+            "type_id": 63254
+          },
+          {
+            "name": "inner_transport_header",
+            "offset": 174,
+            "size": 2,
+            "kind": 1,
+            "type_id": 63251
+          }
+        ],
+        "__sk_buff": [
+          {
+            "name": "mark",
+            "offset": 8,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "family",
+            "offset": 88,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "sk",
+            "offset": 168,
+            "size": 8,
+            "kind": 2,
+            "type_id": 6319
+          }
+        ]
+      }
+    }
+  ],
+  "layout_evidence_note": "Retained target layouts from pside16; not a fresh target-layout extraction.",
+  "source_evidence": [
+    {
+      "path": "kprog/x86/x86_sim_local_bpf.h",
+      "sha256": "a543ffecea61d9b710448ac3534d1d06255026eb32bb2db0c286aadf4dc4bb54",
+      "first_line": 502,
+      "last_line": 512,
+      "text": "502: #define X86_SIM_ENTRY_SKB(CTX)                                               \\\n503: \tstruct x86_sim_skb_abi __x86_sim_abi = {0};                 \\\n504: \tstruct __sk_buff *__x86_sim_skb_ctx = (CTX);                      \\\n505: \tconst __u8 __x86_sim_abi_kind = KPROG_ABI_KIND_SKB;              \\\n506: \tX86_SIM_L_DECLARE_STATE();                                           \\\n507: \tX86_SIM_L_DECLARE_STACK();                                           \\\n508: \t__x86_native_stack_base = X86_SIM_L_ENTRY_STACK_BASE();             \\\n509: \t__x86_sim_helper_ctx = (void *)(CTX);                            \\\n510: \t__x86_sim_helper_abi_base = bpf_cast_to_kern_ctx((void *)(CTX));                        \\\n511: \t__x86_rdi.ptr = __x86_sim_helper_abi_base;                                     \\\n512: \tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDI), X86_SIM_TAG_ABI)"
+    },
+    {
+      "path": "kprog/arm64/arm64_sim_local_bpf.h",
+      "sha256": "50c7dee7705bb4f411fa1ef13750ec27142766a4c8eeb4dd364f9bc101d8a2b4",
+      "first_line": 339,
+      "last_line": 349,
+      "text": "339: #define ARM64_SIM_ENTRY_SKB(CTX)                                            \\\n340: \tstruct arm64_sim_skb_abi __a64_sim_abi = {0};                       \\\n341: \tstruct __sk_buff *__a64_sim_skb_ctx = (CTX);                      \\\n342: \t__u8 __a64_sim_abi_kind = KPROG_ABI_KIND_SKB;                    \\\n343: \tARM64_SIM_L_DECLARE_STATE();                                      \\\n344: \tARM64_SIM_L_DECLARE_STACK();                                      \\\n345: \t__a64_sim_helper_ctx = (void *)(CTX);                             \\\n346: \t__a64_sim_helper_abi_base = bpf_cast_to_kern_ctx((void *)(CTX));                       \\\n347: \t__a64_x0.ptr = __a64_sim_helper_abi_base;                                    \\\n348: \t__a64_x30_tag = ARM64_SIM_TAG_RETURN;                           \\\n349: \t__a64_x0_tag = ARM64_SIM_TAG_ABI; ARM64_SIM_L_ENTRY_BOUND()"
+    },
+    {
+      "path": "kprog/x86/README.md",
+      "sha256": "abdd274c3d8cdd341405c08d95d2018240079c8b598adb7356566b2e3af59c7e",
+      "first_line": 81,
+      "last_line": 98,
+      "text": "81: The entry ABI is represented by `X86_SIM_ENTRY_XDP(ctx)` /\n82: `X86_SIM_ENTRY_SKB(ctx)`. `bpf_cast_to_kern_ctx` supplies the native XDP\n83: context address in `RDI`; helper calls retain the original verifier context.\n84: Native 64-bit `data`/`data_end`/`data_meta` reads at offsets 0/8/16 use the\n85: corresponding live typed BPF fields, including offset aliases. Other native\n86: reads use the shared physical memory primitive at their original width.\n87: XDP helpers need no cached-field refresh. For skb programs,\n88: `bpf_cast_to_kern_ctx` supplies the actual kernel skb object\n89: for native memory accesses. Its len/data_len and other ordinary fields keep\n90: their real values and widths. Native packet fields at0xd0/0x50 select the live\n91: typed BPF data/data_end fields; qdisc cb storage at0x30 selects live cb bytes.\n92: Register aliases use the same actual kernel address. Helpers translate its\n93: exact base to the original BPF context; every other address retains its bits.\n94: The shared context relation performs exact-base translation directly.\n95: Native tc_index134/u16, priority144/u32 and mark168/u32 accesses select\n96: the corresponding live scalar fields. Partial byte/word writes merge the\n97: original native field bits; MOV and arithmetic memory writers share this route.\n98: Other fields keep actual kernel memory access and stock permissions."
+    },
+    {
+      "path": "kprog/docs/design.md",
+      "sha256": "df9e4d8ae624f5ea0a7238f6d4506a4b266e6176093e0815bce84336398a3341",
+      "first_line": 104,
+      "last_line": 110,
+      "text": "104: NativeBPF reuses the stock eBPF verifier as an off-the-shelf safety checker for\n105: native code: a once-verified, faithful ISA interpreter \u2014 specialized to the target\n106: program \u2014 turns \"is P safe?\" into an eBPF program that the verifier accepts or\n107: rejects via its ordinary abstract-interpretation analysis. The checked program\n108: then runs as native code after link-time optimization; the eBPF is only the analyzed artifact, never executed.\n109: (Nothing carries an explicit proof and the verifier checks no certificate \u2014 this\n110: is not proof-carrying code; see Related Work.)"
+    }
+  ],
+  "kernel_source_hash_checks": [
+    {
+      "path": "vendor/linux-framework/drivers/net/ovpn/tcp.c",
+      "sha256": "bb0d5b70ad8f3f7ef49e8ea815a9fc5633f03a0ca3bd7a61186eeab64df74b88",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/skmsg.h",
+      "sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/include/net/sock.h",
+      "sha256": "2973ed4665cfee2712a851a5bd977140ea34aa63b659f4e335a1e3044591c9d8",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock.c",
+      "sha256": "7ae7b8d93883fc0c0dca26503e33216fe237b538be2348af69979a54af34a0cd",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/core/sock_map.c",
+      "sha256": "5bbb02efb52031c3f6bfbac145649142d9de025f2ebf960138af0ec488e618f5",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/inet_connection_sock.c",
+      "sha256": "ce31dc02210f846789664bb58858c3c46ff748ed05b276b145ac203c9a7a0033",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_bpf.c",
+      "sha256": "1490a8708bb704e17c004f34fc991d89549296481a48cd115274f8068a490f67",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_minisocks.c",
+      "sha256": "c5a5aed83cdda041200935f8b9355290aededca862b60fa5f76f7fb5bf8b96bf",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/ipv4/tcp_ulp.c",
+      "sha256": "07fb9e4fc8bd1be8c1cddb420f89bac76f522a404e8ddba3adbb004f31dabf7e",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/mptcp/subflow.c",
+      "sha256": "6d7cbf30bca5c7742fd7bf59d7350bdf6a3ae417ca524876bddaa17e0aa17e1a",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_main.c",
+      "sha256": "77c01c4e899bb15fa574c6a51e3fc486a8c454d6ff0ced2706cd3d297c9fc41f",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_strp.c",
+      "sha256": "d7b355e0a9b28b98dc2e80c2a513462cdad88aa842942c3affdcb40e70a23c8d",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/tls/tls_sw.c",
+      "sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "matches_pside20": true
+    },
+    {
+      "path": "vendor/linux-framework/net/xfrm/espintcp.c",
+      "sha256": "5a6c696ad417b23192a4e21c3f641bf87146dafb10806cef8977cb6377f1d35b",
+      "matches_pside20": true
+    }
+  ],
+  "typing_findings": [
+    "Both current simulator entry macros give P the physical kernel-context address.",
+    "The retained P instructions read physical88 and physical168 before the named helper; the retained B reads the same physical168 word.",
+    "The recorded target layouts place the socket field at physical24 and scalar metadata at physical168. The public __sk_buff layout uses different field identities at the same numeric offsets.",
+    "The retained B helper argument is a nonzero scalar. A bounds proof and the nonzero interval do not establish socket provenance.",
+    "The evidence does not justify replacing the physical168 word with a public-context socket-field read: they refer to different physical bytes.",
+    "No global admitted-entry proof, no concrete admitted history, and no semantic invalidity conclusion for P is established by this static audit."
+  ],
+  "status": "static-cause-recorded; global-proof-incomplete",
+  "scope_completed": "Artifact identity, retained verdicts, entry ABI and static pointer-provenance mismatch.",
+  "scope_not_completed": "Fresh callback attachment, overlapping restoration, header-alias lifetime induction, and the global admitted-entry proof requested by the prompt.",
+  "counts": {
+    "tracee": {
+      "x86": {
+        "before_accepted": 0,
+        "after_accepted": 0,
+        "named": 2
+      },
+      "arm64": {
+        "before_accepted": 0,
+        "after_accepted": 0,
+        "named": 2
+      }
+    }
+  },
+  "production_changes": 0,
+  "program_generations": 0,
+  "program_loads": 0,
+  "background_jobs": [],
+  "audit_script": {
+    "path": "/workspaces/kprog-raw/pside21/pside22_audit.py",
+    "sha256": "6771bcc1b5a7a0b3bd0e1c6d965cd12c83613366061a5f5d14dfd1c159ade51b"
+  },
+  "worktree_cleanup": {
+    "task": "pside21",
+    "status": "dropped",
+    "saved": "/workspaces/kprog-raw/worktrees-saved/kprog-pside21-20261204T190903Z"
+  }
+}
