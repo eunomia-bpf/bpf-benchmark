@@ -1,0 +1,851 @@
+{
+  "Arm64CntHigh-cnt4": {
+    "module": "Arm64CntHigh",
+    "exit": 1,
+    "seconds": 1.49,
+    "wait_seconds": 3.45,
+    "source_sha256": "f9914aa4f2b7134c94a8ccd371f88551b9b1c92148c41715410a5f000502522c",
+    "source_unchanged": true,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8",
+    "utc": "2026-12-04T06:31:38.564539+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntDispatch-diagnostic3": {
+    "module": "CntDifference",
+    "exit": 0,
+    "seconds": 1.94,
+    "wait_seconds": 6.73,
+    "source_sha256": "a9f10393e3e6bf60281de8eeddeeb0feadfff176a5f39b27759084ac33f50334",
+    "source_unchanged": true,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8",
+    "utc": "2026-12-04T06:26:53.328097+00:00",
+    "basis": "Diagnostic comparison under the existing compiler lock after import readiness."
+  },
+  "X86ProducerPushRspStore-ready2": {
+    "module": "X86ProducerPushRspStore",
+    "exit": 0,
+    "seconds": 1.49,
+    "wait_seconds": 25.07,
+    "source_sha256": "4ab95726cac42d8e33897c1a43588583cea42ccc1acf4900d633961fa32eee74",
+    "source_unchanged": true,
+    "head": "2aab85ff5c19d78ddfc0833805acf4a79e206e49",
+    "utc": "2026-12-04T06:20:48.801999+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "reductions": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions.py"
+    ],
+    "exit": 0,
+    "seconds": 14.73,
+    "peak_pss_kib": 2017344,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8"
+  },
+  "mul2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64MulDispatch.lean"
+    ],
+    "exit": 0,
+    "seconds": 14.28,
+    "peak_pss_kib": 1546089,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8001e49c8b2e6befab2b26e44a9caa6fcc92b7dd"
+  },
+  "X86ProducerPushRspSource-ready": {
+    "module": "X86ProducerPushRspSource",
+    "exit": 1,
+    "seconds": 0.12,
+    "wait_seconds": 3.24,
+    "source_sha256": "cf129f1b20a08b007c46e8efeb377fba5b55b1f2cf8b940d3d0598b51477b5d2",
+    "source_unchanged": true,
+    "head": "8d8d8623dbec643c7f9607f57b84ded9599e067a",
+    "utc": "2026-12-04T06:14:47.580085+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntDispatch-ready2": {
+    "module": "Arm64CntDispatch",
+    "exit": 1,
+    "seconds": 48.97,
+    "wait_seconds": 0.14,
+    "source_sha256": "565714ad72ae6bc4b463b89fd768effc886b0a06cf9285b80f4db037a19c5df3",
+    "source_unchanged": true,
+    "head": "a157577da7274f732c7b09bd86d1a43507fa39d7",
+    "utc": "2026-12-04T06:22:17.597553+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntVectorWrite-cnt6": {
+    "module": "Arm64CntVectorWrite",
+    "exit": 0,
+    "seconds": 10.03,
+    "wait_seconds": 4.29,
+    "source_sha256": "dfbbc4adae7f6e7cf21197b39450d7e9ed79cecf327412afa89f399fdc67ceae",
+    "source_unchanged": true,
+    "head": "9fa9f69c390888a46b3c88d9cf65aa9265af692d",
+    "utc": "2026-12-04T06:35:16.067580+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntReductionSite-cnt3": {
+    "module": "Arm64CntReductionSite",
+    "exit": 1,
+    "seconds": 7.61,
+    "wait_seconds": 5.37,
+    "source_sha256": "835b81acd479e4dc5743a4882f249040e84bd17a1b975f01371d98c062078f11",
+    "source_unchanged": true,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8",
+    "utc": "2026-12-04T06:29:11.109280+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntReductionSite-cnt4": {
+    "module": "Arm64CntReductionSite",
+    "exit": 0,
+    "seconds": 8.24,
+    "wait_seconds": 45.3,
+    "source_sha256": "859284750304500f5d93e402dc6ab96210e44bb095e2c792898d328ce79a9e89",
+    "source_unchanged": true,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8",
+    "utc": "2026-12-04T06:31:14.128180+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "add3": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64AddImmediateDispatch.lean"
+    ],
+    "exit": 0,
+    "seconds": 12.1,
+    "peak_pss_kib": 1595866,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8d8d8623dbec643c7f9607f57b84ded9599e067a"
+  },
+  "Arm64UaddlvPath-cnt10": {
+    "module": "Arm64UaddlvPath",
+    "exit": 0,
+    "seconds": 1.86,
+    "wait_seconds": 0.1,
+    "source_sha256": "6d7b636e97003162fd153faf75c96bb52615b86b02ea75cd260b346bfb00d606",
+    "source_unchanged": true,
+    "head": "01372c871c9b9b85fda9030bb402206bf839a783",
+    "utc": "2026-12-04T06:47:02.876252+00:00",
+    "basis": "Focused source check after import artifact readiness, using the second compiler slot; full dependency closure tracked separately."
+  },
+  "reductions5": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions5.py"
+    ],
+    "exit": 0,
+    "seconds": 25.73,
+    "peak_pss_kib": 1441279,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8"
+  },
+  "Arm64UaddlvPath-ready2": {
+    "module": "Arm64UaddlvPath",
+    "exit": 0,
+    "seconds": 1.75,
+    "wait_seconds": 4.25,
+    "source_sha256": "e604db758b158340ad239ca9d9a1c9a1aa42f9f33423da1b804c981a3b9b8b7d",
+    "source_unchanged": true,
+    "head": "2aab85ff5c19d78ddfc0833805acf4a79e206e49",
+    "utc": "2026-12-04T06:21:28.487614+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64UaddlvPath-cnt8": {
+    "module": "Arm64UaddlvPath",
+    "exit": 1,
+    "seconds": 1.09,
+    "wait_seconds": 22.16,
+    "source_sha256": "380fa2bcd1c896839e340957f9d3045048b1863c37fbf39485453c912175d24e",
+    "source_unchanged": true,
+    "head": "b45e7a3e9388b06b964fad4c2a27c11a9baf4b1e",
+    "utc": "2026-12-04T06:41:00.119050+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntHigh-cnt6": {
+    "module": "Arm64CntHigh",
+    "exit": 0,
+    "seconds": 1.19,
+    "wait_seconds": 26.65,
+    "source_sha256": "a8f8c046bd7c106f3058260de5076500e405949cf652ee78a31cc1eda458b48d",
+    "source_unchanged": true,
+    "head": "9fa9f69c390888a46b3c88d9cf65aa9265af692d",
+    "utc": "2026-12-04T06:35:01.749351+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntDispatch": {
+    "module": "Arm64CntDispatch",
+    "exit": 1,
+    "seconds": 58.19,
+    "source_sha256": "565714ad72ae6bc4b463b89fd768effc886b0a06cf9285b80f4db037a19c5df3",
+    "source_unchanged": true,
+    "head": "3b2343b73cf2038b2d9c81bc1ed83021a9a984ae",
+    "utc": "2026-12-04T06:05:13.060323+00:00",
+    "basis": "Focused source check using retained import artifacts; full current-export dependency rebuild is tracked separately."
+  },
+  "Arm64CntDispatch-cnt7": {
+    "module": "Arm64CntDispatch",
+    "exit": 0,
+    "seconds": 30.37,
+    "wait_seconds": 3.48,
+    "source_sha256": "565714ad72ae6bc4b463b89fd768effc886b0a06cf9285b80f4db037a19c5df3",
+    "source_unchanged": true,
+    "head": "ccc6ec002da695da2b56daab5b38bb2e91ec2113",
+    "utc": "2026-12-04T06:37:18.545206+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "add2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64AddImmediateDispatch.lean"
+    ],
+    "exit": 1,
+    "seconds": 14.27,
+    "peak_pss_kib": 1668951,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8d8d8623dbec643c7f9607f57b84ded9599e067a"
+  },
+  "Arm64UaddlvDispatch-cnt10": {
+    "module": "Arm64UaddlvDispatch",
+    "exit": 1,
+    "seconds": 1.53,
+    "wait_seconds": 0.22,
+    "source_sha256": "9c4539dc4035985832667c3e9f6873ddec1abc3c36aa2c899b05c0ed572b8a8a",
+    "source_unchanged": true,
+    "head": "01372c871c9b9b85fda9030bb402206bf839a783",
+    "utc": "2026-12-04T06:47:04.645771+00:00",
+    "basis": "Focused source check after import artifact readiness, using the second compiler slot; full dependency closure tracked separately."
+  },
+  "X86ProducerPushRspSource-v2": {
+    "module": "X86ProducerPushRspSource",
+    "exit": 1,
+    "seconds": 87.6,
+    "source_sha256": "cf129f1b20a08b007c46e8efeb377fba5b55b1f2cf8b940d3d0598b51477b5d2",
+    "source_unchanged": true,
+    "head": "beb807717cc2e1ce14ecd0aeb049d7215b847228",
+    "utc": "2026-12-04T06:12:38.926943+00:00",
+    "basis": "Focused source check with predecessor candidate artifacts in scratch and retained other imports; full current-export dependency rebuild tracked separately."
+  },
+  "cnt-difference": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal80/CntDifference.lean"
+    ],
+    "exit": 1,
+    "seconds": 4.05,
+    "peak_pss_kib": 1398856,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8"
+  },
+  "cnt2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CntDispatch.lean"
+    ],
+    "exit": 1,
+    "seconds": 1.62,
+    "peak_pss_kib": 337041,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8d8d8623dbec643c7f9607f57b84ded9599e067a"
+  },
+  "X86ProducerPushRspAddress-ready2": {
+    "module": "X86ProducerPushRspAddress",
+    "exit": 0,
+    "seconds": 27.06,
+    "wait_seconds": 15.42,
+    "source_sha256": "f290a7ed87ad4229c594cadc30eb630f331a7af0036ed1827a47fddaeb8c6c5b",
+    "source_unchanged": true,
+    "head": "2aab85ff5c19d78ddfc0833805acf4a79e206e49",
+    "utc": "2026-12-04T06:20:20.473996+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "X86ProducerPushRspSource": {
+    "module": "X86ProducerPushRspSource",
+    "exit": 1,
+    "seconds": 84.91,
+    "source_sha256": "cf129f1b20a08b007c46e8efeb377fba5b55b1f2cf8b940d3d0598b51477b5d2",
+    "source_unchanged": true,
+    "head": "8001e49c8b2e6befab2b26e44a9caa6fcc92b7dd",
+    "utc": "2026-12-04T06:09:36.025989+00:00",
+    "basis": "Focused source check with predecessor candidate artifacts in scratch and retained other imports; full current-export dependency rebuild tracked separately."
+  },
+  "Arm64CntPath-cnt6": {
+    "module": "Arm64CntPath",
+    "exit": 1,
+    "seconds": 1.03,
+    "wait_seconds": 3.13,
+    "source_sha256": "10ac65ff0fc6c14d066c6d02f4c9c0e31879a7592ca0ce7a51d5a58f0258af7e",
+    "source_unchanged": true,
+    "head": "9fa9f69c390888a46b3c88d9cf65aa9265af692d",
+    "utc": "2026-12-04T06:35:20.237094+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "X86ProducerPushRspRead-ready2": {
+    "module": "X86ProducerPushRspRead",
+    "exit": 0,
+    "seconds": 1.55,
+    "wait_seconds": 0.2,
+    "source_sha256": "e6724cc30f3868f321c2114ab5edee45bdeaf98f93840d881913e3509e3be611",
+    "source_unchanged": true,
+    "head": "2aab85ff5c19d78ddfc0833805acf4a79e206e49",
+    "utc": "2026-12-04T06:20:22.227094+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntHigh-cnt5": {
+    "module": "Arm64CntHigh",
+    "exit": 1,
+    "seconds": 1.3,
+    "wait_seconds": 22.43,
+    "source_sha256": "0b408b9145ad7be136a9303b99244765c8df9a34b818790bd98115b1ad23378c",
+    "source_unchanged": true,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8",
+    "utc": "2026-12-04T06:32:53.807639+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "cnt-difference2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/workspaces/kprog-raw/formal80/CntDifference.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.21,
+    "peak_pss_kib": 377137,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8"
+  },
+  "X86ProducerPushRspExecute-ready2": {
+    "module": "X86ProducerPushRspExecute",
+    "exit": 0,
+    "seconds": 1.49,
+    "wait_seconds": 26.63,
+    "source_sha256": "04ffd2626e538a709095934d801425716a3fde7f32548c11679f09a3fe2bf125",
+    "source_unchanged": true,
+    "head": "2aab85ff5c19d78ddfc0833805acf4a79e206e49",
+    "utc": "2026-12-04T06:21:22.475526+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64AddRegisterOperands": {
+    "module": "Arm64AddRegisterOperands",
+    "exit": 0,
+    "seconds": 6.24,
+    "source_sha256": "bae347f99b465827dd4876fa4015af3b992abb2df92bc87da02c85db6ff2cb1e",
+    "source_unchanged": true,
+    "head": "3b2343b73cf2038b2d9c81bc1ed83021a9a984ae",
+    "utc": "2026-12-04T06:04:14.865904+00:00",
+    "basis": "Focused source check using retained import artifacts; full current-export dependency rebuild is tracked separately."
+  },
+  "Arm64MulDispatch": {
+    "module": "Arm64MulDispatch",
+    "exit": 1,
+    "seconds": 26.92,
+    "source_sha256": "cae7e1062f0f12d6af3247374be89a3dca84935ce752734ac4ce6cdba5b959de",
+    "source_unchanged": true,
+    "head": "3b2343b73cf2038b2d9c81bc1ed83021a9a984ae",
+    "utc": "2026-12-04T06:05:39.985502+00:00",
+    "basis": "Focused source check using retained import artifacts; full current-export dependency rebuild is tracked separately."
+  },
+  "reductions11": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions11.py"
+    ],
+    "exit": 0,
+    "seconds": 27.38,
+    "peak_pss_kib": 720966,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "01372c871c9b9b85fda9030bb402206bf839a783"
+  },
+  "Arm64UaddlvReadReduction-cnt7": {
+    "module": "Arm64UaddlvReadReduction",
+    "exit": 0,
+    "seconds": 0.94,
+    "wait_seconds": 30.52,
+    "source_sha256": "b9d304f26f163ea499da4c2cc2b5693ad658ff7a31da969f910b49861fa3f46b",
+    "source_unchanged": true,
+    "head": "a19255f0f601f8c58365c746afb7102a27b083d1",
+    "utc": "2026-12-04T06:37:58.153975+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CiliumCallerMOVReaders": {
+    "module": "Arm64CiliumCallerMOVReaders",
+    "exit": 0,
+    "seconds": 141.32,
+    "source_sha256": "d4cd9672f23301d889a2ec30b165a5b9b4d5b80824c913912aaa7b1b1b42dcca",
+    "source_unchanged": true,
+    "head": "4d6fb525c48731b350ed38a1aec9b61fe3ff24aa",
+    "utc": "2026-12-04T06:08:07.364575+00:00",
+    "basis": "Focused source check using retained import artifacts; full current-export dependency rebuild is tracked separately."
+  },
+  "cnt-query3": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/cnt-query-ready.py"
+    ],
+    "exit": 0,
+    "seconds": 10.62,
+    "peak_pss_kib": 1434981,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8"
+  },
+  "Arm64UaddlvPath": {
+    "module": "Arm64UaddlvPath",
+    "exit": 1,
+    "seconds": 1.51,
+    "source_sha256": "e604db758b158340ad239ca9d9a1c9a1aa42f9f33423da1b804c981a3b9b8b7d",
+    "source_unchanged": true,
+    "head": "3b2343b73cf2038b2d9c81bc1ed83021a9a984ae",
+    "utc": "2026-12-04T06:05:41.494633+00:00",
+    "basis": "Focused source check using retained import artifacts; full current-export dependency rebuild is tracked separately."
+  },
+  "Arm64UaddlvHigh-cnt7": {
+    "module": "Arm64UaddlvHigh",
+    "exit": 1,
+    "seconds": 0.99,
+    "wait_seconds": 10.0,
+    "source_sha256": "1e390619950dcd8cb00deef522dbea5055b1649b6050c3e06b3ac6ab2bad8e5f",
+    "source_unchanged": true,
+    "head": "a19255f0f601f8c58365c746afb7102a27b083d1",
+    "utc": "2026-12-04T06:38:09.160173+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64UaddlvReductionSite-cnt7": {
+    "module": "Arm64UaddlvReductionSite",
+    "exit": 0,
+    "seconds": 5.15,
+    "wait_seconds": 3.0,
+    "source_sha256": "e8df0d4ce64b6dd3f3819da1c028359dfd9f85e957ab572258197148b9ab8a76",
+    "source_unchanged": true,
+    "head": "ccc6ec002da695da2b56daab5b38bb2e91ec2113",
+    "utc": "2026-12-04T06:37:26.693680+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "reductions6": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions6.py"
+    ],
+    "exit": 0,
+    "seconds": 47.1,
+    "peak_pss_kib": 1789370,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "9fa9f69c390888a46b3c88d9cf65aa9265af692d"
+  },
+  "Arm64CntReadEntry-cnt4": {
+    "module": "Arm64CntReadEntry",
+    "exit": 0,
+    "seconds": 12.37,
+    "wait_seconds": 0.07,
+    "source_sha256": "24d8ec36ae5e8ab5d7f91b63b4dbc1077456cf48284f4368889d25b41a9f0d38",
+    "source_unchanged": true,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8",
+    "utc": "2026-12-04T06:31:26.571960+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64UaddlvDispatch-cnt11": {
+    "module": "Arm64UaddlvDispatch",
+    "exit": 0,
+    "seconds": 1.03,
+    "wait_seconds": 25.43,
+    "source_sha256": "fdff3d5c55f08795e2bdcc10503f23913226c09df80348f28d83b01ed946371e",
+    "source_unchanged": true,
+    "head": "01372c871c9b9b85fda9030bb402206bf839a783",
+    "utc": "2026-12-04T06:48:45.582001+00:00",
+    "basis": "Focused source check after import artifact readiness, using the second compiler slot; full dependency closure tracked separately."
+  },
+  "Arm64CiliumCallerSPAlignment": {
+    "module": "Arm64CiliumCallerSPAlignment",
+    "exit": 0,
+    "seconds": 4.55,
+    "source_sha256": "a03d75b1d6c44c1008b3a0b78648f5d98008ba6df907bd244a97fa1e84fe5b27",
+    "source_unchanged": true,
+    "head": "3b2343b73cf2038b2d9c81bc1ed83021a9a984ae",
+    "utc": "2026-12-04T06:05:46.044438+00:00",
+    "basis": "Focused source check using retained import artifacts; full current-export dependency rebuild is tracked separately."
+  },
+  "Arm64UaddlvVectorWrite-cnt8": {
+    "module": "Arm64UaddlvVectorWrite",
+    "exit": 0,
+    "seconds": 11.68,
+    "wait_seconds": 1.63,
+    "source_sha256": "a425187bc8aeb44aecb86fb27687f9cad2bb09f25b35fef8c1fd357f09cea54d",
+    "source_unchanged": true,
+    "head": "b45e7a3e9388b06b964fad4c2a27c11a9baf4b1e",
+    "utc": "2026-12-04T06:40:36.857443+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64AddImmediateOperands": {
+    "module": "Arm64AddImmediateOperands",
+    "exit": 0,
+    "seconds": 6.24,
+    "source_sha256": "9f102c7ef3465c1214814282b53754b21c35fcb53260b9c65e6528ed01f87b99",
+    "source_unchanged": true,
+    "head": "3b2343b73cf2038b2d9c81bc1ed83021a9a984ae",
+    "utc": "2026-12-04T06:04:08.619415+00:00",
+    "basis": "Focused source check using retained import artifacts; full current-export dependency rebuild is tracked separately."
+  },
+  "link-site": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean"
+    ],
+    "exit": 0,
+    "seconds": 13.98,
+    "peak_pss_kib": 1639095,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "ef6028e36a41652c40dd1d6533ef5b7ee1611da5"
+  },
+  "half-copy": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.7,
+    "peak_pss_kib": 1041675,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "ef6028e36a41652c40dd1d6533ef5b7ee1611da5"
+  },
+  "X86ProducerPushRspValue-ready2": {
+    "module": "X86ProducerPushRspValue",
+    "exit": 0,
+    "seconds": 1.55,
+    "wait_seconds": 3.99,
+    "source_sha256": "8d583b3391681bdf752efbb05c2b65737038b22020bcbc5ba8ec5c0c9cd1bdf7",
+    "source_unchanged": true,
+    "head": "2aab85ff5c19d78ddfc0833805acf4a79e206e49",
+    "utc": "2026-12-04T06:20:54.350862+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "reductions9": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions9.py"
+    ],
+    "exit": -15,
+    "seconds": 263.25,
+    "peak_pss_kib": 348167,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "01372c871c9b9b85fda9030bb402206bf839a783"
+  },
+  "reductions7": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions7.py"
+    ],
+    "exit": 0,
+    "seconds": 89.14,
+    "peak_pss_kib": 2010187,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "a19255f0f601f8c58365c746afb7102a27b083d1"
+  },
+  "ready2": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/ready2.py"
+    ],
+    "exit": 0,
+    "seconds": 332.22,
+    "peak_pss_kib": 2480465,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "a157577da7274f732c7b09bd86d1a43507fa39d7"
+  },
+  "Arm64UaddlvHigh-cnt8": {
+    "module": "Arm64UaddlvHigh",
+    "exit": 0,
+    "seconds": 1.15,
+    "wait_seconds": 66.42,
+    "source_sha256": "9269d4cf386c0725d99bcfda09c5bfa2a675def43c2a9b3abf3fce3c6bd64727",
+    "source_unchanged": true,
+    "head": "b45e7a3e9388b06b964fad4c2a27c11a9baf4b1e",
+    "utc": "2026-12-04T06:40:23.535898+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "Arm64CntPath-cnt7": {
+    "module": "Arm64CntPath",
+    "exit": 0,
+    "seconds": 1.25,
+    "wait_seconds": 2.34,
+    "source_sha256": "9e48a5f5ef19a8454a740924328225bbd02e7fbeb73e20671ad809e9dbf34adc",
+    "source_unchanged": true,
+    "head": "5e512d4cd502a10e6bab226a184a72902e2f4463",
+    "utc": "2026-12-04T06:36:44.694328+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "X86ProducerPushRspSource-ready2": {
+    "module": "X86ProducerPushRspSource",
+    "exit": 0,
+    "seconds": 2.95,
+    "wait_seconds": 168.08,
+    "source_sha256": "cf129f1b20a08b007c46e8efeb377fba5b55b1f2cf8b940d3d0598b51477b5d2",
+    "source_unchanged": true,
+    "head": "324a0087bfb05318db012ec94fdc5ac962bc7e46",
+    "utc": "2026-12-04T06:19:37.988420+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "reductions10": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions10.py"
+    ],
+    "exit": 0,
+    "seconds": 5.0,
+    "peak_pss_kib": 864391,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "01372c871c9b9b85fda9030bb402206bf839a783"
+  },
+  "uaddlv3": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64UaddlvPath.lean"
+    ],
+    "exit": 1,
+    "seconds": 1.6,
+    "peak_pss_kib": 371758,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8d8d8623dbec643c7f9607f57b84ded9599e067a"
+  },
+  "reductions8": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions8.py"
+    ],
+    "exit": 0,
+    "seconds": 105.2,
+    "peak_pss_kib": 1786661,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "b45e7a3e9388b06b964fad4c2a27c11a9baf4b1e"
+  },
+  "Arm64CntReadReduction-cnt4": {
+    "module": "Arm64CntReadReduction",
+    "exit": 0,
+    "seconds": 1.47,
+    "wait_seconds": 5.56,
+    "source_sha256": "e65bb2b31561fdc8aebc55fea830ceb4c26870405381193bb3ce313f3ff1b703",
+    "source_unchanged": true,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8",
+    "utc": "2026-12-04T06:31:33.616778+00:00",
+    "basis": "Focused source check after import artifact readiness, under existing compiler lock; full dependency closure tracked separately."
+  },
+  "add-dispatch": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64AddImmediateDispatch.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.23,
+    "peak_pss_kib": 387141,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8001e49c8b2e6befab2b26e44a9caa6fcc92b7dd"
+  },
+  "uaddlv2": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "KProgFormal/ClightRefinement/Arm64UaddlvPath.lean"
+    ],
+    "exit": 1,
+    "seconds": 2.72,
+    "peak_pss_kib": 334556,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "8001e49c8b2e6befab2b26e44a9caa6fcc92b7dd"
+  },
+  "reductions4": {
+    "command": [
+      "python3",
+      "/workspaces/kprog-raw/formal80/reductions4.py"
+    ],
+    "exit": 0,
+    "seconds": 79.51,
+    "peak_pss_kib": 2016673,
+    "memory_cutoff": false,
+    "cpus": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "memory_limit_gib": 8,
+    "head": "b4844a1734076c521c255627ecd66f5b3cf39cf8"
+  }
+}
