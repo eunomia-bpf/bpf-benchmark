@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyAbiRead
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyStackRoute
 
 open Arm64ProgramEntryAllocation (world)
@@ -26,7 +28,7 @@ private def parts : Parts := by
       unless actual.isAppOfArity ctor arity do
         throwError "original memcpy arm0/SP route changed"
       pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_107)) none) ``CC.Stmt.Sifthenelse 3
+    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_119)) none) ``CC.Stmt.Sifthenelse 3
     let selected ← peel root[1]! ``CC.Stmt.Ssequence 2
     let setup ← peel selected[0]! ``CC.Stmt.Ssequence 2
     let rest ← peel selected[1]! ``CC.Stmt.Ssequence 2
@@ -53,10 +55,10 @@ private def armTest : CC.Expr := .Ebinop .Oeq (.Etempvar Arm64Program.___a64_mwr
   (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint
 private def otherArm : CC.Stmt := by
   run_tac do
-    let root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_107)) none))
+    let root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_119)) none))
     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_other_arm root.getAppArgs[2]!
 
-private theorem source : Arm64Program.s_kprog_arm64_program_memcpy_107 = .Sifthenelse armTest selected otherArm := rfl
+private theorem source : Arm64Program.s_kprog_arm64_program_memcpy_119 = .Sifthenelse armTest selected otherArm := rfl
 private theorem selected_source : selected = .Ssequence bsrcSetup spRest := rfl
 private theorem bsrc_source : bsrcSetup = .Ssequence bsrcChoice bsrcCopy := rfl
 private theorem rest_source : spRest = .Ssequence spSetup afterSp := rfl
@@ -66,13 +68,13 @@ def selectedTemps (le : CC.TempEnv) : CC.TempEnv :=
   (le.set Arm64Program._t'27 (.Vint 1)).set Arm64Program.___a64_mwr_bsrc (.Vint 1)
 
 def temps (le : CC.TempEnv) (sp : CC.Block) (value : BitVec 64) : CC.TempEnv :=
-  ((selectedTemps le).set Arm64Program._t'164 (.Vptr sp 0)).set Arm64Program.___a64_mwr_base (.Vlong value)
+  ((selectedTemps le).set Arm64Program._t'167 (.Vptr sp 0)).set Arm64Program.___a64_mwr_base (.Vlong value)
 
 /-- Execute the actual arm0 test, the constant32 comparison and both bsrc
 assignments, reaching the original SP setup with its saved continuation. -/
 theorem select (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (arm : le.get Arm64Program.___a64_mwr_arm = some (.Vint 0)) :
-    InternalRun world 9 (.State handler Arm64Program.s_kprog_arm64_program_memcpy_107 k e le m)
+    InternalRun world 9 (.State handler Arm64Program.s_kprog_arm64_program_memcpy_119 k e le m)
       (.State handler spSetup (.Kseq afterSp k) e (selectedTemps le) m) := by
   apply internalRun_of_steps
   · simp +decide [source,selected_source,bsrc_source,rest_source,bsrcChoice,bsrcCopy,
@@ -107,7 +109,7 @@ private theorem root_step {initial m : CC.Mem} {entry : Arm64Producer.HeaderLoca
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0)) :
     CC.doStep world (.State handler spRoot k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'164 (CC.Val.Vptr storage.sp.block 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'167 (CC.Val.Vptr storage.sp.block 0)) m) := by
   simp only [spRoot,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -117,14 +119,14 @@ private theorem root_step {initial m : CC.Mem} {entry : Arm64Producer.HeaderLoca
 
 private theorem read_step {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) :
-    CC.doStep world (.State handler spRead k e (le.set Arm64Program._t'164 (CC.Val.Vptr storage.sp.block 0)) m) =
+    CC.doStep world (.State handler spRead k e (le.set Arm64Program._t'167 (CC.Val.Vptr storage.sp.block 0)) m) =
       some (CC.E0,.State handler .Sskip k e
-        ((le.set Arm64Program._t'164 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
+        ((le.set Arm64Program._t'167 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
   simp only [spRead,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.PTree.gss,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tlong,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m storage.sp.block 0 with
     | some value => some (CC.E0,CC.State.State handler .Sskip k e
-        ((le.set Arm64Program._t'164 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base value) m)
+        ((le.set Arm64Program._t'167 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base value) m)
     | none => none) = _
   rw [storage.spRead]
 
@@ -135,7 +137,7 @@ theorem sp {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0)) :
     InternalRun world 5 (.State handler spSetup (.Kseq afterSp k) e le m)
       (.State handler afterSp k e
-        ((le.set Arm64Program._t'164 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
+        ((le.set Arm64Program._t'167 (CC.Val.Vptr storage.sp.block 0)).set Arm64Program.___a64_mwr_base (.Vlong storage.spValue)) m) := by
   rw [sp_source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ (root_step storage e le _ hentry)) ?_
@@ -148,7 +150,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0))
     (arm : le.get Arm64Program.___a64_mwr_arm = some (.Vint 0)) :
-    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memcpy_107 k e le m)
+    InternalRun world 14 (.State handler Arm64Program.s_kprog_arm64_program_memcpy_119 k e le m)
       (.State handler afterSp k e (temps le storage.sp.block storage.spValue) m) := by
   have carried : (selectedTemps le).get Arm64Program._entry = some (.Vptr entry.block 0) := by
     simpa +decide only [selectedTemps,CC.PTree.gso] using hentry
@@ -157,7 +159,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
 /-- All unrelated source temporaries survive the genuine SP route. -/
 theorem kept (le : CC.TempEnv) (sp : CC.Block) (value : BitVec 64) (key : CC.Ident)
     (baseOther : Arm64Program.___a64_mwr_base ≠ key)
-    (ptrOther : Arm64Program._t'164 ≠ key)
+    (ptrOther : Arm64Program._t'167 ≠ key)
     (srcOther : Arm64Program.___a64_mwr_bsrc ≠ key)
     (choiceOther : Arm64Program._t'27 ≠ key) :
     (temps le sp value).get key = le.get key := by
