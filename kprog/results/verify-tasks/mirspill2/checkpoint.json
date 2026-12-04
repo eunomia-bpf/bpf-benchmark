@@ -1,0 +1,78 @@
+{
+  "recorded": "2026-12-04T10:18:19.703289+00:00",
+  "candidate_commit": "e35c51e74983dc0048c9d1cb77c6fa19ec97138a",
+  "candidate_sha256": "c4e9c3470cd60c2efdfc65f0c4136869ed6ab325a621412cc72b3cabd548e070",
+  "production_landed": false,
+  "pilot_counts": {
+    "tetragon": {
+      "before": "1/3",
+      "after": "1/3"
+    },
+    "tracee": {
+      "before": "0/2",
+      "after": "0/2"
+    }
+  },
+  "layer12_verdicts": [
+    {
+      "arch": "arm64",
+      "post": "post-TNNfTY",
+      "app": "tracee",
+      "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "verify_guest_sha256": "4bb1c6cb6dbdfc42c9f867f41fcb5f2e096ab91f1931fb2e55982a89781042a2",
+      "comparison": "different: btf rel .relkprobe/trusted sec .rodata sec kprobe/trusted",
+      "mode": "first-load",
+      "status": "refused",
+      "object": "/workspaces/kprog-raw/mirspill/gen-v2-arm64/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+      "log": "/workspaces/kprog-raw/mirspill2/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+      "context": "/workspaces/kprog-raw/mirspill2/post-TNNfTY-arm64-context.json"
+    },
+    {
+      "arch": "x86",
+      "post": "post-MtIuQx",
+      "app": "tracee",
+      "verify_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "verify_guest_sha256": "4bb1c6cb6dbdfc42c9f867f41fcb5f2e096ab91f1931fb2e55982a89781042a2",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "mode": "first-load",
+      "status": "refused",
+      "object": "/workspaces/kprog-raw/mirspill/gen-v2-x86/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o",
+      "log": "/workspaces/kprog-raw/mirspill2/verdicts-x86/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx.log.gz",
+      "context": "/workspaces/kprog-raw/mirspill2/post-MtIuQx-x86-context.json"
+    }
+  ],
+  "classification": [
+    {
+      "arch": "arm64",
+      "post": "post-TNNfTY",
+      "selected": [],
+      "eligible": 36,
+      "pure_scalar": 1,
+      "scalar_guard_cells": 1
+    },
+    {
+      "arch": "x86",
+      "post": "post-MtIuQx",
+      "selected": [],
+      "eligible": 14,
+      "pure_scalar": 1,
+      "scalar_guard_cells": 1
+    },
+    {
+      "arch": "arm64",
+      "post": "post-JJoagQ",
+      "selected": [],
+      "eligible": 10,
+      "pure_scalar": 0,
+      "scalar_guard_cells": 0
+    }
+  ],
+  "active_processes": [
+    "3899477 Ss      01:02:29 bash /workspaces/kprog-raw/mirspill/generate-v2.sh",
+    "3904694 Ss         58:53 python3 /workspaces/kprog-raw/mirspill/load.py x86",
+    "3904695 Ss         58:53 python3 /workspaces/kprog-raw/mirspill/load.py arm64",
+    "3905492 Ss         58:12 python3 /workspaces/kprog-raw/mirspill/metrics.py",
+    "3934354 R          32:36 /usr/bin/llc-18 -O2 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -basic-block-sections=labels -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/mirspill/v2-arm64/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-f02c300d724810d3be714c1af64c730340edfe6c5c7cf8b458326100c0f5e8f7-cp7c8lhu/generated/trusted_arm64.bpf.packed.mir -o /var/tmp/kprog-tmp/mirspill/v2-arm64/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-f02c300d724810d3be714c1af64c730340edfe6c5c7cf8b458326100c0f5e8f7-cp7c8lhu/generated/trusted_arm64.bpf.o",
+    "3963782 Rs         03:22 python3 /workspaces/kprog-raw/mirspill2/classification.py"
+  ]
+}

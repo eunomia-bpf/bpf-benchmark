@@ -29,3 +29,7 @@ The pre-review generation was stopped before any load; its logs and one generate
 5. Implement Layer 3's type-aware scalar spill offload for still-oversized refused pilots, then select the remaining x86/arm64 frame-refusal cohort from the coordinator's current census. Start from rematerialize_constant_spills, automatic and frame_allocation in kprog/verifier_shaping.py and the xspill spill-origins receipt.
 
 The worktree was created around 09:04 UTC and has a three-hour TTL. Raw outputs and scripts are durable at `/workspaces/kprog-raw/mirspill`; retained MIR/compiler products are under `/var/tmp/kprog-tmp/mirspill/retained`. No performance run occurred.
+
+## Continuation mirspill2
+
+Latest checkpoint: `kprog/results/verify-tasks/mirspill2/result.md`. Candidate `e35c51e74983dc0048c9d1cb77c6fa19ec97138a` is committed in the retained worktree and awaits a named gain. Layer 1/2 post-MtIuQx and post-TNNfTY were each loaded once and refused for their stack offsets; pilot counts remain Tetragon 1/3 and Tracee 0/2. Raw outputs are in `/workspaces/kprog-raw/mirspill2/`.
