@@ -21,4 +21,4 @@ Raw inputs and outputs are retained under /workspaces/kprog-raw/atetframe31/. So
 
 The rounded reduction required is 192 bytes (704 to 512). For a single 680-byte frame, removing 168 raw bytes reaches 512 before any other callee frames; the actual chain must be measured after transformation. A sharing-only scheme cannot explain away the recorded direct-live masks.
 
-Both completed cross-block analyses found zero whole u32 spill cells and narrowed zero cells. No additional B was compiled from those unchanged MIR transforms. All task processes completed.
+The completed cross-block analysis found zero u32 cells for post-BZEDvA and one for post-JJoagQ (cell 0). The scalar-width transform narrowed zero cells for both programs. No additional B was compiled from those unchanged MIR transforms. All task processes completed.
