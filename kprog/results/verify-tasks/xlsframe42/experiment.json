@@ -5,7 +5,7 @@
   "generation_kind": "retained MIR experiment",
   "mir_source_commit": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
   "baseline_object": "/workspaces/kprog-raw/xlsframe41/packed-tags/LSEu4v.map-ext.bpf.o",
-  "operation": "Preserve register6 full word; carry a low8 shadow from all four reaching definitions to masked use bb30107; preserve all24 component1382 stores and eight later full-word uses.",
+  "operation": "Preserve register6 full word; carry a low8 shadow from all four reaching definitions to masked use bb30107; preserve all24 component1382 stores and seven remaining downstream register6 uses; replace the intended masked copy with the shadow load.",
   "scripts": {
     "analyze-verdict.py": "106f13720b6a49135844236301798f8d85c32312b5b0747dd3ec3d1cad6647dd",
     "trace-new.py": "76c99c84274244ab59c420f7e5a650e0a14d0b7c56154ac6376f19e7132381b8",
