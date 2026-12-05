@@ -1,0 +1,31 @@
+{
+  "payload_storage": 1569,
+  "use_block": 30110,
+  "backward_blocks": 2,
+  "reaching_definitions": [
+    {
+      "block": 29656,
+      "instruction": "$r1 = COPY killed $r4",
+      "register": 1,
+      "context": [
+        "    successors: %bb.29658(0x80000000)",
+        "    liveins: $r4, $r7, $w3, $w9",
+        "  ",
+        "    $r1 = COPY killed $r4"
+      ]
+    },
+    {
+      "block": 29657,
+      "instruction": "$r1 = COPY killed $r2",
+      "register": 1,
+      "context": [
+        "    successors: %bb.29658(0x80000000)",
+        "    liveins: $r2, $r7, $w9",
+        "  ",
+        "    $w3 = MOV_ri_32 0",
+        "    $r1 = COPY killed $r2"
+      ]
+    }
+  ],
+  "entry_without_definition": []
+}

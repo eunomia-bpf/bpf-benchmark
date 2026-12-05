@@ -1,0 +1,24 @@
+{
+  "payload_storage": 1569,
+  "use_block": 30110,
+  "backward_blocks": 453,
+  "reaching_definitions": [
+    {
+      "block": 29658,
+      "instruction": "STD $r1, %stack.1569, 0",
+      "register": 1,
+      "context": [
+        "    successors: %bb.29659(0x40000000), %bb.29660(0x40000000)",
+        "    liveins: $r1, $r7, $w3, $w9",
+        "  ",
+        "    DBG_LABEL !2301, debug-location !55202",
+        "    STW32 $w3, %stack.1776, 0",
+        "    STB32 $w3, %stack.2307, 0",
+        "    $w2 = COPY killed $w3, debug-location !55203",
+        "    $w2 = AND_ri_32 killed $w2, 255, debug-location !55203",
+        "    STD $r1, %stack.1569, 0"
+      ]
+    }
+  ],
+  "entry_without_definition": []
+}

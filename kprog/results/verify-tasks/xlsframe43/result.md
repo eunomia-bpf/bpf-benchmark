@@ -1,0 +1,9 @@
+Task xlsframe43 completed the measured-cause step for Tracee request post-LSEu4v. Counts: 0 accepted / 1 refused before; 0 accepted / 1 refused after. Production changes and landings: zero.
+
+Preserved register4 full word and supplied component1776 byte2307 to bb30109. Structural proof: one reaching definition,71 matching byte stores, unchanged mask; existing register6 shadow proof passes. Entry464 B + helper16 B, rounded chain512 B. Comparison with xlsframe42 B: different. Claim reserved(exit1); one load refused at B139065 after9434 processed instructions. Index add exit0; key1636f45f890470f144128e2f148a0e427a8b3e67f9e93016e74d5e260f1ccf99. Verification source7a8d11b55502d451e10b9d29558e1a1c09f3d059; retained MIR source319e44c1fe761d51f2c91a1fc41f5b74979a23fc.
+
+The changed B passes previous bb30110 and reaches bb30112, where register2 copied from register8 is shifted arithmetically by3 while typed as a pointer. Three register8 reaching definitions: bb30103 COPY register2, bb30094 ADD register9, bb30097 ADD register1. Evidence is in next-cause.json and new-refusal.json. Final-MIR payload1295 maps to separated component1569, with reaching store bb29658.
+
+Exact next step: restore receipt evidence.tar.gz experiment scripts in a fresh task worktree; trace register8 through those three definitions against P's target-value representation. Preserve the full payload and a separate scalar offset for the shift where P requires one. Recolor, compile, compare with retained xlsframe43 B and claim/load only a different B once. If acceptance gains, integrate frame_allocation, run that worktree gen.py with its own indexed verdict, then land. Blocker: scalar-offset representation at bb30112.
+
+No background jobs or pending claims remain. Raw evidence /workspaces/kprog-raw/xlsframe43/. Candidate B and final.mir.gz are retained; duplicate objects and scratch intermediates removed; worktree saved and dropped. Receipt commit is recorded below after commit.

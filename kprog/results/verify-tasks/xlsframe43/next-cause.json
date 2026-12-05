@@ -1,0 +1,52 @@
+{
+  "request": "post-LSEu4v",
+  "first_refusal_instruction": 139065,
+  "processed": 9434,
+  "refusal_block": 30112,
+  "operation": "arithmetic right shift of register2 by 3 after copying register8",
+  "register8_reaching_definitions": [
+    {
+      "block": 30103,
+      "instruction": "$r8 = COPY killed $r2",
+      "register": 8,
+      "context": [
+        "    successors: %bb.30104(0x80000000)",
+        "    liveins: $r2, $r9, $w4",
+        "  ",
+        "    $w6 = MOV_ri_32 0",
+        "    STB32 $w6, %stack.2368, 0",
+        "    $r8 = COPY killed $r2"
+      ]
+    },
+    {
+      "block": 30094,
+      "instruction": "$r8 = ADD_rr killed $r8, $r9, debug-location !55253",
+      "register": 8,
+      "context": [
+        "    successors: %bb.30095(0x30000000), %bb.30098(0x50000000)",
+        "    liveins: $r8",
+        "  ",
+        "    $r9 = LDD %stack.1912, 0",
+        "    $r8 = ADD_rr killed $r8, $r9, debug-location !55253"
+      ]
+    },
+    {
+      "block": 30097,
+      "instruction": "$r8 = ADD_rr killed $r8, killed $r1, debug-location !55253",
+      "register": 8,
+      "context": [
+        "    successors: %bb.216088(0x80000000)",
+        "    liveins: $r9, $w4",
+        "  ",
+        "    $r8 = COPY $r9, debug-location !55253",
+        "    $r1 = LDD %stack.1703, 0, debug-location !55253",
+        "    $r8 = ADD_rr killed $r8, killed $r1, debug-location !55253"
+      ]
+    }
+  ],
+  "backward_blocks": 19,
+  "entry_without_definition": [],
+  "previous_payload_block": 30110,
+  "previous_payload_completed": true,
+  "next_step": "Restore xlsframe43 experiment in a fresh task worktree. Trace register8 at bb30112 through its three reaching definitions (bb30103, bb30094, bb30097) against the source target-value representation. Preserve the full payload and a separate scalar offset for the arithmetic shift where required by P. Recolor and compile, compare against xlsframe43 B, then claim/load each different B once. Integrate into frame_allocation and run gen.py only if named-request acceptance gains."
+}
