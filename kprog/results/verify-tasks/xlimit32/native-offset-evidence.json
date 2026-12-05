@@ -1,0 +1,43 @@
+{
+  "request": "post-g3rXmG",
+  "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-g3rXmG/generated/request.native.o",
+  "instructions": [
+    "    1782:\t41 ff c0             \tinc    r8d",
+    "    1785:\t41 81 e0 ff 0f 00 00 \tand    r8d,0xfff",
+    "    178c:\t44 89 d7             \tmov    edi,r10d",
+    "    178f:\t44 29 c7             \tsub    edi,r8d",
+    "    1792:\t0f 82 d9 14 00 00    \tjb     2c71 <trace_exec_binprm+0x2c71>",
+    "    1798:\t45 85 c0             \ttest   r8d,r8d",
+    "    179b:\t0f 84 66 fc ff ff    \tje     1407 <trace_exec_binprm+0x1407>",
+    "    17a1:\t4c 89 54 24 08       \tmov    QWORD PTR [rsp+0x8],r10",
+    "    17a6:\t81 e7 ff 3f 00 00    \tand    edi,0x3fff",
+    "    17ac:\t4c 01 ff             \tadd    rdi,r15",
+    "    17af:\t4d 85 c9             \ttest   r9,r9",
+    "    17b2:\t79 32                \tjns    17e6 <trace_exec_binprm+0x17e6>",
+    "    17b4:\t4c 89 64 24 18       \tmov    QWORD PTR [rsp+0x18],r12",
+    "    17b9:\t45 8d 50 ff          \tlea    r10d,[r8-0x1]",
+    "    17bd:\t45 31 db             \txor    r11d,r11d",
+    "    17c0:\t4d 39 da             \tcmp    r10,r11",
+    "    17c3:\t0f 84 3d 02 00 00    \tje     1a06 <trace_exec_binprm+0x1a06>",
+    "    17c9:\t4d 8d 73 01          \tlea    r14,[r11+0x1]",
+    "    17cd:\t47 0f b6 24 19       \tmovzx  r12d,BYTE PTR [r9+r11*1]",
+    "    17d2:\t46 88 24 1f          \tmov    BYTE PTR [rdi+r11*1],r12b",
+    "    17d6:\t4d 89 f3             \tmov    r11,r14",
+    "    17d9:\t45 84 e4             \ttest   r12b,r12b",
+    "    17dc:\t75 e2                \tjne    17c0 <trace_exec_binprm+0x17c0>",
+    "    17de:\t45 89 f0             \tmov    r8d,r14d",
+    "    1a0b:\t41 83 f8 02          \tcmp    r8d,0x2"
+  ],
+  "length": "r8d = ((read_word >> 32) + 1) & 4095; zero length branches away",
+  "offset": "r10d = r8d - 1, therefore 0 <= r10 <= 4094",
+  "destination": "rdi = r15 + ((previous_count - r8d) & 16383), after native unsigned borrow branch",
+  "store": "0x1a07 writes zero at rdi + r10; relative map offset <= 16383+4094=20477 < 32768",
+  "copy_exit": "No early zero: returned count equals bound. Early zero: continuation 0x17df preserves original bound and receives actual count.",
+  "source_commit": "03b7b8b1ec",
+  "previous_verdict": {
+    "source_commit": "3521d4b408",
+    "status": "refused",
+    "B": 90633,
+    "processed": 99054
+  }
+}
