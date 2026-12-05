@@ -1,0 +1,24 @@
+{
+  "candidate": "b63f20de4f",
+  "restored_candidates": [
+    "f3bc92ad05",
+    "ecfd38c48c",
+    "558638fe48"
+  ],
+  "paths": [
+    "kprog/docs/freeze-open.tsv",
+    "kprog/verifier_shaping.py",
+    "kprog/x86/micro-prog/generate_micro_sim_proofs.py",
+    "kprog/x86/micro-prog/x86_abi.py",
+    "kprog/x86/trusted_specializer.py"
+  ],
+  "design": "kprog/docs/design.md step 2: faithful interpreter specialization into simulator C for standard static verification",
+  "native_zero_edge": "unchanged",
+  "native_flags": "unchanged",
+  "request_max": 4095,
+  "count_max": 4094,
+  "index_max": 4093,
+  "count_mask": 4095,
+  "mask_reason": "Every count on the proven nonzero edge is at most 4094, so AND 4095 is an identity; low-word materialization retains the mask after packed reloads.",
+  "scope": "Tracee x86 post-3EJcuD only"
+}
