@@ -1,22 +1,97 @@
 {
-  "started_utc": "2026-12-05T13:28:33Z",
-  "recorded_utc": "2026-12-05T13:33:27.016453+00:00",
-  "expected_finish_utc": "2026-12-05T13:45:00Z (estimate)",
-  "spark1_driver_pid": 1653511,
-  "spark1_guest_pid": 1653517,
-  "workspace_pids": {
-    "server": 898490,
-    "collect": 902168
-  },
-  "archive": "/workspaces/kprog-raw/agenerr28/agenerr28-diagnostic-result.tar.gz",
-  "done": "/workspaces/kprog-raw/agenerr28/collect.done",
-  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr28-20261205T133236Z",
-  "restored_commits": [
-    "c888b8ee99",
-    "a9a42c7104",
-    "790fcf4f51"
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-BYpc61",
+  "source_commit": "293dc6ce947ed8413b8292a6a140d869e5060136",
+  "verify_commit": "293dc6ce947ed8413b8292a6a140d869e5060136",
+  "B": "/workspaces/kprog-raw/agenerr27/candidate/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o",
+  "B_sha256": "a1fea8d3377ab9ac657173e7c64ae9f30c1c5e34121122c1ef2e744bbe00fe12",
+  "archive_sha256": "538aee917fa0c62576242fa017e421fb53e850f042e6ba892649ea65eec28968",
+  "captured_instruction_visits": 564354,
+  "distinct_instructions": 12422,
+  "top": [
+    {
+      "B": 5212,
+      "visits": 3462,
+      "differing_registers": [
+        "R3",
+        "R6"
+      ]
+    },
+    {
+      "B": 5213,
+      "visits": 3462,
+      "differing_registers": []
+    },
+    {
+      "B": 5214,
+      "visits": 3462,
+      "differing_registers": []
+    },
+    {
+      "B": 5215,
+      "visits": 3462,
+      "differing_registers": [
+        "R3"
+      ]
+    },
+    {
+      "B": 5216,
+      "visits": 3462,
+      "differing_registers": [
+        "R3"
+      ]
+    },
+    {
+      "B": 5217,
+      "visits": 3462,
+      "differing_registers": []
+    },
+    {
+      "B": 5218,
+      "visits": 3462,
+      "differing_registers": []
+    },
+    {
+      "B": 5219,
+      "visits": 3462,
+      "differing_registers": []
+    },
+    {
+      "B": 5220,
+      "visits": 3461,
+      "differing_registers": [
+        "R1",
+        "R4"
+      ]
+    },
+    {
+      "B": 5221,
+      "visits": 3461,
+      "differing_registers": [
+        "R4"
+      ]
+    },
+    {
+      "B": 5222,
+      "visits": 3461,
+      "differing_registers": []
+    },
+    {
+      "B": 5224,
+      "visits": 3352,
+      "differing_registers": []
+    },
+    {
+      "B": 7282,
+      "visits": 18,
+      "differing_registers": []
+    }
   ],
-  "source_B_commit": "293dc6ce947ed8413b8292a6a140d869e5060136",
+  "status": "complete",
+  "pending_jobs": [],
   "new_ordinary_loads": 0,
-  "new_generated_B": 0
+  "new_generated_B": 0,
+  "source_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr28-20261205T133236Z",
+  "production_landed": false
 }
