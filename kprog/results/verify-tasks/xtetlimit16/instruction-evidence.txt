@@ -1,0 +1,13 @@
+60606: (79) r0 = *(u64 *)(r10 -8)     ; R0=scalar() R10=fp0 fp-8=mmmmmmmm
+60607: (bc) w0 = w0                   ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+60608: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x690060096969660 R10=fp0 fp-16=0x690060096969660
+60609: (18) r2 = 0xffffff0fffffffff   ; R2=0xffffff0fffffffff
+60611: (5f) r1 &= r2                  ; R1=0x690060096969660 R2=0xffffff0fffffffff
+60612: (7b) *(u64 *)(r10 -16) = r1    ; R1=0x690060096969660 R10=fp0 fp-16=0x690060096969660
+60613: (7a) *(u64 *)(r10 -104) = 0    ; R10=fp0 fp-104=0
+60614: (79) r1 = *(u64 *)(r10 -16)    ; R1=0x690060096969660 R10=fp0 fp-16=0x690060096969660
+60615: (18) r2 = 0xfffffff0ffffffff   ; R2=0xfffffff0ffffffff
+60617: (5f) r1 &= r2
+BPF program is too large. Processed 16777217 insn
+verification time 34180397 usec
+stack depth 496
