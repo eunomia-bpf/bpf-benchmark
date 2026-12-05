@@ -1,0 +1,5 @@
+Completed the named source-address tracing step for all seven arm64 Tracee requests. Each cause is recorded with instruction evidence in evidence.json and README.md: P selector 14 selects size 88 and keeps the source at task_info_map+152, so its native copy loop reaches the refused eight-byte read at offset 200. Tracee accepted 0/7 -> 0/7; refused 7/7 -> 7/7. No production changes, new B generation, or new loads.
+
+Next step: retain these seven source-semantic refusals in the coordinator census and assign a different unresolved verification problem. Start from kprog/results/verify-tasks/asubptr12/evidence.json for per-request source/B identities and native suffixes, and README.md for the concrete source witness. A future task changing the source-input contract would need its own explicit scope; this step preserves the current source and standard checker.
+
+No background generation or load PIDs. No operational blocker. The restored worktree source is saved by wt.sh drop asubptr12; the original candidate chain remains at /workspaces/kprog-raw/worktrees-saved/kprog-asubptr6-20261205T094907Z/.

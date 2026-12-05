@@ -1,0 +1,7734 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-5BycZy",
+    "post": "post-5BycZy",
+    "app": "tracee",
+    "entry": "trace_ret_dup3",
+    "source_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "verify_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "B": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.bpf.o",
+    "B_sha256": "41b18a5ff504d5c9115075edfe75633f7428a908276e06255b37e64470a7a0e3",
+    "proof": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.proof.o",
+    "proof_sha256": "e013021a2660603f6a2cdafefaaae25c7567c21ec4561c47d0d3132672f52094",
+    "context": "/workspaces/kprog-raw/asubptr10/round2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy.json",
+    "index": {
+      "B_digest": "2296afb74ebeb633528f1149d4ad5549e306e3a8aafbba7ff119242aa933996d",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":794,\"name\":\"generic_sys_exit_tails\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-5BycZy\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "743e61b1c4d9bc4890504ef0a646488796966761f864e5fa5ac4cc5c36c542bd",
+      "key": "4229528b2af8c1a45e80219b6ef7e22ddc234b0fefa7749644923ef6558a5e80",
+      "log": "/workspaces/kprog-raw/asubptr10/round2/results/asubptr10r2-paths-000/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy.log.gz",
+      "match": true,
+      "matching_loads": 1,
+      "object": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-5BycZy",
+      "task": "asubptr10",
+      "time": "2026-12-05T09:45:45.496105+00:00",
+      "verdict": "refused"
+    },
+    "retained_verdict": "refused",
+    "B_instruction": 12294,
+    "B_evidence": [
+      "12291: (bf) r2 = r8                   ; R2=48 R8=48",
+      "12292: (79) r1 = *(u64 *)(r10 -456)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-456=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "12293: (0f) r2 += r1                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R2=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+      "12294: (79) r7 = *(u64 *)(r2 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R2 min value is outside of the allowed memory range",
+      "verification time 15318 usec",
+      "stack depth 456"
+    ],
+    "debug": {
+      "offset": 98240,
+      "file": "/var/tmp/kprog-tmp/asubptr10/round2/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/cache/.build-d70196b0963c07309c1020f901a06201d013fef2daf2f0e4ef64f0b49fd82f4f-1e3zrctu/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 25658
+    },
+    "native_load": {
+      "pc": "0x1f80",
+      "op": "ldr",
+      "operands": [
+        "x8",
+        "[x24, w9, uxtw]"
+      ]
+    },
+    "native_slice": [
+      {
+        "pc": "0x1da4",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x20, #32224]"
+        ]
+      },
+      {
+        "pc": "0x1da8",
+        "op": "ldr",
+        "operands": [
+          "x21",
+          "[sp, #48]"
+        ]
+      },
+      {
+        "pc": "0x1dac",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x8",
+          "#40",
+          "#8"
+        ]
+      },
+      {
+        "pc": "0x1db0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1db4",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1db8",
+        "op": "cbz",
+        "operands": [
+          "w8",
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1dbc",
+        "op": "ldr",
+        "operands": [
+          "w25",
+          "[x19, x8, lsl #2]"
+        ]
+      },
+      {
+        "pc": "0x1dc0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1dc4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0xa880"
+        ]
+      },
+      {
+        "pc": "0x1dc8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "x21",
+          "#0x98"
+        ]
+      },
+      {
+        "pc": "0x1dcc",
+        "op": "lsl",
+        "operands": [
+          "x9",
+          "x9",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1dd0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1dd4",
+        "op": "b.eq",
+        "operands": [
+          "1ddc <trace_ret_dup3+0x1ddc>"
+        ]
+      },
+      {
+        "pc": "0x1dd8",
+        "op": "ldr",
+        "operands": [
+          "x24",
+          "[x24]"
+        ]
+      },
+      {
+        "pc": "0x1ddc",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x177e"
+        ]
+      },
+      {
+        "pc": "0x1de0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1de4",
+        "op": "b.eq",
+        "operands": [
+          "1e44 <trace_ret_dup3+0x1e44>"
+        ]
+      },
+      {
+        "pc": "0x1de8",
+        "op": "sub",
+        "operands": [
+          "w8",
+          "w25",
+          "#0x6f"
+        ]
+      },
+      {
+        "pc": "0x1dec",
+        "op": "cmn",
+        "operands": [
+          "w8",
+          "#0x6e"
+        ]
+      },
+      {
+        "pc": "0x1df0",
+        "op": "b.cc",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1df4",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1df8",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dfc",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e00",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e04",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1e08",
+        "op": "add",
+        "operands": [
+          "x9",
+          "x20",
+          "x9"
+        ]
+      },
+      {
+        "pc": "0x1e0c",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e10",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x9, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e14",
+        "op": "add",
+        "operands": [
+          "w19",
+          "w25",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1e18",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x7d00"
+        ]
+      },
+      {
+        "pc": "0x1e1c",
+        "op": "cmp",
+        "operands": [
+          "w19",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1e20",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e24",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e28",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x8",
+          "#0x89"
+        ]
+      },
+      {
+        "pc": "0x1e2c",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1ee4 <trace_ret_dup3+0x1ee4>"
+        ]
+      },
+      {
+        "pc": "0x1e30",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f04 <trace_ret_dup3+0x1f04>"
+        ]
+      },
+      {
+        "pc": "0x1e34",
+        "op": "cmp",
+        "operands": [
+          "w25",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e38",
+        "op": "b.cs",
+        "operands": [
+          "1f74 <trace_ret_dup3+0x1f74>"
+        ]
+      },
+      {
+        "pc": "0x1e3c",
+        "op": "mov",
+        "operands": [
+          "w8",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e40",
+        "op": "b",
+        "operands": [
+          "1f9c <trace_ret_dup3+0x1f9c>"
+        ]
+      },
+      {
+        "pc": "0x1e44",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xb"
+        ]
+      },
+      {
+        "pc": "0x1e48",
+        "op": "b.eq",
+        "operands": [
+          "1e78 <trace_ret_dup3+0x1e78>"
+        ]
+      },
+      {
+        "pc": "0x1e4c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1e50",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_dup3+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1e54",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xd"
+        ]
+      },
+      {
+        "pc": "0x1e58",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_dup3+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1e5c",
+        "op": "cbz",
+        "operands": [
+          "x24",
+          "1ef8 <trace_ret_dup3+0x1ef8>"
+        ]
+      },
+      {
+        "pc": "0x1e60",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f14 <trace_ret_dup3+0x1f14>"
+        ]
+      },
+      {
+        "pc": "0x1e64",
+        "op": "mov",
+        "operands": [
+          "x8",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1e68",
+        "op": "tbz",
+        "operands": [
+          "x8",
+          "#63",
+          "1fd8 <trace_ret_dup3+0x1fd8>"
+        ]
+      },
+      {
+        "pc": "0x1e6c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x8]"
+        ]
+      },
+      {
+        "pc": "0x1e70",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1e74",
+        "op": "b",
+        "operands": [
+          "1f28 <trace_ret_dup3+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e78",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e7c",
+        "op": "ubfx",
+        "operands": [
+          "x9",
+          "x8",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1e80",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e84",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e88",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e8c",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e90",
+        "op": "strb",
+        "operands": [
+          "w9",
+          "[x8, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e94",
+        "op": "ldr",
+        "operands": [
+          "x9",
+          "[sp, #24]"
+        ]
+      },
+      {
+        "pc": "0x1e98",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e9c",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[x9, #10]"
+        ]
+      },
+      {
+        "pc": "0x1ea0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x6cfb"
+        ]
+      },
+      {
+        "pc": "0x1ea4",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1ea8",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1eac",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "x20"
+        ]
+      },
+      {
+        "pc": "0x1eb0",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "#0x8e"
+        ]
+      },
+      {
+        "pc": "0x1eb4",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1fe0 <trace_ret_dup3+0x1fe0>"
+        ]
+      },
+      {
+        "pc": "0x1eb8",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "2014 <trace_ret_dup3+0x2014>"
+        ]
+      },
+      {
+        "pc": "0x1ebc",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0x1ec0",
+        "op": "cmp",
+        "operands": [
+          "x9",
+          "#0xfff"
+        ]
+      },
+      {
+        "pc": "0x1ec4",
+        "op": "b.eq",
+        "operands": [
+          "2028 <trace_ret_dup3+0x2028>"
+        ]
+      },
+      {
+        "pc": "0x1ec8",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1ecc",
+        "op": "ldrb",
+        "operands": [
+          "w10",
+          "[x24, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed0",
+        "op": "tst",
+        "operands": [
+          "w10",
+          "#0xff"
+        ]
+      },
+      {
+        "pc": "0x1ed4",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x8, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed8",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "x0"
+        ]
+      },
+      {
+        "pc": "0x1edc",
+        "op": "b.ne",
+        "operands": [
+          "1ec0 <trace_ret_dup3+0x1ec0>"
+        ]
+      },
+      {
+        "pc": "0x1ee0",
+        "op": "b",
+        "operands": [
+          "1ff0 <trace_ret_dup3+0x1ff0>"
+        ]
+      },
+      {
+        "pc": "0x1ee4",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1ee8",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1eec",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1ef0",
+        "op": "tbz",
+        "operands": [
+          "x0",
+          "#63",
+          "2054 <trace_ret_dup3+0x2054>"
+        ]
+      },
+      {
+        "pc": "0x1ef4",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1ef8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1efc",
+        "op": "strh",
+        "operands": [
+          "wzr",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f00",
+        "op": "b",
+        "operands": [
+          "1de8 <trace_ret_dup3+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f04",
+        "op": "mov",
+        "operands": [
+          "w2",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f08",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f0c",
+        "op": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      },
+      {
+        "pc": "0x1f10",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f14",
+        "op": "add",
+        "operands": [
+          "x0",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1f18",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f1c",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1f20",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1f24",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f28",
+        "op": "and",
+        "operands": [
+          "w8",
+          "w8",
+          "#0xffff"
+        ]
+      },
+      {
+        "pc": "0x1f2c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1f30",
+        "op": "b.eq",
+        "operands": [
+          "1ffc <trace_ret_dup3+0x1ffc>"
+        ]
+      },
+      {
+        "pc": "0x1f34",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f38",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_dup3+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1f3c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xa"
+        ]
+      },
+      {
+        "pc": "0x1f40",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_dup3+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f44",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x1c"
+        ]
+      },
+      {
+        "pc": "0x1f48",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f4c",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f50",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f54",
+        "op": "b.ls",
+        "operands": [
+          "1e04 <trace_ret_dup3+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f58",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f5c",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f60",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f64",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f68",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f6c",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup3+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f70",
+        "op": "b",
+        "operands": [
+          "1e04 <trace_ret_dup3+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f74",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f78",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f7c",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f80",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x24, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f84",
+        "op": "str",
+        "operands": [
+          "x8",
+          "[x0, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f88",
+        "op": "add",
+        "operands": [
+          "w8",
+          "w9",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1f8c",
+        "op": "add",
+        "operands": [
+          "w9",
+          "w9",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f90",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f94",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1f98",
+        "op": "b.ls",
+        "operands": [
+          "1f80 <trace_ret_dup3+0x1f80>"
+        ]
+      }
+    ],
+    "table_u32": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "witness": {
+      "selector": 14,
+      "selector_bits": [
+        40,
+        47
+      ],
+      "pointer_base_offset": 152,
+      "onehot": 16384,
+      "dereference_mask": 43136,
+      "ordinary_copy_mask": 6014,
+      "copy_size": 88,
+      "args_offset": 0,
+      "buffer_end": 89,
+      "kernel_pointer_high_bit": 1,
+      "loop_read_offsets": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "first_outside_read": {
+        "index": 48,
+        "start": 200,
+        "size": 8
+      },
+      "map_value_size": 200
+    },
+    "qualification": "Concrete source size 88 reaches the refused address. Retained B abstract path reports size 110; that widening is not needed for this source witness."
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s",
+    "post": "post-7Qnv2s",
+    "app": "tracee",
+    "entry": "trace_ret_dup",
+    "source_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "verify_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "B": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/trusted_arm64.bpf.o",
+    "B_sha256": "01635e1bed4247d79aeaa76d4c0e64582083ee77e304105697026e961ff9a6e2",
+    "proof": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/trusted_arm64.proof.o",
+    "proof_sha256": "e1cfad8f2899308531666e0909427a9e3854d27083c241269a47097c91f70a6e",
+    "context": "/workspaces/kprog-raw/asubptr10/round2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s.json",
+    "index": {
+      "B_digest": "85c29eedb15ce54699b5cd9f3bfcaec0393de828ece8837f7c9469a53054a116",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":794,\"name\":\"generic_sys_exit_tails\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "743e61b1c4d9bc4890504ef0a646488796966761f864e5fa5ac4cc5c36c542bd",
+      "key": "a20ec21b6277d2cc3484c0887641a6a047bdeb2f2810a9e108f40ae5b0dfa618",
+      "log": "/workspaces/kprog-raw/asubptr10/round2/results/asubptr10r2-paths-000/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s.log.gz",
+      "match": true,
+      "matching_loads": 1,
+      "object": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s",
+      "task": "asubptr10",
+      "time": "2026-12-05T09:45:45.496318+00:00",
+      "verdict": "refused"
+    },
+    "retained_verdict": "refused",
+    "B_instruction": 12294,
+    "B_evidence": [
+      "12291: (bf) r2 = r8                   ; R2=48 R8=48",
+      "12292: (79) r1 = *(u64 *)(r10 -456)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-456=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "12293: (0f) r2 += r1                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R2=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+      "12294: (79) r7 = *(u64 *)(r2 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R2 min value is outside of the allowed memory range",
+      "verification time 15323 usec",
+      "stack depth 456"
+    ],
+    "debug": {
+      "offset": 98240,
+      "file": "/var/tmp/kprog-tmp/asubptr10/round2/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/cache/.build-78b301b11b5cf852fd91c026cfe9e78b5311ff811eedc7db7076ee9322e4d207-t0tm362w/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 25658
+    },
+    "native_load": {
+      "pc": "0x1f80",
+      "op": "ldr",
+      "operands": [
+        "x8",
+        "[x24, w9, uxtw]"
+      ]
+    },
+    "native_slice": [
+      {
+        "pc": "0x1da4",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x20, #32224]"
+        ]
+      },
+      {
+        "pc": "0x1da8",
+        "op": "ldr",
+        "operands": [
+          "x21",
+          "[sp, #48]"
+        ]
+      },
+      {
+        "pc": "0x1dac",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x8",
+          "#40",
+          "#8"
+        ]
+      },
+      {
+        "pc": "0x1db0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1db4",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1db8",
+        "op": "cbz",
+        "operands": [
+          "w8",
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1dbc",
+        "op": "ldr",
+        "operands": [
+          "w25",
+          "[x19, x8, lsl #2]"
+        ]
+      },
+      {
+        "pc": "0x1dc0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1dc4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0xa880"
+        ]
+      },
+      {
+        "pc": "0x1dc8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "x21",
+          "#0x98"
+        ]
+      },
+      {
+        "pc": "0x1dcc",
+        "op": "lsl",
+        "operands": [
+          "x9",
+          "x9",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1dd0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1dd4",
+        "op": "b.eq",
+        "operands": [
+          "1ddc <trace_ret_dup+0x1ddc>"
+        ]
+      },
+      {
+        "pc": "0x1dd8",
+        "op": "ldr",
+        "operands": [
+          "x24",
+          "[x24]"
+        ]
+      },
+      {
+        "pc": "0x1ddc",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x177e"
+        ]
+      },
+      {
+        "pc": "0x1de0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1de4",
+        "op": "b.eq",
+        "operands": [
+          "1e44 <trace_ret_dup+0x1e44>"
+        ]
+      },
+      {
+        "pc": "0x1de8",
+        "op": "sub",
+        "operands": [
+          "w8",
+          "w25",
+          "#0x6f"
+        ]
+      },
+      {
+        "pc": "0x1dec",
+        "op": "cmn",
+        "operands": [
+          "w8",
+          "#0x6e"
+        ]
+      },
+      {
+        "pc": "0x1df0",
+        "op": "b.cc",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1df4",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1df8",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dfc",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e00",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e04",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1e08",
+        "op": "add",
+        "operands": [
+          "x9",
+          "x20",
+          "x9"
+        ]
+      },
+      {
+        "pc": "0x1e0c",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e10",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x9, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e14",
+        "op": "add",
+        "operands": [
+          "w19",
+          "w25",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1e18",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x7d00"
+        ]
+      },
+      {
+        "pc": "0x1e1c",
+        "op": "cmp",
+        "operands": [
+          "w19",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1e20",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e24",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e28",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x8",
+          "#0x89"
+        ]
+      },
+      {
+        "pc": "0x1e2c",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1ee4 <trace_ret_dup+0x1ee4>"
+        ]
+      },
+      {
+        "pc": "0x1e30",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f04 <trace_ret_dup+0x1f04>"
+        ]
+      },
+      {
+        "pc": "0x1e34",
+        "op": "cmp",
+        "operands": [
+          "w25",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e38",
+        "op": "b.cs",
+        "operands": [
+          "1f74 <trace_ret_dup+0x1f74>"
+        ]
+      },
+      {
+        "pc": "0x1e3c",
+        "op": "mov",
+        "operands": [
+          "w8",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e40",
+        "op": "b",
+        "operands": [
+          "1f9c <trace_ret_dup+0x1f9c>"
+        ]
+      },
+      {
+        "pc": "0x1e44",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xb"
+        ]
+      },
+      {
+        "pc": "0x1e48",
+        "op": "b.eq",
+        "operands": [
+          "1e78 <trace_ret_dup+0x1e78>"
+        ]
+      },
+      {
+        "pc": "0x1e4c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1e50",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_dup+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1e54",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xd"
+        ]
+      },
+      {
+        "pc": "0x1e58",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_dup+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1e5c",
+        "op": "cbz",
+        "operands": [
+          "x24",
+          "1ef8 <trace_ret_dup+0x1ef8>"
+        ]
+      },
+      {
+        "pc": "0x1e60",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f14 <trace_ret_dup+0x1f14>"
+        ]
+      },
+      {
+        "pc": "0x1e64",
+        "op": "mov",
+        "operands": [
+          "x8",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1e68",
+        "op": "tbz",
+        "operands": [
+          "x8",
+          "#63",
+          "1fd8 <trace_ret_dup+0x1fd8>"
+        ]
+      },
+      {
+        "pc": "0x1e6c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x8]"
+        ]
+      },
+      {
+        "pc": "0x1e70",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1e74",
+        "op": "b",
+        "operands": [
+          "1f28 <trace_ret_dup+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e78",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e7c",
+        "op": "ubfx",
+        "operands": [
+          "x9",
+          "x8",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1e80",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e84",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e88",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e8c",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e90",
+        "op": "strb",
+        "operands": [
+          "w9",
+          "[x8, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e94",
+        "op": "ldr",
+        "operands": [
+          "x9",
+          "[sp, #24]"
+        ]
+      },
+      {
+        "pc": "0x1e98",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e9c",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[x9, #10]"
+        ]
+      },
+      {
+        "pc": "0x1ea0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x6cfb"
+        ]
+      },
+      {
+        "pc": "0x1ea4",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1ea8",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1eac",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "x20"
+        ]
+      },
+      {
+        "pc": "0x1eb0",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "#0x8e"
+        ]
+      },
+      {
+        "pc": "0x1eb4",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1fe0 <trace_ret_dup+0x1fe0>"
+        ]
+      },
+      {
+        "pc": "0x1eb8",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "2014 <trace_ret_dup+0x2014>"
+        ]
+      },
+      {
+        "pc": "0x1ebc",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0x1ec0",
+        "op": "cmp",
+        "operands": [
+          "x9",
+          "#0xfff"
+        ]
+      },
+      {
+        "pc": "0x1ec4",
+        "op": "b.eq",
+        "operands": [
+          "2028 <trace_ret_dup+0x2028>"
+        ]
+      },
+      {
+        "pc": "0x1ec8",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1ecc",
+        "op": "ldrb",
+        "operands": [
+          "w10",
+          "[x24, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed0",
+        "op": "tst",
+        "operands": [
+          "w10",
+          "#0xff"
+        ]
+      },
+      {
+        "pc": "0x1ed4",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x8, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed8",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "x0"
+        ]
+      },
+      {
+        "pc": "0x1edc",
+        "op": "b.ne",
+        "operands": [
+          "1ec0 <trace_ret_dup+0x1ec0>"
+        ]
+      },
+      {
+        "pc": "0x1ee0",
+        "op": "b",
+        "operands": [
+          "1ff0 <trace_ret_dup+0x1ff0>"
+        ]
+      },
+      {
+        "pc": "0x1ee4",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1ee8",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1eec",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1ef0",
+        "op": "tbz",
+        "operands": [
+          "x0",
+          "#63",
+          "2054 <trace_ret_dup+0x2054>"
+        ]
+      },
+      {
+        "pc": "0x1ef4",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1ef8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1efc",
+        "op": "strh",
+        "operands": [
+          "wzr",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f00",
+        "op": "b",
+        "operands": [
+          "1de8 <trace_ret_dup+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f04",
+        "op": "mov",
+        "operands": [
+          "w2",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f08",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f0c",
+        "op": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      },
+      {
+        "pc": "0x1f10",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f14",
+        "op": "add",
+        "operands": [
+          "x0",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1f18",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f1c",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1f20",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1f24",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f28",
+        "op": "and",
+        "operands": [
+          "w8",
+          "w8",
+          "#0xffff"
+        ]
+      },
+      {
+        "pc": "0x1f2c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1f30",
+        "op": "b.eq",
+        "operands": [
+          "1ffc <trace_ret_dup+0x1ffc>"
+        ]
+      },
+      {
+        "pc": "0x1f34",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f38",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_dup+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1f3c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xa"
+        ]
+      },
+      {
+        "pc": "0x1f40",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_dup+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f44",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x1c"
+        ]
+      },
+      {
+        "pc": "0x1f48",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f4c",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f50",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f54",
+        "op": "b.ls",
+        "operands": [
+          "1e04 <trace_ret_dup+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f58",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f5c",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f60",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f64",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f68",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f6c",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f70",
+        "op": "b",
+        "operands": [
+          "1e04 <trace_ret_dup+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f74",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f78",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f7c",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f80",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x24, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f84",
+        "op": "str",
+        "operands": [
+          "x8",
+          "[x0, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f88",
+        "op": "add",
+        "operands": [
+          "w8",
+          "w9",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1f8c",
+        "op": "add",
+        "operands": [
+          "w9",
+          "w9",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f90",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f94",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1f98",
+        "op": "b.ls",
+        "operands": [
+          "1f80 <trace_ret_dup+0x1f80>"
+        ]
+      }
+    ],
+    "table_u32": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "witness": {
+      "selector": 14,
+      "selector_bits": [
+        40,
+        47
+      ],
+      "pointer_base_offset": 152,
+      "onehot": 16384,
+      "dereference_mask": 43136,
+      "ordinary_copy_mask": 6014,
+      "copy_size": 88,
+      "args_offset": 0,
+      "buffer_end": 89,
+      "kernel_pointer_high_bit": 1,
+      "loop_read_offsets": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "first_outside_read": {
+        "index": 48,
+        "start": 200,
+        "size": 8
+      },
+      "map_value_size": 200
+    },
+    "qualification": "Concrete source size 88 reaches the refused address. Retained B abstract path reports size 110; that widening is not needed for this source witness."
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ",
+    "post": "post-Fa3tiZ",
+    "app": "tracee",
+    "entry": "trace_ret_process_vm_writev",
+    "source_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "verify_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "B": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+    "B_sha256": "01028011ca3dc8268d313763fd23d9b36c87a26b267f472c1e0cfd09f4bad662",
+    "proof": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.proof.o",
+    "proof_sha256": "2a6f457bee3b45290045a79f587747643951d13096af54c1b353928208930f75",
+    "context": "/workspaces/kprog-raw/asubptr10/round2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.json",
+    "index": {
+      "B_digest": "707d06e7f1ee0e5c7571f32a321c5d109fc85a1fd0ed28a19347721c28b5d6ca",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":794,\"name\":\"generic_sys_exit_tails\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "743e61b1c4d9bc4890504ef0a646488796966761f864e5fa5ac4cc5c36c542bd",
+      "key": "be864547f4773189a4da118ac761b3bad68f13a3894424a8c7719a6fe84264a3",
+      "log": "/workspaces/kprog-raw/asubptr10/round2/results/asubptr10r2-paths-000/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.log.gz",
+      "match": true,
+      "matching_loads": 1,
+      "object": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ",
+      "task": "asubptr10",
+      "time": "2026-12-05T09:45:45.496533+00:00",
+      "verdict": "refused"
+    },
+    "retained_verdict": "refused",
+    "B_instruction": 12294,
+    "B_evidence": [
+      "12291: (bf) r2 = r8                   ; R2=48 R8=48",
+      "12292: (79) r1 = *(u64 *)(r10 -456)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-456=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "12293: (0f) r2 += r1                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R2=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+      "12294: (79) r7 = *(u64 *)(r2 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R2 min value is outside of the allowed memory range",
+      "verification time 15494 usec",
+      "stack depth 456"
+    ],
+    "debug": {
+      "offset": 98240,
+      "file": "/var/tmp/kprog-tmp/asubptr10/round2/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/cache/.build-76f7f6eefe30881bc750773dfca1d27fe92db1d697f492bdce700f03fc0c88b0-t8fbl05x/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 25658
+    },
+    "native_load": {
+      "pc": "0x1f80",
+      "op": "ldr",
+      "operands": [
+        "x8",
+        "[x24, w9, uxtw]"
+      ]
+    },
+    "native_slice": [
+      {
+        "pc": "0x1da4",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x20, #32224]"
+        ]
+      },
+      {
+        "pc": "0x1da8",
+        "op": "ldr",
+        "operands": [
+          "x21",
+          "[sp, #48]"
+        ]
+      },
+      {
+        "pc": "0x1dac",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x8",
+          "#40",
+          "#8"
+        ]
+      },
+      {
+        "pc": "0x1db0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1db4",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1db8",
+        "op": "cbz",
+        "operands": [
+          "w8",
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1dbc",
+        "op": "ldr",
+        "operands": [
+          "w25",
+          "[x19, x8, lsl #2]"
+        ]
+      },
+      {
+        "pc": "0x1dc0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1dc4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0xa880"
+        ]
+      },
+      {
+        "pc": "0x1dc8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "x21",
+          "#0x98"
+        ]
+      },
+      {
+        "pc": "0x1dcc",
+        "op": "lsl",
+        "operands": [
+          "x9",
+          "x9",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1dd0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1dd4",
+        "op": "b.eq",
+        "operands": [
+          "1ddc <trace_ret_process_vm_writev+0x1ddc>"
+        ]
+      },
+      {
+        "pc": "0x1dd8",
+        "op": "ldr",
+        "operands": [
+          "x24",
+          "[x24]"
+        ]
+      },
+      {
+        "pc": "0x1ddc",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x177e"
+        ]
+      },
+      {
+        "pc": "0x1de0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1de4",
+        "op": "b.eq",
+        "operands": [
+          "1e44 <trace_ret_process_vm_writev+0x1e44>"
+        ]
+      },
+      {
+        "pc": "0x1de8",
+        "op": "sub",
+        "operands": [
+          "w8",
+          "w25",
+          "#0x6f"
+        ]
+      },
+      {
+        "pc": "0x1dec",
+        "op": "cmn",
+        "operands": [
+          "w8",
+          "#0x6e"
+        ]
+      },
+      {
+        "pc": "0x1df0",
+        "op": "b.cc",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1df4",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1df8",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dfc",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e00",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e04",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1e08",
+        "op": "add",
+        "operands": [
+          "x9",
+          "x20",
+          "x9"
+        ]
+      },
+      {
+        "pc": "0x1e0c",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e10",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x9, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e14",
+        "op": "add",
+        "operands": [
+          "w19",
+          "w25",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1e18",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x7d00"
+        ]
+      },
+      {
+        "pc": "0x1e1c",
+        "op": "cmp",
+        "operands": [
+          "w19",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1e20",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e24",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e28",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x8",
+          "#0x89"
+        ]
+      },
+      {
+        "pc": "0x1e2c",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1ee4 <trace_ret_process_vm_writev+0x1ee4>"
+        ]
+      },
+      {
+        "pc": "0x1e30",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f04 <trace_ret_process_vm_writev+0x1f04>"
+        ]
+      },
+      {
+        "pc": "0x1e34",
+        "op": "cmp",
+        "operands": [
+          "w25",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e38",
+        "op": "b.cs",
+        "operands": [
+          "1f74 <trace_ret_process_vm_writev+0x1f74>"
+        ]
+      },
+      {
+        "pc": "0x1e3c",
+        "op": "mov",
+        "operands": [
+          "w8",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e40",
+        "op": "b",
+        "operands": [
+          "1f9c <trace_ret_process_vm_writev+0x1f9c>"
+        ]
+      },
+      {
+        "pc": "0x1e44",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xb"
+        ]
+      },
+      {
+        "pc": "0x1e48",
+        "op": "b.eq",
+        "operands": [
+          "1e78 <trace_ret_process_vm_writev+0x1e78>"
+        ]
+      },
+      {
+        "pc": "0x1e4c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1e50",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_process_vm_writev+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1e54",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xd"
+        ]
+      },
+      {
+        "pc": "0x1e58",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_process_vm_writev+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1e5c",
+        "op": "cbz",
+        "operands": [
+          "x24",
+          "1ef8 <trace_ret_process_vm_writev+0x1ef8>"
+        ]
+      },
+      {
+        "pc": "0x1e60",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f14 <trace_ret_process_vm_writev+0x1f14>"
+        ]
+      },
+      {
+        "pc": "0x1e64",
+        "op": "mov",
+        "operands": [
+          "x8",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1e68",
+        "op": "tbz",
+        "operands": [
+          "x8",
+          "#63",
+          "1fd8 <trace_ret_process_vm_writev+0x1fd8>"
+        ]
+      },
+      {
+        "pc": "0x1e6c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x8]"
+        ]
+      },
+      {
+        "pc": "0x1e70",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1e74",
+        "op": "b",
+        "operands": [
+          "1f28 <trace_ret_process_vm_writev+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e78",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e7c",
+        "op": "ubfx",
+        "operands": [
+          "x9",
+          "x8",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1e80",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e84",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e88",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e8c",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e90",
+        "op": "strb",
+        "operands": [
+          "w9",
+          "[x8, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e94",
+        "op": "ldr",
+        "operands": [
+          "x9",
+          "[sp, #24]"
+        ]
+      },
+      {
+        "pc": "0x1e98",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e9c",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[x9, #10]"
+        ]
+      },
+      {
+        "pc": "0x1ea0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x6cfb"
+        ]
+      },
+      {
+        "pc": "0x1ea4",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1ea8",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1eac",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "x20"
+        ]
+      },
+      {
+        "pc": "0x1eb0",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "#0x8e"
+        ]
+      },
+      {
+        "pc": "0x1eb4",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1fe0 <trace_ret_process_vm_writev+0x1fe0>"
+        ]
+      },
+      {
+        "pc": "0x1eb8",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "2014 <trace_ret_process_vm_writev+0x2014>"
+        ]
+      },
+      {
+        "pc": "0x1ebc",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0x1ec0",
+        "op": "cmp",
+        "operands": [
+          "x9",
+          "#0xfff"
+        ]
+      },
+      {
+        "pc": "0x1ec4",
+        "op": "b.eq",
+        "operands": [
+          "2028 <trace_ret_process_vm_writev+0x2028>"
+        ]
+      },
+      {
+        "pc": "0x1ec8",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1ecc",
+        "op": "ldrb",
+        "operands": [
+          "w10",
+          "[x24, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed0",
+        "op": "tst",
+        "operands": [
+          "w10",
+          "#0xff"
+        ]
+      },
+      {
+        "pc": "0x1ed4",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x8, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed8",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "x0"
+        ]
+      },
+      {
+        "pc": "0x1edc",
+        "op": "b.ne",
+        "operands": [
+          "1ec0 <trace_ret_process_vm_writev+0x1ec0>"
+        ]
+      },
+      {
+        "pc": "0x1ee0",
+        "op": "b",
+        "operands": [
+          "1ff0 <trace_ret_process_vm_writev+0x1ff0>"
+        ]
+      },
+      {
+        "pc": "0x1ee4",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1ee8",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1eec",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1ef0",
+        "op": "tbz",
+        "operands": [
+          "x0",
+          "#63",
+          "2054 <trace_ret_process_vm_writev+0x2054>"
+        ]
+      },
+      {
+        "pc": "0x1ef4",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1ef8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1efc",
+        "op": "strh",
+        "operands": [
+          "wzr",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f00",
+        "op": "b",
+        "operands": [
+          "1de8 <trace_ret_process_vm_writev+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f04",
+        "op": "mov",
+        "operands": [
+          "w2",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f08",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f0c",
+        "op": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      },
+      {
+        "pc": "0x1f10",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f14",
+        "op": "add",
+        "operands": [
+          "x0",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1f18",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f1c",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1f20",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1f24",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f28",
+        "op": "and",
+        "operands": [
+          "w8",
+          "w8",
+          "#0xffff"
+        ]
+      },
+      {
+        "pc": "0x1f2c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1f30",
+        "op": "b.eq",
+        "operands": [
+          "1ffc <trace_ret_process_vm_writev+0x1ffc>"
+        ]
+      },
+      {
+        "pc": "0x1f34",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f38",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_process_vm_writev+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1f3c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xa"
+        ]
+      },
+      {
+        "pc": "0x1f40",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_process_vm_writev+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f44",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x1c"
+        ]
+      },
+      {
+        "pc": "0x1f48",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f4c",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f50",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f54",
+        "op": "b.ls",
+        "operands": [
+          "1e04 <trace_ret_process_vm_writev+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f58",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f5c",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f60",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f64",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f68",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f6c",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_process_vm_writev+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f70",
+        "op": "b",
+        "operands": [
+          "1e04 <trace_ret_process_vm_writev+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f74",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f78",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f7c",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f80",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x24, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f84",
+        "op": "str",
+        "operands": [
+          "x8",
+          "[x0, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f88",
+        "op": "add",
+        "operands": [
+          "w8",
+          "w9",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1f8c",
+        "op": "add",
+        "operands": [
+          "w9",
+          "w9",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f90",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f94",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1f98",
+        "op": "b.ls",
+        "operands": [
+          "1f80 <trace_ret_process_vm_writev+0x1f80>"
+        ]
+      }
+    ],
+    "table_u32": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "witness": {
+      "selector": 14,
+      "selector_bits": [
+        40,
+        47
+      ],
+      "pointer_base_offset": 152,
+      "onehot": 16384,
+      "dereference_mask": 43136,
+      "ordinary_copy_mask": 6014,
+      "copy_size": 88,
+      "args_offset": 0,
+      "buffer_end": 89,
+      "kernel_pointer_high_bit": 1,
+      "loop_read_offsets": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "first_outside_read": {
+        "index": 48,
+        "start": 200,
+        "size": 8
+      },
+      "map_value_size": 200
+    },
+    "qualification": "Concrete source size 88 reaches the refused address. Retained B abstract path reports size 110; that widening is not needed for this source witness."
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3",
+    "post": "post-NgKbN3",
+    "app": "tracee",
+    "entry": "trace_ret_dup2",
+    "source_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "verify_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "B": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.bpf.o",
+    "B_sha256": "39712d9fb021b985f278cff098c20cc89f2ff957ef89d20943714aa6bd94b237",
+    "proof": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.proof.o",
+    "proof_sha256": "4be903a77d584e0ec1a32b3423e23ad64e622997a318398b7c16667674c618f7",
+    "context": "/workspaces/kprog-raw/asubptr10/round2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.json",
+    "index": {
+      "B_digest": "3135c6eda095bc42ebdf9016f9f4f1fe5366eb44c9ed8f36249aad1879760276",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":794,\"name\":\"generic_sys_exit_tails\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "743e61b1c4d9bc4890504ef0a646488796966761f864e5fa5ac4cc5c36c542bd",
+      "key": "0e0bff2c4411981baf4cc96665b9f1a33cc6ff9c99f932fd412da425fcd25e1e",
+      "log": "/workspaces/kprog-raw/asubptr10/round2/results/asubptr10r2-paths-001/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz",
+      "match": true,
+      "matching_loads": 1,
+      "object": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3",
+      "task": "asubptr10",
+      "time": "2026-12-05T09:45:46.007039+00:00",
+      "verdict": "refused"
+    },
+    "retained_verdict": "refused",
+    "B_instruction": 12294,
+    "B_evidence": [
+      "12291: (bf) r2 = r8                   ; R2=48 R8=48",
+      "12292: (79) r1 = *(u64 *)(r10 -456)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-456=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "12293: (0f) r2 += r1                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R2=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+      "12294: (79) r7 = *(u64 *)(r2 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R2 min value is outside of the allowed memory range",
+      "verification time 15347 usec",
+      "stack depth 456"
+    ],
+    "debug": {
+      "offset": 98240,
+      "file": "/var/tmp/kprog-tmp/asubptr10/round2/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/cache/.build-f38ce20119dee1b574263af4a339a9019dcb1e5a0149f83fd7c50a7db2288969-l6l9r01o/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 25658
+    },
+    "native_load": {
+      "pc": "0x1f80",
+      "op": "ldr",
+      "operands": [
+        "x8",
+        "[x24, w9, uxtw]"
+      ]
+    },
+    "native_slice": [
+      {
+        "pc": "0x1da4",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x20, #32224]"
+        ]
+      },
+      {
+        "pc": "0x1da8",
+        "op": "ldr",
+        "operands": [
+          "x21",
+          "[sp, #48]"
+        ]
+      },
+      {
+        "pc": "0x1dac",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x8",
+          "#40",
+          "#8"
+        ]
+      },
+      {
+        "pc": "0x1db0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1db4",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1db8",
+        "op": "cbz",
+        "operands": [
+          "w8",
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1dbc",
+        "op": "ldr",
+        "operands": [
+          "w25",
+          "[x19, x8, lsl #2]"
+        ]
+      },
+      {
+        "pc": "0x1dc0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1dc4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0xa880"
+        ]
+      },
+      {
+        "pc": "0x1dc8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "x21",
+          "#0x98"
+        ]
+      },
+      {
+        "pc": "0x1dcc",
+        "op": "lsl",
+        "operands": [
+          "x9",
+          "x9",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1dd0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1dd4",
+        "op": "b.eq",
+        "operands": [
+          "1ddc <trace_ret_dup2+0x1ddc>"
+        ]
+      },
+      {
+        "pc": "0x1dd8",
+        "op": "ldr",
+        "operands": [
+          "x24",
+          "[x24]"
+        ]
+      },
+      {
+        "pc": "0x1ddc",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x177e"
+        ]
+      },
+      {
+        "pc": "0x1de0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1de4",
+        "op": "b.eq",
+        "operands": [
+          "1e44 <trace_ret_dup2+0x1e44>"
+        ]
+      },
+      {
+        "pc": "0x1de8",
+        "op": "sub",
+        "operands": [
+          "w8",
+          "w25",
+          "#0x6f"
+        ]
+      },
+      {
+        "pc": "0x1dec",
+        "op": "cmn",
+        "operands": [
+          "w8",
+          "#0x6e"
+        ]
+      },
+      {
+        "pc": "0x1df0",
+        "op": "b.cc",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1df4",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1df8",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dfc",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e00",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e04",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1e08",
+        "op": "add",
+        "operands": [
+          "x9",
+          "x20",
+          "x9"
+        ]
+      },
+      {
+        "pc": "0x1e0c",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e10",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x9, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e14",
+        "op": "add",
+        "operands": [
+          "w19",
+          "w25",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1e18",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x7d00"
+        ]
+      },
+      {
+        "pc": "0x1e1c",
+        "op": "cmp",
+        "operands": [
+          "w19",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1e20",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e24",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e28",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x8",
+          "#0x89"
+        ]
+      },
+      {
+        "pc": "0x1e2c",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1ee4 <trace_ret_dup2+0x1ee4>"
+        ]
+      },
+      {
+        "pc": "0x1e30",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f04 <trace_ret_dup2+0x1f04>"
+        ]
+      },
+      {
+        "pc": "0x1e34",
+        "op": "cmp",
+        "operands": [
+          "w25",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e38",
+        "op": "b.cs",
+        "operands": [
+          "1f74 <trace_ret_dup2+0x1f74>"
+        ]
+      },
+      {
+        "pc": "0x1e3c",
+        "op": "mov",
+        "operands": [
+          "w8",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e40",
+        "op": "b",
+        "operands": [
+          "1f9c <trace_ret_dup2+0x1f9c>"
+        ]
+      },
+      {
+        "pc": "0x1e44",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xb"
+        ]
+      },
+      {
+        "pc": "0x1e48",
+        "op": "b.eq",
+        "operands": [
+          "1e78 <trace_ret_dup2+0x1e78>"
+        ]
+      },
+      {
+        "pc": "0x1e4c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1e50",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_dup2+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1e54",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xd"
+        ]
+      },
+      {
+        "pc": "0x1e58",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_dup2+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1e5c",
+        "op": "cbz",
+        "operands": [
+          "x24",
+          "1ef8 <trace_ret_dup2+0x1ef8>"
+        ]
+      },
+      {
+        "pc": "0x1e60",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f14 <trace_ret_dup2+0x1f14>"
+        ]
+      },
+      {
+        "pc": "0x1e64",
+        "op": "mov",
+        "operands": [
+          "x8",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1e68",
+        "op": "tbz",
+        "operands": [
+          "x8",
+          "#63",
+          "1fd8 <trace_ret_dup2+0x1fd8>"
+        ]
+      },
+      {
+        "pc": "0x1e6c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x8]"
+        ]
+      },
+      {
+        "pc": "0x1e70",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1e74",
+        "op": "b",
+        "operands": [
+          "1f28 <trace_ret_dup2+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e78",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e7c",
+        "op": "ubfx",
+        "operands": [
+          "x9",
+          "x8",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1e80",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e84",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e88",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e8c",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e90",
+        "op": "strb",
+        "operands": [
+          "w9",
+          "[x8, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e94",
+        "op": "ldr",
+        "operands": [
+          "x9",
+          "[sp, #24]"
+        ]
+      },
+      {
+        "pc": "0x1e98",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e9c",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[x9, #10]"
+        ]
+      },
+      {
+        "pc": "0x1ea0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x6cfb"
+        ]
+      },
+      {
+        "pc": "0x1ea4",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1ea8",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1eac",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "x20"
+        ]
+      },
+      {
+        "pc": "0x1eb0",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "#0x8e"
+        ]
+      },
+      {
+        "pc": "0x1eb4",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1fe0 <trace_ret_dup2+0x1fe0>"
+        ]
+      },
+      {
+        "pc": "0x1eb8",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "2014 <trace_ret_dup2+0x2014>"
+        ]
+      },
+      {
+        "pc": "0x1ebc",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0x1ec0",
+        "op": "cmp",
+        "operands": [
+          "x9",
+          "#0xfff"
+        ]
+      },
+      {
+        "pc": "0x1ec4",
+        "op": "b.eq",
+        "operands": [
+          "2028 <trace_ret_dup2+0x2028>"
+        ]
+      },
+      {
+        "pc": "0x1ec8",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1ecc",
+        "op": "ldrb",
+        "operands": [
+          "w10",
+          "[x24, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed0",
+        "op": "tst",
+        "operands": [
+          "w10",
+          "#0xff"
+        ]
+      },
+      {
+        "pc": "0x1ed4",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x8, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed8",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "x0"
+        ]
+      },
+      {
+        "pc": "0x1edc",
+        "op": "b.ne",
+        "operands": [
+          "1ec0 <trace_ret_dup2+0x1ec0>"
+        ]
+      },
+      {
+        "pc": "0x1ee0",
+        "op": "b",
+        "operands": [
+          "1ff0 <trace_ret_dup2+0x1ff0>"
+        ]
+      },
+      {
+        "pc": "0x1ee4",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1ee8",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1eec",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1ef0",
+        "op": "tbz",
+        "operands": [
+          "x0",
+          "#63",
+          "2054 <trace_ret_dup2+0x2054>"
+        ]
+      },
+      {
+        "pc": "0x1ef4",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1ef8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1efc",
+        "op": "strh",
+        "operands": [
+          "wzr",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f00",
+        "op": "b",
+        "operands": [
+          "1de8 <trace_ret_dup2+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f04",
+        "op": "mov",
+        "operands": [
+          "w2",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f08",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f0c",
+        "op": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      },
+      {
+        "pc": "0x1f10",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f14",
+        "op": "add",
+        "operands": [
+          "x0",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1f18",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f1c",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1f20",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1f24",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f28",
+        "op": "and",
+        "operands": [
+          "w8",
+          "w8",
+          "#0xffff"
+        ]
+      },
+      {
+        "pc": "0x1f2c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1f30",
+        "op": "b.eq",
+        "operands": [
+          "1ffc <trace_ret_dup2+0x1ffc>"
+        ]
+      },
+      {
+        "pc": "0x1f34",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f38",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_dup2+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1f3c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xa"
+        ]
+      },
+      {
+        "pc": "0x1f40",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_dup2+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f44",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x1c"
+        ]
+      },
+      {
+        "pc": "0x1f48",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f4c",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f50",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f54",
+        "op": "b.ls",
+        "operands": [
+          "1e04 <trace_ret_dup2+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f58",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f5c",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f60",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f64",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f68",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f6c",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_dup2+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f70",
+        "op": "b",
+        "operands": [
+          "1e04 <trace_ret_dup2+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f74",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f78",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f7c",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f80",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x24, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f84",
+        "op": "str",
+        "operands": [
+          "x8",
+          "[x0, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f88",
+        "op": "add",
+        "operands": [
+          "w8",
+          "w9",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1f8c",
+        "op": "add",
+        "operands": [
+          "w9",
+          "w9",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f90",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f94",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1f98",
+        "op": "b.ls",
+        "operands": [
+          "1f80 <trace_ret_dup2+0x1f80>"
+        ]
+      }
+    ],
+    "table_u32": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "witness": {
+      "selector": 14,
+      "selector_bits": [
+        40,
+        47
+      ],
+      "pointer_base_offset": 152,
+      "onehot": 16384,
+      "dereference_mask": 43136,
+      "ordinary_copy_mask": 6014,
+      "copy_size": 88,
+      "args_offset": 0,
+      "buffer_end": 89,
+      "kernel_pointer_high_bit": 1,
+      "loop_read_offsets": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "first_outside_read": {
+        "index": 48,
+        "start": 200,
+        "size": 8
+      },
+      "map_value_size": 200
+    },
+    "qualification": "Concrete source size 88 reaches the refused address. Retained B abstract path reports size 110; that widening is not needed for this source witness."
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b",
+    "post": "post-XNsb6b",
+    "app": "tracee",
+    "entry": "trace_ret_arch_prctl",
+    "source_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "verify_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "B": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/trusted_arm64.bpf.o",
+    "B_sha256": "21d35d6d3928c320d15fa8c0fd87f87c93ef99ff03f4a7a54d21cc7c3611c082",
+    "proof": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/trusted_arm64.proof.o",
+    "proof_sha256": "9a8431da3b8ffd59cc35f1fc626dfc71a1cc4c331b66409911dbc2218717827a",
+    "context": "/workspaces/kprog-raw/asubptr10/round2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b.json",
+    "index": {
+      "B_digest": "3135c6eda095bc42ebdf9016f9f4f1fe5366eb44c9ed8f36249aad1879760276",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":794,\"name\":\"generic_sys_exit_tails\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "743e61b1c4d9bc4890504ef0a646488796966761f864e5fa5ac4cc5c36c542bd",
+      "key": "0e0bff2c4411981baf4cc96665b9f1a33cc6ff9c99f932fd412da425fcd25e1e",
+      "log": "/workspaces/kprog-raw/asubptr10/round2/results/asubptr10r2-paths-001/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz",
+      "match": true,
+      "matching_loads": 1,
+      "object": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3",
+      "task": "asubptr10",
+      "time": "2026-12-05T09:45:46.007039+00:00",
+      "verdict": "refused"
+    },
+    "retained_verdict": "refused",
+    "B_instruction": 12294,
+    "B_evidence": [
+      "12291: (bf) r2 = r8                   ; R2=48 R8=48",
+      "12292: (79) r1 = *(u64 *)(r10 -456)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-456=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "12293: (0f) r2 += r1                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R2=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+      "12294: (79) r7 = *(u64 *)(r2 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R2 min value is outside of the allowed memory range",
+      "verification time 15347 usec",
+      "stack depth 456"
+    ],
+    "debug": {
+      "offset": 98240,
+      "file": "/var/tmp/kprog-tmp/asubptr10/round2/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/cache/.build-266c20872fe9719aff1a2b215c0a6f411ede0838ec0fc490e5ad0eae8d44204e-l1bad6k4/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 25658
+    },
+    "native_load": {
+      "pc": "0x1f80",
+      "op": "ldr",
+      "operands": [
+        "x8",
+        "[x24, w9, uxtw]"
+      ]
+    },
+    "native_slice": [
+      {
+        "pc": "0x1da4",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x20, #32224]"
+        ]
+      },
+      {
+        "pc": "0x1da8",
+        "op": "ldr",
+        "operands": [
+          "x21",
+          "[sp, #48]"
+        ]
+      },
+      {
+        "pc": "0x1dac",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x8",
+          "#40",
+          "#8"
+        ]
+      },
+      {
+        "pc": "0x1db0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1db4",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1db8",
+        "op": "cbz",
+        "operands": [
+          "w8",
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1dbc",
+        "op": "ldr",
+        "operands": [
+          "w25",
+          "[x19, x8, lsl #2]"
+        ]
+      },
+      {
+        "pc": "0x1dc0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1dc4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0xa880"
+        ]
+      },
+      {
+        "pc": "0x1dc8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "x21",
+          "#0x98"
+        ]
+      },
+      {
+        "pc": "0x1dcc",
+        "op": "lsl",
+        "operands": [
+          "x9",
+          "x9",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1dd0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1dd4",
+        "op": "b.eq",
+        "operands": [
+          "1ddc <trace_ret_arch_prctl+0x1ddc>"
+        ]
+      },
+      {
+        "pc": "0x1dd8",
+        "op": "ldr",
+        "operands": [
+          "x24",
+          "[x24]"
+        ]
+      },
+      {
+        "pc": "0x1ddc",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x177e"
+        ]
+      },
+      {
+        "pc": "0x1de0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1de4",
+        "op": "b.eq",
+        "operands": [
+          "1e44 <trace_ret_arch_prctl+0x1e44>"
+        ]
+      },
+      {
+        "pc": "0x1de8",
+        "op": "sub",
+        "operands": [
+          "w8",
+          "w25",
+          "#0x6f"
+        ]
+      },
+      {
+        "pc": "0x1dec",
+        "op": "cmn",
+        "operands": [
+          "w8",
+          "#0x6e"
+        ]
+      },
+      {
+        "pc": "0x1df0",
+        "op": "b.cc",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1df4",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1df8",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dfc",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e00",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e04",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1e08",
+        "op": "add",
+        "operands": [
+          "x9",
+          "x20",
+          "x9"
+        ]
+      },
+      {
+        "pc": "0x1e0c",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e10",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x9, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e14",
+        "op": "add",
+        "operands": [
+          "w19",
+          "w25",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1e18",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x7d00"
+        ]
+      },
+      {
+        "pc": "0x1e1c",
+        "op": "cmp",
+        "operands": [
+          "w19",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1e20",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e24",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e28",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x8",
+          "#0x89"
+        ]
+      },
+      {
+        "pc": "0x1e2c",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1ee4 <trace_ret_arch_prctl+0x1ee4>"
+        ]
+      },
+      {
+        "pc": "0x1e30",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f04 <trace_ret_arch_prctl+0x1f04>"
+        ]
+      },
+      {
+        "pc": "0x1e34",
+        "op": "cmp",
+        "operands": [
+          "w25",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e38",
+        "op": "b.cs",
+        "operands": [
+          "1f74 <trace_ret_arch_prctl+0x1f74>"
+        ]
+      },
+      {
+        "pc": "0x1e3c",
+        "op": "mov",
+        "operands": [
+          "w8",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e40",
+        "op": "b",
+        "operands": [
+          "1f9c <trace_ret_arch_prctl+0x1f9c>"
+        ]
+      },
+      {
+        "pc": "0x1e44",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xb"
+        ]
+      },
+      {
+        "pc": "0x1e48",
+        "op": "b.eq",
+        "operands": [
+          "1e78 <trace_ret_arch_prctl+0x1e78>"
+        ]
+      },
+      {
+        "pc": "0x1e4c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1e50",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_arch_prctl+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1e54",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xd"
+        ]
+      },
+      {
+        "pc": "0x1e58",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_arch_prctl+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1e5c",
+        "op": "cbz",
+        "operands": [
+          "x24",
+          "1ef8 <trace_ret_arch_prctl+0x1ef8>"
+        ]
+      },
+      {
+        "pc": "0x1e60",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f14 <trace_ret_arch_prctl+0x1f14>"
+        ]
+      },
+      {
+        "pc": "0x1e64",
+        "op": "mov",
+        "operands": [
+          "x8",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1e68",
+        "op": "tbz",
+        "operands": [
+          "x8",
+          "#63",
+          "1fd8 <trace_ret_arch_prctl+0x1fd8>"
+        ]
+      },
+      {
+        "pc": "0x1e6c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x8]"
+        ]
+      },
+      {
+        "pc": "0x1e70",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1e74",
+        "op": "b",
+        "operands": [
+          "1f28 <trace_ret_arch_prctl+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e78",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e7c",
+        "op": "ubfx",
+        "operands": [
+          "x9",
+          "x8",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1e80",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e84",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e88",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e8c",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e90",
+        "op": "strb",
+        "operands": [
+          "w9",
+          "[x8, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e94",
+        "op": "ldr",
+        "operands": [
+          "x9",
+          "[sp, #24]"
+        ]
+      },
+      {
+        "pc": "0x1e98",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e9c",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[x9, #10]"
+        ]
+      },
+      {
+        "pc": "0x1ea0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x6cfb"
+        ]
+      },
+      {
+        "pc": "0x1ea4",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1ea8",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1eac",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "x20"
+        ]
+      },
+      {
+        "pc": "0x1eb0",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "#0x8e"
+        ]
+      },
+      {
+        "pc": "0x1eb4",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1fe0 <trace_ret_arch_prctl+0x1fe0>"
+        ]
+      },
+      {
+        "pc": "0x1eb8",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "2014 <trace_ret_arch_prctl+0x2014>"
+        ]
+      },
+      {
+        "pc": "0x1ebc",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0x1ec0",
+        "op": "cmp",
+        "operands": [
+          "x9",
+          "#0xfff"
+        ]
+      },
+      {
+        "pc": "0x1ec4",
+        "op": "b.eq",
+        "operands": [
+          "2028 <trace_ret_arch_prctl+0x2028>"
+        ]
+      },
+      {
+        "pc": "0x1ec8",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1ecc",
+        "op": "ldrb",
+        "operands": [
+          "w10",
+          "[x24, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed0",
+        "op": "tst",
+        "operands": [
+          "w10",
+          "#0xff"
+        ]
+      },
+      {
+        "pc": "0x1ed4",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x8, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed8",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "x0"
+        ]
+      },
+      {
+        "pc": "0x1edc",
+        "op": "b.ne",
+        "operands": [
+          "1ec0 <trace_ret_arch_prctl+0x1ec0>"
+        ]
+      },
+      {
+        "pc": "0x1ee0",
+        "op": "b",
+        "operands": [
+          "1ff0 <trace_ret_arch_prctl+0x1ff0>"
+        ]
+      },
+      {
+        "pc": "0x1ee4",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1ee8",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1eec",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1ef0",
+        "op": "tbz",
+        "operands": [
+          "x0",
+          "#63",
+          "2054 <trace_ret_arch_prctl+0x2054>"
+        ]
+      },
+      {
+        "pc": "0x1ef4",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1ef8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1efc",
+        "op": "strh",
+        "operands": [
+          "wzr",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f00",
+        "op": "b",
+        "operands": [
+          "1de8 <trace_ret_arch_prctl+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f04",
+        "op": "mov",
+        "operands": [
+          "w2",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f08",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f0c",
+        "op": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      },
+      {
+        "pc": "0x1f10",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f14",
+        "op": "add",
+        "operands": [
+          "x0",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1f18",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f1c",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1f20",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1f24",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f28",
+        "op": "and",
+        "operands": [
+          "w8",
+          "w8",
+          "#0xffff"
+        ]
+      },
+      {
+        "pc": "0x1f2c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1f30",
+        "op": "b.eq",
+        "operands": [
+          "1ffc <trace_ret_arch_prctl+0x1ffc>"
+        ]
+      },
+      {
+        "pc": "0x1f34",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f38",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_arch_prctl+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1f3c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xa"
+        ]
+      },
+      {
+        "pc": "0x1f40",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_arch_prctl+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f44",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x1c"
+        ]
+      },
+      {
+        "pc": "0x1f48",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f4c",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f50",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f54",
+        "op": "b.ls",
+        "operands": [
+          "1e04 <trace_ret_arch_prctl+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f58",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f5c",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f60",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f64",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f68",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f6c",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_arch_prctl+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f70",
+        "op": "b",
+        "operands": [
+          "1e04 <trace_ret_arch_prctl+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f74",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f78",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f7c",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f80",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x24, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f84",
+        "op": "str",
+        "operands": [
+          "x8",
+          "[x0, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f88",
+        "op": "add",
+        "operands": [
+          "w8",
+          "w9",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1f8c",
+        "op": "add",
+        "operands": [
+          "w9",
+          "w9",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f90",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f94",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1f98",
+        "op": "b.ls",
+        "operands": [
+          "1f80 <trace_ret_arch_prctl+0x1f80>"
+        ]
+      }
+    ],
+    "table_u32": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "witness": {
+      "selector": 14,
+      "selector_bits": [
+        40,
+        47
+      ],
+      "pointer_base_offset": 152,
+      "onehot": 16384,
+      "dereference_mask": 43136,
+      "ordinary_copy_mask": 6014,
+      "copy_size": 88,
+      "args_offset": 0,
+      "buffer_end": 89,
+      "kernel_pointer_high_bit": 1,
+      "loop_read_offsets": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "first_outside_read": {
+        "index": 48,
+        "start": 200,
+        "size": 8
+      },
+      "map_value_size": 200
+    },
+    "qualification": "Concrete source size 88 reaches the refused address. Retained B abstract path reports size 110; that widening is not needed for this source witness."
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv",
+    "post": "post-hy9rXv",
+    "app": "tracee",
+    "entry": "trace_ret_ptrace",
+    "source_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "verify_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "B": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/trusted_arm64.bpf.o",
+    "B_sha256": "a481cca656dd89d76886b89c71e1830cbbd8d3b1f730dbeefc7083f53130342f",
+    "proof": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/trusted_arm64.proof.o",
+    "proof_sha256": "389659e7dd629b0ee58cb57ede07979c7015549e0fce180d09968a8317be6551",
+    "context": "/workspaces/kprog-raw/asubptr10/round2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv.json",
+    "index": {
+      "B_digest": "1a014a196e6b0c149e19038da69030466422d347f1db57484a8576b3d6c5c9cc",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":794,\"name\":\"generic_sys_exit_tails\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "743e61b1c4d9bc4890504ef0a646488796966761f864e5fa5ac4cc5c36c542bd",
+      "key": "6bd358bf37d0a961d327ea38397cbd6af7769be17f00971bb49836010bc9a4ec",
+      "log": "/workspaces/kprog-raw/asubptr10/round2/results/asubptr10r2-paths-001/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv.log.gz",
+      "match": true,
+      "matching_loads": 1,
+      "object": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv",
+      "task": "asubptr10",
+      "time": "2026-12-05T09:45:46.007221+00:00",
+      "verdict": "refused"
+    },
+    "retained_verdict": "refused",
+    "B_instruction": 12294,
+    "B_evidence": [
+      "12291: (bf) r2 = r8                   ; R2=48 R8=48",
+      "12292: (79) r1 = *(u64 *)(r10 -456)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-456=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "12293: (0f) r2 += r1                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R2=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+      "12294: (79) r7 = *(u64 *)(r2 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R2 min value is outside of the allowed memory range",
+      "verification time 15562 usec",
+      "stack depth 456"
+    ],
+    "debug": {
+      "offset": 98240,
+      "file": "/var/tmp/kprog-tmp/asubptr10/round2/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/cache/.build-d825c2e5e17f64b0e36a44cc575dd22befe75fd36f705f75bb20a5dc12b2993d-uxpl5qfk/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 25658
+    },
+    "native_load": {
+      "pc": "0x1f80",
+      "op": "ldr",
+      "operands": [
+        "x8",
+        "[x24, w9, uxtw]"
+      ]
+    },
+    "native_slice": [
+      {
+        "pc": "0x1da4",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x20, #32224]"
+        ]
+      },
+      {
+        "pc": "0x1da8",
+        "op": "ldr",
+        "operands": [
+          "x21",
+          "[sp, #48]"
+        ]
+      },
+      {
+        "pc": "0x1dac",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x8",
+          "#40",
+          "#8"
+        ]
+      },
+      {
+        "pc": "0x1db0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1db4",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1db8",
+        "op": "cbz",
+        "operands": [
+          "w8",
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1dbc",
+        "op": "ldr",
+        "operands": [
+          "w25",
+          "[x19, x8, lsl #2]"
+        ]
+      },
+      {
+        "pc": "0x1dc0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1dc4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0xa880"
+        ]
+      },
+      {
+        "pc": "0x1dc8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "x21",
+          "#0x98"
+        ]
+      },
+      {
+        "pc": "0x1dcc",
+        "op": "lsl",
+        "operands": [
+          "x9",
+          "x9",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1dd0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1dd4",
+        "op": "b.eq",
+        "operands": [
+          "1ddc <trace_ret_ptrace+0x1ddc>"
+        ]
+      },
+      {
+        "pc": "0x1dd8",
+        "op": "ldr",
+        "operands": [
+          "x24",
+          "[x24]"
+        ]
+      },
+      {
+        "pc": "0x1ddc",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x177e"
+        ]
+      },
+      {
+        "pc": "0x1de0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1de4",
+        "op": "b.eq",
+        "operands": [
+          "1e44 <trace_ret_ptrace+0x1e44>"
+        ]
+      },
+      {
+        "pc": "0x1de8",
+        "op": "sub",
+        "operands": [
+          "w8",
+          "w25",
+          "#0x6f"
+        ]
+      },
+      {
+        "pc": "0x1dec",
+        "op": "cmn",
+        "operands": [
+          "w8",
+          "#0x6e"
+        ]
+      },
+      {
+        "pc": "0x1df0",
+        "op": "b.cc",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1df4",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1df8",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dfc",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e00",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e04",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1e08",
+        "op": "add",
+        "operands": [
+          "x9",
+          "x20",
+          "x9"
+        ]
+      },
+      {
+        "pc": "0x1e0c",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e10",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x9, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e14",
+        "op": "add",
+        "operands": [
+          "w19",
+          "w25",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1e18",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x7d00"
+        ]
+      },
+      {
+        "pc": "0x1e1c",
+        "op": "cmp",
+        "operands": [
+          "w19",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1e20",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e24",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e28",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x8",
+          "#0x89"
+        ]
+      },
+      {
+        "pc": "0x1e2c",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1ee4 <trace_ret_ptrace+0x1ee4>"
+        ]
+      },
+      {
+        "pc": "0x1e30",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f04 <trace_ret_ptrace+0x1f04>"
+        ]
+      },
+      {
+        "pc": "0x1e34",
+        "op": "cmp",
+        "operands": [
+          "w25",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e38",
+        "op": "b.cs",
+        "operands": [
+          "1f74 <trace_ret_ptrace+0x1f74>"
+        ]
+      },
+      {
+        "pc": "0x1e3c",
+        "op": "mov",
+        "operands": [
+          "w8",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e40",
+        "op": "b",
+        "operands": [
+          "1f9c <trace_ret_ptrace+0x1f9c>"
+        ]
+      },
+      {
+        "pc": "0x1e44",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xb"
+        ]
+      },
+      {
+        "pc": "0x1e48",
+        "op": "b.eq",
+        "operands": [
+          "1e78 <trace_ret_ptrace+0x1e78>"
+        ]
+      },
+      {
+        "pc": "0x1e4c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1e50",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_ptrace+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1e54",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xd"
+        ]
+      },
+      {
+        "pc": "0x1e58",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_ptrace+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1e5c",
+        "op": "cbz",
+        "operands": [
+          "x24",
+          "1ef8 <trace_ret_ptrace+0x1ef8>"
+        ]
+      },
+      {
+        "pc": "0x1e60",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1f14 <trace_ret_ptrace+0x1f14>"
+        ]
+      },
+      {
+        "pc": "0x1e64",
+        "op": "mov",
+        "operands": [
+          "x8",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1e68",
+        "op": "tbz",
+        "operands": [
+          "x8",
+          "#63",
+          "1fd8 <trace_ret_ptrace+0x1fd8>"
+        ]
+      },
+      {
+        "pc": "0x1e6c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x8]"
+        ]
+      },
+      {
+        "pc": "0x1e70",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1e74",
+        "op": "b",
+        "operands": [
+          "1f28 <trace_ret_ptrace+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e78",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e7c",
+        "op": "ubfx",
+        "operands": [
+          "x9",
+          "x8",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1e80",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1e84",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1e88",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e8c",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1e90",
+        "op": "strb",
+        "operands": [
+          "w9",
+          "[x8, #137]"
+        ]
+      },
+      {
+        "pc": "0x1e94",
+        "op": "ldr",
+        "operands": [
+          "x9",
+          "[sp, #24]"
+        ]
+      },
+      {
+        "pc": "0x1e98",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1e9c",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[x9, #10]"
+        ]
+      },
+      {
+        "pc": "0x1ea0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x6cfb"
+        ]
+      },
+      {
+        "pc": "0x1ea4",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1ea8",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1eac",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "x20"
+        ]
+      },
+      {
+        "pc": "0x1eb0",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "#0x8e"
+        ]
+      },
+      {
+        "pc": "0x1eb4",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "1fe0 <trace_ret_ptrace+0x1fe0>"
+        ]
+      },
+      {
+        "pc": "0x1eb8",
+        "op": "tbz",
+        "operands": [
+          "x24",
+          "#63",
+          "2014 <trace_ret_ptrace+0x2014>"
+        ]
+      },
+      {
+        "pc": "0x1ebc",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0x1ec0",
+        "op": "cmp",
+        "operands": [
+          "x9",
+          "#0xfff"
+        ]
+      },
+      {
+        "pc": "0x1ec4",
+        "op": "b.eq",
+        "operands": [
+          "2028 <trace_ret_ptrace+0x2028>"
+        ]
+      },
+      {
+        "pc": "0x1ec8",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1ecc",
+        "op": "ldrb",
+        "operands": [
+          "w10",
+          "[x24, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed0",
+        "op": "tst",
+        "operands": [
+          "w10",
+          "#0xff"
+        ]
+      },
+      {
+        "pc": "0x1ed4",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x8, x9]"
+        ]
+      },
+      {
+        "pc": "0x1ed8",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "x0"
+        ]
+      },
+      {
+        "pc": "0x1edc",
+        "op": "b.ne",
+        "operands": [
+          "1ec0 <trace_ret_ptrace+0x1ec0>"
+        ]
+      },
+      {
+        "pc": "0x1ee0",
+        "op": "b",
+        "operands": [
+          "1ff0 <trace_ret_ptrace+0x1ff0>"
+        ]
+      },
+      {
+        "pc": "0x1ee4",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1ee8",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1eec",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1ef0",
+        "op": "tbz",
+        "operands": [
+          "x0",
+          "#63",
+          "2054 <trace_ret_ptrace+0x2054>"
+        ]
+      },
+      {
+        "pc": "0x1ef4",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1ef8",
+        "op": "add",
+        "operands": [
+          "x24",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1efc",
+        "op": "strh",
+        "operands": [
+          "wzr",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f00",
+        "op": "b",
+        "operands": [
+          "1de8 <trace_ret_ptrace+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f04",
+        "op": "mov",
+        "operands": [
+          "w2",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f08",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f0c",
+        "op": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      },
+      {
+        "pc": "0x1f10",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f14",
+        "op": "add",
+        "operands": [
+          "x0",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1f18",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f1c",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x24"
+        ]
+      },
+      {
+        "pc": "0x1f20",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1f24",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1f28",
+        "op": "and",
+        "operands": [
+          "w8",
+          "w8",
+          "#0xffff"
+        ]
+      },
+      {
+        "pc": "0x1f2c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1f30",
+        "op": "b.eq",
+        "operands": [
+          "1ffc <trace_ret_ptrace+0x1ffc>"
+        ]
+      },
+      {
+        "pc": "0x1f34",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1f38",
+        "op": "b.eq",
+        "operands": [
+          "1f5c <trace_ret_ptrace+0x1f5c>"
+        ]
+      },
+      {
+        "pc": "0x1f3c",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xa"
+        ]
+      },
+      {
+        "pc": "0x1f40",
+        "op": "b.ne",
+        "operands": [
+          "1de8 <trace_ret_ptrace+0x1de8>"
+        ]
+      },
+      {
+        "pc": "0x1f44",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x1c"
+        ]
+      },
+      {
+        "pc": "0x1f48",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f4c",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f50",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f54",
+        "op": "b.ls",
+        "operands": [
+          "1e04 <trace_ret_ptrace+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f58",
+        "op": "b",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f5c",
+        "op": "mov",
+        "operands": [
+          "w25",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f60",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x29, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1f64",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1f68",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1f6c",
+        "op": "b.hi",
+        "operands": [
+          "2064 <trace_ret_ptrace+0x2064>"
+        ]
+      },
+      {
+        "pc": "0x1f70",
+        "op": "b",
+        "operands": [
+          "1e04 <trace_ret_ptrace+0x1e04>"
+        ]
+      },
+      {
+        "pc": "0x1f74",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1f78",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f7c",
+        "op": "nop",
+        "operands": []
+      },
+      {
+        "pc": "0x1f80",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x24, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f84",
+        "op": "str",
+        "operands": [
+          "x8",
+          "[x0, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1f88",
+        "op": "add",
+        "operands": [
+          "w8",
+          "w9",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1f8c",
+        "op": "add",
+        "operands": [
+          "w9",
+          "w9",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1f90",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "w25"
+        ]
+      },
+      {
+        "pc": "0x1f94",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1f98",
+        "op": "b.ls",
+        "operands": [
+          "1f80 <trace_ret_ptrace+0x1f80>"
+        ]
+      }
+    ],
+    "table_u32": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "witness": {
+      "selector": 14,
+      "selector_bits": [
+        40,
+        47
+      ],
+      "pointer_base_offset": 152,
+      "onehot": 16384,
+      "dereference_mask": 43136,
+      "ordinary_copy_mask": 6014,
+      "copy_size": 88,
+      "args_offset": 0,
+      "buffer_end": 89,
+      "kernel_pointer_high_bit": 1,
+      "loop_read_offsets": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "first_outside_read": {
+        "index": 48,
+        "start": 200,
+        "size": 8
+      },
+      "map_value_size": 200
+    },
+    "qualification": "Concrete source size 88 reaches the refused address. Retained B abstract path reports size 110; that widening is not needed for this source witness."
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-zxouP5",
+    "post": "post-zxouP5",
+    "app": "tracee",
+    "entry": "sys_exit_submit",
+    "source_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "verify_commit": "74f14af55aaeee2303184536ac2d03c9a41ad1b4",
+    "B": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+    "B_sha256": "0c01fd56412f7fd9876cc6940e9b51423af75e454f2d4296744e19aefea7484e",
+    "proof": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.proof.o",
+    "proof_sha256": "c68f3b28a092a92f5b8940d1b046cd3e924bd6b3d7133f44d89a803b85bb0069",
+    "context": "/workspaces/kprog-raw/asubptr10/round2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.json",
+    "index": {
+      "B_digest": "73fea17a4cde790ffcfcde21ed2736b9426e823c5301d4ddbe535958f99525fa",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":794,\"name\":\"sys_exit_tails\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":17,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-zxouP5\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "054831e46df395e7ffbc923a852e0151ce9defb9f76815075b76dae3474fc542",
+      "key": "6933a41775e50d3a89a1388377bcb6b525ab504efe4655d1ab95a6575c9c62a6",
+      "log": "/workspaces/kprog-raw/asubptr10/round2/results/asubptr10r2-paths-001/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+      "match": true,
+      "matching_loads": 1,
+      "object": "/workspaces/kprog-raw/asubptr10/round2/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-zxouP5",
+      "task": "asubptr10",
+      "time": "2026-12-05T09:45:46.007427+00:00",
+      "verdict": "refused"
+    },
+    "retained_verdict": "refused",
+    "B_instruction": 14322,
+    "B_evidence": [
+      "14319: (79) r1 = *(u64 *)(r10 -312)   ; R1=48 R10=fp0 fp-312=48",
+      "14320: (79) r2 = *(u64 *)(r10 -440)   ; R2=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-440=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14321: (0f) r1 += r2                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R2=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14322: (79) r6 = *(u64 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R1 min value is outside of the allowed memory range",
+      "verification time 16469 usec",
+      "stack depth 464"
+    ],
+    "debug": {
+      "offset": 114464,
+      "file": "/var/tmp/kprog-tmp/asubptr10/round2/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-3b74912d7425f4bb48c6197cd908a39d9a0a7a5f6d219c6f11c844990f61cb6a-bu1n46ua/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X23, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 25327
+    },
+    "native_load": {
+      "pc": "0x1e44",
+      "op": "ldr",
+      "operands": [
+        "x8",
+        "[x23, w9, uxtw]"
+      ]
+    },
+    "native_slice": [
+      {
+        "pc": "0x1c88",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x20, #32224]"
+        ]
+      },
+      {
+        "pc": "0x1c8c",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x8",
+          "#40",
+          "#8"
+        ]
+      },
+      {
+        "pc": "0x1c90",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1c94",
+        "op": "b.hi",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1c98",
+        "op": "cbz",
+        "operands": [
+          "w8",
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1c9c",
+        "op": "ldr",
+        "operands": [
+          "w24",
+          "[x25, x8, lsl #2]"
+        ]
+      },
+      {
+        "pc": "0x1ca0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1ca4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0xa880"
+        ]
+      },
+      {
+        "pc": "0x1ca8",
+        "op": "add",
+        "operands": [
+          "x23",
+          "x27",
+          "#0x98"
+        ]
+      },
+      {
+        "pc": "0x1cac",
+        "op": "lsl",
+        "operands": [
+          "x9",
+          "x9",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1cb0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1cb4",
+        "op": "b.eq",
+        "operands": [
+          "1cbc <sys_exit_submit+0x1cbc>"
+        ]
+      },
+      {
+        "pc": "0x1cb8",
+        "op": "ldr",
+        "operands": [
+          "x23",
+          "[x23]"
+        ]
+      },
+      {
+        "pc": "0x1cbc",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x177e"
+        ]
+      },
+      {
+        "pc": "0x1cc0",
+        "op": "tst",
+        "operands": [
+          "x9",
+          "x10"
+        ]
+      },
+      {
+        "pc": "0x1cc4",
+        "op": "b.eq",
+        "operands": [
+          "1cd8 <sys_exit_submit+0x1cd8>"
+        ]
+      },
+      {
+        "pc": "0x1cc8",
+        "op": "sub",
+        "operands": [
+          "w8",
+          "w24",
+          "#0x6f"
+        ]
+      },
+      {
+        "pc": "0x1ccc",
+        "op": "cmn",
+        "operands": [
+          "w8",
+          "#0x6e"
+        ]
+      },
+      {
+        "pc": "0x1cd0",
+        "op": "b.cs",
+        "operands": [
+          "1dcc <sys_exit_submit+0x1dcc>"
+        ]
+      },
+      {
+        "pc": "0x1cd4",
+        "op": "b",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1cd8",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xb"
+        ]
+      },
+      {
+        "pc": "0x1cdc",
+        "op": "b.eq",
+        "operands": [
+          "1d0c <sys_exit_submit+0x1d0c>"
+        ]
+      },
+      {
+        "pc": "0x1ce0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xf"
+        ]
+      },
+      {
+        "pc": "0x1ce4",
+        "op": "b.eq",
+        "operands": [
+          "1dc8 <sys_exit_submit+0x1dc8>"
+        ]
+      },
+      {
+        "pc": "0x1ce8",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xd"
+        ]
+      },
+      {
+        "pc": "0x1cec",
+        "op": "b.ne",
+        "operands": [
+          "1cc8 <sys_exit_submit+0x1cc8>"
+        ]
+      },
+      {
+        "pc": "0x1cf0",
+        "op": "cbz",
+        "operands": [
+          "x23",
+          "1d74 <sys_exit_submit+0x1d74>"
+        ]
+      },
+      {
+        "pc": "0x1cf4",
+        "op": "tbz",
+        "operands": [
+          "x23",
+          "#63",
+          "1d80 <sys_exit_submit+0x1d80>"
+        ]
+      },
+      {
+        "pc": "0x1cf8",
+        "op": "mov",
+        "operands": [
+          "x8",
+          "x23"
+        ]
+      },
+      {
+        "pc": "0x1cfc",
+        "op": "tbz",
+        "operands": [
+          "x8",
+          "#63",
+          "1e9c <sys_exit_submit+0x1e9c>"
+        ]
+      },
+      {
+        "pc": "0x1d00",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x8]"
+        ]
+      },
+      {
+        "pc": "0x1d04",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1d08",
+        "op": "b",
+        "operands": [
+          "1d94 <sys_exit_submit+0x1d94>"
+        ]
+      },
+      {
+        "pc": "0x1d0c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x28, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1d10",
+        "op": "ubfx",
+        "operands": [
+          "x9",
+          "x8",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1d14",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1d18",
+        "op": "b.hi",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1d1c",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1d20",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1d24",
+        "op": "strb",
+        "operands": [
+          "w9",
+          "[x8, #137]"
+        ]
+      },
+      {
+        "pc": "0x1d28",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x6cfb"
+        ]
+      },
+      {
+        "pc": "0x1d2c",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[x28, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1d30",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1d34",
+        "op": "strh",
+        "operands": [
+          "w8",
+          "[x29, #10]"
+        ]
+      },
+      {
+        "pc": "0x1d38",
+        "op": "b.hi",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1d3c",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "x20"
+        ]
+      },
+      {
+        "pc": "0x1d40",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x8",
+          "#0x8e"
+        ]
+      },
+      {
+        "pc": "0x1d44",
+        "op": "tbz",
+        "operands": [
+          "x23",
+          "#63",
+          "1ea4 <sys_exit_submit+0x1ea4>"
+        ]
+      },
+      {
+        "pc": "0x1d48",
+        "op": "tbz",
+        "operands": [
+          "x23",
+          "#63",
+          "1ed8 <sys_exit_submit+0x1ed8>"
+        ]
+      },
+      {
+        "pc": "0x1d4c",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0x1d50",
+        "op": "cmp",
+        "operands": [
+          "x9",
+          "#0xfff"
+        ]
+      },
+      {
+        "pc": "0x1d54",
+        "op": "b.eq",
+        "operands": [
+          "1eec <sys_exit_submit+0x1eec>"
+        ]
+      },
+      {
+        "pc": "0x1d58",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1d5c",
+        "op": "ldrb",
+        "operands": [
+          "w10",
+          "[x23, x9]"
+        ]
+      },
+      {
+        "pc": "0x1d60",
+        "op": "tst",
+        "operands": [
+          "w10",
+          "#0xff"
+        ]
+      },
+      {
+        "pc": "0x1d64",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x8, x9]"
+        ]
+      },
+      {
+        "pc": "0x1d68",
+        "op": "mov",
+        "operands": [
+          "x9",
+          "x0"
+        ]
+      },
+      {
+        "pc": "0x1d6c",
+        "op": "b.ne",
+        "operands": [
+          "1d50 <sys_exit_submit+0x1d50>"
+        ]
+      },
+      {
+        "pc": "0x1d70",
+        "op": "b",
+        "operands": [
+          "1eb4 <sys_exit_submit+0x1eb4>"
+        ]
+      },
+      {
+        "pc": "0x1d74",
+        "op": "add",
+        "operands": [
+          "x23",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1d78",
+        "op": "strh",
+        "operands": [
+          "wzr",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1d7c",
+        "op": "b",
+        "operands": [
+          "1cc8 <sys_exit_submit+0x1cc8>"
+        ]
+      },
+      {
+        "pc": "0x1d80",
+        "op": "add",
+        "operands": [
+          "x0",
+          "sp",
+          "#0x48"
+        ]
+      },
+      {
+        "pc": "0x1d84",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1d88",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x23"
+        ]
+      },
+      {
+        "pc": "0x1d8c",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1d90",
+        "op": "ldrh",
+        "operands": [
+          "w8",
+          "[sp, #72]"
+        ]
+      },
+      {
+        "pc": "0x1d94",
+        "op": "and",
+        "operands": [
+          "w8",
+          "w8",
+          "#0xffff"
+        ]
+      },
+      {
+        "pc": "0x1d98",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1d9c",
+        "op": "b.eq",
+        "operands": [
+          "1ec0 <sys_exit_submit+0x1ec0>"
+        ]
+      },
+      {
+        "pc": "0x1da0",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0x1da4",
+        "op": "b.eq",
+        "operands": [
+          "1dc8 <sys_exit_submit+0x1dc8>"
+        ]
+      },
+      {
+        "pc": "0x1da8",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0xa"
+        ]
+      },
+      {
+        "pc": "0x1dac",
+        "op": "b.ne",
+        "operands": [
+          "1cc8 <sys_exit_submit+0x1cc8>"
+        ]
+      },
+      {
+        "pc": "0x1db0",
+        "op": "mov",
+        "operands": [
+          "w24",
+          "#0x1c"
+        ]
+      },
+      {
+        "pc": "0x1db4",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x28, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1db8",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dbc",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1dc0",
+        "op": "b.ls",
+        "operands": [
+          "1ddc <sys_exit_submit+0x1ddc>"
+        ]
+      },
+      {
+        "pc": "0x1dc4",
+        "op": "b",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1dc8",
+        "op": "mov",
+        "operands": [
+          "w24",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1dcc",
+        "op": "ldrh",
+        "operands": [
+          "w9",
+          "[x28, #3466]"
+        ]
+      },
+      {
+        "pc": "0x1dd0",
+        "op": "ubfx",
+        "operands": [
+          "x8",
+          "x9",
+          "#8",
+          "#24"
+        ]
+      },
+      {
+        "pc": "0x1dd4",
+        "op": "cmp",
+        "operands": [
+          "w8",
+          "#0x7c"
+        ]
+      },
+      {
+        "pc": "0x1dd8",
+        "op": "b.hi",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1ddc",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x9",
+          "#0x1"
+        ]
+      },
+      {
+        "pc": "0x1de0",
+        "op": "add",
+        "operands": [
+          "x9",
+          "x20",
+          "x9"
+        ]
+      },
+      {
+        "pc": "0x1de4",
+        "op": "mov",
+        "operands": [
+          "w10",
+          "#0x5"
+        ]
+      },
+      {
+        "pc": "0x1de8",
+        "op": "strb",
+        "operands": [
+          "w10",
+          "[x9, #137]"
+        ]
+      },
+      {
+        "pc": "0x1dec",
+        "op": "add",
+        "operands": [
+          "w19",
+          "w24",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1df0",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "#0x7d00"
+        ]
+      },
+      {
+        "pc": "0x1df4",
+        "op": "cmp",
+        "operands": [
+          "w19",
+          "w9"
+        ]
+      },
+      {
+        "pc": "0x1df8",
+        "op": "b.hi",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1dfc",
+        "op": "add",
+        "operands": [
+          "x8",
+          "x20",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0x1e00",
+        "op": "add",
+        "operands": [
+          "x0",
+          "x8",
+          "#0x89"
+        ]
+      },
+      {
+        "pc": "0x1e04",
+        "op": "tbz",
+        "operands": [
+          "x23",
+          "#63",
+          "1e1c <sys_exit_submit+0x1e1c>"
+        ]
+      },
+      {
+        "pc": "0x1e08",
+        "op": "tbz",
+        "operands": [
+          "x23",
+          "#63",
+          "1e30 <sys_exit_submit+0x1e30>"
+        ]
+      },
+      {
+        "pc": "0x1e0c",
+        "op": "cmp",
+        "operands": [
+          "w24",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e10",
+        "op": "b.cs",
+        "operands": [
+          "1e40 <sys_exit_submit+0x1e40>"
+        ]
+      },
+      {
+        "pc": "0x1e14",
+        "op": "mov",
+        "operands": [
+          "w8",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e18",
+        "op": "b",
+        "operands": [
+          "1e60 <sys_exit_submit+0x1e60>"
+        ]
+      },
+      {
+        "pc": "0x1e1c",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "w24"
+        ]
+      },
+      {
+        "pc": "0x1e20",
+        "op": "mov",
+        "operands": [
+          "x2",
+          "x23"
+        ]
+      },
+      {
+        "pc": "0x1e24",
+        "op": "bl",
+        "operands": [
+          "0 <bpf_probe_read_user>"
+        ]
+      },
+      {
+        "pc": "0x1e28",
+        "op": "tbz",
+        "operands": [
+          "x0",
+          "#63",
+          "1f18 <sys_exit_submit+0x1f18>"
+        ]
+      },
+      {
+        "pc": "0x1e2c",
+        "op": "b",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e30",
+        "op": "mov",
+        "operands": [
+          "w2",
+          "w24"
+        ]
+      },
+      {
+        "pc": "0x1e34",
+        "op": "mov",
+        "operands": [
+          "w1",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e38",
+        "op": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      },
+      {
+        "pc": "0x1e3c",
+        "op": "b",
+        "operands": [
+          "1f28 <sys_exit_submit+0x1f28>"
+        ]
+      },
+      {
+        "pc": "0x1e40",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "wzr"
+        ]
+      },
+      {
+        "pc": "0x1e44",
+        "op": "ldr",
+        "operands": [
+          "x8",
+          "[x23, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1e48",
+        "op": "str",
+        "operands": [
+          "x8",
+          "[x0, w9, uxtw]"
+        ]
+      },
+      {
+        "pc": "0x1e4c",
+        "op": "add",
+        "operands": [
+          "w8",
+          "w9",
+          "#0x8"
+        ]
+      },
+      {
+        "pc": "0x1e50",
+        "op": "add",
+        "operands": [
+          "w9",
+          "w9",
+          "#0x10"
+        ]
+      },
+      {
+        "pc": "0x1e54",
+        "op": "cmp",
+        "operands": [
+          "w9",
+          "w24"
+        ]
+      },
+      {
+        "pc": "0x1e58",
+        "op": "mov",
+        "operands": [
+          "w9",
+          "w8"
+        ]
+      },
+      {
+        "pc": "0x1e5c",
+        "op": "b.ls",
+        "operands": [
+          "1e44 <sys_exit_submit+0x1e44>"
+        ]
+      }
+    ],
+    "table_u32": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "witness": {
+      "selector": 14,
+      "selector_bits": [
+        40,
+        47
+      ],
+      "pointer_base_offset": 152,
+      "onehot": 16384,
+      "dereference_mask": 43136,
+      "ordinary_copy_mask": 6014,
+      "copy_size": 88,
+      "args_offset": 0,
+      "buffer_end": 89,
+      "kernel_pointer_high_bit": 1,
+      "loop_read_offsets": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "first_outside_read": {
+        "index": 48,
+        "start": 200,
+        "size": 8
+      },
+      "map_value_size": 200
+    },
+    "qualification": "Concrete source size 88 reaches the refused address. Retained B abstract path reports size 110; that widening is not needed for this source witness."
+  }
+]
