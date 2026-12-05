@@ -1,0 +1,34 @@
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -805,6 +805,15 @@
+ #ifndef ARM64_SIM_L_STACK_SP
+ #define ARM64_SIM_L_STACK_SP() (__a64_sp)
+ #endif
++/* Materialize a dynamic source base at each native access before deriving
++ * its byte and word indices. The empty tied operand preserves its value. */
++#if defined(__COMPCERT__)
++#define ARM64_SIM_L_STACK_BASE_AT_USE(BASE) ((void)(BASE))
++#else
++#define ARM64_SIM_L_STACK_BASE_AT_USE(BASE) \
++    do { if (!__builtin_constant_p(BASE)) asm volatile("" : "+r"(BASE)); } while (0)
++#endif
++
+ #define ARM64_SIM_L_STACK_RELEASE(OLD) \
+     do { __s64 __a64_release_old=(OLD), __a64_release_new=ARM64_SIM_L_STACK_SP(); \
+       if (__a64_release_new>__a64_release_old) { \
+@@ -1371,6 +1380,7 @@
+                 __a64_mrd_base = __a64_sp; \
+             else { void *__a64_mrd_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mrd_pointer, (BASE)); \
+                 __a64_mrd_base = (__s64)(long)__a64_mrd_pointer; } \
++            ARM64_SIM_L_STACK_BASE_AT_USE(__a64_mrd_base); \
+             ARM64_SIM_L_STACK_READ_INTO(__a64_mrd_value, __a64_mrd_base + (OFF), (WIDTH)); \
+         } else if ((BASE) != ARM64_SP && __a64_mrd_tag == ARM64_SIM_TAG_ABI && (WIDTH) == ARM64_WIDTH_64) { \
+             void *__a64_mrd_pointer, *__a64_mrd_loaded; \
+@@ -1564,6 +1574,7 @@
+         if (__a64_mwr_bsrc != KPROG_ARM64_MEM_BASE_SRC_SP_REGISTER) { \
+             void *__a64_mwr_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mwr_pointer, (BASE)); \
+             __a64_mwr_base = (__s64)(long)__a64_mwr_pointer; }\
++            ARM64_SIM_L_STACK_BASE_AT_USE(__a64_mwr_base); \
+ 			ARM64_SIM_L_STACK_WRITE_TAG(__a64_mwr_base + __a64_mwr_off,\
+ 						    (WIDTH), (VALUE), (TAG));\
+ 		} else {                                                   \
