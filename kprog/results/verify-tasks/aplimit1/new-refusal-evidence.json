@@ -1,0 +1,37 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-LZV15h": {
+    "B": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+    "context": "/workspaces/kprog-raw/aplimit1/contexts/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.json",
+    "source_commit": "744c416db4804c725155c5ecae719a9f1af564fd",
+    "log": "/workspaces/kprog-raw/aplimit1/results/aplimit1-001/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.log.gz",
+    "first_refusal": "invalid access to map value, value_size=200 off=4146 size=1",
+    "B_instruction": "5183: (71) r3 = *(u8 *)(r3 +0)",
+    "instruction_context": [
+      "5165: (79) r7 = *(u64 *)(r10 -200)    ; R7=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-200=map_value(map=task_info_map,ks=4,vs=200)",
+      "5166: (07) r7 += 52                   ; R7=map_value(map=task_info_map,ks=4,vs=200,off=52)",
+      "5167: (65) if r7 s> 0xffffffff goto pc+28     ; R7=map_value(map=task_info_map,ks=4,vs=200,off=52)",
+      "5168: (bf) r8 = r10                   ; R8=fp0 R10=fp0",
+      "5169: (07) r8 += -184                 ; R8=fp-184",
+      "5170: (bf) r1 = r8                    ; R1=fp-184 R8=fp-184",
+      "5171: (b4) w2 = 0                     ; R2=0",
+      "5172: (b4) w3 = 4095                  ; R3=4095",
+      "5173: (85) call bpf_iter_num_new#69614        ; R0=scalar() fp-184=iter_num(ref_id=46480,state=active,depth=0) refs=46480",
+      "5174: (bf) r1 = r8                    ; R1=fp-184 R8=fp-184 refs=46480",
+      "5175: (85) call bpf_iter_num_next#69615 5176: R0=rdonly_mem(id=46481,ref_obj_id=46480,sz=4) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R7=map_value(map=task_info_map,ks=4,vs=200,off=52) R8=fp-184 R9=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R10=fp0 fp-8=0 fp-16=0 fp-24=6 fp-32=1 fp-40=6 fp-48=0 fp-56=12 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=0 fp-112=0 fp-120=0 fp-128=11 fp-136=0 fp-144=10 fp-152=11 fp-160=11 fp-168=11 fp-176=0xbbbbbb fp-184=iter_num(ref_id=46480,state=active,depth=1) fp-192=map_value(map=event_data_map,ks=4,vs=32536) fp-200=map_value(map=task_info_map,ks=4,vs=200) fp-208=map_value(map=event_data_map,ks=4,vs=32536,off=28672) fp-216=ctx() fp-224=scalar() fp-232=mmmm0 fp-240=map_value(map=config_map,ks=4,vs=272) fp-248=scalar(smin=-2272,smax=0x7ffffffffffff71f) fp-256=0 fp-264=scalar(smin=-104,smax=0x7fffffffffffff97) fp-272=????1 fp-280=0 fp-288=0 fp-296=mmmm6 fp-304=map_value(map=bufs,ks=4,vs=32768) fp-312=scalar(smin=-640,smax=0x7ffffffffffffd7f) fp-320=0 fp-328=mmmm0 fp-336=????0 fp-344=????1 fp-352=map_value(map=bufs,ks=4,vs=32768) fp-360=map_value(map=bufs,ks=4,vs=32768,off=16383) fp-368=1 fp-384=scalar(smin=smin32=-24,smax=smax32=-1,umin=0xffffffffffffffe8,umin32=0xffffffe8,var_off=(0xffffffffffffffe0; 0x1f)) refs=46480",
+      "5176: (15) if r0 == 0x0 goto pc+58    ; R0=rdonly_mem(id=46481,ref_obj_id=46480,sz=4) refs=46480",
+      "5177: (61) r2 = *(u32 *)(r0 +0)       ; R0=rdonly_mem(id=46481,ref_obj_id=46480,sz=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=46480",
+      "5178: (26) if w2 > 0xffe goto pc+56   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=46480",
+      "5179: (bf) r1 = r6                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) refs=46480",
+      "5180: (0f) r1 += r2                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=31993,var_off=(0x0; 0x7fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=46480",
+      "5181: (bf) r3 = r7                    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=52) R7=map_value(map=task_info_map,ks=4,vs=200,off=52) refs=46480",
+      "5182: (0f) r3 += r2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R3=map_value(map=task_info_map,ks=4,vs=200,off=52,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=46480",
+      "5183: (71) r3 = *(u8 *)(r3 +0)",
+      "invalid access to map value, value_size=200 off=4146 size=1",
+      "R3 max value is outside of the allowed memory range",
+      "verification time 831541 usec",
+      "stack depth 384+0",
+      "processed 519295 insns (limit 16777216) max_states_per_insn 21 total_states 37715 peak_states 6072 mark_read 0"
+    ],
+    "source_cause": "not isolated; preserve this interval refusal"
+  }
+}
