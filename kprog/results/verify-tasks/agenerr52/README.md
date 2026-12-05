@@ -1,0 +1,15 @@
+# Tracee fixed-slot tag candidate verdict
+
+Request `arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz` at candidate `b0039036233281508ee561bdf2b1b2325e840e4f` was refused at B21268 after 16,777,217 processed instructions (limit 16,777,216). Stack depth was 272 bytes; max states per instruction 107, total states 1,410,577, peak states 13,181. The source and verification code both came from this candidate commit.
+
+The preceding pipeline completed generation (exit 0), executable comparison (`different: rel .relkprobe/trusted sec kprobe/trusted`), reservation (claim exit 1, reserved by that call), one changed-B load, and durable verdict insertion. Its indexed key is `5cb53915e1a2d3f6330a882fb4a70916373bead38d9367ad266acf3e55931dff`. This task read those outputs and performed zero generations and zero loads. The indexed refusal stays with this B and commit.
+
+BTF line records identify B21265 as P0x3b44 (`lsr x8,x8,#32`), B21266 as P0x3b48 (`add w8,w8,#1`), and B21267 as P0x3b4c (`and w13,w8,#0xfff`). Each embedded operation exactly matches its line in the retained generated source. B21268 reloads the operand at fp-176 before B21270's unsigned comparison, corresponding to the following P0x3b50/P0x3b54 subtract-and-branch bound test. The measured refusal is the processing limit at that location; it does not establish whether every path preserves the saved-return tag. `instruction-evidence.txt` retains the short checker and P instruction windows; `summary.json` retains the source-line mapping.
+
+Tracee named cohort: before 2/3 accepted; after 2/3 accepted. Requests post-BYpc61 and post-JKA8lH retain their earlier acceptances with zero regeneration and zero reload. Request post-xKDiTz at c79dc26f12 retains its earlier refusal; B at b003903623 has its separate refusal. Application-wide counts remain the census's responsibility.
+
+Candidate b003903623 was saved with its prerequisite commits to `/workspaces/kprog-raw/worktrees-saved/kprog-agenerr51-20261205T210651Z` by the worktree drop operation. The worktree was removed. No production changes were landed. PID 221422 was absent on inspection; the prior server-stopped record states that the transfer server had already stopped. Generation PID 221423 and collector PID 221424 were also absent. No background jobs remain for this task.
+
+Raw pipeline outputs: `/workspaces/kprog-raw/agenerr51/{generate.done,records.json,collect.done,collect.log}`. Checker log: `/workspaces/kprog-raw/agenerr51/results/agenerr51-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz`. Candidate object: `/workspaces/kprog-raw/agenerr51/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o`.
+
+Exact next step: restore the saved candidate in a fresh task worktree and use the permitted once-per-B processing-limit state diagnostic for this indexed B, without another ordinary verdict load. Attribute state growth around P0x3b44–P0x3b54 and its preceding paths, then make a faithful lowering change for the measured cause. The landing blocker is the candidate's recorded processing-limit refusal.

@@ -1,0 +1,29 @@
+21265: (77) r9 >>= 32                 ; R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21266: (04) w9 += 1                   ; R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21267: (57) r9 &= 4095                ; R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+21268: (79) r1 = *(u64 *)(r10 -176)
+BPF program is too large. Processed 16777217 insn
+stack depth 272
+processed 16777217 insns (limit 16777216) max_states_per_insn 107 total_states 1410577 peak_states 13181 mark_read 0
+
+P instruction window:
+    3b44:      	lsr	x8, x8, #32
+    3b48:      	add	w8, w8, #0x1
+    3b4c:      	and	w13, w8, #0xfff
+    3b50:      	subs	w8, w22, w13
+    3b54:      	b.lo	0x4cfc <trace_ret_vfs_writev_tail+0x4cfc>
+    3b58:      	cbz	w13, 0x4c74 <trace_ret_vfs_writev_tail+0x4c74>
+
+Retained B object instruction window:
+
+/workspaces/kprog-raw/agenerr51/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000029888 <LBB_END0_5278>:
+   21265:	77 09 00 00 20 00 00 00	r9 >>= 0x20
+   21266:	04 09 00 00 01 00 00 00	w9 += 0x1
+   21267:	57 09 00 00 ff 0f 00 00	r9 &= 0xfff
+   21268:	79 a1 50 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0xb0)
+   21269:	7b 9a f8 fe 00 00 00 00	*(u64 *)(r10 - 0x108) = r9
+   21270:	ae 91 a4 02 00 00 00 00	if w1 < w9 goto +0x2a4 <LBB_END0_5432>

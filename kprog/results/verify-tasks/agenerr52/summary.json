@@ -1,0 +1,69 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "post": "post-xKDiTz",
+  "app": "tracee",
+  "source_commit": "b0039036233281508ee561bdf2b1b2325e840e4f",
+  "verify_commit": "b0039036233281508ee561bdf2b1b2325e840e4f",
+  "B": "/workspaces/kprog-raw/agenerr51/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "15ff59c78cd46d83d56e0474ee6b3de64c0ee75a25872ac5238ef0aa6f17b83e",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+  "previous_B": "/workspaces/kprog-raw/agenerr49/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/agenerr51/results/agenerr51-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "mode": "one-changed-B-load",
+  "task": "agenerr52",
+  "generation_exit": 0,
+  "collector_status": "complete",
+  "indexed_verdict": "refused",
+  "index_key": "5cb53915e1a2d3f6330a882fb4a70916373bead38d9367ad266acf3e55931dff",
+  "indexed_at": "2026-12-05T21:03:23.732788+00:00",
+  "indexed_task": "agenerr51",
+  "first_refusal_instruction": 21268,
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "stack_bytes": 272,
+  "max_states_per_insn": 107,
+  "total_states": 1410577,
+  "peak_states": 13181,
+  "named_cohort_counts": {
+    "tracee": {
+      "before_accepted": 2,
+      "before_total": 3,
+      "after_accepted": 2,
+      "after_total": 3
+    }
+  },
+  "retained_accepted": [
+    "post-BYpc61",
+    "post-JKA8lH"
+  ],
+  "new_generations": 0,
+  "new_loads": 0,
+  "source_mapping": [
+    {
+      "B_instruction": 21265,
+      "source_line": 48078,
+      "native_instruction": "/* 0x3b44: lsr x8, x8, #32 */",
+      "lowered_operation": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_SHIFT_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_SHIFT(ARM64_SHIFT_LSR), 32ULL);"
+    },
+    {
+      "B_instruction": 21266,
+      "source_line": 48089,
+      "native_instruction": "/* 0x3b48: add w8, w8, #0x1 */",
+      "lowered_operation": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);"
+    },
+    {
+      "B_instruction": 21267,
+      "source_line": 48100,
+      "native_instruction": "/* 0x3b4c: and w13, w8, #0xfff */",
+      "lowered_operation": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X13, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 4095ULL);"
+    }
+  ],
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr51-20261205T210651Z",
+  "worktree_removed": true,
+  "server_pid": 221422,
+  "server_process": "absent; no signal sent",
+  "background_jobs": []
+}
