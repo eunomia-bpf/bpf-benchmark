@@ -78,7 +78,7 @@ theorem execute (i : Fin 31) (b cb vb tb kb : CC.Block)
       (CC.Integers.Ptrofs.repr (8 * (i.val : CC.Z))))) = some (.Vptr kb ko))
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong value))
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 138
+    InternalRun Arm64ProgramEntryLinked.ge 139
       (.State Arm64Nop.handler Operands.rhs k e le m)
       (.State Arm64Nop.handler RhsCall.flags k e
         (temps le (Arm64Modified.Modifier.result value narrow)) m) := by
