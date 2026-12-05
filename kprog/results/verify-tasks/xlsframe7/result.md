@@ -1,0 +1,3 @@
+Task xlsframe7 initial receipt, 2026-12-05. Tracee named cohort post-LSEu4v: 0 accepted / 1 refused before and after candidate ded916b761. The retained first load is refused at B273877 after 16,777,217 processed instructions, reported stack depth 496. Raw verdict: /workspaces/kprog-raw/xlsframe6/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz. Index add succeeded. Zero reloads this session. Application-wide counts are maintained by the coordinator census.
+
+Next step: apply the numeric byte-copy helper change 2c9a210a7b in /var/tmp/kprog-worktrees/kprog-xlsframe6, check combined rounded call-chain frames, generate post-LSEu4v once, compare with the retained B, and claim and load only a changed unindexed B.
