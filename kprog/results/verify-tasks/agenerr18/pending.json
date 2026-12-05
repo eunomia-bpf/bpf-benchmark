@@ -1,6 +1,6 @@
 {
-  "source_commit": "8d906de80c56c31998b1e6666bd2f27ffcc734de",
-  "verify_commit": "8d906de80c56c31998b1e6666bd2f27ffcc734de",
+  "source_commit": "d70b74d0c5a3d71cc31500aadb4acc8232fe751f",
+  "verify_commit": "d70b74d0c5a3d71cc31500aadb4acc8232fe751f",
   "preparation_commit": "174905664a",
   "before": {
     "Tracee": {
@@ -8,24 +8,28 @@
       "refused": 3
     }
   },
-  "after": {
-    "Tracee": {
-      "accepted": 0,
-      "refused": 0,
-      "pending": 3
-    }
-  },
   "workspace_pids": {
-    "generate": "762704",
-    "server": "763219",
-    "pipeline": "763856"
+    "generate": "767695",
+    "server": "767696",
+    "pipeline": "767697"
   },
   "spark_pids": {
-    "spark1": 1609674,
-    "spark2": 1419790
+    "spark1": 1610582,
+    "spark2": 1420532
   },
-  "expected_finish_utc": "2026-12-05T11:20:00Z (estimate; compiler and checker duration varies)",
+  "expected_finish_utc": "2026-12-05T11:25:00Z (estimate; compiler and checker duration varies)",
   "worktree": "/var/tmp/kprog-worktrees/kprog-agenerr18",
   "worktree_deadline_utc": "2026-12-05T13:57:56Z",
-  "raw": "/workspaces/kprog-raw/agenerr18"
+  "raw": "/workspaces/kprog-raw/agenerr18/round2",
+  "after_round1": {
+    "Tracee": {
+      "accepted": 0,
+      "refused": 3
+    }
+  },
+  "round2": {
+    "Tracee": {
+      "pending": 3
+    }
+  }
 }
