@@ -1,0 +1,107 @@
+{
+  "changes": [
+    {
+      "slot": 314,
+      "root": 243,
+      "offset": 172,
+      "bits": 64,
+      "store": {
+        "block": 188109,
+        "index": 5
+      },
+      "reloads": 10
+    },
+    {
+      "slot": 319,
+      "root": 243,
+      "offset": 172,
+      "bits": 64,
+      "store": {
+        "block": 192823,
+        "index": 13
+      },
+      "reloads": 4
+    },
+    {
+      "slot": 319,
+      "root": 243,
+      "offset": 172,
+      "bits": 64,
+      "store": {
+        "block": 195015,
+        "index": 13
+      },
+      "reloads": 4
+    }
+  ],
+  "normalizations": [
+    {
+      "document": 1,
+      "slots": [
+        314,
+        319
+      ]
+    }
+  ],
+  "packing": [
+    {
+      "document": 1,
+      "low": 314,
+      "high": 319,
+      "changes": [
+        {
+          "block": 190472,
+          "original": "STW32 killed $w8, %stack.319, 0",
+          "scratch": [
+            0,
+            6
+          ]
+        },
+        {
+          "block": 190574,
+          "original": "$w8 = LDW32 %stack.319, 0"
+        },
+        {
+          "block": 192853,
+          "original": "STW32 killed $w5, %stack.314, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 192854,
+          "original": "STW32 killed $w5, %stack.314, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 192931,
+          "original": "$w1 = LDW32 %stack.314, 0"
+        },
+        {
+          "block": 195045,
+          "original": "STW32 killed $w5, %stack.314, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 195046,
+          "original": "STW32 killed $w5, %stack.314, 0",
+          "scratch": [
+            0,
+            2
+          ]
+        },
+        {
+          "block": 195123,
+          "original": "$w1 = LDW32 %stack.314, 0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "314": [
+    {
+      "store": {
+        "block": 188109,
+        "index": 5,
+        "instruction": "STD $r5, %stack.314, 0"
+      },
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 4,
+          "instruction": "$r5 = ADD_ri killed $r5, 172",
+          "context": [
+            "successors: %bb.188110(0x40000000), %bb.188111(0x40000000)",
+            "liveins: $r1, $w2",
+            "",
+            "$r5 = LDD %stack.243, 0",
+            "$r5 = ADD_ri killed $r5, 172",
+            "STD $r5, %stack.314, 0",
+            "$r5 = SRA_ri killed $r5, 3",
+            "$w3 = MOV_ri_32 1"
+          ]
+        }
+      ]
+    }
+  ],
+  "319": [
+    {
+      "store": {
+        "block": 192823,
+        "index": 13,
+        "instruction": "STD $r9, %stack.319, 0"
+      },
+      "definitions": [
+        {
+          "block": 192823,
+          "index": 12,
+          "instruction": "$r9 = ADD_ri killed $r9, 172",
+          "context": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2",
+            "STD killed $r0, %stack.306, 0",
+            "$r9 = LDD %stack.243, 0",
+            "$r9 = ADD_ri killed $r9, 172",
+            "STD $r9, %stack.319, 0",
+            "$r9 = SRA_ri killed $r9, 3",
+            "$w1 = MOV_ri_32 1"
+          ]
+        }
+      ]
+    },
+    {
+      "store": {
+        "block": 195015,
+        "index": 13,
+        "instruction": "STD $r9, %stack.319, 0"
+      },
+      "definitions": [
+        {
+          "block": 195015,
+          "index": 12,
+          "instruction": "$r9 = ADD_ri killed $r9, 172",
+          "context": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2",
+            "STD killed $r0, %stack.306, 0",
+            "$r9 = LDD %stack.243, 0",
+            "$r9 = ADD_ri killed $r9, 172",
+            "STD $r9, %stack.319, 0",
+            "$r9 = SRA_ri killed $r9, 3",
+            "$w1 = MOV_ri_32 1"
+          ]
+        }
+      ]
+    }
+  ]
+}
