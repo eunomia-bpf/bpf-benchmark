@@ -1,0 +1,11 @@
+Select the current exported Cilium LINK source part
+
+Locate the original LINK label and inline writer in generated statement
+part 9480. The refreshed export placed that label after part 9478.
+The kernel checks the unchanged site_source equality against the actual
+procedure body.
+
+Design: "The simulator and formal contracts cover workload-derived instruction subsets, not a full x86-64 or AArch64 ISA proof."
+
+Validation: Arm64CiliumCallerLinkSite focused Lake build passed (215 jobs).
+Proof migration only; no runtime change and no new admissions.

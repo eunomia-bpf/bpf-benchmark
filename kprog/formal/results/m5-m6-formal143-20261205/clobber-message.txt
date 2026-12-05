@@ -1,0 +1,10 @@
+Mark exported clobber proof definitions noncomputable
+
+Retain the current exported temporary identifiers and continuation in the
+clobber release proof. The prepared and advanced invariants and tag
+continuation depend on noncomputable exported declarations.
+
+Design: "The simulator and formal contracts cover workload-derived instruction subsets, not a full x86-64 or AArch64 ISA proof."
+
+Validation: Arm64ClobberReleaseComplete focused Lake build passed.
+Proof annotations only; no runtime change and no new admissions.
