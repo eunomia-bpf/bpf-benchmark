@@ -1,0 +1,605 @@
+{
+  "B17320-17345": [
+    {
+      "B": 17323,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 4ULL);",
+      "P": [
+        "0x3268"
+      ]
+    },
+    {
+      "B": 17327,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X2, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 1ULL);",
+      "P": [
+        "0x3278"
+      ]
+    },
+    {
+      "B": 17333,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": [
+        "0x3288"
+      ]
+    },
+    {
+      "B": 17337,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X13, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": [
+        "0x3290"
+      ]
+    },
+    {
+      "B": 17341,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);",
+      "P": [
+        "0x328c"
+      ]
+    },
+    {
+      "B": 17343,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X12, ARM64_X11, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+      "P": [
+        "0x3284"
+      ]
+    },
+    {
+      "B": 17344,
+      "source": "ARM64_SIM_A64_JCC(ARM64_COND_NE, 0x3298, 0x327c, arm64_l_327c);",
+      "P": []
+    }
+  ],
+  "B17920-17971": [
+    {
+      "B": 17920,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 251ULL);",
+      "P": [
+        "0x3af0"
+      ]
+    },
+    {
+      "B": 17921,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X11, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 65535ULL);",
+      "P": [
+        "0x3af4"
+      ]
+    },
+    {
+      "B": 17925,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 1ULL);",
+      "P": [
+        "0x3ae0"
+      ]
+    },
+    {
+      "B": 17928,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X11, ARM64_X11, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 5ULL);",
+      "P": [
+        "0x3b14"
+      ]
+    },
+    {
+      "B": 17929,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X13, ARM64_X12, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      "P": [
+        "0x3b1c"
+      ]
+    },
+    {
+      "B": 17932,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 1ULL);",
+      "P": [
+        "0x3b28"
+      ]
+    },
+    {
+      "B": 17933,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ANDS_IMM, ARM64_X13, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 255ULL);",
+      "P": [
+        "0x3b2c"
+      ]
+    },
+    {
+      "B": 17937,
+      "source": "ARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x3b30, 0x3b74, arm64_l_3b74);",
+      "P": []
+    },
+    {
+      "B": 17939,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X11, ARM64_X11, ARM64_X13, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      "P": [
+        "0x3b34"
+      ]
+    },
+    {
+      "B": 17942,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X11, ARM64_X11, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 1ULL);",
+      "P": [
+        "0x3b40",
+        "0x3b54"
+      ]
+    },
+    {
+      "B": 17945,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X10, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "P": [
+        "0x3b50"
+      ]
+    },
+    {
+      "B": 17946,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X9, ARM64_X13, ARM64_X12, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X12, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": [
+        "0x3b58"
+      ]
+    },
+    {
+      "B": 17949,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X11, ARM64_X11, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 1ULL);",
+      "P": [
+        "0x3b40",
+        "0x3b54"
+      ]
+    },
+    {
+      "B": 17950,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X12, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+      "P": [
+        "0x3b5c"
+      ]
+    },
+    {
+      "B": 17952,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);",
+      "P": [
+        "0x3b6c",
+        "0x3b78"
+      ]
+    },
+    {
+      "B": 17964,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X10, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "P": [
+        "0x3b50"
+      ]
+    },
+    {
+      "B": 17969,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 56ULL);",
+      "P": [
+        "0x3220",
+        "0x3488"
+      ]
+    }
+  ],
+  "P3a": [
+    {
+      "P": "0x3af0",
+      "op": "sub",
+      "args": [
+        "w8",
+        "w8",
+        "#0xfb"
+      ]
+    },
+    {
+      "P": "0x3af4",
+      "op": "and",
+      "args": [
+        "w11",
+        "w8",
+        "#0xffff"
+      ]
+    },
+    {
+      "P": "0x3af8",
+      "op": "mov",
+      "args": [
+        "w8",
+        "#0x7c00"
+      ]
+    },
+    {
+      "P": "0x3afc",
+      "op": "cmp",
+      "args": [
+        "w11",
+        "w8"
+      ]
+    },
+    {
+      "P": "0x3b00",
+      "op": "b.hi",
+      "args": [
+        "0x34a0 <vfs_writev_magic_return+0x34a0>"
+      ]
+    },
+    {
+      "P": "0x3b04",
+      "op": "mov",
+      "args": [
+        "w13",
+        "#0xff"
+      ]
+    },
+    {
+      "P": "0x3b08",
+      "op": "b",
+      "args": [
+        "0x3b34 <vfs_writev_magic_return+0x3b34>"
+      ]
+    },
+    {
+      "P": "0x3b0c",
+      "op": "mov",
+      "args": [
+        "x8",
+        "xzr"
+      ]
+    },
+    {
+      "P": "0x3b10",
+      "op": "cbz",
+      "args": [
+        "w12",
+        "0x34d4 <vfs_writev_magic_return+0x34d4>"
+      ]
+    },
+    {
+      "P": "0x3b14",
+      "op": "add",
+      "args": [
+        "w11",
+        "w11",
+        "#0x5"
+      ]
+    },
+    {
+      "P": "0x3b18",
+      "op": "mov",
+      "args": [
+        "w14",
+        "#0x7d00"
+      ]
+    },
+    {
+      "P": "0x3b1c",
+      "op": "add",
+      "args": [
+        "w13",
+        "w12",
+        "w11"
+      ]
+    },
+    {
+      "P": "0x3b20",
+      "op": "cmp",
+      "args": [
+        "w13",
+        "w14"
+      ]
+    },
+    {
+      "P": "0x3b24",
+      "op": "b.hi",
+      "args": [
+        "0x34d4 <vfs_writev_magic_return+0x34d4>"
+      ]
+    },
+    {
+      "P": "0x3b28",
+      "op": "sub",
+      "args": [
+        "w8",
+        "w12",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3b2c",
+      "op": "ands",
+      "args": [
+        "w13",
+        "w8",
+        "#0xff"
+      ]
+    },
+    {
+      "P": "0x3b30",
+      "op": "b.eq",
+      "args": [
+        "0x3b74 <vfs_writev_magic_return+0x3b74>"
+      ]
+    },
+    {
+      "P": "0x3b34",
+      "op": "add",
+      "args": [
+        "w11",
+        "w11",
+        "w13"
+      ]
+    },
+    {
+      "P": "0x3b38",
+      "op": "mov",
+      "args": [
+        "x12",
+        "xzr"
+      ]
+    },
+    {
+      "P": "0x3b3c",
+      "op": "mov",
+      "args": [
+        "w8",
+        "w13"
+      ]
+    },
+    {
+      "P": "0x3b40",
+      "op": "sub",
+      "args": [
+        "w11",
+        "w11",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3b44",
+      "op": "lsr",
+      "args": [
+        "w13",
+        "w11",
+        "#8"
+      ]
+    },
+    {
+      "P": "0x3b48",
+      "op": "cmp",
+      "args": [
+        "w13",
+        "#0x7c"
+      ]
+    },
+    {
+      "P": "0x3b4c",
+      "op": "b.hi",
+      "args": [
+        "0x34a0 <vfs_writev_magic_return+0x34a0>"
+      ]
+    },
+    {
+      "P": "0x3b50",
+      "op": "ldrb",
+      "args": [
+        "w13",
+        "[x10, w11, uxtw]"
+      ]
+    },
+    {
+      "P": "0x3b54",
+      "op": "sub",
+      "args": [
+        "w11",
+        "w11",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3b58",
+      "op": "strb",
+      "args": [
+        "w13",
+        "[x9, x12]"
+      ]
+    },
+    {
+      "P": "0x3b5c",
+      "op": "add",
+      "args": [
+        "x12",
+        "x12",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3b60",
+      "op": "cmp",
+      "args": [
+        "x8",
+        "x12"
+      ]
+    },
+    {
+      "P": "0x3b64",
+      "op": "b.ne",
+      "args": [
+        "0x3b44 <vfs_writev_magic_return+0x3b44>"
+      ]
+    },
+    {
+      "P": "0x3b68",
+      "op": "mov",
+      "args": [
+        "x28",
+        "x19"
+      ]
+    },
+    {
+      "P": "0x3b6c",
+      "op": "str",
+      "args": [
+        "x21",
+        "[sp, #0x60]"
+      ]
+    },
+    {
+      "P": "0x3b70",
+      "op": "b",
+      "args": [
+        "0x3b80 <vfs_writev_magic_return+0x3b80>"
+      ]
+    },
+    {
+      "P": "0x3b74",
+      "op": "mov",
+      "args": [
+        "x28",
+        "x19"
+      ]
+    },
+    {
+      "P": "0x3b78",
+      "op": "str",
+      "args": [
+        "x21",
+        "[sp, #0x60]"
+      ]
+    },
+    {
+      "P": "0x3b7c",
+      "op": "mov",
+      "args": [
+        "w8",
+        "wzr"
+      ]
+    },
+    {
+      "P": "0x3b80",
+      "op": "strb",
+      "args": [
+        "wzr",
+        "[x9, w8, uxtw]"
+      ]
+    },
+    {
+      "P": "0x3b84",
+      "op": "lsl",
+      "args": [
+        "w8",
+        "w8",
+        "#3"
+      ]
+    },
+    {
+      "P": "0x3b88",
+      "op": "mov",
+      "args": [
+        "x19",
+        "x0"
+      ]
+    },
+    {
+      "P": "0x3b8c",
+      "op": "add",
+      "args": [
+        "x1",
+        "sp",
+        "#0xe8"
+      ]
+    },
+    {
+      "P": "0x3b90",
+      "op": "add",
+      "args": [
+        "w8",
+        "w8",
+        "#0x8"
+      ]
+    },
+    {
+      "P": "0x3b94",
+      "op": "str",
+      "args": [
+        "w8",
+        "[x0]"
+      ]
+    },
+    {
+      "P": "0x3b98",
+      "op": "strh",
+      "args": [
+        "w25",
+        "[sp, #0xe8]"
+      ]
+    },
+    {
+      "P": "0x3b9c",
+      "op": "strh",
+      "args": [
+        "wzr",
+        "[sp, #0xea]"
+      ]
+    },
+    {
+      "P": "0x3ba0",
+      "op": "str",
+      "args": [
+        "w24",
+        "[sp, #0xec]"
+      ]
+    },
+    {
+      "P": "0x3ba4",
+      "op": "adrp",
+      "args": [
+        "x0",
+        "0x3000 <vfs_writev_magic_return+0x3000>"
+      ]
+    },
+    {
+      "P": "0x3ba8",
+      "op": "ldr",
+      "args": [
+        "x21",
+        "[x20, #0x7e08]"
+      ]
+    },
+    {
+      "P": "0x3bac",
+      "op": "ldr",
+      "args": [
+        "x0",
+        "[x0]"
+      ]
+    },
+    {
+      "P": "0x3bb0",
+      "op": "bl",
+      "args": [
+        "0x3bb0 <vfs_writev_magic_return+0x3bb0>"
+      ]
+    },
+    {
+      "P": "0x3bb4",
+      "op": "cbz",
+      "args": [
+        "x0",
+        "0x3bd0 <vfs_writev_magic_return+0x3bd0>"
+      ]
+    },
+    {
+      "P": "0x3bb8",
+      "op": "mov",
+      "args": [
+        "x1",
+        "x19"
+      ]
+    },
+    {
+      "P": "0x3bbc",
+      "op": "bl",
+      "args": [
+        "0x3bbc <vfs_writev_magic_return+0x3bbc>"
+      ]
+    },
+    {
+      "P": "0x3bc0",
+      "op": "cbz",
+      "args": [
+        "x0",
+        "0x3bd0 <vfs_writev_magic_return+0x3bd0>"
+      ]
+    }
+  ]
+}
