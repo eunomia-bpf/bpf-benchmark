@@ -1,0 +1,697 @@
+{
+  "request": "post-xKDiTz",
+  "application": "tracee",
+  "architecture": "arm64",
+  "current_master": "379b6a67e6b6161d81c8b435eada0a8999106c53",
+  "retained_source_commit": "be46032e7401422cca9191fed09a53e72b95a186",
+  "landed_source_commit": "5393b3f0ca87a4eaea4f085f4f156caa49e936e1",
+  "retained_source_gzip": "/workspaces/kprog-raw/agenerr42/post-xKDiTz.c.gz",
+  "source_gzip_sha256": "dedf5816138801c1165cb16e5012b3e2269bb05e07c051307170e1609701881e",
+  "instructions": {
+    "0x3a68": "tbnz w8, #2, 3a78 <trace_ret_vfs_writev_tail+0x3a78>",
+    "0x3a6c": "tbnz w8, #1, 3a8c <trace_ret_vfs_writev_tail+0x3a8c>",
+    "0x3a70": "tbz w8, #0, 3544 <trace_ret_vfs_writev_tail+0x3544>",
+    "0x3a74": "b 3aa0 <trace_ret_vfs_writev_tail+0x3aa0>",
+    "0x3a78": "add x11, sp, #0x50",
+    "0x3a7c": "ldr w10, [x2, w9, uxtw]",
+    "0x3a80": "str w10, [x11, w9, uxtw]",
+    "0x3a84": "orr w9, w9, #0x4",
+    "0x3a88": "tbz w8, #1, 3a70 <trace_ret_vfs_writev_tail+0x3a70>",
+    "0x3a8c": "add x11, sp, #0x50",
+    "0x3a90": "ldrh w10, [x2, w9, uxtw]",
+    "0x3a94": "strh w10, [x11, w9, uxtw]",
+    "0x3a98": "add w9, w9, #0x2",
+    "0x3a9c": "tbz w8, #0, 3544 <trace_ret_vfs_writev_tail+0x3544>",
+    "0x3aa0": "add x10, sp, #0x50",
+    "0x3aa4": "ldrb w8, [x2, w9, uxtw]",
+    "0x3aa8": "strb w8, [x10, w9, uxtw]",
+    "0x3aac": "b 3544 <trace_ret_vfs_writev_tail+0x3544>"
+  },
+  "edges": {
+    "0x3a68": [
+      "0x3a6c",
+      "0x3a78"
+    ],
+    "0x3a6c": [
+      "0x3a70",
+      "0x3a8c"
+    ],
+    "0x3a70": [
+      "0x3a74",
+      "0x3544"
+    ],
+    "0x3a74": [
+      "0x3aa0"
+    ],
+    "0x3a78": [
+      "0x3a7c"
+    ],
+    "0x3a7c": [
+      "0x3a80"
+    ],
+    "0x3a80": [
+      "0x3a84"
+    ],
+    "0x3a84": [
+      "0x3a88"
+    ],
+    "0x3a88": [
+      "0x3a8c",
+      "0x3a70"
+    ],
+    "0x3a8c": [
+      "0x3a90"
+    ],
+    "0x3a90": [
+      "0x3a94"
+    ],
+    "0x3a94": [
+      "0x3a98"
+    ],
+    "0x3a98": [
+      "0x3a9c"
+    ],
+    "0x3a9c": [
+      "0x3aa0",
+      "0x3544"
+    ],
+    "0x3aa0": [
+      "0x3aa4"
+    ],
+    "0x3aa4": [
+      "0x3aa8"
+    ],
+    "0x3aa8": [
+      "0x3aac"
+    ],
+    "0x3aac": [
+      "0x3544"
+    ]
+  },
+  "cycles": 0,
+  "entry_index_definitions": {
+    "0x34d0": "mov w9, wzr",
+    "0x35c8": "mov w9, #0x8",
+    "0x3710": "mov w9, #0x10",
+    "0x3828": "mov w9, #0x18",
+    "0x3a64": "mov w9, #0x20"
+  },
+  "tail_paths": [
+    {
+      "entry_index": 0,
+      "tail_bits": 0,
+      "stores": [],
+      "exit_index": 0
+    },
+    {
+      "entry_index": 0,
+      "tail_bits": 1,
+      "stores": [
+        {
+          "width": 1,
+          "index": 0
+        }
+      ],
+      "exit_index": 0
+    },
+    {
+      "entry_index": 0,
+      "tail_bits": 2,
+      "stores": [
+        {
+          "width": 2,
+          "index": 0
+        }
+      ],
+      "exit_index": 2
+    },
+    {
+      "entry_index": 0,
+      "tail_bits": 3,
+      "stores": [
+        {
+          "width": 2,
+          "index": 0
+        },
+        {
+          "width": 1,
+          "index": 2
+        }
+      ],
+      "exit_index": 2
+    },
+    {
+      "entry_index": 0,
+      "tail_bits": 4,
+      "stores": [
+        {
+          "width": 4,
+          "index": 0
+        }
+      ],
+      "exit_index": 4
+    },
+    {
+      "entry_index": 0,
+      "tail_bits": 5,
+      "stores": [
+        {
+          "width": 4,
+          "index": 0
+        },
+        {
+          "width": 1,
+          "index": 4
+        }
+      ],
+      "exit_index": 4
+    },
+    {
+      "entry_index": 0,
+      "tail_bits": 6,
+      "stores": [
+        {
+          "width": 4,
+          "index": 0
+        },
+        {
+          "width": 2,
+          "index": 4
+        }
+      ],
+      "exit_index": 6
+    },
+    {
+      "entry_index": 0,
+      "tail_bits": 7,
+      "stores": [
+        {
+          "width": 4,
+          "index": 0
+        },
+        {
+          "width": 2,
+          "index": 4
+        },
+        {
+          "width": 1,
+          "index": 6
+        }
+      ],
+      "exit_index": 6
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 0,
+      "stores": [],
+      "exit_index": 8
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 1,
+      "stores": [
+        {
+          "width": 1,
+          "index": 8
+        }
+      ],
+      "exit_index": 8
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 2,
+      "stores": [
+        {
+          "width": 2,
+          "index": 8
+        }
+      ],
+      "exit_index": 10
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 3,
+      "stores": [
+        {
+          "width": 2,
+          "index": 8
+        },
+        {
+          "width": 1,
+          "index": 10
+        }
+      ],
+      "exit_index": 10
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 4,
+      "stores": [
+        {
+          "width": 4,
+          "index": 8
+        }
+      ],
+      "exit_index": 12
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 5,
+      "stores": [
+        {
+          "width": 4,
+          "index": 8
+        },
+        {
+          "width": 1,
+          "index": 12
+        }
+      ],
+      "exit_index": 12
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 6,
+      "stores": [
+        {
+          "width": 4,
+          "index": 8
+        },
+        {
+          "width": 2,
+          "index": 12
+        }
+      ],
+      "exit_index": 14
+    },
+    {
+      "entry_index": 8,
+      "tail_bits": 7,
+      "stores": [
+        {
+          "width": 4,
+          "index": 8
+        },
+        {
+          "width": 2,
+          "index": 12
+        },
+        {
+          "width": 1,
+          "index": 14
+        }
+      ],
+      "exit_index": 14
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 0,
+      "stores": [],
+      "exit_index": 16
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 1,
+      "stores": [
+        {
+          "width": 1,
+          "index": 16
+        }
+      ],
+      "exit_index": 16
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 2,
+      "stores": [
+        {
+          "width": 2,
+          "index": 16
+        }
+      ],
+      "exit_index": 18
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 3,
+      "stores": [
+        {
+          "width": 2,
+          "index": 16
+        },
+        {
+          "width": 1,
+          "index": 18
+        }
+      ],
+      "exit_index": 18
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 4,
+      "stores": [
+        {
+          "width": 4,
+          "index": 16
+        }
+      ],
+      "exit_index": 20
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 5,
+      "stores": [
+        {
+          "width": 4,
+          "index": 16
+        },
+        {
+          "width": 1,
+          "index": 20
+        }
+      ],
+      "exit_index": 20
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 6,
+      "stores": [
+        {
+          "width": 4,
+          "index": 16
+        },
+        {
+          "width": 2,
+          "index": 20
+        }
+      ],
+      "exit_index": 22
+    },
+    {
+      "entry_index": 16,
+      "tail_bits": 7,
+      "stores": [
+        {
+          "width": 4,
+          "index": 16
+        },
+        {
+          "width": 2,
+          "index": 20
+        },
+        {
+          "width": 1,
+          "index": 22
+        }
+      ],
+      "exit_index": 22
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 0,
+      "stores": [],
+      "exit_index": 24
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 1,
+      "stores": [
+        {
+          "width": 1,
+          "index": 24
+        }
+      ],
+      "exit_index": 24
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 2,
+      "stores": [
+        {
+          "width": 2,
+          "index": 24
+        }
+      ],
+      "exit_index": 26
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 3,
+      "stores": [
+        {
+          "width": 2,
+          "index": 24
+        },
+        {
+          "width": 1,
+          "index": 26
+        }
+      ],
+      "exit_index": 26
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 4,
+      "stores": [
+        {
+          "width": 4,
+          "index": 24
+        }
+      ],
+      "exit_index": 28
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 5,
+      "stores": [
+        {
+          "width": 4,
+          "index": 24
+        },
+        {
+          "width": 1,
+          "index": 28
+        }
+      ],
+      "exit_index": 28
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 6,
+      "stores": [
+        {
+          "width": 4,
+          "index": 24
+        },
+        {
+          "width": 2,
+          "index": 28
+        }
+      ],
+      "exit_index": 30
+    },
+    {
+      "entry_index": 24,
+      "tail_bits": 7,
+      "stores": [
+        {
+          "width": 4,
+          "index": 24
+        },
+        {
+          "width": 2,
+          "index": 28
+        },
+        {
+          "width": 1,
+          "index": 30
+        }
+      ],
+      "exit_index": 30
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 0,
+      "stores": [],
+      "exit_index": 32
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 1,
+      "stores": [
+        {
+          "width": 1,
+          "index": 32
+        }
+      ],
+      "exit_index": 32
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 2,
+      "stores": [
+        {
+          "width": 2,
+          "index": 32
+        }
+      ],
+      "exit_index": 34
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 3,
+      "stores": [
+        {
+          "width": 2,
+          "index": 32
+        },
+        {
+          "width": 1,
+          "index": 34
+        }
+      ],
+      "exit_index": 34
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 4,
+      "stores": [
+        {
+          "width": 4,
+          "index": 32
+        }
+      ],
+      "exit_index": 36
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 5,
+      "stores": [
+        {
+          "width": 4,
+          "index": 32
+        },
+        {
+          "width": 1,
+          "index": 36
+        }
+      ],
+      "exit_index": 36
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 6,
+      "stores": [
+        {
+          "width": 4,
+          "index": 32
+        },
+        {
+          "width": 2,
+          "index": 36
+        }
+      ],
+      "exit_index": 38
+    },
+    {
+      "entry_index": 32,
+      "tail_bits": 7,
+      "stores": [
+        {
+          "width": 4,
+          "index": 32
+        },
+        {
+          "width": 2,
+          "index": 36
+        },
+        {
+          "width": 1,
+          "index": 38
+        }
+      ],
+      "exit_index": 38
+    }
+  ],
+  "byte_store_offsets": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38
+  ],
+  "captured_byte_store_index_visits": {
+    "0": 104,
+    "2": 118,
+    "8": 112,
+    "10": 144,
+    "14": 104,
+    "12": 144,
+    "6": 106,
+    "4": 140,
+    "16": 104,
+    "18": 136,
+    "22": 100,
+    "20": 136,
+    "24": 68,
+    "26": 136,
+    "30": 100,
+    "28": 136,
+    "32": 100,
+    "34": 136,
+    "38": 100,
+    "36": 104
+  },
+  "captured_byte_store_visits": 2328,
+  "scope": "Finite local tail enumeration; entry index and tail bits combined independently to explain the captured index set. Whole-program reachability is not inferred.",
+  "named_cohort": {
+    "before": {
+      "accepted": 2,
+      "refused": 1
+    },
+    "after": {
+      "accepted": 2,
+      "refused": 1
+    }
+  },
+  "new_generations": 0,
+  "new_verdict_loads": 0,
+  "production_changes": 0,
+  "native_object": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-xKDiTz/generated/request.native.o",
+  "native_object_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+  "native_disassembly": {
+    "0x3a68": "mov\tx8, xzr",
+    "0x3a6c": "add\tx8, x8, #0x10",
+    "0x3a70": "tbz\tx8, #0x3f, 0x32d0 <sys_enter_submit+0x29e0>",
+    "0x3a74": "ldr\tx8, [x8]",
+    "0x3a78": "b\t0x32d0 <sys_enter_submit+0x29e0>",
+    "0x3a7c": "mov\tx25, x14",
+    "0x3a80": "mov\tw27, #0x7d8a            // =32138",
+    "0x3a84": "b\t0x1c08 <sys_enter_submit+0x1318>",
+    "0x3a88": "strb\twzr, [x8, x10]",
+    "0x3a8c": "cmp\tw13, #0x2",
+    "0x3a90": "b.lt\t0x3ab0 <sys_enter_submit+0x31c0>",
+    "0x3a94": "sub\tw8, w23, #0x1",
+    "0x3a98": "mov\tw9, #0x2f               // =47",
+    "0x3a9c": "mov\tx0, x24",
+    "0x3aa0": "sub\tw23, w23, w13",
+    "0x3aa4": "and\tx8, x8, #0x7fff",
+    "0x3aa8": "strb\tw9, [x24, x8]",
+    "0x3aac": "b\t0x32d4 <sys_enter_submit+0x29e4>"
+  }
+}

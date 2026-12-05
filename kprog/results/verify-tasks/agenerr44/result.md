@@ -1,0 +1,9 @@
+# Exact next step
+
+Implement a faithful representation of the acyclic indexed copy tail, starting with kprog/verifier_shaping.py:arm64_counted_region_plan and the instruction emitter, plus kprog/verifier_range_shaping.h:ARM64_SIM_L_TAG_SET and kprog/arm64/arm64_sim_local_bpf.h:ARM64_SIM_L_STACK_WRITE_OWNED. Read measured-cause.json first: the measured indices come from five entry constants and optional 4/2/1-byte tail stores, rather than a native step-two loop.
+
+The immediate compiler work is to retain the native word/halfword/byte loads and stores in their existing order while sharing their aligned tag-slot identity. For each local case, the entry index is a multiple of eight and all tail stores select that same stack-tag word: (80 + entry_index) / 8. Preserve the original narrow-write tag transition only on paths that perform a store, all other tags, read-recovery outcomes, registers, flags and exits. If numeric iteration is used, establish its equivalence to these branch-selected stores before generating B; the old induction matcher alone does not provide that proof.
+
+Generate post-xKDiTz from a fresh task worktree once that implementation exists, compare with /workspaces/kprog-raw/agenerr40/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o using bsame.py, and use vindex claim/add for a changed B's first load. Context: /workspaces/kprog-raw/agenerr40/contexts/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.json. Follow the task-specific condition for the two accepted requests if their code is changed.
+
+This session completed the task's measured-cause alternative. It did not implement the proposed numeric conversion. Tracee named cohort: 2/3 accepted before and after; zero new generations, zero loads, zero production changes. No infrastructure blocker or background job remains. The compiler implementation and its equivalence argument remain the next step.
