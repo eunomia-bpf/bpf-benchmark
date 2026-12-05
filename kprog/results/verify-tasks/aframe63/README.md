@@ -1,0 +1,9 @@
+# aframe63: direct arm64 TST branch
+
+Tracee named cohort post-TNNfTY: before 0 accepted / 1 refused; retained counts after this session 0 accepted / 1 refused. No new checker load has run. Earlier B at e4645037c6 keeps its indexed instruction-budget verdict.
+
+Candidate 0d89ca7baa6df028f262c58f55ffcd62bd38e9dd: 29 production lines added in kprog/verifier_shaping.py; no test lines added. TST immediate result is captured at native 0x319c, all NZCV flags are written, STRB at 0x31a0 and MOV at 0x31a4 execute in their original order, and EQ/NE branches use the captured result. Each intervening instruction must have a consecutive address and no alternate incoming edge. The candidate follows design.md's faithful interpreter specialization submitted to the stock checker. No production change landed.
+
+Validation: Python compilation and git diff --check passed; 16 emission cases passed, covering 32/64-bit values, EQ/NE, MOV overwriting the tested register, and alternate entry into each of the three intervening instructions. The exact generated native site retains the store and move and ends with the captured-value condition. Evidence: /workspaces/kprog-raw/aframe63/check-rule.py, check-rule.log, source-check.log, candidate.patch, scope.json. Source reconstruction product: /var/tmp/kprog-tmp/aframe62-source/trusted_arm64.bpf.c.
+
+Generation state at 2026-12-05T08:05:34.215316+00:00: exit 0. Shell PID 610321; observed children 610323 (gen.py), 610351 (specializer), 610610 (opt-18). Raw log: /workspaces/kprog-raw/aframe63/generation-001.log; exit status file: /workspaces/kprog-raw/aframe63/generation-001.rc. Output: /workspaces/kprog-raw/aframe63/gen-direct-test/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/. Compiler products: /var/tmp/kprog-tmp/aframe63-direct-test/. Expected finish estimate: 2026-12-05T08:20:34.215316+00:00, subject to LLVM optimization duration. No load or guest process was started.
