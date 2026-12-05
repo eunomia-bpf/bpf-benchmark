@@ -1,0 +1,62 @@
+[
+  {
+    "request": "post-MtIuQx",
+    "application": "tracee",
+    "native_entry": "kernel_write_magic_return",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-MtIuQx/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "native_entry_local_bytes": 312,
+    "native_entry_saved_register_bytes": 48,
+    "native_entry_explicit_frame_bytes": 360,
+    "native_prologue": [
+      "3720:\tpush   %rbp",
+      "3721:\tpush   %r15",
+      "3723:\tpush   %r14",
+      "3725:\tpush   %r13",
+      "3727:\tpush   %r12",
+      "3729:\tpush   %rbx",
+      "372a:\tsub    $0x138,%rsp"
+    ],
+    "native_byte_arena_section": ".bss.kprog_stack",
+    "native_byte_arena_bytes": 360,
+    "native_byte_mirror_on_B_stack_bytes": 0,
+    "B_frame_bytes": 640,
+    "auxiliary_pointer_representative_bytes": 368,
+    "auxiliary_register_spill_bytes": 228,
+    "auxiliary_iterator_and_byte_cells": 27,
+    "alignment_bytes": 17,
+    "input": "/var/tmp/kprog-tmp/xframe57/post-MtIuQx/trusted_x86.bpf.packed.mir",
+    "input_sha256": "ccc35b6976eb3c431ff756f8e62c02e7cc8c851368e828ba2e0a55c339ed01a0",
+    "replay_source_commit": "5a596aad976ba2952dff96c896a768d1ec5e54ee"
+  },
+  {
+    "request": "post-6yvtCV",
+    "application": "tetragon",
+    "native_entry": "generic_kprobe_process_event",
+    "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-6yvtCV/generated/request.native.o",
+    "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+    "native_entry_local_bytes": 264,
+    "native_entry_saved_register_bytes": 48,
+    "native_entry_explicit_frame_bytes": 312,
+    "native_prologue": [
+      "200:\tpush   %rbp",
+      "201:\tpush   %r15",
+      "203:\tpush   %r14",
+      "205:\tpush   %r13",
+      "207:\tpush   %r12",
+      "209:\tpush   %rbx",
+      "20a:\tsub    $0x108,%rsp"
+    ],
+    "native_byte_arena_section": ".bss.kprog_stack",
+    "native_byte_arena_bytes": 488,
+    "native_byte_mirror_on_B_stack_bytes": 0,
+    "B_frame_bytes": 1016,
+    "auxiliary_pointer_representative_bytes": 464,
+    "auxiliary_register_spill_bytes": 548,
+    "auxiliary_iterator_and_byte_cells": 0,
+    "alignment_bytes": 4,
+    "input": "/var/tmp/kprog-tmp/xframe57/post-6yvtCV/trusted_x86.bpf.packed.mir",
+    "input_sha256": "6836030eab28923c299b8e10a9f7dd7136a5d3f7833c6f54de07e13d15ef1707",
+    "replay_source_commit": "5a596aad976ba2952dff96c896a768d1ec5e54ee"
+  }
+]
