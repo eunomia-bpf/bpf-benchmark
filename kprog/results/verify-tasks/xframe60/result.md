@@ -19,7 +19,7 @@ Strict SSA-origin analysis finds the following shared bases at pointer stores. C
 
 Each listed cell has stores from additional unresolved expressions. A known common base for some stores does not establish a base-plus-offset recipe for every subsequent read. The broader flow-insensitive analysis in the raw directory merges all origins through pointer-cell cycles; it is not used as a path-state count.
 
-The machine analysis intersects equality relations across predecessor blocks, tracks full-width register and cell copies, and kills unsupported definitions. Address-taken and partial-access cells are excluded. Its constant-offset extension tracks 64-bit affine differences through ADD_ri and SUB_ri. It removes a complete cell only when every read has an available retained source cell; retained sources are protected from subsequent elimination. Fixed offsets would be materialized at reads. There were zero eligible whole-cell groups, so no offset storage was emitted.
+The machine analysis intersects equality relations across predecessor blocks, tracks full-width register and cell copies, and kills definitions outside the tracked forms. Address-taken and partial-access cells are excluded. Its constant-offset extension tracks 64-bit affine differences through ADD_ri and SUB_ri. It removes a complete cell only when every read has an available retained source cell; retained sources are protected from subsequent elimination. Fixed offsets would be materialized at reads. There were zero eligible whole-cell groups, so no offset storage was emitted.
 
 | Pilot | Analyzed pointer reads | Equal-base read sites | Constant-offset read sites | Removed cells | Exact analysis seconds | Constant-offset analysis seconds |
 | --- | --- | --- | --- | --- | --- | --- |
