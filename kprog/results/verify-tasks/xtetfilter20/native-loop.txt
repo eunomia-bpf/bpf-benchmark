@@ -1,0 +1,150 @@
+    218d:	41 bc 0a 00 00 00    	mov    r12d,0xa
+    2193:	eb 0b                	jmp    21a0 <generic_kprobe_process_filter+0x21a0>
+    2195:	31 ed                	xor    ebp,ebp
+    2197:	49 ff cc             	dec    r12
+    219a:	0f 84 f3 01 00 00    	je     2393 <generic_kprobe_process_filter+0x2393>
+    21a0:	85 ed                	test   ebp,ebp
+    21a2:	74 f1                	je     2195 <generic_kprobe_process_filter+0x2195>
+    21a4:	44 89 d0             	mov    eax,r10d
+    21a7:	25 ff 03 00 00       	and    eax,0x3ff
+    21ac:	42 8b 0c 08          	mov    ecx,DWORD PTR [rax+r9*1]
+    21b0:	46 8b 6c 08 04       	mov    r13d,DWORD PTR [rax+r9*1+0x4]
+    21b5:	42 8b 5c 08 08       	mov    ebx,DWORD PTR [rax+r9*1+0x8]
+    21ba:	48 c7 44 24 48 00 00 	mov    QWORD PTR [rsp+0x48],0x0
+    21c1:	00 00 
+    21c3:	48 c7 44 24 40 00 00 	mov    QWORD PTR [rsp+0x40],0x0
+    21ca:	00 00 
+    21cc:	83 fb 04             	cmp    ebx,0x4
+    21cf:	b8 04 00 00 00       	mov    eax,0x4
+    21d4:	0f 42 c3             	cmovb  eax,ebx
+    21d7:	41 83 fd 06          	cmp    r13d,0x6
+    21db:	75 14                	jne    21f1 <generic_kprobe_process_filter+0x21f1>
+    21dd:	48 ba 01 00 00 00 01 	movabs rdx,0x100000001
+    21e4:	00 00 00 
+    21e7:	48 89 54 24 40       	mov    QWORD PTR [rsp+0x40],rdx
+    21ec:	48 89 54 24 48       	mov    QWORD PTR [rsp+0x48],rdx
+    21f1:	45 8d 7a 0c          	lea    r15d,[r10+0xc]
+    21f5:	85 db                	test   ebx,ebx
+    21f7:	0f 84 50 01 00 00    	je     234d <generic_kprobe_process_filter+0x234d>
+    21fd:	83 e1 0f             	and    ecx,0xf
+    2200:	83 f9 0a             	cmp    ecx,0xa
+    2203:	72 2e                	jb     2233 <generic_kprobe_process_filter+0x2233>
+    2205:	48 ff c8             	dec    rax
+    2208:	48 83 f8 03          	cmp    rax,0x3
+    220c:	72 05                	jb     2213 <generic_kprobe_process_filter+0x2213>
+    220e:	b8 03 00 00 00       	mov    eax,0x3
+    2213:	89 c0                	mov    eax,eax
+    2215:	48 8d 14 85 04 00 00 	lea    rdx,[rax*4+0x4]
+    221c:	00 
+    221d:	48 8d 7c 24 40       	lea    rdi,[rsp+0x40]
+    2222:	31 f6                	xor    esi,esi
+    2224:	e8 cb 4d 00 00       	call   6ff4 <cwd_read_v61+0x46cc>
+			2225: R_X86_64_PLT32	memset-0x4
+    2229:	4c 8b 4c 24 08       	mov    r9,QWORD PTR [rsp+0x8]
+    222e:	e9 1a 01 00 00       	jmp    234d <generic_kprobe_process_filter+0x234d>
+    2233:	31 f6                	xor    esi,esi
+    2235:	41 81 ff e8 03 00 00 	cmp    r15d,0x3e8
+    223c:	77 0a                	ja     2248 <generic_kprobe_process_filter+0x2248>
+    223e:	44 89 fa             	mov    edx,r15d
+    2241:	83 e2 fc             	and    edx,0xfffffffc
+    2244:	41 8b 34 11          	mov    esi,DWORD PTR [r9+rdx*1]
+    2248:	41 8b 54 8e 20       	mov    edx,DWORD PTR [r14+rcx*4+0x20]
+    224d:	48 ff c8             	dec    rax
+    2250:	41 83 fd 05          	cmp    r13d,0x5
+    2254:	40 0f 95 c7          	setne  dil
+    2258:	44 89 e9             	mov    ecx,r13d
+    225b:	83 f1 06             	xor    ecx,0x6
+    225e:	41 89 f0             	mov    r8d,esi
+    2261:	41 31 d0             	xor    r8d,edx
+    2264:	39 d6                	cmp    esi,edx
+    2266:	40 0f 94 c6          	sete   sil
+    226a:	40 08 fe             	or     sil,dil
+    226d:	41 09 c8             	or     r8d,ecx
+    2270:	40 0f 95 c7          	setne  dil
+    2274:	40 20 f7             	and    dil,sil
+    2277:	40 0f b6 f7          	movzx  esi,dil
+    227b:	89 74 24 40          	mov    DWORD PTR [rsp+0x40],esi
+    227f:	48 85 c0             	test   rax,rax
+    2282:	0f 84 c5 00 00 00    	je     234d <generic_kprobe_process_filter+0x234d>
+    2288:	41 8d 7a 10          	lea    edi,[r10+0x10]
+    228c:	31 f6                	xor    esi,esi
+    228e:	81 ff e8 03 00 00    	cmp    edi,0x3e8
+    2294:	77 07                	ja     229d <generic_kprobe_process_filter+0x229d>
+    2296:	83 e7 fc             	and    edi,0xfffffffc
+    2299:	41 8b 34 39          	mov    esi,DWORD PTR [r9+rdi*1]
+    229d:	41 83 fd 05          	cmp    r13d,0x5
+    22a1:	40 0f 95 c7          	setne  dil
+    22a5:	41 89 f0             	mov    r8d,esi
+    22a8:	41 31 d0             	xor    r8d,edx
+    22ab:	39 d6                	cmp    esi,edx
+    22ad:	40 0f 94 c6          	sete   sil
+    22b1:	40 08 fe             	or     sil,dil
+    22b4:	41 09 c8             	or     r8d,ecx
+    22b7:	40 0f 95 c7          	setne  dil
+    22bb:	40 20 f7             	and    dil,sil
+    22be:	40 0f b6 f7          	movzx  esi,dil
+    22c2:	89 74 24 44          	mov    DWORD PTR [rsp+0x44],esi
+    22c6:	48 83 f8 01          	cmp    rax,0x1
+    22ca:	0f 84 7d 00 00 00    	je     234d <generic_kprobe_process_filter+0x234d>
+    22d0:	41 8d 7a 14          	lea    edi,[r10+0x14]
+    22d4:	31 f6                	xor    esi,esi
+    22d6:	81 ff e8 03 00 00    	cmp    edi,0x3e8
+    22dc:	77 07                	ja     22e5 <generic_kprobe_process_filter+0x22e5>
+    22de:	83 e7 fc             	and    edi,0xfffffffc
+    22e1:	41 8b 34 39          	mov    esi,DWORD PTR [r9+rdi*1]
+    22e5:	41 83 fd 05          	cmp    r13d,0x5
+    22e9:	40 0f 95 c7          	setne  dil
+    22ed:	41 89 f0             	mov    r8d,esi
+    22f0:	41 31 d0             	xor    r8d,edx
+    22f3:	39 d6                	cmp    esi,edx
+    22f5:	40 0f 94 c6          	sete   sil
+    22f9:	40 08 fe             	or     sil,dil
+    22fc:	41 09 c8             	or     r8d,ecx
+    22ff:	40 0f 95 c7          	setne  dil
+    2303:	40 20 f7             	and    dil,sil
+    2306:	40 0f b6 f7          	movzx  esi,dil
+    230a:	89 74 24 48          	mov    DWORD PTR [rsp+0x48],esi
+    230e:	48 83 f8 02          	cmp    rax,0x2
+    2312:	74 39                	je     234d <generic_kprobe_process_filter+0x234d>
+    2314:	41 83 c2 18          	add    r10d,0x18
+    2318:	31 c0                	xor    eax,eax
+    231a:	41 81 fa e8 03 00 00 	cmp    r10d,0x3e8
+    2321:	77 08                	ja     232b <generic_kprobe_process_filter+0x232b>
+    2323:	41 83 e2 fc          	and    r10d,0xfffffffc
+    2327:	43 8b 04 11          	mov    eax,DWORD PTR [r9+r10*1]
+    232b:	41 83 fd 05          	cmp    r13d,0x5
+    232f:	40 0f 95 c6          	setne  sil
+    2333:	89 c7                	mov    edi,eax
+    2335:	31 d7                	xor    edi,edx
+    2337:	39 d0                	cmp    eax,edx
+    2339:	0f 94 c0             	sete   al
+    233c:	40 08 f0             	or     al,sil
+    233f:	09 f9                	or     ecx,edi
+    2341:	0f 95 c1             	setne  cl
+    2344:	20 c1                	and    cl,al
+    2346:	0f b6 c1             	movzx  eax,cl
+    2349:	89 44 24 4c          	mov    DWORD PTR [rsp+0x4c],eax
+    234d:	8b 74 24 40          	mov    esi,DWORD PTR [rsp+0x40]
+    2351:	8b 4c 24 44          	mov    ecx,DWORD PTR [rsp+0x44]
+    2355:	8b 44 24 48          	mov    eax,DWORD PTR [rsp+0x48]
+    2359:	8b 54 24 4c          	mov    edx,DWORD PTR [rsp+0x4c]
+    235d:	41 83 fd 06          	cmp    r13d,0x6
+    2361:	75 08                	jne    236b <generic_kprobe_process_filter+0x236b>
+    2363:	21 f1                	and    ecx,esi
+    2365:	21 d0                	and    eax,edx
+    2367:	21 c8                	and    eax,ecx
+    2369:	eb 06                	jmp    2371 <generic_kprobe_process_filter+0x2371>
+    236b:	09 f1                	or     ecx,esi
+    236d:	09 d0                	or     eax,edx
+    236f:	09 c8                	or     eax,ecx
+    2371:	85 c0                	test   eax,eax
+    2373:	0f 84 22 05 00 00    	je     289b <generic_kprobe_process_filter+0x289b>
+    2379:	c1 e3 02             	shl    ebx,0x2
+    237c:	29 dd                	sub    ebp,ebx
+    237e:	83 e3 1c             	and    ebx,0x1c
+    2381:	44 01 fb             	add    ebx,r15d
+    2384:	83 c5 f4             	add    ebp,0xfffffff4
+    2387:	41 89 da             	mov    r10d,ebx
+    238a:	49 ff cc             	dec    r12
+    238d:	0f 85 0d fe ff ff    	jne    21a0 <generic_kprobe_process_filter+0x21a0>
+    2393:	44 89 d1             	mov    ecx,r10d
