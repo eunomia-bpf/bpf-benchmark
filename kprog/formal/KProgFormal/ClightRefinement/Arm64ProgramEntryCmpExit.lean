@@ -78,9 +78,9 @@ theorem execute {initial : CC.Mem} (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
       · simpa only [Arm64ProgramEntryCmpLabels.taken_cont,Prod.fst,Prod.snd,
           Arm64ProgramEntryCmpBranch.loopCont,CC.callCont,call] using step
       · exact .refl _
-    exact ⟨4,selected.trans jumped⟩
+    exact ⟨13,selected.trans jumped⟩
   | false =>
     simp only [chosen,ite_false,temps] at selected ⊢
-    exact ⟨11,selected.trans (fallthrough le m k before prior)⟩
+    exact ⟨20,selected.trans (fallthrough le m k before prior)⟩
 
 end KProgFormal.ClightRefinement.Arm64ProgramEntryCmpExit

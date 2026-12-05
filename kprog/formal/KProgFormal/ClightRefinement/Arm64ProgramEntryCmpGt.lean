@@ -50,7 +50,32 @@ theorem choice_source : Arm64ProgramEntryCmpBranch.choice =
 private def comparison : CC.Expr := .Ebinop .Ogt
   (.Ecast (.Etempvar Arm64ProgramFixture.___a64_cmp_lhs CC.tulong) CC.tlong)
   (.Ecast (.Etempvar Arm64ProgramFixture.___a64_cmp_rhs CC.tulong) CC.tlong) CC.tint
-theorem wide_source : wide = .Sifthenelse comparison (.Sgoto Arm64ProgramFixture._cmp_taken) .Sskip := rfl
+private def signedWide : CC.Stmt := by
+  run_tac do
+    let mut current ← Lean.Elab.Term.elabTerm (← `(wide)) none
+    for _ in [:9] do
+      let source ← Lean.Meta.withTransparency .all (Lean.Meta.whnf current)
+      unless source.isAppOfArity ``CC.Stmt.Sifthenelse 3 do
+        throwError "original signed CMP selector changed"
+      current := source.getAppArgs[2]!
+    Lean.Elab.Tactic.closeMainGoal `actual_signed_cmp_selected current
+
+theorem wide_source : signedWide = .Sifthenelse comparison (.Sgoto Arm64ProgramFixture._cmp_taken) .Sskip := rfl
+
+set_option hygiene false in
+/-- The exported constant opcode selectors precede the signed64 comparison. -/
+private theorem opcode_prefix (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
+    (m : CC.Mem) (k : CC.Cont) :
+    InternalRun world 9
+      (.State Arm64ProgramFixture.f_arm64_execute_compile wide k e le m)
+      (.State Arm64ProgramFixture.f_arm64_execute_compile signedWide k e le m) := by
+  run_tac do
+    for _ in [:9] do
+      Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| rfl))
+    Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
 /-- The true source signed64 casts and Ogt evaluate to the imported GT test. -/
 theorem comparison_eval (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
@@ -101,17 +126,18 @@ theorem execute (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (
     (hw : le.get Arm64ProgramFixture.___a64_cmp_width = some (.Vint 8))
     (hl : le.get Arm64ProgramFixture.___a64_cmp_lhs = some (.Vlong lhs))
     (hr : le.get Arm64ProgramFixture.___a64_cmp_rhs = some (.Vlong rhs)) :
-    InternalRun world 3
+    InternalRun world 12
       (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryCmpBranch.choice k e le m)
       (.State Arm64ProgramFixture.f_arm64_execute_compile
         (if taken s lhs rhs then .Sgoto Arm64ProgramFixture._cmp_taken else .Sskip) k e le m) := by
-  have choose : CC.Step2 world (.State Arm64ProgramFixture.f_arm64_execute_compile wide k e le m) CC.E0
+  have choose : CC.Step2 world (.State Arm64ProgramFixture.f_arm64_execute_compile signedWide k e le m) CC.E0
       (.State Arm64ProgramFixture.f_arm64_execute_compile
         (if taken s lhs rhs then .Sgoto Arm64ProgramFixture._cmp_taken else .Sskip) k e le m) := by
     rw [wide_source]
     apply CC.Step.ifthenelse (v1 := CC.Val.ofBool (taken s lhs rhs)) (b := taken s lhs rhs)
     · exact CC.doEvalExpr_sound _ _ _ _ _ _ (comparison_eval world e le m s lhs rhs hl hr)
     · cases taken s lhs rhs <;> rfl
-  exact (width_prefix world e le m k hw).trans (.step (by rw [wide_source]; trivial) choose (.refl _))
+  exact (width_prefix world e le m k hw).trans
+    ((opcode_prefix world e le m k).trans (.step (by rw [wide_source]; trivial) choose (.refl _)))
 
 end KProgFormal.ClightRefinement.Arm64ProgramEntryCmpGt
