@@ -1,0 +1,127 @@
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 3f82dd1a59..e792964cee 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -865,6 +865,15 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+                     selected = " ".join(f"M({(off + stack_bias) // 8},{cell})"
+                                         for off, cell in cells.items() if None in offsets or off in offsets)
+                     bindings.extend([f"#undef {binding}", f"#define {binding}(M) " + selected])
++                # Dead representatives have no observable tag read. Clearing
++                # them ends their SSA lifetime while architectural bytes remain.
++                live = live_reads | set().union(*(stack_live_after.get(pc, read_offsets)
++                                                  for pc in covered))
++                live_cells = {cells[off] for off in live if off in cells}
++                dead_cells = sorted(set(cells.values()) - live_cells)
++                if dead_cells:
++                    lines[start + 1:start + 1] = ["#if defined(__bpf__) || defined(__BPF__)"] + [
++                        f"	ARM64_SIM_L_STACK_POINTER_NAME({cell}) = 0;" for cell in dead_cells] + ["#endif"]
+                 lines[start:start] = bindings
+     if linked_exit:
+         lines.extend([
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index e52743242c..515ec94d91 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -274,3 +274,6 @@ kprog/stock-path/bin/clang	2026-12-04	Current xclang task: post-Sx01ES and post-
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-04	Authorized native copy-loop continuation; /workspaces/kprog-raw/copyhelper/round5/fixed-check.log and contract-check.log preserve per-byte recovery, overlap, bounds, exits and flags; design core idea faithful ISA representation for the stock checker.	copyhelper
+ kprog/x86/micro-prog/x86_abi.py	2026-12-04	Authorized xrangetr4 continuation: exact spill provenance and source-zero evidence in /workspaces/kprog-raw/xrangetr4/check-cases.log; faithful interpreter representation for per-program verification.	xrangetr4
+ kprog/verify/verify_guest.py	2026-12-04	Authorized vguest task: copyhelper round19/result.md records logs from an earlier B after output reuse; /workspaces/kprog-raw/vguest/check.log checks output association and one invocation per output directory. Design: B is only what the verifier analyzes.	vguest
++kprog/verifier_range_shaping.h	2026-12-05	Authorized aframe53 continuation of the auxiliary frame task across UTC midnight; kprog/results/verify-tasks/aframe51/result.md records post-TNNfTY at B14922 with a 488 B auxiliary frame. Verification representation only.	frame task
++kprog/arm64/micro-prog/generate_micro_sim_proofs.py	2026-12-05	Authorized aframe53 continuation of the auxiliary frame task across UTC midnight; kprog/results/verify-tasks/aframe51/result.md records post-TNNfTY at B14922 with a 488 B auxiliary frame. Verification representation only.	frame task
++kprog/verifier_shaping.py	2026-12-05	Authorized aframe53 continuation of the auxiliary frame task across UTC midnight; kprog/results/verify-tasks/aframe51/result.md records post-TNNfTY at B14922 with a 488 B auxiliary frame. Verification representation only.	frame task
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index c2699484ba..f6dd0dd653 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -39,6 +39,7 @@ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+             (HANDLED) = 1; \
+         } \
+     } while (0)
++/* Preserve the copy ABI across the native first-zero and bound exits. */
+ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+     __u64 source, __u64 bound, int scalar_address)
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 7667b0b61a..d502b8db04 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -385,25 +385,39 @@ static volatile union {
+     } while (0)
+ 
+ 
+-/* The native layout maximum contains every word position of this fill. */
++/* The native layout proves a non-stack destination and the maximum extent.
++ * Keep native stores without invalidating disjoint private-stack state. */
+ #if defined(__bpf__) || defined(__BPF__)
++/* Keep the fill iterator local to its native destination, extent and value. */
++static __attribute__((noinline)) void arm64_sim_bpf_fill_nonstack(
++    __u8 *__a64_fill_dst, __u64 __a64_fill_len, __u8 __a64_fill_byte)
++{
++    __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL;
++    int __a64_fill_tail;
++    bpf_for(__a64_fill_tail, 0, ((__a64_fill_len & 56ULL) >> 3)) {
++        __u64 __a64_fill_j = (__u32)__a64_fill_tail * 8ULL;
++        KPROG_ARM64_STORE_BYTES(__a64_fill_dst + ((__a64_fill_len - 1) & ~63ULL) + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word);
++    }
++    bpf_for(__a64_fill_tail, 0, (__a64_fill_len & 7ULL)) {
++        __u64 __a64_fill_j = (__u32)__a64_fill_tail;
++        KPROG_ARM64_STORE_BYTES(__a64_fill_dst + ((__a64_fill_len - 1) & ~7ULL) + __a64_fill_j, ARM64_WIDTH_8, __a64_fill_byte);
++    }
++    int __a64_fill_position;
++    bpf_for(__a64_fill_position, 0, (__a64_fill_len >> 6)) {
++        __u64 __a64_fill_index = (__u32)__a64_fill_position;
++        _Pragma("unroll")
++        for (__u64 __a64_fill_j = 0; __a64_fill_j < 64; __a64_fill_j += 8)
++            KPROG_ARM64_STORE_BYTES(__a64_fill_dst + __a64_fill_index * 64 + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word);
++    }
++}
+ #define ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(MAXIMUM) \
+     do { \
+-        __u8 __a64_fill_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
+-        __u64 __a64_fill_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
+-        __u8 *__a64_fill_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
+-        __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL; \
+-        int __a64_fill_position; \
+-        bpf_for(__a64_fill_position, 0, (MAXIMUM) / 8) { \
+-            __u64 __a64_fill_index = (__u32)__a64_fill_position; \
+-            if (__a64_fill_index >= (__a64_fill_len >> 3)) break; \
+-            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_index * 8, ARM64_WIDTH_64, __a64_fill_word); \
+-        } \
+-        _Pragma("unroll") \
+-        for (__u64 __a64_fill_j = 0; __a64_fill_j < 7; ++__a64_fill_j) \
+-            if (__a64_fill_j < (__a64_fill_len & 7ULL)) \
+-                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~7ULL) + __a64_fill_j, ARM64_WIDTH_8, __a64_fill_byte); \
++        __u8 *__a64_fill_saved_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
++        __u64 __a64_fill_saved_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
++        __u8 __a64_fill_saved_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
+         ARM64_SIM_L_HELPER_CLOBBERS(); \
++        arm64_sim_bpf_fill_nonstack(__a64_fill_saved_dst, \
++            __a64_fill_saved_len, __a64_fill_saved_byte); \
+     } while (0)
+ #else
+ #define ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(MAXIMUM) ARM64_SIM_L_NONSTACK_GROUPED_MEMSET()
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index a9e246fe7b..43fb38127c 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2321,15 +2321,18 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                               '        if (__a64_copy_handled) {',
+                               '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
+                               '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
++                              # Only a completed zero byte selects the early exit.
++                              '            int __a64_copy_zero_exit = __a64_copy_count && !__a64_copy_byte;',
++                              f'            if (!__a64_copy_zero_exit) __a64_copy_count = ARM64_SIM_L_READ_REG({isa.reg_const(bound)});',
+                               f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                               '            if (__a64_copy_count) {',
+                               f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+                               f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
+-                              '                if (!__a64_copy_byte) {',
++                              '                if (__a64_copy_zero_exit) {',
+                               f'                    ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+                               f'                    goto {isa.label(back.addr + 4)};',
+                               '                }', '            }',
+-                              f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), __a64_copy_count, ARM64_WIDTH_64);',
++                              '            ARM64_SIM_L_SET_SUB_FLAGS(0ULL, 0ULL, ARM64_WIDTH_64);',
+                               f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                               '        }', '    }'])
+             lines.extend([f'{isa.label(branch.addr)}:', '    {',
