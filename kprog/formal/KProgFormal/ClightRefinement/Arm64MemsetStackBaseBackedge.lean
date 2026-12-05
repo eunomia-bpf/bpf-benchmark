@@ -45,7 +45,7 @@ private def guard : CC.Stmt := by run_tac cachePart (← `(parts.guard))
 private theorem store_source : Arm64MemsetLossSetup.afterStore = .Ssequence root rest := rfl
 private theorem rest_source : rest = .Ssequence read guard := rfl
 def temps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv :=
-  (le.set Arm64Program._t'101 (.Vptr sp 0)).set Arm64Program._t'102 (.Vlong (-32#64))
+  (le.set Arm64Program._t'100 (.Vptr sp 0)).set Arm64Program._t'101 (.Vlong (-32#64))
 
 private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
@@ -69,7 +69,7 @@ private theorem root_step (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (pointer : CC.Mem.load CC.Mptr m entry 40 = some (.Vptr sp 0)) :
     CC.doStep world (.State handler root k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'101 (.Vptr sp 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'100 (.Vptr sp 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.typeconv,CC.removeAttributes,CC.tattr,CC.doDerefLoc,CC.accessMode,
     CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -79,14 +79,14 @@ private theorem root_step (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv) (k : CC.Co
 
 private theorem read_step (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (sp : CC.Block) (observed : CC.Mem.load .Mint64 m sp 0 = some (.Vlong (-32#64))) :
-    CC.doStep world (.State handler read k e (le.set Arm64Program._t'101 (.Vptr sp 0)) m) =
+    CC.doStep world (.State handler read k e (le.set Arm64Program._t'100 (.Vptr sp 0)) m) =
       some (CC.E0,.State handler .Sskip k e
-        ((le.set Arm64Program._t'101 (.Vptr sp 0)).set Arm64Program._t'102 (.Vlong (-32#64))) m) := by
+        ((le.set Arm64Program._t'100 (.Vptr sp 0)).set Arm64Program._t'101 (.Vlong (-32#64))) m) := by
   simp only [read,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.PTree.gss,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tlong,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint64 m sp 0 with
     | some value => some (CC.E0,CC.State.State handler .Sskip k e
-        ((le.set Arm64Program._t'101 (CC.Val.Vptr sp 0)).set Arm64Program._t'102 value) m)
+        ((le.set Arm64Program._t'100 (CC.Val.Vptr sp 0)).set Arm64Program._t'101 value) m)
     | none => none) = _
   rw [observed]
 
@@ -95,7 +95,7 @@ private theorem above_base : ∀ i : Fin 16,
 
 private theorem select_skip (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong (Arm64MemsetStoreRoute.lossOffset i)))
-    (hsp : le.get Arm64Program._t'102 = some (.Vlong (-32#64))) :
+    (hsp : le.get Arm64Program._t'101 = some (.Vlong (-32#64))) :
     InternalRun world 3 (.State handler guard (.Kloop1 lossBody .Sbreak k) e le m)
       (.State handler .Sskip k e le m) := by
   have notBelow : CC.Integers.MI.lt (Arm64MemsetStoreRoute.lossOffset i) (18446744073709551584#64) = false := above_base i
