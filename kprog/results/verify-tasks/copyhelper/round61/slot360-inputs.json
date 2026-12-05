@@ -1,0 +1,30 @@
+{
+  "sum-left": [
+    [
+      21501,
+      8,
+      4,
+      "$r4 = LDD %stack.325, 0"
+    ],
+    [
+      21502,
+      4,
+      4,
+      "INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r4, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r4(tied-def 3), !9662, debug-location !12281"
+    ],
+    [
+      21507,
+      4,
+      5,
+      "$r5 = LDD %stack.325, 0"
+    ]
+  ],
+  "sum-right": [
+    [
+      21501,
+      4,
+      1,
+      "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !9624, implicit killed $r1, implicit-def $r1, debug-location !12279"
+    ]
+  ]
+}
