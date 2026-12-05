@@ -1,0 +1,6 @@
+Collected and indexed both arange73 first-load results at candidate ac770445f014da60c78ac4fdb606ef88033d219a. Both post-3JT6pR and post-7d0EC6 refused at B176746, processed=16777217 (limit=16777216).
+BTF mapping: generated trusted_arm64.bpf.c:7045; ARM64_OP_LDP x25,x2 from SP+136. Terminal comparison: if w5 == 0 goto +26, after OR of zero R4/R2. Both logs: max_states_per_insn=33, total_states=447016, peak_states=600829, stack=440+0.
+Counts: Tetragon 0/15 -> 0/15; Tracee 0/6 -> 0/6. Representatives 0/2 -> 0/2.
+No production landing. Six candidates remain saved in arange73/candidate-commits.txt and the saved worktree archive. No new generation/load; each prior result archive collected once. Both index claims released with refused verdicts. No running jobs or task worktree.
+Exact next step: one full-state arm64 diagnostic for post-3JT6pR B at ac770445f0 using agenerr21 diagnose.py/analyze.py; retain beside the indexed verdict. Map dominant branch visits and predecessor edges before choosing the next lowering change. Terminal logs establish the processing limit and terminal LDP, but do not measure cumulative state contribution by source operation.
+Blocker to acceptance: processing limit. Collection step complete.

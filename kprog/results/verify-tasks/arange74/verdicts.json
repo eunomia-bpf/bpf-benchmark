@@ -1,0 +1,142 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "application": "tetragon",
+    "source_commit": "ac770445f014da60c78ac4fdb606ef88033d219a",
+    "verify_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "verdict": "refused",
+    "B": "/workspaces/kprog-raw/arange73/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+    "B_sha256": "ff3b04af5616ea7ffe4c74a9b5d9d5a7bfc119d0907858b5ef8c4783d9e6c2e9",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "claim_state": "reserved",
+    "index": {
+      "B_digest": "073e41d460f7170c8a0abfc273c17d84af082fce967bf06e5d0c747f008abed8",
+      "added": true,
+      "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"CONFIG_ITER_NUM\",\"value_offset\":0,\"value_size\":2},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"buffer_heap_map\",\"value_offset\":null,\"value_size\":4352},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":736},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"data_heap\",\"value_offset\":null,\"value_size\":32768},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"fdinstall_map\",\"value_offset\":null,\"value_size\":4104},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":8,\"map_flags\":0,\"map_type\":9,\"max_entries\":32000,\"name\":\"socktrack_map\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":4,\"name\":\"tcpmon_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"tg_conf_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":12,\"map_flags\":0,\"map_type\":10,\"max_entries\":1024,\"name\":\"tg_errmetrics_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_ipv6_ext_heap\",\"value_offset\":null,\"value_size\":8},{\"key_size\":0,\"map_flags\":0,\"map_type\":27,\"max_entries\":262144,\"name\":\"tg_rb_events\",\"value_offset\":null,\"value_size\":0},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_stats_map\",\"value_offset\":null,\"value_size\":14336}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "15d06684ae6a6c48a67f9ef42659bc8f0e7ca282caae149e394022e9aef9f9ef",
+      "key": "ab45591630f3558a24391b3f5de3998c1549da38af6d41eadf9a2d686ebf10a0",
+      "log": "/workspaces/kprog-raw/arange73/results/arange73-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+      "object": "/workspaces/kprog-raw/arange73/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "task": "arange73",
+      "time": "2026-12-05T21:27:56.467883+00:00",
+      "verdict": "refused"
+    },
+    "log": "/workspaces/kprog-raw/arange73/results/arange73-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "log_sha256": "9b296a73c5f53c1f238ce23c9b2691e0f0228f966e92f3cc91209b0a18fbc3ce",
+    "archive": "/workspaces/kprog-raw/arange73/arange73-001-result.tar.gz",
+    "first_refusal_instruction": 176746,
+    "source_mapping": {
+      "local_B": 176708,
+      "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X25, ARM64_X2, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 136ULL);",
+      "line": 7045,
+      "col": 2,
+      "B": 176746,
+      "section": "kprobe/trusted"
+    },
+    "terminal_log": [
+      "176741: (16) if w3 == 0xb goto pc+1   ; R3=11",
+      "176743: (b7) r3 = 0                   ; R3=0",
+      "176744: (bc) w5 = w4                  ; R4=0 R5=0",
+      "176745: (4c) w5 |= w2                 ; R2=0 R5=0",
+      "176746: (16) if w5 == 0x0 goto pc+26          ; R5=0",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 17910473 usec",
+      "stack depth 440+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 33 total_states 447016 peak_states 600829 mark_read 0",
+      ""
+    ],
+    "metrics": {
+      "processed": 16777217,
+      "limit": 16777216,
+      "max_states_per_insn": 33,
+      "total_states": 447016,
+      "peak_states": 600829,
+      "mark_read": 0
+    },
+    "frame_sections": [
+      {
+        "section": ".text",
+        "frame": 24,
+        "instructions": 63
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 440,
+        "instructions": 218408
+      }
+    ],
+    "rounded_chain": 480
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "application": "tetragon",
+    "source_commit": "ac770445f014da60c78ac4fdb606ef88033d219a",
+    "verify_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "verdict": "refused",
+    "B": "/workspaces/kprog-raw/arange73/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+    "B_sha256": "5186af92cf36300da5360ea14972b48433a587c0fed34bed4a49ddfbfe61b2da",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "claim_state": "reserved",
+    "index": {
+      "B_digest": "073e41d460f7170c8a0abfc273c17d84af082fce967bf06e5d0c747f008abed8",
+      "added": true,
+      "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"CONFIG_ITER_NUM\",\"value_offset\":0,\"value_size\":2},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"buffer_heap_map\",\"value_offset\":null,\"value_size\":4352},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":736},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"data_heap\",\"value_offset\":null,\"value_size\":32768},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"fdinstall_map\",\"value_offset\":null,\"value_size\":4104},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":8,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"socktrack_map\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":4,\"name\":\"tcpmon_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"tg_conf_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":12,\"map_flags\":0,\"map_type\":10,\"max_entries\":1024,\"name\":\"tg_errmetrics_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_ipv6_ext_heap\",\"value_offset\":null,\"value_size\":8},{\"key_size\":0,\"map_flags\":0,\"map_type\":27,\"max_entries\":262144,\"name\":\"tg_rb_events\",\"value_offset\":null,\"value_size\":0},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_stats_map\",\"value_offset\":null,\"value_size\":14336}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "da86d705a18d6877b47687dfe2ae87f3e10d5f036952769316a8dfad8ad1c71f",
+      "key": "051603b95cb1573eb4e6877a476868c26a04adee603ae879c50e711fa1135e8f",
+      "log": "/workspaces/kprog-raw/arange73/results/arange73-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+      "object": "/workspaces/kprog-raw/arange73/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "task": "arange73",
+      "time": "2026-12-05T21:27:56.734901+00:00",
+      "verdict": "refused"
+    },
+    "log": "/workspaces/kprog-raw/arange73/results/arange73-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "log_sha256": "f7e69e0966104b4df013729cfc1b7039ed612e1362a1e553c7800de8af3fa9fd",
+    "archive": "/workspaces/kprog-raw/arange73/arange73-002-result.tar.gz",
+    "first_refusal_instruction": 176746,
+    "source_mapping": {
+      "local_B": 176708,
+      "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-96c6fdde32993ecfe6cce241fe3652dacf47dddefb4e02be8b7239a2ac283c3f-tybwgi2h/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X25, ARM64_X2, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 136ULL);",
+      "line": 7045,
+      "col": 2,
+      "B": 176746,
+      "section": "kprobe/trusted"
+    },
+    "terminal_log": [
+      "176741: (16) if w3 == 0xb goto pc+1   ; R3=11",
+      "176743: (b7) r3 = 0                   ; R3=0",
+      "176744: (bc) w5 = w4                  ; R4=0 R5=0",
+      "176745: (4c) w5 |= w2                 ; R2=0 R5=0",
+      "176746: (16) if w5 == 0x0 goto pc+26          ; R5=0",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 17347339 usec",
+      "stack depth 440+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 33 total_states 447016 peak_states 600829 mark_read 0",
+      ""
+    ],
+    "metrics": {
+      "processed": 16777217,
+      "limit": 16777216,
+      "max_states_per_insn": 33,
+      "total_states": 447016,
+      "peak_states": 600829,
+      "mark_read": 0
+    },
+    "frame_sections": [
+      {
+        "section": ".text",
+        "frame": 24,
+        "instructions": 63
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 440,
+        "instructions": 218408
+      }
+    ],
+    "rounded_chain": 480
+  }
+]
