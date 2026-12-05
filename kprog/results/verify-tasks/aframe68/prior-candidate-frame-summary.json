@@ -1,0 +1,13 @@
+{
+  "source_commit": "e3f4da34b9b26a88026078799abea05970e2591d",
+  "comparison": {
+    "aframe66": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "aframe64": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted"
+  },
+  "maximum_direct_stack_offset": 512,
+  "function_stack_offsets": {
+    ".text:arm64_sim_bpf_copy_scalar8": 32,
+    ".text:arm64_sim_bpf_fill_nonstack": 16,
+    "kprobe/trusted:trusted_arm64_arm64_sim_xdp": 512
+  }
+}

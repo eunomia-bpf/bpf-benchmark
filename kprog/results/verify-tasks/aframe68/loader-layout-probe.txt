@@ -1,0 +1,2 @@
+Original B at 8d74d78476: host libbpf open returns -95; static separate executable section is not supported.
+A scratch objcopy globalize-symbol test advances to -4005; libbpf reports a bad call relocation against the separate .text.arm64_sim_bpf_copy_scalar8 section. This scratch object was not loaded and is not production.

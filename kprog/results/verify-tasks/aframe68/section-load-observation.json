@@ -1,0 +1,24 @@
+{
+  "request": "post-TNNfTY",
+  "app": "tracee",
+  "B_object": "/workspaces/kprog-raw/aframe68/gen-copy-section/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+  "baseline_object": "/workspaces/kprog-raw/aframe64/gen-common-join/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+  "comparison": "different: btf rel .rel.text.arm64_sim_bpf_copy_scalar8 rel .relkprobe/trusted sec .text.arm64_sim_bpf_copy_scalar8 sec kprobe/trusted",
+  "context": "/workspaces/kprog-raw/aframe68/contexts/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.json",
+  "index_lookup": {
+    "claimed": true,
+    "key": "a494640ad1a8f97f2f0090734b436889de3836790aa3d72a652efef02787db98",
+    "match": false,
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+    "task": "aframe68",
+    "time": "2026-12-05T09:12:24.869126+00:00"
+  },
+  "source_commit": "8d74d784765e6706996d6bd70dab0e79cb42b5d2",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "kind": "new-B",
+  "batch": "batch-001",
+  "observed_status": "load-error",
+  "checker_reached": false,
+  "reason": "static helper in separate executable section is not supported by libbpf",
+  "index_action": "No add: load error has no accepted/refused checker verdict; aframe68 reservation retained."
+}

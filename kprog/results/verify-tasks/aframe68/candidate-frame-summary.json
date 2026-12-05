@@ -1,0 +1,14 @@
+{
+  "source_commit": "8d74d784765e6706996d6bd70dab0e79cb42b5d2",
+  "comparison": {
+    "aframe67": "different: rel .rel.text rel .rel.text.arm64_sim_bpf_copy_scalar8 sec .text sec .text.arm64_sim_bpf_copy_scalar8 sec kprobe/trusted",
+    "aframe64": "different: btf rel .rel.text.arm64_sim_bpf_copy_scalar8 rel .relkprobe/trusted sec .text.arm64_sim_bpf_copy_scalar8 sec kprobe/trusted"
+  },
+  "maximum_direct_stack_offset": 512,
+  "function_stack_offsets": {
+    ".text:arm64_sim_bpf_fill_nonstack": 16,
+    "kprobe/trusted:trusted_arm64_arm64_sim_xdp": 512,
+    ".text.arm64_sim_bpf_copy_scalar8:arm64_sim_bpf_copy_scalar8": 32
+  },
+  "cumulative_direct_stack_upper_bound": 544
+}
