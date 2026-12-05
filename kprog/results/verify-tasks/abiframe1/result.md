@@ -1,0 +1,7 @@
+# Result
+
+Named frame-reduction step completed with retained slot evidence and one candidate verdict. Tracee post-BiOXhs remains refused: 0/1 accepted before and after. Candidate f383293f0f534714121cd433fed1ccc62072de20 reduces the compiled frame 584 -> 344 bytes and reaches the standard checker's processed-instruction budget (16777217 / 16777216); checker stack is 336. The candidate is saved, unlanded, at /workspaces/kprog-raw/worktrees-saved/kprog-abiframe1-20261205T063239Z. Receipt evidence is evidence.tar.gz and programs.tsv.
+
+Exact next step: start a fresh task worktree for post-BiOXhs from the current master and inspect /workspaces/kprog-raw/abiframe1/remaining-refusal.txt, frame-comparison.json, slot-evidence.json and candidate.patch. Compare the saved packed representation against an arrangement that retains independent whole-word tags for the low live slots while packing the remaining complete tags. Use request input /workspaces/kprog-raw/abiframe1/requests.tsv, generate with that worktree's gen.py, measure the frame offline, compare B with the retained candidate using bsame.py, then claim any different B and load it once. Do not reload the current B or the accepted sibling. Land only when this request gains acceptance.
+
+No generation or checker job remains running. The task HTTP server is stopped after receipt collection. No external infrastructure blocker remains; the recorded blocker is the checker instruction budget for this candidate.
