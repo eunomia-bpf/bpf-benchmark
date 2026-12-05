@@ -1,0 +1,84 @@
+{
+  "captured_instruction_visits": 701145,
+  "distinct_instructions": 12374,
+  "source_commit": "03b7b8b1ec3170ad0506d6188958ad34ea46d104",
+  "hotspots": [
+    {
+      "B": 143837,
+      "visits": 1056,
+      "instruction": "143837: (54) w1 &= 1",
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit32/kprog/x86/verifier_shaping.h",
+      "line": 78,
+      "sample_states_without_refs": [
+        "R1=0",
+        "R1=1"
+      ]
+    },
+    {
+      "B": 147234,
+      "visits": 1036,
+      "instruction": "147234: (54) w1 &= 1",
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit32/kprog/x86/verifier_shaping.h",
+      "line": 78,
+      "sample_states_without_refs": [
+        "R1=0",
+        "R1=1"
+      ]
+    },
+    {
+      "B": 147235,
+      "visits": 1034,
+      "instruction": "147235: (56) if w1 != 0x0 goto pc+1",
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit32/kprog/x86/verifier_shaping.h",
+      "line": 78,
+      "sample_states_without_refs": []
+    },
+    {
+      "B": 143838,
+      "visits": 1029,
+      "instruction": "143838: (56) if w1 != 0x0 goto pc+1",
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit32/kprog/x86/verifier_shaping.h",
+      "line": 78,
+      "sample_states_without_refs": []
+    },
+    {
+      "B": 140697,
+      "visits": 936,
+      "instruction": "140697: (54) w1 &= 1",
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit32/kprog/x86/verifier_shaping.h",
+      "line": 78,
+      "sample_states_without_refs": [
+        "R1=0",
+        "R1=1"
+      ]
+    },
+    {
+      "B": 140698,
+      "visits": 934,
+      "instruction": "140698: (56) if w1 != 0x0 goto pc+1",
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit32/kprog/x86/verifier_shaping.h",
+      "line": 78,
+      "sample_states_without_refs": []
+    }
+  ],
+  "native_mapping": [
+    {
+      "B": 140697,
+      "function": "x86_sim_bpf_copy_scalar8_iter",
+      "call_line": 10497,
+      "native_label": "x86_l_28df"
+    },
+    {
+      "B": 143837,
+      "function": "x86_sim_bpf_copy_scalar8_iter",
+      "call_line": 10819,
+      "native_label": "x86_l_2a0c"
+    },
+    {
+      "B": 147234,
+      "function": "x86_sim_bpf_copy_scalar8_iter",
+      "call_line": 11157,
+      "native_label": "x86_l_2b4b"
+    }
+  ]
+}
