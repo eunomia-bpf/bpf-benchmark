@@ -1,0 +1,158 @@
+{
+  "retained_source": "b4c7984a3be2ff1d1976111b9e8b704cb8f91550",
+  "request": "post-0s9h2j",
+  "definitions": {
+    "%.fr62102": "%.fr62102 = freeze ptr %607, !dbg !6838",
+    "%146092": "%146092 = add i64 %146089, 176, !dbg !8851",
+    "!276": "!276 = !DIFile(filename: \"kprog-tmp/xframe65/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-977aafe52ba4152135e208193a09e4b262da62856b8bd32297bbb0ae777d8483-hcf1aze2/generated/trusted_x86.bpf.c\", directory: \"/var/tmp\")",
+    "!360": "!360 = distinct !DISubprogram(name: \"trusted_x86_x86_sim_xdp\", scope: !276, file: !276, line: 80, type: !361, scopeLine: 81, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !363)",
+    "!3810": "!3810 = !DILabel(scope: !360, name: \"x86_l_16a4\", file: !276, line: 5200)",
+    "!11490": "!11490 = !DILocation(line: 5200, column: 1, scope: !360)",
+    "!11491": "!11491 = !DILocation(line: 5202, column: 2, scope: !360)",
+    "%607": "%607 = phi ptr [ inttoptr (i64 -88 to ptr), %582 ], [ %19156, %19187 ], !dbg !6771",
+    "%146089": "%146089 = ptrtoint ptr %.fr62102 to i64, !dbg !6838"
+  },
+  "metadata": {
+    "!276": "!276 = !DIFile(filename: \"kprog-tmp/xframe65/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-977aafe52ba4152135e208193a09e4b262da62856b8bd32297bbb0ae777d8483-hcf1aze2/generated/trusted_x86.bpf.c\", directory: \"/var/tmp\")",
+    "!360": "!360 = distinct !DISubprogram(name: \"trusted_x86_x86_sim_xdp\", scope: !276, file: !276, line: 80, type: !361, scopeLine: 81, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !363)",
+    "!3810": "!3810 = !DILabel(scope: !360, name: \"x86_l_16a4\", file: !276, line: 5200)",
+    "!11490": "!11490 = !DILocation(line: 5200, column: 1, scope: !360)",
+    "!11491": "!11491 = !DILocation(line: 5202, column: 2, scope: !360)"
+  },
+  "preallocation_slot_shapes": {
+    "('default', '8', '8')": 30,
+    "('spill-slot', '8', '8')": 56,
+    "('spill-slot', '4', '8')": 46
+  },
+  "slot311_accesses": [
+    {
+      "block": "bb.188151 (%ir-block.317103):",
+      "window": [
+        "successors: %bb.188152(0x40000000), %bb.188153(0x40000000)",
+        "liveins: $r1, $r5, $w0, $w2, $w3, $w4, $w6, $w7, $w8",
+        "",
+        "$w9 = MOV_ri_32 1",
+        "STW32 killed $w9, %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.188152 (%ir-block.317103):",
+      "window": [
+        "successors: %bb.188153(0x80000000)",
+        "liveins: $r1, $r5, $w0, $w2, $w3, $w4, $w6, $w7, $w8",
+        "",
+        "$w9 = MOV_ri_32 0",
+        "STW32 killed $w9, %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.188267 (%ir-block.317103):",
+      "window": [
+        "STW32 killed $w0, %stack.247, 0",
+        "$w0 = LDW32 %stack.310, 0",
+        "$w2 = LDW32 %stack.325, 0",
+        "$w0 = AND_rr_32 killed $w0, killed $w2",
+        "$w7 = LDW32 %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.190442 (%ir-block.320124):",
+      "window": [
+        "bb.190442 (%ir-block.320124):",
+        "successors: %bb.190443(0x40000000), %bb.190444(0x40000000)",
+        "liveins: $r1, $r5, $w2, $w3",
+        "",
+        "STW32 killed $w3, %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.190578 (%ir-block.320124):",
+      "window": [
+        "liveins: $r5, $w0, $w6, $w7, $w8",
+        "",
+        "$w2 = MOV_ri_32 1",
+        "STW32 killed $w2, %stack.279, 0",
+        "$w3 = LDW32 %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.192829 (%ir-block.323066):",
+      "window": [
+        "successors: %bb.192830(0x40000000), %bb.192831(0x40000000)",
+        "liveins: $r9, $w1, $w3, $w5, $w7",
+        "",
+        "$w6 = MOV_ri_32 1",
+        "STW32 killed $w6, %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.192830 (%ir-block.323066):",
+      "window": [
+        "successors: %bb.192831(0x80000000)",
+        "liveins: $r9, $w1, $w3, $w5, $w7",
+        "",
+        "$w6 = MOV_ri_32 0",
+        "STW32 killed $w6, %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.192931 (%ir-block.323066):",
+      "window": [
+        "$w1 = LDW32 %stack.323, 0",
+        "$w8 = AND_rr_32 killed $w8, killed $w1",
+        "STW32 killed $w8, %stack.253, 0",
+        "$w8 = LDW32 %stack.295, 0",
+        "$w1 = LDW32 %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.195021 (%ir-block.325521):",
+      "window": [
+        "successors: %bb.195022(0x40000000), %bb.195023(0x40000000)",
+        "liveins: $r9, $w1, $w3, $w5, $w7",
+        "",
+        "$w6 = MOV_ri_32 1",
+        "STW32 killed $w6, %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.195022 (%ir-block.325521):",
+      "window": [
+        "successors: %bb.195023(0x80000000)",
+        "liveins: $r9, $w1, $w3, $w5, $w7",
+        "",
+        "$w6 = MOV_ri_32 0",
+        "STW32 killed $w6, %stack.311, 0"
+      ]
+    },
+    {
+      "block": "bb.195123 (%ir-block.325521):",
+      "window": [
+        "$w1 = LDW32 %stack.323, 0",
+        "$w8 = AND_rr_32 killed $w8, killed $w1",
+        "STW32 killed $w8, %stack.253, 0",
+        "$w8 = LDW32 %stack.295, 0",
+        "$w1 = LDW32 %stack.311, 0"
+      ]
+    }
+  ],
+  "source_lines_5199_5204": [
+    "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RBX, X86_RBX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+    "x86_l_16a4:",
+    "\t/* 0x16a4: xor    r12d,r12d */",
+    "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R12, X86_R12, X86_WIDTH_32, X86_ALU_XOR, 0);",
+    "x86_l_16a7:",
+    "\t/* 0x16a7: mov    eax,DWORD PTR [r14+rbx*4+0x10] */"
+  ],
+  "slot311_first_definition": {
+    "IR_block": 317103,
+    "IR_value": "%317134 = icmp sgt i64 %146092, 72",
+    "machine_block": 188151,
+    "machine_store": "STW32 killed $w9, %stack.311, 0",
+    "type": "i1 materialized as an aligned 4-byte spill",
+    "source_macro": "X86_SIM_L_SV_ERASE_ONE(9)",
+    "source_field": "__s64 __x86_sv_end; byte threshold 9*8"
+  },
+  "candidate": "43dda46c60",
+  "unit_assertions_per_mode": 246016
+}
