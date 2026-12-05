@@ -1,0 +1,135 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-LSEu4v",
+  "source_commit": "2a087ec405d29ab5aaec651c8a0c3aebae90d0a0",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 499312,
+  "distinct_instructions": 560,
+  "hotspots": [
+    {
+      "B": 680065,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return (index << 8) | value;",
+      "line": 57,
+      "visits": 10401,
+      "instruction": "680065: (71) r1 = *(u8 *)(r10 -1)",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680066,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return (index << 8) | value;",
+      "line": 57,
+      "visits": 10401,
+      "instruction": "680066: (67) r6 <<= 8",
+      "differing_registers_or_slots": [
+        "R6"
+      ]
+    },
+    {
+      "B": 680067,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return (index << 8) | value;",
+      "line": 57,
+      "visits": 10401,
+      "instruction": "680067: (4f) r6 |= r1",
+      "differing_registers_or_slots": [
+        "R6"
+      ]
+    },
+    {
+      "B": 680068,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return x86_sim_bpf_copy_scalar8(destination, source, bound);",
+      "line": 64,
+      "visits": 10401,
+      "instruction": "680068: (bf) r0 = r6",
+      "differing_registers_or_slots": [
+        "R0",
+        "R6"
+      ]
+    },
+    {
+      "B": 680069,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return x86_sim_bpf_copy_scalar8(destination, source, bound);",
+      "line": 64,
+      "visits": 10401,
+      "instruction": "680069: (95) exit",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680051,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    while (index < bound) {",
+      "line": 51,
+      "visits": 9916,
+      "instruction": "680051: (5d) if r9 != r6 goto pc+1",
+      "differing_registers_or_slots": [
+        "R6",
+        "R9"
+      ]
+    },
+    {
+      "B": 680052,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    while (index < bound) {",
+      "line": 51,
+      "visits": 9915,
+      "instruction": "680052: (05) goto pc+12",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680053,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 9914,
+      "instruction": "680053: (bf) r3 = r7",
+      "differing_registers_or_slots": [
+        "R3",
+        "R7"
+      ]
+    },
+    {
+      "B": 680054,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 9914,
+      "instruction": "680054: (0f) r3 += r6",
+      "differing_registers_or_slots": [
+        "R3",
+        "R6"
+      ]
+    },
+    {
+      "B": 680055,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 9914,
+      "instruction": "680055: (bf) r1 = r10",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680056,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 9914,
+      "instruction": "680056: (07) r1 += -1",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680057,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 9914,
+      "instruction": "680057: (b7) r2 = 1",
+      "differing_registers_or_slots": []
+    }
+  ]
+}
