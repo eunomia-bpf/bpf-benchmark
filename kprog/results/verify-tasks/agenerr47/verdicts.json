@@ -1,0 +1,62 @@
+{
+  "application": "tracee",
+  "cohort": [
+    "post-BYpc61",
+    "post-JKA8lH",
+    "post-xKDiTz"
+  ],
+  "before": {
+    "accepted": 2,
+    "refused": 1
+  },
+  "after": {
+    "accepted": 2,
+    "refused": 1
+  },
+  "target": {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+    "source_commit": "2c26f36e6e86a2d4a776b520fab1fc59a4ee98d9",
+    "verify_commit": "2c26f36e6e86a2d4a776b520fab1fc59a4ee98d9",
+    "B": "/workspaces/kprog-raw/agenerr46/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+    "B_sha256": "14d07ef8ec04a5cc0d1e4f4dbc91307a36131a2baddac15c5baa12ea14a87f1f",
+    "log": "/workspaces/kprog-raw/agenerr46/results/agenerr46-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "verdict": "refused",
+    "reason": "combined stack size of 2 calls is 560. Too large",
+    "stack_depths": [
+      488,
+      56
+    ],
+    "processed": 13502108,
+    "instruction_index": null,
+    "helper": "arm64_sim_bpf_probe_load_into",
+    "index": {
+      "B_digest": "9e1f06e7e05f397997a9a044d72b4a902e5268d7d4ad10173fdd09228615d4a4",
+      "added": true,
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"args_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"bufs\",\"value_offset\":null,\"value_size\":32768},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":24,\"map_flags\":0,\"map_type\":9,\"max_entries\":64,\"name\":\"elf_files_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":2,\"name\":\"file_type_filter\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":3,\"name\":\"file_write_path_filter\",\"value_offset\":null,\"value_size\":64},{\"key_size\":24,\"map_flags\":0,\"map_type\":9,\"max_entries\":5,\"name\":\"io_file_path_cache_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":64,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"ksymbols_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"logs\",\"value_offset\":null,\"value_size\":4},{\"key_size\":88,\"map_flags\":0,\"map_type\":1,\"max_entries\":4096,\"name\":\"logs_count\",\"value_offset\":null,\"value_size\":16},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":15,\"name\":\"prog_array\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "f67dc21c0638451c4503687f044ba02dda1ac28d72df5543c9f2fcf537696f24",
+      "key": "aa7feed25855603db26a4ff66db99f2baefb1dc2ab36ceb211ed454187921089",
+      "log": "/workspaces/kprog-raw/agenerr46/results/agenerr46-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+      "object": "/workspaces/kprog-raw/agenerr46/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+      "task": "agenerr46",
+      "time": "2026-12-05T19:38:42.300203+00:00",
+      "verdict": "refused"
+    }
+  },
+  "repair": {
+    "old_worker": 1719503,
+    "new_worker": 1733792,
+    "old_port": 45597,
+    "actual_port": 46527,
+    "reason": "Worker used an obsolete server port before any input download or guest load",
+    "collect_done": "complete"
+  },
+  "candidate_commit": "b656e10ffcde2fd9ca17be9f5cedab6c78e0e36f",
+  "candidate_landed": false,
+  "pids": {
+    "generate": 153916,
+    "server": 152566,
+    "collect": 152568,
+    "spark1_worker": 1735393
+  }
+}
