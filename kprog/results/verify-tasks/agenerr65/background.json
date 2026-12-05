@@ -1,0 +1,32 @@
+[
+  {
+    "pid": 76290,
+    "ppid": 1,
+    "state": "Ss",
+    "command": "bash /workspaces/kprog-raw/agenerr65/pipeline.sh"
+  },
+  {
+    "pid": 76291,
+    "ppid": 76290,
+    "state": "S",
+    "command": "bash /workspaces/kprog-raw/agenerr65/generate.sh"
+  },
+  {
+    "pid": 76292,
+    "ppid": 76291,
+    "state": "Sl",
+    "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/agenerr65/requests.tsv /workspaces/kprog-raw/agenerr65/candidate /var/tmp/kprog-tmp/agenerr65/gen 1"
+  },
+  {
+    "pid": 76332,
+    "ppid": 76292,
+    "state": "S",
+    "command": "python3 /var/tmp/kprog-worktrees/kprog-agenerr65/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-xKDiTz/generated/request.native.o trace_ret_vfs_writev_tail /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-xKDiTz/metadata.json /var/tmp/kprog-tmp/agenerr65/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/generated /var/tmp/kprog-worktrees/kprog-agenerr65/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/agenerr65/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache"
+  },
+  {
+    "pid": 76929,
+    "ppid": 76332,
+    "state": "R",
+    "command": "opt-18 -passes=function(simplifycfg),default<O2> /var/tmp/kprog-tmp/agenerr65/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-e98cce36df4a89ecb22697e3a2213a17296a3d5f1156356d5d96c9fe19c13f34-3ksmsf5c/generated/trusted_arm64.bpf.unoptimized.bc -o /var/tmp/kprog-tmp/agenerr65/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-e98cce36df4a89ecb22697e3a2213a17296a3d5f1156356d5d96c9fe19c13f34-3ksmsf5c/generated/trusted_arm64.bpf.frontend.bc"
+  }
+]

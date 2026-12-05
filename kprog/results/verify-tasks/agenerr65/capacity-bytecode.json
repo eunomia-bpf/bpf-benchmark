@@ -1,0 +1,630 @@
+{
+  "capacity_load": 21260,
+  "fp200_reaching_stores": [
+    19521,
+    19755,
+    20278,
+    20669,
+    21010
+  ],
+  "fp200_definition_instructions": [
+    {
+      "B": 19521,
+      "opcode": "0x7b",
+      "registers": 122,
+      "offset": -200,
+      "immediate": 0
+    },
+    {
+      "B": 19755,
+      "opcode": "0x7b",
+      "registers": 74,
+      "offset": -200,
+      "immediate": 0
+    },
+    {
+      "B": 20278,
+      "opcode": "0x7b",
+      "registers": 74,
+      "offset": -200,
+      "immediate": 0
+    },
+    {
+      "B": 20669,
+      "opcode": "0x7b",
+      "registers": 74,
+      "offset": -200,
+      "immediate": 0
+    },
+    {
+      "B": 21010,
+      "opcode": "0x7b",
+      "registers": 74,
+      "offset": -200,
+      "immediate": 0
+    }
+  ],
+  "requested_instructions": [
+    {
+      "B": 21255,
+      "opcode": "0x79",
+      "dst": 1,
+      "src": 10,
+      "offset": -200,
+      "imm": 0
+    },
+    {
+      "B": 21256,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 9,
+      "offset": -264,
+      "imm": 0
+    },
+    {
+      "B": 21257,
+      "opcode": "0xae",
+      "dst": 1,
+      "src": 9,
+      "offset": 337,
+      "imm": 0
+    },
+    {
+      "B": 21258,
+      "opcode": "0x79",
+      "dst": 1,
+      "src": 10,
+      "offset": -264,
+      "imm": 0
+    },
+    {
+      "B": 21259,
+      "opcode": "0x15",
+      "dst": 1,
+      "src": 0,
+      "offset": 6257,
+      "imm": 0
+    },
+    {
+      "B": 21260,
+      "opcode": "0x79",
+      "dst": 1,
+      "src": 10,
+      "offset": -200,
+      "imm": 0
+    },
+    {
+      "B": 21261,
+      "opcode": "0xbc",
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 21262,
+      "opcode": "0x79",
+      "dst": 1,
+      "src": 10,
+      "offset": -264,
+      "imm": 0
+    },
+    {
+      "B": 21263,
+      "opcode": "0x1c",
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 21264,
+      "opcode": "0x57",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "imm": 16383
+    },
+    {
+      "B": 21265,
+      "opcode": "0x79",
+      "dst": 1,
+      "src": 10,
+      "offset": -208,
+      "imm": 0
+    },
+    {
+      "B": 21266,
+      "opcode": "0xf",
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 21267,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 2,
+      "offset": -40,
+      "imm": 0
+    },
+    {
+      "B": 29811,
+      "opcode": "0x2d",
+      "dst": 7,
+      "src": 1,
+      "offset": -13,
+      "imm": 0
+    },
+    {
+      "B": 29812,
+      "opcode": "0x18",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 29813,
+      "opcode": "0x0",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 29814,
+      "opcode": "0x71",
+      "dst": 1,
+      "src": 2,
+      "offset": 80,
+      "imm": 0
+    },
+    {
+      "B": 29815,
+      "opcode": "0x56",
+      "dst": 1,
+      "src": 0,
+      "offset": 336,
+      "imm": 127
+    },
+    {
+      "B": 29816,
+      "opcode": "0x71",
+      "dst": 1,
+      "src": 2,
+      "offset": 81,
+      "imm": 0
+    },
+    {
+      "B": 29817,
+      "opcode": "0x56",
+      "dst": 1,
+      "src": 0,
+      "offset": 334,
+      "imm": 69
+    },
+    {
+      "B": 29818,
+      "opcode": "0x18",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    }
+  ],
+  "capacity_definition_windows": [
+    {
+      "store_B": 19521,
+      "instructions": [
+        {
+          "B": 19509,
+          "instruction": "r2 = *(u64 *)(r10 - 0xf8)"
+        },
+        {
+          "B": 19510,
+          "instruction": "w7 = 0x4000"
+        },
+        {
+          "B": 19511,
+          "instruction": "w7 -= w3"
+        },
+        {
+          "B": 19512,
+          "instruction": "w8 = 0x0"
+        },
+        {
+          "B": 19513,
+          "instruction": "r1 = *(u32 *)(r10 - 0x110)"
+        },
+        {
+          "B": 19514,
+          "instruction": "*(u32 *)(r10 - 0x48) = r1"
+        },
+        {
+          "B": 19515,
+          "instruction": "r5 = *(u64 *)(r10 - 0xc8)"
+        },
+        {
+          "B": 19516,
+          "instruction": "r4 = r9"
+        },
+        {
+          "B": 19517,
+          "instruction": "r3 = *(u32 *)(r10 - 0xd8)"
+        },
+        {
+          "B": 19518,
+          "instruction": "*(u32 *)(r10 - 0xf0) = r8"
+        },
+        {
+          "B": 19519,
+          "instruction": "*(u64 *)(r10 - 0xf8) = r2"
+        },
+        {
+          "B": 19520,
+          "instruction": "r6 = 0x0"
+        },
+        {
+          "B": 19521,
+          "instruction": "*(u64 *)(r10 - 0xc8) = r7"
+        },
+        {
+          "B": 19522,
+          "instruction": "*(u32 *)(r10 - 0xd8) = r3"
+        },
+        {
+          "B": 19523,
+          "instruction": "if r5 s> -0x1 goto +0x1f <LBB_END0_4919>"
+        }
+      ]
+    },
+    {
+      "store_B": 19755,
+      "instructions": [
+        {
+          "B": 19743,
+          "instruction": "w1 >>= 0x10"
+        },
+        {
+          "B": 19744,
+          "instruction": "*(u16 *)(r10 - 0x88) = r1"
+        },
+        {
+          "B": 19745,
+          "instruction": "w2 += -0x1"
+        },
+        {
+          "B": 19746,
+          "instruction": "r2 &= 0x7fff"
+        },
+        {
+          "B": 19747,
+          "instruction": "r1 = *(u64 *)(r10 - 0xd0)"
+        },
+        {
+          "B": 19748,
+          "instruction": "r1 += r2"
+        },
+        {
+          "B": 19749,
+          "instruction": "r2 = *(u16 *)(r10 - 0x8)"
+        },
+        {
+          "B": 19750,
+          "instruction": "r4 = *(u16 *)(r10 - 0x88)"
+        },
+        {
+          "B": 19751,
+          "instruction": "r3 = 0x2f"
+        },
+        {
+          "B": 19752,
+          "instruction": "*(u8 *)(r1 + 0x0) = r3"
+        },
+        {
+          "B": 19753,
+          "instruction": "r4 <<= 0x10"
+        },
+        {
+          "B": 19754,
+          "instruction": "r4 |= r2"
+        },
+        {
+          "B": 19755,
+          "instruction": "*(u64 *)(r10 - 0xc8) = r4"
+        },
+        {
+          "B": 19756,
+          "instruction": "r1 = *(u32 *)(r10 - 0xf0)"
+        },
+        {
+          "B": 19757,
+          "instruction": "*(u32 *)(r10 - 0xf0) = r1"
+        }
+      ]
+    },
+    {
+      "store_B": 20278,
+      "instructions": [
+        {
+          "B": 20266,
+          "instruction": "w1 >>= 0x10"
+        },
+        {
+          "B": 20267,
+          "instruction": "*(u16 *)(r10 - 0x88) = r1"
+        },
+        {
+          "B": 20268,
+          "instruction": "w2 += -0x1"
+        },
+        {
+          "B": 20269,
+          "instruction": "r2 &= 0x7fff"
+        },
+        {
+          "B": 20270,
+          "instruction": "r1 = *(u64 *)(r10 - 0xd0)"
+        },
+        {
+          "B": 20271,
+          "instruction": "r1 += r2"
+        },
+        {
+          "B": 20272,
+          "instruction": "r2 = *(u16 *)(r10 - 0x8)"
+        },
+        {
+          "B": 20273,
+          "instruction": "r4 = *(u16 *)(r10 - 0x88)"
+        },
+        {
+          "B": 20274,
+          "instruction": "r3 = 0x2f"
+        },
+        {
+          "B": 20275,
+          "instruction": "*(u8 *)(r1 + 0x0) = r3"
+        },
+        {
+          "B": 20276,
+          "instruction": "r4 <<= 0x10"
+        },
+        {
+          "B": 20277,
+          "instruction": "r4 |= r2"
+        },
+        {
+          "B": 20278,
+          "instruction": "*(u64 *)(r10 - 0xc8) = r4"
+        },
+        {
+          "B": 20279,
+          "instruction": "r1 = *(u32 *)(r10 - 0xf0)"
+        },
+        {
+          "B": 20280,
+          "instruction": "*(u32 *)(r10 - 0x110) = r1"
+        }
+      ]
+    },
+    {
+      "store_B": 20669,
+      "instructions": [
+        {
+          "B": 20657,
+          "instruction": "w1 >>= 0x10"
+        },
+        {
+          "B": 20658,
+          "instruction": "*(u16 *)(r10 - 0x88) = r1"
+        },
+        {
+          "B": 20659,
+          "instruction": "w2 += -0x1"
+        },
+        {
+          "B": 20660,
+          "instruction": "r2 &= 0x7fff"
+        },
+        {
+          "B": 20661,
+          "instruction": "r1 = *(u64 *)(r10 - 0xd0)"
+        },
+        {
+          "B": 20662,
+          "instruction": "r1 += r2"
+        },
+        {
+          "B": 20663,
+          "instruction": "r2 = *(u16 *)(r10 - 0x8)"
+        },
+        {
+          "B": 20664,
+          "instruction": "r4 = *(u16 *)(r10 - 0x88)"
+        },
+        {
+          "B": 20665,
+          "instruction": "r3 = 0x2f"
+        },
+        {
+          "B": 20666,
+          "instruction": "*(u8 *)(r1 + 0x0) = r3"
+        },
+        {
+          "B": 20667,
+          "instruction": "r4 <<= 0x10"
+        },
+        {
+          "B": 20668,
+          "instruction": "r4 |= r2"
+        },
+        {
+          "B": 20669,
+          "instruction": "*(u64 *)(r10 - 0xc8) = r4"
+        },
+        {
+          "B": 20670,
+          "instruction": "r1 = *(u32 *)(r10 - 0x110)"
+        },
+        {
+          "B": 20671,
+          "instruction": "*(u32 *)(r10 - 0x98) = r1"
+        }
+      ]
+    },
+    {
+      "store_B": 21010,
+      "instructions": [
+        {
+          "B": 20998,
+          "instruction": "w1 >>= 0x10"
+        },
+        {
+          "B": 20999,
+          "instruction": "*(u16 *)(r10 - 0x88) = r1"
+        },
+        {
+          "B": 21000,
+          "instruction": "w2 += -0x1"
+        },
+        {
+          "B": 21001,
+          "instruction": "r2 &= 0x7fff"
+        },
+        {
+          "B": 21002,
+          "instruction": "r1 = *(u64 *)(r10 - 0xd0)"
+        },
+        {
+          "B": 21003,
+          "instruction": "r1 += r2"
+        },
+        {
+          "B": 21004,
+          "instruction": "r2 = *(u16 *)(r10 - 0x8)"
+        },
+        {
+          "B": 21005,
+          "instruction": "r4 = *(u16 *)(r10 - 0x88)"
+        },
+        {
+          "B": 21006,
+          "instruction": "r3 = 0x2f"
+        },
+        {
+          "B": 21007,
+          "instruction": "*(u8 *)(r1 + 0x0) = r3"
+        },
+        {
+          "B": 21008,
+          "instruction": "r4 <<= 0x10"
+        },
+        {
+          "B": 21009,
+          "instruction": "r4 |= r2"
+        },
+        {
+          "B": 21010,
+          "instruction": "*(u64 *)(r10 - 0xc8) = r4"
+        },
+        {
+          "B": 21011,
+          "instruction": "r1 = *(u32 *)(r10 - 0x98)"
+        },
+        {
+          "B": 21012,
+          "instruction": "*(u32 *)(r10 - 0x110) = r1"
+        }
+      ]
+    }
+  ],
+  "target_disassembly": [
+    {
+      "B": 21255,
+      "instruction": "r1 = *(u64 *)(r10 - 0xc8)"
+    },
+    {
+      "B": 21256,
+      "instruction": "*(u64 *)(r10 - 0x108) = r9"
+    },
+    {
+      "B": 21257,
+      "instruction": "if w1 < w9 goto +0x151 <LBB_END0_5412>"
+    },
+    {
+      "B": 21258,
+      "instruction": "r1 = *(u64 *)(r10 - 0x108)"
+    },
+    {
+      "B": 21259,
+      "instruction": "if r1 == 0x0 goto +0x1871 <LBB_END0_7035>"
+    },
+    {
+      "B": 21260,
+      "instruction": "r1 = *(u64 *)(r10 - 0xc8)"
+    },
+    {
+      "B": 21261,
+      "instruction": "w2 = w1"
+    },
+    {
+      "B": 21262,
+      "instruction": "r1 = *(u64 *)(r10 - 0x108)"
+    },
+    {
+      "B": 21263,
+      "instruction": "w2 -= w1"
+    },
+    {
+      "B": 21264,
+      "instruction": "r2 &= 0x3fff"
+    },
+    {
+      "B": 21265,
+      "instruction": "r1 = *(u64 *)(r10 - 0xd0)"
+    },
+    {
+      "B": 21266,
+      "instruction": "r2 += r1"
+    },
+    {
+      "B": 21267,
+      "instruction": "*(u64 *)(r10 - 0x28) = r2"
+    },
+    {
+      "B": 29811,
+      "instruction": "if r7 > r1 goto -0xd <LBB_END0_7694>"
+    },
+    {
+      "B": 29812,
+      "instruction": "r2 = 0x0 ll"
+    },
+    {
+      "B": 29813,
+      "instruction": null
+    },
+    {
+      "B": 29814,
+      "instruction": "r1 = *(u8 *)(r2 + 0x50)"
+    },
+    {
+      "B": 29815,
+      "instruction": "if w1 != 0x7f goto +0x150 <LBB_END0_7836>"
+    },
+    {
+      "B": 29816,
+      "instruction": "r1 = *(u8 *)(r2 + 0x51)"
+    },
+    {
+      "B": 29817,
+      "instruction": "if w1 != 0x45 goto +0x14e <LBB_END0_7836>"
+    },
+    {
+      "B": 29818,
+      "instruction": "r1 = 0x0 ll"
+    }
+  ]
+}

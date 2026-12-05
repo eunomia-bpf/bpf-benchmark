@@ -1,0 +1,246 @@
+{
+  "task": "agenerr65",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "92e38ce3baa07cca562e528db4cde0fd029480dc",
+  "verify_commit": "92e38ce3baa07cca562e528db4cde0fd029480dc",
+  "retained_B": "/workspaces/kprog-raw/agenerr63/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "retained_B_sha256": "b015f47ef6d39bde890dcefb01d94d0d00f4c1ca9aee836126e24fd8eaa3e606",
+  "retained_verdict": "refused",
+  "retained_index_key": "fab0c235892a93c91f4e691590f58158d81c12be550bde93a9091b5128dc5827",
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "92e38ce3baa07cca562e528db4cde0fd029480dc",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "diagnostic_summary": {
+    "stack_depth": "stack depth 288",
+    "checker_stats": "processed 16777217 insns (limit 16777216) max_states_per_insn 105 total_states 1427488 peak_states 13279 mark_read 0",
+    "last_instruction_record_before_limit_message_B": 29095,
+    "first_refusal_B": null,
+    "first_refusal_mapping": "The rotating buffer has the processing-limit message on its own line; its preceding instruction record does not establish the first-refusal instruction."
+  },
+  "diagnostic_loads": 1,
+  "ordinary_loads_for_retained_B": 0,
+  "captured_instruction_records": 643054,
+  "distinct_instruction_indices": 9998,
+  "hotspots": [
+    {
+      "B": 21315,
+      "visits": 657,
+      "instruction": "21315: (bf) r1 = r10",
+      "P_label": "arm64_l_3c8c",
+      "P_comment": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "generated_line": 48952,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 21316,
+      "visits": 657,
+      "instruction": "21316: (07) r1 += -8",
+      "P_label": "arm64_l_3c8c",
+      "P_comment": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "generated_line": 48952,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 21317,
+      "visits": 657,
+      "instruction": "21317: (85) call bpf_iter_num_destroy#69612",
+      "P_label": "arm64_l_3c8c",
+      "P_comment": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "generated_line": 48952,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 21318,
+      "visits": 657,
+      "instruction": "21318: (79) r2 = *(u64 *)(r10 -40)",
+      "P_label": "arm64_l_3c8c",
+      "P_comment": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "generated_line": 48952,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 21319,
+      "visits": 657,
+      "instruction": "21319: (0f) r2 += r6",
+      "P_label": "arm64_l_3ce8",
+      "P_comment": "/* 0x3ce8: strb wzr, [x8, x15] */",
+      "generated_line": 49175,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 21320,
+      "visits": 657,
+      "instruction": "21320: (b7) r1 = 0",
+      "P_label": "arm64_l_3ce8",
+      "P_comment": "/* 0x3ce8: strb wzr, [x8, x15] */",
+      "generated_line": 49175,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 21321,
+      "visits": 657,
+      "instruction": "21321: (73) *(u8 *)(r2 +0) = r1",
+      "P_label": "arm64_l_3ce8",
+      "P_comment": "/* 0x3ce8: strb wzr, [x8, x15] */",
+      "generated_line": 49175,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 26991,
+      "visits": 539,
+      "instruction": "26991: (79) r1 = *(u64 *)(r10 -128)",
+      "P_label": "arm64_l_4ba4",
+      "P_comment": "/* 0x4ba4: ldr x20, [sp, #40] */",
+      "generated_line": 59894,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 26992,
+      "visits": 539,
+      "instruction": "26992: (74) w1 >>= 20",
+      "P_label": "arm64_l_4ba4",
+      "P_comment": "/* 0x4ba4: ldr x20, [sp, #40] */",
+      "generated_line": 59894,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 26993,
+      "visits": 539,
+      "instruction": "26993: (54) w1 &= 15",
+      "P_label": "arm64_l_4ba4",
+      "P_comment": "/* 0x4ba4: ldr x20, [sp, #40] */",
+      "generated_line": 59894,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 26994,
+      "visits": 539,
+      "instruction": "26994: (16) if w1 == 0xb goto pc+6",
+      "P_label": "arm64_l_4ba4",
+      "P_comment": "/* 0x4ba4: ldr x20, [sp, #40] */",
+      "generated_line": 59894,
+      "source_matches": true,
+      "file": "/var/tmp/kprog-tmp/agenerr63/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-37bde23662885f23707caa7f2e5a14a38ea8b88278f3556b22ef9acefed1e5fa-vst54om4/generated/trusted_arm64.bpf.c"
+    },
+    {
+      "B": 20635,
+      "visits": 498,
+      "instruction": "20635: (bf) r1 = r10",
+      "P_label": null,
+      "P_comment": null,
+      "generated_line": 54,
+      "source_matches": null,
+      "file": "/var/tmp/kprog-worktrees/kprog-agenerr63/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    }
+  ],
+  "target_visits": {
+    "29811": 21,
+    "29812": 46,
+    "29813": 0,
+    "29814": 46,
+    "29815": 41,
+    "29816": 41,
+    "29817": 29,
+    "29818": 29,
+    "21255": 361,
+    "21256": 361,
+    "21257": 361,
+    "21258": 361,
+    "21259": 167,
+    "21260": 167,
+    "21261": 167,
+    "21262": 167,
+    "21263": 167,
+    "21264": 167,
+    "21265": 167,
+    "21266": 167,
+    "21267": 167,
+    "19521": 54,
+    "19755": 34,
+    "20278": 130,
+    "20669": 324,
+    "21010": 194
+  },
+  "capacity_load_B": 21260,
+  "capacity_interval_forms": [
+    {
+      "form": "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+      "printed_updates": 35
+    },
+    {
+      "form": "16384",
+      "printed_updates": 14
+    },
+    {
+      "form": "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+      "printed_updates": 41
+    },
+    {
+      "form": "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "printed_updates": 21
+    },
+    {
+      "form": "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+      "printed_updates": 38
+    },
+    {
+      "form": "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+      "printed_updates": 18
+    }
+  ],
+  "final_mask_B": 21264,
+  "masked_offset_forms": [
+    {
+      "form": "scalar(smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))",
+      "printed_updates": 34
+    },
+    {
+      "form": "scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+      "printed_updates": 14
+    },
+    {
+      "form": "scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+      "printed_updates": 62
+    },
+    {
+      "form": "scalar(smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+      "printed_updates": 50
+    },
+    {
+      "form": "scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16382,var_off=(0x3000; 0xfff))",
+      "printed_updates": 7
+    }
+  ],
+  "capacity_reaching_definitions": [
+    19521,
+    19755,
+    20278,
+    20669,
+    21010
+  ],
+  "observation": "Repeated visits across iterator completion and capacity interval forms are measured state-growth sites. The capture does not establish either as the sole contributor to the processing limit.",
+  "candidate_commit": "43ce06ab80a0da5ca4040faef26d0bfc3023b473",
+  "candidate_change": "Value-preserving register barrier before the existing low-bit capacity mask, retaining that mask through LLVM optimization.",
+  "named_tracee_before": "2/3",
+  "named_tracee_after": "2/3 until a new indexed candidate verdict",
+  "captured_utc": "2026-12-05T23:09:14.593946+00:00",
+  "retained_first_refusal_B": 29815
+}

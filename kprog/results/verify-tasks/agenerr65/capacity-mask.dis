@@ -1,0 +1,33 @@
+
+/var/tmp/kprog-tmp/agenerr65/capacity-mask.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <old_normalize>:
+       0:	r0 = r1
+       1:	r0 &= 0x3fff
+       2:	r0 -= r2
+       3:	r0 &= 0x3fff
+       4:	exit
+
+0000000000000028 <new_normalize>:
+       5:	r0 = r1
+       6:	r0 &= 0x3fff
+       7:	r0 -= r2
+       8:	r0 &= 0x3fff
+       9:	exit
+
+0000000000000050 <old_known>:
+      10:	r0 = r1
+      11:	r0 &= 0x3fff
+      12:	r0 -= r2
+      13:	r0 &= 0x3fff
+      14:	exit
+
+0000000000000078 <new_known>:
+      15:	r0 = r1
+      16:	r0 &= 0x3fff
+      17:	r0 &= 0x3fff
+      18:	r0 -= r2
+      19:	r0 &= 0x3fff
+      20:	exit
