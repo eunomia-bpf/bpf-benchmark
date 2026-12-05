@@ -1,0 +1,42 @@
+[
+  {
+    "pid": 20371,
+    "ppid": 1,
+    "cmd": "bash /workspaces/kprog-raw/xframe63/run.sh "
+  },
+  {
+    "pid": 20374,
+    "ppid": 20371,
+    "cmd": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe63/requests.tsv /workspaces/kprog-raw/xframe63/gen /var/tmp/kprog-tmp/xframe63 3 "
+  },
+  {
+    "pid": 140473,
+    "ppid": 20374,
+    "cmd": "python3 /var/tmp/kprog-worktrees/kprog-xframe63/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-6o79DM/generated/request.native.o uprobe_syscall_table_check /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-6o79DM/metadata.json /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-6o79DM/generated /var/tmp/kprog-worktrees/kprog-xframe63/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-6o79DM/cache "
+  },
+  {
+    "pid": 141058,
+    "ppid": 20374,
+    "cmd": "python3 /var/tmp/kprog-worktrees/kprog-xframe63/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-7vL5se/generated/request.native.o trace_security_file_mprotect /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-7vL5se/metadata.json /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-7vL5se/generated /var/tmp/kprog-worktrees/kprog-xframe63/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-7vL5se/cache "
+  },
+  {
+    "pid": 150989,
+    "ppid": 140473,
+    "cmd": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe63/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe63/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe63/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-6o79DM/cache/.build-219e9250300a133262353afb7f41dc167e773d7ed938d52b8fc2b3528a5feb36-i5_9c4do/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-6o79DM/cache/.build-219e9250300a133262353afb7f41dc167e773d7ed938d52b8fc2b3528a5feb36-i5_9c4do/generated/trusted_x86.bpf.bounds-input.bc "
+  },
+  {
+    "pid": 151127,
+    "ppid": 141058,
+    "cmd": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe63/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe63/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe63/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-7vL5se/cache/.build-bfa9b668d1e150a733e5fba4e8b98e3d204df4567eaf5b3ffc4428d44d917386-qbokphyc/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-7vL5se/cache/.build-bfa9b668d1e150a733e5fba4e8b98e3d204df4567eaf5b3ffc4428d44d917386-qbokphyc/generated/trusted_x86.bpf.before.mir "
+  },
+  {
+    "pid": 151443,
+    "ppid": 20374,
+    "cmd": "python3 /var/tmp/kprog-worktrees/kprog-xframe63/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-AkiUJ2/generated/request.native.o trace_ret_vfs_write_tail /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-AkiUJ2/metadata.json /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-AkiUJ2/generated /var/tmp/kprog-worktrees/kprog-xframe63/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-AkiUJ2/cache "
+  },
+  {
+    "pid": 151508,
+    "ppid": 151443,
+    "cmd": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe63/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe63/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe63/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-AkiUJ2/cache/.build-ad43075013ab40cc9b49a55b13d3e348dae316751a61e2e8e9c715dc19dfdba7-2urnhpcx/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/xframe63/x86_kvm_corpus_20261201_143829_608812-post-AkiUJ2/cache/.build-ad43075013ab40cc9b49a55b13d3e348dae316751a61e2e8e9c715dc19dfdba7-2urnhpcx/generated/trusted_x86.bpf.bounds-input.bc "
+  }
+]
