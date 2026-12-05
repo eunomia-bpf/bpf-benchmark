@@ -1,0 +1,40 @@
+{
+  "lengths": 4096,
+  "active_tail_accesses": 6144,
+  "identical_addresses": true,
+  "source_instructions": {
+    "4": "0xd60,0xd70,0xd74",
+    "2": "0xd7c,0xd80,0xd84",
+    "1": "0xd8c,0xd90,0xd94"
+  },
+  "ranges": {
+    "4": {
+      "minimum_active_offset": 4089,
+      "maximum_active_offset": 4092,
+      "scalar_before_constant": [
+        0,
+        7
+      ],
+      "constant": 4089
+    },
+    "2": {
+      "minimum_active_offset": 4093,
+      "maximum_active_offset": 4094,
+      "scalar_before_constant": [
+        0,
+        3
+      ],
+      "constant": 4093
+    },
+    "1": {
+      "minimum_active_offset": 4095,
+      "maximum_active_offset": 4095,
+      "scalar_before_constant": [
+        0,
+        1
+      ],
+      "constant": 4095
+    }
+  },
+  "source_relation": "X2=M+(4096-length); W9=length rounded down to the active tail width times two"
+}

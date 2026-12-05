@@ -1,7 +1,16 @@
-# Arm64 copy-tail interval preservation
+# Arm64 copy-tail interval continuation
 
-The two representatives at c7829e5958886e52f1134465094196eeb4f08801 were each loaded once in arange40-001 and indexed. Both were refused at B19326 after 4,445,972 processed instructions, with stack 512+0. This receipt preserves those verdicts with zero reloads. Their exact objects, contexts and logs are in inherited-records.json.
+Production candidate 123bc98de78a7444de968ebb70c22d66620e5e3c changes kprog/verifier_shaping.py by +2/-1 and adds one freeze-open evidence row. It expresses each tail offset as (4096-mask)+((~length)&mask), keeping the bounded complement scalar before adding it to the pointer. This follows design.md: a once-verified, faithful ISA interpreter specialized to the target program. P instruction evidence is in instruction-evidence.txt; arithmetic validation covers 4096 lengths and 6144 active tail accesses, with identical addresses and each active access ending at or before M+4096. Integrated-source syntax validation returned 0 with zero diagnostics. The candidate is committed in the arange38 worktree and has not landed.
 
-Cohort accepted/refused before and after: Tetragon 0/15 -> 0/15; Tracee 0/6 -> 0/6. The other 19 retain their recorded instruction evidence in retained-cohort.tsv. No production change has landed.
+The two representatives at c7829e5958886e52f1134465094196eeb4f08801 were each loaded once in arange40-001, refused at B19326 after 4,445,972 processed instructions (stack 512+0), and indexed. inherited-records.json durably records these verdicts with zero reloads. Earlier verdicts retain their own objects and commits. retained-cohort.tsv now points the two representatives at their latest retained objects. No new vindex claims or loads occurred in this session.
 
-Work continues from emit_copy_region in kprog/verifier_shaping.py in the arange38 task worktree.
+Counts accepted/refused before -> after: Tetragon 0/15 -> 0/15; Tracee 0/6 -> 0/6. Other 19 requests retain their prior verdicts and instruction evidence. New candidate verdicts are pending.
+
+Background generation PID 817954 began around 2026-12-05T12:05Z, with two workers on CPUs 8-19 and a 6 GB per-process generation limit. Expected completion around 12:11Z, estimated from the prior 355-second representative generation. Outputs: /workspaces/kprog-raw/arange42/candidate-gen/, generation.log, generation-exit.txt. The session ends at this running-job boundary under COMMON.md. No transfer server or Spark load was started.
+
+Exact next step:
+1. Read generation-exit.txt and both candidate-gen/*/gen.json. Use /workspaces/kprog-raw/arange42/prepare.py once generation succeeds; it compares against the c7829e5958 objects with bsame.py, preserves same-B verdicts without a load, and claims different objects with vindex under arange42. Source requests: /workspaces/kprog-raw/arange38/requests.tsv.
+2. For pending jobs, start server.py on port 29442 in the Workspace with setsid/nohup, then transfer and run load.py 1 on Spark1 using Windows OpenSSH. It uses fresh /home/yunwei37/kprog-verify/arange42 and phase arange42-000. Guest loads stay outside the generation memory limit. Run collect.py once the result archive exists, inspect vlog.py summaries, and add each actual load verdict through the existing collection path. Scripts are inactive and syntax-checked; evidence.tar.gz retains them.
+3. If the representatives gain, run wt.sh land arange38, then generate the other 19 still-refused requests from the landed source and compare/load each changed B once. If they remain refused, continue from the first refusing instruction. Starting source: emit_copy_region at kprog/verifier_shaping.py:4339 and the P addresses 0xd60-0xd98.
+
+Worktree /var/tmp/kprog-worktrees/kprog-arange38 expires near 2026-12-05T13:46Z. Land or drop using task name arange38 before then. candidate-chain.patch and evidence.tar.gz on the PVC retain the four candidate commits (3bb95dde52, aff95f6a5f, c7829e5958, 123bc98de7). No semantic blocker has been established; changed B still needs comparison and first verdicts.
