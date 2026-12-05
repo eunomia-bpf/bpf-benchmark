@@ -1,0 +1,135 @@
+{
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-3EJcuD",
+  "app": "tracee",
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-3EJcuD",
+    "entry": "sched_process_exec_signal",
+    "status": "generated",
+    "seconds": 102.5,
+    "source_commit": "579e48c3a16aa445bebca36485bcc8a3ddbcacdc",
+    "source_diff": "",
+    "source_content": "6ab71dc94cdbb51824ce2d158d4e05a3ea2ce1140da3653c88cfe7fb67a2cda5",
+    "tool_sha256": {
+      "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "579e48c3a16aa445bebca36485bcc8a3ddbcacdc",
+        "source_diff": "",
+        "source_content": "6ab71dc94cdbb51824ce2d158d4e05a3ea2ce1140da3653c88cfe7fb67a2cda5",
+        "source_commit_end": "690735d7f1ebca7154f747da9947fc9fe113b527",
+        "source_diff_end": "",
+        "source_content_end": "6ab71dc94cdbb51824ce2d158d4e05a3ea2ce1140da3653c88cfe7fb67a2cda5",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "690735d7f1ebca7154f747da9947fc9fe113b527",
+    "source_diff_end": "",
+    "source_content_end": "6ab71dc94cdbb51824ce2d158d4e05a3ea2ce1140da3653c88cfe7fb67a2cda5",
+    "attempt": 1
+  },
+  "proof_object": "/workspaces/kprog-raw/cptracee25/gen-candidate/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/trusted_x86.proof.o",
+  "proof_sha256": "ad85b7ccafd90c09864246b59ef1ed055d57569ee5a387d49ed36be823bf1a77",
+  "map_shape": {
+    "name": "proc_info_map",
+    "map_type": 9,
+    "key_size": 4,
+    "value_size": 368,
+    "max_entries": 30720,
+    "map_flags": 0,
+    "value_offset": null
+  },
+  "native_instructions": {
+    "0x49f": "call   4204 <sched_process_exec_signal+0x4204>",
+    "0x4a7": "jne    51f <sched_process_exec_signal+0x51f>",
+    "0x51f": "mov    QWORD PTR [rsp+0x40],rax",
+    "0x20ed": "mov    r13,QWORD PTR [rsp+0x40]",
+    "0x2121": "mov    r13,QWORD PTR [rsp+0x40]",
+    "0x24eb": "mov    rdx,r13",
+    "0x24ee": "add    rdx,0x118",
+    "0x2501": "xor    ecx,ecx",
+    "0x2503": "cmp    rcx,0xfff",
+    "0x250a": "je     256b <sched_process_exec_signal+0x256b>",
+    "0x250c": "lea    rax,[rcx+0x1]",
+    "0x2510": "movzx  esi,BYTE PTR [rdx+rcx*1]",
+    "0x2514": "mov    BYTE PTR [rdi+rcx*1],sil",
+    "0x2518": "mov    rcx,rax",
+    "0x251b": "test   sil,sil",
+    "0x251e": "jne    2503 <sched_process_exec_signal+0x2503>"
+  },
+  "source_pointer_provenance": [
+    "P0x493 proc_info_map relocation; P0x49f bpf_map_lookup_elem relocation.",
+    "P0x4a7 nonnull result branches to P0x51f, bypassing missing-entry initialization.",
+    "P0x51f saves map value pointer to [rsp+0x40].",
+    "P0x20ed and P0x2121 restore that pointer in R13 on both branches.",
+    "P0x24eb copies R13 into RDX; P0x24ee adds 280."
+  ],
+  "loop": {
+    "index_initial": 0,
+    "stop_index": 4095,
+    "load_index_min": 0,
+    "load_index_max": 4094,
+    "early_exit": "loaded byte equals zero",
+    "mask": null,
+    "request_length": null
+  },
+  "map_interval": {
+    "value_size": 368,
+    "base_offset": 280,
+    "remaining_bytes": 88,
+    "maximum_load_offset": 4374,
+    "maximum_in_value_index": 87,
+    "first_index_outside_value": 88
+  },
+  "source_references": {
+    "call": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7428",
+    "copy_size": "vendor/bpf/tracee/pkg/ebpf/c/common/buffer.h:302",
+    "maximum_string_size": "vendor/bpf/tracee/pkg/ebpf/c/common/consts.h:7",
+    "pathname_extent": "vendor/bpf/tracee/pkg/ebpf/c/types.h:272,313",
+    "native_string_loop": "vendor/bpf/native-helpers.h:237-257",
+    "separate_writer": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4601-4602",
+    "missing_entry_initialization": "vendor/bpf/tracee/pkg/ebpf/c/common/context.h:72-86"
+  },
+  "input_contract": {
+    "recorded_fields": [
+      "globals",
+      "kernel_kfunc_context",
+      "maps",
+      "prog_type",
+      "version"
+    ],
+    "proc_info_content_precondition": null,
+    "separate_writer_invariant": "64-byte pathname is NUL-terminated by the writer; zero initialization also supplies a terminator.",
+    "scope": "The request supplies map shape, with no pathname-content premise. Existing-entry lookup bypasses local zero initialization. A separate-program writer invariant is not a local numeric bound."
+  },
+  "conclusion": "P permits indices beyond the map extent under the per-program map-shape contract when no earlier NUL is established. This is a source-contract cause; it does not establish an observed whole-application overread.",
+  "retained_verdict": {
+    "B_digest": "0f931dd9138d2ab314b65a5c5bf156bcb5fb07a649558f3dd48559be7d3d6256",
+    "key": "d319ad65d19811794f1ec4b756ffef14e71e789929f416a39e0659b155418529",
+    "verdict": "refused",
+    "task": "cptracee25",
+    "time": "2026-12-05T22:10:23.137432+00:00",
+    "log": "/workspaces/kprog-raw/cptracee25/load-candidate/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz",
+    "matching_loads": 1
+  },
+  "retained_checker": {
+    "first_refusal_instruction": 64313,
+    "processed": 3482258,
+    "stack": "472+16"
+  },
+  "new_generations": 0,
+  "new_loads": 0,
+  "production_changes": 0,
+  "counts": {
+    "tracee_named_request": {
+      "before_accepted": 0,
+      "after_accepted": 0,
+      "total": 1
+    }
+  }
+}
