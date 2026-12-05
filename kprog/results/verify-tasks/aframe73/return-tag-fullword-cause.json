@@ -1,0 +1,13 @@
+{
+  "source_commit": "e73e95a8083d9a0b8909ac5f18c965b575e548fa",
+  "request": "post-TNNfTY",
+  "retained_verdict": "refused",
+  "processed": 2942,
+  "refusal_instruction": 27343,
+  "stored_u32_hex": "0xbbbbbbba",
+  "critical_accesses": [
+    "42: (62) *(u32 *)(r10 -28) = -1145324614      ; R10=fp0 fp-32=mmmmmmmm",
+    "26454: (69) r2 = *(u16 *)(r10 -28)    ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 fp-32=mmmmmmmm"
+  ],
+  "interpretation": "The complete u32 constant is split by a u16 reload. The returned u16 interval is 0..65535, so its entry-return nibble can be zero. No intervening write to those bytes appears on the refusing path."
+}

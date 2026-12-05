@@ -1,0 +1,11 @@
+# Full-word tag continuation
+
+Named cohort: Tracee post-TNNfTY, 0 accepted / 1 refused before and after the recovered e73e95a808 load. No application census refresh. The recovered verdict is durably indexed and its compressed log is checker-forward.log.gz.
+
+Generation of B at c1b230becd is running under PID 763433 (launcher); inspect /workspaces/kprog-raw/aframe73/generation-fullword.rc, generation-fullword.log and gen-fullword/*/gen.json. Expected completion by 2026-12-05T11:07:18.243932+00:00 (estimate). Outputs stay under /workspaces/kprog-raw/aframe73/gen-fullword/; compiler scratch is /var/tmp/kprog-tmp/aframe73/fullword/. No new B has been claimed or loaded. No guest from this continuation is running.
+
+Exact next step: after generation succeeds, run python3 /workspaces/kprog-raw/aframe73/prepare-fullword.py. It writes candidate-fullword-disassembly.txt and frames-fullword.json, enforces the rounded main-plus-helper chain <=480 bytes, compares against retained gen-forward B with bsame.py, claims a different B, and packages batch-002.tar.gz. If the B matches a retained verdict, preserve that verdict and skip its load; inspect claim-fullword.json on a reserved result. Also check that restored return-tag reads in the new disassembly use complete spill words; the existing partial-width reload is the recorded defect.
+
+Transfer batch-002.tar.gz through Windows OpenSSH/scp to Spark1 /home/yunwei37/kprog-verify/aframe73/queue/. Reuse that directory's spark-driver.py with setsid nohup, a fresh driver-002.log, stdin /dev/null, and no generation memory limit. It skips completed batch-001 and produces batch-002-result.tar.gz. Retrieve the result, summarize with coordinator/tools/vlog.py and add the actual accepted/refused verdict with vindex.py add B.o context.json VERDICT LOG aframe73. Load a different B once only. If accepted, run wt.sh land aframe73, then commit the updated receipt with csub/commit.sh. If refused, continue from its first refusal. Keep the worktree name aframe73; its creation was 10:38Z and its 3-hour TTL ends 13:38Z.
+
+Start source files: kprog/verifier_range_shaping.h and kprog/arm64/arm64_sim_local_bpf.h. Cause evidence: return-tag-fullword-cause.json. Current candidate commit c1b230becd; prior candidate e73e95a808 retains its refusal.
