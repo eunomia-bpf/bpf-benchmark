@@ -16,7 +16,7 @@ noncomputable def site : CC.Stmt := ((CC.findLabel label procedure.fn_body .Ksto
 noncomputable def writer : CC.Stmt := by
   run_tac do
     let info ← Lean.getConstInfo
-      ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9257
+      ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9478
     let mut pending := #[info.value!]
     let mut found : Option Lean.Expr := none
     while !pending.isEmpty do
