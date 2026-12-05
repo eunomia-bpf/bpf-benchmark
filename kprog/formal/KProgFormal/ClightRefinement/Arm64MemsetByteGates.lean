@@ -95,7 +95,7 @@ private theorem gates_source : afterTag =
     .Ssequence (.Ssequence width last) (.Ssequence crossing (.Ssequence Arm64MemsetByteWrite.byteLoop afterByte)) := rfl
 
 noncomputable def temps (le : CC.TempEnv) (index : BitVec 64) : CC.TempEnv :=
-  (le.set Arm64Program._t'37 (.Vint 1)).set Arm64Program.___a64_stw_last (.Vlong index)
+  (le.set Arm64Program._t'35 (.Vint 1)).set Arm64Program.___a64_stw_last (.Vlong index)
 
 private theorem width_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1)) :
@@ -109,7 +109,7 @@ private theorem width_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
 
 private theorem last_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (index : BitVec 64)
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong index)) :
-    CC.doEvalExpr world e (le.set Arm64Program._t'37 (.Vint 1)) m lastValue = some (.Vlong index) := by
+    CC.doEvalExpr world e (le.set Arm64Program._t'35 (.Vint 1)) m lastValue = some (.Vlong index) := by
   simp +decide [lastValue,CC.doEvalExpr,hindex,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semSub,CC.Cop.classifySub,
     CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
@@ -134,7 +134,7 @@ private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
   · simp only [CC.doStep,width_eval e le m hwidth]
     rfl
   refine .step (mid := .State handler .Sskip
-    (.Kseq last (.Kseq afterMath k)) e (le.set Arm64Program._t'37 (.Vint 1)) m)
+    (.Kseq last (.Kseq afterMath k)) e (le.set Arm64Program._t'35 (.Vint 1)) m)
     trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [widthYes,CC.doStep,CC.doEvalExpr,CC.Cop.semCast,CC.Cop.classifyCast,
       CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tuint,
