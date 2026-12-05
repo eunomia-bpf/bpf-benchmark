@@ -1,0 +1,30 @@
+/* 0xb40: and w8, w9, #0xff */
+/* 0xb44: cinc x0, x25, hi */
+/* 0xb48: tbz x2, #63, b60 <generic_kprobe_process_event+0xb60> */
+/* 0xb4c: tbz x2, #63, b78 <generic_kprobe_process_event+0xb78> */
+/* 0xb50: cmp w8, #0x8 */
+/* 0xb54: b.cs b94 <generic_kprobe_process_event+0xb94> */
+/* 0xb58: mov w10, wzr */
+/* 0xb5c: b bb4 <generic_kprobe_process_event+0xbb4> */
+/* 0xb60: mov w1, w8 */
+/* 0xb64: bl 0 <bpf_probe_read_user> */
+/* 0xb68: cmp w24, w21 */
+/* 0xb6c: str x25, [sp, #160] */
+/* 0xb70: b.hi bcc <generic_kprobe_process_event+0xbcc> */
+/* 0xb74: b c44 <generic_kprobe_process_event+0xc44> */
+/* 0xb74: b c44 <generic_kprobe_process_event+0xc44> */
+/* 0xb78: mov w1, wzr */
+/* 0xb7c: mov x2, x8 */
+/* 0xb80: bl 0 <memset> */
+/* 0xb84: cmp w24, w21 */
+/* 0xb88: str x25, [sp, #160] */
+/* 0xb8c: b.hi bcc <generic_kprobe_process_event+0xbcc> */
+/* 0xb90: b c44 <generic_kprobe_process_event+0xc44> */
+/* 0xb90: b c44 <generic_kprobe_process_event+0xc44> */
+/* 0xb94: mov x11, xzr */
+/* 0xb98: and w10, w9, #0xf8 */
+/* 0xb9c: ldr x12, [x2, x11] */
+/* 0xba0: str x12, [x0, x11] */
+/* 0xba4: add x12, x11, #0x10 */
+/* 0xba8: add x11, x11, #0x8 */
+/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */
