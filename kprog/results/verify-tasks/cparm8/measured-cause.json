@@ -1,0 +1,89 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6",
+  "application": "Tracee",
+  "source_commit": "1ca291c356fa27a2844004fca17f649d91081f98",
+  "analysis": "/workspaces/kprog-raw/cparm6/analysis-summary.json",
+  "histogram": "/workspaces/kprog-raw/cparm6/histogram.json",
+  "source_map": "/workspaces/kprog-raw/cparm6/source-map.json",
+  "captured_instruction_visits": 389491,
+  "distinct_instructions": 2857,
+  "hotspots": [
+    {
+      "B": 7593,
+      "visits": 5219,
+      "operation": "r2 = map_value(.bss.kprog_stac)"
+    },
+    {
+      "B": 7595,
+      "visits": 5219,
+      "operation": "r1 = *(u64 *)(r2 +88)",
+      "state": "R1=scalar()"
+    },
+    {
+      "B": 7596,
+      "visits": 5219,
+      "operation": "*(u64 *)(r10 -184) = r1",
+      "varying": [
+        "R1",
+        "fp-184"
+      ],
+      "distinct_retained_examples_per_location": 80,
+      "examples": [
+        "scalar(id=1562403)",
+        "scalar(id=1562417)",
+        "scalar(id=1562418)"
+      ]
+    },
+    {
+      "B": 7597,
+      "visits": 5219,
+      "operation": "r1 = *(u64 *)(r10 -152)",
+      "state": "R1=0xcc006bbbb66b6610"
+    },
+    {
+      "B": 7598,
+      "visits": 5219,
+      "operation": "r1 >>= 44",
+      "state": "R1=0xcc006"
+    },
+    {
+      "B": 7599,
+      "visits": 5219,
+      "operation": "w1 &= 15",
+      "state": "R1=6"
+    }
+  ],
+  "P": "0x2a3c: ldr x0, [sp, #88]",
+  "source_line": 32138,
+  "pointer_read_binding": "M(11,8)",
+  "secondary_hotspot": {
+    "B": [
+      7400,
+      7402,
+      7403,
+      7404
+    ],
+    "visits_each": 1645,
+    "B7403_examples": [
+      "scalar(id=1562421)",
+      "scalar(id=1562426)",
+      "scalar(id=1562431)"
+    ]
+  },
+  "observation": "The hot map-backed stack reload and its spill carry changing scalar identities; the sampled extracted tag stays 6. The retained per-instruction examples do not establish a differing numeric interval or prove which earlier branch causes repeated visits.",
+  "candidate_reduction": "Trace the stack load and M(11,8) typed representative selection; determine whether an unnecessary scalar reload or spill can be removed while preserving both pointer and scalar outcomes.",
+  "prior_standard_verdict": "refused: processing limit, 16777217 processed, B8892, P 0x2018 ldr x14 [x13 #8]",
+  "prior_rounded_chain_bytes": 448,
+  "new_standard_loads": 0,
+  "new_verdict_claims": 0,
+  "accepted_before": 0,
+  "accepted_after": 0,
+  "cparm8_trace": {
+    "stack_load": "kprog/arm64/arm64_sim_local_bpf.h:837-853 (base d48a95b158)",
+    "binding": "kprog/verifier_range_shaping.h:189-212 (base d48a95b158)",
+    "cause": "The full-width stack load reads architectural scalar bytes before testing the tag. Its typed binding reader also initializes the fallback from those bytes before M(11,8) selects cell 8. Both reads occur before representative selection and introduce unused map scalar identities on typed paths.",
+    "candidate": "Defer the scalar fallback until the tag is untyped or no binding matches. Retain the original typed representative on the M(11,8) path.",
+    "proof": "Matching bindings return the same local representative; unmatched bindings return the same map word. No tag, interval, native byte, or source outcome is changed.",
+    "measurement_limit": "The 5219 captured visits show the location; checker benefit awaits the generated B verdict."
+  }
+}
