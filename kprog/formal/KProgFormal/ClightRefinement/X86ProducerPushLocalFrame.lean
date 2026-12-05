@@ -25,7 +25,9 @@ theorem loads (complete : X86ProducerPushComplete.Result cache)
   have stack := X86ProducerGprStage.local_separate before object (ready.sources 1) different.2.1
   have tag := X86ProducerGprStage.local_separate before object (ready.sources 8) different.2.2.1
   have pointer := X86ProducerGprStage.local_separate before object (ready.sources 7) different.2.2.2
-  exact (complete.old_frame.load _ _ _ old).trans
+  exact ((complete.old_frame.load _ _ _ old).trans
+      ((CC.Mem.load_store_other complete.tag_stored _ _ _ (.inl tag)).trans
+        (CC.Mem.load_store_other complete.pointer_stored _ _ _ (.inl pointer)))).trans
     ((CC.Mem.load_store_other cache.stored chunk object.block offset (.inl stack)).trans
       ((CC.Mem.load_store_other metadata.pointer_stored chunk object.block offset (.inl pointer)).trans
         ((CC.Mem.load_store_other metadata.tag_stored chunk object.block offset (.inl tag)).trans
