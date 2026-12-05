@@ -50,7 +50,7 @@ private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧
     CC.fieldOffset world.genv_cenv Arm64Program._b entryComposite.co_members = .OK (608,.Full) := by
   constructor <;> decide +kernel
-noncomputable def temps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv := le.set Arm64Program._t'144 (.Vptr stack 0)
+noncomputable def temps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv := le.set Arm64Program._t'143 (.Vptr stack 0)
 
 private theorem header_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry stack : CC.Block)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
