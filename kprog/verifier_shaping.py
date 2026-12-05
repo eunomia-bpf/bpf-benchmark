@@ -2507,6 +2507,10 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
         state = states.get(load.addr)
         if state is None or not isinstance(bound, int) or not external(state, destination): continue
         origin = state.aliases[ri[source]]
+        guard = None
+        if type(origin) is not int and len(getattr(origin, 'offsets', ())) == 1:
+            origin = next(iter(origin.offsets))
+            guard = (source, origin)
         sp = state.aliases[ri['X86_RSP']]
         if type(origin) is not int or type(sp) is not int or not sp <= origin < 0: continue
         # P's literal stores supply candidate finite intervals, including a zero
@@ -2578,7 +2582,7 @@ def x86_stack_string_zero_tails(insns, copies, states, *, isa):
                     merged = value if dest not in facts else facts[dest] and value
                     if dest not in facts or merged != facts[dest]: facts[dest] = merged; queue.append(dest)
             if facts.get(load.addr):
-                folds[load.addr] = (counter, byte, last)
+                folds[load.addr] = (counter, byte, last, guard) if guard else (counter, byte, last)
                 break
     return folds
 

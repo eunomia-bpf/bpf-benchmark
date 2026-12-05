@@ -1607,9 +1607,14 @@ def render_program(name: str, insns: list[NativeInsn],
                              return_targets=return_targets,
                              rodata_idents=rodata_idents, targets=targets)
         if insn.addr in zero_tails:
-            counter, byte, last = zero_tails[insn.addr]
+            counter, byte, last, *guard = zero_tails[insn.addr]
+            condition = f"X86_SIM_L_READ_REG({counter}) == {last}ULL"
+            if guard:
+                source, origin = guard[0]
+                condition += (f" && X86_SIM_L_REG_TAG({source}) == X86_SIM_TAG_STACK"
+                              f" && (__s64)(long)X86_SIM_L_REG_VALUE({source}) == {origin}LL")
             lines.extend([
-                f"	if (X86_SIM_L_READ_REG({counter}) == {last}ULL)",
+                f"	if ({condition})",
                 f"		X86_SIM_RUN_OP(X86_OP_MOV_IMM, {byte}, X86_REG_NONE, X86_WIDTH_32, 0, 0ULL);",
             ])
     if exit_addr is not None:
