@@ -1,0 +1,121 @@
+[
+  {
+    "request": "post-5BycZy",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "B_index": 10133,
+    "generated_C_line": 14976,
+    "generated_C_location": "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/cache/.build-40f5b9f5c0e0a872cc8ac481b3d4ed9742a4079e5816bf577bc50b69521516ab-6ljzn0lw/generated/trusted_arm64.bpf.c:14976",
+    "refusal": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "B_excerpt": [
+      "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/cache/.build-40f5b9f5c0e0a872cc8ac481b3d4ed9742a4079e5816bf577bc50b69521516ab-6ljzn0lw/generated/trusted_arm64.bpf.c:14976",
+      "   10132:\t79 a3 f0 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x110)",
+      "   10133:\t1f 32 00 00 00 00 00 00\tr2 -= r3",
+      "   10134:\t1d 21 e8 05 00 00 00 00\tif r1 == r2 goto +0x5e8 <LBB_END0_3007>"
+    ],
+    "P_site": "/* 0x1364: cbz x24, 1400 <trace_ret_dup3+0x1400> */",
+    "lowering": "ARM64_SIM_A64_CBZ(ARM64_X24, 0x1364, 0x1400, arm64_l_1400);"
+  },
+  {
+    "request": "post-7Qnv2s",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "B_index": 10133,
+    "generated_C_line": 14976,
+    "generated_C_location": "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/cache/.build-a93d95d33158630939a088fab00ac91bb0419c0bc0737ebe4785cfcead6233ab-jf1id80n/generated/trusted_arm64.bpf.c:14976",
+    "refusal": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "B_excerpt": [
+      "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/cache/.build-a93d95d33158630939a088fab00ac91bb0419c0bc0737ebe4785cfcead6233ab-jf1id80n/generated/trusted_arm64.bpf.c:14976",
+      "   10132:\t79 a3 f0 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x110)",
+      "   10133:\t1f 32 00 00 00 00 00 00\tr2 -= r3",
+      "   10134:\t1d 21 e8 05 00 00 00 00\tif r1 == r2 goto +0x5e8 <LBB_END0_3007>"
+    ],
+    "P_site": "/* 0x1364: cbz x24, 1400 <trace_ret_dup+0x1400> */",
+    "lowering": "ARM64_SIM_A64_CBZ(ARM64_X24, 0x1364, 0x1400, arm64_l_1400);"
+  },
+  {
+    "request": "post-Fa3tiZ",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "B_index": 10133,
+    "generated_C_line": 14976,
+    "generated_C_location": "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/cache/.build-b64ae8d6d4a19b09fd9750818f4287c9d6a5f28f579e809a33ebd8ff6d025a2b-4eh5e5nx/generated/trusted_arm64.bpf.c:14976",
+    "refusal": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "B_excerpt": [
+      "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/cache/.build-b64ae8d6d4a19b09fd9750818f4287c9d6a5f28f579e809a33ebd8ff6d025a2b-4eh5e5nx/generated/trusted_arm64.bpf.c:14976",
+      "   10132:\t79 a3 f0 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x110)",
+      "   10133:\t1f 32 00 00 00 00 00 00\tr2 -= r3",
+      "   10134:\t1d 21 e8 05 00 00 00 00\tif r1 == r2 goto +0x5e8 <LBB_END0_3007>"
+    ],
+    "P_site": "/* 0x1364: cbz x24, 1400 <trace_ret_process_vm_writev+0x1400> */",
+    "lowering": "ARM64_SIM_A64_CBZ(ARM64_X24, 0x1364, 0x1400, arm64_l_1400);"
+  },
+  {
+    "request": "post-NgKbN3",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "B_index": 10133,
+    "generated_C_line": 14976,
+    "generated_C_location": "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/cache/.build-f1e6db4ac8c4198b3847efd8c1fe7f8186af69625e012f6d96ed156b304a0d89-xlyah0m2/generated/trusted_arm64.bpf.c:14976",
+    "refusal": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "B_excerpt": [
+      "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/cache/.build-f1e6db4ac8c4198b3847efd8c1fe7f8186af69625e012f6d96ed156b304a0d89-xlyah0m2/generated/trusted_arm64.bpf.c:14976",
+      "   10132:\t79 a3 f0 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x110)",
+      "   10133:\t1f 32 00 00 00 00 00 00\tr2 -= r3",
+      "   10134:\t1d 21 e8 05 00 00 00 00\tif r1 == r2 goto +0x5e8 <LBB_END0_3007>"
+    ],
+    "P_site": "/* 0x1364: cbz x24, 1400 <trace_ret_dup2+0x1400> */",
+    "lowering": "ARM64_SIM_A64_CBZ(ARM64_X24, 0x1364, 0x1400, arm64_l_1400);"
+  },
+  {
+    "request": "post-XNsb6b",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "B_index": 10133,
+    "generated_C_line": 14976,
+    "generated_C_location": "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/cache/.build-74cf0620478b148e663513af7e1b6220feffa2192e6891cec75ab143d86ad2f6-meof8mw_/generated/trusted_arm64.bpf.c:14976",
+    "refusal": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "B_excerpt": [
+      "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/cache/.build-74cf0620478b148e663513af7e1b6220feffa2192e6891cec75ab143d86ad2f6-meof8mw_/generated/trusted_arm64.bpf.c:14976",
+      "   10132:\t79 a3 f0 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x110)",
+      "   10133:\t1f 32 00 00 00 00 00 00\tr2 -= r3",
+      "   10134:\t1d 21 e8 05 00 00 00 00\tif r1 == r2 goto +0x5e8 <LBB_END0_3007>"
+    ],
+    "P_site": "/* 0x1364: cbz x24, 1400 <trace_ret_arch_prctl+0x1400> */",
+    "lowering": "ARM64_SIM_A64_CBZ(ARM64_X24, 0x1364, 0x1400, arm64_l_1400);"
+  },
+  {
+    "request": "post-hy9rXv",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "B_index": 10133,
+    "generated_C_line": 14976,
+    "generated_C_location": "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/cache/.build-6ef8b3deb04b66f98d0ec524cf09796a1c77e6ab51cb3ef018c0596794a00f75-cu_ksn49/generated/trusted_arm64.bpf.c:14976",
+    "refusal": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "B_excerpt": [
+      "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/cache/.build-6ef8b3deb04b66f98d0ec524cf09796a1c77e6ab51cb3ef018c0596794a00f75-cu_ksn49/generated/trusted_arm64.bpf.c:14976",
+      "   10132:\t79 a3 f0 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x110)",
+      "   10133:\t1f 32 00 00 00 00 00 00\tr2 -= r3",
+      "   10134:\t1d 21 e8 05 00 00 00 00\tif r1 == r2 goto +0x5e8 <LBB_END0_3007>"
+    ],
+    "P_site": "/* 0x1364: cbz x24, 1400 <trace_ret_ptrace+0x1400> */",
+    "lowering": "ARM64_SIM_A64_CBZ(ARM64_X24, 0x1364, 0x1400, arm64_l_1400);"
+  },
+  {
+    "request": "post-zxouP5",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "B_index": 8249,
+    "generated_C_line": 14395,
+    "generated_C_location": "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-317e2a654b2c9642456db3d4b5cce9cc977246721f7e80f837e2f8112525f0b7-q1uv4m68/generated/trusted_arm64.bpf.c:14395",
+    "refusal": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz\trefused\tB8249\tR2 tried to subtract pointer from scalar\tprocessed=2958\tstack=312+0",
+    "B_excerpt": [
+      "; /var/tmp/kprog-tmp/atrframe1/build/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-317e2a654b2c9642456db3d4b5cce9cc977246721f7e80f837e2f8112525f0b7-q1uv4m68/generated/trusted_arm64.bpf.c:14395",
+      "    8248:\t79 a3 f0 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x110)",
+      "    8249:\t1f 32 00 00 00 00 00 00\tr2 -= r3",
+      "    8250:\t1d 21 c1 01 00 00 00 00\tif r1 == r2 goto +0x1c1 <LBB_END0_2244>"
+    ],
+    "P_site": "/* 0x126c: cbz x23, 12f0 <sys_exit_submit+0x12f0> */",
+    "lowering": "ARM64_SIM_A64_CBZ(ARM64_X23, 0x126c, 0x12f0, arm64_l_12f0);"
+  }
+]
