@@ -1,0 +1,3698 @@
+[
+  {
+    "slot": 345,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 102,
+    "first": {
+      "body_line": 1485381,
+      "block": 188159
+    },
+    "last": {
+      "body_line": 1541935,
+      "block": 195116
+    },
+    "examples": [
+      {
+        "body_line": 1485381,
+        "block": 188159,
+        "instruction": "STD killed $r0, %stack.345, 0"
+      },
+      {
+        "body_line": 1485388,
+        "block": 188159,
+        "instruction": "$r0 = LDD %stack.345, 0"
+      },
+      {
+        "body_line": 1485418,
+        "block": 188163,
+        "instruction": "STD killed $r0, %stack.345, 0"
+      }
+    ]
+  },
+  {
+    "slot": 0,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 643,
+    "first": {
+      "body_line": 2133,
+      "block": 163
+    },
+    "last": {
+      "body_line": 3220426,
+      "block": 413612
+    },
+    "examples": [
+      {
+        "body_line": 2133,
+        "block": 163,
+        "instruction": "STD_imm 0, %stack.0, 0, debug-location !6854 :: (store (s64) into %ir.2)"
+      },
+      {
+        "body_line": 2135,
+        "block": 163,
+        "instruction": "$r1 = MOV_rr %stack.0"
+      },
+      {
+        "body_line": 2139,
+        "block": 163,
+        "instruction": "$r1 = LDD %stack.0, 0, debug-location !6854 :: (dereferenceable load (s64) from %ir.2)"
+      }
+    ]
+  },
+  {
+    "slot": 212,
+    "kind": "default",
+    "offset": 0,
+    "size": 4,
+    "alignment": 4,
+    "references": 11296,
+    "first": {
+      "body_line": 55,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3219987,
+      "block": 413562
+    },
+    "examples": [
+      {
+        "body_line": 55,
+        "block": 0,
+        "instruction": "STW_imm 0, %stack.212, 0, debug-location !6564 :: (store (s32) into %ir.214)"
+      },
+      {
+        "body_line": 177,
+        "block": 0,
+        "instruction": "$w1 = LDW32 %stack.212, 0, debug-location !6667 :: (volatile dereferenceable load (s32) from %ir.214, !tbaa !6647)"
+      },
+      {
+        "body_line": 179,
+        "block": 0,
+        "instruction": "STW32 killed $w1, %stack.212, 0, debug-location !6667 :: (volatile store (s32) into %ir.214, !tbaa !6647)"
+      }
+    ]
+  },
+  {
+    "slot": 213,
+    "kind": "default",
+    "offset": 0,
+    "size": 4,
+    "alignment": 4,
+    "references": 18073,
+    "first": {
+      "body_line": 56,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220123,
+      "block": 413578
+    },
+    "examples": [
+      {
+        "body_line": 56,
+        "block": 0,
+        "instruction": "STW_imm 0, %stack.213, 0, debug-location !6564 :: (store (s32) into %ir.215)"
+      },
+      {
+        "body_line": 197,
+        "block": 0,
+        "instruction": "$w1 = LDW32 %stack.213, 0, debug-location !6667 :: (volatile dereferenceable load (s32) from %ir.215, !tbaa !6647)"
+      },
+      {
+        "body_line": 199,
+        "block": 0,
+        "instruction": "STW32 killed $w1, %stack.213, 0, debug-location !6667 :: (volatile store (s32) into %ir.215, !tbaa !6647)"
+      }
+    ]
+  },
+  {
+    "slot": 214,
+    "kind": "default",
+    "offset": 0,
+    "size": 4,
+    "alignment": 4,
+    "references": 15798,
+    "first": {
+      "body_line": 57,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220242,
+      "block": 413592
+    },
+    "examples": [
+      {
+        "body_line": 57,
+        "block": 0,
+        "instruction": "STW_imm 0, %stack.214, 0, debug-location !6564 :: (store (s32) into %ir.216)"
+      },
+      {
+        "body_line": 229,
+        "block": 0,
+        "instruction": "$w1 = LDW32 %stack.214, 0, debug-location !6667 :: (volatile dereferenceable load (s32) from %ir.216, !tbaa !6647)"
+      },
+      {
+        "body_line": 231,
+        "block": 0,
+        "instruction": "STW32 killed $w1, %stack.214, 0, debug-location !6667 :: (volatile store (s32) into %ir.216, !tbaa !6647)"
+      }
+    ]
+  },
+  {
+    "slot": 215,
+    "kind": "default",
+    "offset": 0,
+    "size": 4,
+    "alignment": 4,
+    "references": 15782,
+    "first": {
+      "body_line": 58,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220361,
+      "block": 413606
+    },
+    "examples": [
+      {
+        "body_line": 58,
+        "block": 0,
+        "instruction": "STW_imm 0, %stack.215, 0, debug-location !6564 :: (store (s32) into %ir.217)"
+      },
+      {
+        "body_line": 96,
+        "block": 0,
+        "instruction": "$w7 = LDW32 %stack.215, 0, debug-location !6646 :: (volatile dereferenceable load (s32) from %ir.217, !tbaa !6647)"
+      },
+      {
+        "body_line": 98,
+        "block": 0,
+        "instruction": "STW32 killed $w7, %stack.215, 0, debug-location !6646 :: (volatile store (s32) into %ir.217, !tbaa !6647)"
+      }
+    ]
+  },
+  {
+    "slot": 216,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 59,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3219919,
+      "block": 413554
+    },
+    "examples": [
+      {
+        "body_line": 59,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.216, 0, debug-location !6566 :: (volatile store (s64) into %ir.218, !tbaa !6567)"
+      },
+      {
+        "body_line": 180,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.216, 0, debug-location !6667 :: (volatile store (s64) into %ir.218, !tbaa !6567)"
+      },
+      {
+        "body_line": 288,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.216, 0, debug-location !6667 :: (volatile store (s64) into %ir.218, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 217,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 60,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3219937,
+      "block": 413556
+    },
+    "examples": [
+      {
+        "body_line": 60,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.217, 0, debug-location !6572 :: (volatile store (s64) into %ir.219, !tbaa !6567)"
+      },
+      {
+        "body_line": 184,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.217, 0, debug-location !6667 :: (volatile store (s64) into %ir.219, !tbaa !6567)"
+      },
+      {
+        "body_line": 292,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.217, 0, debug-location !6667 :: (volatile store (s64) into %ir.219, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 218,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 61,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3219954,
+      "block": 413558
+    },
+    "examples": [
+      {
+        "body_line": 61,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.218, 0, debug-location !6574 :: (volatile store (s64) into %ir.220, !tbaa !6567)"
+      },
+      {
+        "body_line": 188,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.218, 0, debug-location !6667 :: (volatile store (s64) into %ir.220, !tbaa !6567)"
+      },
+      {
+        "body_line": 296,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.218, 0, debug-location !6667 :: (volatile store (s64) into %ir.220, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 219,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 62,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3219971,
+      "block": 413560
+    },
+    "examples": [
+      {
+        "body_line": 62,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.219, 0, debug-location !6576 :: (volatile store (s64) into %ir.221, !tbaa !6567)"
+      },
+      {
+        "body_line": 192,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.219, 0, debug-location !6667 :: (volatile store (s64) into %ir.221, !tbaa !6567)"
+      },
+      {
+        "body_line": 300,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.219, 0, debug-location !6667 :: (volatile store (s64) into %ir.221, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 220,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 63,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3219988,
+      "block": 413562
+    },
+    "examples": [
+      {
+        "body_line": 63,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.220, 0, debug-location !6578 :: (volatile store (s64) into %ir.222, !tbaa !6567)"
+      },
+      {
+        "body_line": 196,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.220, 0, debug-location !6667 :: (volatile store (s64) into %ir.222, !tbaa !6567)"
+      },
+      {
+        "body_line": 304,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.220, 0, debug-location !6667 :: (volatile store (s64) into %ir.222, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 221,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 64,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220005,
+      "block": 413564
+    },
+    "examples": [
+      {
+        "body_line": 64,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.221, 0, debug-location !6580 :: (volatile store (s64) into %ir.223, !tbaa !6567)"
+      },
+      {
+        "body_line": 200,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.221, 0, debug-location !6667 :: (volatile store (s64) into %ir.223, !tbaa !6567)"
+      },
+      {
+        "body_line": 308,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.221, 0, debug-location !6667 :: (volatile store (s64) into %ir.223, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 222,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 65,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220022,
+      "block": 413566
+    },
+    "examples": [
+      {
+        "body_line": 65,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.222, 0, debug-location !6582 :: (volatile store (s64) into %ir.224, !tbaa !6567)"
+      },
+      {
+        "body_line": 204,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.222, 0, debug-location !6667 :: (volatile store (s64) into %ir.224, !tbaa !6567)"
+      },
+      {
+        "body_line": 312,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.222, 0, debug-location !6667 :: (volatile store (s64) into %ir.224, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 223,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 66,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220039,
+      "block": 413568
+    },
+    "examples": [
+      {
+        "body_line": 66,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.223, 0, debug-location !6584 :: (volatile store (s64) into %ir.225, !tbaa !6567)"
+      },
+      {
+        "body_line": 208,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.223, 0, debug-location !6667 :: (volatile store (s64) into %ir.225, !tbaa !6567)"
+      },
+      {
+        "body_line": 316,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.223, 0, debug-location !6667 :: (volatile store (s64) into %ir.225, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 224,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 67,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220056,
+      "block": 413570
+    },
+    "examples": [
+      {
+        "body_line": 67,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.224, 0, debug-location !6586 :: (volatile store (s64) into %ir.226, !tbaa !6567)"
+      },
+      {
+        "body_line": 212,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.224, 0, debug-location !6667 :: (volatile store (s64) into %ir.226, !tbaa !6567)"
+      },
+      {
+        "body_line": 320,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.224, 0, debug-location !6667 :: (volatile store (s64) into %ir.226, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 225,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 68,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220073,
+      "block": 413572
+    },
+    "examples": [
+      {
+        "body_line": 68,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.225, 0, debug-location !6588 :: (volatile store (s64) into %ir.227, !tbaa !6567)"
+      },
+      {
+        "body_line": 216,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.225, 0, debug-location !6667 :: (volatile store (s64) into %ir.227, !tbaa !6567)"
+      },
+      {
+        "body_line": 324,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.225, 0, debug-location !6667 :: (volatile store (s64) into %ir.227, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 226,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 69,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220090,
+      "block": 413574
+    },
+    "examples": [
+      {
+        "body_line": 69,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.226, 0, debug-location !6590 :: (volatile store (s64) into %ir.228, !tbaa !6567)"
+      },
+      {
+        "body_line": 220,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.226, 0, debug-location !6667 :: (volatile store (s64) into %ir.228, !tbaa !6567)"
+      },
+      {
+        "body_line": 328,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.226, 0, debug-location !6667 :: (volatile store (s64) into %ir.228, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 227,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 70,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220107,
+      "block": 413576
+    },
+    "examples": [
+      {
+        "body_line": 70,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.227, 0, debug-location !6592 :: (volatile store (s64) into %ir.229, !tbaa !6567)"
+      },
+      {
+        "body_line": 224,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.227, 0, debug-location !6667 :: (volatile store (s64) into %ir.229, !tbaa !6567)"
+      },
+      {
+        "body_line": 332,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.227, 0, debug-location !6667 :: (volatile store (s64) into %ir.229, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 228,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 71,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220124,
+      "block": 413578
+    },
+    "examples": [
+      {
+        "body_line": 71,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.228, 0, debug-location !6594 :: (volatile store (s64) into %ir.230, !tbaa !6567)"
+      },
+      {
+        "body_line": 228,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.228, 0, debug-location !6667 :: (volatile store (s64) into %ir.230, !tbaa !6567)"
+      },
+      {
+        "body_line": 336,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.228, 0, debug-location !6667 :: (volatile store (s64) into %ir.230, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 229,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 72,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220141,
+      "block": 413580
+    },
+    "examples": [
+      {
+        "body_line": 72,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.229, 0, debug-location !6596 :: (volatile store (s64) into %ir.231, !tbaa !6567)"
+      },
+      {
+        "body_line": 232,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.229, 0, debug-location !6667 :: (volatile store (s64) into %ir.231, !tbaa !6567)"
+      },
+      {
+        "body_line": 340,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.229, 0, debug-location !6667 :: (volatile store (s64) into %ir.231, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 230,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 73,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220158,
+      "block": 413582
+    },
+    "examples": [
+      {
+        "body_line": 73,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.230, 0, debug-location !6598 :: (volatile store (s64) into %ir.232, !tbaa !6567)"
+      },
+      {
+        "body_line": 236,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.230, 0, debug-location !6667 :: (volatile store (s64) into %ir.232, !tbaa !6567)"
+      },
+      {
+        "body_line": 344,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.230, 0, debug-location !6667 :: (volatile store (s64) into %ir.232, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 231,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 74,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220175,
+      "block": 413584
+    },
+    "examples": [
+      {
+        "body_line": 74,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.231, 0, debug-location !6600 :: (volatile store (s64) into %ir.233, !tbaa !6567)"
+      },
+      {
+        "body_line": 240,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.231, 0, debug-location !6667 :: (volatile store (s64) into %ir.233, !tbaa !6567)"
+      },
+      {
+        "body_line": 348,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.231, 0, debug-location !6667 :: (volatile store (s64) into %ir.233, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 232,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 709,
+    "first": {
+      "body_line": 75,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220192,
+      "block": 413586
+    },
+    "examples": [
+      {
+        "body_line": 75,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.232, 0, debug-location !6602 :: (volatile store (s64) into %ir.234, !tbaa !6567)"
+      },
+      {
+        "body_line": 244,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.232, 0, debug-location !6667 :: (volatile store (s64) into %ir.234, !tbaa !6567)"
+      },
+      {
+        "body_line": 354,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.232, 0, debug-location !6667 :: (volatile store (s64) into %ir.234, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 233,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 76,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220209,
+      "block": 413588
+    },
+    "examples": [
+      {
+        "body_line": 76,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.233, 0, debug-location !6604 :: (volatile store (s64) into %ir.235, !tbaa !6567)"
+      },
+      {
+        "body_line": 1036,
+        "block": 41,
+        "instruction": "STD_imm 0, %stack.233, 0, debug-location !6837 :: (volatile store (s64) into %ir.235, !tbaa !6567)"
+      },
+      {
+        "body_line": 1037,
+        "block": 41,
+        "instruction": "STD killed $r4, %stack.233, 0, debug-location !6837 :: (volatile store (s64) into %ir.235, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 234,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 77,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220226,
+      "block": 413590
+    },
+    "examples": [
+      {
+        "body_line": 77,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.234, 0, debug-location !6606 :: (volatile store (s64) into %ir.236, !tbaa !6567)"
+      },
+      {
+        "body_line": 656,
+        "block": 5,
+        "instruction": "STD_imm 0, %stack.234, 0, debug-location !6764 :: (volatile store (s64) into %ir.236, !tbaa !6567)"
+      },
+      {
+        "body_line": 657,
+        "block": 5,
+        "instruction": "STD $r5, %stack.234, 0, debug-location !6764 :: (volatile store (s64) into %ir.236, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 235,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 705,
+    "first": {
+      "body_line": 78,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220243,
+      "block": 413592
+    },
+    "examples": [
+      {
+        "body_line": 78,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.235, 0, debug-location !6608 :: (volatile store (s64) into %ir.237, !tbaa !6567)"
+      },
+      {
+        "body_line": 1824,
+        "block": 126,
+        "instruction": "$r7 = LDD %stack.235, 0, debug-location !6841 :: (volatile dereferenceable load (s64) from %ir.237, !tbaa !6567)"
+      },
+      {
+        "body_line": 24089,
+        "block": 3126,
+        "instruction": "$r3 = LDD %stack.235, 0, debug-location !6926 :: (volatile dereferenceable load (s64) from %ir.237, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 236,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 705,
+    "first": {
+      "body_line": 79,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220260,
+      "block": 413594
+    },
+    "examples": [
+      {
+        "body_line": 79,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.236, 0, debug-location !6610 :: (volatile store (s64) into %ir.238, !tbaa !6567)"
+      },
+      {
+        "body_line": 1857,
+        "block": 130,
+        "instruction": "$r7 = LDD %stack.236, 0, debug-location !6841 :: (volatile dereferenceable load (s64) from %ir.238, !tbaa !6567)"
+      },
+      {
+        "body_line": 24122,
+        "block": 3130,
+        "instruction": "$r3 = LDD %stack.236, 0, debug-location !6926 :: (volatile dereferenceable load (s64) from %ir.238, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 237,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 80,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220277,
+      "block": 413596
+    },
+    "examples": [
+      {
+        "body_line": 80,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.237, 0, debug-location !6612 :: (volatile store (s64) into %ir.239, !tbaa !6567)"
+      },
+      {
+        "body_line": 155,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.237, 0, debug-location !6659 :: (volatile store (s64) into %ir.239, !tbaa !6567)"
+      },
+      {
+        "body_line": 157,
+        "block": 0,
+        "instruction": "STD killed $r1, %stack.237, 0, debug-location !6659 :: (volatile store (s64) into %ir.239, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 238,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 81,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220294,
+      "block": 413598
+    },
+    "examples": [
+      {
+        "body_line": 81,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.238, 0, debug-location !6614 :: (volatile store (s64) into %ir.240, !tbaa !6567)"
+      },
+      {
+        "body_line": 144,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.238, 0, debug-location !6657 :: (volatile store (s64) into %ir.240, !tbaa !6567)"
+      },
+      {
+        "body_line": 146,
+        "block": 0,
+        "instruction": "STD killed $r2, %stack.238, 0, debug-location !6657 :: (volatile store (s64) into %ir.240, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 239,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 82,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220311,
+      "block": 413600
+    },
+    "examples": [
+      {
+        "body_line": 82,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.239, 0, debug-location !6616 :: (volatile store (s64) into %ir.241, !tbaa !6567)"
+      },
+      {
+        "body_line": 133,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.239, 0, debug-location !6655 :: (volatile store (s64) into %ir.241, !tbaa !6567)"
+      },
+      {
+        "body_line": 135,
+        "block": 0,
+        "instruction": "STD killed $r3, %stack.239, 0, debug-location !6655 :: (volatile store (s64) into %ir.241, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 240,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 83,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220328,
+      "block": 413602
+    },
+    "examples": [
+      {
+        "body_line": 83,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.240, 0, debug-location !6618 :: (volatile store (s64) into %ir.242, !tbaa !6567)"
+      },
+      {
+        "body_line": 122,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.240, 0, debug-location !6653 :: (volatile store (s64) into %ir.242, !tbaa !6567)"
+      },
+      {
+        "body_line": 124,
+        "block": 0,
+        "instruction": "STD killed $r4, %stack.240, 0, debug-location !6653 :: (volatile store (s64) into %ir.242, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 241,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 84,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220345,
+      "block": 413604
+    },
+    "examples": [
+      {
+        "body_line": 84,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.241, 0, debug-location !6620 :: (volatile store (s64) into %ir.243, !tbaa !6567)"
+      },
+      {
+        "body_line": 111,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.241, 0, debug-location !6651 :: (volatile store (s64) into %ir.243, !tbaa !6567)"
+      },
+      {
+        "body_line": 113,
+        "block": 0,
+        "instruction": "STD killed $r5, %stack.241, 0, debug-location !6651 :: (volatile store (s64) into %ir.243, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 242,
+    "kind": "default",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 707,
+    "first": {
+      "body_line": 85,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220362,
+      "block": 413606
+    },
+    "examples": [
+      {
+        "body_line": 85,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.242, 0, debug-location !6622 :: (volatile store (s64) into %ir.244, !tbaa !6567)"
+      },
+      {
+        "body_line": 99,
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.242, 0, debug-location !6646 :: (volatile store (s64) into %ir.244, !tbaa !6567)"
+      },
+      {
+        "body_line": 102,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.242, 0, debug-location !6646 :: (volatile store (s64) into %ir.244, !tbaa !6567)"
+      }
+    ]
+  },
+  {
+    "slot": 243,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 7778,
+    "first": {
+      "body_line": 353,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3220351,
+      "block": 413605
+    },
+    "examples": [
+      {
+        "body_line": 353,
+        "block": 0,
+        "instruction": "STD killed $r1, %stack.243, 0, debug-location !6667"
+      },
+      {
+        "body_line": 559,
+        "block": 1,
+        "instruction": "STD killed $r1, %stack.243, 0, debug-location !6705"
+      },
+      {
+        "body_line": 622,
+        "block": 4,
+        "instruction": "STD killed $r4, %stack.243, 0"
+      }
+    ]
+  },
+  {
+    "slot": 244,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 17647,
+    "first": {
+      "body_line": 6426,
+      "block": 742
+    },
+    "last": {
+      "body_line": 3219688,
+      "block": 413525
+    },
+    "examples": [
+      {
+        "body_line": 6426,
+        "block": 742,
+        "instruction": "STD $r1, %stack.244, 0"
+      },
+      {
+        "body_line": 28834,
+        "block": 3758,
+        "instruction": "$r5 = LDD %stack.244, 0"
+      },
+      {
+        "body_line": 33177,
+        "block": 4306,
+        "instruction": "$r4 = LDD %stack.244, 0"
+      }
+    ]
+  },
+  {
+    "slot": 245,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 8211,
+    "first": {
+      "body_line": 1045,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3053200,
+      "block": 393018
+    },
+    "examples": [
+      {
+        "body_line": 1045,
+        "block": 41,
+        "instruction": "STD killed $r4, %stack.245, 0"
+      },
+      {
+        "body_line": 1091,
+        "block": 42,
+        "instruction": "$r1 = LDD %stack.245, 0"
+      },
+      {
+        "body_line": 1138,
+        "block": 45,
+        "instruction": "$r3 = LDD %stack.245, 0, debug-location !6789"
+      }
+    ]
+  },
+  {
+    "slot": 246,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 4134,
+    "first": {
+      "body_line": 1060,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3220385,
+      "block": 413609
+    },
+    "examples": [
+      {
+        "body_line": 1060,
+        "block": 41,
+        "instruction": "STD killed $r2, %stack.246, 0"
+      },
+      {
+        "body_line": 2141,
+        "block": 163,
+        "instruction": "STD killed $r1, %stack.246, 0"
+      },
+      {
+        "body_line": 2149,
+        "block": 164,
+        "instruction": "$r1 = LDD %stack.246, 0"
+      }
+    ]
+  },
+  {
+    "slot": 247,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 1077,
+    "first": {
+      "body_line": 1059,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3220384,
+      "block": 413609
+    },
+    "examples": [
+      {
+        "body_line": 1059,
+        "block": 41,
+        "instruction": "STW32 killed $w4, %stack.247, 0"
+      },
+      {
+        "body_line": 2143,
+        "block": 163,
+        "instruction": "STW32 killed $w1, %stack.247, 0"
+      },
+      {
+        "body_line": 6312,
+        "block": 731,
+        "instruction": "STW32 killed $w2, %stack.247, 0"
+      }
+    ]
+  },
+  {
+    "slot": 248,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 772,
+    "first": {
+      "body_line": 1081,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3220395,
+      "block": 413610
+    },
+    "examples": [
+      {
+        "body_line": 1081,
+        "block": 41,
+        "instruction": "STD killed $r3, %stack.248, 0"
+      },
+      {
+        "body_line": 10505,
+        "block": 1299,
+        "instruction": "$r1 = LDD %stack.248, 0"
+      },
+      {
+        "body_line": 14686,
+        "block": 1867,
+        "instruction": "STD $r1, %stack.248, 0"
+      }
+    ]
+  },
+  {
+    "slot": 249,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 455,
+    "first": {
+      "body_line": 95,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3022565,
+      "block": 389229
+    },
+    "examples": [
+      {
+        "body_line": 95,
+        "block": 0,
+        "instruction": "STD killed $r7, %stack.249, 0, debug-location !6646"
+      },
+      {
+        "body_line": 710,
+        "block": 7,
+        "instruction": "$r2 = LDD %stack.249, 0, debug-location !6780"
+      },
+      {
+        "body_line": 739,
+        "block": 10,
+        "instruction": "$r2 = LDD %stack.249, 0, debug-location !6785"
+      }
+    ]
+  },
+  {
+    "slot": 250,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 494,
+    "first": {
+      "body_line": 610,
+      "block": 4
+    },
+    "last": {
+      "body_line": 3219925,
+      "block": 413555
+    },
+    "examples": [
+      {
+        "body_line": 610,
+        "block": 4,
+        "instruction": "STD $r9, %stack.250, 0"
+      },
+      {
+        "body_line": 19059,
+        "block": 2459,
+        "instruction": "$r3 = LDD %stack.250, 0, debug-location !6844"
+      },
+      {
+        "body_line": 19099,
+        "block": 2463,
+        "instruction": "$r1 = LDD %stack.250, 0"
+      }
+    ]
+  },
+  {
+    "slot": 251,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 165,
+    "first": {
+      "body_line": 618,
+      "block": 4
+    },
+    "last": {
+      "body_line": 2970891,
+      "block": 382466
+    },
+    "examples": [
+      {
+        "body_line": 618,
+        "block": 4,
+        "instruction": "STW32 killed $w4, %stack.251, 0"
+      },
+      {
+        "body_line": 673,
+        "block": 5,
+        "instruction": "STW32 killed $w6, %stack.251, 0"
+      },
+      {
+        "body_line": 1043,
+        "block": 41,
+        "instruction": "STW32 killed $w4, %stack.251, 0"
+      }
+    ]
+  },
+  {
+    "slot": 252,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 1554,
+    "first": {
+      "body_line": 1096,
+      "block": 42
+    },
+    "last": {
+      "body_line": 3219904,
+      "block": 413552
+    },
+    "examples": [
+      {
+        "body_line": 1096,
+        "block": 42,
+        "instruction": "STD $r1, %stack.252, 0"
+      },
+      {
+        "body_line": 29675,
+        "block": 3869,
+        "instruction": "$r2 = LDD %stack.252, 0, debug-location !6999"
+      },
+      {
+        "body_line": 33988,
+        "block": 4414,
+        "instruction": "$r2 = LDD %stack.252, 0, debug-location !7084"
+      }
+    ]
+  },
+  {
+    "slot": 253,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 474,
+    "first": {
+      "body_line": 557,
+      "block": 1
+    },
+    "last": {
+      "body_line": 3220424,
+      "block": 413612
+    },
+    "examples": [
+      {
+        "body_line": 557,
+        "block": 1,
+        "instruction": "STW32 killed $w1, %stack.253, 0"
+      },
+      {
+        "body_line": 620,
+        "block": 4,
+        "instruction": "STW32 killed $w4, %stack.253, 0"
+      },
+      {
+        "body_line": 675,
+        "block": 5,
+        "instruction": "STW32 killed $w6, %stack.253, 0"
+      }
+    ]
+  },
+  {
+    "slot": 254,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 662,
+    "first": {
+      "body_line": 627,
+      "block": 4
+    },
+    "last": {
+      "body_line": 3220393,
+      "block": 413610
+    },
+    "examples": [
+      {
+        "body_line": 627,
+        "block": 4,
+        "instruction": "STD killed $r8, %stack.254, 0"
+      },
+      {
+        "body_line": 690,
+        "block": 5,
+        "instruction": "STD killed $r6, %stack.254, 0, debug-location !6773"
+      },
+      {
+        "body_line": 719,
+        "block": 8,
+        "instruction": "$r5 = LDD %stack.254, 0"
+      }
+    ]
+  },
+  {
+    "slot": 255,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 689,
+    "first": {
+      "body_line": 1078,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3022564,
+      "block": 389229
+    },
+    "examples": [
+      {
+        "body_line": 1078,
+        "block": 41,
+        "instruction": "STD killed $r1, %stack.255, 0"
+      },
+      {
+        "body_line": 28730,
+        "block": 3749,
+        "instruction": "STD $r1, %stack.255, 0"
+      },
+      {
+        "body_line": 28774,
+        "block": 3753,
+        "instruction": "STD $r1, %stack.255, 0"
+      }
+    ]
+  },
+  {
+    "slot": 256,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 385,
+    "first": {
+      "body_line": 570,
+      "block": 1
+    },
+    "last": {
+      "body_line": 1603416,
+      "block": 202904
+    },
+    "examples": [
+      {
+        "body_line": 570,
+        "block": 1,
+        "instruction": "STD $r0, %stack.256, 0"
+      },
+      {
+        "body_line": 639,
+        "block": 5,
+        "instruction": "$r0 = LDD %stack.256, 0"
+      },
+      {
+        "body_line": 10513,
+        "block": 1300,
+        "instruction": "$r3 = LDD %stack.256, 0, debug-location !6885"
+      }
+    ]
+  },
+  {
+    "slot": 257,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 488,
+    "first": {
+      "body_line": 1080,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3220429,
+      "block": 413612
+    },
+    "examples": [
+      {
+        "body_line": 1080,
+        "block": 41,
+        "instruction": "STW32 killed $w1, %stack.257, 0"
+      },
+      {
+        "body_line": 10525,
+        "block": 1300,
+        "instruction": "STW32 killed $w2, %stack.257, 0"
+      },
+      {
+        "body_line": 14677,
+        "block": 1866,
+        "instruction": "STW32 killed $w2, %stack.257, 0"
+      }
+    ]
+  },
+  {
+    "slot": 258,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 350,
+    "first": {
+      "body_line": 1077,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3022553,
+      "block": 389228
+    },
+    "examples": [
+      {
+        "body_line": 1077,
+        "block": 41,
+        "instruction": "STW32 killed $w2, %stack.258, 0"
+      },
+      {
+        "body_line": 28729,
+        "block": 3749,
+        "instruction": "STW32 killed $w2, %stack.258, 0"
+      },
+      {
+        "body_line": 28742,
+        "block": 3750,
+        "instruction": "STW32 killed $w1, %stack.258, 0, debug-location !6971"
+      }
+    ]
+  },
+  {
+    "slot": 259,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 103,
+    "first": {
+      "body_line": 1083,
+      "block": 41
+    },
+    "last": {
+      "body_line": 1603410,
+      "block": 202903
+    },
+    "examples": [
+      {
+        "body_line": 1083,
+        "block": 41,
+        "instruction": "STW32 killed $w1, %stack.259, 0"
+      },
+      {
+        "body_line": 10503,
+        "block": 1299,
+        "instruction": "$w8 = LDW32 %stack.259, 0, debug-location !6885"
+      },
+      {
+        "body_line": 10538,
+        "block": 1302,
+        "instruction": "$w2 = LDW32 %stack.259, 0, debug-location !6845"
+      }
+    ]
+  },
+  {
+    "slot": 260,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 225,
+    "first": {
+      "body_line": 564,
+      "block": 1
+    },
+    "last": {
+      "body_line": 3219926,
+      "block": 413555
+    },
+    "examples": [
+      {
+        "body_line": 564,
+        "block": 1,
+        "instruction": "STD killed $r3, %stack.260, 0, debug-location !6705"
+      },
+      {
+        "body_line": 33158,
+        "block": 4305,
+        "instruction": "STD killed $r1, %stack.260, 0"
+      },
+      {
+        "body_line": 78350,
+        "block": 10099,
+        "instruction": "STD killed $r4, %stack.260, 0"
+      }
+    ]
+  },
+  {
+    "slot": 261,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 118,
+    "first": {
+      "body_line": 1047,
+      "block": 41
+    },
+    "last": {
+      "body_line": 1611122,
+      "block": 203881
+    },
+    "examples": [
+      {
+        "body_line": 1047,
+        "block": 41,
+        "instruction": "STD killed $r4, %stack.261, 0"
+      },
+      {
+        "body_line": 2115,
+        "block": 161,
+        "instruction": "$r3 = LDD %stack.261, 0"
+      },
+      {
+        "body_line": 2123,
+        "block": 162,
+        "instruction": "$r3 = LDD %stack.261, 0, debug-location !6854"
+      }
+    ]
+  },
+  {
+    "slot": 262,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 156,
+    "first": {
+      "body_line": 372,
+      "block": 1
+    },
+    "last": {
+      "body_line": 1580265,
+      "block": 199973
+    },
+    "examples": [
+      {
+        "body_line": 372,
+        "block": 1,
+        "instruction": "STD killed $r1, %stack.262, 0"
+      },
+      {
+        "body_line": 603,
+        "block": 4,
+        "instruction": "$r3 = LDD %stack.262, 0, debug-location !6722"
+      },
+      {
+        "body_line": 758,
+        "block": 12,
+        "instruction": "$r1 = LDD %stack.262, 0"
+      }
+    ]
+  },
+  {
+    "slot": 263,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 49,
+    "first": {
+      "body_line": 1064,
+      "block": 41
+    },
+    "last": {
+      "body_line": 1611129,
+      "block": 203882
+    },
+    "examples": [
+      {
+        "body_line": 1064,
+        "block": 41,
+        "instruction": "STW32 killed $w2, %stack.263, 0"
+      },
+      {
+        "body_line": 2089,
+        "block": 158,
+        "instruction": "$w1 = LDW32 %stack.263, 0"
+      },
+      {
+        "body_line": 2098,
+        "block": 159,
+        "instruction": "$w1 = LDW32 %stack.263, 0"
+      }
+    ]
+  },
+  {
+    "slot": 264,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 408,
+    "first": {
+      "body_line": 24467,
+      "block": 3172
+    },
+    "last": {
+      "body_line": 3188078,
+      "block": 409643
+    },
+    "examples": [
+      {
+        "body_line": 24467,
+        "block": 3172,
+        "instruction": "STW32 killed $w1, %stack.264, 0, debug-location !6934"
+      },
+      {
+        "body_line": 24475,
+        "block": 3173,
+        "instruction": "STW32 killed $w1, %stack.264, 0"
+      },
+      {
+        "body_line": 28815,
+        "block": 3756,
+        "instruction": "$w1 = LDW32 %stack.264, 0, debug-location !6995"
+      }
+    ]
+  },
+  {
+    "slot": 265,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 212,
+    "first": {
+      "body_line": 568,
+      "block": 1
+    },
+    "last": {
+      "body_line": 2995988,
+      "block": 385656
+    },
+    "examples": [
+      {
+        "body_line": 568,
+        "block": 1,
+        "instruction": "STD killed $r3, %stack.265, 0"
+      },
+      {
+        "body_line": 510676,
+        "block": 65352,
+        "instruction": "STD $r4, %stack.265, 0"
+      },
+      {
+        "body_line": 510693,
+        "block": 65353,
+        "instruction": "$r4 = LDD %stack.265, 0"
+      }
+    ]
+  },
+  {
+    "slot": 266,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 4,
+    "alignment": 8,
+    "references": 65,
+    "first": {
+      "body_line": 625,
+      "block": 4
+    },
+    "last": {
+      "body_line": 1581222,
+      "block": 200081
+    },
+    "examples": [
+      {
+        "body_line": 625,
+        "block": 4,
+        "instruction": "STW32 killed $w4, %stack.266, 0"
+      },
+      {
+        "body_line": 681,
+        "block": 5,
+        "instruction": "STW32 killed $w6, %stack.266, 0"
+      },
+      {
+        "body_line": 755,
+        "block": 12,
+        "instruction": "$w3 = LDW32 %stack.266, 0"
+      }
+    ]
+  },
+  {
+    "slot": 267,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 576,
+    "first": {
+      "body_line": 28686,
+      "block": 3745
+    },
+    "last": {
+      "body_line": 3005409,
+      "block": 386911
+    },
+    "examples": [
+      {
+        "body_line": 28686,
+        "block": 3745,
+        "instruction": "STD killed $r1, %stack.267, 0, debug-location !6950"
+      },
+      {
+        "body_line": 28817,
+        "block": 3756,
+        "instruction": "$r4 = LDD %stack.267, 0"
+      },
+      {
+        "body_line": 29715,
+        "block": 3872,
+        "instruction": "STD killed $r4, %stack.267, 0, debug-location !6999"
+      }
+    ]
+  },
+  {
+    "slot": 268,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 8,
+    "first": {
+      "body_line": 626,
+      "block": 4
+    },
+    "last": {
+      "body_line": 146532,
+      "block": 18909
+    },
+    "examples": [
+      {
+        "body_line": 626,
+        "block": 4,
+        "instruction": "STD $r8, %stack.268, 0"
+      },
+      {
+        "body_line": 689,
+        "block": 5,
+        "instruction": "$r6 = LDD %stack.268, 0"
+      },
+      {
+        "body_line": 718,
+        "block": 8,
+        "instruction": "$r8 = LDD %stack.268, 0"
+      }
+    ]
+  },
+  {
+    "slot": 269,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 125,
+    "first": {
+      "body_line": 50548,
+      "block": 6554
+    },
+    "last": {
+      "body_line": 3100533,
+      "block": 398857
+    },
+    "examples": [
+      {
+        "body_line": 50548,
+        "block": 6554,
+        "instruction": "STD $r4, %stack.269, 0, debug-location !7125"
+      },
+      {
+        "body_line": 58064,
+        "block": 7509,
+        "instruction": "$r0 = LDD %stack.269, 0"
+      },
+      {
+        "body_line": 93351,
+        "block": 12056,
+        "instruction": "STD killed $r4, %stack.269, 0"
+      }
+    ]
+  },
+  {
+    "slot": 270,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 100,
+    "first": {
+      "body_line": 665,
+      "block": 5
+    },
+    "last": {
+      "body_line": 1587997,
+      "block": 200950
+    },
+    "examples": [
+      {
+        "body_line": 665,
+        "block": 5,
+        "instruction": "STD $r5, %stack.270, 0"
+      },
+      {
+        "body_line": 702,
+        "block": 6,
+        "instruction": "$r1 = LDD %stack.270, 0"
+      },
+      {
+        "body_line": 709,
+        "block": 7,
+        "instruction": "$r1 = LDD %stack.270, 0, debug-location !6780"
+      }
+    ]
+  },
+  {
+    "slot": 271,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 55,
+    "first": {
+      "body_line": 6374,
+      "block": 737
+    },
+    "last": {
+      "body_line": 3059920,
+      "block": 393880
+    },
+    "examples": [
+      {
+        "body_line": 6374,
+        "block": 737,
+        "instruction": "STD $r2, %stack.271, 0"
+      },
+      {
+        "body_line": 74259,
+        "block": 9566,
+        "instruction": "$r1 = LDD %stack.271, 0, debug-location !7143"
+      },
+      {
+        "body_line": 78315,
+        "block": 10096,
+        "instruction": "$r1 = LDD %stack.271, 0, debug-location !7145"
+      }
+    ]
+  },
+  {
+    "slot": 272,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 712,
+    "first": {
+      "body_line": 78349,
+      "block": 10099
+    },
+    "last": {
+      "body_line": 3045495,
+      "block": 392045
+    },
+    "examples": [
+      {
+        "body_line": 78349,
+        "block": 10099,
+        "instruction": "STD killed $r2, %stack.272, 0"
+      },
+      {
+        "body_line": 108626,
+        "block": 13985,
+        "instruction": "STD killed $r2, %stack.272, 0, debug-location !7230"
+      },
+      {
+        "body_line": 108637,
+        "block": 13986,
+        "instruction": "STD killed $r3, %stack.272, 0"
+      }
+    ]
+  },
+  {
+    "slot": 273,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 86,
+    "first": {
+      "body_line": 6371,
+      "block": 737
+    },
+    "last": {
+      "body_line": 2907256,
+      "block": 374410
+    },
+    "examples": [
+      {
+        "body_line": 6371,
+        "block": 737,
+        "instruction": "STD $r4, %stack.273, 0"
+      },
+      {
+        "body_line": 41163,
+        "block": 5351,
+        "instruction": "$r1 = LDD %stack.273, 0"
+      },
+      {
+        "body_line": 49513,
+        "block": 6424,
+        "instruction": "$r5 = LDD %stack.273, 0"
+      }
+    ]
+  },
+  {
+    "slot": 274,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 100,
+    "first": {
+      "body_line": 74303,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1546884,
+      "block": 195728
+    },
+    "examples": [
+      {
+        "body_line": 74303,
+        "block": 9569,
+        "instruction": "STD killed $r0, %stack.274, 0"
+      },
+      {
+        "body_line": 77502,
+        "block": 9988,
+        "instruction": "$r3 = LDD %stack.274, 0"
+      },
+      {
+        "body_line": 81532,
+        "block": 10516,
+        "instruction": "$r1 = LDD %stack.274, 0, debug-location !7145"
+      }
+    ]
+  },
+  {
+    "slot": 275,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 240,
+    "first": {
+      "body_line": 7,
+      "block": 0
+    },
+    "last": {
+      "body_line": 3001188,
+      "block": 386340
+    },
+    "examples": [
+      {
+        "body_line": 7,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.275, 0"
+      },
+      {
+        "body_line": 683,
+        "block": 5,
+        "instruction": "$r7 = LDD %stack.275, 0"
+      },
+      {
+        "body_line": 688,
+        "block": 5,
+        "instruction": "STD killed $r7, %stack.275, 0"
+      }
+    ]
+  },
+  {
+    "slot": 276,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 78,
+    "first": {
+      "body_line": 2068,
+      "block": 155
+    },
+    "last": {
+      "body_line": 2907316,
+      "block": 374417
+    },
+    "examples": [
+      {
+        "body_line": 2068,
+        "block": 155,
+        "instruction": "STD killed $r5, %stack.276, 0"
+      },
+      {
+        "body_line": 53708,
+        "block": 6958,
+        "instruction": "$r4 = LDD %stack.276, 0"
+      },
+      {
+        "body_line": 57842,
+        "block": 7485,
+        "instruction": "$r3 = LDD %stack.276, 0"
+      }
+    ]
+  },
+  {
+    "slot": 277,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 100,
+    "first": {
+      "body_line": 1057,
+      "block": 41
+    },
+    "last": {
+      "body_line": 3188079,
+      "block": 409643
+    },
+    "examples": [
+      {
+        "body_line": 1057,
+        "block": 41,
+        "instruction": "STW32 killed $w4, %stack.277, 0"
+      },
+      {
+        "body_line": 33161,
+        "block": 4305,
+        "instruction": "STW32 killed $w1, %stack.277, 0, debug-location !7080"
+      },
+      {
+        "body_line": 54744,
+        "block": 7088,
+        "instruction": "STD $r3, %stack.277, 0, debug-location !7127"
+      }
+    ]
+  },
+  {
+    "slot": 278,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 24,
+    "first": {
+      "body_line": 74302,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1611101,
+      "block": 203878
+    },
+    "examples": [
+      {
+        "body_line": 74302,
+        "block": 9569,
+        "instruction": "STD killed $r4, %stack.278, 0"
+      },
+      {
+        "body_line": 77481,
+        "block": 9986,
+        "instruction": "$r1 = LDD %stack.278, 0, debug-location !7143"
+      },
+      {
+        "body_line": 129945,
+        "block": 16765,
+        "instruction": "STD $r2, %stack.278, 0, debug-location !7269"
+      }
+    ]
+  },
+  {
+    "slot": 279,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 173,
+    "first": {
+      "body_line": 34027,
+      "block": 4417
+    },
+    "last": {
+      "body_line": 3100655,
+      "block": 398868
+    },
+    "examples": [
+      {
+        "body_line": 34027,
+        "block": 4417,
+        "instruction": "STD killed $r9, %stack.279, 0, debug-location !7084"
+      },
+      {
+        "body_line": 42258,
+        "block": 5486,
+        "instruction": "STD killed $r9, %stack.279, 0, debug-location !7119"
+      },
+      {
+        "body_line": 113638,
+        "block": 14639,
+        "instruction": "STD killed $r9, %stack.279, 0, debug-location !7251"
+      }
+    ]
+  },
+  {
+    "slot": 281,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 12,
+    "first": {
+      "body_line": 73409,
+      "block": 9455
+    },
+    "last": {
+      "body_line": 1603394,
+      "block": 202901
+    },
+    "examples": [
+      {
+        "body_line": 73409,
+        "block": 9455,
+        "instruction": "STD killed $r2, %stack.281, 0, debug-location !7141"
+      },
+      {
+        "body_line": 134045,
+        "block": 17299,
+        "instruction": "STD $r2, %stack.281, 0, debug-location !7272"
+      },
+      {
+        "body_line": 442850,
+        "block": 56880,
+        "instruction": "$r6 = LDD %stack.281, 0"
+      }
+    ]
+  },
+  {
+    "slot": 282,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 28,
+    "first": {
+      "body_line": 74293,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1546578,
+      "block": 195692
+    },
+    "examples": [
+      {
+        "body_line": 74293,
+        "block": 9569,
+        "instruction": "STD killed $r2, %stack.282, 0"
+      },
+      {
+        "body_line": 77371,
+        "block": 9973,
+        "instruction": "$r1 = LDD %stack.282, 0"
+      },
+      {
+        "body_line": 452278,
+        "block": 58077,
+        "instruction": "$r8 = LDD %stack.282, 0"
+      }
+    ]
+  },
+  {
+    "slot": 283,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 80,
+    "first": {
+      "body_line": 74305,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1546595,
+      "block": 195694
+    },
+    "examples": [
+      {
+        "body_line": 74305,
+        "block": 9569,
+        "instruction": "STD killed $r6, %stack.283, 0, debug-location !7143"
+      },
+      {
+        "body_line": 516037,
+        "block": 66052,
+        "instruction": "$r4 = LDD %stack.283, 0"
+      },
+      {
+        "body_line": 572235,
+        "block": 73182,
+        "instruction": "$r2 = LDD %stack.283, 0, debug-location !8424"
+      }
+    ]
+  },
+  {
+    "slot": 284,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 29,
+    "first": {
+      "body_line": 74304,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1546612,
+      "block": 195696
+    },
+    "examples": [
+      {
+        "body_line": 74304,
+        "block": 9569,
+        "instruction": "STD killed $r3, %stack.284, 0, debug-location !7143"
+      },
+      {
+        "body_line": 443670,
+        "block": 56989,
+        "instruction": "$r5 = LDD %stack.284, 0, debug-location !7909"
+      },
+      {
+        "body_line": 443680,
+        "block": 56990,
+        "instruction": "$r5 = LDD %stack.284, 0, debug-location !7909"
+      }
+    ]
+  },
+  {
+    "slot": 285,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 29,
+    "first": {
+      "body_line": 74300,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1546629,
+      "block": 195698
+    },
+    "examples": [
+      {
+        "body_line": 74300,
+        "block": 9569,
+        "instruction": "STD killed $r5, %stack.285, 0"
+      },
+      {
+        "body_line": 77064,
+        "block": 9936,
+        "instruction": "$r1 = LDD %stack.285, 0"
+      },
+      {
+        "body_line": 446806,
+        "block": 57390,
+        "instruction": "$r4 = LDD %stack.285, 0"
+      }
+    ]
+  },
+  {
+    "slot": 286,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 26,
+    "first": {
+      "body_line": 72561,
+      "block": 9344
+    },
+    "last": {
+      "body_line": 1546646,
+      "block": 195700
+    },
+    "examples": [
+      {
+        "body_line": 72561,
+        "block": 9344,
+        "instruction": "STD killed $r4, %stack.286, 0, debug-location !7139"
+      },
+      {
+        "body_line": 448132,
+        "block": 57545,
+        "instruction": "$r5 = LDD %stack.286, 0"
+      },
+      {
+        "body_line": 1486370,
+        "block": 188255,
+        "instruction": "STW32 killed $w2, %stack.286, 0"
+      }
+    ]
+  },
+  {
+    "slot": 287,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 26,
+    "first": {
+      "body_line": 74306,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1546663,
+      "block": 195702
+    },
+    "examples": [
+      {
+        "body_line": 74306,
+        "block": 9569,
+        "instruction": "STD killed $r8, %stack.287, 0, debug-location !7143"
+      },
+      {
+        "body_line": 447010,
+        "block": 57412,
+        "instruction": "$r8 = LDD %stack.287, 0"
+      },
+      {
+        "body_line": 1486385,
+        "block": 188257,
+        "instruction": "STW32 killed $w2, %stack.287, 0"
+      }
+    ]
+  },
+  {
+    "slot": 288,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 28,
+    "first": {
+      "body_line": 74290,
+      "block": 9569
+    },
+    "last": {
+      "body_line": 1546680,
+      "block": 195704
+    },
+    "examples": [
+      {
+        "body_line": 74290,
+        "block": 9569,
+        "instruction": "STD killed $r2, %stack.288, 0"
+      },
+      {
+        "body_line": 76991,
+        "block": 9927,
+        "instruction": "$r1 = LDD %stack.288, 0"
+      },
+      {
+        "body_line": 446739,
+        "block": 57382,
+        "instruction": "$r4 = LDD %stack.288, 0"
+      }
+    ]
+  },
+  {
+    "slot": 289,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 39,
+    "first": {
+      "body_line": 78351,
+      "block": 10099
+    },
+    "last": {
+      "body_line": 1546697,
+      "block": 195706
+    },
+    "examples": [
+      {
+        "body_line": 78351,
+        "block": 10099,
+        "instruction": "STD killed $r5, %stack.289, 0"
+      },
+      {
+        "body_line": 444729,
+        "block": 57129,
+        "instruction": "$r4 = LDD %stack.289, 0"
+      },
+      {
+        "body_line": 444758,
+        "block": 57133,
+        "instruction": "$r4 = LDD %stack.289, 0, debug-location !7909"
+      }
+    ]
+  },
+  {
+    "slot": 290,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 93,
+    "first": {
+      "body_line": 81550,
+      "block": 10518
+    },
+    "last": {
+      "body_line": 1546714,
+      "block": 195708
+    },
+    "examples": [
+      {
+        "body_line": 81550,
+        "block": 10518,
+        "instruction": "STD killed $r3, %stack.290, 0"
+      },
+      {
+        "body_line": 480136,
+        "block": 61521,
+        "instruction": "$r2 = LDD %stack.290, 0, debug-location !8225"
+      },
+      {
+        "body_line": 480144,
+        "block": 61522,
+        "instruction": "$r2 = LDD %stack.290, 0, debug-location !8225"
+      }
+    ]
+  },
+  {
+    "slot": 291,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 28,
+    "first": {
+      "body_line": 1486460,
+      "block": 188265
+    },
+    "last": {
+      "body_line": 1547054,
+      "block": 195748
+    },
+    "examples": [
+      {
+        "body_line": 1486460,
+        "block": 188265,
+        "instruction": "STW32 killed $w1, %stack.291, 0"
+      },
+      {
+        "body_line": 1486468,
+        "block": 188266,
+        "instruction": "STW32 killed $w1, %stack.291, 0"
+      },
+      {
+        "body_line": 1486696,
+        "block": 188269,
+        "instruction": "$w5 = LDW32 %stack.291, 0"
+      }
+    ]
+  },
+  {
+    "slot": 292,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 24,
+    "first": {
+      "body_line": 1485978,
+      "block": 188217
+    },
+    "last": {
+      "body_line": 1553765,
+      "block": 196578
+    },
+    "examples": [
+      {
+        "body_line": 1485978,
+        "block": 188217,
+        "instruction": "STW32 killed $w6, %stack.292, 0"
+      },
+      {
+        "body_line": 1485986,
+        "block": 188218,
+        "instruction": "STW32 killed $w6, %stack.292, 0"
+      },
+      {
+        "body_line": 1486818,
+        "block": 188269,
+        "instruction": "$w2 = LDW32 %stack.292, 0"
+      }
+    ]
+  },
+  {
+    "slot": 293,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 65,
+    "first": {
+      "body_line": 9,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542275,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 9,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.293, 0"
+      },
+      {
+        "body_line": 1485993,
+        "block": 188219,
+        "instruction": "$r0 = LDD %stack.293, 0"
+      },
+      {
+        "body_line": 1485998,
+        "block": 188219,
+        "instruction": "STD killed $r0, %stack.293, 0"
+      }
+    ]
+  },
+  {
+    "slot": 295,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 65,
+    "first": {
+      "body_line": 11,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542284,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 11,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.295, 0"
+      },
+      {
+        "body_line": 1486045,
+        "block": 188223,
+        "instruction": "$r0 = LDD %stack.295, 0"
+      },
+      {
+        "body_line": 1486050,
+        "block": 188223,
+        "instruction": "STD killed $r0, %stack.295, 0"
+      }
+    ]
+  },
+  {
+    "slot": 297,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 73,
+    "first": {
+      "body_line": 13,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542301,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 13,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.297, 0"
+      },
+      {
+        "body_line": 1486097,
+        "block": 188227,
+        "instruction": "$r0 = LDD %stack.297, 0"
+      },
+      {
+        "body_line": 1486102,
+        "block": 188227,
+        "instruction": "STD killed $r0, %stack.297, 0"
+      }
+    ]
+  },
+  {
+    "slot": 299,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 22,
+    "first": {
+      "body_line": 1486149,
+      "block": 188231
+    },
+    "last": {
+      "body_line": 1542305,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 1486149,
+        "block": 188231,
+        "instruction": "STW32 killed $w6, %stack.299, 0"
+      },
+      {
+        "body_line": 1486157,
+        "block": 188232,
+        "instruction": "STW32 killed $w6, %stack.299, 0"
+      },
+      {
+        "body_line": 1486785,
+        "block": 188269,
+        "instruction": "$w5 = LDW32 %stack.299, 0"
+      }
+    ]
+  },
+  {
+    "slot": 300,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 24,
+    "first": {
+      "body_line": 1485070,
+      "block": 188125
+    },
+    "last": {
+      "body_line": 1542395,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 1485070,
+        "block": 188125,
+        "instruction": "STW32 killed $w4, %stack.300, 0"
+      },
+      {
+        "body_line": 1486485,
+        "block": 188267,
+        "instruction": "$w0 = LDW32 %stack.300, 0"
+      },
+      {
+        "body_line": 1486490,
+        "block": 188267,
+        "instruction": "STW32 killed $w0, %stack.300, 0"
+      }
+    ]
+  },
+  {
+    "slot": 301,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 23,
+    "first": {
+      "body_line": 1485815,
+      "block": 188201
+    },
+    "last": {
+      "body_line": 1542298,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 1485815,
+        "block": 188201,
+        "instruction": "STW32 killed $w4, %stack.301, 0"
+      },
+      {
+        "body_line": 1486514,
+        "block": 188267,
+        "instruction": "$w0 = LDW32 %stack.301, 0"
+      },
+      {
+        "body_line": 1486519,
+        "block": 188267,
+        "instruction": "STW32 killed $w0, %stack.301, 0"
+      }
+    ]
+  },
+  {
+    "slot": 302,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 21,
+    "first": {
+      "body_line": 1485850,
+      "block": 188205
+    },
+    "last": {
+      "body_line": 1542216,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 1485850,
+        "block": 188205,
+        "instruction": "STW32 killed $w0, %stack.302, 0"
+      },
+      {
+        "body_line": 1486520,
+        "block": 188267,
+        "instruction": "$w0 = LDW32 %stack.302, 0"
+      },
+      {
+        "body_line": 1486524,
+        "block": 188267,
+        "instruction": "STW32 killed $w0, %stack.302, 0"
+      }
+    ]
+  },
+  {
+    "slot": 303,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 53,
+    "first": {
+      "body_line": 15,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542293,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 15,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.303, 0"
+      },
+      {
+        "body_line": 1485105,
+        "block": 188129,
+        "instruction": "$r1 = LDD %stack.303, 0"
+      },
+      {
+        "body_line": 1485110,
+        "block": 188129,
+        "instruction": "STD killed $r1, %stack.303, 0"
+      }
+    ]
+  },
+  {
+    "slot": 305,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 49,
+    "first": {
+      "body_line": 17,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542195,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 17,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.305, 0"
+      },
+      {
+        "body_line": 1485144,
+        "block": 188133,
+        "instruction": "$r1 = LDD %stack.305, 0"
+      },
+      {
+        "body_line": 1485149,
+        "block": 188133,
+        "instruction": "STD killed $r1, %stack.305, 0"
+      }
+    ]
+  },
+  {
+    "slot": 307,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 43,
+    "first": {
+      "body_line": 19,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542179,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 19,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.307, 0"
+      },
+      {
+        "body_line": 1486248,
+        "block": 188243,
+        "instruction": "$r0 = LDD %stack.307, 0"
+      },
+      {
+        "body_line": 1486254,
+        "block": 188243,
+        "instruction": "STD killed $r0, %stack.307, 0"
+      }
+    ]
+  },
+  {
+    "slot": 309,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 43,
+    "first": {
+      "body_line": 21,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542164,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 21,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.309, 0"
+      },
+      {
+        "body_line": 1486327,
+        "block": 188251,
+        "instruction": "$r0 = LDD %stack.309, 0"
+      },
+      {
+        "body_line": 1486332,
+        "block": 188251,
+        "instruction": "STD killed $r0, %stack.309, 0"
+      }
+    ]
+  },
+  {
+    "slot": 311,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 40,
+    "first": {
+      "body_line": 23,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542142,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 23,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.311, 0"
+      },
+      {
+        "body_line": 1485272,
+        "block": 188147,
+        "instruction": "$r9 = LDD %stack.311, 0"
+      },
+      {
+        "body_line": 1485278,
+        "block": 188147,
+        "instruction": "STD killed $r9, %stack.311, 0"
+      }
+    ]
+  },
+  {
+    "slot": 312,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 11,
+    "first": {
+      "body_line": 1485319,
+      "block": 188151
+    },
+    "last": {
+      "body_line": 1542138,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 1485319,
+        "block": 188151,
+        "instruction": "STW32 killed $w1, %stack.312, 0"
+      },
+      {
+        "body_line": 1485328,
+        "block": 188152,
+        "instruction": "STW32 killed $w1, %stack.312, 0"
+      },
+      {
+        "body_line": 1486569,
+        "block": 188267,
+        "instruction": "$w7 = LDW32 %stack.312, 0"
+      }
+    ]
+  },
+  {
+    "slot": 314,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 37,
+    "first": {
+      "body_line": 25,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542115,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 25,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.314, 0"
+      },
+      {
+        "body_line": 1485518,
+        "block": 188171,
+        "instruction": "$r0 = LDD %stack.314, 0"
+      },
+      {
+        "body_line": 1485524,
+        "block": 188171,
+        "instruction": "STD killed $r0, %stack.314, 0"
+      }
+    ]
+  },
+  {
+    "slot": 316,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 35,
+    "first": {
+      "body_line": 27,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542155,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 27,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.316, 0"
+      },
+      {
+        "body_line": 1485890,
+        "block": 188209,
+        "instruction": "$r0 = LDD %stack.316, 0"
+      },
+      {
+        "body_line": 1485896,
+        "block": 188209,
+        "instruction": "STD killed $r0, %stack.316, 0"
+      }
+    ]
+  },
+  {
+    "slot": 317,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 10,
+    "first": {
+      "body_line": 1484940,
+      "block": 188109
+    },
+    "last": {
+      "body_line": 1542145,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 1484940,
+        "block": 188109,
+        "instruction": "STD $r5, %stack.317, 0"
+      },
+      {
+        "body_line": 1486713,
+        "block": 188269,
+        "instruction": "$r4 = LDD %stack.317, 0"
+      },
+      {
+        "body_line": 1504101,
+        "block": 190458,
+        "instruction": "STW32 killed $w1, %stack.317, 0"
+      }
+    ]
+  },
+  {
+    "slot": 319,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 29,
+    "first": {
+      "body_line": 29,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542175,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 29,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.319, 0"
+      },
+      {
+        "body_line": 1484955,
+        "block": 188111,
+        "instruction": "$r0 = LDD %stack.319, 0"
+      },
+      {
+        "body_line": 1484960,
+        "block": 188111,
+        "instruction": "STD killed $r0, %stack.319, 0"
+      }
+    ]
+  },
+  {
+    "slot": 321,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 25,
+    "first": {
+      "body_line": 31,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542019,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 31,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.321, 0"
+      },
+      {
+        "body_line": 1485022,
+        "block": 188119,
+        "instruction": "$r0 = LDD %stack.321, 0"
+      },
+      {
+        "body_line": 1485027,
+        "block": 188119,
+        "instruction": "STD killed $r0, %stack.321, 0"
+      }
+    ]
+  },
+  {
+    "slot": 322,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 8,
+    "first": {
+      "body_line": 1485055,
+      "block": 188123
+    },
+    "last": {
+      "body_line": 1542212,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 1485055,
+        "block": 188123,
+        "instruction": "STW32 killed $w1, %stack.322, 0"
+      },
+      {
+        "body_line": 1486494,
+        "block": 188267,
+        "instruction": "$w7 = LDW32 %stack.322, 0"
+      },
+      {
+        "body_line": 1504271,
+        "block": 190478,
+        "instruction": "STW32 killed $w1, %stack.322, 0"
+      }
+    ]
+  },
+  {
+    "slot": 324,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 25,
+    "first": {
+      "body_line": 33,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542006,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 33,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.324, 0"
+      },
+      {
+        "body_line": 1485124,
+        "block": 188131,
+        "instruction": "$r0 = LDD %stack.324, 0"
+      },
+      {
+        "body_line": 1485129,
+        "block": 188131,
+        "instruction": "STD killed $r0, %stack.324, 0"
+      }
+    ]
+  },
+  {
+    "slot": 326,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 25,
+    "first": {
+      "body_line": 35,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542094,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 35,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.326, 0"
+      },
+      {
+        "body_line": 1485197,
+        "block": 188139,
+        "instruction": "$r7 = LDD %stack.326, 0"
+      },
+      {
+        "body_line": 1485202,
+        "block": 188139,
+        "instruction": "STD killed $r7, %stack.326, 0"
+      }
+    ]
+  },
+  {
+    "slot": 328,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 25,
+    "first": {
+      "body_line": 37,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542149,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 37,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.328, 0"
+      },
+      {
+        "body_line": 1485264,
+        "block": 188147,
+        "instruction": "$r9 = LDD %stack.328, 0"
+      },
+      {
+        "body_line": 1485270,
+        "block": 188147,
+        "instruction": "STD killed $r9, %stack.328, 0"
+      }
+    ]
+  },
+  {
+    "slot": 330,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 25,
+    "first": {
+      "body_line": 39,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542139,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 39,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.330, 0"
+      },
+      {
+        "body_line": 1485347,
+        "block": 188155,
+        "instruction": "$r9 = LDD %stack.330, 0"
+      },
+      {
+        "body_line": 1485353,
+        "block": 188155,
+        "instruction": "STD killed $r9, %stack.330, 0"
+      }
+    ]
+  },
+  {
+    "slot": 332,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 25,
+    "first": {
+      "body_line": 41,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542182,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 41,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.332, 0"
+      },
+      {
+        "body_line": 1485419,
+        "block": 188163,
+        "instruction": "$r0 = LDD %stack.332, 0"
+      },
+      {
+        "body_line": 1485425,
+        "block": 188163,
+        "instruction": "STD killed $r0, %stack.332, 0"
+      }
+    ]
+  },
+  {
+    "slot": 334,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 25,
+    "first": {
+      "body_line": 43,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542167,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 43,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.334, 0"
+      },
+      {
+        "body_line": 1485508,
+        "block": 188171,
+        "instruction": "$r0 = LDD %stack.334, 0"
+      },
+      {
+        "body_line": 1485514,
+        "block": 188171,
+        "instruction": "STD killed $r0, %stack.334, 0"
+      }
+    ]
+  },
+  {
+    "slot": 336,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 19,
+    "first": {
+      "body_line": 45,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1542160,
+      "block": 195123
+    },
+    "examples": [
+      {
+        "body_line": 45,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.336, 0"
+      },
+      {
+        "body_line": 1485599,
+        "block": 188179,
+        "instruction": "$r0 = LDD %stack.336, 0"
+      },
+      {
+        "body_line": 1485605,
+        "block": 188179,
+        "instruction": "STD killed $r0, %stack.336, 0"
+      }
+    ]
+  },
+  {
+    "slot": 338,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 13,
+    "first": {
+      "body_line": 47,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1505672,
+      "block": 190598
+    },
+    "examples": [
+      {
+        "body_line": 47,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.338, 0"
+      },
+      {
+        "body_line": 1485674,
+        "block": 188187,
+        "instruction": "$r0 = LDD %stack.338, 0"
+      },
+      {
+        "body_line": 1485680,
+        "block": 188187,
+        "instruction": "STD killed $r0, %stack.338, 0"
+      }
+    ]
+  },
+  {
+    "slot": 340,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 7,
+    "first": {
+      "body_line": 49,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1486639,
+      "block": 188267
+    },
+    "examples": [
+      {
+        "body_line": 49,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.340, 0"
+      },
+      {
+        "body_line": 1485749,
+        "block": 188195,
+        "instruction": "$r2 = LDD %stack.340, 0"
+      },
+      {
+        "body_line": 1485755,
+        "block": 188195,
+        "instruction": "STD killed $r2, %stack.340, 0"
+      }
+    ]
+  },
+  {
+    "slot": 342,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 7,
+    "first": {
+      "body_line": 51,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1486657,
+      "block": 188267
+    },
+    "examples": [
+      {
+        "body_line": 51,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.342, 0"
+      },
+      {
+        "body_line": 1485829,
+        "block": 188203,
+        "instruction": "$r4 = LDD %stack.342, 0"
+      },
+      {
+        "body_line": 1485835,
+        "block": 188203,
+        "instruction": "STD killed $r4, %stack.342, 0"
+      }
+    ]
+  },
+  {
+    "slot": 344,
+    "kind": "spill-slot",
+    "offset": 0,
+    "size": 8,
+    "alignment": 8,
+    "references": 7,
+    "first": {
+      "body_line": 53,
+      "block": 0
+    },
+    "last": {
+      "body_line": 1486674,
+      "block": 188267
+    },
+    "examples": [
+      {
+        "body_line": 53,
+        "block": 0,
+        "instruction": "STD killed $r0, %stack.344, 0"
+      },
+      {
+        "body_line": 1485910,
+        "block": 188211,
+        "instruction": "$r0 = LDD %stack.344, 0"
+      },
+      {
+        "body_line": 1485915,
+        "block": 188211,
+        "instruction": "STD killed $r0, %stack.344, 0"
+      }
+    ]
+  }
+]

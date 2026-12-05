@@ -1,0 +1,22 @@
+# x86 frame candidate measurement
+
+Candidate 43dda46c6010b243ecc5d29272a093cfd19bbfc4, “Narrow materialized x86 stack tag words to native scalar width”, generated post-0s9h2j successfully in 1494.6 seconds. Generation exit is 0. This session measured its completed output; it made no production edits.
+
+The final B has one function, raw stack frame 880 bytes, rounded call-chain frame 896 bytes. The retained xframe65 B also measured 880/896 bytes. The executable comparison is different (relocation section .relkprobe/trusted); bsame.txt records the comparison. The normal, copy-tag and materialized tag choices each measured 880 bytes in frame-choice.json. The candidate does not reduce this representative's frame.
+
+| Application | Named cohort accepted before -> after | Cohort size | Retained application accepted before -> after |
+| --- | --- | --- | --- |
+| Tetragon | 0 -> 0 | 33 | 68/116 -> 68/116 |
+| Tracee | 0 -> 0 | 19 | 132/165 -> 132/165 |
+
+Application counts are retained census25 counts, without a census refresh. post-ule59I and post-vH7E0H were not regenerated; their retained rounded chains remain 896 bytes at their recorded source commits. No claim, checker load or new checker verdict was made. The chain above 512 bytes ends the task's candidate path before loading or regenerating the other representatives. All earlier verdicts remain recorded with their B.
+
+The candidate before-MIR has 28 default eight-byte cells, four default four-byte cells, 54 eight-byte spill cells and 49 four-byte spill cells aligned to eight bytes. Its packed MIR has 28 default eight-byte cells, four default four-byte cells, 79 eight-byte spill cells and one four-byte spill cell aligned to eight bytes. The packed cell sizes sum to 876 bytes; the allocated frame reaches 880 bytes. before-cells.json, packed-cells.json, slots.tsv and slot-evidence.json retain every cell's kind, size, alignment, reference count, first/last reference block and three example instructions. These are lexical reference measurements, not liveness claims.
+
+The largest reference counts among packed eight-byte spill cells are slot244 (17,647), slot245 (8,211), slot243 (7,778) and slot246 (4,134). Their first stores are respectively bb.742 `STD $r1, %stack.244, 0`, bb.41 `STD killed $r4, %stack.245, 0`, bb.0 `STD killed $r1, %stack.243, 0`, and bb.41 `STD killed $r2, %stack.246, 0`. The remaining four-byte spill is slot266, aligned to eight bytes, with 65 references beginning at bb.4. Pointer/scalar provenance is not inferred from a spill opcode.
+
+A single diagnostic pass continued the retained packed MIR through prologepilog, with compiler exit 0, using the existing backend options and a 6 GiB process limit. It created no new bytecode object or checker verdict. allocated-cells.json records final offsets; that pass renumbers stack IDs, so they are distinct from packed-MIR IDs. Its deepest eight-byte cells are allocated slots111,110,109,108 at offsets -880,-872,-864,-856. The final B first accesses those offsets at instruction indices 24,23,22,21. bytecode-stack.json retains per-offset counts and instruction examples. layout-command.json records the command. Its temporary MIR files have been removed.
+
+The candidate was saved and dropped with the authorized worktree script. Saved patch: /workspaces/kprog-raw/worktrees-saved/kprog-xframe67-20261205T211925Z/0001-Narrow-materialized-x86-stack-tag-words-to-native-sc.patch. worktree-drop.log records removal. The candidate was not landed. Raw outputs and compressed MIR remain under /workspaces/kprog-raw/xframe67/; this session's measurements remain under /workspaces/kprog-raw/xframe68/. Rebuildable xframe67 scratch was removed after measurement. No background jobs remain.
+
+Exact next step: start a fresh short-lived task worktree at current master and trace the measured eight-byte spill cells and deepest allocated offsets back to their defining values in the retained MIR. Select a faithful lifetime reuse or rematerialization change that reduces simultaneous storage while preserving pointer types and scalar interval facts, integrate it into x86 frame allocation, then regenerate only post-0s9h2j. Compare its B, measure the rounded chain, and claim/load a changed B once only if the chain reaches 512 bytes or less. The other two representatives follow only after a gaining representative. The remaining blocker is the measured 896-byte chain; narrowing tag words alone leaves it unchanged.

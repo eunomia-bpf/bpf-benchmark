@@ -1,0 +1,12 @@
+[
+  "llc-18",
+  "-O1",
+  "-march=bpf",
+  "-mcpu=v4",
+  "-bpf-stack-size=4096",
+  "-start-before=prologepilog",
+  "-stop-after=prologepilog",
+  "/var/tmp/kprog-tmp/xframe68/layout/input.mir",
+  "-o",
+  "/var/tmp/kprog-tmp/xframe68/layout/layout.mir"
+]
