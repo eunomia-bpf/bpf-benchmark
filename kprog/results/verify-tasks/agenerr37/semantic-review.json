@@ -1,0 +1,23 @@
+{
+  "candidate": "14517c03f7bd0d3aed6905a20742fb43dad337e8",
+  "scope": "Move the measured byte-copy numeric iteration into the existing memory helper; retain the saved capacity candidate.",
+  "P_sites": [
+    "0x4b44 sub w15, w13, #1",
+    "0x4c14 strb wzr, [x8, x15]"
+  ],
+  "copy_identity": "For each cursor in [0, bound & 4095), compute the same wrapping source address, choose the same recovered byte, store that byte at the same destination offset, and exit on the same first zero or final position.",
+  "result_identity": "Zero byte returns (cursor+1)<<8. At a nonzero final byte, full_count returns (limit<<8)|byte and the other mode returns byte. An empty copy returns zero.",
+  "argument_identity": "The copy wrapper passes the existing destination, source and bound. Mode bit 0 is scalar_address and bit 1 is full_count. Ordinary probe loads pass a null copy destination and retain their width and displacement.",
+  "layout": "One out-of-line memory helper; copy wrappers are always_inline. Stock checker and native P are unchanged.",
+  "validation": {
+    "python_syntax": "passed",
+    "diff_check": "passed",
+    "generation": "in progress"
+  },
+  "before": {
+    "Tracee": {
+      "accepted": 0,
+      "requests": 3
+    }
+  }
+}
