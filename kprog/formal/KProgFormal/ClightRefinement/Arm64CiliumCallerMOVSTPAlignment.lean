@@ -43,7 +43,7 @@ private noncomputable def update : CC.Stmt := by run_tac cache (← `(parts.upda
 private noncomputable def unsupported : CC.Stmt := .Sloop
   (.Scall none (.Evar _arm64_sim_unsupported_opcode (.Tfunction [] CC.tvoid CC.cc_default)) []) .Sbreak
 private noncomputable def mask : CC.Expr := .Ecast
-  (.Ebinop .Oand (.Ecast (.Etempvar _t'13873 CC.tlong) CC.tulong)
+  (.Ebinop .Oand (.Ecast (.Etempvar _t'14509 CC.tlong) CC.tulong)
     (.Econst_int (15#32) CC.tuint) CC.tulong) CC.tbool
 
 theorem source : Arm64CiliumCallerMOVSTPGuards.after =
@@ -51,14 +51,14 @@ theorem source : Arm64CiliumCallerMOVSTPGuards.after =
 private theorem alignment_source : alignment = .Sloop
     (.Ssequence (.Sifthenelse
       (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-      (.Ssequence (.Sset _t'13873 (.Evar ___a64_sp CC.tlong)) (.Sset _t'244 mask))
-      (.Sset _t'244 (.Econst_int (0#32) CC.tint)))
-      (.Sifthenelse (.Etempvar _t'244 CC.tint) unsupported .Sskip)) .Sbreak := rfl
+      (.Ssequence (.Sset _t'14509 (.Evar ___a64_sp CC.tlong)) (.Sset _t'247 mask))
+      (.Sset _t'247 (.Econst_int (0#32) CC.tint)))
+      (.Sifthenelse (.Etempvar _t'247 CC.tint) unsupported .Sskip)) .Sbreak := rfl
 private theorem preindex_source : preindex = .Sloop
     (.Ssequence (.Ssequence (.Sifthenelse condition
-      (.Sset _t'245 (.Ecast (.Econst_long (16#64) CC.tulong) CC.tulong))
-      (.Sset _t'245 (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong)))
-      (.Sset ___a64_l_pp__2 (.Ecast (.Etempvar _t'245 CC.tulong) CC.tlong)))
+      (.Sset _t'248 (.Ecast (.Econst_long (16#64) CC.tulong) CC.tulong))
+      (.Sset _t'248 (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong)))
+      (.Sset ___a64_l_pp__2 (.Ecast (.Etempvar _t'248 CC.tulong) CC.tlong)))
       (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_l_pp__2 CC.tlong)
         (.Econst_int (0#32) CC.tint) CC.tint) update .Sskip)) .Sbreak := rfl
 private theorem compare_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -72,7 +72,7 @@ private theorem temp_eval (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (id : CC.Ident) (ty : CC.Ty) : CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
 private theorem temp_type (id : CC.Ident) (ty : CC.Ty) : CC.typeof (.Etempvar id ty) = ty := rfl
 private theorem mask_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'13873 = some (.Vlong delta)) :
+    (read : le.get _t'14509 = some (.Vlong delta)) :
     CC.doEvalExpr ge e le memory mask = some (.Vint (0#32)) := by
   simp only [mask,CC.doEvalExpr,read]
   rfl
@@ -85,8 +85,8 @@ private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
       some (.Vlong (0#64)) := rfl
 private theorem cast_type (x : CC.Expr) (ty : CC.Ty) : CC.typeof (.Ecast x ty) = ty := rfl
 private theorem pp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'245 = some (.Vlong (0#64))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'245 CC.tulong) CC.tlong) = some (.Vlong (0#64)) := by
+    (read : le.get _t'248 = some (.Vlong (0#64))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'248 CC.tulong) CC.tlong) = some (.Vlong (0#64)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem nonzero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
@@ -104,9 +104,9 @@ private theorem bool_zero (ty : CC.Ty) (memory : CC.Mem)
   rcases kind with rfl | rfl | rfl <;> rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  let a := le.set _t'13873 (CC.Val.Vlong delta)
-  let b := a.set _t'244 (CC.Val.Vint (0#32))
-  let c := b.set _t'245 (CC.Val.Vlong (0#64))
+  let a := le.set _t'14509 (CC.Val.Vlong delta)
+  let b := a.set _t'247 (CC.Val.Vint (0#32))
+  let c := b.set _t'248 (CC.Val.Vlong (0#64))
   c.set ___a64_l_pp__2 (CC.Val.Vlong (0#64))
 
 /-- Actual reached SP=-32 supplies the original alignment read. The encoded
@@ -129,10 +129,10 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Blo
 
 /-- The exact original update sequence leaves all other dispatch/caller temps alone. -/
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
-    (a : _t'13873 ≠ id) (b : _t'244 ≠ id) (c : _t'245 ≠ id) (d : ___a64_l_pp__2 ≠ id) :
+    (a : _t'14509 ≠ id) (b : _t'247 ≠ id) (c : _t'248 ≠ id) (d : ___a64_l_pp__2 ≠ id) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso ___a64_l_pp__2 id _ _ d,CC.PTree.gso _t'245 id _ _ c,
-    CC.PTree.gso _t'244 id _ _ b,CC.PTree.gso _t'13873 id _ _ a]
+  rw [CC.PTree.gso ___a64_l_pp__2 id _ _ d,CC.PTree.gso _t'248 id _ _ c,
+    CC.PTree.gso _t'247 id _ _ b,CC.PTree.gso _t'14509 id _ _ a]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPAlignment
