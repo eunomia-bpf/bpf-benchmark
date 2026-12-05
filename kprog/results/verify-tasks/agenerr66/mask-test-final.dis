@@ -1,0 +1,13 @@
+
+/var/tmp/kprog-tmp/agenerr66/mask-test.final.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <bounded>:
+       0:	bc 10 00 00 00 00 00 00	w0 = w1
+       1:	bc 00 00 00 00 00 00 00	w0 = w0
+       2:	54 00 00 00 ff 3f 00 00	w0 &= 0x3fff
+       3:	bc 00 00 00 00 00 00 00	w0 = w0
+       4:	1c 20 00 00 00 00 00 00	w0 -= w2
+       5:	54 00 00 00 ff 3f 00 00	w0 &= 0x3fff
+       6:	95 00 00 00 00 00 00 00	exit

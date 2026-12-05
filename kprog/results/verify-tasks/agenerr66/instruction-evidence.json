@@ -1,0 +1,42 @@
+{
+  "request": "post-xKDiTz",
+  "restored_commit": "00896bf19e",
+  "native_label": "0x3c78",
+  "generated_C_line": 48887,
+  "frontend": {
+    "debug_ids": 5,
+    "instructions": 6,
+    "asm": 2,
+    "arithmetic": [
+      "  %33936 = call i32 asm sideeffect \"\", \"=r,0\"(i32 %33930) #6, !dbg !686798, !srcloc !686799",
+      "  %33937 = and i32 %33936, 16383, !dbg !686800",
+      "  %33938 = call i32 asm sideeffect \"\", \"=r,0\"(i32 %33937) #6, !dbg !686801, !srcloc !686802",
+      "  %33939 = sub i32 %33938, %33931, !dbg !686804",
+      "  %33940 = and i32 %33939, 16383, !dbg !686804",
+      "  %33941 = zext nneg i32 %33940 to i64, !dbg !686805"
+    ]
+  },
+  "bounds": {
+    "debug_ids": 5,
+    "instructions": 6,
+    "asm": 0,
+    "arithmetic": [
+      "  %24486 = and i32 %register_bits452, 16383, !dbg !652524",
+      "  %24487 = sub i32 %register_bits453, %24481, !dbg !652526",
+      "  %24488 = and i32 %24487, 16383, !dbg !652526",
+      "  %24489 = zext nneg i32 %24488 to i64, !dbg !652527"
+    ]
+  },
+  "backend": {
+    "debug_ids": [
+      "643852"
+    ],
+    "instructions": [
+      "%12521 = sub i64 %12519, %12511, !dbg !643852",
+      "%12522 = and i64 %12521, 16383, !dbg !643852"
+    ]
+  },
+  "cause": "packet-bounds normalize_live_integer_identities changes both tied empty templates to LLVM freeze. Later backend IR optimization removes both freezes and folds the input mask into the final modular-difference mask. B21260-B21264 stays identical.",
+  "comparison": "same 4fabf59f63085a45db2ff7fde7d454a73391e55a865bc01a241687d97463fece",
+  "loads": 0
+}
