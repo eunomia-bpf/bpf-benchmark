@@ -1,0 +1,45 @@
+{
+  "source": "054d4b10cd4875bebf4fc224624c598d5c7038e6",
+  "checks": {
+    "action2": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal138/action2.log"
+    },
+    "mask": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal138/mask.log"
+    },
+    "tagframe": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal138/tagframe.log"
+    },
+    "closure2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal138/closure2.log"
+    },
+    "closure": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal138/closure.log"
+    },
+    "action": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal138/action.log"
+    },
+    "dependents2": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal138/dependents2.log"
+    },
+    "tagwrite": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal138/tagwrite.log"
+    },
+    "dependents": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal138/dependents.log"
+    }
+  },
+  "background_jobs": {},
+  "next_step": "Five exported memcpy proof modules compile (mask 439 jobs, action 440, store-prefix/tag-setup 467, tag-write/tag-frame 468). First four commits are pushed; 054d4b10cd4875bebf4fc224624c598d5c7038e6 is committed locally. Shared master push was rejected because kprog/results/verify-tasks/xframe64/stack-slots.json.gz is 151.53 MB, above GitHub's 100 MB limit; resolving that foreign commit is the coordinator's next dependency. Closure2 status: 1; PID 148717; log /workspaces/kprog-raw/formal138/closure2.log. First error: error: KProgFormal/ClightRefinement/Arm64MemcpyFlagMemory.lean:61:22: Application type mismatch: The argument. Read closure2.rc/log; fix the first failing Lean module and check its direct dependents, then rerun closure2.sh with fresh output names. On closure success, start /workspaces/kprog-raw/formal138/full.sh detached to run full lake build and make check. Start at kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyFlagMemory.lean:61 and :85, using the type-mismatch context in closure2.log; then check its direct dependents. Later recorded failures include Arm64MemcpyTagLoop.lean, Arm64MemcpyByteGates.lean and Arm64MemcpyPostStore.lean. Closure2 exited; no background jobs remain. Full M5 O1/O2/O4 obligations remain open; scoped witnesses stay 4/1/1. M6: 662 retired paths absent and 1240 frozen hashes unchanged; cleanup-log.md:393 records the retirement. No additional removals needed.",
+  "full_build": "not started",
+  "make_check": "not started"
+}
