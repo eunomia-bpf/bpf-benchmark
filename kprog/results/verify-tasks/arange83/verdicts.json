@@ -1,0 +1,79 @@
+{
+  "predecessor_task": "arange82",
+  "candidate": "e1180741c0e6539dd5b18fcab59acde3cc715c91",
+  "completion": {
+    "done": true,
+    "gain": false,
+    "action": "drop",
+    "candidate": "e1180741c0",
+    "next": "If landed, generate the nineteen others; otherwise inspect each indexed first verdict and choose the next measured lowering step.",
+    "finished_utc": "2026-12-05T22:57:23Z"
+  },
+  "exits": {
+    "generation": 0,
+    "comparison": 0,
+    "submission": 0
+  },
+  "records": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "application": "tetragon",
+      "source_commit": "e1180741c0e6539dd5b18fcab59acde3cc715c91",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_state": "reserved",
+      "claim_rc": 1,
+      "verdict": "refused",
+      "processed": 16777217,
+      "first_refusal_B": 193005,
+      "reason": "processing limit",
+      "stack_depth": "416+0",
+      "log": "/workspaces/kprog-raw/arange82/results/arange82-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+      "context": "/workspaces/kprog-raw/arange82/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+      "key": "308bdff42e5a7a0ea66d3a8808c0289f198ad13e0cb356d82c5a573c5f245b54",
+      "indexed_at": "2026-12-05T22:56:49.354964+00:00",
+      "object": "/workspaces/kprog-raw/arange82/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "B_digest": "f8320933417660bf9b35015cb0dd077dacd0184914169de0787e9fedf6f8e8d1",
+      "verification_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "application": "tetragon",
+      "source_commit": "e1180741c0e6539dd5b18fcab59acde3cc715c91",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_state": "reserved",
+      "claim_rc": 1,
+      "verdict": "refused",
+      "processed": 16777217,
+      "first_refusal_B": 193005,
+      "reason": "processing limit",
+      "stack_depth": "416+0",
+      "log": "/workspaces/kprog-raw/arange82/results/arange82-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+      "context": "/workspaces/kprog-raw/arange82/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+      "key": "15302615d7a1ed0d9937376ef5d3395d1b9150cfdff310a7330b2da017a2ffa1",
+      "indexed_at": "2026-12-05T22:57:14.188163+00:00",
+      "object": "/workspaces/kprog-raw/arange82/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "B_digest": "f8320933417660bf9b35015cb0dd077dacd0184914169de0787e9fedf6f8e8d1",
+      "verification_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+    }
+  ],
+  "counts": {
+    "tetragon": {
+      "before": 0,
+      "after": 0,
+      "cohort": 15
+    },
+    "tracee": {
+      "before": 0,
+      "after": 0,
+      "cohort": 6
+    }
+  },
+  "this_session": {
+    "generations": 0,
+    "ordinary_loads": 0,
+    "diagnostic_loads": 0,
+    "production_changes": 0
+  },
+  "background_jobs": [],
+  "next_step": "Run one separate state-log diagnostic for the retained e1180741c0 post-3JT6pR B using the arange82/agenerr21 capture path; histogram states and map the dominant instruction. Preserve both indexed refusals. Restore the saved nine-commit stack in a fresh task worktree only when implementing the measured next lowering change."
+}
