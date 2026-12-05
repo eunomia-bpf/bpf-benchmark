@@ -1,0 +1,10 @@
+For slot i, the logical tag is nibble i in the metadata byte array.
+Old layout: word=floor(i/16), byte base=8*word, shift=4*(i%16).
+New layout: word=floor(i/8), byte base=4*word, shift=4*(i%8).
+Both place nibble i at logical byte floor(i/2), bits 4*(i%2)..4*(i%2)+3.
+Each store changes that nibble and preserves all other nibbles of its word.
+Neighbor words remain unchanged. GET extracts the same four bits.
+New accesses have 4-byte alignment; the allocation retains its 8-byte rounding.
+All existing tag values are in 0..15; no value, flag or native memory operation changes.
+At P0x4ba4, i=5. The capture's differing fields 13,14,15 are in the
+adjacent group, which is preserved and absent from the selected read's input.

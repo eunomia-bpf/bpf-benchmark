@@ -1,0 +1,12 @@
+For slot i, the logical tag remains the value in 0..15 assigned by the interpreter.
+Old layout: word=floor(i/16), byte base=8*word, shift=4*(i%16).
+Candidate: word=floor(i/8), byte base=8*word, shift=4*(i%8).
+Every group uses an aligned complete 64-bit access; its upper 32 bits remain zero.
+GET(SET(state,i,t),i)=t and GET(SET(state,i,t),j)=GET(state,j) for j!=i.
+The fixed-index expansion chooses exactly one slot for every in-capacity index.
+Its out-of-capacity fallback retains the original access, without introducing a refusal.
+The metadata array expands from ceil(slots/16)*8 to ceil(slots/8)*8 bytes.
+Only metadata representation changes; architectural stack bytes and native input remain fixed.
+At P0x4ba4, slot 5 reads group 0; varying fields 13..15 belong to group 1.
+All live fields 3,4,5,26 and every other tag remain represented and updated.
+No field is discarded based on value liveness.

@@ -1,0 +1,236 @@
+{
+  "stack_bias": 288,
+  "stack_min": -288,
+  "stack_max": 0,
+  "sites": [
+    {
+      "P": "0x3b60",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          15204
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x3d98",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          15772
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x3fd0",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          16340
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x4280",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          17028
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x44b8",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          17596
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x46f0",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          18164
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x4928",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          18732
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x4b6c",
+      "native": "add x8, x23, x8",
+      "live_after_slots": [
+        3,
+        4,
+        5,
+        26
+      ],
+      "access": {
+        "reads": [],
+        "writes": [],
+        "successors": [
+          19312
+        ],
+        "kills": []
+      }
+    },
+    {
+      "P": "0x4ba4",
+      "native": "ldr x20, [sp, #40]",
+      "live_after_slots": [
+        3,
+        4,
+        26
+      ],
+      "access": {
+        "reads": [
+          -248
+        ],
+        "writes": [],
+        "successors": [
+          19368
+        ],
+        "wide_read": true,
+        "kills": []
+      }
+    }
+  ],
+  "observed_packed_words": [
+    "0xb0bb00666bbbb00",
+    "0xbbb00666bbbb00",
+    "0xbb0bb00666bbbb00",
+    "0xbbbbb00666bbbb00",
+    "0xb0bbb00666bbbb00"
+  ],
+  "equal_low32": "0x66bbbb00",
+  "varying_fields": [
+    13,
+    14,
+    15
+  ],
+  "slot5_values": [
+    11
+  ],
+  "slot5_reaching_writes_at_P4ba4": [
+    {
+      "P": "0x2c4",
+      "native": "str x20, [sp, #40]",
+      "access": {
+        "reads": [],
+        "writes": [
+          -248
+        ],
+        "successors": [
+          712
+        ],
+        "kills": [
+          -248
+        ]
+      }
+    }
+  ],
+  "interpretation": [
+    "Slots 3,4,5,26 are live after all eight predecessor adds. Slot 5 is consumed by P0x4ba4; 3,4,26 remain live after it.",
+    "The value-liveness analysis does not by itself authorize erasing tag metadata. The transformation preserves all tags and all updates, including dead value slots.",
+    "Fields 13,14,15 vary in the captured word. They are in the adjacent 32-bit group; field 5 reads only its own complete group."
+  ],
+  "observable_reads_before_redefinition_from_P4ba4": {
+    "3": [
+      {
+        "P": "0x4f58",
+        "native": "ldr x8, [sp, #24]"
+      }
+    ],
+    "4": [
+      {
+        "P": "0x4df8",
+        "native": "ldr x10, [sp, #32]"
+      }
+    ],
+    "5": [
+      {
+        "P": "0x4ba4",
+        "native": "ldr x20, [sp, #40]"
+      }
+    ],
+    "26": [
+      {
+        "P": "0x5040",
+        "native": "ldp x30, x28, [sp, #208]"
+      }
+    ]
+  }
+}
