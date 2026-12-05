@@ -1,0 +1,46 @@
+{
+  "request": "post-LSEu4v",
+  "application": "Tracee",
+  "baseline_commit": "e52a9d1bd0999104541f3de3a13cafcdf3c7967d",
+  "baseline_verdict": "refused",
+  "processed": 28665,
+  "refusing_instruction": 680147,
+  "chain": "480+56",
+  "caller_instruction": 219420,
+  "caller_address": "0x1ac8e0",
+  "caller_generated_line": 7575,
+  "caller_native_init": "0x2101",
+  "native_count": [
+    "P20c3: r8 >>= 32",
+    "P20c7: r8d += 1",
+    "P20ca: r8d &= 4095",
+    "P20e0: zero count exits",
+    "P20fd: r10d = r8d - 1",
+    "P2101: r11d = 0",
+    "P2104/2107: stop when r11 == r10",
+    "P2116: byte store at rdi+r11",
+    "P211a: r11 = r11+1; P2120: repeat for a nonzero byte"
+  ],
+  "count_interval": [
+    0,
+    4094
+  ],
+  "store_offset_interval": [
+    0,
+    4093
+  ],
+  "destination_base_interval": [
+    0,
+    16383
+  ],
+  "value_size": 32768,
+  "max_reachable_destination_offset": 20476,
+  "source_reason": "Every reached copy index is non-negative and below its count. The source loop does not reach an outside-value offset under these bounds.",
+  "lost_range": "At B680136 the fallback base spill has umax=0xfffffffffffffffe; B680137 adds the numeric position and loses the scalar minimum before B680147 forms the destination address.",
+  "identity": "offset & offset_mask equals offset because offset < count <= offset_mask; retain that identity at each address calculation.",
+  "candidate_commit": "dcd5ad2ed4ed95ec1edee7313f07283fe0a6f5fb",
+  "all_generated_calls": 54,
+  "all_generated_offset_masks": 4095,
+  "unit_cases": 2112,
+  "actual_loads_this_session": 0
+}

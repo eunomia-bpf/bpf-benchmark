@@ -1,0 +1,30 @@
+
+/workspaces/kprog-raw/xlsframe18/fix/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_task_prctl>:
+    20c3:      	shrq	$0x20, %r8
+    20c7:      	incl	%r8d
+    20ca:      	andl	$0xfff, %r8d            # imm = 0xFFF
+    20d1:      	movl	%r14d, %edi
+    20d4:      	subl	%r8d, %edi
+    20d7:      	jb	0x350b <trace_security_task_prctl+0x350b>
+    20dd:      	testl	%r8d, %r8d
+    20e0:      	je	0x1b34 <trace_security_task_prctl+0x1b34>
+    20e6:      	andl	$0x3fff, %edi           # imm = 0x3FFF
+    20ec:      	addq	%rbp, %rdi
+    20ef:      	testq	%r9, %r9
+    20f2:      	jns	0x1b2a <trace_security_task_prctl+0x1b2a>
+    20f8:      	movq	%r14, 0x10(%rsp)
+    20fd:      	leal	-0x1(%r8), %r10d
+    2101:      	xorl	%r11d, %r11d
+    2104:      	cmpq	%r11, %r10
+    2107:      	je	0x241c <trace_security_task_prctl+0x241c>
+    210d:      	leaq	0x1(%r11), %r14
+    2111:      	movzbl	(%r9,%r11), %r13d
+    2116:      	movb	%r13b, (%rdi,%r11)
+    211a:      	movq	%r14, %r11
+    211d:      	testb	%r13b, %r13b
+    2120:      	jne	0x2104 <trace_security_task_prctl+0x2104>
+    2122:      	movl	%r14d, %r8d

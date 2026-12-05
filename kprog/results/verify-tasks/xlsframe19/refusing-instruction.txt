@@ -1,0 +1,16 @@
+680135: (bc) w1 = w8                  ; frame1: R1=scalar(id=1693,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R8=scalar(id=1693,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) refs=1682
+680136: (79) r7 = *(u64 *)(r10 -48)   ; frame1: R7=scalar(id=1679,umax=0xfffffffffffffffe) R10=fp0 fp-48=scalar(id=1679,umax=0xfffffffffffffffe) refs=1682
+680137: (0f) r7 += r1                 ; frame1: R1=scalar(id=1693,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R7=scalar() refs=1682
+680138: (bf) r3 = r7                  ; frame1: R3=scalar(id=1694) R7=scalar(id=1694) refs=1682
+680139: (79) r1 = *(u64 *)(r10 -32)   ; frame1: R1=scalar(id=1637,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-32=scalar(id=1637,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1682
+680140: (0f) r3 += r1                 ; frame1: R1=scalar(id=1637,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar() refs=1682
+680141: (72) *(u8 *)(r10 -9) = 0      ; frame1: R10=fp0 fp-16=0??????? refs=1682
+680142: (bf) r1 = r10                 ; frame1: R1=fp0 R10=fp0 refs=1682
+680143: (07) r1 += -9                 ; frame1: R1=fp-9 refs=1682
+680144: (b7) r2 = 1                   ; frame1: R2=1 refs=1682
+680145: (85) call bpf_probe_read_kernel#113   ; frame1: R0=scalar() fp-16=m??????? refs=1682
+680146: (79) r1 = *(u64 *)(r10 -40)   ; frame1: R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1682
+680147: (0f) r1 += r7
+math between map_value pointer and register with unbounded min value is not allowed
+verification time 894424 usec
+stack depth 480+56
