@@ -11,29 +11,14 @@ namespace KProgFormal.ClightRefinement.Arm64MemcpyReadObserve
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpyReadCall (reader)
 
-private structure Parts where
-  outerBody : CC.Stmt
-  caseBreak : CC.Stmt
-
-private def parts : Parts := by
+private def outerBody : CC.Stmt := by
   run_tac do
     let root ← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadDispatch.read)) none
-    let root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf root)
-    unless root.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "original read case changed"
-    let outer ← Lean.Meta.withTransparency .all (Lean.Meta.whnf root.getAppArgs[0]!)
-    unless outer.isAppOfArity ``CC.Stmt.Sloop 2 do throwError "original outer reader loop changed"
-    Lean.Elab.Tactic.closeMainGoal `actual_reader_observed_loop
-      (← Lean.Meta.mkAppM ``Parts.mk #[outer.getAppArgs[0]!,root.getAppArgs[1]!])
+    let outer ← Lean.Meta.withTransparency .all (Lean.Meta.whnf root)
+    unless outer.isAppOfArity ``CC.Stmt.Sloop 2 do throwError "exported outer reader loop changed"
+    Lean.Elab.Tactic.closeMainGoal `exported_reader_observed_loop outer.getAppArgs[0]!
 
-private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
-  let term ← Lean.Elab.Term.elabTerm source none
-  Lean.Elab.Tactic.closeMainGoal `actual_reader_observed_part
-    (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
-
-private def outerBody : CC.Stmt := by run_tac cachePart (← `(parts.outerBody))
-private def caseBreak : CC.Stmt := by run_tac cachePart (← `(parts.caseBreak))
-
-def continuation (k : CC.Cont) : CC.Cont := .Kloop1 outerBody .Sbreak (.Kseq caseBreak k)
+def continuation (k : CC.Cont) : CC.Cont := .Kloop1 outerBody .Sbreak k
 
 theorem source : Arm64MemcpyReadByteSetup.observed =
     .Sset Arm64Program.___a64_observed (.Etempvar Arm64Program.___a64_str_value CC.tulong) := rfl
