@@ -86,7 +86,7 @@ theorem sp_tag (world : CC.CGenv) (entry : CC.Val) (m : CC.Mem) (k : CC.Cont) :
 set_option hygiene false in
 /-- XZR31 and NONE255 return scalar zero without following an entry or cache pointer. -/
 theorem zero_read (world : CC.CGenv) (none : Bool) (entry : CC.Val) (m : CC.Mem) (k : CC.Cont) :
-    InternalRun world 55
+    InternalRun world 56
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [entry, .Vlong (if none then (255#64) else (31#64))] k m)
       (.Returnstate (.Vlong (0#64)) (CC.callCont k) m) := by
@@ -108,7 +108,7 @@ theorem zero_read (world : CC.CGenv) (none : Bool) (entry : CC.Val) (m : CC.Mem)
     CC.Integers.Int.unsigned, CC.Integers.MI.unsigned,
     CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.tuchar, CC.tptr, CC.tint, CC.tuint, CC.tlong, CC.tulong,
     CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp, empty, List.nil_append, List.append_nil, ite_true, ite_false, eq_self, Bool.false_eq_true, Bool.true_eq_false] <;> try rfl)
-      for _ in [:55] do
+      for _ in [:56] do
         Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
         Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
         Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
