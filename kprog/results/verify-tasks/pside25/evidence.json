@@ -1,0 +1,932 @@
+{
+  "task": "pside25",
+  "time_utc": "2026-12-05T05:22:21.633410+00:00",
+  "worktree_base": "4c6eae6964e50420c59d8b92212b3ee00df067d0",
+  "shared_head_at_audit": "5992bbd32d62b88a400a5fd31fd65302640886ee",
+  "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "predecessor_receipt": "f9946023dc",
+  "records": [
+    {
+      "request": "post-Kz5ys3",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_ingress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_ingress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_ingress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 705 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "9d60ae0f2fa681dac1de6936dd7ae8e7b5477ff9882b8d6c307f802943cbe1a9",
+        "B_sha256": "8e39d60f61b1640ec1abf6ded55ae150a45cd0e00724f7bc4c0a19c3982ad6e0",
+        "context_sha256": "1259010c43db86ad4eb2bf848cf99bb2dafab1c130fa05641fe11c515fc7f40e",
+        "log_sha256": "789d294a0d95c1e4f042ce98de69f434a46f09fdbc423ce1a104e462ad15f38a"
+      },
+      "hashes_match_pside24": true,
+      "lookup": {
+        "B_digest": "7b55b2edd271ff4df8ffd9bede4360644c9a2ba2b661d8c5ae2020415c995ad0",
+        "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64}},\"maps\":[{\"key_size\":48,\"map_flags\":0,\"map_type\":9,\"max_entries\":4096,\"name\":\"cgrpctxmap_in\",\"value_offset\":null,\"value_size\":198},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"name\":\"events_map\",\"value_offset\":null,\"value_size\":64},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":10240,\"name\":\"net_cap_events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"netconfig_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":41,\"map_flags\":0,\"map_type\":9,\"max_entries\":65535,\"name\":\"netflowmap\",\"value_offset\":null,\"value_size\":9}],\"prog_type\":8,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "1583b204a046c4c30ecdfcae9d7943cca4e62b83273fc90c05696d7b8dda309b",
+        "key": "c60114b645dc2c9fc8912b27e424cb56929ef254b6b95d14a5b55c259089cc7d",
+        "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3",
+        "task": "pside9b",
+        "time": "2026-12-04T05:04:11.554784+00:00",
+        "verdict": "refused"
+      },
+      "log_summary": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz\trefused\tB67\tR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\tprocessed=65\tstack=128"
+    },
+    {
+      "request": "post-v5OkZx",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_egress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_egress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_egress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 417 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "de64daeb8cf2852c102bc54cf7275de514405b26afed499d85d42b356d431f32",
+        "B_sha256": "bea901e1c8d73215af2f892503b1c55c43d2e582cf3b3fca92b8e2c691a5f9e1",
+        "context_sha256": "485b09a1e6676adc983feeb93d3bf295395c9b9dfe4c5a6dc16c633ac75c17f7",
+        "log_sha256": "735d97ff318367afc830508221e8d430b5313543fa675817f7ea28fda869154e"
+      },
+      "hashes_match_pside24": true,
+      "lookup": {
+        "B_digest": "9606a7ecb55db95943f263e6a8905673a6342baad2ce74b5277c6a29919c74d7",
+        "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64}},\"maps\":[{\"key_size\":48,\"map_flags\":0,\"map_type\":9,\"max_entries\":4096,\"name\":\"cgrpctxmap_eg\",\"value_offset\":null,\"value_size\":198},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"name\":\"events_map\",\"value_offset\":null,\"value_size\":64},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":10240,\"name\":\"net_cap_events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"netconfig_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":41,\"map_flags\":0,\"map_type\":9,\"max_entries\":65535,\"name\":\"netflowmap\",\"value_offset\":null,\"value_size\":9}],\"prog_type\":8,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-v5OkZx\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "4682721fa19276940ae8ce12f71fc7b377dc43337b1104d326369068edab1436",
+        "key": "c205e495f597d425fcc072caf0e6a99cbdf8dfcc7884a488311258169214faad",
+        "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_143829_608812-post-v5OkZx",
+        "task": "pside9b",
+        "time": "2026-12-04T05:04:11.558784+00:00",
+        "verdict": "refused"
+      },
+      "log_summary": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz\trefused\tB67\tR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\tprocessed=65\tstack=128"
+    },
+    {
+      "request": "post-Xpuai5",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_egress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_egress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_egress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 960 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "ec225fe1fb19d678ec49bd41e4ea1691d767dfb72f49e51bee2d0eb3a0ee944f",
+        "B_sha256": "9d203c5f23d9b4544aa3e3b367129723c95b6017f3d5d0fd76c8d9647088e26d",
+        "context_sha256": "a5d28a8102d32965c593c474d8549c8f65573d3c2fcf394d79a89d9c912dce31",
+        "log_sha256": "2d6931db2867c12d5d1b6ae3441162a9b2b9dc6488594530dfcd034830239640"
+      },
+      "hashes_match_pside24": true,
+      "lookup": {
+        "B_digest": "9e8eff455b07b155a12b83fae74de273234c6945089374686d682bb077adc8e1",
+        "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64}},\"maps\":[{\"key_size\":48,\"map_flags\":0,\"map_type\":9,\"max_entries\":4096,\"name\":\"cgrpctxmap_eg\",\"value_offset\":null,\"value_size\":198},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"name\":\"events_map\",\"value_offset\":null,\"value_size\":64},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":10240,\"name\":\"net_cap_events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"netconfig_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":41,\"map_flags\":0,\"map_type\":9,\"max_entries\":65535,\"name\":\"netflowmap\",\"value_offset\":null,\"value_size\":9}],\"prog_type\":8,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+        "context_digest": "6ca9dfb14a6158396fff767985762e5566c20c1cb274c2052bbdd28bc66e64d2",
+        "key": "11df9076c1e04ba04cd706eedaf3831b8902c4f1e94b318ca2d49dcb8c5d2c32",
+        "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.bpf.o",
+        "request": "arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5",
+        "task": "pside9b",
+        "time": "2026-12-04T05:06:45.289445+00:00",
+        "verdict": "refused"
+      },
+      "log_summary": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz\trefused\tB106\tR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\tprocessed=96\tstack=136"
+    },
+    {
+      "request": "post-l4q9XW",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_ingress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_ingress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_ingress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 1009 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "cbffb4336a2c24a618ed6de2c64a932194f736fc69ceb832d1869ed26635beb5",
+        "B_sha256": "8c596e4fb3b2cc20516bace9cbeb390c42bafd4b13168f95e0ce8c8ac93c52b5",
+        "context_sha256": "8a0a71b22b52ca54674b5691da02eddfd61626257a83556f2946b9a72f05c30c",
+        "log_sha256": "485f778439952adaa47fb44c6ef1900fae47b6b87c5d139002d127396e9257de"
+      },
+      "hashes_match_pside24": true,
+      "lookup": {
+        "B_digest": "a156d3fefb3c55194034b00689e744277d779c0da3c55bc733d02a5e987053a3",
+        "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64}},\"maps\":[{\"key_size\":48,\"map_flags\":0,\"map_type\":9,\"max_entries\":4096,\"name\":\"cgrpctxmap_in\",\"value_offset\":null,\"value_size\":198},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"name\":\"events_map\",\"value_offset\":null,\"value_size\":64},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":10240,\"name\":\"net_cap_events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"netconfig_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":41,\"map_flags\":0,\"map_type\":9,\"max_entries\":65535,\"name\":\"netflowmap\",\"value_offset\":null,\"value_size\":9}],\"prog_type\":8,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+        "context_digest": "6d3cfd4e9a512208d341da5b57b77e33579ac8524d119e4a61537a8793342cd5",
+        "key": "f7939e0292bb315cabc4f95cf88225ff4be541ae6d329d6c681f8dbbfb26288b",
+        "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.bpf.o",
+        "request": "arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW",
+        "task": "pside9b",
+        "time": "2026-12-04T05:06:45.289492+00:00",
+        "verdict": "refused"
+      },
+      "log_summary": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz\trefused\tB106\tR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\tprocessed=96\tstack=136"
+    }
+  ],
+  "source_matches_kernel_head": {
+    "include/linux/skbuff.h": true,
+    "include/linux/skmsg.h": true,
+    "include/net/tcp.h": true,
+    "include/net/dst.h": true,
+    "net/core/skmsg.c": true,
+    "net/strparser/strparser.c": true,
+    "net/core/skbuff.c": true,
+    "net/ipv4/tcp.c": true,
+    "net/ipv4/tcp_bpf.c": true,
+    "net/ipv4/tcp_input.c": true,
+    "net/ipv4/tcp_output.c": true,
+    "net/tls/tls_sw.c": true,
+    "net/tls/tls_strp.c": true,
+    "net/ipv4/icmp.c": true,
+    "net/ipv4/ip_options.c": true,
+    "kernel/bpf/cgroup.c": true,
+    "include/linux/types.h": true,
+    "include/linux/poison.h": true,
+    "net/tls/tls_device_fallback.c": true,
+    "net/ipv4/inet_fragment.c": true,
+    "net/core/filter.c": true,
+    "net/core/sock_map.c": true
+  },
+  "source_evidence": [
+    {
+      "path": "include/linux/skbuff.h",
+      "first": 903,
+      "last": 929,
+      "source_sha256": "18e1f61e7930ce5c4d071904f350ab760a437b0ad6b39b6c537a5cbe88d71ea5",
+      "excerpt": "903: \t\tstruct llist_node\tll_node;\n904: \t};\n905: \n906: \tstruct sock\t\t*sk;\n907: \n908: \tunion {\n909: \t\tktime_t\t\ttstamp;\n910: \t\tu64\t\tskb_mstamp_ns; /* earliest departure time */\n911: \t};\n912: \t/*\n913: \t * This is the control buffer. It is free to use for every\n914: \t * layer. Please put your private variables there. If you\n915: \t * want to keep them across layers you have to do a skb_clone()\n916: \t * first. This is owned by whoever has the skb queued ATM.\n917: \t */\n918: \tchar\t\t\tcb[48] __aligned(8);\n919: \n920: \tunion {\n921: \t\tstruct {\n922: \t\t\tunsigned long\t_skb_refdst;\n923: \t\t\tvoid\t\t(*destructor)(struct sk_buff *skb);\n924: \t\t};\n925: \t\tstruct list_head\ttcp_tsorted_anchor;\n926: #ifdef CONFIG_NET_SOCK_MSG\n927: \t\tunsigned long\t\t_sk_redir;\n928: #endif\n929: \t};"
+    },
+    {
+      "path": "include/linux/skbuff.h",
+      "first": 1144,
+      "last": 1240,
+      "source_sha256": "18e1f61e7930ce5c4d071904f350ab760a437b0ad6b39b6c537a5cbe88d71ea5",
+      "excerpt": "1144: /*\n1145:  * skb might have a dst pointer attached, refcounted or not.\n1146:  * _skb_refdst low order bit is set if refcount was _not_ taken\n1147:  */\n1148: #define SKB_DST_NOREF\t1UL\n1149: #define SKB_DST_PTRMASK\t~(SKB_DST_NOREF)\n1150: \n1151: /**\n1152:  * skb_dst - returns skb dst_entry\n1153:  * @skb: buffer\n1154:  *\n1155:  * Returns: skb dst_entry, regardless of reference taken or not.\n1156:  */\n1157: static inline struct dst_entry *skb_dst(const struct sk_buff *skb)\n1158: {\n1159: \t/* If refdst was not refcounted, check we still are in a\n1160: \t * rcu_read_lock section\n1161: \t */\n1162: \tWARN_ON((skb->_skb_refdst & SKB_DST_NOREF) &&\n1163: \t\t!rcu_read_lock_held() &&\n1164: \t\t!rcu_read_lock_bh_held());\n1165: \treturn (struct dst_entry *)(skb->_skb_refdst & SKB_DST_PTRMASK);\n1166: }\n1167: \n1168: static inline void skb_dst_check_unset(struct sk_buff *skb)\n1169: {\n1170: \tDEBUG_NET_WARN_ON_ONCE((skb->_skb_refdst & SKB_DST_PTRMASK) &&\n1171: \t\t\t       !(skb->_skb_refdst & SKB_DST_NOREF));\n1172: }\n1173: \n1174: /**\n1175:  * skb_dstref_steal() - return current dst_entry value and clear it\n1176:  * @skb: buffer\n1177:  *\n1178:  * Resets skb dst_entry without adjusting its reference count. Useful in\n1179:  * cases where dst_entry needs to be temporarily reset and restored.\n1180:  * Note that the returned value cannot be used directly because it\n1181:  * might contain SKB_DST_NOREF bit.\n1182:  *\n1183:  * When in doubt, prefer skb_dst_drop() over skb_dstref_steal() to correctly\n1184:  * handle dst_entry reference counting.\n1185:  *\n1186:  * Returns: original skb dst_entry.\n1187:  */\n1188: static inline unsigned long skb_dstref_steal(struct sk_buff *skb)\n1189: {\n1190: \tunsigned long refdst = skb->_skb_refdst;\n1191: \n1192: \tskb->_skb_refdst = 0;\n1193: \treturn refdst;\n1194: }\n1195: \n1196: /**\n1197:  * skb_dstref_restore() - restore skb dst_entry removed via skb_dstref_steal()\n1198:  * @skb: buffer\n1199:  * @refdst: dst entry from a call to skb_dstref_steal()\n1200:  */\n1201: static inline void skb_dstref_restore(struct sk_buff *skb, unsigned long refdst)\n1202: {\n1203: \tskb_dst_check_unset(skb);\n1204: \tskb->_skb_refdst = refdst;\n1205: }\n1206: \n1207: /**\n1208:  * skb_dst_set - sets skb dst\n1209:  * @skb: buffer\n1210:  * @dst: dst entry\n1211:  *\n1212:  * Sets skb dst, assuming a reference was taken on dst and should\n1213:  * be released by skb_dst_drop()\n1214:  */\n1215: static inline void skb_dst_set(struct sk_buff *skb, struct dst_entry *dst)\n1216: {\n1217: \tskb_dst_check_unset(skb);\n1218: \tskb->slow_gro |= !!dst;\n1219: \tskb->_skb_refdst = (unsigned long)dst;\n1220: }\n1221: \n1222: /**\n1223:  * skb_dst_set_noref - sets skb dst, hopefully, without taking reference\n1224:  * @skb: buffer\n1225:  * @dst: dst entry\n1226:  *\n1227:  * Sets skb dst, assuming a reference was not taken on dst.\n1228:  * If dst entry is cached, we do not take reference and dst_release\n1229:  * will be avoided by refdst_drop. If dst entry is not cached, we take\n1230:  * reference, so that last dst_release can destroy the dst immediately.\n1231:  */\n1232: static inline void skb_dst_set_noref(struct sk_buff *skb, struct dst_entry *dst)\n1233: {\n1234: \tskb_dst_check_unset(skb);\n1235: \tWARN_ON(!rcu_read_lock_held() && !rcu_read_lock_bh_held());\n1236: \tskb->slow_gro |= !!dst;\n1237: \tskb->_skb_refdst = (unsigned long)dst | SKB_DST_NOREF;\n1238: }\n1239: \n1240: /**"
+    },
+    {
+      "path": "include/linux/skmsg.h",
+      "first": 198,
+      "last": 213,
+      "source_sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "excerpt": "198: static inline void sk_msg_xfer(struct sk_msg *dst, struct sk_msg *src,\n199: \t\t\t       int which, u32 size)\n200: {\n201: \tdst->sg.data[which] = src->sg.data[which];\n202: \tdst->sg.data[which].length  = size;\n203: \tdst->sg.size\t\t   += size;\n204: \tsrc->sg.size\t\t   -= size;\n205: \tsrc->sg.data[which].length -= size;\n206: \tsrc->sg.data[which].offset += size;\n207: }\n208: \n209: static inline void sk_msg_xfer_full(struct sk_msg *dst, struct sk_msg *src)\n210: {\n211: \tmemcpy(dst, src, sizeof(*src));\n212: \tsk_msg_init(src);\n213: }"
+    },
+    {
+      "path": "include/linux/skmsg.h",
+      "first": 347,
+      "last": 420,
+      "source_sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "excerpt": "347: static inline bool sk_psock_queue_msg(struct sk_psock *psock,\n348: \t\t\t\t      struct sk_msg *msg)\n349: {\n350: \tbool ret;\n351: \n352: \tspin_lock_bh(&psock->ingress_lock);\n353: \tif (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED)) {\n354: \t\tlist_add_tail(&msg->list, &psock->ingress_msg);\n355: \t\tsk_psock_msg_len_add_locked(psock, msg->sg.size);\n356: \t\tret = true;\n357: \t} else {\n358: \t\tsk_msg_free(psock->sk, msg);\n359: \t\tkfree(msg);\n360: \t\tret = false;\n361: \t}\n362: \tspin_unlock_bh(&psock->ingress_lock);\n363: \treturn ret;\n364: }\n365: \n366: static inline struct sk_msg *sk_psock_dequeue_msg(struct sk_psock *psock)\n367: {\n368: \tstruct sk_msg *msg;\n369: \n370: \tspin_lock_bh(&psock->ingress_lock);\n371: \tmsg = list_first_entry_or_null(&psock->ingress_msg, struct sk_msg, list);\n372: \tif (msg) {\n373: \t\tlist_del(&msg->list);\n374: \t\tsk_psock_msg_len_add_locked(psock, -msg->sg.size);\n375: \t}\n376: \tspin_unlock_bh(&psock->ingress_lock);\n377: \treturn msg;\n378: }\n379: \n380: static inline struct sk_msg *sk_psock_peek_msg_locked(struct sk_psock *psock)\n381: {\n382: \treturn list_first_entry_or_null(&psock->ingress_msg, struct sk_msg, list);\n383: }\n384: \n385: static inline struct sk_msg *sk_psock_peek_msg(struct sk_psock *psock)\n386: {\n387: \tstruct sk_msg *msg;\n388: \n389: \tspin_lock_bh(&psock->ingress_lock);\n390: \tmsg = sk_psock_peek_msg_locked(psock);\n391: \tspin_unlock_bh(&psock->ingress_lock);\n392: \treturn msg;\n393: }\n394: \n395: static inline struct sk_msg *sk_psock_next_msg(struct sk_psock *psock,\n396: \t\t\t\t\t       struct sk_msg *msg)\n397: {\n398: \tstruct sk_msg *ret;\n399: \n400: \tspin_lock_bh(&psock->ingress_lock);\n401: \tif (list_is_last(&msg->list, &psock->ingress_msg))\n402: \t\tret = NULL;\n403: \telse\n404: \t\tret = list_next_entry(msg, list);\n405: \tspin_unlock_bh(&psock->ingress_lock);\n406: \treturn ret;\n407: }\n408: \n409: static inline bool sk_psock_queue_empty(const struct sk_psock *psock)\n410: {\n411: \treturn psock ? list_empty(&psock->ingress_msg) : true;\n412: }\n413: \n414: static inline void kfree_sk_msg(struct sk_msg *msg)\n415: {\n416: \tif (msg->skb)\n417: \t\tconsume_skb(msg->skb);\n418: \tkfree(msg);\n419: }\n420: "
+    },
+    {
+      "path": "include/linux/skmsg.h",
+      "first": 508,
+      "last": 515,
+      "source_sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "excerpt": "508: static inline void sk_psock_data_ready(struct sock *sk, struct sk_psock *psock)\n509: {\n510: \tread_lock_bh(&sk->sk_callback_lock);\n511: \tif (psock->saved_data_ready)\n512: \t\tpsock->saved_data_ready(sk);\n513: \telse\n514: \t\tsk->sk_data_ready(sk);\n515: \tread_unlock_bh(&sk->sk_callback_lock);"
+    },
+    {
+      "path": "include/linux/skmsg.h",
+      "first": 570,
+      "last": 638,
+      "source_sha256": "4ca9d0fe506b4c46f9de75c17545629c1b8f8b3110643ef16dd0b9bf5e66b28b",
+      "excerpt": "570: /* for udp only, sk is not locked */\n571: static inline ssize_t sk_msg_first_len(struct sock *sk)\n572: {\n573: \tstruct sk_psock *psock;\n574: \tstruct sk_msg *msg;\n575: \tssize_t inq = 0;\n576: \n577: \tpsock = sk_psock_get(sk);\n578: \tif (likely(psock)) {\n579: \t\tspin_lock_bh(&psock->ingress_lock);\n580: \t\tmsg = sk_psock_peek_msg_locked(psock);\n581: \t\tif (msg)\n582: \t\t\tinq = msg->sg.size;\n583: \t\tspin_unlock_bh(&psock->ingress_lock);\n584: \t\tsk_psock_put(sk, psock);\n585: \t}\n586: \treturn inq;\n587: }\n588: \n589: #if IS_ENABLED(CONFIG_NET_SOCK_MSG)\n590: \n591: #define BPF_F_STRPARSER\t(1UL << 1)\n592: \n593: /* We only have two bits so far. */\n594: #define BPF_F_PTR_MASK ~(BPF_F_INGRESS | BPF_F_STRPARSER)\n595: \n596: static inline bool skb_bpf_strparser(const struct sk_buff *skb)\n597: {\n598: \tunsigned long sk_redir = skb->_sk_redir;\n599: \n600: \treturn sk_redir & BPF_F_STRPARSER;\n601: }\n602: \n603: static inline void skb_bpf_set_strparser(struct sk_buff *skb)\n604: {\n605: \tskb->_sk_redir |= BPF_F_STRPARSER;\n606: }\n607: \n608: static inline bool skb_bpf_ingress(const struct sk_buff *skb)\n609: {\n610: \tunsigned long sk_redir = skb->_sk_redir;\n611: \n612: \treturn sk_redir & BPF_F_INGRESS;\n613: }\n614: \n615: static inline void skb_bpf_set_ingress(struct sk_buff *skb)\n616: {\n617: \tskb->_sk_redir |= BPF_F_INGRESS;\n618: }\n619: \n620: static inline void skb_bpf_set_redir(struct sk_buff *skb, struct sock *sk_redir,\n621: \t\t\t\t     bool ingress)\n622: {\n623: \tskb->_sk_redir = (unsigned long)sk_redir;\n624: \tif (ingress)\n625: \t\tskb->_sk_redir |= BPF_F_INGRESS;\n626: }\n627: \n628: static inline struct sock *skb_bpf_redirect_fetch(const struct sk_buff *skb)\n629: {\n630: \tunsigned long sk_redir = skb->_sk_redir;\n631: \n632: \treturn (struct sock *)(sk_redir & BPF_F_PTR_MASK);\n633: }\n634: \n635: static inline void skb_bpf_redirect_clear(struct sk_buff *skb)\n636: {\n637: \tskb->_sk_redir = 0;\n638: }"
+    },
+    {
+      "path": "include/net/tcp.h",
+      "first": 2162,
+      "last": 2177,
+      "source_sha256": "c56872e278fe3bd4c5ee1c07e218127cb9239edb8883aedfc9192d7b42db5fcd",
+      "excerpt": "2162: /* This helper is needed, because skb->tcp_tsorted_anchor uses\n2163:  * the same memory storage than skb->destructor/_skb_refdst\n2164:  */\n2165: static inline void tcp_skb_tsorted_anchor_cleanup(struct sk_buff *skb)\n2166: {\n2167: \tskb->destructor = NULL;\n2168: \tskb->_skb_refdst = 0UL;\n2169: }\n2170: \n2171: #define tcp_skb_tsorted_save(skb) {\t\t\\\n2172: \tunsigned long _save = skb->_skb_refdst;\t\\\n2173: \tskb->_skb_refdst = 0UL;\n2174: \n2175: #define tcp_skb_tsorted_restore(skb)\t\t\\\n2176: \tskb->_skb_refdst = _save;\t\t\\\n2177: }"
+    },
+    {
+      "path": "include/net/dst.h",
+      "first": 275,
+      "last": 302,
+      "source_sha256": "a8a1031a2856f900bb3090e6f0a5828ba1ac471b9d0913aeb73ee36537a18405",
+      "excerpt": "275: /**\n276:  * skb_dst_drop - drops skb dst\n277:  * @skb: buffer\n278:  *\n279:  * Drops dst reference count if a reference was taken.\n280:  */\n281: static inline void skb_dst_drop(struct sk_buff *skb)\n282: {\n283: \tif (skb->_skb_refdst) {\n284: \t\trefdst_drop(skb->_skb_refdst);\n285: \t\tskb->_skb_refdst = 0UL;\n286: \t}\n287: }\n288: \n289: static inline void __skb_dst_copy(struct sk_buff *nskb, unsigned long refdst)\n290: {\n291: \tnskb->slow_gro |= !!refdst;\n292: \tnskb->_skb_refdst = refdst;\n293: \tif (!(nskb->_skb_refdst & SKB_DST_NOREF))\n294: \t\tdst_clone(skb_dst(nskb));\n295: }\n296: \n297: static inline void skb_dst_copy(struct sk_buff *nskb, const struct sk_buff *oskb)\n298: {\n299: \t__skb_dst_copy(nskb, oskb->_skb_refdst);\n300: }\n301: \n302: /**"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 177,
+      "last": 221,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "177: static int sk_msg_free_elem(struct sock *sk, struct sk_msg *msg, u32 i,\n178: \t\t\t    bool charge)\n179: {\n180: \tstruct scatterlist *sge = sk_msg_elem(msg, i);\n181: \tu32 len = sge->length;\n182: \n183: \t/* When the skb owns the memory we free it from consume_skb path. */\n184: \tif (!msg->skb) {\n185: \t\tif (charge)\n186: \t\t\tsk_mem_uncharge(sk, len);\n187: \t\tput_page(sg_page(sge));\n188: \t}\n189: \tmemset(sge, 0, sizeof(*sge));\n190: \treturn len;\n191: }\n192: \n193: static int __sk_msg_free(struct sock *sk, struct sk_msg *msg, u32 i,\n194: \t\t\t bool charge)\n195: {\n196: \tstruct scatterlist *sge = sk_msg_elem(msg, i);\n197: \tint freed = 0;\n198: \n199: \twhile (msg->sg.size) {\n200: \t\tmsg->sg.size -= sge->length;\n201: \t\tfreed += sk_msg_free_elem(sk, msg, i, charge);\n202: \t\tsk_msg_iter_var_next(i);\n203: \t\tsk_msg_check_to_free(msg, i, msg->sg.size);\n204: \t\tsge = sk_msg_elem(msg, i);\n205: \t}\n206: \tconsume_skb(msg->skb);\n207: \tsk_msg_init(msg);\n208: \treturn freed;\n209: }\n210: \n211: int sk_msg_free_nocharge(struct sock *sk, struct sk_msg *msg)\n212: {\n213: \treturn __sk_msg_free(sk, msg, msg->sg.start, false);\n214: }\n215: EXPORT_SYMBOL_GPL(sk_msg_free_nocharge);\n216: \n217: int sk_msg_free(struct sock *sk, struct sk_msg *msg)\n218: {\n219: \treturn __sk_msg_free(sk, msg, msg->sg.start, true);\n220: }\n221: EXPORT_SYMBOL_GPL(sk_msg_free);"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 412,
+      "last": 497,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "412: int __sk_msg_recvmsg(struct sock *sk, struct sk_psock *psock, struct msghdr *msg,\n413: \t\t     int len, int flags, int *copied_from_self)\n414: {\n415: \tstruct iov_iter *iter = &msg->msg_iter;\n416: \tint peek = flags & MSG_PEEK;\n417: \tstruct sk_msg *msg_rx;\n418: \tint i, copied = 0;\n419: \tbool from_self;\n420: \n421: \tmsg_rx = sk_psock_peek_msg(psock);\n422: \tif (copied_from_self)\n423: \t\t*copied_from_self = 0;\n424: \n425: \twhile (copied != len) {\n426: \t\tstruct scatterlist *sge;\n427: \n428: \t\tif (unlikely(!msg_rx))\n429: \t\t\tbreak;\n430: \n431: \t\tfrom_self = msg_rx->sk == sk;\n432: \t\ti = msg_rx->sg.start;\n433: \t\tdo {\n434: \t\t\tstruct page *page;\n435: \t\t\tint copy;\n436: \n437: \t\t\tsge = sk_msg_elem(msg_rx, i);\n438: \t\t\tcopy = sge->length;\n439: \t\t\tpage = sg_page(sge);\n440: \t\t\tif (copied + copy > len)\n441: \t\t\t\tcopy = len - copied;\n442: \t\t\tif (copy)\n443: \t\t\t\tcopy = copy_page_to_iter(page, sge->offset, copy, iter);\n444: \t\t\tif (!copy) {\n445: \t\t\t\tcopied = copied ? copied : -EFAULT;\n446: \t\t\t\tgoto out;\n447: \t\t\t}\n448: \n449: \t\t\tcopied += copy;\n450: \t\t\tif (from_self && copied_from_self)\n451: \t\t\t\t*copied_from_self += copy;\n452: \n453: \t\t\tif (likely(!peek)) {\n454: \t\t\t\tsge->offset += copy;\n455: \t\t\t\tsge->length -= copy;\n456: \t\t\t\tif (!msg_rx->skb) {\n457: \t\t\t\t\tsk_mem_uncharge(sk, copy);\n458: \t\t\t\t\tatomic_sub(copy, &sk->sk_rmem_alloc);\n459: \t\t\t\t}\n460: \t\t\t\tmsg_rx->sg.size -= copy;\n461: \t\t\t\tsk_psock_msg_len_add(psock, -copy);\n462: \n463: \t\t\t\tif (!sge->length) {\n464: \t\t\t\t\tsk_msg_iter_var_next(i);\n465: \t\t\t\t\tif (!msg_rx->skb)\n466: \t\t\t\t\t\tput_page(page);\n467: \t\t\t\t}\n468: \t\t\t} else {\n469: \t\t\t\t/* Lets not optimize peek case if copy_page_to_iter\n470: \t\t\t\t * didn't copy the entire length lets just break.\n471: \t\t\t\t */\n472: \t\t\t\tif (copy != sge->length)\n473: \t\t\t\t\tgoto out;\n474: \t\t\t\tsk_msg_iter_var_next(i);\n475: \t\t\t}\n476: \n477: \t\t\tif (copied == len)\n478: \t\t\t\tbreak;\n479: \t\t} while ((i != msg_rx->sg.end) && !sg_is_last(sge));\n480: \n481: \t\tif (unlikely(peek)) {\n482: \t\t\tmsg_rx = sk_psock_next_msg(psock, msg_rx);\n483: \t\t\tif (!msg_rx)\n484: \t\t\t\tbreak;\n485: \t\t\tcontinue;\n486: \t\t}\n487: \n488: \t\tmsg_rx->sg.start = i;\n489: \t\tif (!sge->length && (i == msg_rx->sg.end || sg_is_last(sge))) {\n490: \t\t\tmsg_rx = sk_psock_dequeue_msg(psock);\n491: \t\t\tkfree_sk_msg(msg_rx);\n492: \t\t}\n493: \t\tmsg_rx = sk_psock_peek_msg(psock);\n494: \t}\n495: out:\n496: \treturn copied;\n497: }"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 544,
+      "last": 655,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "544: static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,\n545: \t\t\t\t\tu32 off, u32 len,\n546: \t\t\t\t\tstruct sk_psock *psock,\n547: \t\t\t\t\tstruct sock *sk,\n548: \t\t\t\t\tstruct sk_msg *msg,\n549: \t\t\t\t\tbool take_ref)\n550: {\n551: \tint num_sge, copied;\n552: \n553: \t/* skb_to_sgvec will fail when the total number of fragments in\n554: \t * frag_list and frags exceeds MAX_MSG_FRAGS. For example, the\n555: \t * caller may aggregate multiple skbs.\n556: \t */\n557: \tnum_sge = skb_to_sgvec(skb, msg->sg.data, off, len);\n558: \tif (num_sge < 0) {\n559: \t\t/* skb linearize may fail with ENOMEM, but lets simply try again\n560: \t\t * later if this happens. Under memory pressure we don't want to\n561: \t\t * drop the skb. We need to linearize the skb so that the mapping\n562: \t\t * in skb_to_sgvec can not error.\n563: \t\t * Note that skb_linearize requires the skb not to be shared.\n564: \t\t */\n565: \t\tif (skb_linearize(skb))\n566: \t\t\treturn -EAGAIN;\n567: \n568: \t\tnum_sge = skb_to_sgvec(skb, msg->sg.data, off, len);\n569: \t\tif (unlikely(num_sge < 0))\n570: \t\t\treturn num_sge;\n571: \t}\n572: \n573: #if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)\n574: \tpsock->ingress_bytes += len;\n575: #endif\n576: \tcopied = len;\n577: \tmsg->sg.start = 0;\n578: \tmsg->sg.size = copied;\n579: \tmsg->sg.end = num_sge;\n580: \tmsg->skb = take_ref ? skb_get(skb) : skb;\n581: \n582: \tsk_psock_queue_msg(psock, msg);\n583: \tsk_psock_data_ready(sk, psock);\n584: \treturn copied;\n585: }\n586: \n587: static int sk_psock_skb_ingress_self(struct sk_psock *psock, struct sk_buff *skb,\n588: \t\t\t\t     u32 off, u32 len, bool take_ref);\n589: \n590: static int sk_psock_skb_ingress(struct sk_psock *psock, struct sk_buff *skb,\n591: \t\t\t\tu32 off, u32 len)\n592: {\n593: \tstruct sock *sk = psock->sk;\n594: \tstruct sk_msg *msg;\n595: \tint err;\n596: \n597: \t/* If we are receiving on the same sock skb->sk is already assigned,\n598: \t * skip memory accounting and owner transition seeing it already set\n599: \t * correctly.\n600: \t */\n601: \tif (unlikely(skb->sk == sk))\n602: \t\treturn sk_psock_skb_ingress_self(psock, skb, off, len, true);\n603: \tmsg = sk_psock_create_ingress_msg(sk, skb);\n604: \tif (!msg)\n605: \t\treturn -EAGAIN;\n606: \n607: \t/* This will transition ownership of the data from the socket where\n608: \t * the BPF program was run initiating the redirect to the socket\n609: \t * we will eventually receive this data on. The data will be released\n610: \t * from skb_consume found in __tcp_bpf_recvmsg() after its been copied\n611: \t * into user buffers.\n612: \t */\n613: \tskb_set_owner_r(skb, sk);\n614: \terr = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, true);\n615: \tif (err < 0)\n616: \t\tkfree(msg);\n617: \treturn err;\n618: }\n619: \n620: /* Puts an skb on the ingress queue of the socket already assigned to the\n621:  * skb. In this case we do not need to check memory limits or skb_set_owner_r\n622:  * because the skb is already accounted for here.\n623:  */\n624: static int sk_psock_skb_ingress_self(struct sk_psock *psock, struct sk_buff *skb,\n625: \t\t\t\t     u32 off, u32 len, bool take_ref)\n626: {\n627: \tstruct sk_msg *msg = alloc_sk_msg(GFP_ATOMIC);\n628: \tstruct sock *sk = psock->sk;\n629: \tint err;\n630: \n631: \tif (unlikely(!msg))\n632: \t\treturn -EAGAIN;\n633: \tskb_set_owner_r(skb, sk);\n634: \n635: \t/* This is used in tcp_bpf_recvmsg_parser() to determine whether the\n636: \t * data originates from the socket's own protocol stack. No need to\n637: \t * refcount sk because msg's lifetime is bound to sk via the ingress_msg.\n638: \t */\n639: \tmsg->sk = sk;\n640: \terr = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, take_ref);\n641: \tif (err < 0)\n642: \t\tkfree(msg);\n643: \treturn err;\n644: }\n645: \n646: static int sk_psock_handle_skb(struct sk_psock *psock, struct sk_buff *skb,\n647: \t\t\t       u32 off, u32 len, bool ingress)\n648: {\n649: \tif (!ingress) {\n650: \t\tif (!sock_writeable(psock->sk))\n651: \t\t\treturn -EAGAIN;\n652: \t\treturn skb_send_sock(psock->sk, skb, off, len);\n653: \t}\n654: \n655: \treturn sk_psock_skb_ingress(psock, skb, off, len);"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 670,
+      "last": 745,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "670: static void sk_psock_backlog(struct work_struct *work)\n671: {\n672: \tstruct delayed_work *dwork = to_delayed_work(work);\n673: \tstruct sk_psock *psock = container_of(dwork, struct sk_psock, work);\n674: \tstruct sk_psock_work_state *state = &psock->work_state;\n675: \tstruct sk_buff *skb = NULL;\n676: \tu32 len = 0, off = 0;\n677: \tbool ingress;\n678: \tint ret;\n679: \n680: \t/* If sk is quickly removed from the map and then added back, the old\n681: \t * psock should not be scheduled, because there are now two psocks\n682: \t * pointing to the same sk.\n683: \t */\n684: \tif (!sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED))\n685: \t\treturn;\n686: \n687: \t/* Increment the psock refcnt to synchronize with close(fd) path in\n688: \t * sock_map_close(), ensuring we wait for backlog thread completion\n689: \t * before sk_socket freed. If refcnt increment fails, it indicates\n690: \t * sock_map_close() completed with sk_socket potentially already freed.\n691: \t */\n692: \tif (!sk_psock_get(psock->sk))\n693: \t\treturn;\n694: \tmutex_lock(&psock->work_mutex);\n695: \twhile ((skb = skb_peek(&psock->ingress_skb))) {\n696: \t\tlen = skb->len;\n697: \t\toff = 0;\n698: \t\tif (skb_bpf_strparser(skb)) {\n699: \t\t\tstruct strp_msg *stm = strp_msg(skb);\n700: \n701: \t\t\toff = stm->offset;\n702: \t\t\tlen = stm->full_len;\n703: \t\t}\n704: \n705: \t\t/* Resume processing from previous partial state */\n706: \t\tif (unlikely(state->len)) {\n707: \t\t\tlen = state->len;\n708: \t\t\toff = state->off;\n709: \t\t}\n710: \n711: \t\tingress = skb_bpf_ingress(skb);\n712: \t\tskb_bpf_redirect_clear(skb);\n713: \t\tdo {\n714: \t\t\tret = -EIO;\n715: \t\t\tif (!sock_flag(psock->sk, SOCK_DEAD))\n716: \t\t\t\tret = sk_psock_handle_skb(psock, skb, off,\n717: \t\t\t\t\t\t\t  len, ingress);\n718: \t\t\tif (ret <= 0) {\n719: \t\t\t\tif (ret == -EAGAIN) {\n720: \t\t\t\t\tsk_psock_skb_state(psock, state, len, off);\n721: \t\t\t\t\t/* Restore redir info we cleared before */\n722: \t\t\t\t\tskb_bpf_set_redir(skb, psock->sk, ingress);\n723: \t\t\t\t\t/* Delay slightly to prioritize any\n724: \t\t\t\t\t * other work that might be here.\n725: \t\t\t\t\t */\n726: \t\t\t\t\tif (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED))\n727: \t\t\t\t\t\tschedule_delayed_work(&psock->work, 1);\n728: \t\t\t\t\tgoto end;\n729: \t\t\t\t}\n730: \t\t\t\t/* Hard errors break pipe and stop xmit. */\n731: \t\t\t\tsk_psock_report_error(psock, ret ? -ret : EPIPE);\n732: \t\t\t\tsk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);\n733: \t\t\t\tgoto end;\n734: \t\t\t}\n735: \t\t\toff += ret;\n736: \t\t\tlen -= ret;\n737: \t\t} while (len);\n738: \n739: \t\t/* The entire skb sent, clear state */\n740: \t\tsk_psock_skb_state(psock, state, 0, 0);\n741: \t\tskb = skb_dequeue(&psock->ingress_skb);\n742: \t\tkfree_skb(skb);\n743: \t}\n744: end:\n745: \tmutex_unlock(&psock->work_mutex);"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 750,
+      "last": 800,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "750: {\n751: \tstruct sk_psock *psock;\n752: \tstruct proto *prot;\n753: \n754: \twrite_lock_bh(&sk->sk_callback_lock);\n755: \n756: \tif (sk_is_inet(sk) && inet_csk_has_ulp(sk)) {\n757: \t\tpsock = ERR_PTR(-EINVAL);\n758: \t\tgoto out;\n759: \t}\n760: \n761: \tif (sk->sk_user_data) {\n762: \t\tpsock = ERR_PTR(-EBUSY);\n763: \t\tgoto out;\n764: \t}\n765: \n766: \tpsock = kzalloc_node(sizeof(*psock), GFP_ATOMIC | __GFP_NOWARN, node);\n767: \tif (!psock) {\n768: \t\tpsock = ERR_PTR(-ENOMEM);\n769: \t\tgoto out;\n770: \t}\n771: \n772: \tprot = READ_ONCE(sk->sk_prot);\n773: \tpsock->sk = sk;\n774: \tpsock->eval = __SK_NONE;\n775: \tpsock->sk_proto = prot;\n776: \tpsock->saved_unhash = prot->unhash;\n777: \tpsock->saved_destroy = prot->destroy;\n778: \tpsock->saved_close = prot->close;\n779: \tpsock->saved_write_space = sk->sk_write_space;\n780: \n781: \tINIT_LIST_HEAD(&psock->link);\n782: \tspin_lock_init(&psock->link_lock);\n783: \n784: \tINIT_DELAYED_WORK(&psock->work, sk_psock_backlog);\n785: \tmutex_init(&psock->work_mutex);\n786: \tINIT_LIST_HEAD(&psock->ingress_msg);\n787: \tspin_lock_init(&psock->ingress_lock);\n788: \tskb_queue_head_init(&psock->ingress_skb);\n789: \n790: \tsk_psock_set_state(psock, SK_PSOCK_TX_ENABLED);\n791: \trefcount_set(&psock->refcnt, 1);\n792: \n793: \t__rcu_assign_sk_user_data_with_flags(sk, psock,\n794: \t\t\t\t\t     SK_USER_DATA_NOCOPY |\n795: \t\t\t\t\t     SK_USER_DATA_PSOCK);\n796: \tsock_hold(sk);\n797: \n798: out:\n799: \twrite_unlock_bh(&sk->sk_callback_lock);\n800: \treturn psock;"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 817,
+      "last": 840,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "817: static void __sk_psock_purge_ingress_msg(struct sk_psock *psock)\n818: {\n819: \tstruct sk_msg *msg, *tmp;\n820: \n821: \tlist_for_each_entry_safe(msg, tmp, &psock->ingress_msg, list) {\n822: \t\tlist_del(&msg->list);\n823: \t\tif (!msg->skb)\n824: \t\t\tatomic_sub(msg->sg.size, &psock->sk->sk_rmem_alloc);\n825: \t\tsk_psock_msg_len_add(psock, -msg->sg.size);\n826: \t\tsk_msg_free(psock->sk, msg);\n827: \t\tkfree(msg);\n828: \t}\n829: \tWARN_ON_ONCE(psock->msg_tot_len);\n830: }\n831: \n832: static void __sk_psock_zap_ingress(struct sk_psock *psock)\n833: {\n834: \tstruct sk_buff *skb;\n835: \n836: \twhile ((skb = skb_dequeue(&psock->ingress_skb)) != NULL) {\n837: \t\tskb_bpf_redirect_clear(skb);\n838: \t\tsock_drop(psock->sk, skb);\n839: \t}\n840: \t__sk_psock_purge_ingress_msg(psock);"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 957,
+      "last": 992,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "957: static int sk_psock_skb_redirect(struct sk_psock *from, struct sk_buff *skb)\n958: {\n959: \tstruct sk_psock *psock_other;\n960: \tstruct sock *sk_other;\n961: \n962: \tsk_other = skb_bpf_redirect_fetch(skb);\n963: \t/* This error is a buggy BPF program, it returned a redirect\n964: \t * return code, but then didn't set a redirect interface.\n965: \t */\n966: \tif (unlikely(!sk_other)) {\n967: \t\tskb_bpf_redirect_clear(skb);\n968: \t\tsock_drop(from->sk, skb);\n969: \t\treturn -EIO;\n970: \t}\n971: \tpsock_other = sk_psock(sk_other);\n972: \t/* This error indicates the socket is being torn down or had another\n973: \t * error that caused the pipe to break. We can't send a packet on\n974: \t * a socket that is in this state so we drop the skb.\n975: \t */\n976: \tif (!psock_other || sock_flag(sk_other, SOCK_DEAD)) {\n977: \t\tskb_bpf_redirect_clear(skb);\n978: \t\tsock_drop(from->sk, skb);\n979: \t\treturn -EIO;\n980: \t}\n981: \tspin_lock_bh(&psock_other->ingress_lock);\n982: \tif (!sk_psock_test_state(psock_other, SK_PSOCK_TX_ENABLED)) {\n983: \t\tspin_unlock_bh(&psock_other->ingress_lock);\n984: \t\tskb_bpf_redirect_clear(skb);\n985: \t\tsock_drop(from->sk, skb);\n986: \t\treturn -EIO;\n987: \t}\n988: \n989: \tskb_queue_tail(&psock_other->ingress_skb, skb);\n990: \tschedule_delayed_work(&psock_other->work, 0);\n991: \tspin_unlock_bh(&psock_other->ingress_lock);\n992: \treturn 0;"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 1030,
+      "last": 1088,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "1030: static int sk_psock_verdict_apply(struct sk_psock *psock, struct sk_buff *skb,\n1031: \t\t\t\t  int verdict)\n1032: {\n1033: \tstruct sock *sk_other;\n1034: \tint err = 0;\n1035: \tu32 len, off;\n1036: \n1037: \tswitch (verdict) {\n1038: \tcase __SK_PASS:\n1039: \t\terr = -EIO;\n1040: \t\tsk_other = psock->sk;\n1041: \t\tif (sock_flag(sk_other, SOCK_DEAD) ||\n1042: \t\t    !sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED))\n1043: \t\t\tgoto out_free;\n1044: \n1045: \t\tskb_bpf_set_ingress(skb);\n1046: \n1047: \t\t/* If the queue is empty then we can submit directly\n1048: \t\t * into the msg queue. If its not empty we have to\n1049: \t\t * queue work otherwise we may get OOO data. Otherwise,\n1050: \t\t * if sk_psock_skb_ingress errors will be handled by\n1051: \t\t * retrying later from workqueue.\n1052: \t\t */\n1053: \t\tif (skb_queue_empty(&psock->ingress_skb)) {\n1054: \t\t\tlen = skb->len;\n1055: \t\t\toff = 0;\n1056: \t\t\tif (skb_bpf_strparser(skb)) {\n1057: \t\t\t\tstruct strp_msg *stm = strp_msg(skb);\n1058: \n1059: \t\t\t\toff = stm->offset;\n1060: \t\t\t\tlen = stm->full_len;\n1061: \t\t\t}\n1062: \t\t\terr = sk_psock_skb_ingress_self(psock, skb, off, len, false);\n1063: \t\t}\n1064: \t\tif (err < 0) {\n1065: \t\t\tspin_lock_bh(&psock->ingress_lock);\n1066: \t\t\tif (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED)) {\n1067: \t\t\t\tskb_queue_tail(&psock->ingress_skb, skb);\n1068: \t\t\t\tschedule_delayed_work(&psock->work, 0);\n1069: \t\t\t\terr = 0;\n1070: \t\t\t}\n1071: \t\t\tspin_unlock_bh(&psock->ingress_lock);\n1072: \t\t\tif (err < 0)\n1073: \t\t\t\tgoto out_free;\n1074: \t\t}\n1075: \t\tbreak;\n1076: \tcase __SK_REDIRECT:\n1077: \t\ttcp_eat_skb(psock->sk, skb);\n1078: \t\terr = sk_psock_skb_redirect(psock, skb);\n1079: \t\tbreak;\n1080: \tcase __SK_DROP:\n1081: \tdefault:\n1082: out_free:\n1083: \t\tskb_bpf_redirect_clear(skb);\n1084: \t\ttcp_eat_skb(psock->sk, skb);\n1085: \t\tsock_drop(psock->sk, skb);\n1086: \t}\n1087: \n1088: \treturn err;"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 1108,
+      "last": 1136,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "1108: #if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)\n1109: static void sk_psock_strp_read(struct strparser *strp, struct sk_buff *skb)\n1110: {\n1111: \tstruct sk_psock *psock;\n1112: \tstruct bpf_prog *prog;\n1113: \tint ret = __SK_DROP;\n1114: \tstruct sock *sk;\n1115: \n1116: \trcu_read_lock();\n1117: \tsk = strp->sk;\n1118: \tpsock = sk_psock(sk);\n1119: \tif (unlikely(!psock)) {\n1120: \t\tsock_drop(sk, skb);\n1121: \t\tgoto out;\n1122: \t}\n1123: \tprog = READ_ONCE(psock->progs.stream_verdict);\n1124: \tif (likely(prog)) {\n1125: \t\tskb->sk = sk;\n1126: \t\tskb_dst_drop(skb);\n1127: \t\tskb_bpf_redirect_clear(skb);\n1128: \t\tret = bpf_prog_run_pin_on_cpu(prog, skb);\n1129: \t\tskb_bpf_set_strparser(skb);\n1130: \t\tret = sk_psock_map_verd(ret, skb_bpf_redirect_fetch(skb));\n1131: \t\tskb->sk = NULL;\n1132: \t}\n1133: \tsk_psock_verdict_apply(psock, skb, ret);\n1134: out:\n1135: \trcu_read_unlock();\n1136: }"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 1143,
+      "last": 1228,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "1143: static int sk_psock_strp_parse(struct strparser *strp, struct sk_buff *skb)\n1144: {\n1145: \tstruct sk_psock *psock = container_of(strp, struct sk_psock, strp);\n1146: \tstruct bpf_prog *prog;\n1147: \tint ret = skb->len;\n1148: \n1149: \trcu_read_lock();\n1150: \tprog = READ_ONCE(psock->progs.stream_parser);\n1151: \tif (likely(prog)) {\n1152: \t\tskb->sk = psock->sk;\n1153: \t\tret = bpf_prog_run_pin_on_cpu(prog, skb);\n1154: \t\tskb->sk = NULL;\n1155: \t}\n1156: \trcu_read_unlock();\n1157: \treturn ret;\n1158: }\n1159: \n1160: /* Called with socket lock held. */\n1161: static void sk_psock_strp_data_ready(struct sock *sk)\n1162: {\n1163: \tstruct sk_psock *psock;\n1164: \n1165: \ttrace_sk_data_ready(sk);\n1166: \n1167: \trcu_read_lock();\n1168: \tpsock = sk_psock(sk);\n1169: \tif (likely(psock)) {\n1170: \t\tif (tls_sw_has_ctx_rx(sk)) {\n1171: \t\t\tpsock->saved_data_ready(sk);\n1172: \t\t} else {\n1173: \t\t\tread_lock_bh(&sk->sk_callback_lock);\n1174: \t\t\tstrp_data_ready(&psock->strp);\n1175: \t\t\tread_unlock_bh(&sk->sk_callback_lock);\n1176: \t\t}\n1177: \t}\n1178: \trcu_read_unlock();\n1179: }\n1180: \n1181: int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)\n1182: {\n1183: \tint ret;\n1184: \n1185: \tstatic const struct strp_callbacks cb = {\n1186: \t\t.rcv_msg\t= sk_psock_strp_read,\n1187: \t\t.read_sock_done\t= sk_psock_strp_read_done,\n1188: \t\t.parse_msg\t= sk_psock_strp_parse,\n1189: \t};\n1190: \n1191: \tret = strp_init(&psock->strp, sk, &cb);\n1192: \tif (!ret)\n1193: \t\tsk_psock_set_state(psock, SK_PSOCK_RX_STRP_ENABLED);\n1194: \n1195: \tif (sk_is_tcp(sk)) {\n1196: \t\tpsock->strp.cb.read_sock = tcp_bpf_strp_read_sock;\n1197: \t\tpsock->copied_seq = tcp_sk(sk)->copied_seq;\n1198: \t}\n1199: \treturn ret;\n1200: }\n1201: \n1202: void sk_psock_start_strp(struct sock *sk, struct sk_psock *psock)\n1203: {\n1204: \tif (psock->saved_data_ready)\n1205: \t\treturn;\n1206: \n1207: \tpsock->saved_data_ready = sk->sk_data_ready;\n1208: \tWRITE_ONCE(sk->sk_data_ready, sk_psock_strp_data_ready);\n1209: \tWRITE_ONCE(sk->sk_write_space, sk_psock_write_space);\n1210: }\n1211: \n1212: void sk_psock_stop_strp(struct sock *sk, struct sk_psock *psock)\n1213: {\n1214: \tpsock_set_prog(&psock->progs.stream_parser, NULL);\n1215: \n1216: \tif (!psock->saved_data_ready)\n1217: \t\treturn;\n1218: \n1219: \tWRITE_ONCE(sk->sk_data_ready, psock->saved_data_ready);\n1220: \tWRITE_ONCE(psock->saved_data_ready, NULL);\n1221: \tstrp_stop(&psock->strp);\n1222: }\n1223: \n1224: static void sk_psock_done_strp(struct sk_psock *psock)\n1225: {\n1226: \t/* Parser has been stopped */\n1227: \tif (sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED))\n1228: \t\tstrp_done(&psock->strp);"
+    },
+    {
+      "path": "net/strparser/strparser.c",
+      "first": 115,
+      "last": 205,
+      "source_sha256": "6f4d117bc2f9df43af62dcfc1b9cb65ca1a621b79979f507b44063efa4e79d8a",
+      "excerpt": "115: \t\t\t\tSTRP_STATS_INCR(strp->stats.mem_fail);\n116: \t\t\t\tdesc->error = -ENOMEM;\n117: \t\t\t\treturn 0;\n118: \t\t\t}\n119: \t\t\tif (!pskb_pull(orig_skb, orig_offset)) {\n120: \t\t\t\tSTRP_STATS_INCR(strp->stats.mem_fail);\n121: \t\t\t\tkfree_skb(orig_skb);\n122: \t\t\t\tdesc->error = -ENOMEM;\n123: \t\t\t\treturn 0;\n124: \t\t\t}\n125: \t\t\tcloned_orig = true;\n126: \t\t\torig_offset = 0;\n127: \t\t}\n128: \n129: \t\tif (!strp->skb_nextp) {\n130: \t\t\t/* We are going to append to the frag_list of head.\n131: \t\t\t * Need to unshare the frag_list.\n132: \t\t\t */\n133: \t\t\terr = skb_unclone(head, GFP_ATOMIC);\n134: \t\t\tif (err) {\n135: \t\t\t\tSTRP_STATS_INCR(strp->stats.mem_fail);\n136: \t\t\t\tdesc->error = err;\n137: \t\t\t\treturn 0;\n138: \t\t\t}\n139: \n140: \t\t\tif (unlikely(skb_shinfo(head)->frag_list)) {\n141: \t\t\t\t/* We can't append to an sk_buff that already\n142: \t\t\t\t * has a frag_list. We create a new head, point\n143: \t\t\t\t * the frag_list of that to the old head, and\n144: \t\t\t\t * then are able to use the old head->next for\n145: \t\t\t\t * appending to the message.\n146: \t\t\t\t */\n147: \t\t\t\tif (WARN_ON(head->next)) {\n148: \t\t\t\t\tdesc->error = -EINVAL;\n149: \t\t\t\t\treturn 0;\n150: \t\t\t\t}\n151: \n152: \t\t\t\tskb = alloc_skb_for_msg(head);\n153: \t\t\t\tif (!skb) {\n154: \t\t\t\t\tSTRP_STATS_INCR(strp->stats.mem_fail);\n155: \t\t\t\t\tdesc->error = -ENOMEM;\n156: \t\t\t\t\treturn 0;\n157: \t\t\t\t}\n158: \n159: \t\t\t\tstrp->skb_nextp = &head->next;\n160: \t\t\t\tstrp->skb_head = skb;\n161: \t\t\t\thead = skb;\n162: \t\t\t} else {\n163: \t\t\t\tstrp->skb_nextp =\n164: \t\t\t\t    &skb_shinfo(head)->frag_list;\n165: \t\t\t}\n166: \t\t}\n167: \t}\n168: \n169: \twhile (eaten < orig_len) {\n170: \t\t/* Always clone since we will consume something */\n171: \t\tskb = skb_clone(orig_skb, GFP_ATOMIC);\n172: \t\tif (!skb) {\n173: \t\t\tSTRP_STATS_INCR(strp->stats.mem_fail);\n174: \t\t\tdesc->error = -ENOMEM;\n175: \t\t\tbreak;\n176: \t\t}\n177: \n178: \t\tcand_len = orig_len - eaten;\n179: \n180: \t\thead = strp->skb_head;\n181: \t\tif (!head) {\n182: \t\t\thead = skb;\n183: \t\t\tstrp->skb_head = head;\n184: \t\t\t/* Will set skb_nextp on next packet if needed */\n185: \t\t\tstrp->skb_nextp = NULL;\n186: \t\t\tstm = _strp_msg(head);\n187: \t\t\tmemset(stm, 0, sizeof(*stm));\n188: \t\t\tstm->strp.offset = orig_offset + eaten;\n189: \t\t} else {\n190: \t\t\t/* Unclone if we are appending to an skb that we\n191: \t\t\t * already share a frag_list with.\n192: \t\t\t */\n193: \t\t\tif (skb_has_frag_list(skb)) {\n194: \t\t\t\terr = skb_unclone(skb, GFP_ATOMIC);\n195: \t\t\t\tif (err) {\n196: \t\t\t\t\tSTRP_STATS_INCR(strp->stats.mem_fail);\n197: \t\t\t\t\tdesc->error = err;\n198: \t\t\t\t\tbreak;\n199: \t\t\t\t}\n200: \t\t\t}\n201: \n202: \t\t\tstm = _strp_msg(head);\n203: \t\t\t*strp->skb_nextp = skb;\n204: \t\t\tstrp->skb_nextp = &skb->next;\n205: \t\t\thead->data_len += skb->len;"
+    },
+    {
+      "path": "net/strparser/strparser.c",
+      "first": 280,
+      "last": 307,
+      "source_sha256": "6f4d117bc2f9df43af62dcfc1b9cb65ca1a621b79979f507b44063efa4e79d8a",
+      "excerpt": "280: \t\t\tstm->accum_len += cand_len;\n281: \t\t\teaten += cand_len;\n282: \t\t\tWARN_ON(eaten != orig_len);\n283: \t\t\tbreak;\n284: \t\t}\n285: \n286: \t\t/* Positive extra indicates more bytes than needed for the\n287: \t\t * message\n288: \t\t */\n289: \n290: \t\tWARN_ON(extra > cand_len);\n291: \n292: \t\teaten += (cand_len - extra);\n293: \n294: \t\t/* Hurray, we have a new message! */\n295: \t\tcancel_delayed_work(&strp->msg_timer_work);\n296: \t\tstrp->skb_head = NULL;\n297: \t\tstrp->need_bytes = 0;\n298: \t\tSTRP_STATS_INCR(strp->stats.msgs);\n299: \n300: \t\t/* Give skb to upper layer */\n301: \t\tstrp->cb.rcv_msg(strp, head);\n302: \n303: \t\tif (unlikely(strp->paused)) {\n304: \t\t\t/* Upper layer paused strp */\n305: \t\t\tbreak;\n306: \t\t}\n307: \t}"
+    },
+    {
+      "path": "net/core/skbuff.c",
+      "first": 1555,
+      "last": 1641,
+      "source_sha256": "a4b87321217f99a0d5b485c4f30ece26665b5128f549fbb147ff60b37576807a",
+      "excerpt": "1555: /* Make sure a field is contained by headers group */\n1556: #define CHECK_SKB_FIELD(field) \\\n1557: \tBUILD_BUG_ON(offsetof(struct sk_buff, field) !=\t\t\\\n1558: \t\t     offsetof(struct sk_buff, headers.field));\t\\\n1559: \n1560: static void __copy_skb_header(struct sk_buff *new, const struct sk_buff *old)\n1561: {\n1562: \tnew->tstamp\t\t= old->tstamp;\n1563: \t/* We do not copy old->sk */\n1564: \tnew->dev\t\t= old->dev;\n1565: \tmemcpy(new->cb, old->cb, sizeof(old->cb));\n1566: \tskb_dst_copy(new, old);\n1567: \t__skb_ext_copy(new, old);\n1568: \t__nf_copy(new, old, false);\n1569: \n1570: \t/* Note : this field could be in the headers group.\n1571: \t * It is not yet because we do not want to have a 16 bit hole\n1572: \t */\n1573: \tnew->queue_mapping = old->queue_mapping;\n1574: \n1575: \tmemcpy(&new->headers, &old->headers, sizeof(new->headers));\n1576: \tCHECK_SKB_FIELD(protocol);\n1577: \tCHECK_SKB_FIELD(csum);\n1578: \tCHECK_SKB_FIELD(hash);\n1579: \tCHECK_SKB_FIELD(priority);\n1580: \tCHECK_SKB_FIELD(skb_iif);\n1581: \tCHECK_SKB_FIELD(vlan_proto);\n1582: \tCHECK_SKB_FIELD(vlan_tci);\n1583: \tCHECK_SKB_FIELD(transport_header);\n1584: \tCHECK_SKB_FIELD(network_header);\n1585: \tCHECK_SKB_FIELD(mac_header);\n1586: \tCHECK_SKB_FIELD(inner_protocol);\n1587: \tCHECK_SKB_FIELD(inner_transport_header);\n1588: \tCHECK_SKB_FIELD(inner_network_header);\n1589: \tCHECK_SKB_FIELD(inner_mac_header);\n1590: \tCHECK_SKB_FIELD(mark);\n1591: #ifdef CONFIG_NETWORK_SECMARK\n1592: \tCHECK_SKB_FIELD(secmark);\n1593: #endif\n1594: #ifdef CONFIG_NET_RX_BUSY_POLL\n1595: \tCHECK_SKB_FIELD(napi_id);\n1596: #endif\n1597: \tCHECK_SKB_FIELD(alloc_cpu);\n1598: #ifdef CONFIG_XPS\n1599: \tCHECK_SKB_FIELD(sender_cpu);\n1600: #endif\n1601: #ifdef CONFIG_NET_SCHED\n1602: \tCHECK_SKB_FIELD(tc_index);\n1603: #endif\n1604: \n1605: }\n1606: \n1607: /*\n1608:  * You should not add any new code to this function.  Add it to\n1609:  * __copy_skb_header above instead.\n1610:  */\n1611: static struct sk_buff *__skb_clone(struct sk_buff *n, struct sk_buff *skb)\n1612: {\n1613: #define C(x) n->x = skb->x\n1614: \n1615: \tn->next = n->prev = NULL;\n1616: \tn->sk = NULL;\n1617: \t__copy_skb_header(n, skb);\n1618: \n1619: \tC(len);\n1620: \tC(data_len);\n1621: \tC(mac_len);\n1622: \tn->hdr_len = skb->nohdr ? skb_headroom(skb) : skb->hdr_len;\n1623: \tn->cloned = 1;\n1624: \tn->nohdr = 0;\n1625: \tn->peeked = 0;\n1626: \tC(pfmemalloc);\n1627: \tC(pp_recycle);\n1628: \tn->destructor = NULL;\n1629: \tC(tail);\n1630: \tC(end);\n1631: \tC(head);\n1632: \tC(head_frag);\n1633: \tC(data);\n1634: \tC(truesize);\n1635: \trefcount_set(&n->users, 1);\n1636: \n1637: \tatomic_inc(&(skb_shinfo(skb)->dataref));\n1638: \tskb->cloned = 1;\n1639: \n1640: \treturn n;\n1641: #undef C"
+    },
+    {
+      "path": "net/core/skbuff.c",
+      "first": 3305,
+      "last": 3407,
+      "source_sha256": "a4b87321217f99a0d5b485c4f30ece26665b5128f549fbb147ff60b37576807a",
+      "excerpt": "3305: static int __skb_send_sock(struct sock *sk, struct sk_buff *skb, int offset,\n3306: \t\t\t   int len, sendmsg_func sendmsg, int flags)\n3307: {\n3308: \tint more_hint = sk_is_tcp(sk) ? MSG_MORE : 0;\n3309: \tunsigned int orig_len = len;\n3310: \tstruct sk_buff *head = skb;\n3311: \tunsigned short fragidx;\n3312: \tint slen, ret;\n3313: \n3314: do_frag_list:\n3315: \n3316: \t/* Deal with head data */\n3317: \twhile (offset < skb_headlen(skb) && len) {\n3318: \t\tstruct kvec kv;\n3319: \t\tstruct msghdr msg;\n3320: \n3321: \t\tslen = min_t(int, len, skb_headlen(skb) - offset);\n3322: \t\tkv.iov_base = skb->data + offset;\n3323: \t\tkv.iov_len = slen;\n3324: \t\tmemset(&msg, 0, sizeof(msg));\n3325: \t\tmsg.msg_flags = MSG_DONTWAIT | flags;\n3326: \t\tif (slen < len)\n3327: \t\t\tmsg.msg_flags |= more_hint;\n3328: \n3329: \t\tiov_iter_kvec(&msg.msg_iter, ITER_SOURCE, &kv, 1, slen);\n3330: \t\tret = INDIRECT_CALL_2(sendmsg, sendmsg_locked,\n3331: \t\t\t\t      sendmsg_unlocked, sk, &msg);\n3332: \t\tif (ret <= 0)\n3333: \t\t\tgoto error;\n3334: \n3335: \t\toffset += ret;\n3336: \t\tlen -= ret;\n3337: \t}\n3338: \n3339: \t/* All the data was skb head? */\n3340: \tif (!len)\n3341: \t\tgoto out;\n3342: \n3343: \t/* Make offset relative to start of frags */\n3344: \toffset -= skb_headlen(skb);\n3345: \n3346: \t/* Find where we are in frag list */\n3347: \tfor (fragidx = 0; fragidx < skb_shinfo(skb)->nr_frags; fragidx++) {\n3348: \t\tskb_frag_t *frag  = &skb_shinfo(skb)->frags[fragidx];\n3349: \n3350: \t\tif (offset < skb_frag_size(frag))\n3351: \t\t\tbreak;\n3352: \n3353: \t\toffset -= skb_frag_size(frag);\n3354: \t}\n3355: \n3356: \tfor (; len && fragidx < skb_shinfo(skb)->nr_frags; fragidx++) {\n3357: \t\tskb_frag_t *frag  = &skb_shinfo(skb)->frags[fragidx];\n3358: \n3359: \t\tslen = min_t(size_t, len, skb_frag_size(frag) - offset);\n3360: \n3361: \t\twhile (slen) {\n3362: \t\t\tstruct bio_vec bvec;\n3363: \t\t\tstruct msghdr msg = {\n3364: \t\t\t\t.msg_flags = MSG_SPLICE_PAGES | MSG_DONTWAIT |\n3365: \t\t\t\t\t     flags,\n3366: \t\t\t};\n3367: \n3368: \t\t\tif (slen < len)\n3369: \t\t\t\tmsg.msg_flags |= more_hint;\n3370: \t\t\tbvec_set_page(&bvec, skb_frag_page(frag), slen,\n3371: \t\t\t\t      skb_frag_off(frag) + offset);\n3372: \t\t\tiov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1,\n3373: \t\t\t\t      slen);\n3374: \n3375: \t\t\tret = INDIRECT_CALL_2(sendmsg, sendmsg_locked,\n3376: \t\t\t\t\t      sendmsg_unlocked, sk, &msg);\n3377: \t\t\tif (ret <= 0)\n3378: \t\t\t\tgoto error;\n3379: \n3380: \t\t\tlen -= ret;\n3381: \t\t\toffset += ret;\n3382: \t\t\tslen -= ret;\n3383: \t\t}\n3384: \n3385: \t\toffset = 0;\n3386: \t}\n3387: \n3388: \tif (len) {\n3389: \t\t/* Process any frag lists */\n3390: \n3391: \t\tif (skb == head) {\n3392: \t\t\tif (skb_has_frag_list(skb)) {\n3393: \t\t\t\tskb = skb_shinfo(skb)->frag_list;\n3394: \t\t\t\tgoto do_frag_list;\n3395: \t\t\t}\n3396: \t\t} else if (skb->next) {\n3397: \t\t\tskb = skb->next;\n3398: \t\t\tgoto do_frag_list;\n3399: \t\t}\n3400: \t}\n3401: \n3402: out:\n3403: \treturn orig_len - len;\n3404: \n3405: error:\n3406: \treturn orig_len == len ? ret : orig_len - len;\n3407: }"
+    },
+    {
+      "path": "net/ipv4/tcp.c",
+      "first": 1641,
+      "last": 1663,
+      "source_sha256": "66c72355cc9d48b9cfdb2327e14205a5a79522a3c76739c08530bf7e59a6692c",
+      "excerpt": "1641: struct sk_buff *tcp_recv_skb(struct sock *sk, u32 seq, u32 *off)\n1642: {\n1643: \tstruct sk_buff *skb;\n1644: \tu32 offset;\n1645: \n1646: \twhile ((skb = skb_peek(&sk->sk_receive_queue)) != NULL) {\n1647: \t\toffset = seq - TCP_SKB_CB(skb)->seq;\n1648: \t\tif (unlikely(TCP_SKB_CB(skb)->tcp_flags & TCPHDR_SYN)) {\n1649: \t\t\tpr_err_once(\"%s: found a SYN, please report !\\n\", __func__);\n1650: \t\t\toffset--;\n1651: \t\t}\n1652: \t\tif (offset < skb->len || (TCP_SKB_CB(skb)->tcp_flags & TCPHDR_FIN)) {\n1653: \t\t\t*off = offset;\n1654: \t\t\treturn skb;\n1655: \t\t}\n1656: \t\t/* This looks weird, but this can happen if TCP collapsing\n1657: \t\t * splitted a fat GRO packet, while we released socket lock\n1658: \t\t * in skb_splice_bits()\n1659: \t\t */\n1660: \t\ttcp_eat_recv_skb(sk, skb);\n1661: \t}\n1662: \treturn NULL;\n1663: }"
+    },
+    {
+      "path": "net/ipv4/tcp_bpf.c",
+      "first": 203,
+      "last": 218,
+      "source_sha256": "1490a8708bb704e17c004f34fc991d89549296481a48cd115274f8068a490f67",
+      "excerpt": "203: static bool is_next_msg_fin(struct sk_psock *psock)\n204: {\n205: \tstruct scatterlist *sge;\n206: \tstruct sk_msg *msg_rx;\n207: \tint i;\n208: \n209: \tmsg_rx = sk_psock_peek_msg(psock);\n210: \ti = msg_rx->sg.start;\n211: \tsge = sk_msg_elem(msg_rx, i);\n212: \tif (!sge->length) {\n213: \t\tstruct sk_buff *skb = msg_rx->skb;\n214: \n215: \t\tif (skb && TCP_SKB_CB(skb)->tcp_flags & TCPHDR_FIN)\n216: \t\t\treturn true;\n217: \t}\n218: \treturn false;"
+    },
+    {
+      "path": "net/ipv4/tcp_input.c",
+      "first": 3580,
+      "last": 3595,
+      "source_sha256": "5b3592e22c2ba53e45e7dd270b0d181a023fd1aa44db5d5dfbaafc0cd1e1a533",
+      "excerpt": "3580: static void tcp_ack_tstamp(struct sock *sk, struct sk_buff *skb,\n3581: \t\t\t   const struct sk_buff *ack_skb, u32 prior_snd_una)\n3582: {\n3583: \tconst struct skb_shared_info *shinfo;\n3584: \n3585: \t/* Avoid cache line misses to get skb_shinfo() and shinfo->tx_flags */\n3586: \tif (likely(!TCP_SKB_CB(skb)->txstamp_ack))\n3587: \t\treturn;\n3588: \n3589: \tshinfo = skb_shinfo(skb);\n3590: \tif (!before(shinfo->tskey, prior_snd_una) &&\n3591: \t    before(shinfo->tskey, tcp_sk(sk)->snd_una)) {\n3592: \t\ttcp_skb_tsorted_save(skb) {\n3593: \t\t\t__skb_tstamp_tx(skb, ack_skb, NULL, sk, SCM_TSTAMP_ACK);\n3594: \t\t} tcp_skb_tsorted_restore(skb);\n3595: \t}"
+    },
+    {
+      "path": "net/ipv4/tcp_output.c",
+      "first": 1521,
+      "last": 1548,
+      "source_sha256": "912915a6689f325a2c4ba574bf665ecc8b13f18c7286a4c00443e1335472946c",
+      "excerpt": "1521: \tstruct sk_buff *oskb = NULL;\n1522: \tstruct tcp_key key;\n1523: \tstruct tcphdr *th;\n1524: \tu64 prior_wstamp;\n1525: \tint err;\n1526: \n1527: \tBUG_ON(!skb || !tcp_skb_pcount(skb));\n1528: \ttp = tcp_sk(sk);\n1529: \tprior_wstamp = tp->tcp_wstamp_ns;\n1530: \ttp->tcp_wstamp_ns = max(tp->tcp_wstamp_ns, tp->tcp_clock_cache);\n1531: \tskb_set_delivery_time(skb, tp->tcp_wstamp_ns, SKB_CLOCK_MONOTONIC);\n1532: \tif (clone_it) {\n1533: \t\toskb = skb;\n1534: \n1535: \t\ttcp_skb_tsorted_save(oskb) {\n1536: \t\t\tif (unlikely(skb_cloned(oskb)))\n1537: \t\t\t\tskb = pskb_copy(oskb, gfp_mask);\n1538: \t\t\telse\n1539: \t\t\t\tskb = skb_clone(oskb, gfp_mask);\n1540: \t\t} tcp_skb_tsorted_restore(oskb);\n1541: \n1542: \t\tif (unlikely(!skb))\n1543: \t\t\treturn -ENOBUFS;\n1544: \t\t/* retransmit skbs might have a non zero value in skb->dev\n1545: \t\t * because skb->dev is aliased with skb->rbnode.rb_left\n1546: \t\t */\n1547: \t\tskb->dev = NULL;\n1548: \t}"
+    },
+    {
+      "path": "net/ipv4/tcp_output.c",
+      "first": 3652,
+      "last": 3676,
+      "source_sha256": "912915a6689f325a2c4ba574bf665ecc8b13f18c7286a4c00443e1335472946c",
+      "excerpt": "3652: \ttp->bytes_retrans += skb->len;\n3653: \n3654: \t/* make sure skb->data is aligned on arches that require it\n3655: \t * and check if ack-trimming & collapsing extended the headroom\n3656: \t * beyond what csum_start can cover.\n3657: \t */\n3658: \tif (unlikely((NET_IP_ALIGN && ((unsigned long)skb->data & 3)) ||\n3659: \t\t     skb_headroom(skb) >= 0xFFFF)) {\n3660: \t\tstruct sk_buff *nskb;\n3661: \n3662: \t\ttcp_skb_tsorted_save(skb) {\n3663: \t\t\tnskb = __pskb_copy(skb, MAX_TCP_HEADER, GFP_ATOMIC);\n3664: \t\t\tif (nskb) {\n3665: \t\t\t\tnskb->dev = NULL;\n3666: \t\t\t\terr = tcp_transmit_skb(sk, nskb, 0, GFP_ATOMIC);\n3667: \t\t\t} else {\n3668: \t\t\t\terr = -ENOBUFS;\n3669: \t\t\t}\n3670: \t\t} tcp_skb_tsorted_restore(skb);\n3671: \n3672: \t\tif (!err) {\n3673: \t\t\ttcp_update_skb_after_send(sk, skb, tp->tcp_wstamp_ns);\n3674: \t\t\ttcp_rate_skb_sent(sk, skb);\n3675: \t\t}\n3676: \t} else {"
+    },
+    {
+      "path": "net/ipv4/tcp_output.c",
+      "first": 3889,
+      "last": 3913,
+      "source_sha256": "912915a6689f325a2c4ba574bf665ecc8b13f18c7286a4c00443e1335472946c",
+      "excerpt": "3889: int tcp_send_synack(struct sock *sk)\n3890: {\n3891: \tstruct sk_buff *skb;\n3892: \n3893: \tskb = tcp_rtx_queue_head(sk);\n3894: \tif (!skb || !(TCP_SKB_CB(skb)->tcp_flags & TCPHDR_SYN)) {\n3895: \t\tpr_err(\"%s: wrong queue state\\n\", __func__);\n3896: \t\treturn -EFAULT;\n3897: \t}\n3898: \tif (!(TCP_SKB_CB(skb)->tcp_flags & TCPHDR_ACK)) {\n3899: \t\tif (skb_cloned(skb)) {\n3900: \t\t\tstruct sk_buff *nskb;\n3901: \n3902: \t\t\ttcp_skb_tsorted_save(skb) {\n3903: \t\t\t\tnskb = skb_copy(skb, GFP_ATOMIC);\n3904: \t\t\t} tcp_skb_tsorted_restore(skb);\n3905: \t\t\tif (!nskb)\n3906: \t\t\t\treturn -ENOMEM;\n3907: \t\t\tINIT_LIST_HEAD(&nskb->tcp_tsorted_anchor);\n3908: \t\t\ttcp_highest_sack_replace(sk, skb, nskb);\n3909: \t\t\ttcp_rtx_queue_unlink_and_free(skb, sk);\n3910: \t\t\t__skb_header_release(nskb);\n3911: \t\t\ttcp_rbtree_insert(&sk->tcp_rtx_queue, nskb);\n3912: \t\t\tsk_wmem_queued_add(sk, nskb->truesize);\n3913: \t\t\tsk_mem_charge(sk, nskb->truesize);"
+    },
+    {
+      "path": "net/tls/tls_sw.c",
+      "first": 660,
+      "last": 722,
+      "source_sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "excerpt": "660: \tmsg_npl->apply_bytes = apply;\n661: \tmsg_npl->sg.size = orig_size - bytes;\n662: \n663: \tj = msg_npl->sg.start;\n664: \tnsge = sk_msg_elem(msg_npl, j);\n665: \tif (tmp.length) {\n666: \t\tmemcpy(nsge, &tmp, sizeof(*nsge));\n667: \t\tsk_msg_iter_var_next(j);\n668: \t\tnsge = sk_msg_elem(msg_npl, j);\n669: \t}\n670: \n671: \tosge = sk_msg_elem(msg_opl, i);\n672: \twhile (osge->length) {\n673: \t\tmemcpy(nsge, osge, sizeof(*nsge));\n674: \t\tsg_unmark_end(nsge);\n675: \t\tsk_msg_iter_var_next(i);\n676: \t\tsk_msg_iter_var_next(j);\n677: \t\tif (i == *orig_end)\n678: \t\t\tbreak;\n679: \t\tosge = sk_msg_elem(msg_opl, i);\n680: \t\tnsge = sk_msg_elem(msg_npl, j);\n681: \t}\n682: \n683: \tmsg_npl->sg.end = j;\n684: \tmsg_npl->sg.curr = j;\n685: \tmsg_npl->sg.copybreak = 0;\n686: \n687: \t*to = new;\n688: \treturn 0;\n689: }\n690: \n691: static void tls_merge_open_record(struct sock *sk, struct tls_rec *to,\n692: \t\t\t\t  struct tls_rec *from, u32 orig_end)\n693: {\n694: \tstruct sk_msg *msg_npl = &from->msg_plaintext;\n695: \tstruct sk_msg *msg_opl = &to->msg_plaintext;\n696: \tstruct scatterlist *osge, *nsge;\n697: \tu32 i, j;\n698: \n699: \ti = msg_opl->sg.end;\n700: \tsk_msg_iter_var_prev(i);\n701: \tj = msg_npl->sg.start;\n702: \n703: \tosge = sk_msg_elem(msg_opl, i);\n704: \tnsge = sk_msg_elem(msg_npl, j);\n705: \n706: \tif (sg_page(osge) == sg_page(nsge) &&\n707: \t    osge->offset + osge->length == nsge->offset) {\n708: \t\tosge->length += nsge->length;\n709: \t\tput_page(sg_page(nsge));\n710: \t}\n711: \n712: \tmsg_opl->sg.end = orig_end;\n713: \tmsg_opl->sg.curr = orig_end;\n714: \tmsg_opl->sg.copybreak = 0;\n715: \tmsg_opl->apply_bytes = msg_opl->sg.size + msg_npl->sg.size;\n716: \tmsg_opl->sg.size += msg_npl->sg.size;\n717: \n718: \tsk_msg_free(sk, &to->msg_encrypted);\n719: \tsk_msg_xfer_full(&to->msg_encrypted, &from->msg_encrypted);\n720: \n721: \tkfree(from);\n722: }"
+    },
+    {
+      "path": "net/tls/tls_sw.c",
+      "first": 2424,
+      "last": 2439,
+      "source_sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "excerpt": "2424: bool tls_sw_sock_is_readable(struct sock *sk)\n2425: {\n2426: \tstruct tls_context *tls_ctx = tls_get_ctx(sk);\n2427: \tstruct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);\n2428: \tbool ingress_empty = true;\n2429: \tstruct sk_psock *psock;\n2430: \n2431: \trcu_read_lock();\n2432: \tpsock = sk_psock(sk);\n2433: \tif (psock)\n2434: \t\tingress_empty = list_empty(&psock->ingress_msg);\n2435: \trcu_read_unlock();\n2436: \n2437: \treturn !ingress_empty || tls_strp_msg_ready(ctx) ||\n2438: \t\t!skb_queue_empty(&ctx->rx_list);\n2439: }"
+    },
+    {
+      "path": "net/tls/tls_sw.c",
+      "first": 2490,
+      "last": 2528,
+      "source_sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "excerpt": "2490: \n2491: \ttls_device_rx_resync_new_rec(strp->sk, data_len + TLS_HEADER_SIZE,\n2492: \t\t\t\t     TCP_SKB_CB(skb)->seq + strp->stm.offset);\n2493: \treturn data_len + TLS_HEADER_SIZE;\n2494: \n2495: read_failure:\n2496: \ttls_strp_abort_strp(strp, ret);\n2497: \treturn ret;\n2498: }\n2499: \n2500: void tls_rx_msg_ready(struct tls_strparser *strp)\n2501: {\n2502: \tstruct tls_sw_context_rx *ctx;\n2503: \n2504: \tctx = container_of(strp, struct tls_sw_context_rx, strp);\n2505: \tctx->saved_data_ready(strp->sk);\n2506: }\n2507: \n2508: static void tls_data_ready(struct sock *sk)\n2509: {\n2510: \tstruct tls_context *tls_ctx = tls_get_ctx(sk);\n2511: \tstruct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);\n2512: \tstruct sk_psock *psock;\n2513: \tgfp_t alloc_save;\n2514: \n2515: \ttrace_sk_data_ready(sk);\n2516: \n2517: \talloc_save = sk->sk_allocation;\n2518: \tsk->sk_allocation = GFP_ATOMIC;\n2519: \ttls_strp_data_ready(&ctx->strp);\n2520: \tsk->sk_allocation = alloc_save;\n2521: \n2522: \tpsock = sk_psock_get(sk);\n2523: \tif (psock) {\n2524: \t\tif (!list_empty(&psock->ingress_msg))\n2525: \t\t\tctx->saved_data_ready(sk);\n2526: \t\tsk_psock_put(sk, psock);\n2527: \t}\n2528: }"
+    },
+    {
+      "path": "net/tls/tls_sw.c",
+      "first": 2769,
+      "last": 2776,
+      "source_sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "excerpt": "2769: static void tls_finish_key_update(struct sock *sk, struct tls_context *tls_ctx)\n2770: {\n2771: \tstruct tls_sw_context_rx *ctx = tls_ctx->priv_ctx_rx;\n2772: \n2773: \tWRITE_ONCE(ctx->key_update_pending, false);\n2774: \t/* wake-up pre-existing poll() */\n2775: \tctx->saved_data_ready(sk);\n2776: }"
+    },
+    {
+      "path": "net/tls/tls_sw.c",
+      "first": 2884,
+      "last": 2890,
+      "source_sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "excerpt": "2884: \tif (new_crypto_info) {\n2885: \t\tunsafe_memcpy(crypto_info, new_crypto_info,\n2886: \t\t\t      cipher_desc->crypto_info,\n2887: \t\t\t      /* size was checked in do_tls_setsockopt_conf */);\n2888: \t\tmemzero_explicit(new_crypto_info, cipher_desc->crypto_info);\n2889: \t\tif (!tx)\n2890: \t\t\ttls_finish_key_update(sk, ctx);"
+    },
+    {
+      "path": "net/tls/tls_strp.c",
+      "first": 461,
+      "last": 505,
+      "source_sha256": "d7b355e0a9b28b98dc2e80c2a513462cdad88aa842942c3affdcb40e70a23c8d",
+      "excerpt": "461: static void tls_strp_load_anchor_with_queue(struct tls_strparser *strp, int len)\n462: {\n463: \tstruct tcp_sock *tp = tcp_sk(strp->sk);\n464: \tstruct sk_buff *first;\n465: \tu32 offset;\n466: \n467: \tfirst = tcp_recv_skb(strp->sk, tp->copied_seq, &offset);\n468: \tif (WARN_ON_ONCE(!first))\n469: \t\treturn;\n470: \n471: \t/* Bestow the state onto the anchor */\n472: \tstrp->anchor->len = offset + len;\n473: \tstrp->anchor->data_len = offset + len;\n474: \tstrp->anchor->truesize = offset + len;\n475: \n476: \tskb_shinfo(strp->anchor)->frag_list = first;\n477: \n478: \tskb_copy_header(strp->anchor, first);\n479: \tstrp->anchor->destructor = NULL;\n480: \n481: \tstrp->stm.offset = offset;\n482: }\n483: \n484: bool tls_strp_msg_load(struct tls_strparser *strp, bool force_refresh)\n485: {\n486: \tstruct strp_msg *rxm;\n487: \tstruct tls_msg *tlm;\n488: \n489: \tDEBUG_NET_WARN_ON_ONCE(!strp->msg_ready);\n490: \tDEBUG_NET_WARN_ON_ONCE(!strp->stm.full_len);\n491: \n492: \tif (!strp->copy_mode && force_refresh) {\n493: \t\tif (unlikely(tcp_inq(strp->sk) < strp->stm.full_len)) {\n494: \t\t\tWRITE_ONCE(strp->msg_ready, 0);\n495: \t\t\tmemset(&strp->stm, 0, sizeof(strp->stm));\n496: \t\t\treturn false;\n497: \t\t}\n498: \n499: \t\ttls_strp_load_anchor_with_queue(strp, strp->stm.full_len);\n500: \t}\n501: \n502: \trxm = strp_msg(strp->anchor);\n503: \trxm->full_len\t= strp->stm.full_len;\n504: \trxm->offset\t= strp->stm.offset;\n505: \ttlm = tls_msg(strp->anchor);"
+    },
+    {
+      "path": "net/ipv4/icmp.c",
+      "first": 550,
+      "last": 568,
+      "source_sha256": "cc0c4f0fc0eda636b08cd5a507eb33f43bf049082921a238fde54e364851f163",
+      "excerpt": "550: \t\tstruct flowi4 fl4_2 = {};\n551: \t\tunsigned long orefdst;\n552: \n553: \t\tfl4_2.daddr = fl4_dec.saddr;\n554: \t\trt2 = ip_route_output_key(net, &fl4_2);\n555: \t\tif (IS_ERR(rt2)) {\n556: \t\t\terr = PTR_ERR(rt2);\n557: \t\t\tgoto relookup_failed;\n558: \t\t}\n559: \t\t/* Ugh! */\n560: \t\torefdst = skb_dstref_steal(skb_in);\n561: \t\terr = ip_route_input(skb_in, fl4_dec.daddr, fl4_dec.saddr,\n562: \t\t\t\t     dscp, rt2->dst.dev) ? -EINVAL : 0;\n563: \n564: \t\tdst_release(&rt2->dst);\n565: \t\trt2 = skb_rtable(skb_in);\n566: \t\t/* steal dst entry from skb_in, don't drop refcnt */\n567: \t\tskb_dstref_steal(skb_in);\n568: \t\tskb_dstref_restore(skb_in, orefdst);"
+    },
+    {
+      "path": "net/ipv4/ip_options.c",
+      "first": 611,
+      "last": 627,
+      "source_sha256": "d2df4e7c365d43970d9346b87b2b27952b6554aa2ac393aea4a91f14a77aa817",
+      "excerpt": "611: \tfor (srrptr = optptr[2], srrspace = optptr[1]; srrptr <= srrspace; srrptr += 4) {\n612: \t\tif (srrptr + 3 > srrspace) {\n613: \t\t\ticmp_send(skb, ICMP_PARAMETERPROB, 0, htonl((opt->srr+2)<<24));\n614: \t\t\treturn -EINVAL;\n615: \t\t}\n616: \t\tmemcpy(&nexthop, &optptr[srrptr-1], 4);\n617: \n618: \t\torefdst = skb_dstref_steal(skb);\n619: \t\terr = ip_route_input(skb, nexthop, iph->saddr, ip4h_dscp(iph),\n620: \t\t\t\t     dev) ? -EINVAL : 0;\n621: \t\trt2 = skb_rtable(skb);\n622: \t\tif (err || (rt2->rt_type != RTN_UNICAST && rt2->rt_type != RTN_LOCAL)) {\n623: \t\t\tskb_dst_drop(skb);\n624: \t\t\tskb_dstref_restore(skb, orefdst);\n625: \t\t\treturn -EINVAL;\n626: \t\t}\n627: \t\trefdst_drop(orefdst);"
+    },
+    {
+      "path": "kernel/bpf/cgroup.c",
+      "first": 1561,
+      "last": 1624,
+      "source_sha256": "9ddced9151549fa275f5159a0db71590c86bc57019c736dde772efcd8b109970",
+      "excerpt": "1561: int __cgroup_bpf_run_filter_skb(struct sock *sk,\n1562: \t\t\t\tstruct sk_buff *skb,\n1563: \t\t\t\tenum cgroup_bpf_attach_type atype)\n1564: {\n1565: \tunsigned int offset = -skb_network_offset(skb);\n1566: \tstruct sock *save_sk;\n1567: \tvoid *saved_data_end;\n1568: \tstruct cgroup *cgrp;\n1569: \tint ret;\n1570: \n1571: \tif (sk->sk_family != AF_INET && sk->sk_family != AF_INET6)\n1572: \t\treturn 0;\n1573: \n1574: \tcgrp = sock_cgroup_ptr(&sk->sk_cgrp_data);\n1575: \tsave_sk = skb->sk;\n1576: \tskb->sk = sk;\n1577: \t__skb_push(skb, offset);\n1578: \n1579: \t/* compute pointers for the bpf prog */\n1580: \tbpf_compute_and_save_data_end(skb, &saved_data_end);\n1581: \n1582: \tif (atype == CGROUP_INET_EGRESS) {\n1583: \t\tu32 flags = 0;\n1584: \t\tbool cn;\n1585: \n1586: \t\tret = bpf_prog_run_array_cg(&cgrp->bpf, atype, skb,\n1587: \t\t\t\t\t    __bpf_prog_run_save_cb, 0, &flags);\n1588: \n1589: \t\t/* Return values of CGROUP EGRESS BPF programs are:\n1590: \t\t *   0: drop packet\n1591: \t\t *   1: keep packet\n1592: \t\t *   2: drop packet and cn\n1593: \t\t *   3: keep packet and cn\n1594: \t\t *\n1595: \t\t * The returned value is then converted to one of the NET_XMIT\n1596: \t\t * or an error code that is then interpreted as drop packet\n1597: \t\t * (and no cn):\n1598: \t\t *   0: NET_XMIT_SUCCESS  skb should be transmitted\n1599: \t\t *   1: NET_XMIT_DROP     skb should be dropped and cn\n1600: \t\t *   2: NET_XMIT_CN       skb should be transmitted and cn\n1601: \t\t *   3: -err              skb should be dropped\n1602: \t\t */\n1603: \n1604: \t\tcn = flags & BPF_RET_SET_CN;\n1605: \t\tif (ret && !IS_ERR_VALUE((long)ret))\n1606: \t\t\tret = -EFAULT;\n1607: \t\tif (!ret)\n1608: \t\t\tret = (cn ? NET_XMIT_CN : NET_XMIT_SUCCESS);\n1609: \t\telse\n1610: \t\t\tret = (cn ? NET_XMIT_DROP : ret);\n1611: \t} else {\n1612: \t\tret = bpf_prog_run_array_cg(&cgrp->bpf, atype,\n1613: \t\t\t\t\t    skb, __bpf_prog_run_save_cb, 0,\n1614: \t\t\t\t\t    NULL);\n1615: \t\tif (ret && !IS_ERR_VALUE((long)ret))\n1616: \t\t\tret = -EFAULT;\n1617: \t}\n1618: \tbpf_restore_data_end(skb, saved_data_end);\n1619: \t__skb_pull(skb, offset);\n1620: \tskb->sk = save_sk;\n1621: \n1622: \treturn ret;\n1623: }\n1624: EXPORT_SYMBOL(__cgroup_bpf_run_filter_skb);"
+    },
+    {
+      "path": "include/linux/types.h",
+      "first": 204,
+      "last": 207,
+      "source_sha256": "b27937bfe669f85eb0069fb5c8f729e4e110a76e0d665da7f5198bf57e6ad53a",
+      "excerpt": "204: struct list_head {\n205: \tstruct list_head *next, *prev;\n206: };\n207: "
+    },
+    {
+      "path": "include/linux/poison.h",
+      "first": 1,
+      "last": 28,
+      "source_sha256": "84adcca301c008e5d070def3eafa152aca2e218d7ef6d6d7d7000dbe01efc0e2",
+      "excerpt": "1: /* SPDX-License-Identifier: GPL-2.0 */\n2: #ifndef _LINUX_POISON_H\n3: #define _LINUX_POISON_H\n4: \n5: /********** include/linux/list.h **********/\n6: \n7: /*\n8:  * Architectures might want to move the poison pointer offset\n9:  * into some well-recognized area such as 0xdead000000000000,\n10:  * that is also not mappable by user-space exploits:\n11:  */\n12: #ifdef CONFIG_ILLEGAL_POINTER_VALUE\n13: # define POISON_POINTER_DELTA _AC(CONFIG_ILLEGAL_POINTER_VALUE, UL)\n14: #else\n15: # define POISON_POINTER_DELTA 0\n16: #endif\n17: \n18: /*\n19:  * These are non-NULL pointers that will result in page faults\n20:  * under normal circumstances, used to verify that nobody uses\n21:  * non-initialized list entries.\n22:  */\n23: #define LIST_POISON1  ((void *) 0x100 + POISON_POINTER_DELTA)\n24: #define LIST_POISON2  ((void *) 0x122 + POISON_POINTER_DELTA)\n25: \n26: /********** include/linux/timer.h **********/\n27: #define TIMER_ENTRY_STATIC\t((void *) 0x300 + POISON_POINTER_DELTA)\n28: "
+    },
+    {
+      "path": "include/net/dst.h",
+      "first": 26,
+      "last": 105,
+      "source_sha256": "a8a1031a2856f900bb3090e6f0a5828ba1ac471b9d0913aeb73ee36537a18405",
+      "excerpt": "26: struct dst_entry {\n27: \tunion {\n28: \t\tstruct net_device       *dev;\n29: \t\tstruct net_device __rcu *dev_rcu;\n30: \t};\n31: \tstruct  dst_ops\t        *ops;\n32: \tunsigned long\t\t_metrics;\n33: \tunsigned long           expires;\n34: #ifdef CONFIG_XFRM\n35: \tstruct xfrm_state\t*xfrm;\n36: #else\n37: \tvoid\t\t\t*__pad1;\n38: #endif\n39: \tint\t\t\t(*input)(struct sk_buff *);\n40: \tint\t\t\t(*output)(struct net *net, struct sock *sk, struct sk_buff *skb);\n41: \n42: \tunsigned short\t\tflags;\n43: #define DST_NOXFRM\t\t0x0002\n44: #define DST_NOPOLICY\t\t0x0004\n45: #define DST_NOCOUNT\t\t0x0008\n46: #define DST_FAKE_RTABLE\t\t0x0010\n47: #define DST_XFRM_TUNNEL\t\t0x0020\n48: #define DST_XFRM_QUEUE\t\t0x0040\n49: #define DST_METADATA\t\t0x0080\n50: \n51: \t/* A non-zero value of dst->obsolete forces by-hand validation\n52: \t * of the route entry.  Positive values are set by the generic\n53: \t * dst layer to indicate that the entry has been forcefully\n54: \t * destroyed.\n55: \t *\n56: \t * Negative values are used by the implementation layer code to\n57: \t * force invocation of the dst_ops->check() method.\n58: \t */\n59: \tshort\t\t\tobsolete;\n60: #define DST_OBSOLETE_NONE\t0\n61: #define DST_OBSOLETE_DEAD\t2\n62: #define DST_OBSOLETE_FORCE_CHK\t-1\n63: #define DST_OBSOLETE_KILL\t-2\n64: \tunsigned short\t\theader_len;\t/* more space at head required */\n65: \tunsigned short\t\ttrailer_len;\t/* space to reserve at tail */\n66: \n67: \t/*\n68: \t * __rcuref wants to be on a different cache line from\n69: \t * input/output/ops or performance tanks badly\n70: \t */\n71: #ifdef CONFIG_64BIT\n72: \trcuref_t\t\t__rcuref;\t/* 64-bit offset 64 */\n73: #endif\n74: \tint\t\t\t__use;\n75: \tunsigned long\t\tlastuse;\n76: \tstruct rcu_head\t\trcu_head;\n77: \tshort\t\t\terror;\n78: \tshort\t\t\t__pad;\n79: \t__u32\t\t\ttclassid;\n80: #ifndef CONFIG_64BIT\n81: \tstruct lwtunnel_state   *lwtstate;\n82: \trcuref_t\t\t__rcuref;\t/* 32-bit offset 64 */\n83: #endif\n84: \tnetdevice_tracker\tdev_tracker;\n85: \n86: \t/*\n87: \t * Used by rtable and rt6_info. Moves lwtstate into the next cache\n88: \t * line on 64bit so that lwtstate does not cause false sharing with\n89: \t * __rcuref under contention of __rcuref. This also puts the\n90: \t * frequently accessed members of rtable and rt6_info out of the\n91: \t * __rcuref cache line.\n92: \t */\n93: \tstruct list_head\trt_uncached;\n94: \tstruct uncached_list\t*rt_uncached_list;\n95: #ifdef CONFIG_64BIT\n96: \tstruct lwtunnel_state   *lwtstate;\n97: #endif\n98: };\n99: \n100: struct dst_metrics {\n101: \tu32\t\tmetrics[RTAX_MAX];\n102: \trefcount_t\trefcnt;\n103: } __aligned(4);\t\t/* Low pointer bits contain DST_METRICS_FLAGS */\n104: extern const struct dst_metrics dst_default_metrics;\n105: "
+    },
+    {
+      "path": "net/core/skbuff.c",
+      "first": 1480,
+      "last": 1555,
+      "source_sha256": "a4b87321217f99a0d5b485c4f30ece26665b5128f549fbb147ff60b37576807a",
+      "excerpt": "1480: \t\tu32 i, remaining = NAPI_SKB_CACHE_SIZE - NAPI_SKB_CACHE_FREE;\n1481: \n1482: \t\tfor (i = remaining; i < NAPI_SKB_CACHE_SIZE; i++)\n1483: \t\t\tkasan_mempool_unpoison_object(nc->skb_cache[i],\n1484: \t\t\t\t\t\tskbuff_cache_size);\n1485: \n1486: \t\tkmem_cache_free_bulk(net_hotdata.skbuff_cache,\n1487: \t\t\t\t     NAPI_SKB_CACHE_FREE,\n1488: \t\t\t\t     nc->skb_cache + remaining);\n1489: \t\tnc->skb_count = remaining;\n1490: \t}\n1491: \tlocal_unlock_nested_bh(&napi_alloc_cache.bh_lock);\n1492: }\n1493: \n1494: void __napi_kfree_skb(struct sk_buff *skb, enum skb_drop_reason reason)\n1495: {\n1496: \tskb_release_all(skb, reason);\n1497: \tnapi_skb_cache_put(skb);\n1498: }\n1499: \n1500: void napi_skb_free_stolen_head(struct sk_buff *skb)\n1501: {\n1502: \tif (unlikely(skb->slow_gro)) {\n1503: \t\tnf_reset_ct(skb);\n1504: \t\tskb_dst_drop(skb);\n1505: \t\tskb_ext_put(skb);\n1506: \t\tskb_orphan(skb);\n1507: \t\tskb->slow_gro = 0;\n1508: \t}\n1509: \tnapi_skb_cache_put(skb);\n1510: }\n1511: \n1512: /**\n1513:  * napi_consume_skb() - consume skb in NAPI context, try to feed skb cache\n1514:  * @skb: buffer to free\n1515:  * @budget: NAPI budget\n1516:  *\n1517:  * Non-zero @budget must come from the @budget argument passed by the core\n1518:  * to a NAPI poll function. Note that core may pass budget of 0 to NAPI poll\n1519:  * for example when polling for netpoll / netconsole.\n1520:  *\n1521:  * Passing @budget of 0 is safe from any context, it turns this function\n1522:  * into dev_consume_skb_any().\n1523:  */\n1524: void napi_consume_skb(struct sk_buff *skb, int budget)\n1525: {\n1526: \tif (unlikely(!budget || !skb)) {\n1527: \t\tdev_consume_skb_any(skb);\n1528: \t\treturn;\n1529: \t}\n1530: \n1531: \tDEBUG_NET_WARN_ON_ONCE(!in_softirq());\n1532: \n1533: \tif (skb->alloc_cpu != smp_processor_id() && !skb_shared(skb)) {\n1534: \t\tskb_release_head_state(skb);\n1535: \t\treturn skb_attempt_defer_free(skb);\n1536: \t}\n1537: \n1538: \tif (!skb_unref(skb))\n1539: \t\treturn;\n1540: \n1541: \t/* if reaching here SKB is ready to free */\n1542: \ttrace_consume_skb(skb, __builtin_return_address(0));\n1543: \n1544: \t/* if SKB is a clone, don't handle this case */\n1545: \tif (skb->fclone != SKB_FCLONE_UNAVAILABLE) {\n1546: \t\t__kfree_skb(skb);\n1547: \t\treturn;\n1548: \t}\n1549: \n1550: \tskb_release_all(skb, SKB_CONSUMED);\n1551: \tnapi_skb_cache_put(skb);\n1552: }\n1553: EXPORT_SYMBOL(napi_consume_skb);\n1554: \n1555: /* Make sure a field is contained by headers group */"
+    },
+    {
+      "path": "net/core/skmsg.c",
+      "first": 994,
+      "last": 1028,
+      "source_sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "excerpt": "994: \n995: static void sk_psock_tls_verdict_apply(struct sk_buff *skb,\n996: \t\t\t\t       struct sk_psock *from, int verdict)\n997: {\n998: \tswitch (verdict) {\n999: \tcase __SK_REDIRECT:\n1000: \t\tsk_psock_skb_redirect(from, skb);\n1001: \t\tbreak;\n1002: \tcase __SK_PASS:\n1003: \tcase __SK_DROP:\n1004: \tdefault:\n1005: \t\tbreak;\n1006: \t}\n1007: }\n1008: \n1009: int sk_psock_tls_strp_read(struct sk_psock *psock, struct sk_buff *skb)\n1010: {\n1011: \tstruct bpf_prog *prog;\n1012: \tint ret = __SK_PASS;\n1013: \n1014: \trcu_read_lock();\n1015: \tprog = READ_ONCE(psock->progs.stream_verdict);\n1016: \tif (likely(prog)) {\n1017: \t\tskb->sk = psock->sk;\n1018: \t\tskb_dst_drop(skb);\n1019: \t\tskb_bpf_redirect_clear(skb);\n1020: \t\tret = bpf_prog_run_pin_on_cpu(prog, skb);\n1021: \t\tret = sk_psock_map_verd(ret, skb_bpf_redirect_fetch(skb));\n1022: \t\tskb->sk = NULL;\n1023: \t}\n1024: \tsk_psock_tls_verdict_apply(skb, psock, ret);\n1025: \trcu_read_unlock();\n1026: \treturn ret;\n1027: }\n1028: EXPORT_SYMBOL_GPL(sk_psock_tls_strp_read);"
+    },
+    {
+      "path": "net/tls/tls_strp.c",
+      "first": 25,
+      "last": 121,
+      "source_sha256": "d7b355e0a9b28b98dc2e80c2a513462cdad88aa842942c3affdcb40e70a23c8d",
+      "excerpt": "25: \t/* Paired with smp_rmb() in tcp_poll() */\n26: \tsmp_wmb();\n27: \tsk_error_report(strp->sk);\n28: }\n29: \n30: static void tls_strp_anchor_free(struct tls_strparser *strp)\n31: {\n32: \tstruct skb_shared_info *shinfo = skb_shinfo(strp->anchor);\n33: \n34: \tDEBUG_NET_WARN_ON_ONCE(atomic_read(&shinfo->dataref) != 1);\n35: \tif (!strp->copy_mode)\n36: \t\tshinfo->frag_list = NULL;\n37: \tconsume_skb(strp->anchor);\n38: \tstrp->anchor = NULL;\n39: }\n40: \n41: static struct sk_buff *\n42: tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,\n43: \t\t  int offset, int len)\n44: {\n45: \tstruct sk_buff *skb;\n46: \tint i, err;\n47: \n48: \tskb = alloc_skb_with_frags(0, len, TLS_PAGE_ORDER,\n49: \t\t\t\t   &err, strp->sk->sk_allocation);\n50: \tif (!skb)\n51: \t\treturn NULL;\n52: \n53: \tfor (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {\n54: \t\tskb_frag_t *frag = &skb_shinfo(skb)->frags[i];\n55: \n56: \t\tWARN_ON_ONCE(skb_copy_bits(in_skb, offset,\n57: \t\t\t\t\t   skb_frag_address(frag),\n58: \t\t\t\t\t   skb_frag_size(frag)));\n59: \t\toffset += skb_frag_size(frag);\n60: \t}\n61: \n62: \tskb->len = len;\n63: \tskb->data_len = len;\n64: \tskb_copy_header(skb, in_skb);\n65: \treturn skb;\n66: }\n67: \n68: /* Create a new skb with the contents of input copied to its page frags */\n69: static struct sk_buff *tls_strp_msg_make_copy(struct tls_strparser *strp)\n70: {\n71: \tstruct strp_msg *rxm;\n72: \tstruct sk_buff *skb;\n73: \n74: \tskb = tls_strp_skb_copy(strp, strp->anchor, strp->stm.offset,\n75: \t\t\t\tstrp->stm.full_len);\n76: \tif (!skb)\n77: \t\treturn NULL;\n78: \n79: \trxm = strp_msg(skb);\n80: \trxm->offset = 0;\n81: \treturn skb;\n82: }\n83: \n84: /* Steal the input skb, input msg is invalid after calling this function */\n85: struct sk_buff *tls_strp_msg_detach(struct tls_sw_context_rx *ctx)\n86: {\n87: \tstruct tls_strparser *strp = &ctx->strp;\n88: \n89: #ifdef CONFIG_TLS_DEVICE\n90: \tDEBUG_NET_WARN_ON_ONCE(!strp->anchor->decrypted);\n91: #else\n92: \t/* This function turns an input into an output,\n93: \t * that can only happen if we have offload.\n94: \t */\n95: \tWARN_ON(1);\n96: #endif\n97: \n98: \tif (strp->copy_mode) {\n99: \t\tstruct sk_buff *skb;\n100: \n101: \t\t/* Replace anchor with an empty skb, this is a little\n102: \t\t * dangerous but __tls_cur_msg() warns on empty skbs\n103: \t\t * so hopefully we'll catch abuses.\n104: \t\t */\n105: \t\tskb = alloc_skb(0, strp->sk->sk_allocation);\n106: \t\tif (!skb)\n107: \t\t\treturn NULL;\n108: \n109: \t\tswap(strp->anchor, skb);\n110: \t\treturn skb;\n111: \t}\n112: \n113: \treturn tls_strp_msg_make_copy(strp);\n114: }\n115: \n116: /* Force the input skb to be in copy mode. The data ownership remains\n117:  * with the input skb itself (meaning unpause will wipe it) but it can\n118:  * be modified.\n119:  */\n120: int tls_strp_msg_cow(struct tls_sw_context_rx *ctx)\n121: {"
+    },
+    {
+      "path": "net/tls/tls_sw.c",
+      "first": 1445,
+      "last": 1501,
+      "source_sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "excerpt": "1445: \n1446: \t\t\toffset = 0;\n1447: \t\t\tcopied -= use;\n1448: \n1449: \t\t\ti++;\n1450: \t\t\tnum_elem++;\n1451: \t\t}\n1452: \t}\n1453: \t/* Mark the end in the last sg entry if newly added */\n1454: \tif (num_elem > *pages_used)\n1455: \t\tsg_mark_end(&to[num_elem - 1]);\n1456: out:\n1457: \tif (rc)\n1458: \t\tiov_iter_revert(from, size);\n1459: \t*pages_used = num_elem;\n1460: \n1461: \treturn rc;\n1462: }\n1463: \n1464: static struct sk_buff *\n1465: tls_alloc_clrtxt_skb(struct sock *sk, struct sk_buff *skb,\n1466: \t\t     unsigned int full_len)\n1467: {\n1468: \tstruct strp_msg *clr_rxm;\n1469: \tstruct sk_buff *clr_skb;\n1470: \tint err;\n1471: \n1472: \tclr_skb = alloc_skb_with_frags(0, full_len, TLS_PAGE_ORDER,\n1473: \t\t\t\t       &err, sk->sk_allocation);\n1474: \tif (!clr_skb)\n1475: \t\treturn NULL;\n1476: \n1477: \tskb_copy_header(clr_skb, skb);\n1478: \tclr_skb->len = full_len;\n1479: \tclr_skb->data_len = full_len;\n1480: \n1481: \tclr_rxm = strp_msg(clr_skb);\n1482: \tclr_rxm->offset = 0;\n1483: \n1484: \treturn clr_skb;\n1485: }\n1486: \n1487: /* Decrypt handlers\n1488:  *\n1489:  * tls_decrypt_sw() and tls_decrypt_device() are decrypt handlers.\n1490:  * They must transform the darg in/out argument are as follows:\n1491:  *       |          Input            |         Output\n1492:  * -------------------------------------------------------------------\n1493:  *    zc | Zero-copy decrypt allowed | Zero-copy performed\n1494:  * async | Async decrypt allowed     | Async crypto used / in progress\n1495:  *   skb |            *              | Output skb\n1496:  *\n1497:  * If ZC decryption was performed darg.skb will point to the input skb.\n1498:  */\n1499: \n1500: /* This function decrypts the input skb into either out_iov or in out_sg\n1501:  * or in skb buffers itself. The input parameter 'darg->zc' indicates if"
+    },
+    {
+      "path": "net/tls/tls_sw.c",
+      "first": 2147,
+      "last": 2204,
+      "source_sha256": "04c81546e9a5c7f15af4229b6fe035c315ba40f4f5195e44552bee45b67d6b13",
+      "excerpt": "2147: \n2148: \t\t/* periodically flush backlog, and feed strparser */\n2149: \t\treleased = tls_read_flush_backlog(sk, prot, len, to_decrypt,\n2150: \t\t\t\t\t\t  decrypted + copied,\n2151: \t\t\t\t\t\t  &flushed_at);\n2152: \n2153: \t\t/* TLS 1.3 may have updated the length by more than overhead */\n2154: \t\trxm = strp_msg(darg.skb);\n2155: \t\tchunk = rxm->full_len;\n2156: \t\ttls_rx_rec_done(ctx);\n2157: \n2158: \t\tif (!darg.zc) {\n2159: \t\t\tbool partially_consumed = chunk > len;\n2160: \t\t\tstruct sk_buff *skb = darg.skb;\n2161: \n2162: \t\t\tDEBUG_NET_WARN_ON_ONCE(darg.skb == ctx->strp.anchor);\n2163: \n2164: \t\t\tif (async) {\n2165: \t\t\t\t/* TLS 1.2-only, to_decrypt must be text len */\n2166: \t\t\t\tchunk = min_t(int, to_decrypt, len);\n2167: \t\t\t\tasync_copy_bytes += chunk;\n2168: put_on_rx_list:\n2169: \t\t\t\tdecrypted += chunk;\n2170: \t\t\t\tlen -= chunk;\n2171: \t\t\t\t__skb_queue_tail(&ctx->rx_list, skb);\n2172: \t\t\t\tif (unlikely(control != TLS_RECORD_TYPE_DATA))\n2173: \t\t\t\t\tbreak;\n2174: \t\t\t\tcontinue;\n2175: \t\t\t}\n2176: \n2177: \t\t\tif (bpf_strp_enabled) {\n2178: \t\t\t\treleased = true;\n2179: \t\t\t\terr = sk_psock_tls_strp_read(psock, skb);\n2180: \t\t\t\tif (err != __SK_PASS) {\n2181: \t\t\t\t\trxm->offset = rxm->offset + rxm->full_len;\n2182: \t\t\t\t\trxm->full_len = 0;\n2183: \t\t\t\t\tif (err == __SK_DROP)\n2184: \t\t\t\t\t\tconsume_skb(skb);\n2185: \t\t\t\t\tcontinue;\n2186: \t\t\t\t}\n2187: \t\t\t}\n2188: \n2189: \t\t\tif (partially_consumed)\n2190: \t\t\t\tchunk = len;\n2191: \n2192: \t\t\terr = skb_copy_datagram_msg(skb, rxm->offset,\n2193: \t\t\t\t\t\t    msg, chunk);\n2194: \t\t\tif (err < 0)\n2195: \t\t\t\tgoto put_on_rx_list_err;\n2196: \n2197: \t\t\tif (is_peek) {\n2198: \t\t\t\tpeeked += chunk;\n2199: \t\t\t\tgoto put_on_rx_list;\n2200: \t\t\t}\n2201: \n2202: \t\t\tif (partially_consumed) {\n2203: \t\t\t\trxm->offset += chunk;\n2204: \t\t\t\trxm->full_len -= chunk;"
+    },
+    {
+      "path": "net/tls/tls_device_fallback.c",
+      "first": 173,
+      "last": 197,
+      "source_sha256": "789aece0a9863c3782aaa1b12202e69fa5f023d9614b67f970045aa0531d6b4d",
+      "excerpt": "173: \t\tipv6h = ipv6_hdr(skb);\n174: \t\tth->check = ~csum_ipv6_magic(&ipv6h->saddr, &ipv6h->daddr,\n175: \t\t\t\t\t     datalen, IPPROTO_TCP, 0);\n176: \t} else {\n177: \t\tiph = ip_hdr(skb);\n178: \t\tth->check = ~csum_tcpudp_magic(iph->saddr, iph->daddr, datalen,\n179: \t\t\t\t\t       IPPROTO_TCP, 0);\n180: \t}\n181: }\n182: \n183: static void complete_skb(struct sk_buff *nskb, struct sk_buff *skb, int headln)\n184: {\n185: \tstruct sock *sk = skb->sk;\n186: \tint delta;\n187: \n188: \tskb_copy_header(nskb, skb);\n189: \n190: \tskb_put(nskb, skb->len);\n191: \tmemcpy(nskb->data, skb->data, headln);\n192: \n193: \tnskb->destructor = skb->destructor;\n194: \tnskb->sk = sk;\n195: \tskb->destructor = NULL;\n196: \tskb->sk = NULL;\n197: "
+    },
+    {
+      "path": "net/core/skbuff.c",
+      "first": 1648,
+      "last": 1684,
+      "source_sha256": "a4b87321217f99a0d5b485c4f30ece26665b5128f549fbb147ff60b37576807a",
+      "excerpt": "1648: struct sk_buff *alloc_skb_for_msg(struct sk_buff *first)\n1649: {\n1650: \tstruct sk_buff *n;\n1651: \n1652: \tn = alloc_skb(0, GFP_ATOMIC);\n1653: \tif (!n)\n1654: \t\treturn NULL;\n1655: \n1656: \tn->len = first->len;\n1657: \tn->data_len = first->len;\n1658: \tn->truesize = first->truesize;\n1659: \n1660: \tskb_shinfo(n)->frag_list = first;\n1661: \n1662: \t__copy_skb_header(n, first);\n1663: \tn->destructor = NULL;\n1664: \n1665: \treturn n;\n1666: }\n1667: EXPORT_SYMBOL_GPL(alloc_skb_for_msg);\n1668: \n1669: /**\n1670:  *\tskb_morph\t-\tmorph one skb into another\n1671:  *\t@dst: the skb to receive the contents\n1672:  *\t@src: the skb to supply the contents\n1673:  *\n1674:  *\tThis is identical to skb_clone except that the target skb is\n1675:  *\tsupplied by the user.\n1676:  *\n1677:  *\tThe target skb is returned upon exit.\n1678:  */\n1679: struct sk_buff *skb_morph(struct sk_buff *dst, struct sk_buff *src)\n1680: {\n1681: \tskb_release_all(dst, SKB_CONSUMED);\n1682: \treturn __skb_clone(dst, src);\n1683: }\n1684: EXPORT_SYMBOL_GPL(skb_morph);"
+    },
+    {
+      "path": "net/ipv4/inet_fragment.c",
+      "first": 520,
+      "last": 548,
+      "source_sha256": "0c342af4d0fad461eb4a4fcf7419f54eed08f6b748b2a2471fe0112322401191",
+      "excerpt": "520: \t\tif (!fp) {\n521: \t\t\thead = skb;\n522: \t\t\tgoto out_restore_sk;\n523: \t\t}\n524: \t\tFRAG_CB(fp)->next_frag = FRAG_CB(skb)->next_frag;\n525: \t\tif (RB_EMPTY_NODE(&skb->rbnode))\n526: \t\t\tFRAG_CB(parent)->next_frag = fp;\n527: \t\telse\n528: \t\t\trb_replace_node(&skb->rbnode, &fp->rbnode,\n529: \t\t\t\t\t&q->rb_fragments);\n530: \t\tif (q->fragments_tail == skb)\n531: \t\t\tq->fragments_tail = fp;\n532: \n533: \t\tif (orig_truesize) {\n534: \t\t\t/* prevent skb_morph from releasing sk */\n535: \t\t\tskb->sk = NULL;\n536: \t\t\tskb->destructor = NULL;\n537: \t\t}\n538: \t\tskb_morph(skb, head);\n539: \t\tFRAG_CB(skb)->next_frag = FRAG_CB(head)->next_frag;\n540: \t\trb_replace_node(&head->rbnode, &skb->rbnode,\n541: \t\t\t\t&q->rb_fragments);\n542: \t\tconsume_skb(head);\n543: \t\thead = skb;\n544: \t}\n545: \tWARN_ON(FRAG_CB(head)->ip_defrag_offset != 0);\n546: \n547: \tdelta = -head->truesize;\n548: "
+    },
+    {
+      "path": "net/core/filter.c",
+      "first": 8630,
+      "last": 8668,
+      "source_sha256": "629e5372b2d239485e75fc5c3f5bee98be4bbe6201794d4480de68a4fcd6f542",
+      "excerpt": "8630: static const struct bpf_func_proto *\n8631: sk_skb_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)\n8632: {\n8633: \tswitch (func_id) {\n8634: \tcase BPF_FUNC_skb_store_bytes:\n8635: \t\treturn &bpf_skb_store_bytes_proto;\n8636: \tcase BPF_FUNC_skb_load_bytes:\n8637: \t\treturn &bpf_skb_load_bytes_proto;\n8638: \tcase BPF_FUNC_skb_pull_data:\n8639: \t\treturn &sk_skb_pull_data_proto;\n8640: \tcase BPF_FUNC_skb_change_tail:\n8641: \t\treturn &sk_skb_change_tail_proto;\n8642: \tcase BPF_FUNC_skb_change_head:\n8643: \t\treturn &sk_skb_change_head_proto;\n8644: \tcase BPF_FUNC_skb_adjust_room:\n8645: \t\treturn &sk_skb_adjust_room_proto;\n8646: \tcase BPF_FUNC_get_socket_cookie:\n8647: \t\treturn &bpf_get_socket_cookie_proto;\n8648: \tcase BPF_FUNC_get_socket_uid:\n8649: \t\treturn &bpf_get_socket_uid_proto;\n8650: \tcase BPF_FUNC_sk_redirect_map:\n8651: \t\treturn &bpf_sk_redirect_map_proto;\n8652: \tcase BPF_FUNC_sk_redirect_hash:\n8653: \t\treturn &bpf_sk_redirect_hash_proto;\n8654: \tcase BPF_FUNC_perf_event_output:\n8655: \t\treturn &bpf_skb_event_output_proto;\n8656: #ifdef CONFIG_INET\n8657: \tcase BPF_FUNC_sk_lookup_tcp:\n8658: \t\treturn &bpf_sk_lookup_tcp_proto;\n8659: \tcase BPF_FUNC_sk_lookup_udp:\n8660: \t\treturn &bpf_sk_lookup_udp_proto;\n8661: \tcase BPF_FUNC_sk_release:\n8662: \t\treturn &bpf_sk_release_proto;\n8663: \tcase BPF_FUNC_skc_lookup_tcp:\n8664: \t\treturn &bpf_skc_lookup_tcp_proto;\n8665: #endif\n8666: \tdefault:\n8667: \t\treturn bpf_sk_base_func_proto(func_id, prog);\n8668: \t}"
+    },
+    {
+      "path": "net/core/filter.c",
+      "first": 9488,
+      "last": 9524,
+      "source_sha256": "629e5372b2d239485e75fc5c3f5bee98be4bbe6201794d4480de68a4fcd6f542",
+      "excerpt": "9488: static bool sk_skb_is_valid_access(int off, int size,\n9489: \t\t\t\t   enum bpf_access_type type,\n9490: \t\t\t\t   const struct bpf_prog *prog,\n9491: \t\t\t\t   struct bpf_insn_access_aux *info)\n9492: {\n9493: \tswitch (off) {\n9494: \tcase bpf_ctx_range(struct __sk_buff, tc_classid):\n9495: \tcase bpf_ctx_range(struct __sk_buff, data_meta):\n9496: \tcase bpf_ctx_range(struct __sk_buff, tstamp):\n9497: \tcase bpf_ctx_range(struct __sk_buff, wire_len):\n9498: \tcase bpf_ctx_range(struct __sk_buff, hwtstamp):\n9499: \t\treturn false;\n9500: \t}\n9501: \n9502: \tif (type == BPF_WRITE) {\n9503: \t\tswitch (off) {\n9504: \t\tcase bpf_ctx_range(struct __sk_buff, tc_index):\n9505: \t\tcase bpf_ctx_range(struct __sk_buff, priority):\n9506: \t\t\tbreak;\n9507: \t\tdefault:\n9508: \t\t\treturn false;\n9509: \t\t}\n9510: \t}\n9511: \n9512: \tswitch (off) {\n9513: \tcase bpf_ctx_range(struct __sk_buff, mark):\n9514: \t\treturn false;\n9515: \tcase bpf_ctx_range(struct __sk_buff, data):\n9516: \t\tinfo->reg_type = PTR_TO_PACKET;\n9517: \t\tbreak;\n9518: \tcase bpf_ctx_range(struct __sk_buff, data_end):\n9519: \t\tinfo->reg_type = PTR_TO_PACKET_END;\n9520: \t\tbreak;\n9521: \t}\n9522: \n9523: \treturn bpf_skb_is_valid_access(off, size, type, prog, info);\n9524: }"
+    },
+    {
+      "path": "net/core/filter.c",
+      "first": 12074,
+      "last": 12109,
+      "source_sha256": "629e5372b2d239485e75fc5c3f5bee98be4bbe6201794d4480de68a4fcd6f542",
+      "excerpt": "12074: bpf_sk_base_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)\n12075: {\n12076: \tconst struct bpf_func_proto *func;\n12077: \n12078: \tswitch (func_id) {\n12079: \tcase BPF_FUNC_skc_to_tcp6_sock:\n12080: \t\tfunc = &bpf_skc_to_tcp6_sock_proto;\n12081: \t\tbreak;\n12082: \tcase BPF_FUNC_skc_to_tcp_sock:\n12083: \t\tfunc = &bpf_skc_to_tcp_sock_proto;\n12084: \t\tbreak;\n12085: \tcase BPF_FUNC_skc_to_tcp_timewait_sock:\n12086: \t\tfunc = &bpf_skc_to_tcp_timewait_sock_proto;\n12087: \t\tbreak;\n12088: \tcase BPF_FUNC_skc_to_tcp_request_sock:\n12089: \t\tfunc = &bpf_skc_to_tcp_request_sock_proto;\n12090: \t\tbreak;\n12091: \tcase BPF_FUNC_skc_to_udp6_sock:\n12092: \t\tfunc = &bpf_skc_to_udp6_sock_proto;\n12093: \t\tbreak;\n12094: \tcase BPF_FUNC_skc_to_unix_sock:\n12095: \t\tfunc = &bpf_skc_to_unix_sock_proto;\n12096: \t\tbreak;\n12097: \tcase BPF_FUNC_skc_to_mptcp_sock:\n12098: \t\tfunc = &bpf_skc_to_mptcp_sock_proto;\n12099: \t\tbreak;\n12100: \tcase BPF_FUNC_ktime_get_coarse_ns:\n12101: \t\treturn &bpf_ktime_get_coarse_ns_proto;\n12102: \tdefault:\n12103: \t\treturn bpf_base_func_proto(func_id, prog);\n12104: \t}\n12105: \n12106: \tif (!bpf_token_capable(prog->aux->token, CAP_PERFMON))\n12107: \t\treturn NULL;\n12108: \n12109: \treturn func;"
+    },
+    {
+      "path": "net/core/filter.c",
+      "first": 12134,
+      "last": 12149,
+      "source_sha256": "629e5372b2d239485e75fc5c3f5bee98be4bbe6201794d4480de68a4fcd6f542",
+      "excerpt": "12134: __bpf_kfunc_start_defs();\n12135: __bpf_kfunc int bpf_dynptr_from_skb(struct __sk_buff *s, u64 flags,\n12136: \t\t\t\t    struct bpf_dynptr *ptr__uninit)\n12137: {\n12138: \tstruct bpf_dynptr_kern *ptr = (struct bpf_dynptr_kern *)ptr__uninit;\n12139: \tstruct sk_buff *skb = (struct sk_buff *)s;\n12140: \n12141: \tif (flags) {\n12142: \t\tbpf_dynptr_set_null(ptr);\n12143: \t\treturn -EINVAL;\n12144: \t}\n12145: \n12146: \tbpf_dynptr_init(ptr, skb, BPF_DYNPTR_TYPE_SKB, 0, skb->len);\n12147: \n12148: \treturn 0;\n12149: }"
+    },
+    {
+      "path": "net/core/filter.c",
+      "first": 12443,
+      "last": 12511,
+      "source_sha256": "629e5372b2d239485e75fc5c3f5bee98be4bbe6201794d4480de68a4fcd6f542",
+      "excerpt": "12443: BTF_KFUNCS_START(bpf_kfunc_check_set_skb)\n12444: BTF_ID_FLAGS(func, bpf_dynptr_from_skb)\n12445: BTF_KFUNCS_END(bpf_kfunc_check_set_skb)\n12446: \n12447: BTF_KFUNCS_START(bpf_kfunc_check_set_skb_meta)\n12448: BTF_ID_FLAGS(func, bpf_dynptr_from_skb_meta)\n12449: BTF_KFUNCS_END(bpf_kfunc_check_set_skb_meta)\n12450: \n12451: BTF_KFUNCS_START(bpf_kfunc_check_set_xdp)\n12452: BTF_ID_FLAGS(func, bpf_dynptr_from_xdp)\n12453: BTF_ID_FLAGS(func, bpf_xdp_pull_data)\n12454: BTF_KFUNCS_END(bpf_kfunc_check_set_xdp)\n12455: \n12456: BTF_KFUNCS_START(bpf_kfunc_check_set_sock_addr)\n12457: BTF_ID_FLAGS(func, bpf_sock_addr_set_sun_path)\n12458: BTF_KFUNCS_END(bpf_kfunc_check_set_sock_addr)\n12459: \n12460: BTF_KFUNCS_START(bpf_kfunc_check_set_tcp_reqsk)\n12461: BTF_ID_FLAGS(func, bpf_sk_assign_tcp_reqsk)\n12462: BTF_KFUNCS_END(bpf_kfunc_check_set_tcp_reqsk)\n12463: \n12464: BTF_KFUNCS_START(bpf_kfunc_check_set_sock_ops)\n12465: BTF_ID_FLAGS(func, bpf_sock_ops_enable_tx_tstamp)\n12466: BTF_KFUNCS_END(bpf_kfunc_check_set_sock_ops)\n12467: \n12468: static const struct btf_kfunc_id_set bpf_kfunc_set_skb = {\n12469: \t.owner = THIS_MODULE,\n12470: \t.set = &bpf_kfunc_check_set_skb,\n12471: };\n12472: \n12473: static const struct btf_kfunc_id_set bpf_kfunc_set_skb_meta = {\n12474: \t.owner = THIS_MODULE,\n12475: \t.set = &bpf_kfunc_check_set_skb_meta,\n12476: };\n12477: \n12478: static const struct btf_kfunc_id_set bpf_kfunc_set_xdp = {\n12479: \t.owner = THIS_MODULE,\n12480: \t.set = &bpf_kfunc_check_set_xdp,\n12481: };\n12482: \n12483: static const struct btf_kfunc_id_set bpf_kfunc_set_sock_addr = {\n12484: \t.owner = THIS_MODULE,\n12485: \t.set = &bpf_kfunc_check_set_sock_addr,\n12486: };\n12487: \n12488: static const struct btf_kfunc_id_set bpf_kfunc_set_tcp_reqsk = {\n12489: \t.owner = THIS_MODULE,\n12490: \t.set = &bpf_kfunc_check_set_tcp_reqsk,\n12491: };\n12492: \n12493: static const struct btf_kfunc_id_set bpf_kfunc_set_sock_ops = {\n12494: \t.owner = THIS_MODULE,\n12495: \t.set = &bpf_kfunc_check_set_sock_ops,\n12496: };\n12497: \n12498: static int __init bpf_kfunc_init(void)\n12499: {\n12500: \tint ret;\n12501: \n12502: \tret = register_btf_kfunc_id_set(BPF_PROG_TYPE_SCHED_CLS, &bpf_kfunc_set_skb);\n12503: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_SCHED_ACT, &bpf_kfunc_set_skb);\n12504: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_SK_SKB, &bpf_kfunc_set_skb);\n12505: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_SOCKET_FILTER, &bpf_kfunc_set_skb);\n12506: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_CGROUP_SKB, &bpf_kfunc_set_skb);\n12507: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_LWT_OUT, &bpf_kfunc_set_skb);\n12508: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_LWT_IN, &bpf_kfunc_set_skb);\n12509: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_LWT_XMIT, &bpf_kfunc_set_skb);\n12510: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_LWT_SEG6LOCAL, &bpf_kfunc_set_skb);\n12511: \tret = ret ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_NETFILTER, &bpf_kfunc_set_skb);"
+    },
+    {
+      "path": "net/core/sock_map.c",
+      "first": 645,
+      "last": 660,
+      "source_sha256": "5bbb02efb52031c3f6bfbac145649142d9de025f2ebf960138af0ec488e618f5",
+      "excerpt": "645: BPF_CALL_4(bpf_sk_redirect_map, struct sk_buff *, skb,\n646: \t   struct bpf_map *, map, u32, key, u64, flags)\n647: {\n648: \tstruct sock *sk;\n649: \n650: \tif (unlikely(flags & ~(BPF_F_INGRESS)))\n651: \t\treturn SK_DROP;\n652: \n653: \tsk = __sock_map_lookup_elem(map, key);\n654: \tif (unlikely(!sk || !sock_map_redirect_allowed(sk)))\n655: \t\treturn SK_DROP;\n656: \tif ((flags & BPF_F_INGRESS) && sk_is_vsock(sk))\n657: \t\treturn SK_DROP;\n658: \n659: \tskb_bpf_set_redir(skb, sk, flags & BPF_F_INGRESS);\n660: \treturn SK_PASS;"
+    },
+    {
+      "path": "net/core/sock_map.c",
+      "first": 1251,
+      "last": 1266,
+      "source_sha256": "5bbb02efb52031c3f6bfbac145649142d9de025f2ebf960138af0ec488e618f5",
+      "excerpt": "1251: BPF_CALL_4(bpf_sk_redirect_hash, struct sk_buff *, skb,\n1252: \t   struct bpf_map *, map, void *, key, u64, flags)\n1253: {\n1254: \tstruct sock *sk;\n1255: \n1256: \tif (unlikely(flags & ~(BPF_F_INGRESS)))\n1257: \t\treturn SK_DROP;\n1258: \n1259: \tsk = __sock_hash_lookup_elem(map, key);\n1260: \tif (unlikely(!sk || !sock_map_redirect_allowed(sk)))\n1261: \t\treturn SK_DROP;\n1262: \tif ((flags & BPF_F_INGRESS) && sk_is_vsock(sk))\n1263: \t\treturn SK_DROP;\n1264: \n1265: \tskb_bpf_set_redir(skb, sk, flags & BPF_F_INGRESS);\n1266: \treturn SK_PASS;"
+    },
+    {
+      "path": "include/linux/skbuff.h",
+      "first": 2006,
+      "last": 2016,
+      "source_sha256": "18e1f61e7930ce5c4d071904f350ab760a437b0ad6b39b6c537a5cbe88d71ea5",
+      "excerpt": "2006:  *\t@skb: buffer to reference\n2007:  *\n2008:  *\tMakes another reference to a socket buffer and returns a pointer\n2009:  *\tto the buffer.\n2010:  */\n2011: static inline struct sk_buff *skb_get(struct sk_buff *skb)\n2012: {\n2013: \trefcount_inc(&skb->users);\n2014: \treturn skb;\n2015: }\n2016: "
+    }
+  ],
+  "inventories": {
+    "redirect-word": {
+      "terms": [
+        "_sk_redir"
+      ],
+      "whole_word": true,
+      "rows": 10,
+      "path": "/workspaces/kprog-raw/pside25/redirect-word.txt",
+      "sha256": "b73504351a86606cb4380a9d041528a4d5627df406d3c78bf1b40bc5c32d0770"
+    },
+    "destination-word": {
+      "terms": [
+        "_skb_refdst"
+      ],
+      "whole_word": true,
+      "rows": 47,
+      "path": "/workspaces/kprog-raw/pside25/destination-word.txt",
+      "sha256": "cd0f6380e4cc722dd8b3f4ab298bb76b3546e3c77d4f4f88bfb03256fb7c331f"
+    },
+    "sorted-anchor": {
+      "terms": [
+        "tcp_tsorted_anchor"
+      ],
+      "whole_word": true,
+      "rows": 15,
+      "path": "/workspaces/kprog-raw/pside25/sorted-anchor.txt",
+      "sha256": "a09e405cd42f30786a3c9ff24533684052fec99a4600f01c817707df957e5aee"
+    },
+    "parser-setter": {
+      "terms": [
+        "skb_bpf_set_strparser"
+      ],
+      "rows": 2,
+      "path": "/workspaces/kprog-raw/pside25/parser-setter.txt",
+      "sha256": "9662430370909ab5af32c4db801e64e324c56fbdb0559dc5832ee41ac1766b95"
+    },
+    "message-full-copy": {
+      "terms": [
+        "sk_msg_xfer_full"
+      ],
+      "rows": 2,
+      "path": "/workspaces/kprog-raw/pside25/message-full-copy.txt",
+      "sha256": "0818fa63c85e9dffe59ad84ece10c01b7db9a01a90db7e71c900abbfed24908c"
+    },
+    "message-accessors": {
+      "terms": [
+        "sk_psock_dequeue_msg",
+        "sk_psock_peek_msg",
+        "sk_psock_next_msg"
+      ],
+      "rows": 11,
+      "path": "/workspaces/kprog-raw/pside25/message-accessors.txt",
+      "sha256": "6ccc75564cd6fb6dcca23fdfa077a407947c1d0f6b007abb037fa161865268c5"
+    },
+    "message-queue": {
+      "terms": [
+        "ingress_msg"
+      ],
+      "rows": 23,
+      "path": "/workspaces/kprog-raw/pside25/message-queue.txt",
+      "sha256": "b41b44cb65145316f6e956415fb8a33ae7522c85ccf7f574adf0602b48545b67"
+    },
+    "header-queue": {
+      "terms": [
+        "ingress_skb"
+      ],
+      "rows": 11,
+      "path": "/workspaces/kprog-raw/pside25/header-queue.txt",
+      "sha256": "bc38a1f0664208c82627974f7317d646b2465f3cf76b40ac66285d1c564d6e69"
+    },
+    "callback": {
+      "terms": [
+        "saved_data_ready"
+      ],
+      "rows": 37,
+      "path": "/workspaces/kprog-raw/pside25/callback.txt",
+      "sha256": "808467fa00f6ef99d8ce6993a7b4504073071e361bde343c9f73c3ef31394f65"
+    },
+    "sorted-save-restore": {
+      "terms": [
+        "tcp_skb_tsorted_save",
+        "tcp_skb_tsorted_restore"
+      ],
+      "rows": 10,
+      "path": "/workspaces/kprog-raw/pside25/sorted-save-restore.txt",
+      "sha256": "f6a235d953daaa28d22b2c853b0fddb5cf196b809b5ad0ced54a695ef9fc4a0f"
+    },
+    "header-copy": {
+      "terms": [
+        "skb_copy_header"
+      ],
+      "rows": 15,
+      "path": "/workspaces/kprog-raw/pside25/header-copy.txt",
+      "sha256": "17bcf8eca41394272d0d56a3843ea495430de6ff123a2f215071f739ba7e1552"
+    },
+    "header-morph": {
+      "terms": [
+        "skb_morph"
+      ],
+      "rows": 6,
+      "path": "/workspaces/kprog-raw/pside25/header-morph.txt",
+      "sha256": "d0d5e9b87773afb40a339c7fcfdffa600439fb32231bc67e7f4b1776d1b3fd78"
+    },
+    "destination-copy": {
+      "terms": [
+        "skb_dst_copy",
+        "__skb_dst_copy"
+      ],
+      "rows": 10,
+      "path": "/workspaces/kprog-raw/pside25/destination-copy.txt",
+      "sha256": "8a84fff7ce174d6b7b1bdc1c18fa74369938ace0a37261671b9c620de4092820"
+    },
+    "destination-restore": {
+      "terms": [
+        "skb_dstref_restore"
+      ],
+      "rows": 4,
+      "path": "/workspaces/kprog-raw/pside25/destination-restore.txt",
+      "sha256": "4d95a2357bc00ef7cd92e6a1abc07d6d68302dcb47119ecebefa5ed31b0d1ec7"
+    }
+  },
+  "layout_evidence": [
+    {
+      "arch": "x86",
+      "btf": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "layouts": {
+        "sk_buff": [
+          {
+            "name": "sk",
+            "offset": 24,
+            "size": 8,
+            "kind": 2,
+            "type_id": 1034
+          },
+          {
+            "name": "_skb_refdst",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 96747
+          },
+          {
+            "name": "_sk_redir",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 96747
+          },
+          {
+            "name": "mark",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "reserved_tailroom",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "inner_protocol",
+            "offset": 172,
+            "size": 2,
+            "kind": 1,
+            "type_id": 56821
+          },
+          {
+            "name": "inner_ipproto",
+            "offset": 172,
+            "size": 1,
+            "kind": 1,
+            "type_id": 63901
+          },
+          {
+            "name": "inner_transport_header",
+            "offset": 174,
+            "size": 2,
+            "kind": 1,
+            "type_id": 63898
+          }
+        ],
+        "__sk_buff": [
+          {
+            "name": "mark",
+            "offset": 8,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "family",
+            "offset": 88,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63899
+          },
+          {
+            "name": "sk",
+            "offset": 168,
+            "size": 8,
+            "kind": 2,
+            "type_id": 21069
+          }
+        ]
+      }
+    },
+    {
+      "arch": "arm64",
+      "btf": "/workspaces/kprog-raw/verify-arm64-20261202/inputs/arm64-kernel-btf.bin",
+      "layouts": {
+        "sk_buff": [
+          {
+            "name": "sk",
+            "offset": 24,
+            "size": 8,
+            "kind": 2,
+            "type_id": 918
+          },
+          {
+            "name": "_skb_refdst",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 94806
+          },
+          {
+            "name": "_sk_redir",
+            "offset": 88,
+            "size": 8,
+            "kind": 1,
+            "type_id": 94806
+          },
+          {
+            "name": "mark",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "reserved_tailroom",
+            "offset": 168,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "inner_protocol",
+            "offset": 172,
+            "size": 2,
+            "kind": 1,
+            "type_id": 56815
+          },
+          {
+            "name": "inner_ipproto",
+            "offset": 172,
+            "size": 1,
+            "kind": 1,
+            "type_id": 63254
+          },
+          {
+            "name": "inner_transport_header",
+            "offset": 174,
+            "size": 2,
+            "kind": 1,
+            "type_id": 63251
+          }
+        ],
+        "__sk_buff": [
+          {
+            "name": "mark",
+            "offset": 8,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "family",
+            "offset": 88,
+            "size": 4,
+            "kind": 1,
+            "type_id": 63252
+          },
+          {
+            "name": "sk",
+            "offset": 168,
+            "size": 8,
+            "kind": 2,
+            "type_id": 6319
+          }
+        ]
+      }
+    }
+  ],
+  "layout_origin": "Retained pside16 target BTF layouts from pside24, not re-extracted.",
+  "counts": {
+    "Tracee": {
+      "x86": {
+        "before": 0,
+        "after": 0,
+        "named": 2
+      },
+      "arm64": {
+        "before": 0,
+        "after": 0,
+        "named": 2
+      }
+    }
+  },
+  "production_changes": 0,
+  "program_generations": 0,
+  "program_loads": 0,
+  "background_jobs": [],
+  "audit_script": "/workspaces/kprog-raw/pside25/audit.py",
+  "audit_script_sha256": "d68d6d03cdcfc3469b9604df0e10a80d0200b8ec72743202566c52508d07f2e0",
+  "x86_poison_config": {
+    "path": "/workspaces/.agent-state/kprog-ck/build-x86/.config",
+    "sha256": "0b75fe318542db6698950f2b2ce5163e867118317fe61c538c4e7de7a1357163",
+    "line": "CONFIG_ILLEGAL_POINTER_VALUE=0xdead000000000000"
+  },
+  "findings": [
+    {
+      "id": "guard-necessary-bits",
+      "fact": "The retained guard (u32 physical88 | 8) == 10 requires the entire u32 to be exactly 2 or 10. A necessary condition is low two bits 2. A nonzero physical168 interval supplies no pointer provenance."
+    },
+    {
+      "id": "message-reader-closure",
+      "fact": "The full tracked ingress_msg/accessor inventory resolves header-bearing reads to __sk_msg_recvmsg payload copying and tcp_bpf FIN inspection, plus size/readability checks. Dequeue completion and purge consume msg->skb. The sole full-message transfer caller uses TLS TX msg_encrypted, rather than an ingress_msg element."
+    },
+    {
+      "id": "ownership-boundary",
+      "fact": "skb_get increments the existing header reference; __skb_clone uses a distinct header with users=1 and shared payload. The parser input is cloned before its rcv_msg callback and its skb_head is detached before that call. alloc_skb_for_msg also copies source header state into a new head."
+    },
+    {
+      "id": "tls-direct-reader",
+      "fact": "sk_psock_tls_strp_read clears the word before stream_verdict and contains no parser-bit setter. The receive caller consumes/copies plaintext or redirects the header. TLS header-copy sites copy existing state; the queued anchor source is tcp_recv_skb/sk_receive_queue."
+    },
+    {
+      "id": "fresh-psock",
+      "fact": "sk_psock_init rejects an already attached ULP and initializes fresh ingress_msg/ingress_skb queues. start_strp saves sk_data_ready; stop_strp restores it and stops the parser. These statements do not prove all inherited callback targets."
+    },
+    {
+      "id": "sorted-copy-boundary",
+      "fact": "All four tcp_skb_tsorted_save/restore callers were inspected. The transmit and copy windows zero the original word during skb_clone/pskb_copy/__pskb_copy/skb_copy, then restore its saved source word. The timestamp window calls __skb_tstamp_tx while zeroed. Restoration depends on the saved source invariant."
+    },
+    {
+      "id": "list-poison-position",
+      "fact": "tcp_tsorted_anchor overlays _skb_refdst/destructor. LIST_POISON1 is +0x100 and LIST_POISON2 is +0x122. Only next occupies physical88; prev occupies the following pointer word. A low-bit argument must track the member position, rather than attributing a common bit pattern to both poison values."
+    },
+    {
+      "id": "helper-boundary",
+      "fact": "sk_skb_func_proto has no direct clone_redirect case and delegates its default to bpf_sk_base_func_proto, which delegates to bpf_base_func_proto. The locally registered SK_SKB kfunc set includes bpf_dynptr_from_skb. Thus a proof from the direct helper switch alone is incomplete."
+    }
+  ],
+  "status": "Source-word cases and direct message-reader routes recorded; global header-alias induction remains open; four retained refusals.",
+  "remaining_obligation": "Close pre-setter header escape/reentry and inherited callback ownership over the admitted SK_SKB helper/base/kfunc closure and fragment-head chain; compose that with direct word producers and source-preserving copy/restore cases. No global proof or concrete admitted history is asserted.",
+  "time_utc_extended": "2026-12-05T05:26:02.428680+00:00",
+  "extension_script": "/workspaces/kprog-raw/pside25/extend.py",
+  "extension_script_sha256": "4d6683dfd184475613c90762d3558606e845ecb8a04f575e5994addcaa2e834f",
+  "worktree_cleanup": {
+    "saved": "/workspaces/kprog-raw/worktrees-saved/kprog-pside25-20261205T052656Z",
+    "removed": "/var/tmp/kprog-worktrees/kprog-pside25",
+    "tracked_diff_bytes": 0,
+    "time_utc": "2026-12-05T05:27:42.168835+00:00"
+  }
+}
