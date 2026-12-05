@@ -1,0 +1,315 @@
+{
+  "request": "post-LSEu4v",
+  "retained_source_commit": "2e4ea0a08675b4ec3cbab0c6208f02f00de0dcf9",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "processed": 16777217,
+  "limit": 16777216,
+  "max_states_per_instruction": 7,
+  "total_states": 1151177,
+  "peak_states": 11705,
+  "stack": "480+40",
+  "capture_bytes": 252751856,
+  "baseline_scope": "retained 16MB baseline prefix and full candidate capture; counts identify observed visits only",
+  "baseline_visits": 76412,
+  "baseline_distinct": 13,
+  "candidate_visits": 552811,
+  "candidate_distinct": 172,
+  "bound_states": [
+    "from 680126 to 680111: frame1: R0=scalar() R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=bufs,ks=4,vs=32768,off=3811,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R6=scalar(smin=umin=umin32=0x16ee4,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0 R8=0x16ee4 R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=m??????? fp-24=m???mmmm fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+    "680111: frame1: R0=scalar() R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=bufs,ks=4,vs=32768,off=3811,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R6=scalar(smin=umin=umin32=0x16ee4,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0 R8=0x16ee4 R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=m??????? fp-24=m???mmmm fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+    "from 680126 to 680111: frame1: R0=scalar() R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=bufs,ks=4,vs=32768,off=3812,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R6=scalar(smin=umin=umin32=0x16ee5,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0 R8=0x16ee5 R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=m??????? fp-24=m???mmmm fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))"
+  ],
+  "baseline_hotspots": [
+    {
+      "B": 680110,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    while (index < bound) {",
+      "line": 51,
+      "visits": 5878,
+      "instruction": "680110: (5d) if r6 != r8 goto pc+1 680112: frame1: R0=scalar() R1=map_value(map=bufs,ks=4,vs=32768,off=10507,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0",
+      "sample_states": [
+        "0x3fff)) R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(smin=umin=umin32=10509,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0 R8=10508 R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=m??????? fp-24=m???mmmm fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+        "0x3fff)) R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(smin=umin=umin32=10510,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0 R8=10509 R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=m??????? fp-24=m???mmmm fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+        "0x3fff)) R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(smin=umin=umin32=10511,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0 R8=10510 R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=m??????? fp-24=m???mmmm fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))"
+      ]
+    },
+    {
+      "B": 680112,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 5878,
+      "instruction": "680112: (79) r3 = *(u64 *)(r10 -32)",
+      "sample_states": [
+        "frame1: R3=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+      ]
+    },
+    {
+      "B": 680113,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 5878,
+      "instruction": "680113: (0f) r3 += r8",
+      "sample_states": [
+        "frame1: R3=scalar(id=1371+10508,smin=0x800000000000290c,smax=10507) R8=10508",
+        "frame1: R3=scalar(id=1371+10509,smin=0x800000000000290d,smax=10508) R8=10509",
+        "frame1: R3=scalar(id=1371+10510,smin=0x800000000000290e,smax=10509) R8=10510"
+      ]
+    },
+    {
+      "B": 680114,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 5878,
+      "instruction": "680114: (bf) r1 = r10",
+      "sample_states": [
+        "frame1: R1=fp0 R10=fp0"
+      ]
+    },
+    {
+      "B": 680115,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 5878,
+      "instruction": "680115: (07) r1 += -1",
+      "sample_states": [
+        "frame1: R1=fp-1"
+      ]
+    },
+    {
+      "B": 680116,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 5878,
+      "instruction": "680116: (b7) r2 = 1",
+      "sample_states": [
+        "frame1: R2=1"
+      ]
+    },
+    {
+      "B": 680117,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 52,
+      "visits": 5878,
+      "instruction": "680117: (85) call bpf_probe_read_kernel#113",
+      "sample_states": [
+        "frame1: R0=scalar() fp-8=m???????"
+      ]
+    },
+    {
+      "B": 680118,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+      "line": 53,
+      "visits": 5878,
+      "instruction": "680118: (79) r1 = *(u64 *)(r10 -40)",
+      "sample_states": [
+        "frame1: R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))"
+      ]
+    },
+    {
+      "B": 680119,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+      "line": 53,
+      "visits": 5878,
+      "instruction": "680119: (0f) r1 += r8",
+      "sample_states": [
+        "frame1: R1=map_value(map=bufs,ks=4,vs=32768,off=10508,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R8=10508",
+        "frame1: R1=map_value(map=bufs,ks=4,vs=32768,off=10509,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R8=10509",
+        "frame1: R1=map_value(map=bufs,ks=4,vs=32768,off=10510,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R8=10510"
+      ]
+    },
+    {
+      "B": 680120,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+      "line": 53,
+      "visits": 5878,
+      "instruction": "680120: (71) r2 = *(u8 *)(r10 -1)",
+      "sample_states": [
+        "frame1: R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-8=m???????"
+      ]
+    },
+    {
+      "B": 680121,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+      "line": 53,
+      "visits": 5878,
+      "instruction": "680121: (73) *(u8 *)(r1 +0) = r2",
+      "sample_states": [
+        "frame1: R1=map_value(map=bufs,ks=4,vs=32768,off=10508,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "frame1: R1=map_value(map=bufs,ks=4,vs=32768,off=10509,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "frame1: R1=map_value(map=bufs,ks=4,vs=32768,off=10510,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+      ]
+    },
+    {
+      "B": 680122,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        ++index;",
+      "line": 54,
+      "visits": 5877,
+      "instruction": "680122: (07) r8 += 1",
+      "sample_states": [
+        "frame1: R8=10509",
+        "frame1: R8=10510",
+        "frame1: R8=10511"
+      ]
+    }
+  ],
+  "candidate_hotspots": [
+    {
+      "B": 680127,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return (index << 8) | value;",
+      "line": 58,
+      "visits": 3413,
+      "instruction": "680127: (71) r1 = *(u8 *)(r10 -1)",
+      "sample_states": [
+        "frame1: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-8=m???????"
+      ]
+    },
+    {
+      "B": 680128,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return (index << 8) | value;",
+      "line": 58,
+      "visits": 3413,
+      "instruction": "680128: (67) r8 <<= 8",
+      "sample_states": [
+        "frame1: R8=0x16ee400",
+        "frame1: R8=0x16ee500",
+        "frame1: R8=0x16ee600"
+      ]
+    },
+    {
+      "B": 680129,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    return (index << 8) | value;",
+      "line": 58,
+      "visits": 3413,
+      "instruction": "680129: (4f) r8 |= r1",
+      "sample_states": [
+        "frame1: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=scalar(smin=umin=smin32=umin32=0x16ee400,smax=umax=smax32=umax32=0x16ee4ff,var_off=(0x16ee400; 0xff))",
+        "frame1: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=scalar(smin=umin=smin32=umin32=0x16ee500,smax=umax=smax32=umax32=0x16ee5ff,var_off=(0x16ee500; 0xff))",
+        "frame1: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=scalar(smin=umin=smin32=umin32=0x16ee600,smax=umax=smax32=umax32=0x16ee6ff,var_off=(0x16ee600; 0xff))"
+      ]
+    },
+    {
+      "B": 680130,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "}",
+      "line": 77,
+      "visits": 3413,
+      "instruction": "680130: (bf) r0 = r8",
+      "sample_states": [
+        "frame1: R0=scalar(id=1284900,smin=umin=smin32=umin32=0x16ee400,smax=umax=smax32=umax32=0x16ee4ff,var_off=(0x16ee400; 0xff)) R8=scalar(id=1284900,smin=umin=smin32=umin32=0x16ee400,smax=umax=smax32=umax32=0x16ee4ff,var_off=(0x16ee400; 0xff))",
+        "frame1: R0=scalar(id=1284901,smin=umin=smin32=umin32=0x16ee500,smax=umax=smax32=umax32=0x16ee5ff,var_off=(0x16ee500; 0xff)) R8=scalar(id=1284901,smin=umin=smin32=umin32=0x16ee500,smax=umax=smax32=umax32=0x16ee5ff,var_off=(0x16ee500; 0xff))",
+        "frame1: R0=scalar(id=1284915,smin=umin=smin32=umin32=0x16ee600,smax=umax=smax32=umax32=0x16ee6ff,var_off=(0x16ee600; 0xff)) R8=scalar(id=1284915,smin=umin=smin32=umin32=0x16ee600,smax=umax=smax32=umax32=0x16ee6ff,var_off=(0x16ee600; 0xff))"
+      ]
+    },
+    {
+      "B": 680131,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "}",
+      "line": 77,
+      "visits": 3413,
+      "instruction": "680131: (95) exit",
+      "sample_states": []
+    },
+    {
+      "B": 515019,
+      "file": "/var/tmp/kprog-tmp/xlsframe16/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-61ac467fc4e51b66ec2e8f7c3d9d66b24b858a86a94facf546254acb4e78b12e-aqwqoing/generated/trusted_x86.bpf.c",
+      "text": "\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;",
+      "line": 28083,
+      "P": "/* 0x6f6b: lea    ecx,[r8-0x1] */",
+      "visits": 3310,
+      "instruction": "515019: (bf) r1 = r0",
+      "sample_states": [
+        "R0=scalar(id=1284900,smin=umin=smin32=umin32=0x16ee400,smax=umax=smax32=umax32=0x16ee4ff,var_off=(0x16ee400; 0xff)) R1=scalar(id=1284900,smin=umin=smin32=umin32=0x16ee400,smax=umax=smax32=umax32=0x16ee4ff,var_off=(0x16ee400; 0xff))",
+        "R0=scalar(id=1284901,smin=umin=smin32=umin32=0x16ee500,smax=umax=smax32=umax32=0x16ee5ff,var_off=(0x16ee500; 0xff)) R1=scalar(id=1284901,smin=umin=smin32=umin32=0x16ee500,smax=umax=smax32=umax32=0x16ee5ff,var_off=(0x16ee500; 0xff))",
+        "R0=scalar(id=1284915,smin=umin=smin32=umin32=0x16ee600,smax=umax=smax32=umax32=0x16ee6ff,var_off=(0x16ee600; 0xff)) R1=scalar(id=1284915,smin=umin=smin32=umin32=0x16ee600,smax=umax=smax32=umax32=0x16ee6ff,var_off=(0x16ee600; 0xff))"
+      ]
+    },
+    {
+      "B": 515020,
+      "file": "/var/tmp/kprog-tmp/xlsframe16/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-61ac467fc4e51b66ec2e8f7c3d9d66b24b858a86a94facf546254acb4e78b12e-aqwqoing/generated/trusted_x86.bpf.c",
+      "text": "\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;",
+      "line": 28083,
+      "P": "/* 0x6f6b: lea    ecx,[r8-0x1] */",
+      "visits": 3310,
+      "instruction": "515020: (77) r1 >>= 8",
+      "sample_states": [
+        "R1=0x16ee4",
+        "R1=0x16ee5",
+        "R1=0x16ee6"
+      ]
+    },
+    {
+      "B": 515021,
+      "file": "/var/tmp/kprog-tmp/xlsframe16/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-61ac467fc4e51b66ec2e8f7c3d9d66b24b858a86a94facf546254acb4e78b12e-aqwqoing/generated/trusted_x86.bpf.c",
+      "text": "\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;",
+      "line": 28083,
+      "P": "/* 0x6f6b: lea    ecx,[r8-0x1] */",
+      "visits": 3310,
+      "instruction": "515021: (7b) *(u64 *)(r10 -256) = r1",
+      "sample_states": [
+        "R1=0x16ee4 R10=fp0 fp-256=0x16ee4",
+        "R1=0x16ee5 R10=fp0 fp-256=0x16ee5",
+        "R1=0x16ee6 R10=fp0 fp-256=0x16ee6"
+      ]
+    },
+    {
+      "B": 515022,
+      "file": "/var/tmp/kprog-tmp/xlsframe16/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-61ac467fc4e51b66ec2e8f7c3d9d66b24b858a86a94facf546254acb4e78b12e-aqwqoing/generated/trusted_x86.bpf.c",
+      "text": "\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;",
+      "line": 28083,
+      "P": "/* 0x6f6b: lea    ecx,[r8-0x1] */",
+      "visits": 3310,
+      "instruction": "515022: (b4) w1 = 28528",
+      "sample_states": [
+        "R1=28528"
+      ]
+    },
+    {
+      "B": 680111,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    while (index < bound) {",
+      "line": 52,
+      "visits": 3206,
+      "instruction": "680111: (5d) if r6 != r8 goto pc+1",
+      "sample_states": [
+        "frame1: R6=0x16ee4 R8=0x16ee4",
+        "frame1: R6=0x16ee5 R8=0x16ee5",
+        "frame1: R6=0x16ee6 R8=0x16ee6"
+      ]
+    },
+    {
+      "B": 680112,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "    while (index < bound) {",
+      "line": 52,
+      "visits": 3206,
+      "instruction": "680112: (05) goto pc+14",
+      "sample_states": []
+    },
+    {
+      "B": 680113,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe11/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));",
+      "line": 53,
+      "visits": 3206,
+      "instruction": "680113: (79) r3 = *(u64 *)(r10 -32)",
+      "sample_states": [
+        "frame1: R3=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+      ]
+    }
+  ]
+}
