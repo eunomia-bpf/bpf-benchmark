@@ -106,7 +106,7 @@ theorem call_corresponds {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (decoded : instruction.decoded = .DPI (.Move_wide_imm (fields i imm narrow)))
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
-    ∃ after, InternalRun Arm64NumericProgram.ge 203
+    ∃ after, InternalRun Arm64NumericProgram.ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.arguments (operands unused entry.block i (imm.setWidth 64)) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
