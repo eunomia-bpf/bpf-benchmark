@@ -6,6 +6,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpyReadByteSetup
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpyReadCall (reader)
 
@@ -57,8 +59,8 @@ theorem source : Arm64MemcpyReadIndex.afterIndex = .Ssequence width afterWidth �
     alignment = .Ssequence first second := ⟨rfl,rfl,rfl,rfl⟩
 
 private def widthTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program.___a64_str_width (.Vint 1)
-private def firstTemps (le : CC.TempEnv) : CC.TempEnv := (widthTemps le).set Arm64Program._t'56 (.Vint 0)
-def temps (le : CC.TempEnv) : CC.TempEnv := (firstTemps le).set Arm64Program._t'57 (.Vint 0)
+private def firstTemps (le : CC.TempEnv) : CC.TempEnv := (widthTemps le).set Arm64Program._t'55 (.Vint 0)
+def temps (le : CC.TempEnv) : CC.TempEnv := (firstTemps le).set Arm64Program._t'56 (.Vint 0)
 
 private theorem width_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (actual : le.get Arm64Program._width = some (.Vint 1)) :
@@ -113,7 +115,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   exact .step trivial (CC.doStep_sound _ _ _ _ (test_step e le m _)) (.refl _)
 
 theorem kept (le : CC.TempEnv) (key : CC.Ident)
-    (secondOther : Arm64Program._t'57 ≠ key) (firstOther : Arm64Program._t'56 ≠ key)
+    (secondOther : Arm64Program._t'56 ≠ key) (firstOther : Arm64Program._t'55 ≠ key)
     (widthOther : Arm64Program.___a64_str_width ≠ key) :
     (temps le).get key = le.get key := by
   simp only [temps,firstTemps,widthTemps,CC.PTree.gso _ _ _ _ secondOther,
@@ -121,5 +123,7 @@ theorem kept (le : CC.TempEnv) (key : CC.Ident)
 
 theorem width_one (le : CC.TempEnv) : (temps le).get Arm64Program.___a64_str_width = some (.Vint 1) := by
   simp +decide only [temps,firstTemps,widthTemps,CC.PTree.gso,CC.PTree.gss]
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemcpyReadByteSetup
