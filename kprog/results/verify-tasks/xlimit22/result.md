@@ -1,0 +1,17 @@
+# Tracee private-frame layout and processing boundary
+
+Tracee named cohort post-g3rXmG: 0 accepted / 1 refused before and after. Other applications: zero generation and zero loads. Application-wide counts remain with the coordinator census.
+
+Candidate B at 0e16c03518267be5965b9112b565028a4861006b generated successfully. Main uses 477 bytes, rounded to 480; its helper uses 25 bytes, rounded to 32. The combined rounded chain is 512 bytes. The predecessor range-seed B used 488 bytes in main and a 544-byte rounded chain. The retained earlier B at 4a1c53185c94683f0c11de04821e259fc80cffc8 remains refused at B105063 after 16,777,217 processed instructions.
+
+The candidate differs from the retained B under bsame.py. The shared index granted its first claim. One stock-checker load recorded refusal at B92241 after 16,777,217 processed instructions, and vindex.py add durably recorded that verdict. The guest load ran outside the generation memory limit. No retained acceptance was regenerated or loaded.
+
+The final change beyond predecessor 0f61c563c7 is 11 production lines and two freeze-open rows. Commit 780c914dd6 orders private frame objects by descending alignment and size. Commit 0e16c03518 reduces the unpaired narrowed scalar word spill from eight-byte to four-byte alignment. The complete predecessor and candidate MIR operation sequences and frame-index sets match. Slot 362 changes alignment from eight to four; all frame object sizes remain equal. The entry expression and original coloring remain as in 0f61c563c7. Earlier entry-materialization, saturation-coloring and unused-reload trials remain recorded in task history; their production changes were removed from the final candidate.
+
+The native entry-contract evidence is retained in evidence.json with source file and line records. It establishes the x86 upper-canonical stack domain and the surjective 56-bit seed construction. B92239 maps to generated source line 9482, X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_R8, X86_R14, X86_WIDTH_32, 0, 0). The boundary record retains ten executable instructions and a short checker-context excerpt around B92241. These records identify the processing boundary; they do not establish a semantic defect in that move.
+
+No production change landed because the named request gained no acceptance. wt.sh drop xlimit21 saved the entire committed chain at /workspaces/kprog-raw/worktrees-saved/kprog-xlimit21-20261205T121046Z and removed the task worktree. No background process remains.
+
+Exact next step: restore that saved chain in the next task worktree, starting at 0e16c03518. Start from evidence.json boundary.source_mapping, boundary.context_lines and boundary.instructions, and /workspaces/kprog-raw/xlimit21/word-layout-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz. Trace the reaching native predicates and scalar relations before B92241 using kprog/verifier_shaping.py and kprog/x86/micro-prog/generate_micro_sim_proofs.py. Preserve the recorded verdict; load another B only after a source change and the comparison/index protocol. The remaining blocker is the processing limit.
+
+Finding for xlsframe10: private object ordering plus four-byte alignment of an unpaired narrowed word removes padding without changing any MIR operation or frame index. The measured rounded main frame changed from 512 to 480 bytes for this request. The entry-domain contract is in evidence.json for checking against that request's source entry.

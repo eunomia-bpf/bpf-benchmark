@@ -1,0 +1,1191 @@
+{
+  "task": "xlimit22",
+  "source_commit": "0e16c03518267be5965b9112b565028a4861006b",
+  "verifier_commit": "0e16c03518267be5965b9112b565028a4861006b",
+  "counts": {
+    "tracee_named_cohort": {
+      "before": {
+        "accepted": 0,
+        "refused": 1
+      },
+      "after": {
+        "accepted": 0,
+        "refused": 1
+      }
+    },
+    "other_applications_generated": 0,
+    "other_applications_loaded": 0
+  },
+  "candidate": {
+    "task": "xlimit22",
+    "post": "post-g3rXmG",
+    "started": "2026-12-05T12:06:56.685994+00:00",
+    "phase": "complete",
+    "source_commit": "0e16c03518267be5965b9112b565028a4861006b",
+    "generate_rc": 0,
+    "frame_analysis_rc": 0,
+    "frame_analysis": "{\"frames\": [{\"name\": \"x86_sim_bpf_copy_scalar8_iter\", \"section\": \".text\", \"frame\": 25, \"rounded\": 32, \"calls\": 3}, {\"name\": \"trusted_x86_x86_sim_xdp\", \"section\": \"kprobe/trusted\", \"frame\": 477, \"rounded\": 480, \"calls\": 59}], \"rounded_chain\": 512}\n",
+    "frames": {
+      "frames": [
+        {
+          "name": "x86_sim_bpf_copy_scalar8_iter",
+          "section": ".text",
+          "frame": 25,
+          "rounded": 32,
+          "calls": 3
+        },
+        {
+          "name": "trusted_x86_x86_sim_xdp",
+          "section": "kprobe/trusted",
+          "frame": 477,
+          "rounded": 480,
+          "calls": 59
+        }
+      ],
+      "rounded_chain": 512
+    },
+    "object": "/workspaces/kprog-raw/xlimit21/word-layout-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+    "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+    "bsame": "different: rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "claim_rc": 1,
+    "claim_stdout": "{\"claimed\":true,\"key\":\"1ac109f063982e6ce0f1f70adcf9611733b8b7fd3e98974da231c362272594f9\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit22\",\"time\":\"2026-12-05T12:08:01.617594+00:00\"}\n",
+    "claim_stderr": "",
+    "guest_rc": 0,
+    "loader": {
+      "key": "x86_kvm_corpus_20261201_143829_608812-post-g3rXmG",
+      "app": "tracee",
+      "entry": "trace_exec_binprm",
+      "rc": 2,
+      "status": "refused"
+    },
+    "status": "refused",
+    "log": "/workspaces/kprog-raw/xlimit21/word-layout-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+    "add_rc": 0,
+    "add_stdout": "{\"B_digest\":\"27ae2a7de0d7039edd1b46dff28835583f46e67cc4316cd34afc27c065c0503e\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tracee\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"TRACE_EVENT_FL_TRACEPOINT\\\":\\\"10000000\\\",\\\"TRACE_EVENT_FL_TRACEPOINT_BIT\\\":\\\"04000000\\\",\\\"type_size_table\\\":\\\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\\\"},\\\"inner_shapes\\\":{\\\"binary_filter_version\\\":{\\\"key_size\\\":260,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"cgroup_id_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"comm_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"events_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":794,\\\"value_size\\\":64},\\\"mnt_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"process_tree_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"value_size\\\":16},\\\"uid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"uts_ns_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16}},\\\"maps\\\":[{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"binary_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"bufs\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"cgroup_id_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"comm_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":272},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"name\\\":\\\"containers_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":1},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"event_data_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32536},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"events_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"mnt_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":30720,\\\"name\\\":\\\"proc_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"process_tree_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":15,\\\"name\\\":\\\"prog_array\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"scratch_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"sys_32_to_64_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":10240,\\\"name\\\":\\\"task_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":200},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":1024,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"use_security_bprm_creds_for_exec\\\",\\\"value_offset\\\":17,\\\"value_size\\\":19},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uts_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"ab5c65370f425f4c7d604bd29d2eb2ee0097dd63427d39f8f02a4887d66376f0\",\"key\":\"1ac109f063982e6ce0f1f70adcf9611733b8b7fd3e98974da231c362272594f9\",\"log\":\"/workspaces/kprog-raw/xlimit21/word-layout-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\",\"object\":\"/workspaces/kprog-raw/xlimit21/word-layout-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit22\",\"time\":\"2026-12-05T12:08:54.612329+00:00\",\"verdict\":\"refused\"}\n",
+    "add_stderr": "",
+    "updated": "2026-12-05T12:08:55.506361+00:00"
+  },
+  "frames": {
+    "frames": [
+      {
+        "name": "x86_sim_bpf_copy_scalar8_iter",
+        "section": ".text",
+        "frame": 25,
+        "rounded": 32,
+        "calls": 3
+      },
+      {
+        "name": "trusted_x86_x86_sim_xdp",
+        "section": "kprobe/trusted",
+        "frame": 477,
+        "rounded": 480,
+        "calls": 59
+      }
+    ],
+    "rounded_chain": 512
+  },
+  "unit": {
+    "status": "passed",
+    "checks": [
+      "all MIR operations unchanged",
+      "frame index set unchanged",
+      "only unpaired u32 alignment reduced"
+    ],
+    "functions": [
+      {
+        "function": "trusted_x86_x86_sim_xdp",
+        "objects": 61,
+        "alignment_changes": [
+          362
+        ]
+      },
+      {
+        "function": "x86_sim_bpf_copy_scalar8_iter",
+        "objects": 4,
+        "alignment_changes": []
+      }
+    ]
+  },
+  "entry_contract": {
+    "source_commit": "b6ca5b81e4ab1998674c7cc2f505512990e8cdeb",
+    "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+    "evidence": {
+      "kprog/libnativeloader/src/native_loader_trusted.cpp": [
+        {
+          "line": 417,
+          "text": "std::vector<bpf_insn> native_stub_program(int tail_map_fd)"
+        },
+        {
+          "line": 418,
+          "text": "{"
+        },
+        {
+          "line": 419,
+          "text": "    // Both native entry paths use this verifier-visible frame description."
+        },
+        {
+          "line": 420,
+          "text": "    // The JIT emits P in place of these instructions."
+        },
+        {
+          "line": 421,
+          "text": "    if (tail_map_fd < 0)"
+        },
+        {
+          "line": 422,
+          "text": "        return {{.code = BPF_ALU64 | BPF_MOV | BPF_K, .dst_reg = BPF_REG_0},"
+        },
+        {
+          "line": 423,
+          "text": "                {.code = BPF_JMP | BPF_EXIT}};"
+        },
+        {
+          "line": 424,
+          "text": "    return {"
+        },
+        {
+          "line": 3038,
+          "text": "        const bool tail_call_reachable = companion.has_tail_call ||"
+        },
+        {
+          "line": 3039,
+          "text": "            std::any_of(relocs.begin(), relocs.end(), [](const auto &reloc) {"
+        },
+        {
+          "line": 3040,
+          "text": "                return reloc.kind == NATIVE_LAB_RELOC_X86_TAIL_COUNT;"
+        },
+        {
+          "line": 3041,
+          "text": "            });"
+        },
+        {
+          "line": 3042,
+          "text": "        if (tail_call_reachable)"
+        },
+        {
+          "line": 3043,
+          "text": "            tail_call_marker.fd = create_tail_call_marker_map();"
+        },
+        {
+          "line": 3044,
+          "text": "        proof = native_stub_program(tail_call_marker.get());"
+        },
+        {
+          "line": 3045,
+          "text": "        // The stub is one subprogram, so the appended layout no longer applies."
+        },
+        {
+          "line": 3046,
+          "text": "        if (records.size() > 1) {"
+        },
+        {
+          "line": 3047,
+          "text": "            records.assign(1, entry);"
+        },
+        {
+          "line": 3048,
+          "text": "            opts.prog_btf_fd = source_btf.get();"
+        },
+        {
+          "line": 3049,
+          "text": "            opts.func_info = records.data(); opts.func_info_cnt = records.size();"
+        },
+        {
+          "line": 3050,
+          "text": "        }"
+        },
+        {
+          "line": 3051,
+          "text": "    }"
+        },
+        {
+          "line": 3052,
+          "text": "    // P retains its relocated maps; B's LDDW references retain B's maps."
+        },
+        {
+          "line": 3053,
+          "text": "    std::vector<int> fd_array = reopen_relocated_map_fds(linked.relocated_map_ids);"
+        }
+      ],
+      "kinsn/module/x86/bpf_x86_native_lab.c": [
+        {
+          "line": 342,
+          "text": ""
+        },
+        {
+          "line": 343,
+          "text": "const struct bpf_kinsn bpf_x86_native_lab_desc = {"
+        },
+        {
+          "line": 344,
+          "text": "    .owner = THIS_MODULE, .max_insn_cnt = U32_MAX,"
+        },
+        {
+          "line": 345,
+          "text": "    .native_proof = true,"
+        },
+        {
+          "line": 346,
+          "text": "    .instantiate_insn = instantiate_native_lab, .emit_x86 = emit_native_lab_x86,"
+        },
+        {
+          "line": 347,
+          "text": "    .num_exentries = native_lab_num_exentries,"
+        },
+        {
+          "line": 348,
+          "text": "    .emit_exentries = native_lab_emit_exentries,"
+        }
+      ],
+      "vendor/linux-framework/arch/x86/net/bpf_jit_comp.c": [
+        {
+          "line": 530,
+          "text": "\t\t\t/* Keep the same instruction layout. */"
+        },
+        {
+          "line": 531,
+          "text": "\t\t\temit_nops(&prog, 3);     /* nop3 */"
+        },
+        {
+          "line": 532,
+          "text": "\t}"
+        },
+        {
+          "line": 533,
+          "text": "\t/* Exception callback receives FP as third parameter */"
+        },
+        {
+          "line": 534,
+          "text": "\tif (is_exception_cb) {"
+        },
+        {
+          "line": 535,
+          "text": "\t\tEMIT3(0x48, 0x89, 0xF4); /* mov rsp, rsi */"
+        },
+        {
+          "line": 536,
+          "text": "\t\tEMIT3(0x48, 0x89, 0xD5); /* mov rbp, rdx */"
+        },
+        {
+          "line": 537,
+          "text": "\t\t/* The main frame must have exception_boundary as true, so we"
+        },
+        {
+          "line": 538,
+          "text": "\t\t * first restore those callee-saved regs from stack, before"
+        },
+        {
+          "line": 539,
+          "text": "\t\t * reusing the stack frame."
+        },
+        {
+          "line": 540,
+          "text": "\t\t */"
+        },
+        {
+          "line": 541,
+          "text": "\t\tpop_callee_regs(&prog, all_callee_regs_used);"
+        },
+        {
+          "line": 542,
+          "text": "\t\tpop_r12(&prog);"
+        },
+        {
+          "line": 543,
+          "text": "\t\t/* Reset the stack frame. */"
+        },
+        {
+          "line": 544,
+          "text": "\t\tEMIT3(0x48, 0x89, 0xEC); /* mov rsp, rbp */"
+        },
+        {
+          "line": 545,
+          "text": "\t} else {"
+        },
+        {
+          "line": 546,
+          "text": "\t\tEMIT1(0x55);             /* push rbp */"
+        },
+        {
+          "line": 547,
+          "text": "\t\tEMIT3(0x48, 0x89, 0xE5); /* mov rbp, rsp */"
+        },
+        {
+          "line": 548,
+          "text": "\t}"
+        },
+        {
+          "line": 549,
+          "text": ""
+        },
+        {
+          "line": 550,
+          "text": "\t/* X86_TAIL_CALL_OFFSET is here */"
+        },
+        {
+          "line": 551,
+          "text": "\tEMIT_ENDBR();"
+        },
+        {
+          "line": 552,
+          "text": ""
+        },
+        {
+          "line": 553,
+          "text": "\t/* sub rsp, rounded_stack_depth */"
+        },
+        {
+          "line": 554,
+          "text": "\tif (stack_depth)"
+        },
+        {
+          "line": 555,
+          "text": "\t\tEMIT3_off32(0x48, 0x81, 0xEC, round_up(stack_depth, 8));"
+        },
+        {
+          "line": 556,
+          "text": "\tif (tail_call_reachable)"
+        },
+        {
+          "line": 557,
+          "text": "\t\temit_prologue_tail_call(&prog, is_subprog);"
+        },
+        {
+          "line": 558,
+          "text": "\t*pprog = prog;"
+        },
+        {
+          "line": 559,
+          "text": "}"
+        },
+        {
+          "line": 560,
+          "text": ""
+        },
+        {
+          "line": 561,
+          "text": "static int emit_patch(u8 **pprog, void *func, void *ip, u8 opcode)"
+        },
+        {
+          "line": 562,
+          "text": "{"
+        }
+      ],
+      "vendor/linux-framework/kernel/fork.c": [
+        {
+          "line": 331,
+          "text": "static int alloc_thread_stack_node(struct task_struct *tsk, int node)"
+        },
+        {
+          "line": 332,
+          "text": "{"
+        },
+        {
+          "line": 333,
+          "text": "\tstruct vm_struct *vm_area;"
+        },
+        {
+          "line": 334,
+          "text": "\tvoid *stack;"
+        },
+        {
+          "line": 335,
+          "text": ""
+        },
+        {
+          "line": 336,
+          "text": "\tvm_area = alloc_thread_stack_node_from_cache(tsk, node);"
+        },
+        {
+          "line": 337,
+          "text": "\tif (vm_area) {"
+        },
+        {
+          "line": 338,
+          "text": "\t\tif (memcg_charge_kernel_stack(vm_area)) {"
+        },
+        {
+          "line": 339,
+          "text": "\t\t\tvfree(vm_area->addr);"
+        },
+        {
+          "line": 340,
+          "text": "\t\t\treturn -ENOMEM;"
+        },
+        {
+          "line": 341,
+          "text": "\t\t}"
+        },
+        {
+          "line": 342,
+          "text": ""
+        },
+        {
+          "line": 343,
+          "text": "\t\t/* Reset stack metadata. */"
+        },
+        {
+          "line": 344,
+          "text": "\t\tkasan_unpoison_range(vm_area->addr, THREAD_SIZE);"
+        },
+        {
+          "line": 345,
+          "text": ""
+        },
+        {
+          "line": 346,
+          "text": "\t\tstack = kasan_reset_tag(vm_area->addr);"
+        },
+        {
+          "line": 347,
+          "text": ""
+        },
+        {
+          "line": 348,
+          "text": "\t\t/* Clear stale pointers from reused stack. */"
+        },
+        {
+          "line": 349,
+          "text": "\t\tmemset(stack, 0, THREAD_SIZE);"
+        },
+        {
+          "line": 350,
+          "text": ""
+        },
+        {
+          "line": 351,
+          "text": "\t\ttsk->stack_vm_area = vm_area;"
+        },
+        {
+          "line": 352,
+          "text": "\t\ttsk->stack = stack;"
+        },
+        {
+          "line": 353,
+          "text": "\t\treturn 0;"
+        },
+        {
+          "line": 354,
+          "text": "\t}"
+        },
+        {
+          "line": 355,
+          "text": ""
+        },
+        {
+          "line": 356,
+          "text": "\tstack = __vmalloc_node(THREAD_SIZE, THREAD_ALIGN,"
+        },
+        {
+          "line": 357,
+          "text": "\t\t\t\t     GFP_VMAP_STACK,"
+        },
+        {
+          "line": 358,
+          "text": "\t\t\t\t     node, __builtin_return_address(0));"
+        },
+        {
+          "line": 359,
+          "text": "\tif (!stack)"
+        },
+        {
+          "line": 360,
+          "text": "\t\treturn -ENOMEM;"
+        },
+        {
+          "line": 361,
+          "text": ""
+        },
+        {
+          "line": 362,
+          "text": "\tvm_area = find_vm_area(stack);"
+        },
+        {
+          "line": 363,
+          "text": "\tif (memcg_charge_kernel_stack(vm_area)) {"
+        },
+        {
+          "line": 364,
+          "text": "\t\tvfree(stack);"
+        },
+        {
+          "line": 365,
+          "text": "\t\treturn -ENOMEM;"
+        },
+        {
+          "line": 366,
+          "text": "\t}"
+        },
+        {
+          "line": 367,
+          "text": "\t/*"
+        },
+        {
+          "line": 368,
+          "text": "\t * We can't call find_vm_area() in interrupt context, and"
+        },
+        {
+          "line": 369,
+          "text": "\t * free_thread_stack() can be called in interrupt context,"
+        },
+        {
+          "line": 370,
+          "text": "\t * so cache the vm_struct."
+        },
+        {
+          "line": 371,
+          "text": "\t */"
+        },
+        {
+          "line": 372,
+          "text": "\ttsk->stack_vm_area = vm_area;"
+        },
+        {
+          "line": 373,
+          "text": "\tstack = kasan_reset_tag(stack);"
+        },
+        {
+          "line": 374,
+          "text": "\ttsk->stack = stack;"
+        },
+        {
+          "line": 375,
+          "text": "\treturn 0;"
+        },
+        {
+          "line": 393,
+          "text": "#if THREAD_SIZE >= PAGE_SIZE"
+        },
+        {
+          "line": 394,
+          "text": ""
+        },
+        {
+          "line": 395,
+          "text": "static void thread_stack_free_rcu(struct rcu_head *rh)"
+        },
+        {
+          "line": 396,
+          "text": "{"
+        },
+        {
+          "line": 397,
+          "text": "\t__free_pages(virt_to_page(rh), THREAD_SIZE_ORDER);"
+        },
+        {
+          "line": 398,
+          "text": "}"
+        },
+        {
+          "line": 399,
+          "text": ""
+        },
+        {
+          "line": 400,
+          "text": "static void thread_stack_delayed_free(struct task_struct *tsk)"
+        },
+        {
+          "line": 401,
+          "text": "{"
+        },
+        {
+          "line": 402,
+          "text": "\tstruct rcu_head *rh = tsk->stack;"
+        },
+        {
+          "line": 403,
+          "text": ""
+        },
+        {
+          "line": 404,
+          "text": "\tcall_rcu(rh, thread_stack_free_rcu);"
+        },
+        {
+          "line": 405,
+          "text": "}"
+        },
+        {
+          "line": 406,
+          "text": ""
+        },
+        {
+          "line": 407,
+          "text": "static int alloc_thread_stack_node(struct task_struct *tsk, int node)"
+        },
+        {
+          "line": 408,
+          "text": "{"
+        },
+        {
+          "line": 409,
+          "text": "\tstruct page *page = alloc_pages_node(node, THREADINFO_GFP,"
+        },
+        {
+          "line": 410,
+          "text": "\t\t\t\t\t     THREAD_SIZE_ORDER);"
+        },
+        {
+          "line": 411,
+          "text": ""
+        },
+        {
+          "line": 412,
+          "text": "\tif (likely(page)) {"
+        },
+        {
+          "line": 413,
+          "text": "\t\ttsk->stack = kasan_reset_tag(page_address(page));"
+        },
+        {
+          "line": 414,
+          "text": "\t\treturn 0;"
+        },
+        {
+          "line": 415,
+          "text": "\t}"
+        },
+        {
+          "line": 416,
+          "text": "\treturn -ENOMEM;"
+        },
+        {
+          "line": 417,
+          "text": "}"
+        },
+        {
+          "line": 418,
+          "text": ""
+        }
+      ],
+      "vendor/linux-framework/arch/x86/include/asm/page_64_types.h": [
+        {
+          "line": 36,
+          "text": " *"
+        },
+        {
+          "line": 37,
+          "text": " * The gap is to allow a space for LDT remap for PTI (1 pgd slot) and space for"
+        },
+        {
+          "line": 38,
+          "text": " * a hypervisor (16 slots). Choosing 16 slots for a hypervisor is arbitrary,"
+        },
+        {
+          "line": 39,
+          "text": " * but it's what Xen requires."
+        },
+        {
+          "line": 40,
+          "text": " */"
+        },
+        {
+          "line": 41,
+          "text": "#define __PAGE_OFFSET_BASE_L5\t_AC(0xff11000000000000, UL)"
+        },
+        {
+          "line": 42,
+          "text": "#define __PAGE_OFFSET_BASE_L4\t_AC(0xffff888000000000, UL)"
+        },
+        {
+          "line": 43,
+          "text": ""
+        },
+        {
+          "line": 44,
+          "text": "#define __PAGE_OFFSET           page_offset_base"
+        },
+        {
+          "line": 45,
+          "text": ""
+        },
+        {
+          "line": 46,
+          "text": "#define __START_KERNEL_map\t_AC(0xffffffff80000000, UL)"
+        }
+      ],
+      "vendor/linux-framework/arch/x86/include/asm/pgtable_64_types.h": [
+        {
+          "line": 103,
+          "text": "#define LDT_PGD_ENTRY\t\t-240UL"
+        },
+        {
+          "line": 104,
+          "text": "#define LDT_BASE_ADDR\t\t(LDT_PGD_ENTRY << PGDIR_SHIFT)"
+        },
+        {
+          "line": 105,
+          "text": "#define LDT_END_ADDR\t\t(LDT_BASE_ADDR + PGDIR_SIZE)"
+        },
+        {
+          "line": 106,
+          "text": ""
+        },
+        {
+          "line": 107,
+          "text": "#define __VMALLOC_BASE_L4\t0xffffc90000000000UL"
+        },
+        {
+          "line": 108,
+          "text": "#define __VMALLOC_BASE_L5 \t0xffa0000000000000UL"
+        },
+        {
+          "line": 109,
+          "text": ""
+        },
+        {
+          "line": 110,
+          "text": "#define VMALLOC_SIZE_TB_L4\t32UL"
+        },
+        {
+          "line": 111,
+          "text": "#define VMALLOC_SIZE_TB_L5\t12800UL"
+        },
+        {
+          "line": 112,
+          "text": ""
+        },
+        {
+          "line": 113,
+          "text": "#define __VMEMMAP_BASE_L4\t0xffffea0000000000UL"
+        },
+        {
+          "line": 114,
+          "text": "#define __VMEMMAP_BASE_L5\t0xffd4000000000000UL"
+        },
+        {
+          "line": 115,
+          "text": ""
+        },
+        {
+          "line": 116,
+          "text": "# define VMALLOC_START\t\tvmalloc_base"
+        },
+        {
+          "line": 117,
+          "text": "# define VMALLOC_SIZE_TB\t(pgtable_l5_enabled() ? VMALLOC_SIZE_TB_L5 : VMALLOC_SIZE_TB_L4)"
+        },
+        {
+          "line": 118,
+          "text": "# define VMEMMAP_START\t\tvmemmap_base"
+        }
+      ],
+      "kprog/x86/native_lab/native_link/src/x86.rs": [
+        {
+          "line": 1141,
+          "text": "        let entry_abi_strip = if is_entry {"
+        },
+        {
+          "line": 1142,
+          "text": "            let entry_has_tail_call = helper_call_sites.iter().any(|(key, name)| {"
+        },
+        {
+          "line": 1143,
+          "text": "                    key.0 == sym.section_index && key.1 == sym.address && name == \"bpf_tail_call\""
+        },
+        {
+          "line": 1144,
+          "text": "                });"
+        },
+        {
+          "line": 1145,
+          "text": "            let proof_return_jmp_target = if !proof_mode && proof_input {"
+        },
+        {
+          "line": 1146,
+          "text": "                proof_entry_end_target"
+        },
+        {
+          "line": 1147,
+          "text": "            } else {"
+        },
+        {
+          "line": 1148,
+          "text": "                None"
+        },
+        {
+          "line": 1149,
+          "text": "            };"
+        },
+        {
+          "line": 1150,
+          "text": "            plan_x86_entry_abi_strip("
+        },
+        {
+          "line": 1151,
+          "text": "                &bytes,"
+        },
+        {
+          "line": 1152,
+          "text": "                sym.address,"
+        },
+        {
+          "line": 1153,
+          "text": "                entry_has_tail_call,"
+        },
+        {
+          "line": 1154,
+          "text": "                proof_return_jmp_target,"
+        },
+        {
+          "line": 1155,
+          "text": "                (!proof_mode && proof_input) || (proof_mode && preserve_entry_abi),"
+        },
+        {
+          "line": 1156,
+          "text": "            )?"
+        },
+        {
+          "line": 1157,
+          "text": "        } else {"
+        },
+        {
+          "line": 1158,
+          "text": "            X86EntryAbiStrip::default()"
+        },
+        {
+          "line": 1159,
+          "text": "        };"
+        },
+        {
+          "line": 1160,
+          "text": "        if is_entry && proof_callee_saved_mask.is_none() {"
+        },
+        {
+          "line": 1161,
+          "text": "            callee_saved_mask = entry_abi_strip.callee_saved_mask;"
+        },
+        {
+          "line": 1162,
+          "text": "        }"
+        }
+      ],
+      "kprog/x86/x86_sim_local_bpf.h": [
+        {
+          "line": 481,
+          "text": ""
+        },
+        {
+          "line": 482,
+          "text": "/* Numeric entry address is distinct from the private arena's offset zero."
+        },
+        {
+          "line": 483,
+          "text": " * Both BPF and host use the existing explicit ABI2 entry input. Routing"
+        },
+        {
+          "line": 484,
+          "text": " * oracles provide a zero-origin fixture; hardware observers provide their"
+        },
+        {
+          "line": 485,
+          "text": " * actual source stack base. No production host value is guessed."
+        },
+        {
+          "line": 486,
+          "text": " */"
+        },
+        {
+          "line": 487,
+          "text": "#define X86_SIM_L_ENTRY_STACK_BASE() NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_SP)"
+        },
+        {
+          "line": 488,
+          "text": ""
+        },
+        {
+          "line": 489,
+          "text": "#define X86_SIM_ENTRY_XDP(CTX)                                               \\"
+        },
+        {
+          "line": 490,
+          "text": "\tstruct x86_sim_xdp_abi __x86_sim_abi = {0};                                                               \\"
+        },
+        {
+          "line": 491,
+          "text": "\tstruct __sk_buff *__x86_sim_skb_ctx = (struct __sk_buff *)0;      \\"
+        },
+        {
+          "line": 492,
+          "text": "\tconst __u8 __x86_sim_abi_kind = KPROG_ABI_KIND_XDP;              \\"
+        },
+        {
+          "line": 493,
+          "text": "\tX86_SIM_L_DECLARE_STATE();                                           \\"
+        },
+        {
+          "line": 494,
+          "text": "\tX86_SIM_L_DECLARE_STACK();                                           \\"
+        },
+        {
+          "line": 495,
+          "text": "\t__x86_native_stack_base = X86_SIM_L_ENTRY_STACK_BASE();             \\"
+        },
+        {
+          "line": 496,
+          "text": "\t__x86_sim_is_xdp = 1;                                        \\"
+        }
+      ],
+      "kprog/stock-path/include/stock_native_input.h": [
+        {
+          "line": 18,
+          "text": "#if defined(__bpf__)"
+        },
+        {
+          "line": 19,
+          "text": "extern unsigned long long kprog_unspecified_input[] __attribute__((section(\".ksyms\")));"
+        },
+        {
+          "line": 20,
+          "text": "#define KPROG_UNSPECIFIED_WORD() (*(volatile unsigned long long *)&kprog_unspecified_input[0])"
+        },
+        {
+          "line": 21,
+          "text": "#if defined(__TARGET_ARCH_x86)"
+        },
+        {
+          "line": 22,
+          "text": "/* The x86 kernel stack is in the upper canonical half with 4- or 5-level"
+        },
+        {
+          "line": 23,
+          "text": " * paging. Keep its 56 variable address bits, including all alignment bits."
+        },
+        {
+          "line": 24,
+          "text": " */"
+        },
+        {
+          "line": 25,
+          "text": "#define NATIVE_LAB_ENTRY_INPUT(kind) ({ \\"
+        },
+        {
+          "line": 26,
+          "text": "  unsigned long __kprog_entry = (unsigned long)KPROG_UNSPECIFIED_WORD(); \\"
+        },
+        {
+          "line": 27,
+          "text": "  (kind) == NATIVE_LAB_INPUT_SP ? __kprog_entry | 0xff00000000000000UL : __kprog_entry; \\"
+        },
+        {
+          "line": 28,
+          "text": "})"
+        },
+        {
+          "line": 29,
+          "text": "#else"
+        },
+        {
+          "line": 30,
+          "text": "#define NATIVE_LAB_ENTRY_INPUT(kind) ({ (void)(kind); (unsigned long)KPROG_UNSPECIFIED_WORD(); })"
+        },
+        {
+          "line": 31,
+          "text": "#endif"
+        },
+        {
+          "line": 32,
+          "text": "#define NATIVE_LAB_NUMERIC(value) ({ \\"
+        },
+        {
+          "line": 33,
+          "text": "  unsigned long __kprog_numeric_bits = (unsigned long)(value); \\"
+        }
+      ],
+      "vendor/linux-framework/mm/vmalloc.c": [
+        {
+          "line": 4121,
+          "text": "void *__vmalloc_node_noprof(unsigned long size, unsigned long align,"
+        },
+        {
+          "line": 4122,
+          "text": "\t\t\t    gfp_t gfp_mask, int node, const void *caller)"
+        },
+        {
+          "line": 4123,
+          "text": "{"
+        },
+        {
+          "line": 4124,
+          "text": "\treturn __vmalloc_node_range_noprof(size, align, VMALLOC_START, VMALLOC_END,"
+        },
+        {
+          "line": 4125,
+          "text": "\t\t\t\tgfp_mask, PAGE_KERNEL, 0, node, caller);"
+        },
+        {
+          "line": 4126,
+          "text": "}"
+        },
+        {
+          "line": 4127,
+          "text": "/*"
+        },
+        {
+          "line": 4128,
+          "text": " * This is only for performance analysis of vmalloc and stress purpose."
+        },
+        {
+          "line": 4129,
+          "text": " * It is required by vmalloc test module, therefore do not use it other"
+        },
+        {
+          "line": 4130,
+          "text": " * than that."
+        },
+        {
+          "line": 4131,
+          "text": " */"
+        },
+        {
+          "line": 4132,
+          "text": "#ifdef CONFIG_TEST_VMALLOC_MODULE"
+        },
+        {
+          "line": 4133,
+          "text": "EXPORT_SYMBOL_GPL(__vmalloc_node_noprof);"
+        }
+      ]
+    },
+    "contract": {
+      "x86_kernel_stack_range": [
+        "0xff00000000000000",
+        "0xffffffffffffffff"
+      ],
+      "fixed_bits": "upper 8",
+      "variable_bits": "lower 56; no alignment assumption",
+      "model": "x86 SP = ~(unrestricted seed >> 8)",
+      "native_boundary": "0x2f1e JNS tests initial base minus 152 modulo 2^64",
+      "signed_base_minus_152_range": [
+        -72057594037928088,
+        -153
+      ],
+      "rationale": "The loader creates the native BPF entry stub; the kernel JIT keeps/restores RSP and allocates its frame on the kernel stack. Task stacks use vmalloc or page-backed kernel memory; both x86 paging modes keep kernel stack addresses in the upper canonical half. Only this architectural prefix is fixed in the entry domain.",
+      "surjectivity": "For every s in [0xff00000000000000,0xffffffffffffffff], seed=(~s << 8) modulo 2^64 yields modeled SP=s."
+    },
+    "first_candidate": {
+      "commit": "b6ca5b81e4ab1998674c7cc2f505512990e8cdeb",
+      "verdict": "refused",
+      "frame_chain": 544
+    }
+  },
+  "boundary": {
+    "source_commit": "0e16c03518267be5965b9112b565028a4861006b",
+    "object": "/workspaces/kprog-raw/xlimit21/word-layout-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/xlimit21/word-layout-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+    "verdict": "refused",
+    "processed": 16777217,
+    "instruction": 92241,
+    "context_lines": [
+      "92229: (7b) *(u64 *)(r10 -192) = r1   ; R1=scalar(id=1488098,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-192=scalar(id=1488098,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+      "92230: (57) r0 &= 255                 ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "92231: (bc) w1 = w0                   ; R0=scalar(id=1488099,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R1=scalar(id=1488099,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "92232: (bc) w1 = w1                   ; R1=scalar(id=1488099,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "92233: (b4) w1 = 0                    ; R1=0",
+      "92234: (63) *(u32 *)(r10 -200) = r1   ; R1=0 R10=fp0 fp-200=mmmm0",
+      "92235: (15) if r0 == 0x0 goto pc+2 92238: R0=0 R1=0 R6=scalar() R7=scalar(id=1488076,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R8=scalar(id=1488075,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) R9=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-8=scalar() fp-16=mmmmmmmm fp-24=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff)) fp-32=map_value(map=event_data_map,ks=4,vs=32536) fp-40=ctx() fp-48=scalar() fp-56=0 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=0 fp-112=0 fp-120=0 fp-128=0 fp-136=0 fp-144=scalar() fp-152=scalar() fp-160=scalar() fp-168=scalar() fp-176=scalar() fp-184=scalar() fp-192=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-200=mmmm0 fp-208=????9 fp-216=0x900000009 fp-224=0x900000009 fp-232=scalar(smin=-96,smax=0x7fffffffffffff9f) fp-240=mmmm0xffffffff fp-248=scalar(smin=0xff00000000000000,smax=-1,umin=0xff00000000000000,var_off=(0xff00000000000000; 0xffffffffffffff)) fp-256=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) fp-264=mmmm9 fp-272=0 fp-280=mmmm0 fp-288=ctx() fp-296=0 fp-304=scalar(id=1488075,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-312=0 fp-320=scalar(smin=smin32=-72,smax=smax32=-65,umin=0xffffffffffffffb8,umax=0xffffffffffffffbf,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0xffffffffffffffb8; 0x7)) fp-328=mmmm6 fp-336=map_value(map=bufs,ks=4,vs=32768) fp-344=0 fp-352=mmmm0 fp-360=mmmm0 fp-368=scalar(id=1488076,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) fp-376=scalar() fp-384=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-392=0x100000001 fp-400=ctx() fp-408=scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffe7) fp-416=scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-424=scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) fp-432=????6 fp-440=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-448=0x100000000 fp-456=0 fp-464=????0 fp-472=map_value(map=event_data_map,ks=4,vs=32536,off=126) fp-480=mmmm????",
+      "92238: (56) if w1 != 0x0 goto pc+67   ; R1=0",
+      "92239: (61) r1 = *(u32 *)(r10 -200)   ; R1=0 R10=fp0 fp-200=mmmm0",
+      "92240: (54) w1 &= 255                 ; R1=0",
+      "92241: (79) r9 = *(u64 *)(r10 -192)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 44886553 usec",
+      "stack depth 480+32",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 177 total_states 1239513 peak_states 10081 mark_read 0",
+      ""
+    ],
+    "instructions": [
+      {
+        "B": 92236,
+        "code": "0x63",
+        "dst": 10,
+        "src": 1,
+        "off": -200,
+        "imm": 0
+      },
+      {
+        "B": 92237,
+        "code": "0xb4",
+        "dst": 1,
+        "src": 0,
+        "off": 0,
+        "imm": 1
+      },
+      {
+        "B": 92238,
+        "code": "0x56",
+        "dst": 1,
+        "src": 0,
+        "off": 67,
+        "imm": 0
+      },
+      {
+        "B": 92239,
+        "code": "0x61",
+        "dst": 1,
+        "src": 10,
+        "off": -200,
+        "imm": 0
+      },
+      {
+        "B": 92240,
+        "code": "0x54",
+        "dst": 1,
+        "src": 0,
+        "off": 0,
+        "imm": 255
+      },
+      {
+        "B": 92241,
+        "code": "0x79",
+        "dst": 9,
+        "src": 10,
+        "off": -192,
+        "imm": 0
+      },
+      {
+        "B": 92242,
+        "code": "0x56",
+        "dst": 1,
+        "src": 0,
+        "off": 3,
+        "imm": 4
+      },
+      {
+        "B": 92243,
+        "code": "0x79",
+        "dst": 9,
+        "src": 10,
+        "off": -192,
+        "imm": 0
+      },
+      {
+        "B": 92244,
+        "code": "0x79",
+        "dst": 1,
+        "src": 10,
+        "off": -248,
+        "imm": 0
+      },
+      {
+        "B": 92245,
+        "code": "0xf",
+        "dst": 9,
+        "src": 1,
+        "off": 0,
+        "imm": 0
+      }
+    ],
+    "source_mapping": [
+      {
+        "B": 92239,
+        "file": "/var/tmp/kprog-tmp/xlimit21/word-layout-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-99e64bdf5b662a429228b68d2b0784864cf7721b1c5e78893f6e8d46f31ce042-b4vwm4em/generated/trusted_x86.bpf.c",
+        "line": 9482,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_R8, X86_R14, X86_WIDTH_32, 0, 0);"
+      }
+    ]
+  },
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xlimit21-20261205T121046Z",
+  "background_processes": [],
+  "recorded": "2026-12-05T12:11:32.681675+00:00"
+}
