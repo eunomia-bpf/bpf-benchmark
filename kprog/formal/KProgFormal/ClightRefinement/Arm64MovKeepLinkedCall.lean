@@ -35,7 +35,7 @@ theorem call_scalar_returns {m before : CC.Mem} {entry : Arm64Producer.HeaderLoc
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame ge before))
         i (merge bits imm column) narrow written ∧
-      InternalRun ge 203
+      InternalRun ge 204
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
         (.Returnstate .Vundef .Kstop after) ∧
@@ -57,7 +57,7 @@ theorem call_scalar_represents {m before : CC.Mem} {entry : Arm64Producer.Header
     (tag : CC.Mem.load .Mint8unsigned before ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 203
+    ∃ after, InternalRun ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -77,7 +77,7 @@ theorem call_scalar_all_behaviors {m before : CC.Mem} {entry : Arm64Producer.Hea
     (tag : CC.Mem.load .Mint8unsigned before ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 203
+    ∃ after, InternalRun ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -114,7 +114,7 @@ theorem call_corresponds {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (decoded : instruction.decoded = .DPI (.Move_wide_imm (Native.fields i imm column narrow)))
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
-    ∃ after, InternalRun ge 203
+    ∃ after, InternalRun ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Arm64MovImmediate.Dispatch.Keep.arguments
           (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
@@ -135,7 +135,7 @@ theorem call_scalar_in_context {m before : CC.Mem} {entry : Arm64Producer.Header
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame ge before))
         i (merge bits imm column) narrow written ∧
-      InternalRun ge 203
+      InternalRun ge 204
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) k before)
         (.Returnstate .Vundef k after) ∧
@@ -165,7 +165,7 @@ theorem call_corresponds_in_context {m before : CC.Mem} {entry : Arm64Producer.H
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding)
     (k : CC.Cont) (valid : CC.isCallCont k = true) :
-    ∃ after, InternalRun ge 203
+    ∃ after, InternalRun ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) k before)
       (.Returnstate .Vundef k after) ∧
@@ -192,7 +192,7 @@ theorem call_corresponds_all_behaviors {m before : CC.Mem} {entry : Arm64Produce
     (decoded : instruction.decoded = .DPI (.Move_wide_imm (Native.fields i imm column narrow)))
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
-    ∃ after, InternalRun ge 203
+    ∃ after, InternalRun ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Arm64MovImmediate.Dispatch.Keep.arguments
           (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
