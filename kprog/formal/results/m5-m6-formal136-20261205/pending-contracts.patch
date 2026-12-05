@@ -1,0 +1,113 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberEntry.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberEntry.lean
+index a3d6955fe3..2bc4c5e047 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberEntry.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberEntry.lean
+@@ -318,7 +318,7 @@ the original helper call and real allocation-free entry reach its release loop.
+ theorem execute {initial seed m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : Arm64Producer.TailLocal initial 6}
+     {byte : BitVec 8} {le : CC.TempEnv}
+-    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m le) (before : CC.Mem) (k : CC.Cont) :
++    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m le) (before : CC.Mem) (k : CC.Cont) :
+     InternalRun world 22 (.State Arm64MemsetSource.handler Arm64MemsetTagTransfer.clobbers k
+       (Arm64MemsetSource.allocation before).1 le m)
+       (.State helper loop (continuation (callCont before le k)) CC.emptyEnv
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberFlagsComplete.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberFlagsComplete.lean
+index 371f52f62a..a5507d610d 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberFlagsComplete.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberFlagsComplete.lean
+@@ -155,7 +155,7 @@ theorem final_flags {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+ actual masked flag pairs to its genuine next vector-half statement. -/
+ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
++    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
+     (byteInputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe)
+     (registerInputs : Arm64MemsetClobberRegisterComplete.Inputs base abi byte outerLe)
+     (flagInputs : ∀ gprs, Inputs base abi byte outerLe gprs) (before : CC.Mem) (k : CC.Cont) :
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberRegisterComplete.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberRegisterComplete.lean
+index 6582088812..66cf0ab419 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberRegisterComplete.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberRegisterComplete.lean
+@@ -153,7 +153,7 @@ theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+ 20 tag indices and18 actual GPR provider pairs to the genuine flag tail. -/
+ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
++    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
+     (byteInputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe)
+     (registerInputs : Inputs base abi byte outerLe) (before : CC.Mem) (k : CC.Cont) :
+     ∃ after nextLe values trace, ∃ _current : Invariant base abi byte outerLe 18 values after nextLe,
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberReturn.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberReturn.lean
+index b2787b55e4..837fdaf794 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberReturn.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberReturn.lean
+@@ -47,7 +47,7 @@ theorem restore (before m : CC.Mem) (outerLe helperLe : CC.TempEnv) (k : CC.Cont
+ stores, actual helper exit/free/return and the caller's real restoration. -/
+ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
++    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
+     (byteInputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe)
+     (registerInputs : Arm64MemsetClobberRegisterComplete.Inputs base abi byte outerLe)
+     (flagInputs : ∀ gprs, Arm64MemsetClobberFlagsComplete.Inputs base abi byte outerLe gprs)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberVectorsComplete.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberVectorsComplete.lean
+index abb4b5c8fa..f30f46af5a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberVectorsComplete.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetClobberVectorsComplete.lean
+@@ -181,7 +181,7 @@ theorem final_vectors {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+ and flag pairs and every vector half through its genuine final assignment. -/
+ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
++    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
+     (byteInputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe)
+     (registerInputs : Arm64MemsetClobberRegisterComplete.Inputs base abi byte outerLe)
+     (flagInputs : ∀ gprs, Arm64MemsetClobberFlagsComplete.Inputs base abi byte outerLe gprs)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetFlagClobber.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetFlagClobber.lean
+index df4ad5a74b..1c8de8823f 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetFlagClobber.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetFlagClobber.lean
+@@ -13,7 +13,7 @@ are restored on the reached heap, with the same initialized flag. -/
+ theorem execute {initial seed calleeBefore before : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+     {cell : TailLocal initial 5} {flagValue : BitVec 8} {outerLe : CC.TempEnv}
+-    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 before outerLe)
++    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 before outerLe)
+     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before)
+     (access : before.access = (Arm64MemsetSource.allocation calleeBefore).2.access)
+     (byteInputs : Arm64ClobberReleaseComplete.Inputs base abi byte calleeBefore (-32#64) 0 cell flagValue outerLe)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseComplete.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseComplete.lean
+index f5e2d45e61..f0d293b1b4 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseComplete.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseComplete.lean
+@@ -191,7 +191,7 @@ theorem iterations {initial seed before : CC.Mem} {entry : HeaderLocal initial}
+ 
+ private def start {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe) :
++    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe) :
+     Invariant base abi byte outerLe 0 m (Arm64MemsetClobberEntry.temps entry.block current.ready.storage.sp.block) := by
+   have obs := Arm64MemsetClobberEntry.inputs entry.block current.ready.storage.sp.block
+   exact ⟨current.ready,obs.1,obs.2.2.2,obs.2.1,obs.2.2.1⟩
+@@ -212,7 +212,7 @@ private theorem continuation_source (k : CC.Cont) : Arm64MemsetClobberEntry.cont
+ scan, all selected actual provider/stores, final guard and next tag statement. -/
+ theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
++    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
+     (inputs : Inputs base abi byte outerLe) (before : CC.Mem) (k : CC.Cont) :
+     ∃ after nextLe trace, ∃ _current : Invariant base abi byte outerLe 160 after nextLe,
+       CC.Star (CC.Step2 world) (.State Arm64MemsetSource.handler Arm64MemsetTagTransfer.clobbers k
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseTagComplete.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseTagComplete.lean
+index 0a0c2a8acb..0174830546 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseTagComplete.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemsetReleaseTagComplete.lean
+@@ -200,7 +200,7 @@ theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+ tag release scans, keeping all original providers/traces and actual stores. -/
+ theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
+-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
++    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
+     (inputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe) (before : CC.Mem) (k : CC.Cont) :
+     ∃ after nextLe trace, ∃ _current : Invariant base abi byte outerLe 20 after nextLe,
+       CC.Star (CC.Step2 world) (.State Arm64MemsetSource.handler Arm64MemsetTagTransfer.clobbers k

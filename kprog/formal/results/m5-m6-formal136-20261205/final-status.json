@@ -1,9 +1,13 @@
 {
-  "source": "d9e5dbe835dae352617a0951a03d668ac732027d",
+  "source": "f4b103719543d15c2b2078154754be80ea241f4e",
   "checks": {
     "loop-continuation": {
       "exit": 1,
       "log": "/workspaces/kprog-raw/formal136/loop-continuation.log"
+    },
+    "return-first": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal136/return-first.log"
     },
     "complete": {
       "exit": 0,
@@ -12,6 +16,10 @@
     "backedge": {
       "exit": 0,
       "log": "/workspaces/kprog-raw/formal136/backedge.log"
+    },
+    "closure": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal136/closure.log"
     },
     "backedge-launch-failed": {
       "exit": 134,
@@ -39,14 +47,14 @@
     }
   },
   "background_jobs": {
-    "closure": {
-      "pid": 125338,
+    "return": {
+      "pid": 129969,
       "state": "Ss",
-      "output": "/workspaces/kprog-raw/formal136/closure.log",
-      "expected_finish_utc_estimate": "2026-12-05T19:27:08.059532+00:00"
+      "output": "/workspaces/kprog-raw/formal136/return.log",
+      "expected_finish_utc_estimate": "2026-12-05T19:31:31.576447+00:00"
     }
   },
-  "next_step": "The boundary tail, transfer loop, store address observation and completion modules pass and are pushed. Closure is running: read /workspaces/kprog-raw/formal136/closure.rc and closure.log. If it passes, start setsid nohup bash /workspaces/kprog-raw/formal136/full.sh > /workspaces/kprog-raw/formal136/full-driver.log 2>&1 < /dev/null & and record its PID; read full.rc/full.log and check.rc/check.log. If closure fails, migrate its first failing direct dependent. Full lake build and make check have not started. M6 remains complete: all 662 retired paths absent and all 1240 frozen files unchanged; existing cleanup-log.md:393 entries apply. No new removals.",
+  "next_step": "The boundary tail, transfer loop, store observation and completion modules pass and are pushed. First closure stopped at Arm64MemsetComplete.lean:53 because downstream signatures still required counter sixteen. Eight files now carry the exported counter-eight input (nine changed lines), retained in return-paths.txt and pending-contracts.patch; they are uncommitted while return.sh checks Arm64MemsetClobberReturn and Arm64MemsetComplete. First read return.rc/return.log. If it passes, commit precisely return-paths.txt with csub/commit.sh and return-message.txt; then rerun closure.sh, and start full.sh when closure passes. If it fails, fix the first error. Full build and make check have not started. M6 remains complete with no further removals; cleanup-log.md:393 prior retirement entries apply.",
   "full_build": "not started",
   "make_check": "not started"
 }
