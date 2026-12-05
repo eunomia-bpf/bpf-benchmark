@@ -1,0 +1,3 @@
+Migrate memcpy source stack-pointer proof to exported temporaries
+
+Keep the original pointer call, stack-pointer reads and signed interval comparison with the exported temporary identifiers and noncomputable definitions. Arm64MemcpyTransferSourceSP builds successfully. Runtime code is unchanged.

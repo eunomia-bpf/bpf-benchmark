@@ -1,0 +1,77 @@
+{
+  "source": "b6f72784bf1fc0d9449bde60b113b1be631592ee",
+  "checks": {
+    "sourcetag3": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal142/sourcetag3.log"
+    },
+    "sourcetag2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal142/sourcetag2.log"
+    },
+    "sequential2": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal142/sequential2.log"
+    },
+    "sourcesp": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal142/sourcesp.log"
+    },
+    "copytag2": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal142/copytag2.log"
+    },
+    "iteration4": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal142/iteration4.log"
+    },
+    "gates": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal142/gates.log"
+    },
+    "sequential": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal142/sequential.log"
+    },
+    "iteration": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal142/iteration.log"
+    },
+    "inherited-loop": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal142/inherited-loop.log"
+    },
+    "iteration2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal142/iteration2.log"
+    },
+    "iteration3": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal142/iteration3.log"
+    },
+    "transfer": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal142/transfer.log"
+    },
+    "sourcetag": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal142/sourcetag.log"
+    }
+  },
+  "background_jobs": {
+    "confirm": {
+      "pid": 236093,
+      "state": "Ss",
+      "output": "/workspaces/kprog-raw/formal142/confirm-launch.log",
+      "expected_finish_utc_estimate": "2026-12-05T21:35:00+00:00",
+      "outputs": [
+        "/workspaces/kprog-raw/formal142/closure.log",
+        "/workspaces/kprog-raw/formal142/full.log",
+        "/workspaces/kprog-raw/formal142/check.log"
+      ]
+    }
+  },
+  "next_step": "Read /workspaces/kprog-raw/formal142/closure.rc and closure.log. The memcpy transfer modules through Sequential build and are committed. The running confirm.sh driver starts full.sh after closure passes; full.sh runs full lake build and then make check after a successful build. If closure or full build fails, fix the first reported module at its first error and commit that checked proof, then continue the unfinished confirmation. If both full.rc and check.rc are zero, record their completed checks. Background driver PID 236093; output /workspaces/kprog-raw/formal142/{closure,full,check}.log; expected finish approximately 2026-12-05T21:35Z. Runtime changes, generated B and checker loads are zero.",
+  "full_build": "not started",
+  "make_check": "not started"
+}

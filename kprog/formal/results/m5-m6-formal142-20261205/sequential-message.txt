@@ -1,0 +1,3 @@
+Compose the exported memcpy aligned transfer iterations
+
+Compose the checked counter-zero and counter-eight iterations and the actual outer exits to the shared clobber continuation. Preserve all sixteen copied bytes, the live frame, flag and allocation frontier. Arm64MemcpyTransferSequential builds successfully in formal142/sequential2.log. Runtime code is unchanged.

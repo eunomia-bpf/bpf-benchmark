@@ -1,0 +1,3 @@
+Migrate memcpy source tag proof to exported memory read
+
+Select the exported header, ordinary tag-word read, byte extraction and payload tests structurally. Execute the final zero-tag setter and its conditional; retain all updated temporaries in the preservation proof. Arm64MemcpyTransferSourceTag builds successfully in formal142/sourcetag3.log. Runtime code is unchanged.

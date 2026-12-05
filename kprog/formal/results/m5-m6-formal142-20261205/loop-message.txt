@@ -1,0 +1,3 @@
+Migrate exported memcpy transfer loop to aligned advancement
+
+Proof-only migration of the exported C loop body: select the aligned iteration and early exit structurally, preserving the packet, frame and flag invariants. Arm64MemcpyTransferLoop passed the inherited dependency build (formal141/loop.rc = 0). Runtime code is unchanged.
