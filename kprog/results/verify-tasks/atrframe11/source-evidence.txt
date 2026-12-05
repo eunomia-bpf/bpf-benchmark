@@ -1,0 +1,192 @@
+FILE vendor/bpf/tracee/pkg/ebpf/c/types.h AT 65d2fba025856ca21d430cbc489117220f4a8a64
+270: } syscall_data_t;
+271: 
+272: #define MAX_CACHED_PATH_SIZE 64
+273: 
+274: typedef struct fd_arg_path {
+275:     char path[MAX_CACHED_PATH_SIZE];
+276: } fd_arg_path_t;
+305: typedef struct file_id {
+306:     dev_t device;
+307:     unsigned long inode;
+308:     u64 ctime;
+309: } file_id_t;
+310: 
+311: typedef struct file_info {
+312:     union {
+313:         char pathname[MAX_CACHED_PATH_SIZE];
+314:         char *pathname_p;
+315:     };
+316:     file_id_t id;
+317: } file_info_t;
+318: 
+319: typedef struct binary {
+320:     u32 mnt_id;
+321:     char path[MAX_BIN_PATH_SIZE];
+322: } binary_t;
+323: 
+324: typedef struct io_data {
+325:     void *ptr;
+326:     unsigned long len;
+327:     bool is_buf;
+328: } io_data_t;
+329: 
+330: typedef struct proc_info {
+331:     bool new_proc;        // set if this process was started after tracee. Used with new_pid filter
+332:     u64 follow_in_scopes; // set if this process was traced before. Used with the follow filter
+333:     struct binary binary;
+334:     u32 binary_no_mnt; // used in binary lookup when we don't care about mount ns. always 0.
+335:     file_info_t interpreter;
+336: } proc_info_t;
+FILE vendor/bpf/tracee/pkg/ebpf/c/maps.h AT 65d2fba025856ca21d430cbc489117220f4a8a64
+50: // holds data for every process
+51: struct proc_info_map {
+52:     __uint(type, BPF_MAP_TYPE_LRU_HASH);
+53:     __uint(max_entries, 30720);
+54:     __type(key, u32);
+55:     __type(value, proc_info_t);
+56: } proc_info_map SEC(".maps");
+FILE vendor/bpf/tracee/pkg/ebpf/c/common/context.h AT 65d2fba025856ca21d430cbc489117220f4a8a64
+72: statfunc void init_proc_info_scratch(u32 pid, scratch_t *scratch)
+73: {
+74:     __builtin_memset(&scratch->proc_info, 0, sizeof(proc_info_t));
+75:     bpf_map_update_elem(&proc_info_map, &pid, &scratch->proc_info, BPF_NOEXIST);
+76: }
+77: 
+78: statfunc proc_info_t *init_proc_info(u32 pid, u32 scratch_idx)
+79: {
+80:     scratch_t *scratch = bpf_map_lookup_elem(&scratch_map, &scratch_idx);
+81:     if (unlikely(scratch == NULL))
+82:         return NULL;
+83: 
+84:     init_proc_info_scratch(pid, scratch);
+85: 
+86:     return bpf_map_lookup_elem(&proc_info_map, &pid);
+87: }
+FILE vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c AT 65d2fba025856ca21d430cbc489117220f4a8a64
+662:     // Update the proc_info_map with the new process's info (from parent)
+663: 
+664:     proc_info_t *c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+665:     if (c_proc_info == NULL) {
+666:         // It is a new process (not another thread): add it to proc_info_map.
+667:         proc_info_t *p_proc_info = bpf_map_lookup_elem(&proc_info_map, &parent_pid);
+668:         if (unlikely(p_proc_info == NULL)) {
+669:             // parent should exist in proc_info_map (init_program_data sets it)
+670:             tracee_log(ctx, BPF_LOG_LVL_WARN, BPF_LOG_ID_MAP_LOOKUP_ELEM, 0);
+671:             return 0;
+672:         }
+673: 
+674:         // Copy the parent's proc_info to the child's entry.
+675:         bpf_map_update_elem(&proc_info_map, &child_pid, p_proc_info, BPF_NOEXIST);
+676:         c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+677:         if (unlikely(c_proc_info == NULL)) {
+678:             tracee_log(ctx, BPF_LOG_LVL_WARN, BPF_LOG_ID_MAP_LOOKUP_ELEM, 0);
+679:             return 0;
+680:         }
+4585: SEC("kprobe/load_elf_phdrs")
+4586: int BPF_KPROBE(trace_load_elf_phdrs)
+4587: {
+4588:     program_data_t p = {};
+4589:     if (!init_program_data(&p, ctx, LOAD_ELF_PHDRS))
+4590:         return 0;
+4591: 
+4592:     proc_info_t *proc_info = p.proc_info;
+4593: 
+4594:     struct file *loaded_elf = (struct file *) PT_REGS_PARM2(ctx);
+4595:     const char *elf_pathname = (char *) get_path_str(__builtin_preserve_access_index(&loaded_elf->f_path));
+4596: 
+4597:     // The interpreter field will be updated for any loading of an elf, both for the binary and for
+4598:     // the interpreter. Because the interpreter is loaded only after the executed elf is loaded, the
+4599:     // value of the executed binary should be overridden by the interpreter.
+4600: 
+4601:     size_t sz = sizeof(proc_info->interpreter.pathname);
+4602:     bpf_probe_read_kernel_str(proc_info->interpreter.pathname, sz, elf_pathname);
+4603:     proc_info->interpreter.id.device = get_dev_from_file(loaded_elf);
+4604:     proc_info->interpreter.id.inode = get_inode_nr_from_file(loaded_elf);
+4605:     proc_info->interpreter.id.ctime = get_ctime_nanosec_from_file(loaded_elf);
+7397:     struct linux_binprm *bprm = (struct linux_binprm *) ctx->args[2];
+7398:     if (bprm == NULL)
+7399:         return -1;
+7400: 
+7401:     // Pick the interpreter path from the proc_info map, which is set by the "load_elf_phdrs".
+7402:     u32 host_pid = get_task_host_tgid(task);
+7403:     proc_info_t *proc_info = bpf_map_lookup_elem(&proc_info_map, &host_pid);
+7404:     if (proc_info == NULL) {
+7405:         proc_info = init_proc_info(host_pid, 0);
+7406:         if (unlikely(proc_info == NULL)) {
+7407:             tracee_log(ctx, BPF_LOG_LVL_WARN, BPF_LOG_ID_MAP_LOOKUP_ELEM, 0);
+7408:             return 0;
+7409:         }
+7410:     }
+7427:     // The proc_info interpreter field is set by "load_elf_phdrs" kprobe program
+7428:     save_str_to_buf(&signal->args_buf, &proc_info->interpreter.pathname, 13);                    // interpreter path
+7429:     save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.device, sizeof(dev_t), 14); // interpreter device number
+7430:     save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.inode, sizeof(u64), 15);    // interpreter inode number
+7431:     save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.ctime, sizeof(u64), 16);    // interpreter creation time
+FILE vendor/bpf/native-helpers.h AT 65d2fba025856ca21d430cbc489117220f4a8a64
+237: static __always_inline long __native_read_kernel_str(void *dst, unsigned int size, const void *src)
+238: {
+239:     char *d = dst;
+240:     const char *s = src;
+241:     unsigned int i = 0;
+242: 
+243:     asm volatile("" : "+r"(s));
+244:     if (!size)
+245:         return 0;
+246:     if (!__NATIVE_KERNEL_ADDRESS(s)) {
+247:         __builtin_memset(d, 0, size);
+248:         return -34; /* -ERANGE */
+249:     }
+250:     for (; i + 1 < size; i++) {
+251:         char c = __NATIVE_LOAD(char, s + i);
+252:         d[i] = c;
+253:         if (!c)
+254:             return i + 1;
+255:     }
+256:     d[i] = 0;
+257:     return size;
+258: }
+259: /* bpf_probe_read and bpf_probe_read_str pick kernel or user memory by address. */
+260: static __always_inline long __native_probe_read(void *dst, unsigned int size, const void *src)
+261: {
+262:     return __NATIVE_KERNEL_ADDRESS(src) ? __native_read_kernel(dst, size, src)
+263:                                         : __KPROG_CALL(bpf_probe_read_user, dst, size, src);
+264: }
+265: static __always_inline long __native_probe_read_str(void *dst, unsigned int size, const void *src)
+266: {
+267:     return __NATIVE_KERNEL_ADDRESS(src) ? __native_read_kernel_str(dst, size, src)
+268:                                         : __KPROG_CALL(bpf_probe_read_user_str, dst, size, src);
+FILE kprog/verify/verify_guest.py AT 65d2fba025856ca21d430cbc489117220f4a8a64
+30: def create(m, name, globals_=None, inner_shapes=None):
+31:     inner = 0
+32:     if m['map_type'] in (12, 13):
+33:         inner = create(inner_shapes[name], 'inner')
+34:     attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\0')
+35:     fd = bpf(0, attr)
+36:     if inner: os.close(inner)
+37:     # recorded constants: the symbol's global written at its value offset; maps with BPF_F_RDONLY_PROG are frozen as the application's were
+38:     off, hexval = m.get('value_offset'), (globals_ or {}).get(name)
+39:     if m['map_type'] == 2 and off is not None and hexval is not None:
+40:         value = bytearray(m['value_size']); raw = bytes.fromhex(hexval); value[off:off + len(raw)] = raw
+41:         key, val = c.create_string_buffer(4), c.create_string_buffer(bytes(value), len(value))
+42:         bpf(2, u32s(fd, 0) + c.addressof(key).to_bytes(8, 'little') + c.addressof(val).to_bytes(8, 'little') + (0).to_bytes(8, 'little'))
+43:     if m['map_type'] == 2 and m['map_flags'] & 0x80: bpf(22, u32s(fd))
+44:     return fd
+75:     md = json.loads(Path(meta).read_text())
+76:     art = json.loads((g / 'artifacts.json').read_text())
+77:     shapes_file = Path(inner_dir) / f'{key}.json'
+78:     inner_shapes = json.loads(shapes_file.read_text()) if shapes_file.exists() else {}
+79:     for m in md['maps']:
+80:         if m['map_type'] in (12, 13) and m['name'] not in inner_shapes:
+81:             raise SystemExit(f'{key}: missing recorded inner shape for map {m["name"]}')
+82:     fds, triples = [], []
+83:     rec = dict(key=key, app=app, entry=entry)
+84:     globals_ = dict(md.get('globals', {}))
+85:     if 'LINUX_KERNEL_VERSION' not in globals_ and any(m['name'] == 'LINUX_KERNEL_VERSION' for m in md['maps']):
+86:         globals_['LINUX_KERNEL_VERSION'] = kernel_version(art['simulator_object'])
+87:         rec['resolved_globals'] = {'LINUX_KERNEL_VERSION': globals_['LINUX_KERNEL_VERSION']}
+88:     try:
+89:         for m in md['maps']:
+90:             fd = create(m, m['name'], globals_, inner_shapes); fds.append(fd)
+91:             triples += [m['name'], map_id(fd), 'null' if m.get('value_offset') is None else m['value_offset']]
+92:     except OSError as e:

@@ -1,0 +1,129 @@
+{
+  "request": "post-r9Lp3W",
+  "app": "tracee",
+  "inspection_commit": "65d2fba025856ca21d430cbc489117220f4a8a64",
+  "source_files": [
+    {
+      "path": "vendor/bpf/tracee/pkg/ebpf/c/types.h",
+      "inspection_commit": "65d2fba025856ca21d430cbc489117220f4a8a64",
+      "sha256": "97e808389ae0025750016dc0ffeaec7cf2e0c6e947e302c00fd5f1b1d6965fea",
+      "same_at_candidate": true
+    },
+    {
+      "path": "vendor/bpf/tracee/pkg/ebpf/c/maps.h",
+      "inspection_commit": "65d2fba025856ca21d430cbc489117220f4a8a64",
+      "sha256": "97d8e7d37ad03ca47a4af5e35028c1a7b381d32751b5be557ee7031d88c87f9a",
+      "same_at_candidate": true
+    },
+    {
+      "path": "vendor/bpf/tracee/pkg/ebpf/c/common/context.h",
+      "inspection_commit": "65d2fba025856ca21d430cbc489117220f4a8a64",
+      "sha256": "6de3918b59da742590b53f3dd42adad6fe01b76b4dc3d89ac55022b5c4e34659",
+      "same_at_candidate": true
+    },
+    {
+      "path": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "inspection_commit": "65d2fba025856ca21d430cbc489117220f4a8a64",
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "same_at_candidate": true
+    },
+    {
+      "path": "vendor/bpf/native-helpers.h",
+      "inspection_commit": "65d2fba025856ca21d430cbc489117220f4a8a64",
+      "sha256": "5a7c6c823c5e20a326aa0033adcd4cfaee146cd704cfb7690e81f4eae6dd18ef",
+      "same_at_candidate": true
+    },
+    {
+      "path": "kprog/verify/verify_guest.py",
+      "inspection_commit": "65d2fba025856ca21d430cbc489117220f4a8a64",
+      "sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "same_at_candidate": true
+    }
+  ],
+  "retained_B": {
+    "request": "post-r9Lp3W",
+    "app": "tracee",
+    "source_commit": "8b8645ad9e0bced1373f74108856a9508d14441a",
+    "verify_commit": "8b8645ad9e0bced1373f74108856a9508d14441a",
+    "B": "/workspaces/kprog-raw/atrframe9/gen-final/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.bpf.o",
+    "index_key": "22b2bd5118ed74dc91975b066b75eb68dbde7cba465cd13e334fde5023cccca2",
+    "verdict": "refused",
+    "verdict_log": "/workspaces/kprog-raw/atrframe9/verdicts-final/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W.log.gz",
+    "processed": 1687465,
+    "refusing_B": 4471,
+    "source_map": "proc_info_map",
+    "source_map_value_size": 368,
+    "source_map_offset": 280,
+    "source_bytes_remaining": 88,
+    "iterator_interval": [
+      0,
+      4094
+    ],
+    "largest_read_offset": 4374,
+    "first_outside_offset": 368,
+    "first_outside_cursor": 88,
+    "native_read_PC": "0xf88",
+    "native_bound_PC": "0xf7c",
+    "native_bound": 4095,
+    "generated_line": 12179,
+    "shaping_source": "kprog/verifier_shaping.py:2836",
+    "frames": {
+      "functions": [
+        {
+          "function": "trusted_arm64_arm64_sim_xdp",
+          "section": "raw_tracepoint/trusted",
+          "depth": 472,
+          "rounded": 480
+        }
+      ],
+      "rounded_chain_upper_bound": 480
+    },
+    "new_loads_this_session": 0,
+    "new_generations_this_session": 0
+  },
+  "index_lookup": {
+    "match": true,
+    "key": "22b2bd5118ed74dc91975b066b75eb68dbde7cba465cd13e334fde5023cccca2",
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/atrframe9/verdicts-final/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W.log.gz"
+  },
+  "input_context": "/workspaces/kprog-raw/atrframe9/context-final.json",
+  "map_contract": {
+    "name": "proc_info_map",
+    "map_type": 9,
+    "key_size": 4,
+    "value_size": 368,
+    "max_entries": 30720,
+    "map_flags": 0,
+    "value_offset": null
+  },
+  "field": {
+    "name": "proc_info.interpreter.pathname",
+    "offset": 280,
+    "capacity": 64,
+    "has_length_field": false
+  },
+  "producer_facts": [
+    "init_proc_info_scratch zeros the complete value and inserts with BPF_NOEXIST.",
+    "trace_load_elf_phdrs writes pathname using bpf_probe_read_kernel_str with sizeof(pathname), which is 64.",
+    "The native string helper writes an early zero or writes zero at index size-1; its non-kernel-source branch zeros the destination.",
+    "The fork producer copies an existing parent value to the child key."
+  ],
+  "contract_conclusion": "The producer paths preserve a terminating byte under a closed initialized producer history. The supplied per-program request admits existing mutable values without that history or a content precondition. A universal terminator guarantee for the admitted input is therefore not established.",
+  "decision": "Keep retained refusal; no source extent clamp or lowering change.",
+  "new_generations": 0,
+  "new_claims": 0,
+  "new_loads": 0,
+  "background_jobs": [],
+  "request_metadata": {
+    "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-r9Lp3W/metadata.json",
+    "sha256": "cd3dc304d681026310150e91aa1f93094b86debb7edd70105368b04fd38a739d",
+    "keys": [
+      "version",
+      "prog_type",
+      "kernel_kfunc_context",
+      "maps",
+      "globals"
+    ]
+  }
+}
