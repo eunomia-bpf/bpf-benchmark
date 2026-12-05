@@ -1,0 +1,7 @@
+# Continuation result
+
+No production change landed. Receipt: kprog/results/verify-tasks/cptracee7/README.md. Retained counts are unchanged: x86 Tracee 7/8, x86 Tetragon 0/2, arm64 Tracee 26/31, arm64 Tetragon 0/2; combined copy/fill 33/43; post-3EJcuD 0/1. Zero new ordinary loads.
+
+State diagnostic PID 28058 (observed guest 28653), started 2026-12-05T17:19:28Z, is running under /workspaces/kprog-raw/cptracee7/diagnostic/. Estimated finish 2026-12-05T17:40Z, without an imposed deadline. Expected outputs: full-state.log.gz, exit, analyze.exit, histogram.json and summary.json. Read those outputs first and preserve the existing guest while it runs; do not start another capture.
+
+Candidate 7db62348b4 was restored on d48a95b158 and saved before dropping the worktree. Restore from the commit or /workspaces/kprog-raw/cptracee7/recovered-candidate.patch; automatic drop archive is /workspaces/kprog-raw/worktrees-saved/kprog-cptracee7-20261205T172115Z. Start at kprog/verifier_shaping.py:reuse_frame_storage and x86_dead_join_registers. Use the capture to identify measured state differences at the joins, preserve the live fp-288 low bytes and helper aliases, then regenerate post-3EJcuD, bsame, claim/load a different B once, and land on acceptance. Candidate's retained refusal is B138585 after 16,777,217 processed instructions, frame 488 B. The exact next step and prior byte evidence are in README.md.

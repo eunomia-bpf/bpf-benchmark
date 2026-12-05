@@ -1,0 +1,43 @@
+{
+  "retained_source_commit": "5cc926bd20",
+  "join": 135115,
+  "slot": "fp-288",
+  "direct_reads": [
+    {
+      "B": 135938,
+      "byte_offsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "role": "program return"
+    },
+    {
+      "B": 136232,
+      "byte_offsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "role": "iterator count modulo 4095"
+    }
+  ],
+  "stack_address_constructions": 745,
+  "following_instructions": [
+    "r1 += -0x1",
+    "r1 += -0x10",
+    "r2 += -0x10"
+  ],
+  "other_r10_uses": [],
+  "helper_writes": {
+    "iterator": "fp-16..fp-9",
+    "probe_kernel_135406": "fp-1, length 1",
+    "probe_user_135462": "signal_data_map, length 1, captured 1209 times",
+    "probe_kernel_135958": "fp-16, length 1",
+    "probe_user_string_136028": "signal_data_map, length 4096, captured 2418 times",
+    "event_output_135557": "reads R4; no destination stack argument"
+  },
+  "candidate": "Keep 4-byte and 8-byte private cells in separate graph-coloring groups; retain low-word values and reuse same-width cells."
+}
