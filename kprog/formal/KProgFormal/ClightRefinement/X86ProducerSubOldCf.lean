@@ -43,7 +43,7 @@ noncomputable def byteLoad : CC.Stmt := by
 
 noncomputable def byteExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
 
-noncomputable def byteTemp : CC.Ident := X86_program_profile_bpf._t'258
+noncomputable def byteTemp : CC.Ident := X86_program_profile_bpf._t'256
 
 noncomputable def castExpr : CC.Expr := .Ecast (.Etempvar byteTemp CC.tuchar) CC.tuchar
 
