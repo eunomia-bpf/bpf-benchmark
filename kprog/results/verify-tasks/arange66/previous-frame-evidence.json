@@ -1,0 +1,106 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "status": "generated",
+    "source_commit": "44d4b3c3204c01e5599a9bbba84889d6e7885612",
+    "previous": {
+      "B": "/workspaces/kprog-raw/arange60/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "arange60"
+    },
+    "comparison": "different: rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 24,
+        "instructions": 63
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 616,
+        "instructions": 239850
+      }
+    ],
+    "rounded_chain": 672,
+    "frame_fits": false,
+    "context": "/workspaces/kprog-raw/arange65/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"4b482ec55590b1422719376627bb9162e31c9ff790355eeb30beb2a6a2ba9380\",\"match\":false}",
+    "deepest_frame_instructions": [
+      {
+        "section": ".text",
+        "depth": 24,
+        "instructions": [
+          2,
+          19
+        ]
+      },
+      {
+        "section": "kprobe/trusted",
+        "depth": 616,
+        "instructions": [
+          6148,
+          6337,
+          6713,
+          7696,
+          8171,
+          8236,
+          63386,
+          63521
+        ]
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "status": "generated",
+    "source_commit": "44d4b3c3204c01e5599a9bbba84889d6e7885612",
+    "previous": {
+      "B": "/workspaces/kprog-raw/arange60/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "arange60"
+    },
+    "comparison": "different: rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 24,
+        "instructions": 63
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 616,
+        "instructions": 239850
+      }
+    ],
+    "rounded_chain": 672,
+    "frame_fits": false,
+    "context": "/workspaces/kprog-raw/arange65/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"f2d30d70ab614cef0bdc8ad0215787bf36242117141b0fba9663b2caeb319865\",\"match\":false}",
+    "deepest_frame_instructions": [
+      {
+        "section": ".text",
+        "depth": 24,
+        "instructions": [
+          2,
+          19
+        ]
+      },
+      {
+        "section": "kprobe/trusted",
+        "depth": 616,
+        "instructions": [
+          6148,
+          6337,
+          6713,
+          7696,
+          8171,
+          8236,
+          63386,
+          63521
+        ]
+      }
+    ]
+  }
+]
