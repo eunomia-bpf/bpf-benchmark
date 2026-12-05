@@ -13,7 +13,7 @@ private structure Parts where
   statement : CC.Stmt
   header : CC.Stmt
   store : CC.Stmt
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -31,10 +31,10 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_memcpy_byte_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
-def statement : CC.Stmt := by run_tac cachePart (← `(parts.statement))
-private def header : CC.Stmt := by run_tac cachePart (← `(parts.header))
-private def store : CC.Stmt := by run_tac cachePart (← `(parts.store))
-private def arguments : List CC.Expr := by
+noncomputable def statement : CC.Stmt := by run_tac cachePart (← `(parts.statement))
+private noncomputable def header : CC.Stmt := by run_tac cachePart (← `(parts.header))
+private noncomputable def store : CC.Stmt := by run_tac cachePart (← `(parts.store))
+private noncomputable def arguments : List CC.Expr := by
   run_tac do
     let term ← Lean.Elab.Term.elabTerm (← `(store)) none
     let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -50,7 +50,7 @@ private theorem layout :
     world.genv_cenv.get Arm64Program._kprog_arm64_entry = some entryComposite ∧
     CC.fieldOffset world.genv_cenv Arm64Program._b entryComposite.co_members = .OK (608,.Full) := by
   constructor <;> decide +kernel
-def temps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv := le.set Arm64Program._t'141 (.Vptr stack 0)
+noncomputable def temps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv := le.set Arm64Program._t'144 (.Vptr stack 0)
 
 private theorem header_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry stack : CC.Block)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
