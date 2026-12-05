@@ -1,0 +1,355 @@
+{
+  "source_commit": "731c01e0601ea1968fa0fab8e2df9f3019d7e0db",
+  "verify_tree": "14495ecbd7005f6b5cbadb647c8279f1217ea8c4",
+  "pipeline_status_at_receipt": {
+    "status": "generating",
+    "utc": "2026-12-05T18:33:15.737965+00:00"
+  },
+  "pids_at_receipt": {
+    "generate.pid": "95193",
+    "pipeline.pid": "95191"
+  },
+  "capture": {
+    "records": 351938,
+    "unique_instructions": 10747,
+    "top": [
+      {
+        "index": 294497,
+        "count": 678,
+        "instruction": "294497: (b7) r1 = 0"
+      },
+      {
+        "index": 294498,
+        "count": 678,
+        "instruction": "294498: (7b) *(u64 *)(r10 -272) = r1"
+      },
+      {
+        "index": 294499,
+        "count": 678,
+        "instruction": "294499: (07) r6 += 8"
+      },
+      {
+        "index": 294500,
+        "count": 678,
+        "instruction": "294500: (65) if r6 s> 0xffffffff goto pc+57"
+      },
+      {
+        "index": 563540,
+        "count": 495,
+        "instruction": "563540: (bf) r0 = r7"
+      },
+      {
+        "index": 563541,
+        "count": 495,
+        "instruction": "563541: (95) exit"
+      },
+      {
+        "index": 294489,
+        "count": 452,
+        "instruction": "294489: (07) r3 += 32"
+      },
+      {
+        "index": 294490,
+        "count": 452,
+        "instruction": "294490: (65) if r3 s> 0xffffffff goto pc+6"
+      },
+      {
+        "index": 294551,
+        "count": 452,
+        "instruction": "294551: (7b) *(u64 *)(r10 -272) = r1"
+      },
+      {
+        "index": 294552,
+        "count": 452,
+        "instruction": "294552: (05) goto pc+5"
+      },
+      {
+        "index": 294558,
+        "count": 452,
+        "instruction": "294558: (18) r1 = 0xfff0ffffffffffff"
+      },
+      {
+        "index": 294560,
+        "count": 452,
+        "instruction": "294560: (79) r2 = *(u64 *)(r10 -40)"
+      }
+    ],
+    "summary": [
+      "BPF program is too large. Processed 16777217 insn",
+      "stack depth 504+32",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 68 total_states 1353542 peak_states 38769 mark_read 0"
+    ]
+  },
+  "hot_instruction_states": {
+    "563540": {
+      "r0 = r7                  ; frame1: R0=0 R7=0": 474,
+      "r0 = r7                  ; frame1: R0=scalar(id=*,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff)) R7=scalar(id=*,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff))": 21
+    },
+    "563541": {
+      "exit": 495
+    },
+    "294497": {
+      "r1 = 0                   ; R1=0": 678
+    },
+    "294498": {
+      "*(u64 *)(r10 -272) = r1          ; R1=0 R10=fp0 fp-272=0": 678
+    },
+    "294499": {
+      "r6 += 8                  ; R6=scalar()": 226,
+      "r6 += 8                  ; R6=8": 452
+    },
+    "294500": {
+      "if r6 s> 0xffffffff goto pc+57   ; R6=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 226,
+      "if r6 s> 0xffffffff goto pc+57": 452
+    }
+  },
+  "incoming_state_differences": {
+    "state_records": 226,
+    "predecessors": {
+      "from 294490 to 294497": 226
+    },
+    "fields": {
+      "R0": {
+        "scalar()": 226
+      },
+      "R3": {
+        "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 226
+      },
+      "R6": {
+        "0": 226
+      },
+      "R7": {
+        "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 226
+      },
+      "R8": {
+        "6": 226
+      },
+      "R9": {
+        "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 46,
+        "scalar()": 180
+      },
+      "R10": {
+        "fp0": 226
+      },
+      "fp-8": {
+        "mmmmmmmm": 226
+      },
+      "fp-16": {
+        "m???????": 105,
+        "0???????": 121
+      },
+      "fp-24": {
+        "9": 226
+      },
+      "fp-32": {
+        "0x9999991699900000": 226
+      },
+      "fp-40": {
+        "0x90099606906969": 226
+      },
+      "fp-48": {
+        "scalar(id=*,smin=-16,smax=0x7fffffffffffffef)": 60,
+        "scalar(smin=-16,smax=0x7fffffffffffffef)": 166
+      },
+      "fp-56": {
+        "map_value(map=event_data_map,ks=4,vs=32536,off=136)": 226
+      },
+      "fp-64": {
+        "scalar(smin=0,smax=umax=0xffffffff,smin32=-16380,smax32=0xfffff7,var_off=(0x0; 0xffffffff))": 60,
+        "scalar(id=*,smin=0,smax=umax=0xffffffff,smin32=0xfffef011,smax32=0xffffdd,var_off=(0x0; 0xffffffff))": 166
+      },
+      "fp-72": {
+        "map_value(map=event_data_map,ks=4,vs=32536)": 226
+      },
+      "fp-80": {
+        "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 226
+      },
+      "fp-88": {
+        "map_value(map=event_data_map,ks=4,vs=32536)": 226
+      },
+      "fp-96": {
+        "map_value(map=config_map,ks=4,vs=272)": 226
+      },
+      "fp-104": {
+        "14": 226
+      },
+      "fp-112": {
+        "scalar()": 226
+      },
+      "fp-120": {
+        "0": 226
+      },
+      "fp-128": {
+        "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 226
+      },
+      "fp-136": {
+        "scalar()": 226
+      },
+      "fp-144": {
+        "scalar()": 226
+      },
+      "fp-152": {
+        "scalar()": 226
+      },
+      "fp-160": {
+        "map_value(map=task_info_map,ks=4,vs=200)": 226
+      },
+      "fp-168": {
+        "ctx()": 226
+      },
+      "fp-176": {
+        "scalar()": 226
+      },
+      "fp-184": {
+        "scalar()": 226
+      },
+      "fp-192": {
+        "scalar()": 226
+      },
+      "fp-200": {
+        "scalar()": 226
+      },
+      "fp-208": {
+        "scalar()": 226
+      },
+      "fp-216": {
+        "scalar()": 226
+      },
+      "fp-224": {
+        "scalar()": 226
+      },
+      "fp-232": {
+        "??????0m": 226
+      },
+      "fp-240": {
+        "map_value(map=event_data_map,ks=4,vs=32536)": 226
+      },
+      "fp-248": {
+        "mmmm6": 226
+      },
+      "fp-256": {
+        "scalar(smin=0x80000000000000e2,smax=0x8000000000000107,umin=0x80000000000000e2,umax=0x8000000000000107,smin32=umin32=226,smax32=umax32=263,var_off=(0x8000000000000000; 0x1ff))": 80,
+        "scalar(smin=0x80000000000000e0,smax=0x80000000000000e1,umin=0x80000000000000e0,umax=0x80000000000000e1,smin32=umin32=224,smax32=umax32=225,var_off=(0x80000000000000e0; 0x1))": 76,
+        "scalar(smin=0x80000000000000e0,smax=0x8000000000000107,umin=0x80000000000000e0,umax=0x8000000000000107,smin32=umin32=224,smax32=umax32=263,var_off=(0x8000000000000000; 0x1ff))": 70
+      },
+      "fp-264": {
+        "????6": 226
+      },
+      "fp-272": {
+        "mmmm0": 226
+      },
+      "fp-280": {
+        "map_value(map=event_data_map,ks=4,vs=32536)": 226
+      },
+      "fp-288": {
+        "map_value(map=event_data_map,ks=4,vs=32536,off=32138)": 226
+      },
+      "fp-296": {
+        "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 46,
+        "scalar()": 180
+      },
+      "fp-304": {
+        "4095": 46,
+        "map_value(map=event_data_map,ks=4,vs=32536,off=138,smin=smin32=0,smax=umax=smax32=umax32=31991,var_off=(0x0; 0x7fff))": 90,
+        "map_value(map=event_data_map,ks=4,vs=32536)": 90
+      },
+      "fp-312": {
+        "mmmm6": 226
+      },
+      "fp-320": {
+        "map_value(map=.bss.kprog_stac,ks=4,vs=264,off=264)": 226
+      },
+      "fp-328": {
+        "map_value(map=event_data_map,ks=4,vs=32536)": 226
+      },
+      "fp-336": {
+        "ctx()": 226
+      },
+      "fp-344": {
+        "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 46,
+        "scalar()": 90,
+        "mmmm6": 90
+      },
+      "fp-352": {
+        "mmmm0": 226
+      },
+      "fp-360": {
+        "map_value(map=event_data_map,ks=4,vs=32536,off=138,smin=smin32=0,smax=umax=smax32=umax32=31991,var_off=(0x0; 0x7fff))": 130,
+        "0": 65,
+        "scalar()": 31
+      },
+      "fp-368": {
+        "map_value(map=event_data_map,ks=4,vs=32536,off=136)": 226
+      },
+      "fp-376": {
+        "map_value(map=bufs,ks=4,vs=32768)": 90,
+        "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 46,
+        "mmmm6": 30,
+        "map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=31991,var_off=(0x0; 0x7fff))": 60
+      },
+      "fp-384": {
+        "mmmm0": 136,
+        "mmmm6": 90
+      },
+      "fp-392": {
+        "map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))": 196,
+        "map_value(map=event_data_map,ks=4,vs=32536,off=138,smin=smin32=0,smax=umax=smax32=umax32=31991,var_off=(0x0; 0x7fff))": 30
+      },
+      "fp-400": {
+        "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 60,
+        "mmmm0": 166
+      },
+      "fp-408": {
+        "0": 226
+      },
+      "fp-416": {
+        "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 226
+      },
+      "fp-424": {
+        "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 226
+      },
+      "fp-432": {
+        "scalar(id=*,smin=-16,smax=0x7fffffffffffffef)": 60,
+        "scalar(id=*,smin=0,smax=umax=0xffffffff,smin32=0xfffef011,smax32=0xffffdd,var_off=(0x0; 0xffffffff))": 166
+      },
+      "fp-440": {
+        "????0": 226
+      },
+      "fp-448": {
+        "????0": 226
+      },
+      "fp-456": {
+        "0": 226
+      },
+      "fp-464": {
+        "0": 60,
+        "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 166
+      },
+      "fp-472": {
+        "mmmm0": 226
+      },
+      "fp-480": {
+        "0": 226
+      },
+      "fp-496": {
+        "0": 226
+      }
+    }
+  },
+  "slot981": {
+    "offsets": {
+      "16": 3556,
+      "8": 30198,
+      "0": 26135
+    },
+    "debug": {
+      "!57390": "!57390 = !DILocation(line: 391, column: 196, scope: !365)",
+      "!57464": "!57464 = !DILocation(line: 440, column: 2, scope: !365)",
+      "!61078": "!61078 = !DILocation(line: 3587, column: 185, scope: !61079)",
+      "!61081": "!61081 = !{i64 6044396}"
+    },
+    "allocas": [
+      "%983 = alloca [3 x i64], align 8"
+    ]
+  }
+}
