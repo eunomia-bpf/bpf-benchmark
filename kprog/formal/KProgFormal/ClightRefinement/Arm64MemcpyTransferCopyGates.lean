@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTransferDestinationSP
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferCopyGates
 
 open Arm64ProgramEntryAllocation (world)
@@ -42,18 +44,18 @@ private def lengthSet : CC.Stmt := by run_tac cachePart (← `(parts.lengthSet))
 private def lengthValue : CC.Expr := by run_tac cachePart (← `(parts.lengthValue))
 def copyBody : CC.Stmt := by run_tac cachePart (← `(parts.copyBody))
 private theorem alignment_source : Arm64MemcpyTransferCopyTag.alignmentGuard =
-    .Sifthenelse (.Etempvar Arm64Program._t'81 CC.tint) alignmentSet
-      (.Sset Arm64Program._t'83 (.Econst_int (CC.Integers.Int.repr 0) CC.tint)) ∧
-    alignmentSet = .Sset Arm64Program._t'83 alignmentValue := ⟨rfl,rfl⟩
-private theorem length_source : Arm64MemcpyTransferCopyTag.lengthGuard =
-    .Sifthenelse (.Etempvar Arm64Program._t'83 CC.tint) lengthSet
+    .Sifthenelse (.Etempvar Arm64Program._t'82 CC.tint) alignmentSet
       (.Sset Arm64Program._t'84 (.Econst_int (CC.Integers.Int.repr 0) CC.tint)) ∧
-    lengthSet = .Sset Arm64Program._t'84 lengthValue := ⟨rfl,rfl⟩
+    alignmentSet = .Sset Arm64Program._t'84 alignmentValue := ⟨rfl,rfl⟩
+private theorem length_source : Arm64MemcpyTransferCopyTag.lengthGuard =
+    .Sifthenelse (.Etempvar Arm64Program._t'84 CC.tint) lengthSet
+      (.Sset Arm64Program._t'85 (.Econst_int (CC.Integers.Int.repr 0) CC.tint)) ∧
+    lengthSet = .Sset Arm64Program._t'85 lengthValue := ⟨rfl,rfl⟩
 private theorem copy_source : Arm64MemcpyTransferCopyTag.copyGuard =
-    .Sifthenelse (.Etempvar Arm64Program._t'84 CC.tint) copyBody .Sskip := rfl
+    .Sifthenelse (.Etempvar Arm64Program._t'85 CC.tint) copyBody .Sskip := rfl
 
-private def alignedTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'83 (.Vint 1)
-def temps (le : CC.TempEnv) : CC.TempEnv := (alignedTemps le).set Arm64Program._t'84 (.Vint 1)
+private def alignedTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'84 (.Vint 1)
+def temps (le : CC.TempEnv) : CC.TempEnv := (alignedTemps le).set Arm64Program._t'85 (.Vint 1)
 def continuation (k : CC.Cont) : CC.Cont := .Kseq Arm64MemcpyTransferCopyTag.tagStore k
 
 private theorem aligned_data : ∀ i : Fin 16, active i = true →
@@ -110,7 +112,7 @@ private theorem length_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
 /-- The actual destination-SP successor executes both original guarded
 setters and the real copy selector at the two active transfer indices. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
-    (chosen : active i = true) (destinationOK : le.get Arm64Program._t'81 = some (.Vint 1))
+    (chosen : active i = true) (destinationOK : le.get Arm64Program._t'82 = some (.Vint 1))
     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
     (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i))) :
@@ -140,18 +142,18 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
   simp only [CC.doStep,CC.doEvalExpr,temps,CC.PTree.gss]
   rfl
 
-private def changed : List CC.Ident := [Arm64Program._t'84,Arm64Program._t'83]
+private def changed : List CC.Ident := [Arm64Program._t'85,Arm64Program._t'84]
 theorem kept (le : CC.TempEnv) (id : CC.Ident) (other : id ∉ changed) :
     (temps le).get id = le.get id := by
   have different (name : CC.Ident) (member : name ∈ changed) : name ≠ id := by
     intro same
     exact other (same ▸ member)
   simp only [temps,alignedTemps,
-    CC.PTree.gso _ _ _ _ (different Arm64Program._t'84 (by decide +kernel)),
-    CC.PTree.gso _ _ _ _ (different Arm64Program._t'83 (by decide +kernel))]
+    CC.PTree.gso _ _ _ _ (different Arm64Program._t'85 (by decide +kernel)),
+    CC.PTree.gso _ _ _ _ (different Arm64Program._t'84 (by decide +kernel))]
 
 theorem observations (le : CC.TempEnv) :
-    (temps le).get Arm64Program._t'84 = some (.Vint 1) ∧
+    (temps le).get Arm64Program._t'85 = some (.Vint 1) ∧
     (temps le).get Arm64Program.___a64_mt_i = le.get Arm64Program.___a64_mt_i ∧
     (temps le).get Arm64Program.___a64_mt_dst = le.get Arm64Program.___a64_mt_dst ∧
     (temps le).get Arm64Program.___a64_mt_len = le.get Arm64Program.___a64_mt_len ∧
@@ -166,7 +168,7 @@ theorem current {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     {gprs : Fin 18 → BitVec 64} {flags : Fin 4 → BitVec 64} {values : Fin 64 → BitVec 64}
     (le : CC.TempEnv) (k : CC.Cont) (i : Fin 16)
     (prior : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 m le)
-    (chosen : active i = true) (destinationOK : le.get Arm64Program._t'81 = some (.Vint 1))
+    (chosen : active i = true) (destinationOK : le.get Arm64Program._t'82 = some (.Vint 1))
     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
     (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i))) :
