@@ -1,0 +1,54 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "frame_bytes": 848,
+    "deepest_slot": 510,
+    "stores": [
+      [
+        10039,
+        4,
+        "$r4"
+      ]
+    ],
+    "reaching_definitions": [
+      {
+        "block": 10014,
+        "register": "$r4",
+        "line": "$r4 = ADD_rr killed $r4, killed $r2, debug-location !393868",
+        "context": [
+          "$w3 = XOR_rr_32 killed $w3, killed $w2, debug-location !393889",
+          "$r4 = LD_imm64 @__a64_stack, debug-location !393868",
+          "$r2 = LDD %stack.457, 0, debug-location !393868",
+          "$r4 = ADD_rr killed $r4, killed $r2, debug-location !393868",
+          "$r7 = LDD %stack.435, 0, debug-location !393868"
+        ]
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "frame_bytes": 856,
+    "deepest_slot": 516,
+    "stores": [
+      [
+        10054,
+        4,
+        "$r5"
+      ]
+    ],
+    "reaching_definitions": [
+      {
+        "block": 10029,
+        "register": "$r5",
+        "line": "$r5 = ADD_ri killed $r5, 249",
+        "context": [
+          "$r4 = COPY $r5",
+          "$r4 = ADD_ri killed $r4, 250",
+          "STD killed $r4, %stack.509, 0",
+          "$r5 = ADD_ri killed $r5, 249",
+          "$w3 = XOR_rr_32 killed $w3, killed $w2, debug-location !397737"
+        ]
+      }
+    ]
+  }
+]

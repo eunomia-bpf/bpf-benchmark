@@ -1,0 +1,298 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "frame_bytes": 848,
+    "deepest_slots": [
+      {
+        "pre_id": 510,
+        "post_id": 78,
+        "offset": -848,
+        "size": 8,
+        "kind": "spill-slot",
+        "refs": [
+          {
+            "machine": "STD killed $r4, %stack.510, 0",
+            "origin": [],
+            "context": [
+              "",
+              "bb.10039 (%ir-block.25260, machine-block-address-taken, inlineasm-br-indirect-target):",
+              "successors: %bb.10063(0x40000000), %bb.10040(0x40000000)",
+              "liveins: $r4, $r5, $r6",
+              "",
+              "STD killed $r4, %stack.510, 0",
+              "STD killed $r5, %stack.509, 0"
+            ]
+          },
+          {
+            "machine": "$r4 = LDD %stack.510, 0",
+            "origin": [],
+            "context": [
+              "$r0 = LDD %stack.473, 0",
+              "$w2 = LDW32 %stack.453, 0",
+              "$r9 = LDD %stack.482, 0",
+              "dead $r3 = LDD %stack.467, 0",
+              "$r5 = LDD %stack.509, 0",
+              "$r4 = LDD %stack.510, 0",
+              "INLINEASM_BR &\"if $0 == 0 goto +1\\0A\\09gotol ${1:l}\", 1 /* sideeffect attdialect */, 131081 /* reguse:GPR */, killed $r1, 13 /* imm */, %bb.10019, !394021, debug-location !394020"
+            ]
+          },
+          {
+            "machine": "$r4 = LDD %stack.510, 0",
+            "origin": [],
+            "context": [
+              "$w3 = LDW32 %stack.444, 0",
+              "dead $r2 = LDD %stack.457, 0",
+              "$r0 = LDD %stack.473, 0",
+              "dead $r2 = LDD %stack.467, 0",
+              "$r5 = LDD %stack.509, 0",
+              "$r4 = LDD %stack.510, 0",
+              "JEQ_ri $r0, 0, %bb.10296, debug-location !394486"
+            ]
+          },
+          {
+            "machine": "$r4 = LDD %stack.510, 0",
+            "origin": [],
+            "context": [
+              "$w3 = LDW32 %stack.444, 0",
+              "dead $r2 = LDD %stack.457, 0",
+              "$r0 = LDD %stack.473, 0",
+              "dead $r2 = LDD %stack.467, 0",
+              "$r5 = LDD %stack.509, 0",
+              "$r4 = LDD %stack.510, 0",
+              "JNE_ri_32 killed $w1, 0, %bb.10287, debug-location !394486"
+            ]
+          },
+          {
+            "machine": "$r4 = LDD %stack.510, 0",
+            "origin": [],
+            "context": [
+              "DBG_LABEL !52693, debug-location !394529",
+              "dead $r3 = LDD %stack.457, 0",
+              "$r0 = LDD %stack.473, 0",
+              "dead $r3 = LDD %stack.467, 0",
+              "$r5 = LDD %stack.509, 0",
+              "$r4 = LDD %stack.510, 0",
+              "JSGT_ri_32 $w2, 19, %bb.10034, implicit killed $r2"
+            ]
+          }
+        ]
+      }
+    ],
+    "deepest_B_accesses": [
+      {
+        "B": 54044,
+        "offset": -848,
+        "op": 123,
+        "dst": 10,
+        "src": 4,
+        "line": 1415,
+        "origin": {
+          "pc": "0x10c",
+          "native": null,
+          "C": "ARM64_SIM_L_STACK_POINTER_NAME(14) = 0;"
+        }
+      },
+      {
+        "B": 54064,
+        "offset": -848,
+        "op": 121,
+        "dst": 4,
+        "src": 10,
+        "line": 6748,
+        "origin": {
+          "pc": "0x650",
+          "native": "cmp w10, #0x29",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_IMM, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 41ULL);"
+        }
+      },
+      {
+        "B": 140944,
+        "offset": -848,
+        "op": 121,
+        "dst": 4,
+        "src": 10,
+        "line": 7017,
+        "origin": {
+          "pc": "0x6b4",
+          "native": "ldr w9, [x0, #4]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+        }
+      },
+      {
+        "B": 140997,
+        "offset": -848,
+        "op": 121,
+        "dst": 4,
+        "src": 10,
+        "line": 7017,
+        "origin": {
+          "pc": "0x6b4",
+          "native": "ldr w9, [x0, #4]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+        }
+      },
+      {
+        "B": 141066,
+        "offset": -848,
+        "op": 121,
+        "dst": 4,
+        "src": 10,
+        "line": 7017,
+        "origin": {
+          "pc": "0x6b4",
+          "native": "ldr w9, [x0, #4]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+        }
+      }
+    ],
+    "stack_slot_count": 79
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "frame_bytes": 856,
+    "deepest_slots": [
+      {
+        "pre_id": 516,
+        "post_id": 79,
+        "offset": -856,
+        "size": 8,
+        "kind": "spill-slot",
+        "refs": [
+          {
+            "machine": "STD killed $r5, %stack.516, 0",
+            "origin": [],
+            "context": [
+              "",
+              "bb.10054 (%ir-block.25340, machine-block-address-taken, inlineasm-br-indirect-target):",
+              "successors: %bb.10078(0x40000000), %bb.10055(0x40000000)",
+              "liveins: $r5",
+              "",
+              "STD killed $r5, %stack.516, 0",
+              "dead $r1 = LDD %stack.505, 0"
+            ]
+          },
+          {
+            "machine": "$r5 = LDD %stack.516, 0",
+            "origin": [],
+            "context": [
+              "DBG_LABEL !52102, debug-location !397867",
+              "$r8 = LDD %stack.481, 0",
+              "dead $r2 = LDD %stack.479, 0",
+              "$w2 = LDW32 %stack.458, 0",
+              "dead $r3 = LDD %stack.505, 0",
+              "$r5 = LDD %stack.516, 0",
+              "dead $r9 = LDD %stack.496, 0"
+            ]
+          },
+          {
+            "machine": "$r5 = LDD %stack.516, 0",
+            "origin": [],
+            "context": [
+              "$w3 = LDW32 %stack.450, 0",
+              "$r8 = COPY $r6",
+              "dead $r2 = LDD %stack.479, 0",
+              "$r2 = LDD %stack.459, 0, debug-location !398334",
+              "dead $r4 = LDD %stack.505, 0",
+              "$r5 = LDD %stack.516, 0",
+              "JEQ_ri killed $r2, 0, %bb.10311, debug-location !398334"
+            ]
+          },
+          {
+            "machine": "$r5 = LDD %stack.516, 0",
+            "origin": [],
+            "context": [
+              "",
+              "$w3 = LDW32 %stack.450, 0",
+              "$r8 = COPY $r6",
+              "dead $r2 = LDD %stack.479, 0",
+              "dead $r2 = LDD %stack.505, 0",
+              "$r5 = LDD %stack.516, 0",
+              "JNE_ri_32 killed $w1, 0, %bb.10302, debug-location !398334"
+            ]
+          },
+          {
+            "machine": "$r5 = LDD %stack.516, 0",
+            "origin": [],
+            "context": [
+              "DBG_LABEL !56480, debug-location !398378",
+              "DBG_LABEL !56428, debug-location !398377",
+              "$r8 = COPY killed $r6",
+              "dead $r3 = LDD %stack.479, 0",
+              "dead $r3 = LDD %stack.505, 0",
+              "$r5 = LDD %stack.516, 0",
+              "JSGT_ri_32 $w2, 19, %bb.10049, implicit killed $r2"
+            ]
+          }
+        ]
+      }
+    ],
+    "deepest_B_accesses": [
+      {
+        "B": 54032,
+        "offset": -856,
+        "op": 123,
+        "dst": 10,
+        "src": 5,
+        "line": 1415,
+        "origin": {
+          "pc": "0x10c",
+          "native": "b 128 <generic_kprobe_filter_arg+0x128>",
+          "C": "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+        }
+      },
+      {
+        "B": 54047,
+        "offset": -856,
+        "op": 121,
+        "dst": 5,
+        "src": 10,
+        "line": 7073,
+        "origin": {
+          "pc": "0x6a0",
+          "native": "cmp w10, #0x29",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_IMM, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 41ULL);"
+        }
+      },
+      {
+        "B": 140940,
+        "offset": -856,
+        "op": 121,
+        "dst": 5,
+        "src": 10,
+        "line": 7342,
+        "origin": {
+          "pc": "0x704",
+          "native": "ldr w9, [x0, #4]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+        }
+      },
+      {
+        "B": 140992,
+        "offset": -856,
+        "op": 121,
+        "dst": 5,
+        "src": 10,
+        "line": 7342,
+        "origin": {
+          "pc": "0x704",
+          "native": "ldr w9, [x0, #4]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+        }
+      },
+      {
+        "B": 141060,
+        "offset": -856,
+        "op": 121,
+        "dst": 5,
+        "src": 10,
+        "line": 7342,
+        "origin": {
+          "pc": "0x704",
+          "native": "ldr w9, [x0, #4]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+        }
+      }
+    ],
+    "stack_slot_count": 80
+  }
+]

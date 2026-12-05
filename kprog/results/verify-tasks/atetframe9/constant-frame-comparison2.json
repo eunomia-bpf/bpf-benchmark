@@ -1,0 +1,88 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "B": "/workspaces/kprog-raw/atetframe9/constant/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "commit": "45c9665cd559ca770c17f3dafebf44cfa367f74e",
+    "baseline_commit": "63fa188a2d",
+    "baseline_frame_bytes": 640,
+    "min_stack_offset": -856,
+    "deepest_accesses": [
+      {
+        "section": "kprobe/trusted",
+        "B": 54032,
+        "offset": -856,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 54047,
+        "offset": -856,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 140940,
+        "offset": -856,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 140992,
+        "offset": -856,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 141060,
+        "offset": -856,
+        "op": 121
+      }
+    ],
+    "out_of_frame_accesses": 4411,
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "B": "/workspaces/kprog-raw/atetframe9/constant/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "commit": "45c9665cd559ca770c17f3dafebf44cfa367f74e",
+    "baseline_commit": "63fa188a2d",
+    "baseline_frame_bytes": 640,
+    "min_stack_offset": -848,
+    "deepest_accesses": [
+      {
+        "section": "kprobe/trusted",
+        "B": 54044,
+        "offset": -848,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 54064,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 140944,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 140997,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 141066,
+        "offset": -848,
+        "op": 121
+      }
+    ],
+    "out_of_frame_accesses": 4388,
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0
+  }
+]
