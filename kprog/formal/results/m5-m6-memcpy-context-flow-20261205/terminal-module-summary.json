@@ -1,0 +1,99 @@
+{
+  "Arm64MemcpyByteLane": {},
+  "dependency-third": {
+    "KProgFormal/ClightRefinement/X86ProducerPushExit.lean": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadContextFlow.lean": {
+      "line": 11,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64MemcpyReadAbiContext.temps', which is 'noncomputable'",
+      "errors": 4
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadDispatch.lean": {
+      "line": 23,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64MemcpyReadAbiContext.stack', which is 'noncomputable'",
+      "errors": 12
+    }
+  },
+  "Arm64MemcpyReadContextFlow": {},
+  "Arm64MemcpyLaneGates": {},
+  "Arm64MemcpyByteWrite": {},
+  "Arm64MemcpyReadContext": {},
+  "dependency-first": {
+    "KProgFormal/ClightRefinement/X86ProducerPushExit.lean": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadAbiContext.lean": {
+      "line": 23,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._t'118', which is 'noncomputable'",
+      "errors": 35
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyByteLane.lean": {
+      "line": 16,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program.___kprog_a64_bl_lane', which is 'noncomputable'",
+      "errors": 35
+    }
+  },
+  "Arm64MemcpyReadDispatch": {},
+  "full-close": {
+    "KProgFormal/ClightRefinement/X86ProducerPushExit.lean": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadByte.lean": {
+      "line": 21,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._t'91', which is 'noncomputable'",
+      "errors": 25
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadIndex.lean": {
+      "line": 23,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._t'95', which is 'noncomputable'",
+      "errors": 23
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadPointer.lean": {
+      "line": 27,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._base', which is 'noncomputable'",
+      "errors": 73
+    }
+  },
+  "Arm64MemcpyReadAbiContext": {},
+  "dependency-second": {
+    "KProgFormal/ClightRefinement/X86ProducerPushExit.lean": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadAbiContext.lean": {
+      "line": 169,
+      "first_error": "Tactic `rfl` failed: The left-hand side",
+      "errors": 3
+    }
+  },
+  "check-close": {
+    "KProgFormal/ClightRefinement/X86ProducerPushExit.lean": {
+      "line": 57,
+      "first_error": "Application type mismatch: The argument",
+      "errors": 1
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadByte.lean": {
+      "line": 21,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._t'91', which is 'noncomputable'",
+      "errors": 25
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadIndex.lean": {
+      "line": 23,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._t'95', which is 'noncomputable'",
+      "errors": 23
+    },
+    "KProgFormal/ClightRefinement/Arm64MemcpyReadPointer.lean": {
+      "line": 27,
+      "first_error": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64Program._base', which is 'noncomputable'",
+      "errors": 73
+    }
+  }
+}
