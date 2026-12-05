@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-05T13:12:29.744427+00:00",
+  "base_commit": "5a596aad976ba2952dff96c896a768d1ec5e54ee",
+  "launcher_pid": 878760,
+  "processes": [
+    " 878760       1 Ss       110  3532 bash /workspaces/kprog-raw/xframe57/recover.sh",
+    " 878943  878760 S        103  2200 bash /workspaces/kprog-raw/xframe57/recover.sh",
+    " 878944  878943 Sl       103 42876 python3 -u /workspaces/kprog-raw/xframe57/recover.py",
+    " 879081  878944 R         97 1275908 /usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe57/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe57/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe57/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xframe57/post-6yvtCV/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xframe57/post-6yvtCV/trusted_x86.bpf.before.mir"
+  ],
+  "groups": 5,
+  "cells": 80,
+  "production_changes": 0,
+  "new_checker_loads": 0,
+  "measurement_present": false
+}
