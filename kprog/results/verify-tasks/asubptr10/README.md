@@ -1,0 +1,9 @@
+Tracee arm64 cohort: accepted 0/7 before and 0/7 after; refused 7/7 before and after.
+
+Source 6e4bebe8247ab10d81ec7a8d6c85c8614474e3bf produced the same B for all seven requests in round1; each kept its retained refusal. Source 74f14af55aaeee2303184536ac2d03c9a41ad1b4 produced seven different B comparisons in round2. Six distinct B/context pairs received their first stock-checker load on the Sparks. post-XNsb6b reused the indexed verdict shared with post-NgKbN3. All seven final verdicts are durably indexed and refused. Guest identities, image and input hashes, and result archive member hashes were checked by round2/driver.py. Generation completed with seven objects and zero errors.
+
+The checker reaches an 8-byte read at task_info_map offset 200 with value_size 200. Its immediately preceding state has a map pointer at offset 152 and a scalar offset 48. Six requests stop at B12294 with a 456-byte frame; post-zxouP5 stops at B14322 with a 464-byte frame. verdicts.json records each request's exact instruction, surrounding checker state, B hash, source and verification commits, context path, indexed key, and log hash. These are bytecode-level refusal causes; the source-level path relation still needs investigation.
+
+Production lines changed in this session: 0. The completed comparison/load step produced an instruction-evidence receipt for every request. The source candidates did not gain an acceptance and were saved through wt.sh drop asubptr6 at /workspaces/kprog-raw/worktrees-saved/kprog-asubptr6-20261205T094907Z. This preserves 6e4bebe824 and 74f14af55a and their earlier ancestors for the next step. The task worktree was removed.
+
+Raw inputs, comparisons, archives and logs: /workspaces/kprog-raw/asubptr10/round1 and round2. Receipt collection: /workspaces/kprog-raw/asubptr10/verdicts.json. The two load batches completed; there are no pending loads in this task.
