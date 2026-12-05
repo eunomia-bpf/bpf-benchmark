@@ -1,0 +1,11 @@
+The B15495 provenance step is complete. Tetragon named cohort: before 0 accepted / 14 refused; after 0 accepted / 14 refused, retained at d8b074c607c67b3fe3b62fee293882a92a4903bd. The fourteen requests share one B/context identity and the predecessor performed one first load. This session performed zero generations and zero loads. source.json pins the generator and verification sources; validation.json, load.json and summary.json retain every request and verdict. Application-wide counts remain with the coordinator census.
+
+B15488 adds zero on the refusing path. The unbounded displacement enters the buffer_heap_map pointer at B15411, via B21310 and B21777. Its origin is P 0x5364 / B2505: exe.len at process_call_heap+0x6410 is reloaded and saved in native stack slot rsp+0x78 / B stack slot 120. The later private-stack load at P 0x58d2 / B14218 preserves those unconstrained bytes. The positive signed branch bounds the value to 1..0x7fffffff; subtraction from 4096 does not establish a small unsigned displacement. evidence.json records the P/B instructions and ownership reference.
+
+This is the same mutable map and length field documented in amapmath3/ownership.json, group post-5sOQk2, at absolute value offset 25616. The present contract allows an independent writable map-FD holder to update the per-CPU slot across initialization and reload. A private stack copy after that reload does not recover the initialization bound. Runtime reachability was not executed.
+
+Production changes: 0. The inherited uncommitted shaping candidate is preserved at /workspaces/kprog-raw/worktrees-saved/kprog-xtetfilter21-20261205T095116Z/uncommitted.patch after wt.sh drop xtetfilter21. Receipt commit 9a05e4877f is already an ancestor of master; its retained verdict records are carried into this receipt. No candidate was landed.
+
+Exact next step: close the current B15495 cause inquiry and retain the fourteen verdicts. Any subsequent bound propagation requires a separately established contract excluding writes across P 0x519b..0x5364. Start from evidence.json, the pinned P object, /workspaces/kprog-raw/xtetfilter21/P-disassembly.txt, and amapmath3/ownership.json. No background generation or load remains.
+
+Blocker: the present mutable-map contract supplies no sound <=4096 premise for the reloaded length.
