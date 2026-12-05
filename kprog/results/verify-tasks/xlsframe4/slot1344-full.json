@@ -1,0 +1,123 @@
+[
+  {
+    "instruction": 1456794,
+    "context": [
+      "    successors: %bb.167372(0x50000000), %bb.167257(0x30000000)",
+      "    liveins: $r1, $r6, $r7, $w8",
+      "  ",
+      "    $r2 = MOV_ri 0",
+      "    STD killed $r2, %stack.1344, 0",
+      "    $w2 = MOV_ri_32 0"
+    ]
+  },
+  {
+    "instruction": 1456822,
+    "context": [
+      "    $r2 = SLL_ri killed $r2, 32",
+      "    $r0 = OR_rr killed $r0, killed $r2",
+      "    STD killed $r0, %stack.1342, 0",
+      "    $r1 = LDD %stack.1336, 0",
+      "    STD killed $r1, %stack.1344, 0, debug-location !88541",
+      "    JNE_ri_32 $w9, 0, %bb.167259, debug-location !88541"
+    ]
+  },
+  {
+    "instruction": 1456846,
+    "context": [
+      "    $r2 = SLL_ri killed $r2, 32",
+      "    $r0 = OR_rr killed $r0, killed $r2",
+      "    STD killed $r0, %stack.1342, 0",
+      "    $r1 = LDD %stack.1, 0, debug-location !88541 :: (dereferenceable load (s64) from %ir.4)",
+      "    STD killed $r1, %stack.1344, 0",
+      "  "
+    ]
+  },
+  {
+    "instruction": 1456887,
+    "context": [
+      "  ",
+      "    $w2 = MOV_ri_32 0, implicit-def $r2",
+      "    $w4 = MOV_ri_32 1",
+      "    $r1 = LDD killed $r3, 0, debug-location !88544 :: (volatile load (s64) from %ir.397133)",
+      "    STD $r1, %stack.1344, 0",
+      "    JMP %bb.167367, debug-location !88544"
+    ]
+  },
+  {
+    "instruction": 1457756,
+    "context": [
+      "  bb.167361 (%ir-block.397448):",
+      "    successors: %bb.167362(0x40000000), %bb.167363(0x40000000)",
+      "    liveins: $r1, $r2, $r3, $r7, $w8",
+      "  ",
+      "    STD $r3, %stack.1344, 0",
+      "    JNE_ri_32 $w2, 0, %bb.167363, debug-location !88544"
+    ]
+  },
+  {
+    "instruction": 1457764,
+    "context": [
+      "    successors: %bb.167363(0x80000000)",
+      "    liveins: $r1, $r2, $r3, $r7, $w8",
+      "  ",
+      "    $r4 = MOV_ri 0",
+      "    STD killed $r4, %stack.1344, 0",
+      "  "
+    ]
+  },
+  {
+    "instruction": 1457845,
+    "context": [
+      "    $w3 = COPY $w2, implicit-def $r3",
+      "    $r3 = SLL_ri killed $r3, 32",
+      "    $r0 = OR_rr killed $r0, killed $r3",
+      "    STD killed $r0, %stack.1342, 0",
+      "    STD killed $r1, %stack.1344, 0",
+      "  "
+    ]
+  },
+  {
+    "instruction": 1457918,
+    "context": [
+      "  ",
+      "    $r3 = LDD %stack.1342, 0",
+      "    $r3 = SRL_ri killed $r3, 32",
+      "    $w3 = AND_ri_32 killed $w3, 255, debug-location !88554",
+      "    $r2 = LDD %stack.1344, 0",
+      "    JNE_ri_32 killed $w3, 4, %bb.167381, debug-location !88554"
+    ]
+  },
+  {
+    "instruction": 1457926,
+    "context": [
+      "  bb.167380 (%ir-block.397494):",
+      "    successors: %bb.167381(0x80000000)",
+      "    liveins: $r1, $r7, $w8",
+      "  ",
+      "    $r2 = LDD %stack.1344, 0, debug-location !88554",
+      "    $r3 = LDD %stack.1312, 0, debug-location !88554"
+    ]
+  },
+  {
+    "instruction": 1463017,
+    "context": [
+      "    DBG_LABEL !48366, debug-location !88801",
+      "    $r1 = LDD %stack.1342, 0",
+      "    $r1 = SRL_ri killed $r1, 32",
+      "    STW32 killed $w1, %stack.1339, 0",
+      "    $r1 = LDD %stack.1344, 0",
+      "    STD killed $r1, %stack.1327, 0"
+    ]
+  },
+  {
+    "instruction": 1484308,
+    "context": [
+      "    STW32 killed $w1, %stack.1341, 0",
+      "    $r1 = LDD %stack.1342, 0",
+      "    $r1 = SRL_ri killed $r1, 32",
+      "    STW32 killed $w1, %stack.1339, 0",
+      "    $r1 = LDD %stack.1344, 0",
+      "    STD killed $r1, %stack.1327, 0"
+    ]
+  }
+]
