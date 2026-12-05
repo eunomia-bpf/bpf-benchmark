@@ -1,0 +1,121 @@
+{
+  "observed_utc": "2026-12-05T19:20:17.996781+00:00",
+  "candidate_commit": "6b94e2689846883b35036d9d62a922ec1d050e5b",
+  "landed": false,
+  "tetragon_before": "0/16",
+  "tetragon_after": "0/16",
+  "source_check_exit": 0,
+  "source_evidence": [
+    {
+      "request": "post-BZEDvA",
+      "pc": "0x4c",
+      "operation": "ldur w23, [x22, #63]",
+      "base": 22,
+      "alias": false,
+      "ghost": false,
+      "emitted_nonstack": true,
+      "context_count": 1
+    },
+    {
+      "request": "post-BZEDvA",
+      "pc": "0x430",
+      "operation": "stur w8, [x22, #63]",
+      "base": 22,
+      "alias": false,
+      "ghost": false,
+      "emitted_nonstack": true,
+      "context_count": 1
+    },
+    {
+      "request": "post-JJoagQ",
+      "pc": "0x4c",
+      "operation": "ldur w23, [x22, #63]",
+      "base": 22,
+      "alias": false,
+      "ghost": false,
+      "emitted_nonstack": true,
+      "context_count": 1
+    },
+    {
+      "request": "post-JJoagQ",
+      "pc": "0x3e0",
+      "operation": "stur w8, [x22, #63]",
+      "base": 22,
+      "alias": false,
+      "ghost": false,
+      "emitted_nonstack": true,
+      "context_count": 1
+    }
+  ],
+  "prior_verdicts": [
+    {
+      "request": "post-BZEDvA",
+      "B": 553732,
+      "processed": 1443,
+      "verdict": "refused"
+    },
+    {
+      "request": "post-JJoagQ",
+      "B": 553965,
+      "processed": 1352,
+      "verdict": "refused"
+    }
+  ],
+  "new_checker_loads": 0,
+  "index_claims": 0,
+  "background_jobs": [
+    {
+      "pid": 134418,
+      "ppid": 1,
+      "elapsed": "01:28",
+      "command": "bash /workspaces/kprog-raw/atetframe34/generate.sh"
+    },
+    {
+      "pid": 134421,
+      "ppid": 134418,
+      "elapsed": "01:28",
+      "command": "bash /workspaces/kprog-raw/atetframe34/generate.sh"
+    },
+    {
+      "pid": 134422,
+      "ppid": 134421,
+      "elapsed": "01:28",
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/atetframe34/requests.tsv /workspaces/kprog-raw/atetframe34/packed/gen /var/tmp/kprog-tmp/atetframe34/packed 2"
+    },
+    {
+      "pid": 134475,
+      "ppid": 134422,
+      "elapsed": "01:28",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-atetframe34/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-JJoagQ/generated/request.native.o generic_retkprobe_filter_arg /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-JJoagQ/metadata.json /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/generated /var/tmp/kprog-worktrees/kprog-atetframe34/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache"
+    },
+    {
+      "pid": 134476,
+      "ppid": 134422,
+      "elapsed": "01:28",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-atetframe34/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-BZEDvA/generated/request.native.o generic_kprobe_filter_arg /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-BZEDvA/metadata.json /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/generated /var/tmp/kprog-worktrees/kprog-atetframe34/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache"
+    },
+    {
+      "pid": 135174,
+      "ppid": 134475,
+      "elapsed": "00:47",
+      "command": "opt-18 -passes=function(simplifycfg),default<O2> /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-7ce750806f4be801b3a97db6be01e75945b1c67e915bbf025db1e17b773d60f0-l4eywh1x/generated/trusted_arm64.bpf.unoptimized.bc -o /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-7ce750806f4be801b3a97db6be01e75945b1c67e915bbf025db1e17b773d60f0-l4eywh1x/generated/trusted_arm64.bpf.frontend.bc"
+    },
+    {
+      "pid": 135175,
+      "ppid": 134476,
+      "elapsed": "00:46",
+      "command": "opt-18 -passes=function(simplifycfg),default<O2> /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-f8f1320977cb2947a20ea1338ca319c12e4ad85e8be22271abe623b7f416e4d7-9u6impjm/generated/trusted_arm64.bpf.unoptimized.bc -o /var/tmp/kprog-tmp/atetframe34/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-f8f1320977cb2947a20ea1338ca319c12e4ad85e8be22271abe623b7f416e4d7-9u6impjm/generated/trusted_arm64.bpf.frontend.bc"
+    }
+  ],
+  "raw": "/workspaces/kprog-raw/atetframe34",
+  "expected_finish_utc": "2026-12-05T19:30:00Z",
+  "scripts_sha256": {
+    "frame.py": "bbea2b6c2852b46cee5ac969d399959ef34b9cb9b7b3fe41bb2dd5f57ca5d732",
+    "source_facts.py": "c962189fcb931f1741b633049f81e509e7a66955b11ad80cbb1d26abac4dfc33",
+    "capture-clang.py": "8749c86f7219e53c94b5618ccd22c70ea53a7704a0ea2951ab1ed128e13dca20",
+    "provenance.py": "f8cd6ebefff8691dedf8984bc5eb1943d14acfa809f8ad2703aefa38e259aaf6",
+    "map_ext.py": "9f8fea26b1e7f2c9658567301ccad657adf10f95c3257463cb8ef758a9abb139",
+    "prepare_ext.py": "43aa1dd872f0bcfb3f9edcd6fbeb475221ed3d8f6a80aa7b93f6e3b1645787f1",
+    "check_source.py": "36d0d5997891fd5dfa8b78ea9efb0e14fd382f29106be76de147d834a619ab59"
+  }
+}
