@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTransferSourceAddress
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferSourcePrefix
 
 open Arm64ProgramEntryAllocation (world)
@@ -23,7 +25,7 @@ theorem execute {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (Arm64MemcpyTransferLoop.position i))) :
     ∃ nextLe, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 m nextLe,
       InternalRun world 172
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
+        (.State handler Arm64MemcpyTransferLoop.copyBody k (Arm64MemcpySource.allocation calleeBefore).1 le m)
         (.State handler Arm64MemcpyTransferSourceAddress.tagLoop (Arm64MemcpyTransferSourceAddress.continuation k)
           (Arm64MemcpySource.allocation calleeBefore).1 nextLe m) ∧
       nextLe.get Arm64Program.___a64_mt_src = some (.Vlong (Arm64MemcpyTransferSourceAddress.position i)) ∧
