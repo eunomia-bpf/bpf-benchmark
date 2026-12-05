@@ -1,0 +1,7 @@
+# arm64 range cohort dense-layout verdicts
+
+All 21 requests have indexed verdicts for the dense layout: fourteen B generated at 73c8a3061ea69742f35102f5efeb44851aac5f20 and seven at e86bc5b11e7ca714a445b2b13644a3cb5baeaf51. Every generated B was compared with its retained B using bsame.py. Eight distinct B/context pairs received first loads; thirteen requests reuse matching indexed verdicts. Tetragon accepted/refused 0/15 -> 0/15. Tracee accepted/refused 0/6 -> 0/6. Each earlier verdict remains associated with its B and generating source.
+
+The largest group now reaches B5723 and is refused for a compiler spill at -520, compared with -584 in the preceding receipt. verdicts.tsv records each request, source, verification source, B, context, log, instruction and checker observation. evidence.tar.gz preserves comparison/index records, manifests, logs and instruction windows. The stock checker used the retained arange20 harness and verify-b, matching each claimed context, on the retained arm64 Image on Spark. Source P, checker, kernel and performance paths have zero changes.
+
+A candidate packs tags after cell 18 instead of cell 20, preserving the complete four-bit tag values while reducing local metadata. Its worktree commit is 312d7e2761. It follows design.md's faithful simulator specialization checked by the stock verifier. The candidate is measured separately from the dense-layout results above; result.md records its exact continuation state.
