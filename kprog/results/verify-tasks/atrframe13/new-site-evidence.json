@@ -1,0 +1,51 @@
+{
+  "request": "post-zxouP5",
+  "source_commit": "231e0e8e0b55cddb289857c2a5f1155443872a73",
+  "B": "/workspaces/kprog-raw/atrframe13/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+  "log": "/workspaces/kprog-raw/atrframe13/results/atrframe13-000/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+  "B_index": 14618,
+  "B_location": "; /var/tmp/kprog-tmp/atrframe13/build/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-7e94a9add282f47577e9c4d66aa876c645ba8c11990b065709e00134b04fbd20-olq_wmk1/generated/trusted_arm64.bpf.c:24902",
+  "B_excerpt": [
+    "   14616:\t79 a2 e0 fe 00 00 00 00\tr2 = *(u64 *)(r10 - 0x120)",
+    "   14617:\t0f 21 00 00 00 00 00 00\tr1 += r2",
+    "   14618:\t79 16 00 00 00 00 00 00\tr6 = *(u64 *)(r1 + 0x0)",
+    "   14619:\t05 00 66 00 00 00 00 00\tgoto +0x66 <LBB_END0_3983>",
+    ""
+  ],
+  "P_site": "\t/* 0x1e44: ldr x8, [x23, w9, uxtw] */",
+  "C_excerpt": [
+    "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X29, 0ULL, ARM64_WIDTH_64);",
+    "\t/* 0x1e44: ldr x8, [x23, w9, uxtw] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X23, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "\tgoto arm64_l_1e48;",
+    "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+  ],
+  "checker_states": [
+    "14796: (04) w6 += 8                   ; R6=48",
+    "14797: (04) w2 += 16                  ; R2=56",
+    "14798: (be) if w2 <= w8 goto pc-219   ; R2=56 R8=110",
+    "14580: (7b) *(u64 *)(r10 -288) = r6   ; R6=48 R10=fp0 fp-288=48",
+    "14581: (61) r1 = *(u32 *)(r10 -224)   ; R1=6 R10=fp0 fp-224=mmmm6",
+    "14582: (54) w1 &= 255                 ; R1=6",
+    "14583: (66) if w1 s> 0x5 goto pc+3    ; R1=6",
+    "14587: (16) if w1 == 0x7 goto pc+13   ; R1=6",
+    "14588: (56) if w1 != 0x6 goto pc+7    ; R1=6",
+    "14589: (b7) r6 = 0                    ; R6=0",
+    "14590: (15) if r7 == 0x0 goto pc+200          ; R7=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+    "14591: (05) goto pc+23",
+    "14615: (bf) r1 = r7                   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R7=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+    "14616: (79) r2 = *(u64 *)(r10 -288)   ; R2=48 R10=fp0 fp-288=48",
+    "14617: (0f) r1 += r2                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R2=48",
+    "14618: (79) r6 = *(u64 *)(r1 +0)",
+    "invalid access to map value, value_size=200 off=200 size=8",
+    "R1 min value is outside of the allowed memory range",
+    "verification time 13688 usec"
+  ],
+  "size_states": [],
+  "processed": 7847,
+  "stack_bytes": 296,
+  "rounded_chain_bytes": 320,
+  "verdict": "refused",
+  "log_sha256": "0f0ffae4a0a550a1c4b403cc77d138f518f1749d0aab2dd4e6fcbdae3751a288",
+  "classification": "Source map interval refusal at P 0x1e44, matching the selector-14 size-88 native suffix."
+}
