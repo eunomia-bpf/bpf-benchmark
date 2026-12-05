@@ -1,0 +1,17 @@
+# arm64 Tracee fill-tail continuation
+
+Tracee post-TNNfTY accepted before 0/1, after 0/1; refused before 1/1, after 1/1. Other applications retain their recorded verdicts; application totals remain with the coordinator census.
+
+Candidate a3865c4554 generated successfully (generation.rc 0). bsame reports different executable sections and relocations against candidate 4d5f59583a. Claim returned 1; Spark1 batch-094 loaded the changed B once. vindex add indexed its refusal and released its claim. The checker processed 16,777,217 instructions, reached B18860, and reported stack 416+0 B. The original 4d5f59583a refusal at B16626 after 76,504 processed remains retained.
+
+The new limit position maps through BTF to generated line 45811, a 16-bit native stack store handled by ARM64_SIM_RUN_KNOWN_OP3. limit-source.json retains the adjacent BTF source records. The checker-state growth cause is pending the diagnostic histogram. The generated temporary C path recorded in BTF was removed by generation cleanup; its line text remains in BTF.
+
+This session made zero new production edits or production commits. The retained candidates 4d5f59583a and a3865c4554 are saved by wt.sh drop aframe93 at /workspaces/kprog-raw/worktrees-saved/kprog-aframe93-20261205T175246Z/. Neither candidate landed. The worktree was removed within its TTL. No performance work was started.
+
+One separate diagnostic capture of this exact B is running on Spark1 with agenerr21's rotating state-log method. Its indexed verdict stays unchanged. Only logging arguments differ. Spark driver PID 1714179, guest launcher PID 1714185; /home/yunwei37/kprog-verify/aframe94/{driver.log,guest.log,full-state.log.gz,aframe94-diagnostic-result.tar.gz}. Expected completion about 18:00 UTC on 2026-12-05; this is an estimate. Workspace transfer server PID 56648 on port 19594 and analysis postprocessor PID 56649. Workspace outputs: /workspaces/kprog-raw/aframe94/{aframe94-diagnostic-result.tar.gz,histogram.json,analysis.done,postprocess.log}. No generation job remains.
+
+Verification scripts are the retained aframe93 batch-094 package from a3865c4554; the same packed native-link, verify-b, map shapes, P and B are used for the diagnostic. Spark load identity is retained in /workspaces/kprog-raw/aframe93/tail/result/spark-identity.json. Canonical B digest and index outcome are in index-summary.json; the actual verdict is in load-summary.json and verdict-summary.txt. All logs and verdict records reside on /workspaces or Spark storage.
+
+Exact next step: read analysis.done and histogram.json without waiting. If absent, inspect driver.log and postprocess.log and continue after output exists. Map the highest-visit instructions through the retained B's BTF; use saved source commits and proof object to reconstruct native instruction context if needed. Restore 4d5f59583a and a3865c4554 into a fresh wt.sh aframe95 worktree, then implement only the measured state-growth correction, generate, bsame, claim and load the changed B once. Landing still requires this named request to gain acceptance. Stop the aframe94 transfer server after analysis if the existing postprocessor leaves it running; after Spark upload, remove its uncompressed full-state.log only after confirming full-state.log.gz exists. Preserve the compressed capture.
+
+Blocker to landing: the named B remains refused at the processing limit. This session ends at the no-wait boundary with capture and analysis pending.
