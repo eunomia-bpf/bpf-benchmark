@@ -1,0 +1,94 @@
+{
+  "finished_utc": "2026-12-05T21:36:54.311921+00:00",
+  "captured_instruction_visits": 676042,
+  "distinct_instructions": 10158,
+  "top": [
+    {
+      "B": 21642,
+      "visits": 692,
+      "instruction": "21642: (bf) r1 = r10",
+      "differing": [
+        "R10"
+      ]
+    },
+    {
+      "B": 21643,
+      "visits": 692,
+      "instruction": "21643: (07) r1 += -8",
+      "differing": [
+        "R1"
+      ]
+    },
+    {
+      "B": 21644,
+      "visits": 692,
+      "instruction": "21644: (85) call bpf_iter_num_destroy#69612",
+      "differing": []
+    },
+    {
+      "B": 21645,
+      "visits": 692,
+      "instruction": "21645: (79) r2 = *(u64 *)(r10 -40)",
+      "differing": [
+        "R2",
+        "fp-40"
+      ]
+    },
+    {
+      "B": 21646,
+      "visits": 692,
+      "instruction": "21646: (0f) r2 += r6",
+      "differing": []
+    },
+    {
+      "B": 21647,
+      "visits": 692,
+      "instruction": "21647: (b7) r1 = 0",
+      "differing": []
+    },
+    {
+      "B": 21648,
+      "visits": 692,
+      "instruction": "21648: (73) *(u8 *)(r2 +0) = r1",
+      "differing": [
+        "R2"
+      ]
+    },
+    {
+      "B": 27310,
+      "visits": 555,
+      "instruction": "27310: (79) r1 = *(u64 *)(r10 -112)",
+      "differing": [
+        "R1",
+        "fp-112"
+      ]
+    },
+    {
+      "B": 27311,
+      "visits": 555,
+      "instruction": "27311: (74) w1 >>= 20",
+      "differing": []
+    },
+    {
+      "B": 27312,
+      "visits": 555,
+      "instruction": "27312: (54) w1 &= 15",
+      "differing": []
+    },
+    {
+      "B": 27313,
+      "visits": 555,
+      "instruction": "27313: (16) if w1 == 0xb goto pc+6",
+      "differing": []
+    },
+    {
+      "B": 20964,
+      "visits": 503,
+      "instruction": "20964: (bf) r1 = r10",
+      "differing": [
+        "R10"
+      ]
+    }
+  ],
+  "indexed_verdict_unchanged": true
+}
