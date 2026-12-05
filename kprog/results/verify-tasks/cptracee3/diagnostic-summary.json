@@ -1,0 +1,245 @@
+{
+  "source_commit": "5cc926bd20",
+  "diagnostic_only": true,
+  "indexed_verdict": "refused",
+  "captured_visits": 788946,
+  "distinct_instructions": 498,
+  "join_B": 135115,
+  "join_edges": {
+    "135345": 2419,
+    "135114": 2419,
+    "136148": 2418
+  },
+  "hotspots": [
+    {
+      "B": 135115,
+      "file": "/var/tmp/kprog-worktrees/kprog-cptracee3/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"%0 = *(u16 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 41,
+      "P": null,
+      "visits": 7256,
+      "instruction": "r7 = *(u16 *)(r5 +0)",
+      "varying": [
+        "R1",
+        "R7",
+        "R9",
+        "fp-264",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135116,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R14, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 32006ULL);",
+      "line": 18933,
+      "P": null,
+      "visits": 7256,
+      "instruction": "w7 &= 65535",
+      "varying": [
+        "R1",
+        "R9",
+        "fp-264",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135117,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RAX, X86_RBX, X86_WIDTH_32, X86_WIDTH_16, 0);",
+      "line": 18937,
+      "P": null,
+      "visits": 7256,
+      "instruction": "w7 &= 65535",
+      "varying": [
+        "R1",
+        "R9",
+        "fp-264",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135118,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_BE, 0x444a, 0x44a5, x86_l_44a5);",
+      "line": 18943,
+      "P": null,
+      "visits": 7256,
+      "instruction": "if w7 > 0x7cff goto pc+1",
+      "varying": [
+        "R1",
+        "R9",
+        "fp-264",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135119,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_BE, 0x444a, 0x44a5, x86_l_44a5);",
+      "line": 18943,
+      "P": null,
+      "visits": 7256,
+      "instruction": "goto pc+236",
+      "varying": [
+        "R1",
+        "R9",
+        "fp-264",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135356,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 21474836500ULL);",
+      "line": 19019,
+      "P": null,
+      "visits": 7255,
+      "instruction": "w7 += 5",
+      "varying": [
+        "R9",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135357,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 21474836500ULL);",
+      "line": 19019,
+      "P": null,
+      "visits": 7255,
+      "instruction": "r7 += r6",
+      "varying": [
+        "R9",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135358,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 21474836500ULL);",
+      "line": 19019,
+      "P": null,
+      "visits": 7255,
+      "instruction": "r1 = 20",
+      "varying": [
+        "R9",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135359,
+      "file": "/var/tmp/kprog-worktrees/kprog-cptracee3/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "P": null,
+      "visits": 7255,
+      "instruction": "*(u8 *)(r7 +0) = r1",
+      "varying": [
+        "R9",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135360,
+      "file": "/var/tmp/kprog-worktrees/kprog-cptracee3/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"%0 = *(u16 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 41,
+      "P": null,
+      "visits": 7255,
+      "instruction": "r7 = *(u16 *)(r5 +0)",
+      "varying": [
+        "R9",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135361,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 32006ULL);",
+      "line": 19023,
+      "P": null,
+      "visits": 7255,
+      "instruction": "w7 &= 65535",
+      "varying": [
+        "R9",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "B": 135362,
+      "file": "/var/tmp/kprog-tmp/cptracee3/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-789d0ef12d46f56e57e446c2d7b5f85bea744655a5be96dc056f1f67a110a87c-o8yuufpn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_R14, X86_RAX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32048ULL);",
+      "line": 19027,
+      "P": null,
+      "visits": 7255,
+      "instruction": "r1 = r6",
+      "varying": [
+        "R9",
+        "fp-288",
+        "fp-312",
+        "fp-352",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    }
+  ]
+}
