@@ -20,7 +20,7 @@ theorem body_operands (addresses : Arm64Registers.PointerOrigins) (origins : Ref
     (flags : le.get Arm64Program._flags = some (Arm64Width.argument (Dispatch.flags narrow)))
     (op : le.get Arm64Program._op = some (.Vint (3#32)))
     (immediate : le.get Arm64Program._imm = some (.Vlong imm)) :
-    InternalRun Arm64ProgramEntryLinked.ge 152
+    InternalRun Arm64ProgramEntryLinked.ge 153
       (.State Arm64Nop.handler Arm64Nop.handler.fn_body k e le m)
       (.State Arm64Nop.handler Operands.tail (Operands.tailCont (Dispatch.continuation k)) e
         (Operands.tailTemps (Dispatch.temps le narrow) narrow (Reference.AArch64.sp native) imm) m) := by
