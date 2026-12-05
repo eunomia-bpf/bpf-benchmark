@@ -1,0 +1,41 @@
+{
+  "request": "post-r9Lp3W",
+  "app": "tracee",
+  "source_commit": "8b8645ad9e0bced1373f74108856a9508d14441a",
+  "verify_commit": "8b8645ad9e0bced1373f74108856a9508d14441a",
+  "B": "/workspaces/kprog-raw/atrframe9/gen-final/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.bpf.o",
+  "index_key": "22b2bd5118ed74dc91975b066b75eb68dbde7cba465cd13e334fde5023cccca2",
+  "verdict": "refused",
+  "verdict_log": "/workspaces/kprog-raw/atrframe9/verdicts-final/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W.log.gz",
+  "processed": 1687465,
+  "refusing_B": 4471,
+  "source_map": "proc_info_map",
+  "source_map_value_size": 368,
+  "source_map_offset": 280,
+  "source_bytes_remaining": 88,
+  "iterator_interval": [
+    0,
+    4094
+  ],
+  "largest_read_offset": 4374,
+  "first_outside_offset": 368,
+  "first_outside_cursor": 88,
+  "native_read_PC": "0xf88",
+  "native_bound_PC": "0xf7c",
+  "native_bound": 4095,
+  "generated_line": 12179,
+  "shaping_source": "kprog/verifier_shaping.py:2836",
+  "frames": {
+    "functions": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "section": "raw_tracepoint/trusted",
+        "depth": 472,
+        "rounded": 480
+      }
+    ],
+    "rounded_chain_upper_bound": 480
+  },
+  "new_loads_this_session": 0,
+  "new_generations_this_session": 0
+}

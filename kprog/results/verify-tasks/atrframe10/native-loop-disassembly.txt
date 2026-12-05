@@ -1,0 +1,18 @@
+
+/workspaces/kprog-raw/atrframe9/gen-final/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <sched_process_exec_signal>:
+     f70: b6f80182     	tbz	x2, #0x3f, 0xfa0 <sched_process_exec_signal+0xfa0>
+     f74: b6f80222     	tbz	x2, #0x3f, 0xfb8 <sched_process_exec_signal+0xfb8>
+     f78: aa1f03e9     	mov	x9, xzr
+     f7c: f13ffd3f     	cmp	x9, #0xfff
+     f80: 54000260     	b.eq	0xfcc <sched_process_exec_signal+0xfcc>
+     f84: 91000520     	add	x0, x9, #0x1
+     f88: 3869684a     	ldrb	w10, [x2, x9]
+     f8c: 72001d5f     	tst	w10, #0xff
+     f90: 3829690a     	strb	w10, [x8, x9]
+     f94: aa0003e9     	mov	x9, x0
+     f98: 54ffff21     	b.ne	0xf7c <sched_process_exec_signal+0xf7c>
+     f9c: 14000004     	b	0xfac <sched_process_exec_signal+0xfac>
