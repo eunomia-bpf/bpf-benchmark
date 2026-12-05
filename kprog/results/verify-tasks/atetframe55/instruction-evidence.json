@@ -1,0 +1,38 @@
+{
+  "baseline_commit": "ad0ecd4c136b23cf94110cde25a4bf60fa9a2477",
+  "candidate_commit": "b21ef9a539",
+  "requests": [
+    {
+      "request": "post-JJoagQ",
+      "save_P": "0x42c",
+      "restore_P": "0x450",
+      "return_P": "0x454",
+      "restore_branch_B": 4148,
+      "tag_zero_B": 7154,
+      "first_refusal_B": 13723,
+      "processed": 255151,
+      "predicate_map_offset": 472,
+      "predicate_slot": 475,
+      "predicate_storage": 1091,
+      "physical_frame_bytes": 552,
+      "rounded_chain_bytes": 576
+    },
+    {
+      "request": "post-BZEDvA",
+      "save_P": "0x47c",
+      "restore_P": "0x4a0",
+      "return_P": "0x4a4",
+      "restore_branch_B": 4246,
+      "tag_zero_B": 7246,
+      "first_refusal_B": 13820,
+      "processed": 120874,
+      "predicate_map_offset": 392,
+      "predicate_slot": 479,
+      "predicate_storage": 1069,
+      "physical_frame_bytes": 544,
+      "rounded_chain_bytes": 544
+    }
+  ],
+  "cause": "The restore branch reads its scalar predicate from .bss.kprog_stack. Its scalar fallback assigns the restored return register tag zero. Return predicates use CODE=9 and RETURN=10; the earlier spill provenance seeds only context tag 4 and does not close value dependencies over selecting controls.",
+  "generation_pid": 64641
+}

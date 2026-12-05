@@ -1,0 +1,7 @@
+# arm64 Tetragon return-tag control dependencies
+
+The prior candidate at ad0ecd4c13 retains both refusals: post-JJoagQ at B13723 after 255151 processed instructions and post-BZEDvA at B13820 after 120874. The restore paths select scalar fallbacks after reloading a scalar predicate from map storage, then assign tag zero before the return. `instruction-evidence.json` records the native save, restore and return locations, selected spill components, and physical frame bounds.
+
+The candidate restores ad0ecd4c13, retains CODE=9 and RETURN=10 tag dependencies, and closes those value dependencies over the predicates selecting their definitions. The design basis is specializing the faithful interpreter to P and submitting B to the stock checker. It retains the original values and return dispatch checks. Four direct tag cases and the selecting-predicate differential unit case passed. The external frame stages remain outside production until a named request gains.
+
+Tetragon retained acceptance counts remain 0/2 for the representatives and 0/16 for the frame cohort. Candidate generation runs from b21ef9a539 using this task's gen.py; comparison and first-load verdicts are pending. Earlier verdicts remain attached to their objects and source commits. The result record gives the running process, expected outputs, worktree lifetime and exact continuation commands. Raw evidence is under /workspaces/kprog-raw/atetframe55/.
