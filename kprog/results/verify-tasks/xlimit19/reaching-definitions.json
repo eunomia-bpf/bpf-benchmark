@@ -1,0 +1,282 @@
+{
+  "register_reaching_definitions": {
+    "0x2334 X86_RSI": [
+      {
+        "P": "0x2184",
+        "op": "mov",
+        "args": [
+          "rsi",
+          "QWORD PTR [rsi]"
+        ]
+      },
+      {
+        "P": "0x2189",
+        "op": "xor",
+        "args": [
+          "esi",
+          "esi"
+        ]
+      },
+      {
+        "P": "0x222d",
+        "op": "mov",
+        "args": [
+          "rsi",
+          "QWORD PTR [rcx]"
+        ]
+      },
+      {
+        "P": "0x2232",
+        "op": "xor",
+        "args": [
+          "esi",
+          "esi"
+        ]
+      }
+    ],
+    "0x2334 X86_RDI": [
+      {
+        "P": "0x229d",
+        "op": "mov",
+        "args": [
+          "rdi",
+          "QWORD PTR [rdi]"
+        ]
+      },
+      {
+        "P": "0x22a2",
+        "op": "xor",
+        "args": [
+          "edi",
+          "edi"
+        ]
+      }
+    ],
+    "0x233d X86_RDX": [
+      {
+        "P": "0x16f9",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x16fe",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x1730",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rsp+0x20]"
+        ]
+      },
+      {
+        "P": "0x182d",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x1835",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x1b1c",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x1b21",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x1c6e",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x1c73",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x1dbe",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x1dc3",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x1ee7",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x1eec",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x2010",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x2015",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x2139",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x213e",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x2262",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x2267",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      }
+    ],
+    "0x224c X86_RAX": [
+      {
+        "P": "0x2245",
+        "op": "mov",
+        "args": [
+          "rax",
+          "QWORD PTR [rcx]"
+        ]
+      },
+      {
+        "P": "0x224a",
+        "op": "xor",
+        "args": [
+          "eax",
+          "eax"
+        ]
+      }
+    ]
+  },
+  "compare_only_predecessors": {
+    "0x22b4": [
+      "0x22b0",
+      "0x22b2"
+    ],
+    "0x22b7": [
+      "0x22b4"
+    ],
+    "0x22b9": [
+      "0x22b7"
+    ],
+    "0x22bc": [
+      "0x22b9"
+    ],
+    "0x2334": [
+      "0x22b7",
+      "0x22bc"
+    ],
+    "0x2337": [
+      "0x2334"
+    ],
+    "0x233d": [
+      "0x2337"
+    ]
+  },
+  "saved_frame_cell": {
+    "read": "0x233d [rsp+0x20]",
+    "direct_store": {
+      "P": "0x224c",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x20]",
+        "rax"
+      ]
+    },
+    "store_value_definitions": [
+      {
+        "P": "0x2245",
+        "op": "mov",
+        "args": [
+          "rax",
+          "QWORD PTR [rcx]"
+        ]
+      },
+      {
+        "P": "0x224a",
+        "op": "xor",
+        "args": [
+          "eax",
+          "eax"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+4a1c53185c94683f0c11de04821e259fc80cffc8	Reuse unchanged native register equality across comparison paths
+e1fc8ec6174b480eaf4692f4ffeea82fa9f4c018	Separate disjoint scalar spill widths before frame packing
+32751a306c92db607e63e8b6c97f47946e1af2b2	Discard unread private frame stores before lifetime coloring
+40818f5ab3c2101b3216ed2ca95542630db1d9c1	Keep the numeric byte copy as a shared native-semantic helper
+cec15ffa9361f16657d15cdf46ed55c73b7e1bde	Form iterator copy results only on native exit edges
+01414891f7ad3840e623c02868b7f79a6fa69f0a	Use the native copy extent as the numeric iterator endpoint
+bd37a619bbcac950cc2bef78fd127d40037f84b6	Keep numeric copy positions in their native interval
+bd907c8d4aef0dfcf96b081fe227d8f69b19be83	Form native byte-copy results only on exit edges
+517ff6a0c7c4fcfed53c8f96776adf7ae60cf2c7	Keep private copy tags in scalar operands
+8975ef3f4c6554bfea7e68de6c0ccdca35150990	Reuse disjoint private frame cells around scalar packing
+7f54ef8aed2eaba440cca9ba741eee118b0aa244	Materialize independent saved tags at fused-copy boundaries
+b4e52d443d747190cdf66d0bbc847085708818cc	Close the independent saved-value initializer macro
+4991a66bf3ef68250824e98bf2f89b9fda67a9a9	Preserve saved-cell volatility in independent tag bindings
+4a489d0d8e0ec69061dbc2beadd49843eefab6bf	Bind independent saved tags through inline interpreter calls
+14ac497ac4e1f181949e88040572338db1df0d78	Keep saved x86 cell tags independent at native joins
