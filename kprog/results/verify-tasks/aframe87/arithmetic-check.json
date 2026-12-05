@@ -1,0 +1,10 @@
+{
+  "checked_lengths": 4096,
+  "range": [
+    0,
+    4095
+  ],
+  "old": "length >= 8 ? ((length >> 3) - 1) * 8 : 0",
+  "new": "words=length >> 3; length >= 8 ? (words - 1) * 8 : 0",
+  "equal": true
+}
