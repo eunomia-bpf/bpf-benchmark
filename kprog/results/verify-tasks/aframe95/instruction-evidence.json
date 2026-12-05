@@ -22,5 +22,14 @@
   "correction": "B16818 compares the decreasing source index at the native reverse-copy back edge; the nearest BTF record at B16813 names the later X21 stack store. X21 is not the enumerated R1 quantity.",
   "candidate": "62b5c19c58",
   "formula": "W11=(entry_W11-iterator) modulo 2^32; X12=iterator; native memory operations, early branches, and final CMP retained",
-  "recorded_utc": "2026-12-05T18:12:23.681271+00:00"
+  "recorded_utc": "2026-12-05T18:12:23.681271+00:00",
+  "new_verdict": {
+    "source": "62b5c19c58",
+    "verdict": "refused",
+    "processed": 16777217,
+    "reached_B": 25450,
+    "stack_bytes": 448,
+    "nearest_source_B": 25447,
+    "nearest_source": "native X9 stack store at SP+112; B25450 AND retains packed tag bits"
+  }
 }
