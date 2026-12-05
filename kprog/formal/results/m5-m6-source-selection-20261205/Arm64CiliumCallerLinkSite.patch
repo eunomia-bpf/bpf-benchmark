@@ -1,0 +1,13 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean
+index 1d1a18e5b3..48a33af66c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean
+@@ -16,7 +16,7 @@ noncomputable def site : CC.Stmt := ((CC.findLabel label procedure.fn_body .Ksto
+ noncomputable def writer : CC.Stmt := by
+   run_tac do
+     let info ← Lean.getConstInfo
+-      ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9257
++      ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9504
+     let mut pending := #[info.value!]
+     let mut found : Option Lean.Expr := none
+     while !pending.isEmpty do

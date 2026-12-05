@@ -1,0 +1,12 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean
+index 68dfcf00f2..7b9bdf21a5 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerSubOldCf.lean
+@@ -43,7 +43,7 @@ noncomputable def byteLoad : CC.Stmt := by
+ 
+ noncomputable def byteExpr : CC.Expr := .Ederef (.Etempvar pointerTemp (CC.tptr CC.tuchar)) CC.tuchar
+ 
+-noncomputable def byteTemp : CC.Ident := X86_program_profile_bpf._t'258
++noncomputable def byteTemp : CC.Ident := X86_program_profile_bpf._t'256
+ 
+ noncomputable def castExpr : CC.Expr := .Ecast (.Etempvar byteTemp CC.tuchar) CC.tuchar
