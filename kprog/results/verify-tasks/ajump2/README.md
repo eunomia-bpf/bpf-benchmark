@@ -1,0 +1,15 @@
+# Nested arm64 byte-copy interval lowering
+
+Snapshot 2026-12-05T11:54:58.997039+00:00. Candidate 3fbe795c09554fafc72df053ae6f321824a14d81 contains +46/-2 production lines in verifier_shaping.py and generate_micro_sim_proofs.py and two freeze-open rows. It remains in /var/tmp/kprog-worktrees/kprog-ajump2 pending stock-checker verdicts. Base fc2c8ec302.
+
+The variable copy pattern proves a zero-based unit stride. The source layout interval bounds the pre-subtraction W register by 4095. A straight-line nonzero fallthrough dominates the subtraction, with every intervening external entry, source write, indexed writeback and call stopping that proof. The resulting count is 0..4094. Its equivalent masked representation retains the interval through lowering. The existing standard numeric iterator represents the copy directly, including its equality exit before a read and zero-byte exit after the store. Ordinary instruction lowering remains when the proof does not apply. The scalar helper layout is unchanged.
+
+Both named requests generated successfully at the candidate (post-djjiwy 71.5 s, post-zxoS6w 66.1 s). Each differs from its retained aplimit2/fill B under bsame.py. Both have first-load reservations in the shared verdict index. Verification-tool commit at launch: 100e6a421f09e88babf1a5f012c21e01ca263b39; source commit: 3fbe795c09554fafc72df053ae6f321824a14d81. One arm64 TCG guest runs two per-program stock-checker loads outside the generation memory limit.
+
+Validation: Python compilation and git diff --check passed. audit.log confirms the numeric region for both actual native programs and rejection of that representation after an external entry is introduced between the guard and subtraction. semantic-bpf.log and semantic-host.log each record 16,380 matching cases over all counts 0..4094 with four zero-byte positions per count. The exact generated region is checked against an independent scalar reference for exit, registers, NZCV, destination bytes and the memory-access trace with flags at each access. This scalar check does not establish all memory-tag behaviours; the per-program stock-checker loads are pending.
+
+Named Tracee requests retain accepted 0/2 and refused 2/2 at the recorded baseline. The inherited thirteen-request Tracee cohort retains accepted 8/13 and refused 5/13. New candidate verdicts are pending for both named requests; no new application acceptance count is claimed. Other applications have no generation or load in this task.
+
+Raw records, source patch, generated objects, context files, claims, audit/semantic sources and logs: /workspaces/kprog-raw/ajump2/. Prior verdicts and instruction evidence: ../ajump1/instruction-evidence.json and /workspaces/kprog-raw/aplimit2/fill/results/.
+
+Background load supervisor PID 807152; guest PID 807156. Expected completion estimate: 2026-12-05T12:09:58.997039+00:00. The supervisor writes verdicts/*.json and *.log.gz, adds each actual verdict to vindex.py, writes records.json and load.done. It has no automatic landing. Claims belong to ajump2; a second claim does not permit another load.
