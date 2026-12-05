@@ -1,0 +1,13 @@
+# Continuation
+
+Continue the existing /var/tmp/kprog-worktrees/kprog-arange51 worktree at eeefa4b6429fe322b61983ad986e9c5dd23690dc. Skip wt.sh new; its eventual land/drop task name is arange51. The parent candidate is 3c3bb3e77072c486ef38cb2d19973170a67953fe. Neither candidate is landed.
+
+Generation launcher PID 963172 started about 2026-12-05 14:49 UTC. Based on the prior 243-second generation, expected finish is about 14:53-14:54 UTC. It runs two processes under generation-only 6 GiB limits on CPUs 8-19. Outputs: /workspaces/kprog-raw/arange53/gen/<request>/gen.json, generation.log and generation-exit.txt. Scratch is /var/tmp/kprog-tmp/arange53. No new-candidate claim or load is running. The two original claims ended with indexed refusals; transfer servers are stopped, and the diagnostic archive is collected and analyzed.
+
+Exact next step: read generation-exit.txt and both gen.json records; then run python3 /workspaces/kprog-raw/arange53/compare.py. It compares each B with its latest retained B using bsame.py, checks rounded frames and prepares contexts. Stop before loading for same B or an indexed retained verdict. For changed unindexed B, run package.py once; only claim exit 1 is packaged. Exit 0 and 3 receive no load.
+
+If new claims exist, start /workspaces/kprog-raw/arange53/load-server.py with setsid nohup, recording its PID (port 19453, Workspace IP 10.42.1.18). Use Windows OpenSSH to Spark 1 to download http://10.42.1.18:19453/load.py into /home/yunwei37/kprog-verify/arange53/load.py and launch python3 load.py 1 in the background. This fresh arange53-000 phase has a 16 GiB guest and new output directory; it does not share the generation limit. collect.py checks archive/kernel/loader identities and indexes verdicts. Summarize logs with coordinator/tools/vlog.py; stop the transfer server when results are collected.
+
+If representatives gain, land with wt.sh land arange51, then generate and compare/load the nineteen other still-refused requests in the original arange cohort. Otherwise continue from the first refusal, preserving all earlier verdicts. The current measured site and exact source mapping are in instruction-evidence.json; the small fix is kprog/arm64/arm64_sim_local_bpf.h, ARM64_SIM_L_MEMORY_TAG_TRANSFER. The source-bound chain is in kprog/verifier_shaping.py, arm64_copy_region_plan. Read README.md and evidence.json for source identities, counts and raw log paths.
+
+Counts accepted/refused remain Tetragon 0/15 and Tracee 0/6. Pending: both eeefa4b642 verdicts, acceptance, landing and the remaining nineteen. The running generation is the next dependency; this session ends without waiting for it.

@@ -1,0 +1,54 @@
+{
+  "candidate_source": "3c3bb3e77072c486ef38cb2d19973170a67953fe",
+  "verification_source": "3c3bb3e77072c486ef38cb2d19973170a67953fe",
+  "requests": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "B": "/workspaces/kprog-raw/arange51/gen2/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "previous": {
+        "B": "/workspaces/kprog-raw/arange50/packed-gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+        "verdict": "refused",
+        "task": "arange50"
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "context": "/workspaces/kprog-raw/arange51/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/arange51/results/arange51-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+      "processed": 16777217,
+      "last_instruction": 13208,
+      "stack_depth": "416+0",
+      "index_key": "175780367198a0c6b984b9b424a571ec97c877840367e60c77127bd75fe0767d"
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "B": "/workspaces/kprog-raw/arange51/gen2/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "previous": {
+        "B": "/workspaces/kprog-raw/arange50/packed-gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+        "verdict": "refused",
+        "task": "arange50"
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "context": "/workspaces/kprog-raw/arange51/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/arange51/results/arange51-001/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+      "processed": 16777217,
+      "last_instruction": 13208,
+      "stack_depth": "416+0",
+      "index_key": "dceb71033c698d882fe075301ebcbf62732e569fcdece48ebda2778f51dfe6d9"
+    }
+  ],
+  "counts": {
+    "tetragon": {
+      "accepted_before": 0,
+      "refused_before": 15,
+      "accepted_after": 0,
+      "refused_after": 15
+    },
+    "tracee": {
+      "accepted_before": 0,
+      "refused_before": 6,
+      "accepted_after": 0,
+      "refused_after": 6
+    }
+  }
+}
