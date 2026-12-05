@@ -1,0 +1,35 @@
+{
+  "link_register_native_operations": [
+    "/* 0x8: stp x30, x28, [sp, #320] */",
+    "/* 0x3ac8: ldp x30, x28, [sp, #320] */"
+  ],
+  "return_sequence": [
+    "/* 0x3a90: mov w9, #0x7d00 */",
+    "/* 0x3a94: mov x0, x23 */",
+    "/* 0x3a98: ldr x1, [x1] */",
+    "/* 0x3a9c: mov w2, #0xffffffff */",
+    "/* 0x3aa0: mov x3, x20 */",
+    "/* 0x3aa4: cmp w8, w9 */",
+    "/* 0x3aa8: csel w8, w8, w9, cc */",
+    "/* 0x3aac: add w4, w8, #0x89 */",
+    "/* 0x3ab0: bl 0 <bpf_perf_event_output> */",
+    "/* 0x3ab4: ldp x20, x19, [sp, #384] */",
+    "/* 0x3ab8: ldr x29, [sp, #304] */",
+    "/* 0x3abc: ldp x22, x21, [sp, #368] */",
+    "/* 0x3ac0: ldp x24, x23, [sp, #352] */",
+    "/* 0x3ac4: ldp x27, x25, [sp, #336] */",
+    "/* 0x3ac8: ldp x30, x28, [sp, #320] */",
+    "/* 0x3acc: add sp, sp, #0x190 */",
+    "/* 0x3ad0: ret */",
+    "/* 0x3ad4: add x10, x20, #0x89 */",
+    "/* 0x3ad8: add x9, x0, #0x4 */",
+    "/* 0x3adc: add x8, x11, x10 */",
+    "/* 0x3ae0: ldur w12, [x8, #1] */",
+    "/* 0x3ae4: cmp w12, #0x100; 0x3ae8: b.ls 3b0c <vfs_writev_magic_return+0x3b0c> */",
+    "/* 0x3aec: add w8, w11, w12 */",
+    "/* 0x3af0: sub w8, w8, #0xfb */",
+    "/* 0x3af4: and w11, w8, #0xffff */",
+    "/* 0x3af8: mov w8, #0x7c00 */",
+    "/* 0x3afc: cmp w11, w8; 0x3b00: b.hi 34a0 <vfs_writev_magic_return+0x34a0> */"
+  ]
+}
