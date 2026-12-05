@@ -1,0 +1,124 @@
+{
+  "diagnostic_source_commit": "8d942ae052",
+  "candidate_commit": "41f1244b9f",
+  "hotspot": {
+    "B": 64851,
+    "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+    "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+    "line": 7184,
+    "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */"
+  },
+  "instructions": [
+    {
+      "B": 64851,
+      "opcode": "18",
+      "dst": 3,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 64852,
+      "opcode": "00",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 64853,
+      "opcode": "07",
+      "dst": 3,
+      "src": 0,
+      "offset": 0,
+      "immediate": 280
+    },
+    {
+      "B": 64854,
+      "opcode": "bf",
+      "dst": 1,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 64855,
+      "opcode": "b7",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": -216
+    },
+    {
+      "B": 64856,
+      "opcode": "0f",
+      "dst": 1,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 64857,
+      "opcode": "61",
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 64858,
+      "opcode": "79",
+      "dst": 1,
+      "src": 10,
+      "offset": -24,
+      "immediate": 0
+    },
+    {
+      "B": 64859,
+      "opcode": "57",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 15
+    },
+    {
+      "B": 64860,
+      "opcode": "15",
+      "dst": 1,
+      "src": 0,
+      "offset": 1,
+      "immediate": 0
+    },
+    {
+      "B": 64861,
+      "opcode": "79",
+      "dst": 1,
+      "src": 10,
+      "offset": -24,
+      "immediate": 0
+    },
+    {
+      "B": 64862,
+      "opcode": "bc",
+      "dst": 2,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "measured_state_components": [
+    "native filter offset interval",
+    "condition buffer initial values",
+    "packed scalar metadata"
+  ],
+  "encoding_defect": {
+    "old_u32_tag": 20,
+    "stored_bits": 4,
+    "decoded_tag": 4,
+    "decoded_meaning": "stack pointer",
+    "new_u32_tag": 12
+  },
+  "causal_limit": "The tag round-trip defect is reproduced independently. This capture does not establish that it causes the processing limit.",
+  "old_B_sha256": "65962f92326bc30ac28548ea570a502624236410c2c3ec2aaff92727b5bcab71",
+  "new_B_sha256": "05d146709459e52e1ab58e03a784560a0fb7fcb739c999cfbd045a0139c86c0a"
+}

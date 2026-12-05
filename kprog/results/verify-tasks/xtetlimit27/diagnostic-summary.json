@@ -1,0 +1,170 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-13aOPX",
+  "source_commit": "8d942ae0520f6917882f568a76c5901d0c5c81f5",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 682181,
+  "distinct_instructions": 529,
+  "hotspots": [
+    {
+      "B": 64851,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64851: (18) r3 = 0xffff8c0546e62130",
+      "differing_registers_or_slots": [
+        "R0",
+        "R1",
+        "R2",
+        "R4",
+        "R6",
+        "R8",
+        "R9",
+        "fp-24",
+        "fp-112",
+        "fp-120",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-368",
+        "fp-376",
+        "fp-392",
+        "fp-400",
+        "fp-496",
+        "R3"
+      ]
+    },
+    {
+      "B": 64853,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64853: (07) r3 += 280",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 64854,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64854: (bf) r1 = r3",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 64855,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64855: (b7) r2 = -216",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 64856,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64856: (0f) r1 += r2",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 64857,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64857: (61) r2 = *(u32 *)(r1 +0)",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 64858,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64858: (79) r1 = *(u64 *)(r10 -24)",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 64859,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 7184,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 4074,
+      "instruction": "64859: (57) r1 &= 15",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 62003,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_R8, X86_RSI, X86_WIDTH_32, 0, 0);",
+      "line": 7029,
+      "P": "/* 0x22a5: mov    r8d,esi */",
+      "visits": 3103,
+      "instruction": "62003: (bc) w1 = w1",
+      "differing_registers_or_slots": [
+        "R0",
+        "R1",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R8",
+        "R9",
+        "fp-24",
+        "fp-120",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-368",
+        "fp-376",
+        "fp-392",
+        "fp-400",
+        "fp-496"
+      ]
+    },
+    {
+      "B": 62004,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R8, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+      "line": 7032,
+      "P": "/* 0x22a8: xor    r8d,edx */",
+      "visits": 3103,
+      "instruction": "62004: (ac) w1 ^= w3",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 62005,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R8, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+      "line": 7032,
+      "P": "/* 0x22a8: xor    r8d,edx */",
+      "visits": 3103,
+      "instruction": "62005: (bc) w1 = w1",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 62006,
+      "file": "/var/tmp/kprog-tmp/xtetlimit24/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-fd3e4fc0e139294d509d444b32b4e3d2b570df4d57ebe42cb170b9b5b4ce8913-3lvz6j62/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_RSI, X86_REG_NONE, X86_WIDTH_8, X86_CC_E, 0);",
+      "line": 7038,
+      "P": "/* 0x22ad: sete   sil */",
+      "visits": 3103,
+      "instruction": "62006: (57) r2 &= 1",
+      "differing_registers_or_slots": []
+    }
+  ]
+}
