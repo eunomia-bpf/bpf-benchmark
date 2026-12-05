@@ -1,0 +1,123 @@
+[
+  {
+    "request": "post-MtIuQx",
+    "cell": "%496",
+    "source": "/var/tmp/kprog-tmp/xframe57/post-MtIuQx/trusted_x86.bpf.packed.mir",
+    "experiment": "post-MtIuQx",
+    "accesses_normalized": 452,
+    "commands": [
+      [
+        "opt-18",
+        "-passes=mem2reg",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx/one.ll",
+        "-o",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx/one.bc"
+      ],
+      [
+        "llc-18",
+        "-O1",
+        "-march=bpf",
+        "-mcpu=v4",
+        "-bpf-stack-size=4096",
+        "-stop-before=prologepilog",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx/one.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx/one.before.mir"
+      ],
+      [
+        "python3",
+        "/var/tmp/kprog-worktrees/kprog-xframe58/kprog/verifier_shaping.py",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx/one.before.mir",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx/one.packed.mir"
+      ],
+      [
+        "llc-18",
+        "-O1",
+        "-march=bpf",
+        "-mcpu=v4",
+        "-bpf-stack-size=4096",
+        "-start-before=prologepilog",
+        "-filetype=obj",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx/one.packed.mir",
+        "-o",
+        "/workspaces/kprog-raw/xframe58/post-MtIuQx/trusted_x86.bpf.o"
+      ]
+    ],
+    "functions": [
+      {
+        "section": "kprobe/trusted",
+        "frame": 640,
+        "rounded": 640
+      }
+    ],
+    "local_calls": 153,
+    "status": "complete",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0,
+    "seconds": 65.87
+  },
+  {
+    "experiment": "post-6yvtCV",
+    "status": "running",
+    "launcher_pid": 903093,
+    "process_pid": 903095,
+    "expected_finish_utc": "2026-12-05T13:50:00Z"
+  },
+  {
+    "request": "post-MtIuQx",
+    "cell": "%496",
+    "source": "/var/tmp/kprog-tmp/xframe57/post-MtIuQx/trusted_x86.bpf.packed.mir",
+    "experiment": "post-MtIuQx-pair",
+    "accesses_normalized": 452,
+    "commands": [
+      [
+        "opt-18",
+        "-passes=sroa,mem2reg",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx-pair/one.ll",
+        "-o",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx-pair/one.bc"
+      ],
+      [
+        "llc-18",
+        "-O1",
+        "-march=bpf",
+        "-mcpu=v4",
+        "-bpf-stack-size=4096",
+        "-stop-before=prologepilog",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx-pair/one.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx-pair/one.before.mir"
+      ],
+      [
+        "python3",
+        "/var/tmp/kprog-worktrees/kprog-xframe58/kprog/verifier_shaping.py",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx-pair/one.before.mir",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx-pair/one.packed.mir"
+      ],
+      [
+        "llc-18",
+        "-O1",
+        "-march=bpf",
+        "-mcpu=v4",
+        "-bpf-stack-size=4096",
+        "-start-before=prologepilog",
+        "-filetype=obj",
+        "/var/tmp/kprog-tmp/xframe58/post-MtIuQx-pair/one.packed.mir",
+        "-o",
+        "/workspaces/kprog-raw/xframe58/post-MtIuQx-pair/trusted_x86.bpf.o"
+      ]
+    ],
+    "functions": [
+      {
+        "section": "kprobe/trusted",
+        "frame": 640,
+        "rounded": 640
+      }
+    ],
+    "local_calls": 153,
+    "status": "complete",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0,
+    "seconds": 81.73
+  }
+]
