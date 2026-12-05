@@ -1,0 +1,5 @@
+Migrate the stack action proof to the exported memset handler
+
+Extract the real width/action selection from the exported Clight statement
+and use its current temporaries for all sixteen stack offsets.
+The 14-step execution proof builds with the original width/index premises.

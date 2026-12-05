@@ -1,0 +1,57 @@
+[
+  {
+    "commit": "7cba36a2869655b0564d6475e2f4b436e8640177",
+    "subject": "Migrate the stack action proof to the exported memset handler",
+    "numstat": "16\t6\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean"
+  },
+  {
+    "commit": "73241628c8224b6854ced71b6c62fb96100fa6d3",
+    "subject": "Migrate the memset pointer route to the exported readback statement",
+    "numstat": "37\t40\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean"
+  },
+  {
+    "commit": "fb6ec084a06c1c9c7a9cf71eb98ed1fdb69ea1d6",
+    "subject": "Propagate the current ABI environment through memset loss setup",
+    "numstat": "10\t6\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetLossSetup.lean"
+  },
+  {
+    "commit": "77167ff969463362a9776bf01b64c7a42dc6aa44",
+    "subject": "Connect memset store preparation to the exported stack action",
+    "numstat": "7\t7\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStoreRoute.lean"
+  },
+  {
+    "commit": "12ac38aa54b6782859a3aa6bccfc2e9b13ea6141",
+    "subject": "Migrate the post-store loop proof to the exported memset statements",
+    "numstat": "23\t15\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStoreBackedge.lean"
+  },
+  {
+    "commit": "21d2b52380e59126d1c801356e4ab5a0972cc325",
+    "subject": "Follow the exported SP temporaries in the stack-base backedge proof",
+    "numstat": "6\t6\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackBaseBackedge.lean"
+  },
+  {
+    "commit": "aede4121f30f7914dcd8ee8e860696dd784d9c0d",
+    "subject": "Compose the current exported memset byte-iteration entry",
+    "numstat": "7\t8\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetIterationEntry.lean"
+  },
+  {
+    "commit": "69ca17cea949d5e878780b0102a5e3103169ac3d",
+    "subject": "Propagate the exported memset input count to the write-loop entry",
+    "numstat": "1\t1\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetWriteLoop.lean"
+  },
+  {
+    "commit": "007059322a63972ffa96c74ddfff9fcf4e4f13e9",
+    "subject": "Follow current helper returns in the memset tag-transfer proof",
+    "numstat": "21\t21\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetTagTransfer.lean"
+  },
+  {
+    "commit": "1e4ab72a2d982aaf318c02d31442587f5c09f645",
+    "subject": "Follow the exported memset tag-transfer selector temporary",
+    "numstat": "8\t8\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetTagTransferLoop.lean"
+  },
+  {
+    "commit": "9cd45f5b1be0bf1a1fb98084764cb49fd72ab776",
+    "subject": "Migrate the memset tag-transfer store temporaries",
+    "numstat": "30\t30\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetTagTransferStore.lean"
+  }
+]

@@ -1,0 +1,5 @@
+Migrate the memset pointer route to the exported readback statement
+
+Extract the actual four-assignment readback from the ordinary pointer path
+and follow its current temporaries, preserving the Storage/R0 premises.
+Compose the current 311-step stack route with the 30-step pointer route.
