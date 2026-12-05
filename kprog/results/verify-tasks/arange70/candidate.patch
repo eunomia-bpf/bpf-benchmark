@@ -1,0 +1,36 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 2d5d766b2b..154445e75b 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -320,3 +320,4 @@ kprog/verifier_range_shaping.h	2026-12-06	/workspaces/kprog-raw/arange64/instruc
+ kprog/arm64/micro-prog/generate_micro_sim_proofs.py	2026-12-06	/workspaces/kprog-raw/arange64/instruction-evidence.json: B12533-B12537 4105 visits and saved-base slot 38 tag identity	arange64
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	/workspaces/kprog-raw/arange65/frame-evidence.json: both representatives frame 616 bytes with inline copy loop	arange65
+ kprog/verifier_range_shaping.h	2026-12-06	/workspaces/kprog-raw/arange65/candidate-comparison.json: both representatives rounded chain 672 bytes; pack tags while retaining slot 38 isolation	arange66
++kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/arange70/instruction-evidence.json: both representatives reach B178031 at 65537 jumps; exact remaining-count copy tail	arange70
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 43a15ae5f4..ef52d1e943 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -5358,15 +5358,17 @@ def emit_copy_region(base, exit_label):
+       'ARM64_SIM_L_SET_SUB_FLAGS((__u64)__a64_copy_offset + 8ULL, __a64_copy_length, ARM64_WIDTH_64);',
+       '}',
+       '} else { ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, 0U, ARM64_WIDTH_32); }']
++    # The remaining tail length carries the exact source position through each
++    # transfer while its interval shrinks from 0..7 to 0..3 and then 0..1.
++    out.append('__u32 __a64_copy_remaining = __a64_copy_length & 7U;')
+     for size,reg in [(4,'ARM64_X10'),(2,'ARM64_X10'),(1,'ARM64_X8')]:
+         width=f'ARM64_WIDTH_{size*8}'
+-        out += [f'if (__a64_copy_length & {size}U) {{',
+-          f'__u64 __a64_copy_tail = (~__a64_copy_length) & {size*2-1}U;',
+-          'ARM64_SIM_L_ADDRESS_OPACITY(__a64_copy_tail);',
+-          f'__a64_copy_tail += {4096-(size*2-1)}ULL;',
++        out += [f'if (__a64_copy_remaining >= {size}U) {{',
++          '__u32 __a64_copy_tail = 4096U - __a64_copy_remaining;',
+           f'__u64 __a64_copy_value = ARM64_SIM_L_LOAD_ADDR(__a64_copy_base + __a64_copy_tail, {width});',
+           f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, __a64_copy_value, ARM64_WIDTH_32);',
+-          f'ARM64_SIM_L_STORE_ADDR(__a64_copy_dst + (__a64_copy_length & {4096-size*2}U), {width}, __a64_copy_value);']
++          f'ARM64_SIM_L_STORE_ADDR(__a64_copy_dst + ((__a64_copy_length - __a64_copy_remaining) & {4096-size*2}U), {width}, __a64_copy_value);',
++          f'__a64_copy_remaining -= {size}U;']
+         if size>1:
+             op='| 4U' if size==4 else '+ 2U'
+             out += [f'ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)ARM64_SIM_L_READ_REG(ARM64_X9) {op}, ARM64_WIDTH_32);',
