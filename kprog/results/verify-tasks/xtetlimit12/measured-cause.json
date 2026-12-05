@@ -1,0 +1,100 @@
+{
+  "request": "post-13aOPX",
+  "app": "tetragon",
+  "retained_source_commit": "f6e83cc27aad56af119afc95aa21b10b79de53ca",
+  "retained_log": "/workspaces/kprog-raw/xtetlimit10/load/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "retained_verdict": "refused",
+  "refusing_B": 48221,
+  "processed": 15838065,
+  "source_pointer": {
+    "P": "0x16bc",
+    "expression": "r15 + 16",
+    "store_P": "0x16c0",
+    "stack_offset": 216,
+    "observed_representative": "map_value(process_call_heap, offset=24352)",
+    "observed_tag": 6
+  },
+  "loop": {
+    "clamp_P": "0x16b5",
+    "bound_P": "0x16d5",
+    "initial_index_P": "0x16dd",
+    "store_P": "0x1d30",
+    "stride": 4,
+    "exit_P": "0x1d3b",
+    "native_bound_values": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "native_store_offsets": [
+      64,
+      68,
+      72,
+      76
+    ],
+    "comparison_B": 40673,
+    "comparison_visits": 39,
+    "sample_visits": [
+      {
+        "log_line": 4811,
+        "index": "4",
+        "bound": "scalar(id=231,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=12,var_off=(0x0; 0xc))"
+      },
+      {
+        "log_line": 5550,
+        "index": "8",
+        "bound": "scalar(id=1645913,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=12,var_off=(0x0; 0xc))"
+      },
+      {
+        "log_line": 6291,
+        "index": "12",
+        "bound": "scalar(id=1645946,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=12,var_off=(0x0; 0xc))"
+      },
+      {
+        "log_line": 7032,
+        "index": "16",
+        "bound": "8"
+      },
+      {
+        "log_line": 32056,
+        "index": "152",
+        "bound": "8"
+      },
+      {
+        "log_line": 32794,
+        "index": "156",
+        "bound": "8"
+      }
+    ]
+  },
+  "tag_erasure": {
+    "B": 49928,
+    "P": "0x1d30",
+    "saved_slot": 27,
+    "analyzed_index": 152,
+    "word_before": "0x9999600000000000",
+    "word_after": "0x9999000000000000"
+  },
+  "candidate": {
+    "source_commit": "6f3e980db25df5c4f0a711ddba4df5e1defb55a9",
+    "verification_commit": "6f3e980db25df5c4f0a711ddba4df5e1defb55a9",
+    "started_utc": "2026-12-05T18:38:01.123643+00:00"
+  },
+  "validation": {
+    "equality_cases": 465536,
+    "widths": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "bpf_unit_ordered_comparisons": true
+  },
+  "counts": {
+    "before_accepted": 0,
+    "before_refused": 14,
+    "after_accepted": 0,
+    "after_refused": 14
+  }
+}
