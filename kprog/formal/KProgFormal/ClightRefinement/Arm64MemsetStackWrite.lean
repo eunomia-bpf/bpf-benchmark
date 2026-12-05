@@ -15,9 +15,9 @@ open Arm64MemsetSource (handler)
 private def tagTemps (le : CC.TempEnv) (i : Fin 160) (tags : CC.Block) (word : BitVec 64) : CC.TempEnv :=
   ((((((le.set Arm64Program.___ti__1 (.Vlong (BitVec.ofNat 64 i.val >>> 3))).set
     Arm64Program.___ts__1 (.Vint ((((BitVec.ofNat 64 i.val >>> 3) &&& (7#64)) * (8#64)).setWidth 32))).set
-    Arm64Program._t'139 (.Vptr tags 0)).set
+    Arm64Program._t'138 (.Vptr tags 0)).set
     Arm64Program.___tp__1 (.Vptr tags ((BitVec.ofNat 64 i.val >>> 3) &&& ~~~(7#64)))).set
-    Arm64Program._t'36 (.Vlong word)).set Arm64Program.___tv__1 (.Vlong word))
+    Arm64Program._t'34 (.Vlong word)).set Arm64Program.___tv__1 (.Vlong word))
 
 private theorem tagTemps_source (le : CC.TempEnv) (i : Fin 160) (tags : CC.Block) (word : BitVec 64) :
     Arm64MemsetTagWrite.temps (Arm64MemsetTagSource.preparedTemps le i tags) word = tagTemps le i tags word := rfl
@@ -26,7 +26,7 @@ private def laneTemps (le : CC.TempEnv) (value : BitVec 8) (stack : CC.Block) : 
   (((((le.set Arm64Program.___kprog_a64_bl_lane (.Vlong 0)).set
     Arm64Program.___kprog_a64_bl_value (.Vlong (value.setWidth 64))).set
     Arm64Program.___kprog_a64_bl_shift (.Vlong 0)).set
-    Arm64Program.___kprog_a64_bl_shift (.Vlong 0)).set Arm64Program._t'137 (.Vptr stack 0))
+    Arm64Program.___kprog_a64_bl_shift (.Vlong 0)).set Arm64Program._t'136 (.Vptr stack 0))
 
 private theorem laneTemps_source (le : CC.TempEnv) (value : BitVec 8) (stack : CC.Block) :
     Arm64MemsetByteWrite.temps (Arm64MemsetByteLane.temps le value) stack = laneTemps le value stack := rfl
