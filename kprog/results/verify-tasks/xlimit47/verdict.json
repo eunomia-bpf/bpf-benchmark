@@ -1,0 +1,57 @@
+{
+  "task": "xlimit45",
+  "post": "post-g3rXmG",
+  "started": "2026-12-05T18:13:13.074376+00:00",
+  "phase": "complete",
+  "source_commit": "c8719de5cb08507cac321ce29833dd8c5f6f0b08",
+  "frames": {
+    "frames": [
+      {
+        "name": "x86_sim_bpf_copy_scalar8_iter",
+        "section": ".text",
+        "frame": 16,
+        "rounded": 32,
+        "calls": 3
+      },
+      {
+        "name": "trusted_x86_x86_sim_xdp",
+        "section": "kprobe/trusted",
+        "frame": 480,
+        "rounded": 480,
+        "calls": 113
+      }
+    ],
+    "rounded_chain": 512
+  },
+  "object": "/workspaces/kprog-raw/xlimit45/captured/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+  "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+  "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "guest_rc": 0,
+  "loader": {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-g3rXmG",
+    "app": "tracee",
+    "entry": "trace_exec_binprm",
+    "rc": 0,
+    "status": "accepted"
+  },
+  "status": "accepted",
+  "log": "/workspaces/kprog-raw/xlimit45/captured/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+  "add_rc": 0,
+  "receipt_task": "xlimit47",
+  "landed_commit": "dc630de674d699cec1ed04c6ba620829d17ae96a",
+  "processed_instructions": 6915302,
+  "named_cohort": {
+    "app": "tracee",
+    "before": {
+      "accepted": 0,
+      "refused": 1
+    },
+    "after": {
+      "accepted": 1,
+      "refused": 0
+    }
+  },
+  "new_generations_this_session": 0,
+  "new_loads_this_session": 0
+}
