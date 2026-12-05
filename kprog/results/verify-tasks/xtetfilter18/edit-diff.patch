@@ -1,0 +1,32 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 881a28641f..400109caec 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -289,3 +289,4 @@ kprog/arm64/arm64_sim_local_bpf.h	2026-12-05	Authorized copyhelper41 temporary l
+ kprog/verifier_shaping.py	2026-12-06	kprog/results/verify-tasks/xtetfilter13/instruction-evidence-advance.txt B60494 processing limit	xtetfilter14
+ kprog/verifier_shaping.py	2026-12-05	/workspaces/kprog-raw/xtetfilter14/round-stack/verdicts/: B60468, native 0x2224 length <= 16	xtetfilter15
+ kprog/verifier_shaping.py	2026-12-06	kprog/results/verify-tasks/xtetfilter16/instruction-evidence.txt B62040 processing limit; native two-latch countdown 0x218d-0x238d	xtetfilter17
++kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xtetfilter18/loop-log-excerpts.txt; native ten-iteration two-latch countdown, B60132/B60141 pending branches	xtetfilter18
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 32e8656624..9c034333ee 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -3028,12 +3028,14 @@ def x86_two_latch_countdown(insns, *, isa, incoming=()):
+             f'X86_SIM_L_WRITE_REG_WIDTH({counter[0]}, {count}U - (__u32)__x86_two_latch_iter, X86_WIDTH_32);',
+             '#endif', f'goto x86_l_{header:x};'])
+         value = f'X86_SIM_L_READ_REG({counter[0]})'
++        # Both decrements reach zero exactly at the iterator's last element.
++        # Let its common continuation carry that exit, rather than splitting
++        # checker states on a second, equivalent countdown condition.
+         result[early_exit.addr] = '\n'.join([
+-            f'if ({value} == 0) goto x86_l_{end:x};',
+-            '#if defined(__bpf__) || defined(__BPF__)', 'continue;', '#endif'])
++            '#if defined(__bpf__) || defined(__BPF__)', 'continue;', '#else',
++            f'if ({value} == 0) goto x86_l_{end:x};', '#endif'])
+         result[back.addr] = '\n'.join([
+-            '#if defined(__bpf__) || defined(__BPF__)',
+-            f'if ({value} != 0) continue;', 'break;', '} }', '#else',
++            '#if defined(__bpf__) || defined(__BPF__)', '} }', '#else',
+             f'if ({value} != 0) goto x86_l_{header:x};', '#endif'])
+     return result
+ 

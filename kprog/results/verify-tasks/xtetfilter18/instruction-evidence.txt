@@ -1,0 +1,54 @@
+Candidate 9b87f2642f262673d82203889644e75fcb87f809: refused; cohort accepted 0/14, refused 14/14.
+Retained verdicts reused: fourteen; new loads for this retained candidate: zero.
+Checker: jump sequence 65537, B69588, processed 15920440/16777216, peak states 40321, stack 504.
+Repeated backward edges: B60153 -> B60132 (586 recorded occurrences), B66317 -> B60141 (293).
+Native P: R12=10 at 0x218d; decrements 0x2197 and 0x238a; exits 0x219a and 0x238d.
+B60132 assigns 10 - numeric_iterator_value; B60141 invokes numeric iterator next.
+B66317 branches on countdown != 1; B69588 compares process-filter scalar values.
+
+0000000000075720 <LBB0_33802>:
+; LBB0_33802():
+; /var/tmp/kprog-tmp/xtetfilter17/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-1d7ff95482ffb8851298772fa19d2a96d9ca92b60b2e5a562004ca11d98dbb3b-4_d4uz_7/generated/trusted_x86.bpf.c:6898
+   60132:	w9 = 0xa
+   60133:	r1 = *(u32 *)(r10 - 0x140)
+   60140:	goto +0x1821 <LBB0_37254>
+
+0000000000075768 <LBB0_33798>:
+; LBB0_33798():
+   60141:	r1 = r10
+; /var/tmp/kprog-tmp/xtetfilter17/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-1d7ff95482ffb8851298772fa19d2a96d9ca92b60b2e5a562004ca11d98dbb3b-4_d4uz_7/generated/trusted_x86.bpf.c:6897
+; LBB0_33801():
+; /var/tmp/kprog-tmp/xtetfilter17/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-1d7ff95482ffb8851298772fa19d2a96d9ca92b60b2e5a562004ca11d98dbb3b-4_d4uz_7/generated/trusted_x86.bpf.c:6897
+   60151:	w1 &= 0x1
+   60152:	w6 = 0x0
+   60153:	if w1 != 0x0 goto -0x16 <LBB0_33802>
+   60154:	goto +0x1813 <LBB0_37254>
+   66314:	*(u64 *)(r10 - 0x1f0) = r2
+   66315:	r8 = r1
+   66316:	w6 = 0x0
+; /var/tmp/kprog-tmp/xtetfilter17/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-1d7ff95482ffb8851298772fa19d2a96d9ca92b60b2e5a562004ca11d98dbb3b-4_d4uz_7/generated/trusted_x86.bpf.c:7438
+   66317:	if w9 != 0x1 goto -0x1821 <LBB0_33798>
+
+   69586:	r4 += 0x44
+; /var/tmp/kprog-worktrees/kprog-xtetfilter17/kprog/x86/../formal/generated/x86_mem_access.h:50
+   69587:	r4 = *(u32 *)(r4 + 0x0)
+; /var/tmp/kprog-tmp/xtetfilter17/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-1d7ff95482ffb8851298772fa19d2a96d9ca92b60b2e5a562004ca11d98dbb3b-4_d4uz_7/generated/trusted_x86.bpf.c:8181
+   69588:	if w3 == w4 goto +0x3c4f <LBB0_38808>
+
+Retained log tail (instruction state text abbreviated):
+69578: (54) w7 &= 512                 ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=512,var_off=(0x0; 0x200))
+69579: (56) if w7 != 0x0 goto pc+15448        ; R7=0
+69580: (07) r0 += 76                  ; R0=map_value(map=execve_map,ks=4,vs=896,off=76)
+69581: (61) r3 = *(u32 *)(r0 +0)      ; R0=map_value(map=execve_map,ks=4,vs=896,off=76) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69582: (bc) w3 = w3                   ; R3=scalar(id=1672375,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69583: (b4) w2 = 6                    ; R2=6
+69584: (16) if w3 == 0x0 goto pc+507          ; R3=scalar(id=1672375,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69585: (79) r4 = *(u64 *)(r10 -352)   ; R4=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-352=map_value(map=process_call_he,ks=4,vs=25632)
+69586: (07) r4 += 68                  ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=68)
+69587: (61) r4 = *(u32 *)(r4 +0)      ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+69588: (1e) if w3 == w4 goto pc+15439
+The sequence of 65537 jumps is too complex.
+verification time 44874601 usec
+stack depth 504
+processed 15920440 insns (limit 16777216) max_states_per_insn 97 total_states 1123954 peak_states 40321 mark_read 0
+
