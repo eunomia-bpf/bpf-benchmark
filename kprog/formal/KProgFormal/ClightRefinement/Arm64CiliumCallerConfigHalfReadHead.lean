@@ -32,10 +32,13 @@ private noncomputable def parts : Parts := by
     let r2 ← peel b1[1]! ``CC.Stmt.Ssequence 2
     let r3 ← peel r2[1]! ``CC.Stmt.Ssequence 2
     let r4 ← peel r3[1]! ``CC.Stmt.Ssequence 2
-    let r5 ← peel r4[1]! ``CC.Stmt.Ssequence 2
-    let r6 ← peel r5[0]! ``CC.Stmt.Ssequence 2
+    let r5 ← peel r4[0]! ``CC.Stmt.Ssequence 2
+    let xdp ← peel r5[1]! ``CC.Stmt.Sifthenelse 3
+    let abi ← peel xdp[2]! ``CC.Stmt.Ssequence 2
+    let choice ← peel abi[1]! ``CC.Stmt.Sifthenelse 3
+    let data ← peel choice[2]! ``CC.Stmt.Ssequence 2
     Lean.Elab.Tactic.closeMainGoal `actual_half_read_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,a[1]!,b1[0]!,r2[0]!,r3[0]!,r4[0]!,r6[0]!,r6[1]!,r5[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,a[1]!,b1[0]!,r2[0]!,r3[0]!,data[0]!,r5[0]!,r5[1]!,r4[1]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_half_read_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -50,17 +53,17 @@ noncomputable def route : CC.Stmt := by run_tac cache (← `(parts.route))
 noncomputable def setValue : CC.Stmt := by run_tac cache (← `(parts.setValue))
 
 theorem source : Arm64CiliumCallerConfigHalfPre.access = .Ssequence (.Sloop body .Sbreak) rest ∧
-    body = .Ssequence mbo (.Ssequence setOff (.Ssequence tagLoop (.Ssequence srcLoop
-      (.Ssequence (.Ssequence prep route) setValue)))) := ⟨rfl,rfl⟩
+    body = .Ssequence mbo (.Ssequence setOff (.Ssequence tagLoop
+      (.Ssequence (.Ssequence prep route) setValue))) := ⟨rfl,rfl⟩
 
 noncomputable def mboEnv (le : CC.TempEnv) : CC.TempEnv :=
-  let a := (le.set _t'1352 (.Vint 0)).set ___a64_mbo_has_index__28 (.Vint 0)
-  let b := (a.set _t'1353 (.Vint 1)).set ___a64_mbo_isrc__28 (.Vint 1)
+  let a := (le.set _t'1410 (.Vint 0)).set ___a64_mbo_has_index__28 (.Vint 0)
+  let b := (a.set _t'1411 (.Vint 1)).set ___a64_mbo_isrc__28 (.Vint 1)
   let c := (b.set ___a64_mbo_imm__28 (.Vlong 12)).set ___a64_mbo_index__28 (.Vlong 0)
   let d := (c.set ___kprog_a64_mbo_imm__28 (.Vlong 12)).set ___kprog_a64_mbo_index__28 (.Vlong 0)
-  let f := ((d.set _t'1362 (.Vint 0)).set _t'1363 (.Vint 0)).set ___kprog_a64_mbo_prepost__28 (.Vint 0)
-  let g := (f.set _t'1364 (.Vint 0)).set ___kprog_a64_mbo_has_index__28 (.Vint 0)
-  let h := (g.set _t'1365 (.Vlong 12)).set ___kprog_a64_mbo_base__28 (.Vlong 12)
+  let f := ((d.set _t'1420 (.Vint 0)).set _t'1421 (.Vint 0)).set ___kprog_a64_mbo_prepost__28 (.Vint 0)
+  let g := (f.set _t'1422 (.Vint 0)).set ___kprog_a64_mbo_has_index__28 (.Vint 0)
+  let h := (g.set _t'1423 (.Vlong 12)).set ___kprog_a64_mbo_base__28 (.Vlong 12)
   let j := (h.set ___kprog_a64_mbo_result__28 (.Vlong 12)).set ___a64_mbo_result__28 (.Vlong 12)
   j.set ___a64_memory_off__6 (.Vlong 12)
 
@@ -95,16 +98,16 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 2))
-    (le : CC.TempEnv) (read : le.get _t'13301 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13301 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 2) := by
+    (le : CC.TempEnv) (read : le.get _t'13690 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13690 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 2) := by
   simp only [CC.doEvalExpr,read]
   exact stored
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr world e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 9) CC.tuint) CC.tulong) =
       some (CC.Val.Vlong 9) := rfl
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := (le.set ___a64_l_reg__207 (.Vlong 9)).set _t'13301 (.Vptr cell 0)
-  let b := ((a.set _t'13302 (.Vint 2)).set _t'1366 (.Vint 2)).set _t'1366 (.Vint 2)
+  let a := (le.set ___a64_l_reg__207 (.Vlong 9)).set _t'13690 (.Vptr cell 0)
+  let b := ((a.set _t'13691 (.Vint 2)).set _t'1424 (.Vint 2)).set _t'1424 (.Vint 2)
   b.set ___a64_memory_tag__6 (.Vint 2)
 
 /-- X9's actual tag-cell reader produces the packet-data tag 2. -/
@@ -117,7 +120,7 @@ theorem tag_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : C
   half_walk [] [CC.PTree.gss,reg_value world,pointer_value world e memory table cell binding slot,tag_value world e memory cell tag] []
 
 noncomputable def srcEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set _t'1369 (.Vint 0)).set _t'1368 (.Vint 0)).set _t'1367 (.Vint 0)).set
+  (((le.set _t'1452 (.Vint 0)).set _t'1451 (.Vint 0)).set _t'1450 (.Vint 0)).set
     ___kprog_a64_md_src__6 (.Vint 3) |>.set ___a64_memory_source__6 (.Vint 3)
 
 /-- Tag 2 selects the original data-read source 3. -/
