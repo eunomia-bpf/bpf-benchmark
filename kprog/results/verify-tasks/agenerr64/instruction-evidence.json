@@ -1,0 +1,86 @@
+{
+  "task": "agenerr64",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "app": "tracee",
+  "source_commit": "92e38ce3baa07cca562e528db4cde0fd029480dc",
+  "verify_commit": "92e38ce3baa07cca562e528db4cde0fd029480dc",
+  "B": "/workspaces/kprog-raw/agenerr63/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "b015f47ef6d39bde890dcefb01d94d0d00f4c1ca9aee836126e24fd8eaa3e606",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+  "verdict": "refused",
+  "log": "/workspaces/kprog-raw/agenerr63/results/agenerr63-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "log_sha256": "0734fdee8146e577b7577c3bbfcbb3bea608e7e51a931c79831c67ce9b34243d",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_refusal_B": 29815,
+  "first_refusal_instruction": "29815: (56) if w1 != 0x7f goto pc+336",
+  "stack_bytes": 288,
+  "checker_stats": "processed 16777217 insns (limit 16777216) max_states_per_insn 105 total_states 1427488 peak_states 13279 mark_read 0",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_state": "reserved",
+  "index_key": "fab0c235892a93c91f4e691590f58158d81c12be550bde93a9091b5128dc5827",
+  "index_recorded": true,
+  "original_load_task": "agenerr63",
+  "new_generation": 0,
+  "new_loads": 0,
+  "diagnostic_loads": 0,
+  "production_changes_landed": 0,
+  "named_tracee_before": "2/3",
+  "named_tracee_after": "2/3",
+  "log_instruction_records": 3037,
+  "log_distinct_instructions": 2919,
+  "log_top_instruction_records": [
+    [
+      17435,
+      6
+    ],
+    [
+      17436,
+      6
+    ],
+    [
+      17437,
+      6
+    ],
+    [
+      17438,
+      6
+    ],
+    [
+      17404,
+      6
+    ]
+  ],
+  "capacity_B": [
+    21260
+  ],
+  "capacity_records_in_returned_log": {
+    "21260": 0
+  },
+  "first_refusal_native": {
+    "load": "0x3544: ldrb w8, [sp, #80]",
+    "compare": "0x3548: cmp w8, #0x7f",
+    "branch": "0x354c: b.ne 0x3598",
+    "debug_source_line": 43180,
+    "source_line_matches": true
+  },
+  "candidate_capacity_native": "0x3c78",
+  "candidate_capacity_B_range": [
+    21260,
+    21264
+  ],
+  "candidate_capacity_observation": "The final B loads fp-200, copies w1 into w2, loads the saved length from fp-264, subtracts it, and masks w2 with 0x3fff. This five-instruction sequence has one mask after subtraction.",
+  "server": {
+    "pid": 57394,
+    "proc_cmdline": "absent",
+    "previous_stop_receipt": "/workspaces/kprog-raw/agenerr63/server-stopped.txt",
+    "action": "none; process already exited"
+  },
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr63-20261205T225204Z",
+  "candidate_commits": [
+    "75da0d4005",
+    "92e38ce3ba"
+  ],
+  "background_jobs": [],
+  "next_step": "Use the arm64 agenerr21 full-state diagnostic once for the retained B at 92e38ce3ba (ordinary indexed verdict stays refused). Histogram states and P mappings, including B29814-B29817 at native 0x3544-0x3558 and B21255-B21267 at native 0x3c6c-0x3c7c; trace fp-200 definitions and the capacity mask in final B before choosing a semantics-preserving lowering change. Generate only post-xKDiTz for any new candidate, compare with bsame.py, and claim/load a different unindexed B once."
+}
