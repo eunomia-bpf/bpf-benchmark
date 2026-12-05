@@ -1,0 +1,1 @@
+Current step: inspect the most frequently logged instructions and their predecessor joins using /workspaces/kprog-raw/xlimit7/state-counts.json. Worktree /var/tmp/kprog-worktrees/kprog-xlimit5 remains at 4b5f19cd78. Continue the semantics-preserving compiler change, compare regenerated B, and load each changed B once. No running jobs started by xlimit7.
