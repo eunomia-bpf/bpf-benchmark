@@ -96,10 +96,10 @@ private theorem shift_data : ∀ tag : Fin 20,
     (CC.Integers.Int64.repr (CC.Integers.Int.unsigned (shift tag))).toNat = 8 * (tag.val % 8) := by decide +kernel
 
 def temps (le : CC.TempEnv) (word : BitVec 64) : CC.TempEnv :=
-  (le.set Arm64Program._t'36 (.Vlong word)).set Arm64Program.___tv__1 (.Vlong word)
+  (le.set Arm64Program._t'36 (.Vlong word)).set Arm64Program.___tv__2 (.Vlong word)
 
 private theorem load_arguments (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (tags : CC.Block) (tag : Fin 20)
-    (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag)))) :
+    (pointer : le.get Arm64Program.___tp__2 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag)))) :
     CC.doEvalExprlist world e le m loadArgs [CC.tptr (CC.tvolatile CC.tulong)] =
       some [.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))] := by
   simp only [loadArgs,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,pointer,
@@ -120,9 +120,9 @@ private theorem scalar_zero : BitVec.ofNat 64
 
 private theorem store_arguments (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (tags : CC.Block) (tag : Fin 20) (word : BitVec 64)
-    (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
-    (bits : le.get Arm64Program.___ts__1 = some (.Vint (shift tag)))
-    (value : le.get Arm64Program.___tv__1 = some (.Vlong word)) :
+    (pointer : le.get Arm64Program.___tp__2 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
+    (bits : le.get Arm64Program.___ts__2 = some (.Vint (shift tag)))
+    (value : le.get Arm64Program.___tv__2 = some (.Vlong word)) :
     CC.doEvalExprlist world e le m storeArgs
       [CC.tptr (CC.tvolatile CC.tulong),CC.tvolatile CC.tulong] =
       some [.Vptr tags (CC.Integers.Ptrofs.repr (offset tag)),.Vlong (cleared tag word)] := by
@@ -141,7 +141,7 @@ private theorem store_arguments (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
 /-- Read the actual tag word through the original volatile load builtin. -/
 theorem read_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (tags : CC.Block) (tag : Fin 20) (word : BitVec 64)
-    (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
+    (pointer : le.get Arm64Program.___tp__2 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
     (observed : CC.Mem.load .Mint64 m tags (offset tag) = some (.Vlong word)) :
     CC.Step2 world (.State handler load k e le m) CC.E0
       (.State handler .Sskip k e (le.set Arm64Program._t'36 (.Vlong word)) m) := by
@@ -154,9 +154,9 @@ theorem read_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
 /-- Store the exact byte-clear expression from the original C body. -/
 theorem store_step (e : CC.Env) (le : CC.TempEnv) (m after : CC.Mem) (k : CC.Cont)
     (tags : CC.Block) (tag : Fin 20) (word : BitVec 64)
-    (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
-    (bits : le.get Arm64Program.___ts__1 = some (.Vint (shift tag)))
-    (value : le.get Arm64Program.___tv__1 = some (.Vlong word))
+    (pointer : le.get Arm64Program.___tp__2 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
+    (bits : le.get Arm64Program.___ts__2 = some (.Vint (shift tag)))
+    (value : le.get Arm64Program.___tv__2 = some (.Vlong word))
     (stored : CC.Mem.store .Mint64 m tags (offset tag) (.Vlong (cleared tag word)) = some after) :
     CC.Step2 world (.State handler store k e le m) CC.E0 (.State handler .Sskip k e le after) := by
   rw [store_source]
@@ -170,8 +170,8 @@ theorem store_step (e : CC.Env) (le : CC.TempEnv) (m after : CC.Mem) (k : CC.Con
 The same tag allocation derives store success and exact word readback. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (tags : CC.Block) (tag : Fin 20) (word : BitVec 64)
-    (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
-    (bits : le.get Arm64Program.___ts__1 = some (.Vint (shift tag)))
+    (pointer : le.get Arm64Program.___tp__2 = some (.Vptr tags (CC.Integers.Ptrofs.repr (offset tag))))
+    (bits : le.get Arm64Program.___ts__2 = some (.Vint (shift tag)))
     (observed : CC.Mem.load .Mint64 m tags (offset tag) = some (.Vlong word))
     (range : CC.Mem.rangePerm m tags 0 24 .Cur .Writable = true) :
     ∃ after,
@@ -227,8 +227,8 @@ and the caller frame for every aligned word touched by the twenty tag bytes. -/
 theorem execute_local {initial : CC.Mem} (tags : Arm64Producer.StackTagLocal initial)
     (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (tag : Fin 20) (word : BitVec 64)
     (access : CC.PMap.get tags.block m.access = CC.PMap.get tags.block (Arm64Producer.allocation initial).2.access)
-    (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags.block (CC.Integers.Ptrofs.repr (offset tag))))
-    (bits : le.get Arm64Program.___ts__1 = some (.Vint (shift tag)))
+    (pointer : le.get Arm64Program.___tp__2 = some (.Vptr tags.block (CC.Integers.Ptrofs.repr (offset tag))))
+    (bits : le.get Arm64Program.___ts__2 = some (.Vint (shift tag)))
     (observed : CC.Mem.load .Mint64 m tags.block (offset tag) = some (.Vlong word)) :
     ∃ after,
       CC.Star (CC.Step2 world) (.State handler statement k e le m) CC.E0
