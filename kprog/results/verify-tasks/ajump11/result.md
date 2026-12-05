@@ -1,0 +1,13 @@
+# Result and next step
+
+The measured-cause endpoint is complete. Named Tracee requests remain accepted 0/2 -> 0/2 and refused 2/2 -> 2/2. Production commits landed: none. The retained byte candidate is b78677d4ca6000b6e5e56cb26f1b979e02511e79. The only execution this session was one permitted logging-only capture of its post-zxoS6w B. Its indexed refusal remains unchanged.
+
+Start from instruction-evidence.json, branch-values.json and /workspaces/kprog-raw/ajump11/{histogram.json,jump-history.json,fp16-source-map.json}. Restore the byte candidate in a fresh task worktree, using the saved patch directory below. Investigate the native w24 invariant across P 0xb1c (sub w24,w24,w2; B3700) and P 0xd70/0xd74 (compare with 0x4000 and backedge; B3796), and its relationship to the fill length at P 0xd5c. The measured fp-16 interval chain has 2,516 distinct states in the retained buffer; the inner iterator alone does not remove that outer distinction.
+
+Relevant production files: kprog/verifier_shaping.py, kprog/verifier_range_shaping.h and kprog/arm64/micro-prog/generate_micro_sim_proofs.py. The reconstructed source product is /var/tmp/kprog-tmp/ajump11/zxoS6w.c. Recreate it with /workspaces/kprog-raw/ajump11/map_source.py after updating the worktree path if the product has expired. This generator follows design validation step 2's faithful interpreter specialized to P. Preserve 32-bit subtraction, all filled bytes and native exits; express the source invariant without adding a runtime refusal.
+
+After a measured reduction, regenerate only the two still-refused requests from /workspaces/kprog-raw/ajump2/requests.tsv. Compare with records.json's latest retained B using bsame.py. Reuse an identical object's verdict; claim each changed B and load it once in a 16 GiB guest, outside generation-only limits. Refresh freeze-opening evidence before a production commit and land when the named requests gain. The earlier post-djjiwy copy-address question remains a later step after the fill exit.
+
+Background jobs: none. Spark1 diagnostic PID 1698881 and docker/qemu launcher PID 1698887 exited; Workspace postprocessor 1089051 completed and stopped server 1088315. analysis.done records completion at 2026-12-05T16:51:25.371363+00:00. Raw captured data, gzipped state log, scripts and hashes are retained on the PVC under /workspaces/kprog-raw/ajump11/. There is no running-job blocker. A production reduction and new changed-B verdicts remain outstanding.
+
+Saved restored candidate patch: /workspaces/kprog-raw/worktrees-saved/kprog-ajump11-20261205T165628Z/uncommitted.patch. No production commit was created in this task.

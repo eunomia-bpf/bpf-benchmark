@@ -1,0 +1,130 @@
+{
+  "task": "ajump11",
+  "kind": "one-logging-only-capture",
+  "request": "post-zxoS6w",
+  "retained_source_commit": "b78677d4ca6000b6e5e56cb26f1b979e02511e79",
+  "verify_commit": "b78677d4ca6000b6e5e56cb26f1b979e02511e79",
+  "restored_worktree_base": "b982c977ea8189027b7291cb262c3702876c0e12",
+  "captured_instruction_visits": 870488,
+  "distinct_instructions": 221,
+  "rotating_log_bytes": 1073741823,
+  "observed_branch_state_entries": [
+    {
+      "from": 3869,
+      "to": 3871,
+      "visits": 10062
+    },
+    {
+      "from": 3872,
+      "to": 3859,
+      "visits": 10062
+    },
+    {
+      "from": 3657,
+      "to": 3658,
+      "visits": 5031
+    },
+    {
+      "from": 3865,
+      "to": 3866,
+      "visits": 5031
+    },
+    {
+      "from": 3573,
+      "to": 3575,
+      "visits": 2516
+    },
+    {
+      "from": 3638,
+      "to": 3640,
+      "visits": 2516
+    },
+    {
+      "from": 3646,
+      "to": 3661,
+      "visits": 2516
+    },
+    {
+      "from": 3689,
+      "to": 3691,
+      "visits": 2516
+    }
+  ],
+  "limiting_B": 3657,
+  "indexed_verdict_unchanged": true,
+  "state_distinction": {
+    "slot": "fp-16",
+    "normalized_distinct_intervals": 2516,
+    "native_register": "w24",
+    "native_update_P": "0xb1c",
+    "bytecode_update_B": 3700,
+    "native_exit_test_P": "0xd70",
+    "bytecode_exit_test_B": 3796,
+    "fill_length_R9": [
+      "1",
+      "[1,4095]"
+    ],
+    "iterator_depths": [
+      1,
+      2
+    ]
+  },
+  "source_mapping": [
+    {
+      "B": 3657,
+      "file": "/var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+      "line": 10842,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xd58: mov w1, wzr */",
+      "native_call_P": "0xd5c",
+      "source_operation": "memset",
+      "preceding_native_instruction_P": "0xd58"
+    },
+    {
+      "B": 3869,
+      "file": "/var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+      "line": 10842,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xd58: mov w1, wzr */",
+      "native_call_P": "0xd5c",
+      "source_operation": "memset",
+      "preceding_native_instruction_P": "0xd58"
+    },
+    {
+      "B": 3872,
+      "file": "/var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+      "line": 10842,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xd58: mov w1, wzr */",
+      "native_call_P": "0xd5c",
+      "source_operation": "memset",
+      "preceding_native_instruction_P": "0xd58"
+    },
+    {
+      "B": 3700,
+      "file": "/var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X24, ARM64_X24, ARM64_X2, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 0);",
+      "line": 8678,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xb1c: sub w24, w24, w2 */"
+    },
+    {
+      "B": 3796,
+      "file": "/var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X24, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 16384ULL, ARM64_COND_NE, arm64_l_bf8);",
+      "line": 10900,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xd70: cmp w24, #0x4, lsl #12; 0xd74: b.ne bf8 <trace_debugfs_create_dir+0xbf8> */"
+    }
+  ],
+  "raw_directory": "/workspaces/kprog-raw/ajump11",
+  "complete_chronological_trace": false
+}
