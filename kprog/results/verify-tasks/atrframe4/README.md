@@ -1,0 +1,3 @@
+# Tracee arm64 interval and processing-limit evidence
+
+See result.md for counts, source instructions, retained diagnostic measurements, infrastructure interruptions and the exact next step. The receipt records one completed state capture, zero new verdict loads and no production landing. Raw evidence is /workspaces/kprog-raw/atrframe4/ and the corresponding Spark1 diagnostic directory. The capture used the existing agenerr21 driver and analyzer adapted to atrframe1's retained post-r9Lp3W B; only logging arguments changed. The verification source is the packaged atrframe1 path associated with candidate 2cd528a990e0bd682dfe1f747d1593a8af11a749.
