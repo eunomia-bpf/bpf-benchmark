@@ -1,0 +1,14 @@
+124044: (bc) w1 = w1                  ; R1=scalar(id=35371,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+124045: (7b) *(u64 *)(r10 -400) = r1          ; R1=scalar(id=35371,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-400=scalar(id=35371,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+124046: (b4) w1 = 29418               ; R1=29418
+124047: (16) if w1 == 0x72ea goto pc+1141     ; R1=29418
+125189: (79) r1 = *(u64 *)(r10 -400)          ; R1=scalar(id=35371,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-400=scalar(id=35371,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+125190: (79) r2 = *(u64 *)(r10 -312)          ; R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-312=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))
+125191: (0f) r2 += r1                 ; R1=scalar(id=35371,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=0x100003ffe,var_off=(0x0; 0x1ffffffff))
+125192: (7b) *(u64 *)(r10 -312) = r2          ; R2=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=0x100003ffe,var_off=(0x0; 0x1ffffffff)) R10=fp0 fp-312=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=0x100003ffe,var_off=(0x0; 0x1ffffffff))
+125193: (61) r1 = *(u32 *)(r10 -280)          ; R1=scalar(id=35294,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-280=mmmmscalar(id=35294,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+125194: (56) if w1 != 0x0 goto pc+69          ; R1=scalar(id=35294,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+125264: (b7) r1 = 0                   ; R1=0
+125265: (79) r2 = *(u64 *)(r10 -312)          ; R2=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=0x100003ffe,var_off=(0x0; 0x1ffffffff)) R10=fp0 fp-312=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=0x100003ffe,var_off=(0x0; 0x1ffffffff))
+125266: (73) *(u8 *)(r2 +0) = r1
+R2 unbounded memory access, make sure to bounds check any such access

@@ -1,0 +1,50 @@
+{
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-3EJcuD",
+  "app": "tracee",
+  "generation_source_commit": "b63f20de4f46dff5679303fdd13aba33e2453a56",
+  "verification_source_commit": "b63f20de4f46dff5679303fdd13aba33e2453a56",
+  "B_sha256": "cf53638ccd22c863bc7e2955fc981162a95d06329c04db51fe10ac5eb1b9a9dc",
+  "B_digest": "0413c22d815d59c83b1cc39c559b2db4d78a395b26f79160b49ffb85779c54b6",
+  "context_key": "5d97ba3b656d5c3c021c62c356383731e75f40d6444d9dd73b971d299210e47a",
+  "bsame": "different",
+  "claim": "reserved",
+  "claim_exit": 1,
+  "verdict": "refused",
+  "processed": 1033677,
+  "first_refusal_B": 125266,
+  "frames_bytes": [
+    464,
+    16
+  ],
+  "rounded_call_chain_bytes": 512,
+  "native_P": "0x475f",
+  "native_instruction": "mov BYTE PTR [rdi+rcx*1],0x0",
+  "map": "bufs",
+  "map_value_size": 32768,
+  "offset_min": 0,
+  "offset_max": "0x100003ffe",
+  "offset_var": "(0x0; 0x1ffffffff)",
+  "load_log": "/workspaces/kprog-raw/cptracee19/load-active/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz",
+  "load_start": "2026-12-05T20:56:55Z",
+  "load_end": "2026-12-05T20:57:02Z",
+  "native_context": [
+    {
+      "pc": "0x475f",
+      "instruction": "'mov    BYTE PTR [rdi+rcx*1],0x0'"
+    },
+    {
+      "pc": "0x4763",
+      "instruction": "'cmp    r8d,0x2'"
+    },
+    {
+      "pc": "0x4767",
+      "instruction": "'jl     4789 <sched_process_exec_signal+0x4789>'"
+    },
+    {
+      "pc": "0x4769",
+      "instruction": "'mov    r13,QWORD PTR [rsp+0x8]'"
+    }
+  ],
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-cptracee18-20261205T205916Z",
+  "background_jobs": []
+}
