@@ -1,0 +1,217 @@
+{
+  "candidate": "dfd0421532",
+  "baseline": "4d0a6ce7bfc5e7a576f8b1337dfc0256af4099a0",
+  "application": "tracee",
+  "requests": [
+    "post-5BycZy",
+    "post-7Qnv2s",
+    "post-Fa3tiZ",
+    "post-NgKbN3",
+    "post-XNsb6b",
+    "post-hy9rXv"
+  ],
+  "before": {
+    "accepted": 0,
+    "refused": 6
+  },
+  "retained_after": {
+    "accepted": 0,
+    "refused": 6
+  },
+  "first_relation_loss": {
+    "B": 9125,
+    "P": "0x1dbc",
+    "operation": "bpf_probe_read_kernel",
+    "size_result_B": 9127,
+    "result_interval": "0..4294967295",
+    "previous": {
+      "selector": "1..15",
+      "byte_offset": "8+4*selector",
+      "immutable_values": [
+        0,
+        4,
+        4,
+        8,
+        8,
+        2,
+        1,
+        8,
+        0,
+        8,
+        0,
+        0,
+        0,
+        2,
+        88,
+        0
+      ]
+    },
+    "target_read": {
+      "B": 9540,
+      "P": "0x1fcc",
+      "observed_index": 48,
+      "observed_map_offset": 200,
+      "source_offset": 152
+    }
+  },
+  "selected_trace": [
+    {
+      "B": 9107,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "9107: (77) r8 >>= 40                  ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))"
+    },
+    {
+      "B": 9108,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "9108: (bf) r1 = r8                    ; R1=scalar(id=173,smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff)) R8=scalar(id=173,smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))"
+    },
+    {
+      "B": 9109,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "9109: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+    },
+    {
+      "B": 9110,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "9110: (26) if w1 > 0xf goto pc+455    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+    },
+    {
+      "B": 9111,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "9111: (15) if r1 == 0x0 goto pc+454   ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+    },
+    {
+      "B": 9112,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "9112: (b7) r7 = 0                     ; R7=0"
+    },
+    {
+      "B": 9113,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9113: (18) r2 = 0xffff0000c2459730    ; R2=map_value(map=kprog_unspec,ks=4,vs=8)"
+    },
+    {
+      "B": 9115,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9115: (79) r2 = *(u64 *)(r2 +0)       ; R2=scalar()"
+    },
+    {
+      "B": 9116,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9116: (55) if r2 != 0x0 goto pc+11    ; R2=0"
+    },
+    {
+      "B": 9117,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9117: (67) r1 <<= 2                   ; R1=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c))"
+    },
+    {
+      "B": 9118,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9118: (18) r3 = 0xffff0000c2458330    ; R3=map_value(map=.rodata.native.,ks=4,vs=72)"
+    },
+    {
+      "B": 9120,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9120: (0f) r3 += r1                   ; R1=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c)) R3=map_value(map=.rodata.native.,ks=4,vs=72,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c))"
+    },
+    {
+      "B": 9121,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9121: (07) r3 += 8                    ; R3=map_value(map=.rodata.native.,ks=4,vs=72,off=8,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c))"
+    },
+    {
+      "B": 9122,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9122: (bf) r1 = r10                   ; R1=fp0 R10=fp0"
+    },
+    {
+      "B": 9123,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "9123: (07) r1 += -168                 ; R1=fp-168"
+    },
+    {
+      "B": 9124,
+      "P": null,
+      "C": "        bpf_probe_read_kernel(value, sizeof(__u32), address);",
+      "state": "9124: (b7) r2 = 4                     ; R2=4"
+    },
+    {
+      "B": 9125,
+      "P": null,
+      "C": "        bpf_probe_read_kernel(value, sizeof(__u32), address);",
+      "state": "9125: (85) call bpf_probe_read_kernel#113     ; R0=scalar() fp-168=mmmmmmmm"
+    },
+    {
+      "B": 9126,
+      "P": null,
+      "C": "        bpf_probe_read_kernel(value, sizeof(__u32), address);",
+      "state": "9126: (79) r5 = *(u64 *)(r10 -176)    ; R5=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-176=map_value(map=event_data_map,ks=4,vs=32536)"
+    },
+    {
+      "B": 9127,
+      "P": null,
+      "C": "        return *(__u32 *)value;",
+      "state": "9127: (61) r7 = *(u32 *)(r10 -168)    ; R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-168=mmmmmmmm"
+    },
+    {
+      "B": 9539,
+      "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "9539: (0f) r3 += r4                   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=200) R4=48"
+    },
+    {
+      "B": 9540,
+      "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */",
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "9540: (71) r2 = *(u8 *)(r3 +0)"
+    }
+  ],
+  "separate_source_path": {
+    "selector": 14,
+    "map_offset": 152,
+    "size": 88,
+    "earlier_selectors": 0,
+    "args_offset_before_copy": 0,
+    "destination_end": 89,
+    "eight_byte_read_indices": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80
+    ],
+    "first_outside_map_read_index": 48,
+    "first_outside_map_bytes": [
+      200,
+      207
+    ],
+    "P_pc": "0x1f80",
+    "scope": "native suffix permitted by unconstrained map values; no runtime reachability measurement"
+  },
+  "native_proof": "/workspaces/kprog-raw/atrframe2/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.proof.o",
+  "B": "/workspaces/kprog-raw/atrframe2/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.bpf.o",
+  "context": "/workspaces/kprog-raw/atrframe2/contexts/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy.json",
+  "readonly_unit_cases": 288
+}
