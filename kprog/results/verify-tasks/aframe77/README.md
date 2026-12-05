@@ -13,3 +13,5 @@ Candidate 2117f591ca adds a halfword union view for aligned width-16 architectur
 Raw files: /workspaces/kprog-raw/aframe77/{instruction-evidence.json,histogram.json,source-map.json,diagnostic/full-state.log.gz,aframe77-diagnostic-result.tar.gz,check-transfer.c,check-transfer.log,check-half.c,check-half.log,gen-stride,load-stride,gen-half}. The verification tools are unchanged from worktree base cbd20483f1. No accepted request was generated or loaded.
 
 Both candidate changes remain unlanded. Their commits and the restored seven-commit chain are saved at /workspaces/kprog-raw/worktrees-saved/kprog-aframe77-20261205T122634Z. The task worktree was removed. The measured-cause endpoint is complete. Acceptance and the requested 480 B chain remain outstanding.
+
+Note (coordinator 2026-12-05 13:5xZ, sixty-second review): the 480-byte chain target in this receipt came from the coordinator's aframe77 prompt and was a coordinator error; the bound is a call chain within 512 bytes after rounding each frame up to 32 (COMMON.md helper-layout line), which 480 + 32 meets.

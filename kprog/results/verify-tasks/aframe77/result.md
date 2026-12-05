@@ -15,3 +15,5 @@ Exact next step: create the continuation worktree and restore the saved chain. S
 Compare the next B against /workspaces/kprog-raw/aframe77/gen-half/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o with bsame.py, then claim and load a distinct B once. Context is /workspaces/kprog-raw/aframe77/context.json. Existing package.py, Spark driver paths /home/yunwei37/kprog-verify/aframe77-{stride,half}, and batch-006/007 archives retain the load setup. Land only upon acceptance.
 
 No generation, diagnostic, guest, transfer server or postprocessor remains running. Blockers: the processing limit and the 512 B rather than requested 480 B rounded chain. This session completes the prompt's measured-cause endpoint; acceptance remains open.
+
+Note (coordinator 2026-12-05 13:5xZ, sixty-second review): the 480-byte chain target in this receipt came from the coordinator's aframe77 prompt and was a coordinator error; the bound is a call chain within 512 bytes after rounding each frame up to 32 (COMMON.md helper-layout line), which 480 + 32 meets.
