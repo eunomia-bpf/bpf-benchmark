@@ -1,0 +1,330 @@
+{
+  "post-LZV15h": {
+    "source_line": 7950,
+    "source_context": [
+      "            while (__a64_copy_count < 4095ULL) {",
+      "#endif",
+      "                __a64_copy_byte = 0;",
+      "                if (__a64_copy_src)",
+      "                    KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_copy_byte, __a64_copy_src, __a64_copy_count, ARM64_WIDTH_8);",
+      "                ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_copy_dst + __a64_copy_count, ARM64_WIDTH_8, __a64_copy_byte);",
+      "                ++__a64_copy_count;",
+      "                if (!__a64_copy_byte) break;",
+      "            }"
+    ],
+    "P_instruction_context": [
+      "     a74:      \ttbz\tx2, #0x3f, 0xaa4 <sched_process_exec_event_submit_tail+0xaa4>",
+      "     a78:      \ttbz\tx2, #0x3f, 0xaf4 <sched_process_exec_event_submit_tail+0xaf4>",
+      "     a7c:      \tmov\tx9, xzr",
+      "     a80:      \tcmp\tx9, #0xfff",
+      "     a84:      \tb.eq\t0xb08 <sched_process_exec_event_submit_tail+0xb08>",
+      "     a88:      \tadd\tx0, x9, #0x1",
+      "     a8c:      \tldrb\tw10, [x2, x9]",
+      "     a90:      \ttst\tw10, #0xff",
+      "     a94:      \tstrb\tw10, [x8, x9]",
+      "     a98:      \tmov\tx9, x0",
+      "     a9c:      \tb.ne\t0xa80 <sched_process_exec_event_submit_tail+0xa80>",
+      "     aa0:      \tb\t0xab0 <sched_process_exec_event_submit_tail+0xab0>",
+      "     aa4:      \tmov\tx0, x8",
+      "     aa8:      \tmov\tw1, #0x1000             // =4096",
+      "     aac:      \tbl\t0xaac <sched_process_exec_event_submit_tail+0xaac>",
+      "\t\t0000000000000aac:  R_AARCH64_CALL26\tbpf_probe_read_user_str"
+    ],
+    "P_proof_object": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.proof.o"
+  },
+  "post-r9Lp3W": {
+    "source_line": 11663,
+    "source_context": [
+      "            while (__a64_copy_count < 4095ULL) {",
+      "#endif",
+      "                __a64_copy_byte = 0;",
+      "                if (__a64_copy_src)",
+      "                    KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_copy_byte, __a64_copy_src, __a64_copy_count, ARM64_WIDTH_8);",
+      "                ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_copy_dst + __a64_copy_count, ARM64_WIDTH_8, __a64_copy_byte);",
+      "                ++__a64_copy_count;",
+      "                if (!__a64_copy_byte) break;",
+      "            }"
+    ],
+    "P_instruction_context": [
+      "     f70:      \ttbz\tx2, #0x3f, 0xfa0 <sched_process_exec_signal+0xfa0>",
+      "     f74:      \ttbz\tx2, #0x3f, 0xfb8 <sched_process_exec_signal+0xfb8>",
+      "     f78:      \tmov\tx9, xzr",
+      "     f7c:      \tcmp\tx9, #0xfff",
+      "     f80:      \tb.eq\t0xfcc <sched_process_exec_signal+0xfcc>",
+      "     f84:      \tadd\tx0, x9, #0x1",
+      "     f88:      \tldrb\tw10, [x2, x9]",
+      "     f8c:      \ttst\tw10, #0xff",
+      "     f90:      \tstrb\tw10, [x8, x9]",
+      "     f94:      \tmov\tx9, x0",
+      "     f98:      \tb.ne\t0xf7c <sched_process_exec_signal+0xf7c>",
+      "     f9c:      \tb\t0xfac <sched_process_exec_signal+0xfac>",
+      "     fa0:      \tmov\tx0, x8",
+      "     fa4:      \tmov\tw1, #0x1000             // =4096",
+      "     fa8:      \tbl\t0xfa8 <sched_process_exec_signal+0xfa8>",
+      "\t\t0000000000000fa8:  R_AARCH64_CALL26\tbpf_probe_read_user_str"
+    ],
+    "P_proof_object": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.proof.o"
+  },
+  "post-djjiwy": {
+    "source_line": 10902,
+    "source_context": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_d28:",
+      "\tARM64_SIM_A64_LINK(0xd2cULL);",
+      "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+      "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+      "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)"
+    ],
+    "P_instruction_context": [
+      "     d1c:      \tmov\tx21, x0",
+      "     d20:      \tmov\tx0, x8",
+      "     d24:      \tmov\tw1, wzr",
+      "     d28:      \tbl\t0xd28 <trace_security_inode_rename+0xd28>",
+      "\t\t0000000000000d28:  R_AARCH64_CALL26\tmemset",
+      "     d2c:      \tmov\tx0, x21",
+      "     d30:      \tmov\tx11, x23",
+      "     d34:      \tcmp\tw24, #0x4, lsl #12      // =0x4000",
+      "     d38:      \tb.ne\t0xbd8 <trace_security_inode_rename+0xbd8>",
+      "     d3c:      \tadd\tx8, x11, #0x20",
+      "     d40:      \ttbz\tx8, #0x3f, 0xd80 <trace_security_inode_rename+0xd80>",
+      "     d44:      \tldr\tx9, [x8]",
+      "     d48:      \tldr\tx8, [x8, #0x8]",
+      "     d4c:      \ttbnz\tx8, #0x3f, 0xd88 <trace_security_inode_rename+0xd88>",
+      "     d50:      \tmov\tw1, wzr",
+      "     d54:      \tmov\tw2, #0x1000             // =4096"
+    ],
+    "P_proof_object": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/trusted_arm64.proof.o",
+    "fill_candidate": {
+      "B_index": 4179,
+      "source_line": 9131,
+      "source_context": [
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_bbc:",
+        "if (ARM64_SIM_L_EVAL_COND(ARM64_COND_NE)) goto arm64_l_ba0;",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT"
+      ],
+      "native_label": "arm64_l_bbc:",
+      "P_instruction_context": [
+        "     bb4:      \tstrb\tw16, [x8, x14]",
+        "     bb8:      \tmov\tx14, x15",
+        "     bbc:      \tb.ne\t0xba0 <trace_security_inode_rename+0xba0>",
+        "     bc0:      \tmov\tw2, w15",
+        "     bc4:      \tcmp\tw2, #0x2",
+        "     bc8:      \tb.ge\t0xaf0 <trace_security_inode_rename+0xaf0>",
+        "     bcc:      \tmov\tx11, x23",
+        "     bd0:      \tcmp\tw24, #0x4, lsl #12      // =0x4000",
+        "     bd4:      \tb.eq\t0xd3c <trace_security_inode_rename+0xd3c>",
+        "     bd8:      \tsub\tw8, w24, #0x1"
+      ],
+      "source_commit": "4a71a08a26818e01f94d007eb20229da1252b035",
+      "B": "/workspaces/kprog-raw/aplimit2/fill/gen/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/trusted_arm64.bpf.o",
+      "log": "/workspaces/kprog-raw/aplimit2/fill/results/aplimit2-000/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy.log.gz"
+    }
+  },
+  "post-zxoS6w": {
+    "source_line": 11013,
+    "source_context": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_d5c:",
+      "\tARM64_SIM_A64_LINK(0xd60ULL);",
+      "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+      "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+      "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)"
+    ],
+    "P_instruction_context": [
+      "     d50:      \tmov\tx21, x0",
+      "     d54:      \tmov\tx0, x8",
+      "     d58:      \tmov\tw1, wzr",
+      "     d5c:      \tbl\t0xd5c <trace_debugfs_create_dir+0xd5c>",
+      "\t\t0000000000000d5c:  R_AARCH64_CALL26\tmemset",
+      "     d60:      \tmov\tx0, x21",
+      "     d64:      \tmov\tx21, x22",
+      "     d68:      \tmov\tx22, x25",
+      "     d6c:      \tmov\tx11, x19",
+      "     d70:      \tcmp\tw24, #0x4, lsl #12      // =0x4000",
+      "     d74:      \tb.ne\t0xbf8 <trace_debugfs_create_dir+0xbf8>",
+      "     d78:      \tadd\tx8, x11, #0x20",
+      "     d7c:      \ttbz\tx8, #0x3f, 0xdbc <trace_debugfs_create_dir+0xdbc>",
+      "     d80:      \tldr\tx9, [x8]",
+      "     d84:      \tldr\tx8, [x8, #0x8]",
+      "     d88:      \ttbnz\tx8, #0x3f, 0xdc4 <trace_debugfs_create_dir+0xdc4>"
+    ],
+    "P_proof_object": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/trusted_arm64.proof.o",
+    "fill_candidate": {
+      "B_index": 3361,
+      "source_line": 8603,
+      "source_context": [
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_IMM, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 47ULL);",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{ int __a64_path_iter;",
+        "bpf_for(__a64_path_iter, 0, 20) {",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT"
+      ],
+      "native_label": "arm64_l_b00:",
+      "P_instruction_context": [
+        "     af8:      \tmov\tw9, wzr",
+        "     afc:      \tmov\tw24, #0x4000            // =16384",
+        "     b00:      \tmov\tw10, #0x2f              // =47",
+        "     b04:      \tb\t0xb34 <trace_debugfs_create_dir+0xb34>",
+        "     b08:      \tstrb\twzr, [x8, x13]",
+        "     b0c:      \tcmp\tw2, #0x2",
+        "     b10:      \tb.lt\t0xbec <trace_debugfs_create_dir+0xbec>",
+        "     b14:      \tsub\tw8, w24, #0x1",
+        "     b18:      \tadd\tw9, w9, #0x1",
+        "     b1c:      \tsub\tw24, w24, w2"
+      ],
+      "source_commit": "4a71a08a26818e01f94d007eb20229da1252b035",
+      "B": "/workspaces/kprog-raw/aplimit2/fill/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/trusted_arm64.bpf.o",
+      "log": "/workspaces/kprog-raw/aplimit2/fill/results/aplimit2-000/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w.log.gz"
+    }
+  },
+  "post-pG39bL": {
+    "first_refusal": "combined stack size of 2 calls is 544. Too large",
+    "reported_stack_depth": "488+40",
+    "helper_calls": [
+      [
+        "    6319:\tw5 = 0x0",
+        "    6320:\tcall -0x1",
+        "\t\t000000000000c580:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "    6321:\tr8 = r0"
+      ],
+      [
+        "    6614:\tw5 = 0x0",
+        "    6615:\tcall -0x1",
+        "\t\t000000000000ceb8:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "    6616:\tr6 = r0"
+      ],
+      [
+        "    7395:\tr7 = r0",
+        "    7396:\tcall -0x1",
+        "\t\t000000000000e720:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "    7397:\tr4 = r8"
+      ],
+      [
+        "    8226:\tw5 = 0x0",
+        "    8227:\tcall -0x1",
+        "\t\t0000000000010118:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "    8228:\tr7 = r0"
+      ],
+      [
+        "    8871:\tw5 = 0x0",
+        "    8872:\tcall -0x1",
+        "\t\t0000000000011540:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "    8873:\tr8 = r0"
+      ],
+      [
+        "    9713:\tw5 = 0x0",
+        "    9714:\tcall -0x1",
+        "\t\t0000000000012f90:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "    9715:\tr9 = r0"
+      ],
+      [
+        "   10203:\tw5 = 0x0",
+        "   10204:\tcall -0x1",
+        "\t\t0000000000013ee0:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   10205:\tr9 = r0"
+      ],
+      [
+        "   11133:\tw5 = 0x0",
+        "   11134:\tcall -0x1",
+        "\t\t0000000000015bf0:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   11135:\tr9 = r0"
+      ],
+      [
+        "   11575:\tw5 = 0x0",
+        "   11576:\tcall -0x1",
+        "\t\t00000000000169c0:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   11577:\tr7 = r0"
+      ],
+      [
+        "   12449:\tw5 = 0x0",
+        "   12450:\tcall -0x1",
+        "\t\t0000000000018510:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   12451:\tr9 = r0"
+      ],
+      [
+        "   12891:\tw5 = 0x0",
+        "   12892:\tcall -0x1",
+        "\t\t00000000000192e0:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   12893:\tr7 = r0"
+      ],
+      [
+        "   13765:\tw5 = 0x0",
+        "   13766:\tcall -0x1",
+        "\t\t000000000001ae30:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   13767:\tr9 = r0"
+      ],
+      [
+        "   14207:\tw5 = 0x0",
+        "   14208:\tcall -0x1",
+        "\t\t000000000001bc00:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   14209:\tr7 = r0"
+      ],
+      [
+        "   15081:\tw5 = 0x0",
+        "   15082:\tcall -0x1",
+        "\t\t000000000001d750:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   15083:\tr9 = r0"
+      ],
+      [
+        "   15523:\tw5 = 0x0",
+        "   15524:\tcall -0x1",
+        "\t\t000000000001e520:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   15525:\tr7 = r0"
+      ],
+      [
+        "   16397:\tw5 = 0x0",
+        "   16398:\tcall -0x1",
+        "\t\t0000000000020070:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   16399:\tr9 = r0"
+      ],
+      [
+        "   16839:\tw5 = 0x0",
+        "   16840:\tcall -0x1",
+        "\t\t0000000000020e40:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   16841:\tr7 = r0"
+      ],
+      [
+        "   17713:\tw5 = 0x0",
+        "   17714:\tcall -0x1",
+        "\t\t0000000000022990:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   17715:\tr9 = r0"
+      ],
+      [
+        "   18155:\tw5 = 0x0",
+        "   18156:\tcall -0x1",
+        "\t\t0000000000023760:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   18157:\tr7 = r0"
+      ],
+      [
+        "   18920:\tw5 = 0x0",
+        "   18921:\tcall -0x1",
+        "\t\t0000000000024f48:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   18922:\tr9 = r0"
+      ],
+      [
+        "   19599:\tw5 = 0x1",
+        "   19600:\tcall -0x1",
+        "\t\t0000000000026480:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   19601:\tr3 = r8"
+      ],
+      [
+        "   20367:\tw5 = 0x1",
+        "   20368:\tcall -0x1",
+        "\t\t0000000000027c80:  R_BPF_64_32\tarm64_sim_bpf_copy_scalar8",
+        "   20369:\tr5 = *(u64 *)(r10 - 0x108)"
+      ]
+    ]
+  }
+}
