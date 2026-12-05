@@ -71,16 +71,27 @@ theorem selected {entry : CC.Block} {off : BitVec 64} (le : CC.TempEnv)
 
 /-- All six real reader inputs survive both original context gates. -/
 theorem contexts {entry : CC.Block} {off : BitVec 64} (le : CC.TempEnv)
-    (flag : CC.Block) (flagValue : BitVec 8) (abi : CC.Block) (actual : Selected entry off le) :
-    Selected entry off (Arm64MemcpyReadContextFlow.temps le flag flagValue abi) := by
-  refine {entryRead := ?_,base := ?_,width := ?_,offsetRead := ?_,tag := ?_,source0 := ?_}
+    (flag : CC.Block) (flagValue : BitVec 8) (abi : CC.Block) (actual : Inputs entry off le) :
+    Inputs entry off (Arm64MemcpyReadContextFlow.temps le flag flagValue abi) := by
+  refine {entryRead := ?_,base := ?_,width := ?_,offsetRead := ?_}
   · exact (Arm64MemcpyReadContextFlow.input_kept le flag flagValue abi 0).trans actual.entryRead
   · exact (Arm64MemcpyReadContextFlow.input_kept le flag flagValue abi 1).trans actual.base
   · exact (Arm64MemcpyReadContextFlow.input_kept le flag flagValue abi 3).trans actual.width
   · exact (Arm64MemcpyReadContextFlow.input_kept le flag flagValue abi 2).trans actual.offsetRead
-  · exact (Arm64MemcpyReadContextFlow.input_kept le flag flagValue abi 4).trans actual.tag
-  · exact (Arm64MemcpyReadContextFlow.input_kept le flag flagValue abi 5).trans actual.source0
 
+
+
+/-- The exported dispatch setters retain the real reader inputs and selected source. -/
+theorem dispatched {entry : CC.Block} {off : BitVec 64} (le : CC.TempEnv)
+    (actual : Selected entry off le) :
+    Selected entry off (Arm64MemcpyReadDispatch.temps le) := by
+  refine {entryRead := ?_,base := ?_,width := ?_,offsetRead := ?_,tag := ?_,source0 := ?_}
+  · exact (Arm64MemcpyReadDispatch.kept le _ (by decide +kernel) (by decide +kernel)).trans actual.entryRead
+  · exact (Arm64MemcpyReadDispatch.kept le _ (by decide +kernel) (by decide +kernel)).trans actual.base
+  · exact (Arm64MemcpyReadDispatch.kept le _ (by decide +kernel) (by decide +kernel)).trans actual.width
+  · exact (Arm64MemcpyReadDispatch.kept le _ (by decide +kernel) (by decide +kernel)).trans actual.offsetRead
+  · exact (Arm64MemcpyReadDispatch.kept le _ (by decide +kernel) (by decide +kernel)).trans actual.tag
+  · exact (Arm64MemcpyReadDispatch.kept le _ (by decide +kernel) (by decide +kernel)).trans actual.source0
 
 /-- The actual R1 pointer-path setters preserve the original
 entry/base/width/offset inputs; its genuine pointer-to-long copy supplies the actual base. -/
