@@ -1,0 +1,246 @@
+{
+  "task": "xlsframe37",
+  "request": "post-LSEu4v",
+  "application": "tracee",
+  "before": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "after": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "production_commits": [],
+  "variants": [
+    {
+      "variant": "retained ordinary binding",
+      "entry_bytes": 640,
+      "rounded_chain": 672,
+      "instruction_window": [
+        "94347: (b4) w1 = 0                    ; R1=0",
+        "94348: (7b) *(u64 *)(r10 -88) = r9    ; R9=scalar(id=80) R10=fp0 fp-88=scalar(id=80)",
+        "94349: (bc) w9 = w1                   ; R1=0 R9=0",
+        "94350: (54) w1 &= 255                 ; R1=0",
+        "94351: (79) r3 = *(u64 *)(r10 -88)    ; R3=scalar(id=80) R10=fp0 fp-88=scalar(id=80)",
+        "94352: (56) if w1 != 0x4 goto pc+3    ; R1=0",
+        "94356: (61) r4 = *(u32 *)(r10 -64)    ; R4=6 R10=fp0 fp-64=????6",
+        "94357: (54) w4 &= 255                 ; R4=6",
+        "94358: (79) r2 = *(u64 *)(r10 -56)    ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-56=map_value(map=event_data_map,ks=4,vs=32536)",
+        "94359: (56) if w4 != 0x4 goto pc+5    ; R4=6",
+        "94365: (07) r2 += 32520               ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=32520)",
+        "94366: (56) if w4 != 0x4 goto pc+221          ; R4=6",
+        "94588: (61) r4 = *(u32 *)(r10 -64)    ; R4=6 R10=fp0 fp-64=????6",
+        "94589: (54) w4 &= 255                 ; R4=6",
+        "94590: (79) r1 = *(u64 *)(r10 -200)   ; R1=0 R10=fp0 fp-200=0",
+        "94591: (7b) *(u64 *)(r10 -520) = r1",
+        "invalid write to stack R10 off=-520 size=8",
+        "verification time 144679 usec"
+      ],
+      "verdict_summary": "/workspaces/kprog-raw/xlsframe36/fix/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB94591\tinvalid write to stack R10 off=-520 size=8\tprocessed=2241\tstack=512+0",
+      "verdict": "refused",
+      "index_add_exit": "0"
+    },
+    {
+      "variant": "reuse",
+      "entry_bytes": 520,
+      "rounded_chain": 576,
+      "object": "/workspaces/kprog-raw/xlsframe37/reused.bpf.o",
+      "sha256": "ca301c93f2ed0be910f657a91c6df0ecbc6f7e5e04b33be7967de346be0c1f67",
+      "instruction_window": [
+        "1533: (65) if r2 s> 0xffffffff goto pc-600    ; R2=0",
+        "934: (18) r2 = 0xffff8b6f850fc130     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112)",
+        "936: (63) *(u32 *)(r2 +208) = r7      ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112) R7=0",
+        "937: (bc) w2 = w7                     ; R2=0 R7=0",
+        "938: (54) w2 &= 255                   ; R2=0",
+        "939: (bf) r8 = r0                     ; R0=0 R8=0",
+        "940: (56) if w2 != 0x4 goto pc+2      ; R2=0",
+        "943: (18) r4 = 0xffff8b6f850fc130     ; R4=map_value(map=.bss.kprog_stac,ks=4,vs=3112)",
+        "945: (61) r4 = *(u32 *)(r4 +0)        ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "946: (54) w4 &= 255                   ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "947: (79) r2 = *(u64 *)(r10 -240)     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+        "948: (56) if w4 != 0x4 goto pc+5      ; R4=4",
+        "949: (18) r2 = 0xffff8b6f850fcc50     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=2848)",
+        "951: (07) r2 += 264                   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=3112)",
+        "952: (79) r1 = *(u64 *)(r10 -240)     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+        "953: (0f) r2 += r1",
+        "R2 pointer += pointer prohibited",
+        "verification time 104662 usec"
+      ],
+      "verdict_summary": "/workspaces/kprog-raw/xlsframe37/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB953\tR2 pointer += pointer prohibited\tprocessed=465\tstack=328+0",
+      "verdict": "refused",
+      "index_add_exit": "0",
+      "load_status": {
+        "status": "verdict refused; index add exit 0",
+        "utc": "2026-12-05T20:03:41.694088+00:00"
+      }
+    },
+    {
+      "variant": "rematerialization",
+      "entry_bytes": 520,
+      "rounded_chain": 576,
+      "object": "/workspaces/kprog-raw/xlsframe37/rematerialized.bpf.o",
+      "sha256": "ca301c93f2ed0be910f657a91c6df0ecbc6f7e5e04b33be7967de346be0c1f67",
+      "instruction_window": [
+        "1533: (65) if r2 s> 0xffffffff goto pc-600    ; R2=0",
+        "934: (18) r2 = 0xffff8b6f850fc130     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112)",
+        "936: (63) *(u32 *)(r2 +208) = r7      ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112) R7=0",
+        "937: (bc) w2 = w7                     ; R2=0 R7=0",
+        "938: (54) w2 &= 255                   ; R2=0",
+        "939: (bf) r8 = r0                     ; R0=0 R8=0",
+        "940: (56) if w2 != 0x4 goto pc+2      ; R2=0",
+        "943: (18) r4 = 0xffff8b6f850fc130     ; R4=map_value(map=.bss.kprog_stac,ks=4,vs=3112)",
+        "945: (61) r4 = *(u32 *)(r4 +0)        ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "946: (54) w4 &= 255                   ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "947: (79) r2 = *(u64 *)(r10 -240)     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+        "948: (56) if w4 != 0x4 goto pc+5      ; R4=4",
+        "949: (18) r2 = 0xffff8b6f850fcc50     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=2848)",
+        "951: (07) r2 += 264                   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=3112)",
+        "952: (79) r1 = *(u64 *)(r10 -240)     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+        "953: (0f) r2 += r1",
+        "R2 pointer += pointer prohibited",
+        "verification time 104662 usec"
+      ],
+      "verdict_summary": "/workspaces/kprog-raw/xlsframe37/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB953\tR2 pointer += pointer prohibited\tprocessed=465\tstack=328+0",
+      "verdict": "refused",
+      "index_add_exit": "0",
+      "load_status": {
+        "status": "verdict refused; index add exit 0",
+        "utc": "2026-12-05T20:03:41.694088+00:00"
+      }
+    },
+    {
+      "variant": "scalar map",
+      "entry_bytes": 440,
+      "rounded_chain": 480,
+      "object": "/workspaces/kprog-raw/xlsframe37/LSEu4v.map-ext.bpf.o",
+      "sha256": "f3795efce5baa738260fca8f31e4ea25db4477654b9dcda9933b8b4c11e55589",
+      "instruction_window": [
+        "1533: (65) if r2 s> 0xffffffff goto pc-600    ; R2=0",
+        "934: (18) r2 = 0xffff8b6f850fc130     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112)",
+        "936: (63) *(u32 *)(r2 +208) = r7      ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112) R7=0",
+        "937: (bc) w2 = w7                     ; R2=0 R7=0",
+        "938: (54) w2 &= 255                   ; R2=0",
+        "939: (bf) r8 = r0                     ; R0=0 R8=0",
+        "940: (56) if w2 != 0x4 goto pc+2      ; R2=0",
+        "943: (18) r4 = 0xffff8b6f850fc130     ; R4=map_value(map=.bss.kprog_stac,ks=4,vs=3112)",
+        "945: (61) r4 = *(u32 *)(r4 +0)        ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "946: (54) w4 &= 255                   ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "947: (79) r2 = *(u64 *)(r10 -240)     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+        "948: (56) if w4 != 0x4 goto pc+5      ; R4=4",
+        "949: (18) r2 = 0xffff8b6f850fcc50     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=2848)",
+        "951: (07) r2 += 264                   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=3112)",
+        "952: (79) r1 = *(u64 *)(r10 -240)     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+        "953: (0f) r2 += r1",
+        "R2 pointer += pointer prohibited",
+        "verification time 104662 usec"
+      ],
+      "verdict_summary": "/workspaces/kprog-raw/xlsframe37/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB953\tR2 pointer += pointer prohibited\tprocessed=465\tstack=328+0",
+      "verdict": "refused",
+      "index_add_exit": "0",
+      "load_status": {
+        "status": "verdict refused; index add exit 0",
+        "utc": "2026-12-05T20:03:41.694088+00:00"
+      }
+    },
+    {
+      "variant": "direct tag reloads local",
+      "entry_bytes": 508,
+      "rounded_chain": 544,
+      "object": "/workspaces/kprog-raw/xlsframe37/tag-local/LSEu4v.map-ext.bpf.o",
+      "sha256": "ffcc6266b4e1834edf8d03e2b5d3c7b4519e4a52a624d0b9a56b3a4479ff40fd",
+      "instruction_window": [
+        "145093: (16) if w8 == 0x0 goto pc+1   ; R8=0",
+        "145095: (06) gotol pc+38747",
+        "183843: (61) r2 = *(u32 *)(r10 -456)          ; R2=0 R10=fp0 fp-456=mmmm0",
+        "183844: (54) w2 &= 255                ; R2=0",
+        "183845: (79) r4 = *(u64 *)(r10 -264)          ; R4=scalar(id=437) R10=fp0 fp-264=scalar(id=437)",
+        "183846: (bf) r3 = r4                  ; R3=scalar(id=437) R4=scalar(id=437)",
+        "183847: (56) if w2 != 0x4 goto pc+5   ; R2=0",
+        "183853: (18) r8 = 0xffff8ca1427c8130          ; R8=map_value(map=.bss.kprog_stac,ks=4,vs=1704)",
+        "183855: (61) r8 = *(u32 *)(r8 +544)   ; R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "183856: (bc) w4 = w8                  ; R4=scalar(id=438,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=438,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "183857: (54) w4 &= 255                ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "183858: (bf) r2 = r7                  ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=138,smin=smin32=0,smax=umax=smax32=umax32=31991,var_off=(0x0; 0x7fff)) R7=map_value(map=event_data_map,ks=4,vs=32536,off=138,smin=smin32=0,smax=umax=smax32=umax32=31991,var_off=(0x0; 0x7fff))",
+        "183859: (56) if w4 != 0x4 goto pc+4   ; R4=4",
+        "183860: (18) r2 = 0xffff8ca1427c86d0          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=1704,off=1440)",
+        "183862: (07) r2 += 264                ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=1704,off=1704)",
+        "183863: (0f) r2 += r7",
+        "R2 pointer += pointer prohibited",
+        "verification time 144362 usec"
+      ],
+      "verdict_summary": "/workspaces/kprog-raw/xlsframe37/tag-local/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB183863\tR2 pointer += pointer prohibited\tprocessed=8169\tstack=464+0",
+      "verdict": "refused",
+      "index_add_exit": "0",
+      "load_status": {
+        "status": "verdict refused; index add exit 0",
+        "utc": "2026-12-05T20:07:58.433575+00:00"
+      }
+    },
+    {
+      "variant": "ordinary locals with copied tags local",
+      "entry_bytes": 632,
+      "rounded_chain": 672,
+      "object": "/workspaces/kprog-raw/xlsframe37/ordinary/tag-local/LSEu4v.map-ext.bpf.o",
+      "sha256": "bb8bb7c292d7567527fbd90fbfbb41258b196bedd8060757104a223a4da809a1",
+      "instruction_window": [
+        "365: (79) r2 = *(u64 *)(r10 -24)      ; R2=0x6000006 R10=fp0 fp-24=0x6000006",
+        "366: (57) r2 &= -61441                ; R2=0x6000006",
+        "367: (47) r2 |= 24576                 ; R2=0x6006006",
+        "368: (7b) *(u64 *)(r10 -24) = r2      ; R2=0x6006006 R10=fp0 fp-24=0x6006006",
+        "369: (18) r2 = 0xfffffff0ffffffff     ; R2=0xfffffff0ffffffff",
+        "371: (79) r3 = *(u64 *)(r10 -24)      ; R3=0x6006006 R10=fp0 fp-24=0x6006006",
+        "372: (5f) r3 &= r2                    ; R2=0xfffffff0ffffffff R3=0x6006006",
+        "373: (7b) *(u64 *)(r10 -24) = r3      ; R3=0x6006006 R10=fp0 fp-24=0x6006006",
+        "374: (79) r3 = *(u64 *)(r10 -24)      ; R3=0x6006006 R10=fp0 fp-24=0x6006006",
+        "375: (5f) r3 &= r2                    ; R2=0xfffffff0ffffffff R3=0x6006006",
+        "376: (18) r2 = 0x600000000            ; R2=0x600000000",
+        "378: (4f) r3 |= r2                    ; R2=0x600000000 R3=0x606006006",
+        "379: (7b) *(u64 *)(r10 -24) = r3      ; R3=0x606006006 R10=fp0 fp-24=0x606006006",
+        "380: (b7) r8 = 0                      ; R8=0",
+        "381: (b4) w2 = 6                      ; R2=6",
+        "382: (63) *(u32 *)(r10 -528) = r2",
+        "invalid write to stack R10 off=-528 size=4",
+        "verification time 178947 usec"
+      ],
+      "verdict_summary": "/workspaces/kprog-raw/xlsframe37/ordinary/tag-local/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB382\tinvalid write to stack R10 off=-528 size=4\tprocessed=350\tstack=448+0",
+      "verdict": "refused",
+      "index_add_exit": "0",
+      "load_status": {
+        "status": "verdict refused; index add exit 0",
+        "utc": "2026-12-05T20:10:32.935367+00:00"
+      }
+    }
+  ],
+  "retained_mir_source": {
+    "source_commit": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
+    "source_diff": "",
+    "source_content": "be30bce34ebfe7c1ffff68120b9e1f1862d7e53bd647c7d0c1957dab79b5f759",
+    "source_identity_history": [
+      {
+        "source_commit": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
+        "source_diff": "",
+        "source_content": "be30bce34ebfe7c1ffff68120b9e1f1862d7e53bd647c7d0c1957dab79b5f759",
+        "source_commit_end": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
+        "source_diff_end": "",
+        "source_content_end": "be30bce34ebfe7c1ffff68120b9e1f1862d7e53bd647c7d0c1957dab79b5f759",
+        "reused": false
+      }
+    ]
+  },
+  "verification_commit": "4189acbd49424b2ed18b03b3a41094b190878316",
+  "raw_root": "/workspaces/kprog-raw/xlsframe37",
+  "scripts": {
+    "write-receipt.py": "7026facc84c38d46e11d1acfe2db8d4723dc2486f16d29e5c54bb66886e06fca",
+    "measure-remat.py": "43a73a00e72607ec6dbcebda9bbb48ac17df6f6c1c5d425fd2cd043363d6b723",
+    "load.py": "17a581a99b40d09ed5eeed61ba9ea1d153f4f2b42087bbc0084d8bd9e0d956d5",
+    "provenance.py": "f8cd6ebefff8691dedf8984bc5eb1943d14acfa809f8ad2703aefa38e259aaf6",
+    "measure.py": "03976f84942803233f74b8b1740bf9a83fa0cd87d2d2ce9d5916ac80f5b4f759",
+    "map.py": "05f5e4032c71f0a8584cc4da45595ffe32fc518d53c3da4e2bd8609cac7d0342",
+    "prepare.py": "84a6bd4439187572dd6e66068f10c2a0d591e5209d30ead828f070cac3abe04d",
+    "protect-tags.py": "71f77f3a72db7e130864c271c59b5a68434f3627938808a723b0dc0aca9aa142"
+  },
+  "background_processes": [],
+  "recorded_utc": "2026-12-05T20:13:05.887739+00:00",
+  "jobs_complete": true,
+  "worktree": "source-clean, dropped after completion"
+}
