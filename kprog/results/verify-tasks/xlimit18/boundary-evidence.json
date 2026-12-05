@@ -1,0 +1,69 @@
+{
+  "instructions": [
+    {
+      "kind": "stack_boundary",
+      "old_B": 5307,
+      "new_B": 5490,
+      "old_instruction": [
+        123,
+        58,
+        -520,
+        0
+      ],
+      "new_instruction": [
+        123,
+        58,
+        -480,
+        0
+      ],
+      "normalized_equal": true
+    },
+    {
+      "kind": "processing_boundary",
+      "old_B": 86122,
+      "new_B": 90830,
+      "old_instruction": [
+        24,
+        1,
+        0,
+        0
+      ],
+      "new_instruction": [
+        24,
+        1,
+        0,
+        0
+      ],
+      "normalized_equal": true,
+      "normalized_window_equal": true
+    }
+  ],
+  "logs": {
+    "xlimit15": [
+      "5302: (79) r7 = *(u64 *)(r10 -384)    ; R7=0 R10=fp0 fp-384=0",
+      "5303: (67) r7 <<= 32                  ; R7=0",
+      "5304: (77) r7 >>= 32                  ; R7=0",
+      "5305: (07) r9 += 16                   ; R9=map_value(map=config_map,ks=4,vs=272,off=16)",
+      "5306: (65) if r9 s> 0xffffffff goto pc+230    ; R9=map_value(map=config_map,ks=4,vs=272,off=16)",
+      "5307: (7b) *(u64 *)(r10 -520) = r3",
+      "invalid write to stack R10 off=-520 size=8",
+      "verification time 14268703 usec",
+      "stack depth 504+32",
+      "processed 5342874 insns (limit 16777216) max_states_per_insn 113 total_states 390112 peak_states 9426 mark_read 0",
+      ""
+    ],
+    "xlimit17": [
+      "90825: (b4) w1 = 9                    ; R1=9",
+      "90826: (63) *(u32 *)(r10 -288) = r1   ; R1=9 R10=fp0 fp-288=mmmm9",
+      "90827: (bf) r1 = r8                   ; R1=scalar(id=1476127,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7) R8=scalar(id=1476127,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7)",
+      "90828: (7b) *(u64 *)(r10 -344) = r1   ; R1=scalar(id=1476127,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7) R10=fp0 fp-344=scalar(id=1476127,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7)",
+      "90829: (5d) if r1 != r7 goto pc+1700          ; R1=scalar(id=1476127,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7) R7=scalar(umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7) R8=scalar(id=1476127,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7) fp-344=scalar(id=1476127,umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7)",
+      "90830: (18) r1 = 0xffff88c60960bd30",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 46890360 usec",
+      "stack depth 480+32",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 128 total_states 1233482 peak_states 10804 mark_read 0",
+      ""
+    ]
+  }
+}
