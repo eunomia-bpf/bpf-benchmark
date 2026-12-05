@@ -1,0 +1,15 @@
+# Next step
+
+Measured-cause step: B27818-B27824 each have 1,327 visits in the retained 693,783-record capture at source 14517c03f7. B27818 carries sampled offsets 0..30 by two; B27821 derives word indices 9..12. The BTF store macro maps to native P0x3a58, strb w8, [x10, w9, uxtw], into SP+0x48+w9. instruction-evidence.json keeps the full captured state differences. The prior mapping failure was a missing temporary C file; the retained B and native proof supply the mapping.
+
+Candidate cb05d618bc retains the saved copy-helper implementation and makes the packed local stack-tag update ordinary memory, preserving its address, mask, shift and byte value. Production delta: 221 added / 44 deleted lines, of which the new change against the saved implementation is one replaced line. Source syntax and diff checks and the commit hook passed. The candidate is committed in /var/tmp/kprog-worktrees/kprog-agenerr39 and is not landed.
+
+Tracee before: 0 accepted / 3 named requests. Candidate after: pending. No new verdict is claimed in this receipt. The latest recorded verdicts at 14517c03f7 remain 0/3 and 16,777,217 processed instructions for each. No timing work was started.
+
+Generation PID 1067579 has three opt-18 children, each below 6 GB, on CPUs 8-19. Transfer server PID 1069067; collector PID 1069068; Spark1 worker PID 1694215; Spark2 worker PID 1481642. Expected generation completion: 2026-12-05T16:34:00Z; expected returned verdicts: 2026-12-05T16:43:00Z. The session ends at the no-wait boundary. Each worker launches only this task's prepared first-load batches. Generation limits apply only to generation; guest loads run separately.
+
+Next session start with /workspaces/kprog-raw/agenerr39/{generate.done,generate.log,schedule.done,records.json,jobs.json,collect.done,collect.log} and this receipt's run.json. generate.sh invokes driver.py after successful generation. driver.py compares each B against the latest retained object with bsame.py, keeps identical or indexed verdicts, and claims only changed unindexed objects. The two Spark workers fetch packaged input over port 39123 and return archive files; collect.sh records their indexed verdicts and stops this task's transfer server. Read logs through coordinator/tools/vlog.py. Do not regenerate or reload an existing claimed or retained object.
+
+When a named request gains, run wt.sh land agenerr39. If all three remain refused, retain the new verdicts and run wt.sh drop agenerr39. For the next lowering step, start from kprog/formal/c/VerifierCallShaping.h:ARM64_SIM_L_TAG_SET and kprog/arm64/arm64_sim_local_bpf.h:ARM64_SIM_L_STACK_WRITE_OWNED at the measured P0x3a58 store. If generation fails, inspect only its error summary and fix that compile error before generating a new source identity. Keep the active worktree until its generation finishes; its three-hour lifetime applies.
+
+No infrastructure blocker is recorded. Current dependency: new generation and first-load results. Raw outputs and logs are under /workspaces/kprog-raw/agenerr39/. Spark worker logs are /home/yunwei37/kprog-verify/agenerr39/worker.log on each host.
