@@ -238,7 +238,7 @@ theorem original_entry {initial before markWritten markAfter constantWritten con
     (bound : (allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
     (second : Arm64MovImmediate.OrdinaryCall.Result (first.storage bound) 2 (16#64)
       addresses origins next nextK constantWritten constantAfter) (k : CC.Cont) :
-    InternalRun world 166 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
+    InternalRun world 168 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
       (.State handler Arm64MemsetLoop.loop
         (.Kseq Arm64MemsetLoop.effects (Arm64MemsetSource.continuation k))
         (Arm64MemsetSource.allocation constantAfter).1
