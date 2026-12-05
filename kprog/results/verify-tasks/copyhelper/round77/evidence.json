@@ -1,0 +1,141 @@
+{
+  "task": "copyhelper78",
+  "candidate_commit": "425841821f5b7b342f94a88f6e57fc4699c3d834",
+  "verify_commit": "425841821f5b7b342f94a88f6e57fc4699c3d834",
+  "pipeline_finished": "2026-12-05T20:10:56Z",
+  "pipeline_pid_running": false,
+  "current_verdict": {
+    "request": "post-fg2gAp",
+    "verdict": "refused",
+    "instruction": 128628,
+    "processed": 212189,
+    "stack_depth": 512,
+    "access_offset": -520,
+    "access_size": 8,
+    "log": "/workspaces/kprog-raw/copyhelper75/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "evidence": [
+      "128628: (7b) *(u64 *)(r10 -520) = r1",
+      "invalid write to stack R10 off=-520 size=8",
+      "processed 212189 insns (limit 16777216) max_states_per_insn 4 total_states 17508 peak_states 472 mark_read 0"
+    ]
+  },
+  "requests": {
+    "post-fg2gAp": {
+      "decision": "reserved",
+      "verdict": "refused",
+      "actual_loads": 1,
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "generation_commit": "425841821f5b7b342f94a88f6e57fc4699c3d834"
+    },
+    "post-vGBOlO": {
+      "decision": "retained-index",
+      "verdict": "refused",
+      "actual_loads": 0,
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "generation_commit": "425841821f5b7b342f94a88f6e57fc4699c3d834"
+    }
+  },
+  "frame_probes": [
+    {
+      "snapshot": "/var/tmp/kprog-tmp/copyhelper75/choice3/program.packed.mir",
+      "frame_bytes": [
+        520
+      ],
+      "frame_cells": 65,
+      "deepest_source_slot": 341,
+      "deepest_offset": -520,
+      "references": [
+        {
+          "line": 982807,
+          "block": "bb.21525 (%ir-block.42112):",
+          "instruction": "STD killed $r8, %stack.341, 0"
+        },
+        {
+          "line": 990638,
+          "block": "bb.22480 (%ir-block.43415):",
+          "instruction": "$r8 = LDD %stack.341, 0"
+        },
+        {
+          "line": 1210036,
+          "block": "bb.48730 (%ir-block.94851):",
+          "instruction": "$r8 = LDD %stack.341, 0"
+        }
+      ],
+      "identity_note": "Saved diagnostic snapshot; no assertion of executable identity with the candidate B."
+    },
+    {
+      "snapshot": "/var/tmp/kprog-tmp/copyhelper75/choice3/early-selection.packed.mir",
+      "frame_bytes": [
+        520
+      ],
+      "frame_cells": 65,
+      "deepest_source_slot": 362,
+      "deepest_offset": -520,
+      "references": [
+        {
+          "line": 975046,
+          "block": "bb.21528 (%ir-block.42122):",
+          "instruction": "STD killed $r1, %stack.362, 0"
+        },
+        {
+          "line": 976512,
+          "block": "bb.21696 (%ir-block.42652):",
+          "instruction": "$r3 = LDD %stack.362, 0, debug-location !12717"
+        },
+        {
+          "line": 2395553,
+          "block": "bb.194163 (%ir-block.326806):",
+          "instruction": "STD killed $r3, %stack.362, 0"
+        },
+        {
+          "line": 2403167,
+          "block": "bb.195090 (%ir-block.328029):",
+          "instruction": "STD killed $r3, %stack.362, 0"
+        },
+        {
+          "line": 2403173,
+          "block": "bb.195091 (%ir-block.328032):",
+          "instruction": "$r3 = LDD %stack.362, 0, debug-location !21991"
+        }
+      ],
+      "identity_note": "Saved diagnostic snapshot; no assertion of executable identity with the candidate B."
+    }
+  ],
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-copyhelper75-20261205T203805Z",
+  "worktree_removed": true,
+  "new_loads_this_session": 0,
+  "background_jobs": [],
+  "inherited_counts": {
+    "copy_fill": [
+      33,
+      43,
+      33,
+      43
+    ],
+    "x86_tracee": [
+      7,
+      8,
+      7,
+      8
+    ],
+    "x86_tetragon": [
+      0,
+      2,
+      0,
+      2
+    ],
+    "arm64_tracee": [
+      26,
+      31,
+      26,
+      31
+    ],
+    "arm64_tetragon": [
+      0,
+      2,
+      0,
+      2
+    ]
+  },
+  "scratch_cleanup": "/var/tmp/kprog-tmp/copyhelper77"
+}
