@@ -1,0 +1,3 @@
+Named x86 Tetragon cohort: before accepted 0/14, refused 14/14; round-stack at d61e60ce80 accepted 0/14, refused 14/14. Fourteen generated objects differ from round-advance. One first stock-checker load is reused by thirteen identical B/context keys. This session performs zero reloads. Raw records: /workspaces/kprog-raw/xtetfilter14/round-stack/.
+
+B60468 stores one byte through R1; checker reports R1 unbounded memory access, 48,935 processed instructions, stack 504 B. The native store is memset at 0x2224; P clamps RAX to 3 and computes RDX=4*RAX+4, hence length at most 16. Next: retain the finite native fill index range during lowering in kprog/verifier_shaping.py, x86_bounded_fill_calls, in existing xtetfilter14 worktree.
