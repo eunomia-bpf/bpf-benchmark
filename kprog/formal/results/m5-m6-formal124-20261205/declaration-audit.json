@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "original_module": "Arm64CiliumCallerMemoryWriterPrefix",
+      "original_statement": "theorem arm_source : armBody = .Ssequence\n    (.Ssequence\n      (.Sifthenelse (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 32) CC.tuint)\n          (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)\n        (.Sset _t'160 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)) parts.otherArm)\n      (.Sifthenelse (.Etempvar _t'160 CC.tint)\n        (.Sset _t'161 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))\n        (.Sset _t'161 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tuint))))\n    (.Sset ___a64_mwr_arm (.Ecast (.Ecast (.Etempvar _t'161 CC.tuint) CC.tuchar) CC.tuchar)) := rfl",
+      "proof_removal_commit": "324931107f2a3271208b7f22461f638283db2a4c",
+      "generator_removal_commit": "9131b9adbce05ec9b8960ed2d669af5231788628",
+      "generator_file": "kprog/arm64/arm64_sim_local_bpf.h",
+      "replacement_source_declarations": [
+        "Arm64CiliumCallerMemoryWriterPrefix.body_source",
+        "Arm64CiliumCallerMemoryWriterPrefix.tag_source",
+        "Arm64CiliumCallerMemoryWriterGuard.branch_source"
+      ],
+      "replacement_behavior_declarations": [
+        "Arm64CiliumCallerMemoryWriterPrefix.execute",
+        "Arm64CiliumCallerMemoryWriterGuard.execute"
+      ],
+      "replacement_behavior": "The exported prefix copies offset0 and reads STACK tag4 in 18 internal steps; the exported ABI guard evaluates its direct stack predicate and reaches the stack branch in 14 steps, given ABI1 and tag4 resources.",
+      "original_identity_status": "Retired source identity; assignment to ___a64_mwr_arm is absent from the current export. Existing kernel-checked declarations prove the replacement export; no constructed old assignment is introduced."
+    },
+    {
+      "original_module": "Arm64CiliumCallerMOVMemoryWriterPrefix",
+      "original_statement": "theorem arm_source : armBody = .Ssequence\n    (.Ssequence\n      (.Sifthenelse (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 32) CC.tuint)\n          (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)\n        (.Sset _t'160 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)) parts.otherArm)\n      (.Sifthenelse (.Etempvar _t'160 CC.tint)\n        (.Sset _t'161 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))\n        (.Sset _t'161 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tuint))))\n    (.Sset ___a64_mwr_arm (.Ecast (.Ecast (.Etempvar _t'161 CC.tuint) CC.tuchar) CC.tuchar)) := rfl",
+      "proof_removal_commit": "409b53c639ee30b20ec4cccd1fea401ced229b89",
+      "generator_removal_commit": "9131b9adbce05ec9b8960ed2d669af5231788628",
+      "generator_file": "kprog/arm64/arm64_sim_local_bpf.h",
+      "replacement_source_declarations": [
+        "Arm64CiliumCallerMOVMemoryWriterPrefix.body_source",
+        "Arm64CiliumCallerMOVMemoryWriterPrefix.tag_source",
+        "Arm64CiliumCallerMOVMemoryWriterGuard.branch_source"
+      ],
+      "replacement_behavior_declarations": [
+        "Arm64CiliumCallerMOVMemoryWriterPrefix.execute",
+        "Arm64CiliumCallerMOVMemoryWriterGuard.execute"
+      ],
+      "replacement_behavior": "The exported prefix copies offset0 and reads STACK tag4 in 18 internal steps; the exported ABI guard evaluates its direct stack predicate and reaches the stack branch in 14 steps, given ABI1 and tag4 resources.",
+      "original_identity_status": "Retired source identity; assignment to ___a64_mwr_arm is absent from the current export. Existing kernel-checked declarations prove the replacement export; no constructed old assignment is introduced."
+    }
+  ],
+  "generator_removal_subject": "Preserve unsigned subtraction bounds through carry branches",
+  "original_identities": 2,
+  "replacements_covered_by_existing_declarations": 2,
+  "new_theorems_required": 0
+}
