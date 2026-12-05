@@ -1,0 +1,73 @@
+{
+  "source_commit": "293dc6ce947ed8413b8292a6a140d869e5060136",
+  "verify_commit": "293dc6ce947ed8413b8292a6a140d869e5060136",
+  "application": "tracee",
+  "architecture": "arm64",
+  "scope": "three named requests",
+  "before": {
+    "accepted": 0,
+    "refused": 3
+  },
+  "after": {
+    "accepted": 0,
+    "refused": 3
+  },
+  "generated": 3,
+  "different_B": 3,
+  "actual_loads": 3,
+  "retained_reloads": 0,
+  "landed": false,
+  "worktree": "dropped agenerr24",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr24-20261205T132144Z",
+  "pending_jobs": [],
+  "results": [
+    {
+      "post": "post-BYpc61",
+      "status": "refused",
+      "processed": 16777217,
+      "stack_depth": "464+0",
+      "stopping_B": 7282,
+      "log": "/workspaces/kprog-raw/agenerr27/results/agenerr27-000/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61.log.gz",
+      "verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-BYpc61",
+        "app": "tracee",
+        "entry": "trace_ret_vfs_write_tail",
+        "rc": 2,
+        "status": "refused"
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    },
+    {
+      "post": "post-JKA8lH",
+      "status": "refused",
+      "processed": 16777217,
+      "stack_depth": "464+0",
+      "stopping_B": 7282,
+      "log": "/workspaces/kprog-raw/agenerr27/results/agenerr27-000/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH.log.gz",
+      "verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH",
+        "app": "tracee",
+        "entry": "trace_ret_kernel_write_tail",
+        "rc": 2,
+        "status": "refused"
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    },
+    {
+      "post": "post-xKDiTz",
+      "status": "refused",
+      "processed": 16777217,
+      "stack_depth": "464+0",
+      "stopping_B": 28893,
+      "log": "/workspaces/kprog-raw/agenerr27/results/agenerr27-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+      "verdict": {
+        "key": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+        "app": "tracee",
+        "entry": "trace_ret_vfs_writev_tail",
+        "rc": 2,
+        "status": "refused"
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "e9690d3078649813c8b5dfff26c86300b5c8be6b",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-BYpc61",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "archive": "/workspaces/kprog-raw/agenerr24/diagnostic26/agenerr26-diagnostic-result.tar.gz",
+  "archive_sha256": "efb9e4f1afc527a5ac4e381636568d6ba3cada3e50efca2934ac914661a603a5",
+  "captured_instruction_visits": 529559,
+  "distinct_instructions": 19123,
+  "hotspots": [
+    {
+      "B": 5215,
+      "visits": 832,
+      "instruction": "5215: (bf) r4 = r1",
+      "differing": {
+        "R1": {
+          "sample_count": 32,
+          "min": 0,
+          "max": 62,
+          "values": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48,
+            50,
+            52,
+            54,
+            56,
+            58,
+            60,
+            62
+          ]
+        },
+        "R4": {
+          "sample_count": 32,
+          "min": 0,
+          "max": 62,
+          "values": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48,
+            50,
+            52,
+            54,
+            56,
+            58,
+            60,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "B": 5216,
+      "visits": 832,
+      "instruction": "5216: (5f) r4 &= r2",
+      "differing": {
+        "R4": {
+          "sample_count": 32,
+          "min": 0,
+          "max": 62,
+          "values": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48,
+            50,
+            52,
+            54,
+            56,
+            58,
+            60,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "B": 5217,
+      "visits": 832,
+      "instruction": "5217: (55) if r4 != 0x3e goto pc+1",
+      "differing": {}
+    },
+    {
+      "B": 5378,
+      "visits": 831,
+      "instruction": "5378: (bf) r3 = r6",
+      "differing": {
+        "R3": {
+          "sample_count": 19,
+          "examples": [
+            "map_value(map=bufs,ks=4,vs=32768)",
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16345,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16347,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16349,var_off=(0x0; 0x3fff))"
+          ]
+        },
+        "R6": {
+          "sample_count": 19,
+          "examples": [
+            "map_value(map=bufs,ks=4,vs=32768)",
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16345,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16347,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16349,var_off=(0x0; 0x3fff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 5379,
+      "visits": 831,
+      "instruction": "5379: (0f) r3 += r1",
+      "differing": {}
+    },
+    {
+      "B": 5380,
+      "visits": 831,
+      "instruction": "5380: (b7) r5 = 0",
+      "differing": {}
+    }
+  ],
+  "source_mapping": [
+    {
+      "B": 5215,
+      "file": "/var/tmp/kprog-tmp/agenerr24/round2-gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-0a27dc8ccb4dcf6a05501963fc8e184a1708d1ddc238f8bdd37823f08b7b843e-964p3y17/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 62ULL, ARM64_COND_EQ, arm64_l_e38);",
+      "line": 10296,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xcf4: cmp w8, #0x3e; 0xcf8: b.eq e38 <trace_ret_vfs_write_tail+0xe38> */"
+    },
+    {
+      "B": 5216,
+      "file": "/var/tmp/kprog-tmp/agenerr24/round2-gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-0a27dc8ccb4dcf6a05501963fc8e184a1708d1ddc238f8bdd37823f08b7b843e-964p3y17/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 62ULL, ARM64_COND_EQ, arm64_l_e38);",
+      "line": 10296,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xcf4: cmp w8, #0x3e; 0xcf8: b.eq e38 <trace_ret_vfs_write_tail+0xe38> */"
+    },
+    {
+      "B": 5217,
+      "file": "/var/tmp/kprog-tmp/agenerr24/round2-gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-0a27dc8ccb4dcf6a05501963fc8e184a1708d1ddc238f8bdd37823f08b7b843e-964p3y17/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 62ULL, ARM64_COND_EQ, arm64_l_e38);",
+      "line": 10296,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xcf4: cmp w8, #0x3e; 0xcf8: b.eq e38 <trace_ret_vfs_write_tail+0xe38> */"
+    },
+    {
+      "B": 5378,
+      "file": "/var/tmp/kprog-tmp/agenerr24/round2-gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-0a27dc8ccb4dcf6a05501963fc8e184a1708d1ddc238f8bdd37823f08b7b843e-964p3y17/generated/trusted_arm64.bpf.c",
+      "text": "\t\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X10, ARM64_X23, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      "line": 11368,
+      "col": 3,
+      "section": "kprobe/trusted",
+      "P": "/* 0xe68: add x10, x23, x8 */"
+    },
+    {
+      "B": 5379,
+      "file": "/var/tmp/kprog-tmp/agenerr24/round2-gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-0a27dc8ccb4dcf6a05501963fc8e184a1708d1ddc238f8bdd37823f08b7b843e-964p3y17/generated/trusted_arm64.bpf.c",
+      "text": "\t\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X10, ARM64_X23, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      "line": 11368,
+      "col": 3,
+      "section": "kprobe/trusted",
+      "P": "/* 0xe68: add x10, x23, x8 */"
+    },
+    {
+      "B": 5380,
+      "file": "/var/tmp/kprog-tmp/agenerr24/round2-gen/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/cache/.build-0a27dc8ccb4dcf6a05501963fc8e184a1708d1ddc238f8bdd37823f08b7b843e-964p3y17/generated/trusted_arm64.bpf.c",
+      "text": "\t\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X10, ARM64_X23, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      "line": 11368,
+      "col": 3,
+      "section": "kprobe/trusted",
+      "P": "/* 0xe68: add x10, x23, x8 */"
+    }
+  ],
+  "indexed_verdicts_unchanged": true
+}
