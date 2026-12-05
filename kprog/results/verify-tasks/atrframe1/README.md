@@ -2,11 +2,11 @@
 
 Snapshot 2026-12-05T16:05:52.799076+00:00. Candidate 2cd528a990 is saved in /workspaces/kprog-raw/worktrees-saved/kprog-atrframe1-20261205T160552Z; the task worktree is removed. Production has not landed.
 
-The nine named requests at e5269a26719876276a0d0706dac846c272e3fd10 have a 512-byte main frame and a 24-byte helper frame; their frames rounded separately to 32 bytes total 544 bytes. These B received no new stock-checker verdict. Their earlier B refusals remain recorded in programs.tsv.
+The nine named requests at e5269a26719876276a0d0706dac846c272e3fd10 have main/helper frame layouts of 512/24 bytes (seven requests) or 456/40 bytes (two requests); their frames rounded separately to 32 bytes total 544 bytes. These B received no new stock-checker verdict. Their earlier B refusals remain recorded in programs.tsv.
 
 Candidate 2cd528a990e0bd682dfe1f747d1593a8af11a749 uses the complete four-bit metadata layout from 31572f42ac. Sixteen tags share one metadata word. All eleven declared arm64 tag values are 0 through 10, and each complete tag and its read/write operation is preserved. Source instructions and checker behavior are unchanged. Production delta: five insertions and eleven deletions in kprog/verifier_range_shaping.h, plus one freeze evidence row; zero test lines. The design contract is the equivalence of the faithful interpreter and target ISA semantics.
 
-Candidate frames measured: 9/9. For each generated request, frame-evidence.json retains function frames and deepest direct stack-access instruction indices. Candidate main frames are 312 bytes; the helper remains 24 bytes. Rounded chains are 352 bytes.
+Candidate frames measured: 9/9. For each generated request, frame-evidence.json retains function frames and deepest direct stack-access instruction indices. Candidate main/helper frame layouts are 312/24 bytes (seven requests) and 264/40 bytes (two requests). Rounded chains are 352 bytes.
 
 Named retained acceptances: 0/9 before; 0/9 after. New candidate verdicts: 0 accepted, 9 refused, 0 pending. Tracee arm64 application counts from the sregen1 receipt: 120 accepted and 34 refused before; retained totals remain 120/34 until candidate acceptances land. The coordinator census owns current application totals. No performance work occurred.
 
