@@ -1,0 +1,26 @@
+{
+  "returncode": 1,
+  "command": [
+    "/var/tmp/kprog-worktrees/kprog-arange37/kprog/stock-path/bin/clang",
+    "-w",
+    "-g",
+    "-O2",
+    "-mcpu=v4",
+    "-target",
+    "bpf",
+    "-mllvm",
+    "-bpf-stack-size=4096",
+    "-D__TARGET_ARCH_arm64",
+    "-I",
+    "/var/tmp/kprog-worktrees/kprog-arange37/vendor/libbpf/include/uapi",
+    "-I",
+    "/var/tmp/kprog-worktrees/kprog-arange37/vendor/libbpf/src",
+    "-I",
+    "/usr/include/x86_64-linux-gnu",
+    "-U__bpf__",
+    "-U__BPF__",
+    "-fsyntax-only",
+    "/var/tmp/kprog-tmp/arange37/clone.c"
+  ],
+  "diagnostic_lines": 10
+}

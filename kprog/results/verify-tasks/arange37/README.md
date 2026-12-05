@@ -1,0 +1,16 @@
+# Arm64 copy-region integration continuation
+
+Base: e9edb3b7f4. Draft commit: 63fe2cb36c68d0b3ecf389f5ed86071977045a1f (saved, not landed).
+Verification cohort: Tetragon 15 refused before and 15 refused after; Tracee 6 refused before and 6 refused after. These are the retained verdicts and instruction evidence copied in retained-cohort.tsv. No candidate B was generated, compared, claimed or loaded in this session.
+
+The task worktree restored the requested eighteenth-cell tag layout and added instruction-plan label specialization. Each clone is rendered through the ordinary instruction emitter and storage-policy selection. The plan redirects nine inlined predecessors, including the fallthrough at 0xc40, while preserving the callback edge at 0xc38. Fusion boundaries protect specialized instructions. The ordinary generator still uses its existing plan; activation is unchanged.
+
+The plan rendering test checks 30 cloned instructions, nine redirected predecessors, internal targets, the explicit outgoing edge and stack-storage bindings. The BPF frontend syntax check completed with exit status 0 and zero diagnostic lines (clone-syntax-v2-result.json). Its earlier attempt reached receipt serialization without persisting the compiler returncode; both attempts retain separate receipts. A native-branch frontend attempt produced exit status 1 because the standalone source lacks NATIVE_LAB_ENTRY_INPUT; its diagnostic log is retained in the raw directory.
+
+The revised draft copy template expresses bulk destination offsets as offset & 4088 and remainder destinations as length & 4088/4092/4094. Under the copy induction these are identities. Remainder source indices are 4096-(length & 7/3/1). It uses the original length-bit selections and adds no refusal. The ordered-access test covers all 4097 remaining values and 2105344 memory events with zero register/tag/NZCV snapshot mismatches and zero output mismatches. This is template evidence; the production source relation certificate remains required before activation.
+
+The draft is saved in /workspaces/kprog-raw/arange37/instruction-plan.patch and in /workspaces/kprog-raw/worktrees-saved/kprog-arange37-20261205T104418Z/. The revised template and tests are in /workspaces/kprog-raw/arange37/copy_lowering.py, test_template.py, test_clone.py and test_syntax.py. Compiler intermediates remain under /var/tmp/kprog-tmp/arange37 only until cleanup; generated test source and logs are retained on the PVC.
+
+Next step: restore the saved draft in a fresh task worktree. Complete a conservative source relation certificate for q=M+R using arange36/entry_relation.py, stack_alias.py and path_contract.py. Cover initial live aliases, partial/paired slot writes, immutable base slot [sp,#128], helper write extents and all reaching q/R definitions; keep the callback path at its original copy. Wire the certified selection clone and copy-region template into arm64_counted_region_plan/arm64_masked_ranges and the instruction emitter, including the extra base-slot read in its storage policy. Generate post-3JT6pR and post-7d0EC6, compare using bsame.py, claim/load each different B once, and land only on a named-request gain. Then process the remaining 19 requests.
+
+Status: integration incomplete at the session checkpoint. No running jobs or outstanding claims. No production change landed.
