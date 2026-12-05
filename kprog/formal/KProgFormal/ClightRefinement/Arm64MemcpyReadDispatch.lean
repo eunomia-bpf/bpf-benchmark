@@ -20,7 +20,7 @@ private structure Parts where
   base : CC.Stmt
   read : CC.Stmt
 
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -44,16 +44,16 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_memory_reader_dispatch_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
-private def loop : CC.Stmt := by run_tac cachePart (← `(parts.loop))
-private def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
-private def switch : CC.Stmt := by run_tac cachePart (← `(parts.switch))
-private def valueCopy : CC.Stmt := by run_tac cachePart (← `(parts.valueCopy))
-private def labels : CC.LStmts := by run_tac cachePart (← `(parts.labels))
-private def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
-private def pair : CC.Stmt := by run_tac cachePart (← `(parts.pair))
-private def remaining : CC.Stmt := by run_tac cachePart (← `(parts.remaining))
-def base : CC.Stmt := by run_tac cachePart (← `(parts.base))
-def read : CC.Stmt := by run_tac cachePart (← `(parts.read))
+private noncomputable def loop : CC.Stmt := by run_tac cachePart (← `(parts.loop))
+private noncomputable def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
+private noncomputable def switch : CC.Stmt := by run_tac cachePart (← `(parts.switch))
+private noncomputable def valueCopy : CC.Stmt := by run_tac cachePart (← `(parts.valueCopy))
+private noncomputable def labels : CC.LStmts := by run_tac cachePart (← `(parts.labels))
+private noncomputable def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
+private noncomputable def pair : CC.Stmt := by run_tac cachePart (← `(parts.pair))
+private noncomputable def remaining : CC.Stmt := by run_tac cachePart (← `(parts.remaining))
+noncomputable def base : CC.Stmt := by run_tac cachePart (← `(parts.base))
+noncomputable def read : CC.Stmt := by run_tac cachePart (← `(parts.read))
 
 theorem source : Arm64MemcpyReadAbiContext.stack = loop := rfl
 private theorem loop_source : loop = .Sloop body .Sbreak := rfl
@@ -69,7 +69,7 @@ case0 source statements, retaining all original labels and break context. -/
 theorem case_source : base = Arm64Program.s_kprog_arm64_program_memory_read_28 ∧
     read = Arm64Program.s_kprog_arm64_program_memory_read_37 := ⟨rfl,rfl⟩
 
-def continuation (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq read (.Kseq remaining (.Kswitch (.Kseq valueCopy (.Kloop1 body .Sbreak k))))
 
 /-- Follow the actual loop and switch into the original R1
