@@ -1,0 +1,16 @@
+20894: (bc) w1 = w7                   ; R1=1 R7=1
+20895: (54) w1 &= 255                 ; R1=1
+20896: (16) if w1 == 0x1 goto pc+20   ; R1=1
+20917: (61) r1 = *(u32 *)(r10 -432)   ; R1=1 R10=fp0 fp-432=????1
+20918: (b4) w7 = 1                    ; R7=1
+20919: (61) r8 = *(u32 *)(r10 -264)   ; R8=0 R10=fp0 fp-264=mmmm0
+20920: (bc) w2 = w8                   ; R2=0 R8=0
+20921: (a4) w2 ^= 1                   ; R2=1
+20922: (b4) w3 = 1                    ; R3=1
+20923: (63) *(u32 *)(r10 -432) = r3   ; R3=1 R10=fp0 fp-432=????1
+20924: (b4) w3 = 0                    ; R3=0
+20925: (63) *(u32 *)(r10 -536) = r9
+invalid write to stack R10 off=-536 size=4
+verification time 20348 usec
+stack depth 504
+processed 7537 insns (limit 16777216) max_states_per_insn 0 total_states 204 peak_states 204 mark_read 0

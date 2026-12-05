@@ -1,0 +1,7 @@
+# Next step
+
+Read /workspaces/kprog-raw/abdframe1/outcome.json and load.log when driver PID 742111 / guest PID 742118 have finished. Expected output time approximately 2026-12-05T10:50Z. The current reservation belongs to abdframe1 and its first guest load is in progress. Do not start another load of this B.
+
+If accepted, commit the outcome/log receipt and close this request at landed master 744c416db4804c725155c5ecae719a9f1af564fd; no production patch is needed. If refused, start from its first refusal using coordinator/tools/vlog.py and the retained load1 log. For a combined-frame refusal, reduce the 496-byte main frame or 40-byte scalar-copy helper while preserving all native bytes and the existing one-helper .text layout. Start from kprog/verifier_range_shaping.h low-tag packing and kprog/formal/c/VerifierLoopShaping.h arm64_sim_bpf_copy_scalar8, plus direct-stack-summary.json and current-disassembly.txt. Create the continuation worktree with wt.sh; the current worktree is being dropped with no production changes. Add current freeze-open rows before production edits. Generate only post-bdmdyi, compare its B with this candidate and the retained object, claim, and load each changed B once outside the generation memory limit. Land a gaining change with wt.sh.
+
+Raw files and source records remain under /workspaces/kprog-raw/abdframe1/. The active driver needs no worktree after its already-started guest command. This session ends at the running guest dependency under the no-wait rule.
