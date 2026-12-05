@@ -1,0 +1,16 @@
+{
+  "request": "post-TNNfTY",
+  "app": "tracee",
+  "arch": "arm64",
+  "source_commit": "2a1934b14aa25ebbb5626f0412f4fbd87d942bc3",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "instruction": 6366,
+  "reason": "invalid write to stack R10 off=-520 size=8",
+  "processed": 2373592,
+  "stack": "512+16",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "raw_object": "/workspaces/kprog-raw/aframe64/gen-common-join/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+  "context": "/workspaces/kprog-raw/aframe64/contexts/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.json",
+  "claim_key": "bb547937d752b08bdf008dbd879aa896dca7661ee8451de2d727b988214e0bd1"
+}
