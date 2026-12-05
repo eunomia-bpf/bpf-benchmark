@@ -1,0 +1,43 @@
+{
+  "task": "ajump12",
+  "candidate": "31c304cfb3e8b5c33f190095aae9e005e4af9715",
+  "base": "5393b3f0ca",
+  "requests": [
+    "post-djjiwy",
+    "post-zxoS6w"
+  ],
+  "app": "tracee",
+  "retained_before": {
+    "accepted": 0,
+    "refused": 2
+  },
+  "source_facts": {
+    "0xb1c": {
+      "register": "w24",
+      "alias_stack": false,
+      "maximum": 4294967295
+    },
+    "0xbf0": {
+      "register": "w24",
+      "alias_stack": false,
+      "maximum": 4294967295
+    },
+    "0xd70": {
+      "register": "w24",
+      "alias_stack": false,
+      "maximum": 4294967295
+    }
+  },
+  "retained_measurement": {
+    "receipt": "kprog/results/verify-tasks/ajump11/instruction-evidence.json",
+    "slot": "fp-16",
+    "distinct_intervals": 2516,
+    "native_update": "0xb1c",
+    "native_compare": "0xd70"
+  },
+  "change": "Write the equal iterator-selected remaining value into its source-proven zero-extended scalar register before its next subtraction; preserve all original comparison flags.",
+  "pipeline_pid": 24124,
+  "server_pid": 25695,
+  "spark1_runner_pid": 1706570,
+  "expected_finish": "2026-12-05T17:35:00Z to 17:45:00Z"
+}
