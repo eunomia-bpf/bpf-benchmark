@@ -1,0 +1,76 @@
+{
+  "candidate_commit": "64977c9e3f66c6b90c81c55c8a7b103e0c2b6fff",
+  "verify_commit": "64977c9e3f66c6b90c81c55c8a7b103e0c2b6fff",
+  "verify_tree": "14495ecbd7005f6b5cbadb647c8279f1217ea8c4",
+  "requests": [
+    {
+      "status": "generated",
+      "source_commit": "64977c9e3f66c6b90c81c55c8a7b103e0c2b6fff",
+      "source_commit_end": "64977c9e3f66c6b90c81c55c8a7b103e0c2b6fff",
+      "source_diff": "",
+      "source_diff_end": "",
+      "source_content": "911663c97fbec7356be1b05c6bb9a00479607f690a18c814d1fe94759a0280cd",
+      "source_content_end": "911663c97fbec7356be1b05c6bb9a00479607f690a18c814d1fe94759a0280cd",
+      "seconds": 384.9,
+      "request": "post-fg2gAp",
+      "object": "/workspaces/kprog-raw/copyhelper87/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+      "object_sha256": "b5d62bf28c57090437082b404c37915d5fe4effc18110e5213460147c6abd2b0",
+      "frames": {
+        ".text": 0,
+        "kprobe/trusted": 528
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "decision": {
+        "request": "post-fg2gAp",
+        "status": "reserved"
+      },
+      "verdict": "refused",
+      "processed": 212173,
+      "first_refusal": "B128618",
+      "reason": "invalid write to stack R10 off=-528 size=8",
+      "verdict_request": "post-fg2gAp",
+      "actual_load": true
+    },
+    {
+      "status": "generated",
+      "source_commit": "64977c9e3f66c6b90c81c55c8a7b103e0c2b6fff",
+      "source_commit_end": "64977c9e3f66c6b90c81c55c8a7b103e0c2b6fff",
+      "source_diff": "",
+      "source_diff_end": "",
+      "source_content": "911663c97fbec7356be1b05c6bb9a00479607f690a18c814d1fe94759a0280cd",
+      "source_content_end": "911663c97fbec7356be1b05c6bb9a00479607f690a18c814d1fe94759a0280cd",
+      "seconds": 392.2,
+      "request": "post-vGBOlO",
+      "object": "/workspaces/kprog-raw/copyhelper87/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/trusted_x86.bpf.o",
+      "object_sha256": "af0b32db6fee7001c0ed204fc9364778c84add702207718691856d570b0a0293",
+      "frames": {
+        ".text": 0,
+        "kprobe/trusted": 528
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "decision": {
+        "request": "post-vGBOlO",
+        "status": "retained-index"
+      },
+      "retained_index_record": {
+        "key": "064a8d138349ba02400fa01d50dbf5ec72d0b625a9428ef93926247174c92365",
+        "B_digest": "8069b4b2a8f1eb8fafdd3c194c636940244abaf87320b2fc73be4aa2b49a23ea",
+        "context_digest": "251e3fa6321e7bce8daa4f4a0ed3c82e7c32fade3d50b5a05515aa027a5441ce",
+        "log": "/workspaces/kprog-raw/copyhelper87/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+        "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+        "object": "/workspaces/kprog-raw/copyhelper87/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+        "verdict": "refused",
+        "task": "copyhelper87",
+        "matching_loads": 1
+      },
+      "verdict": "refused",
+      "processed": 212173,
+      "first_refusal": "B128618",
+      "reason": "invalid write to stack R10 off=-528 size=8",
+      "verdict_request": "post-fg2gAp",
+      "actual_load": false
+    }
+  ],
+  "actual_loads": 1,
+  "new_acceptances": 0
+}

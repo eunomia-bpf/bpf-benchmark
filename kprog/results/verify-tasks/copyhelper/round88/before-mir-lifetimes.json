@@ -1,0 +1,423 @@
+{
+  "source": "/var/tmp/kprog-tmp/copyhelper87/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/generated/trusted_x86.bpf.before.mir",
+  "sites": {
+    "0x1330": {
+      "mapped_events": [
+        {
+          "block": "bb.21524 (%ir-block.42111)",
+          "instruction": "JSGT_ri killed $r1, -1, %bb.6076, debug-location !13611",
+          "slots": []
+        },
+        {
+          "block": "bb.21524 (%ir-block.42111)",
+          "instruction": "JMP %bb.21525, debug-location !13611",
+          "slots": []
+        },
+        {
+          "block": "bb.21525 (%ir-block.42115)",
+          "instruction": "DBG_LABEL !3096, debug-location !13612",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 21522,
+          "successors": [
+            21523,
+            21524
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w2 = LDW32 %stack.333, 0, debug-location !13601"
+            },
+            {
+              "line": 6,
+              "text": "$r1 = LDD %stack.326, 0"
+            }
+          ]
+        },
+        {
+          "block": 21523,
+          "successors": [
+            21524
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$r1 = LDD %stack.326, 0, debug-location !13607"
+            },
+            {
+              "line": 4,
+              "text": "$r2 = LDD %stack.317, 0, debug-location !13607"
+            }
+          ]
+        },
+        {
+          "block": 21524,
+          "successors": [
+            21525,
+            6076
+          ],
+          "stack_accesses": []
+        },
+        {
+          "block": 21525,
+          "successors": [
+            21526,
+            21527
+          ],
+          "stack_accesses": [
+            {
+              "line": 5,
+              "text": "STD killed $r9, %stack.323, 0"
+            },
+            {
+              "line": 6,
+              "text": "STD killed $r5, %stack.340, 0"
+            },
+            {
+              "line": 7,
+              "text": "STD killed $r8, %stack.344, 0"
+            },
+            {
+              "line": 8,
+              "text": "dead $w1 = LDW32 %stack.341, 0"
+            },
+            {
+              "line": 9,
+              "text": "STW32 killed $w6, %stack.343, 0"
+            }
+          ]
+        },
+        {
+          "block": 21526,
+          "successors": [
+            21527
+          ],
+          "stack_accesses": [
+            {
+              "line": 4,
+              "text": "$r2 = LDD %stack.317, 0, debug-location !13614"
+            }
+          ]
+        }
+      ]
+    },
+    "0x43a9": {
+      "mapped_events": [
+        {
+          "block": "bb.190812 (%ir-block.321030)",
+          "instruction": "$w9 = KILL $w9, implicit killed $r9, implicit-def $r9, debug-location !22615",
+          "slots": []
+        },
+        {
+          "block": "bb.190812 (%ir-block.321030)",
+          "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w9, 2147483657 /* reguse tiedto:$0 */, $w9(tied-def 3), !10990, implicit killed $r9, implicit-def $r9, debug-location !22615",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 190810,
+          "successors": [
+            190812,
+            190811
+          ],
+          "stack_accesses": []
+        },
+        {
+          "block": 190811,
+          "successors": [
+            191734
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$r1 = MOV_rr %stack.314"
+            },
+            {
+              "line": 6,
+              "text": "$r3 = LDD %stack.334, 0"
+            },
+            {
+              "line": 16,
+              "text": "STD killed $r1, %stack.337, 0"
+            },
+            {
+              "line": 17,
+              "text": "$r1 = LDD %stack.323, 0"
+            },
+            {
+              "line": 18,
+              "text": "STD killed $r1, %stack.323, 0"
+            }
+          ]
+        },
+        {
+          "block": 190812,
+          "successors": [
+            190813,
+            190814
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w1 = LDW32 %stack.337, 0, debug-location !22612"
+            },
+            {
+              "line": 8,
+              "text": "STD $r9, %stack.334, 0"
+            },
+            {
+              "line": 11,
+              "text": "$w8 = LDW32 %stack.333, 0"
+            }
+          ]
+        },
+        {
+          "block": 190813,
+          "successors": [
+            190814
+          ],
+          "stack_accesses": [
+            {
+              "line": 4,
+              "text": "$r1 = LDD %stack.325, 0, debug-location !22616"
+            },
+            {
+              "line": 6,
+              "text": "STD_imm 0, %stack.0, 0, debug-location !22616 :: (store (s64) into %ir.2)"
+            },
+            {
+              "line": 8,
+              "text": "$r1 = MOV_rr %stack.0"
+            },
+            {
+              "line": 13,
+              "text": "STW32 killed $w1, %stack.332, 0, debug-location !22616"
+            },
+            {
+              "line": 14,
+              "text": "$r1 = LDD %stack.0, 0, debug-location !22616 :: (dereferenceable load (s64) from %ir.2)"
+            },
+            {
+              "line": 15,
+              "text": "STD killed $r1, %stack.323, 0"
+            }
+          ]
+        }
+      ]
+    },
+    "0x458b": {
+      "mapped_events": [
+        {
+          "block": "bb.194180 (%ir-block.326873)",
+          "instruction": "$w6 = KILL $w6, implicit killed $r6, implicit-def $r6, debug-location !22910",
+          "slots": []
+        },
+        {
+          "block": "bb.194180 (%ir-block.326873)",
+          "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w6, 2147483657 /* reguse tiedto:$0 */, $w6(tied-def 3), !10990, implicit killed $r6, implicit-def $r6, debug-location !22910",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 194178,
+          "successors": [
+            194180,
+            194179
+          ],
+          "stack_accesses": []
+        },
+        {
+          "block": 194179,
+          "successors": [
+            195102
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$r1 = MOV_rr %stack.314"
+            },
+            {
+              "line": 6,
+              "text": "$r3 = LDD %stack.336, 0"
+            },
+            {
+              "line": 16,
+              "text": "STD killed $r3, %stack.342, 0"
+            },
+            {
+              "line": 17,
+              "text": "$r1 = LDD %stack.322, 0"
+            },
+            {
+              "line": 18,
+              "text": "STD killed $r1, %stack.323, 0"
+            }
+          ]
+        },
+        {
+          "block": 194180,
+          "successors": [
+            194181,
+            194182
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w1 = LDW32 %stack.323, 0, debug-location !22907"
+            },
+            {
+              "line": 8,
+              "text": "STD $r6, %stack.336, 0"
+            },
+            {
+              "line": 11,
+              "text": "$w9 = LDW32 %stack.333, 0"
+            }
+          ]
+        },
+        {
+          "block": 194181,
+          "successors": [
+            194182
+          ],
+          "stack_accesses": [
+            {
+              "line": 4,
+              "text": "$r1 = LDD %stack.326, 0, debug-location !22911"
+            },
+            {
+              "line": 6,
+              "text": "STD_imm 0, %stack.0, 0, debug-location !22911 :: (store (s64) into %ir.2)"
+            },
+            {
+              "line": 8,
+              "text": "$r1 = MOV_rr %stack.0"
+            },
+            {
+              "line": 13,
+              "text": "STW32 killed $w1, %stack.332, 0, debug-location !22911"
+            },
+            {
+              "line": 14,
+              "text": "$r1 = LDD %stack.0, 0, debug-location !22911 :: (dereferenceable load (s64) from %ir.2)"
+            },
+            {
+              "line": 15,
+              "text": "STD killed $r1, %stack.322, 0"
+            }
+          ]
+        }
+      ]
+    },
+    "0x4752": {
+      "mapped_events": [
+        {
+          "block": "bb.197547 (%ir-block.332712)",
+          "instruction": "$w8 = KILL $w8, implicit killed $r8, implicit-def $r8, debug-location !23202",
+          "slots": []
+        },
+        {
+          "block": "bb.197547 (%ir-block.332712)",
+          "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w8, 2147483657 /* reguse tiedto:$0 */, $w8(tied-def 3), !10990, implicit killed $r8, implicit-def $r8, debug-location !23202",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 197545,
+          "successors": [
+            197547,
+            197546
+          ],
+          "stack_accesses": []
+        },
+        {
+          "block": 197546,
+          "successors": [
+            198469
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$r1 = MOV_rr %stack.314"
+            },
+            {
+              "line": 6,
+              "text": "$r3 = LDD %stack.335, 0"
+            },
+            {
+              "line": 16,
+              "text": "STD killed $r1, %stack.340, 0"
+            },
+            {
+              "line": 17,
+              "text": "$r1 = LDD %stack.323, 0"
+            },
+            {
+              "line": 18,
+              "text": "STD killed $r1, %stack.323, 0"
+            }
+          ]
+        },
+        {
+          "block": 197547,
+          "successors": [
+            197548,
+            197549
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w1 = LDW32 %stack.340, 0, debug-location !23199"
+            },
+            {
+              "line": 8,
+              "text": "STD $r8, %stack.335, 0"
+            },
+            {
+              "line": 11,
+              "text": "$w7 = LDW32 %stack.334, 0"
+            }
+          ]
+        },
+        {
+          "block": 197548,
+          "successors": [
+            197549
+          ],
+          "stack_accesses": [
+            {
+              "line": 4,
+              "text": "$r1 = LDD %stack.333, 0, debug-location !23203"
+            },
+            {
+              "line": 6,
+              "text": "STD_imm 0, %stack.0, 0, debug-location !23203 :: (store (s64) into %ir.2)"
+            },
+            {
+              "line": 8,
+              "text": "$r1 = MOV_rr %stack.0"
+            },
+            {
+              "line": 13,
+              "text": "STW32 killed $w1, %stack.332, 0, debug-location !23203"
+            },
+            {
+              "line": 14,
+              "text": "$r1 = LDD %stack.0, 0, debug-location !23203 :: (dereferenceable load (s64) from %ir.2)"
+            },
+            {
+              "line": 15,
+              "text": "STD killed $r1, %stack.323, 0"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
