@@ -1,0 +1,17 @@
+{
+  "generator_retirement": "9131b9adbce05ec9b8960ed2d669af5231788628",
+  "proof_commit": "46ea9f445d09a2e8ba996b9c55d69fd262ccdb8b",
+  "retired_source_identities": [
+    "theorem source : Arm64MemsetTagRead.afterTag = .Ssequence setup abi := rfl",
+    "private theorem setup_source : setup = .Ssequence select copy := rfl",
+    "private theorem select_source : select = .Ssequence Arm64Program.s_kprog_arm64_program_memset_12 choose := rfl"
+  ],
+  "replacement_declarations": [
+    "Arm64MemsetArmSelect.abi",
+    "Arm64MemsetArmSelect.execute",
+    "Arm64MemsetArmSelect.original"
+  ],
+  "current_source": "Arm64MemsetTagRead.afterTag enters the exported ABI reader directly",
+  "operation_premises": "unchanged",
+  "execute_steps": 0
+}

@@ -1,0 +1,3 @@
+Migrate memset ABI entry after retired arm selection
+
+The current export enters the ABI reader directly after tag reading. Generator commit 9131b9adbce removed the arm selector assignments. Prove the direct source boundary with zero steps, retain the tag condition and original operation premises, and compose 278 entry steps.
