@@ -10,7 +10,7 @@ open Arm64ProgramEntryAllocation (world)
 open Arm64MemsetClobberEntry (helper)
 open Arm64MemsetClobberRegisters (declaration)
 
-def stage (n : Nat) : CC.Stmt :=
+noncomputable def stage (n : Nat) : CC.Stmt :=
   if h : n < 18 then (declaration ⟨n,h⟩).stage else (declaration 17).next
 
 theorem first_source : stage 0 = Arm64MemsetClobberEntry.rest := rfl
