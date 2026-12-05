@@ -1,0 +1,178 @@
+2101: cmp    edi,0x5
+2104: mov    r9,QWORD PTR [rsp+0x8]
+2109: mov    r10,QWORD PTR [rsp+0x18]
+210e: mov    r8,QWORD PTR [rsp+0x38]
+2113: mov    rdx,QWORD PTR [rsp+0x30]
+2118: mov    rsi,QWORD PTR [rsp+0x28]
+211d: mov    r11,QWORD PTR [rsp+0x20]
+2122: mov    rcx,r13
+2125: jne    1d1f <generic_kprobe_process_filter+0x1d1f>
+212b: jmp    1d2c <generic_kprobe_process_filter+0x1d2c>
+2130: xor    ebp,ebp
+2132: jmp    1d2c <generic_kprobe_process_filter+0x1d2c>
+2137: mov    esi,DWORD PTR [rsp+0x40]
+213b: mov    ecx,DWORD PTR [rsp+0x44]
+213f: mov    eax,DWORD PTR [rsp+0x48]
+2143: mov    edx,DWORD PTR [rsp+0x4c]
+2147: cmp    edi,0x6
+214a: jne    2154 <generic_kprobe_process_filter+0x2154>
+214c: and    ecx,esi
+214e: and    eax,edx
+2150: and    eax,ecx
+2152: jmp    215a <generic_kprobe_process_filter+0x215a>
+2154: or     ecx,esi
+2156: or     eax,edx
+2158: or     eax,ecx
+215a: test   eax,eax
+215c: mov    rdx,QWORD PTR [rsp+0xe0]
+2163: 
+2164: je     289b <generic_kprobe_process_filter+0x289b>
+216a: add    edx,0x14
+216d: mov    ecx,DWORD PTR [r9+r10*1+0x8]
+2172: and    ecx,0x7
+2175: lea    r10d,[rdx+rcx*4]
+2179: mov    ecx,r10d
+217c: and    ecx,0x3ff
+2182: mov    ebp,DWORD PTR [rcx+r9*1]
+2186: add    r10d,0x4
+218a: add    ebp,0xfffffffc
+218d: mov    r12d,0xa
+2193: jmp    21a0 <generic_kprobe_process_filter+0x21a0>
+2195: xor    ebp,ebp
+2197: dec    r12
+219a: je     2393 <generic_kprobe_process_filter+0x2393>
+21a0: test   ebp,ebp
+21a2: je     2195 <generic_kprobe_process_filter+0x2195>
+21a4: mov    eax,r10d
+21a7: and    eax,0x3ff
+21ac: mov    ecx,DWORD PTR [rax+r9*1]
+21b0: mov    r13d,DWORD PTR [rax+r9*1+0x4]
+21b5: mov    ebx,DWORD PTR [rax+r9*1+0x8]
+21ba: mov    QWORD PTR [rsp+0x48],0x0
+21c1: 
+21c3: mov    QWORD PTR [rsp+0x40],0x0
+21ca: 
+21cc: cmp    ebx,0x4
+21cf: mov    eax,0x4
+21d4: cmovb  eax,ebx
+21d7: cmp    r13d,0x6
+21db: jne    21f1 <generic_kprobe_process_filter+0x21f1>
+21dd: movabs rdx,0x100000001
+21e4: 
+21e7: mov    QWORD PTR [rsp+0x40],rdx
+21ec: mov    QWORD PTR [rsp+0x48],rdx
+21f1: lea    r15d,[r10+0xc]
+21f5: test   ebx,ebx
+21f7: je     234d <generic_kprobe_process_filter+0x234d>
+21fd: and    ecx,0xf
+2200: cmp    ecx,0xa
+2203: jb     2233 <generic_kprobe_process_filter+0x2233>
+2205: dec    rax
+2208: cmp    rax,0x3
+220c: jb     2213 <generic_kprobe_process_filter+0x2213>
+220e: mov    eax,0x3
+2213: mov    eax,eax
+2215: lea    rdx,[rax*4+0x4]
+221c: 
+221d: lea    rdi,[rsp+0x40]
+2222: xor    esi,esi
+2224: call   6ff4 <cwd_read_v61+0x46cc>
+2229: mov    r9,QWORD PTR [rsp+0x8]
+222e: jmp    234d <generic_kprobe_process_filter+0x234d>
+2233: xor    esi,esi
+2235: cmp    r15d,0x3e8
+223c: ja     2248 <generic_kprobe_process_filter+0x2248>
+223e: mov    edx,r15d
+2241: and    edx,0xfffffffc
+2244: mov    esi,DWORD PTR [r9+rdx*1]
+2248: mov    edx,DWORD PTR [r14+rcx*4+0x20]
+224d: dec    rax
+2250: cmp    r13d,0x5
+2254: setne  dil
+2258: mov    ecx,r13d
+225b: xor    ecx,0x6
+225e: mov    r8d,esi
+2261: xor    r8d,edx
+2264: cmp    esi,edx
+2266: sete   sil
+226a: or     sil,dil
+226d: or     r8d,ecx
+2270: setne  dil
+2274: and    dil,sil
+2277: movzx  esi,dil
+227b: mov    DWORD PTR [rsp+0x40],esi
+227f: test   rax,rax
+2282: je     234d <generic_kprobe_process_filter+0x234d>
+2288: lea    edi,[r10+0x10]
+228c: xor    esi,esi
+228e: cmp    edi,0x3e8
+2294: ja     229d <generic_kprobe_process_filter+0x229d>
+2296: and    edi,0xfffffffc
+2299: mov    esi,DWORD PTR [r9+rdi*1]
+229d: cmp    r13d,0x5
+22a1: setne  dil
+22a5: mov    r8d,esi
+22a8: xor    r8d,edx
+22ab: cmp    esi,edx
+22ad: sete   sil
+22b1: or     sil,dil
+22b4: or     r8d,ecx
+22b7: setne  dil
+22bb: and    dil,sil
+22be: movzx  esi,dil
+22c2: mov    DWORD PTR [rsp+0x44],esi
+22c6: cmp    rax,0x1
+22ca: je     234d <generic_kprobe_process_filter+0x234d>
+22d0: lea    edi,[r10+0x14]
+22d4: xor    esi,esi
+22d6: cmp    edi,0x3e8
+22dc: ja     22e5 <generic_kprobe_process_filter+0x22e5>
+22de: and    edi,0xfffffffc
+22e1: mov    esi,DWORD PTR [r9+rdi*1]
+22e5: cmp    r13d,0x5
+22e9: setne  dil
+22ed: mov    r8d,esi
+22f0: xor    r8d,edx
+22f3: cmp    esi,edx
+22f5: sete   sil
+22f9: or     sil,dil
+22fc: or     r8d,ecx
+22ff: setne  dil
+2303: and    dil,sil
+2306: movzx  esi,dil
+230a: mov    DWORD PTR [rsp+0x48],esi
+230e: cmp    rax,0x2
+2312: je     234d <generic_kprobe_process_filter+0x234d>
+2314: add    r10d,0x18
+2318: xor    eax,eax
+231a: cmp    r10d,0x3e8
+2321: ja     232b <generic_kprobe_process_filter+0x232b>
+2323: and    r10d,0xfffffffc
+2327: mov    eax,DWORD PTR [r9+r10*1]
+232b: cmp    r13d,0x5
+232f: setne  sil
+2333: mov    edi,eax
+2335: xor    edi,edx
+2337: cmp    eax,edx
+2339: sete   al
+233c: or     al,sil
+233f: or     ecx,edi
+2341: setne  cl
+2344: and    cl,al
+2346: movzx  eax,cl
+2349: mov    DWORD PTR [rsp+0x4c],eax
+234d: mov    esi,DWORD PTR [rsp+0x40]
+2351: mov    ecx,DWORD PTR [rsp+0x44]
+2355: mov    eax,DWORD PTR [rsp+0x48]
+2359: mov    edx,DWORD PTR [rsp+0x4c]
+235d: cmp    r13d,0x6
+2361: jne    236b <generic_kprobe_process_filter+0x236b>
+2363: and    ecx,esi
+2365: and    eax,edx
+2367: and    eax,ecx
+2369: jmp    2371 <generic_kprobe_process_filter+0x2371>
+236b: or     ecx,esi
+236d: or     eax,edx
+236f: or     eax,ecx
+2371: test   eax,eax
+2373: je     289b <generic_kprobe_process_filter+0x289b>

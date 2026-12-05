@@ -1,0 +1,128 @@
+{
+  "request": "post-13aOPX",
+  "proof_object": "/workspaces/kprog-raw/xtetlimit37/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.proof.o",
+  "window": [
+    "0x21ba",
+    "0x2359"
+  ],
+  "external_branch_entries": [],
+  "loads": {
+    "0x234d": {
+      "stack_offset": "0x40",
+      "width": 4,
+      "reaching_writers": [
+        "0x21c3",
+        "0x21e7",
+        "0x2224",
+        "0x227b"
+      ],
+      "native_value_set": [
+        0,
+        1
+      ]
+    },
+    "0x2351": {
+      "stack_offset": "0x44",
+      "width": 4,
+      "reaching_writers": [
+        "0x21c3",
+        "0x21e7",
+        "0x2224",
+        "0x22c2"
+      ],
+      "native_value_set": [
+        0,
+        1
+      ]
+    },
+    "0x2355": {
+      "stack_offset": "0x48",
+      "width": 4,
+      "reaching_writers": [
+        "0x21ba",
+        "0x21ec",
+        "0x2224",
+        "0x230a"
+      ],
+      "native_value_set": [
+        0,
+        1
+      ]
+    },
+    "0x2359": {
+      "stack_offset": "0x4c",
+      "width": 4,
+      "reaching_writers": [
+        "0x21ba",
+        "0x21ec",
+        "0x2224",
+        "0x2349"
+      ],
+      "native_value_set": [
+        0,
+        1
+      ]
+    }
+  },
+  "stores": {
+    "0x21ba": {
+      "offset": 8,
+      "width": 8,
+      "value": "0x0"
+    },
+    "0x21c3": {
+      "offset": 0,
+      "width": 8,
+      "value": "0x0"
+    },
+    "0x227b": {
+      "offset": 0,
+      "width": 4,
+      "value": "esi"
+    },
+    "0x22c2": {
+      "offset": 4,
+      "width": 4,
+      "value": "esi"
+    },
+    "0x230a": {
+      "offset": 8,
+      "width": 4,
+      "value": "esi"
+    },
+    "0x2349": {
+      "offset": 12,
+      "width": 4,
+      "value": "eax"
+    },
+    "0x21e7": {
+      "offset": 0,
+      "width": 8,
+      "value": "rdx"
+    },
+    "0x21ec": {
+      "offset": 8,
+      "width": 8,
+      "value": "rdx"
+    }
+  },
+  "stack_lifetime": "No RSP definition, push, pop or ret in the window; full-word initializers dominate every named load. The one memset call has the PLT32 memset relocation and writes a zero prefix of 4,8,12,16 bytes. Existing helper invalidation is retained.",
+  "scalar_proof": "Initializers at 21ba/21c3 store zero. 21e7/21ec store RDX=0x100000001 from 21dd. Narrow stores at 227b/22c2/230a/2349 consume MOVZX of an AND of SETcc-derived Boolean bytes. Every reaching native dword is therefore 0 or 1. No pointer store reaches these reads.",
+  "representation": "Full-word scalar tag 9 remains numeric. Partial stores snapshot tag 9 only, replace the exact written bits, and publish after architectural storage. Other tags retain ordinary invalidation. Contained narrow reads return a scalar-width tag only while the containing word remains in the active frame.",
+  "retained_capture": "/workspaces/kprog-raw/xtetlimit36/diagnostic/full-state.log.gz",
+  "retained_capture_records": 741984,
+  "retained_P234d_visits": 3093,
+  "no_new_capture": true,
+  "proof_sha256": "25010daa39f5700e68cb87d651ddf9d261be33e82f0b63cc4403ec98bcd940f5",
+  "candidate_source_commit": "ea2a6f1690",
+  "retained_capture_evidence": {
+    "state_histograms": "/workspaces/kprog-raw/xtetlimit37/state-evidence.json",
+    "source_mapping": "/workspaces/kprog-raw/xtetlimit37/frame-provenance.json",
+    "fp_minus_24_histogram_at_B37197": {
+      "0x6900600": 2264,
+      "0x6900690": 654,
+      "0x6900699": 175
+    },
+    "interpretation": "Whole tag-word snapshots differ at the repeated P0x234d dispatch; these snapshots alone do not identify any pointer at the four native scalar slots. The byte-precise reaching-store argument establishes their scalar meaning."
+  }
+}
