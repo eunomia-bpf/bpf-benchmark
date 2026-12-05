@@ -69,7 +69,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 704 = some (.Vptr abi 0)) :
     CC.doStep world (.State handler root k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'182 (.Vptr abi 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'181 (.Vptr abi 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -78,28 +78,28 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 704 = some (.Vptr abi 0) from read]
 
 private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (abi : CC.Block) (kind : BitVec 8)
-    (hptr : le.get Arm64Program._t'182 = some (.Vptr abi 0))
+    (hptr : le.get Arm64Program._t'181 = some (.Vptr abi 0))
     (read : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint (kind.setWidth 32))) :
     CC.doStep world (.State handler byte k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'183 (.Vint (kind.setWidth 32))) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'182 (.Vint (kind.setWidth 32))) m) := by
   simp only [byte,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tuchar,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint8unsigned m abi 0 with
-    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'183 value) m)
+    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'182 value) m)
     | none => none) = _
   rw [read]
 
 private def readTemps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (le.set Arm64Program._t'182 (.Vptr abi 0)).set Arm64Program._t'183 (.Vint (kind.setWidth 32))
+  (le.set Arm64Program._t'181 (.Vptr abi 0)).set Arm64Program._t'182 (.Vint (kind.setWidth 32))
 
 def temps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (readTemps le abi kind).set Arm64Program._t'73 (.Vint 0)
+  (readTemps le abi kind).set Arm64Program._t'72 (.Vint 0)
 
 /-- These three actual setters retain every other caller temporary. -/
 theorem kept (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) (key : CC.Ident)
-    (conditionOther : Arm64Program._t'73 ≠ key)
-    (byteOther : Arm64Program._t'183 ≠ key)
-    (pointerOther : Arm64Program._t'182 ≠ key) :
+    (conditionOther : Arm64Program._t'72 ≠ key)
+    (byteOther : Arm64Program._t'182 ≠ key)
+    (pointerOther : Arm64Program._t'181 ≠ key) :
     (temps le abi kind).get key = le.get key := by
   simp only [temps,readTemps,CC.PTree.gso _ _ _ _ conditionOther,
     CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ pointerOther]
@@ -119,7 +119,7 @@ private theorem read_prefix (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
   rw [rest_source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step (mid := .State handler .Sskip (.Kseq guard (.Kseq branch k)) e (readTemps le abi kind) m)
-    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'182 (.Vptr abi 0)) m
+    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'181 (.Vptr abi 0)) m
       (.Kseq guard (.Kseq branch k)) abi kind (by simp only [CC.PTree.gss]) value)) ?_
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
@@ -144,8 +144,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry
     InternalRun world 11 (.State handler Arm64MemcpyArmSelect.abi k e le m)
       (.State handler stack k e (temps le abi kind) m) := by
   have carried : (readTemps le abi kind).get Arm64Program.___a64_mwr_tag = some (.Vint ((4#8).setWidth 32)) := by
-    have byteOther : Arm64Program._t'183 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
-    have rootOther : Arm64Program._t'182 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
+    have byteOther : Arm64Program._t'182 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
+    have rootOther : Arm64Program._t'181 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
     simpa only [readTemps,CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ rootOther] using tagged
   have finish : InternalRun world 4 (.State handler guard (.Kseq branch k) e (readTemps le abi kind) m)
       (.State handler stack k e (temps le abi kind) m) := by
@@ -185,7 +185,7 @@ theorem current {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     {gprs : Fin 18 → BitVec 64} {flags : Fin 4 → BitVec 64} {values : Fin 64 → BitVec 64}
     (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (i : Fin 16)
     (packet : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore i.val m le) :
-    InternalRun world 128 (.State handler Arm64MemcpyLoop.write k e le m)
+    InternalRun world 117 (.State handler Arm64MemcpyLoop.write k e le m)
       (.State handler stack (Arm64MemcpyDestinationTag.continuation k) e
         (temps (Arm64MemcpyArmSelect.temps
           (Arm64MemcpyDestinationTag.finalTemps (Arm64MemcpyStackSetup.temps le (BitVec.ofNat 64 i.val))
@@ -194,8 +194,8 @@ theorem current {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     (packet.packet.storage.tables true).tableBlock ((packet.packet.storage.tables true).cellBlock 0) (4#8)
   have inputs := Arm64MemcpyDestinationTag.inputs le (BitVec.ofNat 64 i.val)
     (packet.packet.storage.tables true).tableBlock ((packet.packet.storage.tables true).cellBlock 0) (4#8)
-  have entryKept := Arm64MemcpyArmSelect.kept tagged Arm64Program._entry (by decide) (by decide) (by decide)
-  have tagKept := Arm64MemcpyArmSelect.kept tagged Arm64Program.___a64_mwr_tag (by decide) (by decide) (by decide)
+  have entryKept := Arm64MemcpyArmSelect.kept tagged Arm64Program._entry
+  have tagKept := Arm64MemcpyArmSelect.kept tagged Arm64Program.___a64_mwr_tag
   have prefixRun := Arm64MemcpyArmSelect.current e le k i packet
   have read := execute e _ m (Arm64MemcpyDestinationTag.continuation k) entry.block abi.block (2#8)
     (entryKept.trans (inputs.1.trans packet.entryRead))
