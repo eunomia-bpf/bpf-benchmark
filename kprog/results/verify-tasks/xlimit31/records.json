@@ -1,65 +1,422 @@
 {
   "task": "xlimit31",
-  "created": "2026-12-05T14:08:07.025635+00:00",
-  "state": {
-    "task": "xlimit31",
-    "post": "post-g3rXmG",
-    "started": "2026-12-05T14:06:23.988184+00:00",
+  "updated": "2026-12-05T14:16:57.298033+00:00",
+  "commits": [
+    "a32c17cf79 Preserve the decoded copy bound before address dispatch",
+    "3521d4b408 Emit the decoded byte-copy bound extension explicitly",
+    "da766b8418 Materialize the native byte-copy bound at its decoded width",
+    "68ec1f21b4 Retain the decoded 32-bit bound across numeric byte copying",
+    "e5d5a24bb7 Represent bounded x86 byte-copy positions with numeric iteration"
+  ],
+  "closure": {
     "phase": "complete",
-    "source_commit": "e5d5a24bb7ef7f796da66f70e2f33c5dc1ec4bab",
-    "generate_rc": 0,
-    "frame_analysis_rc": 0,
-    "frame_analysis": "{\"frames\": [{\"name\": \"trusted_x86_x86_sim_xdp\", \"section\": \"kprobe/trusted\", \"frame\": 477, \"rounded\": 480, \"calls\": 93}], \"rounded_chain\": 480}\n",
-    "frames": {
-      "frames": [
+    "status": "refused",
+    "task": "xlimit29",
+    "action": "drop",
+    "rc": 0,
+    "output": "saved /workspaces/kprog-raw/worktrees-saved/kprog-xlimit29-20261205T141657Z\nremoved /var/tmp/kprog-worktrees/kprog-xlimit29\n",
+    "cleaned_compiler_directories": [
+      "/var/tmp/kprog-tmp/xlimit31/inline-bounded-generate",
+      "/var/tmp/kprog-tmp/xlimit31/numeric-bounded-generate",
+      "/var/tmp/kprog-tmp/xlimit31/width-bounded-generate",
+      "/var/tmp/kprog-tmp/xlimit31/dispatch-bounded-generate"
+    ]
+  },
+  "candidates": [
+    {
+      "task": "xlimit31",
+      "post": "post-g3rXmG",
+      "started": "2026-12-05T14:06:23.988184+00:00",
+      "phase": "complete",
+      "source_commit": "e5d5a24bb7ef7f796da66f70e2f33c5dc1ec4bab",
+      "generate_rc": 0,
+      "frame_analysis_rc": 0,
+      "frame_analysis": "{\"frames\": [{\"name\": \"trusted_x86_x86_sim_xdp\", \"section\": \"kprobe/trusted\", \"frame\": 477, \"rounded\": 480, \"calls\": 93}], \"rounded_chain\": 480}\n",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "object": "/workspaces/kprog-raw/xlimit31/inline-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_rc": 1,
+      "claim_stdout": "{\"claimed\":true,\"key\":\"6b0eaf89d6adedab472346593f330aceac96d4cfb3b629ca833a3ba30dc5d4fd\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:07:19.291944+00:00\"}\n",
+      "claim_stderr": "",
+      "guest_rc": 0,
+      "loader": {
+        "key": "x86_kvm_corpus_20261201_143829_608812-post-g3rXmG",
+        "app": "tracee",
+        "entry": "trace_exec_binprm",
+        "rc": 2,
+        "status": "refused"
+      },
+      "status": "refused",
+      "log": "/workspaces/kprog-raw/xlimit31/inline-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+      "add_rc": 0,
+      "add_stdout": "{\"B_digest\":\"63d39f8eaee9c5591dd345444eba8ba25e6f5d711edf5b8732c08a39fde0f0d4\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tracee\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"TRACE_EVENT_FL_TRACEPOINT\\\":\\\"10000000\\\",\\\"TRACE_EVENT_FL_TRACEPOINT_BIT\\\":\\\"04000000\\\",\\\"type_size_table\\\":\\\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\\\"},\\\"inner_shapes\\\":{\\\"binary_filter_version\\\":{\\\"key_size\\\":260,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"cgroup_id_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"comm_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"events_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":794,\\\"value_size\\\":64},\\\"mnt_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"process_tree_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"value_size\\\":16},\\\"uid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"uts_ns_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16}},\\\"maps\\\":[{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"binary_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"bufs\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"cgroup_id_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"comm_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":272},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"name\\\":\\\"containers_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":1},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"event_data_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32536},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"events_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"mnt_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":30720,\\\"name\\\":\\\"proc_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"process_tree_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":15,\\\"name\\\":\\\"prog_array\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"scratch_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"sys_32_to_64_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":10240,\\\"name\\\":\\\"task_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":200},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":1024,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"use_security_bprm_creds_for_exec\\\",\\\"value_offset\\\":17,\\\"value_size\\\":19},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uts_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"ab5c65370f425f4c7d604bd29d2eb2ee0097dd63427d39f8f02a4887d66376f0\",\"key\":\"6b0eaf89d6adedab472346593f330aceac96d4cfb3b629ca833a3ba30dc5d4fd\",\"log\":\"/workspaces/kprog-raw/xlimit31/inline-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\",\"object\":\"/workspaces/kprog-raw/xlimit31/inline-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:07:23.946440+00:00\",\"verdict\":\"refused\"}\n",
+      "add_stderr": "",
+      "updated": "2026-12-05T14:07:24.189430+00:00"
+    },
+    {
+      "task": "xlimit31",
+      "post": "post-g3rXmG",
+      "started": "2026-12-05T14:11:02.312567+00:00",
+      "phase": "complete",
+      "source_commit": "da766b84182e80cdf98ae8608da2d6709879fa74",
+      "generate_rc": 0,
+      "frame_analysis_rc": 0,
+      "frame_analysis": "{\"frames\": [{\"name\": \"trusted_x86_x86_sim_xdp\", \"section\": \"kprobe/trusted\", \"frame\": 477, \"rounded\": 480, \"calls\": 93}], \"rounded_chain\": 480}\n",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "object": "/workspaces/kprog-raw/xlimit31/numeric-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_rc": 1,
+      "claim_stdout": "{\"claimed\":true,\"key\":\"d5d0a08e3e9991ddb2310b9f35ab6b093e66de9ed3d60d6991588a5f2db19354\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:11:56.503254+00:00\"}\n",
+      "claim_stderr": "",
+      "guest_rc": 0,
+      "loader": {
+        "key": "x86_kvm_corpus_20261201_143829_608812-post-g3rXmG",
+        "app": "tracee",
+        "entry": "trace_exec_binprm",
+        "rc": 2,
+        "status": "refused"
+      },
+      "status": "refused",
+      "log": "/workspaces/kprog-raw/xlimit31/numeric-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+      "add_rc": 0,
+      "add_stdout": "{\"B_digest\":\"0c97d39caceef2a3d91012a889bfd0d153394c32abf56009b924647a75264b38\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tracee\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"TRACE_EVENT_FL_TRACEPOINT\\\":\\\"10000000\\\",\\\"TRACE_EVENT_FL_TRACEPOINT_BIT\\\":\\\"04000000\\\",\\\"type_size_table\\\":\\\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\\\"},\\\"inner_shapes\\\":{\\\"binary_filter_version\\\":{\\\"key_size\\\":260,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"cgroup_id_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"comm_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"events_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":794,\\\"value_size\\\":64},\\\"mnt_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"process_tree_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"value_size\\\":16},\\\"uid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"uts_ns_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16}},\\\"maps\\\":[{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"binary_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"bufs\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"cgroup_id_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"comm_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":272},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"name\\\":\\\"containers_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":1},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"event_data_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32536},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"events_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"mnt_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":30720,\\\"name\\\":\\\"proc_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"process_tree_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":15,\\\"name\\\":\\\"prog_array\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"scratch_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"sys_32_to_64_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":10240,\\\"name\\\":\\\"task_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":200},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":1024,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"use_security_bprm_creds_for_exec\\\",\\\"value_offset\\\":17,\\\"value_size\\\":19},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uts_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"ab5c65370f425f4c7d604bd29d2eb2ee0097dd63427d39f8f02a4887d66376f0\",\"key\":\"d5d0a08e3e9991ddb2310b9f35ab6b093e66de9ed3d60d6991588a5f2db19354\",\"log\":\"/workspaces/kprog-raw/xlimit31/numeric-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\",\"object\":\"/workspaces/kprog-raw/xlimit31/numeric-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:12:00.956175+00:00\",\"verdict\":\"refused\"}\n",
+      "add_stderr": "",
+      "updated": "2026-12-05T14:12:01.199383+00:00"
+    },
+    {
+      "task": "xlimit31",
+      "post": "post-g3rXmG",
+      "started": "2026-12-05T14:13:19.974718+00:00",
+      "phase": "complete",
+      "source_commit": "3521d4b408d618f8d82eaa2dc75154f8487df121",
+      "generate_rc": 0,
+      "frame_analysis_rc": 0,
+      "frame_analysis": "{\"frames\": [{\"name\": \"trusted_x86_x86_sim_xdp\", \"section\": \"kprobe/trusted\", \"frame\": 477, \"rounded\": 480, \"calls\": 93}], \"rounded_chain\": 480}\n",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "object": "/workspaces/kprog-raw/xlimit31/width-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_rc": 1,
+      "claim_stdout": "{\"claimed\":true,\"key\":\"1dfc94b4bce1258f4fa3855103f1ec1a19094c5be8dd901ba9533efc0ffa2e6e\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:14:16.558911+00:00\"}\n",
+      "claim_stderr": "",
+      "guest_rc": 0,
+      "loader": {
+        "key": "x86_kvm_corpus_20261201_143829_608812-post-g3rXmG",
+        "app": "tracee",
+        "entry": "trace_exec_binprm",
+        "rc": 2,
+        "status": "refused"
+      },
+      "status": "refused",
+      "log": "/workspaces/kprog-raw/xlimit31/width-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+      "add_rc": 0,
+      "add_stdout": "{\"B_digest\":\"46a9a0bc5150c01629c346262d0adf3eee1f87079a23a2570ed6dc93dfd48c88\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tracee\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"TRACE_EVENT_FL_TRACEPOINT\\\":\\\"10000000\\\",\\\"TRACE_EVENT_FL_TRACEPOINT_BIT\\\":\\\"04000000\\\",\\\"type_size_table\\\":\\\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\\\"},\\\"inner_shapes\\\":{\\\"binary_filter_version\\\":{\\\"key_size\\\":260,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"cgroup_id_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"comm_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"events_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":794,\\\"value_size\\\":64},\\\"mnt_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"process_tree_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"value_size\\\":16},\\\"uid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"uts_ns_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16}},\\\"maps\\\":[{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"binary_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"bufs\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"cgroup_id_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"comm_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":272},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"name\\\":\\\"containers_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":1},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"event_data_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32536},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"events_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"mnt_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":30720,\\\"name\\\":\\\"proc_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"process_tree_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":15,\\\"name\\\":\\\"prog_array\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"scratch_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"sys_32_to_64_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":10240,\\\"name\\\":\\\"task_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":200},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":1024,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"use_security_bprm_creds_for_exec\\\",\\\"value_offset\\\":17,\\\"value_size\\\":19},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uts_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"ab5c65370f425f4c7d604bd29d2eb2ee0097dd63427d39f8f02a4887d66376f0\",\"key\":\"1dfc94b4bce1258f4fa3855103f1ec1a19094c5be8dd901ba9533efc0ffa2e6e\",\"log\":\"/workspaces/kprog-raw/xlimit31/width-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\",\"object\":\"/workspaces/kprog-raw/xlimit31/width-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:14:21.188079+00:00\",\"verdict\":\"refused\"}\n",
+      "add_stderr": "",
+      "updated": "2026-12-05T14:14:21.436473+00:00"
+    },
+    {
+      "task": "xlimit31",
+      "post": "post-g3rXmG",
+      "started": "2026-12-05T14:15:27.308288+00:00",
+      "phase": "complete",
+      "source_commit": "a32c17cf79f216d257cac0b724a77bb7397adb2d",
+      "generate_rc": 0,
+      "frame_analysis_rc": 0,
+      "frame_analysis": "{\"frames\": [{\"name\": \"trusted_x86_x86_sim_xdp\", \"section\": \"kprobe/trusted\", \"frame\": 477, \"rounded\": 480, \"calls\": 93}], \"rounded_chain\": 480}\n",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "object": "/workspaces/kprog-raw/xlimit31/dispatch-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+      "bsame": "same 46a9a0bc5150c01629c346262d0adf3eee1f87079a23a2570ed6dc93dfd48c88",
+      "status": "refused",
+      "mode": "same-retained",
+      "log": "/workspaces/kprog-raw/xlimit31/width-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+      "updated": "2026-12-05T14:16:21.062010+00:00"
+    }
+  ],
+  "summaries": [
+    {
+      "source_commit": "e5d5a24bb7ef7f796da66f70e2f33c5dc1ec4bab",
+      "phase": "complete",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "status": "refused",
+      "claim_rc": 1,
+      "add_rc": 0,
+      "verdict_summary": "/workspaces/kprog-raw/xlimit31/inline-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\trefused\tB90630\tmath between map_value pointer and register with unbounded min value is not allowed\tprocessed=99051\tstack=480",
+      "instruction_evidence": [
         {
-          "name": "trusted_x86_x86_sim_xdp",
-          "section": "kprobe/trusted",
-          "frame": 477,
-          "rounded": 480,
-          "calls": 93
+          "B": 90628,
+          "file": "/var/tmp/kprog-tmp/xlimit31/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-15631119e5781a5cc63593ab8ce116ae295120ea5ba215280f8c8b8509e345da-xgfmjkj4/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 390842023936ULL);",
+          "line": 3568
+        },
+        {
+          "B": 90629,
+          "file": "/var/tmp/kprog-tmp/xlimit31/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-15631119e5781a5cc63593ab8ce116ae295120ea5ba215280f8c8b8509e345da-xgfmjkj4/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6192
+        },
+        {
+          "B": 90630,
+          "file": "/var/tmp/kprog-tmp/xlimit31/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-15631119e5781a5cc63593ab8ce116ae295120ea5ba215280f8c8b8509e345da-xgfmjkj4/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6192
+        },
+        {
+          "B": 90631,
+          "file": "/var/tmp/kprog-tmp/xlimit31/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-15631119e5781a5cc63593ab8ce116ae295120ea5ba215280f8c8b8509e345da-xgfmjkj4/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6192
         }
       ],
-      "rounded_chain": 480
+      "source_location": [
+        {
+          "B": 90630,
+          "line": 6192,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);"
+        }
+      ]
     },
-    "object": "/workspaces/kprog-raw/xlimit31/inline-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
-    "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
-    "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
-    "claim_rc": 1,
-    "claim_stdout": "{\"claimed\":true,\"key\":\"6b0eaf89d6adedab472346593f330aceac96d4cfb3b629ca833a3ba30dc5d4fd\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:07:19.291944+00:00\"}\n",
-    "claim_stderr": "",
-    "guest_rc": 0,
-    "loader": {
-      "key": "x86_kvm_corpus_20261201_143829_608812-post-g3rXmG",
-      "app": "tracee",
-      "entry": "trace_exec_binprm",
-      "rc": 2,
-      "status": "refused"
+    {
+      "source_commit": "da766b84182e80cdf98ae8608da2d6709879fa74",
+      "phase": "complete",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "status": "refused",
+      "claim_rc": 1,
+      "add_rc": 0,
+      "verdict_summary": "/workspaces/kprog-raw/xlimit31/numeric-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\trefused\tB90631\tmath between map_value pointer and register with unbounded min value is not allowed\tprocessed=99052\tstack=480",
+      "instruction_evidence": [
+        {
+          "B": 90629,
+          "file": "/var/tmp/kprog-tmp/xlimit31/numeric-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-2b78464e8d1353b76e236fca70880e92647b84f5de4d053a5705e4993644d27b-8b1239ly/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 390842023936ULL);",
+          "line": 3568
+        },
+        {
+          "B": 90630,
+          "file": "/var/tmp/kprog-tmp/xlimit31/numeric-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-2b78464e8d1353b76e236fca70880e92647b84f5de4d053a5705e4993644d27b-8b1239ly/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        },
+        {
+          "B": 90631,
+          "file": "/var/tmp/kprog-tmp/xlimit31/numeric-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-2b78464e8d1353b76e236fca70880e92647b84f5de4d053a5705e4993644d27b-8b1239ly/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        },
+        {
+          "B": 90632,
+          "file": "/var/tmp/kprog-tmp/xlimit31/numeric-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-2b78464e8d1353b76e236fca70880e92647b84f5de4d053a5705e4993644d27b-8b1239ly/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        }
+      ],
+      "source_location": [
+        {
+          "B": 90631,
+          "line": 6195,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);"
+        }
+      ]
     },
-    "status": "refused",
-    "log": "/workspaces/kprog-raw/xlimit31/inline-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
-    "add_rc": 0,
-    "add_stdout": "{\"B_digest\":\"63d39f8eaee9c5591dd345444eba8ba25e6f5d711edf5b8732c08a39fde0f0d4\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tracee\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"TRACE_EVENT_FL_TRACEPOINT\\\":\\\"10000000\\\",\\\"TRACE_EVENT_FL_TRACEPOINT_BIT\\\":\\\"04000000\\\",\\\"type_size_table\\\":\\\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\\\"},\\\"inner_shapes\\\":{\\\"binary_filter_version\\\":{\\\"key_size\\\":260,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"cgroup_id_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"comm_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"events_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":794,\\\"value_size\\\":64},\\\"mnt_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"process_tree_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"value_size\\\":16},\\\"uid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"uts_ns_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16}},\\\"maps\\\":[{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"binary_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"bufs\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"cgroup_id_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"comm_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":272},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"name\\\":\\\"containers_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":1},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"event_data_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32536},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"events_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"mnt_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":30720,\\\"name\\\":\\\"proc_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"process_tree_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":15,\\\"name\\\":\\\"prog_array\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"scratch_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"sys_32_to_64_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":10240,\\\"name\\\":\\\"task_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":200},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":1024,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"use_security_bprm_creds_for_exec\\\",\\\"value_offset\\\":17,\\\"value_size\\\":19},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uts_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"ab5c65370f425f4c7d604bd29d2eb2ee0097dd63427d39f8f02a4887d66376f0\",\"key\":\"6b0eaf89d6adedab472346593f330aceac96d4cfb3b629ca833a3ba30dc5d4fd\",\"log\":\"/workspaces/kprog-raw/xlimit31/inline-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\",\"object\":\"/workspaces/kprog-raw/xlimit31/inline-bounded-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit31\",\"time\":\"2026-12-05T14:07:23.946440+00:00\",\"verdict\":\"refused\"}\n",
-    "add_stderr": "",
-    "updated": "2026-12-05T14:07:24.189430+00:00"
-  },
-  "processes": "    PID    PPID STAT     ELAPSED   RSS COMMAND\n",
-  "production_commit": "e5d5a24bb7ef7f796da66f70e2f33c5dc1ec4bab",
-  "production_lines": {
-    "added": 19,
-    "deleted": 8
-  },
-  "freeze_rows_added": 1,
-  "unit_cases": 1129,
-  "chunk_transition_unit_cases": 1129,
-  "before": {
-    "tracee": {
-      "accepted": 0,
-      "refused": 1
+    {
+      "source_commit": "3521d4b408d618f8d82eaa2dc75154f8487df121",
+      "phase": "complete",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "status": "refused",
+      "claim_rc": 1,
+      "add_rc": 0,
+      "verdict_summary": "/workspaces/kprog-raw/xlimit31/width-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\trefused\tB90633\tmath between map_value pointer and register with unbounded min value is not allowed\tprocessed=99054\tstack=480",
+      "instruction_evidence": [
+        {
+          "B": 90631,
+          "file": "/var/tmp/kprog-tmp/xlimit31/width-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-02f2bf11902f261ed99667d3c26b26e2497241c2f5a38fd2c2b3260af6aa11f4-0et8n3rh/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 390842023936ULL);",
+          "line": 3568
+        },
+        {
+          "B": 90632,
+          "file": "/var/tmp/kprog-tmp/xlimit31/width-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-02f2bf11902f261ed99667d3c26b26e2497241c2f5a38fd2c2b3260af6aa11f4-0et8n3rh/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        },
+        {
+          "B": 90633,
+          "file": "/var/tmp/kprog-tmp/xlimit31/width-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-02f2bf11902f261ed99667d3c26b26e2497241c2f5a38fd2c2b3260af6aa11f4-0et8n3rh/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        },
+        {
+          "B": 90634,
+          "file": "/var/tmp/kprog-tmp/xlimit31/width-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-02f2bf11902f261ed99667d3c26b26e2497241c2f5a38fd2c2b3260af6aa11f4-0et8n3rh/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        }
+      ],
+      "source_location": [
+        {
+          "B": 90633,
+          "line": 6195,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);"
+        }
+      ]
+    },
+    {
+      "source_commit": "a32c17cf79f216d257cac0b724a77bb7397adb2d",
+      "phase": "complete",
+      "frames": {
+        "frames": [
+          {
+            "name": "trusted_x86_x86_sim_xdp",
+            "section": "kprobe/trusted",
+            "frame": 477,
+            "rounded": 480,
+            "calls": 93
+          }
+        ],
+        "rounded_chain": 480
+      },
+      "bsame": "same 46a9a0bc5150c01629c346262d0adf3eee1f87079a23a2570ed6dc93dfd48c88",
+      "status": "refused",
+      "verdict_summary": "/workspaces/kprog-raw/xlimit31/width-bounded-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\trefused\tB90633\tmath between map_value pointer and register with unbounded min value is not allowed\tprocessed=99054\tstack=480",
+      "instruction_evidence": [
+        {
+          "B": 90631,
+          "file": "/var/tmp/kprog-tmp/xlimit31/dispatch-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-8e9a947830b7f82760af5455e20086cfe94f27d2823fff4ddacd41ff876aeec6-yb41te3a/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 390842023936ULL);",
+          "line": 3568
+        },
+        {
+          "B": 90632,
+          "file": "/var/tmp/kprog-tmp/xlimit31/dispatch-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-8e9a947830b7f82760af5455e20086cfe94f27d2823fff4ddacd41ff876aeec6-yb41te3a/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        },
+        {
+          "B": 90633,
+          "file": "/var/tmp/kprog-tmp/xlimit31/dispatch-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-8e9a947830b7f82760af5455e20086cfe94f27d2823fff4ddacd41ff876aeec6-yb41te3a/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        },
+        {
+          "B": 90634,
+          "file": "/var/tmp/kprog-tmp/xlimit31/dispatch-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-8e9a947830b7f82760af5455e20086cfe94f27d2823fff4ddacd41ff876aeec6-yb41te3a/generated/trusted_x86.bpf.c",
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+          "line": 6195
+        }
+      ],
+      "source_location": [
+        {
+          "B": 90633,
+          "line": 6195,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "before": {
+      "tracee": {
+        "accepted": 0,
+        "refused": 1
+      }
+    },
+    "after": {
+      "tracee": {
+        "accepted": 0,
+        "refused": 1
+      }
     }
   },
-  "raw_root": "/workspaces/kprog-raw/xlimit31",
-  "worktree": "/var/tmp/kprog-worktrees/kprog-xlimit29",
-  "worktree_task": "xlimit29",
-  "retained_verdict_commit": "1b3e414191d687e0a7b471e5b8049717a2c44faa"
+  "production_lines": {
+    "added": 22,
+    "deleted": 8
+  },
+  "freeze_rows_added": 2,
+  "semantic_cases": [
+    1129,
+    1129
+  ],
+  "raw_root": "/workspaces/kprog-raw/xlimit31"
 }
