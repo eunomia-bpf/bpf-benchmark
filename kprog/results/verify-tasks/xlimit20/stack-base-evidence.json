@@ -1,0 +1,319 @@
+{
+  "object": "/workspaces/kprog-raw/xlimit19/shared-helper-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+  "source_commit": "4a1c53185c94683f0c11de04821e259fc80cffc8",
+  "boundary": [
+    {
+      "B": 105052,
+      "code": "0x18",
+      "dst": 3,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 105053,
+      "code": "0x0",
+      "dst": 0,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 105054,
+      "code": "0x7b",
+      "dst": 3,
+      "src": 7,
+      "off": 72,
+      "imm": 0
+    },
+    {
+      "B": 105055,
+      "code": "0x7b",
+      "dst": 10,
+      "src": 7,
+      "off": -80,
+      "imm": 0
+    },
+    {
+      "B": 105056,
+      "code": "0xb7",
+      "dst": 4,
+      "src": 0,
+      "off": 0,
+      "imm": -152
+    },
+    {
+      "B": 105057,
+      "code": "0xb7",
+      "dst": 5,
+      "src": 0,
+      "off": 0,
+      "imm": -152
+    },
+    {
+      "B": 105058,
+      "code": "0x79",
+      "dst": 0,
+      "src": 10,
+      "off": -256,
+      "imm": 0
+    },
+    {
+      "B": 105059,
+      "code": "0xf",
+      "dst": 5,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 105060,
+      "code": "0xb7",
+      "dst": 2,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 105061,
+      "code": "0xb7",
+      "dst": 1,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 105062,
+      "code": "0x61",
+      "dst": 6,
+      "src": 10,
+      "off": -208,
+      "imm": 0
+    },
+    {
+      "B": 105063,
+      "code": "0x65",
+      "dst": 5,
+      "src": 0,
+      "off": 6,
+      "imm": -1
+    },
+    {
+      "B": 105064,
+      "code": "0x7",
+      "dst": 3,
+      "src": 0,
+      "off": 0,
+      "imm": 216
+    }
+  ],
+  "base_spill_stores": [
+    32
+  ],
+  "checker_tail": [
+    "105056: (b7) r4 = -152                ; R4=-152",
+    "105057: (b7) r5 = -152                ; R5=-152",
+    "105058: (79) r0 = *(u64 *)(r10 -256)          ; R0=scalar(id=1436525) R10=fp0 fp-256=scalar(id=1436525)",
+    "105059: (0f) r5 += r0                 ; R0=scalar(id=1436525) R5=scalar()",
+    "105060: (b7) r2 = 0                   ; R2=0",
+    "105061: (b7) r1 = 0                   ; R1=0",
+    "105062: (61) r6 = *(u32 *)(r10 -208)          ; R6=6 R10=fp0 fp-208=mmmm6",
+    "105063: (65) if r5 s> 0xffffffff goto pc+6 BPF program is too large. Processed 16777217 insn",
+    "verification time 39819184 usec",
+    "stack depth 480+32",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 117 total_states 1229593 peak_states 10774 mark_read 0",
+    ""
+  ],
+  "entry": [
+    {
+      "B": 23,
+      "code": "0x18",
+      "dst": 2,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 24,
+      "code": "0x0",
+      "dst": 0,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 25,
+      "code": "0x79",
+      "dst": 1,
+      "src": 2,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 26,
+      "code": "0x79",
+      "dst": 3,
+      "src": 2,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 27,
+      "code": "0x79",
+      "dst": 4,
+      "src": 2,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 28,
+      "code": "0x79",
+      "dst": 5,
+      "src": 2,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 29,
+      "code": "0x79",
+      "dst": 0,
+      "src": 2,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 30,
+      "code": "0x79",
+      "dst": 6,
+      "src": 2,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 31,
+      "code": "0x79",
+      "dst": 2,
+      "src": 2,
+      "off": 0,
+      "imm": 0
+    },
+    {
+      "B": 32,
+      "code": "0x7b",
+      "dst": 10,
+      "src": 2,
+      "off": -256,
+      "imm": 0
+    },
+    {
+      "B": 33,
+      "code": "0x18",
+      "dst": 2,
+      "src": 0,
+      "off": 0,
+      "imm": 0
+    }
+  ],
+  "entry_relocations": [
+    {
+      "B": 23,
+      "symbol": "kprog_unspecified_input"
+    },
+    {
+      "B": 33,
+      "symbol": ""
+    }
+  ],
+  "numeric_relation": "rcx = (entry_native_stack_base - 152) modulo 2^64",
+  "sign_cases": [
+    {
+      "base": "0x0",
+      "value": "0xffffffffffffff68",
+      "signed": -152,
+      "jns": false
+    },
+    {
+      "base": "0x1000",
+      "value": "0xf68",
+      "signed": 3944,
+      "jns": true
+    },
+    {
+      "base": "0xffff800000001000",
+      "value": "0xffff800000000f68",
+      "signed": -140737488351384,
+      "jns": false
+    }
+  ],
+  "nonnegative_base_interval": [
+    "0x98",
+    "0x8000000000000097"
+  ],
+  "diagnosis": "The scalar stack base is loaded once at B31 and stored once at fp-256 at B32. B105058 reloads scalar id 1436525; B105059 forms the numeric native address. No conditional tag join occurs at this reconstruction. The modeled base has no sign or interval bound. A constant sign is not established.",
+  "source_refs": {
+    "kprog/stock-path/include/stock_native_input.h": [
+      {
+        "line": 20,
+        "text": "#define KPROG_UNSPECIFIED_WORD() (*(volatile unsigned long long *)&kprog_unspecified_input[0])"
+      },
+      {
+        "line": 21,
+        "text": "#define NATIVE_LAB_ENTRY_INPUT(kind) ({ (void)(kind); (unsigned long)KPROG_UNSPECIFIED_WORD(); })"
+      }
+    ],
+    "kprog/x86/x86_sim_local_bpf.h": [
+      {
+        "line": 487,
+        "text": "#define X86_SIM_L_ENTRY_STACK_BASE() NATIVE_LAB_ENTRY_INPUT(NATIVE_LAB_INPUT_SP)"
+      },
+      {
+        "line": 495,
+        "text": "\t__x86_native_stack_base = X86_SIM_L_ENTRY_STACK_BASE();             \\"
+      },
+      {
+        "line": 508,
+        "text": "\t__x86_native_stack_base = X86_SIM_L_ENTRY_STACK_BASE();             \\"
+      },
+      {
+        "line": 525,
+        "text": "\t__x86_native_stack_base = X86_SIM_L_ENTRY_STACK_BASE();             \\"
+      },
+      {
+        "line": 576,
+        "text": "#define X86_SIM_L_STACK_ADD_NATIVE_BASE(VALUE) \\"
+      },
+      {
+        "line": 579,
+        "text": "#define X86_SIM_L_STACK_ADD_NATIVE_BASE(VALUE) ((VALUE) += __x86_native_stack_base)"
+      },
+      {
+        "line": 596,
+        "text": "        if (__x86_rd_tag == X86_SIM_TAG_STACK) \\"
+      }
+    ]
+  },
+  "restored_worktree_head": "a9f858226f73a263ef91c18bbc18d84bfa950b66",
+  "base_spill_overlapping_direct_stores": [
+    {
+      "B": 32,
+      "code": "0x7b",
+      "offset": -256,
+      "bytes": 8
+    }
+  ],
+  "object_sha256": "92f824672290b45e9c8ee2d5541e747bdf17ff060283a0ca3225ecd17c30e9d3",
+  "native_boundary": [
+    "2f13:\t48 8d 44 24 40       \tlea    0x40(%rsp),%rax",
+    "2f18:\t48 89 c1             \tmov    %rax,%rcx",
+    "2f1b:\t48 85 c9             \ttest   %rcx,%rcx",
+    "2f1e:\t79 0c                \tjns    2f2c <trace_exec_binprm+0x2f2c>"
+  ],
+  "retained_verdict": {
+    "key": "9baedefa5ed054cd678110f0a526278585a5d806acff02f36346b6982960a073",
+    "log": "/workspaces/kprog-raw/xlimit19/shared-helper-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+    "match": true,
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-g3rXmG",
+    "task": "xlimit19",
+    "verdict": "refused"
+  }
+}
