@@ -1,0 +1,150 @@
+{
+  "task": "copyhelper79",
+  "candidate_commit": "ea69159e6a",
+  "verify_commit": "ea69159e6a",
+  "landed": false,
+  "restored_commits": [
+    "6cf743ea1f",
+    "cb5cb8c657",
+    "e4321f1290",
+    "5e32e4c8cb",
+    "278d01dfe0",
+    "8b3702a3fa"
+  ],
+  "frame_probe": {
+    "baseline_frame_bytes": 520,
+    "candidate_diagnostic_frame_bytes": 504,
+    "machine_verifier_exit": 0,
+    "constant_read_reconstructions": 19,
+    "slot362_reconstruction": [
+      {
+        "slot": 362,
+        "block": 21696,
+        "value": "@__x86_sim_stack_arena",
+        "offset": 296
+      }
+    ],
+    "candidate_commit": "ea69159e6a",
+    "comparison_with_generated_B": "not performed: diagnostic snapshot only"
+  },
+  "reaching_definitions": [
+    {
+      "read": {
+        "block": 21696,
+        "index": 3,
+        "instruction": "$r3 = LDD %stack.362, 0, debug-location !12717"
+      },
+      "definitions": [
+        {
+          "block": 21528,
+          "index": 5,
+          "instruction": "STD killed $r1, %stack.362, 0"
+        }
+      ],
+      "live_region_blocks": 925,
+      "undefined_entries": []
+    },
+    {
+      "read": {
+        "block": 195091,
+        "index": 3,
+        "instruction": "$r3 = LDD %stack.362, 0, debug-location !21991"
+      },
+      "definitions": [
+        {
+          "block": 195090,
+          "index": 6,
+          "instruction": "STD killed $r3, %stack.362, 0"
+        },
+        {
+          "block": 194163,
+          "index": 7,
+          "instruction": "STD killed $r3, %stack.362, 0"
+        }
+      ],
+      "live_region_blocks": 929,
+      "undefined_entries": []
+    }
+  ],
+  "focused_tests": [
+    {
+      "case": "disjoint-definitions",
+      "reconstructed": 1
+    },
+    {
+      "case": "unknown-reaching-definition",
+      "reconstructed": 0
+    },
+    {
+      "case": "entry-path-without-store",
+      "reconstructed": 0
+    },
+    {
+      "case": "loop-redefinition",
+      "reconstructed": 0
+    },
+    {
+      "case": "partial-access",
+      "reconstructed": 0
+    },
+    {
+      "case": "register-clobber",
+      "reconstructed": 0
+    }
+  ],
+  "new_verdicts": [],
+  "generation_status": "running: both requests",
+  "background_jobs": [
+    {
+      "pid": 213752,
+      "role": "generation, comparison and indexed-load pipeline",
+      "log": "/workspaces/kprog-raw/copyhelper79/pipeline.log"
+    },
+    {
+      "pid": 213753,
+      "role": "post-fg2gAp generation",
+      "log": "/workspaces/kprog-raw/copyhelper79/gen0.log"
+    },
+    {
+      "pid": 213754,
+      "role": "post-vGBOlO generation",
+      "log": "/workspaces/kprog-raw/copyhelper79/gen1.log"
+    }
+  ],
+  "expected_finish_utc": "2026-12-05T21:05Z (estimate; generation and guest startup determine completion)",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-copyhelper79",
+  "worktree_created_utc": "2026-12-05T20:48:21Z",
+  "worktree_deadline_utc": "2026-12-05T23:48:21Z",
+  "inherited_counts": {
+    "copy_fill": [
+      33,
+      43,
+      33,
+      43
+    ],
+    "x86_tracee": [
+      7,
+      8,
+      7,
+      8
+    ],
+    "x86_tetragon": [
+      0,
+      2,
+      0,
+      2
+    ],
+    "arm64_tracee": [
+      26,
+      31,
+      26,
+      31
+    ],
+    "arm64_tetragon": [
+      0,
+      2,
+      0,
+      2
+    ]
+  }
+}
