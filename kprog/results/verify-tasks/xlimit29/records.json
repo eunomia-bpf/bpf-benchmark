@@ -1,7 +1,7 @@
 {
   "task": "xlimit29",
-  "recorded": "2026-12-05T13:43:29.561944+00:00",
-  "state": {
+  "recorded": "2026-12-05T13:45:07.315331+00:00",
+  "outlined": {
     "task": "xlimit29",
     "post": "post-g3rXmG",
     "started": "2026-12-05T13:42:10.687733+00:00",
@@ -13,10 +13,21 @@
     "error": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/xlimit29/analyze.py\", line 25, in <module>\n    assert result['rounded_chain'] <= 512, 'stack frame chain exceeds 512 B'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: stack frame chain exceeds 512 B\n",
     "updated": "2026-12-05T13:43:10.072668+00:00"
   },
-  "pipeline_pid": 907946,
-  "processes": [],
+  "inline": {
+    "task": "xlimit29",
+    "post": "post-g3rXmG",
+    "started": "2026-12-05T13:44:17.523602+00:00",
+    "phase": "generation",
+    "source_commit": "1b3e414191d687e0a7b471e5b8049717a2c44faa"
+  },
+  "pipeline_pid": 910688,
+  "processes": [
+    " 910688       1 Ss        49 python3 /workspaces/kprog-raw/xlimit29/inline-pipeline.py",
+    " 910691  910688 Sl        49 python3 /workspaces/kprog-raw/xlimit29/inline-keep-generation.py /workspaces/kprog-raw/xlimit29/requests.tsv /workspaces/kprog-raw/xlimit29/inline-bounded-gen /var/tmp/kprog-tmp/xlimit29/inline-bounded-generate 1",
+    " 910745  910691 S         49 python3 /var/tmp/kprog-worktrees/kprog-xlimit29/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-g3rXmG/generated/request.native.o trace_exec_binprm /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-g3rXmG/metadata.json /var/tmp/kprog-tmp/xlimit29/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/generated /var/tmp/kprog-worktrees/kprog-xlimit29/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xlimit29/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache",
+    " 911045  910745 R         15 /usr/bin/python3 /var/tmp/kprog-worktrees/kprog-xlimit29/kprog/verifier_shaping.py /var/tmp/kprog-tmp/xlimit29/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-2a459318c60f510864288d3e1e3ac8e4971d47250646458a5cd4511810d25470-0y1_gyhx/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/xlimit29/inline-bounded-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-2a459318c60f510864288d3e1e3ac8e4971d47250646458a5cd4511810d25470-0y1_gyhx/generated/trusted_x86.bpf.packed.mir"
+  ],
   "unit_cases": 2258,
-  "unit_log": "/workspaces/kprog-raw/xlimit29/unit.log",
   "before": {
     "tracee": {
       "accepted": 0,
@@ -29,12 +40,11 @@
       "refused": 1
     }
   },
-  "candidate": "f48be74f94a9e3d94306561f8b6da65d5398d926",
   "landed": false,
-  "verify_commit": "f48be74f94a9e3d94306561f8b6da65d5398d926",
+  "receipt_push_error": "remote rejected master -> master (missing necessary objects)",
   "driver_hashes": {
-    "pipeline.py": "3f5acac7ae9105483b6f582314940ef5ba26da7e1f832b3babf0a4c27a2620df",
-    "keep-generation.py": "78e20aee02d94eb100d6c8613a452cce08cb90a08e61fa7439899fbf9422834c",
-    "analyze.py": "87eead20419b97e724a2e022fdb175f3781540a01a29f38f9635760b68dcbc28"
+    "inline-pipeline.py": "88e5773a201f09a765f5e55e88d354c0debf4f42178e7b2bc46180ea95decb8c",
+    "inline-keep-generation.py": "6831c49d600a7e5140efd55eb565ed94c048a7a245b0d6985f0a40bf3d6a58e1",
+    "inline-analyze.py": "54597a2fcb5ff5349028d338313c45924b550d1f82e5ee23e026c538c823c553"
   }
 }
