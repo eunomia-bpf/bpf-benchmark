@@ -1,0 +1,35 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "source_commit": "ac770445f014da60c78ac4fdb606ef88033d219a",
+  "capture_only": true,
+  "indexed_verdict_unchanged": true,
+  "captured_instruction_visits": 639036,
+  "distinct_instructions": 4204,
+  "measured_site": {
+    "B": 178672,
+    "visits": 6720,
+    "P": "0xbc4: str x25, [sp, #160]",
+    "generated_line": 8921,
+    "tag_slot": 42,
+    "packed_nibble_shift": 40,
+    "fp_slot": -192,
+    "distinct_packed_values": 16,
+    "distinct_other_nibble_values": 16,
+    "predecessors": [
+      {
+        "from": 178671,
+        "to": 178672,
+        "count": 3360
+      },
+      {
+        "from": 178670,
+        "to": 178672,
+        "count": 3360
+      }
+    ]
+  },
+  "next_experiment": "Give tag slot 42 its own complete tag word alongside slot 38, keeping remaining tags, memory effects, registers, flags and fault outcomes; regenerate both representatives, bsame, then claim/load/add changed B once. Check combined frame bound.",
+  "capture_archive_sha256": "f9328f86e3ca4b2590647300b15cd988fcb61be93668eaa05b071f10fefb73aa",
+  "analysis_sha256": "89f27f7f24461df88e5a18c9d6c3ef1756decfb65af8cccbbfcef08fd7c17405",
+  "coverage": "Retained rotating log buffer; visit counts cover captured records."
+}

@@ -1,0 +1,1009 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "captured_instruction_visits": 639036,
+  "distinct_instructions": 4204,
+  "log_capacity": 1073741823,
+  "coverage": "Retained rotating log buffer; visit counts cover captured records.",
+  "trace_discontinuities": 326,
+  "predecessor_method": "Explicit from/to records and consecutive instruction records validated against displayed static successors; discontinuities excluded.",
+  "source_commit": "ac770445f014da60c78ac4fdb606ef88033d219a",
+  "restored_source_commit": "ed239134c887c02ca4cc2a2a2cf7349c070fdc28",
+  "top": [
+    {
+      "B": 178672,
+      "visits": 6720,
+      "instruction": "178672: (79) r3 = *(u64 *)(r10 -192)",
+      "source": {
+        "local_B": 178672,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178672,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {
+        "R3": {
+          "distinct_up_to": 16,
+          "values": [
+            [
+              "0xbc6b0b0b00000",
+              799
+            ],
+            [
+              "0xc6bb00b00000",
+              656
+            ],
+            [
+              "0xbb00c6bb00b00000",
+              656
+            ],
+            [
+              "0xb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbbbc6b0b0b00000",
+              336
+            ],
+            [
+              "0xbb00c6b0b0b00000",
+              336
+            ],
+            [
+              "0xbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbbbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbb0bc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbbc6b0b0b00000",
+              318
+            ],
+            [
+              "0xbbb0c6b0b0b00000",
+              304
+            ],
+            [
+              "0xb0c6b0b0b00000",
+              242
+            ],
+            [
+              "0xc6b0b0b00000",
+              228
+            ],
+            [
+              "0xbb0bc6bb00b00000",
+              221
+            ]
+          ]
+        },
+        "fp-192": {
+          "distinct_up_to": 16,
+          "values": [
+            [
+              "0xbc6b0b0b00000",
+              799
+            ],
+            [
+              "0xc6bb00b00000",
+              656
+            ],
+            [
+              "0xbb00c6bb00b00000",
+              656
+            ],
+            [
+              "0xb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbbbc6b0b0b00000",
+              336
+            ],
+            [
+              "0xbb00c6b0b0b00000",
+              336
+            ],
+            [
+              "0xbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbbbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbb0bc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbbc6b0b0b00000",
+              318
+            ],
+            [
+              "0xbbb0c6b0b0b00000",
+              304
+            ],
+            [
+              "0xb0c6b0b0b00000",
+              242
+            ],
+            [
+              "0xc6b0b0b00000",
+              228
+            ],
+            [
+              "0xbb0bc6bb00b00000",
+              221
+            ]
+          ]
+        }
+      },
+      "explicit_predecessors": [
+        {
+          "from": 178670,
+          "to": 178672,
+          "count": 3360
+        }
+      ],
+      "instruction_predecessors": [
+        {
+          "from": 178671,
+          "to": 178672,
+          "count": 3360
+        }
+      ],
+      "sample_states": [
+        "R3=0xbb0bc6bb00b00000 R10=fp0 fp-192=0xbb0bc6bb00b00000",
+        "R3=0xbbc6bb00b00000 R10=fp0 fp-192=0xbbc6bb00b00000",
+        "R3=0xbbbbc6bb00b00000 R10=fp0 fp-192=0xbbbbc6bb00b00000",
+        "R3=0xc6bb00b00000 R10=fp0 fp-192=0xc6bb00b00000"
+      ]
+    },
+    {
+      "B": 178673,
+      "visits": 6720,
+      "instruction": "178673: (18) r4 = 0xfffff0ffffffffff",
+      "source": {
+        "local_B": 178672,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178673,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178672,
+          "to": 178673,
+          "count": 6720
+        }
+      ],
+      "sample_states": [
+        "R4=0xfffff0ffffffffff"
+      ]
+    },
+    {
+      "B": 178675,
+      "visits": 6720,
+      "instruction": "178675: (5f) r3 &= r4",
+      "source": {
+        "local_B": 178672,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178675,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {
+        "R3": {
+          "distinct_up_to": 16,
+          "values": [
+            [
+              "0xbc0b0b0b00000",
+              799
+            ],
+            [
+              "0xc0bb00b00000",
+              656
+            ],
+            [
+              "0xbb00c0bb00b00000",
+              656
+            ],
+            [
+              "0xb0c0bb00b00000",
+              656
+            ],
+            [
+              "0xbbb0c0bb00b00000",
+              656
+            ],
+            [
+              "0xbbbbc0b0b0b00000",
+              336
+            ],
+            [
+              "0xbb00c0b0b0b00000",
+              336
+            ],
+            [
+              "0xbbc0bb00b00000",
+              328
+            ],
+            [
+              "0xbbbbc0bb00b00000",
+              328
+            ],
+            [
+              "0xbc0bbb0b00000",
+              328
+            ],
+            [
+              "0xbb0bc0bbb0b00000",
+              328
+            ],
+            [
+              "0xbbc0b0b0b00000",
+              318
+            ],
+            [
+              "0xbbb0c0b0b0b00000",
+              304
+            ],
+            [
+              "0xb0c0b0b0b00000",
+              242
+            ],
+            [
+              "0xc0b0b0b00000",
+              228
+            ],
+            [
+              "0xbb0bc0bb00b00000",
+              221
+            ]
+          ]
+        }
+      },
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178673,
+          "to": 178675,
+          "count": 6720
+        }
+      ],
+      "sample_states": [
+        "R3=0xbb0bc0bb00b00000 R4=0xfffff0ffffffffff",
+        "R3=0xbbc0bb00b00000 R4=0xfffff0ffffffffff",
+        "R3=0xbbbbc0bb00b00000 R4=0xfffff0ffffffffff",
+        "R3=0xc0bb00b00000 R4=0xfffff0ffffffffff"
+      ]
+    },
+    {
+      "B": 178676,
+      "visits": 6720,
+      "instruction": "178676: (54) w1 &= 255",
+      "source": {
+        "local_B": 178672,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178676,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178675,
+          "to": 178676,
+          "count": 6720
+        }
+      ],
+      "sample_states": [
+        "R1=6"
+      ]
+    },
+    {
+      "B": 178677,
+      "visits": 6720,
+      "instruction": "178677: (67) r1 <<= 40",
+      "source": {
+        "local_B": 178672,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178677,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178676,
+          "to": 178677,
+          "count": 6720
+        }
+      ],
+      "sample_states": [
+        "R1=0x60000000000"
+      ]
+    },
+    {
+      "B": 178678,
+      "visits": 6720,
+      "instruction": "178678: (4f) r3 |= r1",
+      "source": {
+        "local_B": 178672,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178678,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {
+        "R3": {
+          "distinct_up_to": 16,
+          "values": [
+            [
+              "0xbc6b0b0b00000",
+              799
+            ],
+            [
+              "0xc6bb00b00000",
+              656
+            ],
+            [
+              "0xbb00c6bb00b00000",
+              656
+            ],
+            [
+              "0xb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbbbc6b0b0b00000",
+              336
+            ],
+            [
+              "0xbb00c6b0b0b00000",
+              336
+            ],
+            [
+              "0xbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbbbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbb0bc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbbc6b0b0b00000",
+              318
+            ],
+            [
+              "0xbbb0c6b0b0b00000",
+              304
+            ],
+            [
+              "0xb0c6b0b0b00000",
+              242
+            ],
+            [
+              "0xc6b0b0b00000",
+              228
+            ],
+            [
+              "0xbb0bc6bb00b00000",
+              221
+            ]
+          ]
+        }
+      },
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178677,
+          "to": 178678,
+          "count": 6720
+        }
+      ],
+      "sample_states": [
+        "R1=0x60000000000 R3=0xbb0bc6bb00b00000",
+        "R1=0x60000000000 R3=0xbbc6bb00b00000",
+        "R1=0x60000000000 R3=0xbbbbc6bb00b00000",
+        "R1=0x60000000000 R3=0xc6bb00b00000"
+      ]
+    },
+    {
+      "B": 178679,
+      "visits": 6720,
+      "instruction": "178679: (7b) *(u64 *)(r10 -192) = r3",
+      "source": {
+        "local_B": 178672,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178679,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {
+        "R3": {
+          "distinct_up_to": 16,
+          "values": [
+            [
+              "0xbc6b0b0b00000",
+              799
+            ],
+            [
+              "0xc6bb00b00000",
+              656
+            ],
+            [
+              "0xbb00c6bb00b00000",
+              656
+            ],
+            [
+              "0xb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbbbc6b0b0b00000",
+              336
+            ],
+            [
+              "0xbb00c6b0b0b00000",
+              336
+            ],
+            [
+              "0xbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbbbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbb0bc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbbc6b0b0b00000",
+              318
+            ],
+            [
+              "0xbbb0c6b0b0b00000",
+              304
+            ],
+            [
+              "0xb0c6b0b0b00000",
+              242
+            ],
+            [
+              "0xc6b0b0b00000",
+              228
+            ],
+            [
+              "0xbb0bc6bb00b00000",
+              221
+            ]
+          ]
+        },
+        "fp-192": {
+          "distinct_up_to": 16,
+          "values": [
+            [
+              "0xbc6b0b0b00000",
+              799
+            ],
+            [
+              "0xc6bb00b00000",
+              656
+            ],
+            [
+              "0xbb00c6bb00b00000",
+              656
+            ],
+            [
+              "0xb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbb0c6bb00b00000",
+              656
+            ],
+            [
+              "0xbbbbc6b0b0b00000",
+              336
+            ],
+            [
+              "0xbb00c6b0b0b00000",
+              336
+            ],
+            [
+              "0xbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbbbbc6bb00b00000",
+              328
+            ],
+            [
+              "0xbc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbb0bc6bbb0b00000",
+              328
+            ],
+            [
+              "0xbbc6b0b0b00000",
+              318
+            ],
+            [
+              "0xbbb0c6b0b0b00000",
+              304
+            ],
+            [
+              "0xb0c6b0b0b00000",
+              242
+            ],
+            [
+              "0xc6b0b0b00000",
+              228
+            ],
+            [
+              "0xbb0bc6bb00b00000",
+              221
+            ]
+          ]
+        }
+      },
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178678,
+          "to": 178679,
+          "count": 6720
+        }
+      ],
+      "sample_states": [
+        "R3=0xbb0bc6bb00b00000 R10=fp0 fp-192=0xbb0bc6bb00b00000",
+        "R3=0xbbc6bb00b00000 R10=fp0 fp-192=0xbbc6bb00b00000",
+        "R3=0xbbbbc6bb00b00000 R10=fp0 fp-192=0xbbbbc6bb00b00000",
+        "R3=0xc6bb00b00000 R10=fp0 fp-192=0xc6bb00b00000"
+      ]
+    },
+    {
+      "B": 178680,
+      "visits": 6720,
+      "instruction": "178680: (15) if r2 == 0x0 goto pc+1",
+      "source": {
+        "local_B": 178680,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_A64_JCC(ARM64_COND_LS, 0xbc8, 0xc44, arm64_l_c44_inline);",
+        "line": 8933,
+        "col": 2,
+        "B": 178680,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc8: b.ls c44 <generic_kprobe_process_event+0xc44> */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178679,
+          "to": 178680,
+          "count": 6720
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178172,
+      "visits": 3450,
+      "instruction": "178172: (56) if w5 != 0x4 goto pc+478",
+      "source": {
+        "local_B": 178172,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line": 8921,
+        "col": 2,
+        "B": 178172,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbc4: str x25, [sp, #160] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [
+        {
+          "from": 178131,
+          "to": 178172,
+          "count": 1810
+        }
+      ],
+      "instruction_predecessors": [
+        {
+          "from": 178171,
+          "to": 178172,
+          "count": 1804
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178693,
+      "visits": 3396,
+      "instruction": "178693: (b4) w2 = 0",
+      "source": {
+        "local_B": 178682,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 8974,
+        "col": 2,
+        "B": 178693,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd0: ldr x8, [x8] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 179075,
+          "to": 178693,
+          "count": 1796
+        },
+        {
+          "from": 178692,
+          "to": 178693,
+          "count": 1600
+        }
+      ],
+      "sample_states": [
+        "R2=0"
+      ]
+    },
+    {
+      "B": 178694,
+      "visits": 3396,
+      "instruction": "178694: (b4) w4 = 0",
+      "source": {
+        "local_B": 178682,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 8974,
+        "col": 2,
+        "B": 178694,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd0: ldr x8, [x8] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178693,
+          "to": 178694,
+          "count": 3396
+        }
+      ],
+      "sample_states": [
+        "R4=0"
+      ]
+    },
+    {
+      "B": 178695,
+      "visits": 3396,
+      "instruction": "178695: (16) if w3 == 0xc goto pc+1",
+      "source": {
+        "local_B": 178682,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 8974,
+        "col": 2,
+        "B": 178695,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd0: ldr x8, [x8] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178694,
+          "to": 178695,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178697,
+      "visits": 3396,
+      "instruction": "178697: (16) if w3 == 0xb goto pc+1",
+      "source": {
+        "local_B": 178682,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 8974,
+        "col": 2,
+        "B": 178697,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd0: ldr x8, [x8] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178696,
+          "to": 178697,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178699,
+      "visits": 3396,
+      "instruction": "178699: (16) if w2 == 0xa goto pc+1",
+      "source": {
+        "local_B": 178682,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 8974,
+        "col": 2,
+        "B": 178699,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd0: ldr x8, [x8] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178698,
+          "to": 178699,
+          "count": 1796
+        },
+        {
+          "from": 178697,
+          "to": 178699,
+          "count": 1600
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178700,
+      "visits": 3396,
+      "instruction": "178700: (56) if w2 != 0x4 goto pc+1",
+      "source": {
+        "local_B": 178682,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 8974,
+        "col": 2,
+        "B": 178700,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd0: ldr x8, [x8] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178699,
+          "to": 178700,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178704,
+      "visits": 3396,
+      "instruction": "178704: (56) if w3 != 0x4 goto pc+2",
+      "source": {
+        "local_B": 178702,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 136ULL);",
+        "line": 8986,
+        "col": 2,
+        "B": 178704,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd4: str x8, [sp, #136] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178703,
+          "to": 178704,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178707,
+      "visits": 3396,
+      "instruction": "178707: (56) if w3 != 0xa goto pc+2",
+      "source": {
+        "local_B": 178702,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 136ULL);",
+        "line": 8986,
+        "col": 2,
+        "B": 178707,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd4: str x8, [sp, #136] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178704,
+          "to": 178707,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178714,
+      "visits": 3396,
+      "instruction": "178714: (16) if w4 == 0x0 goto pc+1",
+      "source": {
+        "local_B": 178702,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 136ULL);",
+        "line": 8986,
+        "col": 2,
+        "B": 178714,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd4: str x8, [sp, #136] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178713,
+          "to": 178714,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178718,
+      "visits": 3396,
+      "instruction": "178718: (16) if w2 == 0xb goto pc+6",
+      "source": {
+        "local_B": 178702,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 136ULL);",
+        "line": 8986,
+        "col": 2,
+        "B": 178718,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd4: str x8, [sp, #136] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178717,
+          "to": 178718,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178738,
+      "visits": 3396,
+      "instruction": "178738: (56) if w1 != 0x800 goto pc+311",
+      "source": {
+        "local_B": 178735,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X27, ARM64_X27, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+        "line": 8997,
+        "col": 2,
+        "B": 178738,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd8: add w27, w27, #0x1 */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178737,
+          "to": 178738,
+          "count": 3396
+        }
+      ],
+      "sample_states": []
+    },
+    {
+      "B": 178685,
+      "visits": 3395,
+      "instruction": "178685: (16) if w3 == 0xb goto pc+6",
+      "source": {
+        "local_B": 178682,
+        "file": "/var/tmp/kprog-tmp/arange73/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-l0xn0u2u/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 8974,
+        "col": 2,
+        "B": 178685,
+        "section": "kprobe/trusted",
+        "P": "/* 0xbd0: ldr x8, [x8] */"
+      },
+      "differing": {},
+      "explicit_predecessors": [],
+      "instruction_predecessors": [
+        {
+          "from": 178684,
+          "to": 178685,
+          "count": 3395
+        }
+      ],
+      "sample_states": []
+    }
+  ]
+}
