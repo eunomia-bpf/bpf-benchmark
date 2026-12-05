@@ -1,0 +1,21 @@
+# arm64 Tracee invariant copy-bound lowering
+
+Named cohort: Tracee post-TNNfTY. Accepted before 0/1 and after 0/1; refused before 1/1 and after 1/1. Other applications were outside this task. One generation, one changed-B first load, zero production changes landed.
+
+The completed aframe89 diagnostic at source d5248c9b2cd6a9b97b98f3cd6fb48a6e6386929a retained 588,162 instruction visits across 9,617 instructions. B19536 had 2,960 visits with differing R1/R3; B19526 and B19527 had 2,699 visits with differing R3 and R2. These map to P 0x2f10 (64-bit load) and 0x2f14 (64-bit store). Sample R1/R3 intervals include 168..263 and unconstrained scalar states, with different scalar identities. The baseline refusal remains 16,777,217 processed at B19492, stack 464 B.
+
+The saved 17-commit chain was restored in the task worktree. Candidate 8f198dc645d1a16885d3d69ce58ff35a019df47d moves the invariant copy length, volatile quotient slot and last-position expression to the compact loop entry. The recognized body writes X9/X10 and preserves X1. The original copy sequence and termination condition remain. This follows the design requirement that the faithful ISA specialization is analyzed by ordinary stock-checker abstract interpretation. Candidate production delta: 4 lines added and 4 removed; freeze-open.tsv adds one evidence row.
+
+Python syntax and diff checks passed. Copy positions matched the native loop for all 4,096 lengths in the recognized domain. Worktree gen.py at candidate 8f198dc645 generated the request in 139.1 seconds with a clean recorded source identity. The 6 GB limit applied only to generation. bsame.py reported different executable instructions/relocations against the retained aframe88 B. vindex claim returned 1; the candidate was loaded exactly once on Spark1 through the retained arm64 guest path. Its result was durably added to vindex and the claim was released.
+
+B at 8f198dc645 is refused after 16,777,217 processed instructions at B17215, stack 472+0 B. Its terminal counters are retained in the compressed checker log. B17215 is a low-byte tag operation after a stack load; BTF maps it to P 0x2fc0, ldrh w19, [x29, #3466]. Hoisting the bounds did not gain acceptance. The earlier B retains its separately indexed refusal.
+
+Guest verify_guest.py matches Git blob 69a8db9a3d40857f54315983d9253f54861d7a4f at verification-tool commit 42fcceacadeccb063f960d8a1beeaca6b036c403. Its SHA256 is 5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7; verify-b SHA256 is 9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e. These are retained guest tools; no verification-tool changes were made. evidence.json records source, B and tool identities.
+
+Raw output: /workspaces/kprog-raw/aframe90/. Start from measured-cause.json, source-map.json, generation-summary.json, verdict-summary.txt, result/, context.json and index-add.json. The candidate B is gen-slot/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o. The one-load archive is aframe90-batch-090-result.tar.gz. Generated source rendering is /var/tmp/kprog-tmp/aframe90/post-TNNfTY.c and can be rebuilt with map_source.py after restoring the chain.
+
+The 18-commit chain is saved at /workspaces/kprog-raw/worktrees-saved/kprog-aframe90-20261205T161535Z. wt.sh drop removed the worktree. Generation, Spark driver 1690992, guest 1690994, result upload and index postprocessing completed. The task transfer server was stopped. No background task remains.
+
+Exact next step: use the retained candidate B for one diagnostic state-distribution capture through the aframe89/agenerr21 arm64 path, recording that diagnostic next to its existing indexed refusal. Map the measured busiest instructions and varying tag/scalar states to P, starting from the current P 0x2fc0 stack halfword read and the prior P 0x2f10/0x2f14 copy-loop measurements. Restore the saved 18-commit chain in the next task worktree, change the measured cause while preserving P and the 512 B combined frame bound, then generate only post-TNNfTY. Compare against this candidate with bsame.py and stop on a same result or retained claim; claim and load a different B once. Land only when the named request gains acceptance.
+
+Blocker: the named request remains refused at the processing limit. No infrastructure blocker remains.
