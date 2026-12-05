@@ -96,5 +96,22 @@
       ]
     }
   ],
-  "unit_inputs": "fill unit inputs: 16384 cases passed, length 0..4095, four bytes, boundary canaries intact"
+  "unit_inputs": "fill unit inputs: 16384 cases passed, length 0..4095, four bytes, boundary canaries intact",
+  "candidate_verdict": {
+    "status": "refused",
+    "processed": 16777217,
+    "B": 8892,
+    "P": "0x2018",
+    "instruction": "ldr x14, [x13, #8]",
+    "log": "/workspaces/kprog-raw/cparm5/results/cparm5-001/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.log.gz",
+    "context": "/workspaces/kprog-raw/cparm5/contexts/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.json",
+    "source_commit": "1ca291c356fa27a2844004fca17f649d91081f98",
+    "rounded_chain": 448,
+    "frames": {
+      "main": 360,
+      "helper": 40
+    },
+    "comparison": "different",
+    "standard_loads": 1
+  }
 }
