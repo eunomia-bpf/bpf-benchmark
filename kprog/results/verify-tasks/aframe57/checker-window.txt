@@ -1,0 +1,17 @@
+49474: (b4) w1 = 0                    ; R1=0
+49475: (7b) *(u64 *)(r10 -440) = r1   ; R1=0 R10=fp0 fp-440=0
+49476: (05) goto pc+38
+49515: (16) if w6 == 0x0 goto pc+5    ; R6=0
+49521: (61) r1 = *(u32 *)(r10 -432)   ; R1=0 R10=fp0 fp-432=mmmm0
+49522: (16) if w1 == 0x7 goto pc+17   ; R1=0
+49523: (61) r1 = *(u32 *)(r10 -432)   ; R1=0 R10=fp0 fp-432=mmmm0
+49524: (16) if w1 == 0x4 goto pc+15   ; R1=0
+49525: (61) r1 = *(u32 *)(r10 -432)   ; R1=0 R10=fp0 fp-432=mmmm0
+49526: (bc) w6 = w1                   ; R1=0 R6=0
+49527: (56) if w1 != 0x0 goto pc+5    ; R1=0
+49528: (b7) r9 = 0
+BPF program is too large. Processed 16777217 insn
+verification time 25493285 usec
+stack depth 480+16
+processed 16777217 insns (limit 16777216) max_states_per_insn 147 total_states 980025 peak_states 17407 mark_read 0
+
