@@ -126,7 +126,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (abiBinding : e.get ___a64_sim_abi_kind = some (abiBlock,CC.tuchar))
     (abiRead : CC.Mem.load .Mint8unsigned memory abiBlock 0 = some (.Vint (abi.setWidth 32)))
     (tag : le.get ___a64_memory_tag__6 = some (.Vint 2))
-    (selected : le.get ___a64_memory_source__6 = some (.Vint 3)) :
+    :
     ∃ n, InternalRun world n (.State procedure readTail k e le memory)
       (.State procedure fallback (continuation k) e (resultEnv le xdp abi) memory) := by
   have abiEvaluation := abi_compare world e ((afterXDP le xdp).set _t'13681 (.Vint (abi.setWidth 32))) memory abi (CC.PTree.gss _ _ _)
@@ -148,6 +148,6 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
        byte_read world e memory xdpBlock ___a64_sim_is_xdp xdp xdpBinding xdpRead,
        byte_read world e memory abiBlock ___a64_sim_abi_kind abi abiBinding abiRead,
        byte_bool memory xdp,abiEvaluation,tagXdpEvaluation,tagAbiEvaluation]
-      [tag,selected,xdpCase,abiCase]
+      [tag,xdpCase,abiCase]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataSelect
