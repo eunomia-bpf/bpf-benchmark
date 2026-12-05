@@ -1,0 +1,59 @@
+18838: x86_l_3fd6:
+18839: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R11, X86_R11, X86_WIDTH_32, X86_ALU_XOR, 0);
+18840: #if defined(__bpf__) || defined(__BPF__)
+18841: 	{
+18842: 			__u64 __x86_copy_bound = (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R10)) & 4095U);
+18843: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_copy_bound, X86_WIDTH_32);
+18844: 		int __x86_copy_typed = X86_SIM_L_REG_TAG(X86_RSI) == X86_SIM_TAG_SCALAR && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE;
+18845: 		int __x86_copy_maps = X86_SIM_L_REG_TAG(X86_RSI) == X86_SIM_TAG_MAP_VALUE && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE;
+18846: 		__x86_copy_typed |= __x86_copy_maps;
+18847: 		if (__x86_copy_typed) {
+18848: 			__u64 __x86_copy_result = 0;
+18849: 			if (__x86_copy_maps) {
+18850: 				__u8 *__x86_copy_src = X86_SIM_L_READ_REG_PTR(X86_RSI);
+18851: 				__u8 *__x86_copy_dst = X86_SIM_L_READ_REG_PTR(X86_RDI);
+18852: 				int __x86_copy_position;
+18853: 				bpf_for(__x86_copy_position, 0, (__u32)__x86_copy_bound) {
+18854: 					__u32 __x86_copy_offset = (__u32)__x86_copy_position;
+18855: 					__u8 __x86_copy_value = KPROG_X86_MEM_LOAD(__x86_copy_src + __x86_copy_offset, X86_WIDTH_8);
+18856: 					KPROG_X86_MEM_STORE(__x86_copy_dst + __x86_copy_offset, X86_WIDTH_8, __x86_copy_value);
+18857: 					__x86_copy_result = ((__u64)(__x86_copy_offset + 1U) << 8) | __x86_copy_value;
+18858: 					if (!__x86_copy_value) break;
+18859: 				}
+18860: 			} else
+18861: 			__x86_copy_result = x86_sim_bpf_copy_scalar8_iter(X86_SIM_L_READ_REG_PTR(X86_RDI), X86_SIM_L_READ_REG(X86_RSI), (__u32)__x86_copy_bound);
+18862: 			__u64 __x86_copy_count = X86_SIM_L_TRUNC32(__x86_copy_result >> 8) & 4095ULL;
+18863: 			__u64 __x86_copy_byte = __x86_copy_result & 255U;
+18864: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R11, __x86_copy_count, X86_WIDTH_64);
+18865: 			if (__x86_copy_count) {
+18866: 				X86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_copy_count, X86_WIDTH_64);
+18867: 				X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_copy_byte, X86_WIDTH_32);
+18868: 				if (!__x86_copy_byte) {
+18869: 					X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_8, 0, 0);
+18870: 					goto x86_l_3ff6;
+18871: 				}
+18872: 			}
+18873: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_copy_count, X86_WIDTH_32);
+18874: 			X86_SIM_RUN_OP(X86_OP_CMP_REG, X86_R10, X86_R11, X86_WIDTH_64, 0, 0);
+18875: 			goto x86_l_40a4;
+18876: 		}
+18877: 	}
+18878: #endif
+18879: 	{
+18880: 		int __x86_copy_handled;
+18881: 		__u64 __x86_copy_result;
+18882: 		X86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, X86_SIM_L_READ_REG(X86_R10), X86_RSI, X86_RDI);
+18883: 		if (__x86_copy_handled) {
+18884: 			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;
+18885: 			__u64 __x86_byte = __x86_copy_result & 255ULL;
+18886: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R11, __x86_count, X86_WIDTH_64);
+18887: 			if (__x86_count) {
+18888: 				X86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_count, X86_WIDTH_64);
+18889: 				X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_byte, X86_WIDTH_32);
+18890: 				if (!__x86_byte) {
+18891: 					goto x86_l_3ff6;
+18892: 				}
+18893: 			}
+18894: 			goto x86_l_40a4;
+18895: 		}
+18896: 	}

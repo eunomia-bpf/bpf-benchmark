@@ -1,0 +1,75 @@
+554494:     $w2 = AND_ri_32 killed $w2, 255, debug-location !59869
+554496:     JNE_ri_32 killed $w2, 4, %bb.28847, debug-location !59869
+554497:     JMP %bb.28846, debug-location !59869
+554503:     $r1 = LDD %stack.671, 0, debug-location !59869
+554504:     $r2 = LDD %stack.630, 0, debug-location !59869
+554505:     INLINEASM &"$0 += $1", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !41032, debug-location !59869
+554513:     JNE_ri_32 killed $w2, 0, %bb.28849, debug-location !59869
+554514:     JMP %bb.28848, debug-location !59869
+554520:     $r2 = LDD %stack.479, 0, debug-location !59869 :: (dereferenceable load (s64) from %ir.481, !tbaa !40827)
+554521:     $r3 = COPY $r2, debug-location !59869
+554522:     $r4 = LD_imm64 -281470698520561, debug-location !59869
+554523:     $r3 = AND_rr killed $r3, killed $r4, debug-location !59869
+554524:     STD killed $r3, %stack.479, 0, debug-location !59869 :: (store (s64) into %ir.481, !tbaa !40827)
+554525:     $r3 = LD_imm64 1152640033908326415, debug-location !59869
+554526:     $r2 = AND_rr killed $r2, killed $r3, debug-location !59869
+554527:     STD killed $r2, %stack.479, 0, debug-location !59869 :: (store (s64) into %ir.481, !tbaa !40827)
+554528:     STD_imm 0, %stack.480, 0, debug-location !59869 :: (volatile store (s64) into %ir.482, !tbaa !40781)
+554529:     STD_imm 0, %stack.481, 0, debug-location !59869 :: (volatile store (s64) into %ir.483, !tbaa !40781)
+554530:     STD_imm 0, %stack.482, 0, debug-location !59869 :: (volatile store (s64) into %ir.484, !tbaa !40781)
+554531:     STD_imm 0, %stack.483, 0, debug-location !59869 :: (volatile store (s64) into %ir.485, !tbaa !40781)
+554532:     STD_imm 0, %stack.484, 0, debug-location !59869 :: (volatile store (s64) into %ir.486, !tbaa !40781)
+554533:     STD_imm 0, %stack.485, 0, debug-location !59869 :: (volatile store (s64) into %ir.487, !tbaa !40781)
+554534:     STD_imm 0, %stack.486, 0, debug-location !59869 :: (volatile store (s64) into %ir.488, !tbaa !40781)
+554535:     STD_imm 0, %stack.487, 0, debug-location !59869 :: (volatile store (s64) into %ir.489, !tbaa !40781)
+554536:     STD_imm 0, %stack.488, 0, debug-location !59869 :: (volatile store (s64) into %ir.490, !tbaa !40781)
+554537:     STD_imm 0, %stack.489, 0, debug-location !59869 :: (volatile store (s64) into %ir.491, !tbaa !40781)
+554538:     $r2 = LDD %stack.479, 8, debug-location !59869 :: (dereferenceable load (s64) from %ir.sunkaddr13445, !tbaa !40827)
+554539:     $r3 = COPY $r2, debug-location !59869
+554540:     $r3 = AND_ri killed $r3, -256, debug-location !59869
+554541:     STD killed $r3, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554542:     STD_imm 0, %stack.490, 0, debug-location !59869 :: (volatile store (s64) into %ir.492, !tbaa !40781)
+554543:     $r3 = COPY $r2, debug-location !59869
+554544:     $r3 = AND_ri killed $r3, -4096, debug-location !59869
+554545:     STD killed $r3, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554546:     STD_imm 0, %stack.491, 0, debug-location !59869 :: (volatile store (s64) into %ir.493, !tbaa !40781)
+554547:     $r3 = COPY $r2, debug-location !59869
+554548:     $r3 = AND_ri killed $r3, -65536, debug-location !59869
+554549:     STD killed $r3, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554550:     STD_imm 0, %stack.492, 0, debug-location !59869 :: (volatile store (s64) into %ir.494, !tbaa !40781)
+554551:     $r3 = COPY $r2, debug-location !59869
+554552:     $r3 = AND_ri killed $r3, -1048576, debug-location !59869
+554553:     STD killed $r3, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554554:     STD_imm 0, %stack.493, 0, debug-location !59869 :: (volatile store (s64) into %ir.495, !tbaa !40781)
+554555:     $r3 = COPY $r2, debug-location !59869
+554556:     $r3 = AND_ri killed $r3, -16777216, debug-location !59869
+554557:     STD killed $r3, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554558:     STD_imm 0, %stack.494, 0, debug-location !59869 :: (volatile store (s64) into %ir.496, !tbaa !40781)
+554559:     $r3 = COPY $r2, debug-location !59869
+554560:     $r3 = AND_ri killed $r3, -268435456, debug-location !59869
+554561:     STD killed $r3, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554562:     $r3 = COPY $r2, debug-location !59869
+554563:     $r4 = LD_imm64 -17592186044416, debug-location !59869
+554564:     $r3 = AND_rr killed $r3, killed $r4, debug-location !59869
+554565:     $r4 = COPY $r2, debug-location !59869
+554566:     $r5 = LD_imm64 -1099511627776, debug-location !59869
+554567:     $r4 = AND_rr killed $r4, killed $r5, debug-location !59869
+554568:     $r5 = COPY $r2, debug-location !59869
+554569:     $r0 = LD_imm64 -68719476736, debug-location !59869
+554570:     $r5 = AND_rr killed $r5, killed $r0, debug-location !59869
+554571:     $r0 = LD_imm64 -4294967296, debug-location !59869
+554572:     $r2 = AND_rr killed $r2, killed $r0, debug-location !59869
+554573:     STD_imm 0, %stack.495, 0, debug-location !59869 :: (volatile store (s64) into %ir.497, !tbaa !40781)
+554574:     STD killed $r2, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554575:     STD_imm 0, %stack.496, 0, debug-location !59869 :: (volatile store (s64) into %ir.498, !tbaa !40781)
+554576:     STD killed $r5, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554577:     STD_imm 0, %stack.497, 0, debug-location !59869 :: (volatile store (s64) into %ir.499, !tbaa !40781)
+554578:     STD killed $r4, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554579:     STD_imm 0, %stack.498, 0, debug-location !59869 :: (volatile store (s64) into %ir.500, !tbaa !40781)
+554580:     STD killed $r3, %stack.479, 8, debug-location !59869 :: (store (s64) into %ir.sunkaddr13445, !tbaa !40827)
+554581:     STD_imm 0, %stack.499, 0, debug-location !59869 :: (volatile store (s64) into %ir.501, !tbaa !40781)
+554582:     STD_imm 0, %stack.500, 0, debug-location !59869 :: (volatile store (s64) into %ir.502, !tbaa !40781)
+554588:     $r2 = LDD %stack.642, 0, debug-location !59869
+554589:     $r3 = LDD %stack.652, 0, debug-location !59869
+554590:     $r2 = ADD_rr killed $r2, killed $r3, debug-location !59869
+554595:     $w2 = AND_ri_32 killed $w2, 255, debug-location !59869

@@ -753,3 +753,5 @@ Manifest (path, bytes, mtime, file type): /workspaces/kprog-raw/cleanup/products
 ## 2026-12-05 xframe69 diagnostic products
 
 Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir (198638327 bytes) after recording the retained candidate frame diagnostics. Raw evidence remains in /workspaces/kprog-raw/xframe69/ and kprog/results/verify-tasks/xframe69/. The unchanged task worktree was saved and removed by wt.sh drop xframe69.
+
+- 2026-12-05T21:33Z cptracee22: removed /var/tmp/kprog-tmp/cptracee22/ compiler intermediates and host semantic-check build outputs after retaining selected generated-C/MIR evidence. Generated B, run logs, index verdicts and receipts remain in /workspaces/kprog-raw/cptracee22/. Task worktree saved and dropped through wt.sh; candidate commits bbadea72a7 and 95f3aaff68 remain recorded.

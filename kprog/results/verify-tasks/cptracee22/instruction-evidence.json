@@ -1,0 +1,33 @@
+{
+  "request": "post-3EJcuD",
+  "baseline_source": "569132241aaf351c4598d391ec3ec43f79181831",
+  "restored_source": "bbadea72a7",
+  "candidate_source": "95f3aaff68",
+  "baseline_comparison": "same dc5348ab07322029bbb50692c9f1df55eaffa10052d51f328f251f60ee8d27c5",
+  "native_pc": "0x3feb",
+  "native_header": "0x3fd9",
+  "native_count_init": "0x3fd2",
+  "native_store": "mov byte ptr [rdi+r11], al",
+  "native_advance": "0x3fef mov r11,r13",
+  "native_zero_test": "0x3ff2 test al,al; 0x3ff4 jne 0x3fd9",
+  "B": [
+    120558,
+    120559,
+    120560,
+    120561,
+    120562,
+    120563
+  ],
+  "generated_C_line": 18359,
+  "diagnostic_visits_per_instruction": 11689,
+  "original_index_samples": [
+    2942,
+    2943,
+    2944,
+    2945
+  ],
+  "cause": "The bounded native loop is recognized. Its numeric-iterator fast path accepts scalar source and map destination only. A map source retains the scalar loop, enumerating exact copy-index/map-offset states.",
+  "change": "For a proven iterator bound, include map source plus map destination in the typed dispatch, and lower their ordered byte copy with a numeric iterator. The existing count, byte, next-register and flags exits are shared.",
+  "design": "kprog/docs/design.md step 2: faithful interpreter specialization to C for the stock checker",
+  "semantic_check": "144 map-copy semantic cases passed (zero count, byte exit, full count, overlapping ranges)"
+}

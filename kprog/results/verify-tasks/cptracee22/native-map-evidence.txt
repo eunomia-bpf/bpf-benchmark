@@ -1,0 +1,82 @@
+18289: x86_l_3fc9:
+18290: 	/* 0x3fc9: test   rsi,rsi */
+18291: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RSI, X86_RSI, X86_WIDTH_64, 0, 0);
+18292: x86_l_3fcc:
+18293: 	/* 0x3fcc: jns    3e83 <sched_process_exec_signal+0x3e83> */
+18294: 	X86_SIM_X86_JCC(X86_CC_NS, 0x3fcc, 0x3e83, x86_l_3e83);
+18295: x86_l_3fd2:
+18296: 		X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (X86_SIM_L_TRUNC32(__x86_copy_request_3fd2 - 1U) & 4095U), X86_WIDTH_32);
+18297: 	}
+18298: x86_l_3fd6:
+18299: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R11, X86_R11, X86_WIDTH_32, X86_ALU_XOR, 0);
+18300: #if defined(__bpf__) || defined(__BPF__)
+18301: 	{
+18302: 			__u64 __x86_copy_bound = (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R10)) & 4095U);
+18303: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_copy_bound, X86_WIDTH_32);
+18304: 		int __x86_copy_typed = X86_SIM_L_REG_TAG(X86_RSI) == X86_SIM_TAG_SCALAR && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE;
+18305: 		if (__x86_copy_typed) {
+18306: 			__u64 __x86_copy_result = x86_sim_bpf_copy_scalar8_iter(X86_SIM_L_READ_REG_PTR(X86_RDI), X86_SIM_L_READ_REG(X86_RSI), (__u32)__x86_copy_bound);
+18307: 			__u64 __x86_copy_count = X86_SIM_L_TRUNC32(__x86_copy_result >> 8) & 4095ULL;
+18308: 			__u64 __x86_copy_byte = __x86_copy_result & 255U;
+18309: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R11, __x86_copy_count, X86_WIDTH_64);
+18310: 			if (__x86_copy_count) {
+18311: 				X86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_copy_count, X86_WIDTH_64);
+18312: 				X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_copy_byte, X86_WIDTH_32);
+18313: 				if (!__x86_copy_byte) {
+18314: 					X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_8, 0, 0);
+18315: 					goto x86_l_3ff6;
+18316: 				}
+18317: 			}
+18318: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_copy_count, X86_WIDTH_32);
+18319: 			X86_SIM_RUN_OP(X86_OP_CMP_REG, X86_R10, X86_R11, X86_WIDTH_64, 0, 0);
+18320: 			goto x86_l_40a4;
+18321: 		}
+18322: 	}
+18323: #endif
+18324: 	{
+18325: 		int __x86_copy_handled;
+18326: 		__u64 __x86_copy_result;
+18327: 		X86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, X86_SIM_L_READ_REG(X86_R10), X86_RSI, X86_RDI);
+18328: 		if (__x86_copy_handled) {
+18329: 			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;
+18330: 			__u64 __x86_byte = __x86_copy_result & 255ULL;
+18331: 			X86_SIM_L_WRITE_REG_WIDTH(X86_R11, __x86_count, X86_WIDTH_64);
+18332: 			if (__x86_count) {
+18333: 				X86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_count, X86_WIDTH_64);
+18334: 				X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_byte, X86_WIDTH_32);
+18335: 				if (!__x86_byte) {
+18336: 					goto x86_l_3ff6;
+18337: 				}
+18338: 			}
+18339: 			goto x86_l_40a4;
+18340: 		}
+18341: 	}
+18342: x86_l_3fd9:
+18343: 	X86_SIM_L_WRITE_REG_PTR(X86_R13, 0ULL);
+18344: 	X86_SIM_L_WRITE_REG_PTR(X86_RBX, 0ULL);
+18345: 	/* 0x3fd9: cmp    r10,r11 */
+18346: 	X86_SIM_RUN_OP(X86_OP_CMP_REG, X86_R10, X86_R11, X86_WIDTH_64, 0, 0);
+18347: x86_l_3fdc:
+18348: 	if (X86_SIM_L_READ_REG(X86_R11) >= (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R10)) & 4095U)) goto x86_l_40a4;
+18349: x86_l_3fe2:
+18350: 	/* 0x3fe2: lea    r13,[r11+0x1] */
+18351: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_R13, X86_R11, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 1ULL);
+18352: x86_l_3fe6:
+18353: 	/* 0x3fe6: movzx  eax,BYTE PTR [rsi+r11*1] */
+18354: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RSI, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R11, 0), x86_simm(0ULL))) {
+18355: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSI, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_R11, 0, X86_WIDTH_8), 0ULL);
+18356: 	}
+18357: x86_l_3feb:
+18358: 	/* 0x3feb: mov    BYTE PTR [rdi+r11*1],al */
+18359: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);
+18360: x86_l_3fef:
+18361: 	/* 0x3fef: mov    r11,r13 */
+18362: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_R11, X86_R13, X86_WIDTH_64, 0, 0);
+18363: x86_l_3ff2:
+18364: 	/* 0x3ff2: test   al,al */
+18365: 	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_8, 0, 0);
+18366: x86_l_3ff4:
+18367: 	/* 0x3ff4: jne    3fd9 <sched_process_exec_signal+0x3fd9> */
+18368: 	X86_SIM_X86_JCC(X86_CC_NE, 0x3ff4, 0x3fd9, x86_l_3fd9);
+18369: x86_l_3ff6:
+18370: 	/* 0x3ff6: mov    r8d,r13d */
