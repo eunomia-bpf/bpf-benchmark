@@ -4,6 +4,7 @@ set_option Elab.async false
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataSelect
 open Arm64CiliumCallerUnit
+open Arm64CiliumCallerConfigHalfPre
 open Arm64CiliumCallerConfigHalfCopy (procedure)
 
 variable (world : CC.CGenv)
@@ -20,8 +21,6 @@ private structure Parts where
   abiCold : CC.Stmt
   body : CC.Stmt
   setMemory : CC.Stmt
-  expression : CC.Expr
-  cases : CC.LStmts
   fallback : CC.Stmt
   tail : CC.Stmt
 private noncomputable def parts : Parts := by
@@ -36,18 +35,18 @@ private noncomputable def parts : Parts := by
     let xdp ← peel dispatch[1]! ``CC.Stmt.Sifthenelse 3
     let next ← peel xdp[2]! ``CC.Stmt.Ssequence 2
     let abi ← peel next[1]! ``CC.Stmt.Sifthenelse 3
-    let loop ← peel abi[2]! ``CC.Stmt.Sloop 2
+    let data ← peel abi[2]! ``CC.Stmt.Ssequence 2
+    let loop ← peel data[1]! ``CC.Stmt.Sloop 2
     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
-    let switch ← peel body[0]! ``CC.Stmt.Sswitch 2
-    let mut labeled := switch[1]!
-    for _ in [:3] do
-      let row ← peel labeled ``CC.LStmts.LScons 3
-      labeled := row[2]!
-    let last ← peel labeled ``CC.LStmts.LScons 3
-    let label ← Lean.Meta.withTransparency .all (Lean.Meta.whnf last[0]!)
-    unless label.isAppOfArity ``Option.none 1 do throwError "original memory-source default case absent"
+    let rest ← peel body[1]! ``CC.Stmt.Ssequence 2
+    let first ← peel rest[0]! ``CC.Stmt.Ssequence 2
+    let choice1 ← peel first[1]! ``CC.Stmt.Sifthenelse 3
+    let second ← peel choice1[2]! ``CC.Stmt.Ssequence 2
+    let choice2 ← peel second[1]! ``CC.Stmt.Sifthenelse 3
+    let third ← peel choice2[2]! ``CC.Stmt.Ssequence 2
+    let choice3 ← peel third[1]! ``CC.Stmt.Sifthenelse 3
     Lean.Elab.Tactic.closeMainGoal `actual_memory_read_dispatch_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[source[0]!,dispatch[0]!,xdp[1]!,next[0]!,abi[1]!,loop[0]!,body[1]!,switch[0]!,switch[1]!,last[1]!,source[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[source[0]!,dispatch[0]!,xdp[1]!,next[0]!,abi[1]!,loop[0]!,rest[1]!,choice3[2]!,source[1]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_memory_read_dispatch_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -58,24 +57,25 @@ private noncomputable def abiGuard : CC.Stmt := by run_tac cache (← `(parts.ab
 private noncomputable def abiCold : CC.Stmt := by run_tac cache (← `(parts.abiCold))
 private noncomputable def body : CC.Stmt := by run_tac cache (← `(parts.body))
 private noncomputable def setMemory : CC.Stmt := by run_tac cache (← `(parts.setMemory))
-private noncomputable def expression : CC.Expr := by run_tac cache (← `(parts.expression))
-private noncomputable def cases : CC.LStmts := by run_tac cache (← `(parts.cases))
 noncomputable def fallback : CC.Stmt := by run_tac cache (← `(parts.fallback))
 noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
 
 /-- Keep both real context branches and all original switch cases in the source. -/
 theorem source : readTail = .Ssequence dispatch tail ∧
     dispatch = .Ssequence xdpGuard
-      (.Sifthenelse (.Etempvar _t'1405 CC.tint) xdpCold
-        (.Ssequence abiGuard (.Sifthenelse (.Etempvar _t'1404 CC.tint) abiCold (.Sloop body .Sbreak)))) ∧
-    expression = .Etempvar ___a64_memory_source__6 CC.tuchar ∧
-    CC.seqOfLabeledStatement (CC.selectSwitch 3 cases) = .Ssequence fallback .Sskip := ⟨rfl,rfl,rfl,rfl⟩
+      (.Sifthenelse (.Etempvar _t'1468 CC.tint) xdpCold
+        (.Ssequence abiGuard (.Sifthenelse (.Etempvar _t'1467 CC.tint) abiCold
+          (.Ssequence Arm64CiliumCallerConfigHalfReadHead.srcLoop (.Sloop body .Sbreak))))) := ⟨rfl,rfl⟩
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kseq .Sskip (.Kswitch (.Kseq setMemory (.Kloop1 body .Sbreak (.Kseq tail k))))
+  .Kseq setMemory (.Kloop1 body .Sbreak (.Kseq tail k))
 private noncomputable def afterXDP (le : CC.TempEnv) (xdp : BitVec 8) : CC.TempEnv :=
-  (le.set _t'13300 (.Vint (xdp.setWidth 32))).set _t'1405 (.Vint (0#32))
+  (le.set _t'13689 (.Vint (xdp.setWidth 32))).set _t'1468 (.Vint (0#32))
 noncomputable def resultEnv (le : CC.TempEnv) (xdp abi : BitVec 8) : CC.TempEnv :=
-  ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))).set _t'1404 (.Vint (0#32))
+  let guarded := ((afterXDP le xdp).set _t'13681 (.Vint (abi.setWidth 32))).set _t'1467 (.Vint 0)
+  let selected := Arm64CiliumCallerConfigHalfReadHead.srcEnv guarded
+  let tagged := selected.set ___a64_mrd_tag__6 (.Vint 2)
+  let numeric := (tagged.set _t'1466 (.Vint 0)).set _t'1466 (.Vint 0)
+  (((numeric.set _t'1464 (.Vint 0)).set _t'1465 (.Vint 0)).set _t'1462 (.Vint 0)).set _t'1463 (.Vint 0)
 
 private theorem byte_read (e : CC.Env) (memory : CC.Mem) (block : CC.Block) (id : CC.Ident) (value : BitVec 8)
     (binding : e.get id = some (block,CC.tuchar))
@@ -95,8 +95,8 @@ private theorem abi_values (memory : CC.Mem) : ∀ value : BitVec 8,
     some (CC.Val.Vint (if value == (1#8) then 1 else (0#32)))
   decide +kernel
 private theorem abi_compare (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec 8)
-    (read : le.get _t'13292 = some (.Vint (value.setWidth 32))) :
-    CC.doEvalExpr world e le memory (.Ebinop .Oeq (.Etempvar _t'13292 CC.tuchar)
+    (read : le.get _t'13681 = some (.Vint (value.setWidth 32))) :
+    CC.doEvalExpr world e le memory (.Ebinop .Oeq (.Etempvar _t'13681 CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) =
       some (.Vint (if value == (1#8) then 1 else (0#32))) := by
   simp only [CC.doEvalExpr,read,CC.typeof]
@@ -117,7 +117,7 @@ private theorem bool_literal (memory : CC.Mem) :
 
 /-- Interpret the ORIGINAL XDP and ABI dispatch for every defined runtime byte.
 Tag2 excludes both context paths through the actual guards, independently of the
-bytes' values; source3 chooses the original default case. The post-provider heap
+bytes' values; the actual tag tests choose the packet byte reader. The post-provider heap
 supplies the actual reads and remains the reached heap throughout this prefix. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (xdpBlock abiBlock : CC.Block) (xdp abi : BitVec 8)
@@ -127,41 +127,27 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (abiRead : CC.Mem.load .Mint8unsigned memory abiBlock 0 = some (.Vint (abi.setWidth 32)))
     (tag : le.get ___a64_memory_tag__6 = some (.Vint 2))
     (selected : le.get ___a64_memory_source__6 = some (.Vint 3)) :
-    InternalRun world 21 (.State procedure readTail k e le memory)
+    ∃ n, InternalRun world n (.State procedure readTail k e le memory)
       (.State procedure fallback (continuation k) e (resultEnv le xdp abi) memory) := by
-  have abiEvaluation := abi_compare world e ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))) memory abi (CC.PTree.gss _ _ _)
+  have abiEvaluation := abi_compare world e ((afterXDP le xdp).set _t'13681 (.Vint (abi.setWidth 32))) memory abi (CC.PTree.gss _ _ _)
   simp only [afterXDP] at abiEvaluation
-  have tagXdpRead : (le.set _t'13300 (.Vint (xdp.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) :=
-    (CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13300 ≠ ___a64_memory_tag__6)).trans tag
-  have tagAbiRead : ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) := by
+  have tagXdpRead : (le.set _t'13689 (.Vint (xdp.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) :=
+    (CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13689 ≠ ___a64_memory_tag__6)).trans tag
+  have tagAbiRead : ((afterXDP le xdp).set _t'13681 (.Vint (abi.setWidth 32))).get ___a64_memory_tag__6 = some (.Vint 2) := by
     simp (disch := decide +kernel) only [afterXDP,CC.PTree.gso]
     exact tag
-  have tagXdpEvaluation := tag_eq1 world e (le.set _t'13300 (.Vint (xdp.setWidth 32))) memory tagXdpRead
-  have tagAbiEvaluation := tag_eq1 world e ((afterXDP le xdp).set _t'13292 (.Vint (abi.setWidth 32))) memory tagAbiRead
+  have tagXdpEvaluation := tag_eq1 world e (le.set _t'13689 (.Vint (xdp.setWidth 32))) memory tagXdpRead
+  have tagAbiEvaluation := tag_eq1 world e ((afterXDP le xdp).set _t'13681 (.Vint (abi.setWidth 32))) memory tagAbiRead
   simp only [afterXDP] at tagAbiEvaluation
-  rw [source.1,source.2.1]
   cases xdpCase : (xdp != (0#8)) <;> cases abiCase : (abi == (1#8))
   all_goals
-    run_tac do
-      for _ in [:21] do
-        let goal ← Lean.Elab.Tactic.getMainGoal
-        let target ← Lean.Meta.whnf (← goal.getType)
-        let state ← Lean.Meta.withTransparency .all (Lean.Meta.whnf target.getAppArgs[2]!)
-        let statement ← Lean.Meta.withTransparency .all (Lean.Meta.whnf state.getAppArgs[1]!)
-        let normalizedState := Lean.mkAppN state.getAppFn (state.getAppArgs.set! 1 statement)
-        let normalizedType := Lean.mkAppN target.getAppFn (target.getAppArgs.set! 2 normalizedState)
-        Lean.Elab.Tactic.liftMetaTactic fun current => do pure [← current.change normalizedType]
-        Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
-        Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
-        Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
-        Lean.Elab.Tactic.evalTactic (← `(tactic|
-          simp (disch := decide +kernel) only [CC.doStep,temp_value,literal_zero,CC.typeof,CC.PTree.gss,CC.PTree.gso,
-            byte_read $(Lean.mkIdent `world) $(Lean.mkIdent `e) $(Lean.mkIdent `memory) $(Lean.mkIdent `xdpBlock) ___a64_sim_is_xdp $(Lean.mkIdent `xdp) $(Lean.mkIdent `xdpBinding) $(Lean.mkIdent `xdpRead),
-            byte_read $(Lean.mkIdent `world) $(Lean.mkIdent `e) $(Lean.mkIdent `memory) $(Lean.mkIdent `abiBlock) ___a64_sim_abi_kind $(Lean.mkIdent `abi) $(Lean.mkIdent `abiBinding) $(Lean.mkIdent `abiRead),
-            (byte_bool $(Lean.mkIdent `memory) $(Lean.mkIdent `xdp)),($(Lean.mkIdent `abiEvaluation)),($(Lean.mkIdent `tagXdpEvaluation)),($(Lean.mkIdent `tagAbiEvaluation)),
-            ($(Lean.mkIdent `tag)),($(Lean.mkIdent `selected)),($(Lean.mkIdent `xdpCase)),($(Lean.mkIdent `abiCase)),
-            (bool_int $(Lean.mkIdent `memory)).1,(bool_int $(Lean.mkIdent `memory)).2,bool_literal,
-            ite_true,ite_false,Bool.false_eq_true] <;> rfl))
-      Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
+    half_walk
+      [readTail,dispatch,xdpGuard,abiGuard,Arm64CiliumCallerConfigHalfReadHead.srcLoop]
+      [temp_value,literal_zero,CC.typeof,CC.PTree.gss,CC.PTree.gso,
+       (bool_int memory).1,(bool_int memory).2,bool_literal,
+       byte_read world e memory xdpBlock ___a64_sim_is_xdp xdp xdpBinding xdpRead,
+       byte_read world e memory abiBlock ___a64_sim_abi_kind abi abiBinding abiRead,
+       byte_bool memory xdp,abiEvaluation,tagXdpEvaluation,tagAbiEvaluation]
+      [tag,selected,xdpCase,abiCase]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfDataSelect
