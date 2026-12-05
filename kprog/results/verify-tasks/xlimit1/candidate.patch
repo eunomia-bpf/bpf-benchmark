@@ -1,0 +1,57 @@
+From a0813d75b4e8d06a27c05acf5e969322f8272225 Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Sat, 5 Dec 2026 05:36:22 +0000
+Subject: [PATCH] Keep copy exit counts out of numeric iteration state
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Initialize the completed count from the native bound and update it only on
+an early zero-byte exit. Preserve each recovered read, byte store and exit
+count while removing the count assignment carried by every iterator step.
+
+Design: kprog/docs/design.md:24, faithful ISA interpreter specialization
+before the stock checker ("用 eBPF C 写一个目标 ISA 的忠实解释器").
+
+Exit-count equivalence: 20,474 cases across bounds 0..4095.
+---
+ kprog/docs/freeze-open.tsv   | 1 +
+ kprog/x86/verifier_shaping.h | 8 +++++---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index e52743242c..8727788904 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -274,3 +274,4 @@ kprog/stock-path/bin/clang	2026-12-04	Current xclang task: post-Sx01ES and post-
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-04	Authorized native copy-loop continuation; /workspaces/kprog-raw/copyhelper/round5/fixed-check.log and contract-check.log preserve per-byte recovery, overlap, bounds, exits and flags; design core idea faithful ISA representation for the stock checker.	copyhelper
+ kprog/x86/micro-prog/x86_abi.py	2026-12-04	Authorized xrangetr4 continuation: exact spill provenance and source-zero evidence in /workspaces/kprog-raw/xrangetr4/check-cases.log; faithful interpreter representation for per-program verification.	xrangetr4
+ kprog/verify/verify_guest.py	2026-12-04	Authorized vguest task: copyhelper round19/result.md records logs from an earlier B after output reuse; /workspaces/kprog-raw/vguest/check.log checks output association and one invocation per output directory. Design: B is only what the verifier analyzes.	vguest
++kprog/x86/verifier_shaping.h	2026-12-05	xlimit1: post-g3rXmG numeric-copy exit at B152033, processed 16777217; /workspaces/kprog-raw/xlimit1/baseline.json; preserve copy exit count with less loop-carried state.	xlimit1
+diff --git a/kprog/x86/verifier_shaping.h b/kprog/x86/verifier_shaping.h
+index b7cf8d7445..4a2acfa0ae 100644
+--- a/kprog/x86/verifier_shaping.h
++++ b/kprog/x86/verifier_shaping.h
+@@ -61,14 +61,16 @@ x86_sim_bpf_copy_scalar8(void *destination, __u64 source, __u64 bound)
+ static __always_inline __u64
+ x86_sim_bpf_copy_scalar8_iter(void *destination, __u64 source, __u32 bound)
+ {
+-    __u64 count = 0;
++    __u64 count = bound;
+     __u8 value = 0;
+     int index;
+     bpf_for(index, 0, bound) {
+         bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));
+         *(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;
+-        count = (__u32)index + 1U;
+-        if (!value) break;
++        if (!value) {
++            count = (__u32)index + 1U;
++            break;
++        }
+     }
+     return (count << 8) | value;
+ }
+-- 
+2.51.1
+
