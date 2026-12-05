@@ -25,7 +25,7 @@ noncomputable def continuation {m : CC.Mem} (wordCells : Cells false m) (tagCell
     (Arm64CiliumCallerReturnProvider.continuation (groupCont k))
 
 /-- Resume the EXACT supplied SPStore, not a freshly chosen preindex result.
-All143 source steps preserve its after-heap and reach the original kind3
+All144 source steps preserve its after-heap and reach the original kind3
 external boundary. No external return, existence or purity is assumed. -/
 theorem resume {m before : CC.Mem} {header : Header m} {sources : Sources m} {scalars : Locals m}
     (result : Arm64CiliumCallerSPWriteMemory.Store (before := before) header sources scalars)
@@ -39,7 +39,7 @@ theorem resume {m before : CC.Mem} {header : Header m} {sources : Sources m} {sc
     (locals : Arm64CiliumCallerDefaults.Locals m)
     (zero : CC.Mem.load .Mint8unsigned before (locals.block 5) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 143
+    InternalRun ge 144
       (.State procedure .Sskip (Arm64CiliumCallerLinkedEntrySPPrefix.continuation k) (allocation m).1 le result.after)
       (.Callstate Arm64OriginCache.inputFunction [.Vint (3#32)]
         (continuation wordCells tagCells le k) result.after) := by
