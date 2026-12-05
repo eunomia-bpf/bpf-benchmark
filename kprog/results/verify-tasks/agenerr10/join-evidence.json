@@ -1,0 +1,500 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz": {
+    "native_loop": [
+      {
+        "pc": "0xce0",
+        "op": "mov",
+        "args": [
+          "x8",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0xce4",
+        "op": "add",
+        "args": [
+          "x10",
+          "x23",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xce8",
+        "op": "ldrb",
+        "args": [
+          "w11",
+          "[x10]"
+        ]
+      },
+      {
+        "pc": "0xcec",
+        "op": "cmp",
+        "args": [
+          "w9",
+          "w11"
+        ]
+      },
+      {
+        "pc": "0xcf0",
+        "op": "b.ne",
+        "args": [
+          "e40 <trace_ret_vfs_writev_tail+0xe40>"
+        ]
+      },
+      {
+        "pc": "0xcf4",
+        "op": "cmp",
+        "args": [
+          "w8",
+          "#0x3e"
+        ]
+      },
+      {
+        "pc": "0xcf8",
+        "op": "b.eq",
+        "args": [
+          "e38 <trace_ret_vfs_writev_tail+0xe38>"
+        ]
+      },
+      {
+        "pc": "0xcfc",
+        "op": "add",
+        "args": [
+          "x9",
+          "x0",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xd00",
+        "op": "ldrb",
+        "args": [
+          "w9",
+          "[x9, #1]"
+        ]
+      },
+      {
+        "pc": "0xd04",
+        "op": "cbz",
+        "args": [
+          "w9",
+          "2c58 <trace_ret_vfs_writev_tail+0x2c58>"
+        ]
+      },
+      {
+        "pc": "0xd08",
+        "op": "ldrb",
+        "args": [
+          "w10",
+          "[x10, #1]"
+        ]
+      },
+      {
+        "pc": "0xd0c",
+        "op": "cmp",
+        "args": [
+          "w9",
+          "w10"
+        ]
+      },
+      {
+        "pc": "0xd10",
+        "op": "b.ne",
+        "args": [
+          "e40 <trace_ret_vfs_writev_tail+0xe40>"
+        ]
+      },
+      {
+        "pc": "0xd14",
+        "op": "add",
+        "args": [
+          "x9",
+          "x0",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xd18",
+        "op": "add",
+        "args": [
+          "x8",
+          "x8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0xd1c",
+        "op": "ldrb",
+        "args": [
+          "w9",
+          "[x9, #2]"
+        ]
+      },
+      {
+        "pc": "0xd20",
+        "op": "cbnz",
+        "args": [
+          "w9",
+          "ce4 <trace_ret_vfs_writev_tail+0xce4>"
+        ]
+      },
+      {
+        "pc": "0xd24",
+        "op": "b",
+        "args": [
+          "2c58 <trace_ret_vfs_writev_tail+0x2c58>"
+        ]
+      }
+    ],
+    "join": "0xd20 -> 0xce4",
+    "live_across_backedge": [
+      "x0: input base",
+      "x23: comparison base",
+      "w9: next input byte"
+    ],
+    "overwritten_before_read": [
+      "x8: reconstructed counter at header",
+      "x10: add at 0xce4",
+      "x11: load at 0xce8",
+      "NZCV: cmp at 0xcec"
+    ],
+    "counter": "0,2,...,62; bound equality precedes increment; 32 comparison pairs",
+    "exits": [
+      "0xcf0/0xd10 mismatch -> 0xe40",
+      "0xcf8 bound -> 0xe38",
+      "0xd04/0xd24 end of input -> 0x2c64"
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-BYpc61": {
+    "native_loop": [
+      {
+        "pc": "0xce0",
+        "op": "mov",
+        "args": [
+          "x8",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0xce4",
+        "op": "add",
+        "args": [
+          "x10",
+          "x23",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xce8",
+        "op": "ldrb",
+        "args": [
+          "w11",
+          "[x10]"
+        ]
+      },
+      {
+        "pc": "0xcec",
+        "op": "cmp",
+        "args": [
+          "w9",
+          "w11"
+        ]
+      },
+      {
+        "pc": "0xcf0",
+        "op": "b.ne",
+        "args": [
+          "e40 <trace_ret_vfs_write_tail+0xe40>"
+        ]
+      },
+      {
+        "pc": "0xcf4",
+        "op": "cmp",
+        "args": [
+          "w8",
+          "#0x3e"
+        ]
+      },
+      {
+        "pc": "0xcf8",
+        "op": "b.eq",
+        "args": [
+          "e38 <trace_ret_vfs_write_tail+0xe38>"
+        ]
+      },
+      {
+        "pc": "0xcfc",
+        "op": "add",
+        "args": [
+          "x9",
+          "x0",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xd00",
+        "op": "ldrb",
+        "args": [
+          "w9",
+          "[x9, #1]"
+        ]
+      },
+      {
+        "pc": "0xd04",
+        "op": "cbz",
+        "args": [
+          "w9",
+          "2c64 <trace_ret_vfs_write_tail+0x2c64>"
+        ]
+      },
+      {
+        "pc": "0xd08",
+        "op": "ldrb",
+        "args": [
+          "w10",
+          "[x10, #1]"
+        ]
+      },
+      {
+        "pc": "0xd0c",
+        "op": "cmp",
+        "args": [
+          "w9",
+          "w10"
+        ]
+      },
+      {
+        "pc": "0xd10",
+        "op": "b.ne",
+        "args": [
+          "e40 <trace_ret_vfs_write_tail+0xe40>"
+        ]
+      },
+      {
+        "pc": "0xd14",
+        "op": "add",
+        "args": [
+          "x9",
+          "x0",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xd18",
+        "op": "add",
+        "args": [
+          "x8",
+          "x8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0xd1c",
+        "op": "ldrb",
+        "args": [
+          "w9",
+          "[x9, #2]"
+        ]
+      },
+      {
+        "pc": "0xd20",
+        "op": "cbnz",
+        "args": [
+          "w9",
+          "ce4 <trace_ret_vfs_write_tail+0xce4>"
+        ]
+      },
+      {
+        "pc": "0xd24",
+        "op": "b",
+        "args": [
+          "2c64 <trace_ret_vfs_write_tail+0x2c64>"
+        ]
+      }
+    ],
+    "join": "0xd20 -> 0xce4",
+    "live_across_backedge": [
+      "x0: input base",
+      "x23: comparison base",
+      "w9: next input byte"
+    ],
+    "overwritten_before_read": [
+      "x8: reconstructed counter at header",
+      "x10: add at 0xce4",
+      "x11: load at 0xce8",
+      "NZCV: cmp at 0xcec"
+    ],
+    "counter": "0,2,...,62; bound equality precedes increment; 32 comparison pairs",
+    "exits": [
+      "0xcf0/0xd10 mismatch -> 0xe40",
+      "0xcf8 bound -> 0xe38",
+      "0xd04/0xd24 end of input -> 0x2c64"
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH": {
+    "native_loop": [
+      {
+        "pc": "0xce0",
+        "op": "mov",
+        "args": [
+          "x8",
+          "xzr"
+        ]
+      },
+      {
+        "pc": "0xce4",
+        "op": "add",
+        "args": [
+          "x10",
+          "x23",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xce8",
+        "op": "ldrb",
+        "args": [
+          "w11",
+          "[x10]"
+        ]
+      },
+      {
+        "pc": "0xcec",
+        "op": "cmp",
+        "args": [
+          "w9",
+          "w11"
+        ]
+      },
+      {
+        "pc": "0xcf0",
+        "op": "b.ne",
+        "args": [
+          "e40 <trace_ret_kernel_write_tail+0xe40>"
+        ]
+      },
+      {
+        "pc": "0xcf4",
+        "op": "cmp",
+        "args": [
+          "w8",
+          "#0x3e"
+        ]
+      },
+      {
+        "pc": "0xcf8",
+        "op": "b.eq",
+        "args": [
+          "e38 <trace_ret_kernel_write_tail+0xe38>"
+        ]
+      },
+      {
+        "pc": "0xcfc",
+        "op": "add",
+        "args": [
+          "x9",
+          "x0",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xd00",
+        "op": "ldrb",
+        "args": [
+          "w9",
+          "[x9, #1]"
+        ]
+      },
+      {
+        "pc": "0xd04",
+        "op": "cbz",
+        "args": [
+          "w9",
+          "2c64 <trace_ret_kernel_write_tail+0x2c64>"
+        ]
+      },
+      {
+        "pc": "0xd08",
+        "op": "ldrb",
+        "args": [
+          "w10",
+          "[x10, #1]"
+        ]
+      },
+      {
+        "pc": "0xd0c",
+        "op": "cmp",
+        "args": [
+          "w9",
+          "w10"
+        ]
+      },
+      {
+        "pc": "0xd10",
+        "op": "b.ne",
+        "args": [
+          "e40 <trace_ret_kernel_write_tail+0xe40>"
+        ]
+      },
+      {
+        "pc": "0xd14",
+        "op": "add",
+        "args": [
+          "x9",
+          "x0",
+          "x8"
+        ]
+      },
+      {
+        "pc": "0xd18",
+        "op": "add",
+        "args": [
+          "x8",
+          "x8",
+          "#0x2"
+        ]
+      },
+      {
+        "pc": "0xd1c",
+        "op": "ldrb",
+        "args": [
+          "w9",
+          "[x9, #2]"
+        ]
+      },
+      {
+        "pc": "0xd20",
+        "op": "cbnz",
+        "args": [
+          "w9",
+          "ce4 <trace_ret_kernel_write_tail+0xce4>"
+        ]
+      },
+      {
+        "pc": "0xd24",
+        "op": "b",
+        "args": [
+          "2c64 <trace_ret_kernel_write_tail+0x2c64>"
+        ]
+      }
+    ],
+    "join": "0xd20 -> 0xce4",
+    "live_across_backedge": [
+      "x0: input base",
+      "x23: comparison base",
+      "w9: next input byte"
+    ],
+    "overwritten_before_read": [
+      "x8: reconstructed counter at header",
+      "x10: add at 0xce4",
+      "x11: load at 0xce8",
+      "NZCV: cmp at 0xcec"
+    ],
+    "counter": "0,2,...,62; bound equality precedes increment; 32 comparison pairs",
+    "exits": [
+      "0xcf0/0xd10 mismatch -> 0xe40",
+      "0xcf8 bound -> 0xe38",
+      "0xd04/0xd24 end of input -> 0x2c64"
+    ]
+  }
+}
