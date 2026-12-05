@@ -40,7 +40,7 @@ private def builtinArgs (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit :
 private def loadArgs : List CC.Expr := by run_tac builtinArgs (← `(load))
 private def storeArgs : List CC.Expr := by run_tac builtinArgs (← `(store))
 theorem source : Arm64MemcpyTagSetup.statement = .Ssequence (.Ssequence load copy) store := rfl
-private theorem load_source : load = .Sbuiltin (some Arm64Program._t'39) (.EF_vload .Mint64)
+private theorem load_source : load = .Sbuiltin (some Arm64Program._t'37) (.EF_vload .Mint64)
     [CC.tptr (CC.tvolatile CC.tulong)] loadArgs := rfl
 private theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint64)
     [CC.tptr (CC.tvolatile CC.tulong),CC.tvolatile CC.tulong] storeArgs := rfl
@@ -62,7 +62,7 @@ private theorem scalar_zero : BitVec.ofNat 64
     (BitVec.ofInt 32 0 &&& (BitVec.allOnes 32 >>> (32-8))).toNat = (0#64) := by decide +kernel
 
 def temps (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set Arm64Program._t'39 (.Vlong 0)).set Arm64Program.___tv__1 (.Vlong 0)
+  (le.set Arm64Program._t'37 (.Vlong 0)).set Arm64Program.___tv__1 (.Vlong 0)
 
 private theorem load_arguments (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (tags : CC.Block)
     (pointer : le.get Arm64Program.___tp__1 = some (.Vptr tags (8#64))) :
@@ -123,14 +123,14 @@ theorem execute {initial : CC.Mem} (tags : Arm64Producer.StackTagLocal initial)
     rw [source]
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
   have read : CC.Step2 world (.State handler load readCont e le m) CC.E0
-      (.State handler .Sskip readCont e (le.set Arm64Program._t'39 (.Vlong 0)) m) := by
+      (.State handler .Sskip readCont e (le.set Arm64Program._t'37 (.Vlong 0)) m) := by
     rw [load_source]
     apply CC.Step.builtin (vargs := [.Vptr tags.block (8#64)]) (vres := .Vlong 0)
     · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ (load_arguments e le m tags.block pointer)
     · exact CC.VolatileLoadSem.intro _ _ _ _ _ _
         (.nonvol _ _ _ _ _ (Arm64MemsetByteWrite.nonvolatile tags.block) observed)
   have middle : InternalRun world 3
-      (.State handler .Sskip readCont e (le.set Arm64Program._t'39 (.Vlong 0)) m)
+      (.State handler .Sskip readCont e (le.set Arm64Program._t'37 (.Vlong 0)) m)
       (.State handler store k e (temps le) m) := by
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step (mid := .State handler .Sskip (.Kseq store k) e (temps le) m)
@@ -147,7 +147,7 @@ theorem execute {initial : CC.Mem} (tags : Arm64Producer.StackTagLocal initial)
     · exact CC.VolatileStoreSem.intro _ _ _ _ _ _ _
         (.nonvol _ _ _ _ _ _ (Arm64MemsetByteWrite.nonvolatile tags.block) stored)
   have oneRead : CC.Star (CC.Step2 world) (.State handler load readCont e le m) CC.E0
-      (.State handler .Sskip readCont e (le.set Arm64Program._t'39 (.Vlong 0)) m) :=
+      (.State handler .Sskip readCont e (le.set Arm64Program._t'37 (.Vlong 0)) m) :=
     .step _ _ _ _ _ _ read (.refl _) rfl
   have oneWrite : CC.Star (CC.Step2 world) (.State handler store k e (temps le) m) CC.E0
       (.State handler .Sskip k e (temps le) after) := .step _ _ _ _ _ _ last (.refl _) rfl
