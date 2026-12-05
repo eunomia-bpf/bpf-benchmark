@@ -63,3 +63,7 @@ Candidate b0d6fe0b2f replaces intermediate read-source classification with the e
 ## Round38: unsigned subtraction carry bounds
 
 Landed `9131b9adbc` captures native SUBS operands through the adjacent carry branch and keeps its result and NZCV. 1,589,824 semantic comparisons passed. post-H1lcV9 accepted (1,809,375 processed; stack 376 B); post-BGQq50 refused at B225 for a stack write at -528. Both changed B had one indexed Spark1 load. Cohort 20/43 -> 21/43. See [round38/result.md](round38/result.md).
+
+## Round39: doubleword store address lifetimes
+
+Four candidates generated and loaded only post-BGQq50, one indexed load per changed B. The final candidate passed native 0xb8 and refused at B4778, native 0xd14, with a 32-bit spill at -520 (3,253 processed; stack 504 B). 5,200 byte/tag comparisons and 33 BPF store compilation cases passed. Cohort 21/43 -> 21/43. Production saved and worktree dropped; see [round39/result.md](round39/result.md).
