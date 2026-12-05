@@ -11,3 +11,5 @@ The actual old and new fill macros matched in 144,045 cases covering lengths 0..
 Generation and a conditional first load run under /workspaces/kprog-raw/xtetlimit13/. Pipeline PID: 109905; started 2026-12-05T18:51Z; estimated finish around 18:58Z. Generation alone has a 6 GiB address-space limit. The driver compares against the latest retained B under xtetlimit11/candidate12 with bsame.py, stops for same B and any claim other than newly reserved, and indexes each actual verdict. Guest loads run outside the generation limit. source.json pins source and verification commits.
 
 Next step and process details are in result.md. No production change has landed and no new acceptance is claimed.
+
+Evidence-path correction: 4b1d5b57208cf3dbcf4027c3a6d5f8fd546b5ad9 points the freeze opening at xtetlimit10/README.md. Generation source remains 3bceb6ada3; this later commit changes only the evidence path. candidate.patch retains both commits.
