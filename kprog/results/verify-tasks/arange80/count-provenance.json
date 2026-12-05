@@ -1,0 +1,175 @@
+{
+  "candidate": "7178e00202",
+  "retained_candidate": "d0692fb24cca411aa3175d57e30f6dffc46167c6",
+  "retained_B": "/workspaces/kprog-raw/arange76/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+  "native_definitions": {
+    "w21": "P0xae4 ldr w21,[sp,#196]",
+    "w24": "P0xaf4 ldr w24,[sp,#168]",
+    "w9": "P0xaf8 subs w9,w21,w24; P0xb00/P0xb04 select min(w24,w21)",
+    "x10": "P0xb98 w10=w9&0xf8; P0xbf0 ORR 4; P0xc00 ADD 2"
+  },
+  "B_definitions": {
+    "R0": "w21, reloaded at B193971 from fp-384; its value was stored at B192656",
+    "R3_at_B194023": "w24, reloaded from fp-432; B192657 saved zero-extended B192628 count",
+    "fp-432": "w24 retained across the copy tail",
+    "R4": "native tail x10 offset, reloaded at B193976 from fp-328"
+  },
+  "post_copy": "P0xbc0 cmp w24,w21; P0xbc4 str x25,[sp,#160]; P0xbc8 b.ls 0xc44; byte exit P0xc10/P0xc14/P0xc18 has equivalent effects",
+  "observations": [
+    {
+      "B": 193985,
+      "visits": 4257,
+      "families": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R3": [
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 193988,
+      "visits": 4257,
+      "families": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R3": [
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 194026,
+      "visits": 6960,
+      "families": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R3": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 194028,
+      "visits": 6960,
+      "families": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R3": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    }
+  ],
+  "transformation": "Capture CMP operands through the full STR effect and outgoing label specialization. Existing one-local-count byte tail remains in place. Both branch outcomes execute the original store exactly once after setting NZCV."
+}
