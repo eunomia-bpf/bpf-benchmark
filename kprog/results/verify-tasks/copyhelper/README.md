@@ -59,3 +59,7 @@ The 27 distinct remaining targets and the accepted control were regenerated. [Ro
 ## Round37: direct arm64 read dispatch
 
 Candidate b0d6fe0b2f replaces intermediate read-source classification with the exact base/tag/width predicates; 5,406,720 semantic comparisons passed. Both newly generated B differed; each had one indexed Spark1 load and reached the processing limit (post-BGQq50 B11211; post-H1lcV9 B10346). Cohort 20/43 -> 20/43. Production saved, unlanded; see [round37/result.md](round37/result.md).
+
+## Round38: unsigned subtraction carry bounds
+
+Landed `9131b9adbc` captures native SUBS operands through the adjacent carry branch and keeps its result and NZCV. 1,589,824 semantic comparisons passed. post-H1lcV9 accepted (1,809,375 processed; stack 376 B); post-BGQq50 refused at B225 for a stack write at -528. Both changed B had one indexed Spark1 load. Cohort 20/43 -> 21/43. See [round38/result.md](round38/result.md).
