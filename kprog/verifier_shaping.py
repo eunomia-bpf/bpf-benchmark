@@ -3683,7 +3683,7 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         # Keep the request identity visible to the following count subtraction;
         # the preceding TEST still computes all native flags.
         for address, (request, zero_target) in iterator_guards.items():
-            branches[address] = (f'	if ((__u32)X86_SIM_L_READ_REG({request}) == 0) '
+            branches[address] = (f'	if (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG({request})) == 0) '
                                  f'goto x86_l_{zero_target:x};')
         copy_function = 'x86_sim_bpf_copy_scalar8' + ('_iter' if iterator_bound is not None else '')
         # Unswitch the existing type dispatch: these bases and tags are invariant.
