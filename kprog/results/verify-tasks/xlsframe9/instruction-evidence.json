@@ -1,0 +1,39 @@
+{
+  "request": "post-LSEu4v",
+  "retained_commit": "3f3b1e4c2a42c17ba46bd20d81224eb28c546cba",
+  "baseline_comparison": "same 19ff3886177595feff241af38241642ab97a6646c828d6d9d05d3089ab9f2d12",
+  "verdict": "refused",
+  "B": 373156,
+  "processed": 8119038,
+  "native_branch": "0x4de2 lea r8,[rbp+0x18]; 0x4de9 sign branch",
+  "source_lines": [
+    18519,
+    18528
+  ],
+  "IR_phi_block": 283894,
+  "IR_phi_values": [
+    0,
+    18432
+  ],
+  "IR_switch_cases": [
+    0,
+    18432
+  ],
+  "IR_impossible_default": 497912,
+  "MIR_block": 129898,
+  "MIR_sequence": [
+    "$w2 = IMPLICIT_DEF implicit-def $r2",
+    "STD killed $r2, %stack.1206, 0",
+    "JNE_ri_32 killed $w1, 0, %bb.216312"
+  ],
+  "default_return": "bb.216312 loads slot1206 into r0; IR return phi incoming for block283894 is undef",
+  "folded_switch_count": 284,
+  "actual_loads_this_session": 0,
+  "exact_folded_dispatch": {
+    "phi": "%283687 = phi i32 [ 0, %283685 ], [ 18432, %283682 ]",
+    "dispatch": "switch i32 %283687, label %283688 [",
+    "cases": [
+      18432
+    ]
+  }
+}
