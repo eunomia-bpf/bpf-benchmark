@@ -47,6 +47,7 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
     (oldSP : CC.Val) (lo hi : CC.Byte)
     (loaded : le.get ___a64_load_value__2 = some (.Vlong (Arm64CiliumCallerConfigHalfCopyRead.widened lo hi)))
     (width : le.get ___a64_l_width__9 = some (.Vint 2))
+    (clear : le.get ___a64_load_fault__2 = some (.Vint 0))
     (sourceBinding : e.get ___a64_tag_cells = some (sourceTags,CC.tarray (CC.tptr CC.tuchar) 31))
     (sourceSlot : CC.Mem.load .Mint64 before sourceTags 72 = some (.Vptr sourceTag 0))
     (sourceRead : CC.Mem.load .Mint8unsigned before sourceTag 0 = some (.Vint 2))
@@ -73,7 +74,7 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
     (low : read_mem address s.machine = lo) (high : read_mem (address+1#64) s.machine = hi) :
     ∃ written : Stores before wordCell tagCell (Arm64CiliumCallerConfigHalfCopyRead.widened lo hi),
       ∃ count reached, InternalRun world count
-        (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest k e le before)
+        (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k) e le before)
         (.State procedure .Sskip k e reached written.after) ∧
       CC.Mem.load .Mint64 written.after wordCell 0 =
         some (.Vlong (Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigHalf.after s profile address) 13)) ∧
@@ -91,7 +92,7 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
     exact written.word
   obtain ⟨count,reached,source⟩ := Arm64CiliumCallerConfigHalfWriteSequence.execute world layout e le
     before written.middle written.after k entry sp words wordCell tags tagCell sourceTags sourceTag callee
-    oldSP (Arm64CiliumCallerConfigHalfCopyRead.widened lo hi) loaded width sourceBinding sourceSlot sourceRead
+    oldSP (Arm64CiliumCallerConfigHalfCopyRead.widened lo hi) loaded width clear sourceBinding sourceSlot sourceRead
     binding free symbol found spPointer spRead wordRoot wordSlot currentRoot currentSlot maskedWord written.tag
   have observed := readback written separate
   have frame := Arm64CiliumCallerNativeConfigHalf.frame s profile address profileRead readable
