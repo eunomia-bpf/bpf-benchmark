@@ -1,0 +1,11 @@
+# Exact next step
+
+Restore the Workspace development runtime before continuing: the last successful check found python3 unavailable and the cparm7 worktree absent after a container task failure. No task processes or claims remain, and there is no generated cparm7 B to load. No production change landed. Tracee post-rLjXt6 accepted/refused remains 0/1 -> 0/1.
+
+Start a fresh cparm7 continuation worktree with coordinator/wt.sh. Restore /workspaces/kprog-raw/cparm5/candidate.patch (production paths kprog/verifier_range_shaping.h and kprog/formal/c/VerifierLoopShaping.h), adapting to current master; add current freeze-open.tsv evidence first. The cparm6 saved patch is also retained at /workspaces/kprog-raw/worktrees-saved/kprog-cparm6-20261205T164318Z/uncommitted.patch.
+
+Read measured-cause.json and the completed cparm6 analysis. Begin at the stack-load lowering and ARM64_SIM_STACK_POINTER_READ_BINDINGS M(11,8) for P 0x2a3c. Inspect why its map scalar read and fp-184 spill remain live when the extracted tag is 6; trace the predecessor states before choosing a transformation. Preserve all native pointer/scalar outcomes and the 512-byte rounded call-chain bound. The measured scalar IDs alone do not justify removing a load or modifying a tag.
+
+Continue through a semantics-preserving implementation, generation with the worktree kprog/verify/gen.py (6 GB limit on generation only), bsame comparison to the latest retained B, and a single changed-B indexed load on the established Spark arm64 guest path. Land only a named-request gain; otherwise save the candidate and record its verdict. Do not repeat cparm6's diagnostic or the retained standard load.
+
+Generation references: /workspaces/kprog-raw/cparm5/{generate.py,generate.sh,requests.tsv,compare.py}. Spark packaging and load references: /workspaces/kprog-raw/cparm5/{package.py,load.py,collect.py}. Retained B and context: /workspaces/kprog-raw/cparm5/fill-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/trusted_arm64.bpf.o and /workspaces/kprog-raw/cparm5/contexts/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.json. Refresh the most recent verdict-index entry before a new comparison. No background work awaits polling.
