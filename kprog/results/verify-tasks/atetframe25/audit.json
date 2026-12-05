@@ -1,0 +1,604 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "candidate_B": "/workspaces/kprog-raw/atetframe24/candidate/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "source_commit": "210bee183de2ac41c093ef33e4529aff34c422a7",
+    "source_commit_end": "210bee183de2ac41c093ef33e4529aff34c422a7",
+    "source_diff": "",
+    "source_diff_end": "",
+    "status": "generated",
+    "comparisons": [
+      {
+        "reference": "packed",
+        "B": "/workspaces/kprog-raw/atetframe23/candidate/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+        "exit_status": 0,
+        "result": "same 478b7d991ed26fd2a498f8586cab28b1c9fcc2f0578ecab6e745ebd492d3349f",
+        "error": ""
+      },
+      {
+        "reference": "master_baseline",
+        "B": "/workspaces/kprog-raw/atetframe20/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+        "exit_status": 0,
+        "result": "different: rel .relkprobe/trusted sec kprobe/trusted",
+        "error": ""
+      }
+    ],
+    "frame_bytes": 680,
+    "rounded_frame_bytes": 704,
+    "instructions": 498138,
+    "pseudo_calls": 0,
+    "recomputed_groups": [],
+    "retained_identical_B_liveness": {
+      "direct_live_peak_B": 138986,
+      "direct_live_peak_bytes": 644,
+      "equations_checked": 498138
+    },
+    "largest_root_groups": [
+      {
+        "root": -144,
+        "distinct_slots": 7,
+        "offsets": [
+          -392,
+          -304,
+          -280,
+          -264,
+          -216,
+          -208,
+          -200
+        ],
+        "examples": [
+          {
+            "B": 11131,
+            "offset": -216,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              3249,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 11130,
+              "delta": 0
+            }
+          },
+          {
+            "B": 22922,
+            "offset": -200,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              13997,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 22921,
+              "delta": 0
+            }
+          }
+        ]
+      },
+      {
+        "root": -184,
+        "distinct_slots": 6,
+        "offsets": [
+          -632,
+          -624,
+          -472,
+          -448,
+          -432,
+          -192
+        ],
+        "examples": [
+          {
+            "B": 6476,
+            "offset": -472,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              4247,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 6467,
+              "delta": 240
+            }
+          },
+          {
+            "B": 18338,
+            "offset": -432,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              4269,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 18333,
+              "delta": 272
+            }
+          }
+        ]
+      },
+      {
+        "root": -256,
+        "distinct_slots": 6,
+        "offsets": [
+          -176,
+          -144,
+          -112,
+          -104,
+          -96,
+          -88
+        ],
+        "examples": [
+          {
+            "B": 30798,
+            "offset": -104,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              12558,
+              2
+            ],
+            "origin": {
+              "root": -256,
+              "load": 30797,
+              "delta": 0
+            }
+          },
+          {
+            "B": 61137,
+            "offset": -112,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              12558,
+              2
+            ],
+            "origin": {
+              "root": -256,
+              "load": 61136,
+              "delta": 0
+            }
+          }
+        ]
+      }
+    ],
+    "instruction_evidence": [
+      {
+        "B": 138986,
+        "nearby": [
+          {
+            "B": 138983,
+            "op": 121,
+            "dst": 1,
+            "src": 10,
+            "offset": -504,
+            "immediate": 0
+          },
+          {
+            "B": 138984,
+            "op": 123,
+            "dst": 10,
+            "src": 7,
+            "offset": -672,
+            "immediate": 0
+          },
+          {
+            "B": 138985,
+            "op": 123,
+            "dst": 10,
+            "src": 0,
+            "offset": -664,
+            "immediate": 0
+          },
+          {
+            "B": 138986,
+            "op": 22,
+            "dst": 8,
+            "src": 0,
+            "offset": 191,
+            "immediate": 40
+          },
+          {
+            "B": 138987,
+            "op": 180,
+            "dst": 1,
+            "src": 0,
+            "offset": 0,
+            "immediate": 1
+          },
+          {
+            "B": 138988,
+            "op": 22,
+            "dst": 8,
+            "src": 0,
+            "offset": 1,
+            "immediate": 41
+          },
+          {
+            "B": 138989,
+            "op": 180,
+            "dst": 1,
+            "src": 0,
+            "offset": 0,
+            "immediate": 0
+          }
+        ]
+      },
+      {
+        "B": 11131,
+        "nearby": [
+          {
+            "B": 11128,
+            "op": 87,
+            "dst": 6,
+            "src": 0,
+            "offset": 0,
+            "immediate": -8
+          },
+          {
+            "B": 11129,
+            "op": 85,
+            "dst": 6,
+            "src": 0,
+            "offset": 2,
+            "immediate": 208
+          },
+          {
+            "B": 11130,
+            "op": 121,
+            "dst": 2,
+            "src": 10,
+            "offset": -144,
+            "immediate": 0
+          },
+          {
+            "B": 11131,
+            "op": 123,
+            "dst": 10,
+            "src": 2,
+            "offset": -216,
+            "immediate": 0
+          },
+          {
+            "B": 11132,
+            "op": 191,
+            "dst": 0,
+            "src": 5,
+            "offset": 0,
+            "immediate": 0
+          },
+          {
+            "B": 11133,
+            "op": 87,
+            "dst": 0,
+            "src": 0,
+            "offset": 0,
+            "immediate": 1
+          },
+          {
+            "B": 11134,
+            "op": 188,
+            "dst": 2,
+            "src": 3,
+            "offset": 0,
+            "immediate": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "candidate_B": "/workspaces/kprog-raw/atetframe24/candidate/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "source_commit": "210bee183de2ac41c093ef33e4529aff34c422a7",
+    "source_commit_end": "210bee183de2ac41c093ef33e4529aff34c422a7",
+    "source_diff": "",
+    "source_diff_end": "",
+    "status": "generated",
+    "comparisons": [
+      {
+        "reference": "packed",
+        "B": "/workspaces/kprog-raw/atetframe23/candidate/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "exit_status": 0,
+        "result": "same 424d0fafcdccbde44ca13dc4ec1e945e3e33f46eeec1f898bbe41ba2bac00148",
+        "error": ""
+      },
+      {
+        "reference": "master_baseline",
+        "B": "/workspaces/kprog-raw/atetframe20/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "exit_status": 0,
+        "result": "different: rel .relkprobe/trusted sec kprobe/trusted",
+        "error": ""
+      }
+    ],
+    "frame_bytes": 680,
+    "rounded_frame_bytes": 704,
+    "instructions": 496200,
+    "pseudo_calls": 0,
+    "recomputed_groups": [],
+    "retained_identical_B_liveness": {
+      "direct_live_peak_B": 179530,
+      "direct_live_peak_bytes": 640,
+      "equations_checked": 496200
+    },
+    "largest_root_groups": [
+      {
+        "root": -184,
+        "distinct_slots": 7,
+        "offsets": [
+          -640,
+          -632,
+          -488,
+          -448,
+          -432,
+          -368,
+          -192
+        ],
+        "examples": [
+          {
+            "B": 6391,
+            "offset": -488,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              4002,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 6381,
+              "delta": 240
+            }
+          },
+          {
+            "B": 17655,
+            "offset": -432,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              4024,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 17651,
+              "delta": 272
+            }
+          }
+        ]
+      },
+      {
+        "root": -144,
+        "distinct_slots": 7,
+        "offsets": [
+          -392,
+          -344,
+          -320,
+          -304,
+          -240,
+          -208,
+          -200
+        ],
+        "examples": [
+          {
+            "B": 11027,
+            "offset": -208,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              3004,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 11026,
+              "delta": 0
+            }
+          },
+          {
+            "B": 22184,
+            "offset": -200,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              13752,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 22183,
+              "delta": 0
+            }
+          }
+        ]
+      },
+      {
+        "root": -208,
+        "distinct_slots": 7,
+        "offsets": [
+          -144,
+          -128,
+          -120,
+          -112,
+          -104,
+          -72,
+          -56
+        ],
+        "examples": [
+          {
+            "B": 19670,
+            "offset": -120,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              6484,
+              2
+            ],
+            "origin": {
+              "root": -208,
+              "load": 19669,
+              "delta": 0
+            }
+          },
+          {
+            "B": 19744,
+            "offset": -128,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              6484,
+              2
+            ],
+            "origin": {
+              "root": -208,
+              "load": 19743,
+              "delta": 0
+            }
+          }
+        ]
+      }
+    ],
+    "instruction_evidence": [
+      {
+        "B": 179530,
+        "nearby": [
+          {
+            "B": 179527,
+            "op": 7,
+            "dst": 1,
+            "src": 0,
+            "offset": 0,
+            "immediate": -3944
+          },
+          {
+            "B": 179528,
+            "op": 180,
+            "dst": 2,
+            "src": 0,
+            "offset": 0,
+            "immediate": 0
+          },
+          {
+            "B": 179529,
+            "op": 99,
+            "dst": 10,
+            "src": 2,
+            "offset": -680,
+            "immediate": 0
+          },
+          {
+            "B": 179530,
+            "op": 183,
+            "dst": 6,
+            "src": 0,
+            "offset": 0,
+            "immediate": 0
+          },
+          {
+            "B": 179531,
+            "op": 37,
+            "dst": 1,
+            "src": 0,
+            "offset": 18425,
+            "immediate": -4097
+          },
+          {
+            "B": 179532,
+            "op": 183,
+            "dst": 8,
+            "src": 0,
+            "offset": 0,
+            "immediate": 0
+          },
+          {
+            "B": 179533,
+            "op": 180,
+            "dst": 9,
+            "src": 0,
+            "offset": 0,
+            "immediate": 0
+          }
+        ]
+      },
+      {
+        "B": 6391,
+        "nearby": [
+          {
+            "B": 6388,
+            "op": 121,
+            "dst": 6,
+            "src": 10,
+            "offset": -216,
+            "immediate": 0
+          },
+          {
+            "B": 6389,
+            "op": 97,
+            "dst": 7,
+            "src": 10,
+            "offset": -352,
+            "immediate": 0
+          },
+          {
+            "B": 6390,
+            "op": 123,
+            "dst": 10,
+            "src": 0,
+            "offset": -416,
+            "immediate": 0
+          },
+          {
+            "B": 6391,
+            "op": 123,
+            "dst": 10,
+            "src": 4,
+            "offset": -488,
+            "immediate": 0
+          },
+          {
+            "B": 6392,
+            "op": 85,
+            "dst": 0,
+            "src": 0,
+            "offset": 952,
+            "immediate": 0
+          },
+          {
+            "B": 6393,
+            "op": 191,
+            "dst": 1,
+            "src": 8,
+            "offset": 0,
+            "immediate": 0
+          },
+          {
+            "B": 6394,
+            "op": 103,
+            "dst": 1,
+            "src": 0,
+            "offset": 0,
+            "immediate": 3
+          }
+        ]
+      }
+    ]
+  }
+]
