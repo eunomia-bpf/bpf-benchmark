@@ -13,9 +13,25 @@
     "refused": 1
   },
   "driver_pid": 51601,
-  "phase": "generation",
-  "updated": "2026-12-05T17:44:55.767973+00:00",
+  "phase": "complete",
+  "updated": "2026-12-05T17:47:35.900075+00:00",
   "worktree": "/var/tmp/kprog-worktrees/kprog-xlimit44",
   "raw": "/workspaces/kprog-raw/xlimit44",
-  "expected_finish": "2026-12-05T17:52:55.767973+00:00"
+  "status": "refused",
+  "refusing_B": 157981,
+  "processed": 18524,
+  "rounded_chain": 480,
+  "generated_captures": 14,
+  "source_mapping": {
+    "B": 157676,
+    "file": "/var/tmp/kprog-tmp/xlimit44/generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-a7465caec0e303f8aad16d7865c79556039f8e5e030537664c4022703fb13761-8d636_r_/generated/trusted_x86.bpf.c",
+    "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "line": 12958,
+    "refusing_B": 157981,
+    "P": "/* 0x31fd: mov    rax,QWORD PTR [rax] */"
+  },
+  "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "add_rc": 0,
+  "running_jobs": []
 }
