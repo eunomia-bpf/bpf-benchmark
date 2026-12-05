@@ -1,0 +1,850 @@
+{
+  "request": "post-pG39bL",
+  "architecture": "arm64",
+  "application": "tracee",
+  "task_base_commit": "817f52eed1",
+  "retained_source_commit": "4c50b016f411b645d4a35bb4912f275209cb5539",
+  "native_disassembly_sha256": "78d43a030b460bfa46c0849a6d4640805a918ac13e6a38134f7c6ee13313622b",
+  "native_instruction_count": 3417,
+  "hotspot_scc_size": 1,
+  "hotspot_self_edge": false,
+  "return_checks": {
+    "0xd50": {
+      "reaches_hotspot": false,
+      "path": []
+    },
+    "0x34d4": {
+      "reaches_hotspot": false,
+      "path": []
+    },
+    "0x3544": {
+      "reaches_hotspot": false,
+      "path": []
+    }
+  },
+  "current_node_memory_reads": [
+    {
+      "P": "0xbac",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0xe74",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0xfdc",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x10f8",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x1448",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x19ec",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x1b58",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x1c88",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x1dac",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x1ed0",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x1ff4",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x2118",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x223c",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x2360",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x2484",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x25a8",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x26cc",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x27f0",
+      "instruction": "ldr\tx14, [x13, #8]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x2900",
+      "instruction": "ldr\tx14, [x12]",
+      "scc_size": 1,
+      "self_edge": false
+    },
+    {
+      "P": "0x2948",
+      "instruction": "ldr\tx14, [x8]",
+      "scc_size": 1,
+      "self_edge": false
+    }
+  ],
+  "selections": {
+    "d38-d6c": [
+      {
+        "P": "0xd38",
+        "instruction": "mov\tw2, w13",
+        "successors": [
+          "0xd3c"
+        ]
+      },
+      {
+        "P": "0xd3c",
+        "instruction": "mov\tx0, x8",
+        "successors": [
+          "0xd40"
+        ]
+      },
+      {
+        "P": "0xd40",
+        "instruction": "mov\tw1, wzr",
+        "successors": [
+          "0xd44"
+        ]
+      },
+      {
+        "P": "0xd44",
+        "instruction": "bl\t0 <memset>",
+        "successors": [
+          "0xd48"
+        ]
+      },
+      {
+        "P": "0xd48",
+        "instruction": "ldr\tx0, [sp, #24]",
+        "successors": [
+          "0xd4c"
+        ]
+      },
+      {
+        "P": "0xd4c",
+        "instruction": "mov\tx12, x24",
+        "successors": [
+          "0xd50"
+        ]
+      },
+      {
+        "P": "0xd50",
+        "instruction": "cmp\tw22, #0x4, lsl #12",
+        "successors": [
+          "0xd54"
+        ]
+      },
+      {
+        "P": "0xd54",
+        "instruction": "mov\tx24, x12",
+        "successors": [
+          "0xd58"
+        ]
+      },
+      {
+        "P": "0xd58",
+        "instruction": "b.ne\t2ab4 <trace_security_kernel_post_read_file+0x2ab4>",
+        "successors": [
+          "0x2ab4",
+          "0xd5c"
+        ]
+      },
+      {
+        "P": "0xd5c",
+        "instruction": "add\tx8, x24, #0x20",
+        "successors": [
+          "0xd60"
+        ]
+      },
+      {
+        "P": "0xd60",
+        "instruction": "tbz\tx8, #63, da4 <trace_security_kernel_post_read_file+0xda4>",
+        "successors": [
+          "0xda4",
+          "0xd64"
+        ]
+      },
+      {
+        "P": "0xd64",
+        "instruction": "ldr\tx9, [x8]",
+        "successors": [
+          "0xd68"
+        ]
+      },
+      {
+        "P": "0xd68",
+        "instruction": "ldr\tx8, [x8, #8]",
+        "successors": [
+          "0xd6c"
+        ]
+      },
+      {
+        "P": "0xd6c",
+        "instruction": "tbnz\tx8, #63, dac <trace_security_kernel_post_read_file+0xdac>",
+        "successors": [
+          "0xdac",
+          "0xd70"
+        ]
+      }
+    ],
+    "2a18-2aa4": [
+      {
+        "P": "0x2a18",
+        "instruction": "ldr\tx0, [sp, #24]",
+        "successors": [
+          "0x2a1c"
+        ]
+      },
+      {
+        "P": "0x2a1c",
+        "instruction": "mov\tx21, x27",
+        "successors": [
+          "0x2a20"
+        ]
+      },
+      {
+        "P": "0x2a20",
+        "instruction": "mov\tx28, x29",
+        "successors": [
+          "0x2a24"
+        ]
+      },
+      {
+        "P": "0x2a24",
+        "instruction": "mov\tx29, x19",
+        "successors": [
+          "0x2a28"
+        ]
+      },
+      {
+        "P": "0x2a28",
+        "instruction": "b\td50 <trace_security_kernel_post_read_file+0xd50>",
+        "successors": [
+          "0xd50"
+        ]
+      },
+      {
+        "P": "0x2a2c",
+        "instruction": "mov\tx8, xzr",
+        "successors": [
+          "0x2a30"
+        ]
+      },
+      {
+        "P": "0x2a30",
+        "instruction": "add\tx10, x14, #0x18",
+        "successors": [
+          "0x2a34"
+        ]
+      },
+      {
+        "P": "0x2a34",
+        "instruction": "tbz\tx10, #63, 2a40 <trace_security_kernel_post_read_file+0x2a40>",
+        "successors": [
+          "0x2a40",
+          "0x2a38"
+        ]
+      },
+      {
+        "P": "0x2a38",
+        "instruction": "ldr\tx12, [x10]",
+        "successors": [
+          "0x2a3c"
+        ]
+      },
+      {
+        "P": "0x2a3c",
+        "instruction": "b\t2a44 <trace_security_kernel_post_read_file+0x2a44>",
+        "successors": [
+          "0x2a44"
+        ]
+      },
+      {
+        "P": "0x2a40",
+        "instruction": "mov\tx12, xzr",
+        "successors": [
+          "0x2a44"
+        ]
+      },
+      {
+        "P": "0x2a44",
+        "instruction": "cmp\tx14, x8",
+        "successors": [
+          "0x2a48"
+        ]
+      },
+      {
+        "P": "0x2a48",
+        "instruction": "b.eq\t2a68 <trace_security_kernel_post_read_file+0x2a68>",
+        "successors": [
+          "0x2a68",
+          "0x2a4c"
+        ]
+      },
+      {
+        "P": "0x2a4c",
+        "instruction": "cmp\tx14, x12",
+        "successors": [
+          "0x2a50"
+        ]
+      },
+      {
+        "P": "0x2a50",
+        "instruction": "b.eq\t2a68 <trace_security_kernel_post_read_file+0x2a68>",
+        "successors": [
+          "0x2a68",
+          "0x2a54"
+        ]
+      },
+      {
+        "P": "0x2a54",
+        "instruction": "add\tx9, x14, #0x20",
+        "successors": [
+          "0x2a58"
+        ]
+      },
+      {
+        "P": "0x2a58",
+        "instruction": "tbz\tx9, #63, 2a88 <trace_security_kernel_post_read_file+0x2a88>",
+        "successors": [
+          "0x2a88",
+          "0x2a5c"
+        ]
+      },
+      {
+        "P": "0x2a5c",
+        "instruction": "ldr\tx8, [x9]",
+        "successors": [
+          "0x2a60"
+        ]
+      },
+      {
+        "P": "0x2a60",
+        "instruction": "ldr\tx9, [x9, #8]",
+        "successors": [
+          "0x2a64"
+        ]
+      },
+      {
+        "P": "0x2a64",
+        "instruction": "b\t2a90 <trace_security_kernel_post_read_file+0x2a90>",
+        "successors": [
+          "0x2a90"
+        ]
+      },
+      {
+        "P": "0x2a68",
+        "instruction": "cmp\tx14, x8",
+        "successors": [
+          "0x2a6c"
+        ]
+      },
+      {
+        "P": "0x2a6c",
+        "instruction": "b.ne\t3554 <trace_security_kernel_post_read_file+0x3554>",
+        "successors": [
+          "0x3554",
+          "0x2a70"
+        ]
+      },
+      {
+        "P": "0x2a70",
+        "instruction": "cmp\tx9, x11",
+        "successors": [
+          "0x2a74"
+        ]
+      },
+      {
+        "P": "0x2a74",
+        "instruction": "b.eq\t3554 <trace_security_kernel_post_read_file+0x3554>",
+        "successors": [
+          "0x3554",
+          "0x2a78"
+        ]
+      },
+      {
+        "P": "0x2a78",
+        "instruction": "add\tx8, x9, #0x18",
+        "successors": [
+          "0x2a7c"
+        ]
+      },
+      {
+        "P": "0x2a7c",
+        "instruction": "tbz\tx8, #63, 34fc <trace_security_kernel_post_read_file+0x34fc>",
+        "successors": [
+          "0x34fc",
+          "0x2a80"
+        ]
+      },
+      {
+        "P": "0x2a80",
+        "instruction": "ldr\tx12, [x8]",
+        "successors": [
+          "0x2a84"
+        ]
+      },
+      {
+        "P": "0x2a84",
+        "instruction": "b\t3500 <trace_security_kernel_post_read_file+0x3500>",
+        "successors": [
+          "0x3500"
+        ]
+      },
+      {
+        "P": "0x2a88",
+        "instruction": "mov\tx8, xzr",
+        "successors": [
+          "0x2a8c"
+        ]
+      },
+      {
+        "P": "0x2a8c",
+        "instruction": "mov\tx9, xzr",
+        "successors": [
+          "0x2a90"
+        ]
+      },
+      {
+        "P": "0x2a90",
+        "instruction": "lsr\tx8, x8, #32",
+        "successors": [
+          "0x2a94"
+        ]
+      },
+      {
+        "P": "0x2a94",
+        "instruction": "add\tw8, w8, #0x1",
+        "successors": [
+          "0x2a98"
+        ]
+      },
+      {
+        "P": "0x2a98",
+        "instruction": "and\tw13, w8, #0xfff",
+        "successors": [
+          "0x2a9c"
+        ]
+      },
+      {
+        "P": "0x2a9c",
+        "instruction": "subs\tw8, w22, w13",
+        "successors": [
+          "0x2aa0"
+        ]
+      },
+      {
+        "P": "0x2aa0",
+        "instruction": "b.cs\t34b8 <trace_security_kernel_post_read_file+0x34b8>",
+        "successors": [
+          "0x34b8",
+          "0x2aa4"
+        ]
+      },
+      {
+        "P": "0x2aa4",
+        "instruction": "ldr\tx0, [sp, #24]",
+        "successors": [
+          "0x2aa8"
+        ]
+      }
+    ],
+    "34b8-3558": [
+      {
+        "P": "0x34b8",
+        "instruction": "cbz\tw13, 3554 <trace_security_kernel_post_read_file+0x3554>",
+        "successors": [
+          "0x3554",
+          "0x34bc"
+        ]
+      },
+      {
+        "P": "0x34bc",
+        "instruction": "and\tw10, w8, #0x3fff",
+        "successors": [
+          "0x34c0"
+        ]
+      },
+      {
+        "P": "0x34c0",
+        "instruction": "ldr\tx8, [sp, #24]",
+        "successors": [
+          "0x34c4"
+        ]
+      },
+      {
+        "P": "0x34c4",
+        "instruction": "add\tx8, x8, x10",
+        "successors": [
+          "0x34c8"
+        ]
+      },
+      {
+        "P": "0x34c8",
+        "instruction": "tbz\tx9, #63, 3524 <trace_security_kernel_post_read_file+0x3524>",
+        "successors": [
+          "0x3524",
+          "0x34cc"
+        ]
+      },
+      {
+        "P": "0x34cc",
+        "instruction": "mov\tx11, xzr",
+        "successors": [
+          "0x34d0"
+        ]
+      },
+      {
+        "P": "0x34d0",
+        "instruction": "sub\tw10, w13, #0x1",
+        "successors": [
+          "0x34d4"
+        ]
+      },
+      {
+        "P": "0x34d4",
+        "instruction": "cmp\tx10, x11",
+        "successors": [
+          "0x34d8"
+        ]
+      },
+      {
+        "P": "0x34d8",
+        "instruction": "b.eq\t352c <trace_security_kernel_post_read_file+0x352c>",
+        "successors": [
+          "0x352c",
+          "0x34dc"
+        ]
+      },
+      {
+        "P": "0x34dc",
+        "instruction": "add\tx15, x11, #0x1",
+        "successors": [
+          "0x34e0"
+        ]
+      },
+      {
+        "P": "0x34e0",
+        "instruction": "ldrb\tw16, [x9, x11]",
+        "successors": [
+          "0x34e4"
+        ]
+      },
+      {
+        "P": "0x34e4",
+        "instruction": "tst\tw16, #0xff",
+        "successors": [
+          "0x34e8"
+        ]
+      },
+      {
+        "P": "0x34e8",
+        "instruction": "strb\tw16, [x8, x11]",
+        "successors": [
+          "0x34ec"
+        ]
+      },
+      {
+        "P": "0x34ec",
+        "instruction": "mov\tx11, x15",
+        "successors": [
+          "0x34f0"
+        ]
+      },
+      {
+        "P": "0x34f0",
+        "instruction": "b.ne\t34d4 <trace_security_kernel_post_read_file+0x34d4>",
+        "successors": [
+          "0x34d4",
+          "0x34f4"
+        ]
+      },
+      {
+        "P": "0x34f4",
+        "instruction": "mov\tw13, w15",
+        "successors": [
+          "0x34f8"
+        ]
+      },
+      {
+        "P": "0x34f8",
+        "instruction": "b\t3530 <trace_security_kernel_post_read_file+0x3530>",
+        "successors": [
+          "0x3530"
+        ]
+      },
+      {
+        "P": "0x34fc",
+        "instruction": "mov\tx12, xzr",
+        "successors": [
+          "0x3500"
+        ]
+      },
+      {
+        "P": "0x3500",
+        "instruction": "add\tx8, x9, #0x10",
+        "successors": [
+          "0x3504"
+        ]
+      },
+      {
+        "P": "0x3504",
+        "instruction": "tbz\tx8, #63, 3510 <trace_security_kernel_post_read_file+0x3510>",
+        "successors": [
+          "0x3510",
+          "0x3508"
+        ]
+      },
+      {
+        "P": "0x3508",
+        "instruction": "ldr\tx8, [x8]",
+        "successors": [
+          "0x350c"
+        ]
+      },
+      {
+        "P": "0x350c",
+        "instruction": "b\t3514 <trace_security_kernel_post_read_file+0x3514>",
+        "successors": [
+          "0x3514"
+        ]
+      },
+      {
+        "P": "0x3510",
+        "instruction": "mov\tx8, xzr",
+        "successors": [
+          "0x3514"
+        ]
+      },
+      {
+        "P": "0x3514",
+        "instruction": "add\tx8, x8, #0x10",
+        "successors": [
+          "0x3518"
+        ]
+      },
+      {
+        "P": "0x3518",
+        "instruction": "tbz\tx8, #63, 2a18 <trace_security_kernel_post_read_file+0x2a18>",
+        "successors": [
+          "0x2a18",
+          "0x351c"
+        ]
+      },
+      {
+        "P": "0x351c",
+        "instruction": "ldr\tx8, [x8]",
+        "successors": [
+          "0x3520"
+        ]
+      },
+      {
+        "P": "0x3520",
+        "instruction": "b\t2a18 <trace_security_kernel_post_read_file+0x2a18>",
+        "successors": [
+          "0x2a18"
+        ]
+      },
+      {
+        "P": "0x3524",
+        "instruction": "mov\tx24, x14",
+        "successors": [
+          "0x3528"
+        ]
+      },
+      {
+        "P": "0x3528",
+        "instruction": "b\t287c <trace_security_kernel_post_read_file+0x287c>",
+        "successors": [
+          "0x287c"
+        ]
+      },
+      {
+        "P": "0x352c",
+        "instruction": "strb\twzr, [x8, x10]",
+        "successors": [
+          "0x3530"
+        ]
+      },
+      {
+        "P": "0x3530",
+        "instruction": "cmp\tw13, #0x2",
+        "successors": [
+          "0x3534"
+        ]
+      },
+      {
+        "P": "0x3534",
+        "instruction": "b.lt\t3554 <trace_security_kernel_post_read_file+0x3554>",
+        "successors": [
+          "0x3554",
+          "0x3538"
+        ]
+      },
+      {
+        "P": "0x3538",
+        "instruction": "ldr\tx0, [sp, #24]",
+        "successors": [
+          "0x353c"
+        ]
+      },
+      {
+        "P": "0x353c",
+        "instruction": "sub\tw8, w22, #0x1",
+        "successors": [
+          "0x3540"
+        ]
+      },
+      {
+        "P": "0x3540",
+        "instruction": "mov\tw9, #0x2f",
+        "successors": [
+          "0x3544"
+        ]
+      },
+      {
+        "P": "0x3544",
+        "instruction": "sub\tw22, w22, w13",
+        "successors": [
+          "0x3548"
+        ]
+      },
+      {
+        "P": "0x3548",
+        "instruction": "and\tx8, x8, #0x7fff",
+        "successors": [
+          "0x354c"
+        ]
+      },
+      {
+        "P": "0x354c",
+        "instruction": "strb\tw9, [x0, x8]",
+        "successors": [
+          "0x3550"
+        ]
+      },
+      {
+        "P": "0x3550",
+        "instruction": "b\t2a1c <trace_security_kernel_post_read_file+0x2a1c>",
+        "successors": [
+          "0x2a1c"
+        ]
+      },
+      {
+        "P": "0x3554",
+        "instruction": "mov\tx12, x14",
+        "successors": [
+          "0x3558"
+        ]
+      },
+      {
+        "P": "0x3558",
+        "instruction": "b\t2a18 <trace_security_kernel_post_read_file+0x2a18>",
+        "successors": [
+          "0x2a18"
+        ]
+      }
+    ]
+  },
+  "byte_copy_scc": [
+    {
+      "P": "0x34d4",
+      "instruction": "cmp\tx10, x11"
+    },
+    {
+      "P": "0x34d8",
+      "instruction": "b.eq\t352c <trace_security_kernel_post_read_file+0x352c>"
+    },
+    {
+      "P": "0x34dc",
+      "instruction": "add\tx15, x11, #0x1"
+    },
+    {
+      "P": "0x34e0",
+      "instruction": "ldrb\tw16, [x9, x11]"
+    },
+    {
+      "P": "0x34e4",
+      "instruction": "tst\tw16, #0xff"
+    },
+    {
+      "P": "0x34e8",
+      "instruction": "strb\tw16, [x8, x11]"
+    },
+    {
+      "P": "0x34ec",
+      "instruction": "mov\tx11, x15"
+    },
+    {
+      "P": "0x34f0",
+      "instruction": "b.ne\t34d4 <trace_security_kernel_post_read_file+0x34d4>"
+    }
+  ],
+  "branch_model": "Conditional and direct branches use decoded targets; calls to leaf services return to the following instruction; return ends a path. No br or blr occurs.",
+  "generation_count": 0,
+  "verdict_load_count": 0,
+  "diagnostic_load_count": 0,
+  "max_x14_load_sites_on_CFG_path_from_entry": 20,
+  "bound_kind": "Finite control-flow expansion at the current-node read sites; syntactic CFG path bound, not a numeric traversal induction variable."
+}
