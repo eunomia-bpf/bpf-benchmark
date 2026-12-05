@@ -1,0 +1,64 @@
+{
+  "source_commit": "4d5f59583a1b32820b4e28bfcf4d0199c5dd63b2",
+  "verify_commit": "4d5f59583a1b32820b4e28bfcf4d0199c5dd63b2",
+  "object": "/workspaces/kprog-raw/aframe93/gen-slot/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+  "object_sha256": "f71ea9a50fe1f1162bc3c4ac312a3e28b77b72167ce6178a3c49bcf37a0b511a",
+  "frame": [
+    {
+      "section": ".text",
+      "bytes": 824,
+      "direct_stack_bytes": 56
+    },
+    {
+      "section": "kprobe/trusted",
+      "bytes": 196304,
+      "direct_stack_bytes": 416
+    }
+  ],
+  "rounded_direct_chain_bytes": 480,
+  "tag_check": "4194304 tag isolation checks; 264 storage bytes",
+  "copy_arithmetic": {
+    "lengths_checked": 4096,
+    "copy_positions_equal": true,
+    "final_X9_W10_equal": true,
+    "native_CMP_and_flags_retained": true
+  },
+  "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted\n",
+  "claim": {
+    "claimed": true,
+    "key": "0def20c4710e175c9510dabb51f5aa75cb3c965dc9fa26623103ca7c47d6fc4f",
+    "match": false,
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+    "task": "aframe93",
+    "time": "2026-12-05T17:39:11.855252+00:00"
+  },
+  "tool_hashes": {
+    "kprog-raw/aframe76/load/verify-guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+    "kprog-raw/verify-arm64-20261202/bin/verify-b": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e"
+  },
+  "driver_pid": 1711318,
+  "server_pid": 46536,
+  "postprocessor_pid": 46537,
+  "time": "2026-12-05T17:40:12.351293+00:00",
+  "first_verdict": {
+    "utc": "2026-12-05T17:39:43.048023+00:00",
+    "source_commit": "4d5f59583a",
+    "result": {
+      "key": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+      "app": "tracee",
+      "entry": "vfs_writev_magic_return",
+      "rc": 2,
+      "status": "refused"
+    },
+    "vlog": "/workspaces/kprog-raw/aframe93/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz\trefused\tB16626\tR8 max value is outside of the allowed memory range\tprocessed=76504\tstack=400+0\n"
+  },
+  "tail_commit": "a3865c4554",
+  "tail_arithmetic": {
+    "lengths": 4096,
+    "matched_byte_offsets": 14336,
+    "length256_max_tail_offset": 254
+  },
+  "tail_generation_pid": 49576,
+  "tail_generation_status": "running",
+  "receipt_utc": "2026-12-05T17:44:42.876643+00:00"
+}
