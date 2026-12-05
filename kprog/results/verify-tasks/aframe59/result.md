@@ -1,0 +1,11 @@
+# aframe59 continuation
+
+Receipt-only commit 9a3a872349 records aframe58's retained refusal and index recovery. Candidate commits 6cf4ad8951 and de81954621 remain in /var/tmp/kprog-worktrees/kprog-aframe58; neither is landed. Tracee named cohort 0/1 accepted/refused before and after; application-wide counts were not refreshed.
+
+Aframe58 B at b9497820b0: refused B7701, stack write -520/4, 4382 processed, stack 512+0. Candidate 6cf4ad8951 B: refused B5061, stack write -528/4, 4752 processed, stack 512+0. Both retained verdicts are in the shared index; zero reloads.
+
+Background generation PID 583390 started by this task, expected by 2026-12-05T07:32:42.613771+00:00; status /workspaces/kprog-raw/aframe59/generation-002.rc, log generation-002.log, output gen-tag-local in the same directory. Check status first. No guest job remains from batch-001; Spark1 driver was given its finish marker.
+
+Exact next step: continue existing worktree (wt task aframe58), inspect gen-tag-local's gen.json, compare B against /workspaces/kprog-raw/aframe59/gen-tag-first/<request>/trusted_arm64.bpf.o with bsame.py, reuse if same. /workspaces/kprog-raw/aframe59/pack.py is prepared for batch-002 gen-tag-local with that baseline, matching request contexts, vindex claim, and verify commit. A new B needs its first stock-checker load on Spark1 via /workspaces/kprog-raw/aframe59/spark-driver.py (local copy in cx/aframe59). Transfer batch-002.tar.gz, remove only aframe59's finish marker, then launch the driver for the existing aframe59 queue; completed.json skips batch-001. Register that load with vindex add and retain its archive without reloading. Land via wt.sh land aframe58 only on the named request's gain; otherwise retain the instruction evidence and continue the frame/state-lifetime fix.
+
+Prior processing-limit evidence: aframe57 receipt e1702f15ba; B at 8ecbca9c9a reached B49528, native 0x28d8 ldr x14, [x13, #8], source line 58618, 16777217 processed and 980025 total states, stack 480+16. Current blocker is generated frame growth before that site. Start source inspection at kprog/arm64/arm64_sim_local_bpf.h: ARM64_SIM_L_LOAD_STEP, ARM64_SIM_L_MEM_READ_INTO, ARM64_SIM_L_MEM_READ_TAG_INTO. All historical verdicts remain attached to their B.
