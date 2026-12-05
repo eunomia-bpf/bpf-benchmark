@@ -1,0 +1,242 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "source_commit": "1d6e1491c4456a62dfbffff57cb8e38b39b54992",
+  "verdict": "refused",
+  "instruction": 537039,
+  "processed": 17198,
+  "cause": "SP alignment information lost when a full-width frame spill is mapped to scalar global storage",
+  "source_operation": {
+    "proof": "/workspaces/kprog-raw/atetframe40/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+    "offset": "0x450",
+    "bytes": "f30300a9",
+    "assembly": "stp x19, x0, [sp]",
+    "generated_line": 3732,
+    "generated_label": "arm64_l_450",
+    "macro": "ARM64_SIM_L_SP_ALIGNMENT(ARM64_SP)"
+  },
+  "sp_alignment": {
+    "value": "%.3728345831408",
+    "graph_nodes": 40,
+    "operations": {
+      "phi": 20,
+      "add": 12,
+      "freeze": 8
+    },
+    "constant_leaves": [
+      -112
+    ],
+    "add_deltas": [
+      -128,
+      -32,
+      -16,
+      16,
+      32,
+      128
+    ],
+    "remainder_mod_16": 0,
+    "external_inputs": 0,
+    "closure": {
+      "%.3728345831408": "phi i64 [ %.3728345, %1465 ], [ %.3728345, %1468 ], [ -112, %1318 ], [ -112, %1324 ], [ %.3728345, %.loopexit845989 ]",
+      "%.3728345": "phi i64 [ %.2728344831350, %1456 ], [ %.2728344831350, %.thread831838 ], [ %.4728346, %.thread847950 ], [ %.4728346, %2002 ], [ %.6728348831837, %2143 ], [ %.4728346, %1698 ], [ %.4728346, %.thread848633 ], [ %.4728346, %1629 ]",
+      "%.4728346": "phi i64 [ %.7728349, %2145 ], [ -112, %.preheader845988.preheader ]",
+      "%.7728349": "phi i64 [ %.6728348831837, %2143 ], [ %.4728346, %2128 ], [ %.4728346, %1926 ], [ %.4728346, %1852 ], [ %.4728346, %1890 ], [ %.4728346, %1935 ], [ %.4728346, %1870 ], [ %.4728346, %2115 ], [ %.4728346, %1826 ]",
+      "%.6728348831837": "phi i64 [ %.6728348, %2139 ], [ %.6728348, %2137 ], [ %.6728348.ph, %.thread831793 ], [ %.6728348.ph848669, %.thread848670 ]",
+      "%.6728348.ph848669": "phi i64 [ %.4728346, %82206 ], [ %56648, %58235 ], [ %.4728346, %73530 ], [ %.4728346, %28983 ], [ %49835, %51421 ], [ %60360, %61946 ], [ %66155, %67742 ]",
+      "%66155": "add i64 %.61728403.fr, 16",
+      "%.61728403.fr": "freeze i64 %.61728403",
+      "%.61728403": "phi i64 [ %61956, %62711 ], [ %61956, %64396 ], [ %.115728457.fr, %182004 ]",
+      "%.115728457.fr": "freeze i64 %.115728457",
+      "%.115728457": "phi i64 [ %28990, %49431 ], [ %55517, %60189 ], [ %61956, %64392 ]",
+      "%61956": "add i64 %.4728346, -16",
+      "%55517": "add i64 %.4728346, -32",
+      "%28990": "add i64 %.4728346, -128",
+      "%60360": "add i64 %.115728457.fr, 32",
+      "%49835": "add i64 %.115728457.fr, 128",
+      "%56648": "add i64 %.49728391.fr, 32",
+      "%.49728391.fr": "freeze i64 %.49728391",
+      "%.49728391": "phi i64 [ %.99728441.fr, %56474 ], [ %.99728441.fr, %56482 ], [ %.99728441.fr, %56478 ], [ %.95728437.fr, %58353 ], [ %.95728437.fr, %58360 ], [ %55517, %58247 ], [ %55517, %58249 ]",
+      "%.95728437.fr": "freeze i64 %.95728437",
+      "%.95728437": "phi i64 [ %18441, %.thread832090 ], [ %55517, %.thread833083 ], [ %73538, %74600 ], [ %73538, %.thread64537 ], [ %73538, %.thread833237 ], [ %73538, %74558 ], [ %73538, %74556 ], [ %73538, %74566 ]",
+      "%73538": "add i64 %.4728346, -16",
+      "%18441": "add i64 %.4728346, -16",
+      "%.99728441.fr": "freeze i64 %.99728441",
+      "%.99728441": "phi i64 [ %18441, %.thread832048 ], [ %55517, %.thread833044 ], [ %73538, %74474 ]",
+      "%.6728348.ph": "phi i64 [ %.4728346, %80535 ], [ %.4728346, %78856 ], [ %.4728346, %55509 ], [ %.4728346, %42648 ], [ %.4728346, %44632 ], [ %.4728346, %38690 ], [ %.4728346, %40668 ], [ %.4728346, %53454 ], [ %.4728346, %21098 ], [ %.4728346, %21098 ], [ %58531, %60117 ], [ %.4728346, %.fold.split839702 ], [ %.4728346, %71859 ], [ %.4728346, %70180 ], [ %.4728346, %27312 ], [ %.4728346, %25633 ], [ %.4728346, %66066 ], [ %.4728346, %64386 ]",
+      "%58531": "add i64 %.95728437.fr, 32",
+      "%.6728348": "phi i64 [ %21606, %23193 ], [ %21606, %23193 ], [ %74829, %76416 ]",
+      "%74829": "add i64 %.75728417.fr, 16",
+      "%.75728417.fr": "freeze i64 %.75728417",
+      "%.75728417": "phi i64 [ %73538, %74497 ], [ %73538, %74552 ], [ %73538, %74482 ], [ %.74728416, %74653 ]",
+      "%.74728416": "phi i64 [ %.99728441.fr, %127223 ], [ %.99728441.fr, %145449 ], [ %.99728441.fr, %138808 ], [ %.90728432.fr, %111145 ], [ %.95728437.fr, %123157 ], [ %73538, %157707 ]",
+      "%.90728432.fr": "freeze i64 %.90728432",
+      "%.90728432": "phi i64 [ %18441, %.thread832069 ], [ %73538, %74545 ], [ %73538, %.thread64534 ], [ %73538, %.thread833228 ], [ %73538, %74503 ], [ %73538, %74501 ], [ %73538, %74511 ]",
+      "%21606": "add i64 %.19728361.fr, 16",
+      "%.19728361.fr": "freeze i64 %.19728361",
+      "%.19728361": "phi i64 [ %.18728360, %21440 ], [ %.18728360, %21436 ], [ %18441, %21165 ], [ %.99728441.fr, %21224 ], [ %18441, %21433 ], [ %.90728432.fr, %21324 ], [ %.95728437.fr, %21426 ]",
+      "%.18728360": "phi i64 [ %18441, %21165 ], [ %.99728441.fr, %21224 ], [ %18441, %21433 ], [ %.90728432.fr, %21324 ], [ %.95728437.fr, %21426 ]",
+      "%.2728344831350": "phi i64 [ %.2728344, %1442 ], [ %.2728344, %1445 ], [ -112, %1428 ], [ %.2728344, %1439 ]",
+      "%.2728344": "phi i64 [ %.7728349, %2145 ], [ %.4728346, %1578 ]"
+    }
+  },
+  "mapped_spill": {
+    "map_symbol": "__kprog_scalar_spills",
+    "map_offset": 8,
+    "component": {
+      "slot": 457,
+      "component": 200467,
+      "scalar": true,
+      "context_tag": false,
+      "width": 8,
+      "storage": 520,
+      "stores": 4,
+      "reads": 1098,
+      "first": 1070,
+      "last": 113767,
+      "evidence": [
+        {
+          "block": 6,
+          "line": 1070,
+          "slot": 457,
+          "instruction": "STD killed $r1, %stack.457, 0, debug-location !385526"
+        },
+        {
+          "block": 43,
+          "line": 1544,
+          "slot": 457,
+          "instruction": "STD killed $r2, %stack.457, 0"
+        }
+      ]
+    },
+    "original_store_neighborhoods": [
+      [
+        "    $w6 = MOV_ri_32 6",
+        "    $r1 = MOV_ri -112",
+        "    DBG_LABEL !7366, debug-location !385525",
+        "    DBG_LABEL !7771, debug-location !385530",
+        "    STD killed $r1, %stack.457, 0, debug-location !385526"
+      ],
+      [
+        "    successors: %bb.44(0x40000001), %bb.46(0x3fffffff)",
+        "    liveins: $w1, $w3",
+        "  ",
+        "    $r2 = LDD %stack.458, 0",
+        "    STD killed $r2, %stack.457, 0"
+      ]
+    ]
+  },
+  "metadata": {
+    "31579": "!DILabel(scope: !175, name: \"arm64_l_450\", file: !176, line: 3730)",
+    "387485": "!DILocation(line: 3730, column: 1, scope: !175)",
+    "385800": "!DILocation(line: 3732, column: 2, scope: !32091)",
+    "387486": "!DILocation(line: 3732, column: 2, scope: !387487)",
+    "387490": "!DILocation(line: 3732, column: 2, scope: !387491)"
+  },
+  "instructions": [
+    {
+      "index": 537035,
+      "opcode": 123,
+      "dst": 10,
+      "src": 9,
+      "offset": -16,
+      "immediate": 0
+    },
+    {
+      "index": 537036,
+      "opcode": 191,
+      "dst": 1,
+      "src": 7,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "index": 537037,
+      "opcode": 87,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 15
+    },
+    {
+      "index": 537038,
+      "opcode": 21,
+      "dst": 1,
+      "src": 0,
+      "offset": 1,
+      "immediate": 0
+    },
+    {
+      "index": 537039,
+      "opcode": 133,
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": -1
+    },
+    {
+      "index": 537040,
+      "opcode": 191,
+      "dst": 1,
+      "src": 7,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "index": 537041,
+      "opcode": 7,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 288
+    },
+    {
+      "index": 537042,
+      "opcode": 191,
+      "dst": 9,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "ir_call_neighborhood": [
+    "    call void @llvm.dbg.label(metadata !31579), !dbg !387485",
+    "    %13813 = and i64 %.3728345831408.fr, 15, !dbg !387486",
+    "    %.not821204 = icmp eq i64 %13813, 0, !dbg !387486",
+    "    br i1 %.not821204, label %13815, label %13814, !dbg !387489",
+    "  ",
+    "  13814:                                            ; preds = %.loopexit845688",
+    "    tail call void asm sideeffect \"call -1\", \"~{r0},~{r1},~{r2},~{r3},~{r4},~{r5},~{memory}\"() #6, !dbg !387490, !srcloc !387492",
+    "    br label %13815, !dbg !387490",
+    "  "
+  ],
+  "physical_call_neighborhood": [
+    "  bb.3164..loopexit845688:",
+    "    successors: %bb.3166(0x30000000), %bb.3165(0x50000000)",
+    "    liveins: $r6, $r7, $r9, $w8",
+    "  ",
+    "    DBG_LABEL !31579, debug-location !387485",
+    "    STD killed $r9, %stack.458, 0",
+    "    $r1 = COPY $r7, debug-location !387486",
+    "    $r1 = AND_ri killed $r1, 15, debug-location !387486",
+    "    JEQ_ri killed $r1, 0, %bb.3166, debug-location !387489",
+    "    JMP %bb.3165, debug-location !387489",
+    "  ",
+    "  bb.3165 (%ir-block.13814):",
+    "    successors: %bb.3166(0x80000000)",
+    "    liveins: $r6, $r7, $w8",
+    "  ",
+    "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !387492, debug-location !387490",
+    "  ",
+    "  bb.3166 (%ir-block.13815):",
+    "    successors: %bb.3169(0x30000000), %bb.3167(0x50000000)",
+    "    liveins: $r6, $r7, $w8",
+    "  ",
+    "    $r1 = COPY $r7, debug-location !385800",
+    "    $r1 = ADD_ri killed $r1, 288, debug-location !385800"
+  ],
+  "source_sha256": {
+    "/workspaces/kprog-raw/atetframe40/mir/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.mir.gz": "6caa57fd34c8a85a910c5fa8bbdaa89731d36ac85404e1f4afe925ca046b1ca0",
+    "/workspaces/kprog-raw/atetframe40/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o": "e42bfe9f2931904916de52de2472ed5cca23d8d9a09cf666de787fa0050885b8",
+    "/workspaces/kprog-raw/atetframe40/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a"
+  },
+  "next_step": "Keep the full SP spill dependency closure in the physical frame, preserving scalar known bits; remeasure frames, generate post-BZEDvA from the task source, bsame against retained B, and claim/load each changed B once. Keep the alignment fault arm unchanged."
+}
