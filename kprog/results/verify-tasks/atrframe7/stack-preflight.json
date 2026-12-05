@@ -1,0 +1,155 @@
+{
+  "request": "post-r9Lp3W",
+  "source_commit": "9900fbe2576df5ede06592a5a6b4a7db019dceb2",
+  "B": "/workspaces/kprog-raw/atrframe7/gen-stack8/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.bpf.o",
+  "frames": {
+    "functions": [
+      {
+        "function": "arm64_sim_bpf_probe_load_into",
+        "section": ".text",
+        "depth": 72,
+        "rounded": 96
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "section": "raw_tracepoint/trusted",
+        "depth": 472,
+        "rounded": 480
+      }
+    ],
+    "rounded_chain_upper_bound": 576
+  },
+  "comparison_to_retained_B": "different: btf rel .rel.text rel .relraw_tracepoint/trusted sec .text sec raw_tracepoint/trusted",
+  "index_lookup_rc": 1,
+  "index_lookup": "{\"key\":\"c49116313cd65de7da5ab52b4728c1feb084fa04ac860fb570eb3a23c70be009\",\"match\":false}",
+  "context": "/workspaces/kprog-raw/atrframe7/context-stack8.json",
+  "instruction_evidence": [
+    {
+      "function": "arm64_sim_bpf_probe_load_into",
+      "section": ".text",
+      "depth": 72,
+      "rounded": 96,
+      "deepest_stack_instructions": [
+        {
+          "B_index": 30,
+          "opcode": "0x7b",
+          "register_byte": 26,
+          "stack_offset": -72,
+          "immediate": 0
+        },
+        {
+          "B_index": 129,
+          "opcode": "0x79",
+          "register_byte": 161,
+          "stack_offset": -72,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "section": "raw_tracepoint/trusted",
+      "depth": 472,
+      "rounded": 480,
+      "deepest_stack_instructions": [
+        {
+          "B_index": 3074,
+          "opcode": "0x63",
+          "register_byte": 26,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3223,
+          "opcode": "0x63",
+          "register_byte": 26,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3510,
+          "opcode": "0x61",
+          "register_byte": 161,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3529,
+          "opcode": "0x63",
+          "register_byte": 42,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3532,
+          "opcode": "0x63",
+          "register_byte": 26,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3538,
+          "opcode": "0x61",
+          "register_byte": 162,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3669,
+          "opcode": "0x61",
+          "register_byte": 161,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3715,
+          "opcode": "0x61",
+          "register_byte": 161,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3761,
+          "opcode": "0x61",
+          "register_byte": 161,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3842,
+          "opcode": "0x61",
+          "register_byte": 161,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3860,
+          "opcode": "0x61",
+          "register_byte": 161,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 3872,
+          "opcode": "0x61",
+          "register_byte": 162,
+          "stack_offset": -472,
+          "immediate": 0
+        },
+        {
+          "B_index": 4280,
+          "opcode": "0x61",
+          "register_byte": 161,
+          "stack_offset": -472,
+          "immediate": 0
+        }
+      ]
+    }
+  ],
+  "generation_exit_status": 0,
+  "arithmetic_check": "passed 67190768 terminal-result and empty-loop comparisons across all eight modes",
+  "claims_started": 0,
+  "loads_started": 0,
+  "landed": false,
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-atrframe6-20261205T181015Z"
+}
