@@ -1,0 +1,1718 @@
+{
+  "task": "pside32",
+  "time_utc": "2026-12-05T07:59:10.204246+00:00",
+  "predecessor_receipt": "f10d4dd66b",
+  "worktree_base": "3d67811f88",
+  "artifacts": {
+    "arm64-vmlinux": {
+      "path": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+      "sha256": "32c51e4f8ac478eb497b0ac32732970cf76e19df02e41c03bd0ad6d6e3fcbe55",
+      "symbol_coordinate_elf": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+      "symbol_coordinate_sha256": "32c51e4f8ac478eb497b0ac32732970cf76e19df02e41c03bd0ad6d6e3fcbe55",
+      "base": "0xffff800080000000",
+      "banner": [
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) # SMP PREEMPT ",
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #5 SMP PREEMPT Mon Nov 30 02:56:00 UTC 2026"
+      ],
+      "sections": {
+        ".text": {
+          "offset": 65536,
+          "size": 15888384,
+          "sha256": "228af056a2e3e73768bdffe5cd899af85c86ae4dd11e216f025e817ca79aedba"
+        },
+        ".BTF": {
+          "offset": 21471232,
+          "size": 5456954,
+          "sha256": "7480b3e2929d56059186bf117aa5121861354abd0e8d2f1f4253d19498566338"
+        },
+        ".BTF_ids": {
+          "offset": 26931200,
+          "size": 4816,
+          "sha256": "ba5da5a61799ff18362eb2248ea1bba909c9791e7f97d501d13b14020c6f2639"
+        }
+      },
+      "function_ids": {
+        "bpf_arena_alloc_pages": 69054,
+        "bpf_arena_free_pages": 69056,
+        "bpf_arena_reserve_pages": 69060,
+        "bpf_dynptr_from_skb": 69300,
+        "bpf_dynptr_from_skb_meta": 69301
+      },
+      "selected_sets": [
+        {
+          "name": "arena_kfuncs",
+          "count": 3,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69065,
+              "name": "bpf_array_map_seq_next",
+              "flags": 40960,
+              "args": [
+                {
+                  "name": "seq",
+                  "type": 497,
+                  "type_name": "seq_file *"
+                },
+                {
+                  "name": "v",
+                  "type": 23,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "pos",
+                  "type": 221,
+                  "type_name": "loff_t=__kernel_loff_t=long long int *"
+                }
+              ],
+              "return": "void *"
+            },
+            {
+              "id": 69067,
+              "name": "bpf_array_map_seq_start",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "seq",
+                  "type": 497,
+                  "type_name": "seq_file *"
+                },
+                {
+                  "name": "pos",
+                  "type": 221,
+                  "type_name": "loff_t=__kernel_loff_t=long long int *"
+                }
+              ],
+              "return": "void *"
+            },
+            {
+              "id": 69071,
+              "name": "bpf_async_cb_rcu_tasks_trace_free",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "rcu",
+                  "type": 20,
+                  "type_name": "callback_head *"
+                }
+              ],
+              "return": "void"
+            }
+          ],
+          "image_offset": 26933256
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69311,
+              "name": "bpf_dynptr_set_rdonly",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "ptr",
+                  "type": 19748,
+                  "type_name": "bpf_dynptr_kern *"
+                }
+              ],
+              "return": "void"
+            }
+          ],
+          "image_offset": 26935472
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb_meta",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69312,
+              "name": "bpf_dynptr_size",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "p",
+                  "type": 19659,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "u64=__u64=long long unsigned int"
+            }
+          ],
+          "image_offset": 26935488
+        }
+      ],
+      "set8_count": 33
+    },
+    "arm64-vmlinux.unstripped": {
+      "path": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux.unstripped",
+      "sha256": "1be367038012f06cfd73c5ba04093267a473291993082c0fc6d28103369d9a3c",
+      "symbol_coordinate_elf": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux.unstripped",
+      "symbol_coordinate_sha256": "1be367038012f06cfd73c5ba04093267a473291993082c0fc6d28103369d9a3c",
+      "base": "0xffff800080000000",
+      "banner": [
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) # SMP PREEMPT ",
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #5 SMP PREEMPT Mon Nov 30 02:56:00 UTC 2026"
+      ],
+      "sections": {
+        ".text": {
+          "offset": 65536,
+          "size": 15888384,
+          "sha256": "228af056a2e3e73768bdffe5cd899af85c86ae4dd11e216f025e817ca79aedba"
+        },
+        ".BTF": {
+          "offset": 21471232,
+          "size": 5457494,
+          "sha256": "7bb8b5052e202f8d4e425ef9d1cccec3219b8fcff591995290f8c38386fb9e15"
+        },
+        ".BTF_ids": {
+          "offset": 26931200,
+          "size": 4816,
+          "sha256": "ba5da5a61799ff18362eb2248ea1bba909c9791e7f97d501d13b14020c6f2639"
+        }
+      },
+      "function_ids": {
+        "bpf_arena_alloc_pages": 69065,
+        "bpf_arena_free_pages": 69067,
+        "bpf_arena_reserve_pages": 69071,
+        "bpf_dynptr_from_skb": 69311,
+        "bpf_dynptr_from_skb_meta": 69312
+      },
+      "selected_sets": [
+        {
+          "name": "arena_kfuncs",
+          "count": 3,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69065,
+              "name": "bpf_arena_alloc_pages",
+              "flags": 40960,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 38,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "addr__ign",
+                  "type": 38,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 119253,
+                  "type_name": "u32=__u32=unsigned int"
+                },
+                {
+                  "name": "node_id",
+                  "type": 89658,
+                  "type_name": "int"
+                },
+                {
+                  "name": "flags",
+                  "type": 119258,
+                  "type_name": "u64=__u64=long long unsigned int"
+                }
+              ],
+              "return": "void *"
+            },
+            {
+              "id": 69067,
+              "name": "bpf_arena_free_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 38,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 38,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 119253,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "void"
+            },
+            {
+              "id": 69071,
+              "name": "bpf_arena_reserve_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 38,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 38,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 119253,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 26933256
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69311,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 11491,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 119258,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 11489,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 26935472
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb_meta",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69312,
+              "name": "bpf_dynptr_from_skb_meta",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "skb_",
+                  "type": 11491,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 119258,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 11489,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 26935488
+        }
+      ],
+      "set8_count": 33
+    },
+    "arm64-Image": {
+      "path": "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image",
+      "sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+      "symbol_coordinate_elf": "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux",
+      "symbol_coordinate_sha256": "32c51e4f8ac478eb497b0ac32732970cf76e19df02e41c03bd0ad6d6e3fcbe55",
+      "base": "0xffff800080000000",
+      "banner": [
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) # SMP PREEMPT ",
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #5 SMP PREEMPT Mon Nov 30 02:56:00 UTC 2026"
+      ],
+      "sections": {
+        ".text": {
+          "offset": 65536,
+          "size": 15888384,
+          "sha256": "fbbb4744a68d92ef9db987db62d394a9c8b9a5d91e78ec108c116ac483246f32"
+        },
+        ".BTF": {
+          "offset": 21471232,
+          "size": 5456954,
+          "sha256": "7480b3e2929d56059186bf117aa5121861354abd0e8d2f1f4253d19498566338"
+        },
+        ".BTF_ids": {
+          "offset": 26931200,
+          "size": 4816,
+          "sha256": "2a1fb74115fd6cde1ca194e7c09a4667c07d9091c732a771de0df78d55bd7947"
+        }
+      },
+      "function_ids": {
+        "bpf_arena_alloc_pages": 69054,
+        "bpf_arena_free_pages": 69056,
+        "bpf_arena_reserve_pages": 69060,
+        "bpf_dynptr_from_skb": 69300,
+        "bpf_dynptr_from_skb_meta": 69301
+      },
+      "selected_sets": [
+        {
+          "name": "arena_kfuncs",
+          "count": 3,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69054,
+              "name": "bpf_arena_alloc_pages",
+              "flags": 40960,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 23,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "addr__ign",
+                  "type": 23,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 119242,
+                  "type_name": "u32=__u32=unsigned int"
+                },
+                {
+                  "name": "node_id",
+                  "type": 89648,
+                  "type_name": "int"
+                },
+                {
+                  "name": "flags",
+                  "type": 119247,
+                  "type_name": "u64=__u64=long long unsigned int"
+                }
+              ],
+              "return": "void *"
+            },
+            {
+              "id": 69056,
+              "name": "bpf_arena_free_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 23,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 23,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 119242,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "void"
+            },
+            {
+              "id": 69060,
+              "name": "bpf_arena_reserve_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 23,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 23,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 119242,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 26933256
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69300,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 19660,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 119247,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 19658,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 26935472
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb_meta",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 69301,
+              "name": "bpf_dynptr_from_skb_meta",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "skb_",
+                  "type": 19660,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 119247,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 19658,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 26935488
+        }
+      ],
+      "set8_count": 33
+    },
+    "x86-vmlinux": {
+      "path": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "sha256": "6148e6270ec4c4f0fc60a4f25db59a980aaa3f29f6ccb7445a3c3a669d39067a",
+      "symbol_coordinate_elf": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "symbol_coordinate_sha256": "6148e6270ec4c4f0fc60a4f25db59a980aaa3f29f6ccb7445a3c3a669d39067a",
+      "base": "0xffffffff81000000",
+      "banner": [
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-vqlbw) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) # SMP PREEMPT_DYNAMIC ",
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-vqlbw) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #34 SMP PREEMPT_DYNAMIC Tue Dec  1 09:31:29 UTC 2026"
+      ],
+      "sections": {
+        ".text": {
+          "offset": 0,
+          "size": 16887616,
+          "sha256": "59bef06ebcdc2b186547ec0b0099d1a9c50a9ff21717ca3362a00685b9304372"
+        },
+        ".BTF": {
+          "offset": 26091520,
+          "size": 5669002,
+          "sha256": "85ee83cfec58cfa5d79fa169b89daeae532f2611dfb2543d6139b97749897083"
+        },
+        ".BTF_ids": {
+          "offset": 31764480,
+          "size": 4932,
+          "sha256": "8f67e35fe0ea8aef4dd49eefdb8609cbf83178ddcd4cb4ced032c4dc2fc2f3ad"
+        }
+      },
+      "function_ids": {
+        "bpf_arena_alloc_pages": 70374,
+        "bpf_arena_free_pages": 70376,
+        "bpf_arena_reserve_pages": 70380,
+        "bpf_dynptr_from_skb": 70625,
+        "bpf_dynptr_from_skb_meta": 70626
+      },
+      "selected_sets": [
+        {
+          "name": "arena_kfuncs",
+          "count": 3,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70374,
+              "name": "bpf_arena_alloc_pages",
+              "flags": 40960,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "addr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                },
+                {
+                  "name": "node_id",
+                  "type": 91809,
+                  "type_name": "int"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                }
+              ],
+              "return": "void *"
+            },
+            {
+              "id": 70376,
+              "name": "bpf_arena_free_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "void"
+            },
+            {
+              "id": 70380,
+              "name": "bpf_arena_reserve_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31766556
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70625,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31768772
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb_meta",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70626,
+              "name": "bpf_dynptr_from_skb_meta",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "skb_",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31768788
+        }
+      ],
+      "set8_count": 34
+    },
+    "x86-vmlinux.unstripped": {
+      "path": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux.unstripped",
+      "sha256": "b0e67c14f0030cbfcb58a7ede3b8e4ee25080c943b89cc6a3f427fac14dba71d",
+      "symbol_coordinate_elf": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux.unstripped",
+      "symbol_coordinate_sha256": "b0e67c14f0030cbfcb58a7ede3b8e4ee25080c943b89cc6a3f427fac14dba71d",
+      "base": "0xffffffff81000000",
+      "banner": [
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-vqlbw) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) # SMP PREEMPT_DYNAMIC ",
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-vqlbw) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #34 SMP PREEMPT_DYNAMIC Tue Dec  1 09:31:29 UTC 2026"
+      ],
+      "sections": {
+        ".text": {
+          "offset": 0,
+          "size": 16887616,
+          "sha256": "59bef06ebcdc2b186547ec0b0099d1a9c50a9ff21717ca3362a00685b9304372"
+        },
+        ".BTF": {
+          "offset": 26091520,
+          "size": 5669002,
+          "sha256": "85ee83cfec58cfa5d79fa169b89daeae532f2611dfb2543d6139b97749897083"
+        },
+        ".BTF_ids": {
+          "offset": 31764480,
+          "size": 4932,
+          "sha256": "8f67e35fe0ea8aef4dd49eefdb8609cbf83178ddcd4cb4ced032c4dc2fc2f3ad"
+        }
+      },
+      "function_ids": {
+        "bpf_arena_alloc_pages": 70374,
+        "bpf_arena_free_pages": 70376,
+        "bpf_arena_reserve_pages": 70380,
+        "bpf_dynptr_from_skb": 70625,
+        "bpf_dynptr_from_skb_meta": 70626
+      },
+      "selected_sets": [
+        {
+          "name": "arena_kfuncs",
+          "count": 3,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70374,
+              "name": "bpf_arena_alloc_pages",
+              "flags": 40960,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "addr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                },
+                {
+                  "name": "node_id",
+                  "type": 91809,
+                  "type_name": "int"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                }
+              ],
+              "return": "void *"
+            },
+            {
+              "id": 70376,
+              "name": "bpf_arena_free_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "void"
+            },
+            {
+              "id": 70380,
+              "name": "bpf_arena_reserve_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31766556
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70625,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31768772
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb_meta",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70626,
+              "name": "bpf_dynptr_from_skb_meta",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "skb_",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31768788
+        }
+      ],
+      "set8_count": 34
+    },
+    "x86-boot": {
+      "path": "/var/tmp/kprog-tmp/pside32/x86-boot.elf",
+      "sha256": "90485c21c1012e1e3ec80a63de1a42e3819a376f2b09b7edc7a5828840aa547e",
+      "symbol_coordinate_elf": "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux",
+      "symbol_coordinate_sha256": "6148e6270ec4c4f0fc60a4f25db59a980aaa3f29f6ccb7445a3c3a669d39067a",
+      "base": "0xffffffff81000000",
+      "banner": [
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-vqlbw) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) # SMP PREEMPT_DYNAMIC ",
+        "Linux version 7.0.0-rc2+ (root@coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-vqlbw) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #34 SMP PREEMPT_DYNAMIC Tue Dec  1 09:31:29 UTC 2026"
+      ],
+      "sections": {
+        ".text": {
+          "offset": 0,
+          "size": 16887616,
+          "sha256": "59bef06ebcdc2b186547ec0b0099d1a9c50a9ff21717ca3362a00685b9304372"
+        },
+        ".BTF": {
+          "offset": 26091520,
+          "size": 5669002,
+          "sha256": "85ee83cfec58cfa5d79fa169b89daeae532f2611dfb2543d6139b97749897083"
+        },
+        ".BTF_ids": {
+          "offset": 31764480,
+          "size": 4932,
+          "sha256": "8f67e35fe0ea8aef4dd49eefdb8609cbf83178ddcd4cb4ced032c4dc2fc2f3ad"
+        }
+      },
+      "function_ids": {
+        "bpf_arena_alloc_pages": 70374,
+        "bpf_arena_free_pages": 70376,
+        "bpf_arena_reserve_pages": 70380,
+        "bpf_dynptr_from_skb": 70625,
+        "bpf_dynptr_from_skb_meta": 70626
+      },
+      "selected_sets": [
+        {
+          "name": "arena_kfuncs",
+          "count": 3,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70374,
+              "name": "bpf_arena_alloc_pages",
+              "flags": 40960,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "addr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                },
+                {
+                  "name": "node_id",
+                  "type": 91809,
+                  "type_name": "int"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                }
+              ],
+              "return": "void *"
+            },
+            {
+              "id": 70376,
+              "name": "bpf_arena_free_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "void"
+            },
+            {
+              "id": 70380,
+              "name": "bpf_arena_reserve_pages",
+              "flags": 32768,
+              "args": [
+                {
+                  "name": "p__map",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "ptr__ign",
+                  "type": 21,
+                  "type_name": "void *"
+                },
+                {
+                  "name": "page_cnt",
+                  "type": 122216,
+                  "type_name": "u32=__u32=unsigned int"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31766556
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70625,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31768772
+        },
+        {
+          "name": "bpf_kfunc_check_set_skb_meta",
+          "count": 1,
+          "flags": 1,
+          "functions": [
+            {
+              "id": 70626,
+              "name": "bpf_dynptr_from_skb_meta",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "skb_",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ],
+          "image_offset": 31768788
+        }
+      ],
+      "set8_count": 34
+    }
+  },
+  "section_matches": {
+    "arm64": {
+      ".text": false,
+      ".BTF": true,
+      ".BTF_ids": false
+    },
+    "x86": {
+      ".text": true,
+      ".BTF": true,
+      ".BTF_ids": true
+    }
+  },
+  "build_inputs": {
+    "/workspaces/.agent-state/kprog-ck/build-arm64/.vmlinux.cmd": {
+      "sha256": "bcd75a22f9942a0311c1530eeb55af28fe04e0eea407187aa53ae96717d2dc17",
+      "text": "savedcmd_vmlinux := aarch64-linux-gnu-objcopy --set-section-flags .modinfo=noload vmlinux.unstripped vmlinux; aarch64-linux-gnu-objcopy --remove-section=.modinfo -w --strip-unneeded-symbol='__mod_device_table__*' vmlinux\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/.vmlinux.unstripped.cmd": {
+      "sha256": "1e9de4cab588a8199a5fe2027b55ca0b2998e9e10d8dc74b762a2cdcde7d6d5a",
+      "text": "savedcmd_vmlinux.unstripped := /workspaces/repository/vendor/linux-framework/scripts/link-vmlinux.sh \"aarch64-linux-gnu-ld\" \"-EL  -maarch64elf -z noexecstack --no-warn-rwx-segments\" \"--no-undefined -X --pic-veneer -shared -Bsymbolic -z notext --no-apply-dynamic-relocs --fix-cortex-a53-843419 --build-id=sha1 -X --orphan-handling=warn\" \"vmlinux.unstripped\";  true\n\nsource_vmlinux.unstripped := /workspaces/repository/vendor/linux-framework/scripts/link-vmlinux.sh\n\ndeps_vmlinux.unstripped := \\\n    $(wildcard include/config/LTO_CLANG) \\\n    $(wildcard include/config/X86_KERNEL_IBT) \\\n    $(wildcard include/config/KLP_BUILD) \\\n    $(wildcard include/config/GENERIC_BUILTIN_DTB) \\\n    $(wildcard include/config/KALLSYMS_ALL) \\\n    $(wildcard include/config/64BIT) \\\n    $(wildcard include/config/RELOCATABLE) \\\n    $(wildcard include/config/ARCH_WANTS_PRE_LINK_VMLINUX) \\\n    $(wildcard include/config/KALLSYMS) \\\n    $(wildcard include/config/DEBUG_INFO_BTF) \\\n    $(wildcard include/config/SHELL) \\\n    $(wildcard include/config/VMLINUX_MAP) \\\n    $(wildcard include/config/BUILDTIME_TABLE_SORT) \\\n\nvmlinux.unstripped: $(deps_vmlinux.unstripped)\n\n$(deps_vmlinux.unstripped):\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/.Image.cmd": {
+      "sha256": "5afc8f804eac31c52ccc695609a1811b909161ee03c615a4eaab8b582b056476",
+      "text": "savedcmd_arch/arm64/boot/Image := aarch64-linux-gnu-objcopy  -O binary -R .note -R .note.gnu.build-id -R .comment -S vmlinux arch/arm64/boot/Image\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/include/generated/compile.h": {
+      "sha256": "f590fbe1ddc1500db30ebd62bc19c4ae4a5b42e520f3c950a6ae017131fb51a0",
+      "text": "#define UTS_MACHINE\t\t\"aarch64\"\n#define LINUX_COMPILE_BY\t\"root\"\n#define LINUX_COMPILE_HOST\t\"coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-hgn98\"\n#define LINUX_COMPILER\t\t\"aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42\"\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/include/generated/utsrelease.h": {
+      "sha256": "930719136329fe4b8fb00b0ed28b00e08e772c1475b90ea088de4f8753b7e7a5",
+      "text": "#define UTS_RELEASE \"7.0.0-rc2+\"\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux": {
+      "sha256": "32c51e4f8ac478eb497b0ac32732970cf76e19df02e41c03bd0ad6d6e3fcbe55",
+      "size": 457575976,
+      "mtime_utc": "2026-11-30T02:56:20+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux.unstripped": {
+      "sha256": "1be367038012f06cfd73c5ba04093267a473291993082c0fc6d28103369d9a3c",
+      "size": 457805032,
+      "mtime_utc": "2026-12-01T05:20:58.461864+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/.tmp_vmlinux1.btf.o": {
+      "sha256": "433c079fdc03d5e2af87d8c0a1749b0cd89498a53a63653d17fc19914cc2199d",
+      "size": 5457768,
+      "mtime_utc": "2026-12-01T05:20:50.933706+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/.tmp_vmlinux1.BTF_ids": {
+      "sha256": "ba5da5a61799ff18362eb2248ea1bba909c9791e7f97d501d13b14020c6f2639",
+      "size": 4816,
+      "mtime_utc": "2026-12-01T05:20:50.878376+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/Image": {
+      "sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+      "size": 42609152,
+      "mtime_utc": "2026-11-30T02:56:21.843047+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-arm64/arch/arm64/boot/vmlinux.bin": {
+      "sha256": "ae13a52e86f1606f13cd12da3457880943d761c8fed75d666a49c8e3ffc76775",
+      "size": 54657024,
+      "mtime_utc": "2026-11-30T02:56:21.915048+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/.vmlinux.cmd": {
+      "sha256": "8446afcb3a59559baacdc5c51f37da1c8febee78cdff4eb5465893b856bade1e",
+      "text": "savedcmd_vmlinux := objcopy --set-section-flags .modinfo=noload --set-section-flags '.rel*'=noload --set-section-flags '!.rel*.dyn'=noload --set-section-flags '.rel.*'=noload vmlinux.unstripped vmlinux; objcopy --remove-section=.modinfo --remove-section='.rel*' --remove-section='!.rel*.dyn' --remove-section='.rel.*' -w --strip-unneeded-symbol='__mod_device_table__*' vmlinux\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/.vmlinux.unstripped.cmd": {
+      "sha256": "4341913641be226442e408dd6011805b34e586c78267711d55d5c3c4c5ce3c01",
+      "text": "savedcmd_vmlinux.unstripped := /workspaces/repository/vendor/linux-framework/scripts/link-vmlinux.sh \"ld\" \"-m elf_x86_64 -z noexecstack --no-warn-rwx-segments\" \"-z max-page-size=0x200000 --build-id=sha1 -X --orphan-handling=warn --emit-relocs --discard-none\" \"vmlinux.unstripped\";  true\n\nsource_vmlinux.unstripped := /workspaces/repository/vendor/linux-framework/scripts/link-vmlinux.sh\n\ndeps_vmlinux.unstripped := \\\n    $(wildcard include/config/LTO_CLANG) \\\n    $(wildcard include/config/X86_KERNEL_IBT) \\\n    $(wildcard include/config/KLP_BUILD) \\\n    $(wildcard include/config/GENERIC_BUILTIN_DTB) \\\n    $(wildcard include/config/KALLSYMS_ALL) \\\n    $(wildcard include/config/64BIT) \\\n    $(wildcard include/config/RELOCATABLE) \\\n    $(wildcard include/config/ARCH_WANTS_PRE_LINK_VMLINUX) \\\n    $(wildcard include/config/KALLSYMS) \\\n    $(wildcard include/config/DEBUG_INFO_BTF) \\\n    $(wildcard include/config/SHELL) \\\n    $(wildcard include/config/VMLINUX_MAP) \\\n    $(wildcard include/config/BUILDTIME_TABLE_SORT) \\\n\nvmlinux.unstripped: $(deps_vmlinux.unstripped)\n\n$(deps_vmlinux.unstripped):\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/include/generated/compile.h": {
+      "sha256": "d7d680e897b1883fd87d77572e39ccf18e5f8dff9cd33974bc09713b97f93ded",
+      "text": "#define UTS_MACHINE\t\t\"x86_64\"\n#define LINUX_COMPILE_BY\t\"root\"\n#define LINUX_COMPILE_HOST\t\"coder-22123351-d4a5-40fc-bc3b-1b853af74a7e-c7ccfb766-vqlbw\"\n#define LINUX_COMPILER\t\t\"gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42\"\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/include/generated/utsrelease.h": {
+      "sha256": "930719136329fe4b8fb00b0ed28b00e08e772c1475b90ea088de4f8753b7e7a5",
+      "text": "#define UTS_RELEASE \"7.0.0-rc2+\"\n"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux": {
+      "sha256": "6148e6270ec4c4f0fc60a4f25db59a980aaa3f29f6ccb7445a3c3a669d39067a",
+      "size": 408901736,
+      "mtime_utc": "2026-12-01T09:31:54.095615+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/vmlinux.unstripped": {
+      "sha256": "b0e67c14f0030cbfcb58a7ede3b8e4ee25080c943b89cc6a3f427fac14dba71d",
+      "size": 884980824,
+      "mtime_utc": "2026-12-01T09:31:50.965547+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/.tmp_vmlinux1.btf.o": {
+      "sha256": "49653a42a9b77a2e83f6cf27a6f5dfd92cffd1827fb3ca5220f724b799626fab",
+      "size": 5669280,
+      "mtime_utc": "2026-12-01T09:31:38.474275+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/.tmp_vmlinux1.BTF_ids": {
+      "sha256": "8f67e35fe0ea8aef4dd49eefdb8609cbf83178ddcd4cb4ced032c4dc2fc2f3ad",
+      "size": 4932,
+      "mtime_utc": "2026-12-01T09:31:38.433623+00:00"
+    },
+    "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage": {
+      "sha256": "e7544773c1b4cbc7983f08c422b8de108ebc5070cfef43a8334a8cb41f84598a",
+      "size": 15229440,
+      "mtime_utc": "2026-12-01T09:31:59.630735+00:00"
+    }
+  },
+  "retained_btf": {
+    "path": "/workspaces/kprog-raw/verify-arm64-20261202/inputs/arm64-kernel-btf.bin",
+    "sha256": "7480b3e2929d56059186bf117aa5121861354abd0e8d2f1f4253d19498566338",
+    "matches_Image": true
+  },
+  "records": [
+    {
+      "request": "post-Kz5ys3",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-Kz5ys3/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_ingress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_ingress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_ingress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 705 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "9d60ae0f2fa681dac1de6936dd7ae8e7b5477ff9882b8d6c307f802943cbe1a9",
+        "B_sha256": "8e39d60f61b1640ec1abf6ded55ae150a45cd0e00724f7bc4c0a19c3982ad6e0",
+        "context_sha256": "1259010c43db86ad4eb2bf848cf99bb2dafab1c130fa05641fe11c515fc7f40e",
+        "log_sha256": "789d294a0d95c1e4f042ce98de69f434a46f09fdbc423ce1a104e462ad15f38a"
+      },
+      "hashes_match_pside29": true,
+      "hashes_match_pside30": true,
+      "current_digest_matches": {
+        "P_sha256": true,
+        "B_sha256": true,
+        "context_sha256": true,
+        "log_sha256": true
+      }
+    },
+    {
+      "request": "post-v5OkZx",
+      "arch": "x86",
+      "object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-x86-verdicts/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-x86-gen/x86_kvm_corpus_20261201_143829_608812-post-v5OkZx/trusted_x86.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: 55                           \tpushq\t%rbp\n       1: 41 57                        \tpushq\t%r15\n       3: 41 56                        \tpushq\t%r14\n       5: 41 55                        \tpushq\t%r13\n       7: 41 54                        \tpushq\t%r12\n       9: 53                           \tpushq\t%rbx\n       a: 48 81 ec b8 00 00 00         \tsubq\t$0xb8, %rsp\n      11: 8b 47 58                     \tmovl\t0x58(%rdi), %eax\n      14: bd 01 00 00 00               \tmovl\t$0x1, %ebp\n      19: 83 c8 08                     \torl\t$0x8, %eax\n      1c: 83 f8 0a                     \tcmpl\t$0xa, %eax\n      1f: 0f 85 c3 00 00 00            \tjne\t0xe8 <cgroup_skb_egress+0xe8>\n      25: 48 89 fb                     \tmovq\t%rdi, %rbx\n      28: 48 8b bf a8 00 00 00         \tmovq\t0xa8(%rdi), %rdi\n      2f: 48 85 ff                     \ttestq\t%rdi, %rdi\n      32: 0f 84 b0 00 00 00            \tje\t0xe8 <cgroup_skb_egress+0xe8>\n      38: e8 00 00 00 00               \tcallq\t0x3d <cgroup_skb_egress+0x3d>\n\t\t0000000000000039:  R_X86_64_PLT32\tbpf_sk_fullsock-0x4",
+      "B_refusal_excerpt": "58: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n59: (79) r3 = *(u64 *)(r10 -104)      ; R3=trusted_ptr_sk_buff() R10=fp0 fp-104=trusted_ptr_sk_buff()\n60: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n61: (bf) r1 = r10                     ; R1=fp0 R10=fp0\n62: (07) r1 += -8                     ; R1=fp-8\n63: (b7) r2 = 8                       ; R2=8\n64: (85) call bpf_probe_read_kernel#113       ; R0=scalar() fp-8=mmmmmmmm\n65: (79) r1 = *(u64 *)(r10 -8)        ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n66: (15) if r1 == 0x0 goto pc+58      ; R1=scalar(umin=1)\n67: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 417 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "de64daeb8cf2852c102bc54cf7275de514405b26afed499d85d42b356d431f32",
+        "B_sha256": "bea901e1c8d73215af2f892503b1c55c43d2e582cf3b3fca92b8e2c691a5f9e1",
+        "context_sha256": "485b09a1e6676adc983feeb93d3bf295395c9b9dfe4c5a6dc16c633ac75c17f7",
+        "log_sha256": "735d97ff318367afc830508221e8d430b5313543fa675817f7ea28fda869154e"
+      },
+      "hashes_match_pside29": true,
+      "hashes_match_pside30": true,
+      "current_digest_matches": {
+        "P_sha256": true,
+        "B_sha256": true,
+        "context_sha256": true,
+        "log_sha256": true
+      }
+    },
+    {
+      "request": "post-Xpuai5",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-Xpuai5/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_egress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_egress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_egress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_egress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 960 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "ec225fe1fb19d678ec49bd41e4ea1691d767dfb72f49e51bee2d0eb3a0ee944f",
+        "B_sha256": "9d203c5f23d9b4544aa3e3b367129723c95b6017f3d5d0fd76c8d9647088e26d",
+        "context_sha256": "a5d28a8102d32965c593c474d8549c8f65573d3c2fcf394d79a89d9c912dce31",
+        "log_sha256": "2d6931db2867c12d5d1b6ae3441162a9b2b9dc6488594530dfcd034830239640"
+      },
+      "hashes_match_pside29": true,
+      "hashes_match_pside30": true,
+      "current_digest_matches": {
+        "P_sha256": true,
+        "B_sha256": true,
+        "context_sha256": true,
+        "log_sha256": true
+      }
+    },
+    {
+      "request": "post-l4q9XW",
+      "arch": "arm64",
+      "object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.context.json",
+      "log": "/workspaces/kprog-raw/pside/pside9b-arm-verdicts/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW.log.gz",
+      "P_object": "/workspaces/kprog-raw/pside/pside9b-arm-gen/arm64_qemu_corpus_19700101_000002_713901-post-l4q9XW/trusted_arm64.proof.o",
+      "P_entry_disassembly": "0000000000000000 <cgroup_skb_ingress>:\n       0: b9405808     \tldr\tw8, [x0, #0x58]\n       4: 321d0108     \torr\tw8, w8, #0x8\n       8: 7100291f     \tcmp\tw8, #0xa\n       c: 540002e1     \tb.ne\t0x68 <cgroup_skb_ingress+0x68>\n      10: d103c3ff     \tsub\tsp, sp, #0xf0\n      14: a90b67fe     \tstp\tx30, x25, [sp, #0xb0]\n      18: a90c5ff8     \tstp\tx24, x23, [sp, #0xc0]\n      1c: a90d57f6     \tstp\tx22, x21, [sp, #0xd0]\n      20: a90e4ff4     \tstp\tx20, x19, [sp, #0xe0]\n      24: aa0003f3     \tmov\tx19, x0\n      28: f9405400     \tldr\tx0, [x0, #0xa8]\n      2c: b4000220     \tcbz\tx0, 0x70 <cgroup_skb_ingress+0x70>\n      30: 94000000     \tbl\t0x30 <cgroup_skb_ingress+0x30>\n\t\t0000000000000030:  R_AARCH64_CALL26\tbpf_sk_fullsock",
+      "B_refusal_excerpt": "97: (07) r3 += 168                    ; R3=trusted_ptr_sk_buff(off=168)\n98: (7b) *(u64 *)(r10 -56) = r8       ; R8=0xb0b0b0b0b0b R10=fp0 fp-56=0xb0b0b0b0b0b\n99: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0\n100: (bf) r1 = r10                    ; R1=fp0 R10=fp0\n101: (07) r1 += -8                    ; R1=fp-8\n102: (b7) r2 = 8                      ; R2=8\n103: (85) call bpf_probe_read_kernel#113      ; R0=scalar() fp-8=mmmmmmmm\n104: (79) r1 = *(u64 *)(r10 -8)       ; R1=scalar() R10=fp0 fp-8=mmmmmmmm\n105: (15) if r1 == 0x0 goto pc+104    ; R1=scalar(umin=1)\n106: (85) call bpf_sk_fullsock#95\nR1 type=scalar expected=sock_common, sock, tcp_sock, xdp_sock\nverification time 1009 usec",
+      "generation_source": "546f11a2606df9668d100723e8162be6c2b94dba",
+      "verify_source_commit": "508fd438b146880fc4b7de0b44b8087745cb7257",
+      "hashes": {
+        "P_sha256": "cbffb4336a2c24a618ed6de2c64a932194f736fc69ceb832d1869ed26635beb5",
+        "B_sha256": "8c596e4fb3b2cc20516bace9cbeb390c42bafd4b13168f95e0ce8c8ac93c52b5",
+        "context_sha256": "8a0a71b22b52ca54674b5691da02eddfd61626257a83556f2946b9a72f05c30c",
+        "log_sha256": "485f778439952adaa47fb44c6ef1900fae47b6b87c5d139002d127396e9257de"
+      },
+      "hashes_match_pside29": true,
+      "hashes_match_pside30": true,
+      "current_digest_matches": {
+        "P_sha256": true,
+        "B_sha256": true,
+        "context_sha256": true,
+        "log_sha256": true
+      }
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "vendor/linux-framework/net/core/filter.c",
+      "sha256": "629e5372b2d239485e75fc5c3f5bee98be4bbe6201794d4480de68a4fcd6f542",
+      "first": 12135,
+      "last": 12149,
+      "excerpt": "12135: __bpf_kfunc int bpf_dynptr_from_skb(struct __sk_buff *s, u64 flags,\n12136: \t\t\t\t    struct bpf_dynptr *ptr__uninit)\n12137: {\n12138: \tstruct bpf_dynptr_kern *ptr = (struct bpf_dynptr_kern *)ptr__uninit;\n12139: \tstruct sk_buff *skb = (struct sk_buff *)s;\n12140: \n12141: \tif (flags) {\n12142: \t\tbpf_dynptr_set_null(ptr);\n12143: \t\treturn -EINVAL;\n12144: \t}\n12145: \n12146: \tbpf_dynptr_init(ptr, skb, BPF_DYNPTR_TYPE_SKB, 0, skb->len);\n12147: \n12148: \treturn 0;\n12149: }"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/helpers.c",
+      "sha256": "90d8518feeceea841636f98719889d8afe55fe595009bb873d8b832b39200c0d",
+      "first": 1832,
+      "last": 1844,
+      "excerpt": "1832: void bpf_dynptr_init(struct bpf_dynptr_kern *ptr, void *data,\n1833: \t\t     enum bpf_dynptr_type type, u32 offset, u32 size)\n1834: {\n1835: \tptr->data = data;\n1836: \tptr->offset = offset;\n1837: \tptr->size = size;\n1838: \tbpf_dynptr_set_type(ptr, type);\n1839: }\n1840: \n1841: void bpf_dynptr_set_null(struct bpf_dynptr_kern *ptr)\n1842: {\n1843: \tmemset(ptr, 0, sizeof(*ptr));\n1844: }"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/verifier.c",
+      "sha256": "4aa7ca7d0744a6ed29037731384151385007f4abda3f871f5112024e3acd02ca",
+      "first": 8826,
+      "last": 8895,
+      "excerpt": "8826: static int process_dynptr_func(struct bpf_verifier_env *env, int regno, int insn_idx,\n8827: \t\t\t       enum bpf_arg_type arg_type, int clone_ref_obj_id)\n8828: {\n8829: \tstruct bpf_reg_state *reg = reg_state(env, regno);\n8830: \tint err;\n8831: \n8832: \tif (reg->type != PTR_TO_STACK && reg->type != CONST_PTR_TO_DYNPTR) {\n8833: \t\tverbose(env,\n8834: \t\t\t\"arg#%d expected pointer to stack or const struct bpf_dynptr\\n\",\n8835: \t\t\tregno - 1);\n8836: \t\treturn -EINVAL;\n8837: \t}\n8838: \n8839: \t/* MEM_UNINIT and MEM_RDONLY are exclusive, when applied to an\n8840: \t * ARG_PTR_TO_DYNPTR (or ARG_PTR_TO_DYNPTR | DYNPTR_TYPE_*):\n8841: \t */\n8842: \tif ((arg_type & (MEM_UNINIT | MEM_RDONLY)) == (MEM_UNINIT | MEM_RDONLY)) {\n8843: \t\tverifier_bug(env, \"misconfigured dynptr helper type flags\");\n8844: \t\treturn -EFAULT;\n8845: \t}\n8846: \n8847: \t/*  MEM_UNINIT - Points to memory that is an appropriate candidate for\n8848: \t *\t\t constructing a mutable bpf_dynptr object.\n8849: \t *\n8850: \t *\t\t Currently, this is only possible with PTR_TO_STACK\n8851: \t *\t\t pointing to a region of at least 16 bytes which doesn't\n8852: \t *\t\t contain an existing bpf_dynptr.\n8853: \t *\n8854: \t *  MEM_RDONLY - Points to a initialized bpf_dynptr that will not be\n8855: \t *\t\t mutated or destroyed. However, the memory it points to\n8856: \t *\t\t may be mutated.\n8857: \t *\n8858: \t *  None       - Points to a initialized dynptr that can be mutated and\n8859: \t *\t\t destroyed, including mutation of the memory it points\n8860: \t *\t\t to.\n8861: \t */\n8862: \tif (arg_type & MEM_UNINIT) {\n8863: \t\tint i;\n8864: \n8865: \t\tif (!is_dynptr_reg_valid_uninit(env, reg)) {\n8866: \t\t\tverbose(env, \"Dynptr has to be an uninitialized dynptr\\n\");\n8867: \t\t\treturn -EINVAL;\n8868: \t\t}\n8869: \n8870: \t\t/* we write BPF_DW bits (8 bytes) at a time */\n8871: \t\tfor (i = 0; i < BPF_DYNPTR_SIZE; i += 8) {\n8872: \t\t\terr = check_mem_access(env, insn_idx, regno,\n8873: \t\t\t\t\t       i, BPF_DW, BPF_WRITE, -1, false, false);\n8874: \t\t\tif (err)\n8875: \t\t\t\treturn err;\n8876: \t\t}\n8877: \n8878: \t\terr = mark_stack_slots_dynptr(env, reg, arg_type, insn_idx, clone_ref_obj_id);\n8879: \t} else /* MEM_RDONLY and None case from above */ {\n8880: \t\t/* For the reg->type == PTR_TO_STACK case, bpf_dynptr is never const */\n8881: \t\tif (reg->type == CONST_PTR_TO_DYNPTR && !(arg_type & MEM_RDONLY)) {\n8882: \t\t\tverbose(env, \"cannot pass pointer to const bpf_dynptr, the helper mutates it\\n\");\n8883: \t\t\treturn -EINVAL;\n8884: \t\t}\n8885: \n8886: \t\tif (!is_dynptr_reg_valid_init(env, reg)) {\n8887: \t\t\tverbose(env,\n8888: \t\t\t\t\"Expected an initialized dynptr as arg #%d\\n\",\n8889: \t\t\t\tregno - 1);\n8890: \t\t\treturn -EINVAL;\n8891: \t\t}\n8892: \n8893: \t\t/* Fold modifiers (in this case, MEM_RDONLY) when checking expected type */\n8894: \t\tif (!is_dynptr_type_expected(env, reg, arg_type & ~MEM_RDONLY)) {\n8895: \t\t\tverbose(env,"
+    },
+    {
+      "path": "vendor/linux-framework/net/core/skmsg.c",
+      "sha256": "5f7ca9fdcd654643523a384af741707d1706bcdedea2fba247abf888edc58fe9",
+      "first": 1143,
+      "last": 1157,
+      "excerpt": "1143: static int sk_psock_strp_parse(struct strparser *strp, struct sk_buff *skb)\n1144: {\n1145: \tstruct sk_psock *psock = container_of(strp, struct sk_psock, strp);\n1146: \tstruct bpf_prog *prog;\n1147: \tint ret = skb->len;\n1148: \n1149: \trcu_read_lock();\n1150: \tprog = READ_ONCE(psock->progs.stream_parser);\n1151: \tif (likely(prog)) {\n1152: \t\tskb->sk = psock->sk;\n1153: \t\tret = bpf_prog_run_pin_on_cpu(prog, skb);\n1154: \t\tskb->sk = NULL;\n1155: \t}\n1156: \trcu_read_unlock();\n1157: \treturn ret;"
+    }
+  ],
+  "callback_body_comparison": [
+    {
+      "name": "sk_psock_skb_ingress_enqueue",
+      "size": 496,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "3961c557b6f2d4a7859070d09d69782412e7d5c8b53937db9070226e9540a376",
+      "Image_sha256": "3961c557b6f2d4a7859070d09d69782412e7d5c8b53937db9070226e9540a376",
+      "offset": 13368912
+    },
+    {
+      "name": "sk_psock_verdict_apply",
+      "size": 352,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "dac50c8e1ec4467f023195dcd9bce3c7fe7a639a590a09b0a3b3127572a01ce4",
+      "Image_sha256": "dac50c8e1ec4467f023195dcd9bce3c7fe7a639a590a09b0a3b3127572a01ce4",
+      "offset": 13369768
+    },
+    {
+      "name": "sk_psock_backlog",
+      "size": 1248,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "3b25f2830051dd65687fed499885f0e0efe40f20c651e529d32d54f1ac8ac892",
+      "Image_sha256": "3b25f2830051dd65687fed499885f0e0efe40f20c651e529d32d54f1ac8ac892",
+      "offset": 13375584
+    },
+    {
+      "name": "sk_psock_strp_parse",
+      "size": 132,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "cdb7272045a207599a21c32df775845e6dda2afcda4c3dd9821211622ad37b6d",
+      "Image_sha256": "cdb7272045a207599a21c32df775845e6dda2afcda4c3dd9821211622ad37b6d",
+      "offset": 13371152
+    },
+    {
+      "name": "sk_psock_strp_read",
+      "size": 256,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "fe9a58b947c840db00be32a0cb7900f6d96cc0c43c5021cedc7d9bba4054eb7b",
+      "Image_sha256": "fe9a58b947c840db00be32a0cb7900f6d96cc0c43c5021cedc7d9bba4054eb7b",
+      "offset": 13372056
+    },
+    {
+      "name": "strp_read_sock",
+      "size": 236,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "849f8b1ccd54692f9a9c101fd52dd54959e49589ceb46998cb150d4c1876a45a",
+      "Image_sha256": "849f8b1ccd54692f9a9c101fd52dd54959e49589ceb46998cb150d4c1876a45a",
+      "offset": 15239744
+    },
+    {
+      "name": "__strp_recv",
+      "size": 1504,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "4322fbe95ec066f63217dd21aa8a7d8dd9d8705603c2f8aa0500dcecf37e0662",
+      "Image_sha256": "4322fbe95ec066f63217dd21aa8a7d8dd9d8705603c2f8aa0500dcecf37e0662",
+      "offset": 15241136
+    },
+    {
+      "name": "bpf_dynptr_from_skb",
+      "size": 80,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "36ebf24e8c1c0a639feaf117705730b02e5d6652feb8182bef7317716debae9d",
+      "Image_sha256": "36ebf24e8c1c0a639feaf117705730b02e5d6652feb8182bef7317716debae9d",
+      "offset": 13165264
+    },
+    {
+      "name": "bpf_dynptr_init",
+      "size": 24,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "44917c5845bf8e537b662b782db14f7a68be169f4b5b4db0a8888c7fb61d9a4e",
+      "Image_sha256": "44917c5845bf8e537b662b782db14f7a68be169f4b5b4db0a8888c7fb61d9a4e",
+      "offset": 3096040
+    },
+    {
+      "name": "tcp_eat_skb",
+      "size": 160,
+      "Image_matches_ELF": true,
+      "ELF_sha256": "c0dbfaf7ae3f16dcac0bdf9426212a14b1a6f4bfe9d214bc6d8835e03cdbb46f",
+      "Image_sha256": "c0dbfaf7ae3f16dcac0bdf9426212a14b1a6f4bfe9d214bc6d8835e03cdbb46f",
+      "offset": 14415952
+    }
+  ],
+  "boot_candidate_surface_summary": [
+    {
+      "arch": "arm64",
+      "groups": {
+        "cgroup": {
+          "unique_functions": 133,
+          "skb_parameter_candidates": [
+            {
+              "id": 69300,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 19660,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 119247,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 19658,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ]
+        },
+        "tracing": {
+          "unique_functions": 214,
+          "skb_parameter_candidates": [
+            {
+              "id": 69300,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 19660,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 119247,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 19658,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ]
+        },
+        "sk_skb": {
+          "unique_functions": 97,
+          "skb_parameter_candidates": [
+            {
+              "id": 69300,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 19660,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 119247,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 19658,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ]
+        }
+      },
+      "changed_set_count": 33
+    },
+    {
+      "arch": "x86",
+      "groups": {
+        "cgroup": {
+          "unique_functions": 133,
+          "skb_parameter_candidates": [
+            {
+              "id": 70625,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ]
+        },
+        "tracing": {
+          "unique_functions": 214,
+          "skb_parameter_candidates": [
+            {
+              "id": 70625,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ]
+        },
+        "sk_skb": {
+          "unique_functions": 97,
+          "skb_parameter_candidates": [
+            {
+              "id": 70625,
+              "name": "bpf_dynptr_from_skb",
+              "flags": 0,
+              "args": [
+                {
+                  "name": "s",
+                  "type": 29047,
+                  "type_name": "__sk_buff *"
+                },
+                {
+                  "name": "flags",
+                  "type": 122221,
+                  "type_name": "u64=__u64=long long unsigned int"
+                },
+                {
+                  "name": "ptr__uninit",
+                  "type": 14421,
+                  "type_name": "bpf_dynptr *"
+                }
+              ],
+              "return": "int"
+            }
+          ]
+        }
+      },
+      "changed_set_count": 0
+    }
+  ],
+  "producer_families": [
+    {
+      "id": "88-zero",
+      "bytes": "88..91",
+      "status": "proved",
+      "fact_and_obligation": "Fresh zero initialization and explicit clear. The immediately resulting u32 is zero and excludes the guard. Source: include/linux/skmsg.h:635-638; net/core/skmsg.c:1125-1128; pside25 zero/clear evidence."
+    },
+    {
+      "id": "88-dst",
+      "bytes": "88..91",
+      "status": "proved",
+      "fact_and_obligation": "Typed dst installation, no-reference tagging and force-to-reference conversion. A valid dst_entry pointer is at least four-byte aligned; the sole destination tag is bit0. The resulting low two bits are 0 or 1, excluding u32 2 or 10. Source: include/linux/skbuff.h:1144-1240; include/net/dst.h:275-302; pside25 destination inventory."
+    },
+    {
+      "id": "88-redirect",
+      "bytes": "88..91",
+      "status": "proved",
+      "fact_and_obligation": "Typed socket redirect assignment or redirect clear. The setter installs the aligned socket pointer with optional ingress bit0; a clear writes zero. Neither operation itself creates low bits 2. Source: include/linux/skmsg.h:620-638; net/core/sock_map.c:645-660,1251-1266."
+    },
+    {
+      "id": "88-parser",
+      "bytes": "88..91",
+      "status": "open",
+      "fact_and_obligation": "Direct PASS sets bit0 at skmsg.c:1045 before ingress_msg publication and callback at 580-583; direct DROP clears at 1083; REDIRECT queues at 989 and backlog clears at 712 before forwarding at 716. These local orders cover saved or inherited callback identity without requiring nearby sk_user_data exclusion. Missing: compose every indirectly invoked effect between parser bit1 setter and those transitions, including queue scheduling, allocation/error callbacks, and destruction; show no other alias publishes that header during the interval. New: __pskb_pull_tail calls pskb_expand_head with GFP_ATOMIC (2881-2882), may consume fragment headers (2950-2952), and calls skb_zcopy_clear on the live main header (2991-2992). Expansion calls skb_copy_ubufs through orphan_frags, or release_data on cloned storage. Four ubuf_info completion implementations inventoried; vhost/Xen ignore skb; io_uring uses it only as a presence test and recursively passes it to the same completion; core completion derives a separately allocated notification header through uarg. These local facts do not close prior external references, release trace callbacks, destructors or target-admitted kfunc effects. Current direct-edge correction: tcp_eat_skb returns on the parser flag (tcp_bpf.c:20-24). PASS sets bit0 at skmsg.c:1045 before enqueue/linearization; DROP clears at 1083 before tcp_eat_skb. Successful REDIRECT publishes through ingress_skb; backlog clears at 712 and teardown at 837. Thus the named fragment/destructor chain is not a direct call before those transitions. Missing: complete pre-setter header-escape and independent-alias exclusion, including trace callbacks and typed kfunc argument/effect closure; no claim that the local edge order closes it. pside31: independent raw-BTF/set8 decoding reproduces a name/ID mismatch in the retained arm64 ELF. The source-declared skb set member is bpf_dynptr_from_skb (BTF ID 69300), while its retained set8 member is ID 69311, decoding to bpf_dynptr_set_rdonly. Arena members have the same observed +11 discrepancy. This artifact does not establish the intended named-function admission surface. Header alias/callback composition remains open; no admitted failing history is asserted. pside32 resolves the selected arm64 table discrepancy: boot Image tables decode against boot Image BTF to the intended names; retained vmlinux instead pairs that older BTF with later-build table bytes. Corrected boot candidate names/flags match x86 in all three source-joined groups. Ten relevant callback bodies match Image/ELF bytes. The dynptr constructor writes its separate output descriptor, not the input header. Remaining: exhaust independent same-header aliases and admitted observation/callback effects before the PASS bit0 OR or redirect clear; later dynptr consumers and module bindings remain separate obligations. No full exclusion or admitted failing history is established."
+    },
+    {
+      "id": "88-ingress",
+      "bytes": "88..91",
+      "status": "proved",
+      "fact_and_obligation": "PASS ingress bit0 OR. The immediately resulting word has bit0=1, excluding both 2 and 10. Later writes use the other rows. Source: include/linux/skmsg.h:615-618; pside24 PASS continuation evidence."
+    },
+    {
+      "id": "88-list",
+      "bytes": "88..91",
+      "status": "proved",
+      "fact_and_obligation": "Producer-local exclusion, matching the scope of 88-zero/dst/redirect: tcp_tsorted_anchor.next overlays _skb_refdst at 88 (skbuff.h:920-929; list_head next first, types.h:204-206). INIT/add/move/del_init install aligned list_head pointers. list_del installs LIST_POISON1, whose low32 is 0x100 in both named target executable disassemblies. Thus the immediate u32 is neither 2 nor 10. No entry-ownership exclusion is needed for this local write result. Future overwrite/copy/restore and indirect publication remain in 88-restore, 88-copy, 88-parser and bulk-alias; this row does not close those histories."
+    },
+    {
+      "id": "88-restore",
+      "bytes": "88..91",
+      "status": "open",
+      "fact_and_obligation": "Saved destination or sorted-word restoration. Restoration recovers a saved value, including all its tags; it is not a fresh pointer constructor. Missing: Establish the saved word invariant at each of the four sorted save sites and destination save sites, then show no intervening publication with a parser-tagged saved word. Source: pside25 sorted-copy-boundary and destination-restores inventories."
+    },
+    {
+      "id": "88-copy",
+      "bytes": "88..91",
+      "status": "open",
+      "fact_and_obligation": "Parser clones at strparser.c:171 allocate a distinct header (skbuff.c:2101-2127), and __skb_clone copies metadata into n rather than aliasing header storage. Wrapper copies first metadata then references first as frag_list (1648-1665); completion clears strp->skb_head before rcv_msg (296-301). Missing: close every external header-reference origin and source-word invariant for cloned/wrapped fragment chains; packet-data sharing alone is not a header-word alias. Current origin facts: __skb_clone sets sk=NULL, destructor=NULL, users=1 while sharing payload; alloc_skb_for_msg allocates a separate header and clears destructor. strparser detaches skb_head before rcv_msg. All 19 skb_head/skb_nextp spelling references are retained; the surviving skb_nextp interior reference needs its guarded-use/reset argument composed with callback reachability."
+    },
+    {
+      "id": "168-zero",
+      "bytes": "168..175",
+      "status": "proved",
+      "fact_and_obligation": "Zero initialization of the entire loaded word. If all eight bytes remain zero at the read, the second guard fails. A later member write is classified below. Source: pside16 test-run initialized subset; pside25 layout evidence."
+    },
+    {
+      "id": "168-mark",
+      "bytes": "168..171",
+      "status": "open",
+      "fact_and_obligation": "mark scalar writes, including earlier attached programs. mark is a writable scalar. Its nonzero value contributes to a nonzero eight-byte load and supplies no socket provenance. Missing: Exclude a simultaneous admitted u32 at physical88 in {2,10}, or establish same-byte socket provenance independently. A standalone mark assignment is not such a history. Source: net/core/filter.c:9813-9815; pside16 earlier-program evidence; word168.txt."
+    },
+    {
+      "id": "168-tailroom",
+      "bytes": "168..171",
+      "status": "open",
+      "fact_and_obligation": "reserved_tailroom union writes. Tailroom setters write scalar lengths into the same low four bytes. Missing: Show the named cgroup entry cannot see such a write together with the physical88 guard, or prove the whole eight-byte word zero there. Source: include/linux/skbuff.h:2935-2954."
+    },
+    {
+      "id": "168-protocol",
+      "bytes": "172..173",
+      "status": "open",
+      "fact_and_obligation": "inner_protocol or inner_ipproto union writes. Protocol setters contribute scalar protocol bits to the high four bytes of the loaded word. Missing: Close their joint entry history with parser-tagged or restored physical88, rather than assuming mark=0 makes the eight-byte load zero. Source: include/linux/skbuff.h:2956-2972; word168.txt."
+    },
+    {
+      "id": "168-transport",
+      "bytes": "174..175",
+      "status": "open",
+      "fact_and_obligation": "inner_transport_header initialization, offset setting and adjustment. Header offsets contribute scalar bits to the same eight-byte load. Missing: Close the admitted entry history for these offset writes with physical88 in {2,10}; the mark and protocol words alone do not determine this load. Source: include/linux/skbuff.h:2974-3022; net/core/skbuff.c:2141; word168.txt."
+    },
+    {
+      "id": "168-copy",
+      "bytes": "168..175",
+      "status": "open",
+      "fact_and_obligation": "headers-group copy and copied/restored metadata. The headers memcpy preserves the mark and inner-header word, including nonzero scalar metadata. Missing: Prove the source whole-word invariant on each copy that can feed an admitted cgroup entry, including a wrapped fragment head. Source: net/core/skbuff.c:1575,1648-1667; pside25 header-copy cases."
+    },
+    {
+      "id": "bulk-alias",
+      "bytes": "88..91 and 168..175",
+      "status": "open",
+      "fact_and_obligation": "__copy_skb_header has cb memcpy (1565), destination-word copy (1566), and headers-group memcpy (1575); these map to 88-copy and 168-copy rather than creating socket provenance. skb_to_sgvec builds scatterlist entries for packet bytes/fragments (5218-5312); msg->skb at skmsg.c:580 is a separate header reference. Missing: target-filtered common/program-specific/module kfunc effect closure and every pre-transition indirect call, including __pskb_pull_tail and pskb_expand_head allocation/free effects, with all header-reference origins classified. New: kmalloc_reserve expansion receives NULL as its skb argument (2315), so its pfmemalloc writes cannot target that header via this parameter. skb_clone_fraglist retains references to child headers (931-936). release_data can release child headers via kfree_skb_list_reason (1125-1126), which reaches trace callbacks and skb_release_head_state destructors (1175-1203,1223-1241,1287-1306). skb_headers_offset_update writes inner_transport_header even when offset is zero (2131-2143); this is a typed metadata write, not socket provenance. Notification header allocation and recovery are skbuff.c:1729-1765; error-queue callbacks can receive that notification header, not the live packet through this argument. Current audit: INDIRECT_CALL_4 falls back to the stored function, so its four fast paths are not an exhaustive callback set. Target BTF identifies 13 built-in sk_buff-parameter destructor spelling candidates; the two accounting-only bodies sock_ofree and sock_rmem_free have no header write or external callback. The other bodies, indirect/copy assignments and module origins remain open. Kernel registration plus target-set membership yields built-in candidate supersets of 133 cgroup, 214 tracing and 97 sk_skb kfuncs on both targets; these are not live admission results. Missing: runtime/module binding where needed, hook filters, typed argument permission/effect closure and independent main-header references; no whole-family reclassification."
+    }
+  ],
+  "family_counts": {
+    "proved": 6,
+    "open": 9,
+    "failing": 0
+  },
+  "family_status_changes": [],
+  "counts": {
+    "Tracee": {
+      "x86": {
+        "before": 0,
+        "after": 0,
+        "named": 2
+      },
+      "arm64": {
+        "before": 0,
+        "after": 0,
+        "named": 2
+      }
+    }
+  },
+  "production_changes": 0,
+  "program_generations": 0,
+  "program_loads": 0,
+  "background_jobs": [],
+  "raw_artifacts": {
+    "/workspaces/kprog-raw/pside32/provenance.json": "deddec8c6b77c2e85d3a323ed6232dc8f4f5eb0824d463e6f4e2a4a785351fa6",
+    "/workspaces/kprog-raw/pside32/audit.py": "f348a218537bc0df173243ce2bd5696d905a79a68f9a439da964d0f93252e50c",
+    "/workspaces/kprog-raw/pside32/callback-body-comparison.json": "ab7bafafaf598b7a398020e4faed77610d235d9d1dc805cf4f75fe7a9386984e"
+  },
+  "provenance_conclusion": "Boot arm64 Image and its retained BTF are internally consistent at the selected tables. The retained arm64 ELF mixes that BTF with later-build table bytes. The exact historical mutation command and source checkout for the Image are not established; timestamps are supporting observations only. x86 boot text/BTF/table sections match retained ELF.",
+  "proof_conclusion": "88-parser remains open: local constructor and direct callback facts do not close independent header aliases, observation callbacks or all admitted argument/effect checks. No socket fact is justified."
+}
