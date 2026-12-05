@@ -28,7 +28,7 @@ Its source register selector is 31, distinct from SP32. -/
 theorem call_zr_returns {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (storage : Arm64ProducerRegisterStorage.Storage m before entry)
     (unused : Arm64Nop.IgnoredArguments) (imm : BitVec 16) (column : Fin 4) (narrow : Bool) :
-    ∃ after, InternalRun ge 156
+    ∃ after, InternalRun ge 157
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block 31 imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -80,7 +80,7 @@ theorem call_zr_represents {m before : CC.Mem} {entry : Arm64Producer.HeaderLoca
     (s : Reference.AArch64.State)
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 156
+    ∃ after, InternalRun ge 157
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block 31 imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -103,7 +103,7 @@ theorem call_zr_all_behaviors {m before : CC.Mem} {entry : Arm64Producer.HeaderL
     (s : Reference.AArch64.State)
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 156
+    ∃ after, InternalRun ge 157
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block 31 imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
