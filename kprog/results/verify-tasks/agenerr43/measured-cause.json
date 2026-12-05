@@ -1,0 +1,542 @@
+{
+  "request": "post-xKDiTz",
+  "application": "tracee",
+  "architecture": "arm64",
+  "source_commit": "be46032e7401422cca9191fed09a53e72b95a186",
+  "landed_source_commit": "5393b3f0ca87a4eaea4f085f4f156caa49e936e1",
+  "retained_B_sha256": "841df2779ba924607b33132a713ae657bf6d864bbc186ec8aad04dbd28c271e6",
+  "capture_archive_sha256": "a6e98765c8e51243eea55ceffc02fee73d4e6116b1f4746b55527364942b6879",
+  "capture_archive": "/workspaces/kprog-raw/agenerr42/agenerr42-diagnostic-result.tar.gz",
+  "capture_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "be46032e7401422cca9191fed09a53e72b95a186",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "diagnostic_verdict": {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+    "app": "tracee",
+    "entry": "trace_ret_vfs_writev_tail",
+    "rc": 2,
+    "status": "refused"
+  },
+  "indexed_verdict": {
+    "status": "refused",
+    "B": 28382,
+    "processed": 16777217,
+    "P": "0x2aa0"
+  },
+  "captured_instruction_visits": 670211,
+  "distinct_instructions": 18923,
+  "histogram_scope": "Retained rotating-buffer portion; visits are not the complete checker execution.",
+  "top": [
+    {
+      "B": 33006,
+      "visits": 2328,
+      "instruction": "33006: (67) r9 <<= 32",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R9": [
+          "0",
+          "0x1000000000",
+          "0x1200000000",
+          "0x1400000000",
+          "0x1600000000",
+          "0x1800000000",
+          "0x1a00000000",
+          "0x1c00000000",
+          "0x1e00000000",
+          "0x200000000",
+          "0x2000000000",
+          "0x2200000000",
+          "0x2400000000",
+          "0x2600000000",
+          "0x400000000",
+          "0x600000000",
+          "0x800000000",
+          "0xa00000000",
+          "0xc00000000",
+          "0xe00000000"
+        ]
+      }
+    },
+    {
+      "B": 33007,
+      "visits": 2328,
+      "instruction": "33007: (77) r9 >>= 32",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R9": [
+          "0",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "2",
+          "20",
+          "22",
+          "24",
+          "26",
+          "28",
+          "30",
+          "32",
+          "34",
+          "36",
+          "38",
+          "4",
+          "6",
+          "8"
+        ]
+      }
+    },
+    {
+      "B": 33008,
+      "visits": 2328,
+      "instruction": "33008: (bf) r2 = r9",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R2": [
+          "0",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "2",
+          "20",
+          "22",
+          "24",
+          "26",
+          "28",
+          "30",
+          "32",
+          "34",
+          "36",
+          "38",
+          "4",
+          "6",
+          "8"
+        ],
+        "R9": [
+          "0",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "2",
+          "20",
+          "22",
+          "24",
+          "26",
+          "28",
+          "30",
+          "32",
+          "34",
+          "36",
+          "38",
+          "4",
+          "6",
+          "8"
+        ]
+      }
+    },
+    {
+      "B": 33009,
+      "visits": 2328,
+      "instruction": "33009: (07) r2 += 80",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R2": [
+          "100",
+          "102",
+          "104",
+          "106",
+          "108",
+          "110",
+          "112",
+          "114",
+          "116",
+          "118",
+          "80",
+          "82",
+          "84",
+          "86",
+          "88",
+          "90",
+          "92",
+          "94",
+          "96",
+          "98"
+        ]
+      }
+    },
+    {
+      "B": 33010,
+      "visits": 2328,
+      "instruction": "33010: (bf) r3 = r2",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R2": [
+          "100",
+          "102",
+          "104",
+          "106",
+          "108",
+          "110",
+          "112",
+          "114",
+          "116",
+          "118",
+          "80",
+          "82",
+          "84",
+          "86",
+          "88",
+          "90",
+          "92",
+          "94",
+          "96",
+          "98"
+        ],
+        "R3": [
+          "100",
+          "102",
+          "104",
+          "106",
+          "108",
+          "110",
+          "112",
+          "114",
+          "116",
+          "118",
+          "80",
+          "82",
+          "84",
+          "86",
+          "88",
+          "90",
+          "92",
+          "94",
+          "96",
+          "98"
+        ]
+      }
+    },
+    {
+      "B": 33011,
+      "visits": 2328,
+      "instruction": "33011: (77) r3 >>= 3",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R3": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ]
+      }
+    },
+    {
+      "B": 33012,
+      "visits": 2328,
+      "instruction": "33012: (bf) r5 = r3",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R3": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "R5": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ]
+      }
+    },
+    {
+      "B": 33013,
+      "visits": 2328,
+      "instruction": "33013: (bf) r5 = r5",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R5": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ]
+      }
+    },
+    {
+      "B": 33014,
+      "visits": 2328,
+      "instruction": "33014: (a5) if r5 < 0x19 goto pc+4",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */",
+      "sampled_differing_values": {}
+    },
+    {
+      "B": 32888,
+      "visits": 1428,
+      "instruction": "32888: (bf) r3 = r9",
+      "P": "/* 0x3a94: strh w10, [x11, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R3": [
+          "0",
+          "12",
+          "16",
+          "20",
+          "24",
+          "28",
+          "32",
+          "36",
+          "4",
+          "8"
+        ],
+        "R9": [
+          "0",
+          "12",
+          "16",
+          "20",
+          "24",
+          "28",
+          "32",
+          "36",
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "B": 32889,
+      "visits": 1428,
+      "instruction": "32889: (67) r3 <<= 32",
+      "P": "/* 0x3a94: strh w10, [x11, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R3": [
+          "0",
+          "0x1000000000",
+          "0x1400000000",
+          "0x1800000000",
+          "0x1c00000000",
+          "0x2000000000",
+          "0x2400000000",
+          "0x400000000",
+          "0x800000000",
+          "0xc00000000"
+        ]
+      }
+    },
+    {
+      "B": 32890,
+      "visits": 1428,
+      "instruction": "32890: (77) r3 >>= 32",
+      "P": "/* 0x3a94: strh w10, [x11, w9, uxtw] */",
+      "sampled_differing_values": {
+        "R3": [
+          "0",
+          "12",
+          "16",
+          "20",
+          "24",
+          "28",
+          "32",
+          "36",
+          "4",
+          "8"
+        ]
+      }
+    }
+  ],
+  "full_hotspot_distributions": {
+    "33007": {
+      "register": "R9",
+      "values": {
+        "0": 104,
+        "2": 118,
+        "8": 112,
+        "10": 144,
+        "14": 104,
+        "12": 144,
+        "6": 106,
+        "4": 140,
+        "16": 104,
+        "18": 136,
+        "22": 100,
+        "20": 136,
+        "24": 68,
+        "26": 136,
+        "30": 100,
+        "28": 136,
+        "32": 100,
+        "34": 136,
+        "38": 100,
+        "36": 104
+      }
+    },
+    "33009": {
+      "register": "R2",
+      "values": {
+        "80": 104,
+        "82": 118,
+        "88": 112,
+        "90": 144,
+        "94": 104,
+        "92": 144,
+        "86": 106,
+        "84": 140,
+        "96": 104,
+        "98": 136,
+        "102": 100,
+        "100": 136,
+        "104": 68,
+        "106": 136,
+        "110": 100,
+        "108": 136,
+        "112": 100,
+        "114": 136,
+        "118": 100,
+        "116": 104
+      }
+    },
+    "33011": {
+      "register": "R3",
+      "values": {
+        "10": 468,
+        "11": 504,
+        "12": 476,
+        "13": 440,
+        "14": 440
+      }
+    }
+  },
+  "continuation": {
+    "33024": "33024: (a5) if r9 < 0x78 goto pc+8",
+    "33033": "33033: (7b) *(u64 *)(r4 +0) = r5",
+    "33034": "33034: (18) r3 = 0xffff0000c24f5530",
+    "33036": "33036: (0f) r3 += r2",
+    "33037": "33037: (73) *(u8 *)(r3 +0) = r1",
+    "33038": "33038: (05) goto pc-367",
+    "33039": "33039: (bf) r1 = r10",
+    "33040": "33040: (07) r1 += -8",
+    "33041": "33041: (bf) r2 = r3",
+    "33042": "33042: (b7) r3 = 0",
+    "33043": "33043: (b4) w4 = 4",
+    "33044": "33044: (b7) r5 = 0",
+    "33045": "33045: (85) call pc+327"
+  },
+  "source_map": [
+    {
+      "B": 33006,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33007,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33008,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33009,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33010,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33011,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33012,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33013,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33014,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33024,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33033,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 33037,
+      "line": 45298,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3aa8: strb w8, [x10, w9, uxtw] */"
+    },
+    {
+      "B": 32888,
+      "line": 45238,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3a94: strh w10, [x11, w9, uxtw] */"
+    },
+    {
+      "B": 32889,
+      "line": 45238,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3a94: strh w10, [x11, w9, uxtw] */"
+    },
+    {
+      "B": 32890,
+      "line": 45238,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3a94: strh w10, [x11, w9, uxtw] */"
+    },
+    {
+      "B": 28382,
+      "line": 33355,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2aa0: ldr x11, [x11, #8] */"
+    }
+  ],
+  "raw_histogram": "/workspaces/kprog-raw/agenerr42/histogram.json",
+  "raw_mapping_script": "/workspaces/kprog-raw/agenerr42/map_b.py",
+  "raw_distribution_script": "/workspaces/kprog-raw/agenerr43/distribution.py"
+}
