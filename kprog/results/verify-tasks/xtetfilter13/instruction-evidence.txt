@@ -1,0 +1,18 @@
+60743: (05) goto pc+103
+60847: (65) if r3 s> 0x19 goto pc+52          ; R3=9
+60848: (15) if r3 == 0x17 goto pc-195         ; R3=9
+60849: (15) if r3 == 0x18 goto pc+24          ; R3=9
+60850: (15) if r3 == 0x19 goto pc+1   ; R3=9
+60851: (05) goto pc-301
+60551: (bf) r3 = r1                   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=64) R3=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=64)
+60552: (0f) r3 += r2                  ; R2=8 R3=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=72)
+60553: (73) *(u8 *)(r3 +0) = r0       ; R0=0 R3=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=72)
+60554: (07) r2 += 1                   ; R2=9
+60555: (ad) if r2 < r6 goto pc+23     ; R2=9 R6=16
+60579: (bf) r3 = r2                   ; R2=9 R3=9
+60580: (07) r3 += 64
+BPF program is too large. Processed 16777217 insn
+verification time 26960872 usec
+stack depth 504
+processed 16777217 insns (limit 16777216) max_states_per_insn 39 total_states 545566 peak_states 2240 mark_read 0
+
