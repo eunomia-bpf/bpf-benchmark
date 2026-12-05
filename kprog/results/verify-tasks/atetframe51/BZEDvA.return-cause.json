@@ -1,0 +1,100 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "26cf83dd0758f61202e4756642ea159eb3878826",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B": "/workspaces/kprog-raw/atetframe48/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "B_sha256": "61e99c20995bd699252bf69194a907e0c16b77258b530ac57ff2c590175bc346",
+  "retained_verdict": "refused",
+  "log": "/workspaces/kprog-raw/atetframe48/results/atetframe48-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+  "new_generations": 0,
+  "new_loads": 0,
+  "return_tag": 10,
+  "tag_word_frame_offset": -160,
+  "tag_bits": [
+    40,
+    43
+  ],
+  "first_tag_loss": 554519,
+  "tag_loss_source": {
+    "B": 554291,
+    "line": 3673,
+    "column": 2,
+    "statement": "ARM64_SIM_BPF_CALL_bpf_tail_call();",
+    "native_label": "/* 0x444: bl 0 <bpf_tail_call> */"
+  },
+  "predicate_map_offset": 2880,
+  "last_predicate_store": "524235: (63) *(u32 *)(r0 +2880) = r1          ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=11272) R1=0",
+  "predicate_reload": "554513: (61) r1 = *(u32 *)(r1 +2880)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+  "tag_clear_trace": [
+    "554506: (7b) *(u64 *)(r10 -160) = r2          ; R2=0xbbbbba0000000000 R10=fp0 fp-160=0xbbbbba0000000000",
+    "554507: (18) r1 = 0xffff0000c3624130          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=11272)",
+    "554509: (61) r1 = *(u32 *)(r1 +2552)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "554510: (56) if w1 != 0x0 goto pc+1121        ; R1=0",
+    "554511: (18) r1 = 0xffff0000c3624130          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=11272)",
+    "554513: (61) r1 = *(u32 *)(r1 +2880)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "554514: (16) if w1 == 0x0 goto pc+1126        ; R1=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "554515: (18) r1 = 0xfffff0ffffffffff          ; R1=0xfffff0ffffffffff",
+    "554517: (79) r2 = *(u64 *)(r10 -160)          ; R2=0xbbbbba0000000000 R10=fp0 fp-160=0xbbbbba0000000000",
+    "554518: (5f) r2 &= r1                 ; R1=0xfffff0ffffffffff R2=0xbbbbb00000000000",
+    "554519: (7b) *(u64 *)(r10 -160) = r2          ; R2=0xbbbbb00000000000 R10=fp0 fp-160=0xbbbbb00000000000"
+  ],
+  "predicate_component": {
+    "slot": 474,
+    "component": 192706,
+    "scalar": true,
+    "context_tag": false,
+    "sp_alignment": false,
+    "width": 4,
+    "storage": 992,
+    "stores": 239,
+    "reads": 2,
+    "first": 47712,
+    "last": 63505,
+    "evidence": [
+      {
+        "block": 2379,
+        "line": 47712,
+        "slot": 474,
+        "instruction": "STW32 killed $w3, %stack.474, 0"
+      },
+      {
+        "block": 2380,
+        "line": 47773,
+        "slot": 474,
+        "instruction": "STW32 killed $w1, %stack.474, 0"
+      }
+    ]
+  },
+  "predicate_mir_reads": [
+    {
+      "line": 63497,
+      "instructions": [
+        "    STD killed $r2, %stack.18, 8, debug-location !387428 :: (volatile store (s64) into %ir.sunkaddr209911, !tbaa !385430)",
+        "    $w1 = LDW32 %stack.992, 0, debug-location !387429",
+        "    JNE_ri_32 killed $w1, 0, %bb.2733, debug-location !387429",
+        "    JMP %bb.2734, debug-location !387429",
+        "  "
+      ]
+    },
+    {
+      "line": 63505,
+      "instructions": [
+        "  ",
+        "    $w1 = LDW32 %stack.992, 0, debug-location !387429",
+        "    JEQ_ri_32 killed $w1, 0, %bb.2734, debug-location !387429",
+        "    JMP %bb.2733, debug-location !387429",
+        "  "
+      ]
+    }
+  ],
+  "return_dispatch": {
+    "B": 553674,
+    "line": 3205,
+    "column": 2,
+    "statement": "ARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_3d0);",
+    "native_label": "/* 0x3d0: ret */"
+  },
+  "first_refusal": 553676,
+  "render_sha256": "fae3681e0e9e5dff8ea1973933b5b77d81493cdc8eac3e4320841fac8edeb467",
+  "cause": "The mapped release predicate reload has the full u32 interval; its nonzero branch clears saved-return tag bits before X30 restore. The preceding retained trace stores zero to that mapped predicate. The current physical spill dependency analysis tracks data dependencies and selected tests, but has no control-dependency edge from this predicate to the tag-word store."
+}
