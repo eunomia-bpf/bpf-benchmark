@@ -1,0 +1,73 @@
+{
+  "request": "post-g3rXmG",
+  "source_commit": "3b159e0cf174cee45c858fe7694b3513203afb64",
+  "B": 94452,
+  "processed": 16777217,
+  "status": "refused",
+  "frames": {
+    "frames": [
+      {
+        "name": "trusted_x86_x86_sim_xdp",
+        "section": "kprobe/trusted",
+        "frame": 481,
+        "rounded": 512,
+        "calls": 42
+      }
+    ],
+    "rounded_chain": 512
+  },
+  "bsame": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+  "vindex_add": "{\"B_digest\":\"7ea2e2d8e5c24260fdb7ab21b51c984acf42483362607072659382b174e3e2a5\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tracee\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"TRACE_EVENT_FL_TRACEPOINT\\\":\\\"10000000\\\",\\\"TRACE_EVENT_FL_TRACEPOINT_BIT\\\":\\\"04000000\\\",\\\"type_size_table\\\":\\\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\\\"},\\\"inner_shapes\\\":{\\\"binary_filter_version\\\":{\\\"key_size\\\":260,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"cgroup_id_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"comm_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"events_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":794,\\\"value_size\\\":64},\\\"mnt_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"pid_ns_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"process_tree_map_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"value_size\\\":16},\\\"uid_filter_version\\\":{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16},\\\"uts_ns_filter_version\\\":{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":256,\\\"value_size\\\":16}},\\\"maps\\\":[{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"binary_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"bufs\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"cgroup_id_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"comm_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":272},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":10240,\\\"name\\\":\\\"containers_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":1},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"event_data_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32536},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"events_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"mnt_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"pid_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":30720,\\\"name\\\":\\\"proc_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"process_tree_map_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":15,\\\"name\\\":\\\"prog_array\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"scratch_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"sys_32_to_64_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":10240,\\\"name\\\":\\\"task_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":200},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uid_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":1024,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"use_security_bprm_creds_for_exec\\\",\\\"value_offset\\\":17,\\\"value_size\\\":19},{\\\"key_size\\\":2,\\\"map_flags\\\":0,\\\"map_type\\\":13,\\\"max_entries\\\":64,\\\"name\\\":\\\"uts_ns_filter_version\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"ab5c65370f425f4c7d604bd29d2eb2ee0097dd63427d39f8f02a4887d66376f0\",\"key\":\"16e74b2bd04000973fd0d395c5401091511319e827904bc7f7f39d2274630879\",\"log\":\"/workspaces/kprog-raw/xlimit23/induction-layout-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\",\"object\":\"/workspaces/kprog-raw/xlimit23/induction-layout-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit23\",\"time\":\"2026-12-05T12:36:47.894674+00:00\",\"verdict\":\"refused\"}\n",
+  "mapping": [
+    {
+      "B": 94448,
+      "file": "/var/tmp/kprog-tmp/xlimit23/induction-layout-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-6cd1d7e618b7a33d32357615b7b297567c3d9de72989cea41a14718e87009d2f-o_r67xc0/generated/trusted_x86.bpf.c",
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+      "line": 9566
+    },
+    {
+      "B": 94449,
+      "file": "/var/tmp/kprog-tmp/xlimit23/induction-layout-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-6cd1d7e618b7a33d32357615b7b297567c3d9de72989cea41a14718e87009d2f-o_r67xc0/generated/trusted_x86.bpf.c",
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+      "line": 9566
+    },
+    {
+      "B": 94450,
+      "file": "/var/tmp/kprog-tmp/xlimit23/induction-layout-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-6cd1d7e618b7a33d32357615b7b297567c3d9de72989cea41a14718e87009d2f-o_r67xc0/generated/trusted_x86.bpf.c",
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+      "line": 9566
+    },
+    {
+      "B": 94451,
+      "file": "/var/tmp/kprog-tmp/xlimit23/induction-layout-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-6cd1d7e618b7a33d32357615b7b297567c3d9de72989cea41a14718e87009d2f-o_r67xc0/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+      "line": 9580
+    },
+    {
+      "B": 94452,
+      "file": "/var/tmp/kprog-tmp/xlimit23/induction-layout-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-6cd1d7e618b7a33d32357615b7b297567c3d9de72989cea41a14718e87009d2f-o_r67xc0/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+      "line": 9580
+    }
+  ],
+  "context": [
+    "94364: (bf) r1 = r7                   ; R1=scalar(id=618794,smin=umin=smin32=umin32=0x62300,smax=umax=smax32=umax32=0x623ff,var_off=(0x62300; 0xff)) R7=scalar(id=618794,smin=umin=smin32=umin32=0x62300,smax=umax=smax32=umax32=0x623ff,var_off=(0x62300; 0xff))",
+    "94365: (77) r1 >>= 8                  ; R1=1571",
+    "94366: (57) r7 &= 255                 ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "94367: (bc) w2 = w7                   ; R2=scalar(id=618795,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=scalar(id=618795,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "94368: (bc) w2 = w2                   ; R2=scalar(id=618795,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "94369: (b4) w2 = 0                    ; R2=0",
+    "94370: (63) *(u32 *)(r10 -200) = r2   ; R2=0 R10=fp0 fp-200=mmmm0",
+    "94371: (7b) *(u64 *)(r10 -192) = r1   ; R1=1571 R10=fp0 fp-192=1571",
+    "94372: (15) if r7 == 0x0 goto pc+4    ; R7=scalar(id=618795,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "94373: (7b) *(u64 *)(r10 -192) = r1   ; R1=1571 R10=fp0 fp-192=1571",
+    "94374: (b4) w1 = 0                    ; R1=0",
+    "94375: (63) *(u32 *)(r10 -200) = r1   ; R1=0 R10=fp0 fp-200=mmmm0",
+    "94376: (b4) w2 = 1                    ; R2=1",
+    "94377: (56) if w2 != 0x0 goto pc+73   ; R2=1",
+    "94451: (79) r1 = *(u64 *)(r10 -376)   ; R1=1571 R10=fp0 fp-376=1571",
+    "94452: (79) r2 = *(u64 *)(r10 -312)",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 32131225 usec"
+  ]
+}
