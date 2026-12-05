@@ -1,0 +1,1571 @@
+{
+  "agenerr5-post-BYpc61": {
+    "log": "/workspaces/kprog-raw/agenerr5/results/agenerr5-000/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61.log.gz",
+    "source_commit": "ab14214928033927d6d30247ce49777f8f045aa1",
+    "B": "/workspaces/kprog-raw/agenerr5/candidate/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o",
+    "lines": 2249,
+    "uncompressed_bytes": 196460,
+    "printed_instructions": 2232,
+    "unique_printed_indices": 2232,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c23dbb30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "5273: (b7) r7 = 0                     ; R7=0 refs=173",
+      "5274: (15) if r1 == 0x0 goto pc-40    ; R1=map_value(map=file_write_path,ks=4,vs=64,smin=smin32=0,smax=umax=smax32=umax32=62,var_off=(0x0; 0x3e)) refs=173",
+      "5275: (71) r7 = *(u8 *)(r1 +2)",
+      "invalid access to map value, value_size=64 off=64 size=1",
+      "R1 max value is outside of the allowed memory range",
+      "verification time 913365 usec",
+      "stack depth 368+0",
+      "processed 533175 insns (limit 16777216) max_states_per_insn 81 total_states 43604 peak_states 7011 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=692424",
+      "refused: service simulator verification failed before native compilation: Permission denied",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c23dbb30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr5-post-JKA8lH": {
+    "log": "/workspaces/kprog-raw/agenerr5/results/agenerr5-000/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH.log.gz",
+    "source_commit": "ab14214928033927d6d30247ce49777f8f045aa1",
+    "B": "/workspaces/kprog-raw/agenerr5/candidate/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.bpf.o",
+    "lines": 2249,
+    "uncompressed_bytes": 196460,
+    "printed_instructions": 2232,
+    "unique_printed_indices": 2232,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c23db530       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "5273: (b7) r7 = 0                     ; R7=0 refs=173",
+      "5274: (15) if r1 == 0x0 goto pc-40    ; R1=map_value(map=file_write_path,ks=4,vs=64,smin=smin32=0,smax=umax=smax32=umax32=62,var_off=(0x0; 0x3e)) refs=173",
+      "5275: (71) r7 = *(u8 *)(r1 +2)",
+      "invalid access to map value, value_size=64 off=64 size=1",
+      "R1 max value is outside of the allowed memory range",
+      "verification time 879983 usec",
+      "stack depth 368+0",
+      "processed 533175 insns (limit 16777216) max_states_per_insn 81 total_states 43604 peak_states 7011 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=692424",
+      "refused: service simulator verification failed before native compilation: Permission denied",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c23db530       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr5-post-xKDiTz": {
+    "log": "/workspaces/kprog-raw/agenerr5/results/agenerr5-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "source_commit": "ab14214928033927d6d30247ce49777f8f045aa1",
+    "B": "/workspaces/kprog-raw/agenerr5/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+    "lines": 3256,
+    "uncompressed_bytes": 259196,
+    "printed_instructions": 3239,
+    "unique_printed_indices": 3239,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c282ed30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "8529: (b7) r8 = 0                     ; R8=0 refs=162",
+      "8530: (15) if r1 == 0x0 goto pc-41    ; R1=map_value(map=file_write_path,ks=4,vs=64,smin=smin32=0,smax=umax=smax32=umax32=62,var_off=(0x0; 0x3e)) refs=162",
+      "8531: (71) r8 = *(u8 *)(r1 +2)",
+      "invalid access to map value, value_size=64 off=64 size=1",
+      "R1 max value is outside of the allowed memory range",
+      "verification time 954592 usec",
+      "stack depth 392+0",
+      "processed 600344 insns (limit 16777216) max_states_per_insn 79 total_states 48525 peak_states 8202 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 37587)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=758129",
+      "refused: service simulator verification failed before native compilation: Permission denied",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c282ed30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr6-post-BYpc61": {
+    "log": "/workspaces/kprog-raw/agenerr6/results/agenerr6-000/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61.log.gz",
+    "source_commit": "179dd10f286786e49f8206ff841db325bd5a93dd",
+    "B": "/workspaces/kprog-raw/agenerr6/candidate/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o",
+    "lines": 2980,
+    "uncompressed_bytes": 254828,
+    "printed_instructions": 2964,
+    "unique_printed_indices": 2964,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c2431330       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "8114: (16) if w1 == 0x0 goto pc+29    ; R1=0",
+      "8144: (79) r1 = *(u64 *)(r10 -288)    ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-288=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8145: (a5) if r1 < 0x1000 goto pc-24          ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8146: (18) r1 = 0xffff0000c2431330",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 28423833 usec",
+      "stack depth 384+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 163 total_states 1296453 peak_states 16101 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=883079",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c2431330       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr6-post-JKA8lH": {
+    "log": "/workspaces/kprog-raw/agenerr6/results/agenerr6-000/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH.log.gz",
+    "source_commit": "179dd10f286786e49f8206ff841db325bd5a93dd",
+    "B": "/workspaces/kprog-raw/agenerr6/candidate/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.bpf.o",
+    "lines": 2980,
+    "uncompressed_bytes": 254828,
+    "printed_instructions": 2964,
+    "unique_printed_indices": 2964,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c2431d30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "8114: (16) if w1 == 0x0 goto pc+29    ; R1=0",
+      "8144: (79) r1 = *(u64 *)(r10 -288)    ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-288=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8145: (a5) if r1 < 0x1000 goto pc-24          ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8146: (18) r1 = 0xffff0000c2431d30",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 29561711 usec",
+      "stack depth 384+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 163 total_states 1296453 peak_states 16101 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=883079",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c2431d30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr6-post-xKDiTz": {
+    "log": "/workspaces/kprog-raw/agenerr6/results/agenerr6-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "source_commit": "179dd10f286786e49f8206ff841db325bd5a93dd",
+    "B": "/workspaces/kprog-raw/agenerr6/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+    "lines": 7503,
+    "uncompressed_bytes": 619392,
+    "printed_instructions": 7471,
+    "unique_printed_indices": 7387,
+    "from_lines": 0,
+    "top": {
+      "28268": {
+        "printed": 16,
+        "samples": [
+          "28268: (bf) r2 = r1                   ; R1=0 R2=0",
+          "28268: (bf) r2 = r1                   ; R1=1 R2=1",
+          "28268: (bf) r2 = r1                   ; R1=2 R2=2",
+          "28268: (bf) r2 = r1                   ; R1=3 R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28269": {
+        "printed": 16,
+        "samples": [
+          "28269: (57) r2 &= 7                   ; R2=0",
+          "28269: (57) r2 &= 7                   ; R2=1",
+          "28269: (57) r2 &= 7                   ; R2=2",
+          "28269: (57) r2 &= 7                   ; R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28270": {
+        "printed": 16,
+        "samples": [
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=0",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=1",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=2",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28265": {
+        "printed": 16,
+        "samples": [
+          "28265: (07) r1 += 1                   ; R1=1",
+          "28265: (07) r1 += 1                   ; R1=2",
+          "28265: (07) r1 += 1                   ; R1=3",
+          "28265: (07) r1 += 1                   ; R1=4"
+        ],
+        "incoming_edges": []
+      },
+      "28266": {
+        "printed": 16,
+        "samples": [
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=1",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=2",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=3",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=4"
+        ],
+        "incoming_edges": []
+      },
+      "28271": {
+        "printed": 2,
+        "samples": [
+          "28271: (bf) r2 = r1                   ; R1=0 R2=0",
+          "28271: (bf) r2 = r1                   ; R1=8 R2=8"
+        ],
+        "incoming_edges": []
+      },
+      "28272": {
+        "printed": 2,
+        "samples": [
+          "28272: (77) r2 >>= 1                  ; R2=0",
+          "28272: (77) r2 >>= 1                  ; R2=4"
+        ],
+        "incoming_edges": []
+      },
+      "28273": {
+        "printed": 2,
+        "samples": [
+          "28273: (b7) r3 = 3840                 ; R3=3840",
+          "28273: (b7) r3 = 3840                 ; R3=3840"
+        ],
+        "incoming_edges": []
+      },
+      "28274": {
+        "printed": 2,
+        "samples": [
+          "28274: (6f) r3 <<= r2                 ; R2=0 R3=3840",
+          "28274: (6f) r3 <<= r2                 ; R2=4 R3=0xf000"
+        ],
+        "incoming_edges": []
+      },
+      "28275": {
+        "printed": 2,
+        "samples": [
+          "28275: (a7) r3 ^= -1                  ; R3=-3841",
+          "28275: (a7) r3 ^= -1                  ; R3=0xffffffffffff0fff"
+        ],
+        "incoming_edges": []
+      },
+      "28276": {
+        "printed": 2,
+        "samples": [
+          "28276: (79) r2 = *(u64 *)(r10 -16)    ; R2=0xbbbbbbbbbabbbbbb R10=fp0 fp-16=0xbbbbbbbbbabbbbbb",
+          "28276: (79) r2 = *(u64 *)(r10 -16)    ; R2=0xbbbbbbbbbabbb0bb R10=fp0 fp-16=0xbbbbbbbbbabbb0bb"
+        ],
+        "incoming_edges": []
+      },
+      "28277": {
+        "printed": 2,
+        "samples": [
+          "28277: (5f) r2 &= r3                  ; R2=0xbbbbbbbbbabbb0bb R3=-3841",
+          "28277: (5f) r2 &= r3                  ; R2=0xbbbbbbbbbabb00bb R3=0xffffffffffff0fff"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "20373: (b4) w1 = 0                    ; R1=0",
+      "20374: (63) *(u32 *)(r10 -352) = r1   ; R1=0 R10=fp0 fp-352=mmmm0",
+      "20375: (18) r1 = 0xffff0000c177e130   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "20377: (79) r1 = *(u64 *)(r1 +0)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 28050190 usec",
+      "stack depth 392+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 128 total_states 1331568 peak_states 15364 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 37587)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=1130003",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c177e130       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr7-post-BYpc61": {
+    "log": "/workspaces/kprog-raw/agenerr6/results/agenerr6-000/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61.log.gz",
+    "source_commit": "54f37e0100d15405d8c28c47d95ae2f91b8d5c08",
+    "B": "/workspaces/kprog-raw/agenerr6/candidate/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o",
+    "lines": 2980,
+    "uncompressed_bytes": 254828,
+    "printed_instructions": 2964,
+    "unique_printed_indices": 2964,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c2431330       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "8114: (16) if w1 == 0x0 goto pc+29    ; R1=0",
+      "8144: (79) r1 = *(u64 *)(r10 -288)    ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-288=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8145: (a5) if r1 < 0x1000 goto pc-24          ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8146: (18) r1 = 0xffff0000c2431330",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 28423833 usec",
+      "stack depth 384+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 163 total_states 1296453 peak_states 16101 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=883079",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c2431330       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ],
+    "reused_log": true
+  },
+  "agenerr7-post-JKA8lH": {
+    "log": "/workspaces/kprog-raw/agenerr6/results/agenerr6-000/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH.log.gz",
+    "source_commit": "54f37e0100d15405d8c28c47d95ae2f91b8d5c08",
+    "B": "/workspaces/kprog-raw/agenerr6/candidate/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.bpf.o",
+    "lines": 2980,
+    "uncompressed_bytes": 254828,
+    "printed_instructions": 2964,
+    "unique_printed_indices": 2964,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c2431d30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "8114: (16) if w1 == 0x0 goto pc+29    ; R1=0",
+      "8144: (79) r1 = *(u64 *)(r10 -288)    ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-288=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8145: (a5) if r1 < 0x1000 goto pc-24          ; R1=scalar(id=1412106,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8146: (18) r1 = 0xffff0000c2431d30",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 29561711 usec",
+      "stack depth 384+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 163 total_states 1296453 peak_states 16101 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=883079",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c2431d30       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ],
+    "reused_log": true
+  },
+  "agenerr7-post-xKDiTz": {
+    "log": "/workspaces/kprog-raw/agenerr6/results/agenerr6-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "source_commit": "54f37e0100d15405d8c28c47d95ae2f91b8d5c08",
+    "B": "/workspaces/kprog-raw/agenerr6/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+    "lines": 7503,
+    "uncompressed_bytes": 619392,
+    "printed_instructions": 7471,
+    "unique_printed_indices": 7387,
+    "from_lines": 0,
+    "top": {
+      "28268": {
+        "printed": 16,
+        "samples": [
+          "28268: (bf) r2 = r1                   ; R1=0 R2=0",
+          "28268: (bf) r2 = r1                   ; R1=1 R2=1",
+          "28268: (bf) r2 = r1                   ; R1=2 R2=2",
+          "28268: (bf) r2 = r1                   ; R1=3 R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28269": {
+        "printed": 16,
+        "samples": [
+          "28269: (57) r2 &= 7                   ; R2=0",
+          "28269: (57) r2 &= 7                   ; R2=1",
+          "28269: (57) r2 &= 7                   ; R2=2",
+          "28269: (57) r2 &= 7                   ; R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28270": {
+        "printed": 16,
+        "samples": [
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=0",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=1",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=2",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28265": {
+        "printed": 16,
+        "samples": [
+          "28265: (07) r1 += 1                   ; R1=1",
+          "28265: (07) r1 += 1                   ; R1=2",
+          "28265: (07) r1 += 1                   ; R1=3",
+          "28265: (07) r1 += 1                   ; R1=4"
+        ],
+        "incoming_edges": []
+      },
+      "28266": {
+        "printed": 16,
+        "samples": [
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=1",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=2",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=3",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=4"
+        ],
+        "incoming_edges": []
+      },
+      "28271": {
+        "printed": 2,
+        "samples": [
+          "28271: (bf) r2 = r1                   ; R1=0 R2=0",
+          "28271: (bf) r2 = r1                   ; R1=8 R2=8"
+        ],
+        "incoming_edges": []
+      },
+      "28272": {
+        "printed": 2,
+        "samples": [
+          "28272: (77) r2 >>= 1                  ; R2=0",
+          "28272: (77) r2 >>= 1                  ; R2=4"
+        ],
+        "incoming_edges": []
+      },
+      "28273": {
+        "printed": 2,
+        "samples": [
+          "28273: (b7) r3 = 3840                 ; R3=3840",
+          "28273: (b7) r3 = 3840                 ; R3=3840"
+        ],
+        "incoming_edges": []
+      },
+      "28274": {
+        "printed": 2,
+        "samples": [
+          "28274: (6f) r3 <<= r2                 ; R2=0 R3=3840",
+          "28274: (6f) r3 <<= r2                 ; R2=4 R3=0xf000"
+        ],
+        "incoming_edges": []
+      },
+      "28275": {
+        "printed": 2,
+        "samples": [
+          "28275: (a7) r3 ^= -1                  ; R3=-3841",
+          "28275: (a7) r3 ^= -1                  ; R3=0xffffffffffff0fff"
+        ],
+        "incoming_edges": []
+      },
+      "28276": {
+        "printed": 2,
+        "samples": [
+          "28276: (79) r2 = *(u64 *)(r10 -16)    ; R2=0xbbbbbbbbbabbbbbb R10=fp0 fp-16=0xbbbbbbbbbabbbbbb",
+          "28276: (79) r2 = *(u64 *)(r10 -16)    ; R2=0xbbbbbbbbbabbb0bb R10=fp0 fp-16=0xbbbbbbbbbabbb0bb"
+        ],
+        "incoming_edges": []
+      },
+      "28277": {
+        "printed": 2,
+        "samples": [
+          "28277: (5f) r2 &= r3                  ; R2=0xbbbbbbbbbabbb0bb R3=-3841",
+          "28277: (5f) r2 &= r3                  ; R2=0xbbbbbbbbbabb00bb R3=0xffffffffffff0fff"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "20373: (b4) w1 = 0                    ; R1=0",
+      "20374: (63) *(u32 *)(r10 -352) = r1   ; R1=0 R10=fp0 fp-352=mmmm0",
+      "20375: (18) r1 = 0xffff0000c177e130   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "20377: (79) r1 = *(u64 *)(r1 +0)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 28050190 usec",
+      "stack depth 392+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 128 total_states 1331568 peak_states 15364 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 37587)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=1130003",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c177e130       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ],
+    "reused_log": true
+  },
+  "agenerr8-post-BYpc61": {
+    "log": "/workspaces/kprog-raw/agenerr8/results/agenerr8-000/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61.log.gz",
+    "source_commit": "69d855a9171d6f5612ab0d03e920f6c6d92c3a85",
+    "B": "/workspaces/kprog-raw/agenerr8/candidate/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o",
+    "lines": 2980,
+    "uncompressed_bytes": 254828,
+    "printed_instructions": 2964,
+    "unique_printed_indices": 2964,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c1fe0730       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "8114: (16) if w1 == 0x0 goto pc+29    ; R1=0",
+      "8144: (79) r1 = *(u64 *)(r10 -288)    ; R1=scalar(id=1411547,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-288=scalar(id=1411547,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8145: (a5) if r1 < 0x1000 goto pc-24          ; R1=scalar(id=1411547,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8146: (18) r1 = 0xffff0000c1fe0730",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 28446950 usec",
+      "stack depth 384+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 163 total_states 1296453 peak_states 16101 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=883079",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c1fe0730       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr8-post-JKA8lH": {
+    "log": "/workspaces/kprog-raw/agenerr8/results/agenerr8-000/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH.log.gz",
+    "source_commit": "69d855a9171d6f5612ab0d03e920f6c6d92c3a85",
+    "B": "/workspaces/kprog-raw/agenerr8/candidate/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.bpf.o",
+    "lines": 2980,
+    "uncompressed_bytes": 254828,
+    "printed_instructions": 2964,
+    "unique_printed_indices": 2964,
+    "from_lines": 0,
+    "top": {
+      "0": {
+        "printed": 1,
+        "samples": [
+          "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()"
+        ],
+        "incoming_edges": []
+      },
+      "1": {
+        "printed": 1,
+        "samples": [
+          "1: (18) r8 = 0xffff0000c1ee6530       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "3": {
+        "printed": 1,
+        "samples": [
+          "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "4": {
+        "printed": 1,
+        "samples": [
+          "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+        ],
+        "incoming_edges": []
+      },
+      "5": {
+        "printed": 1,
+        "samples": [
+          "5: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "6": {
+        "printed": 1,
+        "samples": [
+          "6: (7b) *(u64 *)(r10 -200) = r1       ; R1=scalar(id=2) R10=fp0 fp-200=scalar(id=2)"
+        ],
+        "incoming_edges": []
+      },
+      "7": {
+        "printed": 1,
+        "samples": [
+          "7: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "8": {
+        "printed": 1,
+        "samples": [
+          "8: (7b) *(u64 *)(r10 -208) = r1       ; R1=scalar(id=3) R10=fp0 fp-208=scalar(id=3)"
+        ],
+        "incoming_edges": []
+      },
+      "9": {
+        "printed": 1,
+        "samples": [
+          "9: (79) r4 = *(u64 *)(r8 +0)          ; R4=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "10": {
+        "printed": 1,
+        "samples": [
+          "10: (79) r5 = *(u64 *)(r8 +0)         ; R5=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "11": {
+        "printed": 1,
+        "samples": [
+          "11: (79) r0 = *(u64 *)(r8 +0)         ; R0=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      },
+      "12": {
+        "printed": 1,
+        "samples": [
+          "12: (79) r6 = *(u64 *)(r8 +0)         ; R6=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "8114: (16) if w1 == 0x0 goto pc+29    ; R1=0",
+      "8144: (79) r1 = *(u64 *)(r10 -288)    ; R1=scalar(id=1411547,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-288=scalar(id=1411547,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8145: (a5) if r1 < 0x1000 goto pc-24          ; R1=scalar(id=1411547,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "8146: (18) r1 = 0xffff0000c1ee6530",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 29578136 usec",
+      "stack depth 384+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 163 total_states 1296453 peak_states 16101 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 30640)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=883079",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c1ee6530       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  },
+  "agenerr8-post-xKDiTz": {
+    "log": "/workspaces/kprog-raw/agenerr8/results/agenerr8-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "source_commit": "69d855a9171d6f5612ab0d03e920f6c6d92c3a85",
+    "B": "/workspaces/kprog-raw/agenerr8/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+    "lines": 7503,
+    "uncompressed_bytes": 619392,
+    "printed_instructions": 7471,
+    "unique_printed_indices": 7387,
+    "from_lines": 0,
+    "top": {
+      "28268": {
+        "printed": 16,
+        "samples": [
+          "28268: (bf) r2 = r1                   ; R1=0 R2=0",
+          "28268: (bf) r2 = r1                   ; R1=1 R2=1",
+          "28268: (bf) r2 = r1                   ; R1=2 R2=2",
+          "28268: (bf) r2 = r1                   ; R1=3 R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28269": {
+        "printed": 16,
+        "samples": [
+          "28269: (57) r2 &= 7                   ; R2=0",
+          "28269: (57) r2 &= 7                   ; R2=1",
+          "28269: (57) r2 &= 7                   ; R2=2",
+          "28269: (57) r2 &= 7                   ; R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28270": {
+        "printed": 16,
+        "samples": [
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=0",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=1",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=2",
+          "28270: (55) if r2 != 0x0 goto pc-6    ; R2=3"
+        ],
+        "incoming_edges": []
+      },
+      "28265": {
+        "printed": 16,
+        "samples": [
+          "28265: (07) r1 += 1                   ; R1=1",
+          "28265: (07) r1 += 1                   ; R1=2",
+          "28265: (07) r1 += 1                   ; R1=3",
+          "28265: (07) r1 += 1                   ; R1=4"
+        ],
+        "incoming_edges": []
+      },
+      "28266": {
+        "printed": 16,
+        "samples": [
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=1",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=2",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=3",
+          "28266: (55) if r1 != 0x10 goto pc+1   ; R1=4"
+        ],
+        "incoming_edges": []
+      },
+      "28271": {
+        "printed": 2,
+        "samples": [
+          "28271: (bf) r2 = r1                   ; R1=0 R2=0",
+          "28271: (bf) r2 = r1                   ; R1=8 R2=8"
+        ],
+        "incoming_edges": []
+      },
+      "28272": {
+        "printed": 2,
+        "samples": [
+          "28272: (77) r2 >>= 1                  ; R2=0",
+          "28272: (77) r2 >>= 1                  ; R2=4"
+        ],
+        "incoming_edges": []
+      },
+      "28273": {
+        "printed": 2,
+        "samples": [
+          "28273: (b7) r3 = 3840                 ; R3=3840",
+          "28273: (b7) r3 = 3840                 ; R3=3840"
+        ],
+        "incoming_edges": []
+      },
+      "28274": {
+        "printed": 2,
+        "samples": [
+          "28274: (6f) r3 <<= r2                 ; R2=0 R3=3840",
+          "28274: (6f) r3 <<= r2                 ; R2=4 R3=0xf000"
+        ],
+        "incoming_edges": []
+      },
+      "28275": {
+        "printed": 2,
+        "samples": [
+          "28275: (a7) r3 ^= -1                  ; R3=-3841",
+          "28275: (a7) r3 ^= -1                  ; R3=0xffffffffffff0fff"
+        ],
+        "incoming_edges": []
+      },
+      "28276": {
+        "printed": 2,
+        "samples": [
+          "28276: (79) r2 = *(u64 *)(r10 -16)    ; R2=0xbbbbbbbbbabbbbbb R10=fp0 fp-16=0xbbbbbbbbbabbbbbb",
+          "28276: (79) r2 = *(u64 *)(r10 -16)    ; R2=0xbbbbbbbbbabbb0bb R10=fp0 fp-16=0xbbbbbbbbbabbb0bb"
+        ],
+        "incoming_edges": []
+      },
+      "28277": {
+        "printed": 2,
+        "samples": [
+          "28277: (5f) r2 &= r3                  ; R2=0xbbbbbbbbbabbb0bb R3=-3841",
+          "28277: (5f) r2 &= r3                  ; R2=0xbbbbbbbbbabb00bb R3=0xffffffffffff0fff"
+        ],
+        "incoming_edges": []
+      }
+    },
+    "top_edges": [],
+    "tail": [
+      "20373: (b4) w1 = 0                    ; R1=0",
+      "20374: (63) *(u32 *)(r10 -352) = r1   ; R1=0 R10=fp0 fp-352=mmmm0",
+      "20375: (18) r1 = 0xffff0000c1fd1330   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "20377: (79) r1 = *(u64 *)(r1 +0)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 28055386 usec",
+      "stack depth 392+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 128 total_states 1331568 peak_states 15364 mark_read 0",
+      ""
+    ],
+    "first": [
+      "--- stdout",
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 37587)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=1130003",
+      "refused: service simulator verification failed before native compilation: Argument list too long",
+      "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+      "0: R1=ctx() R10=fp0",
+      "0: (7b) *(u64 *)(r10 -232) = r1       ; R1=ctx() R10=fp0 fp-232=ctx()",
+      "1: (18) r8 = 0xffff0000c1fd1330       ; R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "3: (79) r1 = *(u64 *)(r8 +0)          ; R1=scalar() R8=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "4: (7b) *(u64 *)(r10 -192) = r1       ; R1=scalar(id=1) R10=fp0 fp-192=scalar(id=1)"
+    ]
+  }
+}
