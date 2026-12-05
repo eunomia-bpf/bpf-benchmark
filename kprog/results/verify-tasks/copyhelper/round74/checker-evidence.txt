@@ -1,0 +1,22 @@
+569265: (56) if w3 != 0x4 goto pc-1058        ; R3=6
+568208: (79) r1 = *(u64 *)(r10 -448)          ; R1=256 R10=fp0 fp-448=256
+568209: (bc) w6 = w1                  ; R1=256 R6=256
+568210: (04) w6 += 8                  ; R6=264
+568211: (bc) w6 = w6                  ; R6=264
+568212: (04) w1 += 16                 ; R1=272
+568213: (bc) w1 = w1                  ; R1=272
+568214: (18) r2 = 0xffff8de289b9d530          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296)
+568216: (07) r2 += 296                ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296)
+568217: (bf) r3 = r6                  ; R3=264 R6=264
+568218: (07) r3 += -264               ; R3=0
+568219: (0f) r2 += r3                 ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) R3=0
+568220: (bf) r3 = r6                  ; R3=264 R6=264
+568221: (57) r3 &= 3                  ; R3=0
+568222: (55) if r3 != 0x0 goto pc+2   ; R3=0
+568223: (61) r2 = *(u32 *)(r2 +0)
+invalid access to map value, value_size=296 off=296 size=4
+R2 min value is outside of the allowed memory range
+verification time 923707 usec
+stack depth 512
+processed 419033 insns (limit 16777216) max_states_per_insn 4 total_states 33042 peak_states 939 mark_read 0
+
