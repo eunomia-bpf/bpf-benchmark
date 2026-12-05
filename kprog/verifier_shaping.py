@@ -3550,7 +3550,7 @@ def append_x86_component_sub(lines, fact):
         f'		X86_SIM_L_WRITE_REG_WIDTH({lhs}, __result, X86_WIDTH_32);', '	}'])
 
 
-def x86_copy_iterator_bound(insns, index, back, *, isa, targets, bound_at):
+def x86_copy_iterator_bound(insns, index, back, *, isa, targets, bound_at, guards=None):
     """Pass 4: prove the native byte-copy count fits a numeric iterator."""
     limit = insns[index]
     base, extra, scale, displacement = isa.parse_mem_terms(limit.operands[1])
@@ -3570,7 +3570,11 @@ def x86_copy_iterator_bound(insns, index, back, *, isa, targets, bound_at):
                 isa.reg_info(insns[n - 1].operands[0]) == (base, 32, 0) and
                 not insns[n - 1].addr <= isa.branch_target(i.operands[0]) < back.end_addr):
             bound = bound_at(index, base)
-            return max(0, bound - 1) if bound is not None and bound < 1 << 23 else None
+            if bound is None or bound >= 1 << 23:
+                return None
+            if guards is not None:
+                guards[i.addr] = (base, isa.branch_target(i.operands[0]))
+            return max(0, bound - 1)
         if base in dict(i.effects.writes) or i.addr in targets:
             return None
     return None
@@ -3673,7 +3677,14 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
                                 f'X86_SIM_L_READ_REG({bound[0]})) goto x86_l_{target:x};')
         # The existing mask and nonzero branch prove a finite signed count.
         # Other native loops retain their existing scalar loop representation.
-        iterator_bound = x86_copy_iterator_bound(insns, index, back, isa=isa, targets=targets, bound_at=bound_at)
+        iterator_guards = {}
+        iterator_bound = x86_copy_iterator_bound(insns, index, back, isa=isa, targets=targets, bound_at=bound_at, guards=iterator_guards)
+        # Read the same native low word at its existing nonzero branch.
+        # Keep the request identity visible to the following count subtraction;
+        # the preceding TEST still computes all native flags.
+        for address, (request, zero_target) in iterator_guards.items():
+            branches[address] = (f'	if ((__u32)X86_SIM_L_READ_REG({request}) == 0) '
+                                 f'goto x86_l_{zero_target:x};')
         copy_function = 'x86_sim_bpf_copy_scalar8' + ('_iter' if iterator_bound is not None else '')
         # Unswitch the existing type dispatch: these bases and tags are invariant.
         branches[init.addr] = '\n'.join([
