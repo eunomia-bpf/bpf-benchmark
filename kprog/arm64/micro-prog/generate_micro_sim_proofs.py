@@ -839,7 +839,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
             elif not (ranges.append_access_range(lines, index, fused) or
                     append_bounded_copy(lines, index, fused, isa=sys.modules[__name__],
                                         insns=insns, incoming=incoming,
-                                        headlen_incoming=headlen_incoming, all_addrs=all_addrs) or
+                                        headlen_incoming=headlen_incoming, all_addrs=all_addrs,
+                                        source_states=source_states) or
                     ranges.append_compare_range(lines, index, fused)):
                 calls.append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
                                   targets_by_addr.get(insn.addr),

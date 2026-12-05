@@ -1192,9 +1192,12 @@ class Arm64RangeProvenance:
                                 if not context} if not any(
                                     context for context, _ in (source_states or {})) else {}
 
-        self.nonstack_fill_bounds = {pc: state.maxima[2] for (context, pc), state in (source_states or {}).items()
-                                     if pc in self.nonstack_fills and state.maxima[2] is not None
-                                     and state.maxima[2] <= (1 << 23)}
+        self.nonstack_fill_bounds = {}
+        for pc in self.nonstack_fills:
+            bounds = [state.maxima[2] for (_, addr), state in (source_states or {}).items()
+                      if addr == pc]
+            if bounds and all(bound is not None and bound <= (1 << 23) for bound in bounds):
+                self.nonstack_fill_bounds[pc] = max(bounds)
 
     def stack_string_zero_tails(self, source_states):
         """Pass 2: propagate native terminating-zero facts into byte-copy values.
@@ -1996,6 +1999,25 @@ class Arm64RangeProvenance:
 
     def append_compare_range(self, lines, index, fused):
         insn = self.insns[index]
+        # Preserve the complete modulo-32 recurrence while giving each word
+        # write the same four-byte scalar representation at a loop join.
+        if (insn.mnemonic == 'sub' and len(insn.operands) == 3
+                and insn.operands[0] == insn.operands[1]
+                and insn.operands[0].startswith('w')
+                and insn.operands[2].startswith('w')
+                and any(i.mnemonic == 'cmp' and i.operands[0] == insn.operands[0]
+                        and i.operands[1].startswith('#') for i in self.insns)):
+            enc = self.isa.encode(insn, self.rodata_idents, self.reloc_idents)
+            lines.extend([
+                f'\t/* 0x{insn.addr:x}: exact recurrent word subtraction */', '\t{',
+                f'\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG({enc.dst}) - (__u32)ARM64_SIM_L_READ_REG({enc.src2});',
+                '\t\tvolatile __u8 __a64_word_bytes[4];',
+                *[f'\t\t__a64_word_bytes[{i}] = (__u8)(__a64_word >> {8*i});' for i in range(4)],
+                '\t\t__a64_word = ' + ' | '.join(f'((__u32)__a64_word_bytes[{i}] << {8*i})' for i in range(4)) + ';',
+                f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({enc.dst}, __a64_word, ARM64_WIDTH_32);',
+                '\t}',
+            ])
+            return True
         # A joined W comparison reads only the low word. Materialize that
         # scalar without a link to a particular incoming copy; keep the full
         # architectural register and all four native comparison flags intact.
@@ -2017,6 +2039,15 @@ class Arm64RangeProvenance:
                 f'		__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG({enc.dst});',
             ])
             if numeric:
+                state = self.nonstack_states.get(insn.addr)
+                reg = int(insn.operands[0][1:]) if insn.operands[0][1:].isdigit() else None
+                # A source-proven scalar W value is already zero extended.
+                # Write the selected equal value back so its next subtraction
+                # and this comparison share the iterator's representation.
+                canonical = (state is not None and reg is not None
+                             and state.aliases[reg] is False
+                             and state.maxima[reg] is not None
+                             and state.maxima[reg] <= 0xffffffff)
                 # Enumerate consumed capacity and derive the remaining value.
                 # The equality selects the exact native operand; values outside
                 # the iterator domain retain the original comparison below.
@@ -2027,6 +2058,8 @@ class Arm64RangeProvenance:
                     f'			__u32 __a64_remaining = {capacity}U - (__u32)__a64_consumed;',
                     '			if (__a64_remaining != __a64_join_lhs) continue;',
                     '			__a64_join_lhs = __a64_remaining;',
+                    *([f'			ARM64_SIM_L_WRITE_REG_WIDTH({enc.dst}, __a64_join_lhs, ARM64_WIDTH_32);']
+                      if canonical else []),
                     '			break;',
                     '		}',
                     '#endif',
@@ -2238,8 +2271,9 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
     ])
 
 
-def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs):
+def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs, source_states=None):
     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+    original = insns
     if insns[index].mnemonic != 'cmp':
         return False
     # Alignment NOPs between native definitions and the loop have no effect.
@@ -2478,6 +2512,48 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                             for i in (load, store))):
                 src_base = isa.split_operands(load.operands[1][1:-1])[0]
                 dst_base = isa.split_operands(store.operands[1][1:-1])[0]
+                # A nonzero fallthrough and the source interval prove that
+                # the W subtraction cannot wrap. Stop at every possible entry
+                # or source definition instead of assuming lexical dominance.
+                maximum = None
+                states = [st for (_, pc), st in (source_states or {}).items() if pc == limit.addr]
+                source = isa.reg_const(limit.operands[1])
+                if states and source.startswith('ARM64_X'):
+                    values = [st.maxima[int(source.removeprefix('ARM64_X'))] for st in states]
+                    if all(v is not None and 0 < v <= 4095 for v in values):
+                        for earlier in reversed([i for i in original if i.addr < limit.addr]):
+                            if (earlier.mnemonic == 'cbz' and earlier.operands[0] == limit.operands[1]
+                                    and isa.branch_target(earlier.operands[-1]) > limit.addr):
+                                maximum = max(values) - 1
+                                break
+                            writes = earlier.operands[:2 if earlier.mnemonic == 'ldp' else 1] if earlier.mnemonic in isa.GPR_WRITE_OPS else ()
+                            if (earlier.addr in incoming or earlier.mnemonic in {'b', 'bl', 'blr', 'ret', 'br'}
+                                    or any(isa.reg_const(r) == source for r in writes)
+                                    or any('!' in op or (op.startswith('[') and not op.endswith(']')) for op in earlier.operands)):
+                                break
+                if maximum is not None:
+                    mask = (1 << maximum.bit_length()) - 1
+                    lines.extend(['    {',
+                                  f'        __u64 __a64_copy_bound = ARM64_SIM_L_READ_REG({isa.reg_const(bound)}) & {mask}ULL;',
+                                  f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(bound)}, __a64_copy_bound, ARM64_WIDTH_32);',
+                                  '#if defined(__bpf__) || defined(__BPF__)',
+                                  '        int __a64_copy_iter;',
+                                  '        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {',
+                                  f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u32)__a64_copy_iter, ARM64_WIDTH_64);',
+                                  '#else',
+                                  f'        while (ARM64_SIM_L_READ_REG({isa.reg_const(counter)}) < __a64_copy_bound) {{',
+                                  '#endif'])
+                    for operation in (compare, step, load, test, store, advance):
+                        enc = isa.encode(operation, {}, {})
+                        lines.append(f'            ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});')
+                    lines.extend([f'            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto {isa.label(back.addr + 4)};',
+                                  '        }',
+                                  f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_bound, ARM64_WIDTH_64);',
+                                  '        ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_bound, __a64_copy_bound, ARM64_WIDTH_64);',
+                                  f'        goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                                  '    }'])
+                    fused.update(i.addr for i in window[3:])
+                    return True
                 lines.extend(['    {', '        int __a64_copy_handled;',
                               '        __u64 __a64_copy_result;',
                               f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',

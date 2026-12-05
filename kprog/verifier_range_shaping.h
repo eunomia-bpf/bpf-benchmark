@@ -400,17 +400,11 @@ static volatile union {
         __u8 __a64_fill_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
         __u64 __a64_fill_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
         __u8 *__a64_fill_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
-        __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL; \
         int __a64_fill_position; \
-        bpf_for(__a64_fill_position, 0, (MAXIMUM) / 8) { \
-            __u64 __a64_fill_index = (__u32)__a64_fill_position; \
-            if (__a64_fill_index >= (__a64_fill_len >> 3)) break; \
-            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_index * 8, ARM64_WIDTH_64, __a64_fill_word); \
+        bpf_for(__a64_fill_position, 0, __a64_fill_len) { \
+            __u64 __a64_fill_offset = (__u32)__a64_fill_position & ((1U << (32 - __builtin_clz((unsigned)(MAXIMUM)))) - 1); \
+            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_offset, ARM64_WIDTH_8, __a64_fill_byte); \
         } \
-        _Pragma("unroll") \
-        for (__u64 __a64_fill_j = 0; __a64_fill_j < 7; ++__a64_fill_j) \
-            if (__a64_fill_j < (__a64_fill_len & 7ULL)) \
-                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~7ULL) + __a64_fill_j, ARM64_WIDTH_8, __a64_fill_byte); \
         ARM64_SIM_L_HELPER_CLOBBERS(); \
     } while (0)
 #else
