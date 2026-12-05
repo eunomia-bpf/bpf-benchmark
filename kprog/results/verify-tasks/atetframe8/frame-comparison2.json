@@ -1,0 +1,82 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "B": "/workspaces/kprog-raw/atetframe8/packed2/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "commit": "working-candidate",
+    "baseline_commit": "63fa188a2d",
+    "baseline_frame_bytes": 640,
+    "min_stack_offset": -848,
+    "deepest_accesses": [
+      {
+        "section": "kprobe/trusted",
+        "B": 30819,
+        "offset": -848,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 114079,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 114082,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 114093,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 114106,
+        "offset": -848,
+        "op": 121
+      }
+    ],
+    "out_of_frame_accesses": 2316,
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "B": "/workspaces/kprog-raw/atetframe8/packed2/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "commit": "working-candidate",
+    "baseline_commit": "63fa188a2d",
+    "baseline_frame_bytes": 640,
+    "min_stack_offset": -848,
+    "deepest_accesses": [
+      {
+        "section": "kprobe/trusted",
+        "B": 30785,
+        "offset": -848,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 112469,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 112480,
+        "offset": -848,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 112519,
+        "offset": -848,
+        "op": 121
+      }
+    ],
+    "out_of_frame_accesses": 1693,
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0
+  }
+]

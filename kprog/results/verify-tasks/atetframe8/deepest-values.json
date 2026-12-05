@@ -1,0 +1,88 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "frame_bytes": 848,
+    "deepest_slot": 510,
+    "stores": [
+      [
+        9952,
+        6,
+        "$r6"
+      ]
+    ],
+    "reaching_definitions": [
+      {
+        "block": 9941,
+        "register": "$r6",
+        "line": "$r6 = ADD_ri killed $r6, 208, debug-location !397814",
+        "context": [
+          "STB_imm 0, $r2, 205, debug-location !397814 :: (volatile store (s8) into %ir.24880, !tbaa !394130)",
+          "STB_imm 0, killed $r2, 206, debug-location !397814 :: (volatile store (s8) into %ir.24882, !tbaa !394130)",
+          "STB_imm 0, killed $r1, 0, debug-location !397814 :: (volatile store (s8) into %ir.24883, !tbaa !394130)",
+          "$r6 = ADD_ri killed $r6, 208, debug-location !397814",
+          "$r3 = COPY $r6, debug-location !397814"
+        ]
+      },
+      {
+        "block": 9936,
+        "register": "$r6",
+        "line": "$r6 = ADD_ri killed $r6, 208, debug-location !397814",
+        "context": [
+          "",
+          "STD killed $r2, killed $r3, 0, debug-location !397814 :: (volatile store (s64) into %ir.24805, !tbaa !394130)",
+          "$r6 = LDD %stack.435, 0, debug-location !397814",
+          "$r6 = ADD_ri killed $r6, 208, debug-location !397814",
+          "$r1 = LD_imm64 @__a64_stack, debug-location !397814"
+        ]
+      }
+    ],
+    "source_operation": "/* 0x5e4: stp xzr, xzr, [sp, #40] */",
+    "source_line": 6482,
+    "value": "byte index used to zero the second word of stp xzr,xzr,[sp,#40], reused for strh w9,[sp,#48]",
+    "stack_bias": 288,
+    "machine_expression": "incoming r6 + 208"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "frame_bytes": 848,
+    "deepest_slot": 515,
+    "stores": [
+      [
+        9967,
+        6,
+        "$r6"
+      ]
+    ],
+    "reaching_definitions": [
+      {
+        "block": 9956,
+        "register": "$r6",
+        "line": "$r6 = SRL_ri killed $r6, 3, debug-location !401562",
+        "context": [
+          "$r9 = COPY killed $r6, debug-location !401562",
+          "$r9 = ADD_ri killed $r9, 208, debug-location !401562",
+          "$r6 = COPY $r9, debug-location !401562",
+          "$r6 = SRL_ri killed $r6, 3, debug-location !401562",
+          "$r2 = COPY $r6"
+        ]
+      },
+      {
+        "block": 9951,
+        "register": "$r6",
+        "line": "$r6 = exact SRL_ri killed $r6, 3, debug-location !401562",
+        "context": [
+          "$r1 = ADD_rr killed $r1, $r9, debug-location !401562",
+          "STD_imm 0, killed $r1, 0, debug-location !401562 :: (volatile store (s64) into %ir.24931, !tbaa !397748)",
+          "$r6 = COPY $r9, debug-location !401562",
+          "$r6 = exact SRL_ri killed $r6, 3, debug-location !401562",
+          "$r2 = COPY $r6"
+        ]
+      }
+    ],
+    "source_operation": "/* 0x634: stp xzr, xzr, [sp, #40] */",
+    "source_line": 6807,
+    "value": "word index used to clear provenance of the second word of stp xzr,xzr,[sp,#40], reused by strh w9,[sp,#48]",
+    "stack_bias": 288,
+    "machine_expression": "(incoming r6 + 208) >> 3"
+  }
+]

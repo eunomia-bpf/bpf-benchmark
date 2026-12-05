@@ -1,0 +1,305 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "frame_bytes": 848,
+    "deepest_slots": [
+      {
+        "pre_id": 510,
+        "post_id": 78,
+        "offset": -848,
+        "size": 8,
+        "kind": "spill-slot",
+        "refs": [
+          {
+            "machine": "STD killed $r6, %stack.510, 0",
+            "origin": [],
+            "context": [
+              "successors: %bb.9954(0x30000000), %bb.9953(0x50000000)",
+              "liveins: $r0, $r6, $r7, $r8",
+              "",
+              "DBG_LABEL !46699, debug-location !397864",
+              "DBG_LABEL !46756, debug-location !397866",
+              "STD killed $r6, %stack.510, 0",
+              "STD killed $r8, %stack.484, 0"
+            ]
+          },
+          {
+            "machine": "$r1 = LDD %stack.510, 0, debug-location !398329",
+            "origin": [
+              {
+                "line": 6966,
+                "pc": "0x6a4",
+                "native": "strh w9, [sp, #48]",
+                "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+              }
+            ],
+            "context": [
+              "bb.10127 (%ir-block.25500):",
+              "successors: %bb.10128(0x40000000), %bb.10129(0x40000000)",
+              "liveins: $r9",
+              "",
+              "$r2 = LDD %stack.496, 0",
+              "$r1 = LDD %stack.510, 0, debug-location !398329",
+              "JULT_ri killed $r1, 160, %bb.10129, debug-location !398329"
+            ]
+          },
+          {
+            "machine": "$r3 = LDD %stack.510, 0, debug-location !398329",
+            "origin": [
+              {
+                "line": 6966,
+                "pc": "0x6a4",
+                "native": "strh w9, [sp, #48]",
+                "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+              }
+            ],
+            "context": [
+              "",
+              "$r2 = nuw SLL_ri killed $r2, 3, debug-location !398329",
+              "$r1 = MOV_rr %stack.1",
+              "$r1 = ADD_rr killed $r1, killed $r2, debug-location !398329",
+              "$r2 = MOV_ri 0",
+              "$r3 = LDD %stack.510, 0, debug-location !398329",
+              "JULT_ri killed $r3, 160, %bb.10131, debug-location !398329"
+            ]
+          },
+          {
+            "machine": "$r3 = LDD %stack.510, 0, debug-location !398329",
+            "origin": [
+              {
+                "line": 6966,
+                "pc": "0x6a4",
+                "native": "strh w9, [sp, #48]",
+                "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+              }
+            ],
+            "context": [
+              "bb.10137 (%ir-block.25533):",
+              "successors: %bb.10138(0x40000000), %bb.10139(0x40000000)",
+              "liveins: $r1, $r9",
+              "",
+              "$r2 = LD_imm64 @__a64_stack, debug-location !398329",
+              "$r3 = LDD %stack.510, 0, debug-location !398329",
+              "$r2 = ADD_rr killed $r2, killed $r3, debug-location !398329"
+            ]
+          }
+        ]
+      }
+    ],
+    "deepest_B_accesses": [
+      {
+        "B": 30785,
+        "offset": -848,
+        "op": 123,
+        "dst": 10,
+        "src": 6,
+        "line": 6482,
+        "origin": {
+          "pc": "0x5e4",
+          "native": "stp xzr, xzr, [sp, #40]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_XZR, ARM64_XZR, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);"
+        }
+      },
+      {
+        "B": 112469,
+        "offset": -848,
+        "op": 121,
+        "dst": 1,
+        "src": 10,
+        "line": 6966,
+        "origin": {
+          "pc": "0x6a4",
+          "native": "strh w9, [sp, #48]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+        }
+      },
+      {
+        "B": 112480,
+        "offset": -848,
+        "op": 121,
+        "dst": 3,
+        "src": 10,
+        "line": 6966,
+        "origin": {
+          "pc": "0x6a4",
+          "native": "strh w9, [sp, #48]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+        }
+      },
+      {
+        "B": 112519,
+        "offset": -848,
+        "op": 121,
+        "dst": 3,
+        "src": 10,
+        "line": 6966,
+        "origin": {
+          "pc": "0x6a4",
+          "native": "strh w9, [sp, #48]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+        }
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "frame_bytes": 848,
+    "deepest_slots": [
+      {
+        "pre_id": 515,
+        "post_id": 78,
+        "offset": -848,
+        "size": 8,
+        "kind": "spill-slot",
+        "refs": [
+          {
+            "machine": "STD killed $r6, %stack.515, 0",
+            "origin": [],
+            "context": [
+              "successors: %bb.9969(0x30000000), %bb.9968(0x50000000)",
+              "liveins: $r0, $r6, $r7, $r9",
+              "",
+              "DBG_LABEL !50329, debug-location !401612",
+              "DBG_LABEL !50386, debug-location !401614",
+              "STD killed $r6, %stack.515, 0",
+              "$r1 = LDD %stack.473, 0, debug-location !401615"
+            ]
+          },
+          {
+            "machine": "$r2 = LDD %stack.515, 0",
+            "origin": [],
+            "context": [
+              "",
+              "bb.10142 (%ir-block.25580):",
+              "successors: %bb.10143(0x40000000), %bb.10144(0x40000000)",
+              "liveins: $r8",
+              "",
+              "$r2 = LDD %stack.515, 0",
+              "$r1 = LDD %stack.514, 0, debug-location !402077"
+            ]
+          },
+          {
+            "machine": "$r2 = LDD %stack.515, 0",
+            "origin": [],
+            "context": [
+              "",
+              "bb.10143 (%ir-block.25580):",
+              "successors: %bb.10144(0x80000000)",
+              "liveins: $r8",
+              "",
+              "$r2 = LDD %stack.515, 0",
+              "$r2 = nsw ADD_ri killed $r2, -20"
+            ]
+          },
+          {
+            "machine": "$r2 = LDD %stack.515, 0, debug-location !402077",
+            "origin": [
+              {
+                "line": 7291,
+                "pc": "0x6f4",
+                "native": "strh w9, [sp, #48]",
+                "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+              }
+            ],
+            "context": [
+              "",
+              "bb.10145 (%ir-block.25588):",
+              "successors: %bb.10146(0x80000000)",
+              "liveins: $r1, $r8",
+              "",
+              "$r2 = LDD %stack.515, 0, debug-location !402077",
+              "$w2 = KILL $w2, implicit killed $r2, implicit-def $r2, debug-location !402077"
+            ]
+          },
+          {
+            "machine": "$r3 = LDD %stack.515, 0, debug-location !402077",
+            "origin": [
+              {
+                "line": 7291,
+                "pc": "0x6f4",
+                "native": "strh w9, [sp, #48]",
+                "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+              }
+            ],
+            "context": [
+              "STD killed $r2, killed $r1, 0, debug-location !402077 :: (volatile store (s64) into %ir.25587, !tbaa !397748)",
+              "$r1 = LDD %stack.440, 0, debug-location !402077",
+              "$r1 = ADD_ri killed $r1, 209, debug-location !402077",
+              "$r2 = COPY $r1, debug-location !402077",
+              "$r2 = SRL_ri killed $r2, 3, debug-location !402077",
+              "$r3 = LDD %stack.515, 0, debug-location !402077",
+              "JEQ_rr $r2, killed $r3, %bb.10152, debug-location !402077"
+            ]
+          }
+        ]
+      }
+    ],
+    "deepest_B_accesses": [
+      {
+        "B": 30819,
+        "offset": -848,
+        "op": 123,
+        "dst": 10,
+        "src": 6,
+        "line": 6807,
+        "origin": {
+          "pc": "0x634",
+          "native": "stp xzr, xzr, [sp, #40]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_XZR, ARM64_XZR, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);"
+        }
+      },
+      {
+        "B": 114079,
+        "offset": -848,
+        "op": 121,
+        "dst": 2,
+        "src": 10,
+        "line": 7291,
+        "origin": {
+          "pc": "0x6f4",
+          "native": "strh w9, [sp, #48]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+        }
+      },
+      {
+        "B": 114082,
+        "offset": -848,
+        "op": 121,
+        "dst": 2,
+        "src": 10,
+        "line": 7291,
+        "origin": {
+          "pc": "0x6f4",
+          "native": "strh w9, [sp, #48]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+        }
+      },
+      {
+        "B": 114093,
+        "offset": -848,
+        "op": 121,
+        "dst": 2,
+        "src": 10,
+        "line": 7291,
+        "origin": {
+          "pc": "0x6f4",
+          "native": "strh w9, [sp, #48]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+        }
+      },
+      {
+        "B": 114106,
+        "offset": -848,
+        "op": 121,
+        "dst": 3,
+        "src": 10,
+        "line": 7291,
+        "origin": {
+          "pc": "0x6f4",
+          "native": "strh w9, [sp, #48]",
+          "C": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+        }
+      }
+    ]
+  }
+]
