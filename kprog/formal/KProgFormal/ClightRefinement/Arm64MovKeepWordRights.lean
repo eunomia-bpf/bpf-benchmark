@@ -28,7 +28,7 @@ theorem call {initial before : CC.Mem} {entry : HeaderLocal initial}
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock i) 0 =
         some (.Vlong (Arm64RegisterWrite.written narrow (mergeWord bits imm column))) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock i) 0 = some (.Vint 0) ∧
-      InternalRun world 203
+      InternalRun world 204
         (.Callstate (.Internal Arm64Nop.handler)
           (Arm64MovImmediate.Dispatch.Keep.arguments (operandsWord unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow)
           k before) (.Returnstate .Vundef k after) ∧
