@@ -1,0 +1,42 @@
+{
+  "task": "xlimit39",
+  "phase": "diagnostic-running",
+  "request": "post-g3rXmG",
+  "app": "tracee",
+  "candidate_commit": "a2447bcd18639fa1a8d325a4246b2694e64a0ca7",
+  "worktree_base": "363de3ced95d4641732be72d16059abb06be2f8e",
+  "verify_tool_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verify_guest_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+  "object": "/workspaces/kprog-raw/xlimit38/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+  "object_sha256": "ab77c79303c602bd2e2a8a83c18e66c3ef9d681b53102ac89958b3cbc0971622",
+  "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+  "retained_verdict": "refused",
+  "retained_processed": 16777217,
+  "retained_instruction": 111963,
+  "rounded_chain_bytes": 480,
+  "diagnostic_only": true,
+  "standard_loads": 0,
+  "generations": 0,
+  "capture_runner": "/workspaces/kprog-raw/xlimit39/diagnostic/run.sh",
+  "output_root": "/workspaces/kprog-raw/xlimit39/diagnostic",
+  "prepared_utc": "2026-12-05T16:00:53.129249+00:00",
+  "expected_finish_utc": "2026-12-05T16:08:53.129249+00:00",
+  "expected_finish_basis": "Previous capture took 333 seconds; estimate includes analysis and compression.",
+  "sha256": {
+    "state_log.c": "2f4d0f9864de3eacc7fd2b312975acaa6f90459324aa1448e4d9f3529f52d3cd",
+    "state_log.so": "87d14ea5c88d9672a779be6e45e0e7536d3e4d20d885199b237aa1a735e9ba47",
+    "run.sh": "5ffd630eb5e86bc2c7cfd094e6b3a942daad035f656a541b6614cf25e7db3811",
+    "analyze.py": "fa27ef9e829210a2dac95a2725e17f90ef1ea0f865ab5e40616f93ce20f27712"
+  },
+  "pid": 1041895,
+  "receipt_snapshot_utc": "2026-12-05T16:02:23.138817+00:00",
+  "process_snapshot": "1041895 Ss         01:29 bash /workspaces/kprog-raw/xlimit39/diagnostic/run.sh",
+  "snapshot_markers": {
+    "exit": null,
+    "analyze.exit": null,
+    "gzip.exit": null,
+    "end.utc": null
+  },
+  "saved_candidate_directory": "/workspaces/kprog-raw/worktrees-saved/kprog-xlimit39-20261205T160053Z",
+  "production_landed": false
+}
