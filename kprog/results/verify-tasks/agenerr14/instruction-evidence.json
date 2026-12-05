@@ -1,0 +1,77 @@
+[
+  {
+    "post": "post-BYpc61",
+    "status": "refused",
+    "source_commit": "001fd2304b9416e6bfa4110697e98badf38779cf",
+    "log": "/workspaces/kprog-raw/agenerr13/results/agenerr13-000/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61.log.gz",
+    "evidence": [
+      "267: (85) call bpf_get_current_task_btf#158   ; R0=trusted_ptr_task_struct()",
+      "268: (bf) r1 = r0                     ; R0=trusted_ptr_task_struct() R1=trusted_ptr_task_struct()",
+      "269: (85) call bpf_task_pt_regs#175   ; R0=ptr_pt_regs()",
+      "270: (07) r0 += 280                   ; R0=ptr_pt_regs(off=280)",
+      "271: (65) if r0 s> 0xffffffff goto pc+30      ; R0=ptr_pt_regs(off=280)",
+      "272: (18) r1 = 0xffff0000c29a3530     ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "274: (79) r1 = *(u64 *)(r1 +0)        ; R1=scalar()",
+      "275: (55) if r1 != 0x0 goto pc+7      ; R1=0",
+      "276: (bf) r1 = r10                    ; R1=fp0 R10=fp0",
+      "277: (07) r1 += -8                    ; R1=fp-8",
+      "278: (bf) r2 = r0                     ; R0=ptr_pt_regs(off=280) R2=ptr_pt_regs(off=280)",
+      "279: (b7) r3 = 0                      ; R3=0",
+      "280: (b4) w4 = 4                      ; R4=4",
+      "281: (85) call pc+25876",
+      "R2 is not a scalar",
+      "Caller passes invalid args into func#1 ('arm64_sim_bpf_probe_load_into')",
+      "verification time 2802 usec"
+    ]
+  },
+  {
+    "post": "post-JKA8lH",
+    "status": "refused",
+    "source_commit": "001fd2304b9416e6bfa4110697e98badf38779cf",
+    "log": "/workspaces/kprog-raw/agenerr13/results/agenerr13-000/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH.log.gz",
+    "evidence": [
+      "267: (85) call bpf_get_current_task_btf#158   ; R0=trusted_ptr_task_struct()",
+      "268: (bf) r1 = r0                     ; R0=trusted_ptr_task_struct() R1=trusted_ptr_task_struct()",
+      "269: (85) call bpf_task_pt_regs#175   ; R0=ptr_pt_regs()",
+      "270: (07) r0 += 280                   ; R0=ptr_pt_regs(off=280)",
+      "271: (65) if r0 s> 0xffffffff goto pc+30      ; R0=ptr_pt_regs(off=280)",
+      "272: (18) r1 = 0xffff0000c29a2b30     ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "274: (79) r1 = *(u64 *)(r1 +0)        ; R1=scalar()",
+      "275: (55) if r1 != 0x0 goto pc+7      ; R1=0",
+      "276: (bf) r1 = r10                    ; R1=fp0 R10=fp0",
+      "277: (07) r1 += -8                    ; R1=fp-8",
+      "278: (bf) r2 = r0                     ; R0=ptr_pt_regs(off=280) R2=ptr_pt_regs(off=280)",
+      "279: (b7) r3 = 0                      ; R3=0",
+      "280: (b4) w4 = 4                      ; R4=4",
+      "281: (85) call pc+25876",
+      "R2 is not a scalar",
+      "Caller passes invalid args into func#1 ('arm64_sim_bpf_probe_load_into')",
+      "verification time 2816 usec"
+    ]
+  },
+  {
+    "post": "post-xKDiTz",
+    "status": "refused",
+    "source_commit": "001fd2304b9416e6bfa4110697e98badf38779cf",
+    "log": "/workspaces/kprog-raw/agenerr13/results/agenerr13-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "evidence": [
+      "280: (85) call bpf_get_current_task_btf#158   ; R0=trusted_ptr_task_struct()",
+      "281: (bf) r1 = r0                     ; R0=trusted_ptr_task_struct() R1=trusted_ptr_task_struct()",
+      "282: (85) call bpf_task_pt_regs#175   ; R0=ptr_pt_regs()",
+      "283: (07) r0 += 280                   ; R0=ptr_pt_regs(off=280)",
+      "284: (65) if r0 s> 0xffffffff goto pc+30      ; R0=ptr_pt_regs(off=280)",
+      "285: (18) r1 = 0xffff0000c2b72f30     ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "287: (79) r1 = *(u64 *)(r1 +0)        ; R1=scalar()",
+      "288: (55) if r1 != 0x0 goto pc+7      ; R1=0",
+      "289: (bf) r1 = r10                    ; R1=fp0 R10=fp0",
+      "290: (07) r1 += -8                    ; R1=fp-8",
+      "291: (bf) r2 = r0                     ; R0=ptr_pt_regs(off=280) R2=ptr_pt_regs(off=280)",
+      "292: (b7) r3 = 0                      ; R3=0",
+      "293: (b4) w4 = 4                      ; R4=4",
+      "294: (85) call pc+29386",
+      "R2 is not a scalar",
+      "Caller passes invalid args into func#1 ('arm64_sim_bpf_probe_load_into')",
+      "verification time 3066 usec"
+    ]
+  }
+]
