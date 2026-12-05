@@ -1,0 +1,11 @@
+# post-pG39bL scalar spill interval preservation
+
+Named cohort: arm64 Tracee post-pG39bL, accepted 0/1 before and 0/1 recorded after this step. This is the named-request count, not a refreshed application census. Zero checker loads in this session. The retained refusal remains attached to B at c8c62269e957895c857db4f486a55d62196499f6, SHA256 7c7d2b24d69edf6e3028d807f18c13a521b5462e08e98d880846fdac321fa79e. Its verification tooling commit is the same commit. The existing verdict index entry is retained-record.json.
+
+The retained checker processed 21,486 instructions and refused at B21192, with measured stack depth 504. BTF line records associate B21192 with a 64-bit load into X8 from X8+8. The retained proof object identifies P0xd68 as that load, preceded by P0xd5c (X8 = X24 + 32) and P0xd64 (load X9 from X8). The branch reaches relocation-address tag 7 and the ordinary nonzero relocation-offset refusal. This is a memory-read tag path, not a return operation.
+
+The byte temporary is initialized at B6665 in fp-468. B6725 loads u32 from fp-472 in the same eight-byte stack word and receives an unconstrained u32. B8923 stores that value to fp-400; B8927 reloads it as the tag used by the subsequent memory dispatch. The snapshot at B8916 still retains RETURN=10 at fp-104. The evidence identifies loss of scalar spill interval information after a partial write to adjacent padding; it does not establish corruption of the independent saved RETURN word. Exact source mappings are in instruction-locations.json; the full retained checker log is retained.log.gz.
+
+Worktree commits 774df4ac76 and 4c50b016f4 add a backward spill-liveness guard before selecting byte padding. A byte reference or helper call cannot share a word with a live scalar spill; successor-block live-ins participate in the fixed point. Four focused MIR inputs pass: a dead spill can share padding, a live spill cannot, a successor read keeps the spill live, and a helper call preserves the exclusion. Python syntax compilation passes. Production code grows by 23 lines plus one freeze permission row. These commits remain candidates until the named request gains.
+
+Generation uses /var/tmp/kprog-worktrees/kprog-achain6 at 4c50b016f4, one worker on CPUs 8-19 with a 6 GiB process limit. The guest load will run outside that limit. No additional requests are generated or loaded.
