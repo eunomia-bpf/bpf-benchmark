@@ -1,0 +1,58 @@
+{
+  "retained_refusal": {
+    "commit": "27634f3c04",
+    "B": 22324,
+    "P_load": "0x32c0",
+    "P_store": "0x32c4",
+    "stack_map_bytes": [
+      132,
+      133
+    ],
+    "logical_tag_word": 16
+  },
+  "compact_refusal": {
+    "commit": "58adc926ec",
+    "B": 22891,
+    "P": "0x32b4",
+    "source_line": 73752,
+    "nearby_path": [
+      "0x32b0",
+      "0x32b4",
+      "0x32bc",
+      "0x32c0",
+      "0x32c4"
+    ]
+  },
+  "static_disjoint_proof_sites": {
+    "73752": [
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X0",
+      "/* 0x32b4: str w10, [x0, w9, uxtw] */",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+    ],
+    "73869": [
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X0",
+      "/* 0x32c4: strh w10, [x0, w9, uxtw] */",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+    ]
+  },
+  "measurement_limit": "The normal logs retain sampled states and global statistics, not a complete per-instruction state histogram. agenerr20 captured no instruction records; its method is not a measured histogram.",
+  "ssa_refusal": {
+    "B": 22541,
+    "generated_source_line": 73839,
+    "native_context": [
+      [
+        73811,
+        "/* 0x32bc: tbz w1, #1, 2f30 <vfs_writev_magic_return+0x2f30> */"
+      ],
+      [
+        73838,
+        "/* 0x32c0: ldrh w10, [x8, w9, uxtw] */"
+      ]
+    ]
+  },
+  "disjoint_hypothesis_result": "Executable B is identical; this source guard does not reduce checker state."
+}

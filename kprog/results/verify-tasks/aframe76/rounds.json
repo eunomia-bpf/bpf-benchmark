@@ -1,0 +1,82 @@
+{
+  "base": "f47661e03f",
+  "verification_tool_commit": "ce9cc0ea54d5d25166c14aa431453646b2f0e5ef",
+  "counts_before": {
+    "tracee_named": {
+      "accepted": 0,
+      "refused": 1
+    }
+  },
+  "application_counts": "not refreshed; coordinator census",
+  "rounds": [
+    {
+      "generation": "restored",
+      "source_commit": "cbdba65c89",
+      "status": "refused",
+      "checker_loads": 1,
+      "log": "/workspaces/kprog-raw/aframe76/load-restored-actual/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+      "stats": "processed 1834 insns (limit 16777216) max_states_per_insn 0 total_states 164 peak_states 164 mark_read 0",
+      "frames": {
+        "arm64_sim_bpf_copy_scalar8": 32,
+        "trusted_arm64_arm64_sim_xdp": 640
+      },
+      "rounded_chain": 672,
+      "B_sha256": "b764761bb1ae3ac4e378e808c8ced53c6f3a6c4c2845eef759141d0aa883e372"
+    },
+    {
+      "generation": "compact",
+      "source_commit": "58adc926ec",
+      "status": "refused",
+      "checker_loads": 1,
+      "log": "/workspaces/kprog-raw/aframe76/load-compact/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+      "stats": "processed 16777217 insns (limit 16777216) max_states_per_insn 239 total_states 788911 peak_states 11488 mark_read 0",
+      "frames": {
+        "arm64_sim_bpf_copy_scalar8": 32,
+        "trusted_arm64_arm64_sim_xdp": 464
+      },
+      "rounded_chain": 512,
+      "B_sha256": "85fe07266533d1993c2738edee70a94dda5a4140fc8b2e591de03494d98abb13"
+    },
+    {
+      "generation": "ssa",
+      "source_commit": "d734aa7d264f5d632657c98f16dfed8c548bcbee",
+      "status": "refused",
+      "checker_loads": 1,
+      "log": "/workspaces/kprog-raw/aframe76/load-ssa/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+      "stats": "processed 16777217 insns (limit 16777216) max_states_per_insn 239 total_states 816001 peak_states 11432 mark_read 0",
+      "frames": {
+        "arm64_sim_bpf_copy_scalar8": 32,
+        "trusted_arm64_arm64_sim_xdp": 464
+      },
+      "rounded_chain": 512,
+      "B_sha256": "f64a3c2b467fc4ef1cd0c2bd0c7b856d6479c25142776d4ac01c92f1fc161248"
+    }
+  ],
+  "startup_record": {
+    "batch": "001",
+    "checker_entered": false,
+    "reason": "artifact absolute path referred outside the transferred generation directory",
+    "index_note": "The initial index addition used refused before the loader error was recognized; batch 002 is the first checker load of this B."
+  },
+  "candidate_commit": "ce9cc0ea54d5d25166c14aa431453646b2f0e5ef",
+  "disjoint_candidate": {
+    "source_commit": "ce9cc0ea54d5d25166c14aa431453646b2f0e5ef",
+    "comparison": "same 9833461c5e5ca7ac252fbfa1a7b4cd7faf96d4dba8a8d7404b91801dfd3e63f9",
+    "index_claim_rc": 0,
+    "new_checker_loads": 0,
+    "retained_status": "refused",
+    "frames": {
+      "arm64_sim_bpf_copy_scalar8": 32,
+      "trusted_arm64_arm64_sim_xdp": 464
+    },
+    "rounded_chain": 512,
+    "conclusion": "The source guard produces the same executable B. Broad invalidation at these proven-disjoint sites is already eliminated from the prior B."
+  },
+  "counts_after": {
+    "tracee_named": {
+      "accepted": 0,
+      "refused": 1
+    }
+  },
+  "jobs_running": []
+}
