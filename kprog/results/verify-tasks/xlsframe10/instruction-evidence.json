@@ -1,0 +1,93 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "c4c9e31cfcc4ccd2532ffcd32e5bd3578e06e610",
+  "retained_object": "/workspaces/kprog-raw/xlsframe9/fix/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "retained_log": "/workspaces/kprog-raw/xlsframe9/fix/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+  "processed": 16777217,
+  "max_states_per_instruction": 69,
+  "total_states": 1355568,
+  "peak_states": 37285,
+  "stack_report": "504+24",
+  "instruction_states": [
+    "218249: (61) r2 = *(u32 *)(r10 -440)          ; R2=0 R10=fp0 fp-440=????0",
+    "218252: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+    "218263: (1d) if r1 == r2 goto pc+60   ; R1=scalar(id=1070148,smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=0",
+    "218266: (79) r1 = *(u64 *)(r10 -432)          ; R1=scalar(id=1070148,smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-432=scalar(id=1070148,smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+    "218273: (79) r2 = *(u64 *)(r10 -304)          ; R2=scalar(id=1070149) R10=fp0 fp-304=scalar(id=1070149)",
+    "218278: (1d) if r1 == r2 goto pc+45   ; R1=scalar(id=1070148,smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R2=scalar(id=1070149) fp-304=scalar(id=1070149) fp-432=scalar(id=1070148,smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+    "218280: (07) r8 += 32                 ; R8=scalar(id=1070148+32,smin=0x8000000000000020,smax=7)",
+    "218283: (bf) r1 = r8                  ; R1=scalar(id=1070150,smin=0x8000000000000020,smax=7) R8=scalar(id=1070150,smin=0x8000000000000020,smax=7)",
+    "218284: (56) if w2 != 0x4 goto pc+5   ; R2=0",
+    "218292: (b4) w2 = 0"
+  ],
+  "operations": [
+    {
+      "B": 218278,
+      "code": "0x1d",
+      "dst": 1,
+      "src": 2,
+      "offset": 45,
+      "imm": 0
+    },
+    {
+      "B": 218280,
+      "code": "0x7",
+      "dst": 8,
+      "src": 0,
+      "offset": 0,
+      "imm": 32
+    },
+    {
+      "B": 218283,
+      "code": "0xbf",
+      "dst": 1,
+      "src": 8,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 218284,
+      "code": "0x56",
+      "dst": 2,
+      "src": 0,
+      "offset": 5,
+      "imm": 4
+    },
+    {
+      "B": 218292,
+      "code": "0xb4",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 218296,
+      "code": "0x65",
+      "dst": 1,
+      "src": 0,
+      "offset": 1059,
+      "imm": -1
+    },
+    {
+      "B": 218305,
+      "code": "0x85",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 113
+    }
+  ],
+  "native_sequence": [
+    "0x3132 lea rdi,[r12+0x20]",
+    "0x3137 xor r8d,r8d",
+    "0x313a mov r9d,0",
+    "0x3140 test rdi,rdi",
+    "0x3143 jns 0x314c"
+  ],
+  "relation": "signed((R12+32) modulo 2^64) >= 0 iff -32 <= signed(R12) <= 9223372036854775775",
+  "observation": "The retained state has R12 smax=-25 before addition; the +32 result spans the sign boundary. Earlier adjacent +24 is expressed on R12; independent xor/mov prevent the same existing rewrite at +32.",
+  "limitation": "The truncated log contains one visit to B218292 and does not isolate the sole cause of total state growth.",
+  "candidate": "43653bd595",
+  "actual_loads_this_session": 0
+}
