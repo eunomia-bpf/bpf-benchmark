@@ -1,0 +1,43 @@
+{
+  "request": "post-LSEu4v",
+  "B_source_commit": "cfa4299636a443cd99119a9fbd26b3ec99ff5cdf",
+  "B_digest": "998d58e3e0a9cd771e810f5a824e26739474a7a568898a5cfcf6967fce015f7f",
+  "verdict": "refused",
+  "processed": 2486608,
+  "refusing_instruction": 680121,
+  "operation": "one-byte store",
+  "map_value_size": 32768,
+  "offset": 32768,
+  "helper_base": 680046,
+  "retained_log": "/workspaces/kprog-raw/xlsframe14/fix/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+  "last_branch_state": "680110: (5d) if r6 != r8 goto pc+1 680112: frame1: R0=scalar() R1=map_value(map=bufs,ks=4,vs=32768,off=16384,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=scalar(smin=umin=umin32=16386,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=0 R8=16385 R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=m??????? fp-24=m???mmmm fp-32=scalar(id=1371,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+  "bound_spill": {
+    "store_B": 680051,
+    "offset": -24,
+    "width": 4,
+    "fallback_load_B": 680061
+  },
+  "copied_byte": {
+    "offset": -17,
+    "width": 1
+  },
+  "source_bounds": {
+    "path": "vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h",
+    "length_mask": 4095,
+    "destination_mask": 16383,
+    "P_example": [
+      "0x34e5 shift length",
+      "0x34e9 increment length",
+      "0x34ec AND 4095",
+      "0x34f8 subtract length",
+      "0x34fb unsigned branch to 0x6f50",
+      "0x6f53 zero-length branch",
+      "0x6f59 AND destination 16383",
+      "0x6f6b bound = length - 1",
+      "0x6f83 ordered byte store"
+    ]
+  },
+  "finding": "The scalar fallback reload has lost the incoming length interval after a one-byte store shares its eight-byte stack granule. The final branch has R6 umax 0xffffffff while the numeric-loop index R9 retains umax 4093. A feasible P access at offset 32768 has not been established.",
+  "candidate_commit": "ffba37b411",
+  "candidate": "Use a full-width helper parameter with existing u32 call arguments to retain a complete bound spill; inspect generated spill width and verdict."
+}
