@@ -18,6 +18,7 @@ private structure Parts where
   scalar : CC.Stmt
   post : CC.Stmt
   tail : CC.Stmt
+  start : CC.Stmt
 private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
@@ -37,7 +38,7 @@ private noncomputable def parts : Parts := by
     let write ← peel tail[0]! ``CC.Stmt.Ssequence 2
     let choice ← peel write[1]! ``CC.Stmt.Sifthenelse 3
     Lean.Elab.Tactic.closeMainGoal `actual_half_write_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[r1[0]!,r1[1]!,r2[0]!,tail[0]!,choice[2]!,tail[1]!,fault[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[r1[0]!,r1[1]!,r2[0]!,tail[0]!,choice[2]!,tail[1]!,fault[1]!,outer])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_half_write_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -49,6 +50,10 @@ noncomputable def scalar : CC.Stmt := by run_tac cache (← `(parts.scalar))
 noncomputable def post : CC.Stmt := by run_tac cache (← `(parts.post))
 
 noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
+
+noncomputable def start : CC.Stmt := by run_tac cache (← `(parts.start))
+
+theorem start_source : start = .Ssequence Arm64CiliumCallerConfigHalfPre.start tail := rfl
 
 theorem source : Arm64CiliumCallerConfigHalfReadHead.rest = .Ssequence tagLoop rest ∧
     tail = .Ssequence choice post := ⟨rfl,rfl⟩
