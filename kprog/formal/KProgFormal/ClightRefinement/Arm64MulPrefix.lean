@@ -32,7 +32,7 @@ theorem body_operands {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLoc
     (lhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (rhsWord : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock j) 0 = some (.Vlong rhs))
     (rhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock j) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 348
+    InternalRun Arm64ProgramEntryLinked.ge 351
       (.State Arm64Nop.handler Arm64Nop.handler.fn_body k e le memory)
       (.State Arm64Nop.handler Operands.product (Operands.tailCont (Dispatch.continuation k)) e
         (finalTemps le narrow lhs rhs) memory) := by
