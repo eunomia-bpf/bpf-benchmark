@@ -240,9 +240,48 @@
   "candidate_commit": "43ce06ab80a0da5ca4040faef26d0bfc3023b473",
   "candidate_change": "Value-preserving register barrier before the existing low-bit capacity mask, retaining that mask through LLVM optimization.",
   "named_tracee_before": "2/3",
-  "named_tracee_after": "2/3 until a new indexed candidate verdict",
+  "named_tracee_after": "2/3",
   "captured_utc": "2026-12-05T23:09:14.593946+00:00",
   "retained_first_refusal_B": 29815,
   "captured_B_sha256_verified": "b015f47ef6d39bde890dcefb01d94d0d00f4c1ca9aee836126e24fd8eaa3e606",
-  "diagnostic_finished": true
+  "diagnostic_finished": true,
+  "candidate_generation": {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-xKDiTz",
+    "entry": "trace_ret_vfs_writev_tail",
+    "status": "generated",
+    "seconds": 192.3,
+    "source_commit": "43ce06ab80a0da5ca4040faef26d0bfc3023b473",
+    "source_diff": "",
+    "source_content": "a1fae0b703321219c78dc466188c07fc03afc6fcb7274201fbd661a655c37854",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "43ce06ab80a0da5ca4040faef26d0bfc3023b473",
+        "source_diff": "",
+        "source_content": "a1fae0b703321219c78dc466188c07fc03afc6fcb7274201fbd661a655c37854",
+        "source_commit_end": "43ce06ab80a0da5ca4040faef26d0bfc3023b473",
+        "source_diff_end": "",
+        "source_content_end": "a1fae0b703321219c78dc466188c07fc03afc6fcb7274201fbd661a655c37854",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "43ce06ab80a0da5ca4040faef26d0bfc3023b473",
+    "source_diff_end": "",
+    "source_content_end": "a1fae0b703321219c78dc466188c07fc03afc6fcb7274201fbd661a655c37854",
+    "attempt": 1
+  },
+  "candidate_comparison": "same 4fabf59f63085a45db2ff7fde7d454a73391e55a865bc01a241687d97463fece",
+  "candidate_verdict": "refused",
+  "candidate_verdict_mode": "retained-same",
+  "candidate_ordinary_loads": 0,
+  "production_changes_landed": 0,
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr65-20261205T231155Z",
+  "background_jobs": []
 }
