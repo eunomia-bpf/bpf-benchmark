@@ -1,0 +1,13 @@
+# xlimit38: numeric byte-copy iterator bounds
+
+Tracee request post-g3rXmG has 0 accepted / 1 refused before and after this task. Other applications have zero generation and zero loads. Full application totals remain in the coordinator census.
+
+The xlimit37 diagnostic finished with exit 0 and analyze.exit 0. Its one-GiB capture contains 626,616 instruction visits at 8,793 distinct indices. B155752 and B155753 have 6,995 and 6,992 visits; early-return cleanup B155770 and B155771 have 6,414 each. At B155752, R6 takes Boolean values 0 and 1 with differing iterator reference identities. The retained object's DWARF maps the branch to verifier_shaping.h:77. Generated C connects this helper to 17 native copy loops. Section-specific native-object DWARF maps their starting instructions to native-helpers.h:250; copy-call-sites.json retains all PCs and generated-C lines.
+
+Candidate a2447bcd18639fa1a8d325a4246b2694e64a0ca7 restores candidate 28d135e874 and uses unsigned zero in bpf_for's lower comparison. The iterator's established nonnegative signed range, with the preexisting unsigned upper comparison, preserves the loop predicate. The source recognizer bounds the count below 2^23. The emitted helper falls from 51 to 47 instructions; the main section remains 155,730 instructions. One Boolean combining instruction is removed. Read recovery, store order, return count, and early zero-byte exit remain the same.
+
+The host check uses the repository's bpf_for definition and mock numeric iterator/read functions. It matches the old and new helpers' returned values, complete destination buffers, and read counts/order in 131,841 cases, including zero bytes and recovered read faults. Forty-nine predicate cases cover signed boundary values. semantic-check.c and semantic-check.log retain the runnable check and its output.
+
+bsame reports different. vindex claim exits 1; one standard guest load outside the generation-only 6 GiB limit gives refusal at B111963 after 16,777,217 processed instructions. vindex add exits 0. Main/helper frames are 440+32 bytes, rounded to a 480-byte chain. The earlier candidate's indexed refusal at B143027 remains recorded alongside this candidate's own refusal. Generation and driver exit 0.
+
+The candidate has production +31/-15 lines and two freeze-open rows relative to its worktree base, including the restored previous candidate. The new specialization relative to 28d135e874 changes one expression and adds one comment. The candidate is saved, with no production landing; the task worktree is removed. Saved directory: /workspaces/kprog-raw/worktrees-saved/kprog-xlimit38-20261205T154819Z. Raw generation, retained C, objects, and load logs: /workspaces/kprog-raw/xlimit38/.

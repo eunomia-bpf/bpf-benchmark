@@ -1,0 +1,276 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-g3rXmG",
+  "source_commit": "28d135e874077548f51f7a16e71f23a404afb384",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 626616,
+  "distinct_instructions": 8793,
+  "capture_path": "/workspaces/kprog-raw/xlimit37/diagnostic/histogram.json",
+  "hotspots": [
+    {
+      "B": 155752,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 6995,
+      "instruction": "155752: (54) w6 &= 1",
+      "sample_states": [
+        "frame1: R6=0 refs=1041250",
+        "frame1: R6=1 refs=1041250",
+        "frame1: R6=0 refs=1041291",
+        "frame1: R6=1 refs=1041291"
+      ],
+      "state_variation": {
+        "R6": {
+          "samples": 80,
+          "values": [
+            "0",
+            "1"
+          ],
+          "iterator_reference_ids": 40
+        }
+      }
+    },
+    {
+      "B": 155753,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 6992,
+      "instruction": "155753: (56) if w6 != 0x0 goto pc+1",
+      "sample_states": [],
+      "state_variation": {}
+    },
+    {
+      "B": 155770,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "            return ((__u64)((__u32)index + 1U) << 8);",
+      "line": 81,
+      "visits": 6414,
+      "instruction": "155770: (bf) r1 = r10",
+      "sample_states": [
+        "frame1: R1=fp0 R10=fp0 refs=1041250",
+        "frame1: R1=fp0 R10=fp0 refs=1041291",
+        "frame1: R1=fp0 R10=fp0 refs=1041329",
+        "frame1: R1=fp0 R10=fp0 refs=1041375"
+      ],
+      "state_variation": {
+        "R10": {
+          "samples": 80,
+          "values": [
+            "fp0"
+          ],
+          "iterator_reference_ids": 80
+        }
+      }
+    },
+    {
+      "B": 155771,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 6414,
+      "instruction": "155771: (07) r1 += -16",
+      "sample_states": [
+        "frame1: R1=fp-16 refs=1041250",
+        "frame1: R1=fp-16 refs=1041291",
+        "frame1: R1=fp-16 refs=1041329",
+        "frame1: R1=fp-16 refs=1041375"
+      ],
+      "state_variation": {
+        "R1": {
+          "samples": 80,
+          "values": [
+            "fp-16"
+          ],
+          "iterator_reference_ids": 80
+        }
+      }
+    },
+    {
+      "B": 155772,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 6414,
+      "instruction": "155772: (85) call bpf_iter_num_destroy#70936",
+      "sample_states": [
+        "frame1:"
+      ],
+      "state_variation": {}
+    },
+    {
+      "B": 155754,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 5254,
+      "instruction": "155754: (05) goto pc+15",
+      "sample_states": [],
+      "state_variation": {}
+    },
+    {
+      "B": 155751,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 5223,
+      "instruction": "155751: (5c) w6 &= w1",
+      "sample_states": [
+        "frame1: R1=0 R6=0 refs=1041250",
+        "frame1: R1=1 R6=1 refs=1041250",
+        "frame1: R1=0 R6=0 refs=1041291",
+        "frame1: R1=1 R6=1 refs=1041291"
+      ],
+      "state_variation": {
+        "R1": {
+          "samples": 2,
+          "values": [
+            "0",
+            "1"
+          ],
+          "iterator_reference_ids": 0
+        },
+        "R6": {
+          "samples": 80,
+          "values": [
+            "0",
+            "1"
+          ],
+          "iterator_reference_ids": 40
+        }
+      }
+    },
+    {
+      "B": 155741,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 3543,
+      "instruction": "155741: (b4) w6 = 0",
+      "sample_states": [
+        "frame1: R6=0 refs=1041250",
+        "frame1: R6=0 refs=1041291",
+        "frame1: R6=0 refs=1041329",
+        "frame1: R6=0 refs=1041375"
+      ],
+      "state_variation": {
+        "R6": {
+          "samples": 80,
+          "values": [
+            "0"
+          ],
+          "iterator_reference_ids": 80
+        }
+      }
+    },
+    {
+      "B": 155742,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 3527,
+      "instruction": "155742: (15) if r0 == 0x0 goto pc+9",
+      "sample_states": [
+        "frame1: R0=rdonly_mem(id=1041251,ref_obj_id=1041250,sz=4) refs=1041250",
+        "frame1: R0=rdonly_mem(id=1041263,ref_obj_id=1041250,sz=4) refs=1041250",
+        "frame1: R0=rdonly_mem(id=1041292,ref_obj_id=1041291,sz=4) refs=1041291",
+        "frame1: R0=rdonly_mem(id=1041303,ref_obj_id=1041291,sz=4) refs=1041291"
+      ],
+      "state_variation": {
+        "R0": {
+          "samples": 80,
+          "values": [
+            "rdonly_mem(id=1037883,ref_obj_id=1037882,sz=4)",
+            "rdonly_mem(id=1037908,ref_obj_id=1037907,sz=4)",
+            "rdonly_mem(id=1041251,ref_obj_id=1041250,sz=4)",
+            "rdonly_mem(id=1041263,ref_obj_id=1041250,sz=4)",
+            "rdonly_mem(id=1041292,ref_obj_id=1041291,sz=4)",
+            "rdonly_mem(id=1041303,ref_obj_id=1041291,sz=4)",
+            "rdonly_mem(id=1041330,ref_obj_id=1041329,sz=4)",
+            "rdonly_mem(id=1041344,ref_obj_id=1041329,sz=4)"
+          ],
+          "iterator_reference_ids": 40
+        }
+      }
+    },
+    {
+      "B": 155749,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 3482,
+      "instruction": "155749: (66) if w7 s> 0xffffffff goto pc+1",
+      "sample_states": [
+        "frame1: R7=scalar(smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff)) refs=1041250",
+        "frame1: R7=scalar(smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff)) refs=1041291",
+        "frame1: R7=scalar(smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff)) refs=1041329",
+        "frame1: R7=scalar(smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff)) refs=1041375"
+      ],
+      "state_variation": {
+        "R7": {
+          "samples": 80,
+          "values": [
+            "scalar(smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff))"
+          ],
+          "iterator_reference_ids": 80
+        }
+      }
+    },
+    {
+      "B": 155773,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 77,
+      "visits": 2652,
+      "instruction": "155773: (56) if w6 != 0x0 goto pc+5",
+      "sample_states": [],
+      "state_variation": {}
+    },
+    {
+      "B": 155779,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit36/kprog/x86/verifier_shaping.h",
+      "text": "}",
+      "line": 84,
+      "visits": 2652,
+      "instruction": "155779: (bf) r0 = r7",
+      "sample_states": [
+        "frame1: R0=scalar(id=1041252,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00)) R7=scalar(id=1041252,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))",
+        "frame1: R0=scalar(id=1041262,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00)) R7=scalar(id=1041262,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))",
+        "frame1: R0=scalar(id=1041264,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff)) R7=scalar(id=1041264,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff))",
+        "frame1: R0=scalar(id=1041293,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00)) R7=scalar(id=1041293,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))"
+      ],
+      "state_variation": {
+        "R0": {
+          "samples": 80,
+          "values": [
+            "scalar(id=1041252,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041262,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041264,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff))",
+            "scalar(id=1041293,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041302,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041304,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff))",
+            "scalar(id=1041331,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041343,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))"
+          ],
+          "iterator_reference_ids": 0
+        },
+        "R7": {
+          "samples": 80,
+          "values": [
+            "scalar(id=1041252,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041262,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041264,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff))",
+            "scalar(id=1041293,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041302,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041304,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xfffff,var_off=(0x0; 0xfffff))",
+            "scalar(id=1041331,smin=smin32=0,smax=umax=smax32=umax32=0xfff00,var_off=(0x0; 0xfff00))",
+            "scalar(id=1041343,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))"
+          ],
+          "iterator_reference_ids": 0
+        }
+      }
+    }
+  ]
+}
