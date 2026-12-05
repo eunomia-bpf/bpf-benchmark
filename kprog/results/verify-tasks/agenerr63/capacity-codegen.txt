@@ -1,0 +1,17 @@
+
+/var/tmp/kprog-tmp/agenerr63/codegen/capacity.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <original>:
+       0:	bf 10 00 00 00 00 00 00	r0 = r1
+       1:	1f 20 00 00 00 00 00 00	r0 -= r2
+       2:	57 00 00 00 ff 3f 00 00	r0 &= 0x3fff
+       3:	95 00 00 00 00 00 00 00	exit
+
+0000000000000020 <normalized>:
+       4:	bf 10 00 00 00 00 00 00	r0 = r1
+       5:	57 00 00 00 ff 3f 00 00	r0 &= 0x3fff
+       6:	1f 20 00 00 00 00 00 00	r0 -= r2
+       7:	57 00 00 00 ff 3f 00 00	r0 &= 0x3fff
+       8:	95 00 00 00 00 00 00 00	exit
