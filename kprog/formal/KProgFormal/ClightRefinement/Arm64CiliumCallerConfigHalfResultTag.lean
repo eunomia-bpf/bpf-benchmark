@@ -22,8 +22,8 @@ private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bloc
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 2))
-    (le : CC.TempEnv) (read : le.get _t'13248 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13248 (CC.tptr CC.tuchar)) CC.tuchar) =
+    (le : CC.TempEnv) (read : le.get _t'13637 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13637 (CC.tptr CC.tuchar)) CC.tuchar) =
       some (CC.Val.Vint 2) := by
   simp only [CC.doEvalExpr,read]
   exact stored
@@ -44,8 +44,9 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
       (.State procedure .Sskip k e reached memory) ∧
       reached.get ___a64_load_tag__2 = some (.Vint 0) ∧
       reached.get ___a64_l_width__9 = le.get ___a64_l_width__9 ∧
-      reached.get ___a64_load_value__2 = le.get ___a64_load_value__2 := by
-  refine ⟨?count,?reached,?run,?tag,?width,?value⟩
+      reached.get ___a64_load_value__2 = le.get ___a64_load_value__2 ∧
+      reached.get ___a64_load_fault__2 = le.get ___a64_load_fault__2 := by
+  refine ⟨?count,?reached,?run,?tag,?width,?value,?fault⟩
   case count =>
     run_tac do
       let goal ← Lean.Elab.Tactic.getMainGoal
@@ -61,5 +62,6 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   case tag => simp only [CC.PTree.gss] <;> rfl
   case width => simp (disch := decide +kernel) only [CC.PTree.gso]
   case value => simp (disch := decide +kernel) only [CC.PTree.gso]
+  case fault => simp (disch := decide +kernel) only [CC.PTree.gso]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfResultTag
