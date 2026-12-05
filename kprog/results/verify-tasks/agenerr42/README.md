@@ -1,0 +1,11 @@
+# Tracee arm64 state capture
+
+Tracee's three named requests retain 2/3 accepted and 1/3 refused, before and after this session. post-BYpc61 and post-JKA8lH retain their acceptances. post-xKDiTz retains its indexed refusal at B28382 after 16,777,217 processed instructions. Full application totals remain with the coordinator census. There are zero new B generations and zero new verdict loads.
+
+One separate rotating state-log diagnostic of post-xKDiTz started on Spark2 at 2026-12-05T17:22:19Z. Worker PID 1492871 and guest-launch PID 1492879 run under /home/yunwei37/kprog-verify/agenerr42. The capture uses the indexed agenerr40 B, source be46032e7401422cca9191fed09a53e72b95a186, landed as 5393b3f0ca87a4eaea4f085f4f156caa49e936e1. B SHA-256 is 841df2779ba924607b33132a713ae657bf6d864bbc186ec8aad04dbd28c271e6. A startup assertion checks that identity. Kernel and loader hashes match the retained Spark2 run. The original workspace snapshot, request row and inner-map shapes are reused. Logging arguments alone change: level 6 with 1,073,741,823 bytes, archived with gzip. Its diagnostic result remains beside the indexed verdict.
+
+The initial script stopped at Python parsing before a guest was created. The corrected script passed syntax compilation and started the single diagnostic guest. At the last status read the worker was running after 127 seconds, and the guest had entered verify_guest.py. The estimated completion is 2026-12-05T17:35:00Z; it is an estimate, not a measured finish.
+
+The P reconstruction is retained as /workspaces/kprog-raw/agenerr42/post-xKDiTz.c.gz. At B28382, reconstructed generated line 33355 exactly matches the BTF line text and maps to P0x2aa0, ldr x11, [x11, #8]. This locates the recorded refusal; instruction-visit hotspots and differing-state measurements await the running capture. The main section contains 33,373 instructions and .text contains 103. The workspace analyzer uses that main-section boundary.
+
+The task worktree started at d48a95b158 and was dropped without production edits. Raw preparation, mapping scripts, before-index lookup and reconstructed C are under /workspaces/kprog-raw/agenerr42. result.md names collection and analysis steps. The remaining dependency is the running capture; no production candidate or acceptance gain is claimed.
