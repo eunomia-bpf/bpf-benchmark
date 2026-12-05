@@ -1,0 +1,92 @@
+[
+  {
+    "B": 196442,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "bpf_for(__a64_path_iter, 0, 31) {",
+    "line": 8635,
+    "col": 1,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xb98: and w10, w9, #0xf8 */",
+    "semantic_P": "Iterator header for P0xb9c..P0xbb0"
+  },
+  {
+    "B": 191689,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CCMP_REG, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_CCMP(ARM64_COND_EQ, 0), 0);",
+    "line": 7052,
+    "col": 2,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0x968: ccmp x2, x9, #0x0, eq */",
+    "semantic_P": "P0x968 ccmp x2,x9,#0,eq"
+  },
+  {
+    "B": 196463,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X2, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "line": 8648,
+    "col": 2,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xb9c: ldr x12, [x2, x11] */",
+    "semantic_P": "P0xb9c ldr x12,[x2,x11]"
+  },
+  {
+    "B": 192881,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "__u32 __a64_tail_remaining = (__u32)ARM64_SIM_L_READ_REG(ARM64_X9) & 7U;",
+    "line": 8789,
+    "col": 68,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+    "semantic_P": "P0xbb4 fused tail selector for P0xbe8/P0xbf8/P0xc08"
+  },
+  {
+    "B": 192884,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "if (__a64_tail_remaining >= 4U) {",
+    "line": 8790,
+    "col": 5,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+    "semantic_P": "P0xbe8 four-byte tail entry"
+  },
+  {
+    "B": 193691,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "line": 8791,
+    "col": 1,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+    "semantic_P": "P0xbe8 ldr w8,[x2,w10,uxtw]"
+  },
+  {
+    "B": 193694,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "line": 8791,
+    "col": 1,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+    "semantic_P": "P0xbe8 source base reload"
+  },
+  {
+    "B": 193697,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "line": 8791,
+    "col": 1,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+    "semantic_P": "P0xbe8 low-address fault outcome"
+  },
+  {
+    "B": 193702,
+    "file": "/var/tmp/kprog-tmp/arange79/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5403275c73c63cf9781603130f292fa022a0575e0643e6d400b80096f65674c3-vmn6a9bc/generated/trusted_arm64.bpf.c",
+    "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "line": 8791,
+    "col": 1,
+    "section": "kprobe/trusted",
+    "nearest_preceding_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+    "semantic_P": "P0xbe8 environment fault outcome"
+  }
+]
