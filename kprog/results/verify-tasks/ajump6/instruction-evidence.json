@@ -1,0 +1,226 @@
+{
+  "request": "post-djjiwy",
+  "indexed_verdict_unchanged": true,
+  "diagnostic_only": true,
+  "captured_instruction_visits": 812682,
+  "distinct_instructions": 265,
+  "explicit_pending_push_records": [],
+  "exact_pending_push_counts_available": false,
+  "conditional_visits_are_not_pending_push_counts": true,
+  "refusal_summary": [
+    "The sequence of 65537 jumps is too complex.",
+    "verification time 40253972 usec",
+    "stack depth 448+24",
+    "processed 5437260 insns (limit 16777216) max_states_per_insn 65 total_states 363150 peak_states 40997 mark_read 0"
+  ],
+  "top_conditional_instructions": [
+    {
+      "B": 4572,
+      "visits": 8907,
+      "instruction": "4572: (15) if r0 == 0x0 goto pc+1274",
+      "source": {
+        "B": 4572,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+        "line": 10731,
+        "col": 2,
+        "section": "kprobe/trusted",
+        "P": "/* 0xd24: mov w1, wzr */"
+      },
+      "normalized_differing": {
+        "R0": [
+          "0",
+          "rdonly_mem(ID,ID,sz=4) ID"
+        ],
+        "fp-296": [
+          "iter_num(ref_ID,state=drained,depth=0) ID"
+        ]
+      }
+    },
+    {
+      "B": 4678,
+      "visits": 6679,
+      "instruction": "4678: (56) if w1 != 0x4000 goto pc+1689",
+      "source": {
+        "B": 4678,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X24, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 16384ULL, ARM64_COND_NE, arm64_l_bd8);",
+        "line": 10767,
+        "col": 2,
+        "section": "kprobe/trusted",
+        "P": "/* 0xd34: cmp w24, #0x4, lsl #12; 0xd38: b.ne bd8 <trace_security_inode_rename+0xbd8> */"
+      },
+      "normalized_differing": {}
+    },
+    {
+      "B": 5837,
+      "visits": 6679,
+      "instruction": "5837: (26) if w1 > 0x1fe goto pc+9    ",
+      "source": {
+        "B": 5837,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+        "line": 10731,
+        "col": 2,
+        "section": "kprobe/trusted",
+        "P": "/* 0xd24: mov w1, wzr */"
+      },
+      "normalized_differing": {
+        "R1": [
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=510,var_off=(0x0; 0x1ff)) ID"
+        ]
+      }
+    },
+    {
+      "B": 5838,
+      "visits": 6679,
+      "instruction": "5838: (bd) if r6 <= r1 goto pc+8",
+      "source": {
+        "B": 5838,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+        "line": 10731,
+        "col": 2,
+        "section": "kprobe/trusted",
+        "P": "/* 0xd24: mov w1, wzr */"
+      },
+      "normalized_differing": {
+        "R1": [
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=510,var_off=(0x0; 0x1ff))",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=510,var_off=(0x0; 0x1ff)) ID"
+        ],
+        "R6": [
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=511,var_off=(0x0; 0x1ff)) ID"
+        ]
+      }
+    },
+    {
+      "B": 5854,
+      "visits": 4454,
+      "instruction": "5854: (15) if r1 == 0x0 goto pc-1182",
+      "source": {
+        "B": 5854,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+        "line": 10731,
+        "col": 2,
+        "section": "kprobe/trusted",
+        "P": "/* 0xd24: mov w1, wzr */"
+      },
+      "normalized_differing": {
+        "R4": [
+          "scalar(ID,smin=-32,smax=0x7fffffffffffffdf)"
+        ],
+        "fp-432": [
+          "scalar(ID,smin=-32,smax=0x7fffffffffffffdf)"
+        ]
+      }
+    },
+    {
+      "B": 5859,
+      "visits": 4454,
+      "instruction": "5859: (15) if r1 == 0x1 goto pc-1187",
+      "source": {
+        "B": 5859,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+        "line": 10731,
+        "col": 2,
+        "section": "kprobe/trusted",
+        "P": "/* 0xd24: mov w1, wzr */"
+      },
+      "normalized_differing": {}
+    },
+    {
+      "B": 5846,
+      "visits": 4452,
+      "instruction": "5846: (55) if r0 != 0x0 goto pc-11",
+      "source": {
+        "B": 5846,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+        "line": 10731,
+        "col": 2,
+        "section": "kprobe/trusted",
+        "P": "/* 0xd24: mov w1, wzr */"
+      },
+      "normalized_differing": {
+        "R0": [
+          "0",
+          "rdonly_mem(ID,ID,sz=4) ID"
+        ],
+        "fp-296": [
+          "iter_num(ref_ID,state=drained,depth=1) ID"
+        ]
+      }
+    },
+    {
+      "B": 4660,
+      "visits": 4452,
+      "instruction": "4660: (55) if r0 != 0x0 goto pc+1",
+      "source": {
+        "B": 4660,
+        "file": "/var/tmp/kprog-tmp/ajump2/build/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-23d550d94f21aae51b85497f8837ba1bd60a2b24629e837f46e94faccffde5d1-plkm68gc/generated/trusted_arm64.bpf.c",
+        "text": "bpf_for(__a64_path_iter, 0, 20) {",
+        "line": 8523,
+        "col": 1,
+        "section": "kprobe/trusted",
+        "P": "/* 0xadc: mov w10, #0x2f */"
+      },
+      "normalized_differing": {
+        "R8": [
+          "scalar(ID)"
+        ],
+        "fp-448": [
+          "scalar(ID) ID"
+        ],
+        "R0": [
+          "rdonly_mem(ID,ID,sz=4) ID"
+        ]
+      }
+    }
+  ],
+  "from_edges": [
+    {
+      "source": 5837,
+      "target": 5847,
+      "visits": 6679
+    },
+    {
+      "source": 4571,
+      "target": 4572,
+      "visits": 4453
+    },
+    {
+      "source": 5838,
+      "target": 5847,
+      "visits": 4452
+    },
+    {
+      "source": 4482,
+      "target": 4484,
+      "visits": 2227
+    },
+    {
+      "source": 4487,
+      "target": 4489,
+      "visits": 2227
+    },
+    {
+      "source": 4552,
+      "target": 4554,
+      "visits": 2227
+    },
+    {
+      "source": 5879,
+      "target": 4673,
+      "visits": 2226
+    },
+    {
+      "source": 5875,
+      "target": 4673,
+      "visits": 2226
+    }
+  ],
+  "measured_source": "P0xd28 bounded nonstack fill inside the P0xb10 path loop; BTF source line 10731"
+}
