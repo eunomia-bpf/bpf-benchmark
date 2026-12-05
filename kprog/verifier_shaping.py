@@ -3409,6 +3409,71 @@ def x86_component_remainders(insns, copies, *, isa):
             seen.add(a);todo.extend(graph[a])
         return seen
 
+    def definitions(pc, predicate):
+        found=set();seen=set();todo=list(reverse[pc])
+        while todo:
+            a=todo.pop()
+            if a in seen:continue
+            seen.add(a)
+            if predicate(insns[by[a]]):found.add(a)
+            else:todo.extend(reverse[a])
+        return found
+
+    def changes(i, reg):
+        if i.effects is not None:
+            return i.mnemonic=='call' or reg in dict(i.effects.writes)
+        return (i.mnemonic == 'call' or
+                (reg=='X86_RSP' and i.mnemonic in {'push','pop','leave','enter'}) or
+                (i.operands and isa.canonical_reg(i.operands[0]) == reg
+                 and i.mnemonic not in {'cmp','test','push'}))
+
+    def stack_loads(pc, reg):
+        loads=definitions(pc,lambda i:changes(i,reg))
+        if not loads or insns[0].addr in reachable([pc],reverse,loads):return None
+        slots=set()
+        for a in loads:
+            i=insns[by[a]]
+            if (i.mnemonic!='mov' or len(i.operands)!=2
+                    or isa.reg_info(i.operands[0])!=(reg,64,0)
+                    or not isa.is_mem(i.operands[1])
+                    or isa.operand_width(i.operands[1])!=64):return None
+            base,index,scale,offset=isa.parse_mem_terms(i.operands[1])
+            if (base,index,scale)!=('X86_RSP','X86_REG_NONE',0):return None
+            region=reachable(edges[a],edges,{pc}) & reachable([pc],reverse,{a})
+            if any(changes(insns[by[p]],'X86_RSP') for p in region):return None
+            slots.add(offset)
+        return (slots.pop(),loads) if len(slots)==1 else None
+
+    def slot_write(i, offset):
+        if not i.operands or not isa.is_mem(i.operands[0]) or i.mnemonic in {'cmp','test','lea'}:return False
+        base,index,_,disp=isa.parse_mem_terms(i.operands[0])
+        return base=='X86_RSP' and (index!='X86_REG_NONE' or
+            disp < offset+8 and disp+isa.operand_width(i.operands[0])//8 > offset)
+
+    def stack_capture(sub, lhs, request, init):
+        final=stack_loads(sub.addr,lhs[0])
+        if final is None:return None
+        offset,loads=final
+        for guard in reversed(insns[:by[init]]):
+            if (guard.mnemonic!='sub' or len(guard.operands)!=2
+                    or isa.reg_info(guard.operands[1])!=request):continue
+            cap=isa.reg_info(guard.operands[0])
+            if cap is None or cap[1:]!=(32,0):continue
+            origin=stack_loads(guard.addr,cap[0])
+            if origin is None or origin[0]!=offset:continue
+            if sub.addr in reachable([insns[0].addr],edges,{guard.addr}):continue
+            region=reachable(edges[guard.addr],edges,{sub.addr})
+            region &= reachable([sub.addr],reverse,{guard.addr})
+            if any(changes(insns[by[a]],'X86_RSP') or insns[by[a]].mnemonic=='call'
+                   or slot_write(insns[by[a]],offset) for a in region):continue
+            before=reachable(edges[guard.addr],edges,{init}) & reachable([init],reverse,{guard.addr})
+            if any(changes(insns[by[a]],request[0]) for a in before):continue
+            stores=[definitions(a,lambda i:slot_write(i,offset)) for a in loads|origin[1]]
+            if not stores[0] or any(s!=stores[0] for s in stores[1:]):continue
+            return dict(capture=guard.addr,capture_capacity=cap[0],capture_request=request[0],
+                        capacity_slot=offset,capacity_stores=sorted(stores[0]))
+        return None
+
     saved = {'X86_RBX','X86_RBP','X86_R12','X86_R13','X86_R14','X86_R15'}
     writes = {'mov','movabs','movzx','movsx','movsxd','lea','and','or','xor','add','sub','inc','dec','shr','shl','sar','sal','neg','not','pop'}
     result={}
@@ -3429,10 +3494,22 @@ def x86_component_remainders(insns, copies, *, isa):
         for sub in insns:
             if sub.mnemonic!='sub' or len(sub.operands)!=2 or sub.addr not in distances:continue
             lhs,rhs=map(isa.reg_info,sub.operands)
-            if lhs is None or lhs[1:]!=(32,0) or lhs[0] not in saved or rhs!=request or lhs[0]==request[0]:continue
+            if lhs is None or lhs[1:]!=(32,0) or rhs!=request or lhs[0]==request[0]:continue
             if sub.addr in undominated:continue
             candidates.append((distances[sub.addr],sub,lhs))
         for _,sub,lhs in sorted(candidates,key=lambda item:item[0]):
+            if lhs[0] not in saved:
+                bounds=definitions(pc,lambda i:changes(i,bound))
+                if len(bounds)!=1:continue
+                defining=insns[by[next(iter(bounds))]]
+                if (defining.mnemonic!='lea' or len(defining.operands)!=2
+                        or isa.reg_info(defining.operands[0])!=(bound,32,0)
+                        or isa.parse_mem_terms(defining.operands[1])!=(request[0],'X86_REG_NONE',0,-1)):continue
+                capture=stack_capture(sub,lhs,request,init)
+                if capture is not None:
+                    result[sub.addr]=dict(copy=pc,remaining=lhs[0],request=request[0],bound=bound,**capture)
+                    break
+                continue
             initial=None
             previous=insns[by[sub.addr]-1]
             if (previous.mnemonic=='mov' and len(previous.operands)==2
@@ -3526,6 +3603,25 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         if target not in addresses:
             continue
         branches[branch.addr] = f'\tif ({value} {test} 0) goto x86_l_{target:x};'
+    # Preserve the native unsigned subtraction guard as an operand relation.
+    # Both edges execute the original SUB, including every outgoing flag.
+    for sub, branch in zip(insns, insns[1:]):
+        if (sub.mnemonic != 'sub' or len(sub.operands) != 2
+                or branch.mnemonic != 'jb' or branch.addr in targets):
+            continue
+        lhs, rhs = map(isa.reg_info, sub.operands)
+        if lhs is None or rhs is None or lhs[1:] != (32, 0) or rhs[1:] != (32, 0):
+            continue
+        target = branch.reloc_target if branch.reloc_target is not None else isa.branch_target(branch.operands[0])
+        if target not in addresses:
+            continue
+        operation = f'X86_SIM_RUN_OP(X86_OP_ALU_REG, {lhs[0]}, {rhs[0]}, X86_WIDTH_32, X86_ALU_SUB, 0);'
+        branches[sub.addr] = '\n'.join([
+            f'\tif ((__u32)X86_SIM_L_READ_REG({lhs[0]}) < (__u32)X86_SIM_L_READ_REG({rhs[0]})) {{',
+            f'\t\t{operation}', f'\t\tgoto x86_l_{target:x};', '\t}',
+            f'\t{operation}',
+        ])
+        branches[branch.addr] = '\t/* Native borrow edge handled with its subtraction. */'
     bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
     for index in range(len(insns) - 9):
         window = insns[index:index + 10]
@@ -3584,12 +3680,15 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
             f'\tX86_SIM_RUN_OP(X86_OP_ALU_REG, {counter[0]}, {counter[0]}, X86_WIDTH_32, X86_ALU_XOR, 0);',
             '#if defined(__bpf__) || defined(__BPF__)',
             '\t{',
+            # Preserve the native low-word identity and its linked scalar bound.
+            f'\t\t\t__u64 __x86_copy_bound = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG({bound[0]}));',
+            f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({bound[0]}, __x86_copy_bound, X86_WIDTH_32);',
             f'\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG({source[0]}) == X86_SIM_TAG_SCALAR && '
             f'X86_SIM_L_REG_TAG({destination[0]}) == X86_SIM_TAG_MAP_VALUE;',
             '\t\tif (__x86_copy_typed) {',
             f'\t\t\t__u64 __x86_copy_result = {copy_function}(X86_SIM_L_READ_REG_PTR({destination[0]}), '
             f'X86_SIM_L_READ_REG({source[0]}), (__u32)X86_SIM_L_READ_REG({bound[0]}));',
-            '\t\t\t__u64 __x86_copy_count = __x86_copy_result >> 8;',
+            f'\t\t\t__u64 __x86_copy_count = (__u32)(__x86_copy_result >> 8)' + (f' & {(1 << iterator_bound.bit_length()) - 1}ULL;' if iterator_bound is not None else ';'),
             '\t\t\t__u64 __x86_copy_byte = __x86_copy_result & 255U;',
             f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter[0]}, __x86_copy_count, X86_WIDTH_64);',
             '\t\t\tif (__x86_copy_count) {',
@@ -3599,6 +3698,8 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
             f'\t\t\t\t\tX86_SIM_RUN_OP(X86_OP_TEST_REG, {byte[0]}, {byte[0]}, X86_WIDTH_8, 0, 0);',
             f'\t\t\t\t\tgoto x86_l_{back.end_addr:x};',
             '\t\t\t\t}', '\t\t\t}',
+            # At this exit the native count equals its bound, including zero.
+            f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({bound[0]}, __x86_copy_count, X86_WIDTH_32);',
             f'\t\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {bound[0]}, {counter[0]}, X86_WIDTH_64, 0, 0);',
             f'\t\t\tgoto x86_l_{target:x};',
             '\t\t}', '\t}', '#endif',

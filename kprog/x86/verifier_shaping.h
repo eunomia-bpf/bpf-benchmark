@@ -46,30 +46,52 @@ x86_sim_inline_fault_load(const struct x86_sim_inline_bindings *__x86_bind,
 static __always_inline __u64
 x86_sim_bpf_copy_scalar8(void *destination, __u64 source, __u64 bound)
 {
-    __u64 index = 0;
-    __u8 value = 0;
-    while (index < bound) {
-        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));
-        *(volatile __u8 *)((__u8 *)destination + index) = value;
-        ++index;
-        if (!value) break;
+    /* Numeric positions retain the native unsigned range in chunks within the numeric iterator range.
+     * Each chunk ends at its requested length; the final byte returns before
+     * iterator exhaustion, including the first recovered zero byte. */
+    __u64 base = 0;
+    while (base < bound) {
+        __u64 remaining = bound - base;
+        int length = remaining > (1U << 23) ? (1U << 23) : (int)remaining;
+        int index;
+        bpf_for(index, 0, length) {
+            __u64 offset = base + (__u32)index;
+            __u8 value = 0;
+            bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + offset));
+            *(volatile __u8 *)((__u8 *)destination + offset) = value;
+            __u64 count = offset + 1;
+            if (!value || count == bound)
+                return (count << 8) | value;
+        }
+        base += (__u32)length;
     }
-    return (index << 8) | value;
+    return 0;
 }
 /* Native mask and nonzero control flow establish the iterator's signed count.
  * Each step preserves the recovered read, store, and early zero-byte exit. */
-static __always_inline __u64
+static __noinline __u64
 x86_sim_bpf_copy_scalar8_iter(void *destination, __u64 source, __u32 bound)
 {
-    __u64 count = 0;
+    struct bpf_iter_num iterator;
     __u8 value = 0;
-    int index;
-    bpf_for(index, 0, bound) {
-        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));
-        *(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;
-        count = (__u32)index + 1U;
-        if (!value) break;
+    __u32 count = bound;
+    bpf_iter_num_new(&iterator, 0, bound);
+    for (;;) {
+        int *next = bpf_iter_num_next(&iterator);
+        if (!next)
+            break;
+        __u32 index = *next;
+        /* Preserve the macro's unsigned range without its boolean merge. */
+        if (index >= bound)
+            break;
+        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + index));
+        *(volatile __u8 *)((__u8 *)destination + index) = value;
+        if (!value) {
+            count = index + 1U;
+            break;
+        }
     }
-    return (count << 8) | value;
+    bpf_iter_num_destroy(&iterator);
+    return ((__u64)count << 8) | value;
 }
 #endif

@@ -1548,11 +1548,12 @@ def render_program(name: str, insns: list[NativeInsn],
     zero_tails = x86_stack_string_zero_tails(insns, copies, source_states, isa=sys.modules[__name__])
     dead_copy_flags = x86_dead_copy_flags(insns, copies, isa=sys.modules[__name__])
     components = x86_component_remainders(insns, copies, isa=sys.modules[__name__])
-    captures = {fact['copy']: fact for fact in components.values()}
+    captures = {fact.get('capture', fact['copy']): fact for fact in components.values()}
     caps = x86_unsigned_caps(insns, isa=sys.modules[__name__]) if not subfunctions else {}
     cap_skips = {addr for cap in caps.values() for addr in cap[:2]}
     cap_skips.update(i.addr for cap in caps.values() if len(cap) > 4 for i in cap[4:6])
-    for pc in captures:
+    for fact in captures.values():
+        pc = fact['copy']
         lines.append(f"	__u32 __x86_component_{pc:x}_space = 0, __x86_component_{pc:x}_request = 0;")
     # A fixed context read uses the immutable entry base when every native
     # call context proves the same effective byte address, including spills.
@@ -1577,11 +1578,12 @@ def render_program(name: str, insns: list[NativeInsn],
                             continue
         if insn.addr in captures:
             fact = captures[insn.addr]
-            name = f"__x86_component_{insn.addr:x}"
+            name = f"__x86_component_{fact['copy']:x}"
             lines.extend([
-                f"	{name}_request = (__u32)X86_SIM_L_READ_REG({fact['bound']}) + 1U;",
+                (f"	{name}_request = (__u32)X86_SIM_L_READ_REG({fact['capture_request']});" if 'capture' in fact else
+                 f"	{name}_request = (__u32)X86_SIM_L_READ_REG({fact['bound']}) + 1U;"),
                 (f"	{name}_space = {fact['initial']}U - {name}_request;" if 'initial' in fact else
-                 f"	{name}_space = (__u32)X86_SIM_L_READ_REG({fact['remaining']}) - {name}_request;"),
+                 f"	{name}_space = (__u32)X86_SIM_L_READ_REG({fact.get('capture_capacity', fact['remaining'])}) - {name}_request;"),
                 f'	asm volatile("" : "+r"({name}_space));',
             ])
         if insn.addr in copies:
