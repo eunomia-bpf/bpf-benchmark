@@ -11,7 +11,7 @@ open Arm64MemsetClobberEntry (helper)
 open Arm64MemsetClobberVectors (declaration offset afterStmt)
 
 /-- Stage64 is the actual post-assignment skip of the final V31.hi pair. -/
-def stage (n : Nat) : CC.Stmt := if h : n < 64 then (declaration ⟨n,h⟩).stage else .Sskip
+noncomputable def stage (n : Nat) : CC.Stmt := if h : n < 64 then (declaration ⟨n,h⟩).stage else .Sskip
 theorem first_source : stage 0 = Arm64MemsetClobberFlags.stage 4 := Arm64MemsetClobberVectors.first_source
 theorem after_source : ∀ i : Fin 64, afterStmt i = stage (i.val + 1) := by
   simp only [Fin.forall_fin_succ,Fin.forall_fin_zero]
