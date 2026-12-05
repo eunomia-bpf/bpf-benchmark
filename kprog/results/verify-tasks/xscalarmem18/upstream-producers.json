@@ -1,0 +1,122 @@
+[
+  {
+    "repository": "open-telemetry/opentelemetry-ebpf-profiler",
+    "requested_ref": "main",
+    "path": "interpreter/ruby/ruby.go",
+    "role": "supplemental upstream producer; frozen producer revision is not recorded in request metadata",
+    "commit": "f8aac9b98430fa7ea823b98188ad541bf347dd35",
+    "url": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-ebpf-profiler/f8aac9b98430fa7ea823b98188ad541bf347dd35/interpreter/ruby/ruby.go",
+    "sha256": "d2fa385783bb356516b66a5821c9992f69cd52cf1b6d1389ff33fb8094ffde5e",
+    "snippets": [
+      {
+        "line": 346,
+        "excerpt": [
+          "344: \t\tCme_method_def: r.vmStructs.rb_method_entry_struct.def,",
+          "345: ",
+          "346: \t\tSize_of_value: r.vmStructs.size_of_value,",
+          "347: ",
+          "348: \t\tRunning_ec: r.vmStructs.rb_ractor_struct.running_ec,",
+          "349: \t}"
+        ]
+      },
+      {
+        "line": 354,
+        "excerpt": [
+          "352: \t}",
+          "353: ",
+          "354: \tif err := ebpf.UpdateProcData(libpf.Ruby, pid, unsafe.Pointer(&cdata)); err != nil {",
+          "355: \t\treturn nil, err",
+          "356: \t}",
+          "357: "
+        ]
+      },
+      {
+        "line": 484,
+        "excerpt": [
+          "482: \t}",
+          "483: \tr.procInfo.Tls_ec = info",
+          "484: \tif err := ebpf.UpdateProcData(libpf.Ruby, pid, unsafe.Pointer(r.procInfo)); err != nil {",
+          "485: \t\treturn err",
+          "486: \t}",
+          "487: \tr.pendingEC = nil"
+        ]
+      },
+      {
+        "line": 1361,
+        "excerpt": [
+          "1359: \t\tupdatedProcInfo.Jit_start = jitStart",
+          "1360: \t\tupdatedProcInfo.Jit_end = jitEnd",
+          "1361: \t\tif err := ebpf.UpdateProcData(libpf.Ruby, pid, unsafe.Pointer(&updatedProcInfo)); err != nil {",
+          "1362: \t\t\treturn err",
+          "1363: \t\t}",
+          "1364: \t\tr.procInfo.Jit_start = jitStart"
+        ]
+      },
+      {
+        "line": 1840,
+        "excerpt": [
+          "1838: \tvms.size_of_immediate_table = 54",
+          "1839: ",
+          "1840: \tvms.size_of_value = 8",
+          "1841: ",
+          "1842: \tvms.rb_method_entry_struct.flags = 0",
+          "1843: \tvms.rb_method_entry_struct.defined_class = 8"
+        ]
+      }
+    ]
+  },
+  {
+    "repository": "cilium/cilium",
+    "requested_ref": "v1.18.0",
+    "role": "supplemental upstream producer; frozen producer revision is not recorded in request metadata",
+    "commit": "274205f001bb24b89d19f0fe7c3fb3aca20030c2",
+    "files": [
+      {
+        "path": "pkg/loadbalancer/maps/lbmaps.go",
+        "url": "https://raw.githubusercontent.com/cilium/cilium/274205f001bb24b89d19f0fe7c3fb3aca20030c2/pkg/loadbalancer/maps/lbmaps.go",
+        "sha256": "735004ee2d06189f7410e53c4033ddb5c7522565cb62cf933369abd20be70ee5",
+        "snippets": []
+      },
+      {
+        "path": "pkg/loadbalancer/maps/types.go",
+        "url": "https://raw.githubusercontent.com/cilium/cilium/274205f001bb24b89d19f0fe7c3fb3aca20030c2/pkg/loadbalancer/maps/types.go",
+        "sha256": "c3ea94683c77157d19761a6d70f9d1c8af3ce35d032705c6c20edb670d7c4581",
+        "snippets": [
+          {
+            "line": 80,
+            "excerpt": [
+              "78: ",
+              "79: \t// Set the number of backends",
+              "80: \tSetCount(int)",
+              "81: ",
+              "82: \t// Get the number of backends",
+              "83: \tGetCount() int"
+            ]
+          },
+          {
+            "line": 222,
+            "excerpt": [
+              "220: }",
+              "221: ",
+              "222: func (s *Service4Value) SetCount(count int)   { s.Count = uint16(count) }",
+              "223: func (s *Service4Value) GetCount() int        { return int(s.Count) }",
+              "224: func (s *Service4Value) SetQCount(count int)  { s.QCount = uint16(count) }",
+              "225: func (s *Service4Value) GetQCount() int       { return int(s.QCount) }"
+            ]
+          },
+          {
+            "line": 380,
+            "excerpt": [
+              "378: }",
+              "379: ",
+              "380: func (s *Service6Value) SetCount(count int)   { s.Count = uint16(count) }",
+              "381: func (s *Service6Value) GetCount() int        { return int(s.Count) }",
+              "382: func (s *Service6Value) SetQCount(count int)  { s.QCount = uint16(count) }",
+              "383: func (s *Service6Value) GetQCount() int       { return int(s.QCount) }"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

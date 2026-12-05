@@ -1,0 +1,554 @@
+{
+  "task": "xscalarmem18",
+  "inspection_master": "2bab815413855cab194747dee3f3262a8de4a003",
+  "worktree_base": "b4e337a585",
+  "native_P_changed": false,
+  "production_changes": 0,
+  "generation_runs": 0,
+  "comparisons": 0,
+  "loads": 0,
+  "claims": 0,
+  "local_source": [
+    {
+      "path": "vendor/bpf/cilium/bpf/lib/lb.h",
+      "sha256": "d73e0af5251087a4dd29ffd3870649e6579ad25b5b3dd65059e235eff0567d0b",
+      "excerpts": [
+        {
+          "first_line": 90,
+          "lines": [
+            "\t\t/* For master entry: proxy port in host byte order,",
+            "\t\t * only when flags2 & SVC_FLAG_L7_LOADBALANCER is set.",
+            "\t\t */",
+            "\t\t__u32 l7_lb_proxy_port;",
+            "\t};",
+            "\t/* For the service frontend, count denotes number of service backend",
+            "\t * slots (otherwise zero).",
+            "\t */",
+            "\t__u16 count;",
+            "\t__u16 rev_nat_index;\t/* Reverse NAT ID in lb4_reverse_nat */",
+            "\t__u8 flags;",
+            "\t__u8 flags2;",
+            "\t/* For the service frontend, qcount denotes number of service backend",
+            "\t * slots under quarantine (otherwise zero).",
+            "\t */",
+            "\t__u16 qcount;",
+            "};"
+          ]
+        },
+        {
+          "first_line": 1890,
+          "lines": [
+            "static __always_inline __u32",
+            "lb4_select_backend_id_random(struct __ctx_buff *ctx,",
+            "\t\t\t     struct lb4_key *key,",
+            "\t\t\t     const struct ipv4_ct_tuple *tuple __maybe_unused,",
+            "\t\t\t     const struct lb4_service *svc)",
+            "{",
+            "\t/* Backend slot 0 is always reserved for the service frontend. */",
+            "\t__u16 slot = (get_prandom_u32() % svc->count) + 1;",
+            "\tconst struct lb4_service *be = lb4_lookup_backend_slot(ctx, key, slot);",
+            "",
+            "\treturn be ? be->backend_id : 0;",
+            "}",
+            "#endif /* LB_SELECTION_PER_SERVICE || LB_SELECTION == LB_SELECTION_RANDOM */"
+          ]
+        },
+        {
+          "first_line": 2163,
+          "lines": [
+            "\t\tgoto drop_err;",
+            "",
+            "\tswitch (ret) {",
+            "\tcase CT_NEW:",
+            "\t\tif (unlikely(svc->count == 0))",
+            "\t\t\tgoto no_service;",
+            "",
+            "\t\tif (lb4_svc_is_affinity(svc)) {",
+            "\t\t\tbackend_id = lb4_affinity_backend_id_by_addr(svc, &client_id);",
+            "\t\t\tif (backend_id != 0) {",
+            "\t\t\t\tbackend = lb4_lookup_backend(ctx, backend_id);",
+            "\t\t\t\tif (backend == NULL)",
+            "\t\t\t\t\tbackend_id = 0;",
+            "\t\t\t}",
+            "\t\t}",
+            "\t\tif (backend_id == 0) {",
+            "\t\t\t/* No CT entry has been found, so select a svc endpoint */",
+            "\t\t\tbackend_id = lb4_select_backend_id(ctx, key, tuple, svc);",
+            "\t\t\tbackend = lb4_lookup_backend(ctx, backend_id);",
+            "\t\t\tif (backend == NULL)",
+            "\t\t\t\tgoto no_service;",
+            "\t\t}",
+            "",
+            "\t\tstate->backend_id = backend_id;"
+          ]
+        },
+        {
+          "first_line": 2220,
+          "lines": [
+            "\t\t\tif (backend && !state->syn)",
+            "\t\t\t\tbreak;",
+            "",
+            "\t\t\tif (unlikely(svc->count == 0))",
+            "\t\t\t\tgoto no_service;",
+            "",
+            "\t\t\tbackend_id = lb4_select_backend_id(ctx, key, tuple, svc);",
+            "\t\t\tbackend = lb4_lookup_backend(ctx, backend_id);",
+            "\t\t\tif (!backend)",
+            "\t\t\t\tgoto no_service;"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/types.h",
+      "sha256": "6a39f6fb9571cccf7a97275f14a4c506d1a32c0865c398eaa90976a8baf3470f",
+      "excerpts": [
+        {
+          "first_line": 483,
+          "lines": [
+            "",
+            "  // rb_iseq_constant_body:",
+            "  u8 iseq_type, iseq_encoded, iseq_size;",
+            "",
+            "  // size_of_value holds the size of the macro VALUE as defined in",
+            "  // https://github.com/ruby/ruby/blob/5445e0435260b449decf2ac16f9d09bae3cafe72/vm_core.h#L1136",
+            "  u8 size_of_value;",
+            "",
+            "  // rb_ractor_struct offset:",
+            "  u16 running_ec;",
+            "",
+            "} RubyProcInfo;"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c",
+      "sha256": "f3f69d90179da916713e25a4860b0b3eb7b969bcaa20d15d4356ce075f304555",
+      "excerpts": [
+        {
+          "first_line": 185,
+          "lines": [
+            "      increment_metric(metricID_UnwindRubyErrReadIseqSize);",
+            "      return ERR_RUBY_READ_ISEQ_SIZE;",
+            "    }",
+            "",
+            "    // To get the line number iseq_encoded is subtracted from pc. This result also represents the",
+            "    // size of the current instruction sequence. If the calculated size of the instruction sequence",
+            "    // is greater than the value in iseq_encoded we don't report this pc to user space.",
+            "    //",
+            "    // https://github.com/ruby/ruby/blob/5445e0435260b449decf2ac16f9d09bae3cafe72/vm_backtrace.c#L47-L48",
+            "    n = (pc - iseq_encoded) / rubyinfo->size_of_value;",
+            "    if (n > iseq_size || n < 0) {",
+            "      DEBUG_PRINT(\"ruby: skipping invalid instruction sequence\");",
+            "      goto skip;",
+            "    }",
+            "",
+            "    // For symbolization of the frame we forward the information about the instruction sequence"
+          ]
+        },
+        {
+          "first_line": 233,
+          "lines": [
+            "  if (!record)",
+            "    return -1;",
+            "",
+            "  int unwinder           = get_next_unwinder_after_interpreter();",
+            "  ErrorCode error        = ERR_OK;",
+            "  u32 pid                = record->trace.pid;",
+            "  RubyProcInfo *rubyinfo = bpf_map_lookup_elem(&ruby_procs, &pid);",
+            "  if (!rubyinfo) {",
+            "    DEBUG_PRINT(\"No Ruby introspection data\");",
+            "    error = ERR_RUBY_NO_PROC_INFO;",
+            "    increment_metric(metricID_UnwindRubyErrNoProcInfo);",
+            "    goto exit;",
+            "  }",
+            "",
+            "  increment_metric(metricID_UnwindRubyAttempts);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/hashtab.c",
+      "sha256": "dc977a5295b65f1c457127d09344343bb1fe7ab4264c3f0610e64b39ea5a9fc4",
+      "excerpts": [
+        {
+          "first_line": 1082,
+          "lines": [
+            "",
+            "\tif (prealloc) {",
+            "\t\tif (old_elem) {",
+            "\t\t\t/* if we're updating the existing element,",
+            "\t\t\t * use per-cpu extra elems to avoid freelist_pop/push",
+            "\t\t\t */",
+            "\t\t\tpl_new = this_cpu_ptr(htab->extra_elems);",
+            "\t\t\tl_new = *pl_new;",
+            "\t\t\t*pl_new = old_elem;",
+            "\t\t} else {",
+            "\t\t\tstruct pcpu_freelist_node *l;",
+            "",
+            "\t\t\tl = __pcpu_freelist_pop(&htab->freelist);",
+            "\t\t\tif (!l)",
+            "\t\t\t\treturn ERR_PTR(-E2BIG);",
+            "\t\t\tl_new = container_of(l, struct htab_elem, fnode);",
+            "\t\t\tbpf_map_inc_elem_count(&htab->map);",
+            "\t\t}",
+            "\t} else {",
+            "\t\tif (is_map_full(htab))",
+            "\t\t\tif (!old_elem)"
+          ]
+        },
+        {
+          "first_line": 1138,
+          "lines": [
+            "\t} else if (fd_htab_map_needs_adjust(htab)) {",
+            "\t\tsize = round_up(size, 8);",
+            "\t\tmemcpy(htab_elem_value(l_new, key_size), value, size);",
+            "\t} else {",
+            "\t\tcopy_map_value(&htab->map, htab_elem_value(l_new, key_size), value);",
+            "\t}",
+            ""
+          ]
+        },
+        {
+          "first_line": 1244,
+          "lines": [
+            "",
+            "\t/* add new element to the head of the list, so that",
+            "\t * concurrent search will find it before old elem",
+            "\t */",
+            "\thlist_nulls_add_head_rcu(&l_new->hash_node, head);",
+            "\tif (l_old) {",
+            "\t\thlist_nulls_del_rcu(&l_old->hash_node);",
+            "",
+            "\t\t/* l_old has already been stashed in htab->extra_elems, free",
+            "\t\t * its special fields before it is available for reuse.",
+            "\t\t */",
+            "\t\tif (htab_is_prealloc(htab))",
+            "\t\t\tcheck_and_free_fields(htab, l_old);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/include/uapi/linux/bpf.h",
+      "sha256": "d0cbf6f3a30b085dfb341a583d570e7ce87159d38f1dc2f6adcb0fac0c0f6ed2",
+      "excerpts": [
+        {
+          "first_line": 1420,
+          "lines": [
+            "/* Flag for stack_map, store build_id+offset instead of pointer */",
+            "\tBPF_F_STACK_BUILD_ID\t= (1U << 5),",
+            "",
+            "/* Zero-initialize hash function seed. This should only be used for testing. */",
+            "\tBPF_F_ZERO_SEED\t\t= (1U << 6),",
+            "",
+            "/* Flags for accessing BPF object from program side. */",
+            "\tBPF_F_RDONLY_PROG\t= (1U << 7),",
+            "\tBPF_F_WRONLY_PROG\t= (1U << 8),",
+            "",
+            "/* Clone map from listener for newly accepted socket */",
+            "\tBPF_F_CLONE\t\t= (1U << 9),",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "path": "kprog/x86/x86_sim_local_bpf.h",
+      "sha256": "a543ffecea61d9b710448ac3534d1d06255026eb32bb2db0c286aadf4dc4bb54",
+      "excerpts": [
+        {
+          "first_line": 3003,
+          "lines": [
+            "/* Native architectural faults reach the verifier-visible fault arm. Native",
+            " * #DE and UD2/#UD keep their faulting control paths. In B the arm stores",
+            " * through the null value it computes, so the stock verifier rejects every B",
+            " * whose native program can reach a processor fault (a divide by zero or a",
+            " * quotient overflow, an invalid opcode, a faulting RSP): B simulates P",
+            " * faithfully, and P faults there. An arm the verifier proves unreachable stays",
+            " * out of its analysis. Native compilation assumes the arm false only after",
+            " * stock B acceptance (kprog/x86/compile_sim_ir.cpp). */",
+            "#if defined(__bpf__)",
+            "#define X86_SIM_L_ARCHITECTURAL_FAULT() do {                                    \\",
+            "    __asm__ volatile(\"r0 = 0; *(u64 *)(r0 + 0) = r0; exit;\" ::: \"r0\", \"memory\");                   \\",
+            "    __builtin_unreachable();                                             \\",
+            "} while (0)",
+            "#else",
+            "#define X86_SIM_L_ARCHITECTURAL_FAULT() KPROG_C_TRAP()",
+            "#endif",
+            "",
+            "#define X86_SIM_L_DIVIDE_FAULT() X86_SIM_L_ARCHITECTURAL_FAULT()",
+            "#define X86_SIM_L_INVALID_OPCODE_FAULT() X86_SIM_L_ARCHITECTURAL_FAULT()"
+          ]
+        },
+        {
+          "first_line": 3625,
+          "lines": [
+            "                __u64 __x86_l_dividend = ((__u64)(__u32)__x86_l_rdx << 32) | (__u32)__x86_l_rax; \\",
+            "                __u32 __x86_l_div = X86_SIM_L_TRUNC32(__x86_l_divisor); \\",
+            "                if (__x86_l_div == 0 || (__u32)__x86_l_rdx >= __x86_l_div) \\",
+            "                    X86_SIM_L_DIVIDE_FAULT(); \\",
+            "                X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_l_dividend / __x86_l_div, X86_WIDTH_32); \\",
+            "                X86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_l_dividend % __x86_l_div, X86_WIDTH_32); \\",
+            "            } else { \\",
+            "                if (__x86_l_divisor == 0 || __x86_l_rdx >= __x86_l_divisor) \\",
+            "                    X86_SIM_L_DIVIDE_FAULT(); \\",
+            "                if (__x86_l_rdx == 0) { \\",
+            "                    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_l_rax / __x86_l_divisor, X86_WIDTH_64); \\",
+            "                    X86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_l_rax % __x86_l_divisor, X86_WIDTH_64); \\",
+            "                } else { \\"
+          ]
+        }
+      ]
+    }
+  ],
+  "kernel_reference": {
+    "commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+    "role": "local kernel source reference; guest kernel source identity is not newly established in this session"
+  },
+  "sites": [
+    {
+      "site": "P0xc96",
+      "requests": [
+        "post-PuYq2a",
+        "post-a8QccF",
+        "post-jh6Quu"
+      ],
+      "P": {
+        "path": "/workspaces/kprog-raw/xscalarmem17/post-PuYq2a.P.dis",
+        "sha256": "d9a467a086b6a7e09a576ea4700d7a20203bf7f0a77349a9102a7b604ec00039",
+        "excerpts": [
+          {
+            "P": "b48",
+            "lines": [
+              "     b46:      \tmovl\t(%rax), %eax",
+              "     b48:      \tcmpw\t$0x0, 0x4(%r13)",
+              "     b4e:      \tje\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>",
+              "     b54:      \ttestb\t$0x10, 0x8(%r13)",
+              "     b59:      \tje\t0xc85 <tail_handle_ipv4_from_netdev+0xc85>",
+              "     b5f:      \tmovq\t0x98(%rsp), %rax"
+            ]
+          },
+          {
+            "P": "b4e",
+            "lines": [
+              "     b48:      \tcmpw\t$0x0, 0x4(%r13)",
+              "     b4e:      \tje\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>",
+              "     b54:      \ttestb\t$0x10, 0x8(%r13)",
+              "     b59:      \tje\t0xc85 <tail_handle_ipv4_from_netdev+0xc85>",
+              "     b5f:      \tmovq\t0x98(%rsp), %rax",
+              "     b67:      \tmovq\t%rax, 0x38(%rsp)"
+            ]
+          },
+          {
+            "P": "c8a",
+            "lines": [
+              "     c88:      \txorl\t%eax, %eax",
+              "     c8a:      \tcallq\t0xa653 <tail_handle_ipv4_from_netdev+0xa653>",
+              "     c8f:      \tmovzwl\t0x4(%r13), %ecx",
+              "     c94:      \txorl\t%edx, %edx",
+              "     c96:      \tdivl\t%ecx",
+              "     c98:      \tincl\t%edx"
+            ]
+          },
+          {
+            "P": "c8f",
+            "lines": [
+              "     c8a:      \tcallq\t0xa653 <tail_handle_ipv4_from_netdev+0xa653>",
+              "     c8f:      \tmovzwl\t0x4(%r13), %ecx",
+              "     c94:      \txorl\t%edx, %edx",
+              "     c96:      \tdivl\t%ecx",
+              "     c98:      \tincl\t%edx",
+              "     c9a:      \tmovw\t%dx, 0x2e(%rsp)"
+            ]
+          },
+          {
+            "P": "c96",
+            "lines": [
+              "     c94:      \txorl\t%edx, %edx",
+              "     c96:      \tdivl\t%ecx",
+              "     c98:      \tincl\t%edx",
+              "     c9a:      \tmovw\t%dx, 0x2e(%rsp)",
+              "     c9f:      \tmovq\t0x99c4(%rip), %r14      # 0xa66a <tail_handle_ipv4_from_netdev+0xa66a>",
+              "     ca6:      \tmovzbl\t(%r14), %eax"
+            ]
+          },
+          {
+            "P": "d63",
+            "lines": [
+              "     d60:      \tmovzbl\t(%rax), %eax",
+              "     d63:      \tmovzbl\t0xa0(%rsp), %eax",
+              "     d6b:      \tmovb\t%al, 0x15(%rsp)",
+              "     d6f:      \tmovq\t0x99c4(%rip), %rax      # 0xa73a <tail_handle_ipv4_from_netdev+0xa73a>",
+              "     d76:      \tcmpb\t$0x0, (%rax)",
+              "     d79:      \tje\t0xdc0 <tail_handle_ipv4_from_netdev+0xdc0>"
+            ]
+          }
+        ]
+      },
+      "divisor": "u16 service count at service pointer +4, reread at P0xc8f",
+      "input_value_set": "0..65535 at a fresh map-value read; earlier checked sample is 1..65535 on its fallthrough",
+      "zero_path": "P0xb48/P0xb4e sends an observed zero to P0xd63; P0xc8f is a distinct read and P0xc96 has no local zero branch before native DIV",
+      "retained_B": "B2145",
+      "interpretation": "No established value-stability contract connects the earlier sample and the later sample. Preserve the retained refusal."
+    },
+    {
+      "site": "P0xdcd",
+      "requests": [
+        "post-e5xyPj",
+        "post-m1VTfF"
+      ],
+      "P": {
+        "path": "/workspaces/kprog-raw/xscalarmem17/post-e5xyPj.P.dis",
+        "sha256": "a2d232fddda8544c735677035366ac4f1f98dfa47fe212e18d6f86398010f9de",
+        "excerpts": [
+          {
+            "P": "c89",
+            "lines": [
+              "     c87:      \tmovl\t(%rax), %eax",
+              "     c89:      \tcmpw\t$0x0, 0x4(%r15)",
+              "     c8f:      \tje\t0xe9e <tail_handle_ipv4+0xe9e>",
+              "     c95:      \ttestb\t$0x10, 0x8(%r15)",
+              "     c9a:      \tje\t0xdbd <tail_handle_ipv4+0xdbd>",
+              "     ca0:      \tmovq\t0x90(%rsp), %rax"
+            ]
+          },
+          {
+            "P": "c8f",
+            "lines": [
+              "     c89:      \tcmpw\t$0x0, 0x4(%r15)",
+              "     c8f:      \tje\t0xe9e <tail_handle_ipv4+0xe9e>",
+              "     c95:      \ttestb\t$0x10, 0x8(%r15)",
+              "     c9a:      \tje\t0xdbd <tail_handle_ipv4+0xdbd>",
+              "     ca0:      \tmovq\t0x90(%rsp), %rax",
+              "     ca8:      \tmovq\t%rax, 0x58(%rsp)"
+            ]
+          },
+          {
+            "P": "dc1",
+            "lines": [
+              "     dbf:      \txorl\t%eax, %eax",
+              "     dc1:      \tcallq\t0x9762 <tail_handle_ipv4+0x9762>",
+              "     dc6:      \tmovzwl\t0x4(%r15), %ecx",
+              "     dcb:      \txorl\t%edx, %edx",
+              "     dcd:      \tdivl\t%ecx",
+              "     dcf:      \tincl\t%edx"
+            ]
+          },
+          {
+            "P": "dc6",
+            "lines": [
+              "     dc1:      \tcallq\t0x9762 <tail_handle_ipv4+0x9762>",
+              "     dc6:      \tmovzwl\t0x4(%r15), %ecx",
+              "     dcb:      \txorl\t%edx, %edx",
+              "     dcd:      \tdivl\t%ecx",
+              "     dcf:      \tincl\t%edx",
+              "     dd1:      \tmovw\t%dx, 0x3e(%rsp)"
+            ]
+          },
+          {
+            "P": "dcd",
+            "lines": [
+              "     dcb:      \txorl\t%edx, %edx",
+              "     dcd:      \tdivl\t%ecx",
+              "     dcf:      \tincl\t%edx",
+              "     dd1:      \tmovw\t%dx, 0x3e(%rsp)",
+              "     dd6:      \tmovq\t0x899c(%rip), %r14      # 0x9779 <tail_handle_ipv4+0x9779>",
+              "     ddd:      \tmovzbl\t(%r14), %eax"
+            ]
+          },
+          {
+            "P": "e9e",
+            "lines": [
+              "     e9b:      \tmovzbl\t(%rax), %eax",
+              "     e9e:      \tmovzbl\t0x9c(%rsp), %eax",
+              "     ea6:      \tmovb\t%al, 0x1d(%rsp)",
+              "     eaa:      \tmovq\t0x899c(%rip), %rax      # 0x984d <tail_handle_ipv4+0x984d>",
+              "     eb1:      \tcmpb\t$0x0, (%rax)",
+              "     eb4:      \tje\t0xef3 <tail_handle_ipv4+0xef3>"
+            ]
+          }
+        ]
+      },
+      "divisor": "u16 service count at service pointer +4, reread at P0xdc6",
+      "input_value_set": "0..65535 at a fresh map-value read; earlier checked sample is 1..65535 on its fallthrough",
+      "zero_path": "P0xc89/P0xc8f sends an observed zero to P0xe9e; P0xdc6 is a distinct read and P0xdcd has no local zero branch before native DIV",
+      "retained_B": "B2054",
+      "interpretation": "The program-read-only flag is not a userspace freeze or a per-invocation snapshot. Preserve the retained refusal."
+    },
+    {
+      "site": "P0xa95",
+      "requests": [
+        "post-Odott1"
+      ],
+      "P": {
+        "path": "/workspaces/kprog-raw/xscalarmem17/post-Odott1.P.dis",
+        "sha256": "257e2713403a9fd2b0f2235c01f5d289b184b9fbb0bf9c64d95b4fe2652e89c8",
+        "excerpts": [
+          {
+            "P": "a74",
+            "lines": [
+              "     a6f:      \tjmp\t0x2c0 <perf_unwind_ruby+0x2c0>",
+              "     a74:      \tmovq\t0x10(%rsp), %rcx",
+              "     a79:      \tmovq\t%rcx, %rax",
+              "     a7c:      \tsubq\t0x70(%rsp), %rax",
+              "     a81:      \tmovzbl\t0x23(%r15), %esi",
+              "     a86:      \tmovq\t%rax, %rdx"
+            ]
+          },
+          {
+            "P": "a81",
+            "lines": [
+              "     a7c:      \tsubq\t0x70(%rsp), %rax",
+              "     a81:      \tmovzbl\t0x23(%r15), %esi",
+              "     a86:      \tmovq\t%rax, %rdx",
+              "     a89:      \tshrq\t$0x20, %rdx",
+              "     a8d:      \tje\t0xbc8 <perf_unwind_ruby+0xbc8>",
+              "     a93:      \txorl\t%edx, %edx"
+            ]
+          },
+          {
+            "P": "a8d",
+            "lines": [
+              "     a89:      \tshrq\t$0x20, %rdx",
+              "     a8d:      \tje\t0xbc8 <perf_unwind_ruby+0xbc8>",
+              "     a93:      \txorl\t%edx, %edx",
+              "     a95:      \tdivq\t%rsi",
+              "     a98:      \tjmp\t0xbcc <perf_unwind_ruby+0xbcc>",
+              "     a9d:      \tcmpl\t$0x0, (%r15)"
+            ]
+          },
+          {
+            "P": "a95",
+            "lines": [
+              "     a93:      \txorl\t%edx, %edx",
+              "     a95:      \tdivq\t%rsi",
+              "     a98:      \tjmp\t0xbcc <perf_unwind_ruby+0xbcc>",
+              "     a9d:      \tcmpl\t$0x0, (%r15)",
+              "     aa1:      \tjne\t0x1ee0 <perf_unwind_ruby+0x1ee0>",
+              "     aa7:      \tmovl\t$0xbbf, %ebp            # imm = 0xBBF"
+            ]
+          },
+          {
+            "P": "bc8",
+            "lines": [
+              "     bc3:      \tjmp\t0x1b48 <perf_unwind_ruby+0x1b48>",
+              "     bc8:      \txorl\t%edx, %edx",
+              "     bca:      \tdivl\t%esi",
+              "     bcc:      \tmovl\t0x24(%rsp), %edx",
+              "     bd0:      \tcmpq\t%rdx, %rax",
+              "     bd3:      \tjbe\t0xc5e <perf_unwind_ruby+0xc5e>"
+            ]
+          }
+        ]
+      },
+      "divisor": "ruby_procs RubyProcInfo.size_of_value at byte +35, read by P0xa81",
+      "input_value_set": "0..255 for the request map schema; supplemental upstream producer initializes 8",
+      "zero_path": "P0xa8d chooses operand-width lowering using the dividend upper bits, not the divisor. P0xa95 executes native DIV with no divisor-zero branch; P0xbc8 is the other native DIV arm. A zero divisor has the native architectural-fault result.",
+      "retained_B": "B2896",
+      "interpretation": "The ordinary request schema carries no nonzero field invariant. The upstream intended value does not supply a checker-visible static precondition. Preserve the retained refusal."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Measured-cause step complete for all three named P sites; no production change landed. Cilium retained acceptances 0/5 -> 0/5; OTel 0/1 -> 0/1. Zero generations, comparisons, loads, or claims in this session. Earlier verdicts stay attached to B at 123f142fa3.
+
+Cilium P0xc96/P0xdcd reread u16 service count after earlier zero guards; the request schema supplies no per-invocation map-value stability theorem. OTel P0xa95 divides by ruby_procs byte+35 without a divisor-zero branch; the supplemental upstream producer sets 8, while the request map schema permits 0..255. The original native zero-divisor paths fault, so their corresponding refusals remain recorded.
+
+Exact next step: retain these six verdicts in the census. For further work on this problem, open evidence.json, upstream-producers.json and records.json; bind the frozen producer revision and exact guest map-lifetime source to an enforced divisor input contract before editing kprog/x86/trusted_specializer.py or kprog/x86/x86_sim_local_bpf.h. Without that contract, proceed to another still-refused problem.
+
+Blockers to a semantics-preserving acceptance change: no established nonzero/stability precondition in the ordinary request schema; frozen producer and guest map-lifetime provenance remain unbound. Running jobs: none. Active claims: none. The task worktree was dropped without production edits. Raw evidence and scripts are /workspaces/kprog-raw/xscalarmem18/.
