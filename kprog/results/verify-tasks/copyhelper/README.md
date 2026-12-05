@@ -76,3 +76,7 @@ Three candidates generated and loaded only post-BGQq50, one indexed load per cha
 ## Round41: ARM64 memory temporary lifetimes
 
 Landed `e7387d295d` recovers the round40 memory temporary patch on master with packed slot tags. post-BGQq50 accepted (4,283,439 processed, stack 480 B); master-only B refused at B5388 with an 8-byte spill at -520 (8,079 processed). Each changed B had one indexed Spark1 load. Cohort 21/43 -> 22/43. See [round41/result.md](round41/result.md).
+
+## Round42: remaining-cohort generation
+
+The 43-request cohort has 22 retained acceptances and 21 remaining requests. Generation started at pinned master 0e23777faf with two arm64 workers and one x86 worker. No new B verdict is recorded yet; counts remain 22/43. Driver PIDs, estimated completion times and exact comparison/first-load continuation are in [round42/result.md](round42/result.md).
