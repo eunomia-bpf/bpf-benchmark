@@ -1,0 +1,1 @@
+x86.tsv and arm64.tsv cover all 710 requests. application-counts.tsv records prior-census and task-entry/task-exit totals. refusal-groups.tsv groups retained refusals; uncovered.tsv is the next-task list. result.md defines verdict selection, snapshot boundaries and evidence limits. All indexed refusal logs are preserved at their named paths.
