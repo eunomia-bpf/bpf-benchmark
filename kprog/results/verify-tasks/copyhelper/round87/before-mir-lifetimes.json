@@ -1,0 +1,208 @@
+{
+  "source": "/var/tmp/kprog-tmp/copyhelper87/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-ebbea0bf77fc5478a7aef206328d23bb2ac3753c5a5ea2f171621e9906352f53-2u6qalt2/generated/trusted_x86.bpf.before.mir",
+  "sites": {
+    "0x1330": {
+      "mapped_events": [
+        {
+          "block": "bb.12029 (%ir-block.31802)",
+          "instruction": "JSGT_ri killed $r1, -1, %bb.4519, debug-location !13865",
+          "slots": []
+        },
+        {
+          "block": "bb.12029 (%ir-block.31802)",
+          "instruction": "JMP %bb.12030, debug-location !13865",
+          "slots": []
+        },
+        {
+          "block": "bb.12030 (%ir-block.31806)",
+          "instruction": "DBG_LABEL !3095, debug-location !13866",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 12027,
+          "successors": [
+            12028,
+            12029
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w2 = LDW32 %stack.328, 0, debug-location !13855"
+            },
+            {
+              "line": 6,
+              "text": "$r1 = LDD %stack.314, 0"
+            }
+          ]
+        },
+        {
+          "block": 12028,
+          "successors": [
+            12029
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$r1 = LDD %stack.314, 0, debug-location !13861"
+            }
+          ]
+        },
+        {
+          "block": 12029,
+          "successors": [
+            12030,
+            4519
+          ],
+          "stack_accesses": [
+            {
+              "line": 4,
+              "text": "STD killed $r5, %stack.322, 0"
+            },
+            {
+              "line": 5,
+              "text": "dead $w2 = LDW32 %stack.334, 0"
+            }
+          ]
+        },
+        {
+          "block": 12030,
+          "successors": [
+            12031,
+            12032
+          ],
+          "stack_accesses": [
+            {
+              "line": 5,
+              "text": "STW32 killed $w6, %stack.341, 0"
+            }
+          ]
+        }
+      ]
+    },
+    "0x43a9": {
+      "mapped_events": [
+        {
+          "block": "bb.40925 (%ir-block.97761)",
+          "instruction": "$w7 = COPY $w6, implicit-def $r7, debug-location !21001",
+          "slots": []
+        },
+        {
+          "block": "bb.40925 (%ir-block.97761)",
+          "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w7, 2147483657 /* reguse tiedto:$0 */, $w7(tied-def 3), !11313, implicit killed $r7, implicit-def $r7, debug-location !21001",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 40923,
+          "successors": [
+            40925,
+            40924
+          ],
+          "stack_accesses": []
+        },
+        {
+          "block": 40925,
+          "successors": [
+            40926,
+            40927
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w6 = LDW32 %stack.310, 0, debug-location !20998"
+            },
+            {
+              "line": 9,
+              "text": "$w8 = LDW32 %stack.330, 0"
+            }
+          ]
+        }
+      ]
+    },
+    "0x458b": {
+      "mapped_events": [
+        {
+          "block": "bb.43149 (%ir-block.102981)",
+          "instruction": "$w8 = COPY $w6, implicit-def $r8, debug-location !21303",
+          "slots": []
+        },
+        {
+          "block": "bb.43149 (%ir-block.102981)",
+          "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w8, 2147483657 /* reguse tiedto:$0 */, $w8(tied-def 3), !11313, implicit killed $r8, implicit-def $r8, debug-location !21303",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 43147,
+          "successors": [
+            43149,
+            43148
+          ],
+          "stack_accesses": []
+        },
+        {
+          "block": 43149,
+          "successors": [
+            43150,
+            43151
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w6 = LDW32 %stack.310, 0, debug-location !21300"
+            },
+            {
+              "line": 9,
+              "text": "$w7 = LDW32 %stack.328, 0"
+            }
+          ]
+        }
+      ]
+    },
+    "0x4752": {
+      "mapped_events": [
+        {
+          "block": "bb.45372 (%ir-block.108202)",
+          "instruction": "$w6 = COPY $w8, implicit-def $r6, debug-location !21602",
+          "slots": []
+        },
+        {
+          "block": "bb.45372 (%ir-block.108202)",
+          "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w6, 2147483657 /* reguse tiedto:$0 */, $w6(tied-def 3), !11313, implicit killed $r6, implicit-def $r6, debug-location !21602",
+          "slots": []
+        }
+      ],
+      "blocks": [
+        {
+          "block": 45370,
+          "successors": [
+            45372,
+            45371
+          ],
+          "stack_accesses": []
+        },
+        {
+          "block": 45372,
+          "successors": [
+            45373,
+            45374
+          ],
+          "stack_accesses": [
+            {
+              "line": 3,
+              "text": "$w8 = LDW32 %stack.310, 0, debug-location !21599"
+            },
+            {
+              "line": 9,
+              "text": "$w7 = LDW32 %stack.323, 0"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

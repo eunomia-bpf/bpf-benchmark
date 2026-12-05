@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-12-05T22:40:23.541947+00:00",
+  "baseline": {
+    "commit": "225c923d062e9fffded89eeb79e128cadc31ae17",
+    "frame_bytes": 504,
+    "verdict": "refused",
+    "processed": 16777217,
+    "first_refusal_B": 572970
+  },
+  "restored_candidate": {
+    "original_commit": "8dd8b1637b59f1f8715ae7033d623d9f859ce1a4",
+    "frame_bytes": 528,
+    "verdict": "refused",
+    "processed": 212174,
+    "first_refusal_B": 128614,
+    "native": "0x1330",
+    "first_refusal_offset": -528
+  },
+  "reload_diagnostic": {
+    "commit": "026da243cc",
+    "pei_stack_bytes": 544,
+    "packed_slot_count": 68,
+    "max_live_eligible_slots": 67,
+    "generation": "stopped before publishing per-request artifacts",
+    "loads": 0
+  },
+  "current_candidate": {
+    "commit": "64977c9e3f66c6b90c81c55c8a7b103e0c2b6fff",
+    "status": "generation running",
+    "pipeline_pid": 40931,
+    "generation_pid": 40934,
+    "source_worktree": "/var/tmp/kprog-worktrees/kprog-copyhelper87",
+    "expected_finish_utc": "2026-12-05T22:54:00Z",
+    "next": "Read completion.json; summarize logs through vlog.py; retain index decisions, compare B and frames; land if named requests gain, otherwise save/drop the candidate and commit final verdicts."
+  }
+}
