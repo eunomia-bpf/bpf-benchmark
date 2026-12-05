@@ -12,8 +12,9 @@ open Arm64MemsetSource (handler)
 
 private theorem abi_temps (le : CC.TempEnv) (abi : CC.Block) :
     Arm64MemsetAbiRead.temps le abi (2#8) =
-      ((le.set Arm64Program._t'175 (.Vptr abi 0)).set Arm64Program._t'176 (.Vint 2)).set
-        Arm64Program._t'69 (.Vint 0) := rfl
+      ((((le.set Arm64Program._t'174 (.Vptr abi 0)).set Arm64Program._t'175 (.Vint 2)).set
+        Arm64Program._t'68 (.Vint 0)).set Arm64Program._t'67 (.Vint 1)).set
+        Arm64Program._t'67 (.Vint 1) := rfl
 
 def tagTemps {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
@@ -80,7 +81,7 @@ private theorem loss_loop {initial m : CC.Mem} {entry : Arm64Producer.HeaderLoca
   exact pointer_loop storage le i abi
 
 /-- The original true for-loop guard, address setup, actual R0 tag and word
-loads, arm/ABI/SP routing and loss setup reach the genuine store body. All187
+loads, arm/ABI/SP routing and loss setup reach the genuine store body. All184
 transitions execute on the same current heap at every original byte counter. -/
 theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry)
@@ -93,7 +94,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
       some (.Vlong (-32#64),.Vint ((4#8).setWidth 32)))
     (header : CC.Mem.load CC.Mptr m entry.block 704 = some (.Vptr abi 0))
     (kind : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint 2)) :
-    InternalRun world 187 (.State handler Arm64MemsetLoop.loop k e le m)
+    InternalRun world 184 (.State handler Arm64MemsetLoop.loop k e le m)
       (.State handler Arm64MemsetLossSetup.store
         (Arm64MemsetLossSetup.continuation (Arm64MemsetIterationAdvance.continuation k)) e
         (temps storage le i abi byte) m) := by
@@ -116,9 +117,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (Arm64MemsetIterationAdvance.continuation k) entry.block abi (2#8) abiEntry abiTag header kind
   have spEntry : (Arm64MemsetAbiRead.temps (Arm64MemsetArmSelect.temps (tagTemps storage le i)) abi (2#8)).get Arm64Program._entry = some (.Vptr entry.block 0) := by
     simpa +decide only [abi_temps,CC.PTree.gso] using abiEntry
-  have spArm : (Arm64MemsetAbiRead.temps (Arm64MemsetArmSelect.temps (tagTemps storage le i)) abi (2#8)).get Arm64Program.___a64_mwr_arm = some (.Vint 0) := by
-    simp +decide only [abi_temps,Arm64MemsetArmSelect.temps,CC.PTree.gso,CC.PTree.gss]
-  have sp := Arm64MemsetStackRoute.execute storage e _ (Arm64MemsetIterationAdvance.continuation k) spEntry spArm
+  have sp := Arm64MemsetStackRoute.execute storage e _ (Arm64MemsetIterationAdvance.continuation k) spEntry
   have pointer := Arm64MemsetPointerRoute.execute storage (-32#64) (4#8) e
     (pointerTemps storage le i abi) (Arm64MemsetIterationAdvance.continuation k)
     ((pointer_inputs storage le i abi).1.trans hentry) (pointer_inputs storage le i abi).2 gpr
@@ -172,7 +171,7 @@ private theorem loss_assignments (le : CC.TempEnv) (off : BitVec 64) (byte : Bit
     simp only [Arm64MemsetLossSetup.temps,CC.PTree.gss,CC.PTree.gso _ _ _ _ other0]
   · simp only [Arm64MemsetLossSetup.temps,CC.PTree.gss]
 
-/-- The actual187-step source entry retains the same loop inputs and entry
+/-- The actual184-step source entry retains the same loop inputs and entry
 pointer, and establishes exactly the real offset, width and byte operands. -/
 theorem observations {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (storage : Arm64ProducerRegisterStorage.Storage initial m entry) (le : CC.TempEnv)
