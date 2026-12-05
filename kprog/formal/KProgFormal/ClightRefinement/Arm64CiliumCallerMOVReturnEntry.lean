@@ -41,7 +41,7 @@ theorem prepared {m memory : CC.Mem} (words : Table false m) (tags : Table true 
     (tagRead : CC.Mem.load .Mint8unsigned memory (tagCells.block ⟨30,by decide⟩) 0 = some (.Vint (10#32)))
     (validZero : CC.Mem.load .Mint8unsigned memory (locals.block 5) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 68 (.State procedure Arm64CiliumCallerMOVR30Word.stage k (allocation m).1 le memory)
+    InternalRun ge 69 (.State procedure Arm64CiliumCallerMOVR30Word.stage k (allocation m).1 le memory)
       (.Callstate Arm64OriginCache.inputFunction [.Vint (3#32)]
         (.Kcall (some _t'157) procedure (allocation m).1
           (Arm64CiliumCallerMOVReturnProvider.resultEnv (reachedEnv wordCells tagCells le))
