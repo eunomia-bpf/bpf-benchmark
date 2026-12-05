@@ -1996,6 +1996,55 @@ class Arm64RangeProvenance:
 
     def append_compare_range(self, lines, index, fused):
         insn = self.insns[index]
+        # A joined W comparison reads only the low word. Materialize that
+        # scalar without a link to a particular incoming copy; keep the full
+        # architectural register and all four native comparison flags intact.
+        if (insn.mnemonic == 'cmp' and insn.addr in self.incoming
+                and insn.operands[0].startswith('w')
+                and insn.operands[1].startswith('#')):
+            enc = self.isa.encode(insn, self.rodata_idents, self.reloc_idents)
+            capacity = self.isa.parse_imm(insn.operands[1])
+            if len(insn.operands) > 2:
+                shift = re.fullmatch(r'lsl #([0-9]+)', insn.operands[2])
+                capacity = capacity << int(shift[1]) if shift else 0
+            recurrent = any(i.mnemonic == 'sub' and len(i.operands) == 3
+                            and i.operands[:2] == (insn.operands[0], insn.operands[0])
+                            and i.operands[2].startswith('w') for i in self.insns)
+            numeric = recurrent and 0 < capacity <= 65536
+            lines.extend([
+                f'	/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
+                '	{',
+                f'		__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG({enc.dst});',
+            ])
+            if numeric:
+                # Enumerate consumed capacity and derive the remaining value.
+                # The equality selects the exact native operand; values outside
+                # the iterator domain retain the original comparison below.
+                lines.extend([
+                    '#if defined(__bpf__) || defined(__BPF__)',
+                    '		int __a64_consumed;',
+                    f'		bpf_for(__a64_consumed, 0, {capacity + 1}) {{',
+                    f'			__u32 __a64_remaining = {capacity}U - (__u32)__a64_consumed;',
+                    '			if (__a64_remaining != __a64_join_lhs) continue;',
+                    '			__a64_join_lhs = __a64_remaining;',
+                    '			break;',
+                    '		}',
+                    '#endif',
+                ])
+            else:
+                lines.extend([
+                    '#if defined(__bpf__) || defined(__BPF__)',
+                    '		asm volatile("%0 ^= 0" : "+r"(__a64_join_lhs));',
+                    '#endif',
+                ])
+            lines.extend([
+                '		KPROG_ARM64_EXEC_ARITH_COMPARE(KPROG_ARM64_ARITH_FAMILY_SUB,',
+                '			__a64_n, __a64_z, __a64_c, __a64_v,',
+                f'			__a64_join_lhs, {enc.imm}, ARM64_WIDTH_32,',
+                '			ARM64_SIM_L_UNSUPPORTED_OPCODE());',
+                '	}',
+            ])
+            return True
         # SUBS writes the same NZCV as CMP and also retains the difference.
         # Expose the carry test on its captured operands before writeback,
         # so a destination alias cannot hide the unsigned interval relation.
@@ -2215,8 +2264,11 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
     entry_gap = set()
     if index >= 2:
         init, gap = insns[index - 2:index]
-        if (init.mnemonic == gap.mnemonic == 'mov'
-                and len(init.operands) == len(gap.operands) == 2
+        gap_is_address = (gap.mnemonic == 'add' and len(gap.operands) == 3
+                          and gap.operands[0].startswith('x')
+                          and gap.operands[1] == 'sp' and gap.operands[2].startswith('#'))
+        if (init.mnemonic == 'mov' and len(init.operands) == 2
+                and ((gap.mnemonic == 'mov' and len(gap.operands) == 2) or gap_is_address)
                 and init.operands == (insns[index].operands[0], 'xzr')
                 and gap.operands[0].startswith(('x', 'w'))
                 and isa.reg_const(gap.operands[0]) != isa.reg_const(init.operands[0])
@@ -2275,8 +2327,28 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                           f'            ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, {limit}ULL, ARM64_WIDTH_64);',
                           f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
                           '        }', '    }', '#endif'])
-            # The normal instruction representation remains the fallback.
-            return False
+            # The zero initialization, unit step and sole backedge prove
+            # exactly the iterator positions. Keep native operations and both
+            # exits for every address tag, including private stack copies.
+            lines.extend(['    {',
+                          '#if defined(__bpf__) || defined(__BPF__)',
+                          '        int __a64_copy_iter;',
+                          f'        bpf_for(__a64_copy_iter, 0, {limit}) {{',
+                          f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u32)__a64_copy_iter, ARM64_WIDTH_64);',
+                          '#else',
+                          f'        while (ARM64_SIM_L_READ_REG({isa.reg_const(counter)}) < {limit}ULL) {{',
+                          '#endif'])
+            for operation in (compare, load, store, step, test):
+                enc = isa.encode(operation, {}, {})
+                lines.append(f'            ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});')
+            lines.extend([f'            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto {isa.label(back.addr + 4)};',
+                          '        }',
+                          f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, {limit}ULL, ARM64_WIDTH_64);',
+                          f'        ARM64_SIM_L_SET_SUB_FLAGS({limit}ULL, {limit}ULL, ARM64_WIDTH_64);',
+                          f'        goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                          '    }'])
+            fused.update(i.addr for i in fixed[2:])
+            return True
     # The immediate-bound form starts at zero and advances by one only
     # after the byte test. Its reachable counter cannot pass the equality
     # exit, so the same exit exposes the upper range to the checker.
@@ -3944,6 +4016,85 @@ def arm64_counted_region_plan(insns, *, isa, incoming, predecessors):
         # A post/pre-index memory base is also a definition.
         return any('!' in op or (op.startswith('[') and not op.endswith(']'))
                    for op in i.operands)
+
+    # Keep a zero-based two-byte comparison induction in a numeric iterator.
+    # The original loads, comparisons, flags and early exits execute in order.
+    order, cursor = [], 0
+    for n in range(1, len(insns) - 15):
+        if n < cursor:
+            continue
+        body = insns[n:n + 16]
+        if [i.mnemonic for i in body] != [
+                'add', 'ldrb', 'cmp', 'b.ne', 'cmp', 'b.eq', 'add', 'ldrb',
+                'cbz', 'ldrb', 'cmp', 'b.ne', 'add', 'add', 'ldrb', 'cbnz']:
+            continue
+        head, load, cmp1, ne1, limit, eq, addr, read, zero, read2, cmp2, ne2, addr2, step, read3, back = body
+        counter = step.operands[0]
+        reg = isa.reg_const(counter)
+        if (not counter.startswith('x') or
+                step.operands != (counter, counter, '#0x2') or
+                limit.operands[0] != 'w' + counter[1:] or
+                not limit.operands[1].startswith('#') or
+                head.operands[2] != counter or addr.operands[2] != counter or
+                addr2.operands[1:] != (addr.operands[1], counter) or
+                load.operands[1] != '[' + head.operands[0] + ']' or
+                read.operands[1] != '[' + addr.operands[0] + ', #1]' or
+                read2.operands[1] != '[' + head.operands[0] + ', #1]' or
+                read3.operands != (read.operands[0], '[' + addr2.operands[0] + ', #2]') or
+                cmp1.operands != (read.operands[0], load.operands[0]) or
+                cmp2.operands != (read.operands[0], read2.operands[0]) or
+                zero.operands[0] != read.operands[0] or
+                back.operands[0] != read.operands[0] or
+                isa.branch_target(back.operands[1]) != head.addr or
+                any(b.addr != a.addr + 4 for a, b in zip(body, body[1:]))):
+            continue
+        bound = isa.parse_imm(limit.operands[1])
+        nodes = {i.addr for i in body}
+        if (not 0 < bound < (1 << 23) or bound % 2 or
+                any(writes_reg(i, reg) for i in body if i is not step) or
+                any((reverse[i.addr] & live) - nodes for i in body[1:]) or
+                (reverse[head.addr] & live) - nodes != {insns[n - 1].addr} or
+                any((predecessors.get(i.addr, set()) & live) - nodes
+                    for i in body[1:]) or
+                any(isa.branch_target(i.operands[-1]) in nodes
+                    for i in (ne1, eq, zero, ne2))):
+            continue
+        initialized = False
+        for earlier in reversed(insns[:n]):
+            if earlier.mnemonic == 'mov' and earlier.operands == (counter, 'xzr'):
+                initialized = True
+                break
+            if (earlier.addr in incoming or writes_reg(earlier, reg) or
+                    earlier.mnemonic in {'bl', 'blr', 'ret', 'b'}):
+                break
+        if not initialized:
+            continue
+        order.extend(range(cursor, n))
+        order.extend(['#if defined(__bpf__) || defined(__BPF__)',
+                      '{ int __a64_path_iter;',
+                      f'bpf_for(__a64_path_iter, 0, {bound // 2 + 1}) {{'])
+        order.append(('header', n,
+                      f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, (__u64)__a64_path_iter * 2U, ARM64_WIDTH_64);'))
+        order.extend(range(n + 1, n + 12))
+        # The iterator gives even offsets 0..bound; the earlier equality exit
+        # excludes bound here. The local clamp is therefore an identity on P.
+        # Keep this bound at the final +2 read rather than in the loop state.
+        order.append(('header', n + 12,
+                      f'{{ __u64 __a64_path_read_offset = ARM64_SIM_L_READ_REG({reg}); '
+                      'asm volatile("" : "+r"(__a64_path_read_offset)); '
+                      f'if (__a64_path_read_offset > {bound - 2}ULL) __a64_path_read_offset = {bound - 2}ULL; '
+                      f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, __a64_path_read_offset, ARM64_WIDTH_64); }}'))
+        order.extend(range(n + 13, n + 15))
+        order.append(('branch', n + 15,
+                      f'if (!ARM64_SIM_L_READ_REG({isa.reg_const(back.operands[0])})) goto {isa.label(back.addr + 4)};'))
+        order.extend(['}', f'goto {isa.label(isa.branch_target(eq.operands[0]))};',
+                      '}', '#else'])
+        order.extend(range(n, n + 16))
+        order.append('#endif')
+        cursor = n + 16
+    if order:
+        order.extend(range(cursor, len(insns)))
+        return order
 
     # A native stride-eight copy can use the existing numeric iterator when
     # a dominating unsigned comparison proves that its counter cannot wrap.

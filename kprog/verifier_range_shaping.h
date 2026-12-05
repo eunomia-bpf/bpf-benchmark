@@ -152,7 +152,9 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
        else { __a64_tw_index-=25ULL; if (!__builtin_constant_p(INDEX)) asm volatile("%0 = %0" : "+r"(__a64_tw_index)); __a64_tw_slot=25ULL+(__a64_tw_index>>4); } \
        (arm64_sim_tag_word *)(void *)&__a64_stack_tag[__a64_tw_slot*8U]; })
 #define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=__ti<25ULL ? 0U : ((__ti-25ULL)&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u32 __ts=__ti<25ULL ? 0U : ((__ti-25ULL)&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+/* Independent slots start at zero and contain only one tag. Whole-word
+ * assignment preserves their zero upper bits without reloading an old identity. */
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); if (__ti<25ULL) { *__tp=(__u8)(TAG); } else { __u32 __ts=((__ti-25ULL)&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } } while (0)
 /* Architectural bytes live in a private verification map. Typed pointer
  * representatives remain local so the stock verifier retains their types.
  * Code addresses (saved link registers) keep a local representative too, so

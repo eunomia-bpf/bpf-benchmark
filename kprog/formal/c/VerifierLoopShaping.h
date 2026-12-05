@@ -6,6 +6,9 @@
 #ifndef ARM64_SIM_L_READ_FAULT
 #if defined(__bpf__) || defined(__BPF__)
 struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+__u64 arm64_sim_bpf_probe_load_into(
+    __u64 *value __attribute__((btf_decl_tag("arg:nonnull"))), __u64 base,
+    __s64 displacement, __u8 width, struct arm64_sim_bpf_byte_span *dest);
 /* The caller proves the length contract and the checker checks the complete
  * destination extent. Each byte retains its independent native fault choice. */
 /* Immutable relocated bytes cannot alias a mutable map destination. Read the
@@ -39,37 +42,15 @@ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
             (HANDLED) = 1; \
         } \
     } while (0)
-/* A separate typed function keeps caller metadata outside the copy loop.
- * The destination extent and native byte outcomes are unchanged. */
-static __noinline __u64 arm64_sim_bpf_copy_scalar8(
-    struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
-    __u64 source, __u64 bound, int scalar_address, int full_count)
+/* The existing memory helper owns the numeric copy loop, so its state
+ * contains the copy arguments and retains each native recovered-read exit. */
+static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+    struct arm64_sim_bpf_byte_span *dest, __u64 source, __u64 bound,
+    int scalar_address, int full_count)
 {
-    __u32 limit = (__u32)bound & 4095U;
-    __u64 result = 0;
-    int next;
-    /* Retain the native prefix and publish its result only at a native exit.
-     * A byte from a continuing iteration is dead before the next read. */
-    bpf_for(next, 0, limit) {
-        /* The iterator covers exactly the native positions below limit. */
-        __u32 cursor = (__u32)next;
-        __u8 value = 0;
-        __u64 address = source + cursor;
-        if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
-            value = 0;
-        else
-            bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)address);
-        dest->byte[cursor] = value;
-        if (!value) {
-            result = (__u64)(cursor + 1U) << 8;
-            break;
-        }
-        if (cursor + 1U == limit) {
-            result = full_count ? ((__u64)limit << 8) | value : value;
-            break;
-        }
-    }
-    return result;
+    __u64 result;
+    return arm64_sim_bpf_probe_load_into(&result, source, bound,
+                                        scalar_address | (full_count << 1), dest);
 }
 #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
     do { \
@@ -87,7 +68,7 @@ static __noinline __u64 arm64_sim_bpf_copy_scalar8(
             void *__a64_copy_dest; __u64 __a64_copy_source; \
             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
-            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR, 0); \
+            (RESULT) = arm64_sim_bpf_probe_load_into(&(RESULT), __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR, __a64_copy_dest); \
             (HANDLED) = 1; \
         } \
     } while (0)

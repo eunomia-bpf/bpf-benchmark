@@ -1393,7 +1393,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
  * stack/context/packet/map accesses and relocation-pointer loads stay direct. */
 #if defined(__bpf__) || defined(__BPF__)
 static __always_inline __u64
-arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
+arm64_sim_bpf_probe_read_into(__u64 *value, const void *base,
                             __s64 displacement, __u8 width)
 {
     const void *address = (const __u8 *)base + displacement;
@@ -1410,16 +1410,55 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
     bpf_probe_read_kernel(value, sizeof(__u8), address);
     return *(__u8 *)value;
 }
+
+__noinline __u64
+arm64_sim_bpf_probe_load_into(
+    __u64 *value __attribute__((btf_decl_tag("arg:nonnull"))), __u64 base,
+    __s64 displacement, __u8 width, struct arm64_sim_bpf_byte_span *dest)
+{
+    if (dest) {
+        __u32 limit = (__u32)displacement & 4095U;
+        __u64 result = 0;
+        int next;
+        bpf_for(next, 0, limit) {
+            __u32 cursor = (__u32)next;
+            __u8 byte = 0;
+            __u64 address = base + cursor;
+            if (((width & 1U) && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
+                byte = 0;
+            else
+                bpf_probe_read_kernel(&byte, sizeof(byte), (const void *)(long)address);
+            dest->byte[cursor] = byte;
+            if (!byte) {
+                result = (__u64)(cursor + 1U) << 8;
+                break;
+            }
+            if (cursor + 1U == limit) {
+                result = (width & 2U) ? ((__u64)limit << 8) | byte : byte;
+                break;
+            }
+        }
+        *value = result;
+        return result;
+    }
+    *value = arm64_sim_bpf_probe_read_into(value, (const void *)(long)base,
+                                         displacement, width);
+    return *value;
+}
+
 #define ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) \
     ((TAG) != ARM64_SIM_TAG_STACK && ((TAG) != ARM64_SIM_TAG_ABI || __a64_sim_abi_kind == ARM64_SIM_ABI_KIND_RAW) && \
      (TAG) != ARM64_SIM_TAG_PACKET && (TAG) != ARM64_SIM_TAG_PACKET_END && \
      (TAG) != ARM64_SIM_TAG_MAP_PTR && (TAG) != ARM64_SIM_TAG_MAP_VALUE)
-#define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH) \
-    do { (OUTPUT) = arm64_sim_bpf_probe_load_into(&(OUTPUT), (BASE), (OFF), (WIDTH)); \
+#define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH, TAG) \
+    do { if ((TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_RELOC_ADDR || \
+             (TAG) == ARM64_SIM_TAG_RODATA_ADDR || (TAG) == ARM64_SIM_TAG_CODE) \
+            (OUTPUT) = arm64_sim_bpf_probe_read_into(&(OUTPUT), (BASE), (OFF), (WIDTH)); \
+        else arm64_sim_bpf_probe_load_into(&(OUTPUT), (__u64)(long)(BASE), (OFF), (WIDTH), (void *)0); \
     } while (0)
 #else
 #define ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) 0
-#define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH) \
+#define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH, TAG) \
     KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), (BASE), (OFF), (WIDTH))
 #endif
 
@@ -1439,7 +1478,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
         if ((TAG) == ARM64_SIM_TAG_ABI && __builtin_constant_p(__a64_mra_ctx_off)) { \
             KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), __a64_sim_helper_ctx, __a64_mra_ctx_off, (WIDTH)); \
         } else if (((SOURCE) == KPROG_ARM64_MEM_SRC_NORMAL_LOAD || (SOURCE) == KPROG_ARM64_MEM_SRC_ABI_PTR_LOAD) && ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG)) { \
-            ARM64_SIM_L_KERNEL_LOAD_INTO((OUTPUT), __a64_mra_pointer, (OFF), (WIDTH)); \
+            ARM64_SIM_L_KERNEL_LOAD_INTO((OUTPUT), __a64_mra_pointer, (OFF), (WIDTH), (TAG)); \
         } else ARM64_SIM_L_MEM_READ_DISPATCH_INTO((OUTPUT), (BASE), (OFF), (WIDTH), (TAG), (SOURCE)); \
     } while (0)
 #endif
@@ -2288,7 +2327,7 @@ do { \
         if ((DTAG) == ARM64_SIM_TAG_STACK) { \
             __u64 __a64_mt_dst = ARM64_SIM_L_STACK_INDEX(DST); \
             __u64 __a64_mt_len = (LEN); \
-            for (__u64 __a64_mt_i = 0; __a64_mt_i < __a64_mt_len; __a64_mt_i++) { \
+            for (__u64 __a64_mt_i = 0; __a64_mt_i < __a64_mt_len;) { \
                 __u64 __a64_mt_at = __a64_mt_dst + __a64_mt_i; \
                 if (!__a64_mt_i || !(__a64_mt_at & 7U)) { \
                     __u8 __a64_mt_tag = ARM64_SIM_TAG_SCALAR; \
@@ -2310,6 +2349,10 @@ do { \
                     } \
                     ARM64_SIM_L_TAG_SET(__a64_mt_at >> 3, (__a64_mt_tag)); \
                 } \
+                __u64 __a64_mt_step = 8U - (__a64_mt_at & 7U); \
+                if (__a64_mt_len - __a64_mt_i <= __a64_mt_step) \
+                    break; \
+                __a64_mt_i += __a64_mt_step; \
             } \
         } else { ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE(); } \
     } while (0)
@@ -2721,7 +2764,7 @@ do { \
 	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_get_attach_cookie((void *)ARM64_SIM_L_HELPER_CTX_PTR(ARM64_X0)))
 
 #define ARM64_SIM_BPF_CALL_bpf_task_pt_regs() \
-	ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_task_pt_regs((struct task_struct *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0)))
+	ARM64_SIM_L_HELPER_POINTER_RESULT(bpf_task_pt_regs((struct task_struct *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0)))
 
 #define ARM64_SIM_BPF_CALL_bpf_loop() \
     do { ARM64_SIM_L_HELPER_SCALAR_RESULT(bpf_loop((__u32)ARM64_SIM_L_READ_REG(ARM64_X0), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1), (void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X2), (__u64)ARM64_SIM_L_READ_REG(ARM64_X3))); \
