@@ -1,0 +1,84 @@
+{
+  "source_commit": "b8d191805d33181af7286131fd8fd1cf28111fd9",
+  "request": "post-13aOPX",
+  "status": "refused",
+  "processed": 1954,
+  "first_refusal_instruction": 25145,
+  "mapping": [
+    {
+      "B": 25142,
+      "file": "/var/tmp/kprog-tmp/xtetlimit39/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-351e0b71ed3804e07503d9b8922cd47eca72f7ff425412a920008f242f876dc2-bbvm4_hj/generated/trusted_x86.bpf.c",
+      "line": 3370,
+      "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x10a6, 0x1332, x86_l_1332);"
+    },
+    {
+      "B": 25143,
+      "file": "/var/tmp/kprog-tmp/xtetlimit39/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-351e0b71ed3804e07503d9b8922cd47eca72f7ff425412a920008f242f876dc2-bbvm4_hj/generated/trusted_x86.bpf.c",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "B": 25144,
+      "file": "/var/tmp/kprog-tmp/xtetlimit39/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-351e0b71ed3804e07503d9b8922cd47eca72f7ff425412a920008f242f876dc2-bbvm4_hj/generated/trusted_x86.bpf.c",
+      "line": 3376,
+      "text": "\tX86_SIM_X86_JCC(X86_CC_AE, 0x10af, 0x130e, x86_l_130e);"
+    },
+    {
+      "B": 25148,
+      "file": "/var/tmp/kprog-tmp/xtetlimit39/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-351e0b71ed3804e07503d9b8922cd47eca72f7ff425412a920008f242f876dc2-bbvm4_hj/generated/trusted_x86.bpf.c",
+      "line": 3379,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);"
+    }
+  ],
+  "nearest_native_line": {
+    "B": 25144,
+    "file": "/var/tmp/kprog-tmp/xtetlimit39/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-351e0b71ed3804e07503d9b8922cd47eca72f7ff425412a920008f242f876dc2-bbvm4_hj/generated/trusted_x86.bpf.c",
+    "line": 3376,
+    "text": "\tX86_SIM_X86_JCC(X86_CC_AE, 0x10af, 0x130e, x86_l_130e);"
+  },
+  "instructions": [
+    {
+      "B": 25143,
+      "op": "0xbf",
+      "dst": 1,
+      "src": 1,
+      "offset": 32,
+      "immediate": 0
+    },
+    {
+      "B": 25144,
+      "op": "0x3d",
+      "dst": 7,
+      "src": 1,
+      "offset": 168,
+      "immediate": 0
+    },
+    {
+      "B": 25145,
+      "op": "0x7b",
+      "dst": 10,
+      "src": 3,
+      "offset": -520,
+      "immediate": 0
+    },
+    {
+      "B": 25146,
+      "op": "0x18",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": -241
+    },
+    {
+      "B": 25147,
+      "op": "0x0",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "static_frame_bytes": 528,
+  "rounded_frame_bytes": 544,
+  "first_refusal": "stack write at -520, width 8"
+}
