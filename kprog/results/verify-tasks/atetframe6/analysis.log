@@ -1,0 +1,6 @@
+BZEDvA -640 deepest 21 outside512 159 comparison different: rel .relkprobe/trusted sec kprobe/trusted
+JJoagQ -640 deepest 21 outside512 163 comparison different: rel .relkprobe/trusted sec kprobe/trusted
+arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ 0
+arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA 0
+JJoagQ deepest -640 pre-slots [509] B refs 21 native origins ['ldp x8, x9, [x1, #8]', 'ldr w9, [x0, #4]', 'stp x8, x9, [sp, #16]']
+BZEDvA deepest -640 pre-slots [514] B refs 21 native origins ['b 128 <generic_kprobe_filter_arg+0x128>', 'ldp x8, x9, [x1, #8]', 'ldr w9, [x0, #4]', 'stp x8, x9, [sp, #16]']
