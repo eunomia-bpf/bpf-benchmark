@@ -1,0 +1,41 @@
+[
+  {
+    "request": "xKDiTz.log",
+    "last_context": [
+      "28785: (57) r1 &= 4                   ; R1=0",
+      "28786: (55) if r1 != 0x0 goto pc+7    ; R1=0",
+      "28787: (bf) r1 = r6                   ; R1=32 R6=32",
+      "28788: (57) r1 &= 2                   ; R1=0",
+      "28789: (55) if r1 != 0x0 goto pc+88   ; R1=0",
+      "28790: (57) r6 &= 1",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 35709886 usec"
+    ]
+  },
+  {
+    "request": "JKA8lH.log",
+    "last_context": [
+      "24867: (65) if r1 s> 0xffffffff goto pc+34    ; R1=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+      "24902: (b7) r1 = 0                    ; R1=0",
+      "24903: (7b) *(u64 *)(r10 -264) = r1   ; R1=0 R10=fp0 fp-264=0",
+      "24904: (b4) w1 = 0                    ; R1=0",
+      "24905: (63) *(u32 *)(r10 -272) = r1   ; R1=0 R10=fp0 fp-272=mmmm0",
+      "24906: (79) r2 = *(u64 *)(r10 -296)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 36381254 usec"
+    ]
+  },
+  {
+    "request": "BYpc61.log",
+    "last_context": [
+      "24867: (65) if r1 s> 0xffffffff goto pc+34    ; R1=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+      "24902: (b7) r1 = 0                    ; R1=0",
+      "24903: (7b) *(u64 *)(r10 -264) = r1   ; R1=0 R10=fp0 fp-264=0",
+      "24904: (b4) w1 = 0                    ; R1=0",
+      "24905: (63) *(u32 *)(r10 -272) = r1   ; R1=0 R10=fp0 fp-272=mmmm0",
+      "24906: (79) r2 = *(u64 *)(r10 -296)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 35202572 usec"
+    ]
+  }
+]
