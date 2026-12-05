@@ -1,0 +1,15 @@
+# Arm64 remaining-count copy integration
+
+Candidate 3bb95dde52c8983439d45c210ba8d9bba58f34f0 is committed in /var/tmp/kprog-worktrees/kprog-arange38 and has not landed. The candidate changes 369 production lines added and 10 removed, plus three freeze-open records. The worktree remains available for its running generation; its creation was approximately 2026-12-05T10:46Z.
+
+The lowering checks the initializer relation q=M+R, recurrence producer and reaching definitions, the copy and selection instruction shapes, inlined incoming edges, and all protected-cell stores and helper write extents using the generator's existing source-state analysis. That analysis starts at function entry. Partial and paired stores are included; the saved base slot is immutable after initialization. The callback predecessor keeps the original selection and copy. The instruction plan emits the cloned selection and one copy template through the existing storage-policy machinery, with the saved-base read included.
+
+The integrated BPF frontend syntax check returned 0 with zero diagnostics. Applicability checks passed one matching source and eight negative cases. The production template test covered 4097 lengths and 2105344 ordered memory events with zero output or register/tag/NZCV snapshot mismatches. Source effects and scripts are retained in evidence.tar.gz and /workspaces/kprog-raw/arange38/.
+
+Retained cohort counts: Tetragon 0 accepted / 15 refused before and after; Tracee 0 accepted / 6 refused before and after. Every retained verdict stays with its B and source commit in retained-cohort.tsv. No new B comparison, verdict-index claim or guest load has occurred at this checkpoint.
+
+Generation of post-3JT6pR and post-7d0EC6 is running as PID 766843, outside this interactive session. Outputs: /workspaces/kprog-raw/arange38/gen/, generation.log and generation-exit.txt. Estimated completion: 2026-12-05T11:12Z, based on the prior representatives' 379.9/385.4-second generation times. Each generation process inherits a 6 GB virtual-memory limit. No guest process has been started.
+
+Next: inspect generation-exit.txt and gen/*/gen.json. Compare each generated trusted_arm64.bpf.o against its retained B in retained-cohort.tsv using coordinator/tools/bsame.py. For different B use the corresponding recorded context JSON with coordinator/tools/vindex.py claim; reuse a retained verdict for exit 0, defer exit 3, and load only an exit-1 claim once. Use the existing aregen arm64 guest path and candidate kprog/verify commit 3bb95dde52c8983439d45c210ba8d9bba58f34f0; run guest loads outside the generation limit. Record each actual verdict with vindex add. Land via wt.sh land arange38 when a named request gains, then process the other 19 requests. If generation or checking identifies a new cause, retain its B/log and update this receipt. Start with kprog/verifier_shaping.py:copy_source_contract and arm64_copy_region_plan, and kprog/arm64/micro-prog/generate_micro_sim_proofs.py:render_program.
+
+Checkpoint boundary: background generation is running. The Workspace no-wait rule ends the interactive step here. No production change is landed yet.
