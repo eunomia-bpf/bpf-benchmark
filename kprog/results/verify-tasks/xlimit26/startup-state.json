@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-05T13:06:48.829153+00:00",
+  "pipeline_pid": 875469,
+  "generation_pids": [
+    "876503"
+  ],
+  "expected_finish_utc": "2026-12-05T13:14:48.829153+00:00",
+  "state": {
+    "task": "xlimit26",
+    "post": "post-g3rXmG",
+    "started": "2026-12-05T13:05:26.852542+00:00",
+    "phase": "load",
+    "source_commit": "f566098a0fd36eab66cd99e9377e780260d0bcf4",
+    "generate_rc": 0,
+    "frame_analysis_rc": 0,
+    "frame_analysis": "{\"frames\": [{\"name\": \"trusted_x86_x86_sim_xdp\", \"section\": \"kprobe/trusted\", \"frame\": 477, \"rounded\": 480, \"calls\": 93}], \"rounded_chain\": 480}\n",
+    "frames": {
+      "frames": [
+        {
+          "name": "trusted_x86_x86_sim_xdp",
+          "section": "kprobe/trusted",
+          "frame": 477,
+          "rounded": 480,
+          "calls": 93
+        }
+      ],
+      "rounded_chain": 480
+    },
+    "object": "/workspaces/kprog-raw/xlimit26/exit-iteration-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+    "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+    "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "claim_rc": 1,
+    "claim_stdout": "{\"claimed\":true,\"key\":\"2ffa008560a033f09d1d1072845758319e9eb5ce39e558dd383ab9575925b0eb\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-g3rXmG\",\"task\":\"xlimit26\",\"time\":\"2026-12-05T13:06:29.412040+00:00\"}\n",
+    "claim_stderr": ""
+  }
+}
