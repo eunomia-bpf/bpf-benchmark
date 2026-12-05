@@ -1,0 +1,44 @@
+{
+  "candidate": "e8cfc9b29e3624d3497fa4fa95c8f0f7b33fb70a",
+  "native_initial": {
+    "P": "0xafc",
+    "value": 16384
+  },
+  "update": {
+    "P": "0xb1c",
+    "operation": "W24 = (W24 - W2) modulo 2^32"
+  },
+  "guards": [
+    {
+      "P": "0xb74/0xb78",
+      "operation": "unsigned W24 >= W2 on continuation"
+    },
+    {
+      "P": "0xb94/0xb98",
+      "operation": "unsigned W24 >= W2 on continuation"
+    }
+  ],
+  "copy_updates": [
+    {
+      "P": "0xbe0",
+      "operation": "W2 = W15, actual copied width"
+    }
+  ],
+  "exit": {
+    "P": "0xd70/0xd74",
+    "operation": "W24 != 16384"
+  },
+  "source_interval_analysis": {
+    "P": "0xb1c",
+    "W24_max": 4294967295,
+    "W2_max": 4294967295
+  },
+  "candidate_representation": "Preserve each of four result bytes and reassemble all 32 bits; no narrower source bound assumed",
+  "prior_measurement": {
+    "source": "/workspaces/repository/kprog/results/verify-tasks/ajump13/instruction-evidence.json",
+    "B": "3723 -> 3725",
+    "distinct_W24_intervals": 2087
+  },
+  "algebra_checks": 25,
+  "generation_pid": 57322
+}
