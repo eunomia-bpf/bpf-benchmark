@@ -7,6 +7,7 @@ namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfSequence
 open Arm64CiliumCallerUnit
 open Arm64CiliumCallerConfigHalfCopy (procedure)
 
+set_option maxHeartbeats 1000000 in
 /-- Execute the original zero-fault load tail, actual packet copy and read,
 complete result-tag loop, real word/tag writer, return and post-writeback.
 The same two physical input bytes bind its reached register13 to fetched LDRH.
@@ -58,7 +59,7 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
         (Arm64CiliumCallerConfigHalfCopyRead.widened lo hi),
       ∃ reached, copied.lo = .Byte lo ∧ copied.hi = .Byte hi ∧
       CC.Star (CC.Step2 world)
-        (.State procedure s_trusted_arm64_arm64_sim_xdp_1501 k e le before) CC.E0
+        (.State procedure Arm64CiliumCallerConfigHalfWrite.start k e le before) CC.E0
         (.State procedure .Sskip k e reached written.after) ∧
       CC.Mem.load .Mint64 written.after word13 0 =
         some (.Vlong (Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigHalf.after s profile address) 13)) ∧
@@ -68,9 +69,16 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
       Reference.AArch64.pc (Arm64CiliumCallerNativeConfigHalf.after s profile address) =
         Reference.AArch64.pc s+4#64 := by
   obtain ⟨copied,actualLo,actualHi,readRun⟩ := Arm64CiliumCallerConfigHalfReadSequence.execute world layout.cell
-    e le before k xdpBlock abiBlock tagTable tag9 words cell9 src dst xdp abi lo hi
+    e le before (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k) xdpBlock abiBlock tagTable tag9 words cell9 src dst xdp abi lo hi
     clear width tagBinding tag9Slot tag9Read xdpBinding xdpRead abiBinding abiRead wordBinding word9Slot stored
     read right localBinding
+  have enter : InternalRun world 1
+      (.State procedure Arm64CiliumCallerConfigHalfWrite.start k e le before)
+      (.State procedure Arm64CiliumCallerConfigHalfPre.start
+        (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k) e le before) :=
+    by
+      rw [Arm64CiliumCallerConfigHalfWrite.start_source]
+      exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   let loaded := Arm64CiliumCallerConfigHalfReadSequence.resultEnv le tag9 cell9 src xdp abi lo hi
   have frame (chunk : CC.Chunk) (block : CC.Block) (offset : Int) (other : block ≠ dst) :
       CC.Mem.load chunk copied.after block offset = CC.Mem.load chunk before block offset :=
@@ -84,6 +92,7 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
       entry sp words word13 tagTable tag13 tagTable tag9 callee oldSP lo hi
       (Arm64CiliumCallerConfigHalfReadSequence.value le tag9 cell9 src xdp abi lo hi)
       ((Arm64CiliumCallerConfigHalfReadSequence.width le tag9 cell9 src xdp abi lo hi).trans width)
+      ((Arm64CiliumCallerConfigHalfReadSequence.fault le tag9 cell9 src xdp abi lo hi).trans clear)
       tagBinding ((frame .Mint64 tagTable 72 copyTags).trans tag9Slot)
       ((frame .Mint8unsigned tag9 0 copyTag9).trans tag9Read)
       entryBinding free symbol found
@@ -96,6 +105,6 @@ theorem execute (world : CC.CGenv) (layout : Arm64CiliumCallerConfigHalfScalarSt
       entryWord tagsWord separate wordWritable tagWritable origin s profile address pc code base profileRead readable
       noError low high
   refine ⟨copied,written,reached,actualLo,actualHi,?_,wordValue,tagValue,native,nextPC⟩
-  simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using star_trans readRun tail.sound
+  simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using star_trans (star_trans enter.sound readRun) tail.sound
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfSequence
