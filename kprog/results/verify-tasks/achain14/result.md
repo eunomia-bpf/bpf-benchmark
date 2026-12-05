@@ -1,0 +1,9 @@
+# Continuation
+
+Tracee post-pG39bL remains refused: accepted 0/1 before and after. No production change landed. Candidate 204c3b8c7e is saved in /workspaces/kprog-raw/worktrees-saved/kprog-achain14-20261205T150024Z/.
+
+The candidate B differs from the retained field-join B and has one indexed ordinary refusal at B15844, processed 16,777,217, frame 512. Its single permitted state capture was started on Spark1 at approximately 15:00Z, driver PID 1673685, under /home/yunwei37/kprog-verify/achain13/achain14-diagnose.py. The expected archive is /workspaces/kprog-raw/achain13/achain13-achain14-diagnostic-result.tar.gz, with an estimated completion by 15:06Z. The existing HTTP receiver is /workspaces/kprog-raw/achain13/server.py, PID 956390. Generation PID 966702 and ordinary load driver PID 1673208 have completed. The capture adds diagnostic state only and does not replace the indexed refusal.
+
+Next: collect that archive once it exists, extract into /workspaces/kprog-raw/achain13/diagnostic-achain14/, and run the saved achain14-histogram.py with that directory as its input. Map its hottest instruction through BTF in the B named by achain14-record.json. Inspect state differences there before making the next lowering change. Start a fresh task worktree and apply the saved achain14 commit patch to resume kprog/verifier_shaping.py and kprog/formal/c/VerifierLoopShaping.h. The native liveness pass now executes; the next measured state reduction must address the new capture rather than assuming the earlier P0x2a38 join remains hottest. Any changed B needs bsame, vindex claim and one ordinary load. Land only after the named request gains acceptance.
+
+Blocker: the 512-byte candidate still reaches the standard checker's processing limit. No active generation, ordinary load or task worktree remains; only the diagnostic capture is outstanding.
