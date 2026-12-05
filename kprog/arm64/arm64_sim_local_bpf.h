@@ -1361,10 +1361,10 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 /* Set only for a native access whose source layout excludes stack storage. */
 #define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)
 
-#define ARM64_SIM_L_MEM_READ_DISPATCH_INTO(OUTPUT, BASE, OFF, WIDTH, SOURCE) \
+#define ARM64_SIM_L_MEM_READ_DISPATCH_INTO(OUTPUT, BASE, OFF, WIDTH, TAG, SOURCE) \
     do { \
         __u64 __a64_mrd_value; \
-        __u8 __a64_mrd_tag; ARM64_SIM_L_REG_TAG_INTO(__a64_mrd_tag, (BASE)); \
+        __u8 __a64_mrd_tag = (TAG); \
         if ((BASE) != ARM64_SIM_L_KNOWN_NONSTACK_BASE && ((BASE) == ARM64_SP || __a64_mrd_tag == ARM64_SIM_TAG_STACK)) { \
             __s64 __a64_mrd_base; \
             if (KPROG_ARM64_MEM_BASE_SRC((BASE) == ARM64_SP) == KPROG_ARM64_MEM_BASE_SRC_SP_REGISTER) \
@@ -1415,8 +1415,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
      (TAG) != ARM64_SIM_TAG_PACKET && (TAG) != ARM64_SIM_TAG_PACKET_END && \
      (TAG) != ARM64_SIM_TAG_MAP_PTR && (TAG) != ARM64_SIM_TAG_MAP_VALUE)
 #define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH) \
-    do { __u64 __a64_probe_value; \
-         (OUTPUT) = arm64_sim_bpf_probe_load_into(&__a64_probe_value, (BASE), (OFF), (WIDTH)); \
+    do { (OUTPUT) = arm64_sim_bpf_probe_load_into(&(OUTPUT), (BASE), (OFF), (WIDTH)); \
     } while (0)
 #else
 #define ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) 0
@@ -1430,7 +1429,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
  * The operand/address correspondence is a platform proof obligation. */
 #if defined(__COMPCERT__)
 #define ARM64_SIM_L_MEM_READ_ADDRESS_INTO(OUTPUT, BASE, OFF, WIDTH, TAG, SOURCE) \
-    ARM64_SIM_L_MEM_READ_DISPATCH_INTO((OUTPUT), (BASE), (OFF), (WIDTH), (SOURCE))
+    ARM64_SIM_L_MEM_READ_DISPATCH_INTO((OUTPUT), (BASE), (OFF), (WIDTH), (TAG), (SOURCE))
 #else
 #define ARM64_SIM_L_MEM_READ_ADDRESS_INTO(OUTPUT, BASE, OFF, WIDTH, TAG, SOURCE) \
     do { \
@@ -1441,7 +1440,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
             KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), __a64_sim_helper_ctx, __a64_mra_ctx_off, (WIDTH)); \
         } else if (((SOURCE) == KPROG_ARM64_MEM_SRC_NORMAL_LOAD || (SOURCE) == KPROG_ARM64_MEM_SRC_ABI_PTR_LOAD) && ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG)) { \
             ARM64_SIM_L_KERNEL_LOAD_INTO((OUTPUT), __a64_mra_pointer, (OFF), (WIDTH)); \
-        } else ARM64_SIM_L_MEM_READ_DISPATCH_INTO((OUTPUT), (BASE), (OFF), (WIDTH), (SOURCE)); \
+        } else ARM64_SIM_L_MEM_READ_DISPATCH_INTO((OUTPUT), (BASE), (OFF), (WIDTH), (TAG), (SOURCE)); \
     } while (0)
 #endif
 
@@ -1452,6 +1451,8 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
         __a64_memory_off += (EXTRA); \
         __u8 __a64_memory_tag; \
         ARM64_SIM_L_REG_TAG_INTO(__a64_memory_tag, (BASE)); \
+        /* Consume the read tag here instead of extending its scalar lifetime. */ \
+        ARM64_SIM_L_ADDRESS_OPACITY(__a64_memory_tag); \
         __u64 __a64_memory_value; \
         if (__a64_sim_is_xdp && __a64_memory_tag == ARM64_SIM_TAG_ABI) { \
             ARM64_SIM_L_XDP_READ_INTO(__a64_memory_value, (BASE), __a64_memory_off, (WIDTH)); \
@@ -1535,6 +1536,21 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
        ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_metadata_result, (BASE), (INDEX), (AUX), (IMM), (EXTRA), (VALUE), (TAG)); \
        __a64_metadata_result; })
 
+/* Keep known doubleword displacements in stores instead of live addresses. */
+#if defined(__bpf__) || defined(__BPF__)
+#define ARM64_SIM_L_STORE_OFFSET(ADDR, OFF, WIDTH, VALUE) \
+    do { \
+        if ((WIDTH) == ARM64_WIDTH_64 && __builtin_constant_p(OFF) && (OFF) >= 0 && (OFF) <= 32767) { \
+            __u64 __a64_so_value = (VALUE); \
+            asm volatile("*(u64 *)(%0 + %1) = %2" : : "r"(ADDR), "i"(OFF), "r"(__a64_so_value) : "memory"); \
+            ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE(); \
+        } else ARM64_SIM_L_STORE_ADDR((__u8 *)(ADDR) + (OFF), (WIDTH), (VALUE)); \
+    } while (0)
+#else
+#define ARM64_SIM_L_STORE_OFFSET(ADDR, OFF, WIDTH, VALUE) \
+    ARM64_SIM_L_STORE_ADDR((__u8 *)(ADDR) + (OFF), (WIDTH), (VALUE))
+#endif
+
 #define ARM64_SIM_L_MEM_WRITE_AT(BASE, OFF, WIDTH, VALUE, TAG) \
 	do { \
 		__s64 __a64_mwr_off = (OFF); \
@@ -1552,8 +1568,7 @@ arm64_sim_bpf_probe_load_into(__u64 *value, const void *base,
 						    (WIDTH), (VALUE), (TAG));\
 		} else {                                                   \
 			void *__a64_mwr_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mwr_pointer, (BASE)); \
-            void *__a64_mwr_addr = (__u8 *)__a64_mwr_pointer + __a64_mwr_off;\
-			ARM64_SIM_L_STORE_ADDR(__a64_mwr_addr, (WIDTH), (VALUE));\
+			ARM64_SIM_L_STORE_OFFSET(__a64_mwr_pointer, __a64_mwr_off, (WIDTH), (VALUE));\
 		}                                                         \
 	} while (0)
 
