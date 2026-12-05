@@ -1,5 +1,5 @@
 xlsframe49 recorded the source-proof advance and the remaining final-sum obligation.
-Production commits: none. Receipt commit: recorded after the shared-tree commit below.
+Production commits: none. Receipt commit: 8342bfefdcd22311b85f01eb4d77d204a5892a5f Record paired scalar producer proofs and final sum obligations (0 production lines; 1100 receipt/script lines).
 Tracee post-LSEu4v: before 0 accepted / 1 refused; after 0 accepted / 1 refused.
 Retained xlsframe43 B: refused at B139065 after 9434 processed, verification source 7a8d11b55502d451e10b9d29558e1a1c09f3d059.
 No B generation, comparison, claim, load or production landing.
@@ -15,3 +15,4 @@ Exact next step: build the joint predecessor-constrained tag/payload frontier fo
 Raw evidence: /workspaces/kprog-raw/xlsframe49/.
 Receipt: kprog/results/verify-tasks/xlsframe49/README.md.
 No background jobs or pending claims remain.
+Final provenance check: every numeric CFG-target line in the retained source is handled by the graph parser; zero omitted target lines.
