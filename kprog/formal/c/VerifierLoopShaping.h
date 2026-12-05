@@ -42,15 +42,30 @@ __u64 arm64_sim_bpf_probe_load_into(
             (HANDLED) = 1; \
         } \
     } while (0)
-/* The existing memory helper owns the numeric copy loop, so its state
- * contains the copy arguments and retains each native recovered-read exit. */
+/* The numeric iterator is the sole loop-carried position. Publish the
+ * native count and byte only at an exit, retaining each recovered read. */
 static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
-    struct arm64_sim_bpf_byte_span *dest, __u64 source, __u64 bound,
-    int scalar_address, int full_count)
+    struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+    __u64 source, __u64 bound, int scalar_address, int full_count)
 {
-    __u64 result;
-    return arm64_sim_bpf_probe_load_into(&result, source, bound,
-                                        scalar_address | (full_count << 1), dest);
+    __u32 limit = (__u32)bound & 4095U;
+    int next;
+    /* A continuing byte and its derived count are dead at the backedge. */
+    bpf_for(next, 0, limit) {
+        /* The iterator covers exactly the native positions below limit. */
+        __u32 cursor = (__u32)next;
+        __u8 value = 0;
+        if ((scalar_address && source + cursor < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())
+            value = 0;
+        else
+            bpf_probe_read_kernel(&value, sizeof(value), (const void *)(long)(source + cursor));
+        dest->byte[cursor] = value;
+        if (!value || cursor + 1U == limit) {
+            __u32 count = (!value || full_count) ? cursor + 1U : 0;
+            return ((__u64)count << 8) | value;
+        }
+    }
+    return 0;
 }
 #define ARM64_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
     do { \

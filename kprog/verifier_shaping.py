@@ -159,8 +159,132 @@ def readonly_load_declarations(objects: list[tuple[str, bytes]]) -> list[str]:
 
 
 
+def arm64_dead_join_registers(functions, *, isa):
+    """Native GPR liveness; unknown operations retain their explicit operands."""
+    result = {}
+    defining = set("sub mov adrp adr add ldr ldrb ldrh ldrsb ldrsh ldrsw lsr asr lsl orr ands and cinv orn neg eor mvn ubfx sbfx ubfiz subs adds csel cset".split())
+    def registers(operand):
+        return {int(n) for n in re.findall(r'\b[xw](\d+)\b', operand)}
+    for body in functions.values():
+        if any(i.mnemonic in {'br', 'blr'} for i in body):
+            continue
+        by_addr = {i.addr: i for i in body}
+        following = {i.addr: j.addr for i, j in zip(body, body[1:])}
+        successors, predecessors, effects = {}, {}, {}
+        for i in body:
+            op, args = i.mnemonic, ', '.join(i.operands)
+            used, defined = registers(args), set()
+            edges = [following[i.addr]] if i.addr in following else []
+            if op == 'ret':
+                used, edges = set(range(31)), []
+            elif op == 'bl':
+                if isa.is_helper_symbol(i.reloc_symbol) or isa.is_kfunc_symbol(i.reloc_symbol):
+                    used, defined = set(range(8)), set(range(19)) | {30}
+                else:
+                    used, defined = set(range(31)), set()
+            elif op in defining:
+                defined = registers(i.operands[0])
+                used = registers(', '.join(i.operands[1:]))
+            elif op == 'ldp':
+                defined = registers(', '.join(i.operands[:2]))
+                used = registers(', '.join(i.operands[2:]))
+            if ('[' in args and (']!' in args or '],' in args)):
+                base = registers(args[args.index('['):].split(',')[0])
+                used |= base
+                defined |= base
+            if op == 'b' or op.startswith('b.') or op in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                target = isa.branch_target(i.operands[-1])
+                edges = ([target] if target in by_addr else []) + ([] if op == 'b' else edges)
+            successors[i.addr], effects[i.addr] = edges, (used, defined)
+            for target in edges:
+                predecessors.setdefault(target, set()).add(i.addr)
+        live = {i.addr: set() for i in body}
+        changed = True
+        while changed:
+            changed = False
+            for i in reversed(body):
+                used, defined = effects[i.addr]
+                incoming = used | (set().union(*(live[a] for a in successors[i.addr])) - defined)
+                if incoming != live[i.addr]:
+                    live[i.addr], changed = incoming, True
+        for i in body:
+            if len(predecessors.get(i.addr, ())) > 1:
+                result[i.addr] = sorted(set(range(30)) - live[i.addr])
+    return result
+
+
+
 def arm64_masked_ranges(text, functions, *, isa):
     """Pass 2: retain a masked unsigned guard through a native UBFIZ."""
+    # Canonicalize only unobserved architectural state. Keep the payload, tag
+    # and width together through the existing register-write operation.
+    for addr, dead in arm64_dead_join_registers(functions, isa=isa).items():
+        marker = f'arm64_l_{addr:x}:\n'
+        if marker in text and dead:
+            writes = ''.join(f'\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X{r}, 0ULL, ARM64_WIDTH_64);\n' for r in dead)
+            text = text.replace(marker, marker + writes, 1)
+    # A joined scalar address input keeps its native bits and full width.
+    # Use one scalar expression for subsequent reads on each predecessor path.
+    for body in functions.values():
+        predecessors = {}
+        for index, insn in enumerate(body):
+            if insn.mnemonic not in {'ret', 'b', 'br'} and index + 1 < len(body):
+                predecessors.setdefault(body[index + 1].addr, set()).add(insn.addr)
+            if insn.mnemonic == 'b' or insn.mnemonic.startswith('b.') or insn.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                target = isa.branch_target(insn.operands[-1])
+                predecessors.setdefault(target, set()).add(insn.addr)
+        for index, insn in enumerate(body):
+            if (insn.mnemonic != 'add' or len(insn.operands) != 3 or index + 2 >= len(body) or
+                    not re.fullmatch(r'x(?:[0-9]|[12][0-9]|30)', insn.operands[1]) or
+                    not insn.operands[2].startswith('#')):
+                continue
+            guard, load = body[index + 1:index + 3]
+            if (guard.mnemonic != 'tbz' or len(guard.operands) != 3 or
+                    guard.operands[0] != insn.operands[0] or isa.parse_imm(guard.operands[1]) != 63 or
+                    load.mnemonic != 'ldr' or len(load.operands) != 2 or
+                    load.operands[1] != f'[{insn.operands[0]}]'):
+                continue
+            reg = isa.reg_const(insn.operands[1])
+            # Liveness writes may separate a join label from its instruction.
+            match = re.search(
+                rf'(arm64_l_{insn.addr:x}:\n)'
+                r'((?:\tARM64_SIM_L_WRITE_REG_WIDTH\(ARM64_X\d+, 0ULL, ARM64_WIDTH_64\);\n)*)'
+                rf'(\t/\* 0x{insn.addr:x}:)', text)
+            if match is None:
+                continue
+            marker = match[0]
+            canonical = ('#if defined(__bpf__) || defined(__BPF__)\n'
+                f'\tif (ARM64_SIM_L_REG_TAG({reg}) == ARM64_SIM_TAG_SCALAR) {{\n'
+                f'\t\t__u64 __a64_join_value = ARM64_SIM_L_READ_REG({reg});\n'
+                '\t\tasm volatile("%0 |= 0" : "+r"(__a64_join_value));\n'
+                f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({reg}, __a64_join_value, ARM64_WIDTH_64);\n'
+                '\t}\n#endif\n')
+            if len(predecessors.get(insn.addr, ())) >= 2:
+                text = text.replace(marker, match[1] + match[2] + canonical + match[3], 1)
+            # At the field-load diamond, retain all NZCV bits and branch on Z.
+            # Materializing Z keeps predecessor operand identities out of the
+            # branch representation without changing architectural values.
+            if index + 6 < len(body):
+                compare, branch = body[index + 5:index + 7]
+                if (compare.mnemonic == 'cmp' and len(compare.operands) == 2 and
+                        compare.operands[0] == insn.operands[1] and
+                        re.fullmatch(r'x(?:[0-9]|[12][0-9]|30)', compare.operands[1]) and
+                        branch.mnemonic in {'b.eq', 'b.ne'}):
+                    lhs, rhs = map(isa.reg_const, compare.operands)
+                    cond = 'ARM64_COND_' + branch.mnemonic[2:].upper()
+                    label = isa.label(isa.branch_target(branch.operands[-1]))
+                    fused = (f'\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_REG, {lhs}, {rhs}, '
+                        f'ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, {cond}, {label});')
+                    flag_branch = ('#if defined(__bpf__) || defined(__BPF__)\n'
+                        '\tdo {\n'
+                        f'\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({lhs}), '
+                        f'ARM64_SIM_L_READ_REG({rhs}), ARM64_WIDTH_64);\n'
+                        '\t\t__u64 __a64_join_z = __a64_z;\n'
+                        '\t\tasm volatile("%0 |= 0" : "+r"(__a64_join_z));\n'
+                        '\t\t__a64_z = __a64_join_z;\n'
+                        f'\t\tif (ARM64_SIM_L_EVAL_COND({cond})) goto {label};\n'
+                        '\t} while (0);\n#else\n' + fused + '\n#endif')
+                    text = text.replace(fused, flag_branch, 1)
     original = text
     for body in functions.values():
         if any(i.mnemonic in {'br', 'blr'} for i in body):
@@ -776,6 +900,78 @@ def prefer_loop_exit_fallthrough(document):
         b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n', changes
 
 
+def fold_zero_frame_storage(document):
+    """Forward zero from direct private cells with definite initialization."""
+    head, body = document.split('body:             |', 1)
+    declarations = {int(m[1]): m[0] for m in re.finditer(
+        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
+    token = r'%stack\.(\d+)(?:\.[\w.]+)?'
+    access = re.compile(r'\s*(?:STD_imm 0, '+token+
+                        r', 0|(?:dead )?\$r\d+ = LDD '+token+
+                        r', 0)(?:, debug-location !\d+)?(?: :: .*)?')
+    eligible = set(declarations)
+    for line in body.splitlines():
+        refs = set(map(int, re.findall(r'%stack\.(\d+)', line)))
+        if refs and not access.fullmatch(line):
+            eligible -= refs
+    if not eligible:
+        return document, []
+    bits = {slot: 1 << i for i, slot in enumerate(sorted(eligible))}
+    blocks = machine_blocks(body)
+    parents = {n: set() for n in blocks}
+    effects = {}
+    for number, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(number)
+        effects[number] = []
+        for line in block['lines']:
+            match = access.fullmatch(line)
+            if match:
+                slot = int(match[1] or match[2])
+                if slot in bits:
+                    effects[number].append((match[1] is not None, bits[slot]))
+    full = (1 << len(bits)) - 1
+    initialized = dict.fromkeys(blocks, full)
+    entry = next(iter(blocks))
+    queue = deque(blocks); queued = set(queue)
+    while queue:
+        number = queue.popleft(); queued.remove(number)
+        incoming = full if parents[number] and number != entry else 0
+        for parent in parents[number]:
+            incoming &= initialized[parent]
+        outgoing = incoming
+        for store, bit in effects[number]:
+            if store:
+                outgoing |= bit
+        if outgoing != initialized[number]:
+            initialized[number] = outgoing
+            for target in set(blocks[number]['successors']) - queued:
+                queue.append(target); queued.add(target)
+    unknown = 0
+    for number, operations in effects.items():
+        current = full if parents[number] and number != entry else 0
+        for parent in parents[number]:
+            current &= initialized[parent]
+        for store, bit in operations:
+            if store:
+                current |= bit
+            elif not current & bit:
+                unknown |= bit
+    folded = [slot for slot, bit in bits.items() if not unknown & bit]
+    for slot in folded:
+        head = head.replace(declarations[slot], '', 1)
+    lines = []
+    for line in body.splitlines():
+        match = access.fullmatch(line)
+        if match and int(match[1] or match[2]) in folded:
+            if match[1]:
+                continue
+            line = re.sub(r'LDD %stack\.\d+(?:\.[\w.]+)?, 0(?:, debug-location !\d+)?(?: :: .*)?',
+                          'MOV_ri 0', line)
+        lines.append(line)
+    return head+'body:             |'+'\n'.join(lines)+'\n', folded
+
+
 def reuse_frame_storage(document):
     """Reuse direct private frame cells across disjoint machine lifetimes."""
     head, body = document.split('body:             |', 1)
@@ -867,6 +1063,54 @@ def reuse_frame_storage(document):
     return head+'body:             |'+body,changed
 
 
+def pack_byte_frame_storage(document):
+    """Place a private byte in the unused upper half of a u32 spill cell."""
+    head, body = document.split('body:             |', 1)
+    declaration = r'^  - \{ id: (\d+),[^\n]*type: %s, offset: 0, size: %s, alignment: %s,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n'
+    byteslots=list(re.finditer(declaration % ('default','1','1'),head,re.M))
+    halves=list(re.finditer(declaration % ('spill-slot','4','8'),head,re.M))
+    def refs(slot):
+        return [l for l in body.splitlines() if re.search(r'%stack\.'+slot+r'(?!\d)',l)]
+    blocks = machine_blocks(body)
+    def overlaps(target, source):
+        # Partial writes and helper outputs clear the checker's scalar spill
+        # history for the whole word. Share padding only while its spill is dead.
+        incoming = {n: False for n in blocks}
+        target_ref = re.compile(r'%stack\.'+target+r'(?!\d)')
+        source_ref = re.compile(r'%stack\.'+source+r'(?!\d)')
+        while True:
+            changed = False
+            for n, block in reversed(list(blocks.items())):
+                live = any(incoming[k] for k in block['successors'])
+                for line in reversed(block['lines']):
+                    if live and (source_ref.search(line) or
+                                 re.search(r'\b(?:JAL|CALL)\b', line)):
+                        return True
+                    if target_ref.search(line):
+                        live = not line.lstrip().startswith('STW32 ')
+                if live != incoming[n]:
+                    incoming[n] = live
+                    changed = True
+            if not changed:
+                return False
+    for low in halves:
+        target=low[1]
+        if not all(re.fullmatch(r'\s*(?:STW32 (?:killed )?\$w\d+, |(?:dead )?\$w\d+ = LDW32 )%stack\.'+target+r', 0(?:, debug-location !\d+)?',l) for l in refs(target)):continue
+        for byte in byteslots:
+            source=byte[1];uses=refs(source)
+            if any(re.search(r'\b(?:volatile|atomic)\b',l) for l in uses):continue
+            address=r'(\s*(?:dead )?\$r\d+ = )MOV_rr %stack\.'+source+r'((?:, debug-location !\d+)?(?: :: [^\n]*)?)'
+            access=r'(\s*(?:STB_imm -?\d+, |(?:dead )?\$w\d+ = LDB32 ))%stack\.'+source+r', 0((?:, implicit-def \$r\d+)?(?:, debug-location !\d+)?(?: :: [^\n]*)?)'
+            address += '$'; access += '$'
+            if not uses or not all(re.fullmatch(address,l) or re.fullmatch(access,l) for l in uses):continue
+            if overlaps(target, source):continue
+            head=head.replace(byte[0],'',1).replace(low[0],low[0].replace('size: 4,','size: 8,'),1)
+            body=re.sub(address,r'\g<1>FI_ri %stack.'+target+r', 4\g<2>',body,flags=re.M)
+            body=re.sub(access,r'\g<1>%stack.'+target+r', 4\g<2>',body,flags=re.M)
+            return head+'body:             |'+body,[dict(byte=int(source),storage=int(target),offset=4)]
+    return document,[]
+
+
 def automatic(path, normalizations=None):
     documents = path.read_text().split('\n---\n')
     records = []
@@ -917,6 +1161,12 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
         for index, document in enumerate(documents):
             if 'body:             |' not in document:
                 continue
+            document, zeros = fold_zero_frame_storage(document)
+            if zeros:
+                changes.append(dict(document=index, zero_frame_cells=zeros))
+            document, narrowed = narrow_scalar_storage(document)
+            if narrowed:
+                changes.append(dict(document=index, narrowed_frame_cells=narrowed))
             document, reused = reuse_frame_storage(document)
             if reused:
                 changes.append(dict(document=index, reused_frame_cells=reused))
@@ -924,6 +1174,16 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
             if layout:
                 changes.append(dict(document=index, loop_exit_layout=layout))
         shaped.write_text(compact_mir_debug('\n---\n'.join(documents)))
+        packed, packing = automatic(shaped, changes)
+        changes.extend(packing)
+        documents = packed.split('\n---\n')
+        for index, document in enumerate(documents):
+            if 'body:             |' not in document:
+                continue
+            documents[index], cells = pack_byte_frame_storage(document)
+            if cells:
+                changes.append(dict(document=index, byte_frame_cells=cells))
+        shaped.write_text('\n---\n'.join(documents))
         backend = ['-O2']
     llc = shutil.which('llc-18') or str(ROOT / 'llc-18')
     if compiler_state is not None:
@@ -1980,11 +2240,13 @@ class Arm64RangeProvenance:
             return True
         # A must-nonstack base excludes only the stack dispatch arm. All
         # other tags retain the ordinary instruction and recovery routes.
-        if insn.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
-                             'str', 'strb', 'strh'} and len(insn.operands) == 2:
+        if (insn.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
+                              'str', 'strb', 'strh'} and len(insn.operands) == 2
+                or insn.mnemonic == 'stp' and len(insn.operands) == 3):
             state = self.nonstack_states.get(insn.addr)
-            if state is not None and insn.operands[1].endswith(']'):
-                base = self.isa.parse_mem(insn.operands, 1).base
+            memory_operand = len(insn.operands) - 1
+            if state is not None and insn.operands[memory_operand].endswith(']'):
+                base = self.isa.parse_mem(insn.operands, memory_operand).base
                 if base.startswith('ARM64_X'):
                     register = int(base.removeprefix('ARM64_X'))
                     if state.aliases[register] is False and not state.ghost[register]:
@@ -2350,7 +2612,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                           '            __a64_copy_handled = 1;',
                           '        }',
                           '        if (__a64_copy_handled) {',
-                          '            __u64 __a64_copy_count = __a64_copy_result >> 8;',
+                          '            __u32 __a64_copy_count = (__u32)(__a64_copy_result >> 8) & 4095U;',
                           '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
                           f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
                           f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_32);',
@@ -2429,7 +2691,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                               '        __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
                               f'            ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)}), ARM64_SIM_L_READ_REG_RAW({isa.reg_const(src_base)}), {limit}ULL,',
                               f'            ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR, 1);',
-                              '        __u64 __a64_copy_count = __a64_copy_result >> 8;',
+                              '        __u32 __a64_copy_count = (__u32)(__a64_copy_result >> 8) & 4095U;',
                               '        __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
                               f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
                               f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
