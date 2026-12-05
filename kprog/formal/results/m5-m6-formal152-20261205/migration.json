@@ -1,0 +1,25 @@
+{
+  "proof_only": true,
+  "changes": [
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar20.lean",
+      "commit": "b9dccf866059cb0be34d4d7970096e28c012eab8",
+      "change": "Extract the materialization loop from the outer conditional, prove its constant comparison false, and account for 15 materialization steps and 66 composed reader steps.",
+      "focused_exit": 0
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag20.lean",
+      "commit": "82f602c31ab73d8658902001d907e55d443d3f94",
+      "change": "Match selector ___a64_l_reg__61 and temporaries _t'14311, _t'14312 and _t'496 in the current export.",
+      "focused_exit": 0
+    }
+  ],
+  "first_remaining_obligation": {
+    "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix20.lean",
+    "line": 23,
+    "diagnostic": "actual original memory writer prefix changed",
+    "inspection": "/workspaces/kprog-raw/formal152/inspect-prefix.log",
+    "observed": "After the offset copy and destination tag loop, the current export starts a sequence assigning the ABI-kind local to a temporary, followed by a conditional. The older extractor expects this first element to be another sequence containing the arm choice.",
+    "next_step": "Migrate WriterPrefix20 extraction and source equations to the current ABI-kind read and branch. Derive the selected execution using the actual environment binding and memory observation, then update its result environment and frame proof. Build and commit the focused proof, then run closure, full lake build and make check in order."
+  }
+}
