@@ -1,0 +1,13 @@
+# Result and exact next step
+
+Candidate 44d4b3c3204c01e5599a9bbba84889d6e7885612: Keep arm64 copy loop metadata in one helper frame. It follows candidate 19ceb00a96 in /var/tmp/kprog-worktrees/kprog-arange64. Do not land either until the named requests gain. The prior candidate generated two different objects with 616-byte frames (rounded 640), with deepest accesses B6148/B6337 at fp-616; neither was loaded. This frame boundary is the measured blocker. No new indexed verdicts. Named cohort counts: Tetragon 0/15 -> 0/15; Tracee 0/6 -> 0/6.
+
+Running driver PID 142155; child process identities are in jobs.json. Estimated finish 2026-12-05 19:40 UTC. Outputs are /workspaces/kprog-raw/arange65/generation.log, generation-exit.txt, comparison.log, comparison-exit.txt, candidate-comparison.json and pipeline.done. This is an estimate, not a measured finish. The session ends with background generation running under the no-wait rule.
+
+Exact next step: inspect pipeline.done and both exit files, then candidate-comparison.json. For generated objects check frame_fits and rounded_chain <= 512. If either generation fails, summarize its generate.log without dumping compiler intermediates. If a frame still exceeds the limit, retain its frame evidence and continue the representation fix without claiming a checker verdict.
+
+For eligible changed objects use /workspaces/kprog-raw/arange65/prepare.py from the existing task worktree; it stops on bsame same or a retained lookup and packages only vindex claim exit 1 (reserved). Exit 0 means retained; exit 2 error; exit 3 busy. No keys have been claimed by this session. collect.py records the first load with vindex add. load-server.py uses port 19465 and has not started. No guest loads run under the generation memory limit.
+
+Established Spark path: /home/yunwei37/kprog-verify/arange60/load.py on Spark1 is the previous worker. Replace its task paths arange60 with arange65 and port 19460 with 19465; use fresh result directories, transfer with Windows OpenSSH, then collect once. prepare.py deliberately references the retained arange64 worktree for the exact verification tools. After a named-request gain use wt.sh land arange64, then generate the other nineteen still-refused requests. Otherwise keep each new verdict, continue its first refusal, and drop arange64 if abandoning the candidate.
+
+The current candidate patch is /workspaces/kprog-raw/arange65/outline.patch; the earlier full candidate is /workspaces/kprog-raw/arange64/candidate.patch. Commit objects survive worktree loss. Restore both commits in order in a fresh wt.sh worktree if necessary, preserving current master changes. Commit receipts with coordinator/csub/commit.sh.

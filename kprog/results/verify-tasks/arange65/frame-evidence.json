@@ -1,0 +1,142 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "status": "generated",
+    "source_commit": "19ceb00a9639e72c016cad0be15228467f2c405f",
+    "previous": {
+      "B": "/workspaces/kprog-raw/arange60/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "arange60"
+    },
+    "comparison": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 0,
+        "instructions": 0
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 616,
+        "instructions": 240152
+      }
+    ],
+    "rounded_chain": 640,
+    "frame_fits": false,
+    "context": "/workspaces/kprog-raw/arange64/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"3d8af9bbfcfd372994dc264767a15ef6aaefe68adff3eb8ee5ed287a6c584e74\",\"match\":false}",
+    "deepest_frame_instructions": [
+      {
+        "B": 6148,
+        "opcode": "0x79",
+        "offset": -616
+      },
+      {
+        "B": 6337,
+        "opcode": "0x63",
+        "offset": -616
+      },
+      {
+        "B": 6713,
+        "opcode": "0x61",
+        "offset": -616
+      },
+      {
+        "B": 7696,
+        "opcode": "0x7b",
+        "offset": -616
+      },
+      {
+        "B": 8171,
+        "opcode": "0x7b",
+        "offset": -616
+      },
+      {
+        "B": 8236,
+        "opcode": "0x79",
+        "offset": -616
+      },
+      {
+        "B": 63326,
+        "opcode": "0x7b",
+        "offset": -616
+      },
+      {
+        "B": 63461,
+        "opcode": "0x79",
+        "offset": -616
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "status": "generated",
+    "source_commit": "19ceb00a9639e72c016cad0be15228467f2c405f",
+    "previous": {
+      "B": "/workspaces/kprog-raw/arange60/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "arange60"
+    },
+    "comparison": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 0,
+        "instructions": 0
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 616,
+        "instructions": 240152
+      }
+    ],
+    "rounded_chain": 640,
+    "frame_fits": false,
+    "context": "/workspaces/kprog-raw/arange64/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"e8d74eddd42f2c8fb53ec2c5e3a22db9cf4cb10dd6a94e4dc24505bfd61dd8d3\",\"match\":false}",
+    "deepest_frame_instructions": [
+      {
+        "B": 6148,
+        "opcode": "0x79",
+        "offset": -616
+      },
+      {
+        "B": 6337,
+        "opcode": "0x63",
+        "offset": -616
+      },
+      {
+        "B": 6713,
+        "opcode": "0x61",
+        "offset": -616
+      },
+      {
+        "B": 7696,
+        "opcode": "0x7b",
+        "offset": -616
+      },
+      {
+        "B": 8171,
+        "opcode": "0x7b",
+        "offset": -616
+      },
+      {
+        "B": 8236,
+        "opcode": "0x79",
+        "offset": -616
+      },
+      {
+        "B": 63326,
+        "opcode": "0x7b",
+        "offset": -616
+      },
+      {
+        "B": 63461,
+        "opcode": "0x79",
+        "offset": -616
+      }
+    ]
+  }
+]
