@@ -1,0 +1,76 @@
+[
+  {
+    "slot": 314,
+    "store": [
+      190480,
+      3
+    ],
+    "source": 5,
+    "bound": 29,
+    "shift": {
+      "block": 190440,
+      "index": 6,
+      "instruction": "$r5 = SRA_ri killed $r5, 3"
+    },
+    "root": {
+      "slot": 310,
+      "load": [
+        190440,
+        5
+      ],
+      "instruction": "STD $r5, %stack.310, 0",
+      "kind": "snapshot"
+    },
+    "to_store": {
+      "ok": true,
+      "visited": 41
+    },
+    "reloads": [
+      {
+        "block": 190598,
+        "index": 19,
+        "proof": {
+          "ok": true,
+          "visited": 119
+        }
+      }
+    ]
+  },
+  {
+    "slot": 319,
+    "store": [
+      188127,
+      3
+    ],
+    "source": 5,
+    "bound": 30,
+    "shift": {
+      "block": 188109,
+      "index": 6,
+      "instruction": "$r5 = SRA_ri killed $r5, 3"
+    },
+    "root": {
+      "slot": 314,
+      "load": [
+        188109,
+        5
+      ],
+      "instruction": "STD $r5, %stack.314, 0",
+      "kind": "snapshot"
+    },
+    "to_store": {
+      "ok": true,
+      "visited": 19
+    },
+    "reloads": [
+      {
+        "block": 188267,
+        "index": 35,
+        "proof": {
+          "ok": true,
+          "visited": 141
+        }
+      }
+    ]
+  }
+]
