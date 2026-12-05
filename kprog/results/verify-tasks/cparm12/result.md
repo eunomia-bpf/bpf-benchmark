@@ -1,0 +1,11 @@
+# Exact next step
+
+Read /workspaces/kprog-raw/cparm12/capture/analysis.done and analysis-summary.json after the existing Spark1 diagnostic returns. No new capture or checker verdict load is needed for this B. The server automatically runs analyze.py on upload. If upload exists but analysis.done does not, inspect postprocess.log and run the existing analyzer once after fixing its infrastructure error. Raw capture and compressed full-state log live in that capture directory; the diagnostic runner removes the full uncompressed state log after gzip.
+
+Pending Spark1 worker PID 1723723, guest wrapper 1723729, qemu 1723773; capture server PID 104748. Worker log: /home/yunwei37/kprog-verify/cparm12-diagnostic/worker.log. Expected archive: /workspaces/kprog-raw/cparm12/capture/cparm12-diagnostic-diagnostic-result.tar.gz. Estimated completion 2026-12-05T18:55:00Z, an estimate only. Preserve the running capture. This session ends without waiting, per COMMON.md.
+
+Continue cparm10 worktree /var/tmp/kprog-worktrees/kprog-cparm10 at 2b3697b62d1fb612db57e7ded5a24b28114c4f50, created around 2026-12-05T18:20Z. Land or drop with task name cparm10 before its three-hour lifetime expires. Source: kprog/verifier_shaping.py, Arm64RangeProvenance.append_compare_range around line 2388. Use the completed histogram and map.py to locate measured state growth; source-map.json and instruction-evidence.json already map B14301 to 0x2a3c ldr x0, [sp, #88]. The generated C remains /var/tmp/kprog-tmp/cparm11/word-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/generated/trusted_arm64.bpf.c.
+
+The exact next compiler step is a semantics-preserving representation change for the measured instruction, then worktree generation of post-rLjXt6 only, bsame.py comparison, vindex claim and one load of different B. Keep the indexed refusal of 2b3697b62d and all earlier verdicts. On acceptance review and land cparm10; otherwise preserve the measured cause and saved candidate before dropping. A fresh worktree near TTL uses wt.sh new with its new task name.
+
+Tracee named accepted/refused remains 0/1 -> 0/1. No application-wide census ran. No production commit landed; candidate remains 2b3697b62d. The diagnostic output is the remaining dependency.

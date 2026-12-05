@@ -1,0 +1,44 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6",
+  "source_commit": "2b3697b62d1fb612db57e7ded5a24b28114c4f50",
+  "verdict": "refused",
+  "refusal_B": 14301,
+  "processed": 16777217,
+  "stack": 352,
+  "log": "/workspaces/kprog-raw/cparm12/results/cparm12-002/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.log.gz",
+  "instructions": [
+    "13978: (67) r1 <<= 32                 ; R1=scalar(smin=umin=0x100000000,smax=umax=0xfff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xfff00000000))",
+    "13979: (77) r1 >>= 32                 ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "13980: (a7) r1 ^= 0                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "13981: (b4) w2 = 1                    ; R2=1",
+    "13982: (1c) w2 -= w1                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=0,smax=umax=0xffffffff,smin32=-4094,smax32=1,var_off=(0x0; 0xffffffff))",
+    "13983: (5c) w2 &= w1                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "13984: (04) w1 += -2                  ; R1=scalar(smin=0,smax=umax=0xffffffff,smin32=-2,smax32=4093,var_off=(0x0; 0xffffffff))",
+    "13985: (ac) w2 ^= w1                  ; R1=scalar(smin=0,smax=umax=0xffffffff,smin32=-2,smax32=4093,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "13986: (74) w2 >>= 31                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+    "13987: (15) if r2 == 0x0 goto pc+1    ; R2=1",
+    "13988: (06) gotol pc+308",
+    "14297: (79) r1 = *(u64 *)(r10 -144)   ; R1=0xcc006bbbb66b6610 R10=fp0 fp-144=0xcc006bbbb66b6610",
+    "14298: (77) r1 >>= 44                 ; R1=0xcc006",
+    "14299: (54) w1 &= 15                  ; R1=6",
+    "14300: (16) if w1 == 0xb goto pc+6    ; R1=6",
+    "14301: (26) if w1 > 0x9 goto pc+22    ; R1=6",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 25341649 usec",
+    "stack depth 352",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 58 total_states 1579545 peak_states 84285 mark_read 0",
+    ""
+  ],
+  "source_map": [
+    {
+      "B": 14301,
+      "file": "/var/tmp/kprog-tmp/cparm11/word-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/cache/.build-e4a0d8e8edaab17e414bcebb5521b6f8c67a11dc3d7386ed174c6f3dc4b5eb08-mtptazty/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X0, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 88ULL);",
+      "line": 33690,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2a3c: ldr x0, [sp, #88] */"
+    }
+  ],
+  "verification_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+}

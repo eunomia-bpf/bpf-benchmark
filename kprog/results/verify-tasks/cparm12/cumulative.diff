@@ -1,0 +1,25 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index e803aa7dd6..9f3af91ba2 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2388,7 +2388,7 @@ class Arm64RangeProvenance:
+     def append_compare_range(self, lines, index, fused):
+         insn = self.insns[index]
+         # Preserve the complete modulo-32 recurrence while giving each word
+-        # write the same four-byte scalar representation at a loop join.
++        # write a single full-word scalar representation at a loop join.
+         if (insn.mnemonic == 'sub' and len(insn.operands) == 3
+                 and insn.operands[0] == insn.operands[1]
+                 and insn.operands[0].startswith('w')
+@@ -2399,9 +2399,8 @@ class Arm64RangeProvenance:
+             lines.extend([
+                 f'\t/* 0x{insn.addr:x}: exact recurrent word subtraction */', '\t{',
+                 f'\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG({enc.dst}) - (__u32)ARM64_SIM_L_READ_REG({enc.src2});',
+-                '\t\tvolatile __u8 __a64_word_bytes[4];',
+-                *[f'\t\t__a64_word_bytes[{i}] = (__u8)(__a64_word >> {8*i});' for i in range(4)],
+-                '\t\t__a64_word = ' + ' | '.join(f'((__u32)__a64_word_bytes[{i}] << {8*i})' for i in range(4)) + ';',
++                '\t\tvolatile __u32 __a64_word_value = __a64_word;',
++                '\t\t__a64_word = __a64_word_value;',
+                 f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({enc.dst}, __a64_word, ARM64_WIDTH_32);',
+                 '\t}',
+             ])
