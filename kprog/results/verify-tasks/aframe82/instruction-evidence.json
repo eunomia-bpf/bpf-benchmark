@@ -1,0 +1,89 @@
+{
+  "source_object": "/workspaces/kprog-raw/aframe80/gen-copy2/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.proof.o",
+  "instructions": [
+    {
+      "P": "0x0",
+      "instruction": "0: d10643ff     \tsub\tsp, sp, #0x190"
+    },
+    {
+      "P": "0x2c7c",
+      "instruction": "2c7c: 52800408     \tmov\tw8, #0x20               // =32"
+    },
+    {
+      "P": "0x2c80",
+      "instruction": "2c80: 710082ff     \tcmp\tw23, #0x20"
+    },
+    {
+      "P": "0x2c8c",
+      "instruction": "2c8c: 1a8832f8     \tcsel\tw24, w23, w8, lo"
+    },
+    {
+      "P": "0x2e0c",
+      "instruction": "2e0c: b900ebf8     \tstr\tw24, [sp, #0xe8]"
+    },
+    {
+      "P": "0x2e5c",
+      "instruction": "2e5c: b940ebe1     \tldr\tw1, [sp, #0xe8]"
+    },
+    {
+      "P": "0x2e60",
+      "instruction": "2e60: 7140043f     \tcmp\tw1, #0x1, lsl #12       // =0x1000"
+    },
+    {
+      "P": "0x2e64",
+      "instruction": "2e64: 54000063     \tb.lo\t0x2e70 <vfs_writev_magic_return+0x2e70>"
+    },
+    {
+      "P": "0x2e68",
+      "instruction": "2e68: 5281ffe1     \tmov\tw1, #0xfff              // =4095"
+    },
+    {
+      "P": "0x2e6c",
+      "instruction": "2e6c: b900ebe1     \tstr\tw1, [sp, #0xe8]"
+    },
+    {
+      "P": "0x2e84",
+      "instruction": "2e84: 9101a3e8     \tadd\tx8, sp, #0x68"
+    },
+    {
+      "P": "0x2f0c",
+      "instruction": "2f0c: aa1f03e9     \tmov\tx9, xzr"
+    },
+    {
+      "P": "0x2f10",
+      "instruction": "2f10: f869690a     \tldr\tx10, [x8, x9]"
+    },
+    {
+      "P": "0x2f14",
+      "instruction": "2f14: f829680a     \tstr\tx10, [x0, x9]"
+    },
+    {
+      "P": "0x2f18",
+      "instruction": "2f18: 91002129     \tadd\tx9, x9, #0x8"
+    },
+    {
+      "P": "0x2f1c",
+      "instruction": "2f1c: 1100212a     \tadd\tw10, w9, #0x8"
+    },
+    {
+      "P": "0x2f20",
+      "instruction": "2f20: 6b01015f     \tcmp\tw10, w1"
+    },
+    {
+      "P": "0x2f24",
+      "instruction": "2f24: 54ffff69     \tb.ls\t0x2f10 <vfs_writev_magic_return+0x2f10>"
+    }
+  ],
+  "native_frame_bytes": 400,
+  "source_base_from_sp": 104,
+  "native_selected_length_upper": 32,
+  "copy_index_upper": 24,
+  "last_read_end_from_sp": 136,
+  "retained_B": {
+    "commit": "574f2d89a2",
+    "instruction": 19449,
+    "processed": 72189,
+    "verdict": "refused"
+  },
+  "candidate_commit": "6cf679d782"
+}
