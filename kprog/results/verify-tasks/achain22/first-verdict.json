@@ -1,0 +1,31 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-pG39bL",
+  "source_commit": "f978a6795986968e215d4fa17ecee0ae4fd8ca0c",
+  "verify_commit": "f978a6795986968e215d4fa17ecee0ae4fd8ca0c",
+  "B": "/workspaces/kprog-raw/achain22/generated/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/trusted_arm64.bpf.o",
+  "B_sha256": "a672aa7b6da42b2f20d9cd0688301b6ca5d1eb83a62704e6ad78dad373ffcbca",
+  "context": "/workspaces/kprog-raw/achain22/achain22-context.json",
+  "comparison": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+  "previous": "/workspaces/kprog-raw/achain20/generated/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/trusted_arm64.bpf.o",
+  "claim_rc": 1,
+  "phase": "achain22-labels",
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/achain22/results/achain22-labels/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL.log.gz",
+  "verdict": {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-pG39bL",
+    "app": "tracee",
+    "entry": "trace_security_kernel_post_read_file",
+    "rc": 2,
+    "status": "refused"
+  },
+  "index": {
+    "key": "43eceb84a4986c329a6c6ba6dc367200e02d0c1250ae0d8aa0ea03c01b1f5dc6",
+    "B_digest": "cc2278354542890e1dd5cd9561c67064c832e5ebc9d2d685b529ae4c76ccba40",
+    "context_digest": "14d675be1e2529babb59b9ec1707d66ff31ac9ce8bc906de5b39446a03f25c71",
+    "added": true,
+    "verdict": "refused",
+    "task": "achain22",
+    "time": "2026-12-05T17:27:09.856725+00:00",
+    "log": "/workspaces/kprog-raw/achain22/results/achain22-labels/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL.log.gz"
+  }
+}
