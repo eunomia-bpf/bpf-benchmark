@@ -1,0 +1,87 @@
+{
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-LSEu4v",
+  "source_commit": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
+  "review_task": "xlsframe39",
+  "new_generations": 0,
+  "new_loads": 0,
+  "variants": [
+    {
+      "variant": "byte-local",
+      "raw_directory": "/workspaces/kprog-raw/xlsframe38",
+      "object_sha256": "715b10f4d19196fb9c62468284c61c2225f4ec4fce8dd35acf09dc15bbdc7d6f",
+      "frames": {
+        ".text": {
+          "bytes": 16,
+          "rounded": 32
+        },
+        "kprobe/trusted": {
+          "bytes": 508,
+          "rounded": 512
+        }
+      },
+      "rounded_chain": 544,
+      "verdict": "refused",
+      "first_refusal_instruction": 185127,
+      "processed": 8720,
+      "verdict_key": "5a3f9a839fc71c0797cc2770aa3c8504c2d1dfc45df56e1103fcb302f0787259",
+      "verdict_time": "2026-12-05T20:24:18.707605+00:00",
+      "log": "/workspaces/kprog-raw/xlsframe38/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+      "verify_commit": "b68d50e0c6f087561735bcef4e768ee779442424",
+      "bsame": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_exit": 1,
+      "index_add_exit": 0
+    },
+    {
+      "variant": "separate-byte-tags",
+      "raw_directory": "/workspaces/kprog-raw/xlsframe38/payload-tags",
+      "object_sha256": "1463a671d665ebc9ab214b06c58d19d8d9693807fe6c309e63df0bdb53e468df",
+      "frames": {
+        ".text": {
+          "bytes": 16,
+          "rounded": 32
+        },
+        "kprobe/trusted": {
+          "bytes": 446,
+          "rounded": 448
+        }
+      },
+      "rounded_chain": 480,
+      "verdict": "refused",
+      "first_refusal_instruction": 956,
+      "processed": 467,
+      "verdict_key": "58eadcdd3d0c959748c3e25ac09b64d7eecf3e478460b010837293de59d0993d",
+      "verdict_time": "2026-12-05T20:26:56.859681+00:00",
+      "log": "/workspaces/kprog-raw/xlsframe38/payload-tags/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+      "verify_commit": "b68d50e0c6f087561735bcef4e768ee779442424",
+      "bsame": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_exit": 1,
+      "index_add_exit": 0
+    },
+    {
+      "variant": "packed-local-tags",
+      "raw_directory": "/workspaces/kprog-raw/xlsframe38/packed-tags",
+      "object_sha256": "3f4c7aa716c1786721c8f34916fe96177eb09c713c85e2556e40c22ebf86fe57",
+      "frames": {
+        ".text": {
+          "bytes": 16,
+          "rounded": 32
+        },
+        "kprobe/trusted": {
+          "bytes": 464,
+          "rounded": 480
+        }
+      },
+      "rounded_chain": 512,
+      "verdict": "refused",
+      "first_refusal_instruction": 74016,
+      "processed": 2542,
+      "verdict_key": "b71d9e0d50392a6595898df47c314dedae5c9e1d75233f00bb3d0703ba612281",
+      "verdict_time": "2026-12-05T20:30:31.684008+00:00",
+      "log": "/workspaces/kprog-raw/xlsframe38/packed-tags/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+      "verify_commit": "b68d50e0c6f087561735bcef4e768ee779442424",
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_exit": 1,
+      "index_add_exit": 0
+    }
+  ]
+}
