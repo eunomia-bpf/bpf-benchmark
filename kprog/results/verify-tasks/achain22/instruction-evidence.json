@@ -15,5 +15,15 @@
     "19354:\t7b 8a 30 fe 00 00 00 00\t*(u64 *)(r10 - 0x1d0) = r8"
   ],
   "R8": "Defined before the copy at B18888/B18918/B18920 and stored after it at B19354. It is caller state, not the copy source address. Candidate removes copied/last backedge state; caller R8 rematerialization remains to be traced.",
-  "equivalence_cases": 40960
+  "equivalence_cases": 40960,
+  "follow_up": {
+    "source_commit": "d5bf5f41b6f3dd6b50bb1503d9d9178c7841d5ce",
+    "verdict": "refused",
+    "B": 6444,
+    "processed": 12353,
+    "reason": "invalid write to stack R10 off=-520 size=8",
+    "reported_stack": 512,
+    "index_key": "967a23c00c693d32c732a0bbbad593d4a3b7d898785a7b10f44643be4e2acd12",
+    "instruction_excerpt": "/workspaces/kprog-raw/achain22/spill-instruction.txt"
+  }
 }

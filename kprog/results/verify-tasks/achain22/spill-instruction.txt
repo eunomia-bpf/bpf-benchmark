@@ -1,0 +1,13 @@
+    6441:	79 a5 28 fe 00 00 00 00	r5 = *(u64 *)(r10 - 0x1d8)
+    6442:	61 a6 20 fe 00 00 00 00	r6 = *(u32 *)(r10 - 0x1e0)
+    6443:	05 00 3e 00 00 00 00 00	goto +0x3e <LBB_END0_1541>
+
+000000000000c960 <LBB_END0_1529>:
+; LBB_END0_1529():
+    6444:	7b 5a f8 fd 00 00 00 00	*(u64 *)(r10 - 0x208) = r5
+    6445:	7b 4a 08 fe 00 00 00 00	*(u64 *)(r10 - 0x1f8) = r4
+    6446:	54 06 00 00 ff 0f 00 00	w6 &= 0xfff
+    6447:	bf a7 00 00 00 00 00 00	r7 = r10
+; /var/tmp/kprog-worktrees/kprog-achain22/kprog/arm64/../formal/c/VerifierLoopShaping.h:54
+    6448:	07 07 00 00 f8 ff ff ff	r7 += -0x8
+    6449:	bf 71 00 00 00 00 00 00	r1 = r7
