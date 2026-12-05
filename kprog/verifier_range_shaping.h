@@ -138,16 +138,16 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define KPROG_ARM64_RANGE_SHAPING_H
 
 #if defined(__bpf__) || defined(__BPF__)
-/* Low stack tags have independent whole-word verifier values. Later slots
- * share pairs, preserving complete tags within the native frame budget. */
+/* Low stack tags retain independent whole-word values. Later complete tags
+ * share sixteen four-bit cells per word within the native frame budget. */
 #undef ARM64_SIM_TAG_STORAGE_BYTES
 #undef ARM64_SIM_L_TAG_WORD_PTR
 #undef ARM64_SIM_L_TAG_GET_INTO
 #undef ARM64_SIM_L_TAG_SET
-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) <= 20U ? KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) : 20U + (KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)-20U+1U)/2U)*8U)
-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)<20ULL ? (__u64)(INDEX) : 20ULL+(((__u64)(INDEX)-20ULL)>>1))*8U])
-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=__ti<20ULL ? 0U : (__ti&1U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); if (__ti<20ULL) *__tp=(__u64)(__u8)(TAG); else { __u32 __ts=(__ti&1U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } } while (0)
+#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) <= 20U ? KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) : 20U + (KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)-20U+15U)/16U)*8U)
+#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)<20ULL ? (__u64)(INDEX) : 20ULL+(((__u64)(INDEX)-20ULL)>>4))*8U])
+#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=__ti<20ULL ? 0U : ((__ti-20ULL)&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); if (__ti<20ULL) *__tp=(__u64)(__u8)(TAG); else { __u32 __ts=((__ti-20ULL)&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } } while (0)
 /* Architectural bytes live in a private verification map. Typed pointer
  * representatives remain local so the stock verifier retains their types.
  * Code addresses (saved link registers) keep a local representative too, so
