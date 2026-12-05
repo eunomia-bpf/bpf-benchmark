@@ -1,0 +1,127 @@
+{
+  "request": "post-rLjXt6",
+  "source_commit_measured": "0517ff5ce5223b4fe2109310c62d33d260542695",
+  "capture": "/workspaces/kprog-raw/cparm9/diagnostic/full-state.log.gz",
+  "diagnostic_only": true,
+  "hot_instructions": {
+    "15063": {
+      "visits": 1799,
+      "P": "0x2a3c: ldr x0, [sp, #88]",
+      "immediate_value": "fp-160=0xcc006bbbb66b6610"
+    },
+    "7427": {
+      "visits": 1289,
+      "P": "0xd90: mov w2, w13",
+      "immediate_interval": "R3 unsigned 1..4095"
+    }
+  },
+  "parent_state_evidence": {
+    "7427": {
+      "fp-296": {
+        "distinct": 1289,
+        "common": [
+          [
+            "Pscalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3293,smax32=12915,var_off=(0x0; 0xffffffff))",
+            1
+          ],
+          [
+            "Pscalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4292,smax32=12916,var_off=(0x0; 0xffffffff))",
+            1
+          ],
+          [
+            "Pscalar(smin=0,smax=umax=0xffffffff,smin32=0xffff5291,smax32=12917,var_off=(0x0; 0xffffffff))",
+            1
+          ],
+          [
+            "Pscalar(smin=0,smax=umax=0xffffffff,smin32=0xffff6290,smax32=12918,var_off=(0x0; 0xffffffff))",
+            1
+          ]
+        ]
+      },
+      "fp-360": {
+        "distinct": 1034,
+        "common": [
+          [
+            "mmmm0",
+            172
+          ],
+          [
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            85
+          ],
+          [
+            "Pscalar(id=1452255,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            1
+          ],
+          [
+            "Pscalar(id=1452235,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            1
+          ]
+        ]
+      }
+    },
+    "15063": {
+      "fp-296": {
+        "distinct": 1455,
+        "common": [
+          [
+            "Pscalar(id=1452200,smin=0,smax=umax=0xffffffff,smin32=0xffff5291,smax32=12917,var_off=(0x0; 0xffffffff))",
+            2
+          ],
+          [
+            "Pscalar(id=1452140,smin=0,smax=umax=0xffffffff,smin32=-32114,smax32=12920,var_off=(0x0; 0xffffffff))",
+            2
+          ],
+          [
+            "Pscalar(id=1452080,smin=0,smax=umax=0xffffffff,smin32=-19829,smax32=12923,var_off=(0x0; 0xffffffff))",
+            2
+          ],
+          [
+            "Pscalar(id=1452020,smin=0,smax=umax=0xffffffff,smin32=-7544,smax32=12926,var_off=(0x0; 0xffffffff))",
+            2
+          ]
+        ]
+      },
+      "fp-320": {
+        "distinct": 862,
+        "common": [
+          [
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)",
+            595
+          ],
+          [
+            "Pscalar(umin=0x7fffffffffffffe8,umax=0xffffffffffffffe7)",
+            344
+          ],
+          [
+            "Pscalar(id=1452201,smin=-24,smax=0x7fffffffffffffe7)",
+            1
+          ],
+          [
+            "Pscalar(id=1452181,smin=-24,smax=0x7fffffffffffffe7)",
+            1
+          ]
+        ]
+      },
+      "fp-360": {
+        "distinct": 2,
+        "common": [
+          [
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            1627
+          ],
+          [
+            "mmmm0",
+            172
+          ]
+        ]
+      }
+    }
+  },
+  "counter_write": {
+    "B": 15013,
+    "P": "0x377c: sub w23, w23, w13",
+    "slot": "fp-296"
+  },
+  "current_master_representation": "Four volatile byte stores/loads preserve and reconstruct the full wrapping W23 result."
+}
