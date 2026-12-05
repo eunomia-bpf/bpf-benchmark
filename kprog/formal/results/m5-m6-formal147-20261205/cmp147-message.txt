@@ -1,0 +1,8 @@
+Derive signed comparison execution through exported opcode selectors
+
+The current exported full-width branch retains nine constant opcode
+selectors before the signed comparison. Prove their source transitions,
+retain the imported signed-GT result and account for all twelve branch steps.
+Update the downstream exit witnesses to thirteen and twenty steps.
+Focused Arm64ProgramEntryCmpGt and Arm64ProgramEntryCmpExit builds pass.
+Proof migration only; runtime generation is unchanged.
