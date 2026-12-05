@@ -1,0 +1,13 @@
+Task xlsframe22 continuation, 2026-12-05T15:21:26.839919+00:00.
+
+Tracee post-LSEu4v before 0 accepted / 1 refused; after 0 accepted / 1 refused. New B has no verdict yet. Other applications: zero generation and zero loads. Application-wide counts remain with the coordinator census.
+
+Production candidate 9764db1407: Initialize byte-copy return lanes through iterator cleanup (+7/-5 production; +1 freeze evidence row). It is unlanded in /var/tmp/kprog-worktrees/kprog-xlsframe21, whose prior candidate is 6f10c37f6c. Use wt.sh land xlsframe21 or wt.sh drop xlsframe21. Worktree TTL is 18:02Z; save/drop by about 17:32Z if unfinished.
+
+The xlsframe21 B has its indexed refusal: B563705, R8 !read_ok, 27,001 processed instructions, stack 496+32. frames-before.json records conservative section maxima 504+32, rounded 544. The initialized-return candidate passed 1,065 copy-equivalence cases. No new ordinary or diagnostic load has run in this session.
+
+Running PIDs: {"generate": "993762", "pipeline": "993759"}. Pipeline state at receipt: {"status": "generating", "utc": "2026-12-05T15:20:27.560234+00:00"}. Estimated completion 2026-12-05T15:36Z, estimate only. Expected output: /workspaces/kprog-raw/xlsframe22/fix/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o; fix/frames.log; fix/bsame.log; fix/claim.log; fix/verdicts/*.json and *.log.gz; fix/index-add.log; fix/pipeline-status.json. Driver: fix/pipeline.py. Verification tool commit c65d03ba6587a59916d4e33853e8757c12664b10.
+
+Exact next step: read pipeline-status.json and the small exit/verdict files after the driver exits. Do not launch duplicate generation or loading while it runs. Summarize verdicts/*.log.gz with coordinator/tools/vlog.py. Read frames.log, which groups stack offsets by executable section and excludes local labels from function counting. A same B or retained index result keeps its verdict with zero reload. If post-LSEu4v is accepted, land xlsframe21 and retain the landed hashes. If refused, inspect only the first refusal context and continue in kprog/x86/verifier_shaping.h from 9764db1407. For stack >512, reduce the measured caller/helper contributor; for a processing limit, this new B may receive its first diagnostic through xlsframe13/diagnostic/run.sh. Preserve the native count, read/store order and zero exit. If needed near TTL, save/drop xlsframe21 then create xlsframe22 through wt.sh. Remove only completed compiler intermediates after their consumer ends.
+
+Current dependency: generation is running. The no-wait rule ends this session with the driver retained. No production change has landed and no new acceptance is claimed.

@@ -1,0 +1,10 @@
+563749: (55) if r2 != 0x0 goto pc+1 563751: frame1: R0=scalar() R1=1 R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=scalar(id=1562+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R4=1 R6=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R7=scalar(id=1562,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) R10=fp0 fp-8=iter_num(ref_id=1540,state=active,depth=1) fp-16=m??????? fp-24=scalar(id=1537,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-32=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1540
+563751: (5c) w1 &= w4                 ; frame1: R1=1 R4=1 refs=1540
+563752: (56) if w1 != 0x0 goto pc-49          ; frame1: R1=1 refs=1540
+563704: (54) w1 &= 1                  ; frame1: R1=1 refs=1540
+563705: (bf) r9 = r8
+R8 !read_ok
+verification time 934590 usec
+stack depth 496+32
+processed 27001 insns (limit 16777216) max_states_per_insn 5 total_states 2343 peak_states 2247 mark_read 0
+
