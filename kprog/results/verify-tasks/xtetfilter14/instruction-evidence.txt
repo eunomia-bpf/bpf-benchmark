@@ -1,0 +1,18 @@
+Retained B at 033abd8f81a42023127cbe1159907be5d5ccf501; stopping point B60494.
+0000000000076188 <LBB0_33985>:
+; LBB0_33985():
+; /var/tmp/kprog-tmp/xtetfilter11/round-advance/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-514bbcf8f863ae7cfdaa6ec4c7c1041d3c35b7d88ca2d943e7385116981b6fc3-k8i3_cy3/generated/trusted_x86.bpf.c:6976
+   60465:	bf 13 00 00 00 00 00 00	r3 = r1
+   60466:	0f 23 00 00 00 00 00 00	r3 += r2
+; /var/tmp/kprog-worktrees/kprog-xtetfilter11/kprog/x86/../formal/generated/x86_mem_access.h:93
+   60467:	73 03 00 00 00 00 00 00	*(u8 *)(r3 + 0x0) = r0
+; /var/tmp/kprog-tmp/xtetfilter11/round-advance/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-514bbcf8f863ae7cfdaa6ec4c7c1041d3c35b7d88ca2d943e7385116981b6fc3-k8i3_cy3/generated/trusted_x86.bpf.c:6976
+   60468:	07 02 00 00 01 00 00 00	r2 += 0x1
+   60469:	ad 62 17 00 00 00 00 00	if r2 < r6 goto +0x17 <LBB0_33818>
+   60470:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+   60472:	79 11 00 00 00 00 00 00	r1 = *(u64 *)(r1 + 0x0)
+; /var/tmp/kprog-tmp/xtetfilter11/round-advance/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-514bbcf8f863ae7cfdaa6ec4c7c1041d3c35b7d88ca2d943e7385116981b6fc3-k8i3_cy3/generated/trusted_x86.bpf.c:6980
+   60473:	7b 1a b0 fe 00 00 00 00	*(u64 *)(r10 - 0x150) = r1
+   60474:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+Native source: 0x2208 cmp rax,3; 0x220c jb 0x2213; 0x220e mov eax,3; 0x2213 mov eax,eax; 0x2215 lea rdx,[rax*4+4]; 0x221d lea rdi,[rsp+64]; 0x2222 xor esi,esi; 0x2224 call memset.
+Bound: rax <= 3 at 0x2213, RDX <= 16 at 0x2224; generated source used generic X86_OP_CALL_MEMSET_REG.
