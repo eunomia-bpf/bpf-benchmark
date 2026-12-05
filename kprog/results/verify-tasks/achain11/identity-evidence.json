@@ -1,0 +1,590 @@
+{
+  "request": "post-pG39bL",
+  "retained_source_commit": "4c50b016f411b645d4a35bb4912f275209cb5539",
+  "task_base_commit": "36ec538dcc",
+  "B_sha256": "28ba2da1a6c1b0cf3d6ded6f089a82e6a17cbf474c617a8702b38493bfb179ae",
+  "P_sha256": "8addc6a3806a7275bbb673e0e761b8839ee49bbd5d8e20f2f8fd7e30582edf0e",
+  "histogram_path": "/workspaces/kprog-raw/achain10/histogram.json",
+  "histogram_sha256": "40597c134ee475d0a608a2439770afe2be0599cbab7ba37b4bbedfdf076008c3",
+  "diagnostic_only": true,
+  "new_generation_count": 0,
+  "new_load_count": 0,
+  "samples": [
+    {
+      "B": 19372,
+      "visits": 1081,
+      "sample_count": 80,
+      "paired_samples": 80,
+      "equal_pairs": 80,
+      "unequal_pairs": 0,
+      "examples": [
+        {
+          "register": "scalar(id=1239011)",
+          "spill": "scalar(id=1239011)"
+        },
+        {
+          "register": "scalar(id=1239079)",
+          "spill": "scalar(id=1239079)"
+        }
+      ]
+    },
+    {
+      "B": 19373,
+      "visits": 1077,
+      "sample_count": 80,
+      "paired_samples": 79,
+      "equal_pairs": 79,
+      "unequal_pairs": 0,
+      "examples": [
+        {
+          "register": "scalar(id=1239011,umin=1)",
+          "spill": "scalar(id=1239011,umin=1)"
+        },
+        {
+          "register": "scalar(id=1239079,umin=1)",
+          "spill": "scalar(id=1239079,umin=1)"
+        }
+      ]
+    },
+    {
+      "B": 19299,
+      "visits": 942,
+      "sample_count": 80,
+      "paired_samples": 80,
+      "equal_pairs": 80,
+      "unequal_pairs": 0,
+      "examples": [
+        {
+          "register": "scalar(id=1239009)",
+          "spill": "scalar(id=1239009)"
+        },
+        {
+          "register": "scalar(id=1239093)",
+          "spill": "scalar(id=1239093)"
+        }
+      ]
+    },
+    {
+      "B": 19300,
+      "visits": 942,
+      "sample_count": 80,
+      "paired_samples": 0,
+      "equal_pairs": 0,
+      "unequal_pairs": 0,
+      "examples": []
+    }
+  ],
+  "native_instructions": [
+    {
+      "P": "0xd50",
+      "instruction": "cmp\tw22, #0x4, lsl #12"
+    },
+    {
+      "P": "0xd54",
+      "instruction": "mov\tx24, x12"
+    },
+    {
+      "P": "0xd5c",
+      "instruction": "add\tx8, x24, #0x20"
+    },
+    {
+      "P": "0x2900",
+      "instruction": "ldr\tx14, [x12]"
+    },
+    {
+      "P": "0x2948",
+      "instruction": "ldr\tx14, [x8]"
+    },
+    {
+      "P": "0x2a18",
+      "instruction": "ldr\tx0, [sp, #24]"
+    },
+    {
+      "P": "0x2a30",
+      "instruction": "add\tx10, x14, #0x18"
+    },
+    {
+      "P": "0x2a38",
+      "instruction": "ldr\tx12, [x10]"
+    },
+    {
+      "P": "0x2a44",
+      "instruction": "cmp\tx14, x8"
+    },
+    {
+      "P": "0x2a4c",
+      "instruction": "cmp\tx14, x12"
+    },
+    {
+      "P": "0x2a54",
+      "instruction": "add\tx9, x14, #0x20"
+    },
+    {
+      "P": "0x2a5c",
+      "instruction": "ldr\tx8, [x9]"
+    },
+    {
+      "P": "0x2a60",
+      "instruction": "ldr\tx9, [x9, #8]"
+    },
+    {
+      "P": "0x2a90",
+      "instruction": "lsr\tx8, x8, #32"
+    },
+    {
+      "P": "0x2a94",
+      "instruction": "add\tw8, w8, #0x1"
+    },
+    {
+      "P": "0x2a98",
+      "instruction": "and\tw13, w8, #0xfff"
+    },
+    {
+      "P": "0x3544",
+      "instruction": "sub\tw22, w22, w13"
+    },
+    {
+      "P": "0x3554",
+      "instruction": "mov\tx12, x14"
+    },
+    {
+      "P": "0x3558",
+      "instruction": "b\t2a18 <trace_security_kernel_post_read_file+0x2a18>"
+    }
+  ],
+  "spill_mapping": [
+    {
+      "B": 15031,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r9",
+      "source_line": 26988,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X15, ARM64_X14, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X14, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2318",
+      "native": "strb w15, [x8, x14]"
+    },
+    {
+      "B": 15261,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r2",
+      "source_line": 27261,
+      "source_text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x237c, 0x23e8, arm64_l_23e8);",
+      "P": "0x237c",
+      "native": "tbz x8, #63, 23e8 <trace_security_kernel_post_read_file+0x23e8>"
+    },
+    {
+      "B": 15271,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 27274,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2380",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 15277,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 27274,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2380",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 15282,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 27274,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2380",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 15311,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r3",
+      "source_line": 27274,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2380",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 15314,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 27274,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2380",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 15771,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r9",
+      "source_line": 27829,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X12, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x243c",
+      "native": "strb w14, [x8, x12]"
+    },
+    {
+      "B": 15946,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r2",
+      "source_line": 28102,
+      "source_text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x24a0, 0x250c, arm64_l_250c);",
+      "P": "0x24a0",
+      "native": "tbz x8, #63, 250c <trace_security_kernel_post_read_file+0x250c>"
+    },
+    {
+      "B": 15956,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28115,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x24a4",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 16018,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28034,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+      "P": "0x2484",
+      "native": "ldr x14, [x13, #8]"
+    },
+    {
+      "B": 16023,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28115,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x24a4",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 16206,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r3",
+      "source_line": 28115,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x24a4",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 16209,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28115,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x24a4",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 16437,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r9",
+      "source_line": 28670,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X15, ARM64_X14, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X14, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2560",
+      "native": "strb w15, [x8, x14]"
+    },
+    {
+      "B": 16667,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r2",
+      "source_line": 28943,
+      "source_text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x25c4, 0x2630, arm64_l_2630);",
+      "P": "0x25c4",
+      "native": "tbz x8, #63, 2630 <trace_security_kernel_post_read_file+0x2630>"
+    },
+    {
+      "B": 16677,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28956,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x25c8",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 16683,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28956,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x25c8",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 16688,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28956,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x25c8",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 16717,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r3",
+      "source_line": 28956,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x25c8",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 16720,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 28956,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x25c8",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 17177,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r9",
+      "source_line": 29511,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X12, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2684",
+      "native": "strb w14, [x8, x12]"
+    },
+    {
+      "B": 17352,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r2",
+      "source_line": 29784,
+      "source_text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x26e8, 0x2754, arm64_l_2754);",
+      "P": "0x26e8",
+      "native": "tbz x8, #63, 2754 <trace_security_kernel_post_read_file+0x2754>"
+    },
+    {
+      "B": 17362,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 29797,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x26ec",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 17424,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 29716,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+      "P": "0x26cc",
+      "native": "ldr x14, [x13, #8]"
+    },
+    {
+      "B": 17429,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 29797,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x26ec",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 17612,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r3",
+      "source_line": 29797,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x26ec",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 17615,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 29797,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x26ec",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 17843,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r9",
+      "source_line": 30352,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X15, ARM64_X14, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X14, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x27a8",
+      "native": "strb w15, [x8, x14]"
+    },
+    {
+      "B": 18073,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r2",
+      "source_line": 30625,
+      "source_text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x280c, 0x288c, arm64_l_288c);",
+      "P": "0x280c",
+      "native": "tbz x8, #63, 288c <trace_security_kernel_post_read_file+0x288c>"
+    },
+    {
+      "B": 18083,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 30638,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2810",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 18089,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 30638,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2810",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 18094,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 30638,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2810",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 18123,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r3",
+      "source_line": 30638,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2810",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 18126,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 30638,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2810",
+      "native": "ldr x24, [x8]"
+    },
+    {
+      "B": 18583,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r9",
+      "source_line": 31248,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X12, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x28e0",
+      "native": "strb w14, [x8, x12]"
+    },
+    {
+      "B": 18758,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r2",
+      "source_line": 31521,
+      "source_text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x2944, 0x29b0, arm64_l_29b0);",
+      "P": "0x2944",
+      "native": "tbz x8, #63, 29b0 <trace_security_kernel_post_read_file+0x29b0>"
+    },
+    {
+      "B": 18768,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 31534,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2948",
+      "native": "ldr x14, [x8]"
+    },
+    {
+      "B": 18830,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 31453,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+      "P": "0x2928",
+      "native": "ldr x12, [x12, #8]"
+    },
+    {
+      "B": 18835,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 31534,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2948",
+      "native": "ldr x14, [x8]"
+    },
+    {
+      "B": 19018,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r3",
+      "source_line": 31534,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2948",
+      "native": "ldr x14, [x8]"
+    },
+    {
+      "B": 19021,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 31534,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2948",
+      "native": "ldr x14, [x8]"
+    },
+    {
+      "B": 19230,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r9",
+      "source_line": 32089,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X15, ARM64_X12, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X12, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a04",
+      "native": "strb w15, [x8, x12]"
+    },
+    {
+      "B": 19299,
+      "instruction": "r3 = *(u64 *)(r10 - 0x1a0)",
+      "source_line": 32218,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X14, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 24ULL);",
+      "P": "0x2a30",
+      "native": "add x10, x14, #0x18"
+    },
+    {
+      "B": 19300,
+      "instruction": "r3 += 0x18",
+      "source_line": 32218,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X14, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 24ULL);",
+      "P": "0x2a30",
+      "native": "add x10, x14, #0x18"
+    },
+    {
+      "B": 19372,
+      "instruction": "r1 = *(u64 *)(r10 - 0x1a0)",
+      "source_line": 32242,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a38",
+      "native": "ldr x12, [x10]"
+    },
+    {
+      "B": 19373,
+      "instruction": "if r7 == r1 goto +0x12 <LBB_END0_5236>",
+      "source_line": 32242,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a38",
+      "native": "ldr x12, [x10]"
+    },
+    {
+      "B": 19374,
+      "instruction": "r1 = *(u64 *)(r10 - 0x1a0)",
+      "source_line": 32242,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a38",
+      "native": "ldr x12, [x10]"
+    },
+    {
+      "B": 19375,
+      "instruction": "r2 = *(u64 *)(r10 - 0x198)",
+      "source_line": 32242,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a38",
+      "native": "ldr x12, [x10]"
+    },
+    {
+      "B": 19376,
+      "instruction": "if r2 == r1 goto -0x2298 <LBB_END0_2595>",
+      "source_line": 32242,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a38",
+      "native": "ldr x12, [x10]"
+    },
+    {
+      "B": 19454,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r2",
+      "source_line": 32418,
+      "source_text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x2a7c, 0x34fc, arm64_l_34fc);",
+      "P": "0x2a7c",
+      "native": "tbz x8, #63, 34fc <trace_security_kernel_post_read_file+0x34fc>"
+    },
+    {
+      "B": 19464,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 32431,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a80",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 19470,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 32431,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a80",
+      "native": "ldr x12, [x8]"
+    },
+    {
+      "B": 19475,
+      "instruction": "*(u64 *)(r10 - 0x1a0) = r1",
+      "source_line": 32431,
+      "source_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "0x2a80",
+      "native": "ldr x12, [x8]"
+    }
+  ],
+  "conclusion": "At B19372 the sampled spill reload retains scalar identity. Across visits the current-node source value can originate in distinct native memory reads. A numeric induction bound and equality across those reads have not been established."
+}
