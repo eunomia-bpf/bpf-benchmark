@@ -1,0 +1,72 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "26cf83dd0758f61202e4756642ea159eb3878826",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "status": "refused",
+  "processed": 24115,
+  "reported_stack": 440,
+  "allocated_frame": 472,
+  "instruction": 553676,
+  "instruction_fields": {
+    "opcode": 133,
+    "dst": 0,
+    "src": 0,
+    "offset": 0,
+    "immediate": -1
+  },
+  "reason": "invalid func unknown#-1",
+  "instruction_evidence": [
+    "553673: (7b) *(u64 *)(r10 -152) = r3          ; R3=0 R10=fp0 fp-152=0",
+    "553674: (55) if r1 != 0x0 goto pc+1   ; R1=0",
+    "553675: (16) if w2 == 0xa goto pc+1   ; R2=0",
+    "553676: (85) call unknown#-1",
+    "invalid func unknown#-1",
+    "verification time 73055 usec"
+  ],
+  "BTF_source": {
+    "B": 553674,
+    "file": "/var/tmp/kprog-tmp/atetframe48/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-0f68f983d88d74357937c279e84d8f3c90e96eb5645b67f162715ddd30c75ca7-h5jp4_hp/generated/trusted_arm64.bpf.c",
+    "text": "",
+    "line": 3205,
+    "column": 2
+  },
+  "B_range": [
+    553674,
+    553681
+  ],
+  "P_mapping_recovery": {
+    "method": "Render source in memory from retained native proof with candidate generator; no compilation or load",
+    "proof": "/workspaces/kprog-raw/atetframe48/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+    "render_sha256": "fae3681e0e9e5dff8ea1973933b5b77d81493cdc8eac3e4320841fac8edeb467",
+    "line": 3205,
+    "statement": "ARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_3d0);",
+    "preceding_labels": [
+      [
+        3169,
+        "/* 0x3c4: ldp x27, x25, [sp, #48] */"
+      ],
+      [
+        3181,
+        "/* 0x3c8: ldp x30, x28, [sp, #32] */"
+      ],
+      [
+        3193,
+        "/* 0x3cc: add sp, sp, #0x70 */"
+      ],
+      [
+        3204,
+        "/* 0x3d0: ret */"
+      ]
+    ],
+    "native_PC": "0x3d0",
+    "native_instruction": "ret"
+  },
+  "return_dispatch": {
+    "macro_file": "kprog/formal/c/VerifierCallShaping.h",
+    "macro_line": 26,
+    "rejection_macro": "ARM64_SIM_L_REJECT_PC",
+    "emission_file": "kprog/arm64/arm64_sim_local_bpf.h",
+    "emission_line": 1852,
+    "explanation": "Return tag or target dispatch reaches the existing call -1 instruction; the trace has R1=0 and R2=0 before B553676. Source return provenance needs diagnosis; no source semantic classification is inferred."
+  }
+}
