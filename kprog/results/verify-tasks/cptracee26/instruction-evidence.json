@@ -1,0 +1,47 @@
+{
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-3EJcuD",
+  "app": "tracee",
+  "generation_source_commit": "579e48c3a16aa445bebca36485bcc8a3ddbcacdc",
+  "generation_source_end_and_verify_commit": "690735d7f1ebca7154f747da9947fc9fe113b527",
+  "B_digest": "0f931dd9138d2ab314b65a5c5bf156bcb5fb07a649558f3dd48559be7d3d6256",
+  "object_sha256": "f76f279cd80ff7afd4a7476077686cf1d4aede3ca548525602e81250cf93dfe5",
+  "indexed_key": "d319ad65d19811794f1ec4b756ffef14e71e789929f416a39e0659b155418529",
+  "verdict": "refused",
+  "processed": 3482258,
+  "stack": "472+16",
+  "first_refusal_instruction": 64313,
+  "native": {
+    "P": "0x2510",
+    "operation": "MOVZX ESI, BYTE PTR [RDX+RCX]",
+    "copy_entry": "0x2501",
+    "loop_compare": "0x2503 CMP RCX,4095",
+    "source_register": "RDX",
+    "index_register": "RCX"
+  },
+  "generated": {
+    "line": 10995,
+    "operation": "__x86_byte = KPROG_X86_MEM_LOAD(__x86_src + __x86_count, X86_WIDTH_8);",
+    "preceding_label": "x86_l_2501",
+    "source_provenance": "BTF.ext retained source line; source-only reconstruction from retained proof object and restored six candidate commits"
+  },
+  "checker": {
+    "instruction": "64313: (71) r9 = *(u8 *)(r1 +0)",
+    "preceding_add": "64312: (0f) r1 += r8",
+    "map": "proc_info_map",
+    "map_value_size": 368,
+    "base_offset": 280,
+    "index_interval": [
+      0,
+      4094
+    ],
+    "maximum_offset": 4374,
+    "access_size": 1,
+    "reason": "R1 max value is outside of the allowed memory range"
+  },
+  "claim_exit": 0,
+  "claim_state": "retained",
+  "new_generations": 0,
+  "new_loads": 0,
+  "log": "/workspaces/kprog-raw/cptracee25/load-candidate/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz",
+  "candidate_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-cptracee26-20261205T222723Z"
+}
