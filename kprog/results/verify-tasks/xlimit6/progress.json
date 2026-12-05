@@ -1,0 +1,50 @@
+{
+  "liveness_cases": 8,
+  "sites": [
+    {
+      "post": "post-LSEu4v",
+      "direct_sign": 747,
+      "dead_tests": 603
+    },
+    {
+      "post": "post-g3rXmG",
+      "direct_sign": 255,
+      "dead_tests": 208
+    }
+  ],
+  "raw_checks": "/workspaces/kprog-raw/xlimit6/check.py",
+  "check_result": "/workspaces/kprog-raw/xlimit6/check.json",
+  "job": {
+    "pid": 595211,
+    "observed_utc": "2026-12-05T07:42:25.034319+00:00",
+    "expected_finish_utc": "2026-12-05T07:54:25.034319+00:00",
+    "command": "bash /workspaces/kprog-raw/xlimit6/run.sh",
+    "source_commit": "4b5f19cd78",
+    "worktree": "/var/tmp/kprog-worktrees/kprog-xlimit5",
+    "log": "/workspaces/kprog-raw/xlimit6/run.log",
+    "generation_log": "/workspaces/kprog-raw/xlimit6/generate.log",
+    "outputs": [
+      "/workspaces/kprog-raw/xlimit6/gen",
+      "/workspaces/kprog-raw/xlimit6/decisions.json",
+      "/workspaces/kprog-raw/xlimit6/verdicts"
+    ]
+  },
+  "candidate": "4b5f19cd7894a141bc84cf33fd7c767b6b0e7bf4",
+  "production_delta": {
+    "added": 11,
+    "removed": 2
+  },
+  "counts": {
+    "app": "tracee",
+    "scope": "post-LSEu4v and post-g3rXmG",
+    "before": {
+      "accepted": 0,
+      "refused": 2
+    },
+    "after": {
+      "accepted": 0,
+      "refused": 2
+    },
+    "candidate_verdict": "pending"
+  }
+}
