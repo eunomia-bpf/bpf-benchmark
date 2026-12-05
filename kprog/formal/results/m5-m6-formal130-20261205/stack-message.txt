@@ -1,0 +1,3 @@
+Prove the exported memcpy tag guard and stack route
+
+Extract the stack continuation from Arm64MemcpyAbiRead.stack. Follow the tag-four guard, both actual condition writes and the exported temporary identifiers through 22 Clight transitions. The proof uses the unchanged exported handler.
