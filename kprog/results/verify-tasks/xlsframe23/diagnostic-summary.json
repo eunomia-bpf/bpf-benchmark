@@ -1,0 +1,135 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-LSEu4v",
+  "source_commit": "9764db1407",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 430863,
+  "distinct_instructions": 27866,
+  "hotspots": [
+    {
+      "B": 563718,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 3173,
+      "instruction": "563718: (54) w1 &= 1",
+      "differing_registers_or_slots": [
+        "R1"
+      ]
+    },
+    {
+      "B": 563719,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 3173,
+      "instruction": "563719: (56) if w1 != 0x0 goto pc+1",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 563740,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "        if (!value || count == bound)",
+      "line": 87,
+      "visits": 2408,
+      "instruction": "563740: (bf) r1 = r10",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 563741,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 2408,
+      "instruction": "563741: (07) r1 += -16",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 563742,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 2408,
+      "instruction": "563742: (85) call bpf_iter_num_destroy#70936",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 563720,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 2381,
+      "instruction": "563720: (05) goto pc+19",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 563717,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 2376,
+      "instruction": "563717: (5c) w1 &= w2",
+      "differing_registers_or_slots": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "B": 563743,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    return (count << 8) | value;",
+      "line": 90,
+      "visits": 1718,
+      "instruction": "563743: (67) r9 <<= 8",
+      "differing_registers_or_slots": [
+        "R9"
+      ]
+    },
+    {
+      "B": 563744,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    return (count << 8) | value;",
+      "line": 90,
+      "visits": 1718,
+      "instruction": "563744: (71) r1 = *(u8 *)(r10 -1)",
+      "differing_registers_or_slots": [
+        "R1",
+        "fp-8"
+      ]
+    },
+    {
+      "B": 563745,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    return (count << 8) | value;",
+      "line": 90,
+      "visits": 1718,
+      "instruction": "563745: (4f) r9 |= r1",
+      "differing_registers_or_slots": [
+        "R1",
+        "R9"
+      ]
+    },
+    {
+      "B": 563746,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    return (count << 8) | value;",
+      "line": 90,
+      "visits": 1718,
+      "instruction": "563746: (bf) r0 = r9",
+      "differing_registers_or_slots": [
+        "R0",
+        "R9"
+      ]
+    },
+    {
+      "B": 563747,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    return (count << 8) | value;",
+      "line": 90,
+      "visits": 1718,
+      "instruction": "563747: (95) exit",
+      "differing_registers_or_slots": []
+    }
+  ]
+}
