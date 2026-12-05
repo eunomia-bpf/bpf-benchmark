@@ -63,7 +63,7 @@ private theorem body_source : body = .Ssequence offset afterOffset := rfl
 private theorem offset_source : afterOffset = .Ssequence width afterWidth := rfl
 private theorem width_source : afterWidth = .Ssequence value store := rfl
 private theorem value_source : value = .Ssequence call copy := rfl
-theorem call_source : call = .Scall (some Arm64Program._t'29) fn args := rfl
+theorem call_source : call = .Scall (some Arm64Program._t'27) fn args := rfl
 
 def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq copy (.Kseq store (.Kloop1 body .Sbreak k))
@@ -104,7 +104,7 @@ theorem call_step (before m : CC.Mem) (entry : CC.Block) (extra : BitVec 64) (le
     (hi : le.get Arm64Program.___a64_lib_i = some (.Vlong extra)) :
     CC.Step2 world (.State handler call k (Arm64MemcpySource.allocation before).1 le m) CC.E0
       (.Callstate (.Internal reader) (arguments entry extra)
-        (.Kcall (some Arm64Program._t'29) handler (Arm64MemcpySource.allocation before).1 le k) m) := by
+        (.Kcall (some Arm64Program._t'27) handler (Arm64MemcpySource.allocation before).1 le k) m) := by
   have unshadowed : (Arm64MemcpySource.allocation before).1.get Arm64Program._kprog_arm64_program_memory_read = none := by
     have outside : Arm64Program._kprog_arm64_program_memory_read ∉ CC.varNames handler.fn_vars := by decide +kernel
     simpa only [CC.emptyEnv,CC.PTree.gempty] using CC.allocVariables_env_other (Arm64MemcpySource.allocated before) outside
@@ -127,9 +127,9 @@ theorem call_step (before m : CC.Mem) (entry : CC.Block) (extra : BitVec 64) (le
 copies the actual reader word and enters the original destination store. -/
 theorem resume (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (word : BitVec 64) :
     InternalRun world 4
-      (.Returnstate (.Vlong word) (.Kcall (some Arm64Program._t'29) handler e le (continuation k)) m)
+      (.Returnstate (.Vlong word) (.Kcall (some Arm64Program._t'27) handler e le (continuation k)) m)
       (.State handler store (.Kloop1 body .Sbreak k) e
-        ((le.set Arm64Program._t'29 (.Vlong word)).set Arm64Program.___a64_loss_value (.Vlong word)) m) := by
+        ((le.set Arm64Program._t'27 (.Vlong word)).set Arm64Program.___a64_loss_value (.Vlong word)) m) := by
   apply internalRun_of_steps
   all_goals simp [continuation,copy,InternalPath,InternalState,steps,CC.doStep,CC.doEvalExpr,
     CC.callCont,CC.setOpttemp,CC.PTree.gss,CC.E0,CC.Eapp]
