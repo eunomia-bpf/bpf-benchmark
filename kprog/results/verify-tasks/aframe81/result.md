@@ -1,0 +1,9 @@
+# aframe81 result
+
+Tracee named cohort post-TNNfTY: 0 accepted / 1 refused before and after. Candidate adaa2ef670 received one first verdict load: refused at the processing limit (16,777,217 processed instructions, B19441, stack 464+0). The separate full-buffer diagnostic completed and preserves that indexed verdict. No production change landed.
+
+Measured continuation target: the wide-copy store at P 0x2f14, B19542..B19545, each visited 3,002 times in the captured buffer. B19543 carries the copy index with intervals 0..16 and 0..24. Start with instruction-evidence.json, source-map.json, /workspaces/kprog-raw/aframe81/histogram.json and diagnostic/full-state.log.gz. The captured buffer has 575,829 instruction records; this identifies a repeated site without establishing the sole cause of the processing limit.
+
+Exact next step: create the next task worktree, restore the candidate chain saved at /workspaces/kprog-raw/worktrees-saved/kprog-aframe80-20261205T133904Z (the complete patch is also /workspaces/kprog-raw/aframe80/candidate-chain.patch), and implement a semantics-preserving reduction of the compact-copy loop's repeated states. Start at kprog/verifier_shaping.py: arm64_counted_region_plan, kprog/arm64/arm64_sim_local_bpf.h memory operations, and kprog/formal/c/VerifierLoopShaping.h. Retain the native load/store order, trip count, final x9 and comparison state, and the existing one-helper layout. The generation-only memory limit stays outside guest loads. Generate post-TNNfTY only, compare with gen-copy3 using bsame.py, use vindex.py claim/add for each different bytecode, and land when its checker verdict is accepted.
+
+The worktree was dropped with its commits saved. No jobs remain pending. Blocker: the candidate still reaches the checker processing limit; the reduction and its acceptance remain outstanding.
