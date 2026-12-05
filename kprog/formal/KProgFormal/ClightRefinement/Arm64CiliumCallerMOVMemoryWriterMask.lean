@@ -59,13 +59,13 @@ theorem mask_source : mask = .Ssequence
         (.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint) parts.two
         (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_stw_width CC.tuchar)
           (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint) parts.four
-          (.Ssequence s_trusted_arm64_arm64_sim_xdp_71
-            (.Sset _t'169 (.Ecast (.Etempvar _t'169 CC.tulong) CC.tulong))))))
+          (.Ssequence s_trusted_arm64_arm64_sim_xdp_77
+            (.Sset _t'167 (.Ecast (.Etempvar _t'167 CC.tulong) CC.tulong))))))
     (.Sset ___a64_stw_value (.Ebinop .Oand (.Etempvar ___a64_loss_value CC.tulong)
-      (.Etempvar _t'169 CC.tulong) CC.tulong)) := rfl
-theorem ones_source : s_trusted_arm64_arm64_sim_xdp_71 = .Ssequence
-    (.Sset _t'169 (.Ecast (.Econst_long (CC.Integers.Int64.repr (-1)) CC.tulong) CC.tulong))
-    (.Sset _t'169 (.Ecast (.Etempvar _t'169 CC.tulong) CC.tulong)) := rfl
+      (.Etempvar _t'167 CC.tulong) CC.tulong)) := rfl
+theorem ones_source : s_trusted_arm64_arm64_sim_xdp_77 = .Ssequence
+    (.Sset _t'167 (.Ecast (.Econst_long (CC.Integers.Int64.repr (-1)) CC.tulong) CC.tulong))
+    (.Sset _t'167 (.Ecast (.Etempvar _t'167 CC.tulong) CC.tulong)) := rfl
 theorem action_source : action = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_stw_width CC.tuchar)
@@ -74,14 +74,14 @@ theorem action_source : action = .Ssequence
           (.Ebinop .Oand (.Ecast (.Etempvar ___a64_stw_index CC.tulong) CC.tuint)
             (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tuint)
           (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
-          (.Ssequence s_trusted_arm64_arm64_sim_xdp_72
-            (.Sset _t'170 (.Ecast (.Etempvar _t'170 CC.tint) CC.tbool))) parts.unaligned) parts.narrow)
-      (.Sifthenelse (.Etempvar _t'170 CC.tint)
-        (.Sset _t'171 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))
+          (.Ssequence s_trusted_arm64_arm64_sim_xdp_78
+            (.Sset _t'168 (.Ecast (.Etempvar _t'168 CC.tint) CC.tbool))) parts.unaligned) parts.narrow)
+      (.Sifthenelse (.Etempvar _t'168 CC.tint)
+        (.Sset _t'169 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))
         parts.otherAction))
-    (.Sset ___a64_stw_action (.Ecast (.Ecast (.Etempvar _t'171 CC.tuint) CC.tuchar) CC.tuchar)) := rfl
-theorem one_source : s_trusted_arm64_arm64_sim_xdp_72 =
-    .Sset _t'170 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) := rfl
+    (.Sset ___a64_stw_action (.Ecast (.Ecast (.Etempvar _t'169 CC.tuint) CC.tuchar) CC.tuchar)) := rfl
+theorem one_source : s_trusted_arm64_arm64_sim_xdp_78 =
+    .Sset _t'168 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) := rfl
 theorem choice_source : choice = .Sifthenelse
     (.Ebinop .Oeq (.Etempvar ___a64_stw_action CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
@@ -115,16 +115,16 @@ private theorem ones_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_long (CC.Integers.Int64.repr (-1)) CC.tulong) CC.tulong) =
       some (.Vlong (BitVec.allOnes 64)) := rfl
 private theorem copy_ones (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'169 = some (.Vlong (BitVec.allOnes 64))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'169 CC.tulong) CC.tulong) =
+    (read : le.get _t'167 = some (.Vlong (BitVec.allOnes 64))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'167 CC.tulong) CC.tulong) =
       some (.Vlong (BitVec.allOnes 64)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem masked_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec 64)
     (stored : le.get ___a64_loss_value = some (.Vlong value))
-    (mask : le.get _t'169 = some (.Vlong (BitVec.allOnes 64))) :
+    (mask : le.get _t'167 = some (.Vlong (BitVec.allOnes 64))) :
     CC.doEvalExpr ge e le memory (.Ebinop .Oand (.Etempvar ___a64_loss_value CC.tulong)
-      (.Etempvar _t'169 CC.tulong) CC.tulong) = some (.Vlong value) := by
+      (.Etempvar _t'167 CC.tulong) CC.tulong) = some (.Vlong value) := by
   simp only [CC.doEvalExpr,stored,mask]
   change some (CC.Val.Vlong (value &&& BitVec.allOnes 64)) = some (.Vlong value)
   rw [BitVec.and_allOnes]
@@ -140,16 +140,16 @@ private theorem int_one (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) =
       some (.Vint (1#32)) := rfl
 private theorem bool_one (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'170 = some (.Vint (1#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'170 CC.tint) CC.tbool) = some (.Vint (1#32)) := by
+    (read : le.get _t'168 = some (.Vint (1#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'168 CC.tint) CC.tbool) = some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem uint_zero (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint) =
       some (.Vint (0#32)) := rfl
 private theorem action_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'171 = some (.Vint (0#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Ecast (.Etempvar _t'171 CC.tuint) CC.tuchar) CC.tuchar) =
+    (read : le.get _t'169 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Ecast (.Etempvar _t'169 CC.tuint) CC.tuchar) CC.tuchar) =
       some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -169,30 +169,30 @@ private theorem true_value (memory : CC.Mem) : CC.Cop.boolVal (.Vint (1#32)) CC.
 private theorem false_value (memory : CC.Mem) : CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 
 private theorem w169 (le : CC.TempEnv) (value : CC.Val) :
-    (CC.PTree.set _t'169 value le).get ___a64_stw_width = le.get ___a64_stw_width :=
+    (CC.PTree.set _t'167 value le).get ___a64_stw_width = le.get ___a64_stw_width :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem wvalue (le : CC.TempEnv) (value : CC.Val) :
     (CC.PTree.set ___a64_stw_value value le).get ___a64_stw_width = le.get ___a64_stw_width :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem i169 (le : CC.TempEnv) (value : CC.Val) :
-    (CC.PTree.set _t'169 value le).get ___a64_stw_index = le.get ___a64_stw_index :=
+    (CC.PTree.set _t'167 value le).get ___a64_stw_index = le.get ___a64_stw_index :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem ivalue (le : CC.TempEnv) (value : CC.Val) :
     (CC.PTree.set ___a64_stw_value value le).get ___a64_stw_index = le.get ___a64_stw_index :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem v169 (le : CC.TempEnv) (value : CC.Val) :
-    (CC.PTree.set _t'169 value le).get ___a64_loss_value = le.get ___a64_loss_value :=
+    (CC.PTree.set _t'167 value le).get ___a64_loss_value = le.get ___a64_loss_value :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 
 noncomputable def resultEnv (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_stw_action (CC.Val.Vint (0#32))
-    (CC.PTree.set _t'171 (CC.Val.Vint (0#32))
-      (CC.PTree.set _t'170 (CC.Val.Vint (1#32))
-        (CC.PTree.set _t'170 (CC.Val.Vint (1#32))
+    (CC.PTree.set _t'169 (CC.Val.Vint (0#32))
+      (CC.PTree.set _t'168 (CC.Val.Vint (1#32))
+        (CC.PTree.set _t'168 (CC.Val.Vint (1#32))
           (CC.PTree.set ___a64_stw_value (CC.Val.Vlong value)
-            (CC.PTree.set _t'169 (CC.Val.Vlong (BitVec.allOnes 64))
-              (CC.PTree.set _t'169 (CC.Val.Vlong (BitVec.allOnes 64))
-                (CC.PTree.set _t'169 (CC.Val.Vlong (BitVec.allOnes 64)) le)))))))
+            (CC.PTree.set _t'167 (CC.Val.Vlong (BitVec.allOnes 64))
+              (CC.PTree.set _t'167 (CC.Val.Vlong (BitVec.allOnes 64))
+                (CC.PTree.set _t'167 (CC.Val.Vlong (BitVec.allOnes 64)) le)))))))
 
 /-- Original width8/all-ones mask and aligned-index0 action selection, preserving
 the entire heap and all unselected original branches, to the real fast entry. -/
@@ -204,7 +204,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec
       (.State procedure Arm64CiliumCallerMOVMemoryWriterWord.fast k e (resultEnv le value) memory) := by
   have masked (temps : CC.TempEnv)
       (a : temps.get ___a64_loss_value = some (.Vlong value))
-      (b : temps.get _t'169 = some (.Vlong (BitVec.allOnes 64))) :=
+      (b : temps.get _t'167 = some (.Vlong (BitVec.allOnes 64))) :=
     masked_value e temps memory value a b
   apply internalRun_of_steps
   all_goals
@@ -215,16 +215,16 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec
       resultEnv,ite_true,ite_false,Bool.false_eq_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem temp_frame (le : CC.TempEnv) (value : BitVec 64) (id : CC.Ident)
-    (h0 : id ≠ _t'169) (h1 : id ≠ ___a64_stw_value) (h2 : id ≠ _t'170)
-    (h3 : id ≠ _t'171) (h4 : id ≠ ___a64_stw_action) :
+    (h0 : id ≠ _t'167) (h1 : id ≠ ___a64_stw_value) (h2 : id ≠ _t'168)
+    (h3 : id ≠ _t'169) (h4 : id ≠ ___a64_stw_action) :
     (resultEnv le value).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_stw_action id _ _ (Ne.symm h4),
-    CC.PTree.gso _t'171 id _ _ (Ne.symm h3),
-    CC.PTree.gso _t'170 id _ _ (Ne.symm h2),CC.PTree.gso _t'170 id _ _ (Ne.symm h2),
+    CC.PTree.gso _t'169 id _ _ (Ne.symm h3),
+    CC.PTree.gso _t'168 id _ _ (Ne.symm h2),CC.PTree.gso _t'168 id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_stw_value id _ _ (Ne.symm h1),
-    CC.PTree.gso _t'169 id _ _ (Ne.symm h0),CC.PTree.gso _t'169 id _ _ (Ne.symm h0),
-    CC.PTree.gso _t'169 id _ _ (Ne.symm h0)]
+    CC.PTree.gso _t'167 id _ _ (Ne.symm h0),CC.PTree.gso _t'167 id _ _ (Ne.symm h0),
+    CC.PTree.gso _t'167 id _ _ (Ne.symm h0)]
 
 theorem values (le : CC.TempEnv) (value : BitVec 64) :
     (resultEnv le value).get ___a64_stw_value = some (.Vlong value) ∧
@@ -232,9 +232,9 @@ theorem values (le : CC.TempEnv) (value : BitVec 64) :
   constructor
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_stw_action ___a64_stw_value _ _ (by decide +kernel),
-      CC.PTree.gso _t'171 ___a64_stw_value _ _ (by decide +kernel),
-      CC.PTree.gso _t'170 ___a64_stw_value _ _ (by decide +kernel),
-      CC.PTree.gso _t'170 ___a64_stw_value _ _ (by decide +kernel)]
+      CC.PTree.gso _t'169 ___a64_stw_value _ _ (by decide +kernel),
+      CC.PTree.gso _t'168 ___a64_stw_value _ _ (by decide +kernel),
+      CC.PTree.gso _t'168 ___a64_stw_value _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
     exact CC.PTree.gss _ _ _
