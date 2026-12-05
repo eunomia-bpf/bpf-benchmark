@@ -1,0 +1,47 @@
+commit f1015fcbf853e478020577fcaaa4ae5ac7081bd8
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Sat Dec 5 09:51:57 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Sat Dec 5 09:51:57 2026 +0000
+
+    Form iterator copy results only on native exit edges
+    
+    Follows design.md: specialize the faithful interpreter to P and submit its bytecode to the stock checker. The native zero-byte and bound exits retain their completed count, final byte, and ordered source reads and destination stores.
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 80e4d59186..a9eb9248a7 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -296,3 +296,4 @@ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	Authorized xlimit11 independent
+ kprog/verifier_shaping.py	2026-12-05	/workspaces/kprog-raw/xlimit12/combined-result.json: frame 512 B after disjoint private-cell reuse	xlimit12
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-05	post-g3rXmG B117441 processing limit; preserve independent tag values in scalar operands at copy boundaries	xlimit13
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	post-g3rXmG B119535 processing limit; use the proven native copy extent as numeric iterator endpoint	xlimit14
++kprog/x86/verifier_shaping.h	2026-12-06	post-g3rXmG B121401 maps to copy_scalar8_iter at line 67; form completed count and byte at native exit edges	xlimit14
+diff --git a/kprog/x86/verifier_shaping.h b/kprog/x86/verifier_shaping.h
+index 43a9ec2fac..ad61d01d7c 100644
+--- a/kprog/x86/verifier_shaping.h
++++ b/kprog/x86/verifier_shaping.h
+@@ -61,18 +61,18 @@ x86_sim_bpf_copy_scalar8(void *destination, __u64 source, __u64 bound)
+ static __attribute__((noinline)) __u64
+ x86_sim_bpf_copy_scalar8_iter(void *destination, __u64 source, __u32 bound)
+ {
+-    __u64 count = bound;
+-    __u8 value = 0;
++    __u64 result = 0;
+     int index;
+     bpf_for(index, 0, bound) {
++        __u8 value = 0;
+         bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));
+         *(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;
+-        if (!value) {
+-            count = (__u32)index + 1U;
++        if (!value || (__u32)index + 1U == bound) {
++            result = ((__u64)((__u32)index + 1U) << 8) | value;
+             break;
+         }
+     }
+-    return (count << 8) | value;
++    return result;
+ }
+ /* Preserve each recovered eight-byte read before its corresponding store. */
+ static __always_inline void

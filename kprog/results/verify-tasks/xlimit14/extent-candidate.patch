@@ -1,0 +1,36 @@
+commit 1d8d4017717a63ed4bc7ad38d855d8a594d4e491
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Sat Dec 5 09:47:33 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Sat Dec 5 09:47:33 2026 +0000
+
+    Use the native copy extent as the numeric iterator endpoint
+    
+    Follows design.md: specialize the faithful interpreter to P and submit its bytecode to the stock checker. The iterator visits the same source and destination bytes and retains the native first-zero and final-byte results.
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 2184c70ea9..80e4d59186 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -295,3 +295,4 @@ kprog/x86/x86_sim_inline.h	2026-12-06	Authorized xlimit11 per-cell saved-tag inl
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	Authorized xlimit11 independent saved tag storage; adapt existing copy materialization to each tag	xlimit11
+ kprog/verifier_shaping.py	2026-12-05	/workspaces/kprog-raw/xlimit12/combined-result.json: frame 512 B after disjoint private-cell reuse	xlimit12
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-05	post-g3rXmG B117441 processing limit; preserve independent tag values in scalar operands at copy boundaries	xlimit13
++kprog/formal/c/VerifierLoopShaping.h	2026-12-06	post-g3rXmG B119535 processing limit; use the proven native copy extent as numeric iterator endpoint	xlimit14
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index 457351c527..e47a2702d6 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -114,10 +114,9 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+     __u32 limit = (__u32)bound & 4095U;
+     __u64 result = 0;
+     int position;
+-    bpf_for(position, 0, 4095) {
++    bpf_for(position, 0, limit) {
++        /* The native extent is at most 4095; positions are below that extent. */
+         __u32 cursor = (__u32)position;
+-        /* Numeric positions are 0..4094; the bound supplies the byte extent. */
+-        if (cursor >= limit) break;
+         __u8 value = 0;
+         (void)bpf_probe_read_kernel(&value, sizeof(value),
+             (const void *)(long)(source + cursor));
