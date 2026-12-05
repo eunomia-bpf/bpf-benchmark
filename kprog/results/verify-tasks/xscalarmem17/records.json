@@ -1,5 +1,96 @@
 [
   {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "B": "/workspaces/kprog-raw/xscalarmem17/inspect/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "generated_source": "0b27b3e4b1 with inherited nine-line candidate",
+    "landed_source": null,
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-p6cqdZ",
+      "entry": "native_tracer_entry",
+      "status": "generated",
+      "seconds": 5.4,
+      "source_commit": "0b27b3e4b1023a826048960f415ca4006a86c7d3",
+      "source_diff": " 1 file changed, 9 insertions(+)",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "0b27b3e4b1023a826048960f415ca4006a86c7d3",
+      "source_diff_end": " 1 file changed, 9 insertions(+)",
+      "attempt": 1
+    },
+    "comparison": "same 10a6721ee1d3d57930c7fb3498ee27fc5105de29ed35823b375fd9caa1897d04",
+    "new_loads": 0,
+    "verdict": "refused"
+  },
+  {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "B": "/workspaces/kprog-raw/xscalarmem17/candidate/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "generated_source": "724f556dd3",
+    "landed_source": "62deeaf701",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-p6cqdZ",
+      "entry": "native_tracer_entry",
+      "status": "generated",
+      "seconds": 5.5,
+      "source_commit": "724f556dd36d94a42121f28533ee61b0da2a2d75",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "724f556dd36d94a42121f28533ee61b0da2a2d75",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "comparison": "different: rel .relperf_event sec perf_event",
+    "new_loads": 1,
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/xscalarmem17/verdicts/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+    "summary": "/workspaces/kprog-raw/xscalarmem17/verdicts/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz\trefused\tB1964\tR1 type=trusted_ptr_ expected=ctx\tprocessed=585\tstack=256"
+  },
+  {
+    "request": "post-p6cqdZ",
+    "app": "otel",
+    "B": "/workspaces/kprog-raw/xscalarmem17/candidate2/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ/trusted_x86.bpf.o",
+    "generated_source": "5db8bd71fc",
+    "landed_source": "610307a5d7",
+    "generation": {
+      "run": "x86_kvm_corpus_20261201_143228_292165",
+      "app": "otel",
+      "post": "post-p6cqdZ",
+      "entry": "native_tracer_entry",
+      "status": "generated",
+      "seconds": 5.4,
+      "source_commit": "5db8bd71fc8467bea1af66f69f88e85b3f0ac7b1",
+      "source_diff": "",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_commit_end": "5db8bd71fc8467bea1af66f69f88e85b3f0ac7b1",
+      "source_diff_end": "",
+      "attempt": 1
+    },
+    "comparison": "different: rel .relperf_event sec perf_event",
+    "new_loads": 1,
+    "verdict": "accepted",
+    "log": "/workspaces/kprog-raw/xscalarmem17/verdicts2/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz",
+    "summary": "/workspaces/kprog-raw/xscalarmem17/verdicts2/x86_kvm_corpus_20261201_143228_292165-post-p6cqdZ.log.gz\taccepted\tB-\t\tprocessed=5022\tstack=248"
+  },
+  {
     "application": "cilium",
     "request": "post-PuYq2a",
     "source_commit": "123f142fa3d41e43aa4de6abefe14c10c920c9f4",
