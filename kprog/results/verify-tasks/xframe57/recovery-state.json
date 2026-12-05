@@ -12,5 +12,93 @@
   "cells": 80,
   "production_changes": 0,
   "new_checker_loads": 0,
-  "measurement_present": false
+  "measurement_present": false,
+  "completed_utc": "2026-12-05T13:23:20.126578+00:00",
+  "recovery_status": "complete",
+  "group_status": "five groups measured; no frame reduction",
+  "background_jobs_remaining": [],
+  "measurements": [
+    {
+      "request": "post-6yvtCV",
+      "object": "/workspaces/kprog-raw/xframe57/baseline-recovery/post-6yvtCV/trusted_x86.bpf.o",
+      "candidate_commit": "5a596aad976ba2952dff96c896a768d1ec5e54ee",
+      "functions": [
+        {
+          "section": "kprobe/trusted",
+          "section_index": 3,
+          "name": "trusted_x86_x86_sim_xdp",
+          "start": 0,
+          "frame": 1016,
+          "rounded": 1024,
+          "calls": []
+        }
+      ],
+      "call_chains": [
+        {
+          "functions": [
+            "trusted_x86_x86_sim_xdp"
+          ],
+          "rounded_combined_frame_bytes": 1024,
+          "fits_512": false
+        }
+      ],
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "fits_512": false
+    },
+    {
+      "request": "post-MtIuQx",
+      "object": "/workspaces/kprog-raw/xframe57/baseline-recovery/post-MtIuQx/trusted_x86.bpf.o",
+      "candidate_commit": "5a596aad976ba2952dff96c896a768d1ec5e54ee",
+      "functions": [
+        {
+          "section": "kprobe/trusted",
+          "section_index": 3,
+          "name": "trusted_x86_x86_sim_xdp",
+          "start": 0,
+          "frame": 640,
+          "rounded": 640,
+          "calls": []
+        }
+      ],
+      "call_chains": [
+        {
+          "functions": [
+            "trusted_x86_x86_sim_xdp"
+          ],
+          "rounded_combined_frame_bytes": 640,
+          "fits_512": false
+        }
+      ],
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "fits_512": false
+    }
+  ],
+  "compilations": [
+    {
+      "request": "post-6yvtCV",
+      "source_commit": "5a596aad976ba2952dff96c896a768d1ec5e54ee",
+      "frontend": "/var/tmp/kprog-tmp/xframe54/post-6yvtCV-bounds-input.bc",
+      "frontend_sha256": "5bbc0f669073f4c7fc569a4610ed0c6cd9bdfd5ac8dc69a775d7a083865eec2d",
+      "compiler_sha256": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f",
+      "scope": "Recover pre-promotion machine layout from retained frontend for grouped compiler experiments; no checker load",
+      "status": "recovered",
+      "object": "/workspaces/kprog-raw/xframe57/baseline-recovery/post-6yvtCV/trusted_x86.bpf.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "comparison_exit": 0,
+      "seconds": 377.5
+    },
+    {
+      "request": "post-MtIuQx",
+      "source_commit": "5a596aad976ba2952dff96c896a768d1ec5e54ee",
+      "frontend": "/var/tmp/kprog-tmp/xframe54/post-MtIuQx-bounds-input.bc",
+      "frontend_sha256": "03875134b4a4e26552027e5121f790ff0f54d5114722badb063fb98d50e02e2f",
+      "compiler_sha256": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f",
+      "scope": "Recover pre-promotion machine layout from retained frontend for grouped compiler experiments; no checker load",
+      "status": "recovered",
+      "object": "/workspaces/kprog-raw/xframe57/baseline-recovery/post-MtIuQx/trusted_x86.bpf.o",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "comparison_exit": 0,
+      "seconds": 96.2
+    }
+  ]
 }
