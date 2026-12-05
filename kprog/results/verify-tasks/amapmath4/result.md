@@ -1,0 +1,7 @@
+Completed the named measured-cause step. Tetragon named cohort: 0 accepted / 15 refused before; 0 accepted / 15 refused after, at retained B source e5269a26719876276a0d0706dac846c272e3fd10. Groups: 14 at P 0xaf8 / B4391 and 1 at P 0x7c8 / B3456. Production changes 0; generations 0; loads 0.
+
+The source's mutable-map reload supplies no unconditional bound. The current checker path selects reload value 9, wraps 32-bit subtraction by 10, then selects offset 0xffffff80 and reaches the refused map-pointer addition. The existing source comparison records an error and continues; it does not establish a map-size bound at the use. This is static instruction evidence, with no executed runtime witness.
+
+Exact next step: retain these fifteen refusals and close this bound-propagation task. Any later implementation for these same sites must first establish a source-valid memory invariant covering external map writers; no such invariant is established by this receipt. Start from evidence.json groups post-5sOQk2 and post-Z9ztjU, programs.tsv, kprog/results/verify-tasks/amapmath3/ownership.json, and kprog/verifier_shaping.py:Arm64RangeProvenance. A continuation can then lower the proven invariant while keeping the source arithmetic and memory behavior.
+
+Blocker to a production bound change: no unconditional source bound at the mutable reload under the recorded map contract. No background generation or load remains. The unchanged task worktree is dropped before receipt commit.
