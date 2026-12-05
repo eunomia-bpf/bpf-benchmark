@@ -3945,6 +3945,97 @@ def arm64_counted_region_plan(insns, *, isa, incoming, predecessors):
         return any('!' in op or (op.startswith('[') and not op.endswith(']'))
                    for op in i.operands)
 
+    # A native stride-eight copy can use the existing numeric iterator when
+    # a dominating unsigned comparison proves that its counter cannot wrap.
+    # Keep each load/store and its metadata operations in their original order.
+    for n in range(len(insns) - 8):
+        init, base, load, store, temp, step, compare, advance, back = insns[n:n + 9]
+        if ([i.mnemonic for i in insns[n:n + 9]] !=
+                ['mov', 'add', 'ldr', 'str', 'add', 'add', 'cmp', 'mov', 'b.ls']):
+            continue
+        counter = init.operands[0]
+        if (not counter.startswith('w') or init.operands != (counter, 'wzr') or
+                len(compare.operands) != 2 or compare.operands[0] != counter or
+                not compare.operands[1].startswith('w') or
+                len(temp.operands) != 3 or temp.operands[1:] != (counter, '#0x8') or
+                step.operands != (counter, counter, '#0x10') or
+                advance.operands != (counter, temp.operands[0]) or
+                isa.reg_const(temp.operands[0]) != isa.reg_const(load.operands[0]) or
+                len(load.operands) != 2 or len(store.operands) != 2 or
+                not temp.operands[0].startswith('w') or
+                isa.reg_const(temp.operands[0]) == isa.reg_const(counter) or
+                writes_reg(base, isa.reg_const(counter)) or
+                (reverse[base.addr] & live) != {init.addr} or
+                base.addr in incoming or
+                store.operands[0] != load.operands[0] or
+                not load.operands[0].startswith('x') or
+                isa.branch_target(back.operands[0]) != load.addr or
+                any(b.addr != a.addr + 4 for a, b in zip(insns[n:n + 8], insns[n + 1:n + 9]))):
+            continue
+        body = {i.addr for i in insns[n + 2:n + 9]}
+        bound_reg = isa.reg_const(compare.operands[1])
+        if (bound_reg in {isa.reg_const(counter), isa.reg_const(temp.operands[0])} or
+                any(writes_reg(i, bound_reg) for i in insns[n:n + 9]) or
+                any((reverse[pc] & live) - body - {base.addr} for pc in body) or
+                any(pc in incoming for pc in body if pc != load.addr)):
+            continue
+        # Prove an existing native upper-bound edge dominates this entry.
+        # Walking backwards stops only on that edge; other predecessors of
+        # the same block still have to satisfy the proof.
+        upper = None
+        for j in range(1, n):
+            test, guard = insns[j - 1:j + 1]
+            if (test.mnemonic != 'cmp' or len(test.operands) != 2 or
+                    isa.reg_const(test.operands[0]) != bound_reg or
+                    not test.operands[1].startswith('#') or guard.mnemonic not in {'b.hs', 'b.cs'} or
+                    guard.addr != test.addr + 4 or guard.addr in incoming):
+                continue
+            limit = isa.parse_imm(test.operands[1])
+            if not 0 < limit <= 0xfffffff8:
+                continue
+            seen, pending, valid = set(), [init.addr], True
+            while pending and valid:
+                pc = pending.pop()
+                if pc in seen:
+                    continue
+                seen.add(pc)
+                preds = reverse[pc] & live
+                if not preds or pc == insns[0].addr:
+                    valid = False
+                    break
+                for pred in preds:
+                    if pred == guard.addr and pc == guard.addr + 4:
+                        continue
+                    if writes_reg(insns[by_addr[pred]], bound_reg):
+                        valid = False
+                        break
+                    pending.append(pred)
+            if valid:
+                upper = limit
+                break
+        if upper is None:
+            continue
+        order = list(range(n + 2))
+        order.extend(['#if defined(__bpf__) || defined(__BPF__)',
+                      '{ int __a64_path_iter;',
+                      f'bpf_for(__a64_path_iter, 0, {max(1, (upper - 1) // 8)}) {{'])
+        order.append(('header', n + 2,
+                      f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u32)__a64_path_iter * 8U, ARM64_WIDTH_32);'))
+        order.extend(range(n + 3, n + 6))
+        # Preserve the native CMP separately so compare/branch fusion cannot
+        # reintroduce the native back edge inside the numeric iterator.
+        enc = isa.encode(compare, {}, {})
+        order.append(('branch', n + 6,
+                      f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'))
+        order.append(n + 7)
+        order.append(('branch', n + 8,
+                      f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto {isa.label(back.addr + 4)};'))
+        order.extend(['}', f'goto {isa.label(back.addr + 4)};', '}', '#else'])
+        order.extend(range(n + 2, n + 9))
+        order.append('#endif')
+        order.extend(range(n + 9, len(insns)))
+        return order
+
     for n in range(1, len(insns) - 2):
         compare, branch, header = insns[n:n + 3]
         if branch.mnemonic == 'strb' and n + 3 < len(insns):

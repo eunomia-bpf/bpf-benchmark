@@ -145,9 +145,14 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #undef ARM64_SIM_L_TAG_GET_INTO
 #undef ARM64_SIM_L_TAG_SET
 #define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) <= 20U ? KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) : 20U + (KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)-20U+15U)/16U)*8U)
-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)<20ULL ? (__u64)(INDEX) : 20ULL+(((__u64)(INDEX)-20ULL)>>4))*8U])
+/* Compare the materialized slot index so its branch retains the subtraction bound. */
+#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) \
+    ({ __u64 __a64_tw_index=(INDEX), __a64_tw_slot; if (!__builtin_constant_p(INDEX)) asm volatile("%0 = %0" : "+r"(__a64_tw_index)); \
+       if (__a64_tw_index<20ULL) __a64_tw_slot=__a64_tw_index; \
+       else { __a64_tw_index-=20ULL; if (!__builtin_constant_p(INDEX)) asm volatile("%0 = %0" : "+r"(__a64_tw_index)); __a64_tw_slot=20ULL+(__a64_tw_index>>4); } \
+       (arm64_sim_tag_word *)(void *)&__a64_stack_tag[__a64_tw_slot*8U]; })
 #define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=__ti<20ULL ? 0U : ((__ti-20ULL)&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); if (__ti<20ULL) *__tp=(__u64)(__u8)(TAG); else { __u32 __ts=((__ti-20ULL)&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } } while (0)
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u32 __ts=__ti<20ULL ? 0U : ((__ti-20ULL)&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
 /* Architectural bytes live in a private verification map. Typed pointer
  * representatives remain local so the stock verifier retains their types.
  * Code addresses (saved link registers) keep a local representative too, so
@@ -178,7 +183,7 @@ static volatile union {
 #define ARM64_SIM_L_STACK_POINTER_DECLARE(I) ARM64_SIM_STACK_POINTER_TYPE(I) ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
 #define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
-    if (__a64_sv_at == (I)) ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
+    if (__a64_sv_at == (I)) *(volatile __typeof__(ARM64_SIM_L_STACK_POINTER_NAME(CELL)) *)&ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
 #define ARM64_SIM_L_STACK_POINTER_READ_AT(I, CELL) \
     if (__a64_sv_at == (I)) __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(CELL);
 #ifdef ARM64_SIM_STACK_POINTER_BINDINGS
@@ -263,7 +268,7 @@ static volatile union {
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
     do { _Pragma("unroll") \
          for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
-             volatile arm64_sim_tag_word *__a64_sc_p = ARM64_SIM_L_TAG_WORD_PTR(__a64_sc_i*2U); \
+             volatile arm64_sim_tag_word *__a64_sc_p = ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[__a64_sc_i]); \
              __u64 __a64_sc_v = *__a64_sc_p; \
              __u64 __a64_sc_x = __a64_sc_v ^ (0x1111111111111111ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
              __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7777777777777777ULL) + 0x7777777777777777ULL) | __a64_sc_x | 0x7777777777777777ULL); \

@@ -41,7 +41,7 @@ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
     } while (0)
 /* A separate typed function keeps caller metadata outside the copy loop.
  * The destination extent and native byte outcomes are unchanged. */
-__noinline __u64 arm64_sim_bpf_copy_scalar8(
+static __noinline __u64 arm64_sim_bpf_copy_scalar8(
     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
     __u64 source, __u64 bound, int scalar_address, int full_count)
 {
