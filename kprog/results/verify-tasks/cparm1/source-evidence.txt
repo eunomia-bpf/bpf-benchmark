@@ -1,0 +1,13 @@
+28274: arm64_l_2508:
+28275:     {
+28276:         int __a64_copy_handled;
+28277:         __u64 __a64_copy_result;
+28278:         ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, ARM64_X15, ARM64_X14, ARM64_X8);
+28279:         if (__a64_copy_handled) {
+28280:             __u64 __a64_copy_byte = __a64_copy_result & 255ULL;
+28281:             if (__a64_copy_byte) {
+28282:                 __u64 __a64_copy_count = ARM64_SIM_L_READ_REG(ARM64_X15);
+28283:                 ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_count, ARM64_WIDTH_64);
+28284:                 ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X17, __a64_copy_count, ARM64_WIDTH_64);
+28285:                 ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_8);
+28286:                 ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, __a64_copy_count, ARM64_WIDTH_64);
