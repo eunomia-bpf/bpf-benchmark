@@ -1,0 +1,16 @@
+{
+  "last_logged_instruction": {
+    "B": 15122,
+    "instruction": "15122: (26) if w6 > 0x7cff goto pc+54 BPF program is too large. Processed 16777217 insn"
+  },
+  "tail": [
+    "15119: (79) r1 = *(u64 *)(r10 -304)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R10=fp0 fp-304=map_value(map=event_data_map,ks=4,vs=32536,off=28672)",
+    "15120: (69) r6 = *(u16 *)(r1 +3466)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+    "15121: (57) r6 &= 65535               ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+    "15122: (26) if w6 > 0x7cff goto pc+54 BPF program is too large. Processed 16777217 insn",
+    "verification time 23732043 usec",
+    "stack depth 440",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 239 total_states 872665 peak_states 87571 mark_read 0",
+    ""
+  ]
+}
