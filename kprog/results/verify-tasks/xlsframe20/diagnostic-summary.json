@@ -1,0 +1,143 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-LSEu4v",
+  "source_commit": "dcd5ad2ed4",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 401958,
+  "distinct_instructions": 7800,
+  "hotspots": [
+    {
+      "B": 680114,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        if (!value || count == bound)",
+      "line": 84,
+      "visits": 3900,
+      "instruction": "680114: (bf) r1 = r10",
+      "differing_registers_or_slots": [
+        "R10"
+      ]
+    },
+    {
+      "B": 680115,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3900,
+      "instruction": "680115: (07) r1 += -8",
+      "differing_registers_or_slots": [
+        "R1"
+      ]
+    },
+    {
+      "B": 680116,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3900,
+      "instruction": "680116: (85) call bpf_iter_num_destroy#70936",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680117,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3898,
+      "instruction": "680117: (79) r1 = *(u64 *)(r10 -48)",
+      "differing_registers_or_slots": [
+        "R1",
+        "fp-48"
+      ]
+    },
+    {
+      "B": 680118,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3898,
+      "instruction": "680118: (0f) r7 += r1",
+      "differing_registers_or_slots": [
+        "R1",
+        "R7"
+      ]
+    },
+    {
+      "B": 680119,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3898,
+      "instruction": "680119: (79) r9 = *(u64 *)(r10 -56)",
+      "differing_registers_or_slots": [
+        "R9",
+        "fp-56"
+      ]
+    },
+    {
+      "B": 680120,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3898,
+      "instruction": "680120: (79) r1 = *(u64 *)(r10 -24)",
+      "differing_registers_or_slots": [
+        "R1",
+        "fp-24"
+      ]
+    },
+    {
+      "B": 680121,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3561,
+      "instruction": "680121: (16) if w6 == 0x0 goto pc+43",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680133,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3533,
+      "instruction": "680133: (54) w6 &= 1",
+      "differing_registers_or_slots": [
+        "R6"
+      ]
+    },
+    {
+      "B": 680134,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3533,
+      "instruction": "680134: (bf) r7 = r9",
+      "differing_registers_or_slots": [
+        "R7",
+        "R9"
+      ]
+    },
+    {
+      "B": 680135,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "        bpf_for(index, 0, length) {",
+      "line": 59,
+      "visits": 3396,
+      "instruction": "680135: (16) if w6 == 0x0 goto pc-22",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 680159,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe18/kprog/x86/verifier_shaping.h",
+      "text": "            if (!value || count == bound)",
+      "line": 66,
+      "visits": 3207,
+      "instruction": "680159: (5c) w1 &= w3",
+      "differing_registers_or_slots": [
+        "R1",
+        "R3"
+      ]
+    }
+  ]
+}

@@ -24,13 +24,131 @@
     }
   ],
   "diagnostic": {
-    "status": "running",
+    "status": "completed; refused; processing limit",
     "runner_pid": 960443,
     "qemu_pid": 960466,
     "output": "/workspaces/kprog-raw/xlsframe20/diagnostic",
     "start_utc": "2026-12-05T14:46:04Z",
-    "verify_tool_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+    "verify_tool_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "end_utc": "2026-12-05T14:52:49Z",
+    "log_bytes": 1073741823,
+    "captured_visits": 401958,
+    "distinct_instructions": 7800,
+    "processed": 16777217,
+    "total_states": 1462681,
+    "peak_states": 373635,
+    "max_states_per_insn": 57
   },
   "ordinary_loads": 0,
-  "diagnostic_captures_started": 1
+  "diagnostic_captures_started": 1,
+  "measured_cause": {
+    "hotspots": [
+      {
+        "B": 680114,
+        "visits": 3900,
+        "line": 84,
+        "varying": [
+          "R10"
+        ]
+      },
+      {
+        "B": 680115,
+        "visits": 3900,
+        "line": 59,
+        "varying": [
+          "R1"
+        ]
+      },
+      {
+        "B": 680116,
+        "visits": 3900,
+        "line": 59,
+        "varying": []
+      },
+      {
+        "B": 680117,
+        "visits": 3898,
+        "line": 59,
+        "varying": [
+          "R1",
+          "fp-48"
+        ]
+      },
+      {
+        "B": 680118,
+        "visits": 3898,
+        "line": 59,
+        "varying": [
+          "R1",
+          "R7"
+        ]
+      },
+      {
+        "B": 680119,
+        "visits": 3898,
+        "line": 59,
+        "varying": [
+          "R9",
+          "fp-56"
+        ]
+      },
+      {
+        "B": 680120,
+        "visits": 3898,
+        "line": 59,
+        "varying": [
+          "R1",
+          "fp-24"
+        ]
+      },
+      {
+        "B": 680121,
+        "visits": 3561,
+        "line": 59,
+        "varying": []
+      },
+      {
+        "B": 680133,
+        "visits": 3533,
+        "line": 59,
+        "varying": [
+          "R6"
+        ]
+      },
+      {
+        "B": 680134,
+        "visits": 3533,
+        "line": 59,
+        "varying": [
+          "R7",
+          "R9"
+        ]
+      },
+      {
+        "B": 680135,
+        "visits": 3396,
+        "line": 59,
+        "varying": []
+      },
+      {
+        "B": 680159,
+        "visits": 3207,
+        "line": 66,
+        "varying": [
+          "R1",
+          "R3"
+        ]
+      }
+    ],
+    "chunk_base_slot": "fp-48",
+    "packed_result_slot": "fp-56",
+    "chunk_base_examples": [
+      "0",
+      "1..4093",
+      "scalar(id=1459439)",
+      "scalar(id=1459441,umax=0xfffffffffffffffe)"
+    ],
+    "native_mapping": "P2101 byte copy; reached positions 0..4093, mapped by xlsframe19",
+    "source": "kprog/x86/verifier_shaping.h lines 51-69"
+  }
 }
