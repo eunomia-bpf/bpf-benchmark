@@ -1,0 +1,30 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6",
+    "status": "generated",
+    "source_commit": "d7c58adae5e798a3c50974b1f74906578c6b3f4e",
+    "previous": {
+      "B": "/workspaces/kprog-raw/cparm1/packed-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "cparm1"
+    },
+    "comparison": "different: btf rel .relkprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 40,
+        "instructions": 69
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 360,
+        "instructions": 20319
+      }
+    ],
+    "rounded_chain": 448,
+    "frame_fits": true,
+    "context": "/workspaces/kprog-raw/cparm3/contexts/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"ea25cddd8300cb06148035553b9a9abb5ef0f6f2be376f33ab0e2fb9a1b14cce\",\"match\":false}"
+  }
+]

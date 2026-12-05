@@ -1,0 +1,14 @@
+8159: (63) *(u32 *)(r10 -344) = r1    ; R1=0 R10=fp0 fp-344=????0
+8160: (61) r1 = *(u32 *)(r10 -288)    ; R1=0 R10=fp0 fp-288=????0
+8161: (56) if w1 != 0x0 goto pc+3     ; R1=0
+8162: (79) r1 = *(u64 *)(r10 -16)     ; R1=scalar(id=1523733,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf) R10=fp0 fp-16=scalar(id=1523733,umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf)
+8163: (07) r1 += -4056                ; R1=scalar(id=1523733-4056,umin=0x7ffffffffffff008,umax=0xfffffffffffff007)
+8164: (25) if r1 > 0xffffefff goto pc+15      ; R0=scalar() R1=scalar(id=1523733-4056,smin=smin32=-4096,smax=smax32=-4089,umin=0xfffffffffffff000,umax=0xfffffffffffff007,umin32=0xfffff000,umax32=0xfffff007,var_off=(0xfffffffffffff000; 0x7)) R6=0 R7=0 R8=scalar() R9=scalar(id=1523733+32,smin=smin32=-8,smax=smax32=-1,umin=0xfffffffffffffff8,umin32=0xfffffff8,var_off=(0xfffffffffffffff8; 0x7)) R10=fp0 fp-8=map_value(map=config_map,ks=4,vs=272) fp-16=scalar(id=1523733,smin=smin32=-40,smax=smax32=-33,umin=0xffffffffffffffd8,umax=0xffffffffffffffdf,umin32=0xffffffd8,umax32=0xffffffdf,var_off=(0xffffffffffffffd8; 0x7)) fp-24=0 fp-32=0 fp-40=scalar() fp-48=scalar() fp-56=scalar() fp-64=scalar() fp-72=map_value(map=bufs,ks=4,vs=32768) fp-80=scalar(id=149,umin=1) fp-88=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-96=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-104=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-112=mmmm6 fp-120=scalar(smin=0,smax=umax=0xffffffff,smin32=-7857,smax32=12609,var_off=(0x0; 0xffffffff)) fp-128=0 fp-136=0xbbbbbbbb fp-144=0xba0b0bbbbbbb0b00 fp-152=0xcc006bbbb66b6610 fp-160=mmmmmmmm fp-168=mmmm0 fp-176=map_value(map=event_data_map,ks=4,vs=32536) fp-184=map_value(map=task_info_map,ks=4,vs=200) fp-192=scalar(smin=0x80000000000000a8,smax=167) fp-200=scalar() fp-208=ctx() fp-216=mmmm0 fp-224=scalar(id=149,umin=1) fp-232=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-240=mmmm6 fp-248=map_value(map=event_data_map,ks=4,vs=32536,off=28672) fp-256=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-264=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-272=mmmm1 fp-280=????0 fp-288=????0 fp-296=0 fp-304=0 fp-312=16 fp-320=mmmm0 fp-328=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) fp-336=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-344=????0 fp-352=mmmm0 fp-360=????0
+8180: (77) r6 >>= 32                  ; R6=0
+8181: (04) w6 += 1                    ; R6=1
+8182: (57) r6 &= 4095
+BPF program is too large. Processed 16777217 insn
+verification time 26433176 usec
+stack depth 360+0
+processed 16777217 insns (limit 16777216) max_states_per_insn 37 total_states 1442038 peak_states 4493 mark_read 0
+
