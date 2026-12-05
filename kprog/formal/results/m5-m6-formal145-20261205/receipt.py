@@ -117,6 +117,8 @@ lines = ['Proof-only closure migration: checked vector-stage annotation committe
          'Checks: ' + '; '.join(n + '=' + str(v['exit']) for n, v in checks.items()) + '.',
          f"Ordered confirmation PID {pid}; stage {stage}; {job['state']}; expected finish approximately "
          f"{job['expected_finish_utc_estimate']}.",
+         'Next observed obligation: ' + (errors.get('closure', ['none reported yet'])[0]
+                                         if errors.get('closure') else 'none reported yet') + '.',
          'Next step: ' + next_step,
          'Receipt: kprog/formal/results/m5-m6-formal145-20261205.']
 report = '\n'.join(lines) + '\n'
