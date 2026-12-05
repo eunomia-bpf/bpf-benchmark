@@ -1,0 +1,29 @@
+{
+  "request": "post-3EJcuD",
+  "app": "tracee",
+  "retained_source": "13a7e84ca3",
+  "restored_source": "27f8d408d8",
+  "restored_B": "same dd10f34f31817667d90795539f1bb391d1807a5378b4217fdad52851ac95f1ca",
+  "native": {
+    "P": "0x25cc",
+    "operation": "ADD RDX,344",
+    "input": "MOV RDX,R13",
+    "prior_R13_reload": "MOV R13,[RSP+64]"
+  },
+  "checker_instructions": [
+    "58266: (16) if w2 == 0x0 goto pc+438          ; R2=6",
+    "58268: (63) *(u32 *)(r10 -288) = r1   ; R1=0 R10=fp0 fp-288=mmmm0",
+    "58270: (16) if w2 == 0x9 goto pc+1    ; R2=6",
+    "58271: (63) *(u32 *)(r10 -288) = r2   ; R2=6 R10=fp0 fp-288=mmmm6",
+    "58710: (62) *(u32 *)(r10 -284) = 0    ; R10=fp0 fp-288=0000mmmm",
+    "59930: (79) r6 = *(u64 *)(r10 -296)   ; R6=scalar(id=43,umin=0x7ffffffffffff4d0,umax=0xfffffffffffff4cf) R10=fp0 fp-296=scalar(id=43,umin=0x7ffffffffffff4d0,umax=0xfffffffffffff4cf)",
+    "59938: (61) r1 = *(u32 *)(r10 -288)   ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-288=0000mmmm",
+    "59939: (54) w1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "59940: (bf) r4 = r9                   ; R4=map_value(map=proc_info_map,ks=4,vs=368) R9=map_value(map=proc_info_map,ks=4,vs=368)",
+    "59941: (56) if w1 != 0x4 goto pc+2    ; R1=4",
+    "59942: (bf) r4 = r9                   ; R4=map_value(map=proc_info_map,ks=4,vs=368) R9=map_value(map=proc_info_map,ks=4,vs=368)",
+    "59943: (0f) r4 += r8"
+  ],
+  "cause": "A low-word spill records tag 6 at B58271. Its later low-word reload at B59938 has interval [0,4294967295]. The tag-4 branch therefore remains reachable and materializes an unbounded stack offset before the fixed native field addition.",
+  "candidate": "Full-width spill storage for mixed-width slots where every full-width read reaches only full-width stores. Low-word reads retain zero extension; low-word stores use a dead GPR for zero extension."
+}
