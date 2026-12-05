@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64CiliumCallerABIMemory
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReadRoute
 
 open Arm64CiliumCallerLinkedProgram (ge)
@@ -31,7 +33,8 @@ private def parts : Parts := by
       unless actual.isAppOfArity ctor arity do
         throwError "original memcpy ABI source changed"
       pure actual.getAppArgs
-    let whole ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadSelect.afterSelect)) none) ``CC.Stmt.Ssequence 2
+    -- The flag route precedes the stack-source selection in the current reader.
+    let whole ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadTag.afterTag)) none) ``CC.Stmt.Ssequence 2
     let route ← peel whole[0]! ``CC.Stmt.Ssequence 2
     let branch ← peel route[1]! ``CC.Stmt.Sifthenelse 3
     let head ← peel route[0]! ``CC.Stmt.Ssequence 2
@@ -59,7 +62,7 @@ private def condition : CC.Expr := by run_tac cachePart (← `(parts.condition))
 private def yes : CC.Stmt := by run_tac cachePart (← `(parts.yes))
 private def no : CC.Stmt := by run_tac cachePart (← `(parts.no))
 
-theorem source : Arm64MemcpyReadSelect.afterSelect = .Ssequence guarded result := rfl
+theorem source : Arm64MemcpyReadTag.afterTag = .Ssequence guarded result := rfl
 private theorem guarded_source : guarded = .Ssequence head branch := rfl
 private theorem head_source : head = .Ssequence root rest := rfl
 private theorem rest_source : rest = .Ssequence byte guard := rfl
@@ -91,7 +94,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 696 = some (.Vptr flag 0)) :
     CC.doStep ge (.State reader root k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'131 (.Vptr flag 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'136 (.Vptr flag 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -100,28 +103,28 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 696 = some (.Vptr flag 0) from read]
 
 private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (flag : CC.Block) (kind : BitVec 8)
-    (hptr : le.get Arm64Program._t'131 = some (.Vptr flag 0))
+    (hptr : le.get Arm64Program._t'136 = some (.Vptr flag 0))
     (read : CC.Mem.load .Mint8unsigned m flag 0 = some (.Vint (kind.setWidth 32))) :
     CC.doStep ge (.State reader byte k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'132 (.Vint (kind.setWidth 32))) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'137 (.Vint (kind.setWidth 32))) m) := by
   simp only [byte,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tuchar,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint8unsigned m flag 0 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'132 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'137 value) m)
     | none => none) = _
   rw [read]
 
 private def readTemps (le : CC.TempEnv) (flag : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (le.set Arm64Program._t'131 (.Vptr flag 0)).set Arm64Program._t'132 (.Vint (kind.setWidth 32))
+  (le.set Arm64Program._t'136 (.Vptr flag 0)).set Arm64Program._t'137 (.Vint (kind.setWidth 32))
 
 def temps (le : CC.TempEnv) (flag : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (readTemps le flag kind).set Arm64Program._t'64 (.Vint 1)
+  (readTemps le flag kind).set Arm64Program._t'68 (.Vint 1)
 
 /-- These three actual setters retain every other caller temporary. -/
 theorem kept (le : CC.TempEnv) (flag : CC.Block) (kind : BitVec 8) (key : CC.Ident)
-    (conditionOther : Arm64Program._t'64 ≠ key)
-    (byteOther : Arm64Program._t'132 ≠ key)
-    (pointerOther : Arm64Program._t'131 ≠ key) :
+    (conditionOther : Arm64Program._t'68 ≠ key)
+    (byteOther : Arm64Program._t'137 ≠ key)
+    (pointerOther : Arm64Program._t'136 ≠ key) :
     (temps le flag kind).get key = le.get key := by
   simp only [temps,readTemps,CC.PTree.gso _ _ _ _ conditionOther,
     CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ pointerOther]
@@ -130,7 +133,7 @@ private theorem read_prefix (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (header : CC.Mem.load CC.Mptr m entry 696 = some (.Vptr flag 0))
     (value : CC.Mem.load .Mint8unsigned m flag 0 = some (.Vint (kind.setWidth 32))) :
-    InternalRun ge 8 (.State reader Arm64MemcpyReadSelect.afterSelect k e le m)
+    InternalRun ge 8 (.State reader Arm64MemcpyReadTag.afterTag k e le m)
       (.State reader guard (.Kseq branch (.Kseq result k)) e (readTemps le flag kind) m) := by
   rw [source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
@@ -143,7 +146,7 @@ private theorem read_prefix (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
   rw [rest_source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step (mid := .State reader .Sskip (.Kseq guard (.Kseq branch (.Kseq result k))) e (readTemps le flag kind) m)
-    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'131 (.Vptr flag 0)) m
+    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'136 (.Vptr flag 0)) m
       (.Kseq guard (.Kseq branch (.Kseq result k))) flag kind (by simp only [CC.PTree.gss]) value)) ?_
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
@@ -156,11 +159,11 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (tagged : le.get Arm64Program.___a64_memory_tag = some (.Vint (1#32)))
     (header : CC.Mem.load CC.Mptr m entry 696 = some (.Vptr flag 0))
     (value : CC.Mem.load .Mint8unsigned m flag 0 = some (.Vint (kind.setWidth 32))) :
-    InternalRun ge 12 (.State reader Arm64MemcpyReadSelect.afterSelect k e le m)
+    InternalRun ge 12 (.State reader Arm64MemcpyReadTag.afterTag k e le m)
       (.State reader selected (.Kseq result k) e (temps le flag kind) m) := by
   have carried : (readTemps le flag kind).get Arm64Program.___a64_memory_tag = some (.Vint (1#32)) := by
-    have byteOther : Arm64Program._t'132 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
-    have rootOther : Arm64Program._t'131 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
+    have byteOther : Arm64Program._t'137 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
+    have rootOther : Arm64Program._t'136 ≠ Arm64Program.___a64_memory_tag := by decide +kernel
     simpa only [readTemps,CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ rootOther] using tagged
   have wide : kind.setWidth 32 ≠ (0#32) := by
     intro equal
@@ -203,7 +206,7 @@ theorem after_stores {m supplied : CC.Mem} {locals : Arm64CiliumCallerDefaults.L
     (tagged : le.get Arm64Program.___a64_memory_tag = some (.Vint (1#32)))
     (flagHeader : CC.Mem.load CC.Mptr supplied header.block 696 = some (.Vptr (storage.block 5) 0))
     (flagByte : CC.Mem.load .Mint8unsigned supplied (storage.block 5) 0 = some (.Vint (kind.setWidth 32))) :
-    InternalRun ge 12 (.State reader Arm64MemcpyReadSelect.afterSelect k e le stores.tags.after)
+    InternalRun ge 12 (.State reader Arm64MemcpyReadTag.afterTag k e le stores.tags.after)
       (.State reader selected (.Kseq result k) e (temps le (storage.block 5) kind) stores.tags.after) := by
   apply execute e le stores.tags.after k header.block (storage.block 5) kind nonzero hentry tagged
   · exact (Arm64CiliumCallerStoreFrames.header_frame stores header CC.Mptr 696).trans flagHeader
