@@ -1,0 +1,165 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-LSEu4v",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 389833,
+  "distinct_instructions": 6836,
+  "hotspots": [
+    {
+      "B": 287968,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, chunks) {",
+      "line": 98,
+      "visits": 664,
+      "instruction": "287968: (54) w1 &= 1",
+      "sample_states": [
+        "R1=0 refs=1031960",
+        "R1=1 refs=1031960",
+        "R1=0 refs=1032810",
+        "R1=1 refs=1032810"
+      ]
+    },
+    {
+      "B": 287969,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, chunks) {",
+      "line": 98,
+      "visits": 664,
+      "instruction": "287969: (56) if w1 != 0x0 goto pc+1",
+      "sample_states": []
+    },
+    {
+      "B": 563718,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 648,
+      "instruction": "563718: (54) w1 &= 1",
+      "sample_states": [
+        "frame1: R1=0 refs=1040387",
+        "frame1: R1=1 refs=1040387",
+        "frame1: R1=0 refs=1040428",
+        "frame1: R1=1 refs=1040428"
+      ]
+    },
+    {
+      "B": 563719,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 648,
+      "instruction": "563719: (56) if w1 != 0x0 goto pc+1",
+      "sample_states": []
+    },
+    {
+      "B": 302511,
+      "file": "/var/tmp/kprog-tmp/xlsframe23/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-41ef11f143419d9f49eb44ec9c7056abe56b8556cd988603801901c5443d9154-hd51hfz3/generated/trusted_x86.bpf.c",
+      "text": "\t\tbpf_for(__fill_index, 0, __fill_count)",
+      "line": 18425,
+      "P": "/* 0x4cf6: xor    esi,esi */",
+      "visits": 520,
+      "instruction": "302511: (54) w1 &= 1",
+      "sample_states": [
+        "R1=0 refs=1040351",
+        "R1=1 refs=1040351",
+        "R1=0 refs=1040402",
+        "R1=1 refs=1040402"
+      ]
+    },
+    {
+      "B": 302512,
+      "file": "/var/tmp/kprog-tmp/xlsframe23/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-41ef11f143419d9f49eb44ec9c7056abe56b8556cd988603801901c5443d9154-hd51hfz3/generated/trusted_x86.bpf.c",
+      "text": "\t\tbpf_for(__fill_index, 0, __fill_count)",
+      "line": 18425,
+      "P": "/* 0x4cf6: xor    esi,esi */",
+      "visits": 520,
+      "instruction": "302512: (56) if w1 != 0x0 goto pc+4",
+      "sample_states": []
+    },
+    {
+      "B": 563720,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 486,
+      "instruction": "563720: (05) goto pc+19",
+      "sample_states": []
+    },
+    {
+      "B": 563740,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "        if (!value || count == bound)",
+      "line": 87,
+      "visits": 486,
+      "instruction": "563740: (bf) r1 = r10",
+      "sample_states": [
+        "frame1: R1=fp0 R10=fp0 refs=1040387",
+        "frame1: R1=fp0 R10=fp0 refs=1040428",
+        "frame1: R1=fp0 R10=fp0 refs=1040480",
+        "frame1: R1=fp0 R10=fp0 refs=1040537"
+      ]
+    },
+    {
+      "B": 563741,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 486,
+      "instruction": "563741: (07) r1 += -16",
+      "sample_states": [
+        "frame1: R1=fp-16 refs=1040387",
+        "frame1: R1=fp-16 refs=1040428",
+        "frame1: R1=fp-16 refs=1040480",
+        "frame1: R1=fp-16 refs=1040537"
+      ]
+    },
+    {
+      "B": 563742,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 486,
+      "instruction": "563742: (85) call bpf_iter_num_destroy#70936",
+      "sample_states": [
+        "frame1:"
+      ]
+    },
+    {
+      "B": 563717,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, bound) {",
+      "line": 82,
+      "visits": 486,
+      "instruction": "563717: (5c) w1 &= w2",
+      "sample_states": [
+        "frame1: R1=0 R2=0 refs=1040387",
+        "frame1: R1=1 R2=1 refs=1040387",
+        "frame1: R1=0 R2=0 refs=1040428",
+        "frame1: R1=1 R2=1 refs=1040428"
+      ]
+    },
+    {
+      "B": 287967,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe21/kprog/x86/verifier_shaping.h",
+      "text": "    bpf_for(index, 0, chunks) {",
+      "line": 98,
+      "visits": 482,
+      "instruction": "287967: (5c) w1 &= w2",
+      "sample_states": [
+        "R1=0 R2=0 refs=1031960",
+        "R1=1 R2=1 refs=1031960",
+        "R1=0 R2=0 refs=1032810",
+        "R1=1 R2=1 refs=1032810"
+      ]
+    }
+  ],
+  "retained_B_source_commit": "ed5e71a988; c6cbf208ef same B",
+  "source_mapping": {
+    "B287968": "nearest preceding P 0x4699: jb 46b1; inline scalar64 numeric copy",
+    "B563718": "shared scalar8 iterator helper; mapping at each call site",
+    "B302511": "P 0x4cf6: xor esi,esi; bounded memset"
+  },
+  "condition_equivalence": "For count < 2^31, 0 <= signed_index < count iff uint32(index) < count.",
+  "candidate_commit": "pending generation metadata"
+}
