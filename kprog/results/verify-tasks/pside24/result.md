@@ -31,8 +31,8 @@ callbacks. Then cover include/net/tcp.h:2162-2177 and the destination
 save/restore/copy inventory. Keep pside20's header-copy-caller inventory as
 additional input. Either finish the global guard-exclusion/same-byte socket
 provenance proof or retain one concrete admitted cgroup history with both
-guards. No such endpoint is asserted here. Generation or loading remains
-unsupported until a semantics-preserving lowering fact is established.
+guards. No such endpoint is asserted here. Generation and loading resume once a
+semantics-preserving lowering fact is established.
 
 Raw evidence: /workspaces/kprog-raw/pside24/.
 No background jobs, pending PIDs or expected finish times.
