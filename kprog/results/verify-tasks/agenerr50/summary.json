@@ -1,0 +1,48 @@
+{
+  "task": "agenerr50",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "app": "tracee",
+  "source_commit": "c79dc26f12232e44da887e18a893c3e808387a8b",
+  "verify_commit": "c79dc26f12232e44da887e18a893c3e808387a8b",
+  "B": "/workspaces/kprog-raw/agenerr49/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "9972fbaf86728513d4cbac8b9720e1f66c29f440e94c6d97157067fd4e7ffea9",
+  "previous_B": "/workspaces/kprog-raw/agenerr48/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_state": "reserved",
+  "claim_rc": 1,
+  "indexed_verdict": "refused",
+  "index_key": "5e3b2b0d64b5717fe94059590f42e5e8b40bf4970bbd40b88a3da315ef24e395",
+  "index_recorded_at": "2026-12-05T20:39:34.508413+00:00",
+  "log": "/workspaces/kprog-raw/agenerr49/results/agenerr49-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "verdict": "refused",
+  "processed": 1087456,
+  "first_refusal_instruction": 3068,
+  "reason": "invalid func unknown#-1",
+  "instruction": "call -0x1",
+  "predecessor": {
+    "B": 3067,
+    "condition": "if w1 == 10 goto +1",
+    "observed_R1": 0
+  },
+  "source_operation": "ARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_5048)",
+  "P_pc": "0x5048",
+  "generated_line": 63870,
+  "observed_tag": 0,
+  "required_return_tag": 10,
+  "direct_stack_offsets_bytes": {
+    "kprobe/trusted": 272
+  },
+  "counts": {
+    "tracee": {
+      "before_accepted": 2,
+      "after_accepted": 2,
+      "total": 3
+    }
+  },
+  "generation_count_this_task": 0,
+  "load_count_this_task": 0,
+  "prior_pipeline_load_count": 1,
+  "next_step": "Trace return-tag preservation for X30 at P0x5048, including its saved-stack word and the fixed scalar-tag clear after P0x2d74. Establish whether the tag loss is introduced during lowering or present in P before changing production source. Keep the recorded refusal, standard checker and return precondition unchanged.",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr49-20261205T204928Z",
+  "candidate_disposition": "saved and dropped; no production landing"
+}

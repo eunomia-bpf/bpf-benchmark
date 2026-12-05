@@ -1,0 +1,14 @@
+3060: (57) r1 &= -3841                ; R1=0xb000
+3061: (7b) *(u64 *)(r10 -96) = r1     ; R1=0xb000 R10=fp0 fp-96=0xb000
+3062: (79) r1 = *(u64 *)(r10 -96)     ; R1=0xb000 R10=fp0 fp-96=0xb000
+3063: (57) r1 &= -61441               ; R1=0
+3064: (7b) *(u64 *)(r10 -96) = r1     ; R1=0 R10=fp0 fp-96=0
+3065: (55) if r2 != 0x0 goto pc+2     ; R2=0
+3066: (61) r1 = *(u32 *)(r10 -128)    ; R1=0 R10=fp0 fp-128=mmmm0
+3067: (16) if w1 == 0xa goto pc+1     ; R1=0
+3068: (85) call unknown#-1
+invalid func unknown#-1
+verification time 1650519 usec
+stack depth 272
+processed 1087456 insns (limit 16777216) max_states_per_insn 46 total_states 91128 peak_states 9705 mark_read 0
+
