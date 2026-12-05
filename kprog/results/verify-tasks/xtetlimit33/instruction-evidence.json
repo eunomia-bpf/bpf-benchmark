@@ -1,0 +1,37 @@
+{
+  "source_commit": "827d340a226227f359667afe6467584a3e9bbe2a",
+  "request": "post-13aOPX",
+  "status": "refused",
+  "first_refusal_instruction": 27326,
+  "processed": 6191,
+  "reason": "invalid write to stack R10 off=-520 size=4",
+  "mapping": [
+    {
+      "B": 27325,
+      "file": "/var/tmp/kprog-tmp/xtetlimit33/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-87b9345b42b62733faa4ecb64fccb8cae5efcb8ed889155e9159487f90362eaa-hksagvoo/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RSI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 72ULL);",
+      "line": 4472,
+      "P": "0x1674"
+    },
+    {
+      "B": 27326,
+      "file": "/var/tmp/kprog-tmp/xtetlimit33/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-87b9345b42b62733faa4ecb64fccb8cae5efcb8ed889155e9159487f90362eaa-hksagvoo/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x167b, 0x2137, x86_l_2137);",
+      "line": 4478,
+      "P": "0x167b"
+    },
+    {
+      "B": 27327,
+      "file": "/var/tmp/kprog-tmp/xtetlimit33/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-87b9345b42b62733faa4ecb64fccb8cae5efcb8ed889155e9159487f90362eaa-hksagvoo/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x167b, 0x2137, x86_l_2137);",
+      "line": 4478,
+      "P": "0x167b"
+    }
+  ],
+  "refusal_window": [
+    "27325: (b4) w2 = 0                    ; R2=0",
+    "27326: (63) *(u32 *)(r10 -520) = r2",
+    "invalid write to stack R10 off=-520 size=4",
+    "processed 6191 insns (limit 16777216) max_states_per_insn 3 total_states 277 peak_states 277 mark_read 0"
+  ]
+}

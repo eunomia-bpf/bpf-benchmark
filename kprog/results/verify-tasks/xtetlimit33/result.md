@@ -1,16 +1,14 @@
-Production candidates (unlanded):
-808dd6e91e Open counted-loop specialization paths for source-invariant preservation.
+Production: no landed change. Saved candidates:
+808dd6e91e Open counted-loop specialization paths.
 508187000c Restore scalar U32 stack tag candidate.
-aeccad7b35 Restore scalar zero-flag materialization candidate.
+aeccad7b35 Restore scalar zero-flag candidate.
 56818c84ee Restore pointer-width comparison candidate.
-17b769cc3b Restore address-comparison condition materialization candidate.
-5d05bacbc0 Lower native decrement-borrow loops with numeric induction (89 production lines).
+17b769cc3b Restore address-comparison materialization candidate.
+5d05bacbc0 Lower decrement-borrow loops with numeric induction (89 added production lines).
 827d340a22 Recognize prepared map lookup calls (2 added, 1 removed production lines).
-Tetragon named cohort: 0/14 -> 0/14 accepted so far; other applications outside scope.
-Checks: production parser and render select P0x1822 and P0x19b4; 9 exclusions; native SUB/SETB checks 100035 states; syntax compilation passes. Both loop bounds are 100000 iterations. Original map effects, pointer comparisons and exit flags stay in order.
-First generated B at 5d05bacbc0 was bsame same as retained B; zero loads and no new verdict.
-Current pipeline PID 31659 runs generation then comparison/index claim/one load in /workspaces/kprog-raw/xtetlimit33/iter/. Expected finish 2026-12-05T22:36Z. Candidate worktree /var/tmp/kprog-worktrees/kprog-xtetlimit33 stays in use; TTL ends by 2026-12-06T01:24Z.
-Exact next step: inspect iter/gen.exit, comparison.txt, claim.json, load.exit and verdict.json; summarize any actual log with vlog.py. Do not regenerate or reload the current B. On named gain land xtetlimit33; otherwise record the verdict and instruction mapping and wt.sh drop xtetlimit33. Copy the completed run receipts, clean remaining scratch after the pipeline ends, commit the receipt and update result.md.
-Blocker: the changed-B pipeline is still running; no new verdict yet. No timing or paper work.
-
-Generation at 827d340a22 completed. bsame.py reports different; vindex claim is reserved (exit 1), key 0f20a6182a0d6ec19b81a415d54d9e52d097535cf758da7d851ca1f1c68b52c0. The one guest load is running. Static B frame inspection reports main 520 bytes and helper zero bytes. No terminal verifier verdict has been recorded yet.
+Tetragon named cohort: 0/14 -> 0/14 accepted; 14/14 remain refused. Other applications outside scope.
+Completed: two loops select through the production parser and render; nine exclusion checks; 100035 native SUB/SETB states; syntax compilation. The first generated B was bsame same and was not loaded. The changed B at 827d340a22 was bsame different, reserved, loaded once, refused and indexed.
+Verdict: B27326/P0x167b invalid write to stack R10 off=-520 size=4; 6191 processed instructions. Main frame 520 B, helper 0 B. P0x1822/P0x19b4 numeric iteration keeps the original body, memory effects, exits and flags.
+Saved: /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit33-20261205T223416Z. Worktree removed; scratch removed; no background jobs.
+Exact next step: restore 827d340a22 and prerequisites, inspect the spill feeding B27326/P0x167b, reduce the main frame by at least 8 B with source semantics intact, generate a changed B, compare against xtetlimit33/iter/gen, claim/load once, and land on a named gain.
+Blocker: measured main-frame stack write at -520 exceeds the standard 512 B bound. No acceptance gain to land.
