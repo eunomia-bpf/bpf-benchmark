@@ -1,0 +1,68 @@
+{
+  "task": "copyhelper65",
+  "base_commit": "6accddc93f",
+  "candidate_commit": "399c908d9e",
+  "candidate_landed": false,
+  "saved_candidates": "/workspaces/kprog-raw/worktrees-saved/kprog-copyhelper65-20261205T154809Z",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "new_generations": 0,
+  "new_loads": 0,
+  "retained_verdict": "refused",
+  "refusing_instruction": 568094,
+  "processed": 1351483,
+  "frame_bytes": 512,
+  "source_bound": 4094,
+  "candidate_target_mask": null,
+  "retained_bsame": "same a7369844cf5dc67a6c7bab93bbe1ef392570742256478b66b5746f1d72023e16",
+  "objects": {
+    "post-fg2gAp": {
+      "trusted_x86.proof.o": "f820943c422950b02d1c888414f01f26209345d05297a52e60316965dde15fd1",
+      "trusted_x86.bpf.o": "d5da4204622cc3c6a9ffd36ca2bd5ea452a8b0ef09501cde471a913faebcf23d"
+    },
+    "post-vGBOlO": {
+      "trusted_x86.proof.o": "f820943c422950b02d1c888414f01f26209345d05297a52e60316965dde15fd1",
+      "trusted_x86.bpf.o": "fb3839aaf7a04a87f28682867ebafb01c39e2a9cdb8652004335a6578d6565e3"
+    }
+  },
+  "guard_cases": [
+    {
+      "case": "retained-native",
+      "target_mask": null,
+      "passed": true
+    },
+    {
+      "case": "disjoint-map-store",
+      "target_mask": 4095,
+      "passed": true
+    },
+    {
+      "case": "overlapping-store",
+      "target_mask": null,
+      "passed": true
+    },
+    {
+      "case": "partial-overlap",
+      "target_mask": null,
+      "passed": true
+    },
+    {
+      "case": "disjoint-stack-store",
+      "target_mask": 4095,
+      "passed": true
+    },
+    {
+      "case": "same-generated-source",
+      "passed": true
+    }
+  ],
+  "jobs": [],
+  "claims": [],
+  "candidate_stat": {
+    "insertions": 622,
+    "deletions": 7
+  },
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+}
