@@ -146,7 +146,7 @@ theorem execute {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
     (rhsWord : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock j) 0 = some (.Vlong rhs))
     (rhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock j) 0 = some (.Vint 0)) :
     ∃ after, Arm64RegisterWrite.Result storage dst (lhs * rhs) narrow after ∧
-      InternalRun Arm64ProgramEntryLinked.ge 435
+      InternalRun Arm64ProgramEntryLinked.ge 438
         (.State Arm64Nop.handler Arm64Nop.handler.fn_body k e le memory)
         (.State Arm64Nop.handler .Sskip k e (finalTemps le narrow lhs rhs) after) := by
   have readRun := Prefix.body_operands storage i j lhs rhs e le k narrow widthName readName
