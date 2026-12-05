@@ -1,0 +1,45 @@
+{
+  "request": "post-g3rXmG",
+  "source_commit": "3b159e0cf174cee45c858fe7694b3513203afb64",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "object": "/workspaces/kprog-raw/xlimit23/induction-layout-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+  "log_bytes": 60806284,
+  "captured_instruction_visits": 707738,
+  "distinct_instructions": 660,
+  "hotspots": [
+    {
+      "B": 94123,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit23/kprog/x86/verifier_shaping.h",
+      "text": "            result = ((__u64)index << 8) | value;",
+      "line": 72,
+      "section": "kprobe/trusted",
+      "visits": 12281,
+      "instruction": "94123: (56) if w2 != 0x0 goto pc-29",
+      "sample_states": [],
+      "differing": {}
+    },
+    {
+      "B": 94140,
+      "file": "/var/tmp/kprog-tmp/xlimit23/induction-layout-generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-6cd1d7e618b7a33d32357615b7b297567c3d9de72989cea41a14718e87009d2f-o_r67xc0/generated/trusted_x86.bpf.c",
+      "text": "\t\t\t\tif (!__x86_copy_byte) {",
+      "line": 9124,
+      "section": "kprobe/trusted",
+      "visits": 12280,
+      "instruction": "94140: (56) if w2 != 0x0 goto pc+75",
+      "sample_states": [],
+      "differing": {}
+    },
+    {
+      "B": 93888,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit23/kprog/x86/verifier_shaping.h",
+      "text": "            result = ((__u64)index << 8) | value;",
+      "line": 72,
+      "section": "kprobe/trusted",
+      "visits": 8448,
+      "instruction": "93888: (56) if w2 != 0x0 goto pc-29",
+      "sample_states": [],
+      "differing": {}
+    }
+  ]
+}
