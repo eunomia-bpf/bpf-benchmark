@@ -1,0 +1,311 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "captures": [
+    {
+      "task": "aframe103",
+      "source_commit": "9fdda2c949c16a3d468259c1f879bbcc4994451b",
+      "captured_instruction_visits": 557337,
+      "distinct_instructions": 11469,
+      "hot": [
+        {
+          "B": 15940,
+          "visits": 6108,
+          "instruction": "15940: (07) r3 += 1",
+          "source": {
+            "B": 15940,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X12, ARM64_X11, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+            "line": 41093,
+            "file": "/var/tmp/kprog-tmp/aframe102-compose/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-57f19c997376c2fe6d1b94c315b40214be11b42f1bb316b2b63d9f640175aa6d-wpyxf9qr/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x3284"
+          ],
+          "differences": {
+            "R3": {
+              "raw_distinct": 80,
+              "normalized_distinct": 80,
+              "examples": [
+                "1",
+                "10",
+                "11",
+                "12"
+              ]
+            }
+          }
+        },
+        {
+          "B": 15941,
+          "visits": 6108,
+          "instruction": "15941: (15) if r6 == 0x0 goto pc+1",
+          "source": {
+            "B": 15941,
+            "text": "ARM64_SIM_A64_JCC(ARM64_COND_NE, 0x3298, 0x327c, arm64_l_327c);",
+            "line": 41157,
+            "file": "/var/tmp/kprog-tmp/aframe102-compose/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-57f19c997376c2fe6d1b94c315b40214be11b42f1bb316b2b63d9f640175aa6d-wpyxf9qr/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [],
+          "differences": {}
+        },
+        {
+          "B": 15928,
+          "visits": 3066,
+          "instruction": "15928: (5d) if r5 != r3 goto pc+1",
+          "source": {
+            "B": 15924,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X2, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 1ULL);",
+            "line": 41039,
+            "file": "/var/tmp/kprog-tmp/aframe102-compose/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-57f19c997376c2fe6d1b94c315b40214be11b42f1bb316b2b63d9f640175aa6d-wpyxf9qr/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x3278"
+          ],
+          "differences": {
+            "R3": {
+              "raw_distinct": 80,
+              "normalized_distinct": 80,
+              "examples": [
+                "0",
+                "1",
+                "10",
+                "11"
+              ]
+            },
+            "R5": {
+              "raw_distinct": 80,
+              "normalized_distinct": 80,
+              "examples": [
+                "0",
+                "1",
+                "10",
+                "11"
+              ]
+            }
+          }
+        },
+        {
+          "B": 15930,
+          "visits": 3054,
+          "instruction": "15930: (bf) r6 = r4",
+          "source": {
+            "B": 15930,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "line": 41106,
+            "file": "/var/tmp/kprog-tmp/aframe102-compose/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-57f19c997376c2fe6d1b94c315b40214be11b42f1bb316b2b63d9f640175aa6d-wpyxf9qr/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x3288"
+          ],
+          "differences": {}
+        },
+        {
+          "B": 15931,
+          "visits": 3054,
+          "instruction": "15931: (0f) r6 += r3",
+          "source": {
+            "B": 15930,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "line": 41106,
+            "file": "/var/tmp/kprog-tmp/aframe102-compose/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-57f19c997376c2fe6d1b94c315b40214be11b42f1bb316b2b63d9f640175aa6d-wpyxf9qr/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x3288"
+          ],
+          "differences": {}
+        },
+        {
+          "B": 15932,
+          "visits": 3054,
+          "instruction": "15932: (71) r7 = *(u8 *)(r6 +0)",
+          "source": {
+            "B": 15930,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "line": 41106,
+            "file": "/var/tmp/kprog-tmp/aframe102-compose/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-57f19c997376c2fe6d1b94c315b40214be11b42f1bb316b2b63d9f640175aa6d-wpyxf9qr/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x3288"
+          ],
+          "differences": {
+            "R6": {
+              "raw_distinct": 80,
+              "normalized_distinct": 80,
+              "examples": [
+                "map_value(map=event_data_map,ks=4,vs=32536,off=137,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))",
+                "map_value(map=event_data_map,ks=4,vs=32536,off=138,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))",
+                "map_value(map=event_data_map,ks=4,vs=32536,off=139,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))",
+                "map_value(map=event_data_map,ks=4,vs=32536,off=140,smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff))"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "aframe105",
+      "source_commit": "deb3ae45f9f3b6bd95e903cb582ada7a0d918ae3",
+      "captured_instruction_visits": 621214,
+      "distinct_instructions": 12724,
+      "hot": [
+        {
+          "B": 10465,
+          "visits": 2658,
+          "instruction": "10465: (67) r9 <<= 32",
+          "source": {
+            "B": 10465,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+            "line": 41723,
+            "file": "/var/tmp/kprog-tmp/aframe104-alias/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-0pi92tfs/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x332c"
+          ],
+          "differences": {
+            "R9": {
+              "raw_distinct": 20,
+              "normalized_distinct": 20,
+              "examples": [
+                "0",
+                "0x1000000000",
+                "0x1200000000",
+                "0x1400000000"
+              ]
+            }
+          }
+        },
+        {
+          "B": 10466,
+          "visits": 2658,
+          "instruction": "10466: (77) r9 >>= 32",
+          "source": {
+            "B": 10465,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+            "line": 41723,
+            "file": "/var/tmp/kprog-tmp/aframe104-alias/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-0pi92tfs/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x332c"
+          ],
+          "differences": {
+            "R9": {
+              "raw_distinct": 20,
+              "normalized_distinct": 20,
+              "examples": [
+                "0",
+                "10",
+                "12",
+                "14"
+              ]
+            }
+          }
+        },
+        {
+          "B": 10467,
+          "visits": 2658,
+          "instruction": "10467: (07) r9 += 104",
+          "source": {
+            "B": 10465,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+            "line": 41723,
+            "file": "/var/tmp/kprog-tmp/aframe104-alias/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-0pi92tfs/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x332c"
+          ],
+          "differences": {
+            "R9": {
+              "raw_distinct": 20,
+              "normalized_distinct": 20,
+              "examples": [
+                "104",
+                "106",
+                "108",
+                "110"
+              ]
+            }
+          }
+        },
+        {
+          "B": 10468,
+          "visits": 2658,
+          "instruction": "10468: (bf) r3 = r9",
+          "source": {
+            "B": 10465,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+            "line": 41723,
+            "file": "/var/tmp/kprog-tmp/aframe104-alias/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-0pi92tfs/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x332c"
+          ],
+          "differences": {
+            "R3": {
+              "raw_distinct": 20,
+              "normalized_distinct": 20,
+              "examples": [
+                "104",
+                "106",
+                "108",
+                "110"
+              ]
+            },
+            "R9": {
+              "raw_distinct": 20,
+              "normalized_distinct": 20,
+              "examples": [
+                "104",
+                "106",
+                "108",
+                "110"
+              ]
+            }
+          }
+        },
+        {
+          "B": 10469,
+          "visits": 2658,
+          "instruction": "10469: (77) r3 >>= 3",
+          "source": {
+            "B": 10465,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+            "line": 41723,
+            "file": "/var/tmp/kprog-tmp/aframe104-alias/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-0pi92tfs/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x332c"
+          ],
+          "differences": {
+            "R3": {
+              "raw_distinct": 5,
+              "normalized_distinct": 5,
+              "examples": [
+                "13",
+                "14",
+                "15",
+                "16"
+              ]
+            }
+          }
+        },
+        {
+          "B": 10470,
+          "visits": 2658,
+          "instruction": "10470: (b7) r2 = 0",
+          "source": {
+            "B": 10465,
+            "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+            "line": 41723,
+            "file": "/var/tmp/kprog-tmp/aframe104-alias/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-0pi92tfs/generated/trusted_arm64.bpf.c"
+          },
+          "matching_native_addresses": [
+            "0x332c"
+          ],
+          "differences": {}
+        }
+      ]
+    }
+  ],
+  "change": "fixed-word exact masked tag updates remove dynamic local pointer selection at P0x332c",
+  "tag_word_comparisons": 270336,
+  "prior_B_loaded_again": false,
+  "upload_server_228242": "command line validated and stopped"
+}
