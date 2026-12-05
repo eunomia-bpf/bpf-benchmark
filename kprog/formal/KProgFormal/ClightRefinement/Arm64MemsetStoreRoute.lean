@@ -81,7 +81,7 @@ private theorem rest_source : rest = .Ssequence widthCopy valueAction := rfl
 private theorem value_action_source : valueAction = .Ssequence maskSetup actionRest := rfl
 private theorem mask_source : maskSetup = .Ssequence maskChoice valueSet := rfl
 private theorem action_rest_source : actionRest = .Ssequence actionSetup guard := rfl
-private theorem action_source : actionSetup = .Ssequence Arm64Program.s_kprog_arm64_program_memset_32 copyAction := rfl
+private theorem action_source : actionSetup = .Ssequence Arm64MemsetStackAction.source copyAction := rfl
 
 def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
 private def actionCont (k : CC.Cont) : CC.Cont := .Kseq copyAction (.Kseq guard (continuation k))
@@ -92,10 +92,10 @@ private theorem value_mask (byte : BitVec 8) : byte.setWidth 64 &&& (255#64) = b
   change byte.setWidth 64 &&& (BitVec.allOnes 8).setWidth 64 = byte.setWidth 64
   rw [←BitVec.setWidth_and,BitVec.and_allOnes]
 
-private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'154 (.Vlong 96)
+private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'153 (.Vlong 96)
 private def tailTemps (le : CC.TempEnv) (i : Fin 16) (byte : BitVec 8) : CC.TempEnv :=
   (((le.set Arm64Program.___a64_stw_index (.Vlong (Arm64MemsetStackAction.index i))).set
-    Arm64Program.___a64_stw_width (.Vint 1)).set Arm64Program._t'27 (.Vlong 255)).set
+    Arm64Program.___a64_stw_width (.Vint 1)).set Arm64Program._t'25 (.Vlong 255)).set
     Arm64Program.___a64_stw_value (.Vlong (byte.setWidth 64))
 
 def preparedTemps (le : CC.TempEnv) (i : Fin 16) (byte : BitVec 8) : CC.TempEnv := tailTemps (biasTemps le) i byte
@@ -120,12 +120,12 @@ private theorem bias_step {initial m : CC.Mem} {entry : Arm64Producer.HeaderLoca
   rfl
 
 private theorem tail (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16) (byte : BitVec 8)
-    (hbias : le.get Arm64Program._t'154 = some (.Vlong 96))
+    (hbias : le.get Arm64Program._t'153 = some (.Vlong 96))
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong (lossOffset i)))
     (hwidth : le.get Arm64Program.___a64_loss_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_loss_value = some (.Vlong (byte.setWidth 64))) :
     InternalRun world 14 (.State handler indexSet (.Kseq rest (continuation k)) e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_32 (actionCont k) e (tailTemps le i byte) m) := by
+      (.State handler Arm64MemsetStackAction.source (actionCont k) e (tailTemps le i byte) m) := by
   apply internalRun_of_steps
   · simp +decide [InternalPath,InternalState,steps,indexSet,rest_source,value_action_source,mask_source,action_rest_source,action_source,widthCopy,
       maskChoice,valueSet,Arm64Program.s_kprog_arm64_program_memset_30,
@@ -161,7 +161,7 @@ theorem prepare {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (hwidth : le.get Arm64Program.___a64_loss_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_loss_value = some (.Vlong (byte.setWidth 64))) :
     InternalRun world 19 (.State handler Arm64MemsetLossSetup.store k e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_32 (actionCont k) e (preparedTemps le i byte) m) := by
+      (.State handler Arm64MemsetStackAction.source (actionCont k) e (preparedTemps le i byte) m) := by
   have off : (biasTemps le).get Arm64Program.___a64_loss_off = some (.Vlong (lossOffset i)) := by
     simpa +decide only [biasTemps,CC.PTree.gso] using hoff
   have width : (biasTemps le).get Arm64Program.___a64_loss_width = some (.Vint 1) := by
@@ -179,7 +179,7 @@ theorem prepare {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) later
 
 private theorem finish (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
-    (hresult : le.get Arm64Program._t'29 = some (.Vint (Arm64MemsetStackAction.action i))) :
+    (hresult : le.get Arm64Program._t'27 = some (.Vint (Arm64MemsetStackAction.action i))) :
     InternalRun world 4 (.State handler .Sskip (actionCont k) e le m)
       (.State handler storeBody (continuation k) e
         (le.set Arm64Program.___a64_stw_action (.Vint (Arm64MemsetStackAction.action i))) m) := by
