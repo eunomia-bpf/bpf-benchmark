@@ -10,7 +10,7 @@ The initial audit inspected 5,071 indexed logs. A concurrent append preceded mig
 |---|---|---|---|
 | aframe76 | post-TNNfTY | load-restored, batch001 | Artifact path could not be opened; load-error |
 | aframe50 | post-TNNfTY | batch-001 | Source-proof subprogram section contains several functions; load-error |
-| aframe50 | post-TNNfTY | batch-002 | Static helper section unsupported by the loader; load-error |
+| aframe50 | post-TNNfTY | batch-002 | Static helper section outside the loader's accepted layout; load-error |
 
 Index observation counts changed from accepted 1,492 / refused 3,580 / load-error 0 to accepted 1,492 / refused 3,577 / load-error 3. These are observation rows, not application/request totals. Both aframe50 keys now miss lookup because they have no checker verdict. The aframe76 key returns the refusal in `load-restored-actual` (batch002), with the startup record excluded from matching loads. All 3,547 keys with actual checker verdicts retain their verdicts.
 

@@ -11,7 +11,7 @@ Native entry depth is the explicit six pushes plus prologue subtraction, excludi
 
 Both existing B inputs already place native stack bytes in .bss.kprog_stack. Pointer representatives are typed sidecars for those bytes and for simulation state; they are counted separately from native byte mirrors. Register spills, iterator state, byte cells and alignment are auxiliary. Moving the already-mapped native byte arena again would leave these B-stack cells unchanged. Moving pointer representatives into byte storage would require a separate derivation preserving pointer types at each read.
 
-The measurement removes redundant constant/global-base spill storage by ordinary machine-level rematerialization. Recipes retain exact constants and immutable global addresses, merge only equal recipes across predecessors, and preserve unknown definitions and unsupported uses. run.py contains the exact compiler suffix; remat-spills.py contains its transformation.
+The measurement removes redundant constant/global-base spill storage by ordinary machine-level rematerialization. Recipes retain exact constants and immutable global addresses, merge only equal recipes across predecessors, and preserve unknown definitions and excluded uses. run.py contains the exact compiler suffix; remat-spills.py contains its transformation.
 
 | Pilot | Before frame | After frame | Rounded chain after | Removed spill cells | Replaced reads | Suffix wall seconds | bsame |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
