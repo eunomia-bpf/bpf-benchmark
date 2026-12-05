@@ -519,7 +519,7 @@ private structure ReadParts where
 
 private def unpackRead : Option ReadParts :=
   match readHandler.fn_body with
-  | .Ssequence (.Sloop (outer@(.Ssequence raw (.Ssequence tags materialize))) .Sbreak) ret =>
+  | .Ssequence (.Sloop (outer@(.Ssequence raw (.Ssequence tags (.Sifthenelse _ _ materialize)))) .Sbreak) ret =>
       some ⟨outer, raw, tags, materialize, ret⟩
   | _ => none
 
@@ -580,7 +580,7 @@ private theorem read_tag_mask (tag : BitVec 8) :
   change tag.setWidth 32 &&& (BitVec.allOnes 8).setWidth 32 = tag.setWidth 32
   rw [← BitVec.setWidth_and, BitVec.and_allOnes]
 
-/-- The actual combined reader reaches its materialization stage after 55 internal
+/-- The actual combined reader reaches its materialization stage after 56 internal
 transitions, with the raw value and tag loaded from the supplied entry tables.
 This prefix does not claim a complete handler refinement. -/
 theorem gpr_read_prefix_bound (world : CC.CGenv) (layout : GprLayout world) (i : Fin 31) (b cb vb tb kb : CC.Block)
@@ -596,12 +596,12 @@ theorem gpr_read_prefix_bound (world : CC.CGenv) (layout : GprLayout world) (i :
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some value)
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint (tag.setWidth 32)))
     (valueCast : CC.Cop.semCast value CC.tulong CC.tulong m = some value) :
-    steps world 55 (.Callstate (.Internal readHandler)
+    steps world 56 (.Callstate (.Internal readHandler)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m) =
       some (CC.E0, .State readHandler readParts.materialize (readCont k) CC.emptyEnv
         (gprReadTemps (.Vptr b ofs) (.Vptr cb co) (.Vptr vb vo) (.Vptr tb to) (.Vptr kb ko)
           value (BitVec.ofNat 64 i.val) tag) m) ∧
-    InternalPath world 55 (.Callstate (.Internal readHandler)
+    InternalPath world 56 (.Callstate (.Internal readHandler)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m) := by
   have bound := i.isLt
   have ne : BitVec.ofNat 64 i.val ≠ (32#64) := by
@@ -614,8 +614,14 @@ theorem gpr_read_prefix_bound (world : CC.CGenv) (layout : GprLayout world) (i :
     rw [BitVec.ult_eq_decide, index_nat]
     simp only [BitVec.toNat_ofNat]
     simp [bound]
+  have notSentinel : BitVec.ofNat 64 i.val ≠ (18446744073709551615#64) := by
+    intro h
+    have eq := congrArg BitVec.toNat h
+    rw [index_nat] at eq
+    change i.val = 18446744073709551615 at eq
+    omega
   have cast := index_cast i m
-  simp [CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+  simp [CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntLong, CC.Cop.castIntInt,
     CC.tulong, CC.tuchar, CC.Integers.Int.repr, CC.Integers.MI.repr,
     CC.Integers.Int64.unsigned, CC.Integers.MI.unsigned,
     CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext,
@@ -628,6 +634,7 @@ theorem gpr_read_prefix_bound (world : CC.CGenv) (layout : GprLayout world) (i :
     readTemps, gprReadTemps, CC.PTree.gso, CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc,
     CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
     layout.entry, layout.cell, layout.cells, layout.tags, layout.payload,
+    CC.Cop.semUnaryOperation, CC.Cop.semNeg, CC.Cop.classifyNeg,
     CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
     CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semAdd, CC.Cop.classifyAdd,
     CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt, index_offset, cast,
@@ -640,7 +647,8 @@ theorem gpr_read_prefix_bound (world : CC.CGenv) (layout : GprLayout world) (i :
     CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.Integers.Int64.unsigned,
     CC.Integers.Int.unsigned, CC.Integers.MI.unsigned, offset_zero, read_tag_mask,
     CC.Mptr, CC.Archi.ptr64, CC.tptr, CC.sizeof, CC.tuchar, CC.tint, CC.tuint, CC.tlong, CC.tulong,
-    CC.emptyEnv, CC.E0, CC.Eapp, cells, cellSlot, tags, tagSlot, cell, kind, valueCast]
+    CC.emptyEnv, CC.E0, CC.Eapp, cells, cellSlot, tags, tagSlot, cell, kind, valueCast, notSentinel, CC.Integers.Int.neg, CC.Integers.MI.neg,
+    CC.Integers.Int.signed, CC.Integers.MI.signed]
 
 theorem gpr_read_prefix (i : Fin 31) (b cb vb tb kb : CC.Block)
     (ofs co vo to ko : CC.Integers.Ptrofs) (m : CC.Mem) (k : CC.Cont)
@@ -655,12 +663,12 @@ theorem gpr_read_prefix (i : Fin 31) (b cb vb tb kb : CC.Block)
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some value)
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint (tag.setWidth 32)))
     (valueCast : CC.Cop.semCast value CC.tulong CC.tulong m = some value) :
-    steps ge 55 (.Callstate (.Internal readHandler)
+    steps ge 56 (.Callstate (.Internal readHandler)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m) =
       some (CC.E0, .State readHandler readParts.materialize (readCont k) CC.emptyEnv
         (gprReadTemps (.Vptr b ofs) (.Vptr cb co) (.Vptr vb vo) (.Vptr tb to) (.Vptr kb ko)
           value (BitVec.ofNat 64 i.val) tag) m) ∧
-    InternalPath ge 55 (.Callstate (.Internal readHandler)
+    InternalPath ge 56 (.Callstate (.Internal readHandler)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m) :=
   gpr_read_prefix_bound ge program_layout i b cb vb tb kb ofs co vo to ko m k value tag
     cells cellSlot tags tagSlot cell kind valueCast
@@ -702,7 +710,7 @@ private theorem read_inert_tail_bound (world : CC.CGenv) (m : CC.Mem) (k : CC.Co
 
 
 /-- The complete exported combined reader returns the same scalar or bound
-pointer for every non-relative tag. It executes 73 internal transitions and
+pointer for every non-relative tag. It executes 74 internal transitions and
 preserves all memory, without any cache/provider premise. -/
 theorem gpr_read_nonrelative_bound (world : CC.CGenv) (layout : GprLayout world) (addresses : Arm64Registers.PointerOrigins)
     (frontier b : CC.Block) (ofs : CC.Integers.Ptrofs) (i : Fin 31)
@@ -711,7 +719,7 @@ theorem gpr_read_nonrelative_bound (world : CC.CGenv) (layout : GprLayout world)
       some (value, .Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw)
     (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun world 73 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun world 74 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate value (CC.callCont k) m) := by
   have valueCast : CC.Cop.semCast value CC.tulong CC.tulong m = some value := by
@@ -744,7 +752,7 @@ theorem gpr_read_nonrelative (addresses : Arm64Registers.PointerOrigins)
       some (value, .Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw)
     (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun ge 73 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun ge 74 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate value (CC.callCont k) m) :=
   gpr_read_nonrelative_bound ge program_layout addresses frontier b ofs i m k value raw tag
@@ -844,7 +852,8 @@ private theorem read_warm_tail_stack_bound (world : CC.CGenv) (layout : StackLay
   simp +decide [steps, InternalPath, InternalState, readParts, readCont,
       step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set,
       step_if, step_return, read_return_type, CC.PTree.gso,
-      Arm64Program.s_kprog_arm64_program_read_1, Arm64Program.s_kprog_arm64_program_read_2,
+      Arm64Program.s_kprog_arm64_program_read_0, Arm64Program.s_kprog_arm64_program_read_1,
+      Arm64Program.s_kprog_arm64_program_read_2, Arm64Program.s_kprog_arm64_program_read_3,
       CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv,
       CC.removeAttributes, CC.tattr, CC.accessMode, layout.entry, layout.valid, layout.base,
       CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool,
@@ -909,7 +918,8 @@ private theorem read_warm_tail_return (b vb bb : CC.Block)
   simp +decide [steps, InternalPath, InternalState, readParts, readCont,
       step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set,
       step_if, step_return, read_return_type, CC.PTree.gso,
-      Arm64Program.s_kprog_arm64_program_read_1, Arm64Program.s_kprog_arm64_program_read_2,
+      Arm64Program.s_kprog_arm64_program_read_0, Arm64Program.s_kprog_arm64_program_read_1,
+      Arm64Program.s_kprog_arm64_program_read_2, Arm64Program.s_kprog_arm64_program_read_3,
       CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv,
       CC.removeAttributes, CC.tattr, CC.accessMode, layouts.1, offsets.1, offsets.2,
       CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool,
@@ -979,7 +989,7 @@ theorem gpr_read_stack_bound (world : CC.CGenv) (gprLayout : GprLayout world)
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr b ofs) i.val =
       some (.Vlong value, .Vint ((4#8).setWidth 32)))
     (cache : WarmEntryCache false frontier m (.Vptr b ofs) base) :
-    InternalRun world 91
+    InternalRun world 92
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate (.Vlong (value + base)) (CC.callCont k) m) := by
@@ -1017,15 +1027,15 @@ theorem gpr_read_stack_bound (world : CC.CGenv) (gprLayout : GprLayout world)
 
 
 /-- The complete actual combined reader materializes a relative GPR word
-through its selected borrowed warm cache. STACK takes 91 transitions and RETURN
-92. All header/cell loads are imported Clight loads; the entire memory is kept. -/
+through its selected borrowed warm cache. STACK takes 92 transitions and RETURN
+93. All header/cell loads are imported Clight loads; the entire memory is kept. -/
 theorem gpr_read_warm (returns : Bool) (frontier b : CC.Block)
     (ofs : CC.Integers.Ptrofs) (i : Fin 31) (m : CC.Mem) (k : CC.Cont)
     (value base : BitVec 64)
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr b ofs) i.val =
       some (.Vlong value, .Vint ((if returns then 10#8 else 4#8).setWidth 32)))
     (cache : WarmEntryCache returns frontier m (.Vptr b ofs) base) :
-    InternalRun ge (if returns then 92 else 91)
+    InternalRun ge (if returns then 93 else 92)
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate (.Vlong (value + base)) (CC.callCont k) m) := by
@@ -1068,7 +1078,7 @@ theorem gpr_read_materializes (addresses : Arm64Registers.PointerOrigins)
     (stack : tag = 4 → WarmEntryCache false frontier m (.Vptr b ofs) origins.stack)
     (ret : tag = 10 → WarmEntryCache true frontier m (.Vptr b ofs) origins.returnAddress) :
     ∃ result,
-      InternalRun ge (if tag = 4 then 91 else if tag = 10 then 92 else 73)
+      InternalRun ge (if tag = 4 then 92 else if tag = 10 then 93 else 74)
         (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
           [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
         (.Returnstate result (CC.callCont k) m) ∧
@@ -1135,16 +1145,17 @@ theorem sp_read_prefix_bound (world : CC.CGenv) (layout : StackLayout world) (b 
     (header : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 40))) = some (.Vptr sb so))
     (cell : CC.Mem.loadv .Mint64 m (.Vptr sb so) = some (.Vlong offset)) :
-    steps world 35 (.Callstate (.Internal readHandler) [.Vptr b ofs, .Vlong (32#64)] k m) =
+    steps world 36 (.Callstate (.Internal readHandler) [.Vptr b ofs, .Vlong (32#64)] k m) =
       some (CC.E0, .State readHandler readParts.materialize (readCont k) CC.emptyEnv
         (spReadTemps (.Vptr b ofs) (.Vptr sb so) offset) m) ∧
-    InternalPath world 35 (.Callstate (.Internal readHandler)
+    InternalPath world 36 (.Callstate (.Internal readHandler)
       [.Vptr b ofs, .Vlong (32#64)] k m) := by
   simp only [CC.Mptr, CC.Archi.ptr64, ↓reduceIte] at header
   simp +decide [steps, InternalPath, InternalState, step_read_bound, readParts, readCont,
     step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if,
     readTemps, spReadTemps, CC.PTree.gso, CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc,
     CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode, layout.entry, layout.sp,
+    CC.Cop.semUnaryOperation, CC.Cop.semNeg, CC.Cop.classifyNeg,
     CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
     CC.Cop.classifyBinarith, CC.Cop.binarithType,
     CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong,
@@ -1163,10 +1174,10 @@ theorem sp_read_prefix (b sb : CC.Block) (ofs so : CC.Integers.Ptrofs)
     (header : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 40))) = some (.Vptr sb so))
     (cell : CC.Mem.loadv .Mint64 m (.Vptr sb so) = some (.Vlong offset)) :
-    steps ge 35 (.Callstate (.Internal readHandler) [.Vptr b ofs, .Vlong (32#64)] k m) =
+    steps ge 36 (.Callstate (.Internal readHandler) [.Vptr b ofs, .Vlong (32#64)] k m) =
       some (CC.E0, .State readHandler readParts.materialize (readCont k) CC.emptyEnv
         (spReadTemps (.Vptr b ofs) (.Vptr sb so) offset) m) ∧
-    InternalPath ge 35 (.Callstate (.Internal readHandler)
+    InternalPath ge 36 (.Callstate (.Internal readHandler)
       [.Vptr b ofs, .Vlong (32#64)] k m) :=
   sp_read_prefix_bound ge program_stack_layout b sb ofs so m k offset header cell
 
@@ -1178,7 +1189,7 @@ theorem sp_read_warm_bound (world : CC.CGenv) (layout : StackLayout world)
     (observed : Arm64EntryMemory.borrowed frontier .Mint64 m (.Vptr b ofs) Arm64Program._sp =
       some (.Vlong offset))
     (cache : WarmEntryCache false frontier m (.Vptr b ofs) base) :
-    InternalRun world 71 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun world 72 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (32#64)] k m)
       (.Returnstate (.Vlong (offset + base)) (CC.callCont k) m) := by
   obtain ⟨sb, so, header, cell⟩ := borrowed_loads observed
@@ -1210,7 +1221,7 @@ theorem sp_read_warm (frontier b : CC.Block) (ofs : CC.Integers.Ptrofs)
     (observed : Arm64EntryMemory.borrowed frontier .Mint64 m (.Vptr b ofs) Arm64Program._sp =
       some (.Vlong offset))
     (cache : WarmEntryCache false frontier m (.Vptr b ofs) base) :
-    InternalRun ge 71 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun ge 72 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (32#64)] k m)
       (.Returnstate (.Vlong (offset + base)) (CC.callCont k) m) :=
   sp_read_warm_bound ge program_stack_layout frontier b ofs m k offset base observed cache
@@ -1495,7 +1506,7 @@ private theorem stack_read_cold_suffix_bound (world : CC.CGenv) (layout : StackL
       (.Returnstate (.Vlong base) (stackInputContinuation le value oldValid k) supplied) := by
   have empty : (CC.PTree.empty : CC.Env).elements = [] := rfl
   simp only [CC.Mptr, CC.Archi.ptr64, ↓reduceIte] at baseHeader validHeader baseHeaderAfter
-  simp +decide [steps, InternalPath, InternalState, CC.doStep, read_return_type,
+  simp +decide [Arm64Program.s_kprog_arm64_program_read_1, steps, InternalPath, InternalState, CC.doStep, read_return_type,
     stackInputContinuation, stackColdTemps, stackColdParts, readParts, readCont,
     CC.setOpttemp, CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc,
     CC.doAssignLoc, CC.lvalOfField, CC.typeof, CC.accessMode, layout.entry, layout.valid, layout.base,
@@ -1736,6 +1747,8 @@ theorem sp_read_cold (frontier b : CC.Block) (ofs : CC.Integers.Ptrofs)
       after.access = supplied.access ∧ after.nextblock = supplied.nextblock :=
   sp_read_cold_bound ge program_stack_layout (CC.Positive.ofNat 64) program_input_binding frontier b ofs before supplied k offset base trace observed cold provider storage
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
 /-- The cold RETURN branch reaches the actual native-input external boundary.
 It retains the exact pending stores and both enclosing loops. -/
 theorem return_read_cold_prefix (b vb : CC.Block) (ofs vo : CC.Integers.Ptrofs)
@@ -1755,7 +1768,7 @@ theorem return_read_cold_prefix (b vb : CC.Block) (ofs vo : CC.Integers.Ptrofs)
   simp only [CC.Mptr, CC.Archi.ptr64, ↓reduceIte] at header
   simp +decide [steps, InternalPath, InternalState, readParts, readCont,
     step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if,
-    CC.doStep, Arm64Program.s_kprog_arm64_program_read_1, Arm64Program.s_kprog_arm64_program_read_2,
+    CC.doStep, Arm64Program.s_kprog_arm64_program_read_1, Arm64Program.s_kprog_arm64_program_read_2, Arm64Program.s_kprog_arm64_program_read_3,
     CC.doEvalExpr, CC.doEvalLvalue, CC.doEvalExprlist, CC.lvalOfField, CC.lvalOfVar,
     CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
     layouts.1, offsets.1, CC.Cop.semUnaryOperation, CC.Cop.semNotbool,
