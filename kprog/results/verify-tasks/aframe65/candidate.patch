@@ -1,0 +1,31 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 1b68718bb6..561fcd6015 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2439,17 +2439,16 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                               '        __u64 __a64_copy_result;',
+                               f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',
+                               '        if (__a64_copy_handled) {',
+-                              '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+-                              # Join the common register writes before selecting the native exit.
+-                              '            __u64 __a64_copy_count = __a64_copy_byte ? ',
+-                              f'                ARM64_SIM_L_READ_REG({isa.reg_const(bound)}) : ',
+-                              '                ((__a64_copy_result >> 8) & 4095ULL);',
+-                              f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+-                              '            if (__a64_copy_byte || __a64_copy_count) {',
+-                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+-                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
++                              # The W-defined bound fits beside the byte in one scalar.
++                              '            __a64_copy_result = (__a64_copy_result & 255ULL) ?',
++                              f'                (ARM64_SIM_L_READ_REG({isa.reg_const(bound)}) << 8) | (__a64_copy_result & 255ULL) :',
++                              '                (__a64_copy_result & (4095ULL << 8));',
++                              f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_result >> 8, ARM64_WIDTH_64);',
++                              '            if (__a64_copy_result) {',
++                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_result >> 8, ARM64_WIDTH_64);',
++                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_result & 255ULL, ARM64_WIDTH_8);',
+                               '            }',
+-                              '            if (!__a64_copy_byte && __a64_copy_count) {',
++                              '            if (!(__a64_copy_result & 255ULL) && __a64_copy_result) {',
+                               '                ARM64_SIM_L_SET_LOGIC_FLAGS(0, ARM64_WIDTH_32);',
+                               f'                goto {isa.label(back.addr + 4)};',
+                               '            }',
