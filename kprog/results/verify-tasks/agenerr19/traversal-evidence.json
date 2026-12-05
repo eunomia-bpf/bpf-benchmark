@@ -1,0 +1,347 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-BYpc61": {
+    "P_pc": "0x41fc",
+    "source": [
+      {
+        "instruction": "c3068:      \tb.eq\t0xc3088 <trace_ret_vfs_write_tail+0x4208>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:226"
+      },
+      {
+        "instruction": "c306c:      \tcmp\tx24, x12",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:226"
+      },
+      {
+        "instruction": "c3070:      \tb.eq\t0xc3088 <trace_ret_vfs_write_tail+0x4208>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:226"
+      },
+      {
+        "instruction": "c3074:      \tadd\tx13, x24, #0x20",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:96"
+      },
+      {
+        "instruction": "c3078:      \ttbz\tx13, #0x3f, 0xc30a8 <trace_ret_vfs_write_tail+0x4228>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:226"
+      },
+      {
+        "instruction": "c307c:      \tldr\tx8, [x13]",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "c3080:      \tldr\tx14, [x13, #0x8]",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "c3084:      \tb\t0xc30b0 <trace_ret_vfs_write_tail+0x4230>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "c3088:      \tcmp\tx24, x8",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "c308c:      \tb.ne\t0xc3ac0 <trace_ret_vfs_write_tail+0x4c40>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "c3090:      \tcmp\tx9, x11",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "c3094:      \tb.eq\t0xc3ac0 <trace_ret_vfs_write_tail+0x4c40>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "c3098:      \tadd\tx8, x9, #0x18",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:233"
+      },
+      {
+        "instruction": "c309c:      \ttbz\tx8, #0x3f, 0xc3104 <trace_ret_vfs_write_tail+0x4284>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:226"
+      },
+      {
+        "instruction": "c30a0:      \tldr\tx12, [x8]",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      }
+    ],
+    "tail": [
+      "27537: (54) w1 &= 255                 ; R1=249",
+      "27538: (a6) if w1 < 0x3 goto pc+3     ; R1=249",
+      "27539: (61) r1 = *(u32 *)(r10 -280)   ; R1=0 R10=fp0 fp-280=mmmm0",
+      "27540: (54) w1 &= 255                 ; R1=0",
+      "27541: (56) if w1 != 0x1 goto pc+262          ; R1=0",
+      "27804: (bf) r1 = r10                  ; R1=fp0 R10=fp0",
+      "27805: (07) r1 += -8                  ; R1=fp-8",
+      "27806: (bf) r2 = r8                   ; R2=scalar(id=1334767,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R8=scalar(id=1334767,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "27807: (b7) r3 = 8                    ; R3=8",
+      "27808: (b4) w4 = 8                    ; R4=8",
+      "27809: (85) call pc+3215",
+      "Func#1 ('arm64_sim_bpf_probe_load_into') is global and assumed valid.",
+      "27810: R0=scalar()",
+      "27810: (7b) *(u64 *)(r10 -368) = r0   ; R0=scalar(id=1334768) R10=fp0 fp-368=scalar(id=1334768)",
+      "27811: (05) goto pc+66",
+      "27878: (61) r1 = *(u32 *)(r10 -280)   ; R1=0 R10=fp0 fp-280=mmmm0",
+      "27879: (54) w1 &= 255",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 35092322 usec",
+      "stack depth 400+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 127 total_states 1576501 peak_states 22959 mark_read 0",
+      ""
+    ],
+    "source_commit": "347f21df9710f5402afa48d86051d8bd9534d790",
+    "B": "/workspaces/kprog-raw/agenerr17/candidate/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/agenerr17/results/agenerr17-000/arm64_qemu_corpus_19700101_000002_713901-post-BYpc61.log.gz",
+    "most_printed_B": [
+      [
+        30367,
+        32
+      ],
+      [
+        30368,
+        32
+      ],
+      [
+        30369,
+        32
+      ],
+      [
+        30361,
+        32
+      ],
+      [
+        30362,
+        32
+      ]
+    ],
+    "most_printed_transitions": []
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH": {
+    "P_pc": "0x41fc",
+    "source": [
+      {
+        "instruction": "db9e8:      \tb.eq\t0xdba08 <trace_ret_kernel_write_tail+0x4208>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:226"
+      },
+      {
+        "instruction": "db9ec:      \tcmp\tx24, x12",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:226"
+      },
+      {
+        "instruction": "db9f0:      \tb.eq\t0xdba08 <trace_ret_kernel_write_tail+0x4208>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:226"
+      },
+      {
+        "instruction": "db9f4:      \tadd\tx13, x24, #0x20",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:96"
+      },
+      {
+        "instruction": "db9f8:      \ttbz\tx13, #0x3f, 0xdba28 <trace_ret_kernel_write_tail+0x4228>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:226"
+      },
+      {
+        "instruction": "db9fc:      \tldr\tx8, [x13]",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "dba00:      \tldr\tx14, [x13, #0x8]",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "dba04:      \tb\t0xdba30 <trace_ret_kernel_write_tail+0x4230>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "dba08:      \tcmp\tx24, x8",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "dba0c:      \tb.ne\t0xdc440 <trace_ret_kernel_write_tail+0x4c40>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "dba10:      \tcmp\tx9, x11",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "dba14:      \tb.eq\t0xdc440 <trace_ret_kernel_write_tail+0x4c40>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:227"
+      },
+      {
+        "instruction": "dba18:      \tadd\tx8, x9, #0x18",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:233"
+      },
+      {
+        "instruction": "dba1c:      \ttbz\tx8, #0x3f, 0xdba84 <trace_ret_kernel_write_tail+0x4284>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:226"
+      },
+      {
+        "instruction": "dba20:      \tldr\tx12, [x8]",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      }
+    ],
+    "tail": [
+      "27537: (54) w1 &= 255                 ; R1=249",
+      "27538: (a6) if w1 < 0x3 goto pc+3     ; R1=249",
+      "27539: (61) r1 = *(u32 *)(r10 -280)   ; R1=0 R10=fp0 fp-280=mmmm0",
+      "27540: (54) w1 &= 255                 ; R1=0",
+      "27541: (56) if w1 != 0x1 goto pc+262          ; R1=0",
+      "27804: (bf) r1 = r10                  ; R1=fp0 R10=fp0",
+      "27805: (07) r1 += -8                  ; R1=fp-8",
+      "27806: (bf) r2 = r8                   ; R2=scalar(id=1334767,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R8=scalar(id=1334767,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "27807: (b7) r3 = 8                    ; R3=8",
+      "27808: (b4) w4 = 8                    ; R4=8",
+      "27809: (85) call pc+3215",
+      "Func#1 ('arm64_sim_bpf_probe_load_into') is global and assumed valid.",
+      "27810: R0=scalar()",
+      "27810: (7b) *(u64 *)(r10 -368) = r0   ; R0=scalar(id=1334768) R10=fp0 fp-368=scalar(id=1334768)",
+      "27811: (05) goto pc+66",
+      "27878: (61) r1 = *(u32 *)(r10 -280)   ; R1=0 R10=fp0 fp-280=mmmm0",
+      "27879: (54) w1 &= 255",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 33620643 usec",
+      "stack depth 400+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 127 total_states 1576501 peak_states 22959 mark_read 0",
+      ""
+    ],
+    "source_commit": "347f21df9710f5402afa48d86051d8bd9534d790",
+    "B": "/workspaces/kprog-raw/agenerr17/candidate/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/agenerr17/results/agenerr17-000/arm64_qemu_corpus_19700101_000002_713901-post-JKA8lH.log.gz",
+    "most_printed_B": [
+      [
+        30367,
+        32
+      ],
+      [
+        30368,
+        32
+      ],
+      [
+        30369,
+        32
+      ],
+      [
+        30361,
+        32
+      ],
+      [
+        30362,
+        32
+      ]
+    ],
+    "most_printed_transitions": []
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz": {
+    "P_pc": "0x45bc",
+    "source": [
+      {
+        "instruction": "cf928:      \tldr\tx24, [x8]",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "cf92c:      \tb\t0xcf990 <trace_ret_vfs_writev_tail+0x4610>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "cf930:      \tmov\tx8, xzr",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "cf934:      \tmov\tx14, xzr",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:231"
+      },
+      {
+        "instruction": "cf938:      \tlsr\tx8, x8, #32",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:244"
+      },
+      {
+        "instruction": "cf93c:      \tadd\tw8, w8, #0x1",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:244"
+      },
+      {
+        "instruction": "cf940:      \tand\tw13, w8, #0xfff",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:244"
+      },
+      {
+        "instruction": "cf944:      \tsubs\tw8, w22, w13",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:248"
+      },
+      {
+        "instruction": "cf948:      \tb.lo\t0xd007c <trace_ret_vfs_writev_tail+0x4cfc>",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:248"
+      },
+      {
+        "instruction": "cf94c:      \tcbz\tw13, 0xcfff8 <trace_ret_vfs_writev_tail+0x4c78>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:244"
+      },
+      {
+        "instruction": "cf950:      \tand\tw8, w8, #0x3fff",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:250"
+      },
+      {
+        "instruction": "cf954:      \tadd\tx8, x23, x8",
+        "source": "/workspaces/repository/vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:250"
+      },
+      {
+        "instruction": "cf958:      \ttbz\tx14, #0x3f, 0xcfdfc <trace_ret_vfs_writev_tail+0x4a7c>",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:246"
+      },
+      {
+        "instruction": "cf95c:      \tmov\tx16, xzr",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:246"
+      },
+      {
+        "instruction": "cf960:      \tsub\tw15, w13, #0x1",
+        "source": "/workspaces/repository/vendor/bpf/native-helpers.h:250"
+      }
+    ],
+    "tail": [
+      "25704: (61) r1 = *(u32 *)(r10 -216)   ; R1=0 R10=fp0 fp-216=mmmm0",
+      "25705: (54) w1 &= 255                 ; R1=0",
+      "25706: (16) if w1 == 0x4 goto pc+800          ; R1=0",
+      "25707: (16) if w1 == 0x1 goto pc+8    ; R1=0",
+      "25708: (61) r1 = *(u32 *)(r10 -216)   ; R1=0 R10=fp0 fp-216=mmmm0",
+      "25709: (54) w1 &= 255                 ; R1=0",
+      "25710: (16) if w1 == 0x7 goto pc+795          ; R1=0",
+      "25711: (26) if w1 > 0x6 goto pc+4     ; R1=0",
+      "25712: (b4) w2 = 1                    ; R2=1",
+      "25713: (6c) w2 <<= w1                 ; R1=0 R2=1",
+      "25714: (54) w2 &= 108                 ; R2=0",
+      "25715: (56) if w2 != 0x0 goto pc+791          ; R2=0",
+      "25716: (61) r1 = *(u32 *)(r10 -216)   ; R1=0 R10=fp0 fp-216=mmmm0",
+      "25717: (04) w1 += -7                  ; R1=0xfffffff9",
+      "25718: (54) w1 &= 255                 ; R1=249",
+      "25719: (a6) if w1 < 0x3 goto pc+3     ; R1=249",
+      "25720: (61) r1 = *(u32 *)(r10 -216)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 33546369 usec",
+      "stack depth 392+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 190 total_states 1531921 peak_states 24373 mark_read 0",
+      ""
+    ],
+    "source_commit": "347f21df9710f5402afa48d86051d8bd9534d790",
+    "B": "/workspaces/kprog-raw/agenerr17/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/agenerr17/results/agenerr17-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "most_printed_B": [
+      [
+        23649,
+        64
+      ],
+      [
+        23650,
+        64
+      ],
+      [
+        23651,
+        64
+      ],
+      [
+        23645,
+        64
+      ],
+      [
+        23646,
+        64
+      ]
+    ],
+    "most_printed_transitions": []
+  }
+}
