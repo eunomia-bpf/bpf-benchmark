@@ -1,0 +1,80 @@
+{
+  "source": "5535c7a30b0583657046c90af607f49ce9565c46",
+  "checks": {
+    "select3": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/select3.log"
+    },
+    "pointer": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/pointer.log"
+    },
+    "readpaths2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/readpaths2.log"
+    },
+    "readpaths6": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/readpaths6.log"
+    },
+    "inspect-one": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal132/inspect-one.log"
+    },
+    "readpaths3": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/readpaths3.log"
+    },
+    "readpaths4": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/readpaths4.log"
+    },
+    "readpaths5": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/readpaths5.log"
+    },
+    "readpaths": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/readpaths.log"
+    },
+    "inputs": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal132/inputs.log"
+    },
+    "inspect-dispatch": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal132/inspect-dispatch.log"
+    },
+    "readpaths7": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal132/readpaths7.log"
+    },
+    "select2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/select2.log"
+    },
+    "inspect": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal132/inspect.log"
+    },
+    "select": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/select.log"
+    },
+    "dispatch": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal132/dispatch.log"
+    }
+  },
+  "background_jobs": {
+    "closure": {
+      "pid": 12309,
+      "state": "Ss",
+      "output": "/workspaces/kprog-raw/formal132/closure.log",
+      "expected_finish_utc_estimate": "2026-12-05T17:18:17.455919+00:00"
+    }
+  },
+  "next_step": "Read closure.rc and closure.log. closure-driver.sh starts full.sh automatically on closure exit 0; then read full.rc/check.rc and full.log/check.log. M5 remains open until lake build and make check pass. For a failing closure, migrate its first failing exported-source proof and check direct dependents. Preserve formal129/flagmemory-pending.patch. All formal132 edited proof files passed the focused ReadCaller dependency build (readpaths7.rc=0); no pending proof edits.",
+  "full_build": "not started",
+  "make_check": "not started"
+}
