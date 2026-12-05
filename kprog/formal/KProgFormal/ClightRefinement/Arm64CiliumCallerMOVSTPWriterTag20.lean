@@ -38,7 +38,7 @@ private noncomputable def pointerExpr : CC.Expr :=
   .Ecast (.Ecast (.Ebinop .Oadd (.Evar ___a64_stack_tag (CC.tarray CC.tuchar 8))
     (.Ebinop .Oand (.Ecast (.Etempvar ___ti__10 CC.tulong) CC.tulong)
       (.Eunop .Onotint (.Econst_long (CC.Integers.Int64.repr 7) CC.tulong) CC.tulong) CC.tulong)
-    (CC.tptr CC.tuchar)) (CC.tptr CC.tvoid)) pointerTy
+    (CC.tptr CC.tuchar)) (CC.tptr CC.tvoid)) (CC.tptr CC.tulong)
 private noncomputable def address : CC.Expr :=
   .Eaddrof (.Ederef (.Etempvar ___tp__6 pointerTy) (CC.tvolatile CC.tulong)) pointerTy
 private noncomputable def updateExpr : CC.Expr :=
@@ -46,13 +46,13 @@ private noncomputable def updateExpr : CC.Expr :=
     (.Ebinop .Oand (.Etempvar ___tv__6 CC.tulong)
       (.Eunop .Onotint (.Ebinop .Oshl (.Econst_long (CC.Integers.Int64.repr 255) CC.tulong)
         (.Etempvar ___ts__6 CC.tuint) CC.tulong) CC.tulong) CC.tulong)
-    (.Ebinop .Oshl (.Ecast (.Ecast (.Etempvar ___a64_mwg_tag CC.tuchar) CC.tuchar) CC.tulong)
+    (.Ebinop .Oshl (.Ecast (.Ecast (.Etempvar ___a64_stw_tag__2 CC.tuchar) CC.tuchar) CC.tulong)
       (.Etempvar ___ts__6 CC.tuint) CC.tulong) CC.tulong
 
 theorem source : statement = .Ssequence pointer (.Ssequence (.Ssequence load copy) store) := rfl
 theorem pointer_source : pointer = .Sset ___tp__6 pointerExpr := rfl
-theorem load_source : load = .Sbuiltin (some _t'493) (.EF_vload .Mint64) [pointerTy] [address] := rfl
-theorem copy_source : copy = .Sset ___tv__6 (.Etempvar _t'493 (CC.tvolatile CC.tulong)) := rfl
+theorem load_source : load = .Sbuiltin (some _t'513) (.EF_vload .Mint64) [pointerTy] [address] := rfl
+theorem copy_source : copy = .Sset ___tv__6 (.Etempvar _t'513 (CC.tvolatile CC.tulong)) := rfl
 theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint64)
     [pointerTy,CC.tvolatile CC.tulong] [address,updateExpr] := rfl
 
@@ -74,7 +74,7 @@ structure Store {m before : CC.Mem} (header : Storage m) (original : BitVec 64) 
 noncomputable def pointerEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) : CC.TempEnv :=
   le.set ___tp__6 (.Vptr (header.block 2) 0)
 noncomputable def loadEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
-  (pointerEnv header le).set _t'493 (.Vlong original)
+  (pointerEnv header le).set _t'513 (.Vlong original)
 noncomputable def resultEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
   (loadEnv header le original).set ___tv__6 (.Vlong original)
 
@@ -115,7 +115,7 @@ theorem load_builtin {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
 
 theorem store_arguments {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
     (original : BitVec 64) (shift : le.get ___ts__6 = some (.Vint (16#32)))
-    (tag : le.get ___a64_mwg_tag = some (.Vint (0#32))) :
+    (tag : le.get ___a64_stw_tag__2 = some (.Vint (0#32))) :
     CC.doEvalExprlist ge (allocation m).1 (resultEnv header le original) before
       [address,updateExpr] [pointerTy,CC.tvolatile CC.tulong] =
       some [.Vptr (header.block 2) 0,.Vlong (updated original)] := by
@@ -123,7 +123,7 @@ theorem store_arguments {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (bef
     simp +decide only [resultEnv,loadEnv,pointerEnv,CC.PTree.gso,CC.PTree.gss]
   have sh : (resultEnv header le original).get ___ts__6 = some (.Vint (16#32)) := by
     simpa +decide only [resultEnv,loadEnv,pointerEnv,CC.PTree.gso] using shift
-  have tg : (resultEnv header le original).get ___a64_mwg_tag = some (.Vint (0#32)) := by
+  have tg : (resultEnv header le original).get ___a64_stw_tag__2 = some (.Vint (0#32)) := by
     simpa +decide only [resultEnv,loadEnv,pointerEnv,CC.PTree.gso] using tag
   have value : (resultEnv header le original).get ___tv__6 = some (.Vlong original) := CC.PTree.gss _ _ _
   simp only [CC.doEvalExprlist,address_value header _ before ptr,updateExpr,CC.doEvalExpr,sh,tg,value]
@@ -152,7 +152,7 @@ theorem bound_frame {m before : CC.Mem} {header : Storage m} {original : BitVec 
 theorem store_builtin {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64) (result : Store (before := before) header original)
     (shift : le.get ___ts__6 = some (.Vint (16#32)))
-    (tag : le.get ___a64_mwg_tag = some (.Vint (0#32))) (k : CC.Cont) :
+    (tag : le.get ___a64_stw_tag__2 = some (.Vint (0#32))) (k : CC.Cont) :
     CC.Step2 ge (.State procedure store k (allocation m).1 (resultEnv header le original) before) CC.E0
       (.State procedure .Sskip k (allocation m).1 (resultEnv header le original) result.after) := by
   rw [store_source]
@@ -175,7 +175,7 @@ theorem advance {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
     (index : le.get ___ti__10 = some (.Vlong (2#64)))
     (shift : le.get ___ts__6 = some (.Vint (16#32)))
-    (tag : le.get ___a64_mwg_tag = some (.Vint (0#32)))
+    (tag : le.get ___a64_stw_tag__2 = some (.Vint (0#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
     ∃ result : Store (before := before) header original,
       CC.Star (CC.Step2 ge) (.State procedure statement k (allocation m).1 le before)
@@ -218,7 +218,7 @@ theorem from_index {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
     (index : le.get ___a64_stw_index__2 = some (.Vlong (16#64)))
-    (tag : le.get ___a64_mwg_tag = some (.Vint (0#32)))
+    (tag : le.get ___a64_stw_tag__2 = some (.Vint (0#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
     ∃ result : Store (before := before) header original,
       CC.Star (CC.Step2 ge)
@@ -227,7 +227,7 @@ theorem from_index {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
           (resultEnv header (Arm64CiliumCallerMOVSTPWriterTagIndex20.resultEnv le) original) result.after) := by
   have prepared := Arm64CiliumCallerMOVSTPWriterTagIndex20.execute (allocation m).1 le before index k
   have reached := Arm64CiliumCallerMOVSTPWriterTagIndex20.values le
-  have reachedTag := (Arm64CiliumCallerMOVSTPWriterTagIndex20.temp_frame le ___a64_mwg_tag
+  have reachedTag := (Arm64CiliumCallerMOVSTPWriterTagIndex20.temp_frame le ___a64_stw_tag__2
     (by decide +kernel) (by decide +kernel)).trans tag
   obtain ⟨result,written⟩ := advance header (Arm64CiliumCallerMOVSTPWriterTagIndex20.resultEnv le)
     original writable reached.1 reached.2 reachedTag read
