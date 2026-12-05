@@ -25,7 +25,7 @@ theorem stores_frame {frontier : CC.Block} {left right leftAfter rightAfter : CC
   · simpa only [CC.Mem.store_access rightStore, CC.Mem.store_access leftStore] using
       (frame old below).2
 
-/-- The actual 203-transition procedure refines the complete register write
+/-- The actual 204-transition procedure refines the complete register write
 at the ORIGINAL reader frontier, including after its fresh locals are freed.
 The comparison result is used only for its store and register equations; the
 execution certificate remains the genuine Numeric-linked caller execution. -/
@@ -36,7 +36,7 @@ theorem call_represents {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m
     (s : Reference.AArch64.State)
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 203
+    ∃ after, InternalRun ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.arguments (operands unused entry.block i value) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -63,7 +63,7 @@ theorem call_zr_represents {m before : CC.Mem} {entry : Arm64Producer.HeaderLoca
     (s : Reference.AArch64.State)
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 174
+    ∃ after, InternalRun ge 175
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.arguments (zrOperands unused entry.block value) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -87,7 +87,7 @@ theorem call_all_behaviors {m before : CC.Mem} {entry : Arm64Producer.HeaderLoca
     (s : Reference.AArch64.State)
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 203
+    ∃ after, InternalRun ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.arguments (operands unused entry.block i value) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
