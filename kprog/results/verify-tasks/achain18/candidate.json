@@ -1,0 +1,20 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-pG39bL",
+  "source_commit": "19d88126e5a2a218780ee4fbb67c140595a1bba1",
+  "verify_commit": "19d88126e5a2a218780ee4fbb67c140595a1bba1",
+  "B": "/workspaces/kprog-raw/achain16/generated/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/trusted_arm64.bpf.o",
+  "context": "/workspaces/kprog-raw/achain16/achain16-context.json",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "previous": "/workspaces/kprog-raw/achain15/generated-flags/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/trusted_arm64.bpf.o",
+  "phase": "achain16-joined",
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/achain16/results/achain16-joined/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL.log.gz",
+  "verdict": {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-pG39bL",
+    "app": "tracee",
+    "entry": "trace_security_kernel_post_read_file",
+    "rc": 2,
+    "status": "refused"
+  },
+  "B_sha256": "f393841659c3e88b91a72dc388694992b90fe7feb3c59894801fcbec72e317df"
+}
