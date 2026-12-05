@@ -18,6 +18,7 @@ theorem execute (layout : Arm64CiliumCallerConfigHalfScalarStore.Layout world)
     (oldSP : CC.Val) (value : BitVec 64)
     (loaded : le.get ___a64_load_value__2 = some (.Vlong value))
     (width : le.get ___a64_l_width__9 = some (.Vint 2))
+    (clear : le.get ___a64_load_fault__2 = some (.Vint 0))
     (sourceBinding : e.get ___a64_tag_cells = some (sourceTags,CC.tarray (CC.tptr CC.tuchar) 31))
     (sourceSlot : CC.Mem.load .Mint64 before sourceTags 72 = some (.Vptr sourceTag 0))
     (sourceRead : CC.Mem.load .Mint8unsigned before sourceTag 0 = some (.Vint 2))
@@ -34,20 +35,20 @@ theorem execute (layout : Arm64CiliumCallerConfigHalfScalarStore.Layout world)
     (wordStore : CC.Mem.store .Mint64 before wordCell 0 (.Vlong (value &&& BitVec.ofInt 64 65535)) = some middle)
     (tagStore : CC.Mem.store .Mint8unsigned middle tagCell 0 (.Vint 0) = some after) :
     ∃ count reached, InternalRun world count
-      (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest k e le before)
+      (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k) e le before)
       (.State procedure .Sskip k e reached after) := by
   have first : InternalRun world 1
-      (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest k e le before)
+      (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k) e le before)
       (.State procedure Arm64CiliumCallerConfigHalfWrite.tagLoop
-        (.Kseq Arm64CiliumCallerConfigHalfWrite.rest k) e le before) := by
+        (.Kseq Arm64CiliumCallerConfigHalfWrite.rest (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k)) e le before) := by
     rw [Arm64CiliumCallerConfigHalfWrite.source.1]
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-  obtain ⟨nt,tagged,tagRun,tagValue,tagWidth,tagLoaded⟩ :=
+  obtain ⟨nt,tagged,tagRun,tagValue,tagWidth,tagLoaded,tagFault⟩ :=
     Arm64CiliumCallerConfigHalfResultTag.execute world e le before
-      (.Kseq Arm64CiliumCallerConfigHalfWrite.rest k) sourceTags sourceTag sourceBinding sourceSlot sourceRead
+      (.Kseq Arm64CiliumCallerConfigHalfWrite.rest (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k)) sourceTags sourceTag sourceBinding sourceSlot sourceRead
   have toPrepare : InternalRun world 1
-      (.State procedure .Sskip (.Kseq Arm64CiliumCallerConfigHalfWrite.rest k) e tagged before)
-      (.State procedure Arm64CiliumCallerConfigHalfWrite.rest k e tagged before) :=
+      (.State procedure .Sskip (.Kseq Arm64CiliumCallerConfigHalfWrite.rest (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k)) e tagged before)
+      (.State procedure Arm64CiliumCallerConfigHalfWrite.rest (.Kseq Arm64CiliumCallerConfigHalfWrite.tail k) e tagged before) :=
     .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   obtain ⟨np,prepare⟩ := Arm64CiliumCallerConfigHalfWrite.prepare world e tagged before k 0
     tagValue (tagWidth.trans width)
@@ -77,7 +78,10 @@ theorem execute (layout : Arm64CiliumCallerConfigHalfScalarStore.Layout world)
     · trivial
     · exact CC.doStep_sound _ _ _ _ rfl
     · exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-  obtain ⟨nf,finish⟩ := Arm64CiliumCallerConfigHalfWrite.post_run world e ready after k
+  have actualClear : ready.get ___a64_load_fault__2 = some (.Vint 0) := by
+    simp (disch := decide +kernel) only [ready,Arm64CiliumCallerConfigHalfWrite.resultEnv,CC.PTree.gso]
+    exact tagFault.trans clear
+  obtain ⟨nf,finish⟩ := Arm64CiliumCallerConfigHalfWrite.post_run world e ready after k actualClear
   exact ⟨_,_,first.trans (tagRun.trans (toPrepare.trans
     (prepare.trans (call.trans (helper.trans (resume.trans finish))))))⟩
 
