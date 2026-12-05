@@ -1,0 +1,183 @@
+{
+  "post-djjiwy": {
+    "log": "/workspaces/kprog-raw/aplimit2/fill/results/aplimit2-000/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy.log.gz",
+    "last_instructions": [
+      "4093: (bc) w6 = w6                    ; R6=scalar(id=254512,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=938",
+      "4094: (a6) if w6 < 0x1000 goto pc+4   ; R6=scalar(id=254512,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=938",
+      "4099: (a4) w4 ^= 1                    ; R4=0 refs=938",
+      "4100: (54) w4 &= 255                  ; R4=0 refs=938",
+      "4101: (bf) r1 = r9                    ; R1=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R9=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=938",
+      "4102: (bf) r2 = r3                    ; R2=scalar(id=254513,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(id=254513,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=938",
+      "4103: (bf) r3 = r6                    ; R3=scalar(id=254512,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar(id=254512,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=938",
+      "4104: (b4) w5 = 0                     ; R5=0 refs=938",
+      "4105: (85) call pc+9392",
+      "4106: R0=scalar() refs=938",
+      "4106: (bf) r8 = r0                    ; R0=scalar(id=254514) R8=scalar(id=254514) refs=938",
+      "4107: (bf) r1 = r8                    ; R1=scalar(id=254514) R8=scalar(id=254514) refs=938",
+      "4108: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) refs=938",
+      "4109: (55) if r1 != 0x0 goto pc+16    ; R1=0 refs=938",
+      "4110: (77) r8 >>= 8                   ; R8=scalar(smin=0,smax=umax=0xffffffffffffff,var_off=(0x0; 0xffffffffffffff)) refs=938",
+      "4111: (57) r8 &= 4095                 ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) refs=938",
+      "4112: (15) if r8 == 0x0 goto pc+13    ; R8=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) refs=938",
+      "4113: (05) goto pc+64",
+      "4178: (79) r9 = *(u64 *)(r10 -376)    ; R9=scalar(id=254507,smin=umin=smin32=umin32=0xfd570a96,smax=umax=umax32=0xffffead4,smax32=-5420,var_off=(0xfc000000; 0x3ffffff)) R10=fp0 fp-376=scalar(id=254507,smin=umin=smin32=umin32=0xfd570a96,smax=umax=umax32=0xffffead4,smax32=-5420,var_off=(0xfc000000; 0x3ffffff)) refs=938",
+      "4179: (76) if w8 s>= 0x2 goto pc-48"
+    ],
+    "processed": "processed 2608553 insns (limit 16777216) max_states_per_insn 65 total_states 115496 peak_states 22676 mark_read 0",
+    "frequent_conditional_instructions": [
+      [
+        "4094",
+        665
+      ],
+      [
+        "4109",
+        665
+      ],
+      [
+        "4112",
+        665
+      ],
+      [
+        "4179",
+        665
+      ],
+      [
+        "4145",
+        664
+      ]
+    ],
+    "native_copy_header": "0xba0",
+    "native_instructions": [
+      "b70: 12002d02     \tand\tw2, w8, #0xfff",
+      "b74: 6b020308     \tsubs\tw8, w24, w2",
+      "b78: 54000303     \tb.lo\t0xbd8 <trace_security_inode_rename+0xbd8>",
+      "b7c: 34000282     \tcbz\tw2, 0xbcc <trace_security_inode_rename+0xbcc>",
+      "b80: 12003508     \tand\tw8, w8, #0x3fff",
+      "b84: 8b080008     \tadd\tx8, x0, x8",
+      "b88: b6f80cac     \ttbz\tx12, #0x3f, 0xd1c <trace_security_inode_rename+0xd1c>",
+      "b8c: aa1f03ee     \tmov\tx14, xzr",
+      "b90: 5100044d     \tsub\tw13, w2, #0x1",
+      "b94: d503201f     \tnop",
+      "b98: d503201f     \tnop",
+      "b9c: d503201f     \tnop",
+      "ba0: eb0e01bf     \tcmp\tx13, x14",
+      "ba4: 54fffa00     \tb.eq\t0xae4 <trace_security_inode_rename+0xae4>",
+      "ba8: 910005cf     \tadd\tx15, x14, #0x1",
+      "bac: 386e6990     \tldrb\tw16, [x12, x14]",
+      "bb0: 72001e1f     \ttst\tw16, #0xff",
+      "bb4: 382e6910     \tstrb\tw16, [x8, x14]",
+      "bb8: aa0f03ee     \tmov\tx14, x15",
+      "bbc: 54ffff21     \tb.ne\t0xba0 <trace_security_inode_rename+0xba0>",
+      "bc0: 2a0f03e2     \tmov\tw2, w15"
+    ],
+    "retained_result": {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-djjiwy",
+      "app": "tracee",
+      "source_commit": "4a71a08a26818e01f94d007eb20229da1252b035",
+      "verify_commit": "4a71a08a26818e01f94d007eb20229da1252b035",
+      "status": "refused",
+      "B": "/workspaces/kprog-raw/aplimit2/fill/gen/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/trusted_arm64.bpf.o",
+      "log": "/workspaces/kprog-raw/aplimit2/fill/results/aplimit2-000/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy.log.gz",
+      "refusing_instruction": "B4179",
+      "processed": "2608553",
+      "stack": "384+0",
+      "claim_key": "844a2fc621af4a114bc36f1e03e677faf9063bdabdaaee31b3505dc5656dd538"
+    }
+  },
+  "post-zxoS6w": {
+    "log": "/workspaces/kprog-raw/aplimit2/fill/results/aplimit2-000/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w.log.gz",
+    "last_instructions": [
+      "3328: (18) r1 = 0xffff0000c2b17930    ; R1=map_value(map=kprog_unspec,ks=4,vs=8) refs=138",
+      "3330: (79) r1 = *(u64 *)(r1 +0)       ; R1=scalar() refs=138",
+      "3331: (55) if r1 != 0x0 goto pc+21    ; R1=0 refs=138",
+      "3332: (61) r1 = *(u32 *)(r10 -280)    ; R1=1 R10=fp0 fp-280=mmmm1 refs=138",
+      "3333: (54) w1 &= 255                  ; R1=1 refs=138",
+      "3334: (16) if w1 == 0x1 goto pc+9     ; R1=1 refs=138",
+      "3344: (07) r6 += 8                    ; R6=scalar(id=245743+8,smin=0x8000000000000008,smax=7) refs=138",
+      "3345: (bf) r1 = r10                   ; R1=fp0 R10=fp0 refs=138",
+      "3346: (07) r1 += -192                 ; R1=fp-192 refs=138",
+      "3347: (b7) r2 = 8                     ; R2=8 refs=138",
+      "3348: (bf) r3 = r6                    ; R3=scalar(id=245744,smin=0x8000000000000008,smax=7) R6=scalar(id=245744,smin=0x8000000000000008,smax=7) refs=138",
+      "3349: (85) call bpf_probe_read_kernel#113     ; R0=scalar() fp-192=mmmmmmmm refs=138",
+      "3350: (b4) w4 = 0                     ; R4=0 refs=138",
+      "3351: (b4) w5 = 1                     ; R5=1 refs=138",
+      "3352: (79) r3 = *(u64 *)(r10 -192)    ; R3=scalar() R10=fp0 fp-192=mmmmmmmm refs=138",
+      "3353: (77) r8 >>= 32                  ; R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=138",
+      "3354: (04) w8 += 1                    ; R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=138",
+      "3355: (57) r8 &= 4095                 ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) refs=138",
+      "3356: (3e) if w9 >= w8 goto pc+4      ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R9=scalar(id=245741,smin=umin=smin32=umin32=0xfd570a96,smax=umax=umax32=0xffffead4,smax32=-5420,var_off=(0xfc000000; 0x3ffffff)) refs=138",
+      "3361: (55) if r8 != 0x0 goto pc+1"
+    ],
+    "processed": "processed 2585992 insns (limit 16777216) max_states_per_insn 65 total_states 115109 peak_states 22445 mark_read 0",
+    "frequent_conditional_instructions": [
+      [
+        "3356",
+        657
+      ],
+      [
+        "3361",
+        657
+      ],
+      [
+        "3367",
+        656
+      ],
+      [
+        "3385",
+        656
+      ],
+      [
+        "3398",
+        656
+      ]
+    ],
+    "native_copy_header": "0xbc0",
+    "native_instructions": [
+      "b90: 12002d02     \tand\tw2, w8, #0xfff",
+      "b94: 6b020308     \tsubs\tw8, w24, w2",
+      "b98: 54000303     \tb.lo\t0xbf8 <trace_debugfs_create_dir+0xbf8>",
+      "b9c: 34000282     \tcbz\tw2, 0xbec <trace_debugfs_create_dir+0xbec>",
+      "ba0: 12003508     \tand\tw8, w8, #0x3fff",
+      "ba4: 8b080008     \tadd\tx8, x0, x8",
+      "ba8: b6f80d0c     \ttbz\tx12, #0x3f, 0xd48 <trace_debugfs_create_dir+0xd48>",
+      "bac: aa1f03ee     \tmov\tx14, xzr",
+      "bb0: 5100044d     \tsub\tw13, w2, #0x1",
+      "bb4: d503201f     \tnop",
+      "bb8: d503201f     \tnop",
+      "bbc: d503201f     \tnop",
+      "bc0: eb0e01bf     \tcmp\tx13, x14",
+      "bc4: 54fffa20     \tb.eq\t0xb08 <trace_debugfs_create_dir+0xb08>",
+      "bc8: 910005cf     \tadd\tx15, x14, #0x1",
+      "bcc: 386e6990     \tldrb\tw16, [x12, x14]",
+      "bd0: 72001e1f     \ttst\tw16, #0xff",
+      "bd4: 382e6910     \tstrb\tw16, [x8, x14]",
+      "bd8: aa0f03ee     \tmov\tx14, x15",
+      "bdc: 54ffff21     \tb.ne\t0xbc0 <trace_debugfs_create_dir+0xbc0>",
+      "be0: 2a0f03e2     \tmov\tw2, w15"
+    ],
+    "retained_result": {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w",
+      "app": "tracee",
+      "source_commit": "4a71a08a26818e01f94d007eb20229da1252b035",
+      "verify_commit": "4a71a08a26818e01f94d007eb20229da1252b035",
+      "status": "refused",
+      "B": "/workspaces/kprog-raw/aplimit2/fill/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/trusted_arm64.bpf.o",
+      "log": "/workspaces/kprog-raw/aplimit2/fill/results/aplimit2-000/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w.log.gz",
+      "refusing_instruction": "B3361",
+      "processed": "2585992",
+      "stack": "368+0",
+      "claim_key": "eb0c5ab9b3ac2b7b40e1354a7b444ffa4cddf10f7378ea970a020f93c1d83750"
+    }
+  },
+  "layout_analysis": [
+    "post-djjiwy 0xb98 context () maxima [(2, 4095), (13, 4294967295), (14, 0), (15, None), (16, None)] aliases [(8, 'False'), (12, 'False')]",
+    "post-djjiwy 0xb9c context () maxima [(2, 4095), (13, 4294967295), (14, 0), (15, None), (16, None)] aliases [(8, 'False'), (12, 'False')]",
+    "post-djjiwy 0xba0 context () maxima [(2, 4095), (13, 4294967295), (14, None), (15, None), (16, None)] aliases [(8, 'False'), (12, 'False')]",
+    "post-zxoS6w 0xbb8 context () maxima [(2, 4095), (13, 4294967295), (14, 0), (15, None), (16, None)] aliases [(8, 'False'), (12, 'False')]",
+    "post-zxoS6w 0xbbc context () maxima [(2, 4095), (13, 4294967295), (14, 0), (15, None), (16, None)] aliases [(8, 'False'), (12, 'False')]",
+    "post-zxoS6w 0xbc0 context () maxima [(2, 4095), (13, 4294967295), (14, None), (15, None), (16, None)] aliases [(8, 'False'), (12, 'False')]"
+  ],
+  "analysis_source": "c9de3667f4",
+  "new_generations": 0,
+  "new_loads": 0
+}
