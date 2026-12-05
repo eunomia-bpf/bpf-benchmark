@@ -1,0 +1,15 @@
+
+/var/tmp/kprog-tmp/xtetlimit15/condition.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <condition>:
+       0:	bf 10 00 00 00 00 00 00	r0 = r1
+       1:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+       2:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+       3:	bf 01 00 00 00 00 00 00	r1 = r0
+       4:	87 01 00 00 00 00 00 00	r1 = -r1
+       5:	4f 10 00 00 00 00 00 00	r0 |= r1
+       6:	a7 00 00 00 ff ff ff ff	r0 ^= -0x1
+       7:	77 00 00 00 3f 00 00 00	r0 >>= 0x3f
+       8:	95 00 00 00 00 00 00 00	exit

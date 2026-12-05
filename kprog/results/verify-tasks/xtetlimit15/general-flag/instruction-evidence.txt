@@ -1,0 +1,15 @@
+133: (4f) r1 |= r2                    ; R1=0x9990040000000000 R2=0x40000000000
+134: (7b) *(u64 *)(r10 -24) = r1      ; R1=0x9990040000000000 R10=fp0 fp-24=0x9990040000000000
+135: (18) r9 = 0xffff8f12080b0d30     ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=280)
+137: (07) r9 += 280                   ; R9=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)
+138: (b7) r1 = -72                    ; R1=-72
+139: (bf) r2 = r9                     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280) R9=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)
+140: (0f) r2 += r1                    ; R1=-72 R2=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=208)
+141: (18) r1 = 0xffff8f120705ee00     ; R1=map_ptr(map=process_call_he,ks=4,vs=25632)
+143: (85) call bpf_map_lookup_elem#1          ; R0=map_value_or_null(id=7,map=process_call_he,ks=4,vs=25632)
+144: (b7) r7 = 0                      ; R7=0
+145: (b7) r1 = 0                      ; R1=0
+146: (1f) r1 -= r0
+R1 pointer arithmetic on map_value_or_null prohibited, null-check it first
+verification time 15341 usec
+stack depth 392
