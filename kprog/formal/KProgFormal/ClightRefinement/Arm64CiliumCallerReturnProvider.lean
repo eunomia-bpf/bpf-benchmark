@@ -23,7 +23,8 @@ private noncomputable def parts : Parts := by
       unless node.isAppOfArity ctor arity do throwError "actual RETURN materialization changed"
       pure node.getAppArgs
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerR30Tag.after)) none
-    let loop ← peel original ``CC.Stmt.Sloop 2
+    let select ← peel original ``CC.Stmt.Sifthenelse 3
+    let loop ← peel select[2]! ``CC.Stmt.Sloop 2
     let value ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let tag ← peel value[1]! ``CC.Stmt.Ssequence 2
     let tail ← peel tag[1]! ``CC.Stmt.Ssequence 2
@@ -44,8 +45,8 @@ noncomputable def assignValid : CC.Stmt :=
 noncomputable def setBase : CC.Stmt :=
   .Sset ___a64_mat_base__3 (.Evar ___a64_numeric_return CC.tulong)
 noncomputable def returnBody : CC.Stmt := .Ssequence
-  (.Ssequence (.Sset _t'14169 (.Evar ___a64_numeric_return_valid CC.tuchar))
-    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'14169 CC.tuchar) CC.tint)
+  (.Ssequence (.Sset _t'14558 (.Evar ___a64_numeric_return_valid CC.tuchar))
+    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'14558 CC.tuchar) CC.tint)
       (.Ssequence (.Ssequence call assignReturn) assignValid) .Sskip)) setBase
 noncomputable def addValue : CC.Stmt := .Sset ___a64_mat_value__1
   (.Ebinop .Oadd (.Etempvar ___a64_mat_value__1 CC.tulong)
@@ -53,7 +54,11 @@ noncomputable def addValue : CC.Stmt := .Sset ___a64_mat_value__1
 noncomputable def storeValue : CC.Stmt :=
   .Sset ___a64_store_value (.Etempvar ___a64_mat_value__1 CC.tulong)
 
-theorem source : stage = .Sloop body .Sbreak := rfl
+theorem source : stage = .Sifthenelse
+    (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 30) CC.tuint)
+      (.Eunop .Oneg (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) CC.tint)
+    (.Sset ___a64_store_value (.Etempvar ___a64_read_value__1 CC.tulong))
+    (.Sloop body .Sbreak) := rfl
 theorem body_source : body = .Ssequence
     (.Sset ___a64_mat_value__1 (.Etempvar ___a64_read_value__1 CC.tulong))
     (.Ssequence
@@ -66,13 +71,14 @@ theorem body_source : body = .Ssequence
               (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint)
             (.Ssequence (.Sloop returnBody .Sbreak) addValue) .Sskip))
         storeValue)) := rfl
-theorem return_source : returnBody = s_trusted_arm64_arm64_sim_xdp_55 := rfl
+theorem return_source : .Ssequence (.Sloop returnBody .Sbreak) addValue =
+    s_trusted_arm64_arm64_sim_xdp_57 := rfl
 
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq assignReturn (.Kseq assignValid (.Kseq setBase
     (.Kloop1 returnBody .Sbreak (.Kseq addValue (.Kseq storeValue (.Kloop1 body .Sbreak k))))))
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  CC.PTree.set _t'14169 (CC.Val.Vint (0#32))
+  CC.PTree.set _t'14558 (CC.Val.Vint (0#32))
     (CC.PTree.set ___a64_mat_tag__1 (CC.Val.Vint (10#32))
       (CC.PTree.set ___a64_mat_value__1 (CC.Val.Vlong (0#64)) le))
 
@@ -129,8 +135,8 @@ private theorem eq_ten (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem not_valid (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'14169 = some (.Vint (0#32))) :
-    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'14169 CC.tuchar) CC.tint) =
+    (read : le.get _t'14558 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'14558 CC.tuchar) CC.tint) =
       some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -148,33 +154,37 @@ private theorem execute_at (e : CC.Env) (memory : CC.Mem)
     (le : CC.TempEnv)
     (word : le.get ___a64_read_value__1 = some (.Vlong (0#64)))
     (tag : le.get ___a64_read_tag__1 = some (.Vint (10#32))) (k : CC.Cont) :
-    InternalRun ge 19 (.State procedure stage k e le memory)
+    InternalRun ge 20 (.State procedure stage k e le memory)
       (.State procedure call (continuation k) e (resultEnv le) memory) := by
   have castRead := tag_cast e
     (CC.PTree.set ___a64_mat_value__1 (CC.Val.Vlong (0#64)) le) memory ((tag_survives le).trans tag)
+  have select_value (temps : CC.TempEnv) : CC.doEvalExpr ge e temps memory
+      (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 30) CC.tuint)
+        (.Eunop .Oneg (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) CC.tint) =
+      some (.Vint (0#32)) := rfl
   apply internalRun_of_steps
   all_goals
-    simp only [source,body_source,returnBody,steps,InternalPath,InternalState,CC.doStep,
+    simp only [source,select_value,body_source,returnBody,steps,InternalPath,InternalState,CC.doStep,
       temp_value,word,castRead,eq_four,eq_ten,not_valid,validRead,
       CC.PTree.gss,binop_type,unop_type,(bools memory).1,(bools memory).2,
       continuation,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,
       CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
-/-- Nineteen original internal steps read the actual valid0 and reach the actual callback statement. -/
+/-- Twenty original internal steps read the actual valid0 and reach the actual callback statement. -/
 theorem execute {m memory : CC.Mem} (locals : Arm64CiliumCallerDefaults.Locals m)
     (zero : CC.Mem.load .Mint8unsigned memory (locals.block 5) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv)
     (word : le.get ___a64_read_value__1 = some (.Vlong (0#64)))
     (tag : le.get ___a64_read_tag__1 = some (.Vint (10#32))) (k : CC.Cont) :
-    InternalRun ge 19 (.State procedure stage k (allocation m).1 le memory)
+    InternalRun ge 20 (.State procedure stage k (allocation m).1 le memory)
       (.State procedure call (continuation k) (allocation m).1 (resultEnv le) memory) := by
   exact execute_at (allocation m).1 memory (valid_value locals zero) le word tag k
 
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
-    (h0 : id ≠ ___a64_mat_value__1) (h1 : id ≠ ___a64_mat_tag__1) (h2 : id ≠ _t'14169) :
+    (h0 : id ≠ ___a64_mat_value__1) (h1 : id ≠ ___a64_mat_tag__1) (h2 : id ≠ _t'14558) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso _t'14169 id _ _ (Ne.symm h2),
+  rw [CC.PTree.gso _t'14558 id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_mat_tag__1 id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_mat_value__1 id _ _ (Ne.symm h0)]
 
@@ -262,7 +272,7 @@ theorem advance {m before : CC.Mem} (header : Header m) (sources : Sources m) (s
     (zero : CC.Mem.load .Mint8unsigned before (locals.block 5) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv) (k : CC.Cont) :
     ∃ result : Arm64CiliumCallerSPWriteMemory.Store (before := before) header sources scalars,
-      InternalRun ge 202
+      InternalRun ge 203
         (.State procedure Arm64CiliumCallerSPAlignment.tail
           (.Kloop1 Arm64CiliumCallerSPAlignment.body .Sbreak (.Kseq Arm64CiliumCallerMemOffsetPrefix.stage k))
           (allocation m).1 le before)
