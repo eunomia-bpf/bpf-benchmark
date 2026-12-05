@@ -1,0 +1,189 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 1d156e8097..cb11f28a91 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -315,3 +315,6 @@ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xlimit45/wordguard/in
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
+ kprog/verifier_range_shaping.h	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
+ kprog/arm64/arm64_sim_local_bpf.h	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
++kprog/verifier_range_shaping.h	2026-12-06	kprog/results/verify-tasks/atetframe37/instruction-evidence.json: zero-extended index loses compared interval; restore 6b94e26898 nonstack source facts	atetframe38
++kprog/verifier_shaping.py	2026-12-06	kprog/results/verify-tasks/atetframe37/instruction-evidence.json: zero-extended index loses compared interval; restore 6b94e26898 nonstack source facts	atetframe38
++kprog/verifier_shaping.py	2026-12-06	kprog/results/verify-tasks/atetframe39/instruction-evidence.json: retain zero-extended context-tag spill dependencies in full-width scalar stack storage	atetframe40
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 4d47fa28af..469e817188 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -302,12 +302,14 @@ static volatile union {
+                 ARM64_SIM_L_SHIFT(AUX), __a64_cmp_width)); \
+         ARM64_SIM_L_SET_SUB_FLAGS(__a64_cmp_lhs, __a64_cmp_rhs, __a64_cmp_width); \
+         if (__a64_cmp_width == ARM64_WIDTH_32) { \
++            __u64 __a64_cmp_word = (__u32)__a64_cmp_lhs; \
++            asm volatile("%0 = %0" : "+r"(__a64_cmp_word)); \
+             if ((COND) == ARM64_COND_EQ) { \
+-                if ((__u32)__a64_cmp_lhs == (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++                if (__a64_cmp_word == (__u64)(__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_NE) { \
+-                if ((__u32)__a64_cmp_lhs != (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++                if (__a64_cmp_word != (__u64)(__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_CC) { \
+-                if ((__u32)__a64_cmp_lhs < (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++                if (__a64_cmp_word < (__u64)(__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_GE) { \
+                 if ((__s32)__a64_cmp_lhs >= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LT) { \
+@@ -315,11 +317,11 @@ static volatile union {
+             } else if ((COND) == ARM64_COND_LE) { \
+                 if ((__s32)__a64_cmp_lhs <= (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_HI) { \
+-                if ((__u32)__a64_cmp_lhs > (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++                if (__a64_cmp_word > (__u64)(__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_CS) { \
+-                if ((__u32)__a64_cmp_lhs >= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++                if (__a64_cmp_word >= (__u64)(__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else if ((COND) == ARM64_COND_LS) { \
+-                if ((__u32)__a64_cmp_lhs <= (__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
++                if (__a64_cmp_word <= (__u64)(__u32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } else { \
+                 if ((__s32)__a64_cmp_lhs > (__s32)__a64_cmp_rhs) { EFFECT; goto LABEL; } \
+             } \
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 2cae20d7f7..395555e3a6 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1261,6 +1261,114 @@ def rematerialize_frame_values(document):
+     return head + 'body:             |\n' + body + '\n', changes
+ 
+ 
++def preserve_scalar_spill_identity(document, selected):
++    """Keep selected u32 spill values as zero-extended full-width spills.
++
++    The stored low word and every reloaded value retain their original value.
++    A dead temporary, or a saved temporary, carries the zero extension without
++    changing the source register's live upper bits.
++    """
++    head, body = document.split('body:             |', 1)
++    declaration = re.compile(
++        r'^  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*\n'
++        r'(?:[^\n]*\n)*?[^\n]*\}\n', re.M)
++    access = re.compile(
++        r'\s*(?:STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0'
++        r'|(?:dead )?\$w(\d+) = LDW32 %stack\.(\d+), 0)'
++        r'(?:, debug-location !\d+)?(?: :: .*)?')
++    eligible = {int(m[1]) for m in declaration.finditer(head)
++                if int(m[1]) in selected and 'size: 4, alignment: 4,' in m[0]}
++    for line in body.splitlines():
++        refs = set(map(int, re.findall(r'%stack\.(\d+)', line)))
++        if refs and not access.fullmatch(line):
++            eligible -= refs
++    if not eligible:
++        return document, []
++    head = declaration.sub(lambda m: m[0].replace(
++        'size: 4, alignment: 4,', 'size: 8, alignment: 8,')
++        if int(m[1]) in eligible else m[0], head)
++    scratch = max(map(int, re.findall(r'id: (\d+)', head))) + 1
++    physical = machine_blocks(body)
++    parents = {n: [] for n in physical}
++    effects = {}
++    for n, block in physical.items():
++        uses = kills = 0
++        effects[n] = []
++        for line in block['lines']:
++            used, defined = register_effects(line)
++            um = sum(1 << r for r in used)
++            dm = sum(1 << r for r in defined)
++            effects[n].append((um, dm))
++            uses |= um & ~kills
++            kills |= dm
++        block['uses'], block['kills'] = uses, kills
++        for successor in block['successors']:
++            parents[successor].append(n)
++    livein = dict.fromkeys(physical, 0)
++    liveout = dict(livein)
++    queue = deque(physical)
++    queued = set(queue)
++    while queue:
++        n = queue.popleft()
++        queued.remove(n)
++        out = 0
++        for successor in physical[n]['successors']:
++            out |= livein[successor]
++        liveout[n] = out
++        incoming = physical[n]['uses'] | (out & ~physical[n]['kills'])
++        if incoming != livein[n]:
++            livein[n] = incoming
++            for parent in parents[n]:
++                if parent not in queued:
++                    queue.append(parent)
++                    queued.add(parent)
++    after = {}
++    for n, block in physical.items():
++        live = liveout[n]
++        for position in reversed(range(len(block['lines']))):
++            after[n, position] = live
++            um, dm = effects[n][position]
++            live = um | (live & ~dm)
++    register_effects.cache_clear()
++    rewritten = []
++    saved = False
++    blockn, position = None, -1
++    for line in body.splitlines():
++        label = re.match(r'  bb\.(\d+)[^:]*:', line)
++        if label:
++            blockn, position = int(label[1]), -1
++        else:
++            position += 1
++        match = access.fullmatch(line)
++        if not match or int(match[2] or match[4]) not in eligible:
++            rewritten.append(line)
++            continue
++        slot = int(match[2] or match[4])
++        if match[1] is None:
++            rewritten.append(f'    $r{match[3]} = LDD %stack.{slot}, 0')
++            continue
++        source = int(match[1])
++        live = after[blockn, position]
++        free = [r for r in range(10) if r != source and not live & (1 << r)]
++        temporary = free[0] if free else (0 if source != 0 else 1)
++        if not free:
++            rewritten.append(f'    STD $r{temporary}, %stack.{scratch}, 0')
++            saved = True
++        rewritten.extend([
++            f'    $w{temporary} = MOV_rr_32 $w{source}, implicit-def $r{temporary}',
++            f'    STD $r{temporary}, %stack.{slot}, 0'])
++        if not free:
++            rewritten.append(f'    $r{temporary} = LDD %stack.{scratch}, 0')
++    if saved:
++        template = next(declaration.finditer(head))[0]
++        extra = re.sub(r'id: \d+,', f'id: {scratch},', template, count=1)
++        extra = re.sub(r'size: \d+, alignment: \d+,',
++                       'size: 8, alignment: 8,', extra, count=1)
++        end = list(declaration.finditer(head))[-1].end()
++        head = head[:end] + extra + head[end:]
++    return head + 'body:             |' + '\n'.join(rewritten) + '\n', sorted(eligible)
++
++
+ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+                      compiler_state=None):
+     def tool(command, output):
+@@ -1574,9 +1682,9 @@ class Arm64RangeProvenance:
+                               if state.aliases[0] is False} if not packet and not any(
+                                   context for context, _ in (source_states or {})) else set()
+ 
++        nested_pcs = {pc for context, pc in (source_states or {}) if context}
+         self.nonstack_states = {pc: state for (context, pc), state in (source_states or {}).items()
+-                                if not context} if not any(
+-                                    context for context, _ in (source_states or {})) else {}
++                                if not context and pc not in nested_pcs}
+ 
+         self.nonstack_fill_bounds = {}
+         for pc in self.nonstack_fills:
+@@ -2367,7 +2475,8 @@ class Arm64RangeProvenance:
+         # A must-nonstack base excludes only the stack dispatch arm. All
+         # other tags retain the ordinary instruction and recovery routes.
+         if (insn.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
+-                              'str', 'strb', 'strh'} and len(insn.operands) == 2
++                              'ldur', 'ldurb', 'ldurh', 'ldursb', 'ldursh', 'ldursw',
++                              'str', 'strb', 'strh', 'stur', 'sturb', 'sturh'} and len(insn.operands) == 2
+                 or insn.mnemonic == 'stp' and len(insn.operands) == 3):
+             state = self.nonstack_states.get(insn.addr)
+             memory_operand = len(insn.operands) - 1
