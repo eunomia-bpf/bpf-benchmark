@@ -1,6 +1,6 @@
 # post-TNNfTY arm64 copy-bound continuation
 
-Scope: one Tracee request, post-TNNfTY. Cohort counts before and after: accepted 0/1 to 0/1; refused 1/1 to 1/1. The new candidate has no checker verdict yet. Other applications were outside this cohort.
+Scope: one Tracee request, post-TNNfTY. Cohort counts before and after: accepted 0/1 to 0/1; refused 1/1 to 1/1. B at 1dee51e029 is identical to the indexed B at 6cf679d782 and retains that refusal without another load. Other applications were outside this cohort.
 
 B at 6cf679d782 was generated successfully, differed from aframe81 according to bsame.py, and received one stock-checker load on Spark1 (batch-012). The retained result is refused at B19465 after 435751 processed instructions, stack depth 432+0. The refusing instruction reads a packed tag word with variable offset from stack R0. The verdict was added to vindex under key aae1345a4bbe2505f173f084f0e40068d77ea68712f8bbee7f82420f142f7ea5. This session recovered that existing load and performed zero additional loads.
 
@@ -8,6 +8,8 @@ Native evidence establishes a 400-byte frame, the source array at SP+104, and a 
 
 Candidate 1dee51e029dd3702e8fcffb809c9dd68eec381f5 removes the compile-time-constant condition from the auxiliary scalar32 store. Complete aligned low-word stores continue through the existing selected-slot dispatch, preserve the complete low 32 bits, and keep partial-store invalidation. Architectural memory bytes are unchanged. This follows the design's faithful simulator specialized to P and checked by the stock checker. The focused runtime-index check passed 128 index/width cases. Production delta: one changed header line; metadata: one freeze-open row. No new source tests were added.
 
-The candidate remains committed only in /var/tmp/kprog-worktrees/kprog-aframe82, task name aframe82. The inherited chain and candidate have not landed. The worktree was created at 13:43 UTC and its three-hour expiry is 16:43 UTC. Generation runs with a 6 GB limit applied only to gen.py. The checker runner used kprog/verify source at c65d03ba6587a59916d4e33853e8757c12664b10; verify-b identity is recorded in context.json.
+Generation at 1dee51e029 completed in 134.1 seconds. bsame.py compared its B against gen-bound and returned same, digest 528f30f362d61e0867beb4f799fd04d90e7c6c4c14831e01df248d6123d0f1d5. Removing the constant-index gate has no effect on this compiled B; it does not explain the observed range loss. The inherited chain and candidate were saved under /workspaces/kprog-raw/worktrees-saved/kprog-aframe82-20261205T142150Z and the task worktree was dropped. No production change landed. Generation used a 6 GB limit applied only to gen.py. The checker runner used kprog/verify source at c65d03ba6587a59916d4e33853e8757c12664b10; verify-b identity is recorded in context.json.
 
 Evidence: bound-verdict.json, bound-checker.log.gz, bound-guest.log, instruction-evidence.json, layout-evidence.txt, bsame-bound.txt, context.json, and scalar32-runtime-check.txt. Persistent raw output: /workspaces/kprog-raw/aframe82/.
+
+Final state: no generation or guest load from this session remains running. The next step is to restore the saved chain through 6cf679d782 in a fresh task worktree and trace the loss of the source-selected 32-byte bound through the packed-tag/low-word restore path before P 0x2f10. The runtime-index-gate candidate produced identical B. The remaining refusal and the accepted count are recorded above.
