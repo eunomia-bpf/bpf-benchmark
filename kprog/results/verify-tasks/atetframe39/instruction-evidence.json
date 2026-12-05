@@ -1,0 +1,145 @@
+[
+  {
+    "request": "post-BZEDvA",
+    "app": "tetragon",
+    "source_commit": "85844b0bf8e5a4ae581b330ec57541e454961f1e",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/atetframe38/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "context": "/workspaces/kprog-raw/atetframe38/BZEDvA.context.json",
+    "log": "/workspaces/kprog-raw/atetframe38/results/atetframe38-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+    "B_digest": "5dba6f73e78d78ea577cd451abd9543b603bc818bf03edfc7efa552b2c16463f",
+    "context_digest": "4ff3805a406cdcedd1ab7a31881586c829a04ae2055325f49612f9fb433e6a4a",
+    "verdict": "refused",
+    "first_instruction": 560481,
+    "processed": 1451,
+    "frame_bytes": 376,
+    "rounded_chain": 384,
+    "previous": {
+      "task": "atetframe35",
+      "verdict": "refused",
+      "first_instruction": 521013,
+      "processed": 1325
+    },
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "interval_branch": "530279: (25) if r1 > 0x4 goto pc+9504         ; R1=scalar(id=27,smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) R8=scalar(id=27,smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7))",
+    "first_refusal_window": [
+      "560473: (07) r1 += 63                 ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24320)",
+      "560474: (63) *(u32 *)(r1 +0) = r9     ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24320) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "560475: (54) w4 &= 255                ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "560476: (79) r1 = *(u64 *)(r10 -184)          ; R1=ctx() R10=fp0 fp-184=ctx()",
+      "560477: (56) if w4 != 0x4 goto pc+5   ; R4=4",
+      "560478: (07) r1 += 288                ; R1=ctx(off=288)",
+      "560479: (18) r2 = 0xffff0000c299adb8          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=11688,off=11400)",
+      "560481: (0f) r2 += r1",
+      "R2 pointer += pointer prohibited"
+    ],
+    "native_tailcall_pc": "0x444",
+    "generated_source_line": 3673,
+    "native_window": [
+      "/* 0x430: stur w8, [x22, #63] */",
+      "/* 0x434: adrp x1, 0 <kprobe_calls> */",
+      "/* 0x438: mov x0, x19 */",
+      "/* 0x43c: mov w2, #0x3 */",
+      "/* 0x440: ldr x1, [x1] */",
+      "/* 0x444: bl 0 <bpf_tail_call> */"
+    ],
+    "helper_tag_spill": {
+      "map_offset": 1688,
+      "slot": 468,
+      "component": 189425,
+      "scalar": true,
+      "width": 4,
+      "storage": 762,
+      "stores": 1,
+      "reads": 11,
+      "first": 1585,
+      "last": 47441,
+      "evidence": [
+        {
+          "block": 46,
+          "line": 1585,
+          "slot": 468,
+          "instruction": "STW32 killed $w4, %stack.468, 0"
+        }
+      ]
+    },
+    "helper_tag_stores": [
+      "559162: (63) *(u32 *)(r0 +1688) = r4          ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=11688) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+    ]
+  },
+  {
+    "request": "post-JJoagQ",
+    "app": "tetragon",
+    "source_commit": "85844b0bf8e5a4ae581b330ec57541e454961f1e",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/atetframe38/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "context": "/workspaces/kprog-raw/atetframe38/JJoagQ.context.json",
+    "log": "/workspaces/kprog-raw/atetframe38/results/atetframe38-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+    "B_digest": "22b77d4ff520f50b39c319cf9cb82f1204e9e70a54a6eca3f763f322fc69c9bd",
+    "context_digest": "586469d091a4b6c4e0fe0f832c3a4e4663251c82bedac0a5b5a4c09fcf74a46d",
+    "verdict": "refused",
+    "first_instruction": 552613,
+    "processed": 1352,
+    "frame_bytes": 376,
+    "rounded_chain": 384,
+    "previous": {
+      "task": "atetframe35",
+      "verdict": "refused",
+      "first_instruction": 520975,
+      "processed": 1240
+    },
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "interval_branch": "522697: (25) if r1 > 0x4 goto pc+9274         ; R1=scalar(id=19,smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) R8=scalar(id=19,smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7))",
+    "first_refusal_window": [
+      "552604: (18) r2 = 0xffff0000c2138130          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=11688)",
+      "552606: (61) r2 = *(u32 *)(r2 +1120)          ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "552607: (54) w2 &= 255                ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "552608: (79) r1 = *(u64 *)(r10 -184)          ; R1=ctx() R10=fp0 fp-184=ctx()",
+      "552609: (56) if w2 != 0x4 goto pc+5   ; R2=4",
+      "552610: (07) r1 += 288                ; R1=ctx(off=288)",
+      "552611: (18) r2 = 0xffff0000c213adb8          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=11688,off=11400)",
+      "552613: (0f) r2 += r1",
+      "R2 pointer += pointer prohibited"
+    ],
+    "native_tailcall_pc": "0x3f4",
+    "generated_source_line": 3408,
+    "native_window": [
+      "/* 0x3e0: stur w8, [x22, #63] */",
+      "/* 0x3e4: adrp x1, 0 <retkprobe_calls> */",
+      "/* 0x3e8: mov x0, x19 */",
+      "/* 0x3ec: mov w2, #0x3 */",
+      "/* 0x3f0: ldr x1, [x1] */",
+      "/* 0x3f4: bl 0 <bpf_tail_call> */"
+    ],
+    "helper_tag_spill": {
+      "map_offset": 1120,
+      "slot": 459,
+      "component": 2923022,
+      "scalar": true,
+      "width": 4,
+      "storage": 459,
+      "stores": 42,
+      "reads": 43,
+      "first": 1084,
+      "last": 976701,
+      "evidence": [
+        {
+          "block": 6,
+          "line": 1084,
+          "slot": 459,
+          "instruction": "STW32 killed $w2, %stack.459, 0"
+        },
+        {
+          "block": 7,
+          "line": 1101,
+          "slot": 459,
+          "instruction": "STW32 killed $w2, %stack.459, 0"
+        }
+      ]
+    },
+    "helper_tag_stores": [
+      "1137: (63) *(u32 *)(r0 +1120) = r3    ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=11688) R3=1",
+      "1146: (63) *(u32 *)(r0 +1120) = r1    ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=11688) R1=1"
+    ]
+  }
+]
