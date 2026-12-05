@@ -101,7 +101,7 @@ theorem reference_step (s : Reference.AArch64.State) (instruction : Reference.AA
     history, List.drop_length, afterError, noError]
   rfl
 
-/-- The actual ordinary scalar MOVK203 call refines the real checked step,
+/-- The actual ordinary scalar MOVK204 call refines the real checked step,
 using actual typed cell loads and preserving the original reader frontier. -/
 theorem call_corresponds_bound (world : CC.CGenv) (binding : CallBindings world)
     {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
@@ -118,7 +118,7 @@ theorem call_corresponds_bound (world : CC.CGenv) (binding : CallBindings world)
     (decoded : instruction.decoded = .DPI (.Move_wide_imm (fields i imm column narrow)))
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
-    ∃ after, InternalRun world 203
+    ∃ after, InternalRun world 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Arm64MovImmediate.Dispatch.Keep.arguments
           (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
@@ -147,7 +147,7 @@ theorem call_corresponds {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (decoded : instruction.decoded = .DPI (.Move_wide_imm (fields i imm column narrow)))
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
-    ∃ after, InternalRun Arm64NumericProgram.ge 203
+    ∃ after, InternalRun Arm64NumericProgram.ge 204
       (.Callstate (.Internal Arm64Nop.handler)
         (Arm64MovImmediate.Dispatch.Keep.arguments
           (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
