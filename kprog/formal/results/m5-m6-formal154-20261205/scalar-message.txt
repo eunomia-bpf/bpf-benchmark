@@ -1,0 +1,7 @@
+Follow scalar tag normalization in the STP writer proof
+
+Proof-only migration executes the current tag-normalization assignments
+before the scalar branch. It records the three changed temporaries,
+preserves the complete heap, and composes 17 steps with the word store.
+
+Focused lake build passes (944 jobs). Runtime code is unchanged.

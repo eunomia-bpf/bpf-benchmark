@@ -1,0 +1,66 @@
+{
+  "problem": "Migrate current STP writer guard and ordered confirmation",
+  "guard": {
+    "commit": "a0e11713d1",
+    "steps": 7,
+    "from_prefix_steps": 31,
+    "removed_theorems": [
+      "abi_eq",
+      "abi_value",
+      "arm_true",
+      "tag_false"
+    ],
+    "added_theorems": [
+      "flag_true",
+      "reg_present",
+      "reg_sp"
+    ],
+    "inventory_delta": -1
+  },
+  "sp": {
+    "commit": "e524950424",
+    "steps": 13,
+    "from_prefix_steps": 44
+  },
+  "production_changes": 0,
+  "heap": "complete heap preserved",
+  "next": "Migrate Arm64CiliumCallerMOVSTPSecondOffset extraction from the actual current second-offset subtree, replacing obsolete s_trusted_arm64_arm64_sim_xdp_580; migrate execution, result and frame proofs; focused-build and commit; restart closure, full lake build and make check in order.",
+  "mask": {
+    "temporaries": [
+      "_t'505",
+      "_t'506",
+      "_t'507"
+    ],
+    "focused_build_jobs": 943,
+    "execution_semantics": "unchanged",
+    "commit": "22dedc192d2ccdbe2cefa7bbbfd0ae2b13e29e7f"
+  },
+  "scalar": {
+    "steps": 17,
+    "from_mask_steps": 51,
+    "focused_build_jobs": 944,
+    "normalization": "writes t509 and stw_tag__2 before t512 scalar selection",
+    "commit": "27b615639cbe83740b8bbbf058159097e52372ac"
+  },
+  "tag_index": {
+    "commit": "e14a2b8ed9",
+    "from_scalar_steps": 24,
+    "focused_build_jobs": 945
+  },
+  "tag": {
+    "commit": "55ec441ece",
+    "focused_build_jobs": 946,
+    "tag_source": "___a64_stw_tag__2",
+    "load_temporary": "_t'513"
+  },
+  "tail": {
+    "commit": "4b476053df",
+    "focused_build_jobs": 947,
+    "sp_temporary": "_t'14291"
+  },
+  "suffix": {
+    "commit": "3383312fa3663405a9f68514b1bcb1095dd4c1f5",
+    "prefix_steps": 113,
+    "focused_build_jobs": 948
+  }
+}

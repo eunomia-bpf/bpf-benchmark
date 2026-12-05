@@ -1,0 +1,7 @@
+Align STP mask proof with current selection temporaries
+
+Proof-only migration extracts the actual all-ones assignment and follows
+the current mask and action temporaries. Execution and frame proofs
+retain the same branch semantics and complete heap.
+
+Focused lake build passes (943 jobs). Runtime code is unchanged.

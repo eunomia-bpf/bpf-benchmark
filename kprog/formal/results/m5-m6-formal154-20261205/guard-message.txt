@@ -1,0 +1,7 @@
+Align STP writer guard proof with the reached ABI conditional
+
+Proof-only migration follows the current caller export. The actual guard
+selects the SP branch in seven steps and composes with the ABI-reading
+24-step prefix in 31 steps, preserving the complete heap.
+
+Focused lake build passes (939 jobs). Runtime code is unchanged.

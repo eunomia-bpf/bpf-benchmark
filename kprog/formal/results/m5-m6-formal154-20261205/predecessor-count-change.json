@@ -1,0 +1,19 @@
+{
+  "commit": "a0f2d3e6e1",
+  "before": 19,
+  "after": 18,
+  "removed": [
+    "arm_source",
+    "arm_value",
+    "constant_eq",
+    "one_value",
+    "zero_value"
+  ],
+  "added": [
+    "abi_eq",
+    "abi_source",
+    "abi_value",
+    "tag_false"
+  ],
+  "explanation": "arm_source became abi_source. Four obsolete constant/arm evaluation lemmas (constant_eq, zero_value, one_value, arm_value) were replaced by three ABI evaluation lemmas (abi_value, abi_eq, tag_false); all other theorem names remain. This structural migration reduced the inventory by one, without changing retained scoped O1/O2/O4 witnesses."
+}
