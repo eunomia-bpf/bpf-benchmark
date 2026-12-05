@@ -6,9 +6,9 @@ import KProgFormal.ClightRefinement.X86SubFlagValues
 namespace KProgFormal.ClightRefinement.X86ProducerSubOfStore
 open X86ProducerLayout (ge)
 open X86ProducerSubBody (handler allocation)
-noncomputable def statement : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_IMM_69
+noncomputable def statement : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_IMM_68
 
-noncomputable def pointerTemp : CC.Ident := X86_program_profile_bpf._t'233
+noncomputable def pointerTemp : CC.Ident := X86_program_profile_bpf._t'231
 
 noncomputable def pointerExpr : CC.Expr := .Efield
   (.Ederef (.Etempvar X86_program_profile_bpf.___x86_bind (CC.tptr X86ProducerHeaderSource.headerType))
