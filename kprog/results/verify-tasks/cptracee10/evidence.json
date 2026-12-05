@@ -1,0 +1,801 @@
+{
+  "request": "post-3EJcuD",
+  "source_commit": "c3570c071e9b665a471324fb9d0866654c207acf",
+  "diagnostic_only": true,
+  "joins": [
+    {
+      "B": 139268,
+      "parent_states": 6,
+      "source": {
+        "B": 139267,
+        "line": 18925,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_BE, 0x4438, 0x4451, x86_l_4451);",
+        "file": "/var/tmp/kprog-tmp/cptracee8/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-e094d583fb0825d4daafdd454e95fdb2e6e5be4c21c229d2507b764fc5073590-eh01fdww/generated/trusted_x86.bpf.c"
+      },
+      "instruction_visits": 6533,
+      "fp288_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fp288_first_reads": {
+        "0": [
+          140243,
+          140605
+        ],
+        "1": [
+          140243,
+          140605
+        ],
+        "2": [
+          140243,
+          140605
+        ],
+        "3": [
+          140243,
+          140605
+        ],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "varying_summary": {
+        "R0": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              2
+            ],
+            [
+              "ctx()",
+              4
+            ]
+          ]
+        },
+        "R1": {
+          "distinct": 2,
+          "samples": [
+            [
+              "1",
+              2
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,smin=smin32=0,smax=umax=smax32=umax32=31999,var_off=(0x0; 0x7fff))",
+              4
+            ]
+          ]
+        },
+        "R7": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=31997,var_off=(0x0; 0x7fff))",
+              2
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=31998,smax=umax=smax32=umax32=31999,var_off=(0x7cfe; 0x1))",
+              4
+            ]
+          ]
+        },
+        "R8": {
+          "distinct": 2,
+          "samples": [
+            [
+              "P1",
+              5
+            ],
+            [
+              "1",
+              1
+            ]
+          ]
+        },
+        "fp-24": {
+          "distinct": 2,
+          "samples": [
+            [
+              "P0x99999919999",
+              4
+            ],
+            [
+              "0x99999919999",
+              2
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct": 1,
+          "samples": [
+            [
+              "scalar(umin=1)",
+              6
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct": 2,
+          "samples": [
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=14,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              2
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=22,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              4
+            ]
+          ]
+        },
+        "fp-328": {
+          "distinct": 2,
+          "samples": [
+            [
+              "mmmm0",
+              2
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216)",
+              4
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct": 2,
+          "samples": [
+            [
+              "map_value(map=bufs,ks=4,vs=32768)",
+              2
+            ],
+            [
+              "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+              4
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              2
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              4
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct": 1,
+          "samples": [
+            [
+              "scalar(umin=1)",
+              6
+            ]
+          ]
+        },
+        "fp-464": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              2
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              4
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 139307,
+      "parent_states": 4358,
+      "source": {
+        "B": 139307,
+        "line": 41,
+        "text": "        asm volatile(\"%0 = *(u16 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "file": "/var/tmp/kprog-worktrees/kprog-cptracee8/kprog/x86/../formal/generated/x86_mem_access.h"
+      },
+      "instruction_visits": 1089,
+      "fp288_live_bytes": [],
+      "fp288_first_reads": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "varying_summary": {
+        "fp-24": {
+          "distinct": 2,
+          "samples": [
+            [
+              "P0x99999919999",
+              3269
+            ],
+            [
+              "0x99999919999",
+              1089
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct": 1090,
+          "samples": [
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6676,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              2
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6674,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              4
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6678,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              4
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct": 2,
+          "samples": [
+            [
+              "map_value(map=bufs,ks=4,vs=32768)",
+              3078
+            ],
+            [
+              "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+              1280
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              3078
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1280
+            ]
+          ]
+        },
+        "fp-464": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              3078
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1280
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 139533,
+      "parent_states": 4352,
+      "source": {
+        "B": 139533,
+        "line": 18999,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RBX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 3ULL);",
+        "file": "/var/tmp/kprog-tmp/cptracee8/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-e094d583fb0825d4daafdd454e95fdb2e6e5be4c21c229d2507b764fc5073590-eh01fdww/generated/trusted_x86.bpf.c"
+      },
+      "instruction_visits": 2179,
+      "fp288_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fp288_first_reads": {
+        "0": [
+          140243,
+          140605
+        ],
+        "1": [
+          140243,
+          140605
+        ],
+        "2": [
+          140243,
+          140605
+        ],
+        "3": [
+          140243,
+          140605
+        ],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "varying_summary": {
+        "R9": {
+          "distinct": 2,
+          "samples": [
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=10,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+              2178
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2174
+            ]
+          ]
+        },
+        "fp-48": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2174
+            ]
+          ]
+        },
+        "fp-56": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar(umin=0x7ffffffffffff4d0,umax=0xfffffffffffff4cf)",
+              2174
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2174
+            ]
+          ]
+        },
+        "fp-72": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar(smin=-16,smax=0x7fffffffffffffef)",
+              2174
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar(umin=1)",
+              2174
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2174
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-160": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-168": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-176": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-184": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-192": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar(umin=0x7fffffffffffffc0,umax=0xffffffffffffffbf)",
+              2174
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct": 1088,
+          "samples": [
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6676,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              4
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6674,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              4
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6678,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              4
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0",
+              2178
+            ],
+            [
+              "scalar()",
+              2174
+            ]
+          ]
+        },
+        "fp-328": {
+          "distinct": 2,
+          "samples": [
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=216,off=216)",
+              4338
+            ],
+            [
+              "mmmm0",
+              14
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct": 2,
+          "samples": [
+            [
+              "map_value(map=bufs,ks=4,vs=32768)",
+              3078
+            ],
+            [
+              "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+              1274
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              3078
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1274
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct": 1,
+          "samples": [
+            [
+              "scalar(umin=1)",
+              4352
+            ]
+          ]
+        },
+        "fp-464": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              3078
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1274
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 139740,
+      "parent_states": 0,
+      "source": {
+        "B": 139740,
+        "line": 19302,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RBX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 2ULL);",
+        "file": "/var/tmp/kprog-tmp/cptracee8/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-e094d583fb0825d4daafdd454e95fdb2e6e5be4c21c229d2507b764fc5073590-eh01fdww/generated/trusted_x86.bpf.c"
+      },
+      "instruction_visits": 2179,
+      "fp288_live_bytes": [],
+      "fp288_first_reads": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "varying_summary": {}
+    },
+    {
+      "B": 139850,
+      "parent_states": 6537,
+      "source": {
+        "B": 139839,
+        "line": 19362,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_perf_event_output);",
+        "file": "/var/tmp/kprog-tmp/cptracee8/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-e094d583fb0825d4daafdd454e95fdb2e6e5be4c21c229d2507b764fc5073590-eh01fdww/generated/trusted_x86.bpf.c"
+      },
+      "instruction_visits": 4358,
+      "fp288_live_bytes": [],
+      "fp288_first_reads": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "varying_summary": {
+        "R5": {
+          "distinct": 4,
+          "samples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=32004,var_off=(0x0; 0x7fff))",
+              1090
+            ],
+            [
+              "Pscalar(smin=smin32=0,smax=umax=smax32=umax32=32004,var_off=(0x0; 0x7fff))",
+              2180
+            ],
+            [
+              "32005",
+              1089
+            ]
+          ]
+        },
+        "fp-24": {
+          "distinct": 2,
+          "samples": [
+            [
+              "0x99999919999",
+              4358
+            ],
+            [
+              "P0x99999919999",
+              2179
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct": 1090,
+          "samples": [
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6676,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              3
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6674,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              6
+            ],
+            [
+              "map_value(map=signal_data_map,ks=4,vs=32072,off=6678,smin=smin32=0,smax=umax=smax32=umax32=23799,var_off=(0x0; 0x7fff))",
+              6
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct": 2,
+          "samples": [
+            [
+              "map_value(map=bufs,ks=4,vs=32768)",
+              4617
+            ],
+            [
+              "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+              1920
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              4617
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1920
+            ]
+          ]
+        },
+        "fp-464": {
+          "distinct": 2,
+          "samples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              4617
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1920
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 140422,
+      "parent_states": 0,
+      "source": {
+        "B": 140422,
+        "line": 19154,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+        "file": "/var/tmp/kprog-tmp/cptracee8/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-e094d583fb0825d4daafdd454e95fdb2e6e5be4c21c229d2507b764fc5073590-eh01fdww/generated/trusted_x86.bpf.c"
+      },
+      "instruction_visits": 2178,
+      "fp288_live_bytes": [],
+      "fp288_first_reads": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "varying_summary": {}
+    },
+    {
+      "B": 140698,
+      "parent_states": 0,
+      "source": {
+        "B": 140697,
+        "line": 19218,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 5ULL);",
+        "file": "/var/tmp/kprog-tmp/cptracee8/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-e094d583fb0825d4daafdd454e95fdb2e6e5be4c21c229d2507b764fc5073590-eh01fdww/generated/trusted_x86.bpf.c"
+      },
+      "instruction_visits": 1088,
+      "fp288_live_bytes": [],
+      "fp288_first_reads": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "varying_summary": {}
+    }
+  ],
+  "checkpoint_key": "first_idx in the precision-walk record; parent-state snapshots, not additional instruction visits",
+  "precision_note": "P annotations are retained as precision metadata; fp-24 has one numeric value",
+  "candidate_source": "bf6935aca4",
+  "frame_bytes": 488,
+  "processed": 16777217,
+  "refusal_B": 140698
+}
