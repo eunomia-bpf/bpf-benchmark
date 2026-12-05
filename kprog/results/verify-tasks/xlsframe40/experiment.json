@@ -1,0 +1,47 @@
+{
+  "task_source_commit": "763a535aa34ac3c5b6eb91368c7f81582c3f073b",
+  "mir_source_commit": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
+  "scripts": {
+    "prepare.py": "8f1bb5bcbdee897ef2385cbb21b661164c1eb6c7571e2622c668ff9bddeea08b",
+    "byte-tags.py": "249072f742a643188ab70ba7af485fb7410c03c5288bf4ba87ce95326472f46d",
+    "map.py": "a688c49b1350cda10afbda8788de38869f5f29deb709434de8b0e7c1296aeb93",
+    "packed-tags.py": "aa39aa1085fa04d6e02c296e6450848c62bba88df2e0eac7f59d7b46a2722443",
+    "provenance.py": "f8cd6ebefff8691dedf8984bc5eb1943d14acfa809f8ad2703aefa38e259aaf6",
+    "analyze.py": "f9189197aebad3bf662990897a961f1430244ba7775a65aaf2fc5678794163a1",
+    "trace.py": "2621e243a7641cb8741edb43e7045f4161edbf2a2266800e7ee12b62df31fb07"
+  },
+  "frames": {
+    "object": "/workspaces/kprog-raw/xlsframe40/packed-tags/LSEu4v.map-ext.bpf.o",
+    "frames": {
+      ".text": {
+        "bytes": 16,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 464,
+        "rounded": 480
+      }
+    },
+    "rounded_chain": 512
+  },
+  "tag_cells": 191,
+  "byte_reads": 3458,
+  "byte_stores": 2933,
+  "component1257_byte_reads": 207,
+  "component1382": {
+    "tag": 2194,
+    "byte_reads": 496,
+    "all_reads": 529,
+    "map_offset": 200
+  },
+  "new_verdict": {
+    "verdict": "refused",
+    "first_refusal_instruction": 138977,
+    "processed": 9371,
+    "key": "872a89da02ab9987d4496d0f05249dbb284cf48d8268ef369fed67391fee49a4",
+    "bsame": "different",
+    "claim_exit": 1,
+    "index_add_exit": 0
+  },
+  "verify_commit": "763a535aa34ac3c5b6eb91368c7f81582c3f073b"
+}

@@ -1,0 +1,201 @@
+{
+  "object": "/workspaces/kprog-raw/xlsframe38/packed-tags/LSEu4v.map-ext.bpf.o",
+  "instruction_to_block": [
+    {
+      "block": 73904,
+      "start_instruction": 73995,
+      "size_instructions": 5
+    }
+  ],
+  "bytecode_instruction_fields": {
+    "73997": [
+      24,
+      3,
+      0,
+      0
+    ],
+    "73999": [
+      97,
+      51,
+      0,
+      0
+    ],
+    "74009": [
+      84,
+      3,
+      0,
+      255
+    ],
+    "74011": [
+      86,
+      3,
+      5,
+      4
+    ],
+    "74015": [
+      121,
+      164,
+      -240,
+      0
+    ],
+    "74016": [
+      15,
+      65,
+      0,
+      0
+    ]
+  },
+  "scalar_map_offset": 0,
+  "spill_component": {
+    "slot": 1257,
+    "component": 1709444,
+    "scalar": true,
+    "width": 4,
+    "storage": 1257,
+    "stores": 10,
+    "reads": 209,
+    "first": 599,
+    "last": 645255,
+    "evidence": [
+      {
+        "block": 14,
+        "line": 599,
+        "slot": 1257,
+        "instruction": "STW32 killed $w2, %stack.1257, 0"
+      },
+      {
+        "block": 75834,
+        "line": 644033,
+        "slot": 1257,
+        "instruction": "STW32 killed $w2, %stack.1257, 0, debug-location !59998"
+      }
+    ]
+  },
+  "original_mir_blocks": {
+    "73904": [
+      "  bb.73904 (%ir-block.148160):",
+      "    successors: %bb.73905(0x80000000)",
+      "    liveins: $r1",
+      "",
+      "    $w9 = MOV_ri_32 0",
+      "    STD killed $r1, %stack.1263, 0",
+      "    $w3 = LDW32 %stack.1257, 0",
+      ""
+    ],
+    "73905": [
+      "  bb.73905 (%ir-block.148162):",
+      "    successors: %bb.73906(0x40000000), %bb.73907(0x40000000)",
+      "    liveins: $w3, $w9",
+      "",
+      "    DBG_LABEL !6899, debug-location !59141",
+      "    $w1 = COPY $w9, debug-location !59142",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !59142",
+      "    $r2 = LDD %stack.1263, 0",
+      "    JNE_ri_32 killed $w1, 4, %bb.73907, debug-location !59142",
+      "    JMP %bb.73906, debug-location !59142",
+      ""
+    ],
+    "73906": [
+      "  bb.73906 (%ir-block.148167):",
+      "    successors: %bb.73907(0x80000000)",
+      "    liveins: $w3, $w9",
+      "",
+      "    $r2 = LDD %stack.1263, 0, debug-location !59142",
+      "    $r1 = LDD %stack.1259, 0, debug-location !59142",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !52386, debug-location !59142",
+      ""
+    ],
+    "73907": [
+      "  bb.73907 (%ir-block.148170):",
+      "    successors: %bb.73908(0x40000000), %bb.73909(0x40000000)",
+      "    liveins: $r2, $w3, $w9",
+      "",
+      "    $w3 = AND_ri_32 killed $w3, 255, debug-location !52385",
+      "    $r1 = LDD %stack.1256, 0",
+      "    JNE_ri_32 $w3, 4, %bb.73909, debug-location !59142",
+      "    JMP %bb.73908, debug-location !59142",
+      ""
+    ],
+    "73908": [
+      "  bb.73908 (%ir-block.148173):",
+      "    successors: %bb.73909(0x80000000)",
+      "    liveins: $r2, $w3, $w9",
+      "",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !59142",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !59142",
+      "    $r4 = LDD %stack.1256, 0, debug-location !59142",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r4, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !52387, debug-location !59142",
+      ""
+    ]
+  },
+  "dataflow": {
+    "original": {
+      "73904": {
+        "full_word_before": [
+          1
+        ],
+        "loads": [
+          {
+            "instruction": "$w3 = LDW32 %stack.1257, 0",
+            "full_word_needed": true
+          }
+        ]
+      },
+      "73905": {
+        "full_word_before": [
+          3,
+          9
+        ],
+        "loads": []
+      },
+      "73906": {
+        "full_word_before": [
+          3,
+          9
+        ],
+        "loads": []
+      },
+      "73907": {
+        "full_word_before": [
+          2,
+          3,
+          9
+        ],
+        "loads": []
+      }
+    },
+    "instructions_only": {
+      "73904": {
+        "full_word_before": [
+          1
+        ],
+        "loads": [
+          {
+            "instruction": "$w3 = LDW32 %stack.1257, 0",
+            "full_word_needed": false
+          }
+        ]
+      },
+      "73905": {
+        "full_word_before": [
+          9
+        ],
+        "loads": []
+      },
+      "73906": {
+        "full_word_before": [
+          9
+        ],
+        "loads": []
+      },
+      "73907": {
+        "full_word_before": [
+          2,
+          9
+        ],
+        "loads": []
+      }
+    },
+    "seconds": 15.364478826522827
+  }
+}
