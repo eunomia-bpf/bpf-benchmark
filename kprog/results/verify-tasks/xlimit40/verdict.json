@@ -1,0 +1,32 @@
+{
+  "task": "xlimit40",
+  "post": "post-g3rXmG",
+  "source_commit": "0c70977698c3383f402d460072e1fb6614c530f6",
+  "phase": "complete",
+  "status": "refused",
+  "bsame": "different: rel .rel.text sec .text",
+  "frames": {
+    "frames": [
+      {
+        "name": "x86_sim_bpf_copy_scalar8_iter",
+        "section": ".text",
+        "frame": 32,
+        "rounded": 32,
+        "calls": 3
+      },
+      {
+        "name": "trusted_x86_x86_sim_xdp",
+        "section": "kprobe/trusted",
+        "frame": 440,
+        "rounded": 448,
+        "calls": 113
+      }
+    ],
+    "rounded_chain": 480
+  },
+  "object": "/workspaces/kprog-raw/xlimit40/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+  "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+  "log": "/workspaces/kprog-raw/xlimit40/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+  "claim_rc": 1,
+  "add_rc": 0
+}
