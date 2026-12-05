@@ -844,12 +844,12 @@ do { \
 				    ARM64_WIDTH_64,                       \
 			    KPROG_ARM64_STACK_WORD_ALIGNED(               \
 				    __a64_str_index))) {                  \
-			__a64_str_value =                                  \
-				__a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)];\
 			__u8 __a64_str_tag; \
 			ARM64_SIM_L_TAG_GET_INTO(__a64_str_tag, KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)); \
 			if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_str_tag)) \
 				ARM64_SIM_L_STACK_POINTER_READ_INTO(__a64_str_value, KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)); \
+			else \
+				__a64_str_value = __a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)]; \
 		} else {                                                   \
 			__a64_str_value = (__u64)__a64_stack.b[__a64_str_index];\
 			if (__a64_str_width >= ARM64_WIDTH_16)\
@@ -1420,6 +1420,13 @@ arm64_sim_bpf_probe_load_into(
         __u32 limit = (__u32)displacement & 4095U;
         __u64 result = 0;
         int next;
+        /* Mode 4 restores the bounded fill in the existing typed helper. */
+        if (width == 4) {
+            bpf_for(next, 0, limit)
+                dest->byte[(__u32)next] = (__u8)base;
+            *value = 0;
+            return 0;
+        }
         bpf_for(next, 0, limit) {
             __u32 cursor = (__u32)next;
             __u8 byte = 0;

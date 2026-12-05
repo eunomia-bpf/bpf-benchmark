@@ -2388,7 +2388,7 @@ class Arm64RangeProvenance:
     def append_compare_range(self, lines, index, fused):
         insn = self.insns[index]
         # Preserve the complete modulo-32 recurrence while giving each word
-        # write the same four-byte scalar representation at a loop join.
+        # write the same complete value through independently loaded halfwords.
         if (insn.mnemonic == 'sub' and len(insn.operands) == 3
                 and insn.operands[0] == insn.operands[1]
                 and insn.operands[0].startswith('w')
@@ -2399,9 +2399,9 @@ class Arm64RangeProvenance:
             lines.extend([
                 f'\t/* 0x{insn.addr:x}: exact recurrent word subtraction */', '\t{',
                 f'\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG({enc.dst}) - (__u32)ARM64_SIM_L_READ_REG({enc.src2});',
-                '\t\tvolatile __u8 __a64_word_bytes[4];',
-                *[f'\t\t__a64_word_bytes[{i}] = (__u8)(__a64_word >> {8*i});' for i in range(4)],
-                '\t\t__a64_word = ' + ' | '.join(f'((__u32)__a64_word_bytes[{i}] << {8*i})' for i in range(4)) + ';',
+                '\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;',
+                '\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);',
+                '\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);',
                 f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({enc.dst}, __a64_word, ARM64_WIDTH_32);',
                 '\t}',
             ])
@@ -4676,6 +4676,93 @@ def arm64_counted_region_plan(insns, *, isa, incoming, predecessors):
         order.extend(range(n, n + 16))
         order.append('#endif')
         cursor = n + 16
+    if order:
+        order.extend(range(cursor, len(insns)))
+        return order
+
+    # Keep a zero-based byte-copy induction in the numeric iterator. The
+    # dominating masked, nonzero length proves the terminal comparison fits.
+    order, cursor = [], 0
+    for n in range(2, len(insns) - 7):
+        if n < cursor:
+            continue
+        body = insns[n:n + 8]
+        compare, equal, step, load, test, store, advance, back = body
+        if [i.mnemonic for i in body] != ['cmp', 'b.eq', 'add', 'ldrb', 'tst', 'strb', 'mov', 'b.ne']:
+            continue
+        if len(compare.operands) != 2:
+            continue
+        limit, counter = compare.operands
+        if not (counter.startswith('x') and limit.startswith('x')):
+            continue
+        bounddef = insns[n - 1]
+        if (bounddef.addr in incoming or bounddef.mnemonic != 'sub' or len(bounddef.operands) != 3 or
+                bounddef.operands[0] != 'w' + limit[1:] or
+                not bounddef.operands[1].startswith('w') or
+                bounddef.operands[2] != '#0x1'):
+            continue
+        length = bounddef.operands[1]
+        if (len(step.operands) != 3 or step.operands[1:] != (counter, '#0x1') or
+                advance.operands != (counter, step.operands[0]) or
+                len(load.operands) != 2 or len(store.operands) != 2 or
+                store.operands[0] != load.operands[0] or
+                test.operands != (load.operands[0], '#0xff') or
+                isa.branch_target(back.operands[0]) != compare.addr or
+                any(b.addr != a.addr + 4 for a, b in zip(body, body[1:]))):
+            continue
+        source = re.fullmatch(r'\[(x[0-9]+), ' + re.escape(counter) + r'\]', load.operands[1])
+        dest = re.fullmatch(r'\[(x[0-9]+), ' + re.escape(counter) + r'\]', store.operands[1])
+        if not source or not dest:
+            continue
+        changed = {isa.reg_const(r) for r in (counter, step.operands[0], load.operands[0])}
+        if (len(changed) != 3 or changed & {isa.reg_const(r) for r in (limit, length, source[1], dest[1])}):
+            continue
+        nodes = {i.addr for i in body}
+        exit_pc = isa.branch_target(equal.operands[0])
+        if (exit_pc in nodes or (reverse[compare.addr] & live) - nodes != {bounddef.addr} or
+                any((reverse[i.addr] & live) - nodes for i in body[1:]) or
+                any((predecessors.get(i.addr, set()) & live) - nodes for i in body[1:])):
+            continue
+        # This straight-line predecessor region has no alternate entrances.
+        # Other conditional edges leave it; its CBZ excludes zero before SUB.
+        mask, zero, initialized = None, False, False
+        for earlier in reversed(insns[:n - 1]):
+            if earlier.mnemonic == 'mov' and earlier.operands == (counter, 'xzr'):
+                initialized = True
+            elif writes_reg(earlier, isa.reg_const(counter)):
+                break
+            if (earlier.mnemonic == 'cbz' and earlier.operands[0] == length and
+                    isa.branch_target(earlier.operands[1]) not in nodes and
+                    isa.branch_target(earlier.operands[1]) <= earlier.addr):
+                zero = True
+            if writes_reg(earlier, isa.reg_const(length)):
+                if (earlier.mnemonic == 'and' and len(earlier.operands) == 3 and
+                        earlier.operands[0] == length and earlier.operands[2].startswith('#')):
+                    mask = isa.parse_imm(earlier.operands[2])
+                break
+            if (earlier.addr in incoming or earlier.mnemonic in {'b', 'bl', 'blr', 'ret'} or
+                    (earlier.mnemonic.startswith('b.') or earlier.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}) and
+                    earlier.addr < isa.branch_target(earlier.operands[-1]) <= bounddef.addr):
+                break
+        if not (zero and initialized and mask is not None and 0 < mask < (1 << 23)):
+            continue
+        enc = isa.encode(compare, {}, {})
+        order.extend(range(cursor, n))
+        order.extend(['#if defined(__bpf__) || defined(__BPF__)',
+                      '{ int __a64_path_iter;',
+                      f'bpf_for(__a64_path_iter, 0, {mask}) {{'])
+        order.append(('branch', n,
+                      f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u64)__a64_path_iter, ARM64_WIDTH_64); '
+                      f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'))
+        order.append(('branch', n + 1,
+                      f'if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto {isa.label(exit_pc)};'))
+        order.extend(range(n + 2, n + 7))
+        order.append(('branch', n + 7,
+                      f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_NE)) goto {isa.label(back.addr + 4)};'))
+        order.extend(['}', f'goto {isa.label(exit_pc)};', '}', '#else'])
+        order.extend(range(n, n + 8))
+        order.append('#endif')
+        cursor = n + 8
     if order:
         order.extend(range(cursor, len(insns)))
         return order
