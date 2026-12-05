@@ -1,0 +1,173 @@
+{
+  "post-LZV15h": {
+    "source_commit": "744c416db4804c725155c5ecae719a9f1af564fd",
+    "verify_commit": "744c416db4804c725155c5ecae719a9f1af564fd",
+    "proof_object": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.proof.o",
+    "proof_sha256": "7ca494d370950fc61ace9afbbfc590445b5fb4b5a839287ed28d4f7e137c234c",
+    "P_disassembly": "/workspaces/kprog-raw/aplimit4/post-LZV15h.P.dis",
+    "P_disassembly_sha256": "86f7467040eb24ddf5f6e1f8d16abc693211f8b2c689636faa2b49e5ad12555a",
+    "P_instruction_windows": [
+      {
+        "address_interval": [
+          "0x50",
+          "0x68"
+        ],
+        "instructions": [
+          "      50: b40005a0     \tcbz\tx0, 0x104 <sched_process_exec_event_submit_tail+0x104>",
+          "      54: 90000000     \tadrp\tx0, 0x0 <sched_process_exec_event_submit_tail>",
+          "\t\t0000000000000054:  R_AARCH64_ADR_GOT_PAGE\ttask_info_map",
+          "      58: 9100a281     \tadd\tx1, x20, #0x28",
+          "      5c: f9400000     \tldr\tx0, [x0]",
+          "\t\t000000000000005c:  R_AARCH64_LD64_GOT_LO12_NC\ttask_info_map",
+          "      60: 94000000     \tbl\t0x60 <sched_process_exec_event_submit_tail+0x60>",
+          "\t\t0000000000000060:  R_AARCH64_CALL26\tbpf_map_lookup_elem",
+          "      64: b4000500     \tcbz\tx0, 0x104 <sched_process_exec_event_submit_tail+0x104>",
+          "      68: aa0003f6     \tmov\tx22, x0"
+        ]
+      },
+      {
+        "address_interval": [
+          "0xa54",
+          "0xaa0"
+        ],
+        "instructions": [
+          "     a54: 528d9f69     \tmov\tw9, #0x6cfb             // =27899",
+          "     a58: 795b1768     \tldrh\tw8, [x27, #0xd8a]",
+          "     a5c: 6b09011f     \tcmp\tw8, w9",
+          "     a60: 791b5768     \tstrh\tw8, [x27, #0xdaa]",
+          "     a64: 540005e8     \tb.hi\t0xb20 <sched_process_exec_event_submit_tail+0xb20>",
+          "     a68: 8b140108     \tadd\tx8, x8, x20",
+          "     a6c: 9100d2c2     \tadd\tx2, x22, #0x34",
+          "     a70: 91023908     \tadd\tx8, x8, #0x8e",
+          "     a74: b6f80182     \ttbz\tx2, #0x3f, 0xaa4 <sched_process_exec_event_submit_tail+0xaa4>",
+          "     a78: b6f803e2     \ttbz\tx2, #0x3f, 0xaf4 <sched_process_exec_event_submit_tail+0xaf4>",
+          "     a7c: aa1f03e9     \tmov\tx9, xzr",
+          "     a80: f13ffd3f     \tcmp\tx9, #0xfff",
+          "     a84: 54000420     \tb.eq\t0xb08 <sched_process_exec_event_submit_tail+0xb08>",
+          "     a88: 91000520     \tadd\tx0, x9, #0x1",
+          "     a8c: 3869684a     \tldrb\tw10, [x2, x9]",
+          "     a90: 72001d5f     \ttst\tw10, #0xff",
+          "     a94: 3829690a     \tstrb\tw10, [x8, x9]",
+          "     a98: aa0003e9     \tmov\tx9, x0",
+          "     a9c: 54ffff21     \tb.ne\t0xa80 <sched_process_exec_event_submit_tail+0xa80>",
+          "     aa0: 14000004     \tb\t0xab0 <sched_process_exec_event_submit_tail+0xab0>"
+        ]
+      }
+    ],
+    "P_byte_read": "0xa8c",
+    "source_map": "task_info_map",
+    "map_value_size": 200,
+    "source_offset": 52,
+    "P_counter_inclusive_interval": [
+      0,
+      4094
+    ],
+    "stopping_conditions": [
+      "counter == 4095 before the next read",
+      "loaded byte is zero after the current read and destination store"
+    ],
+    "available_source_bytes": 148,
+    "required_map_extent_bound": "counter < 148",
+    "interval_conclusion": "P has no numerical guard with the required source-map extent. For an existing map value whose remaining bytes are nonzero, the native loop guard still permits the first read at the value end. No execution of P was performed.",
+    "destination_guard": "w8 <= 27899 at 0xa64 bounds the destination starting position, not x9 or the source extent.",
+    "lowering": "kprog/verifier_shaping.py:2338-2357 keeps limit=4095 and the zero-byte exit; the map-to-map string-copy template applies here. Lines 4036-4041 belong to another path-copy shape.",
+    "retained_verdict": {
+      "B_digest": "bb3bae5c90e019de90cad44c5348c894c1fb9f5c9f5388291910a33a676b3399",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-LZV15h",
+      "task": "aplimit1",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/aplimit1/results/aplimit1-001/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.log.gz"
+    },
+    "B": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+    "B_sha256": "cee1bf3a4dc1368934580145fe2e16d262b915445d0a8a5920369f9891a4cee3",
+    "processed": 519295,
+    "first_refusal": "invalid access to map value, value_size=200 off=4146 size=1",
+    "B_instruction": "5183: (71) r3 = *(u8 *)(r3 +0)",
+    "previous_generated_source_line": 7950
+  },
+  "post-r9Lp3W": {
+    "source_commit": "744c416db4804c725155c5ecae719a9f1af564fd",
+    "verify_commit": "744c416db4804c725155c5ecae719a9f1af564fd",
+    "proof_object": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.proof.o",
+    "proof_sha256": "e39f5e927e3e6e06caa8482291bd5757a2dbf3b3c5af17e7dd4a524edf9467b6",
+    "P_disassembly": "/workspaces/kprog-raw/aplimit4/post-r9Lp3W.P.dis",
+    "P_disassembly_sha256": "72bdb6cb82a3bc430a2d96fca1f7ca07db4aeb2e81e9f17715b350ba53405d16",
+    "P_instruction_windows": [
+      {
+        "address_interval": [
+          "0x500",
+          "0x514"
+        ],
+        "instructions": [
+          "     500: 90000000     \tadrp\tx0, 0x0 <sched_process_exec_signal>",
+          "\t\t0000000000000500:  R_AARCH64_ADR_GOT_PAGE\tproc_info_map",
+          "     504: 9100c3e1     \tadd\tx1, sp, #0x30",
+          "     508: f9400000     \tldr\tx0, [x0]",
+          "\t\t0000000000000508:  R_AARCH64_LD64_GOT_LO12_NC\tproc_info_map",
+          "     50c: 94000000     \tbl\t0x50c <sched_process_exec_signal+0x50c>",
+          "\t\t000000000000050c:  R_AARCH64_CALL26\tbpf_map_lookup_elem",
+          "     510: aa0003f5     \tmov\tx21, x0",
+          "     514: b5000360     \tcbnz\tx0, 0x580 <sched_process_exec_signal+0x580>"
+        ]
+      },
+      {
+        "address_interval": [
+          "0xf50",
+          "0xf9c"
+        ],
+        "instructions": [
+          "     f50: 528d9f69     \tmov\tw9, #0x6cfb             // =27899",
+          "     f54: 795a0f08     \tldrh\tw8, [x24, #0xd06]",
+          "     f58: 6b09011f     \tcmp\tw8, w9",
+          "     f5c: 791a4708     \tstrh\tw8, [x24, #0xd22]",
+          "     f60: 54000568     \tb.hi\t0x100c <sched_process_exec_signal+0x100c>",
+          "     f64: 8b140108     \tadd\tx8, x8, x20",
+          "     f68: 910462a2     \tadd\tx2, x21, #0x118",
+          "     f6c: 91002908     \tadd\tx8, x8, #0xa",
+          "     f70: b6f80182     \ttbz\tx2, #0x3f, 0xfa0 <sched_process_exec_signal+0xfa0>",
+          "     f74: b6f80222     \ttbz\tx2, #0x3f, 0xfb8 <sched_process_exec_signal+0xfb8>",
+          "     f78: aa1f03e9     \tmov\tx9, xzr",
+          "     f7c: f13ffd3f     \tcmp\tx9, #0xfff",
+          "     f80: 54000260     \tb.eq\t0xfcc <sched_process_exec_signal+0xfcc>",
+          "     f84: 91000520     \tadd\tx0, x9, #0x1",
+          "     f88: 3869684a     \tldrb\tw10, [x2, x9]",
+          "     f8c: 72001d5f     \ttst\tw10, #0xff",
+          "     f90: 3829690a     \tstrb\tw10, [x8, x9]",
+          "     f94: aa0003e9     \tmov\tx9, x0",
+          "     f98: 54ffff21     \tb.ne\t0xf7c <sched_process_exec_signal+0xf7c>",
+          "     f9c: 14000004     \tb\t0xfac <sched_process_exec_signal+0xfac>"
+        ]
+      }
+    ],
+    "P_byte_read": "0xf88",
+    "source_map": "proc_info_map",
+    "map_value_size": 368,
+    "source_offset": 280,
+    "P_counter_inclusive_interval": [
+      0,
+      4094
+    ],
+    "stopping_conditions": [
+      "counter == 4095 before the next read",
+      "loaded byte is zero after the current read and destination store"
+    ],
+    "available_source_bytes": 88,
+    "required_map_extent_bound": "counter < 88",
+    "interval_conclusion": "P has no numerical guard with the required source-map extent. For an existing map value whose remaining bytes are nonzero, the native loop guard still permits the first read at the value end. No execution of P was performed.",
+    "destination_guard": "w8 <= 27899 at 0xf60 bounds the destination starting position, not x9 or the source extent.",
+    "lowering": "kprog/verifier_shaping.py:2338-2357 keeps limit=4095 and the zero-byte exit; the map-to-map string-copy template applies here. Lines 4036-4041 belong to another path-copy shape.",
+    "retained_verdict": {
+      "B_digest": "5d9502467021d9caa0695847c5292cef1914a7e59556736a83e5810dafc307cf",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W",
+      "task": "aplimit1",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/aplimit1/results/aplimit1-010/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W.log.gz"
+    },
+    "B": "/workspaces/kprog-raw/aplimit1/gen/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.bpf.o",
+    "B_sha256": "608793ac2712bc5daf4a86a3441b7884830a703886907848e471496181deb92e",
+    "processed": 3703306,
+    "first_refusal": "invalid access to map value, value_size=368 off=4374 size=1",
+    "B_instruction": "9201: (71) r3 = *(u8 *)(r3 +0)",
+    "previous_generated_source_line": 11663
+  }
+}
