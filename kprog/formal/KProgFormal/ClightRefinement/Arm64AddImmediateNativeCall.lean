@@ -31,7 +31,7 @@ theorem corresponds {initial before : CC.Mem} {entry : HeaderLocal initial}
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock i) 0 =
         some (.Vlong (storage.spValue + Native.operand imm shifted)) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock i) 0 = some (.Vint (4#32)) ∧
-      InternalRun ge 333
+      InternalRun ge 334
         (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block i (Native.operand imm shifted) src2 src3) k before)
         (.Returnstate .Vundef k after) ∧
       Arm64Registers.Represents addresses origins (fun r => r.val) before.nextblock after (.Vptr entry.block 0)
