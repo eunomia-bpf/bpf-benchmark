@@ -1,0 +1,13 @@
+# Tracee native selector and source-extent analysis
+
+All six retained proof objects at candidate dfd0421532 have the same native instruction bytes over P0x1da4..0x2013 and the same immutable type-size table. `instruction-evidence.json` records their identities, original disassembly, selector cases, input-contract scope and selected checker states. The analysis script is `/workspaces/kprog-raw/atrsrc3/analyze-contract.py`; it reads existing objects and logs. No generation or checker load ran.
+
+The eight-byte copy at P0x1f80 can be reached for selectors 3, 4, 7, 9, 13, 14 and 15. Their sizes are respectively 8, 8, 8, 8, {16,28,110}, 88 and 16. Selector 13 also has a size-2 default that takes the tail copy. Selectors 7, 13 and 15 first load the pointer stored at task_info_map+152. The remaining selectors use the address task_info_map+152 itself.
+
+Size 110 requires selector 13 and family 1. Native P0x1dd8 dereferences x24 before the family read and P0x1ffc selects size 110. The retained checker's abstract path reaches that size while retaining the original map+152 pointer. B10925 reloads the saved pre-mask selector in 0..0xffffff, B10926 keeps its low six bits, and the extracted-byte check at B10877 has not narrowed the saved scalar. The abstract bitmap outcomes therefore lose their selector correlation. This observation concerns checker precision; it does not demonstrate a native size-110 read from the original map base.
+
+A separate genuine native source-range violation remains: selector 14 is CRED_T, table size 88. Bit 14 is absent from the pointer mask 0xa880, and the default dispatch keeps x24=task_info_map+152. P0x1f80 loads indices 0,8,...,80. The index-48 load reads bytes 200..207 of a recorded 200-byte value. The destination-end guard at P0x1e1c does not bound this source extent. The source reference is `bpfopt/testccode/native_shims/tracee/common/buffer.h:553-656`.
+
+The request metadata fixes map shapes and the immutable table; it supplies no field_types restriction excluding selector 14. P0x7e4 copies field_types from an events-map value, and P0x1dac extracts the sixth selector byte. This is a static reachability conclusion under that recorded contract. No runtime occurrence was measured. A stronger application invariant would need its own supplied evidence.
+
+Named Tracee counts stay 0 accepted / 6 refused at the retained candidate, as recorded in atrsrc2. Five unique B keys retain their first refusals and the sixth retains its shared-key refusal. No application-wide census ran. The source semantic refusal completes the named analysis step; production code and all retained verdicts stay as recorded.

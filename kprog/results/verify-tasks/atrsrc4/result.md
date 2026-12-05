@@ -1,0 +1,11 @@
+# Continuation result
+
+Named step complete: the original P instruction evidence classifies an allowed source-range violation under the recorded shape-only input contract. No production change or production commit was made. No candidate was restored, generated, loaded or landed in this step.
+
+Tracee named cohort: 0 accepted / 6 refused before; 0 accepted / 6 refused after, all attached to candidate dfd0421532e064e98a3b80f2fe69b8e5c30347d4 and its retained atrsrc2 loads. Application-wide counts were not measured.
+
+P0x1f80 is reachable with selectors 3,4,7,9,13,14,15. The size-110 branch is selector 13 / family 1, after pointer indirection at P0x1dd8. Its B checker path loses correlation between the extracted selector byte and a saved pre-mask scalar; the observed map+152 identity on that abstract size-110 path is not a corresponding native pointer path. Selector 14 independently reaches size 88 with x24=task_info_map+152, then index 48 reads offset 200 for eight bytes. This source-range violation is admitted by the recorded metadata and remains refused.
+
+Next: coordinator can close the named source-cause analysis and preserve the six semantic refusals. If a stronger input contract is supplied, begin with instruction-evidence.json, bpfopt/testccode/native_shims/tracee/common/buffer.h:553-656, and the six metadata paths in the evidence; establish whether that contract excludes CRED_T for the sixth argument before considering a lowering change. Saved candidate commits b99e77b236, 1c17c2e4ca and dfd0421532 remain available. Before any future use that lands them, address atrsrc2's default read macro literal-backslash-n preprocessing concern.
+
+Raw analysis: /workspaces/kprog-raw/atrsrc3/analyze-contract.py and receipt/instruction-evidence.json. Validation read all six native proof objects, compared their instruction window and immutable table bytes, checked recorded map sizes and enumerated native copy-loop indices. Original disassembly is proof-objdump.txt; native-objdump.txt is the earlier pre-link object and is not used for P offsets. No own job or background process remains; no PID or expected finish time is pending. No blocker remains for this named analysis step. Acceptance remains prevented by the measured source extent under the recorded contract.
