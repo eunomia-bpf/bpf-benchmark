@@ -1,0 +1,15 @@
+[
+  {
+    "query_B": 15841,
+    "section": "kprobe/trusted",
+    "B": 15831,
+    "file": "/var/tmp/kprog-tmp/achain8/generated/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-6eac2d406daca19bf2203487ef7d04f339935fa8157461b90511809a34fb1579-0adbasob/generated/trusted_arm64.bpf.c",
+    "line": 27866,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "0x2448",
+    "P_instruction": "ldr x8, [x8]",
+    "preceding_branch": "P0x2444: tbz x8, #63, P0x2450",
+    "stop_instruction": "B15841: r9 = 0",
+    "kind": "processing-limit"
+  }
+]

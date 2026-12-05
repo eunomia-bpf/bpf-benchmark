@@ -1,0 +1,18 @@
+
+/workspaces/kprog-raw/achain8/candidate/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_kernel_post_read_file>:
+    2428: 510006c8     	sub	w8, w22, #0x1
+    242c: 528005ee     	mov	w14, #0x2f              // =47
+    2430: 4b0d02d6     	sub	w22, w22, w13
+    2434: 9240390c     	and	x12, x8, #0x7fff
+    2438: f9400fe8     	ldr	x8, [sp, #0x18]
+    243c: 382c690e     	strb	w14, [x8, x12]
+    2440: aa0a03e8     	mov	x8, x10
+    2444: b6f80068     	tbz	x8, #0x3f, 0x2450 <trace_security_kernel_post_read_file+0x2450>
+    2448: f9400108     	ldr	x8, [x8]
+    244c: 14000002     	b	0x2454 <trace_security_kernel_post_read_file+0x2454>
+    2450: aa1f03e8     	mov	x8, xzr
+    2454: 9100630c     	add	x12, x24, #0x18
