@@ -1,0 +1,457 @@
+{
+  "instruction_visits": 711759,
+  "distinct_instructions": 12762,
+  "diagnostic_only": true,
+  "selected": [
+    {
+      "B": 11021,
+      "visits": 1069,
+      "instruction": "11021: (bf) r2 = r0",
+      "source": {
+        "B": 11011,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 41709
+      },
+      "registers": {
+        "R0": {
+          "distinct": 20,
+          "common": [
+            [
+              "36",
+              99
+            ],
+            [
+              "32",
+              98
+            ],
+            [
+              "34",
+              98
+            ],
+            [
+              "38",
+              98
+            ],
+            [
+              "24",
+              73
+            ]
+          ],
+          "first": [
+            "36",
+            "24",
+            "26"
+          ],
+          "last": [
+            "18",
+            "22",
+            "20"
+          ]
+        },
+        "R2": {
+          "distinct": 20,
+          "common": [
+            [
+              "36",
+              99
+            ],
+            [
+              "32",
+              98
+            ],
+            [
+              "34",
+              98
+            ],
+            [
+              "38",
+              98
+            ],
+            [
+              "24",
+              73
+            ]
+          ],
+          "first": [
+            "36",
+            "24",
+            "26"
+          ],
+          "last": [
+            "18",
+            "22",
+            "20"
+          ]
+        }
+      },
+      "sample_states": [
+        "R0=36 R2=36",
+        "R0=24 R2=24",
+        "R0=26 R2=26"
+      ]
+    },
+    {
+      "B": 11062,
+      "visits": 1117,
+      "instruction": "11062: (77) r0 >>= 32",
+      "source": {
+        "B": 11061,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 41723
+      },
+      "registers": {
+        "R0": {
+          "distinct": 20,
+          "common": [
+            [
+              "24",
+              123
+            ],
+            [
+              "36",
+              99
+            ],
+            [
+              "16",
+              96
+            ],
+            [
+              "38",
+              74
+            ],
+            [
+              "26",
+              73
+            ]
+          ],
+          "first": [
+            "38",
+            "36",
+            "24"
+          ],
+          "last": [
+            "18",
+            "22",
+            "20"
+          ]
+        }
+      },
+      "sample_states": [
+        "R0=38",
+        "R0=36",
+        "R0=24"
+      ]
+    },
+    {
+      "B": 13819,
+      "visits": 11,
+      "instruction": "13819: (b4) w2 = 1",
+      "source": {
+        "B": 13807,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 23402
+      },
+      "registers": {
+        "R2": {
+          "distinct": 1,
+          "common": [
+            [
+              "1",
+              10
+            ]
+          ],
+          "first": [
+            "1"
+          ],
+          "last": [
+            "1"
+          ]
+        }
+      },
+      "sample_states": [
+        "R2=1"
+      ]
+    },
+    {
+      "B": 16892,
+      "visits": 1381,
+      "instruction": "16892: (79) r3 = *(u64 *)(r10 -296)",
+      "source": {
+        "B": 16891,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X19, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+        "line": 38950
+      },
+      "registers": {
+        "R3": {
+          "distinct": 1,
+          "common": [
+            [
+              "map_value(map=event_data_map,ks=4,vs=32536,off=28672)",
+              1194
+            ]
+          ],
+          "first": [
+            "map_value(map=event_data_map,ks=4,vs=32536,off=28672)"
+          ],
+          "last": [
+            "map_value(map=event_data_map,ks=4,vs=32536,off=28672)"
+          ]
+        },
+        "R10": {
+          "distinct": 1,
+          "common": [
+            [
+              "fp0",
+              1194
+            ]
+          ],
+          "first": [
+            "fp0"
+          ],
+          "last": [
+            "fp0"
+          ]
+        },
+        "fp-296": {
+          "distinct": 1,
+          "common": [
+            [
+              "map_value(map=event_data_map,ks=4,vs=32536,off=28672)",
+              1194
+            ]
+          ],
+          "first": [
+            "map_value(map=event_data_map,ks=4,vs=32536,off=28672)"
+          ],
+          "last": [
+            "map_value(map=event_data_map,ks=4,vs=32536,off=28672)"
+          ]
+        }
+      },
+      "sample_states": [
+        "R3=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R10=fp0 fp-296=map_value(map=event_data_map,ks=4,vs=32536,off=28672)"
+      ]
+    },
+    {
+      "B": 17652,
+      "visits": 560,
+      "instruction": "17652: (7b) *(u64 *)(r5 +0) = r1",
+      "source": {
+        "B": 17614,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_GROUPED_MEMSET();",
+        "line": 41778
+      },
+      "registers": {
+        "R1": {
+          "distinct": 1,
+          "common": [
+            [
+              "0",
+              560
+            ]
+          ],
+          "first": [
+            "0"
+          ],
+          "last": [
+            "0"
+          ]
+        },
+        "R5": {
+          "distinct": 28,
+          "common": [
+            [
+              "map_value(map=data_filter_lpm,ks=4,vs=260,off=68)",
+              20
+            ],
+            [
+              "map_value(map=data_filter_lpm,ks=4,vs=260,off=76)",
+              20
+            ],
+            [
+              "map_value(map=data_filter_lpm,ks=4,vs=260,off=84)",
+              20
+            ],
+            [
+              "map_value(map=data_filter_lpm,ks=4,vs=260,off=92)",
+              20
+            ],
+            [
+              "map_value(map=data_filter_lpm,ks=4,vs=260,off=100)",
+              20
+            ]
+          ],
+          "first": [
+            "map_value(map=data_filter_lpm,ks=4,vs=260,off=68)",
+            "map_value(map=data_filter_lpm,ks=4,vs=260,off=76)",
+            "map_value(map=data_filter_lpm,ks=4,vs=260,off=84)"
+          ],
+          "last": [
+            "map_value(map=data_filter_lpm,ks=4,vs=260,off=36)",
+            "map_value(map=data_filter_lpm,ks=4,vs=260,off=44)",
+            "map_value(map=data_filter_lpm,ks=4,vs=260,off=52)"
+          ]
+        }
+      },
+      "sample_states": [
+        "R1=0 R5=map_value(map=data_filter_lpm,ks=4,vs=260,off=68)",
+        "R1=0 R5=map_value(map=data_filter_lpm,ks=4,vs=260,off=76)",
+        "R1=0 R5=map_value(map=data_filter_lpm,ks=4,vs=260,off=84)"
+      ]
+    },
+    {
+      "B": 17653,
+      "visits": 560,
+      "instruction": "17653: (07) r4 += 8",
+      "source": {
+        "B": 17614,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_GROUPED_MEMSET();",
+        "line": 41778
+      },
+      "registers": {
+        "R4": {
+          "distinct": 7,
+          "common": [
+            [
+              "8",
+              80
+            ],
+            [
+              "16",
+              80
+            ],
+            [
+              "24",
+              80
+            ],
+            [
+              "32",
+              80
+            ],
+            [
+              "40",
+              80
+            ]
+          ],
+          "first": [
+            "8",
+            "16",
+            "24"
+          ],
+          "last": [
+            "40",
+            "48",
+            "56"
+          ]
+        }
+      },
+      "sample_states": [
+        "R4=8",
+        "R4=16",
+        "R4=24"
+      ]
+    },
+    {
+      "B": 17654,
+      "visits": 560,
+      "instruction": "17654: (ad) if r4 < r2 goto pc-5",
+      "source": {
+        "B": 17614,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_L_NONSTACK_GROUPED_MEMSET();",
+        "line": 41778
+      },
+      "registers": {
+        "R2": {
+          "distinct": 6,
+          "common": [
+            [
+              "8",
+              80
+            ],
+            [
+              "16",
+              80
+            ],
+            [
+              "24",
+              80
+            ],
+            [
+              "32",
+              80
+            ],
+            [
+              "40",
+              80
+            ]
+          ],
+          "first": [
+            "8",
+            "16",
+            "24"
+          ],
+          "last": [
+            "32",
+            "40",
+            "48"
+          ]
+        },
+        "R4": {
+          "distinct": 6,
+          "common": [
+            [
+              "8",
+              80
+            ],
+            [
+              "16",
+              80
+            ],
+            [
+              "24",
+              80
+            ],
+            [
+              "32",
+              80
+            ],
+            [
+              "40",
+              80
+            ]
+          ],
+          "first": [
+            "8",
+            "16",
+            "24"
+          ],
+          "last": [
+            "32",
+            "40",
+            "48"
+          ]
+        }
+      },
+      "sample_states": [
+        "R2=8 R4=8",
+        "R2=16 R4=16",
+        "R2=24 R4=24"
+      ]
+    }
+  ],
+  "interpretation": "B13819 has one written-register state; seven-word fill remainder has 28 destination offsets across four map identities. Fixed seven-position expansion preserves its ordered conditional stores."
+}
