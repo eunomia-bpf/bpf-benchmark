@@ -1,0 +1,111 @@
+{
+  "task": "copyhelper64",
+  "source_commit": "623444934f81fd2b310be130a1d2bbe54a08143c",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "new_generations": 0,
+  "new_loads": 0,
+  "retained_verdict": "refused",
+  "refusing_instruction": 568094,
+  "processed": 1351483,
+  "frame_bytes": 512,
+  "bytecode_comparison": "same a7369844cf5dc67a6c7bab93bbe1ef392570742256478b66b5746f1d72023e16",
+  "objects": {
+    "trusted_x86.proof.o": {
+      "path": "/workspaces/kprog-raw/copyhelper62/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.proof.o",
+      "sha256": "f820943c422950b02d1c888414f01f26209345d05297a52e60316965dde15fd1"
+    },
+    "trusted_x86.bpf.o": {
+      "path": "/workspaces/kprog-raw/copyhelper62/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+      "sha256": "d5da4204622cc3c6a9ffd36ca2bd5ea452a8b0ef09501cde471a913faebcf23d"
+    }
+  },
+  "retained_log": "/workspaces/kprog-raw/copyhelper62/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "source_length_max": 4094,
+  "source_qword_index_max": 4080,
+  "source_destination_base_offset": 144,
+  "source_destination_mask_max": 16383,
+  "source_store_start_max": 20607,
+  "source_store_last_byte_max": 20614,
+  "map_value_size": 25632,
+  "abstract_length_after_guard_max": 4094,
+  "abstract_length_at_loop_reload_max": 4294967295,
+  "explored_loop_index": 17224,
+  "native_reaching_definitions": {
+    "r15(?:d|w|b)?@4735": [
+      "     1f1:\t4d 89 e7             \tmov    r15,r12"
+    ],
+    "QWORD PTR \\[rsp\\+0x20\\]@4749": [
+      "    46a1:\t48 89 44 24 20       \tmov    QWORD PTR [rsp+0x20],rax",
+      "    46c5:\t48 89 4c 24 20       \tmov    QWORD PTR [rsp+0x20],rcx",
+      "    470c:\t48 89 6c 24 20       \tmov    QWORD PTR [rsp+0x20],rbp"
+    ],
+    "QWORD PTR \\[rsp\\+0xb8\\]@105c": [
+      "     d37:\t4c 89 bc 24 b8 00 00 \tmov    QWORD PTR [rsp+0xb8],r15"
+    ]
+  },
+  "native_instructions": [
+    "      4a:\t49 89 c4             \tmov    r12,rax",
+    "     1e1:\t49 81 c4 90 00 00 00 \tadd    r12,0x90",
+    "     1f1:\t4d 89 e7             \tmov    r15,r12",
+    "    46cf:\t48 8b 44 24 20       \tmov    rax,QWORD PTR [rsp+0x20]",
+    "    46d4:\t48 89 c5             \tmov    rbp,rax",
+    "    46d7:\t48 3b 44 24 28       \tcmp    rax,QWORD PTR [rsp+0x28]",
+    "    46dc:\t72 23                \tjb     4701 <generic_retkprobe_event+0x4701>",
+    "    46de:\t48 8b 6c 24 28       \tmov    rbp,QWORD PTR [rsp+0x28]",
+    "    46e3:\t48 83 7c 24 28 00    \tcmp    QWORD PTR [rsp+0x28],0x0",
+    "    46e9:\t75 1e                \tjne    4709 <generic_retkprobe_event+0x4709>",
+    "    46eb:\tb9 fd ff ff ff       \tmov    ecx,0xfffffffd",
+    "    46f0:\t48 81 7c 24 20 fe 0f \tcmp    QWORD PTR [rsp+0x20],0xffe",
+    "    46f7:\t00 00 ",
+    "    46f9:\t0f 87 aa bf ff ff    \tja     6a9 <generic_retkprobe_event+0x6a9>",
+    "    46ff:\teb 24                \tjmp    4725 <generic_retkprobe_event+0x4725>",
+    "    4701:\t48 83 7c 24 28 00    \tcmp    QWORD PTR [rsp+0x28],0x0",
+    "    4707:\t74 e2                \tje     46eb <generic_retkprobe_event+0x46eb>",
+    "    4709:\t48 89 e8             \tmov    rax,rbp",
+    "    470c:\t48 89 6c 24 20       \tmov    QWORD PTR [rsp+0x20],rbp",
+    "    4711:\tb9 fd ff ff ff       \tmov    ecx,0xfffffffd",
+    "    4716:\t48 81 7c 24 20 fe 0f \tcmp    QWORD PTR [rsp+0x20],0xffe",
+    "    471d:\t00 00 ",
+    "    471f:\t0f 87 84 bf ff ff    \tja     6a9 <generic_retkprobe_event+0x6a9>",
+    "    4725:\t48 8b 3c 24          \tmov    rdi,QWORD PTR [rsp]",
+    "    4729:\t4c 01 f7             \tadd    rdi,r14",
+    "    472c:\t49 89 fe             \tmov    r14,rdi",
+    "    472f:\t81 e7 ff 3f 00 00    \tand    edi,0x3fff",
+    "    4735:\t4c 01 ff             \tadd    rdi,r15",
+    "    4738:\t48 8b 54 24 30       \tmov    rdx,QWORD PTR [rsp+0x30]",
+    "    473d:\t48 85 d2             \ttest   rdx,rdx",
+    "    4740:\t79 4b                \tjns    478d <generic_retkprobe_event+0x478d>",
+    "    4742:\t48 85 d2             \ttest   rdx,rdx",
+    "    4745:\t79 3a                \tjns    4781 <generic_retkprobe_event+0x4781>",
+    "    4747:\t31 c0                \txor    eax,eax",
+    "    4749:\t83 7c 24 20 08       \tcmp    DWORD PTR [rsp+0x20],0x8",
+    "    474e:\t72 1a                \tjb     476a <generic_retkprobe_event+0x476a>",
+    "    4750:\t31 c9                \txor    ecx,ecx",
+    "    4752:\t89 c8                \tmov    eax,ecx",
+    "    4754:\t48 8b 34 02          \tmov    rsi,QWORD PTR [rdx+rax*1]",
+    "    4758:\t48 89 34 07          \tmov    QWORD PTR [rdi+rax*1],rsi",
+    "    475c:\t8d 41 08             \tlea    eax,[rcx+0x8]",
+    "    475f:\t83 c1 10             \tadd    ecx,0x10",
+    "    4762:\t3b 4c 24 20          \tcmp    ecx,DWORD PTR [rsp+0x20]",
+    "    4766:\t89 c1                \tmov    ecx,eax",
+    "    4768:\t76 e8                \tjbe    4752 <generic_retkprobe_event+0x4752>"
+  ],
+  "retained_instruction_evidence": [
+    "566830: (25) if r2 > 0xffe goto pc+12299      ; R2=scalar(id=5301,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) fp-72=scalar(id=5301,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+    "567068: (bc) w6 = w1                  ; R1=17224 R6=17224",
+    "568093: (0f) r2 += r6                 ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=17368,smin=smin32=0,smax=umax=smax32=umax32=8257,var_off=(0x0; 0x3fff)) R6=17224",
+    "568094: (7b) *(u64 *)(r2 +0) = r3",
+    "569366: (bc) w6 = w4                  ; R4=17216 R6=17216",
+    "569367: (04) w6 += 8                  ; R6=17224",
+    "569368: (bc) w6 = w6                  ; R6=17224",
+    "569369: (04) w4 += 16                 ; R4=17232",
+    "569376: (61) r2 = *(u32 *)(r2 +0)     ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "569379: (15) if r3 == 0x0 goto pc-2321        ; R3=0x90000",
+    "569381: (05) goto pc-2323"
+  ],
+  "jobs": []
+}
