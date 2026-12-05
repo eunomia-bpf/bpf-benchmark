@@ -47,16 +47,20 @@ private def aligned {initial seed m : CC.Mem} {entry : HeaderLocal initial}
   exact retime prior _ i.val obs.2.2.2.1 obs.2.2.2.2.1 obs.2.2.2.2.2.1 obs.2.2.2.2.2.2.1
     (obs.1.trans prior.counter) obs.2.1 obs.2.2.1
 
-private theorem successor : ∀ i : Fin 16,
-    BitVec.ofNat 64 i.val + (1#64) = BitVec.ofNat 64 (i.val + 1) := by decide +kernel
+private def tailLe (le : CC.TempEnv) (high : Bool) : CC.TempEnv :=
+  if high then Arm64MemsetTagTransferBackedge.tailTemps le
+  else (Arm64MemsetTagTransferBackedge.tailTemps le).set Arm64Program.___a64_mt_i (.Vlong 8)
 
-private def advanced {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+private def tailed {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    {le : CC.TempEnv} (i : Fin 16) (prior : Invariant base abi byte i.val m le) :
-    Invariant base abi byte (i.val + 1) m
-      (le.set Arm64Program.___a64_mt_i (.Vlong (BitVec.ofNat 64 i.val + (1#64)))) := by
-  apply retime prior _ (i.val + 1)
-  all_goals simp +decide only [CC.PTree.gss,CC.PTree.gso,successor]
+    {le : CC.TempEnv} (high : Bool) (prior : Invariant base abi byte (if high then 8 else 0) m le) :
+    Invariant base abi byte 8 m (tailLe le high) := by
+  cases high
+  · apply retime prior _ 8
+    all_goals simp +decide only [tailLe,Arm64MemsetTagTransferBackedge.tailTemps,CC.PTree.gss,CC.PTree.gso,ite_true,ite_false,Bool.false_eq_true]
+  · apply retime prior _ 8
+    all_goals try simp +decide only [tailLe,Arm64MemsetTagTransferBackedge.tailTemps,CC.PTree.gss,CC.PTree.gso,ite_true,ite_false,Bool.false_eq_true]
+    exact prior.counter
 
 private def from_store {initial seed before after : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
@@ -112,69 +116,70 @@ private theorem selected_position (i : Fin 16) (active : Arm64MemsetTagTransferL
   · simp [Arm64MemsetTagTransferStore.position,Arm64MemsetTagTransferLoop.position,low]
   · simp [Arm64MemsetTagTransferStore.position,Arm64MemsetTagTransferLoop.position,high]
 
-/-- One real transfer iteration: actual s106 store at0/8 or genuine inactive
-path, preserving the SAME completed byte/data/resources packet and increment. -/
+/-- Each of the two aligned transfers performs its exported store and tail. -/
 theorem step {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    (e : CC.Env) (k : CC.Cont) (i : Fin 16) {le : CC.TempEnv}
-    (prior : Invariant base abi byte i.val m le) :
-    ∃ after nextLe, ∃ _current : Invariant base abi byte (i.val + 1) after nextLe,
+    (e : CC.Env) (k : CC.Cont) (high : Bool) {le : CC.TempEnv}
+    (prior : Invariant base abi byte (if high then 8 else 0) m le) :
+    ∃ after nextLe, ∃ _current : Invariant base abi byte 8 after nextLe,
       CC.Star (CC.Step2 world)
         (.State handler Arm64MemsetTagTransfer.loop (Arm64MemsetTagTransfer.continuation k) e le m) CC.E0
-        (.State handler Arm64MemsetTagTransfer.loop (Arm64MemsetTagTransfer.continuation k) e nextLe after) ∧
+        (.State handler (if high then .Sskip else Arm64MemsetTagTransfer.loop)
+          (Arm64MemsetTagTransfer.continuation k) e nextLe after) ∧
       FrameBelow initial.nextblock m after ∧ after.access = m.access ∧ after.nextblock = m.nextblock ∧
       (∀ (chunk : CC.Chunk) (block : CC.Block) (offset : Int), block ≠ base.tags.block →
         CC.Mem.load chunk after block offset = CC.Mem.load chunk m block offset) := by
+  let i : Fin 16 := ⟨if high then 8 else 0,by cases high <;> decide⟩
   let prepared := aligned i prior
-  by_cases active : Arm64MemsetTagTransferLoop.active i = true
-  · have setup := Arm64MemsetTagTransferLoop.setup e le m (Arm64MemsetTagTransfer.continuation k) i
-      prior.counter prior.length prior.destination
-    rw [active] at setup
-    have obs := Arm64MemsetTagTransferLoop.observations le i
-    have position : (Arm64MemsetTagTransferLoop.temps le i).get Arm64Program.___a64_mt_at =
-        some (.Vlong (Arm64MemsetTagTransferStore.position (i.val == 8))) := by
-      simpa only [selected_position i active] using obs.2.2.2.2.2.2.2
-    have tags : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned m prepared.ready.view.tags.block (j.val : Int) = some (.Vint 0) := by
-      simpa only [prepared.ready.tagsSame] using prepared.ready.tagBytes
-    obtain ⟨after,body,stored,_read,frame,access,next,outside,_tags,_bytes⟩ :=
-      Arm64MemsetTagTransferStore.execute prepared.ready.view prepared.ready.resources e _
-        (Arm64MemsetTagTransferLoop.continuation (Arm64MemsetTagTransfer.continuation k)) (i.val == 8)
-        prepared.ready.entryRead position tags
-    let written := from_store prepared (i.val == 8) stored
-    have back := Arm64MemsetTagTransferLoop.advance e _ after (Arm64MemsetTagTransfer.continuation k)
-      (BitVec.ofNat 64 i.val) written.counter
-    refine ⟨after,_,advanced i written,?_,frame,access,next,?_⟩
-    · simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans (star_trans setup.sound body) back.sound
-    · intro chunk block offset notTag
-      exact outside chunk block offset (by simpa only [prepared.ready.tagsSame] using notTag)
-  · have inactive : Arm64MemsetTagTransferLoop.active i = false := Bool.eq_false_iff.mpr active
-    have run := Arm64MemsetTagTransferLoop.inactive e le m (Arm64MemsetTagTransfer.continuation k) i
-      prior.counter prior.length prior.destination inactive
-    exact ⟨m,_,advanced i prepared,run.sound,FrameBelow.refl _ _,rfl,rfl,by intros; rfl⟩
+  have active : Arm64MemsetTagTransferLoop.active i = true := by cases high <;> rfl
+  have setup := Arm64MemsetTagTransferLoop.setup e le m (Arm64MemsetTagTransfer.continuation k) i
+    prior.counter prior.length prior.destination
+  rw [active] at setup
+  have obs := Arm64MemsetTagTransferLoop.observations le i
+  have pick : (i.val == 8) = high := by cases high <;> rfl
+  have position : (Arm64MemsetTagTransferLoop.temps le i).get Arm64Program.___a64_mt_at =
+      some (.Vlong (Arm64MemsetTagTransferStore.position high)) := by
+    rw [← pick,selected_position i active]
+    exact obs.2.2.2.2.2.2.2
+  have tags : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned m prepared.ready.view.tags.block (j.val : Int) = some (.Vint 0) := by
+    simpa only [prepared.ready.tagsSame] using prepared.ready.tagBytes
+  obtain ⟨after,body,stored,_read,frame,access,next,outside,_tags,_bytes⟩ :=
+    Arm64MemsetTagTransferStore.execute prepared.ready.view prepared.ready.resources e _
+      (Arm64MemsetTagTransferLoop.continuation (Arm64MemsetTagTransfer.continuation k)) high
+      prepared.ready.entryRead position tags
+  let written := from_store prepared high stored
+  have atRead : (Arm64MemsetTagTransferStore.temps (Arm64MemsetTagTransferLoop.temps le i) high
+      prepared.ready.view.tags.block).get Arm64Program.___a64_mt_at =
+      some (.Vlong (Arm64MemsetTagTransferStore.position high)) := by
+    exact (Arm64MemsetTagTransferStore.address_input _ high _).trans position
+  refine ⟨after,tailLe _ high,tailed high written,?_,frame,access,next,?_⟩
+  · cases high
+    · have back := Arm64MemsetTagTransferLoop.advance e _ after (Arm64MemsetTagTransfer.continuation k)
+        written.counter written.length atRead
+      simpa only [tailLe,CC.E0,CC.Eapp,List.nil_append,ite_true,ite_false,Bool.false_eq_true] using star_trans (star_trans setup.sound body) back.sound
+    · have back := Arm64MemsetTagTransferLoop.last e _ after (Arm64MemsetTagTransfer.continuation k)
+        written.counter written.length atRead
+      simpa only [tailLe,CC.E0,CC.Eapp,List.nil_append,ite_true,ite_false,Bool.false_eq_true] using star_trans (star_trans setup.sound body) back.sound
+  · intro chunk block offset notTag
+    exact outside chunk block offset (by simpa only [prepared.ready.tagsSame] using notTag)
 
-/-- Actual sequential transfer iterations preserve all16 source byte values,
-while the two selected original iterations perform their real tag stores. -/
+/-- The two aligned transfers preserve all sixteen completed byte writes. -/
 theorem iterations {initial seed before : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    (e : CC.Env) (k : CC.Cont) {le : CC.TempEnv} (start : Invariant base abi byte 0 before le)
-    (n : Nat) (bound : n ≤ 16) :
-    ∃ after nextLe, ∃ _current : Invariant base abi byte n after nextLe,
+    (e : CC.Env) (k : CC.Cont) {le : CC.TempEnv} (start : Invariant base abi byte 0 before le) :
+    ∃ after nextLe, ∃ _current : Invariant base abi byte 8 after nextLe,
       CC.Star (CC.Step2 world)
         (.State handler Arm64MemsetTagTransfer.loop (Arm64MemsetTagTransfer.continuation k) e le before) CC.E0
-        (.State handler Arm64MemsetTagTransfer.loop (Arm64MemsetTagTransfer.continuation k) e nextLe after) ∧
+        (.State handler .Sskip (Arm64MemsetTagTransfer.continuation k) e nextLe after) ∧
       FrameBelow initial.nextblock before after ∧ after.access = before.access ∧ after.nextblock = before.nextblock ∧
       (∀ (chunk : CC.Chunk) (block : CC.Block) (offset : Int), block ≠ base.tags.block →
         CC.Mem.load chunk after block offset = CC.Mem.load chunk before block offset) := by
-  induction n with
-  | zero => exact ⟨before,le,start,.refl _,FrameBelow.refl _ _,rfl,rfl,by intros; rfl⟩
-  | succ n ih =>
-    obtain ⟨middle,middleLe,prior,run,frame,access,next,outside⟩ := ih (by omega)
-    let i : Fin 16 := ⟨n,by omega⟩
-    obtain ⟨after,nextLe,current,iteration,iterationFrame,iterationAccess,iterationNext,iterationOutside⟩ := step e k i prior
-    refine ⟨after,nextLe,current,?_,frame.trans iterationFrame,iterationAccess.trans access,iterationNext.trans next,?_⟩
-    · simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans run iteration
-    · intro chunk block offset notTag
-      exact (iterationOutside chunk block offset notTag).trans (outside chunk block offset notTag)
+  obtain ⟨middle,middleLe,prior,run,frame,access,next,outside⟩ := step e k false start
+  obtain ⟨after,nextLe,current,iteration,iterationFrame,iterationAccess,iterationNext,iterationOutside⟩ := step e k true prior
+  refine ⟨after,nextLe,current,?_,frame.trans iterationFrame,iterationAccess.trans access,iterationNext.trans next,?_⟩
+  · simpa only [CC.E0,CC.Eapp,List.nil_append,ite_true,ite_false,Bool.false_eq_true] using star_trans run iteration
+  · intro chunk block offset notTag
+    exact (iterationOutside chunk block offset notTag).trans (outside chunk block offset notTag)
 
 private def start {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
@@ -192,12 +197,12 @@ private def start {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     length := obs.2.2.2.2.2.1 }
 
 /-- From the SAME actual completed byte loop, execute both original reader
-calls, all16 transfer iterations, both real tag stores and the real outer exit. -/
+calls, both aligned transfer iterations, both real tag stores and the real outer exit. -/
 theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {le : CC.TempEnv} (ready : Arm64MemsetWriteLoop.Invariant base abi byte 16 m le)
     (addresses : Arm64Registers.PointerOrigins) (before : CC.Mem) (k : CC.Cont) :
-    ∃ after nextLe, ∃ current : Invariant base abi byte 16 after nextLe,
+    ∃ after nextLe, ∃ current : Invariant base abi byte 8 after nextLe,
       CC.Star (CC.Step2 world)
         (.State handler .Sskip (.Kseq Arm64MemsetLoop.effects k) (Arm64MemsetSource.allocation before).1 le m) CC.E0
         (.State handler Arm64MemsetTagTransfer.clobbers k (Arm64MemsetSource.allocation before).1 nextLe after) ∧
@@ -208,12 +213,12 @@ theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
         CC.Mem.load chunk after block offset = CC.Mem.load chunk m block offset) := by
   have prefixRun := Arm64MemsetTagTransfer.after_bytes ready addresses before k
   obtain ⟨after,nextLe,current,run,frame,access,next,outside⟩ :=
-    iterations (Arm64MemsetSource.allocation before).1 k (start ready) 16 (by decide)
-  have leave := Arm64MemsetTagTransferLoop.finish (Arm64MemsetSource.allocation before).1 nextLe after k current.counter current.length
+    iterations (Arm64MemsetSource.allocation before).1 k (start ready)
+  have leave := Arm64MemsetTagTransferLoop.outer_exit (Arm64MemsetSource.allocation before).1 nextLe after k
   refine ⟨after,nextLe,current,?_,fun j => current.ready.written j j.isLt,frame,access,next,outside⟩
-  simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans (star_trans prefixRun.sound run) leave.sound
+  simpa only [CC.E0,CC.Eapp,List.nil_append,ite_true,ite_false,Bool.false_eq_true] using star_trans (star_trans prefixRun.sound run) leave.sound
 
-/-- The same original full memset call executes all16 data writes and all16
+/-- The same original full memset call executes all16 data writes and both aligned
 transfer iterations, including both genuine tag stores, to its real clobbers. -/
 theorem original {initial before markWritten markAfter constantWritten constantAfter : CC.Mem}
     {entry : HeaderLocal initial} {oldStorage : Arm64ProducerRegisterStorage.Storage initial before entry}
@@ -236,7 +241,7 @@ theorem original {initial before markWritten markAfter constantWritten constantA
     (abiKind : CC.Mem.load .Mint8unsigned (Arm64MemsetSource.allocation constantAfter).2 abi.block 0 = some (.Vint 2))
     (tagBytes : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned (Arm64MemsetSource.allocation constantAfter).2
       view.tags.block (j.val : Int) = some (.Vint 0)) (k : CC.Cont) :
-    ∃ after nextLe, ∃ _current : Invariant view abi (Arm64MemsetLossSetup.byte mark) 16 after nextLe,
+    ∃ after nextLe, ∃ _current : Invariant view abi (Arm64MemsetLossSetup.byte mark) 8 after nextLe,
       CC.Star (CC.Step2 world) (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter) CC.E0
         (.State handler Arm64MemsetTagTransfer.clobbers (Arm64MemsetSource.continuation k)
           (Arm64MemsetSource.allocation constantAfter).1 nextLe after) ∧
@@ -255,7 +260,7 @@ theorem original {initial before markWritten markAfter constantWritten constantA
     execute ready addresses constantAfter (Arm64MemsetSource.continuation k)
   refine ⟨after,nextLe,current,?_,reads,frame.trans transferFrame,transferAccess.trans access,
     transferNext.trans next,?_⟩
-  · simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans bytes transfer
+  · simpa only [CC.E0,CC.Eapp,List.nil_append,ite_true,ite_false,Bool.false_eq_true] using star_trans bytes transfer
   · intro chunk block offset notTag notStack
     exact (transferOutside chunk block offset notTag).trans (outside chunk block offset notTag notStack)
 
