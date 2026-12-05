@@ -1,0 +1,49 @@
+{
+  "source_commit": "4681260ce8",
+  "root_slot": 192,
+  "spill_slot": 215,
+  "allocated_slot": 64,
+  "offset": -520,
+  "definition": {
+    "block": 7121,
+    "expression": "root slot 192 + 24248",
+    "register": "R3",
+    "root": "process_call_heap map lookup result"
+  },
+  "accesses": [
+    {
+      "block": 7124,
+      "index": 4,
+      "operation": "STD killed $r3, %stack.215, 0"
+    },
+    {
+      "block": 22891,
+      "index": 4,
+      "operation": "$r1 = LDD %stack.215, 0, debug-location !14328"
+    },
+    {
+      "block": 23664,
+      "index": 3,
+      "operation": "$r2 = LDD %stack.215, 0"
+    }
+  ],
+  "live_in_blocks": 16305,
+  "live_out_blocks": 16305,
+  "bytecode": [
+    {
+      "B": 19902,
+      "opcode": "0x7b",
+      "register": 3
+    },
+    {
+      "B": 55089,
+      "opcode": "0x79",
+      "register": 1
+    },
+    {
+      "B": 76394,
+      "opcode": "0x79",
+      "register": 2
+    }
+  ]
+}

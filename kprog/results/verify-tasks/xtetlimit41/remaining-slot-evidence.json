@@ -1,0 +1,166 @@
+{
+  "slot": 216,
+  "kind": "LLVM scalar spill, size 4, alignment 8",
+  "references": [
+    {
+      "block": "bb.12504 (%ir-block.36598):",
+      "line": 112167,
+      "instruction": "    STW32 killed $w2, %stack.216, 0, debug-location !11147",
+      "context": [
+        "  ",
+        "    DBG_LABEL !3435, debug-location !11144",
+        "    DBG_LABEL !3436, debug-location !11146",
+        "    $w2 = MOV_ri_32 0",
+        "    STW32 killed $w2, %stack.216, 0, debug-location !11147",
+        "    JEQ_ri_32 $w1, 0, %bb.21266, implicit killed $r1, debug-location !11147",
+        "    JMP %bb.12505, debug-location !11147",
+        "  ",
+        "  bb.12505 (%ir-block.36601):"
+      ]
+    },
+    {
+      "block": "bb.12538 (%ir-block.36730):",
+      "line": 112617,
+      "instruction": "    STW32 killed $w2, %stack.216, 0",
+      "context": [
+        "    DBG_LABEL !3482, debug-location !11217",
+        "    DBG_LABEL !3481, debug-location !11216",
+        "    STW32 killed $w2, %stack.193, 0",
+        "    $w2 = MOV_ri_32 0",
+        "    STW32 killed $w2, %stack.216, 0",
+        "    $w2 = MOV_ri_32 0",
+        "    STW32 killed $w2, %stack.201, 0",
+        "    $w2 = MOV_ri_32 0",
+        "    STW32 killed $w2, %stack.198, 0, debug-location !11218"
+      ]
+    },
+    {
+      "block": "bb.18519 (%ir-block.54675):",
+      "line": 165852,
+      "instruction": "    STW32 killed $w5, %stack.216, 0, debug-location !12306",
+      "context": [
+        "  bb.18519 (%ir-block.54675):",
+        "    successors: %bb.18523(0x30000000), %bb.18520(0x50000000)",
+        "    liveins: $r0, $r1, $r6, $r7, $r8, $w2, $w5",
+        "  ",
+        "    STW32 killed $w5, %stack.216, 0, debug-location !12306",
+        "    JEQ_ri_32 $w2, 0, %bb.18523, debug-location !12306",
+        "    JMP %bb.18520, debug-location !12306",
+        "  ",
+        "  bb.18520 (%ir-block.54679):"
+      ]
+    },
+    {
+      "block": "bb.21183 (%ir-block.60863):",
+      "line": 187974,
+      "instruction": "    STW32 killed $w3, %stack.216, 0, debug-location !12969",
+      "context": [
+        "    successors: %bb.21184(0x40000000), %bb.21185(0x40000000)",
+        "    liveins: $r6, $r8, $r9, $w1, $w2",
+        "  ",
+        "    $w3 = MOV_ri_32 0",
+        "    STW32 killed $w3, %stack.216, 0, debug-location !12969",
+        "    JEQ_ri_32 $w2, 9, %bb.21185, debug-location !12969",
+        "  ",
+        "  bb.21184 (%ir-block.60863):",
+        "    successors: %bb.21185(0x80000000)"
+      ]
+    },
+    {
+      "block": "bb.21184 (%ir-block.60863):",
+      "line": 187981,
+      "instruction": "    STW32 killed $w2, %stack.216, 0",
+      "context": [
+        "  bb.21184 (%ir-block.60863):",
+        "    successors: %bb.21185(0x80000000)",
+        "    liveins: $r6, $r8, $r9, $w1, $w2",
+        "  ",
+        "    STW32 killed $w2, %stack.216, 0",
+        "  ",
+        "  bb.21185 (%ir-block.60863):",
+        "    successors: %bb.21187(0x80000000)",
+        "    liveins: $r6, $r8, $r9, $w1"
+      ]
+    },
+    {
+      "block": "bb.21186 (%ir-block.60866):",
+      "line": 187994,
+      "instruction": "    STW32 killed $w2, %stack.216, 0",
+      "context": [
+        "    successors: %bb.21187(0x80000000)",
+        "    liveins: $r3, $r6, $r8, $r9, $w1",
+        "  ",
+        "    $w2 = MOV_ri_32 0",
+        "    STW32 killed $w2, %stack.216, 0",
+        "    STD killed $r3, %stack.213, 0",
+        "  ",
+        "  bb.21187 (%ir-block.60868):",
+        "    successors: %bb.21188(0x40000000), %bb.21189(0x40000000)"
+      ]
+    },
+    {
+      "block": "bb.21233 (%ir-block.61017):",
+      "line": 188466,
+      "instruction": "    STW32 killed $w2, %stack.216, 0, debug-location !13017",
+      "context": [
+        "    successors: %bb.21234(0x40000000), %bb.21235(0x40000000)",
+        "    liveins: $r0, $r7, $r9, $w1",
+        "  ",
+        "    $w2 = MOV_ri_32 0",
+        "    STW32 killed $w2, %stack.216, 0, debug-location !13017",
+        "    JEQ_ri_32 $w1, 9, %bb.21235, debug-location !13017",
+        "  ",
+        "  bb.21234 (%ir-block.61017):",
+        "    successors: %bb.21235(0x80000000)"
+      ]
+    },
+    {
+      "block": "bb.21234 (%ir-block.61017):",
+      "line": 188473,
+      "instruction": "    STW32 killed $w1, %stack.216, 0",
+      "context": [
+        "  bb.21234 (%ir-block.61017):",
+        "    successors: %bb.21235(0x80000000)",
+        "    liveins: $r0, $r7, $r9, $w1",
+        "  ",
+        "    STW32 killed $w1, %stack.216, 0",
+        "  ",
+        "  bb.21235 (%ir-block.61017):",
+        "    successors: %bb.21237(0x80000000)",
+        "    liveins: $r0, $r7, $r9"
+      ]
+    },
+    {
+      "block": "bb.21236 (%ir-block.61020):",
+      "line": 188486,
+      "instruction": "    STW32 killed $w1, %stack.216, 0",
+      "context": [
+        "    successors: %bb.21237(0x80000000)",
+        "    liveins: $r0, $r2, $r7, $r9",
+        "  ",
+        "    $w1 = MOV_ri_32 0",
+        "    STW32 killed $w1, %stack.216, 0",
+        "    STD killed $r2, %stack.213, 0",
+        "  ",
+        "  bb.21237 (%ir-block.61022):",
+        "    successors: %bb.21238(0x40000000), %bb.21239(0x40000000)"
+      ]
+    },
+    {
+      "block": "bb.21292 (%ir-block.61228):",
+      "line": 189024,
+      "instruction": "    $w9 = LDW32 %stack.216, 0",
+      "context": [
+        "    liveins: $r1, $r6, $r8, $w4",
+        "  ",
+        "    DBG_LABEL !5634, debug-location !13098",
+        "    $w4 = AND_ri_32 killed $w4, 255, debug-location !13099",
+        "    $w9 = LDW32 %stack.216, 0",
+        "    JNE_ri_32 killed $w4, 4, %bb.21294, debug-location !13099",
+        "    JMP %bb.21293, debug-location !13099",
+        "  ",
+        "  bb.21293 (%ir-block.61231):"
+      ]
+    }
+  ]
+}
