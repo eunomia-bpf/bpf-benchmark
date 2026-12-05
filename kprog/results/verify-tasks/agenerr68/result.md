@@ -1,0 +1,8 @@
+Tracee named cohort: 2/3 accepted before; 2/3 after. Application totals remain with the coordinator census.
+Candidate b7a4647f2f remains saved, unlanded. Indexed post-xKDiTz refusal stays: processed 16777217, first refusal B21384, stack 288 B. post-BYpc61 and post-JKA8lH retain acceptances.
+Completed one rotating diagnostic of that exact B; zero generations, ordinary loads, claims, or verdict additions.
+Capture: 643419 visits, 9728 indices. B21384 has 648 visits; B21385-B21386 have 647 and perform bpf_iter_num_destroy. Exact BTF/C mapping: generated line 49136, native copy-loop region P 0x3c8c-0x3ca8.
+B21387 has 647 visits with differing destination pointer intervals; B21390 has 647 and maps to terminal zero store P 0x3ce8. Full capture stats: total_states=1416884, peak_states=13273, max_states_per_insn=104. This is a measured growth site, not a complete chronological trace or sole-cause claim.
+Restored worktree saved/dropped: /workspaces/kprog-raw/worktrees-saved/kprog-agenerr68-20261205T234053Z. No production landing.
+Exact next step: Create the next task worktree, restore candidate b7a4647f2f from the saved three-commit chain or agenerr68/restored-candidate.patch, and reduce state growth at the variable-bound byte-copy iterator in kprog/verifier_shaping.py (restored lines 2920-2945), P 0x3c8c-0x3ca8. Preserve the zero-byte exit to 0x3cac and the full-bound exit/terminal zero store at 0x3ce8 within the existing one-helper layout. Generate only post-xKDiTz, compare with retained B using bsame.py, claim each different B before its one load, record its verdict, and land when this named request gains.
+Blocker: processing-limit refusal. Background jobs: none. Raw outputs: /workspaces/kprog-raw/agenerr68.
