@@ -24,7 +24,7 @@ private structure Parts where
   firstCopy : CC.Stmt
   secondCopy : CC.Stmt
 
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -49,35 +49,35 @@ private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   Lean.Elab.Tactic.closeMainGoal `actual_xdp_field_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
-private def guarded : CC.Stmt := by run_tac cache (← `(parts.guarded))
-private def guardStart : CC.Stmt := by run_tac cache (← `(parts.guardStart))
-private def first : CC.Stmt := by run_tac cache (← `(parts.first))
-private def firstBranch : CC.Stmt := by run_tac cache (← `(parts.firstBranch))
-private def finalGuard : CC.Stmt := by run_tac cache (← `(parts.finalGuard))
-private def fieldBody : CC.Stmt := by run_tac cache (← `(parts.fieldBody))
-private def widthGuard : CC.Stmt := by run_tac cache (← `(parts.widthGuard))
-private def copyMemory : CC.Stmt := by run_tac cache (← `(parts.copyMemory))
-private def firstLoop : CC.Stmt := by run_tac cache (← `(parts.firstLoop))
-private def secondLoop : CC.Stmt := by run_tac cache (← `(parts.secondLoop))
-private def firstCall : CC.Stmt := by run_tac cache (← `(parts.firstCall))
-private def secondCall : CC.Stmt := by run_tac cache (← `(parts.secondCall))
-private def firstCopy : CC.Stmt := by run_tac cache (← `(parts.firstCopy))
-private def secondCopy : CC.Stmt := by run_tac cache (← `(parts.secondCopy))
+private noncomputable def guarded : CC.Stmt := by run_tac cache (← `(parts.guarded))
+private noncomputable def guardStart : CC.Stmt := by run_tac cache (← `(parts.guardStart))
+private noncomputable def first : CC.Stmt := by run_tac cache (← `(parts.first))
+private noncomputable def firstBranch : CC.Stmt := by run_tac cache (← `(parts.firstBranch))
+private noncomputable def finalGuard : CC.Stmt := by run_tac cache (← `(parts.finalGuard))
+private noncomputable def fieldBody : CC.Stmt := by run_tac cache (← `(parts.fieldBody))
+private noncomputable def widthGuard : CC.Stmt := by run_tac cache (← `(parts.widthGuard))
+private noncomputable def copyMemory : CC.Stmt := by run_tac cache (← `(parts.copyMemory))
+private noncomputable def firstLoop : CC.Stmt := by run_tac cache (← `(parts.firstLoop))
+private noncomputable def secondLoop : CC.Stmt := by run_tac cache (← `(parts.secondLoop))
+private noncomputable def firstCall : CC.Stmt := by run_tac cache (← `(parts.firstCall))
+private noncomputable def secondCall : CC.Stmt := by run_tac cache (← `(parts.secondCall))
+private noncomputable def firstCopy : CC.Stmt := by run_tac cache (← `(parts.firstCopy))
+private noncomputable def secondCopy : CC.Stmt := by run_tac cache (← `(parts.secondCopy))
 
 private theorem source : Arm64CiliumCallerXDPContext.afterContext = .Ssequence guarded copyMemory := rfl
 private theorem guarded_source : guarded = .Ssequence guardStart finalGuard := rfl
 private theorem start_source : guardStart = .Ssequence first firstBranch := rfl
 
-def call (which : Bool) : CC.Stmt := if which then secondCall else firstCall
-private def copy (which : Bool) : CC.Stmt := if which then secondCopy else firstCopy
-private def temp (which : Bool) : CC.Ident := if which then Arm64Program._t'21 else Arm64Program._t'20
-private def guardedTemps (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set Arm64Program._t'25 (.Vint 1)).set Arm64Program._t'26 (.Vint 1)
-private def fieldCont (which : Bool) (k : CC.Cont) : CC.Cont :=
+noncomputable def call (which : Bool) : CC.Stmt := if which then secondCall else firstCall
+private noncomputable def copy (which : Bool) : CC.Stmt := if which then secondCopy else firstCopy
+private noncomputable def temp (which : Bool) : CC.Ident := if which then Arm64Program._t'18 else Arm64Program._t'17
+private noncomputable def guardedTemps (le : CC.TempEnv) : CC.TempEnv :=
+  (le.set Arm64Program._t'22 (.Vint 1)).set Arm64Program._t'23 (.Vint 1)
+private noncomputable def fieldCont (which : Bool) (k : CC.Cont) : CC.Cont :=
   .Kseq (copy which) (.Kloop1 (.Ssequence (call which) (copy which)) .Sbreak
     (.Kseq widthGuard (.Kseq copyMemory k)))
 
-def callContinuation (which : Bool) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+noncomputable def callContinuation (which : Bool) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some (temp which)) reader e (guardedTemps le) (fieldCont which k)
 
 /-- Actual same-origin pointer subtraction yields the requested offset;
@@ -100,8 +100,8 @@ private theorem guards (which : Bool) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem
   cases which <;> apply internalRun_of_steps
   all_goals simp +decide [InternalPath,InternalState,steps,source,guarded_source,start_source,
     guarded,guardStart,first,firstBranch,finalGuard,fieldBody,widthGuard,copyMemory,firstLoop,secondLoop,
-    Arm64Program.s_kprog_arm64_program_memory_read_17,Arm64Program.s_kprog_arm64_program_memory_read_18,
-    Arm64Program.s_kprog_arm64_program_memory_read_19,call,copy,fieldCont,guardedTemps,offset,
+    Arm64Program.s_kprog_arm64_program_memory_read_20,Arm64Program.s_kprog_arm64_program_memory_read_21,
+    Arm64Program.s_kprog_arm64_program_memory_read_22,call,copy,fieldCont,guardedTemps,offset,
     CC.doStep,CC.doEvalExpr,hoff,hwidth,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAnd,
     CC.Cop.semBinarith,CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,
@@ -187,7 +187,7 @@ theorem adapter (which : Bool) (e : CC.Env) (le : CC.TempEnv) (m supplied : CC.M
   simpa only [CC.E0,CC.Eapp,List.nil_append] using
     star_trans (call_ready which e le m k ctx ctxOfs unshadowed context hoff hwidth).sound externalStep
 
-def resultTemps (which : Bool) (le : CC.TempEnv) (result : CC.Block)
+noncomputable def resultTemps (which : Bool) (le : CC.TempEnv) (result : CC.Block)
     (resultOfs : CC.Integers.Ptrofs) : CC.TempEnv :=
   (((guardedTemps le).set (temp which) (.Vptr result resultOfs)).set
     Arm64Program.___a64_xdp_value (.Vptr result resultOfs)).set
