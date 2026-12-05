@@ -13,16 +13,16 @@ private noncomputable def loopCont (k : CC.Cont) : CC.Cont :=
   .Kloop1 Arm64CiliumCallerConfigHalfReadHead.body .Sbreak
     (.Kseq Arm64CiliumCallerConfigHalfReadHead.rest k)
 private noncomputable def afterTag : CC.Stmt :=
-  .Ssequence Arm64CiliumCallerConfigHalfReadHead.srcLoop Arm64CiliumCallerConfigHalfDataSelect.readTail
+  Arm64CiliumCallerConfigHalfDataSelect.readTail
 private noncomputable def afterOff : CC.Stmt :=
   .Ssequence Arm64CiliumCallerConfigHalfReadHead.tagLoop afterTag
 private noncomputable def afterMbo : CC.Stmt :=
   .Ssequence Arm64CiliumCallerConfigHalfReadHead.setOff afterOff
 
 noncomputable def prefixEnv (le : CC.TempEnv) (tagCell : CC.Block) : CC.TempEnv :=
-  Arm64CiliumCallerConfigHalfReadHead.srcEnv (Arm64CiliumCallerConfigHalfReadHead.tagEnv
+  Arm64CiliumCallerConfigHalfReadHead.tagEnv
     ((Arm64CiliumCallerConfigHalfReadHead.mboEnv (Arm64CiliumCallerConfigHalfPre.resultEnv le)).set
-      ___a64_memory_off__6 (.Vlong 12)) tagCell)
+      ___a64_memory_off__6 (.Vlong 12)) tagCell
 noncomputable def resultEnv (le : CC.TempEnv) (tagCell cell src : CC.Block) (xdp abi lo hi : CC.Byte) : CC.TempEnv :=
   Arm64CiliumCallerConfigHalfDataRead.resultEnv (Arm64CiliumCallerConfigHalfDataPointer.resultEnv
     (Arm64CiliumCallerConfigHalfDataSelect.resultEnv (prefixEnv le tagCell) xdp abi) cell src) lo hi
@@ -60,14 +60,13 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
     (localBinding : e.get ___kprog_c_load_value__89 = some (dst,CC.tushort)) :
     ∃ effect : Arm64CiliumCallerConfigHalfCopy.Stores memory src dst,
       effect.lo = .Byte lo ∧ effect.hi = .Byte hi ∧
-      CC.Star (CC.Step2 world) (.State procedure s_trusted_arm64_arm64_sim_xdp_1501 k e le memory) CC.E0
+      CC.Star (CC.Step2 world) (.State procedure Arm64CiliumCallerConfigHalfPre.start k e le memory) CC.E0
         (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest k e
           (resultEnv le tagCell cell src xdp abi lo hi) effect.after) := by
   let ready := Arm64CiliumCallerConfigHalfPre.resultEnv le
   let addressed := Arm64CiliumCallerConfigHalfReadHead.mboEnv ready
   let offsetEnv := addressed.set ___a64_memory_off__6 (.Vlong 12)
   let tagged := Arm64CiliumCallerConfigHalfReadHead.tagEnv offsetEnv tagCell
-  let selected := Arm64CiliumCallerConfigHalfReadHead.srcEnv tagged
   obtain ⟨np,pre⟩ := Arm64CiliumCallerConfigHalfPre.execute world e le memory k clear
   have enter : InternalRun world 3
       (.State procedure Arm64CiliumCallerConfigHalfPre.access k e ready memory)
@@ -82,32 +81,20 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
         (enterSeq world Arm64CiliumCallerConfigHalfReadHead.tagLoop afterTag (loopCont k) e offsetEnv memory))))
   obtain ⟨nt,tags⟩ := Arm64CiliumCallerConfigHalfReadHead.tag_run world e offsetEnv memory tagTable tagCell
     (.Kseq afterTag (loopCont k)) tagBinding tagSlot tag
-  have toSource := (skipSeq world afterTag (loopCont k) e tagged memory).trans
-    (enterSeq world Arm64CiliumCallerConfigHalfReadHead.srcLoop
-      Arm64CiliumCallerConfigHalfDataSelect.readTail (loopCont k) e tagged memory)
-  have tagRead : tagged.get ___a64_memory_tag__6 = some (.Vint 2) := by
-    simp only [tagged,Arm64CiliumCallerConfigHalfReadHead.tagEnv,CC.PTree.gss]
-  obtain ⟨ns,source⟩ := Arm64CiliumCallerConfigHalfReadHead.src_run world e tagged memory
-    (.Kseq Arm64CiliumCallerConfigHalfDataSelect.readTail (loopCont k)) tagRead
-  have toRead : InternalRun world 1
-      (.State procedure .Sskip (.Kseq Arm64CiliumCallerConfigHalfDataSelect.readTail (loopCont k)) e selected memory)
-      (.State procedure Arm64CiliumCallerConfigHalfDataSelect.readTail (loopCont k) e selected memory) :=
-    .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-  have actualWidth : selected.get ___a64_l_width__9 = some (.Vint 2) := by
-    simp (disch := decide +kernel) only [selected,tagged,offsetEnv,addressed,ready,
+  have toRead := skipSeq world afterTag (loopCont k) e tagged memory
+  have actualWidth : tagged.get ___a64_l_width__9 = some (.Vint 2) := by
+    simp (disch := decide +kernel) only [tagged,offsetEnv,addressed,ready,
       Arm64CiliumCallerConfigHalfReadHead.srcEnv,Arm64CiliumCallerConfigHalfReadHead.tagEnv,
       CC.PTree.gso,Arm64CiliumCallerConfigHalfReadHead.mbo_width,Arm64CiliumCallerConfigHalfPre.width_frame]
     exact width
-  have actualOffset : selected.get ___a64_memory_off__6 = some (.Vlong 12) := by
-    simp (disch := decide +kernel) only [selected,tagged,offsetEnv,
+  have actualOffset : tagged.get ___a64_memory_off__6 = some (.Vlong 12) := by
+    simp (disch := decide +kernel) only [tagged,offsetEnv,
       Arm64CiliumCallerConfigHalfReadHead.srcEnv,Arm64CiliumCallerConfigHalfReadHead.tagEnv,CC.PTree.gso,CC.PTree.gss]
-  have actualTag : selected.get ___a64_memory_tag__6 = some (.Vint 2) := by
-    simp (disch := decide +kernel) only [selected,Arm64CiliumCallerConfigHalfReadHead.srcEnv,CC.PTree.gso]
-    exact tagRead
-  have actualSource : selected.get ___a64_memory_source__6 = some (.Vint 3) := CC.PTree.gss _ _ _
-  obtain ⟨effect,low,high,data⟩ := Arm64CiliumCallerConfigHalfDataRead.execute world cell_lookup e selected memory
+  have actualTag : tagged.get ___a64_memory_tag__6 = some (.Vint 2) := by
+    simp (disch := decide +kernel) only [tagged,Arm64CiliumCallerConfigHalfReadHead.tagEnv,CC.PTree.gss]
+  obtain ⟨effect,low,high,data⟩ := Arm64CiliumCallerConfigHalfDataRead.execute world cell_lookup e tagged memory
     (loopCont k) xdpBlock abiBlock words cell src dst xdp abi lo hi xdpBinding xdpRead abiBinding abiRead
-    actualTag actualSource binding slot stored actualWidth actualOffset read right localBinding
+    actualTag binding slot stored actualWidth actualOffset read right localBinding
   have leave : InternalRun world 3
       (.State procedure .Sskip (loopCont k) e (resultEnv le tagCell cell src xdp abi lo hi) effect.after)
       (.State procedure Arm64CiliumCallerConfigHalfReadHead.rest k e
@@ -115,7 +102,7 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
     half_walk [] [] []
   refine ⟨effect,low,high,?_⟩
   simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using
-    star_trans (pre.trans (enter.trans (mbo.trans (off.trans (tags.trans (toSource.trans (source.trans toRead))))))).sound
+    star_trans (pre.trans (enter.trans (mbo.trans (off.trans (tags.trans toRead))))).sound
       (star_trans data leave.sound)
 
 /-- The same composed packet read exposes its actual loaded scalar. -/
