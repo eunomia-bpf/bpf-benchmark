@@ -35,7 +35,7 @@ private def retime {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     new := new.trans prior.released.new }
   counter := counter
 
-private def prepared {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+private noncomputable def prepared {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {calleeBefore : CC.Mem} {rawR0 : BitVec 64} {copiedN : Nat} {cell : TailLocal initial 5} {flagValue : BitVec 8}
     {outerLe le : CC.TempEnv} (i : Fin 20) (prior : Invariant base abi byte calleeBefore rawR0 copiedN cell flagValue outerLe i.val m le) :
@@ -46,7 +46,7 @@ private def prepared {initial seed m : CC.Mem} {entry : HeaderLocal initial}
 private theorem successor : ∀ i : Fin 20,
     BitVec.ofNat 32 i.val + (1#32) = BitVec.ofNat 32 (i.val + 1) := by decide +kernel
 
-private def advanced {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+private noncomputable def advanced {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {calleeBefore : CC.Mem} {rawR0 : BitVec 64} {copiedN : Nat} {cell : TailLocal initial 5} {flagValue : BitVec 8}
     {outerLe le : CC.TempEnv} (i : Fin 20) (prior : Invariant base abi byte calleeBefore rawR0 copiedN cell flagValue outerLe i.val m le) :
