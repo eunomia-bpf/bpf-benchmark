@@ -69,8 +69,8 @@ private noncomputable def updateExpr : CC.Expr :=
 
 theorem source : statement = .Ssequence pointer (.Ssequence (.Ssequence load copy) store) := rfl
 theorem pointer_source : pointer = .Sset ___tp pointerExpr := rfl
-theorem load_source : load = .Sbuiltin (some _t'177) (.EF_vload .Mint64) [pointerTy] [address] := rfl
-theorem copy_source : copy = .Sset ___tv (.Etempvar _t'177 (CC.tvolatile CC.tulong)) := rfl
+theorem load_source : load = .Sbuiltin (some _t'175) (.EF_vload .Mint64) [pointerTy] [address] := rfl
+theorem copy_source : copy = .Sset ___tv (.Etempvar _t'175 (CC.tvolatile CC.tulong)) := rfl
 theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint64)
     [pointerTy,CC.tvolatile CC.tulong] [address,updateExpr] := rfl
 
@@ -79,7 +79,7 @@ def updated (original : BitVec 64) : BitVec 64 := (original &&& ~~~(255#64)) |||
 noncomputable def pointerEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) : CC.TempEnv :=
   le.set ___tp (.Vptr (header.block 2) 0)
 noncomputable def loadEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
-  (pointerEnv header le).set _t'177 (.Vlong original)
+  (pointerEnv header le).set _t'175 (.Vlong original)
 noncomputable def resultEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
   (loadEnv header le original).set ___tv (.Vlong original)
 
