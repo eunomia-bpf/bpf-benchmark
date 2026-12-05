@@ -1,0 +1,81 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "source_commit": "e3f39d7258eb8a534257b24b4e265e8c038a41f0",
+  "verification_tool_commit": "e3f39d7258eb8a534257b24b4e265e8c038a41f0",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "B_sha256": "596f0479884acbe482829da206946cd813aa0029842cdb9654bb1d77b7d058f0",
+  "B_digest": "1e98feb3690e9ed00582b58514f13322f541a3690395000d36ad04ce4a9c54e4",
+  "indexed_key": "eac2b01f053c06618c6858c3fc6f2cd55de30ca636cfb13f1105681e6f402a58",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stack_bytes": 440,
+  "max_states_per_insn": 60,
+  "total_states": 1087249,
+  "peak_states": 190043,
+  "stopping_instruction": 10871,
+  "bytecode_excerpt": [
+    "10866:\tr9 = r5",
+    "10867:\tr9 ^= 0x1",
+    "10868:\tr0 ^= -0x1",
+    "10869:\tr2 = r0",
+    "10870:\tif r7 s> -0x1 goto +0x1 <LBB_END0_2405>",
+    "10871:\tr2 = -0x1",
+    "10872:\t*(u64 *)(r10 - 0x158) = r2",
+    "10873:\tr2 = r9",
+    "10874:\tr2 = -r2",
+    "10875:\tr1 |= r8"
+  ],
+  "checker_stop": [
+    "10871: (b7) r2 = -1",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 22344916 usec",
+    "stack depth 440",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 60 total_states 1087249 peak_states 190043 mark_read 0",
+    ""
+  ],
+  "nearest_preceding_BTF_line": {
+    "B": 10818,
+    "file": "/var/tmp/kprog-tmp/aframe116/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-8h597e43/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X11, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "line": 41660
+  },
+  "native_region": "P0x3318: strh w10, [x11, w9, uxtw]",
+  "native_excerpt": [
+    "32e8:\t52800409 \tmov\tw9, #0x20                  \t// #32",
+    "32ec:\t37100088 \ttbnz\tw8, #2, 32fc <vfs_writev_magic_return+0x32fc>",
+    "32f0:\t37080108 \ttbnz\tw8, #1, 3310 <vfs_writev_magic_return+0x3310>",
+    "32f4:\t3607d8a8 \ttbz\tw8, #0, 2e08 <vfs_writev_magic_return+0x2e08>",
+    "32f8:\t1400000b \tb\t3324 <vfs_writev_magic_return+0x3324>",
+    "32fc:\t9101a3eb \tadd\tx11, sp, #0x68",
+    "3300:\tb869484a \tldr\tw10, [x2, w9, uxtw]",
+    "3304:\tb829496a \tstr\tw10, [x11, w9, uxtw]",
+    "3308:\t321e0129 \torr\tw9, w9, #0x4",
+    "330c:\t360fff48 \ttbz\tw8, #1, 32f4 <vfs_writev_magic_return+0x32f4>",
+    "3310:\t9101a3eb \tadd\tx11, sp, #0x68",
+    "3314:\t7869484a \tldrh\tw10, [x2, w9, uxtw]",
+    "3318:\t7829496a \tstrh\tw10, [x11, w9, uxtw]"
+  ],
+  "mapping_scope": "B10871 is generated metadata/value selection within the P0x3318 halfword-store lowering region; it is not a distinct native instruction.",
+  "measured_cause": "Stock checker processing limit reached; the ordinary log does not identify the growing state dimension.",
+  "action": "Candidate saved and worktree dropped after the refusal; no production landing.",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe116-20261205T231046Z",
+  "new_generations": 0,
+  "new_claims": 0,
+  "new_ordinary_loads": 0,
+  "new_diagnostics": 0,
+  "next_step": "Capture state once for this exact retained B with the arm64 agenerr21 diagnostic path, keeping the indexed ordinary refusal; histogram visited instructions and register dimensions around B10871/P0x3318, bounded-copy iterators and expanded fill tails before selecting the next semantics-preserving lowering change.",
+  "predecessor_processes": [
+    {
+      "pid_file": "generation.pid",
+      "pid": 74954,
+      "state": "exited"
+    },
+    {
+      "pid_file": "load-server.pid",
+      "pid": 77177,
+      "state": "exited"
+    }
+  ],
+  "background_jobs": []
+}
