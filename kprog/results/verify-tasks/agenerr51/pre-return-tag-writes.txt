@@ -1,0 +1,24 @@
+17546: (65) if r4 s> 0xffffffff goto pc+14    ; R4=48
+17561: (7b) *(u64 *)(r10 -200) = r8   ; R8=0 R10=fp0 fp-200=0
+17562: (18) r3 = 0xffff0000c4b77930   ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+17564: (7a) *(u64 *)(r3 +128) = 0     ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+17565: (79) r1 = *(u64 *)(r10 -104)   ; R1=0xbbbbbabb0000b0bb R10=fp0 fp-104=0xbbbbbabb0000b0bb
+17566: (57) r1 &= -16                 ; R1=0xbbbbbabb0000b0b0
+17567: (47) r1 |= 11                  ; R1=0xbbbbbabb0000b0bb
+17568: (7b) *(u64 *)(r10 -104) = r1   ; R1=0xbbbbbabb0000b0bb R10=fp0 fp-104=0xbbbbbabb0000b0bb
+17566: (57) r1 &= -16                 ; R1=0xbbbbbabb0000b0b0
+17567: (47) r1 |= 11                  ; R1=0xbbbbbabb0000b0bb
+17568: (7b) *(u64 *)(r10 -104) = r1   ; R1=0xbbbbbabb0000b0bb R10=fp0 fp-104=0xbbbbbabb0000b0bb
+17569: (7a) *(u64 *)(r3 +136) = 0     ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+17570: (79) r1 = *(u64 *)(r10 -104)   ; R1=0xbbbbbabb0000b0bb R10=fp0 fp-104=0xbbbbbabb0000b0bb
+17571: (57) r1 &= -241                ; R1=0xbbbbbabb0000b00b
+17572: (47) r1 |= 176                 ; R1=0xbbbbbabb0000b0bb
+17573: (7b) *(u64 *)(r10 -104) = r1   ; R1=0xbbbbbabb0000b0bb R10=fp0 fp-104=0xbbbbbabb0000b0bb
+29359: (16) if w1 == 0x0 goto pc+1    ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+29360: (05) goto pc-11551
+17810: (18) r7 = 0xffff0000c4b77930   ; R7=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+17812: (7a) *(u64 *)(r7 +152) = 1     ; R7=map_value(map=.bss.kprog_stac,ks=4,vs=288)
+17813: (79) r1 = *(u64 *)(r10 -104)   ; R1=scalar() R10=fp0 fp-104=mmmmmmmm
+17814: (57) r1 &= -61441              ; R1=scalar(smax=0x7fffffffffff0fff,umax=0xffffffffffff0fff,smax32=0x7fff0fff,umax32=0xffff0fff,var_off=(0x0; 0xffffffffffff0fff))
+17815: (47) r1 |= 45056               ; R1=scalar(smin=0x800000000000b000,smax=0x7fffffffffffbfff,umin=umin32=45056,umax=0xffffffffffffbfff,smin32=0x8000b000,smax32=0x7fffbfff,umax32=0xffffbfff,var_off=(0xb000; 0xffffffffffff0fff))
+17816: (7b) *(u64 *)(r10 -104) = r1   ; R1=scalar(id=86406,smin=0x800000000000b000,smax=0x7fffffffffffbfff,umin=umin32=45056,umax=0xffffffffffffbfff,smin32=0x8000b000,smax32=0x7fffbfff,umax32=0xffffbfff,var_off=(0xb000; 0xffffffffffff0fff)) R10=fp0 fp-104=scalar(id=86406,smin=0x800000000000b000,smax=0x7fffffffffffbfff,umin=umin32=45056,umax=0xffffffffffffbfff,smin32=0x8000b000,smax32=0x7fffbfff,umax32=0xffffbfff,var_off=(0xb000; 0xffffffffffff0fff))

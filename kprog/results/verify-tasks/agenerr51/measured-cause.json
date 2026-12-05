@@ -1,0 +1,25 @@
+{
+  "task": "agenerr51",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "P_return_save": "P0x8: stp x30,x28,[sp,#0xd0]",
+  "P_return_restore": "P0x5040: ldp x30,x28,[sp,#0xd0]",
+  "P_frame_bytes": 288,
+  "saved_return_word": 26,
+  "P_fixed_clear": "P0x2d74: bpf_probe_read_user_str(sp+0x50,64,sp+0x98)",
+  "P_copy": "P0x2d48..0x2d60: at most 63 scalar byte stores to sp+0x50+i",
+  "affected_words": [
+    10,
+    17
+  ],
+  "B_precision_loss": 17669,
+  "observed_before": "fp-104=0xbbbbbabb0000b0bb; slot26 nibble=10",
+  "observed_after": "fp-104=mmmmmmmm; fp-112=mmmmmmmm",
+  "B_return_tag_load": [
+    2309,
+    2310,
+    2311,
+    2312
+  ],
+  "interpretation": "Native buffer and saved return word are disjoint. A variable-address packed-tag store makes standard abstract interpretation forget untouched tag bits. Fixed slot addresses and masks preserve the same metadata writes.",
+  "candidate_commit": "b0039036233281508ee561bdf2b1b2325e840e4f"
+}

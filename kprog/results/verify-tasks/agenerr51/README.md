@@ -1,0 +1,13 @@
+Restored the six saved prerequisite commits and committed candidate b003903623, Preserve disjoint arm64 stack tags with fixed slot updates (16 production/documentation insertions, 1 deletion). The candidate is not landed.
+
+The source trace preserves X30: P0x8 saves it at sp+0xd0, and P0x5040 restores it before P0x5048 returns. The constant clear after P0x2d74 covers slots 10..17, disjoint from saved-return slot 26. In the sibling P0x2d48 byte-copy loop, B17669 writes a packed metadata word through an address spanning fp-112 and fp-104. The checker changes the known slot-26 tag 10 to unknown with that variable-address write. B2309-B2312 later extract that unknown nibble; the recorded refusal follows the scalar possibility. This is loss of static tag precision during lowering. P's saved return word is outside this copy's destination.
+
+The candidate dispatches dynamic tag updates to fixed slot addresses and masks. It preserves the original tag update and out-of-capacity access. Host equivalence: 59,200 cases passed, covering random packed words, all tag values 0..15, each slot, one adjacent fallback index, unaffected bits, and single evaluation of the index expression.
+
+Tracee named cohort: before 2/3 accepted; retained after 2/3 accepted, candidate verdict pending. post-BYpc61 and post-JKA8lH retain their acceptances without generation or load. post-xKDiTz's prior B at c79dc26f12 retains its refusal. No new verdict has been recorded at receipt creation.
+
+Background pipeline: generation PID 221423, collector PID 221424, transfer server PID 221422. Raw outputs: /workspaces/kprog-raw/agenerr51/{generate.log,generate.done,records.json,jobs.json,collect.log,collect.done}; candidate objects under candidate/. Spark relay request: coordinator/spark-relay/req/agenerr51-1.sh, with response under res/. Expected generation around 21:04Z, returned verdict around 21:10Z if the relay and generation complete normally. The 6 GB limit covers generation only; guest loads use the ordinary 4 GB guest outside that limit.
+
+Exact next step: read generate.done, records.json and collect.done. The pipeline runs bsame against the latest retained B, uses vindex claim, loads only a newly reserved changed B once on Spark1, and records its verdict with vindex add. On acceptance, run wt.sh land agenerr51. On refusal or generation error, record the measured result and run wt.sh drop agenerr51. Commit the final receipt with csub/commit.sh. Do not regenerate or reload accepted requests. Worktree: /var/tmp/kprog-worktrees/kprog-agenerr51, created around 20:49Z; land or drop before 23:49Z.
+
+Blocker to landing: candidate generation and first verdict are pending. No session waits for these jobs.
