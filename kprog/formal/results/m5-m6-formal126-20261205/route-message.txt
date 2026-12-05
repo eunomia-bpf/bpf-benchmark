@@ -1,0 +1,9 @@
+Migrate the memset stack route to the direct exported entry
+
+Remove the retired selector test from the proof and read the actual
+bsrc and SP temporaries. Compose the eight-step selection and five-step
+SP read into the original 311-step source prefix.
+
+Follows kprog/docs/design.md:469-470: observable behavior corresponds
+one-for-one between the simulator and the input program.
+Validation: lake build KProgFormal.ClightRefinement.Arm64MemsetStackRoute.

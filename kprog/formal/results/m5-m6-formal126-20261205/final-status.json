@@ -1,0 +1,74 @@
+{
+  "source": "dcc6bdf65c70960a72f068a087f2ab21b1dc3c30",
+  "utc": "2026-12-05T14:38:18.758250+00:00",
+  "checks": {
+    "route1": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal126/route1.log"
+    },
+    "route-dependents": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal126/route-dependents.log"
+    },
+    "abi2": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal126/abi2.log"
+    },
+    "closure": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal126/closure.log"
+    },
+    "abi1": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal126/abi1.log"
+    },
+    "direct1": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal126/direct1.log"
+    }
+  },
+  "closure": "blocked by Arm64MemsetStackAction and Arm64MemsetPointerRoute",
+  "latest_errors": [
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:38:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:48:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:38:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:48:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:38:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:48:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:38:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:48:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:38:6: Tactic `simp` failed with a nested error:",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean:34:52: (deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats (200000) has been reached",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:70:109: Type mismatch",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:70:16: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:104:19: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:104:11: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:127:12: (kernel) declaration type mismatch, '_private.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.0.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.slot' has type",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:131:12: (kernel) declaration type mismatch, '_private.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.0.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.slotRest' has type",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:135:12: (kernel) declaration type mismatch, '_private.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.0.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.word' has type",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:139:12: (kernel) declaration type mismatch, '_private.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.0.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.copied' has type",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:144:74: Type mismatch",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:144:16: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:145:72: Type mismatch",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:145:16: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:157:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:165:13: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.0.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.slot' first",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:173:2: 'change' tactic failed, pattern",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:183:13: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.0.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.word' first",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:186:2: 'change' tactic failed, pattern",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:238:15: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:243:15: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:246:15: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:247:13: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for '_private.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.0.KProgFormal.ClightRefinement.Arm64MemsetPointerRoute.copied' first",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:249:2: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:262:2: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:265:2: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:289:69: Unknown identifier `Arm64Program.___a64_mwr_arm`",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:295:40: Unknown identifier `Arm64Program.___a64_mwr_arm`",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:290:2: maximum recursion depth has been reached",
+    "error: KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean:362:17: Application type mismatch: The argument"
+  ],
+  "background_jobs": [],
+  "full_build": "not started: dependency closure has not passed",
+  "make_check": "not started: dependency closure has not passed"
+}

@@ -1,0 +1,9 @@
+Migrate memset ABI reads and prove the exported stack-selection tail
+
+Extract the ABI pointer and byte statements from the current exported
+handler, preserve the operation premises, and compose its 20 source steps.
+Prove the nine-step tail with explicit transitions.
+
+Follows kprog/docs/design.md: the formal argument follows the exported
+simulator source and its ordinary operational semantics.
+Validation: lake build KProgFormal.ClightRefinement.Arm64MemsetAbiRead.
