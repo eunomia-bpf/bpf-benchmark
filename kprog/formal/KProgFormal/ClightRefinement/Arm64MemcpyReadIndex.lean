@@ -10,7 +10,6 @@ open Arm64MemcpyReadCall (reader)
 
 private structure Parts where
   outer : CC.Stmt
-  caseBreak : CC.Stmt
   outerBody : CC.Stmt
   inner : CC.Stmt
   postRead : CC.Stmt
@@ -26,14 +25,14 @@ private noncomputable def parts : Parts := by
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless actual.isAppOfArity ctor 2 do throwError "original reader stack-index source changed"
       pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadDispatch.read)) none) ``CC.Stmt.Ssequence
-    let outer ← peel root[0]! ``CC.Stmt.Sloop
+    let root ← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadDispatch.read)) none
+    let outer ← peel root ``CC.Stmt.Sloop
     let outerBody ← peel outer[0]! ``CC.Stmt.Ssequence
     let inner ← peel outerBody[0]! ``CC.Stmt.Sloop
     let body ← peel inner[0]! ``CC.Stmt.Ssequence
     let setup ← peel body[0]! ``CC.Stmt.Ssequence
     Lean.Elab.Tactic.closeMainGoal `actual_reader_stack_index
-      (← Lean.Meta.mkAppM ``Parts.mk #[root[0]!,root[1]!,outer[0]!,outerBody[0]!,outerBody[1]!,inner[0]!,body[0]!,body[1]!,setup[0]!,setup[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[root,outer[0]!,outerBody[0]!,outerBody[1]!,inner[0]!,body[0]!,body[1]!,setup[0]!,setup[1]!])
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
@@ -41,7 +40,6 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
 private noncomputable def outer : CC.Stmt := by run_tac cachePart (← `(parts.outer))
-noncomputable def caseBreak : CC.Stmt := by run_tac cachePart (← `(parts.caseBreak))
 private noncomputable def outerBody : CC.Stmt := by run_tac cachePart (← `(parts.outerBody))
 private noncomputable def inner : CC.Stmt := by run_tac cachePart (← `(parts.inner))
 noncomputable def postRead : CC.Stmt := by run_tac cachePart (← `(parts.postRead))
@@ -51,13 +49,13 @@ noncomputable def afterIndex : CC.Stmt := by run_tac cachePart (← `(parts.afte
 private noncomputable def bias : CC.Stmt := by run_tac cachePart (← `(parts.bias))
 private noncomputable def index : CC.Stmt := by run_tac cachePart (← `(parts.index))
 
-theorem source : Arm64MemcpyReadDispatch.read = .Ssequence outer caseBreak ∧
+theorem source : Arm64MemcpyReadDispatch.read = outer ∧
     outer = .Sloop outerBody .Sbreak ∧ outerBody = .Ssequence inner postRead ∧
     inner = .Sloop innerBody .Sbreak ∧ innerBody = .Ssequence setup afterIndex ∧
     setup = .Ssequence bias index := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 innerBody .Sbreak (.Kseq postRead (.Kloop1 outerBody .Sbreak (.Kseq caseBreak k)))
+  .Kloop1 innerBody .Sbreak (.Kseq postRead (.Kloop1 outerBody .Sbreak k))
 
 private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
@@ -66,7 +64,7 @@ private theorem layout :
     CC.fieldOffset world.genv_cenv Arm64Program._bias entryComposite.co_members = .OK (672,.Full) := by
   constructor <;> decide +kernel
 
-private noncomputable def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'95 (.Vlong 96)
+private noncomputable def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'100 (.Vlong 96)
 
 noncomputable def temps (le : CC.TempEnv) (raw off : BitVec 64) : CC.TempEnv :=
   (biasTemps le).set Arm64Program.___a64_str_index (.Vlong ((96#64)+(raw+off)))
@@ -88,8 +86,8 @@ private theorem index_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
     (hoff : le.get Arm64Program.___a64_memory_off = some (.Vlong off)) :
     CC.doStep world (.State reader index k e (biasTemps le) m) =
       some (CC.E0,.State reader .Sskip k e (temps le raw off) m) := by
-  have baseOther : Arm64Program._t'95 ≠ Arm64Program.___a64_mrd_base := by decide +kernel
-  have offOther : Arm64Program._t'95 ≠ Arm64Program.___a64_memory_off := by decide +kernel
+  have baseOther : Arm64Program._t'100 ≠ Arm64Program.___a64_mrd_base := by decide +kernel
+  have offOther : Arm64Program._t'100 ≠ Arm64Program.___a64_memory_off := by decide +kernel
   simp only [index,CC.doStep,CC.doEvalExpr,biasTemps,CC.PTree.gss,
     CC.PTree.gso _ _ _ _ baseOther,CC.PTree.gso _ _ _ _ offOther,hbase,hoff,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
@@ -111,10 +109,9 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (observed : CC.Mem.load .Mint64 m entry 672 = some (.Vlong 96))
     (hbase : le.get Arm64Program.___a64_mrd_base = some (.Vlong raw))
     (hoff : le.get Arm64Program.___a64_memory_off = some (.Vlong off)) :
-    InternalRun world 10 (.State reader Arm64MemcpyReadDispatch.read k e le m)
+    InternalRun world 9 (.State reader Arm64MemcpyReadDispatch.read k e le m)
       (.State reader afterIndex (continuation k) e (temps le raw off) m) := by
   rw [source.1]
-  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   rw [source.2.1]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   rw [source.2.2.1]
@@ -131,7 +128,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
 theorem kept (le : CC.TempEnv) (raw off : BitVec 64) (key : CC.Ident)
-    (indexOther : Arm64Program.___a64_str_index ≠ key) (biasOther : Arm64Program._t'95 ≠ key) :
+    (indexOther : Arm64Program.___a64_str_index ≠ key) (biasOther : Arm64Program._t'100 ≠ key) :
     (temps le raw off).get key = le.get key := by
   simp only [temps,biasTemps,CC.PTree.gso _ _ _ _ indexOther,CC.PTree.gso _ _ _ _ biasOther]
 
