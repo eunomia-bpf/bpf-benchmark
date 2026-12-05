@@ -1,0 +1,8 @@
+{
+  "input_w24": "0xffffffff",
+  "subs_w8": "0xffffff80",
+  "csel_w19": "0xffffff80",
+  "x19_after_W_write": "0xffffff80",
+  "hypothetical_sign_extension": "0xffffffffffffff80",
+  "observation": "The W write zero-extends; changing it to signed 64-bit changes P arithmetic. Runtime reachability of this input is not established."
+}

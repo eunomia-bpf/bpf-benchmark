@@ -1,0 +1,4085 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "post": "post-5sOQk2",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec .rodata sec kprobe/trusted",
+    "mode": "one-changed-B-load",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-g7_m8nns/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-g7_m8nns/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA",
+    "post": "post-BvRFVA",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-rrkew_0d/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-rrkew_0d/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-HijY2g",
+    "post": "post-HijY2g",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-HijY2g/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-HijY2g.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-HijY2g/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ejzwu386/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-HijY2g/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ejzwu386/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-HijY2g",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM",
+    "post": "post-PsCMSM",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-srok7q6f/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-srok7q6f/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-TofgWw",
+    "post": "post-TofgWw",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-TofgWw/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-TofgWw.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-TofgWw/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-st9kasnp/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-TofgWw/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-st9kasnp/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-TofgWw",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0",
+    "post": "post-VtbHX0",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ehzwdjv7/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ehzwdjv7/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+    "post": "post-Z9ztjU",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .reltracepoint/trusted/trusted sec .rodata sec tracepoint/trusted/trusted",
+    "mode": "one-changed-B-load",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-001/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.log.gz",
+    "B_instruction": "3579: (0f) r6 += r1",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "7c8: ab1902e2     \tadds\tx2, x23, x25",
+    "P_offset_definition": "6d4: 1a8833f9     \tcsel\tw25, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "3113: (54) w3 &= 108                  ; R3=64",
+      "3114: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "3123: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "3136: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "3137: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "3138: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "3139: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "3140: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "3141: (77) r8 >>= 32                  ; R8=254",
+      "3142: (79) r2 = *(u64 *)(r10 -264)    ; R2=map_value(map=execve_msg_heap,ks=4,vs=6224,off=5824) R10=fp0 fp-264=map_value(map=execve_msg_heap,ks=4,vs=6224,off=5824)",
+      "3143: (0f) r2 += r8                   ; R2=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6078) R8=254",
+      "3144: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6078)",
+      "3145: (05) goto pc+420",
+      "3566: (54) w7 &= 255                  ; R7=6",
+      "3567: (56) if w7 != 0x4 goto pc+5     ; R7=6",
+      "3573: (79) r8 = *(u64 *)(r10 -216)    ; R8=map_value(map=execve_msg_heap,ks=4,vs=6224) R10=fp0 fp-216=map_value(map=execve_msg_heap,ks=4,vs=6224)",
+      "3574: (56) if w7 != 0xa goto pc+3     ; R7=6",
+      "3578: (79) r1 = *(u64 *)(r10 -272)    ; R1=0xffffff80 R10=fp0 fp-272=0xffffff80",
+      "3579: (0f) r6 += r1",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 2012 usec",
+      "stack depth 320"
+    ],
+    "B_attribution": [
+      "0000000000006fd0 <LBB_END0_818>:",
+      "; LBB_END0_818():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/cache/.build-0913ea69a26cbb9a9aba417c7fe98cc4b9884a9e314dff971d2fed8b3a4e3394-t5m6tcod/generated/trusted_arm64.bpf.c:5519",
+      "    3578:\t79 a1 f0 fe 00 00 00 00\tr1 = *(u64 *)(r10 - 0x110)",
+      "    3579:\t0f 16 00 00 00 00 00 00\tr6 += r1",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/cache/.build-0913ea69a26cbb9a9aba417c7fe98cc4b9884a9e314dff971d2fed8b3a4e3394-t5m6tcod/generated/trusted_arm64.bpf.c:5534",
+      "    3580:\t07 08 00 00 c0 17 00 00\tr8 += 0x17c0",
+      "    3581:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     6c4: aa1903f7     \tmov\tx23, x25",
+      "     6c8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     6cc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     6d0: 1a893316     \tcsel\tw22, w24, w9, lo",
+      "     6d4: 1a8833f9     \tcsel\tw25, wzr, w8, lo",
+      "     6d8: 7103ff1f     \tcmp\tw24, #0xff",
+      "     6dc: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     7c8: ab1902e2     \tadds\tx2, x23, x25",
+      "     7cc: 8b080280     \tadd\tx0, x20, x8",
+      "     7d0: 540000c5     \tb.pl\t0x7e8 <execve_send+0x7e8>",
+      "     7d4: b6f80122     \ttbz\tx2, #0x3f, 0x7f8 <execve_send+0x7f8>",
+      "     7d8: 7100231f     \tcmp\tw24, #0x8",
+      "     7dc: 540005a2     \tb.hs\t0x890 <execve_send+0x890>",
+      "     7e0: 2a1f03e8     \tmov\tw8, wzr",
+      "     7e4: 14000032     \tb\t0x8ac <execve_send+0x8ac>",
+      "     7e8: 2a1603e1     \tmov\tw1, w22",
+      "     7ec: 94000000     \tbl\t0x7ec <execve_send+0x7ec>",
+      "\t\t00000000000007ec:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     7f0: b50000c0     \tcbnz\tx0, 0x808 <execve_send+0x808>",
+      "     7f4: 14000033     \tb\t0x8c0 <execve_send+0x8c0>",
+      "     7f8: 2a1f03e1     \tmov\tw1, wzr",
+      "     7fc: aa1603e2     \tmov\tx2, x22",
+      "     800: 94000000     \tbl\t0x800 <execve_send+0x800>",
+      "\t\t0000000000000800:  R_AARCH64_CALL26\tmemset",
+      "     804: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     808: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+      "app": "tetragon",
+      "prog_type": 5,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 3,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 3,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_msg_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 6224,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tcpmon_map",
+          "map_type": 4,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 4,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_binary_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_conf_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 48,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_rb_events",
+          "map_type": 27,
+          "key_size": 0,
+          "value_size": 0,
+          "max_entries": 262144,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_stats_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 14336,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "ENV_VARS_ENABLED": "00",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {},
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     1c0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "c7d91bff3a586253a9327b46b72269ae552a811967dee1088f58a4f2f8b8c1cf"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta",
+    "post": "post-fYJ9Ta",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-7g2l3qhl/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-7g2l3qhl/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-faIN0u",
+    "post": "post-faIN0u",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-lrezylto/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-lrezylto/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-faIN0u",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V",
+    "post": "post-jY0w1V",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-mdezwtkq/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-mdezwtkq/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR",
+    "post": "post-lLjUcR",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ql8i1yta/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ql8i1yta/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK",
+    "post": "post-lTvuuK",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-l0q0j78z/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-l0q0j78z/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g",
+    "post": "post-pjaR8g",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ym126u4m/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-ym126u4m/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm",
+    "post": "post-rQWpZm",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-s46lvql1/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-s46lvql1/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b",
+    "post": "post-xDQ20b",
+    "app": "tetragon",
+    "baseline": "refused",
+    "status": "refused",
+    "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "retained-index",
+    "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "B_instruction": "5150: (0f) r6 += r2",
+    "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+    "P_instruction": "af8: ab1302e2     \tadds\tx2, x23, x19",
+    "P_offset_definition": "a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+    "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b.json",
+    "helper": "bpf_probe_read_user",
+    "checker_state": [
+      "4697: (56) if w3 != 0x0 goto pc+8     ; R3=64",
+      "4706: (56) if w1 != 0x4 goto pc+12    ; R1=6",
+      "4719: (bf) r1 = r6                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "4720: (0f) r1 += r2                   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4350) R2=254",
+      "4721: (71) r1 = *(u8 *)(r1 +0)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4722: (57) r1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "4723: (67) r8 <<= 32                  ; R8=0xfe00000000",
+      "4724: (77) r8 >>= 32                  ; R8=254",
+      "4725: (79) r2 = *(u64 *)(r10 -256)    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-256=map_value(map=process_call_he,ks=4,vs=25632,off=25232)",
+      "4726: (0f) r2 += r8                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486) R8=254",
+      "4727: (73) *(u8 *)(r2 +0) = r1        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=process_call_he,ks=4,vs=25632,off=25486)",
+      "4728: (05) goto pc+406",
+      "5135: (61) r1 = *(u32 *)(r10 -272)    ; R1=6 R10=fp0 fp-272=mmmm6",
+      "5136: (54) w1 &= 255                  ; R1=6",
+      "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+      "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+      "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+      "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+      "5150: (0f) r6 += r2",
+      "math between map_value pointer and 4294967168 is not allowed",
+      "verification time 3354 usec",
+      "stack depth 376"
+    ],
+    "B_attribution": [
+      "",
+      "000000000000a0f0 <LBB_END0_1099>:",
+      "; LBB_END0_1099():",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-dcca0h3t/generated/trusted_arm64.bpf.c:7867",
+      "    5150:\t0f 26 00 00 00 00 00 00\tr6 += r2",
+      "; /var/tmp/kprog-tmp/amapmath1/build/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/cache/.build-52085c8553077a8b26786457bbde10d29e34f68349a90673c99d3d4c7b3b5151-dcca0h3t/generated/trusted_arm64.bpf.c:7882",
+      "    5151:\t07 07 00 00 90 63 00 00\tr7 += 0x6390",
+      "    5152:\tbf 61 00 00 00 00 00 00\tr1 = r6"
+    ],
+    "P_neighborhood": [
+      "     9f4: aa1903f7     \tmov\tx23, x25",
+      "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+      "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+      "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+      "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+      "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+      "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+      "     af8: ab1302e2     \tadds\tx2, x23, x19",
+      "     afc: 8b080280     \tadd\tx0, x20, x8",
+      "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+      "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+      "     b08: 7100231f     \tcmp\tw24, #0x8",
+      "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+      "     b10: 2a1f03e8     \tmov\tw8, wzr",
+      "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+      "     b18: 2a1503e1     \tmov\tw1, w21",
+      "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+      "\t\t0000000000000b1c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+      "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>",
+      "     b28: 2a1f03e1     \tmov\tw1, wzr",
+      "     b2c: aa1503e2     \tmov\tx2, x21",
+      "     b30: 94000000     \tbl\t0xb30 <generic_kprobe_process_filter+0xb30>",
+      "\t\t0000000000000b30:  R_AARCH64_CALL26\tmemset",
+      "     b34: 92800420     \tmov\tx0, #-0x22              // =-34",
+      "     b38: 4b0003e8     \tneg\tw8, w0"
+    ],
+    "context_inputs": {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "PARENTS_MAP_ENABLED",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 1
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "filter_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 4096,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "kprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 16384,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_postfix_maps_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 132,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "string_prefix_maps",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 8,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_errmetrics_map",
+          "map_type": 10,
+          "key_size": 12,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_paths",
+          "map_type": 12,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mb_sel_opts",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 12,
+          "max_entries": 10,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_gen",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_mbset_map",
+          "map_type": 1,
+          "key_size": 256,
+          "value_size": 8,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_parents_bin",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 792,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {
+        "string_postfix_maps": {
+          "key_size": 132,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "string_prefix_maps": {
+          "key_size": 260,
+          "map_flags": 1,
+          "map_type": 11,
+          "max_entries": 1,
+          "value_size": 1
+        },
+        "tg_mb_paths": {
+          "key_size": 256,
+          "map_flags": 0,
+          "map_type": 1,
+          "max_entries": 1,
+          "value_size": 1
+        }
+      },
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    },
+    "upstream_size_operations": [
+      "     4f0: 51002918     \tsub\tw24, w8, #0xa"
+    ],
+    "linked_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+  }
+]

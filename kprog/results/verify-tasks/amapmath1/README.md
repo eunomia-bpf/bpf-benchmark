@@ -1,0 +1,13 @@
+# Arm64 Tetragon map-value arithmetic
+
+Pinned source and verification code: fa5d6077f7c8a8ee18d2d5df72b801273a660fb8. All fifteen named requests generated successfully. Tetragon named-cohort counts: before 0 accepted / 15 refused; after 0 accepted / 15 refused; 0 generation errors. These are cohort counts; application totals belong to the coordinator census.
+
+Each new B was compared with its most recent indexed B using bsame.py. Two changed B/context combinations received one standard-checker load each through vindex claim/add. Thirteen requests reused indexed verdicts. Every refusal is `math between map_value pointer and 4294967168 is not allowed`. The indexed verdicts and their generating commits remain retained. The guest manifests preserve input archive, kernel, loader and verification binary hashes.
+
+The expected sign-extension mismatch is absent at the refusing operation. Fourteen linked P objects use `0xa04: csel w19, wzr, w8, lo` followed by `0xaf8: adds x2, x23, x19`. The remaining request, post-Z9ztjU, uses `0x6d4: csel w25, wzr, w8, lo` and `0x7c8: adds x2, x23, x25`. A W-register write zero-extends into its X register. The 64-bit add therefore uses 0x00000000ffffff80 when that value is selected. The checker states and B instructions agree with this arithmetic. Replacing it with a sign extension would change P by 2^32 bytes.
+
+For post-5sOQk2, the linked P has `0x4f0: sub w24, w8, #10`, `0x4f4: cmp w8, #9`, and a branch from 0x50c to 0x9f8 on the size-error path. Instruction-level input w8=9 produces w24=0xffffffff and the later selection produces 0xffffff80. This is a local arithmetic witness, not a runtime reachability measurement. The address from the refusing add is passed to bpf_probe_read_user at 0xb1c. No direct-access safety conclusion is inferred from this helper argument.
+
+No production change was made or landed. The unchanged worktree was dropped. P, the standard checker and performance paths have zero changes. programs.tsv names every object, comparison, verdict and refusal. evidence.json retains each request's P instructions, B attribution and checker state. Raw output and scripts remain under /workspaces/kprog-raw/amapmath1/; evidence.tar.gz preserves that completed run.
+
+The remaining investigation starts at the source size/error path and its interval invariant, rather than changing signedness at the add. Determine whether P establishes a tighter interval earlier, or whether representing this probe-helper source argument is outside the current faithful lowering. A semantic reason for refusal remains recorded. result.md gives the exact starting files. No generation or load remains running.
