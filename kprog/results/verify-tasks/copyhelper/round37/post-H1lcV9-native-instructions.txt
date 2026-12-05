@@ -1,0 +1,25 @@
+0x24f0: add x13, x23, #0x20
+0x24f4: tbz x13, #63, 2524 <trace_fd_install+0x2524>
+0x24f8: ldr x8, [x13]
+0x24fc: ldr x14, [x13, #8]
+0x2500: b 252c <trace_fd_install+0x252c>
+0x2504: cmp x23, x8
+0x2508: b.ne 11ac <trace_fd_install+0x11ac>
+0x250c: cmp x9, x11
+0x2510: b.eq 11ac <trace_fd_install+0x11ac>
+0x2514: add x8, x9, #0x18
+0x2518: tbz x8, #63, 2580 <trace_fd_install+0x2580>
+0x251c: ldr x12, [x8]
+0x2520: b 2584 <trace_fd_install+0x2584>
+0x2524: mov x8, xzr
+0x2528: mov x14, xzr
+0x252c: lsr x8, x8, #32
+0x2530: add w8, w8, #0x1
+0x2534: and w13, w8, #0xfff
+0x2538: subs w8, w21, w13
+0x253c: b.cc 2898 <trace_fd_install+0x2898>
+0x2540: cbz w13, 11ac <trace_fd_install+0x11ac>
+0x2544: and w8, w8, #0x3fff
+0x2548: add x8, x22, x8
+0x254c: tbz x14, #63, 119c <trace_fd_install+0x119c>
+0x2550: mov x16, xzr

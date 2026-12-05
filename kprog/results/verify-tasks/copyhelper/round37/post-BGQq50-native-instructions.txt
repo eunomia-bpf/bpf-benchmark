@@ -1,0 +1,25 @@
+0x24f0: b 24f8 <trace_ret_kernel_write+0x24f8>
+0x24f4: mov x12, xzr
+0x24f8: cmp x25, x8
+0x24fc: b.eq 251c <trace_ret_kernel_write+0x251c>
+0x2500: cmp x25, x12
+0x2504: b.eq 251c <trace_ret_kernel_write+0x251c>
+0x2508: add x13, x25, #0x20
+0x250c: tbz x13, #63, 253c <trace_ret_kernel_write+0x253c>
+0x2510: ldr x8, [x13]
+0x2514: ldr x14, [x13, #8]
+0x2518: b 2544 <trace_ret_kernel_write+0x2544>
+0x251c: cmp x25, x8
+0x2520: b.ne 2a7c <trace_ret_kernel_write+0x2a7c>
+0x2524: cmp x9, x11
+0x2528: b.eq 2a7c <trace_ret_kernel_write+0x2a7c>
+0x252c: add x8, x9, #0x18
+0x2530: tbz x8, #63, 2598 <trace_ret_kernel_write+0x2598>
+0x2534: ldr x12, [x8]
+0x2538: b 259c <trace_ret_kernel_write+0x259c>
+0x253c: mov x8, xzr
+0x2540: mov x14, xzr
+0x2544: lsr x8, x8, #32
+0x2548: add w8, w8, #0x1
+0x254c: and w13, w8, #0xfff
+0x2550: subs w8, w23, w13
