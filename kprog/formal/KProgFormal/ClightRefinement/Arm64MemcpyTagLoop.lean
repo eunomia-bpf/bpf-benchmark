@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTagFrame
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTagLoop
 
 open Arm64ProgramEntryAllocation (world)
@@ -21,7 +23,7 @@ theorem execute {initial : CC.Mem} (tags : Arm64Producer.StackTagLocal initial)
     (range : CC.Mem.rangePerm m tags.block 0 24 .Cur .Writable = true)
     (zero : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned m tags.block (j.val : Int) = some (.Vint 0)) :
     ∃ after, CC.Star (CC.Step2 world)
-      (.State handler Arm64Program.s_kprog_arm64_program_memcpy_81 k e le m) CC.E0
+      (.State handler Arm64MemcpyStoreAction.write k e le m) CC.E0
       (.State handler Arm64MemcpyTagSetup.afterTag k e (temps le i tags.block) after) ∧
       CC.Mem.store .Mint64 m tags.block 8 (.Vlong 0) = some after ∧
       FrameBelow m.nextblock m after ∧ after.access = m.access ∧ after.nextblock = m.nextblock := by
@@ -45,15 +47,15 @@ theorem execute {initial : CC.Mem} (tags : Arm64Producer.StackTagLocal initial)
   simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans prefixRun.sound (star_trans run leave.sound)
 
 theorem kept (le : CC.TempEnv) (i : Fin 16) (tags : CC.Block) (id : CC.Ident)
-    (copyOther : Arm64Program.___tv__1 ≠ id) (loadOther : Arm64Program._t'38 ≠ id)
-    (pointerOther : Arm64Program.___tp__1 ≠ id) (headerOther : Arm64Program._t'143 ≠ id)
+    (copyOther : Arm64Program.___tv__1 ≠ id) (loadOther : Arm64Program._t'37 ≠ id)
+    (pointerOther : Arm64Program.___tp__1 ≠ id) (headerOther : Arm64Program._t'145 ≠ id)
     (shiftOther : Arm64Program.___ts__1 ≠ id) (indexOther : Arm64Program.___ti__1 ≠ id) :
     (temps le i tags).get id = le.get id := by
   change ((((((le.set Arm64Program.___ti__1 (.Vlong (BitVec.ofNat 64 (80+i.val) >>> 3))).set
     Arm64Program.___ts__1 (.Vint ((((BitVec.ofNat 64 (80+i.val) >>> 3) &&& (7#64)) * (8#64)).setWidth 32))).set
-    Arm64Program._t'143 (.Vptr tags 0)).set
+    Arm64Program._t'145 (.Vptr tags 0)).set
     Arm64Program.___tp__1 (.Vptr tags ((BitVec.ofNat 64 (80+i.val) >>> 3) &&& ~~~(7#64)))).set
-    Arm64Program._t'38 (.Vlong 0)).set Arm64Program.___tv__1 (.Vlong 0)).get id = le.get id
+    Arm64Program._t'37 (.Vlong 0)).set Arm64Program.___tv__1 (.Vlong 0)).get id = le.get id
   simp only [CC.PTree.gso _ _ _ _ copyOther,CC.PTree.gso _ _ _ _ loadOther,
     CC.PTree.gso _ _ _ _ pointerOther,CC.PTree.gso _ _ _ _ headerOther,
     CC.PTree.gso _ _ _ _ shiftOther,CC.PTree.gso _ _ _ _ indexOther]
@@ -92,7 +94,7 @@ theorem current {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
     ∃ after, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore i.val after
       (temps le i base.tags.block), CC.Star (CC.Step2 world)
-      (.State handler Arm64Program.s_kprog_arm64_program_memcpy_81 k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
+      (.State handler Arm64MemcpyStoreAction.write k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
       (.State handler Arm64MemcpyTagSetup.afterTag k (Arm64MemcpySource.allocation calleeBefore).1 (temps le i base.tags.block) after) ∧
       CC.Mem.store .Mint64 before base.tags.block 8 (.Vlong 0) = some after ∧
       FrameBelow before.nextblock before after ∧ Arm64MemcpyReadCurrent.Flag entry cell flagValue after ∧
