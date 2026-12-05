@@ -191,5 +191,33 @@
         ]
       }
     }
-  ]
+  ],
+  "counted_candidate_result": {
+    "source_commit": "8d82a2b6ef",
+    "B_digest": "08e97f2bea338b0d1efd2ca60b2cf5ba5cd9d61778655ad40b7dd7b4adc4ddf1",
+    "verdict": "refused",
+    "B": 59876,
+    "processed": 16777217,
+    "mapping": [
+      {
+        "B": 59853,
+        "file": "/var/tmp/kprog-tmp/xtetlimit6/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-45360166363fb31484565d266e09585f5be7649d1f6f8a2e1560fefbcd148bcd-exzmdzsf/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 6917,
+        "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */"
+      },
+      {
+        "B": 59876,
+        "file": "/var/tmp/kprog-tmp/xtetlimit6/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-45360166363fb31484565d266e09585f5be7649d1f6f8a2e1560fefbcd148bcd-exzmdzsf/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 6917,
+        "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */"
+      }
+    ],
+    "last_register_values": {
+      "R2": 9,
+      "R3": 74
+    },
+    "log": "/workspaces/kprog-raw/xtetlimit6/load/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz"
+  }
 }
