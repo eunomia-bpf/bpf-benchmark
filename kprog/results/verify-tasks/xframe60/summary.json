@@ -1,0 +1,101 @@
+{
+  "task": "xframe60",
+  "worktree_base": "6b72c48f19",
+  "status": "Partial: base counts and exact/constant-offset coalescing complete; tag-correlated variable-offset compression remains",
+  "production_changes": 0,
+  "generation_runs": 0,
+  "compiler_runs": 0,
+  "compile_seconds": 0,
+  "checker_loads": 0,
+  "background_pids": [],
+  "applications": [
+    {
+      "application": "Tracee",
+      "request": "post-MtIuQx",
+      "accepted_before": 0,
+      "accepted_after": 0,
+      "cohort_size": 19,
+      "allocated_pointer_slots": 46,
+      "frame_before": 632,
+      "frame_after": 632,
+      "rounded_chain": 640,
+      "shared_base_groups": [
+        {
+          "base": "pointer-call:%694",
+          "cells": [
+            "%495",
+            "%497"
+          ],
+          "stores": 2,
+          "offsets": [
+            0
+          ],
+          "dynamic_offset_stores": 0
+        }
+      ],
+      "exact_shared_read_sites": 28,
+      "constant_offset_shared_read_sites": 28,
+      "pointer_reads": 17006,
+      "eliminated_cells": 0,
+      "mir_unchanged_except_trailing_whitespace": true,
+      "analysis_seconds": {
+        "direct_base": 0.96,
+        "exact": 10.63,
+        "constant_offset": 47.84
+      }
+    },
+    {
+      "application": "Tetragon",
+      "request": "post-6yvtCV",
+      "accepted_before": 0,
+      "accepted_after": 0,
+      "cohort_size": 33,
+      "allocated_pointer_slots": 58,
+      "frame_before": 1016,
+      "frame_after": 1016,
+      "rounded_chain": 1024,
+      "shared_base_groups": [
+        {
+          "base": "pointer-call:%13275",
+          "cells": [
+            "%301",
+            "%311"
+          ],
+          "stores": 2,
+          "offsets": [
+            0,
+            4096
+          ],
+          "dynamic_offset_stores": 0
+        },
+        {
+          "base": "pointer-call:%433814",
+          "cells": [
+            "%283",
+            "%286"
+          ],
+          "stores": 2,
+          "offsets": [
+            0,
+            16
+          ],
+          "dynamic_offset_stores": 0
+        }
+      ],
+      "exact_shared_read_sites": 10,
+      "constant_offset_shared_read_sites": 10,
+      "pointer_reads": 11404,
+      "eliminated_cells": 0,
+      "mir_unchanged_except_trailing_whitespace": true,
+      "analysis_seconds": {
+        "direct_base": 1.42,
+        "exact": 15.94,
+        "constant_offset": 71.47
+      }
+    }
+  ],
+  "scripts_sha256": {
+    "direct-bases.py": "652018a1265dd85f799535ca73b5d4291d794e632ff5911951ee97fb73d525a2",
+    "share-affine.py": "59d73ea20390fb0179516a04cefbb647154a8ad953da8dbead510c44e2ad6a8b"
+  }
+}
