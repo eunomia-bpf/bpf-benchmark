@@ -1,0 +1,31 @@
+{
+  "request": "post-JJoagQ",
+  "retained_source": "5b78aef7fa",
+  "retained_B_instruction": 490057,
+  "retained_verdict": "refused",
+  "retained_processed": 1237,
+  "native_index_bound": [
+    0,
+    4
+  ],
+  "address_offset": 24224,
+  "element_bytes": 4,
+  "map_value_size": 25632,
+  "maximum_access_end": 24244,
+  "MIR_bound_block": [
+    "  bb.141 (%ir-block.1665):",
+    "    successors: %bb.26(0x04000000), %bb.142(0x7c000000)",
+    "    liveins: $r0, $r1, $r4, $r9",
+    "  ",
+    "    $r6 = COPY $r1, debug-location !383183",
+    "    $r6 = SLL_ri killed $r6, 32, debug-location !383183",
+    "    $r6 = SRL_ri killed $r6, 32, debug-location !383183",
+    "    DBG_LABEL !12362, debug-location !383185",
+    "    DBG_LABEL !12361, debug-location !383184",
+    "    JUGT_ri_32 $w1, 4, %bb.26, implicit killed $r1",
+    "    JMP %bb.142",
+    "  "
+  ],
+  "equivalence": "((x << 32) mod 2^64) >> 32 == x mod 2^32",
+  "transformation": "COPY plus shift pair becomes MOV_rr_32; comparisons and memory operations remain"
+}
