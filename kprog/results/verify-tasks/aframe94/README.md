@@ -4,7 +4,7 @@ Tracee post-TNNfTY accepted before 0/1, after 0/1; refused before 1/1, after 1/1
 
 Candidate a3865c4554 generated successfully (generation.rc 0). bsame reports different executable sections and relocations against candidate 4d5f59583a. Claim returned 1; Spark1 batch-094 loaded the changed B once. vindex add indexed its refusal and released its claim. The checker processed 16,777,217 instructions, reached B18860, and reported stack 416+0 B. The original 4d5f59583a refusal at B16626 after 76,504 processed remains retained.
 
-The new limit position maps through BTF to generated line 45811, a 16-bit native stack store handled by ARM64_SIM_RUN_KNOWN_OP3. limit-source.json retains the adjacent BTF source records. The checker-state growth cause is pending the diagnostic histogram. The generated temporary C path recorded in BTF was removed by generation cleanup; its line text remains in BTF.
+The new limit position maps through BTF to generated line 45823, a 16-bit native stack store handled by ARM64_SIM_RUN_KNOWN_OP3. limit-source.json retains the adjacent BTF source records. The checker-state growth cause is pending the diagnostic histogram. The generated temporary C path recorded in BTF was removed by generation cleanup; its line text remains in BTF.
 
 This session made zero new production edits or production commits. The retained candidates 4d5f59583a and a3865c4554 are saved by wt.sh drop aframe93 at /workspaces/kprog-raw/worktrees-saved/kprog-aframe93-20261205T175246Z/. Neither candidate landed. The worktree was removed within its TTL. No performance work was started.
 
