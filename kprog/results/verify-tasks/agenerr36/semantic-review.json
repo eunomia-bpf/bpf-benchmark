@@ -1,0 +1,17 @@
+{
+  "candidate": "8a869a014049ce1508e08b82ae9819a8341c3576",
+  "scope": "joined W-register comparison with an immediate capacity and a same-register subtraction recurrence",
+  "identity": "The loop assigns join_lhs only under remaining == join_lhs. No assignment changes its value. If the iterator terminates without a match the original operand remains. Thus the comparison operands, NZCV, architectural registers and memory effects equal the original lowering for all 32-bit capacity values.",
+  "numeric_counter": "consumed in [0, capacity], remaining = capacity - consumed",
+  "bounds": "positive capacity <= 65536 limits generation to a bounded numeric domain",
+  "validation": {
+    "python_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "retained_baseline": {
+    "Tracee": {
+      "accepted": 0,
+      "requests": 3
+    }
+  }
+}
