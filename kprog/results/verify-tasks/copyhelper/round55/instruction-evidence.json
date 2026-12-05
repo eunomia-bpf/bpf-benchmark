@@ -1,0 +1,82 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-t69qvy",
+    "arch": "arm64",
+    "log": "/workspaces/kprog-raw/copyhelper55/arm-result-corrected/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-t69qvy.log.gz",
+    "instruction_evidence": [
+      "13058: (04) w9 += 1                   ; frame1: R9=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=1316720",
+      "13059: (05) goto pc+10",
+      "13070: (67) r9 <<= 8                  ; frame1: R9=scalar(smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00)) refs=1316720",
+      "13071: (7b) *(u64 *)(r10 -24) = r9    ; frame1: R9=scalar(id=1318167,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00)) R10=fp0 fp-24=scalar(id=1318167,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00)) refs=1316720",
+      "13072: (05) goto pc+13",
+      "13086: (bf) r1 = r10",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 38792783 usec",
+      "stack depth 448+40"
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6",
+    "arch": "arm64",
+    "log": "/workspaces/kprog-raw/copyhelper55/arm-result-corrected/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.log.gz",
+    "instruction_evidence": [
+      "5164: (b7) r5 = 0                     ; R5=0",
+      "5165: (79) r6 = *(u64 *)(r10 -376)    ; R6=scalar(id=154,smin=0x80000000000000a8,smax=167) R10=fp0 fp-376=scalar(id=154,smin=0x80000000000000a8,smax=167)",
+      "5166: (16) if w1 == 0x4 goto pc+1     ; R1=0",
+      "5167: (b7) r6 = 0                     ; R6=0",
+      "5168: (b4) w1 = 0                     ; R1=0",
+      "5169: (63) *(u32 *)(r10 -520) = r1",
+      "invalid write to stack R10 off=-520 size=4",
+      "verification time 5340 usec",
+      "stack depth 480+0"
+    ]
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-3EJcuD",
+    "arch": "x86",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz",
+    "instruction_evidence": [
+      "91694: (77) r0 >>= 32                 ; R0=0",
+      "91695: (bc) w5 = w4                   ; R4=0 R5=0",
+      "91696: (67) r5 <<= 32                 ; R5=0",
+      "91697: (4f) r0 |= r5                  ; R0=0 R5=0",
+      "91698: (7b) *(u64 *)(r10 -512) = r0   ; R0=0 R10=fp0 fp-512=0",
+      "91699: (7b) *(u64 *)(r10 -520) = r3",
+      "invalid write to stack R10 off=-520 size=8",
+      "verification time 1376316 usec",
+      "stack depth 512"
+    ]
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+    "arch": "x86",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "instruction_evidence": [
+      "129237: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+      "129241: (65) if r1 s> 0xffffffff goto pc+1    ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129242: (05) goto pc+1",
+      "129244: (7b) *(u64 *)(r10 -368) = r9          ; R9=scalar(id=5210) R10=fp0 fp-368=scalar(id=5210)",
+      "129245: (7b) *(u64 *)(r10 -504) = r5          ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R10=fp0 fp-504=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129246: (7b) *(u64 *)(r10 -528) = r8",
+      "invalid write to stack R10 off=-528 size=8",
+      "verification time 553093 usec",
+      "stack depth 512"
+    ]
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO",
+    "arch": "x86",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "instruction_evidence": [
+      "129237: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+      "129241: (65) if r1 s> 0xffffffff goto pc+1    ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129242: (05) goto pc+1",
+      "129244: (7b) *(u64 *)(r10 -368) = r9          ; R9=scalar(id=5210) R10=fp0 fp-368=scalar(id=5210)",
+      "129245: (7b) *(u64 *)(r10 -504) = r5          ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R10=fp0 fp-504=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129246: (7b) *(u64 *)(r10 -528) = r8",
+      "invalid write to stack R10 off=-528 size=8",
+      "verification time 553093 usec",
+      "stack depth 512"
+    ]
+  }
+]
