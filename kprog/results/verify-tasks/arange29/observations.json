@@ -1,0 +1,40 @@
+[
+  {
+    "batch": "batch-001",
+    "source": "1ae6c15210e254ab86c749dcad57bf614e9f1b6b",
+    "request": "post-DtnFwf",
+    "b_index": 17741,
+    "source_line": 9588,
+    "summary": [
+      "17741: (7b) *(u64 *)(r10 -536) = r2",
+      "invalid write to stack R10 off=-536 size=8",
+      "verification time 51861 usec",
+      "stack depth 512",
+      "processed 23735 insns (limit 16777216) max_states_per_insn 10 total_states 2016 peak_states 1418 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "batch": "batch-002",
+    "source": "d44053e104c6eb1ae43584fb3d59a82760cf3dda",
+    "request": "post-DtnFwf",
+    "b_index": 26820,
+    "source_line": 22349,
+    "summary": [
+      "26819: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()",
+      "26820: (55) if r1 != 0x0 goto pc+7 BPF program is too large. Processed 16777217 insn",
+      "verification time 44316095 usec",
+      "stack depth 472",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 90 total_states 1625462 peak_states 12537 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "batch": "batch-003",
+    "source": "16185d51100ff72857d52335c7a1b886d07def27",
+    "request": "post-DtnFwf",
+    "verdict": "accepted",
+    "stack": 504,
+    "processed": 9073723
+  }
+]
