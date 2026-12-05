@@ -141,14 +141,14 @@ private theorem call_step (before memory : CC.Mem) (entry : CC.Block) (length : 
       CC.Integers.MI.eq,CC.Integers.MI.zero] using binding.2
   · rfl
 
-/-- Each original register call includes the real 73-step scalar reader and
+/-- Each original register call includes the real 74-step scalar reader and
 the return to its exact memset continuation; its heap remains unchanged. -/
 theorem scalar_read (before memory : CC.Mem) (entry frontier : CC.Block) (length : Bool)
     (le : CC.TempEnv) (k : CC.Cont) (value : BitVec 64)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (observed : Arm64EntryMemory.gpr frontier memory (.Vptr entry 0) (index length).val =
       some (.Vlong value,.Vint 0)) :
-    InternalRun world 75
+    InternalRun world 76
       (.State handler (read length) k (allocation before).1 le memory)
       (.State handler .Sskip k (allocation before).1 (le.set (resultKey length) (.Vlong value)) memory) := by
   let cont := CC.Cont.Kcall (some (resultKey length)) handler (allocation before).1 le k
@@ -195,7 +195,7 @@ body, with all eight allocated locals live and every old byte preserved. -/
 theorem enter_reads (before : CC.Mem) (entry : CC.Block) (value length : BitVec 64) (k : CC.Cont)
     (byte : Arm64EntryMemory.gpr before.nextblock before (.Vptr entry 0) 1 = some (.Vlong value,.Vint 0))
     (len : Arm64EntryMemory.gpr before.nextblock before (.Vptr entry 0) 2 = some (.Vlong length,.Vint 0)) :
-    InternalRun world 162
+    InternalRun world 164
       (.Callstate (.Internal handler) [.Vptr entry 0] k before)
       (.State handler afterReads (continuation k) (allocation before).1
         (readTemps entry value length) (allocation before).2) := by
