@@ -19,7 +19,7 @@ private structure Parts where
 private def parts : Parts := by
   run_tac do
     let root ← Lean.Elab.Term.elabTerm (← `(handler.fn_body)) none
-    let target ← Lean.Elab.Term.elabTerm (← `(Arm64Program._t'137)) none
+    let target ← Lean.Elab.Term.elabTerm (← `(Arm64Program._t'136)) none
     let mut pending : Array (Lean.Expr × Option Lean.Expr) := #[(root,none)]
     while !pending.isEmpty do
       let (term, enclosing) := pending.back!
@@ -123,7 +123,7 @@ private theorem layout :
   constructor <;> decide +kernel
 
 def temps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv :=
-  le.set Arm64Program._t'137 (.Vptr stack 0)
+  le.set Arm64Program._t'136 (.Vptr stack 0)
 
 private theorem header_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry stack : CC.Block)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
