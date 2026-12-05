@@ -1,0 +1,40 @@
+{
+  "request": "post-BYpc61",
+  "prior_source": "fe185caade57f30376e008bbe219b4efcc0a28cb",
+  "new_source": "92f78b8dded06daef205c917cd2575bae89554f1",
+  "prior_B": [
+    9869,
+    9870,
+    9871
+  ],
+  "prior_visits_each": 1171,
+  "prior_forms": 80,
+  "P": "0xec8",
+  "register": "w19",
+  "meaning": "remaining path-buffer capacity across unrolled path-component traversal",
+  "initial_values": [
+    "0xeb4: mov w19,#0x4000",
+    "0xefc: mov w19,#0x4000",
+    "0xf08: mov w19,#0x4000"
+  ],
+  "first_reduction": "0xf2c: sub w19,w13,w12; w13=0x4000",
+  "first_component_length": [
+    "0x1008: lsr x12,x12,#32",
+    "0x100c: add w12,w12,#1",
+    "0x1010: and w12,w12,#0xfff"
+  ],
+  "first_unsigned_room_test": "0x1014: subs w14,w19,w12; 0x1018: b.cc 0x2c20",
+  "first_component_update": "0x12dc: sub w19,w19,w12",
+  "last_component_update": "0x5094: sub w19,w19,w12",
+  "shared_completion_branches": [
+    "0xfe4: b.ne 0xec8",
+    "0xfec: b.eq 0xec8",
+    "0x101c: cbz w12,0xec8",
+    "0x12d0: b.lt 0xec8"
+  ],
+  "comparison": "0xec8: cmp w19,#0x4000",
+  "continuation": "0xed0: b.ne 0x2c20",
+  "completion_store": "0x2c20: sub w8,w19,#1; 0x2c30: strb slash at x22+(w8&0x7fff)",
+  "scope_note": "This traces the measured comparison operand, not the sole contributor to processing count.",
+  "change": "Materialize the low-word operand at joined immediate comparisons with scalar XOR zero before the existing arithmetic comparison flags. Architectural register storage is read only."
+}

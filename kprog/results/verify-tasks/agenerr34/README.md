@@ -1,0 +1,14 @@
+# Arm64 joined path-capacity comparison
+
+Tracee named requests: post-BYpc61, post-JKA8lH, post-xKDiTz.
+Retained acceptance count before: 0/3. After: 0/3. All three new candidate B were refused; application totals remain with the coordinator census.
+
+Candidate 92f78b8dded06daef205c917cd2575bae89554f1 was committed in the task worktree; it has not landed. The worktree was dropped; its patch and commit are saved at /workspaces/kprog-raw/worktrees-saved/kprog-agenerr34-20261205T150531Z. Its base is fb6ec084a0. The same candidate commit supplies the verification tools. Restoring the saved induction and tag-storage chain accounts for +143/-13 lines; this step adds 22 lines, including its freeze evidence, for +165/-13 lines across five files. No test source was added. Python syntax and whitespace checks passed. All three B generated successfully, were different by bsame.py, were claimed, and each was loaded once and indexed. artifact-evidence.json records the retained XOR-zero instruction sites in each compiled B.
+
+The retained state capture at fe185caade has 1,171 visits each to B9869-B9871 and 80 distinct R2/R4 forms at P 0xec8. The operand w19 tracks remaining path-buffer capacity. It is initialized to 0x4000, reduced by copied component lengths, and tested at the shared completion before forming the final path pointer. The native instruction chain is in instruction-evidence.json and native-w19.txt. The earlier numeric comparison-loop induction is a different operand. This observation identifies the source of this measured operand; it does not establish the sole source of the processing count.
+
+At joined immediate W comparisons the candidate materializes the low 32 bits through XOR zero, then uses the existing subtraction-family NZCV computation. It reads the architectural register without writing it and retains its upper word, flags and branch outcomes. This follows design.md's faithful specialization and ordinary stock-checker analysis.
+
+At 92f78b8dded06daef205c917cd2575bae89554f1, post-BYpc61 and post-JKA8lH reach the processing limit at B6832, mapped to P 0x2e44 (ldr x27,[sp,#40]), with stack 464+0. post-xKDiTz reaches the same processing limit at B13260, mapped through the preceding generated statement at P 0x3460, with stack 480+0. Each processed count is 16,777,217. A final processed instruction is not a measured hotspot. The prior fe185caade verdicts remain recorded beside these verdicts.
+
+Raw objects, proof objects, input/result archives, indexed logs and completed drivers remain under /workspaces/kprog-raw/agenerr34. Reconstructed generated C is retained there as post-*.c.gz. verdicts.json records log hashes, source/tool commit and comparisons. Both Spark workers completed and all results were collected; no job remains. The candidate has no acceptance gain and is not landed. Application totals remain with the coordinator census.

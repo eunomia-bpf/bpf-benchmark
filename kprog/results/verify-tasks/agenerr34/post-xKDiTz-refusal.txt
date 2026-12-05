@@ -1,0 +1,10 @@
+13253: (79) r2 = *(u64 *)(r10 -88)    ; R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff)) R10=fp0 fp-88=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff)) refs=1279329
+13254: (0f) r2 += r7                  ; R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff)) R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff)) refs=1279329
+13255: (71) r1 = *(u8 *)(r10 -9)      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-16=m??????? refs=1279329
+13256: (73) *(u8 *)(r2 +0) = r1       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff)) refs=1279329
+13257: (04) w7 += 1                   ; R7=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=1279329
+13258: (55) if r1 != 0x0 goto pc+2    ; R1=0 refs=1279329
+13259: (67) r7 <<= 8                  ; R7=scalar(smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00)) refs=1279329
+13260: (05) goto pc+14
+BPF program is too large. Processed 16777217 insn
+verification time 34756478 usec
