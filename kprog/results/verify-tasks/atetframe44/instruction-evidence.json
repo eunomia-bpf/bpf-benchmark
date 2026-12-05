@@ -1,0 +1,143 @@
+{
+  "request": "post-BZEDvA",
+  "candidate_commit": "94b8d06b01",
+  "retained_verdict": {
+    "task": "atetframe40",
+    "status": "refused",
+    "instruction": 537039,
+    "processed": 17198
+  },
+  "analysis": "retained MIR compiler measurement; no checker load",
+  "alignment_masks": 20,
+  "alignment_predicates": 147,
+  "retained_components": [
+    189425,
+    200467,
+    413992,
+    760521,
+    874450,
+    1259916,
+    1280737,
+    1283857,
+    1286670,
+    1286836,
+    1334530,
+    1337573,
+    1340616,
+    1343747,
+    1346671,
+    1400593,
+    1452752,
+    1600655,
+    1649417,
+    1669598,
+    1705104,
+    1832988,
+    1838237,
+    1839029,
+    2127063,
+    2140384,
+    2141413,
+    2194073,
+    2293532,
+    2386792,
+    2630658,
+    2697863,
+    2724166,
+    2788143,
+    2905017,
+    3001332,
+    3041365,
+    3169327,
+    3240822,
+    3240949,
+    3240951,
+    3240953,
+    3240955,
+    3240957,
+    3240960,
+    3240967,
+    3240972,
+    3240973,
+    3240976,
+    3241012
+  ],
+  "alignment_components": [
+    200467,
+    760521,
+    1600655,
+    1669598,
+    1839029,
+    2141413,
+    2386792,
+    2630658,
+    2697863,
+    2724166,
+    2788143,
+    3001332,
+    3169327,
+    3240822,
+    3240949,
+    3240951,
+    3240957,
+    3241012
+  ],
+  "measured_spill": {
+    "slot": 457,
+    "component": 200467,
+    "scalar": true,
+    "context_tag": true,
+    "sp_alignment": true,
+    "width": 8,
+    "storage": 520,
+    "stores": 4,
+    "reads": 1098,
+    "first": 1070,
+    "last": 113767,
+    "evidence": [
+      {
+        "block": 6,
+        "line": 1070,
+        "slot": 457,
+        "instruction": "STD killed $r1, %stack.457, 0, debug-location !385526"
+      },
+      {
+        "block": 43,
+        "line": 1544,
+        "slot": 457,
+        "instruction": "STD killed $r2, %stack.457, 0"
+      }
+    ]
+  },
+  "frame": {
+    "B": "/workspaces/kprog-raw/atetframe44/analysis/BZEDvA.map-ext.bpf.o",
+    "functions": {
+      "trusted_arm64_arm64_sim_xdp": {
+        "section": "kprobe/trusted",
+        "start": 0,
+        "end": 558059,
+        "frame": 472,
+        "rounded": 480,
+        "calls": [],
+        "deepest": [
+          301372,
+          301384,
+          302371
+        ]
+      }
+    },
+    "rounded_chain": 480
+  },
+  "source_sha256": {
+    "prepare_ext.py": "c9b69d8d9f5b3228525126ad877b028a9cd8d2b9f8bb0786ffaf86bbf0f3b07b",
+    "provenance.py": "aa5b2bf28315b752587abdbfb771b35866153d867374c845f6cf178e9d177798",
+    "map_ext.py": "676c99dee9bdb992d5e9966376408a8dbb43fa30b2a44f0681d45f1d0f9b2573"
+  },
+  "counts": {
+    "tetragon_named_before": 0,
+    "tetragon_named_after": 0,
+    "named_total": 1
+  },
+  "generation_pid": 253117,
+  "completion_pid": 257004
+}

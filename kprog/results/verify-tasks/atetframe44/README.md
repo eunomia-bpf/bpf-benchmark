@@ -1,0 +1,15 @@
+SP alignment dependency retention for post-BZEDvA is implemented in the external frame stages at candidate 94b8d06b01. No production change has landed.
+
+Tetragon named request: 0/1 -> 0/1 accepted; inherited cohort: 0/16 -> 0/16. Other applications untouched. This session has recorded no new checker verdict.
+
+Retained-MIR analysis finds 20 mask seeds and 147 connected zero predicates, retains 18 alignment spill components and 50 components overall, including prior context tags. The measured original slot 457/storage 520/component 200467 remains a full-width physical spill. Frame: 472 bytes; rounded call chain: 480 bytes; 558,059 instructions. The source alignment fault arm remains intact. These are compiler measurements with the earlier refused B and verdict preserved.
+
+The focused cross-block test preserves SP arithmetic and a spilled/reloaded alignment predicate while leaving an unrelated scalar eligible for mapping. Python syntax checks pass. Production candidate 94b8d06b01 restores saved 1d6e1491c4/85844b0bf8 with current freeze evidence and design attribution. External-stage hashes are recorded in the instruction evidence and packaged identity.
+
+At 2026-12-05 21:27Z, generation PID 253117 runs generate.sh, one post-BZEDvA generation under a 6 GiB process limit; completion PID 257004 runs finish.py. Generation and frame compilation expected within 10 minutes of this record; a Spark verdict should follow within 5 minutes of its relay submission. Logs: /workspaces/kprog-raw/atetframe44/generation.log and finish.log. Retained-MIR analysis PID 255422 has finished. Only these running jobs remain; the session performs no waiting.
+
+Worktree: /var/tmp/kprog-worktrees/kprog-atetframe44; candidate HEAD 94b8d06b01. Keep it while generation uses its source; land or save/drop within its three-hour TTL. No claim, HTTP service, or Spark request had started when this receipt was written. The completion driver may start them after candidate.rc and records server.pid, relay-submitted.txt, and finish-status.json. Guest loads are outside the generation memory limit.
+
+Exact next step: Read /workspaces/kprog-raw/atetframe44/finish-status.json, generation.rc, candidate.rc, chain-measurements.jsonl, BZEDvA.retained-comparison.txt, BZEDvA.claim.json, and load-results.json. The completion driver compares with retained atetframe40, claims once, packages only newly reserved B, submits atetframe44-1.sh on spark1, and collects/indexes the first verdict. Retained/busy claims stop without a load. If accepted, integrate the external lifetime separation, provenance retention, and scalar mapping into frame_allocation in this worktree; compare integrated B and reuse its indexed verdict, then land with wt.sh land atetframe44. If refused, summarize only verdict/processed/first instruction, preserve the new verdict with its B and source hashes, and save/drop with wt.sh drop atetframe44. Do not regenerate or reload accepted B.
+
+External blockers: none known. Pending: fresh B generation, comparison and indexed first verdict, then integration/landing or measured-refusal receipt. Raw output: /workspaces/kprog-raw/atetframe44/.
