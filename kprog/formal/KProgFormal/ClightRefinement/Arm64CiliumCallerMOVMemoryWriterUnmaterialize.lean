@@ -57,8 +57,8 @@ noncomputable def body : CC.Stmt := parts.unmatBody
 noncomputable def after : CC.Stmt := parts.payload
 noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kseq tags k
 noncomputable def returnBody : CC.Stmt := .Ssequence
-  (.Ssequence (.Sset _t'14151 (.Evar ___a64_numeric_return_valid CC.tuchar))
-    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'14151 CC.tuchar) CC.tint) parts.cold .Sskip))
+  (.Ssequence (.Sset _t'14540 (.Evar ___a64_numeric_return_valid CC.tuchar))
+    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'14540 CC.tuchar) CC.tint) parts.cold .Sskip))
   (.Sset ___a64_unmat_base__1 (.Evar ___a64_numeric_return CC.tulong))
 
 noncomputable def preparation : CC.Stmt := parts.preparation
@@ -70,12 +70,12 @@ theorem source : stage = .Ssequence preparation (.Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_store_tag CC.tuchar)
         (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)
-        (.Sset _t'176 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))
+        (.Sset _t'174 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))
         guardElse)
-      (.Sifthenelse (.Etempvar _t'176 CC.tint)
+      (.Sifthenelse (.Etempvar _t'174 CC.tint)
         (.Ssequence (.Sloop body .Sbreak) after) .Sskip))
       tags)) := rfl
-theorem guard_source : guardElse = .Sset _t'176
+theorem guard_source : guardElse = .Sset _t'174
     (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_store_tag CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint) CC.tbool) := rfl
 theorem body_source : body = .Ssequence
@@ -150,8 +150,8 @@ private theorem tag_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem not_valid (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'14151 = some (.Vint (1#32))) :
-    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'14151 CC.tuchar) CC.tint) =
+    (read : le.get _t'14540 = some (.Vint (1#32))) :
+    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'14540 CC.tuchar) CC.tint) =
       some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -174,10 +174,10 @@ private theorem unop_type (op : CC.Unop) (a : CC.Expr) (ty : CC.Ty) :
 private theorem true_value (memory : CC.Mem) : CC.Cop.boolVal (.Vint (1#32)) CC.tint memory = some true := rfl
 private theorem false_value (memory : CC.Mem) : CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 private theorem stw175 (le : CC.TempEnv) (value : CC.Val) :
-    (CC.PTree.set _t'176 value le).get ___a64_stw_value = le.get ___a64_stw_value :=
+    (CC.PTree.set _t'174 value le).get ___a64_stw_value = le.get ___a64_stw_value :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem tag175 (le : CC.TempEnv) (value : CC.Val) :
-    (CC.PTree.set _t'176 value le).get ___a64_store_tag = le.get ___a64_store_tag :=
+    (CC.PTree.set _t'174 value le).get ___a64_store_tag = le.get ___a64_store_tag :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem tagcopy (le : CC.TempEnv) (value : CC.Val) :
     (CC.PTree.set ___a64_unmat_value value le).get ___a64_store_tag = le.get ___a64_store_tag :=
@@ -186,7 +186,7 @@ private theorem valueTag (le : CC.TempEnv) (value : CC.Val) :
     (CC.PTree.set ___a64_unmat_tag value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem valueValid (le : CC.TempEnv) (value : CC.Val) :
-    (CC.PTree.set _t'14151 value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
+    (CC.PTree.set _t'14540 value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem valueBase (le : CC.TempEnv) (value : CC.Val) :
     (CC.PTree.set ___a64_unmat_base__1 value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
@@ -195,10 +195,10 @@ private theorem valueBase (le : CC.TempEnv) (value : CC.Val) :
 theorem preparation_source : preparation = .Ssequence
     (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_store_tag CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint) parts.prepareYes
-      (.Sset _t'173 (.Ecast (.Etempvar ___a64_store_tag CC.tuchar) CC.tuint)))
-    (.Sset ___a64_stw_tag (.Ecast (.Etempvar _t'173 CC.tuint) CC.tuchar)) := rfl
+      (.Sset _t'171 (.Ecast (.Etempvar ___a64_store_tag CC.tuchar) CC.tuint)))
+    (.Sset ___a64_stw_tag (.Ecast (.Etempvar _t'171 CC.tuint) CC.tuchar)) := rfl
 noncomputable def preparedEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'173 (.Vint (10#32))).set ___a64_stw_tag (.Vint (10#32))
+  (le.set _t'171 (.Vint (10#32))).set ___a64_stw_tag (.Vint (10#32))
 
 private theorem preparation_values (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_store_tag = some (.Vint (10#32))) :
@@ -209,8 +209,8 @@ private theorem preparation_values (e : CC.Env) (le : CC.TempEnv) (memory : CC.M
   constructor <;> rfl
 
 private theorem preparation_cast (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (tag : le.get _t'173 = some (.Vint (10#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'173 CC.tuint) CC.tuchar) = some (.Vint (10#32)) := by
+    (tag : le.get _t'171 = some (.Vint (10#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'171 CC.tuint) CC.tuchar) = some (.Vint (10#32)) := by
   simp only [CC.doEvalExpr,tag]
   rfl
 
@@ -218,10 +218,10 @@ noncomputable def resultEnv (le : CC.TempEnv) (base : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_stw_payload (CC.Val.Vlong (0#64))
     (CC.PTree.set ___a64_unmat_value (CC.Val.Vlong (0#64))
       (CC.PTree.set ___a64_unmat_base__1 (CC.Val.Vlong base)
-        (CC.PTree.set _t'14151 (CC.Val.Vint (1#32))
+        (CC.PTree.set _t'14540 (CC.Val.Vint (1#32))
           (CC.PTree.set ___a64_unmat_tag (CC.Val.Vint (10#32))
             (CC.PTree.set ___a64_unmat_value (CC.Val.Vlong base)
-              (CC.PTree.set _t'176 (CC.Val.Vint (1#32)) (preparedEnv le)))))))
+              (CC.PTree.set _t'174 (CC.Val.Vint (1#32)) (preparedEnv le)))))))
 
 set_option maxRecDepth 2048 in
 private theorem execute_at (e : CC.Env) (memory : CC.Mem) (base : BitVec 64)
@@ -261,17 +261,17 @@ theorem execute {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
   exact execute_at (allocation m).1 word.after base (cache_values cache header word) le tag stored k
 
 theorem temp_frame (le : CC.TempEnv) (base : BitVec 64) (id : CC.Ident)
-    (h0 : id ≠ _t'176) (h1 : id ≠ ___a64_unmat_value) (h2 : id ≠ ___a64_unmat_tag)
-    (h3 : id ≠ _t'14151) (h4 : id ≠ ___a64_unmat_base__1) (h5 : id ≠ ___a64_stw_payload) (h6 : id ≠ _t'173) (h7 : id ≠ ___a64_stw_tag) :
+    (h0 : id ≠ _t'174) (h1 : id ≠ ___a64_unmat_value) (h2 : id ≠ ___a64_unmat_tag)
+    (h3 : id ≠ _t'14540) (h4 : id ≠ ___a64_unmat_base__1) (h5 : id ≠ ___a64_stw_payload) (h6 : id ≠ _t'171) (h7 : id ≠ ___a64_stw_tag) :
     (resultEnv le base).get id = le.get id := by
   unfold resultEnv preparedEnv
   rw [CC.PTree.gso ___a64_stw_payload id _ _ (Ne.symm h5),
     CC.PTree.gso ___a64_unmat_value id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_unmat_base__1 id _ _ (Ne.symm h4),
-    CC.PTree.gso _t'14151 id _ _ (Ne.symm h3),
+    CC.PTree.gso _t'14540 id _ _ (Ne.symm h3),
     CC.PTree.gso ___a64_unmat_tag id _ _ (Ne.symm h2),
-    CC.PTree.gso ___a64_unmat_value id _ _ (Ne.symm h1),CC.PTree.gso _t'176 id _ _ (Ne.symm h0),
-    CC.PTree.gso ___a64_stw_tag id _ _ (Ne.symm h7), CC.PTree.gso _t'173 id _ _ (Ne.symm h6)]
+    CC.PTree.gso ___a64_unmat_value id _ _ (Ne.symm h1),CC.PTree.gso _t'174 id _ _ (Ne.symm h0),
+    CC.PTree.gso ___a64_stw_tag id _ _ (Ne.symm h7), CC.PTree.gso _t'171 id _ _ (Ne.symm h6)]
 
 theorem values (le : CC.TempEnv) (base : BitVec 64) :
     (resultEnv le base).get ___a64_stw_payload = some (.Vlong (0#64)) ∧
