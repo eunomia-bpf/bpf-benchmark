@@ -1,0 +1,14 @@
+48361: (b4) w3 = 0                    ; R3=0
+48362: (15) if r4 == 0x0 goto pc+11   ; R4=0
+48374: (16) if w3 == 0x0 goto pc+4    ; R3=0
+48379: (b4) w4 = 0                    ; R4=0
+48380: (bf) r2 = r1                   ; R1=scalar(id=117744) R2=scalar(id=117744)
+48381: (54) w4 &= 255                 ; R4=0
+48382: (56) if w4 != 0x4 goto pc+5    ; R4=0
+48388: (18) r1 = 0xffff899d87148c00   ; R1=map_ptr(map=execve_map,ks=4,vs=896)
+48390: (85) call bpf_map_lookup_elem#1
+R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 2610919 usec
+stack depth 496
+processed 1065527 insns (limit 16777216) max_states_per_insn 50 total_states 53105 peak_states 2397 mark_read 0
+
