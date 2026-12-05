@@ -1,0 +1,287 @@
+{
+  "source_commit": "f566098a0fd36eab66cd99e9377e780260d0bcf4",
+  "request": "post-g3rXmG",
+  "status": "refused",
+  "processed": 16777217,
+  "stop_B": 94627,
+  "stack_depth": 480,
+  "source_cause": "The processing limit is reached in the scalar fallback of x86_sim_bpf_copy_scalar8_iter; B94621-B94635 map to x86_sim_bpf_copy_scalar8 lines 51-55.",
+  "instructions": [
+    {
+      "B": 94629,
+      "instruction": "(85) call bpf_probe_read_kernel#113    ",
+      "R9": null
+    },
+    {
+      "B": 94630,
+      "instruction": "(79) r1 = *(u64 *)(r10 -304)   ",
+      "R9": null
+    },
+    {
+      "B": 94631,
+      "instruction": "(0f) r1 += r9                  ",
+      "R9": "1546"
+    },
+    {
+      "B": 94632,
+      "instruction": "(71) r2 = *(u8 *)(r10 -16)     ",
+      "R9": null
+    },
+    {
+      "B": 94633,
+      "instruction": "(73) *(u8 *)(r1 +0) = r2       ",
+      "R9": null
+    },
+    {
+      "B": 94634,
+      "instruction": "(07) r9 += 1                   ",
+      "R9": "1547"
+    },
+    {
+      "B": 94635,
+      "instruction": "(56) if w2 != 0x0 goto pc-15 94621: R0=scalar() R1=map_value(map=bufs,ks=4,vs=32768,off=1546,sm",
+      "R9": "1547"
+    },
+    {
+      "B": 94621,
+      "instruction": "(79) r1 = *(u64 *)(r10 -408)   ",
+      "R9": null
+    },
+    {
+      "B": 94622,
+      "instruction": "(5d) if r1 != r9 goto pc+1 94624: R0=scalar() R1=scalar(id=1398605,smin=umin=smin32=umin32=1548",
+      "R9": "1547"
+    },
+    {
+      "B": 94624,
+      "instruction": "(79) r3 = *(u64 *)(r10 -368)   ",
+      "R9": null
+    },
+    {
+      "B": 94625,
+      "instruction": "(0f) r3 += r9                  ",
+      "R9": "1547"
+    },
+    {
+      "B": 94626,
+      "instruction": "(bf) r1 = r10                  ",
+      "R9": null
+    },
+    {
+      "B": 94627,
+      "instruction": "(07) r1 += -16                 ",
+      "R9": null
+    },
+    {
+      "B": 94628,
+      "instruction": "(b7) r2 = 1                    ",
+      "R9": null
+    },
+    {
+      "B": 94629,
+      "instruction": "(85) call bpf_probe_read_kernel#113    ",
+      "R9": null
+    },
+    {
+      "B": 94630,
+      "instruction": "(79) r1 = *(u64 *)(r10 -304)   ",
+      "R9": null
+    },
+    {
+      "B": 94631,
+      "instruction": "(0f) r1 += r9                  ",
+      "R9": "1547"
+    },
+    {
+      "B": 94632,
+      "instruction": "(71) r2 = *(u8 *)(r10 -16)     ",
+      "R9": null
+    },
+    {
+      "B": 94633,
+      "instruction": "(73) *(u8 *)(r1 +0) = r2       ",
+      "R9": null
+    },
+    {
+      "B": 94634,
+      "instruction": "(07) r9 += 1                   ",
+      "R9": "1548"
+    },
+    {
+      "B": 94635,
+      "instruction": "(56) if w2 != 0x0 goto pc-15 94621: R0=scalar() R1=map_value(map=bufs,ks=4,vs=32768,off=1547,sm",
+      "R9": "1548"
+    },
+    {
+      "B": 94621,
+      "instruction": "(79) r1 = *(u64 *)(r10 -408)   ",
+      "R9": null
+    },
+    {
+      "B": 94622,
+      "instruction": "(5d) if r1 != r9 goto pc+1 94624: R0=scalar() R1=scalar(id=1398605,smin=umin=smin32=umin32=1549",
+      "R9": "1548"
+    },
+    {
+      "B": 94624,
+      "instruction": "(79) r3 = *(u64 *)(r10 -368)   ",
+      "R9": null
+    },
+    {
+      "B": 94625,
+      "instruction": "(0f) r3 += r9                  ",
+      "R9": "1548"
+    },
+    {
+      "B": 94626,
+      "instruction": "(bf) r1 = r10                  ",
+      "R9": null
+    },
+    {
+      "B": 94627,
+      "instruction": "(07) r1 += -16                 ",
+      "R9": null
+    },
+    {
+      "B": 94628,
+      "instruction": "(b7) r2 = 1                    ",
+      "R9": null
+    },
+    {
+      "B": 94629,
+      "instruction": "(85) call bpf_probe_read_kernel#113    ",
+      "R9": null
+    },
+    {
+      "B": 94630,
+      "instruction": "(79) r1 = *(u64 *)(r10 -304)   ",
+      "R9": null
+    },
+    {
+      "B": 94631,
+      "instruction": "(0f) r1 += r9                  ",
+      "R9": "1548"
+    },
+    {
+      "B": 94632,
+      "instruction": "(71) r2 = *(u8 *)(r10 -16)     ",
+      "R9": null
+    },
+    {
+      "B": 94633,
+      "instruction": "(73) *(u8 *)(r1 +0) = r2       ",
+      "R9": null
+    },
+    {
+      "B": 94634,
+      "instruction": "(07) r9 += 1                   ",
+      "R9": "1549"
+    },
+    {
+      "B": 94635,
+      "instruction": "(56) if w2 != 0x0 goto pc-15 94621: R0=scalar() R1=map_value(map=bufs,ks=4,vs=32768,off=1548,sm",
+      "R9": "1549"
+    },
+    {
+      "B": 94621,
+      "instruction": "(79) r1 = *(u64 *)(r10 -408)   ",
+      "R9": null
+    },
+    {
+      "B": 94622,
+      "instruction": "(5d) if r1 != r9 goto pc+1 94624: R0=scalar() R1=scalar(id=1398605,smin=umin=smin32=umin32=1550",
+      "R9": "1549"
+    },
+    {
+      "B": 94624,
+      "instruction": "(79) r3 = *(u64 *)(r10 -368)   ",
+      "R9": null
+    },
+    {
+      "B": 94625,
+      "instruction": "(0f) r3 += r9                  ",
+      "R9": "1549"
+    },
+    {
+      "B": 94626,
+      "instruction": "(bf) r1 = r10                  ",
+      "R9": null
+    },
+    {
+      "B": 94627,
+      "instruction": "(07) r1 += -16                 ",
+      "R9": null
+    },
+    {
+      "B": 94628,
+      "instruction": "(b7) r2 = 1                    ",
+      "R9": null
+    },
+    {
+      "B": 94629,
+      "instruction": "(85) call bpf_probe_read_kernel#113    ",
+      "R9": null
+    },
+    {
+      "B": 94630,
+      "instruction": "(79) r1 = *(u64 *)(r10 -304)   ",
+      "R9": null
+    },
+    {
+      "B": 94631,
+      "instruction": "(0f) r1 += r9                  ",
+      "R9": "1549"
+    },
+    {
+      "B": 94632,
+      "instruction": "(71) r2 = *(u8 *)(r10 -16)     ",
+      "R9": null
+    },
+    {
+      "B": 94633,
+      "instruction": "(73) *(u8 *)(r1 +0) = r2       ",
+      "R9": null
+    },
+    {
+      "B": 94634,
+      "instruction": "(07) r9 += 1                   ",
+      "R9": "1550"
+    },
+    {
+      "B": 94635,
+      "instruction": "(56) if w2 != 0x0 goto pc-15 94621: R0=scalar() R1=map_value(map=bufs,ks=4,vs=32768,off=1549,sm",
+      "R9": "1550"
+    },
+    {
+      "B": 94621,
+      "instruction": "(79) r1 = *(u64 *)(r10 -408)   ",
+      "R9": null
+    },
+    {
+      "B": 94622,
+      "instruction": "(5d) if r1 != r9 goto pc+1 94624: R0=scalar() R1=scalar(id=1398605,smin=umin=smin32=umin32=1551",
+      "R9": "1550"
+    },
+    {
+      "B": 94624,
+      "instruction": "(79) r3 = *(u64 *)(r10 -368)   ",
+      "R9": null
+    },
+    {
+      "B": 94625,
+      "instruction": "(0f) r3 += r9                  ",
+      "R9": "1550"
+    },
+    {
+      "B": 94626,
+      "instruction": "(bf) r1 = r10                  ",
+      "R9": null
+    },
+    {
+      "B": 94627,
+      "instruction": "(07) r1 += -16",
+      "R9": null
+    }
+  ],
+  "diagnostic_capture_count": 0
+}
