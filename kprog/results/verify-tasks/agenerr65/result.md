@@ -1,3 +1,4 @@
+77fb55d7b4 — Record arm64 capacity state capture and normalization candidate (28 receipt/script files).
 Production candidate 43ce06ab80 — Preserve arm64 capacity normalization through LLVM (5 production/proof/open-row paths, +207/-7; unlanded).
 Tracee named cohort: 2/3 accepted before; 2/3 retained accepted after completed diagnostic. Other application totals remain with the coordinator census.
 One diagnostic of retained post-xKDiTz completed; zero ordinary reloads of retained B. Its indexed refusal at 92e38ce3ba remains 16,777,217 processed, 288-byte stack, first refusal B29815.
@@ -7,3 +8,4 @@ Background pipeline PID 76290; active descendants in /workspaces/kprog-raw/agene
 Outputs: /workspaces/kprog-raw/agenerr65/{generate.done,records.json,jobs.json,collect.done,land.log,drop.log,pipeline.done}. Spark path /home/yunwei37/kprog-verify/agenerr65/ (load-driver.pid). Capture archive and compressed state buffer stay in the raw directory.
 Exact next step: inspect pipeline.done, records.json, land.log/drop.log; accepted+landed gives named Tracee 3/3 without reload. If refused, map the new first-refusal instruction and check emitted normalization masks before selecting the next measured change. If landing conflicts, resolve and land the indexed accepted candidate without another load. If generation fails or a claim is busy, record its specific error or owner.
 Blocker to final landing: candidate generation and verdict are pending. The diagnostic measured-cause endpoint is complete.
+Captured B identity verified against b015f47e; diagnostic driver and guest have exited.
