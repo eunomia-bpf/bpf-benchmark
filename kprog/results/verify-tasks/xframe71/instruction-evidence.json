@@ -1,0 +1,2587 @@
+{
+  "packed_mir": "/workspaces/kprog-raw/xframe70/mir/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.packed.mir.gz",
+  "object": "/workspaces/kprog-raw/xframe70/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "cell_histogram": [
+    {
+      "kind": "default",
+      "size": 8,
+      "alignment": 8,
+      "count": 30
+    },
+    {
+      "kind": "spill-slot",
+      "size": 8,
+      "alignment": 8,
+      "count": 71
+    }
+  ],
+  "cells": [
+    {
+      "id": 213,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 31579,
+      "first": {
+        "block": 0,
+        "body_line": 33,
+        "instruction": "STD_imm 0, %stack.213, 0, debug-location !6563 :: (store (s64) into %ir.215)"
+      },
+      "last": {
+        "block": 413606,
+        "body_line": 6,
+        "instruction": "STD killed $r1, %stack.213, 0, debug-location !16703 :: (volatile store (s64) into %ir.215, !tbaa !6624)"
+      }
+    },
+    {
+      "id": 212,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 29368,
+      "first": {
+        "block": 0,
+        "body_line": 32,
+        "instruction": "STD_imm 0, %stack.212, 0, debug-location !6563 :: (store (s64) into %ir.214)"
+      },
+      "last": {
+        "block": 413578,
+        "body_line": 6,
+        "instruction": "STD killed $r1, %stack.212, 0, debug-location !16703 :: (volatile store (s64) into %ir.214, !tbaa !6624)"
+      }
+    },
+    {
+      "id": 242,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 18181,
+      "first": {
+        "block": 742,
+        "body_line": 7,
+        "instruction": "STD $r1, %stack.242, 0"
+      },
+      "last": {
+        "block": 413525,
+        "body_line": 3,
+        "instruction": "$r4 = LDD %stack.242, 0, debug-location !16703"
+      }
+    },
+    {
+      "id": 243,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 8230,
+      "first": {
+        "block": 41,
+        "body_line": 19,
+        "instruction": "STD killed $r4, %stack.243, 0"
+      },
+      "last": {
+        "block": 393018,
+        "body_line": 3,
+        "instruction": "$r4 = LDD %stack.243, 0"
+      }
+    },
+    {
+      "id": 241,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 7792,
+      "first": {
+        "block": 0,
+        "body_line": 348,
+        "instruction": "STD killed $r1, %stack.241, 0, debug-location !6664"
+      },
+      "last": {
+        "block": 413605,
+        "body_line": 3,
+        "instruction": "$r1 = LDD %stack.241, 0, debug-location !16703"
+      }
+    },
+    {
+      "id": 245,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 4114,
+      "first": {
+        "block": 41,
+        "body_line": 34,
+        "instruction": "STD killed $r2, %stack.245, 0"
+      },
+      "last": {
+        "block": 413609,
+        "body_line": 6,
+        "instruction": "$r9 = LDD %stack.245, 0"
+      }
+    },
+    {
+      "id": 244,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 1786,
+      "first": {
+        "block": 4,
+        "body_line": 27,
+        "instruction": "STD killed $r6, %stack.244, 0"
+      },
+      "last": {
+        "block": 413609,
+        "body_line": 8,
+        "instruction": "$r3 = LDD %stack.244, 0"
+      }
+    },
+    {
+      "id": 251,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 1606,
+      "first": {
+        "block": 42,
+        "body_line": 10,
+        "instruction": "STD $r1, %stack.251, 0"
+      },
+      "last": {
+        "block": 413552,
+        "body_line": 3,
+        "instruction": "STD killed $r2, %stack.251, 0"
+      }
+    },
+    {
+      "id": 246,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 1080,
+      "first": {
+        "block": 41,
+        "body_line": 33,
+        "instruction": "STW32 killed $w4, %stack.246, 0"
+      },
+      "last": {
+        "block": 413609,
+        "body_line": 4,
+        "instruction": "$w1 = LDW32 %stack.246, 0"
+      }
+    },
+    {
+      "id": 247,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 781,
+      "first": {
+        "block": 41,
+        "body_line": 55,
+        "instruction": "STD killed $r3, %stack.247, 0"
+      },
+      "last": {
+        "block": 413610,
+        "body_line": 5,
+        "instruction": "$r1 = LDD %stack.247, 0"
+      }
+    },
+    {
+      "id": 214,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 34,
+        "instruction": "STD_imm 0, %stack.214, 0, debug-location !6565 :: (volatile store (s64) into %ir.216, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413554,
+        "body_line": 5,
+        "instruction": "STD_imm 0, %stack.214, 0, debug-location !16703 :: (volatile store (s64) into %ir.216, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 215,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 35,
+        "instruction": "STD_imm 0, %stack.215, 0, debug-location !6571 :: (volatile store (s64) into %ir.217, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413556,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.215, 0, debug-location !16703 :: (volatile store (s64) into %ir.217, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 216,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 36,
+        "instruction": "STD_imm 0, %stack.216, 0, debug-location !6573 :: (volatile store (s64) into %ir.218, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413558,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.216, 0, debug-location !16703 :: (volatile store (s64) into %ir.218, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 217,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 37,
+        "instruction": "STD_imm 0, %stack.217, 0, debug-location !6575 :: (volatile store (s64) into %ir.219, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413560,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.217, 0, debug-location !16703 :: (volatile store (s64) into %ir.219, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 218,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 38,
+        "instruction": "STD_imm 0, %stack.218, 0, debug-location !6577 :: (volatile store (s64) into %ir.220, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413562,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.218, 0, debug-location !16703 :: (volatile store (s64) into %ir.220, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 219,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 39,
+        "instruction": "STD_imm 0, %stack.219, 0, debug-location !6579 :: (volatile store (s64) into %ir.221, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413564,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.219, 0, debug-location !16703 :: (volatile store (s64) into %ir.221, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 220,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 40,
+        "instruction": "STD_imm 0, %stack.220, 0, debug-location !6581 :: (volatile store (s64) into %ir.222, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413566,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.220, 0, debug-location !16703 :: (volatile store (s64) into %ir.222, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 221,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 41,
+        "instruction": "STD_imm 0, %stack.221, 0, debug-location !6583 :: (volatile store (s64) into %ir.223, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413568,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.221, 0, debug-location !16703 :: (volatile store (s64) into %ir.223, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 222,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 42,
+        "instruction": "STD_imm 0, %stack.222, 0, debug-location !6585 :: (volatile store (s64) into %ir.224, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413570,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.222, 0, debug-location !16703 :: (volatile store (s64) into %ir.224, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 223,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 43,
+        "instruction": "STD_imm 0, %stack.223, 0, debug-location !6587 :: (volatile store (s64) into %ir.225, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413572,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.223, 0, debug-location !16703 :: (volatile store (s64) into %ir.225, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 224,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 44,
+        "instruction": "STD_imm 0, %stack.224, 0, debug-location !6589 :: (volatile store (s64) into %ir.226, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413574,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.224, 0, debug-location !16703 :: (volatile store (s64) into %ir.226, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 225,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 45,
+        "instruction": "STD_imm 0, %stack.225, 0, debug-location !6591 :: (volatile store (s64) into %ir.227, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413576,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.225, 0, debug-location !16703 :: (volatile store (s64) into %ir.227, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 226,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 46,
+        "instruction": "STD_imm 0, %stack.226, 0, debug-location !6593 :: (volatile store (s64) into %ir.228, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413578,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.226, 0, debug-location !16703 :: (volatile store (s64) into %ir.228, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 227,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 47,
+        "instruction": "STD_imm 0, %stack.227, 0, debug-location !6595 :: (volatile store (s64) into %ir.229, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413580,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.227, 0, debug-location !16703 :: (volatile store (s64) into %ir.229, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 228,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 48,
+        "instruction": "STD_imm 0, %stack.228, 0, debug-location !6597 :: (volatile store (s64) into %ir.230, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413582,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.228, 0, debug-location !16703 :: (volatile store (s64) into %ir.230, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 229,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 49,
+        "instruction": "STD_imm 0, %stack.229, 0, debug-location !6599 :: (volatile store (s64) into %ir.231, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413584,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.229, 0, debug-location !16703 :: (volatile store (s64) into %ir.231, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 230,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 709,
+      "first": {
+        "block": 0,
+        "body_line": 50,
+        "instruction": "STD_imm 0, %stack.230, 0, debug-location !6601 :: (volatile store (s64) into %ir.232, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413586,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.230, 0, debug-location !16703 :: (volatile store (s64) into %ir.232, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 231,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 51,
+        "instruction": "STD_imm 0, %stack.231, 0, debug-location !6603 :: (volatile store (s64) into %ir.233, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413588,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.231, 0, debug-location !16703 :: (volatile store (s64) into %ir.233, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 232,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 52,
+        "instruction": "STD_imm 0, %stack.232, 0, debug-location !6605 :: (volatile store (s64) into %ir.234, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413590,
+        "body_line": 6,
+        "instruction": "STD_imm 0, %stack.232, 0, debug-location !16703 :: (volatile store (s64) into %ir.234, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 235,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 55,
+        "instruction": "STD_imm 0, %stack.235, 0, debug-location !6611 :: (volatile store (s64) into %ir.237, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413596,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.235, 0, debug-location !16703 :: (volatile store (s64) into %ir.237, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 236,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 56,
+        "instruction": "STD_imm 0, %stack.236, 0, debug-location !6613 :: (volatile store (s64) into %ir.238, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413598,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.236, 0, debug-location !16703 :: (volatile store (s64) into %ir.238, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 237,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 57,
+        "instruction": "STD_imm 0, %stack.237, 0, debug-location !6615 :: (volatile store (s64) into %ir.239, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413600,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.237, 0, debug-location !16703 :: (volatile store (s64) into %ir.239, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 238,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 58,
+        "instruction": "STD_imm 0, %stack.238, 0, debug-location !6617 :: (volatile store (s64) into %ir.240, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413602,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.238, 0, debug-location !16703 :: (volatile store (s64) into %ir.240, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 239,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 59,
+        "instruction": "STD_imm 0, %stack.239, 0, debug-location !6619 :: (volatile store (s64) into %ir.241, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413604,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.239, 0, debug-location !16703 :: (volatile store (s64) into %ir.241, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 240,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 707,
+      "first": {
+        "block": 0,
+        "body_line": 60,
+        "instruction": "STD_imm 0, %stack.240, 0, debug-location !6621 :: (volatile store (s64) into %ir.242, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413606,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.240, 0, debug-location !16703 :: (volatile store (s64) into %ir.242, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 233,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 705,
+      "first": {
+        "block": 0,
+        "body_line": 53,
+        "instruction": "STD_imm 0, %stack.233, 0, debug-location !6607 :: (volatile store (s64) into %ir.235, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413592,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.233, 0, debug-location !16703 :: (volatile store (s64) into %ir.235, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 234,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 705,
+      "first": {
+        "block": 0,
+        "body_line": 54,
+        "instruction": "STD_imm 0, %stack.234, 0, debug-location !6609 :: (volatile store (s64) into %ir.236, !tbaa !6566)"
+      },
+      "last": {
+        "block": 413594,
+        "body_line": 7,
+        "instruction": "STD_imm 0, %stack.234, 0, debug-location !16703 :: (volatile store (s64) into %ir.236, !tbaa !6566)"
+      }
+    },
+    {
+      "id": 253,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 689,
+      "first": {
+        "block": 41,
+        "body_line": 52,
+        "instruction": "STD killed $r1, %stack.253, 0"
+      },
+      "last": {
+        "block": 389229,
+        "body_line": 3,
+        "instruction": "$r1 = LDD %stack.253, 0, debug-location !16488"
+      }
+    },
+    {
+      "id": 0,
+      "kind": "default",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 643,
+      "first": {
+        "block": 163,
+        "body_line": 5,
+        "instruction": "STD_imm 0, %stack.0, 0, debug-location !6851 :: (store (s64) into %ir.2)"
+      },
+      "last": {
+        "block": 413612,
+        "body_line": 13,
+        "instruction": "$r1 = LDD %stack.0, 0, debug-location !16718 :: (dereferenceable load (s64) from %ir.2)"
+      }
+    },
+    {
+      "id": 256,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 596,
+      "first": {
+        "block": 41,
+        "body_line": 54,
+        "instruction": "STW32 killed $w1, %stack.256, 0"
+      },
+      "last": {
+        "block": 413612,
+        "body_line": 16,
+        "instruction": "STW32 killed $w2, %stack.256, 0"
+      }
+    },
+    {
+      "id": 269,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 561,
+      "first": {
+        "block": 3872,
+        "body_line": 12,
+        "instruction": "STD killed $r9, %stack.269, 0, debug-location !6998"
+      },
+      "last": {
+        "block": 398868,
+        "body_line": 7,
+        "instruction": "$r1 = LDD %stack.269, 0"
+      }
+    },
+    {
+      "id": 268,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 557,
+      "first": {
+        "block": 737,
+        "body_line": 11,
+        "instruction": "STD $r2, %stack.268, 0"
+      },
+      "last": {
+        "block": 392045,
+        "body_line": 7,
+        "instruction": "$r8 = LDD %stack.268, 0"
+      }
+    },
+    {
+      "id": 264,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 483,
+      "first": {
+        "block": 3745,
+        "body_line": 11,
+        "instruction": "STW32 killed $w8, %stack.264, 0"
+      },
+      "last": {
+        "block": 409643,
+        "body_line": 6,
+        "instruction": "$w1 = LDW32 %stack.264, 0"
+      }
+    },
+    {
+      "id": 248,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 455,
+      "first": {
+        "block": 0,
+        "body_line": 71,
+        "instruction": "STD killed $r7, %stack.248, 0, debug-location !6645"
+      },
+      "last": {
+        "block": 389229,
+        "body_line": 4,
+        "instruction": "$r2 = LDD %stack.248, 0, debug-location !16488"
+      }
+    },
+    {
+      "id": 252,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 446,
+      "first": {
+        "block": 4,
+        "body_line": 12,
+        "instruction": "STD $r7, %stack.252, 0"
+      },
+      "last": {
+        "block": 382465,
+        "body_line": 3,
+        "instruction": "STD killed $r3, %stack.252, 0"
+      }
+    },
+    {
+      "id": 249,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 433,
+      "first": {
+        "block": 4,
+        "body_line": 19,
+        "instruction": "STW32 killed $w4, %stack.249, 0"
+      },
+      "last": {
+        "block": 382466,
+        "body_line": 4,
+        "instruction": "STW32 killed $w1, %stack.249, 0"
+      }
+    },
+    {
+      "id": 257,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 408,
+      "first": {
+        "block": 41,
+        "body_line": 51,
+        "instruction": "STW32 killed $w2, %stack.257, 0"
+      },
+      "last": {
+        "block": 389228,
+        "body_line": 4,
+        "instruction": "$w2 = LDW32 %stack.257, 0, debug-location !16483"
+      }
+    },
+    {
+      "id": 275,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 290,
+      "first": {
+        "block": 3745,
+        "body_line": 3,
+        "instruction": "STD $r9, %stack.275, 0"
+      },
+      "last": {
+        "block": 413609,
+        "body_line": 5,
+        "instruction": "STW32 killed $w1, %stack.275, 0"
+      }
+    },
+    {
+      "id": 260,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 269,
+      "first": {
+        "block": 1,
+        "body_line": 216,
+        "instruction": "STD killed $r3, %stack.260, 0, debug-location !6702"
+      },
+      "last": {
+        "block": 413555,
+        "body_line": 3,
+        "instruction": "$r8 = LDD %stack.260, 0"
+      }
+    },
+    {
+      "id": 254,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 268,
+      "first": {
+        "block": 1,
+        "body_line": 223,
+        "instruction": "STD $r0, %stack.254, 0"
+      },
+      "last": {
+        "block": 202904,
+        "body_line": 3,
+        "instruction": "STD killed $r4, %stack.254, 0"
+      }
+    },
+    {
+      "id": 250,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 258,
+      "first": {
+        "block": 1,
+        "body_line": 209,
+        "instruction": "STW32 killed $w1, %stack.250, 0"
+      },
+      "last": {
+        "block": 413612,
+        "body_line": 17,
+        "instruction": "$w2 = LDW32 %stack.250, 0"
+      }
+    },
+    {
+      "id": 273,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 240,
+      "first": {
+        "block": 0,
+        "body_line": 4,
+        "instruction": "STD killed $r0, %stack.273, 0"
+      },
+      "last": {
+        "block": 386340,
+        "body_line": 16,
+        "instruction": "STD killed $r0, %stack.273, 0"
+      }
+    },
+    {
+      "id": 263,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 213,
+      "first": {
+        "block": 1,
+        "body_line": 220,
+        "instruction": "STD killed $r3, %stack.263, 0"
+      },
+      "last": {
+        "block": 385656,
+        "body_line": 14,
+        "instruction": "STD killed $r2, %stack.263, 0, debug-location !16349"
+      }
+    },
+    {
+      "id": 270,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 172,
+      "first": {
+        "block": 9569,
+        "body_line": 18,
+        "instruction": "STD killed $r0, %stack.270, 0"
+      },
+      "last": {
+        "block": 385658,
+        "body_line": 7,
+        "instruction": "$r0 = LDD %stack.270, 0"
+      }
+    },
+    {
+      "id": 266,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 164,
+      "first": {
+        "block": 6554,
+        "body_line": 5,
+        "instruction": "STD $r4, %stack.266, 0, debug-location !7124"
+      },
+      "last": {
+        "block": 398857,
+        "body_line": 6,
+        "instruction": "STD killed $r5, %stack.266, 0"
+      }
+    },
+    {
+      "id": 261,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 154,
+      "first": {
+        "block": 41,
+        "body_line": 21,
+        "instruction": "STD killed $r4, %stack.261, 0"
+      },
+      "last": {
+        "block": 203881,
+        "body_line": 3,
+        "instruction": "STD killed $r3, %stack.261, 0"
+      }
+    },
+    {
+      "id": 259,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 141,
+      "first": {
+        "block": 1,
+        "body_line": 11,
+        "instruction": "STD killed $r1, %stack.259, 0"
+      },
+      "last": {
+        "block": 199973,
+        "body_line": 3,
+        "instruction": "STD killed $r4, %stack.259, 0"
+      }
+    },
+    {
+      "id": 272,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 139,
+      "first": {
+        "block": 7088,
+        "body_line": 5,
+        "instruction": "STD $r3, %stack.272, 0, debug-location !7126"
+      },
+      "last": {
+        "block": 195726,
+        "body_line": 3,
+        "instruction": "$w1 = LDW32 %stack.272, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 276,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 104,
+      "first": {
+        "block": 41,
+        "body_line": 31,
+        "instruction": "STW32 killed $w4, %stack.276, 0"
+      },
+      "last": {
+        "block": 409643,
+        "body_line": 7,
+        "instruction": "STW32 killed $w1, %stack.276, 0"
+      }
+    },
+    {
+      "id": 258,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 101,
+      "first": {
+        "block": 41,
+        "body_line": 57,
+        "instruction": "STW32 killed $w1, %stack.258, 0"
+      },
+      "last": {
+        "block": 202903,
+        "body_line": 4,
+        "instruction": "STW32 killed $w2, %stack.258, 0"
+      }
+    },
+    {
+      "id": 267,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 100,
+      "first": {
+        "block": 5,
+        "body_line": 33,
+        "instruction": "STD $r5, %stack.267, 0"
+      },
+      "last": {
+        "block": 200950,
+        "body_line": 3,
+        "instruction": "STD killed $r4, %stack.267, 0"
+      }
+    },
+    {
+      "id": 288,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 93,
+      "first": {
+        "block": 10518,
+        "body_line": 3,
+        "instruction": "STD killed $r3, %stack.288, 0"
+      },
+      "last": {
+        "block": 195708,
+        "body_line": 3,
+        "instruction": "$w1 = LDW32 %stack.288, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 271,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 88,
+      "first": {
+        "block": 737,
+        "body_line": 8,
+        "instruction": "STD $r4, %stack.271, 0"
+      },
+      "last": {
+        "block": 385656,
+        "body_line": 13,
+        "instruction": "$r4 = LDD %stack.271, 0, debug-location !16349"
+      }
+    },
+    {
+      "id": 262,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 80,
+      "first": {
+        "block": 41,
+        "body_line": 38,
+        "instruction": "STW32 killed $w2, %stack.262, 0"
+      },
+      "last": {
+        "block": 203882,
+        "body_line": 4,
+        "instruction": "STW32 killed $w1, %stack.262, 0"
+      }
+    },
+    {
+      "id": 281,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 80,
+      "first": {
+        "block": 9569,
+        "body_line": 21,
+        "instruction": "STD killed $r6, %stack.281, 0, debug-location !7142"
+      },
+      "last": {
+        "block": 195694,
+        "body_line": 3,
+        "instruction": "$w2 = LDW32 %stack.281, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 265,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 78,
+      "first": {
+        "block": 4,
+        "body_line": 26,
+        "instruction": "STW32 killed $w4, %stack.265, 0"
+      },
+      "last": {
+        "block": 199972,
+        "body_line": 4,
+        "instruction": "STW32 killed $w1, %stack.265, 0"
+      }
+    },
+    {
+      "id": 274,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 78,
+      "first": {
+        "block": 155,
+        "body_line": 3,
+        "instruction": "STD killed $r0, %stack.274, 0"
+      },
+      "last": {
+        "block": 374417,
+        "body_line": 10,
+        "instruction": "$r2 = LDD %stack.274, 0"
+      }
+    },
+    {
+      "id": 295,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 69,
+      "first": {
+        "block": 0,
+        "body_line": 10,
+        "instruction": "STD killed $r0, %stack.295, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 421,
+        "instruction": "$r7 = LDD %stack.295, 0"
+      }
+    },
+    {
+      "id": 291,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 65,
+      "first": {
+        "block": 0,
+        "body_line": 6,
+        "instruction": "STD killed $r0, %stack.291, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 321,
+        "instruction": "$r5 = LDD %stack.291, 0"
+      }
+    },
+    {
+      "id": 293,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 65,
+      "first": {
+        "block": 0,
+        "body_line": 8,
+        "instruction": "STD killed $r0, %stack.293, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 311,
+        "instruction": "$r2 = LDD %stack.293, 0"
+      }
+    },
+    {
+      "id": 302,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 53,
+      "first": {
+        "block": 0,
+        "body_line": 12,
+        "instruction": "STD killed $r0, %stack.302, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 303,
+        "instruction": "$r2 = LDD %stack.302, 0"
+      }
+    },
+    {
+      "id": 308,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 43,
+      "first": {
+        "block": 0,
+        "body_line": 18,
+        "instruction": "STD killed $r0, %stack.308, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 163,
+        "instruction": "$r3 = LDD %stack.308, 0"
+      }
+    },
+    {
+      "id": 277,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 42,
+      "first": {
+        "block": 10099,
+        "body_line": 9,
+        "instruction": "STD killed $r4, %stack.277, 0"
+      },
+      "last": {
+        "block": 203878,
+        "body_line": 4,
+        "instruction": "$r5 = LDD %stack.277, 0"
+      }
+    },
+    {
+      "id": 287,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 41,
+      "first": {
+        "block": 10099,
+        "body_line": 10,
+        "instruction": "STD killed $r0, %stack.287, 0"
+      },
+      "last": {
+        "block": 195706,
+        "body_line": 3,
+        "instruction": "$w2 = LDW32 %stack.287, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 304,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 41,
+      "first": {
+        "block": 0,
+        "body_line": 14,
+        "instruction": "STD killed $r0, %stack.304, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 194,
+        "instruction": "$r2 = LDD %stack.304, 0"
+      }
+    },
+    {
+      "id": 306,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 41,
+      "first": {
+        "block": 0,
+        "body_line": 16,
+        "instruction": "STD killed $r0, %stack.306, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 202,
+        "instruction": "$r1 = LDD %stack.306, 0"
+      }
+    },
+    {
+      "id": 311,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 37,
+      "first": {
+        "block": 0,
+        "body_line": 20,
+        "instruction": "STD killed $r0, %stack.311, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 115,
+        "instruction": "$r1 = LDD %stack.311, 0"
+      }
+    },
+    {
+      "id": 313,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 35,
+      "first": {
+        "block": 0,
+        "body_line": 22,
+        "instruction": "STD killed $r0, %stack.313, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 154,
+        "instruction": "$r1 = LDD %stack.313, 0"
+      }
+    },
+    {
+      "id": 335,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 34,
+      "first": {
+        "block": 188151,
+        "body_line": 4,
+        "instruction": "STD killed $r0, %stack.335, 0"
+      },
+      "last": {
+        "block": 195120,
+        "body_line": 11,
+        "instruction": "$r0 = LDD %stack.335, 0"
+      }
+    },
+    {
+      "id": 279,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 33,
+      "first": {
+        "block": 9455,
+        "body_line": 4,
+        "instruction": "STD killed $r4, %stack.279, 0, debug-location !7140"
+      },
+      "last": {
+        "block": 195740,
+        "body_line": 3,
+        "instruction": "$w1 = LDW32 %stack.279, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 316,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 33,
+      "first": {
+        "block": 0,
+        "body_line": 24,
+        "instruction": "STD killed $r0, %stack.316, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 204,
+        "instruction": "$r9 = LDD %stack.316, 0"
+      }
+    },
+    {
+      "id": 283,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 29,
+      "first": {
+        "block": 9569,
+        "body_line": 16,
+        "instruction": "STD killed $r5, %stack.283, 0"
+      },
+      "last": {
+        "block": 195698,
+        "body_line": 3,
+        "instruction": "$w2 = LDW32 %stack.283, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 280,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 28,
+      "first": {
+        "block": 9569,
+        "body_line": 9,
+        "instruction": "STD killed $r2, %stack.280, 0"
+      },
+      "last": {
+        "block": 195692,
+        "body_line": 4,
+        "instruction": "$w2 = LDW32 %stack.280, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 282,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 28,
+      "first": {
+        "block": 9569,
+        "body_line": 20,
+        "instruction": "STD killed $r3, %stack.282, 0, debug-location !7142"
+      },
+      "last": {
+        "block": 195696,
+        "body_line": 3,
+        "instruction": "$w2 = LDW32 %stack.282, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 286,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 28,
+      "first": {
+        "block": 9569,
+        "body_line": 6,
+        "instruction": "STD killed $r2, %stack.286, 0"
+      },
+      "last": {
+        "block": 195704,
+        "body_line": 3,
+        "instruction": "$w2 = LDW32 %stack.286, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 289,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 28,
+      "first": {
+        "block": 188263,
+        "body_line": 4,
+        "instruction": "STW32 killed $w1, %stack.289, 0"
+      },
+      "last": {
+        "block": 195748,
+        "body_line": 3,
+        "instruction": "$r1 = LDD %stack.289, 0"
+      }
+    },
+    {
+      "id": 284,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 26,
+      "first": {
+        "block": 9344,
+        "body_line": 4,
+        "instruction": "STD killed $r0, %stack.284, 0, debug-location !7138"
+      },
+      "last": {
+        "block": 195700,
+        "body_line": 3,
+        "instruction": "$w2 = LDW32 %stack.284, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 285,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 26,
+      "first": {
+        "block": 9569,
+        "body_line": 22,
+        "instruction": "STD killed $r8, %stack.285, 0, debug-location !7142"
+      },
+      "last": {
+        "block": 195702,
+        "body_line": 3,
+        "instruction": "$w2 = LDW32 %stack.285, 0, debug-location !11803"
+      }
+    },
+    {
+      "id": 290,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 26,
+      "first": {
+        "block": 188265,
+        "body_line": 8,
+        "instruction": "STW32 killed $w2, %stack.290, 0"
+      },
+      "last": {
+        "block": 196578,
+        "body_line": 3,
+        "instruction": "$r1 = LDD %stack.290, 0, debug-location !11819"
+      }
+    },
+    {
+      "id": 318,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 25,
+      "first": {
+        "block": 0,
+        "body_line": 26,
+        "instruction": "STD killed $r0, %stack.318, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 168,
+        "instruction": "$r7 = LDD %stack.318, 0"
+      }
+    },
+    {
+      "id": 321,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 25,
+      "first": {
+        "block": 0,
+        "body_line": 28,
+        "instruction": "STD killed $r0, %stack.321, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 66,
+        "instruction": "$r1 = LDD %stack.321, 0"
+      }
+    },
+    {
+      "id": 334,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 25,
+      "first": {
+        "block": 0,
+        "body_line": 30,
+        "instruction": "STD killed $r0, %stack.334, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 133,
+        "instruction": "$r1 = LDD %stack.334, 0"
+      }
+    },
+    {
+      "id": 299,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 22,
+      "first": {
+        "block": 188125,
+        "body_line": 3,
+        "instruction": "STW32 killed $w4, %stack.299, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 222,
+        "instruction": "$w9 = LDW32 %stack.299, 0"
+      }
+    },
+    {
+      "id": 297,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 20,
+      "first": {
+        "block": 188229,
+        "body_line": 4,
+        "instruction": "STW32 killed $w6, %stack.297, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 318,
+        "instruction": "$w2 = LDW32 %stack.297, 0"
+      }
+    },
+    {
+      "id": 298,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 20,
+      "first": {
+        "block": 188231,
+        "body_line": 4,
+        "instruction": "STW32 killed $w6, %stack.298, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 315,
+        "instruction": "$w2 = LDW32 %stack.298, 0"
+      }
+    },
+    {
+      "id": 300,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 19,
+      "first": {
+        "block": 188201,
+        "body_line": 3,
+        "instruction": "STW32 killed $w4, %stack.300, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 291,
+        "instruction": "$w1 = LDW32 %stack.300, 0"
+      }
+    },
+    {
+      "id": 301,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 19,
+      "first": {
+        "block": 188205,
+        "body_line": 3,
+        "instruction": "STW32 killed $w0, %stack.301, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 283,
+        "instruction": "$w1 = LDW32 %stack.301, 0"
+      }
+    },
+    {
+      "id": 255,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 12,
+      "first": {
+        "block": 0,
+        "body_line": 31,
+        "instruction": "STD $r1, %stack.255, 0"
+      },
+      "last": {
+        "block": 31053,
+        "body_line": 91,
+        "instruction": "$r6 = LDD %stack.255, 0"
+      }
+    },
+    {
+      "id": 310,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 11,
+      "first": {
+        "block": 188147,
+        "body_line": 5,
+        "instruction": "STW32 killed $w9, %stack.310, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 58,
+        "instruction": "$w1 = LDW32 %stack.310, 0"
+      }
+    },
+    {
+      "id": 314,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 10,
+      "first": {
+        "block": 188109,
+        "body_line": 5,
+        "instruction": "STD $r5, %stack.314, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 166,
+        "instruction": "$w1 = LDW32 %stack.314, 0"
+      }
+    },
+    {
+      "id": 319,
+      "kind": "spill-slot",
+      "offset": 0,
+      "size": 8,
+      "alignment": 8,
+      "use_count": 8,
+      "first": {
+        "block": 188127,
+        "body_line": 3,
+        "instruction": "STW32 killed $w4, %stack.319, 0"
+      },
+      "last": {
+        "block": 195123,
+        "body_line": 239,
+        "instruction": "$r2 = LDD %stack.319, 0"
+      }
+    }
+  ],
+  "deep_stack_instructions": [
+    {
+      "section": "kprobe/trusted",
+      "instruction": 12,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 13,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 14,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109261,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109266,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109271,
+      "opcode": "0x63",
+      "destination": 10,
+      "source": 8,
+      "offset": -792,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109276,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109282,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109329,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109334,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109353,
+      "opcode": "0x79",
+      "destination": 3,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109358,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 3,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109367,
+      "opcode": "0x79",
+      "destination": 3,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109373,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 3,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109461,
+      "opcode": "0x79",
+      "destination": 8,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109466,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 8,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109644,
+      "opcode": "0x61",
+      "destination": 8,
+      "source": 10,
+      "offset": -792,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109704,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109711,
+      "opcode": "0x79",
+      "destination": 2,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109768,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109772,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109779,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 109917,
+      "opcode": "0x79",
+      "destination": 3,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110266,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110271,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 7,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110279,
+      "opcode": "0x63",
+      "destination": 10,
+      "source": 4,
+      "offset": -792,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110292,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110298,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 7,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110311,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110316,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 7,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110447,
+      "opcode": "0x79",
+      "destination": 6,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110452,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 6,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110477,
+      "opcode": "0x79",
+      "destination": 8,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110483,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 8,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110740,
+      "opcode": "0x79",
+      "destination": 6,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110751,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110757,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 1,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110829,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110842,
+      "opcode": "0x61",
+      "destination": 7,
+      "source": 10,
+      "offset": -792,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110851,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110934,
+      "opcode": "0x79",
+      "destination": 4,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 110950,
+      "opcode": "0x79",
+      "destination": 2,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 111018,
+      "opcode": "0x79",
+      "destination": 2,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116795,
+      "opcode": "0x79",
+      "destination": 5,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116801,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 5,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116885,
+      "opcode": "0x79",
+      "destination": 3,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116890,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 3,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116924,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116929,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116944,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 9,
+      "offset": -792,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116984,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 116990,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117043,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117049,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117084,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117090,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117199,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117205,
+      "opcode": "0x79",
+      "destination": 5,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117280,
+      "opcode": "0x79",
+      "destination": 3,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117416,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117483,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117518,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 117590,
+      "opcode": "0x79",
+      "destination": 2,
+      "source": 10,
+      "offset": -792,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122709,
+      "opcode": "0x79",
+      "destination": 5,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122715,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 5,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122799,
+      "opcode": "0x79",
+      "destination": 3,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122804,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 3,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122838,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122843,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122858,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 9,
+      "offset": -792,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122898,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122904,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122957,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122963,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 122998,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123004,
+      "opcode": "0x7b",
+      "destination": 10,
+      "source": 0,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123113,
+      "opcode": "0x79",
+      "destination": 0,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123119,
+      "opcode": "0x79",
+      "destination": 5,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123194,
+      "opcode": "0x79",
+      "destination": 3,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123330,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -800,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123397,
+      "opcode": "0x79",
+      "destination": 1,
+      "source": 10,
+      "offset": -808,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123432,
+      "opcode": "0x79",
+      "destination": 7,
+      "source": 10,
+      "offset": -784,
+      "immediate": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 123504,
+      "opcode": "0x79",
+      "destination": 2,
+      "source": 10,
+      "offset": -792,
+      "immediate": 0
+    }
+  ]
+}
