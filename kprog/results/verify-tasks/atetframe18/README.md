@@ -1,0 +1,13 @@
+# Arm64 Tetragon access-local index continuation
+
+Tetragon retained acceptance: 0/16 before, 0/16 after. programs.tsv preserves the sixteen existing request verdicts and source identities. There were zero checker loads, claims or new checker verdicts. The remaining fourteen requests were not regenerated.
+
+The atetframe10 baseline B has a 696-byte main frame and 488 direct-live bytes at its peak for both representatives. The atetframe16 B at d2afbddbfa has a 712-byte main frame and 512 direct-live bytes at its peak. These are separately measured artifacts; the 504-byte subtraction estimate is not a generated frame. The direct-access CFG analysis checks 295,532/295,454 equations for the baseline and uses the retained 536,211/538,781-equation candidate analysis.
+
+The three deepest candidate spills (-696, -712, -704) each have four later direct-frame uses, with zero uses reached after a write to their source root at -192. Their defining paths include B50238 load(-192), B50239 add 248, B50241 shift 3, and B50265 load(-192), B50266 add 251 for post-BZEDvA. Alternate reaching definitions are retained in atetframe17/deep-definitions.json. growth-evidence.json records the complete use sets and source-root write paths. The 24-byte direct-live peak increase accompanies the 16-byte frame growth; these direct-access equations do not identify every allocator decision or cover indirect alias accesses.
+
+Candidate 67a0578f90628b40728f697d006a0d38a4803448 restores d2afbddbfa and rebuilds byte/tag offsets from the unchanged source index at each access. It follows design.md:105, the faithful ISA interpreter specialized to the source program. Its first two generations stopped in the frontend: an index opacity macro requires a writable index. Candidate 77d8d75049a897b8d5b9ca018e6d5431970dffa6 preserves that defining lvalue and applies access-local identity materialization at read uses. The same source positions, byte values, release intervals and tag operations remain represented. No runtime check was added. Generation uses the candidate worktree and the 6 GB limit applies only to generation.
+
+Production changes are committed in the retained task worktree, with zero production changes landed. The candidate delta against its task base is recorded in candidate.patch. The corrected pair is generating; neither corrected B has a measured frame or checker verdict yet. Current acceptance counts are unchanged.
+
+Raw evidence and first frontend logs: /workspaces/kprog-raw/atetframe18/. Corrected outputs: /workspaces/kprog-raw/atetframe18/round2/gen/. Worktree: /var/tmp/kprog-worktrees/kprog-atetframe18.
