@@ -1,0 +1,29 @@
+{
+  "candidate_commit": "7db62348b4eff74ad1c49a9de270f6b21b0d94f0",
+  "candidate_base": "cc90414e6c5d50ed447d935abc8dbc02cea3186f",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "request": "post-3EJcuD",
+  "raw_directory": "/workspaces/kprog-raw/cptracee5",
+  "verdict": "refused",
+  "refusing_instruction": 138585,
+  "processed_instructions": 16777217,
+  "stack_bytes": 488,
+  "candidate_instructions": 140027,
+  "bsame": "different",
+  "files": {
+    "/workspaces/kprog-raw/cptracee5/loads-post-3EJcuD/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz": {
+      "sha256": "b78b5c0c2efbba5a5216638bae4abc1c2381058613552d8417aec50e204131ff",
+      "bytes": 83390
+    },
+    "/workspaces/kprog-raw/cptracee5/gen-x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/trusted_x86.bpf.o": {
+      "sha256": "2b6a9fd465795c00f678b75bf4c90879f758357c8eef4527476bdc39acfbc641",
+      "bytes": 2504112
+    }
+  },
+  "source_blobs": {
+    "kprog/verify/gen.py": "1fb73753506a93f8b29394430d73e8df637bce20",
+    "kprog/verify/run_guest.sh": "a3272fbd3115eda9fa2457ebbe173065e8c2c30a",
+    "kprog/verify/verify_guest.py": "69a8db9a3d40857f54315983d9253f54861d7a4f",
+    "kprog/verifier_shaping.py": "95e9f58f6af2e2efc3a09ca4c641332444914d67"
+  }
+}
