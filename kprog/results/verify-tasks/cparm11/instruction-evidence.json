@@ -1,0 +1,47 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6",
+  "source_commit": "86c2598cd616c5c351c6c070e6bb9de506fb0dfd",
+  "verdict": "refused",
+  "refusal_B": 7327,
+  "processed": 16777217,
+  "stack": 352,
+  "log": "/workspaces/kprog-raw/cparm10/results/cparm10-002/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.log.gz",
+  "instructions": [
+    "7316: (4f) r0 |= r4                   ; R0=scalar(smin=umin=smin32=umin32=3840,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=0",
+    "7317: (7b) *(u64 *)(r10 -24) = r0     ; R0=scalar(id=1316141,smin=umin=smin32=umin32=3840,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=scalar(id=1316141,smin=umin=smin32=umin32=3840,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+    "7318: (61) r1 = *(u32 *)(r10 -328)    ; R1=0 R10=fp0 fp-328=mmmm0",
+    "7319: (63) *(u32 *)(r10 -352) = r1    ; R1=0 R10=fp0 fp-352=mmmm0",
+    "7320: (79) r1 = *(u64 *)(r10 -304)    ; R1=0 R10=fp0 fp-304=0",
+    "7321: (77) r1 >>= 32                  ; R1=0",
+    "7322: (79) r0 = *(u64 *)(r10 -304)    ; R0=0 R10=fp0 fp-304=0",
+    "7323: (77) r0 >>= 32                  ; R0=0",
+    "7324: (67) r0 <<= 32                  ; R0=0",
+    "7325: (bc) w2 = w1                    ; R1=0 R2=0",
+    "7326: (4f) r0 |= r2                   ; R0=0 R2=0",
+    "7327: (7b) *(u64 *)(r10 -304) = r0",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 17478767 usec",
+    "stack depth 352",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 87 total_states 472338 peak_states 8363 mark_read 0"
+  ],
+  "source_map": [
+    {
+      "B": 7317,
+      "file": "/var/tmp/kprog-tmp/cparm10/final-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/cache/.build-79acf2d2ad5a1c3d2914837063aae21c97722a4ebcfa0632853f55072bb4d7b5-8012ggus/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = ((__u32)__a64_word_bytes[0] << 0) | ((__u32)__a64_word_bytes[1] << 8) | ((__u32)__a64_word_bytes[2] << 16) | ((__u32)__a64_word_bytes[3] << 24);",
+      "line": 21749,
+      "col": 123,
+      "section": "kprobe/trusted",
+      "P": "/* 0x19e4: exact recurrent word subtraction */"
+    },
+    {
+      "B": 7327,
+      "file": "/var/tmp/kprog-tmp/cparm10/final-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/cache/.build-79acf2d2ad5a1c3d2914837063aae21c97722a4ebcfa0632853f55072bb4d7b5-8012ggus/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = ((__u32)__a64_word_bytes[0] << 0) | ((__u32)__a64_word_bytes[1] << 8) | ((__u32)__a64_word_bytes[2] << 16) | ((__u32)__a64_word_bytes[3] << 24);",
+      "line": 21749,
+      "col": 123,
+      "section": "kprobe/trusted",
+      "P": "/* 0x19e4: exact recurrent word subtraction */"
+    }
+  ]
+}

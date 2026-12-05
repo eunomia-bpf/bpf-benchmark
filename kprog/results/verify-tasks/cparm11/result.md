@@ -1,0 +1,11 @@
+# Exact next step
+
+Continue cparm10's worktree /var/tmp/kprog-worktrees/kprog-cparm10 at 2b3697b62d1fb612db57e7ded5a24b28114c4f50. Its creation was around 2026-12-05T18:20Z; land or drop with task name cparm10 before its three-hour lifetime expires. The full hash is recorded below. Do not create a second generator while its current process runs.
+
+Generation wrapper PID 95464 was started by cparm11. Its completion estimate is about 2026-12-05T18:37:14.298440+00:00 (estimate, based on the preceding 123-second generation). Read /workspaces/kprog-raw/cparm11/generate.rc and generate.log, and word-gen/*/gen.json. The 6 GiB limit is scoped only to generation. Raw outputs are on the PVC; compiler intermediates are under /var/tmp/kprog-tmp/cparm11/word-gen.
+
+After generation completes, run python3 /workspaces/kprog-raw/cparm11/compare.py. It compares the new B against the most recent retained object through bsame.py and creates context using the indexed prior request. Stop before a load on same or retained lookup. For different B with no verdict run package.py, which claims through vindex.py and stops on retained or busy. Run server.py on port 19481, then use Windows OpenSSH to Spark1 to fetch http://10.42.1.21:19481/load.py into /home/yunwei37/kprog-verify/cparm11/load.py and start it with setsid nohup python3 .../load.py 1. Its package, manifests and worker all use the word-gen path. The prepared four-GiB arm64 KVM guest uses the aregen path and no generation memory limit. collect.py checks the uploaded identities, indexes the verdict and releases the claim.
+
+On gain, review the cumulative source diff, land with wt.sh land cparm10, and commit the updated receipt with csub/commit.sh. On refusal, retain the verdict and either measure the new remaining-count states or drop cparm10 after preserving its commits. Latest measured cause: instruction-evidence.json and /workspaces/kprog-raw/cparm11/map.py. Source starts at kprog/verifier_shaping.py append_compare_range, around line 2388. Candidate 2b3697b62d replaces the four-byte recurrence representation with one u32 value.
+
+The prior load claim is resolved by the indexed refusal. No Spark job or upload is pending at this receipt. Tracee named accepted/refused remains 0/1 -> 0/1. No application-wide recount ran.
