@@ -2132,6 +2132,17 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
     # Native compilers also increment the counter after the store. Retain
     # that first-zero/count contract with the same recovered byte reads.
     fixed = insns[index - 1:index + 7] if index else []
+    entry_gap = set()
+    if index >= 2:
+        init, gap = insns[index - 2:index]
+        if (init.mnemonic == gap.mnemonic == 'mov'
+                and len(init.operands) == len(gap.operands) == 2
+                and init.operands == (insns[index].operands[0], 'xzr')
+                and gap.operands[0].startswith(('x', 'w'))
+                and isa.reg_const(gap.operands[0]) != isa.reg_const(init.operands[0])
+                and gap.addr not in incoming):
+            fixed = [init, *insns[index:index + 7]]
+            entry_gap = {gap.addr}
     if ([i.mnemonic for i in fixed] ==
             ['mov', 'cmp', 'b.eq', 'ldrb', 'strb', 'add', 'tst', 'b.ne']
             and [len(i.operands) for i in fixed] == [2, 2, 1, 2, 2, 3, 2, 1]):
@@ -2153,7 +2164,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 and back.addr + 4 in all_addrs
                 and headlen_incoming.get(compare.addr) == {back.addr}
                 and all(i.addr not in incoming for i in fixed[1:] if i is not compare)
-                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
+                and all(all(pc in padding | entry_gap for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(fixed, fixed[1:]))
                 and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
                         {isa.reg_const(counter), isa.reg_const(byte)} for i in (load, store))):
             source, destination = (isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0])
@@ -2169,7 +2180,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                           f'            ARM64_SIM_L_REG_TAG({destination}) == ARM64_SIM_TAG_MAP_VALUE) {{',
                           '            __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
                           f'                ARM64_SIM_L_READ_REG_PTR({destination}), ARM64_SIM_L_READ_REG_RAW({source}), {limit}ULL,',
-                          f'                ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR);',
+                          f'                ARM64_SIM_L_REG_TAG({source}) == ARM64_SIM_TAG_SCALAR, 1);',
                           '            __a64_copy_handled = 1;',
                           '        }',
                           '        if (__a64_copy_handled) {',
@@ -2231,7 +2242,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                               f'        ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
                               '        __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',
                               f'            ARM64_SIM_L_READ_REG_PTR({isa.reg_const(dst_base)}), ARM64_SIM_L_READ_REG_RAW({isa.reg_const(src_base)}), {limit}ULL,',
-                              f'            ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR);',
+                              f'            ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR, 1);',
                               '        __u64 __a64_copy_count = __a64_copy_result >> 8;',
                               '        __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
                               f'        ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
@@ -2319,17 +2330,25 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                               '        __u64 __a64_copy_result;',
                               f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',
                               '        if (__a64_copy_handled) {',
-                              '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
                               '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+                              # Keep the two native exits separate through register lowering.
+                              '            if (__a64_copy_byte) {',
+                              f'                __u64 __a64_copy_count = ARM64_SIM_L_READ_REG({isa.reg_const(bound)});',
+                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
+                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
+                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
+                              '                ARM64_SIM_L_SET_SUB_FLAGS(__a64_copy_count, __a64_copy_count, ARM64_WIDTH_64);',
+                              f'                goto {isa.label(isa.branch_target(branch.operands[0]))};',
+                              '            }',
+                              '            __u64 __a64_copy_count = (__a64_copy_result >> 8) & 4095ULL;',
                               f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_count, ARM64_WIDTH_64);',
                               '            if (__a64_copy_count) {',
                               f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_count, ARM64_WIDTH_64);',
-                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, __a64_copy_byte, ARM64_WIDTH_8);',
-                              '                if (!__a64_copy_byte) {',
-                              f'                    ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
-                              f'                    goto {isa.label(back.addr + 4)};',
-                              '                }', '            }',
-                              f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), __a64_copy_count, ARM64_WIDTH_64);',
+                              f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(byte)}, 0, ARM64_WIDTH_8);',
+                              f'                ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, {isa.reg_const(byte)}, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);',
+                              f'                goto {isa.label(back.addr + 4)};',
+                              '            }',
+                              f'            ARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), ARM64_SIM_L_READ_REG({isa.reg_const(bound)}), ARM64_WIDTH_64);',
                               f'            goto {isa.label(isa.branch_target(branch.operands[0]))};',
                               '        }', '    }'])
             lines.extend([f'{isa.label(branch.addr)}:', '    {',
