@@ -1,0 +1,21 @@
+{
+  "request": "post-TNNfTY",
+  "app": "tracee",
+  "source_commit": "2fdfb1d545",
+  "verify_commit": "69ff86ba99",
+  "B": "gen-num2/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+  "verdict": "refused",
+  "refusal_B": 25459,
+  "reason": "R3 invalid mem access 'scalar'",
+  "processed": 78595,
+  "guest_stack": "432+0",
+  "object_frames": {
+    "main": 464,
+    "helper": 32
+  },
+  "comparison": "different from aframe77/gen-half",
+  "tag_macro_comparison_states": 532480,
+  "log": "/workspaces/kprog-raw/aframe78/verdicts-num2/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+  "observation": "The refusing store follows a packed-tag read ranging over 0..15 and the ABI-tag branch with R2=4; its address representative is scalar.",
+  "candidate_next": "f306fab290 constant-slot clear, generation PID 853763"
+}
