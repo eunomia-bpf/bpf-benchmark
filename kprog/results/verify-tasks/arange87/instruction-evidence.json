@@ -1,0 +1,311 @@
+{
+  "completion": {
+    "done": true,
+    "gain": false,
+    "action": "drop",
+    "candidate": "1e8321608b",
+    "next": "If landed, generate the nineteen others; otherwise inspect each indexed first verdict and choose the next measured lowering step.",
+    "finished_utc": "2026-12-05T23:33:03Z"
+  },
+  "records": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "app": "tetragon",
+      "candidate": "1e8321608b32c6921d5a425d5dbba62b9db313b9",
+      "verifier_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+      "object": "/workspaces/kprog-raw/arange86/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/arange86/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+      "indexed_key": "f8aba14535fc9910366a98eea4aae0148697f53b2e08f8fd29b6f34b1f0d7780",
+      "indexed_verdict": "refused",
+      "lookup_exit": 0,
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "log": "/workspaces/kprog-raw/arange86/results/arange86-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+      "refusal": "BPF program is too large. Processed 16777217 insn",
+      "processed": 16777217,
+      "limit": 16777216,
+      "statistics": "processed 16777217 insns (limit 16777216) max_states_per_insn 19 total_states 942740 peak_states 1248447 mark_read 0",
+      "terminal_B": 193220,
+      "terminal_instruction": {
+        "B": 193220,
+        "opcode": 121,
+        "dst": 1,
+        "src": 2,
+        "offset": 0,
+        "imm": 0
+      },
+      "next_instruction": {
+        "B": 193221,
+        "opcode": 115,
+        "dst": 9,
+        "src": 1,
+        "offset": 173,
+        "imm": 0
+      },
+      "terminal_log_line": "193220: (79) r1 = *(u64 *)(r2 +0)",
+      "target_records_in_retained_log": 82,
+      "source": {
+        "B": 192868,
+        "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+        "line": 8487,
+        "column": 2,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();"
+      },
+      "next_source": {
+        "B": 193310,
+        "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+        "line": 8498,
+        "column": 2,
+        "source": "\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_REG, ARM64_X24, ARM64_X21, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_HI, arm64_l_bcc,"
+      },
+      "nearby_sources": [
+        {
+          "B": 192850,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 8442,
+          "column": 2,
+          "source": "\tARM64_SIM_A64_JCC(ARM64_COND_CS, 0xb54, 0xb94, arm64_l_b94);"
+        },
+        {
+          "B": 192852,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 8794,
+          "column": 68,
+          "source": "__u32 __a64_tail_remaining = (__u32)ARM64_SIM_L_READ_REG(ARM64_X9) & 7U;"
+        },
+        {
+          "B": 192854,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 8795,
+          "column": 5,
+          "source": "if (__a64_tail_remaining >= 4U) {"
+        },
+        {
+          "B": 192855,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 8796,
+          "column": 1,
+          "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);"
+        },
+        {
+          "B": 192860,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 8487,
+          "column": 2,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();"
+        },
+        {
+          "B": 192866,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 0,
+          "column": 0,
+          "source": ""
+        },
+        {
+          "B": 192868,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 8487,
+          "column": 2,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();"
+        },
+        {
+          "B": 193310,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-6e6a9f8cc53ef2232ee0a1b7ab9f7712303e0724ebb6e5d8312ed4b524ba38be-1z51feco/generated/trusted_arm64.bpf.c",
+          "line": 8498,
+          "column": 2,
+          "source": "\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_REG, ARM64_X24, ARM64_X21, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_HI, arm64_l_bcc,"
+        }
+      ],
+      "native_P": "0xb64",
+      "native_instruction": "bl 0 <bpf_probe_read_user>",
+      "native_mapping_evidence": "/workspaces/kprog-raw/arange86/native-region.json",
+      "native_mapping_basis": "Call follows the P0xb54 branch and precedes the P0xb68 comparison and branch to P0xbcc.",
+      "expansion": {
+        "first_B": 192874,
+        "last_B": 193225,
+        "pairs": 176,
+        "first_destination_byte": 0,
+        "last_destination_byte": 175,
+        "input_map": "kprog_unspec",
+        "destination_map": ".bss.kprog_stac"
+      },
+      "frame_sections": [
+        {
+          "section": ".text",
+          "frame": 24,
+          "instructions": 63
+        },
+        {
+          "section": "kprobe/trusted",
+          "frame": 416,
+          "instructions": 235778
+        }
+      ],
+      "rounded_chain": 448
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "app": "tetragon",
+      "candidate": "1e8321608b32c6921d5a425d5dbba62b9db313b9",
+      "verifier_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+      "object": "/workspaces/kprog-raw/arange86/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "context": "/workspaces/kprog-raw/arange86/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+      "indexed_key": "2ed5dd6ca80f1d478ae7e838ae6a12c5d9c3403a7f8b2a576f9a45eb15549f53",
+      "indexed_verdict": "refused",
+      "lookup_exit": 0,
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "log": "/workspaces/kprog-raw/arange86/results/arange86-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+      "refusal": "BPF program is too large. Processed 16777217 insn",
+      "processed": 16777217,
+      "limit": 16777216,
+      "statistics": "processed 16777217 insns (limit 16777216) max_states_per_insn 19 total_states 942740 peak_states 1248447 mark_read 0",
+      "terminal_B": 193220,
+      "terminal_instruction": {
+        "B": 193220,
+        "opcode": 121,
+        "dst": 1,
+        "src": 2,
+        "offset": 0,
+        "imm": 0
+      },
+      "next_instruction": {
+        "B": 193221,
+        "opcode": 115,
+        "dst": 9,
+        "src": 1,
+        "offset": 173,
+        "imm": 0
+      },
+      "terminal_log_line": "193220: (79) r1 = *(u64 *)(r2 +0)",
+      "target_records_in_retained_log": 82,
+      "source": {
+        "B": 192868,
+        "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+        "line": 8487,
+        "column": 2,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();"
+      },
+      "next_source": {
+        "B": 193310,
+        "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+        "line": 8498,
+        "column": 2,
+        "source": "\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_REG, ARM64_X24, ARM64_X21, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_HI, arm64_l_bcc,"
+      },
+      "nearby_sources": [
+        {
+          "B": 192850,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 8442,
+          "column": 2,
+          "source": "\tARM64_SIM_A64_JCC(ARM64_COND_CS, 0xb54, 0xb94, arm64_l_b94);"
+        },
+        {
+          "B": 192852,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 8794,
+          "column": 68,
+          "source": "__u32 __a64_tail_remaining = (__u32)ARM64_SIM_L_READ_REG(ARM64_X9) & 7U;"
+        },
+        {
+          "B": 192854,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 8795,
+          "column": 5,
+          "source": "if (__a64_tail_remaining >= 4U) {"
+        },
+        {
+          "B": 192855,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 8796,
+          "column": 1,
+          "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);"
+        },
+        {
+          "B": 192860,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 8487,
+          "column": 2,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();"
+        },
+        {
+          "B": 192866,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 0,
+          "column": 0,
+          "source": ""
+        },
+        {
+          "B": 192868,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 8487,
+          "column": 2,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();"
+        },
+        {
+          "B": 193310,
+          "file": "/var/tmp/kprog-tmp/arange86/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-04b836355b71e05da4d6d8ce1aff109aeb65973a70416b0d375a5a9e47746469-d0oll62i/generated/trusted_arm64.bpf.c",
+          "line": 8498,
+          "column": 2,
+          "source": "\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_REG, ARM64_X24, ARM64_X21, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_HI, arm64_l_bcc,"
+        }
+      ],
+      "native_P": "0xb64",
+      "native_instruction": "bl 0 <bpf_probe_read_user>",
+      "native_mapping_evidence": "/workspaces/kprog-raw/arange86/native-region.json",
+      "native_mapping_basis": "Call follows the P0xb54 branch and precedes the P0xb68 comparison and branch to P0xbcc.",
+      "expansion": {
+        "first_B": 192874,
+        "last_B": 193225,
+        "pairs": 176,
+        "first_destination_byte": 0,
+        "last_destination_byte": 175,
+        "input_map": "kprog_unspec",
+        "destination_map": ".bss.kprog_stac"
+      },
+      "frame_sections": [
+        {
+          "section": ".text",
+          "frame": 24,
+          "instructions": 63
+        },
+        {
+          "section": "kprobe/trusted",
+          "frame": 416,
+          "instructions": 235778
+        }
+      ],
+      "rounded_chain": 448
+    }
+  ],
+  "saved_stack": [
+    "1e8321608b32c6921d5a425d5dbba62b9db313b9 Reuse the dominating arm64 copy count comparison",
+    "5df4d19fefbed5ed0efc10efa4692f39b07ca7e6 Relate arm64 copy cursor to its numeric iterator",
+    "b6d1bab0e8f8224c9a4522cc3a4f20b8d01e18f1 Keep arm64 count comparisons across saved-value stores",
+    "7c577b717af2eb9acca95c39461d11286cb98bd5 Isolate arm64 slot 42 tag updates in a complete word",
+    "b98821d6ee447a56da38ef80ef5a530c9fe21a54 Remove covered copy-tail entries across loop fallback boundaries",
+    "8c535ebbfcfa9c9b6c0051b19c8161a73320d9a8 Carry one local count through the earlier arm64 copy tail",
+    "ff93b1abbdf9612ef1d5250b897b51561374245b Carry one remaining count through the arm64 copy tail",
+    "1b41266ab2e725cec5a591014d21021170e3c6b8 Pack arm64 stack tags while isolating copy destination",
+    "2c5157fbb135cdd8226060da79c618935edb3d16 Keep arm64 copy loop metadata in one helper frame",
+    "5cb96b673f70a7f1193f7bbd8c450c122e30b067 Isolate arm64 copy destination tag state"
+  ],
+  "saved_directory": "/workspaces/kprog-raw/worktrees-saved/kprog-arange86-20261205T233303Z",
+  "counts": {
+    "tetragon": {
+      "before": 0,
+      "after": 0,
+      "total": 15
+    },
+    "tracee": {
+      "before": 0,
+      "after": 0,
+      "total": 6
+    }
+  },
+  "this_session": {
+    "generations": 0,
+    "loads": 0,
+    "new_claims": 0,
+    "production_changes": 0
+  }
+}
