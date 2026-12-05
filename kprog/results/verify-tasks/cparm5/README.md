@@ -1,0 +1,13 @@
+# Arm64 bounded fill state isolation
+
+Named cohort: Tracee post-rLjXt6. Retained accepted/refused 0/1 before and 0/1 at handoff; the changed candidate has a separate first load underway. The B from d7c58adae5 keeps its indexed processing-limit refusal (16,777,217 processed, B8182).
+
+The completed cparm4 rotating capture contains 386,184 visits across 2,986 instructions. B6831, B6832 and B6848-B6853 each appear 938 times; B6837-B6840 each appear 750 times. B6831's destination is bufs with offset 0..16383 in a 32768-byte value. B6851's length is 1..4095 and B6853's tail is 0..7. Each hotspot's retained samples normalize to one state after removing scalar/reference identities. For example, iterator references differ between 1486369 and 1486379. The candidate isolates the repeated fill iteration from caller metadata; its stock verdict remains separately recorded.
+
+The actual generated-source label is arm64_l_d9c and its return link is 0xda0. ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095) occurs at generated line 10587. The automatic mapper selected the preceding 0xd98 mov comment; the fill call is P 0xd9c. evidence.json retains the intervals and normalized instruction samples.
+
+Candidate 1ea0aa769d retains the saved compact tags/global-copy candidate and folds fill into its single existing typed helper. Candidate 1ca291c356 retains the original lowering when the proven fill maximum exceeds 4095. Fill mode stores the same byte at each index below the native count. This follows design.md's ordinary BPF pointer-typing sentence. Combined diff against 3900b6a11c: production 17 additions/12 deletions; freeze authorization 4 additions. The single-helper layout remains.
+
+The extracted production helper passed 16,384 unit inputs: every length 0..4095 and bytes 0, 1, 127, 255, with both boundary canaries intact. Generation completed at source 1ca291c356fa27a2844004fca17f649d91081f98. bsame.py reports different executable sections/relocations versus retained B. Main frame is 360 bytes and helper frame 40 bytes; the rounded combined chain is 448 bytes. Shared-index lookup returned no retained match, and package.py reserved the changed B before its single load. Guest loads run outside the generation-only 6 GiB limit. No timing work was run.
+
+Raw artifacts are under /workspaces/kprog-raw/cparm5/: measured-cause.json, fill-unit.log, candidate.patch, generate.log, candidate-comparison.json, pipeline-state.json, pipeline.log and the forthcoming verdicts.json. The initial generation was stopped for the general-extent fallback, and its first restart encountered an existing scratch directory. The completed generation uses fresh fill-gen output. The pipeline was restarted after correcting its result-writer syntax, before any load claim.

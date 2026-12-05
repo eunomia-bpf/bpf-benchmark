@@ -1,0 +1,100 @@
+{
+  "request": "post-rLjXt6",
+  "candidate_source_commit": "1ca291c356fa27a2844004fca17f649d91081f98",
+  "capture_source_commit": "d7c58adae5e798a3c50974b1f74906578c6b3f4e",
+  "capture_summary": "/workspaces/kprog-raw/cparm4/analysis-summary.json",
+  "captured_instruction_visits": 386184,
+  "distinct_instructions": 2986,
+  "source_mapping_correction": {
+    "P": "0xd9c",
+    "label": "arm64_l_d9c",
+    "generated_line": 10587,
+    "mapping_comment": "0xd98 is the preceding mov w1 comment",
+    "link_return": "0xda0"
+  },
+  "hotspots": [
+    {
+      "B": 6831,
+      "visits": 938,
+      "normalized_states": [
+        "R8=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-328=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=*"
+      ]
+    },
+    {
+      "B": 6832,
+      "visits": 938,
+      "normalized_states": [
+        "R0=rdonly_mem(id=*,id=*,sz=4) refs=*"
+      ]
+    },
+    {
+      "B": 6848,
+      "visits": 938,
+      "normalized_states": [
+        "R1=fp0 R10=fp0 refs=*"
+      ]
+    },
+    {
+      "B": 6849,
+      "visits": 938,
+      "normalized_states": [
+        "R1=fp-160 refs=*"
+      ]
+    },
+    {
+      "B": 6850,
+      "visits": 938,
+      "normalized_states": []
+    },
+    {
+      "B": 6851,
+      "visits": 938,
+      "normalized_states": [
+        "R3=scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-336=scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+      ]
+    },
+    {
+      "B": 6852,
+      "visits": 938,
+      "normalized_states": [
+        "R1=scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R3=scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+      ]
+    },
+    {
+      "B": 6853,
+      "visits": 938,
+      "normalized_states": [
+        "R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+      ]
+    },
+    {
+      "B": 6837,
+      "visits": 750,
+      "normalized_states": [
+        "R0=rdonly_mem(id=*,id=*,sz=4) R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=*"
+      ]
+    },
+    {
+      "B": 6838,
+      "visits": 750,
+      "normalized_states": [
+        "R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=510,var_off=(0x0; 0x1ff)) refs=*"
+      ]
+    },
+    {
+      "B": 6839,
+      "visits": 750,
+      "normalized_states": [
+        "R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=510,var_off=(0x0; 0x1ff)) R6=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=511,var_off=(0x0; 0x1ff)) refs=*"
+      ]
+    },
+    {
+      "B": 6840,
+      "visits": 750,
+      "normalized_states": [
+        "R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4080,var_off=(0x0; 0xff8)) refs=*"
+      ]
+    }
+  ],
+  "unit_inputs": "fill unit inputs: 16384 cases passed, length 0..4095, four bytes, boundary canaries intact"
+}
