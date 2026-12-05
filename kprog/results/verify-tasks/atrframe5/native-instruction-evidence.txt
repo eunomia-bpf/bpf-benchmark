@@ -1,0 +1,104 @@
+/* 0x41d0: cmp w13, #0x2 */
+/* 0x41d4: b.lt 14c8 <sched_process_exec_signal+0x14c8> */
+/* 0x41d8: sub w8, w22, #0x1 */
+/* 0x41dc: mov w14, #0x2f */
+/* 0x41e0: sub w22, w22, w13 */
+/* 0x41e4: and x12, x8, #0x7fff */
+/* 0x41e8: ldr x8, [sp, #8] */
+/* 0x41ec: strb w14, [x8, x12] */
+/* 0x41f0: mov x8, x10 */
+/* 0x41f4: tbz x8, #63, 4200 <sched_process_exec_signal+0x4200> */
+/* 0x41f8: ldr x8, [x8] */
+/* 0x41fc: b 4204 <sched_process_exec_signal+0x4204> */
+/* 0x4200: mov x8, xzr */
+/* 0x4204: add x12, x29, #0x18 */
+/* 0x4208: tbz x12, #63, 4214 <sched_process_exec_signal+0x4214> */
+/* 0x420c: ldr x14, [x12] */
+/* 0x4210: b 4218 <sched_process_exec_signal+0x4218> */
+/* 0x4214: mov x14, xzr */
+/* 0x4218: cmp x29, x8; 0x421c: b.eq 423c <sched_process_exec_signal+0x423c> */
+/* 0x4220: cmp x29, x14; 0x4224: b.eq 423c <sched_process_exec_signal+0x423c> */
+/* 0x4228: add x12, x29, #0x20 */
+/* 0x422c: tbz x12, #63, 425c <sched_process_exec_signal+0x425c> */
+/* 0x4230: ldr x8, [x12] */
+/* 0x4234: ldr x12, [x12, #8] */
+/* 0x4238: b 4264 <sched_process_exec_signal+0x4264> */
+/* 0x423c: cmp x29, x8; 0x4240: b.ne 14c4 <sched_process_exec_signal+0x14c4> */
+/* 0x4244: cmp x9, x11; 0x4248: b.eq 14c4 <sched_process_exec_signal+0x14c4> */
+/* 0x424c: add x8, x9, #0x18 */
+/* 0x4250: tbz x8, #63, 42d0 <sched_process_exec_signal+0x42d0> */
+/* 0x4254: ldr x14, [x8] */
+/* 0x4258: b 42d4 <sched_process_exec_signal+0x42d4> */
+/* 0x425c: mov x8, xzr */
+/* 0x4260: mov x12, xzr */
+/* 0x4264: lsr x8, x8, #32 */
+/* 0x4268: add w8, w8, #0x1 */
+/* 0x426c: and w13, w8, #0xfff */
+/* 0x4270: subs w8, w22, w13; 0x4274: b.cc 44e0 <sched_process_exec_signal+0x44e0> */
+/* 0x4278: cbz w13, 14c4 <sched_process_exec_signal+0x14c4> */
+/* 0x427c: and w15, w8, #0x3fff */
+/* 0x4280: ldr x8, [sp, #8] */
+/* 0x4284: add x8, x8, x15 */
+/* 0x4288: tbz x12, #63, 14b4 <sched_process_exec_signal+0x14b4> */
+/* 0x428c: mov x16, xzr */
+/* 0x4290: sub w15, w13, #0x1 */
+/* 0x429c: add x17, x16, #0x1 */
+/* 0x42a0: ldrb w18, [x12, x16] */
+/* 0x42a4: tst w18, #0xff */
+/* 0x42a8: strb w18, [x8, x16] */
+/* 0x42ac: mov x16, x17 */
+/* 0x42b0: b.ne 4294 <sched_process_exec_signal+0x4294> */
+/* 0x42b4: mov w13, w17 */
+/* 0x42b8: b 443c <sched_process_exec_signal+0x443c> */
+/* 0x4430: mov w13, w15 */
+/* 0x4434: b 45b8 <sched_process_exec_signal+0x45b8> */
+/* 0x4438: strb wzr, [x8, x15] */
+/* 0x443c: cmp w13, #0x2 */
+/* 0x4440: b.lt 14c4 <sched_process_exec_signal+0x14c4> */
+/* 0x4444: sub w8, w22, #0x1 */
+/* 0x4448: mov w15, #0x2f */
+/* 0x444c: sub w22, w22, w13 */
+/* 0x4450: and x12, x8, #0x7fff */
+/* 0x4454: ldr x8, [sp, #8] */
+/* 0x4458: strb w15, [x8, x12] */
+/* 0x445c: tbz x10, #63, 4468 <sched_process_exec_signal+0x4468> */
+/* 0x4460: ldr x8, [x10] */
+/* 0x4464: b 446c <sched_process_exec_signal+0x446c> */
+/* 0x4468: mov x8, xzr */
+/* 0x446c: add x10, x14, #0x18 */
+/* 0x4470: tbz x10, #63, 447c <sched_process_exec_signal+0x447c> */
+/* 0x4474: ldr x12, [x10] */
+/* 0x4478: b 4480 <sched_process_exec_signal+0x4480> */
+/* 0x447c: mov x12, xzr */
+/* 0x4480: cmp x14, x8; 0x4484: b.eq 44a4 <sched_process_exec_signal+0x44a4> */
+/* 0x4488: cmp x14, x12; 0x448c: b.eq 44a4 <sched_process_exec_signal+0x44a4> */
+/* 0x4490: add x9, x14, #0x20 */
+/* 0x4494: tbz x9, #63, 44c4 <sched_process_exec_signal+0x44c4> */
+/* 0x4498: ldr x8, [x9] */
+/* 0x449c: ldr x9, [x9, #8] */
+/* 0x44a0: b 44cc <sched_process_exec_signal+0x44cc> */
+/* 0x44a4: cmp x14, x8; 0x44a8: b.ne 460c <sched_process_exec_signal+0x460c> */
+/* 0x44ac: cmp x9, x11; 0x44b0: b.eq 460c <sched_process_exec_signal+0x460c> */
+/* 0x44b4: add x8, x9, #0x18 */
+/* 0x44b8: tbz x8, #63, 4568 <sched_process_exec_signal+0x4568> */
+/* 0x44bc: ldr x12, [x8] */
+/* 0x44c0: b 456c <sched_process_exec_signal+0x456c> */
+/* 0x44c4: mov x8, xzr */
+/* 0x44c8: mov x9, xzr */
+/* 0x44cc: lsr x8, x8, #32 */
+/* 0x44d0: add w8, w8, #0x1 */
+/* 0x44d4: and w13, w8, #0xfff */
+/* 0x44d8: subs w8, w22, w13; 0x44dc: b.cs 4510 <sched_process_exec_signal+0x4510> */
+/* 0x44e0: ldr x0, [sp, #8] */
+/* 0x44e4: sub w8, w22, #0x1 */
+/* 0x44e8: mov w10, #0x2f */
+/* 0x44ec: and x9, x8, #0x7fff */
+/* 0x44f0: strb w10, [x0, x9] */
+/* 0x44f4: mov w9, #0x3fff */
+/* 0x44f8: strb wzr, [x0, x9] */
+/* 0x44fc: and x8, x8, #0x3fff */
+/* 0x4500: add x22, x0, x8 */
+/* 0x4504: add x8, x23, #0x68 */
+/* 0x4508: tbz x8, #63, 161c <sched_process_exec_signal+0x161c> */
+/* 0x450c: b 12c4 <sched_process_exec_signal+0x12c4> */
+/* 0x4510: cbz w13, 460c <sched_process_exec_signal+0x460c> */
