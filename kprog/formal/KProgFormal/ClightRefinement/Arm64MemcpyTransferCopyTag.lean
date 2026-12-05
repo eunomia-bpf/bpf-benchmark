@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTransferLoop
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferCopyTag
 
 open Arm64ProgramEntryAllocation (world)
@@ -26,7 +28,7 @@ private def parts : Parts := by
       unless actual.isAppOfArity ``CC.Stmt.Ssequence 2 do
         throwError "original memcpy copy-tag guard sequence changed"
       pure actual.getAppArgs
-    let root ← pair (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_109)) none)
+    let root ← pair (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyTransferLoop.copyBody)) none)
     let tail ← pair root[1]!
     let copy ← pair tail[0]!
     let length ← pair copy[0]!
@@ -55,11 +57,11 @@ def lengthGuard : CC.Stmt := by run_tac cachePart (← `(parts.lengthGuard))
 def copyGuard : CC.Stmt := by run_tac cachePart (← `(parts.copyGuard))
 def tagStore : CC.Stmt := by run_tac cachePart (← `(parts.tagStore))
 
-private def testValue : CC.Expr := .Ecast (.Ebinop .Oeq (.Etempvar Arm64Program._t'78 CC.tuint)
+private def testValue : CC.Expr := .Ecast (.Ebinop .Oeq (.Etempvar Arm64Program._t'79 CC.tuint)
   (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint) CC.tbool
-private theorem test_set_source : testSet = .Sset Arm64Program._t'77 testValue := rfl
+private theorem test_set_source : testSet = .Sset Arm64Program._t'78 testValue := rfl
 private theorem test_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
-    (tag : le.get Arm64Program._t'78 = some (.Vint 4)) :
+    (tag : le.get Arm64Program._t'79 = some (.Vint 4)) :
     CC.doEvalExpr world e le m testValue = some (.Vint 1) := by
   simp only [testValue,CC.doEvalExpr,tag,CC.Cop.semBinaryOperation,CC.Cop.semCmp,
     CC.Cop.classifyCmp,CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
@@ -69,18 +71,18 @@ private theorem test_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     CC.Integers.Int.repr,CC.Integers.MI.repr]
   rfl
 private theorem test_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
-    (tag : le.get Arm64Program._t'78 = some (.Vint 4)) :
+    (tag : le.get Arm64Program._t'79 = some (.Vint 4)) :
     CC.doStep world (.State handler testSet k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'77 (.Vint 1)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'78 (.Vint 1)) m) := by
   rw [test_set_source]
   simp only [CC.doStep,test_eval e le m tag]
 
-private theorem source : Arm64Program.s_kprog_arm64_program_memcpy_109 =
+private theorem source : Arm64MemcpyTransferLoop.copyBody =
     .Ssequence init (.Ssequence (.Ssequence (.Ssequence (.Ssequence (.Ssequence
       (.Ssequence (.Ssequence tagCall testSet) sourceGuard) destinationGuard)
       alignmentGuard) lengthGuard) copyGuard) tagStore) := rfl
-private theorem guard_source : sourceGuard = .Sifthenelse (.Etempvar Arm64Program._t'77 CC.tint)
-    sourceSP (.Sset Arm64Program._t'79 (.Econst_int (CC.Integers.Int.repr 0) CC.tint)) := rfl
+private theorem guard_source : sourceGuard = .Sifthenelse (.Etempvar Arm64Program._t'78 CC.tint)
+    sourceSP (.Sset Arm64Program._t'80 (.Econst_int (CC.Integers.Int.repr 0) CC.tint)) := rfl
 private def afterInit : CC.Stmt := .Ssequence (.Ssequence (.Ssequence (.Ssequence (.Ssequence
   (.Ssequence (.Ssequence tagCall testSet) sourceGuard) destinationGuard)
   alignmentGuard) lengthGuard) copyGuard) tagStore
@@ -88,13 +90,13 @@ def continuation (k : CC.Cont) : CC.Cont := .Kseq destinationGuard (.Kseq alignm
   (.Kseq lengthGuard (.Kseq copyGuard (.Kseq tagStore k))))
 private def initTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program.___a64_mt_tag (.Vint 0)
 def temps (le : CC.TempEnv) : CC.TempEnv :=
-  ((initTemps le).set Arm64Program._t'78 (.Vint 4)).set Arm64Program._t'77 (.Vint 1)
+  ((initTemps le).set Arm64Program._t'79 (.Vint 4)).set Arm64Program._t'78 (.Vint 1)
 private noncomputable def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some Arm64Program._t'78) handler (Arm64MemcpySource.allocation before).1 (initTemps le)
+  .Kcall (some Arm64Program._t'79) handler (Arm64MemcpySource.allocation before).1 (initTemps le)
     (.Kseq testSet (.Kseq sourceGuard (continuation k)))
 
 private theorem ready (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
-    InternalRun world 10 (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k e le m)
+    InternalRun world 10 (.State handler Arm64MemcpyTransferLoop.copyBody k e le m)
       (.State handler tagCall (.Kseq testSet (.Kseq sourceGuard (continuation k))) e (initTemps le) m) := by
   rw [source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
@@ -117,7 +119,7 @@ private theorem call_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEn
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0)) :
     CC.Step2 world (.State handler tagCall k (Arm64MemcpySource.allocation before).1 le m) CC.E0
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_tag) [.Vptr entry 0,.Vlong 1]
-        (.Kcall (some Arm64Program._t'78) handler (Arm64MemcpySource.allocation before).1 le k) m) := by
+        (.Kcall (some Arm64Program._t'79) handler (Arm64MemcpySource.allocation before).1 le k) m) := by
   have outside : Arm64Program._kprog_arm64_program_tag ∉ CC.varNames handler.fn_vars := by decide +kernel
   have unshadowed : (Arm64MemcpySource.allocation before).1.get Arm64Program._kprog_arm64_program_tag = none := by
     simpa only [CC.emptyEnv,CC.PTree.gempty] using CC.allocVariables_env_other (Arm64MemcpySource.allocated before) outside
@@ -140,11 +142,11 @@ private theorem call_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEn
 
 private theorem returned (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
     InternalRun world 5
-      (.Returnstate (.Vint 4) (.Kcall (some Arm64Program._t'78) handler e (initTemps le)
+      (.Returnstate (.Vint 4) (.Kcall (some Arm64Program._t'79) handler e (initTemps le)
         (.Kseq testSet (.Kseq sourceGuard (continuation k)))) m)
       (.State handler sourceSP (continuation k) e (temps le) m) := by
   refine .step (mid := .State handler .Sskip (.Kseq testSet (.Kseq sourceGuard (continuation k))) e
-    ((initTemps le).set Arm64Program._t'78 (.Vint 4)) m) trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+    ((initTemps le).set Arm64Program._t'79 (.Vint 4)) m) trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step (mid := .State handler .Sskip (.Kseq sourceGuard (continuation k)) e (temps le) m)
     trivial (CC.doStep_sound _ _ _ _ (test_step e _ m _ (CC.PTree.gss _ _ _))) ?_
@@ -162,7 +164,7 @@ theorem execute (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEnv) (k : CC
     (gpr : Arm64EntryMemory.gpr m.nextblock m (.Vptr entry 0) 1 =
       some (.Vlong (-32#64),.Vint ((4#8).setWidth 32))) :
     InternalRun world 44
-      (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation before).1 le m)
+      (.State handler Arm64MemcpyTransferLoop.copyBody k (Arm64MemcpySource.allocation before).1 le m)
       (.State handler sourceSP (continuation k) (Arm64MemcpySource.allocation before).1 (temps le) m) := by
   have start := ready (Arm64MemcpySource.allocation before).1 le m k
   have entryRead : (initTemps le).get Arm64Program._entry = some (.Vptr entry 0) := by
@@ -178,29 +180,29 @@ theorem execute (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEnv) (k : CC
     m.nextblock entry 0 (1 : Fin 31) m (callCont before le k) (.Vlong (-32#64)) (-32#64) (4#8) gpr rfl).2.1
   exact ((start.trans call).trans read).trans (returned (Arm64MemcpySource.allocation before).1 le m k)
 
-private def changed : List CC.Ident := [Arm64Program._t'77,Arm64Program._t'78,Arm64Program.___a64_mt_tag]
+private def changed : List CC.Ident := [Arm64Program._t'78,Arm64Program._t'79,Arm64Program.___a64_mt_tag]
 theorem kept (le : CC.TempEnv) (id : CC.Ident) (other : id ∉ changed) : (temps le).get id = le.get id := by
   have different (name : CC.Ident) (member : name ∈ changed) : name ≠ id := by
     intro same
     exact other (same ▸ member)
   simp only [temps,initTemps,
-    CC.PTree.gso _ _ _ _ (different Arm64Program._t'77 (by decide +kernel)),
     CC.PTree.gso _ _ _ _ (different Arm64Program._t'78 (by decide +kernel)),
+    CC.PTree.gso _ _ _ _ (different Arm64Program._t'79 (by decide +kernel)),
     CC.PTree.gso _ _ _ _ (different Arm64Program.___a64_mt_tag (by decide +kernel))]
 
 theorem observations (le : CC.TempEnv) :
     (temps le).get Arm64Program.___a64_mt_tag = some (.Vint 0) ∧
-    (temps le).get Arm64Program._t'78 = some (.Vint 4) ∧
-    (temps le).get Arm64Program._t'77 = some (.Vint 1) ∧
+    (temps le).get Arm64Program._t'79 = some (.Vint 4) ∧
+    (temps le).get Arm64Program._t'78 = some (.Vint 1) ∧
     (temps le).get Arm64Program.___a64_mt_i = le.get Arm64Program.___a64_mt_i ∧
     (temps le).get Arm64Program.___a64_mt_dst = le.get Arm64Program.___a64_mt_dst ∧
     (temps le).get Arm64Program.___a64_mt_len = le.get Arm64Program.___a64_mt_len ∧
     (temps le).get Arm64Program.___a64_mt_at = le.get Arm64Program.___a64_mt_at := by
   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩
   · simp only [temps,initTemps,
-      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'77 ≠ Arm64Program.___a64_mt_tag),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'78 ≠ Arm64Program.___a64_mt_tag),CC.PTree.gss]
-  · simp only [temps,CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'77 ≠ Arm64Program._t'78),CC.PTree.gss]
+      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'78 ≠ Arm64Program.___a64_mt_tag),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'79 ≠ Arm64Program.___a64_mt_tag),CC.PTree.gss]
+  · simp only [temps,CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'78 ≠ Arm64Program._t'79),CC.PTree.gss]
   · exact CC.PTree.gss _ _ _
   · exact kept le Arm64Program.___a64_mt_i (by decide +kernel)
   · exact kept le Arm64Program.___a64_mt_dst (by decide +kernel)
@@ -216,7 +218,7 @@ theorem current {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer.He
     (prior : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 m le) :
     ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 m (temps le),
       InternalRun world 44
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation calleeBefore).1 le m)
+        (.State handler Arm64MemcpyTransferLoop.copyBody k (Arm64MemcpySource.allocation calleeBefore).1 le m)
         (.State handler sourceSP (continuation k) (Arm64MemcpySource.allocation calleeBefore).1 (temps le) m) := by
   refine ⟨⟨prior.packet,prior.callee,?_,?_,?_,?_,prior.copied⟩,
     execute calleeBefore m entry.block le k addresses prior.entryRead prior.packet.r1⟩
