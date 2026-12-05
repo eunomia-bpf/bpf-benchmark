@@ -1,0 +1,70 @@
+{
+  "Arm64CiliumCallerR30Tag": [
+    "Arm64CiliumCallerMOVReturnProvider",
+    "Arm64CiliumCallerReturnProvider"
+  ],
+  "Arm64CiliumCallerReturnProvider": [
+    "Arm64CiliumCallerLinkedGPR",
+    "Arm64CiliumCallerLinkedReturnSuffix",
+    "Arm64CiliumCallerReturnMemory"
+  ],
+  "Arm64CiliumCallerMOVReturnProvider": [
+    "Arm64CiliumCallerConfigByteFault",
+    "Arm64CiliumCallerConfigByteSecondFault",
+    "Arm64CiliumCallerMOVReturnCache"
+  ],
+  "Arm64CiliumCallerReturnMaterialize": [
+    "Arm64CiliumCallerReturnOutcomes"
+  ],
+  "Arm64CiliumCallerStoreTag": [
+    "Arm64CiliumCallerMOVMemoryWriterPrefix",
+    "Arm64CiliumCallerMemoryWriterPrefix"
+  ],
+  "Arm64CiliumCallerMemoryWriterPrefix": [
+    "Arm64CiliumCallerMemoryWriterGuard"
+  ],
+  "Arm64CiliumCallerMemoryWriterGuard": [
+    "Arm64CiliumCallerMemoryWriterSP"
+  ],
+  "Arm64CiliumCallerMemoryWriterSP": [
+    "Arm64CiliumCallerMOVMemoryWriterAddress",
+    "Arm64CiliumCallerMemoryWriterAddress"
+  ],
+  "Arm64CiliumCallerMemoryWriterAddress": [
+    "Arm64CiliumCallerMemoryWriterWord"
+  ],
+  "Arm64CiliumCallerMOVR30Word": [
+    "Arm64CiliumCallerMOVReturnEntry"
+  ],
+  "Arm64CiliumCallerMOVR30Tag": [
+    "Arm64CiliumCallerMOVReturnEntry"
+  ],
+  "Arm64CiliumCallerMOVReturnCache": [
+    "Arm64CiliumCallerMOVMemoryWriterGuard",
+    "Arm64CiliumCallerMOVMemoryWriterTag",
+    "Arm64CiliumCallerMOVReturnEntry",
+    "Arm64CiliumCallerMOVStoreFrames"
+  ],
+  "Arm64CiliumCallerMOVMemoryWriterPrefix": [
+    "Arm64CiliumCallerMOVMemoryWriterGuard",
+    "Arm64CiliumCallerMOVMemoryWriterTail"
+  ],
+  "Arm64CiliumCallerMOVMemoryWriterGuard": [
+    "Arm64CiliumCallerMOVMemoryWriterSP"
+  ],
+  "Arm64CiliumCallerMOVMemoryWriterSP": [
+    "Arm64CiliumCallerMOVMemoryWriterSuffix",
+    "Arm64CiliumCallerMOVSTPAlignment"
+  ],
+  "Arm64CiliumCallerMOVMemoryWriterAddress": [
+    "Arm64CiliumCallerMOVMemoryWriterMask"
+  ],
+  "Arm64CiliumCallerMemoryWriterMask": [
+    "Arm64CiliumCallerMemoryWriterUnmaterialize"
+  ],
+  "Arm64CiliumCallerMOVReaders": [
+    "Arm64CiliumCallerConfigLdpAddCalls",
+    "Arm64CiliumCallerConfigLdpCmpCalls",
+    "Arm64CiliumCallerMOVWrite"
+  ]
+}
