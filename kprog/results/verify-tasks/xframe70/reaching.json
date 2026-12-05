@@ -1,0 +1,636 @@
+{
+  "mir": "/workspaces/kprog-raw/xframe67/mir/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.before.mir.gz",
+  "blocks": 413616,
+  "accesses": {
+    "338": [
+      {
+        "block": 188187,
+        "index": 3,
+        "instruction": "STW32 killed $w1, %stack.338, 0"
+      },
+      {
+        "block": 188267,
+        "index": 75,
+        "instruction": "$w3 = LDW32 %stack.338, 0"
+      },
+      {
+        "block": 190542,
+        "index": 3,
+        "instruction": "STW32 killed $w1, %stack.338, 0"
+      },
+      {
+        "block": 190598,
+        "index": 96,
+        "instruction": "$w3 = LDW32 %stack.338, 0"
+      }
+    ],
+    "339": [
+      {
+        "block": 188191,
+        "index": 3,
+        "instruction": "STW32 killed $w1, %stack.339, 0"
+      },
+      {
+        "block": 188267,
+        "index": 79,
+        "instruction": "$w3 = LDW32 %stack.339, 0"
+      },
+      {
+        "block": 190546,
+        "index": 3,
+        "instruction": "STW32 killed $w8, %stack.339, 0"
+      },
+      {
+        "block": 190598,
+        "index": 99,
+        "instruction": "$w1 = LDW32 %stack.339, 0"
+      }
+    ],
+    "340": [
+      {
+        "block": 188195,
+        "index": 3,
+        "instruction": "STW32 killed $w1, %stack.340, 0"
+      },
+      {
+        "block": 188267,
+        "index": 83,
+        "instruction": "$w3 = LDW32 %stack.340, 0"
+      }
+    ],
+    "341": [
+      {
+        "block": 188199,
+        "index": 3,
+        "instruction": "STW32 killed $w1, %stack.341, 0"
+      },
+      {
+        "block": 188267,
+        "index": 87,
+        "instruction": "$w2 = LDW32 %stack.341, 0"
+      }
+    ],
+    "342": [
+      {
+        "block": 188203,
+        "index": 3,
+        "instruction": "STW32 killed $w2, %stack.342, 0"
+      },
+      {
+        "block": 188267,
+        "index": 90,
+        "instruction": "$w4 = LDW32 %stack.342, 0"
+      }
+    ],
+    "343": [
+      {
+        "block": 188207,
+        "index": 3,
+        "instruction": "STW32 killed $w4, %stack.343, 0"
+      },
+      {
+        "block": 188267,
+        "index": 94,
+        "instruction": "$w4 = LDW32 %stack.343, 0"
+      }
+    ],
+    "344": [
+      {
+        "block": 188211,
+        "index": 3,
+        "instruction": "STW32 killed $w3, %stack.344, 0"
+      },
+      {
+        "block": 188267,
+        "index": 97,
+        "instruction": "$w2 = LDW32 %stack.344, 0"
+      }
+    ],
+    "345": [
+      {
+        "block": 188265,
+        "index": 3,
+        "instruction": "STW32 killed $w3, %stack.345, 0"
+      },
+      {
+        "block": 188267,
+        "index": 100,
+        "instruction": "$w4 = LDW32 %stack.345, 0"
+      }
+    ]
+  },
+  "reaching_r5": [
+    {
+      "block": 188109,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 100677,
+          "index": 6,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 100714,
+          "index": 15,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 100749,
+          "index": 15,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 100782,
+          "index": 15,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 100813,
+          "index": 15,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 100843,
+          "index": 15,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 100871,
+          "index": 14,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 101035,
+          "index": 16,
+          "instruction": "$r5 = OR_rr killed $r5, killed $r4, debug-location !8856"
+        },
+        {
+          "block": 101044,
+          "index": 14,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 101051,
+          "index": 15,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 101058,
+          "index": 13,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 101066,
+          "index": 6,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 101074,
+          "index": 6,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 101081,
+          "index": 6,
+          "instruction": "$r5 = SRL_ri killed $r5, 3, debug-location !8856"
+        },
+        {
+          "block": 101086,
+          "index": 10,
+          "instruction": "$w5 = OR_rr_32 killed $w5, killed $w4, debug-location !8856"
+        },
+        {
+          "block": 101090,
+          "index": 10,
+          "instruction": "$w5 = OR_rr_32 killed $w5, killed $w4, debug-location !8856"
+        },
+        {
+          "block": 101093,
+          "index": 10,
+          "instruction": "$w5 = OR_rr_32 killed $w5, killed $w4, debug-location !8856"
+        }
+      ],
+      "visited": 812
+    },
+    {
+      "block": 188109,
+      "index": 10,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 1
+    },
+    {
+      "block": 188185,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 77
+    },
+    {
+      "block": 188185,
+      "index": 6,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 77
+    },
+    {
+      "block": 188189,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 81
+    },
+    {
+      "block": 188189,
+      "index": 6,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 81
+    },
+    {
+      "block": 188193,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 85
+    },
+    {
+      "block": 188193,
+      "index": 7,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 85
+    },
+    {
+      "block": 188197,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 89
+    },
+    {
+      "block": 188197,
+      "index": 6,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 89
+    },
+    {
+      "block": 188201,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 93
+    },
+    {
+      "block": 188201,
+      "index": 7,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 93
+    },
+    {
+      "block": 188205,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 97
+    },
+    {
+      "block": 188205,
+      "index": 7,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 97
+    },
+    {
+      "block": 188209,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 101
+    },
+    {
+      "block": 188209,
+      "index": 8,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 101
+    },
+    {
+      "block": 188213,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 105
+    },
+    {
+      "block": 188213,
+      "index": 7,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 105
+    },
+    {
+      "block": 188267,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 75,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 79,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 83,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 87,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 90,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 94,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 97,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 100,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 188267,
+      "index": 104,
+      "definitions": [
+        {
+          "block": 188109,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 190540,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 101
+    },
+    {
+      "block": 190540,
+      "index": 7,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 101
+    },
+    {
+      "block": 190544,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 105
+    },
+    {
+      "block": 190544,
+      "index": 6,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 105
+    },
+    {
+      "block": 190598,
+      "index": 0,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 190598,
+      "index": 96,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 190598,
+      "index": 99,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    },
+    {
+      "block": 190598,
+      "index": 103,
+      "definitions": [
+        {
+          "block": 190440,
+          "index": 6,
+          "instruction": "$r5 = SRA_ri killed $r5, 3"
+        }
+      ],
+      "visited": 159
+    }
+  ]
+}

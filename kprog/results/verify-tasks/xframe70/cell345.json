@@ -1,0 +1,92 @@
+{
+  "predicate_definitions": {
+    "definitions": [
+      {
+        "block": 188213,
+        "index": 4,
+        "instruction": "$w3 = MOV_ri_32 1"
+      },
+      {
+        "block": 188214,
+        "index": 3,
+        "instruction": "$w3 = MOV_ri_32 0"
+      }
+    ],
+    "visited": 53
+  },
+  "blocks": {
+    "188265": {
+      "lines": [
+        "    successors: %bb.188266(0x40000000), %bb.188267(0x40000000)",
+        "    liveins: $r5, $w3, $w9",
+        "  ",
+        "    STW32 killed $w3, %stack.345, 0",
+        "    $w1 = MOV_ri_32 1",
+        "    STW32 killed $w1, %stack.291, 0",
+        "    JEQ_ri $r5, 29, %bb.188267",
+        "  "
+      ],
+      "parents": [
+        188263,
+        188264
+      ],
+      "successors": [
+        188266,
+        188267
+      ]
+    },
+    "188213": {
+      "lines": [
+        "    successors: %bb.188214(0x40000000), %bb.188215(0x40000000)",
+        "    liveins: $r5, $w1, $w2, $w4, $w6, $w7, $w9",
+        "  ",
+        "    STW32 killed $w6, %stack.304, 0",
+        "    $w3 = MOV_ri_32 1",
+        "    JSLT_ri $r5, 26, %bb.188215",
+        "  "
+      ],
+      "parents": [
+        188211,
+        188212
+      ],
+      "successors": [
+        188214,
+        188215
+      ]
+    },
+    "188214": {
+      "lines": [
+        "    successors: %bb.188215(0x80000000)",
+        "    liveins: $r5, $w1, $w2, $w4, $w7, $w9",
+        "  ",
+        "    $w3 = MOV_ri_32 0",
+        "  "
+      ],
+      "parents": [
+        188213
+      ],
+      "successors": [
+        188215
+      ]
+    },
+    "188215": {
+      "lines": [
+        "    successors: %bb.188216(0x40000000), %bb.188217(0x40000000)",
+        "    liveins: $r5, $w1, $w2, $w3, $w4, $w7, $w9",
+        "  ",
+        "    $w6 = MOV_ri_32 1",
+        "    STW32 killed $w6, %stack.269, 0",
+        "    JEQ_ri $r5, 25, %bb.188217",
+        "  "
+      ],
+      "parents": [
+        188213,
+        188214
+      ],
+      "successors": [
+        188216,
+        188217
+      ]
+    }
+  }
+}
