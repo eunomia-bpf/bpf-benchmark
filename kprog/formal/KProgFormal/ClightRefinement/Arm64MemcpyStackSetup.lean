@@ -75,7 +75,7 @@ private def parts : Parts := by
     let body ← peel loop[0]! ``CC.Stmt.Ssequence
     let offset ← peel body[0]! ``CC.Stmt.Sloop
     let offsetParts ← peel offset[0]! ``CC.Stmt.Ssequence
-    let mathWrapper ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_15)) none) ``CC.Stmt.Ssequence
+    let mathWrapper ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_14)) none) ``CC.Stmt.Ssequence
     let mathLoop ← peel mathWrapper[0]! ``CC.Stmt.Sloop
     let math0 ← peel mathLoop[0]! ``CC.Stmt.Ssequence
     let math1 ← peel math0[1]! ``CC.Stmt.Ssequence
