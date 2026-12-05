@@ -1,0 +1,52 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "source_commit": "eeefa4b6429fe322b61983ad986e9c5dd23690dc",
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/arange53/results/arange53-000/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "terminal_B": 12437,
+    "processed": 16777217,
+    "stack": "424+0",
+    "instructions": [
+      "12433: (bf) r6 = r7                   ; R6=scalar(id=556480,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8)) R7=scalar(id=556480,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "12434: (67) r6 <<= 32                 ; R6=scalar(smin=smin32=0,smax=umax=0xf800000000,smax32=umax32=0,var_off=(0x0; 0xf800000000))",
+      "12435: (77) r6 >>= 32                 ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "12436: (bf) r4 = r6                   ; R4=scalar(id=556481,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8)) R6=scalar(id=556481,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "12437: (0f) r4 += r3"
+    ],
+    "summary": [
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 20787299 usec",
+      "stack depth 424+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 34 total_states 427466 peak_states 717951 mark_read 0",
+      ""
+    ],
+    "rounded_chain": 480,
+    "index_key": "eb48523601a3042b0d73e3c7fead88d45a3034c054dcd7d6e79eab02ed678cc5"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "source_commit": "eeefa4b6429fe322b61983ad986e9c5dd23690dc",
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/arange54/results/arange54-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "terminal_B": 12437,
+    "processed": 16777217,
+    "stack": "424+0",
+    "instructions": [
+      "12433: (bf) r6 = r7                   ; R6=scalar(id=556480,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8)) R7=scalar(id=556480,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "12434: (67) r6 <<= 32                 ; R6=scalar(smin=smin32=0,smax=umax=0xf800000000,smax32=umax32=0,var_off=(0x0; 0xf800000000))",
+      "12435: (77) r6 >>= 32                 ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "12436: (bf) r4 = r6                   ; R4=scalar(id=556481,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8)) R6=scalar(id=556481,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "12437: (0f) r4 += r3"
+    ],
+    "summary": [
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 20527269 usec",
+      "stack depth 424+0",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 34 total_states 427466 peak_states 717951 mark_read 0",
+      ""
+    ],
+    "rounded_chain": 480,
+    "index_key": "2f86c4dc89b70f7b969a0c38a272d04832d89018eaf81304888e4a5fe7a563f5"
+  }
+]
