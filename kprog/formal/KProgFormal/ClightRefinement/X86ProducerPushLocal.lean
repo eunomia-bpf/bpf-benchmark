@@ -9,7 +9,7 @@ open X86ProducerHeaderSource (producer)
 than constructing a second independent execution/result memory. -/
 theorem rsp_run {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} (rsp : X86ProducerPushRspPrefix.Result ready) :
-    InternalRun ge 13
+    InternalRun ge 14
       (.State handler .Sskip (X86ProducerPushReadReturn.following ready.entry.block (X86ProducerPushPrefix.bodyCont ready) ready.after)
         (allocation ready.after).1 (X86ProducerPushReadReturn.temps ready.entry.block (X86ProducerPushPrefix.bodyCont ready) ready.after (ready.values 3)) (allocation ready.after).2)
       (.State handler X86ProducerPushRspSource.stackLoop (X86ProducerPushMetadataPrefix.control ready)
@@ -67,14 +67,21 @@ theorem execute {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers
   have sp := rsp_run rsp
   have metaRun := metadata_run metadata
   obtain ⟨nc,cacheRun⟩ := cache_run cache
-  obtain ⟨after,returned,freed,rest⟩ := X86ProducerPushReturn.from_cache cache
+  obtain ⟨middle,reached,after,pointerStored,tagStored,returned,freed,rest⟩ :=
+    X86ProducerPushReturn.from_cache cache
+  have sameMiddle : middle = complete.middle :=
+    Option.some.inj (pointerStored.symm.trans complete.pointer_stored)
+  subst middle
+  have sameReached : reached = complete.reached :=
+    Option.some.inj (tagStored.symm.trans complete.tag_stored)
+  subst reached
   have same : after = complete.after := Option.some.inj (freed.symm.trans complete.freed)
   subst after
   have dispatched := ((called.trans width).trans selected).trans body
   have loaded := (dispatched.trans entered).trans read
   have updated := star_trans (loaded.trans sp).sound metaRun
   simpa only [CC.E0, CC.Eapp, List.append_nil] using
-    star_trans (star_trans updated cacheRun.sound) returned.sound
+    star_trans (star_trans updated cacheRun.sound) returned
 
 theorem silent {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
