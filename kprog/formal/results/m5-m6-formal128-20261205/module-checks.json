@@ -1,0 +1,31 @@
+{
+  "action": [
+    "Arm64MemsetStackAction"
+  ],
+  "pointer": [
+    "Arm64MemsetPointerRoute"
+  ],
+  "loss": [
+    "Arm64MemsetLossSetup"
+  ],
+  "store": [
+    "Arm64MemsetStoreRoute"
+  ],
+  "backedge": [
+    "Arm64MemsetStoreBackedge",
+    "Arm64MemsetStackBaseBackedge"
+  ],
+  "writeloop": [
+    "Arm64MemsetIterationEntry",
+    "Arm64MemsetWriteLoop"
+  ],
+  "transfer": [
+    "Arm64MemsetTagTransfer"
+  ],
+  "transferloop": [
+    "Arm64MemsetTagTransferLoop"
+  ],
+  "transferstore": [
+    "Arm64MemsetTagTransferStore"
+  ]
+}
