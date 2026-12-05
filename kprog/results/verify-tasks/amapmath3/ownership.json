@@ -1,0 +1,341 @@
+{
+  "task": "amapmath3",
+  "time_utc": "2026-12-05T06:38:03.562108+00:00",
+  "analysis_base": "eae418c934ad74f76a2cfa955e1b5e7b2679b134",
+  "source_commits": {
+    "vendor/repos/tetragon": "8ca052908600a83c4fad7429a3023a921bc15851",
+    "vendor/linux-framework": "7647a62dea39f0515785a55c1afd64ba8b1456bf"
+  },
+  "counts": {
+    "tetragon_named_cohort": {
+      "accepted_before": 0,
+      "refused_before": 15,
+      "accepted_after": 0,
+      "refused_after": 15
+    }
+  },
+  "generations": 0,
+  "loads": 0,
+  "index_lookups": 15,
+  "predecessor": "kprog/results/verify-tasks/amapmath2/evidence.json",
+  "groups": {
+    "post-5sOQk2": {
+      "entry": "generic_kprobe_process_filter",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "initializer": "0x3e0",
+      "size_load": "0x4ec",
+      "size_field": "[x29, #0x550]",
+      "absolute_map_value_offset": 25616,
+      "direct_memory_writes_between_initializer_and_load": [
+        "     3f8: f9002bfb     \tstr\tx27, [sp, #0x50]",
+        "     434: f9002ff8     \tstr\tx24, [sp, #0x58]",
+        "     448: f9002bff     \tstr\txzr, [sp, #0x50]",
+        "     488: f9002fff     \tstr\txzr, [sp, #0x58]"
+      ],
+      "calls_between_initializer_and_load": [
+        {
+          "pc": "0x3e4",
+          "callee": "bpf_get_current_task",
+          "argument_instructions": [
+            "     3d8: 52820008     \tmov\tw8, #0x1000             // =4096",
+            "     3dc: aa0003f7     \tmov\tx23, x0",
+            "     3e0: b90553a8     \tstr\tw8, [x29, #0x550]"
+          ]
+        },
+        {
+          "pc": "0x414",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     408: 14000014     \tb\t0x458 <generic_kprobe_process_filter+0x458>",
+            "     40c: 910143e0     \tadd\tx0, sp, #0x50",
+            "     410: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x464",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     458: 910163e0     \tadd\tx0, sp, #0x58",
+            "     45c: 52800101     \tmov\tw1, #0x8                // =8",
+            "     460: aa1503e2     \tmov\tx2, x21"
+          ]
+        },
+        {
+          "pc": "0x49c",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     490: 54ffff24     \tb.mi\t0x474 <generic_kprobe_process_filter+0x474>",
+            "     494: 910183e0     \tadd\tx0, sp, #0x60",
+            "     498: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x4cc",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     4c0: 1400001b     \tb\t0x52c <generic_kprobe_process_filter+0x52c>",
+            "     4c4: 910183e0     \tadd\tx0, sp, #0x60",
+            "     4c8: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        }
+      ],
+      "map": "process_call_heap",
+      "field": "exe.len",
+      "P_writers": [
+        "read_exe -> d_path_local stores MAX_BUF_LEN (4096) through &exe.len",
+        "prepend and path traversal update the same length during path construction"
+      ],
+      "intervening_call_effects": "bpf_get_current_task returns current; each bpf_probe_read_user has an 8-byte stack destination. Their direct destination ranges do not overlap exe.len.",
+      "external_writer": "A holder of a writable FD to this unfrozen per-CPU array can update its value through BPF_MAP_UPDATE_ELEM. The kernel update copies into each selected CPU slot, including a slot being read by P on another CPU.",
+      "history_kind": "Source-permitted interleaving; no runtime witness was executed.",
+      "history": [
+        "P initializes exe.len to 4096",
+        "An independently authorized map-FD writer updates the same CPU slot",
+        "P reloads exe.len from the same bytes"
+      ],
+      "conclusion": "The earlier store does not supply an unconditional 4096 bound at the later read. A compiler fact would need a proven ownership contract or memory dependence proof that covers external writers.",
+      "reentry": "Not required for this conclusion; no same-CPU nested execution claim is made.",
+      "map_shape": {
+        "name": "process_call_heap",
+        "map_type": 6,
+        "key_size": 4,
+        "value_size": 25632,
+        "max_entries": 1,
+        "map_flags": 0,
+        "value_offset": null
+      }
+    },
+    "post-Z9ztjU": {
+      "entry": "execve_send",
+      "P_sha256": "c7d91bff3a586253a9327b46b72269ae552a811967dee1088f58a4f2f8b8c1cf",
+      "initializer": "0xb0",
+      "size_load": "0x1bc",
+      "size_field": "[x20, #0x1840]",
+      "absolute_map_value_offset": 6208,
+      "direct_memory_writes_between_initializer_and_load": [
+        "      c8: f9000bfc     \tstr\tx28, [sp, #0x10]",
+        "     104: f9000ff8     \tstr\tx24, [sp, #0x18]",
+        "     118: f9000bff     \tstr\txzr, [sp, #0x10]",
+        "     158: f9000fff     \tstr\txzr, [sp, #0x18]"
+      ],
+      "calls_between_initializer_and_load": [
+        {
+          "pc": "0xb4",
+          "callee": "bpf_get_current_task",
+          "argument_instructions": [
+            "      a8: 52820008     \tmov\tw8, #0x1000             // =4096",
+            "      ac: aa0003f7     \tmov\tx23, x0",
+            "      b0: b9184288     \tstr\tw8, [x20, #0x1840]"
+          ]
+        },
+        {
+          "pc": "0xe4",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "      d8: 14000014     \tb\t0x128 <execve_send+0x128>",
+            "      dc: 910043e0     \tadd\tx0, sp, #0x10",
+            "      e0: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x134",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     128: 910063e0     \tadd\tx0, sp, #0x18",
+            "     12c: 52800101     \tmov\tw1, #0x8                // =8",
+            "     130: aa1603e2     \tmov\tx2, x22"
+          ]
+        },
+        {
+          "pc": "0x16c",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     160: 54ffff24     \tb.mi\t0x144 <execve_send+0x144>",
+            "     164: 910083e0     \tadd\tx0, sp, #0x20",
+            "     168: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x19c",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     190: 1400001b     \tb\t0x1fc <execve_send+0x1fc>",
+            "     194: 910083e0     \tadd\tx0, sp, #0x20",
+            "     198: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        }
+      ],
+      "map": "execve_msg_heap_map",
+      "field": "exe.len",
+      "P_writers": [
+        "read_exe -> d_path_local stores MAX_BUF_LEN (4096) through &exe.len",
+        "prepend and path traversal update the same length during path construction"
+      ],
+      "intervening_call_effects": "bpf_get_current_task returns current; each bpf_probe_read_user has an 8-byte stack destination. Their direct destination ranges do not overlap exe.len.",
+      "external_writer": "A holder of a writable FD to this unfrozen per-CPU array can update its value through BPF_MAP_UPDATE_ELEM. The kernel update copies into each selected CPU slot, including a slot being read by P on another CPU.",
+      "history_kind": "Source-permitted interleaving; no runtime witness was executed.",
+      "history": [
+        "P initializes exe.len to 4096",
+        "An independently authorized map-FD writer updates the same CPU slot",
+        "P reloads exe.len from the same bytes"
+      ],
+      "conclusion": "The earlier store does not supply an unconditional 4096 bound at the later read. A compiler fact would need a proven ownership contract or memory dependence proof that covers external writers.",
+      "reentry": "Not required for this conclusion; no same-CPU nested execution claim is made.",
+      "map_shape": {
+        "name": "execve_msg_heap_map",
+        "map_type": 6,
+        "key_size": 4,
+        "value_size": 6224,
+        "max_entries": 1,
+        "map_flags": 0,
+        "value_offset": null
+      }
+    }
+  },
+  "sources": [
+    {
+      "path": "vendor/repos/tetragon/bpf/process/generic_maps.h",
+      "lines": [
+        9,
+        14
+      ],
+      "file_sha256": "06f674e9c735aad7506f52712aef05ef276f2ac560362eab0eef4f4106ff4b54",
+      "excerpt": "struct {\n\t__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);\n\t__uint(max_entries, 1);\n\t__type(key, __u32);\n\t__type(value, struct msg_generic_kprobe);\n} process_call_heap SEC(\".maps\");"
+    },
+    {
+      "path": "vendor/repos/tetragon/bpf/lib/process.h",
+      "lines": [
+        267,
+        274
+      ],
+      "file_sha256": "14ae7891e2237b990c021188d5698c81634b8a26a0e68c634dedc5d211d6770a",
+      "excerpt": "struct heap_exe {\n\tchar buf[BINARY_PATH_MAX_LEN];\n\tchar end[STRING_POSTFIX_MAX_LENGTH];\n\t__u32 len;\n\t__u32 error;\n\t__u32 arg_len;\n\t__u32 arg_start;\n}; // All fields aligned so no 'packed' attribute."
+    },
+    {
+      "path": "vendor/repos/tetragon/bpf/lib/process.h",
+      "lines": [
+        355,
+        360
+      ],
+      "file_sha256": "14ae7891e2237b990c021188d5698c81634b8a26a0e68c634dedc5d211d6770a",
+      "excerpt": "struct {\n\t__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);\n\t__uint(max_entries, 1);\n\t__type(key, __u32);\n\t__type(value, struct msg_execve_event);\n} execve_msg_heap_map SEC(\".maps\");"
+    },
+    {
+      "path": "vendor/repos/tetragon/bpf/lib/process.h",
+      "lines": [
+        704,
+        724
+      ],
+      "file_sha256": "14ae7891e2237b990c021188d5698c81634b8a26a0e68c634dedc5d211d6770a",
+      "excerpt": "FUNC_INLINE __u32\nread_exe(struct task_struct *task, struct heap_exe *exe)\n{\n\tstruct file *file = BPF_CORE_READ(task, mm, exe_file);\n\tstruct path *path = __builtin_preserve_access_index(&file->f_path);\n\t__u64 offset = 0;\n\t__u64 revlen = STRING_POSTFIX_MAX_LENGTH - 1;\n\n\t// we need to walk the complete 4096 len dentry in order to have an accurate\n\t// matching on the prefix operators, even if we only keep a subset of that\n\tchar *buffer;\n\n\tbuffer = d_path_local(path, (int *)&exe->len, (int *)&exe->error);\n\tif (!buffer)\n\t\treturn 0;\n\n\tif (exe->len > STRING_POSTFIX_MAX_LENGTH - 1)\n\t\toffset = exe->len - (STRING_POSTFIX_MAX_LENGTH - 1);\n\telse\n\t\trevlen = exe->len;\n\t// buffer used by d_path_local can contain up to MAX_BUF_LEN i.e. 4096 we"
+    },
+    {
+      "path": "vendor/repos/tetragon/bpf/lib/bpf_d_path.h",
+      "lines": [
+        337,
+        351
+      ],
+      "file_sha256": "88d0b013bd3a077866d0270d2449cad614dd6e7bba3df7210959b47827c35e75",
+      "excerpt": "d_path_local(const struct path *path, int *buflen, int *error)\n{\n\tint zero = 0;\n\tchar *buffer = 0;\n\n\tbuffer = map_lookup_elem(&buffer_heap_map, &zero);\n\tif (!buffer)\n\t\treturn 0;\n\n\t*buflen = MAX_BUF_LEN;\n\tbuffer = __d_path_local(path, buffer, buflen, error);\n\tif (*buflen > 0)\n\t\t*buflen = MAX_BUF_LEN - *buflen;\n\n\treturn buffer;"
+    },
+    {
+      "path": "vendor/repos/tetragon/bpf/process/bpf_execve_event.c",
+      "lines": [
+        358,
+        373
+      ],
+      "file_sha256": "29bd471732b457186f926303edf8db3a4daf4cd4eb8787f06de97d89fbd6efe6",
+      "excerpt": "\t__u32 pid;\n#if defined(__NS_CHANGES_FILTER) || defined(__CAP_CHANGES_FILTER)\n\tbool init_curr = 0;\n#endif\n\n\tevent = map_lookup_elem(&execve_msg_heap_map, &zero);\n\tif (!event)\n\t\treturn 0;\n\n#ifdef __LARGE_BPF_PROG\n\t// Reading the absolute path of the process exe for matchBinaries.\n\t// Historically we used the filename, a potentially relative path (maybe to\n\t// a symlink) coming from the execve tracepoint. For kernels not supporting\n\t// large BPF prog, we still use the filename.\n\tread_exe((struct task_struct *)get_current_task(), &event->exe);\n#endif"
+    },
+    {
+      "path": "vendor/repos/tetragon/bpf/process/bpf_process_event.h",
+      "lines": [
+        398,
+        406
+      ],
+      "file_sha256": "71400c6a6f9e210744c97c009c3b8cbdadac23b7b307a8978c8e2e2f821c82cf",
+      "excerpt": "\t/* Populate bin from the task's exe path so matchBinaries selectors\n\t * can filter events for processes that are missing from execve_map\n\t * (e.g. processes started before Tetragon). Without this, bin->path\n\t * is empty and NotIn selectors incorrectly pass.\n\t */\n\tbinary_reset(&curr->bin);\n\tread_exe(task, &msg->exe);\n\tcopy_exe_to_bin(&msg->exe, &curr->bin);\n\treturn curr;"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/arraymap.c",
+      "lines": [
+        253,
+        263
+      ],
+      "file_sha256": "5db997dc9c39b80d6f84ec6879048f00c54eb1f3f4faa83131d6abecc890d517",
+      "excerpt": "static void *percpu_array_map_lookup_elem(struct bpf_map *map, void *key)\n{\n\tstruct bpf_array *array = container_of(map, struct bpf_array, map);\n\tu32 index = *(u32 *)key;\n\n\tif (unlikely(index >= array->map.max_entries))\n\t\treturn NULL;\n\n\treturn this_cpu_ptr(array->pptrs[index & array->index_mask]);\n}\n"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/arraymap.c",
+      "lines": [
+        402,
+        449
+      ],
+      "file_sha256": "5db997dc9c39b80d6f84ec6879048f00c54eb1f3f4faa83131d6abecc890d517",
+      "excerpt": "int bpf_percpu_array_update(struct bpf_map *map, void *key, void *value,\n\t\t\t    u64 map_flags)\n{\n\tstruct bpf_array *array = container_of(map, struct bpf_array, map);\n\tu32 index = *(u32 *)key;\n\tvoid __percpu *pptr;\n\tvoid *ptr, *val;\n\tu32 size;\n\tint cpu;\n\n\tif (unlikely((map_flags & BPF_F_LOCK) || (u32)map_flags > BPF_F_ALL_CPUS))\n\t\t/* unknown flags */\n\t\treturn -EINVAL;\n\n\tif (unlikely(index >= array->map.max_entries))\n\t\t/* all elements were pre-allocated, cannot insert a new one */\n\t\treturn -E2BIG;\n\n\tif (unlikely(map_flags == BPF_NOEXIST))\n\t\t/* all elements already exist */\n\t\treturn -EEXIST;\n\n\t/* the user space will provide round_up(value_size, 8) bytes that\n\t * will be copied into per-cpu area. bpf programs can only access\n\t * value_size of it. During lookup the same extra bytes will be\n\t * returned or zeros which were zero-filled by percpu_alloc,\n\t * so no kernel data leaks possible\n\t */\n\tsize = array->elem_size;\n\trcu_read_lock();\n\tpptr = array->pptrs[index & array->index_mask];\n\tif (map_flags & BPF_F_CPU) {\n\t\tcpu = map_flags >> 32;\n\t\tptr = per_cpu_ptr(pptr, cpu);\n\t\tcopy_map_value(map, ptr, value);\n\t\tbpf_obj_free_fields(array->map.record, ptr);\n\t\tgoto unlock;\n\t}\n\tfor_each_possible_cpu(cpu) {\n\t\tptr = per_cpu_ptr(pptr, cpu);\n\t\tval = (map_flags & BPF_F_ALL_CPUS) ? value : value + size * cpu;\n\t\tcopy_map_value(map, ptr, val);\n\t\tbpf_obj_free_fields(array->map.record, ptr);\n\t}\nunlock:\n\trcu_read_unlock();\n\treturn 0;\n}"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "lines": [
+        990,
+        1001
+      ],
+      "file_sha256": "df4d48544144fe49d94cb42067fda80ddd3fc90916a2ee4eadf64d68a5b574cf",
+      "excerpt": "static fmode_t map_get_sys_perms(struct bpf_map *map, struct fd f)\n{\n\tfmode_t mode = fd_file(f)->f_mode;\n\n\t/* Our file permissions may have been overridden by global\n\t * map permissions facing syscall side.\n\t */\n\tif (READ_ONCE(map->frozen))\n\t\tmode &= ~FMODE_CAN_WRITE;\n\treturn mode;\n}\n"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "lines": [
+        1774,
+        1798
+      ],
+      "file_sha256": "df4d48544144fe49d94cb42067fda80ddd3fc90916a2ee4eadf64d68a5b574cf",
+      "excerpt": "static int map_update_elem(union bpf_attr *attr, bpfptr_t uattr)\n{\n\tbpfptr_t ukey = make_bpfptr(attr->key, uattr.is_kernel);\n\tbpfptr_t uvalue = make_bpfptr(attr->value, uattr.is_kernel);\n\tstruct bpf_map *map;\n\tvoid *key, *value;\n\tu32 value_size;\n\tint err;\n\n\tif (CHECK_ATTR(BPF_MAP_UPDATE_ELEM))\n\t\treturn -EINVAL;\n\n\tCLASS(fd, f)(attr->map_fd);\n\tmap = __bpf_map_get(f);\n\tif (IS_ERR(map))\n\t\treturn PTR_ERR(map);\n\tbpf_map_write_active_inc(map);\n\tif (!(map_get_sys_perms(map, f) & FMODE_CAN_WRITE)) {\n\t\terr = -EPERM;\n\t\tgoto err_put;\n\t}\n\n\terr = bpf_map_check_op_flags(map, attr->flags, ~0);\n\tif (err)\n\t\tgoto err_put;"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "lines": [
+        270,
+        278
+      ],
+      "file_sha256": "df4d48544144fe49d94cb42067fda80ddd3fc90916a2ee4eadf64d68a5b574cf",
+      "excerpt": "\n\tbpf_disable_instrumentation();\n\tif (map->map_type == BPF_MAP_TYPE_PERCPU_HASH ||\n\t    map->map_type == BPF_MAP_TYPE_LRU_PERCPU_HASH) {\n\t\terr = bpf_percpu_hash_update(map, key, value, flags);\n\t} else if (map->map_type == BPF_MAP_TYPE_PERCPU_ARRAY) {\n\t\terr = bpf_percpu_array_update(map, key, value, flags);\n\t} else if (map->map_type == BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE) {\n\t\terr = bpf_percpu_cgroup_storage_update(map, key, value,"
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/bpf.h",
+      "lines": [
+        555,
+        558
+      ],
+      "file_sha256": "e18bbc955edb03db8fff8ef11a1e98ff249d7c0f43901f42dc5234cbf4365478",
+      "excerpt": "static inline void copy_map_value(struct bpf_map *map, void *dst, void *src)\n{\n\tbpf_obj_memcpy(map->record, dst, src, map->value_size, false);\n}"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/trace/bpf_trace.c",
+      "lines": [
+        173,
+        187
+      ],
+      "file_sha256": "c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9",
+      "excerpt": "bpf_probe_read_user_common(void *dst, u32 size, const void __user *unsafe_ptr)\n{\n\tint ret;\n\n\tret = copy_from_user_nofault(dst, unsafe_ptr, size);\n\tif (unlikely(ret < 0))\n\t\tmemset(dst, 0, size);\n\treturn ret;\n}\n\nBPF_CALL_3(bpf_probe_read_user, void *, dst, u32, size,\n\t   const void __user *, unsafe_ptr)\n{\n\treturn bpf_probe_read_user_common(dst, size, unsafe_ptr);\n}"
+    },
+    {
+      "path": "vendor/linux-framework/kernel/trace/bpf_trace.c",
+      "lines": [
+        755,
+        759
+      ],
+      "file_sha256": "c7d863136047a05744316d41020fc0c00843ae96e2d44031b00c792a7b8ba2c9",
+      "excerpt": "BPF_CALL_0(bpf_get_current_task)\n{\n\treturn (long) current;\n}\n"
+    },
+    {
+      "path": "kprog/verify/verify_guest.py",
+      "lines": [
+        29,
+        43
+      ],
+      "file_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "excerpt": "\ndef create(m, name, globals_=None, inner_shapes=None):\n    inner = 0\n    if m['map_type'] in (12, 13):\n        inner = create(inner_shapes[name], 'inner')\n    attr = u32s(m['map_type'], m['key_size'], m['value_size'], m['max_entries'], m['map_flags'], inner, 0) + name.encode()[:15].ljust(16, b'\\0')\n    fd = bpf(0, attr)\n    if inner: os.close(inner)\n    # recorded constants: the symbol's global written at its value offset; maps with BPF_F_RDONLY_PROG are frozen as the application's were\n    off, hexval = m.get('value_offset'), (globals_ or {}).get(name)\n    if m['map_type'] == 2 and off is not None and hexval is not None:\n        value = bytearray(m['value_size']); raw = bytes.fromhex(hexval); value[off:off + len(raw)] = raw\n        key, val = c.create_string_buffer(4), c.create_string_buffer(bytes(value), len(value))\n        bpf(2, u32s(fd, 0) + c.addressof(key).to_bytes(8, 'little') + c.addressof(val).to_bytes(8, 'little') + (0).to_bytes(8, 'little'))\n    if m['map_type'] == 2 and m['map_flags'] & 0x80: bpf(22, u32s(fd))"
+    }
+  ]
+}
