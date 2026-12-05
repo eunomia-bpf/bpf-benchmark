@@ -1,0 +1,72 @@
+{
+  "request": "post-BZEDvA",
+  "candidate": "26cf83dd0758f61202e4756642ea159eb3878826",
+  "map_symbol": "__kprog_scalar_spills",
+  "scalar_offset": 3768,
+  "spill_slot": 483,
+  "component": 198638,
+  "split_storage": 1116,
+  "records": [
+    {
+      "log_line": 12224,
+      "records": [
+        "535215: (05) goto pc+1",
+        "535217: (18) r1 = 0xffff0000c2768130          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=11344)",
+        "535219: (7b) *(u64 *)(r1 +3768) = r8          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=11344) R8=176",
+        "535220: (18) r1 = 0xffff0000c1ca0530          ; R1=map_value(map=kprog_unspec,ks=4,vs=8)"
+      ]
+    },
+    {
+      "log_line": 17515,
+      "records": [
+        "555445: (79) r7 = *(u64 *)(r10 -208)          ; R7=-112 R10=fp0 fp-208=-112",
+        "555446: (18) r8 = 0xffff0000c2768130          ; R8=map_value(map=.bss.kprog_stac,ks=4,vs=11344)",
+        "555448: (79) r8 = *(u64 *)(r8 +3768)          ; R8=scalar()",
+        "555449: (16) if w1 == 0x0 goto pc-12344       ; R1=0"
+      ]
+    }
+  ],
+  "source_stack_offset": -112,
+  "arena_bias": 288,
+  "exact_arena_offset": 176,
+  "candidate_target": {
+    "slot": 483,
+    "component": 198638,
+    "scalar": true,
+    "context_tag": true,
+    "sp_alignment": false,
+    "width": 8,
+    "storage": 1116,
+    "stores": 1,
+    "reads": 2,
+    "first": 81089,
+    "last": 97465,
+    "evidence": [
+      {
+        "block": 3192,
+        "line": 81089,
+        "slot": 483,
+        "instruction": "STD killed $r8, %stack.483, 0"
+      }
+    ]
+  },
+  "diagnostic_frame": {
+    "request": "post-BZEDvA",
+    "retained_tag_components": 27,
+    "scalar_components": 1373,
+    "rewritten_accesses": 180630,
+    "scratch_saves": 3194,
+    "reused": 211,
+    "B": "/workspaces/kprog-raw/atetframe48/BZEDvA.map-ext.bpf.o",
+    "exit_status": 0,
+    "frame_bytes": 472,
+    "instructions": 558025,
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted"
+  },
+  "diagnostic_store": "    STD killed $r8, %stack.461, 0",
+  "external_stage_sha256": {
+    "prepare_ext.py": "52dab734685a3193ab0eff98bdd0a869a6cc488c191d876366798d46fb879576",
+    "provenance.py": "7147c2873dd8f85acfae550b9dc66c1f06f2092330920c7ee351be63812d61be",
+    "map_ext.py": "1f06c706cb04caf231c6c4ffb125c87d664524efdecfd8a7a1c371e077b4268b"
+  }
+}
