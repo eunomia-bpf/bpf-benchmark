@@ -179,20 +179,26 @@ set_option hygiene false in
 private theorem materialize_scalar (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
     (m : CC.Mem) (k : CC.Cont) (value : BitVec 64)
     (valueRead : le.get Arm64Program.___a64_read_value = some (.Vlong value))
-    (tagRead : le.get Arm64Program.___a64_read_tag = some (.Vint 0)) :
-    InternalRun world 16 (.State handler materialize (readCont k) e le m)
+    (tagRead : le.get Arm64Program.___a64_read_tag = some (.Vint 0))
+    (reg : BitVec 64) (regRead : le.get Arm64Program._reg = some (.Vlong reg))
+    (regNot : reg ≠ BitVec.allOnes 64) :
+    InternalRun world 17 (.State handler materialize (readCont k) e le m)
       (.State handler .Sskip k e (finishTemps le value) m) := by
+  have reg_cmp : CC.Integers.Int64.cmpu .Ceq reg
+      (CC.Integers.Int64.repr (CC.Integers.Int.signed (-BitVec.ofInt 32 1))) = false := by
+    change decide (reg = BitVec.allOnes 64) = false
+    simp only [regNot, decide_false]
   run_tac do
-    for _ in [:16] do
+    for _ in [:17] do
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
       Lean.Elab.Tactic.evalTactic (← `(tactic| simp +decide only [CC.doStep, materialize,
         readCont, readBody, finishTemps, Arm64Program.s_kprog_arm64_program_modified_5,
-        CC.PTree.gss, CC.PTree.gso, valueRead, tagRead, CC.doEvalExpr, CC.typeof,
+        CC.PTree.gss, CC.PTree.gso, valueRead, tagRead, regRead, regNot, reg_cmp, CC.doEvalExpr, CC.typeof,
         CC.typeconv, CC.removeAttributes, CC.tattr, CC.Cop.semBinaryOperation,
         CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
-        CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+        CC.Cop.binarithType, CC.Cop.semUnaryOperation, CC.Cop.semNeg, CC.Cop.classifyNeg, CC.Val.neg, CC.Integers.Int.neg, CC.Integers.MI.neg, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
         CC.Cop.castIntLong, CC.Cop.boolVal, CC.Cop.classifyBool, CC.Val.ofBool,
         CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
         CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.zero, CC.Integers.Int.one,
@@ -220,7 +226,7 @@ theorem scalar_bound (world : CC.CGenv) (layout : GprLayout world) (i : Fin 31) 
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong value))
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 0))
  :
-    InternalRun world 69 (.State handler readLoop k e le m)
+    InternalRun world 70 (.State handler readLoop k e le m)
       (.State handler .Sskip k e
         (finishTemps (prefixTemps le (.Vptr b ofs) (.Vptr cb co) (.Vptr vb vo)
           (.Vptr tb to) (.Vptr kb ko) (.Vlong value) (BitVec.ofNat 64 i.val) 0) value) m) := by
@@ -233,6 +239,8 @@ theorem scalar_bound (world : CC.CGenv) (layout : GprLayout world) (i : Fin 31) 
         (.Vlong value) (BitVec.ofNat 64 i.val) 0).get Arm64Program.___a64_read_tag = some (.Vint 0) := by
     simp +decide [prefixTemps, CC.PTree.gso]
   have finished := materialize_scalar world e _ m k value observed.1 observed.2
+    (BitVec.ofNat 64 i.val) (by simp +decide [prefixTemps, CC.PTree.gso, regRead])
+    (by intro h; have eq := congrArg BitVec.toNat h; simp [BitVec.toNat_ofNat] at eq; omega)
   exact (internalRun_of_steps prefixRun.2 prefixRun.1).trans finished
 
 end KProgFormal.ClightRefinement.Arm64Modified.Read
