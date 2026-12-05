@@ -1,0 +1,7 @@
+# Result
+
+Named step completed: implementation, generation, executable comparison, one claimed load per changed B and instruction evidence. Tracee generated 3/3 -> 3/3; accepted 0/3 -> 0/3. Candidate 7d229ae342351470d4ff3fac2ab6ac34c1339e68 (+3/-2 production lines, +2 opening records, zero tests) was saved, with no production landing.
+
+Exact next step: start a fresh task worktree at master and retain generation repair 590469645a. Recover the candidate as needed from /workspaces/kprog-raw/agenerr3/drop.log. Inspect the outer native pathname loop containing 0xd08 for post-BYpc61/post-JKA8lH and the loop containing 0x49a8 for post-xKDiTz; reduce carried exit state while preserving operations. Start from candidate-evidence.json and verdicts.tsv here, /workspaces/kprog-raw/agenerr2/native-loops.json, kprog/verifier_shaping.py:arm64_counted_region_plan and append_bounded_copy, and kprog/formal/c/VerifierLoopShaping.h:arm64_sim_bpf_copy_scalar8. The separate copy-function boundary leaves processing-limit refusals at B5204/B5204/B23507 with stack figures 432+0/432+0/448+0. Generate these still-refused requests, compare with the latest retained B, and claim/load/add each changed B once; land on a named acceptance gain.
+
+Blocker: zero named acceptance gains. Background jobs: none. All claims have final indexed verdicts; raw data and both generation-attempt records remain on the PVC. Other applications need no task-local rerun.
