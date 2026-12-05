@@ -1,0 +1,13 @@
+{
+  "source_commit": "79d96ac6c2bd00a9781461aa696f4e05e9d7219e",
+  "verify_commit": "79d96ac6c2bd00a9781461aa696f4e05e9d7219e",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "B": "/workspaces/kprog-raw/agenerr48/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/agenerr48/results/agenerr48-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "refusal_index": 5186,
+  "processed": 16777217,
+  "frame": 496,
+  "instruction_window": "\n/workspaces/kprog-raw/agenerr48/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o:\tfile format elf64-bpf\n\nDisassembly of section kprobe/trusted:\n\n000000000000a200 <LBB_END0_1133>:\n    5184:\tb7 07 00 00 00 00 00 00\tr7 = 0x0\n    5185:\t15 03 01 00 00 00 00 00\tif r3 == 0x0 goto +0x1 <LBB_END0_1135>\n\n000000000000a210 <LBB_END0_1134>:\n    5186:\t71 37 01 00 00 00 00 00\tr7 = *(u8 *)(r3 + 0x1)\n\n000000000000a218 <LBB_END0_1135>:\n    5187:\t54 07 00 00 ff 00 00 00\tw7 &= 0xff\n    5188:\t1e 57 01 00 00 00 00 00\tif w7 == w5 goto +0x1 <LBB_END0_1136>\n",
+  "diagnostic_only": "One separate level-6 state capture is running; indexed verdict remains unchanged."
+}
