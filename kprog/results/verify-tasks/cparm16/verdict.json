@@ -1,0 +1,46 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6",
+  "source_commit": "9e6c79b5bd2341c9847155cd1a59beaa01f6dc1f",
+  "previous": {
+    "B": "/workspaces/kprog-raw/cparm13/word-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/trusted_arm64.bpf.o",
+    "verdict": "refused",
+    "task": "cparm13"
+  },
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "sections": [
+    {
+      "section": ".text",
+      "frame": 0,
+      "instructions": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "frame": 344,
+      "instructions": 19208
+    }
+  ],
+  "rounded_chain": 352,
+  "verdict": "accepted",
+  "log": "/workspaces/kprog-raw/cparm15/results/cparm15-001/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6.log.gz",
+  "guest_result": {
+    "key": "arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6",
+    "app": "tracee",
+    "entry": "trace_ret_do_mmap",
+    "rc": 0,
+    "status": "accepted"
+  },
+  "landed_commit": "cebb0ac36a95b7da78469f2dd936cc916aeb872e",
+  "verification_tool_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "processed_instructions": 3205410,
+  "stack_bytes": 344,
+  "index_key": "664ef9a017afbf0b779968c36e04fcd72f60fdc96c1cef212dc3378113190390",
+  "actual_loads": 1,
+  "tracee_named_before": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "tracee_named_after": {
+    "accepted": 1,
+    "refused": 0
+  }
+}
