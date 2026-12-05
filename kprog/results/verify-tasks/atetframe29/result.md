@@ -1,0 +1,11 @@
+# Exact continuation
+
+No production commit landed. Tetragon named cohort remains 0/16. Retained frames: post-BZEDvA 680 B / rounded 704 B; post-JJoagQ 680 B / rounded 704 B. New candidate measurements are pending. No loads or claims were issued.
+
+Measurement wrapper PID 48541; Python PID 48544. Expected output and estimated completion: /workspaces/kprog-raw/atetframe29/measure/measurements.json, about 2026-12-05 18:00 UTC. Check measure.rc and measure.log first. No session wait is required. The live worktree is /var/tmp/kprog-worktrees/kprog-atetframe29; candidate-full.patch restores it on base 87bb8de7b7 if it is removed. Source MIR remains /workspaces/kprog-raw/atetframe26/mir/{BZEDvA,JJoagQ}.mir.gz. Compiler products are under /var/tmp/kprog-tmp/atetframe29.
+
+Exact next step: read measurements.json and compare each completed object with /workspaces/kprog-raw/atetframe28/measure-bytes/{BZEDvA,JJoagQ}.bpf.o using coordinator/tools/bsame.py. Record each comparison. Keep only changes that lower a representative frame. If no frame falls, record the measurements and byte-store instruction evidence and drop the worktree. Do not issue a load for a rounded chain over 512 B.
+
+If the experiment lowers a frame, integrate recompute_frame_bytes into recompute_frame_values before the existing analysis, so frame_allocation invokes it. measure.py presently invokes the prepass explicitly; avoid invoking it twice. Regenerate through this task worktree's kprog/verify/gen.py, compare with the latest retained B, and claim/load each changed B whose rounded chain fits 512 once. Guest loads run outside the generation memory limit. Add freeze-open evidence before a production commit, name the design semantics-preservation sentence, and land with wt.sh land only on named gains; then process the remaining fourteen requests.
+
+Review the experimental prepass and preserve the upper-byte and volatile-access checks before landing. Its counts.partial_writes field is currently a placeholder zero; do not report that field as a measured store count. Actual store counts are in partial-store-evidence.json. Seven focused cases passed; candidate-full.patch includes both the restored 183-line experiment and the new 137-line experiment.

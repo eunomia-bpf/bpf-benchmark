@@ -1,0 +1,466 @@
+[
+  {
+    "request": "BZEDvA",
+    "counts": {
+      "461:full-store": 122,
+      "459:full-store": 114,
+      "459:read": 164,
+      "460:full-store": 73,
+      "460:read": 111,
+      "461:read": 176,
+      "460:partial-store": 2038,
+      "459:partial-store": 3486,
+      "461:partial-store": 2957
+    },
+    "evidence": [
+      {
+        "block": 0,
+        "line": 4,
+        "slot": 461,
+        "kind": "full-store",
+        "instruction": "STD $r1, %stack.461, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 0,
+        "line": 11,
+        "slot": 459,
+        "kind": "full-store",
+        "instruction": "STD killed $r1, %stack.459, 0, debug-location !385172",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 0,
+        "line": 102,
+        "slot": 459,
+        "kind": "read",
+        "instruction": "$r1 = LDD %stack.459, 0, debug-location !385220",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 3,
+        "line": 8,
+        "slot": 459,
+        "kind": "full-store",
+        "instruction": "STD $r0, %stack.459, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 3,
+        "line": 12,
+        "slot": 460,
+        "kind": "full-store",
+        "instruction": "STD killed $r3, %stack.460, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 3,
+        "line": 14,
+        "slot": 460,
+        "kind": "read",
+        "instruction": "$r3 = LDD %stack.460, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 6,
+        "line": 14,
+        "slot": 459,
+        "kind": "read",
+        "instruction": "$r4 = LDD %stack.459, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 29,
+        "line": 7,
+        "slot": 461,
+        "kind": "read",
+        "instruction": "$r6 = LDD %stack.461, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 35,
+        "line": 6,
+        "slot": 460,
+        "kind": "read",
+        "instruction": "$r3 = LDD %stack.460, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 484,
+        "line": 11,
+        "slot": 461,
+        "kind": "read",
+        "instruction": "$r6 = LDD %stack.461, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 503,
+        "line": 18,
+        "slot": 460,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w3, %stack.460, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 503,
+        "line": 22,
+        "slot": 459,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w3, %stack.459, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 504,
+        "line": 16,
+        "slot": 460,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w1, %stack.460, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 504,
+        "line": 20,
+        "slot": 459,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w1, %stack.459, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 880,
+        "line": 377,
+        "slot": 461,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w1, %stack.461, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 896,
+        "line": 20,
+        "slot": 461,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w3, %stack.461, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 2498,
+        "line": 20,
+        "slot": 460,
+        "kind": "full-store",
+        "instruction": "STD $r9, %stack.460, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 4154,
+        "line": 7,
+        "slot": 461,
+        "kind": "full-store",
+        "instruction": "STD killed $r1, %stack.461, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      }
+    ]
+  },
+  {
+    "request": "JJoagQ",
+    "counts": {
+      "455:full-store": 131,
+      "454:full-store": 120,
+      "456:full-store": 2,
+      "454:read": 146,
+      "456:read": 209,
+      "455:read": 156,
+      "456:partial-store": 898,
+      "454:partial-store": 3909,
+      "455:partial-store": 2996
+    },
+    "evidence": [
+      {
+        "block": 0,
+        "line": 4,
+        "slot": 455,
+        "kind": "full-store",
+        "instruction": "STD $r1, %stack.455, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 0,
+        "line": 11,
+        "slot": 454,
+        "kind": "full-store",
+        "instruction": "STD killed $r1, %stack.454, 0, debug-location !381474",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 0,
+        "line": 43,
+        "slot": 456,
+        "kind": "full-store",
+        "instruction": "STD killed $r2, %stack.456, 0, debug-location !381496",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 0,
+        "line": 102,
+        "slot": 454,
+        "kind": "read",
+        "instruction": "$r1 = LDD %stack.454, 0, debug-location !381522",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 3,
+        "line": 8,
+        "slot": 454,
+        "kind": "full-store",
+        "instruction": "STD $r0, %stack.454, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 6,
+        "line": 15,
+        "slot": 454,
+        "kind": "read",
+        "instruction": "$r2 = LDD %stack.454, 0, debug-location !381596",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 13,
+        "line": 26,
+        "slot": 456,
+        "kind": "read",
+        "instruction": "$r7 = LDD %stack.456, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 17,
+        "line": 5,
+        "slot": 455,
+        "kind": "read",
+        "instruction": "$r6 = LDD %stack.455, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 18,
+        "line": 9,
+        "slot": 455,
+        "kind": "read",
+        "instruction": "$r6 = LDD %stack.455, 0",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 29,
+        "line": 5,
+        "slot": 456,
+        "kind": "read",
+        "instruction": "$r2 = LDD %stack.456, 0, debug-location !381747",
+        "written_bytes": null,
+        "untouched_bytes": null
+      },
+      {
+        "block": 461,
+        "line": 25,
+        "slot": 456,
+        "kind": "full-store",
+        "instruction": "STD $r2, %stack.456, 0",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      },
+      {
+        "block": 488,
+        "line": 18,
+        "slot": 456,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w3, %stack.456, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 488,
+        "line": 22,
+        "slot": 454,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w3, %stack.454, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 489,
+        "line": 16,
+        "slot": 456,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w1, %stack.456, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 489,
+        "line": 20,
+        "slot": 454,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w1, %stack.454, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 865,
+        "line": 381,
+        "slot": 455,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w1, %stack.455, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 881,
+        "line": 24,
+        "slot": 455,
+        "kind": "partial-store",
+        "instruction": "STW32 killed $w3, %stack.455, 0",
+        "written_bytes": [
+          0,
+          4
+        ],
+        "untouched_bytes": [
+          4,
+          8
+        ]
+      },
+      {
+        "block": 4208,
+        "line": 19,
+        "slot": 455,
+        "kind": "full-store",
+        "instruction": "STD killed $r4, %stack.455, 0, debug-location !383958",
+        "written_bytes": [
+          0,
+          8
+        ],
+        "untouched_bytes": null
+      }
+    ]
+  }
+]
