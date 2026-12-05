@@ -1,0 +1,51 @@
+
+/workspaces/kprog-raw/achain8/candidate/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/trusted_arm64.proof.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000029e0 <trace_security_kernel_post_read_file+0x29e0>:
+    29e0:	1400000a 	b	2a08 <trace_security_kernel_post_read_file+0x2a08>
+    29e4:	382f691f 	strb	wzr, [x8, x15]
+    29e8:	710009bf 	cmp	w13, #0x2
+    29ec:	5400014b 	b.lt	2a14 <trace_security_kernel_post_read_file+0x2a14>  // b.tstop
+    29f0:	510006c8 	sub	w8, w22, #0x1
+    29f4:	528005ef 	mov	w15, #0x2f                  	// #47
+    29f8:	4b0d02d6 	sub	w22, w22, w13
+    29fc:	9240390c 	and	x12, x8, #0x7fff
+    2a00:	f9400fe8 	ldr	x8, [sp, #24]
+    2a04:	382c690f 	strb	w15, [x8, x12]
+    2a08:	b6f8012a 	tbz	x10, #63, 2a2c <trace_security_kernel_post_read_file+0x2a2c>
+    2a0c:	f9400148 	ldr	x8, [x10]
+    2a10:	14000008 	b	2a30 <trace_security_kernel_post_read_file+0x2a30>
+    2a14:	aa1803ec 	mov	x12, x24
+    2a18:	f9400fe0 	ldr	x0, [sp, #24]
+    2a1c:	aa1b03f5 	mov	x21, x27
+    2a20:	aa1d03fc 	mov	x28, x29
+    2a24:	aa1303fd 	mov	x29, x19
+    2a28:	17fff8ca 	b	d50 <trace_security_kernel_post_read_file+0xd50>
+    2a2c:	aa1f03e8 	mov	x8, xzr
+    2a30:	910061ca 	add	x10, x14, #0x18
+    2a34:	b6f8006a 	tbz	x10, #63, 2a40 <trace_security_kernel_post_read_file+0x2a40>
+    2a38:	f940014c 	ldr	x12, [x10]
+    2a3c:	14000002 	b	2a44 <trace_security_kernel_post_read_file+0x2a44>
+    2a40:	aa1f03ec 	mov	x12, xzr
+    2a44:	eb0801df 	cmp	x14, x8
+    2a48:	54000100 	b.eq	2a68 <trace_security_kernel_post_read_file+0x2a68>  // b.none
+    2a4c:	eb0c01df 	cmp	x14, x12
+    2a50:	540000c0 	b.eq	2a68 <trace_security_kernel_post_read_file+0x2a68>  // b.none
+    2a54:	910081c9 	add	x9, x14, #0x20
+    2a58:	b6f80189 	tbz	x9, #63, 2a88 <trace_security_kernel_post_read_file+0x2a88>
+    2a5c:	f9400128 	ldr	x8, [x9]
+    2a60:	f9400529 	ldr	x9, [x9, #8]
+    2a64:	1400000b 	b	2a90 <trace_security_kernel_post_read_file+0x2a90>
+    2a68:	eb0801df 	cmp	x14, x8
+    2a6c:	54005741 	b.ne	3554 <trace_security_kernel_post_read_file+0x3554>  // b.any
+    2a70:	eb0b013f 	cmp	x9, x11
+    2a74:	54005700 	b.eq	3554 <trace_security_kernel_post_read_file+0x3554>  // b.none
+    2a78:	91006128 	add	x8, x9, #0x18
+    2a7c:	b6f85408 	tbz	x8, #63, 34fc <trace_security_kernel_post_read_file+0x34fc>
+    2a80:	f940010c 	ldr	x12, [x8]
+    2a84:	1400029f 	b	3500 <trace_security_kernel_post_read_file+0x3500>
+    2a88:	aa1f03e8 	mov	x8, xzr
+    2a8c:	aa1f03e9 	mov	x9, xzr
