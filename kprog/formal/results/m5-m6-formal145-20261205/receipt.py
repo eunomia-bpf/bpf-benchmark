@@ -81,10 +81,13 @@ save('scope.json', dict(runtime_changes=0, generated_B=0, checker_loads=0, timin
                        new_admissions=0, proof_modules_committed=1,
                        proof_line_changes=dict(added=1, deleted=1)))
 pid = int((raw / 'confirm.pid').read_text())
-stage = next((n for n in ['closure', 'full', 'check'] if checks[n]['exit'] is None), 'complete')
-job = dict(pid=pid, state='running' if Path('/proc/' + str(pid)).exists() else 'exited', stage=stage,
+failed = next((n for n in ['closure', 'full', 'check'] if checks[n]['exit'] not in [None, 0]), None)
+stage = failed or next((n for n in ['closure', 'full', 'check'] if checks[n]['exit'] is None), 'complete')
+proc = Path('/proc/' + str(pid) + '/stat')
+running = proc.exists() and proc.read_text().split()[2] not in ['Z', 'X']
+job = dict(pid=pid, state='running' if running else 'exited', stage=stage,
            expected_finish_utc_estimate=(datetime.datetime.now(datetime.timezone.utc) +
-                                         datetime.timedelta(minutes=20)).isoformat(),
+                                         datetime.timedelta(minutes=20)).isoformat() if running else None,
            output=str(raw / (stage + '.log')), exit_file=str(raw / (stage + '.rc')))
 save('background-jobs.json', job)
 for p in raw.iterdir():
