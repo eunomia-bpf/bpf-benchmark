@@ -1,0 +1,159 @@
+{
+  "source_commit": "ca7f19a68c84a1b5580a3ef60489e9ef9023c69d",
+  "request": "post-13aOPX",
+  "diagnostic_only": true,
+  "captured_visits": 719212,
+  "distinct_instructions": 1182,
+  "capture_bytes": 1073741823,
+  "hotspots": [
+    {
+      "B": 66858,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66858: (18) r3 = 0xffff8abe87193130",
+      "differing": {}
+    },
+    {
+      "B": 66860,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66860: (07) r3 += 280",
+      "differing": {}
+    },
+    {
+      "B": 66861,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66861: (bf) r1 = r3",
+      "differing": {}
+    },
+    {
+      "B": 66862,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66862: (b7) r2 = -216",
+      "differing": {}
+    },
+    {
+      "B": 66863,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66863: (0f) r1 += r2",
+      "differing": {}
+    },
+    {
+      "B": 66864,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66864: (61) r2 = *(u32 *)(r1 +0)",
+      "differing": {}
+    },
+    {
+      "B": 66865,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66865: (79) r1 = *(u64 *)(r10 -16)",
+      "differing": {
+        "R1": [
+          "0x690060096969660",
+          "0x690069096969660",
+          "0x690069996969660"
+        ],
+        "fp-16": [
+          "0x690060096969660",
+          "0x690069096969660",
+          "0x690069996969660"
+        ]
+      }
+    },
+    {
+      "B": 66866,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66866: (18) r4 = 0xf00000000",
+      "differing": {}
+    },
+    {
+      "B": 66868,
+      "visits": 3604,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "instruction": "66868: (5f) r1 &= r4",
+      "differing": {
+        "R1": [
+          "0",
+          "0x900000000"
+        ]
+      }
+    },
+    {
+      "B": 63956,
+      "visits": 3082,
+      "P": "/* 0x22a5: mov    r8d,esi */",
+      "instruction": "63956: (bc) w1 = w1",
+      "differing": {
+        "R1": [
+          "0",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 63957,
+      "visits": 3082,
+      "P": "/* 0x22a8: xor    r8d,edx */",
+      "instruction": "63957: (ac) w1 ^= w3",
+      "differing": {
+        "R1": [
+          "0",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ],
+        "R3": [
+          "0",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 63958,
+      "visits": 3082,
+      "P": "/* 0x22a8: xor    r8d,edx */",
+      "instruction": "63958: (bc) w1 = w1",
+      "differing": {
+        "R1": [
+          "0",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    }
+  ],
+  "metadata_cells": [
+    {
+      "index": 8,
+      "native_stack_offset": -216,
+      "values": [
+        0,
+        9
+      ],
+      "meaning": {
+        "0": "scalar/empty",
+        "9": "saved scalar"
+      }
+    },
+    {
+      "index": 9,
+      "native_stack_offset": -208,
+      "values": [
+        0,
+        9
+      ],
+      "meaning": {
+        "0": "scalar/empty",
+        "9": "saved scalar"
+      }
+    }
+  ],
+  "candidate": "Eight nibbles per 32-bit metadata word; unchanged selected nibble values and native operations.",
+  "mapping_limit": "BTF associates scheduled B instructions with P 0x234d; tag-word operations are simulator metadata, not an additional P access."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "B": 2196,
+    "instruction": "2196: (0f) r3 += r4",
+    "prior": [
+      "2194: (bf) r3 = r1                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R3=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+      "2195: (79) r4 = *(u64 *)(r10 -304)    ; R4=scalar(id=83) R10=fp0 fp-304=scalar(id=83)"
+    ],
+    "following": [
+      "math between map_value pointer and register with unbounded min value is not allowed",
+      "verification time 12438 usec"
+    ]
+  }
+]
