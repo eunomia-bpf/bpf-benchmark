@@ -1,0 +1,456 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "source_commit": "77d8d75049a897b8d5b9ca018e6d5431970dffa6",
+    "source_commit_end": "77d8d75049a897b8d5b9ca018e6d5431970dffa6",
+    "comparisons": {
+      "release-candidate": {
+        "previous_B": "/workspaces/kprog-raw/atetframe16/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+        "result": "same 9a22a11d2334099ab081a53a88e13672b096ac493e2d122eba0413dc46554daf",
+        "exit_status": 0
+      },
+      "frame-baseline": {
+        "previous_B": "/workspaces/kprog-raw/atetframe10/storage/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      },
+      "retained": {
+        "previous_B": "/workspaces/kprog-raw/aregen/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      }
+    },
+    "baseline_main_frame_bytes": 696,
+    "main_frame_bytes": 712,
+    "rounded_main_frame_bytes": 736,
+    "helper_frame_bytes": 40,
+    "rounded_helper_frame_bytes": 64,
+    "main_to_helper_call_edges": 0,
+    "direct_live_peak_bytes": 512,
+    "direct_live_peak_B": 193502,
+    "equations_checked": 536211,
+    "deep_spills": [
+      {
+        "store": 193499,
+        "offset": -696,
+        "register": 6,
+        "reaching_register_definitions": [
+          {
+            "B": 50318,
+            "opcode": "0xbf",
+            "dst": 6,
+            "src": 7,
+            "offset": 0,
+            "immediate": 0,
+            "location": [
+              4358,
+              2
+            ]
+          },
+          {
+            "B": 50241,
+            "opcode": "0x77",
+            "dst": 6,
+            "src": 0,
+            "offset": 0,
+            "immediate": 3,
+            "location": [
+              4347,
+              2
+            ]
+          }
+        ],
+        "visited": 172
+      },
+      {
+        "store": 193500,
+        "offset": -712,
+        "register": 8,
+        "reaching_register_definitions": [
+          {
+            "B": 50317,
+            "opcode": "0xbf",
+            "dst": 8,
+            "src": 6,
+            "offset": 0,
+            "immediate": 0,
+            "location": [
+              4358,
+              2
+            ]
+          },
+          {
+            "B": 50266,
+            "opcode": "0x7",
+            "dst": 8,
+            "src": 0,
+            "offset": 0,
+            "immediate": 251,
+            "location": [
+              4347,
+              2
+            ]
+          }
+        ],
+        "visited": 149
+      },
+      {
+        "store": 193501,
+        "offset": -704,
+        "register": 0,
+        "reaching_register_definitions": [
+          {
+            "B": 50315,
+            "opcode": "0xbf",
+            "dst": 0,
+            "src": 9,
+            "offset": 0,
+            "immediate": 0,
+            "location": [
+              4358,
+              2
+            ]
+          },
+          {
+            "B": 50239,
+            "opcode": "0x7",
+            "dst": 0,
+            "src": 0,
+            "offset": 0,
+            "immediate": 248,
+            "location": [
+              4347,
+              2
+            ]
+          }
+        ],
+        "visited": 179
+      }
+    ],
+    "retained_identical_B_spill_uses": [
+      {
+        "offset": -696,
+        "store": 193499,
+        "uses": [
+          193511,
+          243663,
+          243747,
+          243825
+        ],
+        "root": -192,
+        "root_write_B": [
+          51559,
+          56538,
+          69042,
+          101865,
+          106968,
+          112048,
+          117015,
+          161215,
+          194038,
+          254814,
+          270566,
+          275916,
+          281541,
+          377016,
+          484672,
+          490111,
+          495549,
+          512089
+        ],
+        "unstable_use_B": []
+      },
+      {
+        "offset": -712,
+        "store": 193500,
+        "uses": [
+          193510,
+          243662,
+          243746,
+          243824
+        ],
+        "root": -192,
+        "root_write_B": [
+          51559,
+          56538,
+          69042,
+          101865,
+          106968,
+          112048,
+          117015,
+          161215,
+          194038,
+          254814,
+          270566,
+          275916,
+          281541,
+          377016,
+          484672,
+          490111,
+          495549,
+          512089
+        ],
+        "unstable_use_B": []
+      },
+      {
+        "offset": -704,
+        "store": 193501,
+        "uses": [
+          193509,
+          243661,
+          243745,
+          243823
+        ],
+        "root": -192,
+        "root_write_B": [
+          51559,
+          56538,
+          69042,
+          101865,
+          106968,
+          112048,
+          117015,
+          161215,
+          194038,
+          254814,
+          270566,
+          275916,
+          281541,
+          377016,
+          484672,
+          490111,
+          495549,
+          512089
+        ],
+        "unstable_use_B": []
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "source_commit": "77d8d75049a897b8d5b9ca018e6d5431970dffa6",
+    "source_commit_end": "77d8d75049a897b8d5b9ca018e6d5431970dffa6",
+    "comparisons": {
+      "release-candidate": {
+        "previous_B": "/workspaces/kprog-raw/atetframe16/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "result": "same 9b6684cd4073a0d4eb8bacec90a95def2ad2eb04c86e18d3f04204e048899c11",
+        "exit_status": 0
+      },
+      "frame-baseline": {
+        "previous_B": "/workspaces/kprog-raw/atetframe10/storage/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      },
+      "retained": {
+        "previous_B": "/workspaces/kprog-raw/aregen/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      }
+    },
+    "baseline_main_frame_bytes": 696,
+    "main_frame_bytes": 712,
+    "rounded_main_frame_bytes": 736,
+    "helper_frame_bytes": 40,
+    "rounded_helper_frame_bytes": 64,
+    "main_to_helper_call_edges": 0,
+    "direct_live_peak_bytes": 512,
+    "direct_live_peak_B": 193410,
+    "equations_checked": 538781,
+    "deep_spills": [
+      {
+        "store": 193407,
+        "offset": -696,
+        "register": 6,
+        "reaching_register_definitions": [
+          {
+            "B": 50226,
+            "opcode": "0xbf",
+            "dst": 6,
+            "src": 7,
+            "offset": 0,
+            "immediate": 0,
+            "location": [
+              4113,
+              2
+            ]
+          },
+          {
+            "B": 50149,
+            "opcode": "0x77",
+            "dst": 6,
+            "src": 0,
+            "offset": 0,
+            "immediate": 3,
+            "location": [
+              4102,
+              2
+            ]
+          }
+        ],
+        "visited": 172
+      },
+      {
+        "store": 193408,
+        "offset": -712,
+        "register": 8,
+        "reaching_register_definitions": [
+          {
+            "B": 50225,
+            "opcode": "0xbf",
+            "dst": 8,
+            "src": 6,
+            "offset": 0,
+            "immediate": 0,
+            "location": [
+              4113,
+              2
+            ]
+          },
+          {
+            "B": 50174,
+            "opcode": "0x7",
+            "dst": 8,
+            "src": 0,
+            "offset": 0,
+            "immediate": 251,
+            "location": [
+              4102,
+              2
+            ]
+          }
+        ],
+        "visited": 149
+      },
+      {
+        "store": 193409,
+        "offset": -704,
+        "register": 0,
+        "reaching_register_definitions": [
+          {
+            "B": 50223,
+            "opcode": "0xbf",
+            "dst": 0,
+            "src": 9,
+            "offset": 0,
+            "immediate": 0,
+            "location": [
+              4113,
+              2
+            ]
+          },
+          {
+            "B": 50147,
+            "opcode": "0x7",
+            "dst": 0,
+            "src": 0,
+            "offset": 0,
+            "immediate": 248,
+            "location": [
+              4102,
+              2
+            ]
+          }
+        ],
+        "visited": 179
+      }
+    ],
+    "retained_identical_B_spill_uses": [
+      {
+        "offset": -696,
+        "store": 193407,
+        "uses": [
+          193419,
+          244227,
+          244312,
+          244391
+        ],
+        "root": -192,
+        "root_write_B": [
+          51471,
+          56442,
+          68995,
+          101804,
+          106908,
+          111988,
+          116950,
+          161122,
+          198680,
+          255381,
+          271133,
+          276483,
+          282108,
+          379574,
+          487229,
+          492670,
+          498112,
+          514657
+        ],
+        "unstable_use_B": []
+      },
+      {
+        "offset": -712,
+        "store": 193408,
+        "uses": [
+          193418,
+          244226,
+          244311,
+          244390
+        ],
+        "root": -192,
+        "root_write_B": [
+          51471,
+          56442,
+          68995,
+          101804,
+          106908,
+          111988,
+          116950,
+          161122,
+          198680,
+          255381,
+          271133,
+          276483,
+          282108,
+          379574,
+          487229,
+          492670,
+          498112,
+          514657
+        ],
+        "unstable_use_B": []
+      },
+      {
+        "offset": -704,
+        "store": 193409,
+        "uses": [
+          193417,
+          244225,
+          244310,
+          244389
+        ],
+        "root": -192,
+        "root_write_B": [
+          51471,
+          56442,
+          68995,
+          101804,
+          106908,
+          111988,
+          116950,
+          161122,
+          198680,
+          255381,
+          271133,
+          276483,
+          282108,
+          379574,
+          487229,
+          492670,
+          498112,
+          514657
+        ],
+        "unstable_use_B": []
+      }
+    ]
+  }
+]
