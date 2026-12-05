@@ -1,0 +1,75 @@
+{
+  "baseline_candidate": "eeefa4b6429fe322b61983ad986e9c5dd23690dc",
+  "candidate": "efa34f327a",
+  "indexed_verdict_unchanged": true,
+  "baseline_processed": 16777217,
+  "baseline_refusal_B": 12437,
+  "instruction_states": [
+    {
+      "B": 12492,
+      "visits": 5642,
+      "instruction": "12492: (0f) r1 += r6",
+      "differing": {}
+    },
+    {
+      "B": 12493,
+      "visits": 5642,
+      "instruction": "12493: (57) r2 &= 255",
+      "differing": {
+        "R2": {
+          "unique_values": 2,
+          "examples": [
+            "0",
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 12494,
+      "visits": 5642,
+      "instruction": "12494: (73) *(u8 *)(r1 +0) = r2",
+      "differing": {
+        "R1": {
+          "unique_values": 16,
+          "examples": [
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=1,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=1,smin=smin32=0,smax=umax=smax32=umax32=4343,var_off=(0x0; 0x1fff))",
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=1,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4345,var_off=(0x0; 0x1fff))",
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=1,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4347,var_off=(0x0; 0x1fff))",
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=1,smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=4349,var_off=(0x0; 0x1fff))",
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=2,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=3,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+          ]
+        },
+        "R2": {
+          "unique_values": 2,
+          "examples": [
+            "0",
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 12495,
+      "visits": 5642,
+      "instruction": "12495: (61) r2 = *(u32 *)(r10 -344)",
+      "differing": {}
+    },
+    {
+      "B": 12496,
+      "visits": 5543,
+      "instruction": "12496: (56) if w2 != 0x4 goto pc+376",
+      "differing": {}
+    }
+  ],
+  "raw_histogram": "/workspaces/kprog-raw/arange54/histogram.json",
+  "copy_equivalence": {
+    "lengths": 4097,
+    "word_transfer_address_sequences_equal": true,
+    "source_bound": 4096,
+    "candidate": "efa34f327a"
+  }
+}
