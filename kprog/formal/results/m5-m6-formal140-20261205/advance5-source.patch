@@ -1,0 +1,77 @@
+import KProgFormal.ClightRefinement.InternalExecution
+import KProgFormal.Clight.Arm64Program
+
+set_option Elab.async false
+set_option maxHeartbeats 4000000
+set_option linter.unusedSimpArgs false
+noncomputable section
+namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferAdvance
+
+def position (i : Fin 16) : BitVec 64 := (80#64) + BitVec.ofNat 64 i.val
+def advanceBody : CC.Stmt := Arm64Program.s_kprog_arm64_program_memcpy_119
+private def loopContinuation (body : CC.Stmt) (k : CC.Cont) : CC.Cont := .Kloop1 body .Sskip k
+def continuation (body : CC.Stmt) (k : CC.Cont) : CC.Cont := .Kseq advanceBody (loopContinuation body k)
+
+/-- The exported transfer body moves to the next aligned position. -/
+def stepSize (i : Fin 16) : BitVec 64 := (8#64) - (position i &&& (7#64))
+def advanceTemps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
+  le.set Arm64Program.___a64_mt_step (.Vlong (stepSize i))
+def nextTemps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
+  (advanceTemps le i).set Arm64Program.___a64_mt_i (.Vlong (BitVec.ofNat 64 i.val + stepSize i))
+
+theorem advance (world : CC.CGenv) (handler : CC.Function) (body : CC.Stmt) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
+    (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i)))
+    (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
+    (progress : ((16#64) - BitVec.ofNat 64 i.val).ule (stepSize i) = false) :
+    InternalRun world 10 (.State handler .Sskip (continuation body k) e le m)
+      (.State handler (.Sloop body .Sskip) k e (nextTemps le i) m) := by
+  rw [BitVec.ule_eq_not_ult] at progress
+  simp only [stepSize,position] at progress
+  apply internalRun_of_steps
+  · simp +decide [CC.Val.ofBool,CC.Integers.Int.zero,steps,InternalPath,InternalState,Arm64Program.s_kprog_arm64_program_memcpy_119,CC.doStep,continuation,loopContinuation,advanceBody,CC.doEvalExpr,hi,hat,hlen,CC.typeof,
+      CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+      CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+      CC.Cop.castIntLong,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Archi.ptr64,
+      CC.tint,CC.tuint,CC.tulong,CC.Integers.Int.signed,CC.Integers.MI.signed,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned,
+      CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,
+      CC.Integers.Int64.add,CC.Integers.MI.add,CC.Eapp,CC.E0,List.nil_append,ite_true,ite_false,stepSize,advanceTemps,nextTemps,position,CC.PTree.gss,CC.PTree.gso,CC.Cop.semSub,CC.Cop.classifySub,CC.Cop.semAnd,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Integers.Int64.sub,CC.Integers.Int64.and,CC.Integers.Int64.cmpu,CC.Integers.MI.sub,CC.Integers.MI.and,CC.Integers.MI.cmpu,CC.Integers.MI.ltu,CC.Integers.MI.eq,CC.Integers.Int64.eq,CC.Integers.Int64.zero,CC.Integers.MI.zero,CC.Cop.boolVal,CC.Cop.classifyBool,progress]
+    all_goals decide
+  · simp +decide [CC.Val.ofBool,CC.Integers.Int.zero,steps,InternalPath,InternalState,Arm64Program.s_kprog_arm64_program_memcpy_119,CC.doStep,continuation,loopContinuation,advanceBody,CC.doEvalExpr,hi,hat,hlen,CC.typeof,
+      CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+      CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+      CC.Cop.castIntLong,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Archi.ptr64,
+      CC.tint,CC.tuint,CC.tulong,CC.Integers.Int.signed,CC.Integers.MI.signed,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned,
+      CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,
+      CC.Integers.Int64.add,CC.Integers.MI.add,CC.Eapp,CC.E0,List.nil_append,ite_true,ite_false,stepSize,advanceTemps,nextTemps,position,CC.PTree.gss,CC.PTree.gso,CC.Cop.semSub,CC.Cop.classifySub,CC.Cop.semAnd,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Integers.Int64.sub,CC.Integers.Int64.and,CC.Integers.Int64.cmpu,CC.Integers.MI.sub,CC.Integers.MI.and,CC.Integers.MI.cmpu,CC.Integers.MI.ltu,CC.Integers.MI.eq,CC.Integers.Int64.eq,CC.Integers.Int64.zero,CC.Integers.MI.zero,CC.Cop.boolVal,CC.Cop.classifyBool,progress]
+    all_goals rfl
+
+theorem advance_exit (world : CC.CGenv) (handler : CC.Function) (body : CC.Stmt) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
+    (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i)))
+    (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
+    (progress : ((16#64) - BitVec.ofNat 64 i.val).ule (stepSize i) = true) :
+    InternalRun world 8 (.State handler .Sskip (continuation body k) e le m)
+      (.State handler .Sskip k e (advanceTemps le i) m) := by
+  rw [BitVec.ule_eq_not_ult] at progress
+  simp only [stepSize,position] at progress
+  apply internalRun_of_steps
+  · simp +decide [CC.Val.ofBool,CC.Integers.Int.zero,steps,InternalPath,InternalState,Arm64Program.s_kprog_arm64_program_memcpy_119,CC.doStep,continuation,loopContinuation,advanceBody,CC.doEvalExpr,hi,hat,hlen,CC.typeof,
+      CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+      CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+      CC.Cop.castIntLong,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Archi.ptr64,
+      CC.tint,CC.tuint,CC.tulong,CC.Integers.Int.signed,CC.Integers.MI.signed,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned,
+      CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,
+      CC.Integers.Int64.add,CC.Integers.MI.add,CC.Eapp,CC.E0,List.nil_append,ite_true,ite_false,stepSize,advanceTemps,nextTemps,position,CC.PTree.gss,CC.PTree.gso,CC.Cop.semSub,CC.Cop.classifySub,CC.Cop.semAnd,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Integers.Int64.sub,CC.Integers.Int64.and,CC.Integers.Int64.cmpu,CC.Integers.MI.sub,CC.Integers.MI.and,CC.Integers.MI.cmpu,CC.Integers.MI.ltu,CC.Integers.MI.eq,CC.Integers.Int64.eq,CC.Integers.Int64.zero,CC.Integers.MI.zero,CC.Cop.boolVal,CC.Cop.classifyBool,progress]
+    all_goals decide
+  · simp +decide [CC.Val.ofBool,CC.Integers.Int.zero,steps,InternalPath,InternalState,Arm64Program.s_kprog_arm64_program_memcpy_119,CC.doStep,continuation,loopContinuation,advanceBody,CC.doEvalExpr,hi,hat,hlen,CC.typeof,
+      CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+      CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+      CC.Cop.castIntLong,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Archi.ptr64,
+      CC.tint,CC.tuint,CC.tulong,CC.Integers.Int.signed,CC.Integers.MI.signed,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned,
+      CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,
+      CC.Integers.Int64.add,CC.Integers.MI.add,CC.Eapp,CC.E0,List.nil_append,ite_true,ite_false,stepSize,advanceTemps,nextTemps,position,CC.PTree.gss,CC.PTree.gso,CC.Cop.semSub,CC.Cop.classifySub,CC.Cop.semAnd,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Integers.Int64.sub,CC.Integers.Int64.and,CC.Integers.Int64.cmpu,CC.Integers.MI.sub,CC.Integers.MI.and,CC.Integers.MI.cmpu,CC.Integers.MI.ltu,CC.Integers.MI.eq,CC.Integers.Int64.eq,CC.Integers.Int64.zero,CC.Integers.MI.zero,CC.Cop.boolVal,CC.Cop.classifyBool,progress]
+    all_goals rfl
+
+
+end KProgFormal.ClightRefinement.Arm64MemcpyTransferAdvance

@@ -1,0 +1,70 @@
+{
+  "source": "cc87b80d9bae11a5eb6a4f16c27618f2f43fb3b0",
+  "checks": {
+    "advance4": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/advance4.log"
+    },
+    "advance3": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/advance3.log"
+    },
+    "advance9": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal140/advance9.log"
+    },
+    "loop2": {
+      "exit": 143,
+      "log": "/workspaces/kprog-raw/formal140/loop2.log"
+    },
+    "direct2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/direct2.log"
+    },
+    "direct": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/direct.log"
+    },
+    "advance": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/advance.log"
+    },
+    "advance6": {
+      "exit": 134,
+      "log": "/workspaces/kprog-raw/formal140/advance6.log"
+    },
+    "advance8": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/advance8.log"
+    },
+    "advance7": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/advance7.log"
+    },
+    "advance2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal140/advance2.log"
+    },
+    "loop": {
+      "exit": 134,
+      "log": "/workspaces/kprog-raw/formal140/loop.log"
+    }
+  },
+  "background_jobs": {
+    "advance5": {
+      "pid": 178645,
+      "state": "Ss",
+      "output": "/workspaces/kprog-raw/formal140/advance5.log",
+      "expected_finish_utc_estimate": "2026-12-05T20:39:59.727907+00:00"
+    },
+    "loop3": {
+      "pid": 183159,
+      "state": "Ss",
+      "output": "/workspaces/kprog-raw/formal140/loop3.log",
+      "expected_finish_utc_estimate": "2026-12-05T20:39:59.730004+00:00"
+    }
+  },
+  "next_step": "The explicit exported advancement helper passed advance9 (exit 0) and is pushed. Finish loop3; if it passes, commit Arm64MemcpyTransferLoop.lean, check Arm64MemcpyTransferCopyTag and rerun closure.sh. The downstream iteration/sequential proofs still describe unit increments and fourteen inactive iterations; migrate them to the exported aligned step (counter 0 -> 8, then early exit at 8) when reached. Full build and make check start only after closure passes. The earlier advance5 job is retained as an inherited detached diagnostic, not a new validation. No runtime code or bytecode changed.",
+  "full_build": "not started",
+  "make_check": "not started"
+}
