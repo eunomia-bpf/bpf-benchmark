@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTransferGuardPrefix
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferSourceAddress
 
 open Arm64ProgramEntryAllocation (world)
@@ -58,19 +60,19 @@ private theorem source : Arm64MemcpyTransferCopyGates.copyBody = .Ssequence setu
   ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 def position (i : Fin 16) : BitVec 64 := (64#64)+BitVec.ofNat 64 i.val
-private def pointerTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'73 (.Vlong (-32#64))
-private def biasTemps (le : CC.TempEnv) : CC.TempEnv := (pointerTemps le).set Arm64Program._t'94 (.Vlong 96)
+private def pointerTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'74 (.Vlong (-32#64))
+private def biasTemps (le : CC.TempEnv) : CC.TempEnv := (pointerTemps le).set Arm64Program._t'96 (.Vlong 96)
 def temps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv := (biasTemps le).set Arm64Program.___a64_mt_src (.Vlong (position i))
 def continuation (k : CC.Cont) : CC.Cont := .Kseq payload (Arm64MemcpyTransferCopyGates.continuation k)
 private noncomputable def callCont (before : CC.Mem) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some Arm64Program._t'73) handler (Arm64MemcpySource.allocation before).1 le
+  .Kcall (some Arm64Program._t'74) handler (Arm64MemcpySource.allocation before).1 le
     (.Kseq rest (.Kseq guard (Arm64MemcpyTransferCopyGates.continuation k)))
 
 private theorem call_step (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEnv) (k : CC.Cont)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0)) :
     CC.Step2 world (.State handler call k (Arm64MemcpySource.allocation before).1 le m) CC.E0
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_pointer) [.Vptr entry 0,.Vlong 1]
-        (.Kcall (some Arm64Program._t'73) handler (Arm64MemcpySource.allocation before).1 le k) m) := by
+        (.Kcall (some Arm64Program._t'74) handler (Arm64MemcpySource.allocation before).1 le k) m) := by
   have outside : Arm64Program._kprog_arm64_program_pointer ∉ CC.varNames handler.fn_vars := by decide +kernel
   have unshadowed : (Arm64MemcpySource.allocation before).1.get Arm64Program._kprog_arm64_program_pointer = none := by
     simpa only [CC.emptyEnv,CC.PTree.gempty] using CC.allocVariables_env_other (Arm64MemcpySource.allocated before) outside
@@ -100,7 +102,7 @@ private theorem bias_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (bias : CC.Mem.load .Mint64 m entry 672 = some (.Vlong 96)) :
     CC.doStep world (.State handler biasRead k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'94 (.Vlong 96)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'96 (.Vlong 96)) m) := by
   simp only [biasRead,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tlong,CC.tattr,CC.typeconv,CC.removeAttributes,CC.doDerefLoc,CC.accessMode,
     CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned,CC.Mem.loadv]
@@ -110,10 +112,10 @@ private theorem bias_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
 private theorem source_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (i : Fin 16)
     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val))) :
     CC.doEvalExpr world e (biasTemps le) m sourceValue = some (.Vlong (position i)) := by
-  have raw : (biasTemps le).get Arm64Program._t'73 = some (.Vlong (-32#64)) := by
+  have raw : (biasTemps le).get Arm64Program._t'74 = some (.Vlong (-32#64)) := by
     simp only [biasTemps,pointerTemps,
-      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'94 ≠ Arm64Program._t'73),CC.PTree.gss]
-  have bias : (biasTemps le).get Arm64Program._t'94 = some (.Vlong 96) := CC.PTree.gss _ _ _
+      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'96 ≠ Arm64Program._t'74),CC.PTree.gss]
+  have bias : (biasTemps le).get Arm64Program._t'96 = some (.Vlong 96) := CC.PTree.gss _ _ _
   have counter : (biasTemps le).get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)) := by
     simpa +decide only [biasTemps,pointerTemps,CC.PTree.gso] using hi
   simp +decide [sourceValue,CC.doEvalExpr,raw,bias,counter,position,
@@ -196,7 +198,7 @@ theorem execute (before m : CC.Mem) (entry : CC.Block) (le : CC.TempEnv) (k : CC
     m.nextblock entry 0 (1 : Fin 31) m (callCont before le k) (.Vlong (-32#64)) (-32#64) (4#8) gpr rfl).2.2
   exact (start.trans run).trans (returned before m entry le k i chosen hentry hi bias)
 
-private def changed : List CC.Ident := [Arm64Program.___a64_mt_src,Arm64Program._t'94,Arm64Program._t'73]
+private def changed : List CC.Ident := [Arm64Program.___a64_mt_src,Arm64Program._t'96,Arm64Program._t'74]
 theorem kept (le : CC.TempEnv) (i : Fin 16) (id : CC.Ident) (other : id ∉ changed) :
     (temps le i).get id = le.get id := by
   have different (name : CC.Ident) (member : name ∈ changed) : name ≠ id := by
@@ -204,8 +206,8 @@ theorem kept (le : CC.TempEnv) (i : Fin 16) (id : CC.Ident) (other : id ∉ chan
     exact other (same ▸ member)
   simp only [temps,biasTemps,pointerTemps,
     CC.PTree.gso _ _ _ _ (different Arm64Program.___a64_mt_src (by decide +kernel)),
-    CC.PTree.gso _ _ _ _ (different Arm64Program._t'94 (by decide +kernel)),
-    CC.PTree.gso _ _ _ _ (different Arm64Program._t'73 (by decide +kernel))]
+    CC.PTree.gso _ _ _ _ (different Arm64Program._t'96 (by decide +kernel)),
+    CC.PTree.gso _ _ _ _ (different Arm64Program._t'74 (by decide +kernel))]
 
 theorem observations (le : CC.TempEnv) (i : Fin 16) :
     (temps le i).get Arm64Program.___a64_mt_src = some (.Vlong (position i)) ∧
