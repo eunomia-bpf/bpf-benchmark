@@ -1,0 +1,6 @@
+Select exported FMOV numeric case structurally
+
+Follow kprog/docs/design.md: the proof follows the exported Clight handler.
+Extract the selected case from the exported switch, keeping the same numeric
+execution statement and proving it with the kernel.
+Validation: lake build KProgFormal.ClightRefinement.Arm64FmovNumeric passed.

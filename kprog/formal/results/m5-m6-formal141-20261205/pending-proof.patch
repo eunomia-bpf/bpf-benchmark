@@ -1,0 +1,458 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferIteration.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferIteration.lean
+index 8f1dad1e26..8aff7a9b8c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferIteration.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferIteration.lean
+@@ -38,64 +38,83 @@ private def prepared_current {le : CC.TempEnv} (i : Fin 16)
+     destination := obs.2.1.trans prior.destination
+     length := obs.2.2.1.trans prior.length }
+ 
+-private theorem successor : ∀ i : Fin 16,
+-    BitVec.ofNat 64 i.val+(1#64) = BitVec.ofNat 64 (i.val+1) := by decide +kernel
+-
+-private def advanced {le : CC.TempEnv} (i : Fin 16)
++private def stepped {le : CC.TempEnv} (i : Fin 16)
+     (prior : Invariant base abi byte gprs flags values calleeBefore i.val before le) :
+-    Invariant base abi byte gprs flags values calleeBefore (i.val+1) before
+-      (le.set Arm64Program.___a64_mt_i (.Vlong (BitVec.ofNat 64 i.val+(1#64)))) := by
++    Invariant base abi byte gprs flags values calleeBefore i.val before
++      (Arm64MemcpyTransferLoop.advanceTemps le i) := by
+   refine {
+     ready := {prior.ready with entryRead := ?_,counter := ?_,length := ?_,sourceTag := ?_}
+-    counter := ?_
+-    destination := ?_
+-    length := ?_ }
+-  · simpa +decide only [CC.PTree.gso] using prior.ready.entryRead
+-  · simpa +decide only [CC.PTree.gso] using prior.ready.length
+-  · simpa +decide only [CC.PTree.gso] using prior.ready.counter
+-  · simpa +decide only [CC.PTree.gso] using prior.ready.sourceTag
+-  · simp only [CC.PTree.gss,successor]
+-  · simpa +decide only [CC.PTree.gso] using prior.destination
+-  · simpa +decide only [CC.PTree.gso] using prior.length
++    counter := ?_, destination := ?_, length := ?_ }
++  · simpa +decide only [Arm64MemcpyTransferLoop.advanceTemps,CC.PTree.gso] using prior.ready.entryRead
++  · simpa +decide only [Arm64MemcpyTransferLoop.advanceTemps,CC.PTree.gso] using prior.ready.counter
++  · simpa +decide only [Arm64MemcpyTransferLoop.advanceTemps,CC.PTree.gso] using prior.ready.length
++  · simpa +decide only [Arm64MemcpyTransferLoop.advanceTemps,CC.PTree.gso] using prior.ready.sourceTag
++  · simpa +decide only [Arm64MemcpyTransferLoop.advanceTemps,CC.PTree.gso] using prior.counter
++  · simpa +decide only [Arm64MemcpyTransferLoop.advanceTemps,CC.PTree.gso] using prior.destination
++  · simpa +decide only [Arm64MemcpyTransferLoop.advanceTemps,CC.PTree.gso] using prior.length
++
++private def advanced {le : CC.TempEnv}
++    (prior : Invariant base abi byte gprs flags values calleeBefore 0 before le) :
++    Invariant base abi byte gprs flags values calleeBefore 8 before
++      (Arm64MemcpyTransferLoop.nextTemps le ⟨0,by decide⟩) := by
++  let next := stepped ⟨0,by decide⟩ prior
++  refine {
++    ready := {next.ready with entryRead := ?_,counter := ?_,length := ?_,sourceTag := ?_}
++    counter := ?_, destination := ?_, length := ?_ }
++  · simpa +decide only [Arm64MemcpyTransferLoop.nextTemps,CC.PTree.gso] using next.ready.entryRead
++  · simpa +decide only [Arm64MemcpyTransferLoop.nextTemps,CC.PTree.gso] using next.ready.counter
++  · simpa +decide only [Arm64MemcpyTransferLoop.nextTemps,CC.PTree.gso] using next.ready.length
++  · simpa +decide only [Arm64MemcpyTransferLoop.nextTemps,CC.PTree.gso] using next.ready.sourceTag
++  · exact CC.PTree.gss _ _ _
++  · simpa +decide only [Arm64MemcpyTransferLoop.nextTemps,CC.PTree.gso] using next.destination
++  · simpa +decide only [Arm64MemcpyTransferLoop.nextTemps,CC.PTree.gso] using next.length
+ 
+-/-- Each original transfer iteration takes its real active or inactive
+-branch and actual unsigned backedge. Active positions retain both genuine
+-tag effects; all current observations and the same typed flag survive. -/
++/-- Each selected transfer preserves the typed packet and flag while
++following the aligned counter backedge or the early exit. -/
+ theorem execute (le : CC.TempEnv) (k : CC.Cont) (i : Fin 16) (addresses : Arm64Registers.PointerOrigins)
++    (chosen : Arm64MemcpyTransferLoop.active i = true)
+     (prior : Invariant base abi byte gprs flags values calleeBefore i.val before le)
+     (producerBound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
+     (callerBound : (Arm64MemcpySource.allocation calleeBefore).2.nextblock.toNat ≤ before.nextblock.toNat)
+     (cell : Arm64Producer.TailLocal initial 5) (flagValue : BitVec 8)
+     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
+-    ∃ after nextLe, ∃ _next : Invariant base abi byte gprs flags values calleeBefore (i.val+1) after nextLe,
++    ∃ after nextLe, ∃ _next : Invariant base abi byte gprs flags values calleeBefore 8 after nextLe,
+       CC.Star (CC.Step2 world)
+         (.State handler Arm64MemcpyTransferSetup.loop k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
+-        (.State handler Arm64MemcpyTransferSetup.loop k (Arm64MemcpySource.allocation calleeBefore).1 nextLe after) ∧
++        (.State handler (if i.val = 0 then Arm64MemcpyTransferSetup.loop else .Sskip) k
++          (Arm64MemcpySource.allocation calleeBefore).1 nextLe after) ∧
+       FrameBelow before.nextblock before after ∧ Arm64MemcpyReadCurrent.Flag entry cell flagValue after ∧
+       after.nextblock = before.nextblock := by
+   let prepared := prepared_current i prior
+-  by_cases chosen : Arm64MemcpyTransferLoop.active i = true
+-  · have setupRun := Arm64MemcpyTransferLoop.setup (Arm64MemcpySource.allocation calleeBefore).1 le before k i
+-      prior.counter prior.length prior.destination
+-    have first : CC.Star (CC.Step2 world)
+-        (.State handler Arm64MemcpyTransferSetup.loop k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
+-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 (Arm64MemcpyTransferLoop.continuation k)
+-          (Arm64MemcpySource.allocation calleeBefore).1 (Arm64MemcpyTransferLoop.temps le i) before) := by
+-      simpa only [chosen,ite_true] using setupRun.sound
+-    obtain ⟨after,bodyLe,bodyCurrent,bodyRun,_stored,frame,flagAfter,frontier,counter,dst,len,_atRead⟩ :=
+-      Arm64MemcpyTransferActiveBody.execute (Arm64MemcpyTransferLoop.temps le i) (Arm64MemcpyTransferLoop.continuation k)
+-        i addresses prepared.ready producerBound callerBound chosen prepared.counter prepared.length
+-        (Arm64MemcpyTransferLoop.observations le i).2.2.2.2.2.2.2 cell flagValue flag
+-    let current : Invariant base abi byte gprs flags values calleeBefore i.val after bodyLe :=
+-      ⟨bodyCurrent,counter.trans prepared.counter,dst.trans prepared.destination,len.trans prepared.length⟩
++  have setupRun := Arm64MemcpyTransferLoop.setup (Arm64MemcpySource.allocation calleeBefore).1 le before k i
++    prior.counter prior.length prior.destination
++  have first : CC.Star (CC.Step2 world)
++      (.State handler Arm64MemcpyTransferSetup.loop k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
++      (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 (Arm64MemcpyTransferLoop.continuation k)
++        (Arm64MemcpySource.allocation calleeBefore).1 (Arm64MemcpyTransferLoop.temps le i) before) := by
++    simpa only [chosen,ite_true] using setupRun.sound
++  obtain ⟨after,bodyLe,bodyCurrent,bodyRun,_stored,frame,flagAfter,frontier,counter,dst,len,_atRead⟩ :=
++    Arm64MemcpyTransferActiveBody.execute (Arm64MemcpyTransferLoop.temps le i) (Arm64MemcpyTransferLoop.continuation k)
++      i addresses prepared.ready producerBound callerBound chosen prepared.counter prepared.length
++      (Arm64MemcpyTransferLoop.observations le i).2.2.2.2.2.2.2 cell flagValue flag
++  let current : Invariant base abi byte gprs flags values calleeBefore i.val after bodyLe :=
++    ⟨bodyCurrent,counter.trans prepared.counter,dst.trans prepared.destination,len.trans prepared.length⟩
++  have atRead : bodyLe.get Arm64Program.___a64_mt_at = some (.Vlong (Arm64MemcpyTransferLoop.position i)) :=
++    _atRead.trans (Arm64MemcpyTransferLoop.observations le i).2.2.2.2.2.2.2
++  rcases (Arm64MemcpyTransferLoop.active_positions i).mp chosen with zero | eight
++  · have eq : i = ⟨0,by decide⟩ := Fin.ext zero
++    subst i
+     have last := Arm64MemcpyTransferLoop.advance (Arm64MemcpySource.allocation calleeBefore).1 bodyLe after k
+-      (BitVec.ofNat 64 i.val) current.counter
+-    refine ⟨after,_,advanced i current,?_,frame,flagAfter,frontier⟩
+-    simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans (star_trans first bodyRun) last.sound
+-  · have notActive : Arm64MemcpyTransferLoop.active i = false := Bool.eq_false_iff.mpr chosen
+-    have inactiveRun := Arm64MemcpyTransferLoop.inactive (Arm64MemcpySource.allocation calleeBefore).1 le before k i
+-      prior.counter prior.length prior.destination notActive
+-    exact ⟨before,_,advanced i prepared,inactiveRun.sound,FrameBelow.refl _ _,flag,rfl⟩
++      ⟨0,by decide⟩ current.counter atRead current.length (by decide +kernel)
++    refine ⟨after,_,advanced current,?_,frame,flagAfter,frontier⟩
++    simpa only [if_pos rfl,CC.E0,CC.Eapp,List.nil_append] using star_trans (star_trans first bodyRun) last.sound
++  · have eq : i = ⟨8,by decide⟩ := Fin.ext eight
++    subst i
++    have last := Arm64MemcpyTransferLoop.advance_exit (Arm64MemcpySource.allocation calleeBefore).1 bodyLe after k
++      ⟨8,by decide⟩ current.counter atRead current.length (by decide +kernel)
++    refine ⟨after,_,stepped ⟨8,by decide⟩ current,?_,frame,flagAfter,frontier⟩
++    simpa only [if_neg (by decide : ¬ ((8 : Fin 16).val = 0)),CC.E0,CC.Eapp,List.nil_append] using
++      star_trans (star_trans first bodyRun) last.sound
+ 
+ end Current
+ end KProgFormal.ClightRefinement.Arm64MemcpyTransferIteration
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferLoop.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferLoop.lean
+index f39506f811..5f68d20151 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferLoop.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferLoop.lean
+@@ -1,8 +1,11 @@
+ import KProgFormal.ClightRefinement.Arm64MemcpyTransferSetup
++import KProgFormal.ClightRefinement.Arm64MemcpyTransferAdvance
+ 
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferLoop
+ 
+ open Arm64ProgramEntryAllocation (world)
+@@ -17,6 +20,8 @@ private structure Parts where
+   selected : CC.Stmt
+   selector : CC.Stmt
+   storeGuard : CC.Stmt
++  advanceBody : CC.Stmt
++  copyBody : CC.Stmt
+ private def parts : Parts := by
+   run_tac do
+     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
+@@ -27,9 +32,11 @@ private def parts : Parts := by
+     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
+     let guard ← peel body[0]! ``CC.Stmt.Sifthenelse 3
+     let work ← peel body[1]! ``CC.Stmt.Ssequence 2
+-    let selected ← peel work[1]! ``CC.Stmt.Ssequence 2
++    let tail ← peel work[1]! ``CC.Stmt.Ssequence 2
++    let selected ← peel tail[0]! ``CC.Stmt.Ssequence 2
++    let store ← peel selected[1]! ``CC.Stmt.Sifthenelse 3
+     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_transfer_loop
+-      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,loop[1]!,guard[0]!,body[1]!,work[0]!,work[1]!,selected[0]!,selected[1]!])
++      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,loop[1]!,guard[0]!,body[1]!,work[0]!,tail[0]!,selected[0]!,selected[1]!,tail[1]!,store[1]!])
+ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
+   let term ← Lean.Elab.Term.elabTerm source none
+   Lean.Elab.Tactic.closeMainGoal `actual_memcpy_transfer_loop_part
+@@ -42,16 +49,19 @@ private def atSet : CC.Stmt := by run_tac cachePart (← `(parts.atSet))
+ private def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
+ private def selector : CC.Stmt := by run_tac cachePart (← `(parts.selector))
+ private def storeGuard : CC.Stmt := by run_tac cachePart (← `(parts.storeGuard))
++private def advanceBody : CC.Stmt := by run_tac cachePart (← `(parts.advanceBody))
++def copyBody : CC.Stmt := by run_tac cachePart (← `(parts.copyBody))
+ private theorem loop_source : Arm64MemcpyTransferSetup.loop = .Sloop body increment := rfl
+ private theorem body_source : body = .Ssequence (.Sifthenelse test .Sskip .Sbreak) work := rfl
+-private theorem work_source : work = .Ssequence atSet selected := rfl
++private theorem work_source : work = .Ssequence atSet (.Ssequence selected advanceBody) := rfl
+ private theorem selected_source : selected = .Ssequence selector storeGuard := rfl
+ 
+-def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body increment k
++private def loopContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body increment k
++def continuation (k : CC.Cont) : CC.Cont := .Kseq advanceBody (loopContinuation k)
+ def active (i : Fin 16) : Bool := i.val == 0 || i.val == 8
+ def position (i : Fin 16) : BitVec 64 := (80#64)+BitVec.ofNat 64 i.val
+ def temps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
+-  (le.set Arm64Program.___a64_mt_at (.Vlong (position i))).set Arm64Program._t'86 (.Vint (if active i then 1 else 0))
++  (le.set Arm64Program.___a64_mt_at (.Vlong (position i))).set Arm64Program._t'87 (.Vint (if active i then 1 else 0))
+ theorem active_positions : ∀ i : Fin 16, active i = true ↔ i.val = 0 ∨ i.val = 8 := by decide +kernel
+ 
+ private theorem test_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (i length : BitVec 64)
+@@ -67,14 +77,14 @@ theorem guard_true (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i
+     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong i))
+     (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong length)) (less : i.ult length = true) :
+     InternalRun world 4 (.State handler Arm64MemcpyTransferSetup.loop k e le m)
+-      (.State handler work (continuation k) e le m) := by
++      (.State handler work (loopContinuation k) e le m) := by
+   have eval := test_eval e le m i length hi hlen
+   rw [less] at eval
+   rw [loop_source]
+   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+   rw [body_source]
+   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+-  refine .step (mid := .State handler .Sskip (.Kseq work (continuation k)) e le m)
++  refine .step (mid := .State handler .Sskip (.Kseq work (loopContinuation k)) e le m)
+     trivial (CC.doStep_sound _ _ _ _ ?_) ?_
+   · simp only [CC.doStep]
+     rw [eval]
+@@ -94,10 +104,10 @@ private theorem at_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont
+   rfl
+ 
+ private def firstTest : CC.Expr := .Eunop .Onotbool (.Etempvar Arm64Program.___a64_mt_i CC.tulong) CC.tint
+-private def firstSet : CC.Stmt := .Sset Arm64Program._t'86 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)
++private def firstSet : CC.Stmt := .Sset Arm64Program._t'87 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)
+ private def alignedTest : CC.Expr := .Eunop .Onotbool (.Ebinop .Oand
+   (.Etempvar Arm64Program.___a64_mt_at CC.tulong) (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tulong) CC.tint
+-private def alignedSet : CC.Stmt := .Sset Arm64Program._t'86 (.Ecast alignedTest CC.tbool)
++private def alignedSet : CC.Stmt := .Sset Arm64Program._t'87 (.Ecast alignedTest CC.tbool)
+ private theorem selector_source : selector = .Sifthenelse firstTest firstSet alignedSet := rfl
+ private def picked (i : Fin 16) : CC.Stmt := if i.val == 0 then firstSet else alignedSet
+ private theorem first_data : ∀ i : Fin 16, (BitVec.ofNat 64 i.val == (0#64)) = (i.val == 0) := by decide +kernel
+@@ -135,7 +145,7 @@ private theorem selector_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : C
+ private theorem picked_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
+     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i))) :
+     CC.doStep world (.State handler (picked i) k e le m) =
+-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'86 (.Vint (if active i then 1 else 0))) m) := by
++      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'87 (.Vint (if active i then 1 else 0))) m) := by
+   by_cases first : (i.val == 0) = true
+   · have selected : active i = true := by simp only [active,first,Bool.true_or]
+     simp only [picked,first,ite_true,firstSet,CC.doStep,CC.doEvalExpr,selected]
+@@ -148,19 +158,19 @@ private theorem selector_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
+     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
+     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i))) :
+     InternalRun world 2 (.State handler selector k e le m)
+-      (.State handler .Sskip k e (le.set Arm64Program._t'86 (.Vint (if active i then 1 else 0))) m) := by
++      (.State handler .Sskip k e (le.set Arm64Program._t'87 (.Vint (if active i then 1 else 0))) m) := by
+   have safe : InternalState (.State handler (picked i) k e le m) := by
+     unfold picked
+     split <;> trivial
+   exact .step trivial (CC.doStep_sound _ _ _ _ (selector_step e le m k i hi))
+     (.step safe (CC.doStep_sound _ _ _ _ (picked_step e le m k i hat)) (.refl _))
+-private def storeTest : CC.Expr := .Etempvar Arm64Program._t'86 CC.tint
++private def storeTest : CC.Expr := .Etempvar Arm64Program._t'87 CC.tint
+ private theorem store_guard_source : storeGuard = .Sifthenelse storeTest
+-    Arm64Program.s_kprog_arm64_program_memcpy_109 .Sskip := rfl
++    copyBody .Sskip := rfl
+ private theorem store_guard_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16) :
+-    CC.doStep world (.State handler storeGuard k e (le.set Arm64Program._t'86 (.Vint (if active i then 1 else 0))) m) =
+-      some (CC.E0,.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip) k e
+-        (le.set Arm64Program._t'86 (.Vint (if active i then 1 else 0))) m) := by
++    CC.doStep world (.State handler storeGuard k e (le.set Arm64Program._t'87 (.Vint (if active i then 1 else 0))) m) =
++      some (CC.E0,.State handler (if active i then copyBody else .Sskip) k e
++        (le.set Arm64Program._t'87 (.Vint (if active i then 1 else 0))) m) := by
+   rw [store_guard_source]
+   simp only [CC.doStep,storeTest,CC.doEvalExpr,CC.PTree.gss]
+   cases active i <;> rfl
+@@ -170,46 +180,51 @@ real copy-tag body at counters0 and8, retaining every original branch. -/
+ theorem prepare (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
+     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
+     (hdst : le.get Arm64Program.___a64_mt_dst = some (.Vlong 80)) :
+-    InternalRun world 8 (.State handler work k e le m)
+-      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip) k e (temps le i) m) := by
++    InternalRun world 9 (.State handler work k e le m)
++      (.State handler (if active i then copyBody else .Sskip) (.Kseq advanceBody k) e (temps le i) m) := by
+   have hi1 : (atTemps le i).get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)) := by
+     simpa +decide only [atTemps,CC.PTree.gso] using hi
+   have hat : (atTemps le i).get Arm64Program.___a64_mt_at = some (.Vlong (position i)) := CC.PTree.gss _ _ _
+   have finish : InternalRun world 2
+-      (.State handler .Sskip (.Kseq storeGuard k) e (temps le i) m)
+-      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip) k e (temps le i) m) :=
++      (.State handler .Sskip (.Kseq storeGuard (.Kseq advanceBody k)) e (temps le i) m)
++      (.State handler (if active i then copyBody else .Sskip) (.Kseq advanceBody k) e (temps le i) m) :=
+     .step trivial (CC.doStep_sound _ _ _ _ rfl)
+-      (.step trivial (CC.doStep_sound _ _ _ _ (store_guard_step e (atTemps le i) m k i)) (.refl _))
++      (.step trivial (CC.doStep_sound _ _ _ _ (store_guard_step e (atTemps le i) m (.Kseq advanceBody k) i)) (.refl _))
+   rw [work_source]
+   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+   refine .step trivial (CC.doStep_sound _ _ _ _ (at_step e le m _ i hi hdst)) ?_
+   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
++  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+   rw [selected_source]
+   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+-  exact (selector_run e (atTemps le i) m (.Kseq storeGuard k) i hi1 hat).trans finish
++  exact (selector_run e (atTemps le i) m (.Kseq storeGuard (.Kseq advanceBody k)) i hi1 hat).trans finish
+ 
+-/-- The actual unsigned increment restores the real original loop. -/
+-theorem advance (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : BitVec 64)
+-    (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong i)) :
+-    InternalRun world 3 (.State handler .Sskip (continuation k) e le m)
+-      (.State handler Arm64MemcpyTransferSetup.loop k e (le.set Arm64Program.___a64_mt_i (.Vlong (i+(1#64)))) m) := by
++/-- The exported transfer body moves to the next aligned position. -/
++def stepSize (i : Fin 16) : BitVec 64 := (8#64) - (position i &&& (7#64))
++def advanceTemps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
++  le.set Arm64Program.___a64_mt_step (.Vlong (stepSize i))
++def nextTemps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
++  (advanceTemps le i).set Arm64Program.___a64_mt_i (.Vlong (BitVec.ofNat 64 i.val + stepSize i))
++
++theorem advance (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
++    (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
++    (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i)))
++    (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
++    (progress : ((16#64) - BitVec.ofNat 64 i.val).ule (stepSize i) = false) :
++    InternalRun world 10 (.State handler .Sskip (continuation k) e le m)
++      (.State handler Arm64MemcpyTransferSetup.loop k e (nextTemps le i) m) := by
+   rw [loop_source]
+-  apply internalRun_of_steps
+-  · simp only [steps,InternalPath,InternalState,CC.doStep,continuation,increment,CC.doEvalExpr,hi,CC.typeof,
+-      CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+-      CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+-      CC.Cop.castIntLong,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Archi.ptr64,
+-      CC.tint,CC.tuint,CC.tulong,CC.Integers.Int.signed,CC.Integers.MI.signed,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned,
+-      CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,ite_true,ite_false]
+-    decide
+-  · simp only [steps,CC.doStep,continuation,increment,CC.doEvalExpr,hi,CC.typeof,
+-      CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
+-      CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
+-      CC.Cop.castIntLong,CC.typeconv,CC.removeAttributes,CC.tattr,CC.Archi.ptr64,
+-      CC.tint,CC.tuint,CC.tulong,CC.Integers.Int.signed,CC.Integers.MI.signed,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned,
+-      CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,
+-      CC.Integers.Int64.add,CC.Integers.MI.add,CC.Eapp,CC.E0,List.nil_append,ite_true,ite_false]
+-    rfl
++  exact Arm64MemcpyTransferAdvance.advance world handler body e le m k i hi hat hlen progress
++
++
++theorem advance_exit (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
++    (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
++    (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i)))
++    (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
++    (progress : ((16#64) - BitVec.ofNat 64 i.val).ule (stepSize i) = true) :
++    InternalRun world 8 (.State handler .Sskip (continuation k) e le m)
++      (.State handler .Sskip k e (advanceTemps le i) m) := by
++  exact Arm64MemcpyTransferAdvance.advance_exit world handler body e le m k i hi hat hlen progress
+ 
+ theorem guard_false (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i length : BitVec 64)
+     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong i))
+@@ -221,7 +236,7 @@ theorem guard_false (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i
+   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+   rw [body_source]
+   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+-  refine .step (mid := .State handler .Sbreak (.Kseq work (continuation k)) e le m)
++  refine .step (mid := .State handler .Sbreak (.Kseq work (loopContinuation k)) e le m)
+     trivial (CC.doStep_sound _ _ _ _ ?_) ?_
+   · simp only [CC.doStep]
+     rw [eval]
+@@ -244,25 +259,12 @@ theorem setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin
+     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
+     (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
+     (hdst : le.get Arm64Program.___a64_mt_dst = some (.Vlong 80)) :
+-    InternalRun world 12 (.State handler Arm64MemcpyTransferSetup.loop k e le m)
+-      (.State handler (if active i then Arm64Program.s_kprog_arm64_program_memcpy_109 else .Sskip)
++    InternalRun world 13 (.State handler Arm64MemcpyTransferSetup.loop k e le m)
++      (.State handler (if active i then copyBody else .Sskip)
+         (continuation k) e (temps le i) m) := by
+   have less : ∀ j : Fin 16, (BitVec.ofNat 64 j.val).ult (16#64) = true := by decide +kernel
+   exact (guard_true e le m k (BitVec.ofNat 64 i.val) (16#64) hi hlen (less i)).trans
+-    (prepare e le m (continuation k) i hi hdst)
+-
+-/-- Each of the fourteen inactive positions takes its original guard and
+-counter backedge on the same actual memory. -/
+-theorem inactive (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
+-    (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
+-    (hlen : le.get Arm64Program.___a64_mt_len = some (.Vlong 16))
+-    (hdst : le.get Arm64Program.___a64_mt_dst = some (.Vlong 80)) (notActive : active i = false) :
+-    InternalRun world 15 (.State handler Arm64MemcpyTransferSetup.loop k e le m)
+-      (.State handler Arm64MemcpyTransferSetup.loop k e
+-        ((temps le i).set Arm64Program.___a64_mt_i (.Vlong (BitVec.ofNat 64 i.val+(1#64)))) m) := by
+-  have selected := setup e le m k i hi hlen hdst
+-  rw [notActive] at selected
+-  exact selected.trans (advance e (temps le i) m k (BitVec.ofNat 64 i.val) ((observations le i).1.trans hi))
++    (prepare e le m (loopContinuation k) i hi hdst)
+ 
+ /-- Counter16 executes the real false guard and outer transfer exits into
+ the original shared clobber call with its actual memcpy continuation. -/
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSequential.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSequential.lean
+index f18b56ce98..0b22fcda8e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSequential.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferSequential.lean
+@@ -13,10 +13,9 @@ variable {initial seed calleeBefore before : CC.Mem} {entry : Arm64Producer.Head
+     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : Arm64Producer.TailLocal initial 6} {byte : BitVec 8}
+     {gprs : Fin 18 → BitVec 64} {flags : Fin 4 → BitVec 64} {values : Fin 64 → BitVec 64}
+ 
+-/-- Induction follows the actual reached heaps and temporaries. Both
+-active source/destination tag effects and all fourteen inactive iterations
+-remain in the original loop, with its real unsigned counter backedges. -/
+-theorem iterations (n : Nat) (limit : n ≤ 16) (le : CC.TempEnv) (k : CC.Cont)
++/-- Compose the two aligned transfers on their reached heaps. The
++second transfer exits with counter eight and preserves the typed flag. -/
++theorem iterations (le : CC.TempEnv) (k : CC.Cont)
+     (addresses : Arm64Registers.PointerOrigins)
+     (prior : Arm64MemcpyTransferIteration.Invariant base abi byte gprs flags values calleeBefore 0 before le)
+     (producerBound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
+@@ -24,32 +23,30 @@ theorem iterations (n : Nat) (limit : n ≤ 16) (le : CC.TempEnv) (k : CC.Cont)
+     (cell : Arm64Producer.TailLocal initial 5) (flagValue : BitVec 8)
+     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
+     ∃ after nextLe,
+-      ∃ _next : Arm64MemcpyTransferIteration.Invariant base abi byte gprs flags values calleeBefore n after nextLe,
++      ∃ _next : Arm64MemcpyTransferIteration.Invariant base abi byte gprs flags values calleeBefore 8 after nextLe,
+       CC.Star (CC.Step2 world)
+         (.State handler Arm64MemcpyTransferSetup.loop k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
+-        (.State handler Arm64MemcpyTransferSetup.loop k (Arm64MemcpySource.allocation calleeBefore).1 nextLe after) ∧
++        (.State handler .Sskip k (Arm64MemcpySource.allocation calleeBefore).1 nextLe after) ∧
+       FrameBelow before.nextblock before after ∧ Arm64MemcpyReadCurrent.Flag entry cell flagValue after ∧
+       after.nextblock = before.nextblock := by
+-  induction n with
+-  | zero => exact ⟨before,le,prior,.refl _,FrameBelow.refl _ _,flag,rfl⟩
+-  | succ n ih =>
+-    obtain ⟨middle,middleLe,middleCurrent,prefixRun,prefixFrame,middleFlag,middleNext⟩ := ih (by omega)
+-    have pbound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ middle.nextblock.toNat := by
+-      rw [middleNext]
+-      exact producerBound
+-    have cbound : (Arm64MemcpySource.allocation calleeBefore).2.nextblock.toNat ≤ middle.nextblock.toNat := by
+-      rw [middleNext]
+-      exact callerBound
+-    let i : Fin 16 := ⟨n,by omega⟩
+-    obtain ⟨after,nextLe,next,stepRun,stepFrame,flagAfter,nextBlock⟩ :=
+-      Arm64MemcpyTransferIteration.execute middleLe k i addresses middleCurrent pbound cbound cell flagValue middleFlag
+-    rw [middleNext] at stepFrame
+-    refine ⟨after,nextLe,next,?_,prefixFrame.trans stepFrame,flagAfter,nextBlock.trans middleNext⟩
+-    simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans prefixRun stepRun
++  obtain ⟨middle,middleLe,middleCurrent,prefixRun,prefixFrame,middleFlag,middleNext⟩ :=
++    Arm64MemcpyTransferIteration.execute le k ⟨0,by decide⟩ addresses (by decide +kernel)
++      prior producerBound callerBound cell flagValue flag
++  have pbound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ middle.nextblock.toNat := by
++    rw [middleNext]
++    exact producerBound
++  have cbound : (Arm64MemcpySource.allocation calleeBefore).2.nextblock.toNat ≤ middle.nextblock.toNat := by
++    rw [middleNext]
++    exact callerBound
++  obtain ⟨after,nextLe,next,stepRun,stepFrame,flagAfter,nextBlock⟩ :=
++    Arm64MemcpyTransferIteration.execute middleLe k ⟨8,by decide⟩ addresses (by decide +kernel)
++      middleCurrent pbound cbound cell flagValue middleFlag
++  rw [middleNext] at stepFrame
++  refine ⟨after,nextLe,next,?_,prefixFrame.trans stepFrame,flagAfter,nextBlock.trans middleNext⟩
++  simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans prefixRun stepRun
+ 
+-/-- The original afterCopy setup, all sixteen actual tag-transfer
+-iterations, and the real final false guard/outer exits reach the genuine
+-shared clobber call with the same complete memcpy packet and typed flag. -/
++/-- The exported afterCopy setup, two aligned transfers, early exit
++and outer exits reach the shared clobber call with the typed packet. -/
+ theorem execute (le : CC.TempEnv) (k : CC.Cont) (addresses : Arm64Registers.PointerOrigins)
+     (prior : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 before le)
+     (producerBound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
+@@ -69,11 +66,10 @@ theorem execute (le : CC.TempEnv) (k : CC.Cont) (addresses : Arm64Registers.Poin
+   have outputs := Arm64MemcpyTransferSetup.outputs le
+   let current : Arm64MemcpyTransferIteration.Invariant base abi byte gprs flags values calleeBefore 0 before
+       (Arm64MemcpyTransferSetup.temps le) := ⟨setupCurrent,outputs.2.2,outputs.1,outputs.2.1⟩
+-  obtain ⟨after,nextLe,next,loopRun,frame,flagAfter,frontier⟩ := iterations 16 (by omega)
++  obtain ⟨after,nextLe,next,loopRun,frame,flagAfter,frontier⟩ := iterations
+     (Arm64MemcpyTransferSetup.temps le) (Arm64MemcpyTransferSetup.continuation k) addresses current
+     producerBound callerBound cell flagValue flag
+-  have finishRun := Arm64MemcpyTransferLoop.finish (Arm64MemcpySource.allocation calleeBefore).1 nextLe after k
+-    next.counter next.length
++  have finishRun := Arm64MemcpyTransferSource.leave (Arm64MemcpySource.allocation calleeBefore).1 nextLe after k
+   refine ⟨after,nextLe,next.ready,?_,fun j => next.ready.copied j j.isLt,frame,flagAfter,frontier⟩
+   simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans (star_trans setupRun.sound loopRun) finishRun.sound
+ 
