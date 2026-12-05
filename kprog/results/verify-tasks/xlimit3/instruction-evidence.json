@@ -1,0 +1,46 @@
+[
+  {
+    "post": "post-LSEu4v",
+    "status": "refused",
+    "source_commit": "93cf8a6b7e637edddaf88cd63497188f3f5e9291",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "summary": "/workspaces/kprog-raw/xlimit3/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB225952\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=512",
+    "stack_depth": 512,
+    "processed": 16777217,
+    "B_index": 225952,
+    "BTF_line": {
+      "insn_offset": 1807520,
+      "file": "/var/tmp/kprog-tmp/xlimit3/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-affdfd80a922f07ff382171a594b7768c08ba9d2488231f11bf95f370f56aa93-poe_oi7o/generated/trusted_x86.bpf.c",
+      "line": 12915,
+      "column": 3,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);"
+    },
+    "inline_chain": [
+      "LBB0_76572",
+      "/var/tmp/kprog-tmp/xlimit3/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-affdfd80a922f07ff382171a594b7768c08ba9d2488231f11bf95f370f56aa93-poe_oi7o/generated/trusted_x86.bpf.c:12915:3"
+    ]
+  },
+  {
+    "post": "post-g3rXmG",
+    "status": "refused",
+    "source_commit": "93cf8a6b7e637edddaf88cd63497188f3f5e9291",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "summary": "/workspaces/kprog-raw/xlimit3/verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\trefused\tB143734\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=424",
+    "stack_depth": 424,
+    "processed": 16777217,
+    "B_index": 143734,
+    "BTF_line": {
+      "insn_offset": 1149848,
+      "file": "/var/tmp/kprog-tmp/xlimit3/generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-111213ad8912e976e658888da809314ececc26d890c4130f8b56a624f46d2fed-b5nd21lz/generated/trusted_x86.bpf.c",
+      "line": 10889,
+      "column": 2,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RCX, X86_RCX, X86_WIDTH_64, 0, 0);"
+    },
+    "inline_chain": [
+      "LBB0_43564",
+      "/var/tmp/kprog-tmp/xlimit3/generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-111213ad8912e976e658888da809314ececc26d890c4130f8b56a624f46d2fed-b5nd21lz/generated/trusted_x86.bpf.c:10889:2"
+    ]
+  }
+]

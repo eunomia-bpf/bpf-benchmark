@@ -1,0 +1,20 @@
+225932: (79) r1 = *(u64 *)(r10 -464)          ; R1=scalar(id=1201152,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-464=scalar(id=1201152,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+225933: (7b) *(u64 *)(r10 -312) = r1          ; R1=scalar(id=1201152,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-312=scalar(id=1201152,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+225934: (61) r1 = *(u32 *)(r10 -400)          ; R1=0 R10=fp0 fp-400=mmmm0
+225935: (63) *(u32 *)(r10 -264) = r1          ; R1=0 R10=fp0 fp-264=mmmm0
+225936: (79) r1 = *(u64 *)(r10 -456)          ; R1=scalar(id=1201112) R10=fp0 fp-456=scalar(id=1201112)
+225937: (7b) *(u64 *)(r10 -368) = r1          ; R1=scalar(id=1201112) R10=fp0 fp-368=scalar(id=1201112)
+225938: (79) r1 = *(u64 *)(r10 -312)          ; R1=scalar(id=1201152,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-312=scalar(id=1201152,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+225939: (c6) if w1 s< 0x2 goto pc+3974        ; R1=scalar(id=1201152,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-312=scalar(id=1201152,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-464=scalar(id=1201152,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))
+225940: (18) r2 = 0xffff897e856e8d30          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=264)
+225942: (07) r2 += 264                ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=264,off=264)
+225943: (b7) r1 = -248                ; R1=-248
+225944: (0f) r2 += r1                 ; R1=-248 R2=map_value(map=.bss.kprog_stac,ks=4,vs=264,off=16)
+225945: (b7) r1 = 0                   ; R1=0
+225946: (b4) w3 = 0                   ; R3=0
+225947: (79) r2 = *(u64 *)(r2 +0)     ; R2=scalar()
+225948: (79) r4 = *(u64 *)(r10 -40)   ; R4=0x94009606906969 R10=fp0 fp-40=0x94009606906969
+225949: (bc) w5 = w4                  ; R4=0x94009606906969 R5=0x6906969
+225950: (74) w5 >>= 8                 ; R5=0x69069
+225951: (54) w5 &= 15                 ; R5=9
+225952: (04) w5 += -1
