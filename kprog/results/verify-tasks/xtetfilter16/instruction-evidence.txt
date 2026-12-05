@@ -1,0 +1,75 @@
+Source commit: 0d10dc366f10c5378dd0e82bc6a5bb6f2bc18ce0
+Checker tail:
+62026: (57) r1 &= -256                ; R1=scalar(smax=0x7fffffffffffff00,umax=0xffffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0; 0xffffffffffffff00))
+62027: (4f) r6 |= r1                  ; R1=scalar(smax=0x7fffffffffffff00,umax=0xffffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0; 0xffffffffffffff00)) R6=scalar(smax=0x7fffffffffffff00,umax=0xffffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0; 0xffffffffffffff00))
+62028: (79) r1 = *(u64 *)(r10 -376)   ; R1=4 R10=fp0 fp-376=4
+62029: (07) r1 += -1                  ; R1=3
+62030: (7a) *(u64 *)(r10 -96) = 0     ; R10=fp0 fp-96=0
+62031: (7b) *(u64 *)(r10 -336) = r6   ; R6=scalar(id=1952855,smax=0x7fffffffffffff00,umax=0xffffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0; 0xffffffffffffff00)) R10=fp0 fp-336=scalar(id=1952855,smax=0x7fffffffffffff00,umax=0xffffffffffffff00,smax32=0x7fffff00,umax32=0xffffff00,var_off=(0x0; 0xffffffffffffff00))
+62032: (79) r5 = *(u64 *)(r10 -384)   ; R5=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-384=map_value(map=filter_map,ks=4,vs=4096)
+62033: (79) r0 = *(u64 *)(r10 -496)   ; R0=scalar(id=1952856,smin=umin=smin32=umin32=124,smax=umax=smax32=umax32=1268,var_off=(0x0; 0x7ff)) R10=fp0 fp-496=scalar(id=1952856,smin=umin=smin32=umin32=124,smax=umax=smax32=umax32=1268,var_off=(0x0; 0x7ff))
+62034: (15) if r1 == 0x0 goto pc+4342         ; R1=3
+62035: (7b) *(u64 *)(r10 -376) = r1   ; R1=3 R10=fp0 fp-376=3
+62036: (bc) w6 = w0                   ; R0=scalar(id=1952856,smin=umin=smin32=umin32=124,smax=umax=smax32=umax32=1268,var_off=(0x0; 0x7ff)) R6=scalar(id=1952856,smin=umin=smin32=umin32=124,smax=umax=smax32=umax32=1268,var_off=(0x0; 0x7ff))
+62037: (04) w6 += 16                  ; R6=scalar(id=1952856+16,smin=umin=smin32=umin32=140,smax=umax=smax32=umax32=1284,var_off=(0x0; 0x7ff))
+62038: (bc) w6 = w6                   ; R6=scalar(id=1952857,smin=umin=smin32=umin32=140,smax=umax=smax32=umax32=1284,var_off=(0x0; 0x7ff))
+62039: (b7) r1 = 0                    ; R1=0
+62040: (7b) *(u64 *)(r10 -336) = r1
+BPF program is too large. Processed 16777217 insn
+verification time 30211218 usec
+stack depth 504
+processed 16777217 insns (limit 16777216) max_states_per_insn 55 total_states 485552 peak_states 2201 mark_read 0
+
+
+Instruction/source mapping:
+
+/workspaces/kprog-raw/xtetfilter15/round-finite/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000000791e8 <LBB0_34702>:
+; LBB0_34702():
+; /var/tmp/kprog-tmp/xtetfilter15/round-finite/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-e2daf2eeeb8b141895df87f8998e0be57801db75e4140617c60b6064bab30105-o65zao_3/generated/trusted_x86.bpf.c:7132
+   62030:	*(u64 *)(r10 - 0x60) = 0x0
+   62031:	*(u64 *)(r10 - 0x150) = r6
+   62032:	r5 = *(u64 *)(r10 - 0x180)
+   62033:	r0 = *(u64 *)(r10 - 0x1f0)
+; /var/tmp/kprog-tmp/xtetfilter15/round-finite/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-e2daf2eeeb8b141895df87f8998e0be57801db75e4140617c60b6064bab30105-o65zao_3/generated/trusted_x86.bpf.c:7138
+   62034:	if r1 == 0x0 goto +0x10f6 <LBB0_37244>
+   62035:	*(u64 *)(r10 - 0x178) = r1
+; /var/tmp/kprog-tmp/xtetfilter15/round-finite/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-e2daf2eeeb8b141895df87f8998e0be57801db75e4140617c60b6064bab30105-o65zao_3/generated/trusted_x86.bpf.c:7141
+   62036:	w6 = w0
+   62037:	w6 += 0x10
+   62038:	w6 = w6
+   62039:	r1 = 0x0
+   62040:	*(u64 *)(r10 - 0x150) = r1
+; /var/tmp/kprog-tmp/xtetfilter15/round-finite/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-e2daf2eeeb8b141895df87f8998e0be57801db75e4140617c60b6064bab30105-o65zao_3/generated/trusted_x86.bpf.c:7150
+   62041:	if w6 > 0x3e8 goto +0x570 <LBB0_35547>
+; /var/tmp/kprog-worktrees/kprog-xtetfilter14/kprog/x86/x86_sim.h:269
+   62042:	w6 &= 0x3fc
+; /var/tmp/kprog-tmp/xtetfilter15/round-finite/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-e2daf2eeeb8b141895df87f8998e0be57801db75e4140617c60b6064bab30105-o65zao_3/generated/trusted_x86.bpf.c:7153
+   62043:	w6 = w6
+; /var/tmp/kprog-tmp/xtetfilter15/round-finite/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-e2daf2eeeb8b141895df87f8998e0be57801db75e4140617c60b6064bab30105-o65zao_3/generated/trusted_x86.bpf.c:7156
+   62044:	r9 = *(u32 *)(r10 - 0x158)
+
+Regenerated native-instruction vicinity:
+7131:	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);
+7132:x86_l_2282:
+7133:	/* 0x2282: je     234d <generic_kprobe_process_filter+0x234d> */
+7134:	X86_SIM_X86_JCC(X86_CC_E, 0x2282, 0x234d, x86_l_234d);
+7135:x86_l_2288:
+7136:	/* 0x2288: lea    edi,[r10+0x10] */
+7137:	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R10, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);
+7138:x86_l_228c:
+7139:	/* 0x228c: xor    esi,esi */
+7140:	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RSI, X86_WIDTH_32, X86_ALU_XOR, 0);
+7141:x86_l_228e:
+7142:	/* 0x228e: cmp    edi,0x3e8 */
+7143:	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_32, 0, 1000ULL);
+7144:x86_l_2294:
+7145:	/* 0x2294: ja     229d <generic_kprobe_process_filter+0x229d> */
+7146:	X86_SIM_X86_JCC(X86_CC_A, 0x2294, 0x229d, x86_l_229d);
+7147:x86_l_2296:
+7148:	/* 0x2296: and    edi,0xfffffffc */
+7149:	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4294967292ULL);
+7150:x86_l_2299:
