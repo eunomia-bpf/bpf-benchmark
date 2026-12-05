@@ -1,0 +1,179 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "79d96ac6c2bd00a9781461aa696f4e05e9d7219e",
+  "P_call_pc": "0x2d74",
+  "P_helper": "bpf_probe_read_user_str",
+  "B_range": [
+    18190,
+    18216
+  ],
+  "generated_line": 33629,
+  "header_macro": "ARM64_SIM_L_MEMORY_TAG_TRANSFER",
+  "captured_visits": 654230,
+  "distinct_instructions": 17867,
+  "top": [
+    {
+      "B": 18204,
+      "visits": 2056,
+      "instruction": "18204: (bf) r2 = r1",
+      "differing": {
+        "R1": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "40",
+          "48",
+          "56",
+          "8"
+        ],
+        "R2": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "40",
+          "48",
+          "56",
+          "8"
+        ]
+      }
+    },
+    {
+      "B": 18205,
+      "visits": 2056,
+      "instruction": "18205: (57) r2 &= 7",
+      "differing": {}
+    },
+    {
+      "B": 18206,
+      "visits": 2056,
+      "instruction": "18206: (55) if r2 != 0x0 goto pc-12",
+      "differing": {}
+    },
+    {
+      "B": 18207,
+      "visits": 2056,
+      "instruction": "18207: (bf) r3 = r1",
+      "differing": {
+        "R1": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "40",
+          "48",
+          "56",
+          "8"
+        ],
+        "R3": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "40",
+          "48",
+          "56",
+          "8"
+        ]
+      }
+    },
+    {
+      "B": 18208,
+      "visits": 2056,
+      "instruction": "18208: (07) r3 += 80",
+      "differing": {
+        "R3": [
+          "104",
+          "112",
+          "120",
+          "128",
+          "136",
+          "80",
+          "88",
+          "96"
+        ]
+      }
+    },
+    {
+      "B": 18209,
+      "visits": 2056,
+      "instruction": "18209: (77) r3 >>= 3",
+      "differing": {
+        "R3": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      }
+    },
+    {
+      "B": 18210,
+      "visits": 2056,
+      "instruction": "18210: (bf) r3 = r3",
+      "differing": {
+        "R3": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
+      }
+    },
+    {
+      "B": 18211,
+      "visits": 2056,
+      "instruction": "18211: (a5) if r3 < 0x19 goto pc-22",
+      "differing": {}
+    },
+    {
+      "B": 18190,
+      "visits": 2056,
+      "instruction": "18190: (67) r3 <<= 3",
+      "differing": {
+        "R3": [
+          "104",
+          "112",
+          "120",
+          "128",
+          "136",
+          "80",
+          "88",
+          "96"
+        ]
+      }
+    },
+    {
+      "B": 18191,
+      "visits": 2056,
+      "instruction": "18191: (bf) r4 = r10",
+      "differing": {}
+    },
+    {
+      "B": 18192,
+      "visits": 2056,
+      "instruction": "18192: (07) r4 += -320",
+      "differing": {}
+    },
+    {
+      "B": 18193,
+      "visits": 2056,
+      "instruction": "18193: (0f) r4 += r3",
+      "differing": {}
+    }
+  ],
+  "interpretation": "Fixed 64-byte scalar tag clear repeats with byte induction R1=0,8,...,56; R3 indexes tag words 10..17. The helper retains its original call and byte effects; specialize the constant non-copy tag clear into aligned word stores.",
+  "transfer": {
+    "path": "/workspaces/kprog-raw/agenerr48/agenerr48diag-diagnostic-result.tar.gz",
+    "sha256": "396a210a7bbc9ea6dc6b5941df7ab80a5685edb520f0887da92965427c11dde2",
+    "bytes": 62596120
+  }
+}
