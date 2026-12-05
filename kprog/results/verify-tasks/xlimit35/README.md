@@ -1,0 +1,17 @@
+# xlimit35: first capture of the outlined numeric-copy candidate
+
+Tracee named cohort before 0 accepted / 1 refused; after 0 accepted / 1 refused. Other applications: zero generation and zero loads. Application totals remain with the coordinator census.
+
+Created the task worktree at master b52bc8eeff, restored the two source changes from candidate 8a20637766badaeb8d9fcfabe02be8c2a8be7025, and added task-specific freeze-open rows. The restored source delta was +26/-10, with two freeze-open additions. No new production implementation or production commit was made. wt.sh drop saved the restored patch at /workspaces/kprog-raw/worktrees-saved/kprog-xlimit35-20261205T150720Z and removed the worktree.
+
+Launched the first permitted diagnostic capture for that candidate B using the retained xlimit34 object. The run uses the xlsframe13 state_log.c capture implementation and the working xlimit33 driver adaptation, without a debugfs mount. It runs on CPUs 8-11 with a 16G guest outside a virtual-memory limit. The original indexed refusal remains unchanged: 16,777,217 processed at B155771, main/helper frames 440+24 B, rounded chain 480 B. This session performed zero standard loads and zero regeneration.
+
+The refusing instruction is in the shared numeric-copy helper's iterator cleanup path. Before refusal, B155741 calls numeric next with a drained iterator, B155753 executes w1 &= 1, B155754 tests that control value, and B155771 prepares the iterator cleanup address. This identifies where processing stopped; the running capture is required before attributing the dominant repeated work or proposing a new lowering change.
+
+Static call-site mapping found 17 calls of x86_sim_bpf_copy_scalar8_iter. copy-call-sites.json records their generated lines and nearest native instructions, including P 0x28db, 0x2a08 and 0x2b47. These are call-site mappings, not measured visit counts. Native masks and nonzero branches establish their bounded copy lengths. The source design reference remains kprog/docs/design.md:464, corresponding observable memory accesses and control flow.
+
+Capture process PID 976042 started at 2026-12-05T15:03:53Z. Its qemu descendant PID 976068 was active at 100% of one CPU at the last check. Expected completion approximately 2026-12-05T15:20:00Z; this is an estimate. Outputs are /workspaces/kprog-raw/xlimit35/diagnostic/{exit,analyze.exit,histogram.json,diagnostic-summary.json,full-state.log.gz,run.log}. The driver analyzes on guest completion and gzips a capture larger than 100 MB after producing the histogram. The no-waiting rule ends this session while that job runs.
+
+Next: read diagnostic/exit and analyze.exit; summarize histogram.json's busiest instruction indices and differing register/stack values; map header instructions through the helper's call sites and generated source. Share the measured copy-path findings with xlsframe21 via this receipt. Then create a continuation worktree, restore the saved candidate, reduce that measured cause while preserving native semantics and the <=512-byte rounded chain, generate only post-g3rXmG, compare with bsame, and use vindex claim/add for one first load of changed B. Land only upon the named request's gain. If capture fails before producing state evidence, diagnose run.log before any further load.
+
+The named measurement and fix step remains pending the running capture. No acceptance or hotspot claim is made from this unfinished diagnostic.
