@@ -1,0 +1,155 @@
+{
+  "request": "post-LSEu4v",
+  "source_sha256": "2a432c29e1ef25ba5ca8a4313623544b03ddd766f34d7c243a270f156dfe14af",
+  "checked_source_definitions": 23,
+  "checked_source_branches": 3,
+  "required_edge": [
+    60753,
+    60756
+  ],
+  "dominated_targets": [
+    60762,
+    60769,
+    60811
+  ],
+  "cases": [
+    {
+      "name": "C-stack A-non-stack",
+      "A_tag": "ne4",
+      "C_tag": 4,
+      "sum_polynomial": {
+        "A": 1,
+        "C": 1
+      },
+      "bounded_polynomial": {
+        "U": 1,
+        "C": 1
+      },
+      "bounded_unsigned_interval": [
+        0,
+        27899
+      ],
+      "equality": "sum = A + C modulo 2^64",
+      "sum_interval": null,
+      "open": "non-stack A value and joint guard feasibility"
+    },
+    {
+      "name": "both-stack",
+      "A_tag": 4,
+      "C_tag": 4,
+      "sum_polynomial": {
+        "U": 1,
+        "A": 1,
+        "C": 1
+      },
+      "bounded_polynomial": {
+        "U": 1,
+        "C": 1
+      },
+      "bounded_unsigned_interval": [
+        0,
+        27899
+      ],
+      "equality": "sum = A + D modulo 2^64; D = %60754",
+      "A_interval": [
+        0,
+        4328
+      ],
+      "sum_interval": [
+        0,
+        32227
+      ],
+      "shift_input_interval": [
+        406,
+        32633
+      ],
+      "shift_result_interval": [
+        50,
+        4079
+      ],
+      "sum_plus_4502_interval": [
+        4502,
+        36729
+      ],
+      "wrap": false
+    },
+    {
+      "name": "A-stack C-scalar",
+      "A_tag": 4,
+      "C_tag": 0,
+      "sum_polynomial": {
+        "C": 1,
+        "A": 1
+      },
+      "bounded_polynomial": {
+        "C": 1
+      },
+      "bounded_unsigned_interval": [
+        0,
+        27899
+      ],
+      "equality": "sum = A + D modulo 2^64; D = %60754",
+      "A_interval": [
+        0,
+        4328
+      ],
+      "sum_interval": [
+        0,
+        32227
+      ],
+      "shift_input_interval": [
+        406,
+        32633
+      ],
+      "shift_result_interval": [
+        50,
+        4079
+      ],
+      "sum_plus_4502_interval": [
+        4502,
+        36729
+      ],
+      "wrap": false
+    }
+  ],
+  "C_stack_values": [
+    -224,
+    -192,
+    -172,
+    -88,
+    -80
+  ],
+  "conditional_U_intervals": [
+    [
+      224,
+      28123
+    ],
+    [
+      192,
+      28091
+    ],
+    [
+      172,
+      28071
+    ],
+    [
+      88,
+      27987
+    ],
+    [
+      80,
+      27979
+    ]
+  ],
+  "conditional_U_union_interval": [
+    80,
+    28123
+  ],
+  "preserved": [
+    "%1270",
+    "private %2 load",
+    "sum + 4502"
+  ],
+  "full_replacement_proved": false,
+  "residual": "A != 4, C == 4 predecessor 60762; non-stack A and joint source guards"
+}
