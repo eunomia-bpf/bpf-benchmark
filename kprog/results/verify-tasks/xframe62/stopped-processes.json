@@ -1,0 +1,42 @@
+{
+  "949353": [
+    1,
+    "S",
+    "bash /workspaces/kprog-raw/xframe61/run.sh "
+  ],
+  "949356": [
+    949353,
+    "S",
+    "python3 kprog/verify/gen.py /workspaces/kprog-raw/xframe61/requests.tsv /workspaces/kprog-raw/xframe61/gen /var/tmp/kprog-tmp/xframe61 3 "
+  ],
+  "1077297": [
+    949356,
+    "S",
+    "python3 /var/tmp/kprog-worktrees/kprog-xframe61/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-S4GUrE/generated/request.native.o generic_kprobe_filter_arg /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-S4GUrE/metadata.json /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-S4GUrE/generated /var/tmp/kprog-worktrees/kprog-xframe61/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-S4GUrE/cache "
+  ],
+  "1079807": [
+    949356,
+    "S",
+    "python3 /var/tmp/kprog-worktrees/kprog-xframe61/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-TKR3a4/generated/request.native.o generic_kprobe_filter_arg /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-TKR3a4/metadata.json /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TKR3a4/generated /var/tmp/kprog-worktrees/kprog-xframe61/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TKR3a4/cache "
+  ],
+  "1083583": [
+    949356,
+    "S",
+    "python3 /var/tmp/kprog-worktrees/kprog-xframe61/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-TTHgJp/generated/request.native.o generic_kprobe_filter_arg /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-TTHgJp/metadata.json /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TTHgJp/generated /var/tmp/kprog-worktrees/kprog-xframe61/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TTHgJp/cache "
+  ],
+  "1089478": [
+    1079807,
+    "R",
+    "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe61/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe61/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe61/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -c /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TKR3a4/cache/.build-49a757a630ceb7e7517edc6557c5a6c4cb623ef0cc90876e2c9fded98e1c0757-z5x21oer/generated/trusted_x86.bpf.bounds.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TKR3a4/cache/.build-49a757a630ceb7e7517edc6557c5a6c4cb623ef0cc90876e2c9fded98e1c0757-z5x21oer/generated/trusted_x86.bpf.before.mir "
+  ],
+  "1089893": [
+    1083583,
+    "R",
+    "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-xframe61/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-xframe61/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-xframe61/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TTHgJp/cache/.build-49a757a630ceb7e7517edc6557c5a6c4cb623ef0cc90876e2c9fded98e1c0757-nm5fh5pj/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-TTHgJp/cache/.build-49a757a630ceb7e7517edc6557c5a6c4cb623ef0cc90876e2c9fded98e1c0757-nm5fh5pj/generated/trusted_x86.bpf.bounds-input.bc "
+  ],
+  "1090117": [
+    1077297,
+    "R",
+    "/usr/bin/llc-18 -O1 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-S4GUrE/cache/.build-49a757a630ceb7e7517edc6557c5a6c4cb623ef0cc90876e2c9fded98e1c0757-y8s2nkqf/generated/trusted_x86.bpf.packed.mir -o /var/tmp/kprog-tmp/xframe61/x86_kvm_corpus_20261201_164031_677736-post-S4GUrE/cache/.build-49a757a630ceb7e7517edc6557c5a6c4cb623ef0cc90876e2c9fded98e1c0757-y8s2nkqf/generated/trusted_x86.bpf.o "
+  ]
+}
