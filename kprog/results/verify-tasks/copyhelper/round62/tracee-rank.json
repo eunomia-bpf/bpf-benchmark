@@ -1,0 +1,1035 @@
+[
+  {
+    "request": "post-rLjXt6",
+    "rank": [
+      {
+        "slot": 330,
+        "accesses": 6,
+        "stores": 2,
+        "first": [
+          {
+            "block": 15,
+            "index": 7,
+            "line": "STD killed $r2, %stack.330, 0",
+            "previous": [
+              "    $r1 = LDD %stack.318, 0",
+              "    $r2 = COPY $r1, debug-location !434777",
+              "    $r2 = ADD_ri killed $r2, 28672, debug-location !434777",
+              "    DBG_LABEL !30139, debug-location !434624"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 328,
+        "accesses": 11,
+        "stores": 1,
+        "first": [
+          {
+            "block": 3,
+            "index": 46,
+            "line": "STD $r1, %stack.328, 0",
+            "previous": [
+              "    DBG_LABEL !12878, debug-location !434360",
+              "    DBG_LABEL !12826, debug-location !434359",
+              "    $r1 = COPY $r9, debug-location !434361",
+              "    $r1 = ADD_ri killed $r1, 32138, debug-location !434361"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 322,
+        "accesses": 12,
+        "stores": 4,
+        "first": [
+          {
+            "block": 0,
+            "index": 3,
+            "line": "STD $r1, %stack.322, 0",
+            "previous": [
+              "    successors: %bb.4690(0x30000000), %bb.1(0x50000000)",
+              "    liveins: $r1",
+              "  "
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 327,
+        "accesses": 12,
+        "stores": 1,
+        "first": [
+          {
+            "block": 3,
+            "index": 25,
+            "line": "STD $r1, %stack.327, 0",
+            "previous": [
+              "    $r9 = LDD %stack.318, 0",
+              "    $r1 = COPY $r9, debug-location !434337",
+              "    $r1 = nuw ADD_ri killed $r1, 136, debug-location !434337",
+              "    $r8 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 329,
+        "accesses": 16,
+        "stores": 9,
+        "first": [
+          {
+            "block": 3,
+            "index": 111,
+            "line": "STD $r1, %stack.329, 0",
+            "previous": [
+              "    $r0 = SRL_ri killed $r0, 32, debug-location !434430",
+              "    DBG_LABEL !25968, debug-location !434438",
+              "    $r1 = COPY $r9, debug-location !434439",
+              "    $r1 = nuw ADD_ri killed $r1, 36, debug-location !434439"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 321,
+        "accesses": 23,
+        "stores": 1,
+        "first": [
+          {
+            "block": 0,
+            "index": 58,
+            "line": "STD $r1, %stack.321, 0",
+            "previous": [
+              "    $r1 = AND_ri killed $r1, -61441, debug-location !434206",
+              "    $r1 = OR_ri killed $r1, 45056, debug-location !434206",
+              "    STD killed $r1, %stack.16, 200, debug-location !434206 :: (volatile store (s64) into %ir.328, !tbaa !434207)",
+              "    $r1 = LDD killed $r8, 0, debug-location !434210 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !434176)"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 345,
+        "accesses": 26,
+        "stores": 11,
+        "first": [
+          {
+            "block": 1047,
+            "index": 7,
+            "line": "STW32 killed $w1, %stack.345, 0, debug-location !438691",
+            "previous": [
+              "    DBG_LABEL !140421, debug-location !438690",
+              "    $r1 = MOV_ri 0",
+              "    STD killed $r1, %stack.342, 0",
+              "    $w1 = MOV_ri_32 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 323,
+        "accesses": 34,
+        "stores": 9,
+        "first": [
+          {
+            "block": 1,
+            "index": 6,
+            "line": "STD killed $r1, %stack.323, 0, debug-location !434266",
+            "previous": [
+              "  ",
+              "    DBG_LABEL !6726, debug-location !434257",
+              "    INLINEASM &\"$0 = *(u64 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, $r0, 13 /* imm */, 0, !434264, debug-location !434258",
+              "    DBG_LABEL !6967, debug-location !434265"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 326,
+        "accesses": 55,
+        "stores": 9,
+        "first": [
+          {
+            "block": 14,
+            "index": 23,
+            "line": "STD $r1, %stack.326, 0",
+            "previous": [
+              "    STD $r1, %stack.324, 0",
+              "    STB32 $w1, $r9, 121, implicit killed $r1, debug-location !434601 :: (volatile store (s8) into `ptr getelementptr inbounds ([320 x i8], ptr @__a64_stack, i64 0, i64 121)`, !tbaa !434207)",
+              "    $r1 = COPY $r7, debug-location !434601",
+              "    $r1 = SRL_ri killed $r1, 16, debug-location !434601"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 318,
+        "accesses": 61,
+        "stores": 2,
+        "first": [
+          {
+            "block": 0,
+            "index": 8,
+            "line": "STD killed $r1, %stack.318, 0, debug-location !434174",
+            "previous": [
+              "    $r8 = LD_imm64 @kprog_unspecified_input, debug-location !434174",
+              "    $r1 = LDD $r8, 0, debug-location !434174 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !434176)",
+              "    STD killed $r1, %stack.317, 0, debug-location !434174",
+              "    $r1 = LDD $r8, 0, debug-location !434174 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !434176)"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 325,
+        "accesses": 62,
+        "stores": 15,
+        "first": [
+          {
+            "block": 3,
+            "index": 77,
+            "line": "STD $r1, %stack.325, 0",
+            "previous": [
+              "    INLINEASM &\"*(u64 *)($0 + $1) = $2\", 25 /* sideeffect mayload maystore attdialect */, 131081 /* reguse:GPR */, $r9, 13 /* imm */, 32208, 131081 /* reguse:GPR */, killed $r0, !434397, debug-location !434396",
+              "    DBG_LABEL !19294, debug-location !434398",
+              "    $r1 = COPY $r9, debug-location !434399",
+              "    $r1 = nuw ADD_ri killed $r1, 8, debug-location !434399"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 317,
+        "accesses": 64,
+        "stores": 28,
+        "first": [
+          {
+            "block": 0,
+            "index": 6,
+            "line": "STD killed $r1, %stack.317, 0, debug-location !434174",
+            "previous": [
+              "  ",
+              "    STD $r1, %stack.322, 0",
+              "    $r8 = LD_imm64 @kprog_unspecified_input, debug-location !434174",
+              "    $r1 = LDD $r8, 0, debug-location !434174 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !434176)"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 320,
+        "accesses": 75,
+        "stores": 1,
+        "first": [
+          {
+            "block": 0,
+            "index": 51,
+            "line": "STD killed $r3, %stack.320, 0, debug-location !434206",
+            "previous": [
+              "    DBG_LABEL !745, debug-location !434205",
+              "    $r9 = LD_imm64 @__a64_stack, debug-location !434206",
+              "    DBG_LABEL !449, debug-location !434199",
+              "    $r3 = LDD $r8, 0, debug-location !434200 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !434176)"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 324,
+        "accesses": 84,
+        "stores": 8,
+        "first": [
+          {
+            "block": 1,
+            "index": 8,
+            "line": "STD killed $r1, %stack.324, 0, debug-location !434266",
+            "previous": [
+              "    INLINEASM &\"$0 = *(u64 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, $r0, 13 /* imm */, 0, !434264, debug-location !434258",
+              "    DBG_LABEL !6967, debug-location !434265",
+              "    STD killed $r1, %stack.323, 0, debug-location !434266",
+              "    INLINEASM &\"$0 = *(u64 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, $r0, 13 /* imm */, 16, !434272, debug-location !434266"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 342,
+        "accesses": 91,
+        "stores": 31,
+        "first": [
+          {
+            "block": 770,
+            "index": 9,
+            "line": "STD killed $r7, %stack.342, 0, debug-location !437871",
+            "previous": [
+              "    $r9 = ADD_ri killed $r9, 32, debug-location !437871",
+              "    $w2 = COPY $w0, debug-location !437871",
+              "    $w2 = AND_ri_32 killed $w2, 255, debug-location !437871",
+              "    STD killed $r3, %stack.339, 0, debug-location !437871"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 340,
+        "accesses": 124,
+        "stores": 52,
+        "first": [
+          {
+            "block": 830,
+            "index": 11,
+            "line": "STD killed $r1, %stack.340, 0",
+            "previous": [
+              "    $r1 = AND_ri killed $r1, 16383, debug-location !437999",
+              "    DBG_LABEL !126748, debug-location !438000",
+              "    $r2 = LDD %stack.319, 0",
+              "    $r1 = ADD_rr killed $r1, $r2, debug-location !438001"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 336,
+        "accesses": 125,
+        "stores": 103,
+        "first": [
+          {
+            "block": 736,
+            "index": 5,
+            "line": "STD killed $r9, %stack.336, 0",
+            "previous": [
+              "    liveins: $r2, $r4, $r5, $r6, $r9, $w0",
+              "  ",
+              "    DBG_LABEL !122067, debug-location !437760",
+              "    DBG_LABEL !122119, debug-location !437761"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 341,
+        "accesses": 126,
+        "stores": 41,
+        "first": [
+          {
+            "block": 834,
+            "index": 3,
+            "line": "STD killed $r3, %stack.341, 0",
+            "previous": [
+              "    successors: %bb.835(0x40000000), %bb.836(0x40000000)",
+              "    liveins: $r3, $r9, $w0, $w6, $w7",
+              "  "
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 339,
+        "accesses": 139,
+        "stores": 63,
+        "first": [
+          {
+            "block": 770,
+            "index": 8,
+            "line": "STD killed $r3, %stack.339, 0, debug-location !437871",
+            "previous": [
+              "    $r9 = COPY killed $r5, debug-location !437871",
+              "    $r9 = ADD_ri killed $r9, 32, debug-location !437871",
+              "    $w2 = COPY $w0, debug-location !437871",
+              "    $w2 = AND_ri_32 killed $w2, 255, debug-location !437871"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 343,
+        "accesses": 155,
+        "stores": 41,
+        "first": [
+          {
+            "block": 790,
+            "index": 7,
+            "line": "STW32 killed $w8, %stack.343, 0",
+            "previous": [
+              "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !437913",
+              "    $r9 = nuw ADD_ri killed $r9, 8, debug-location !437909",
+              "    $r1 = MOV_rr %stack.17",
+              "    $r2 = MOV_ri 8, debug-location !437913"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 337,
+        "accesses": 162,
+        "stores": 84,
+        "first": [
+          {
+            "block": 712,
+            "index": 4,
+            "line": "STW32 killed $w2, %stack.337, 0",
+            "previous": [
+              "    successors: %bb.735(0x50000000), %bb.713(0x30000000)",
+              "    liveins: $r1, $r3, $r4, $r5, $w0, $w9",
+              "  ",
+              "    $w2 = MOV_ri_32 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 331,
+        "accesses": 176,
+        "stores": 106,
+        "first": [
+          {
+            "block": 39,
+            "index": 9,
+            "line": "STW32 killed $w1, %stack.331, 0",
+            "previous": [
+              "    DBG_LABEL !43034, debug-location !435048",
+              "    $r2 = MOV_ri 0",
+              "    INLINEASM &\"*(u64 *)($0 + $1) = $2\", 25 /* sideeffect mayload maystore attdialect */, 131081 /* reguse:GPR */, killed $r7, 13 /* imm */, 128, 131081 /* reguse:GPR */, $r2, !435050, debug-location !435049",
+              "    $w1 = MOV_ri_32 6"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 338,
+        "accesses": 191,
+        "stores": 80,
+        "first": [
+          {
+            "block": 834,
+            "index": 4,
+            "line": "STW32 killed $w0, %stack.338, 0",
+            "previous": [
+              "    successors: %bb.835(0x40000000), %bb.836(0x40000000)",
+              "    liveins: $r3, $r9, $w0, $w6, $w7",
+              "  ",
+              "    STD killed $r3, %stack.341, 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 319,
+        "accesses": 205,
+        "stores": 94,
+        "first": [
+          {
+            "block": 0,
+            "index": 10,
+            "line": "STD killed $r1, %stack.319, 0, debug-location !434174",
+            "previous": [
+              "    STD killed $r1, %stack.317, 0, debug-location !434174",
+              "    $r1 = LDD $r8, 0, debug-location !434174 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !434176)",
+              "    STD killed $r1, %stack.318, 0, debug-location !434174",
+              "    $r1 = LDD $r8, 0, debug-location !434174 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !434176)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request": "post-3EJcuD",
+    "rank": [
+      {
+        "slot": 588,
+        "accesses": 2,
+        "stores": 1,
+        "first": [
+          {
+            "block": 0,
+            "index": 126,
+            "line": "STD $r2, %stack.588, 0",
+            "previous": [
+              "    DBG_LABEL !506, debug-location !26633",
+              "    $r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !26637",
+              "    $r2 = ADD_ri killed $r2, 216, debug-location !26637",
+              "    $r1 = MOV_ri -144"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 600,
+        "accesses": 2,
+        "stores": 1,
+        "first": [
+          {
+            "block": 2,
+            "index": 7,
+            "line": "STD killed $r2, %stack.600, 0",
+            "previous": [
+              "    DBG_LABEL !546, debug-location !26673",
+              "    DBG_LABEL !547, debug-location !26675",
+              "    DBG_LABEL !548, debug-location !26676",
+              "    STD killed $r0, %stack.585, 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 595,
+        "accesses": 6,
+        "stores": 1,
+        "first": [
+          {
+            "block": 2,
+            "index": 8,
+            "line": "STD killed $r8, %stack.595, 0",
+            "previous": [
+              "    DBG_LABEL !547, debug-location !26675",
+              "    DBG_LABEL !548, debug-location !26676",
+              "    STD killed $r0, %stack.585, 0",
+              "    STD killed $r2, %stack.600, 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 590,
+        "accesses": 23,
+        "stores": 1,
+        "first": [
+          {
+            "block": 1,
+            "index": 11,
+            "line": "STD $r1, %stack.590, 0",
+            "previous": [
+              "    DBG_LABEL !519, debug-location !26657",
+              "    $r1 = COPY $r0, debug-location !26658",
+              "    $r1 = ADD_ri killed $r1, 4, debug-location !26658",
+              "    $r9 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 587,
+        "accesses": 42,
+        "stores": 2,
+        "first": [
+          {
+            "block": 1,
+            "index": 16,
+            "line": "STD $r1, %stack.587, 0",
+            "previous": [
+              "    INLINEASM &\"*(u8 *)($0 + 0) = $1\", 25 /* sideeffect mayload maystore attdialect */, 131081 /* reguse:GPR */, killed $r1, 131081 /* reguse:GPR */, $r9, !26661, debug-location !26659",
+              "    DBG_LABEL !520, debug-location !26662",
+              "    $r1 = COPY $r0, debug-location !26663",
+              "    $r1 = ADD_ri killed $r1, 32006, debug-location !26663"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 614,
+        "accesses": 48,
+        "stores": 38,
+        "first": [
+          {
+            "block": 24291,
+            "index": 6,
+            "line": "STD $r6, %stack.614, 0",
+            "previous": [
+              "  ",
+              "    $r5 = MOV_ri 0",
+              "    $w2 = MOV_ri_32 0",
+              "    DBG_LABEL !16070, debug-location !37197"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 585,
+        "accesses": 51,
+        "stores": 2,
+        "first": [
+          {
+            "block": 2,
+            "index": 6,
+            "line": "STD killed $r0, %stack.585, 0",
+            "previous": [
+              "  ",
+              "    DBG_LABEL !546, debug-location !26673",
+              "    DBG_LABEL !547, debug-location !26675",
+              "    DBG_LABEL !548, debug-location !26676"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 633,
+        "accesses": 226,
+        "stores": 133,
+        "first": [
+          {
+            "block": 2240,
+            "index": 8,
+            "line": "STW32 killed $w1, %stack.633, 0",
+            "previous": [
+              "    $r1 = MOV_rr %stack.1",
+              "    JAL @bpf_iter_num_destroy, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, debug-location !28961",
+              "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !28961",
+              "    $w1 = LDW32 %stack.626, 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 624,
+        "accesses": 258,
+        "stores": 137,
+        "first": [
+          {
+            "block": 1492,
+            "index": 13,
+            "line": "STD $r8, %stack.624, 0",
+            "previous": [
+              "    DBG_LABEL !1505, debug-location !27558",
+              "    DBG_LABEL !1504, debug-location !27557",
+              "    $r1 = MOV_ri 0",
+              "    STD killed $r1, %stack.623, 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 608,
+        "accesses": 268,
+        "stores": 159,
+        "first": [
+          {
+            "block": 2253,
+            "index": 6,
+            "line": "STW32 killed $w1, %stack.608, 0, debug-location !29018",
+            "previous": [
+              "    $r1 = MOV_ri 0",
+              "    STD killed $r1, %stack.601, 0",
+              "    $w1 = MOV_ri_32 0",
+              "    DBG_LABEL !4945, debug-location !29017"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 635,
+        "accesses": 268,
+        "stores": 75,
+        "first": [
+          {
+            "block": 3750,
+            "index": 7,
+            "line": "STW32 killed $w2, %stack.635, 0",
+            "previous": [
+              "    DBG_LABEL !5520, debug-location !29486",
+              "    $r2 = MOV_ri 0",
+              "    STD killed $r2, %stack.625, 0",
+              "    $w2 = MOV_ri_32 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 620,
+        "accesses": 280,
+        "stores": 87,
+        "first": [
+          {
+            "block": 5,
+            "index": 4,
+            "line": "STD killed $r2, %stack.620, 0",
+            "previous": [
+              "    successors: %bb.6(0x30000000), %bb.7(0x50000000)",
+              "    liveins: $r2, $r6, $r9",
+              "  ",
+              "    DBG_LABEL !575, debug-location !26702"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 601,
+        "accesses": 288,
+        "stores": 119,
+        "first": [
+          {
+            "block": 1492,
+            "index": 5,
+            "line": "STD killed $r0, %stack.601, 0",
+            "previous": [
+              "    liveins: $r0, $r6, $r8, $r9",
+              "  ",
+              "    DBG_LABEL !1502, debug-location !27554",
+              "    DBG_LABEL !1503, debug-location !27555"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 619,
+        "accesses": 335,
+        "stores": 145,
+        "first": [
+          {
+            "block": 5,
+            "index": 17,
+            "line": "STD killed $r1, %stack.619, 0, debug-location !26705",
+            "previous": [
+              "    $r1 = OR_ri killed $r1, 2304, debug-location !26703",
+              "    STD killed $r1, %stack.534, 0, debug-location !26703 :: (volatile store (s64) into %ir.536, !tbaa !26596)",
+              "    $r1 = MOV_ri 0",
+              "    DBG_LABEL !576, debug-location !26704"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 627,
+        "accesses": 382,
+        "stores": 311,
+        "first": [
+          {
+            "block": 1477,
+            "index": 4,
+            "line": "STW32 killed $w5, %stack.627, 0",
+            "previous": [
+              "    successors: %bb.1478(0x30000000), %bb.1489(0x50000000)",
+              "    liveins: $r1, $r8, $r9, $w5",
+              "  ",
+              "    DBG_LABEL !1067, debug-location !27459"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 628,
+        "accesses": 396,
+        "stores": 236,
+        "first": [
+          {
+            "block": 1494,
+            "index": 4,
+            "line": "STW32 killed $w1, %stack.628, 0",
+            "previous": [
+              "    successors: %bb.20436(0x50000000), %bb.20304(0x30000000)",
+              "    liveins: $r0",
+              "  ",
+              "    $w1 = MOV_ri_32 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 611,
+        "accesses": 447,
+        "stores": 143,
+        "first": [
+          {
+            "block": 0,
+            "index": 4,
+            "line": "STD killed $r0, %stack.611, 0",
+            "previous": [
+              "    successors: %bb.45540(0x30000000), %bb.1(0x50000000)",
+              "    liveins: $r1",
+              "  ",
+              "    $r0 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 616,
+        "accesses": 460,
+        "stores": 211,
+        "first": [
+          {
+            "block": 0,
+            "index": 6,
+            "line": "STD killed $r0, %stack.616, 0",
+            "previous": [
+              "  ",
+              "    $r0 = MOV_ri 0",
+              "    STD killed $r0, %stack.611, 0",
+              "    $r0 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 631,
+        "accesses": 467,
+        "stores": 296,
+        "first": [
+          {
+            "block": 2113,
+            "index": 3,
+            "line": "STD killed $r9, %stack.631, 0",
+            "previous": [
+              "    successors: %bb.2114(0x40000000), %bb.2115(0x40000000)",
+              "    liveins: $r0, $r2, $r3, $r7, $r9, $w4, $w5",
+              "  "
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 622,
+        "accesses": 510,
+        "stores": 321,
+        "first": [
+          {
+            "block": 1494,
+            "index": 8,
+            "line": "STD killed $r1, %stack.622, 0",
+            "previous": [
+              "    STW32 killed $w1, %stack.628, 0",
+              "    $r1 = MOV_ri 0",
+              "    DBG_LABEL !1522, debug-location !27572",
+              "    DBG_LABEL !1521, debug-location !27571"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 623,
+        "accesses": 523,
+        "stores": 376,
+        "first": [
+          {
+            "block": 1492,
+            "index": 12,
+            "line": "STD killed $r1, %stack.623, 0",
+            "previous": [
+              "    $r3 = ADD_ri killed $r3, 72, debug-location !27556",
+              "    DBG_LABEL !1505, debug-location !27558",
+              "    DBG_LABEL !1504, debug-location !27557",
+              "    $r1 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 626,
+        "accesses": 536,
+        "stores": 244,
+        "first": [
+          {
+            "block": 1507,
+            "index": 15,
+            "line": "STW32 killed $w1, %stack.626, 0",
+            "previous": [
+              "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w6, 2147483657 /* reguse tiedto:$0 */, $w6(tied-def 3), !26817, implicit killed $r6, implicit-def $r6, debug-location !27698",
+              "    $w1 = MOV_ri_32 0",
+              "    DBG_LABEL !1655, debug-location !27701",
+              "    DBG_LABEL !1654, debug-location !27699"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 629,
+        "accesses": 540,
+        "stores": 232,
+        "first": [
+          {
+            "block": 1596,
+            "index": 7,
+            "line": "STD killed $r8, %stack.629, 0",
+            "previous": [
+              "    DBG_LABEL !3001, debug-location !28120",
+              "    DBG_LABEL !3002, debug-location !28121",
+              "    $r2 = COPY killed $r7",
+              "    $r7 = COPY killed $r3"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 632,
+        "accesses": 578,
+        "stores": 328,
+        "first": [
+          {
+            "block": 2249,
+            "index": 4,
+            "line": "STD killed $r1, %stack.632, 0, debug-location !28995",
+            "previous": [
+              "    successors: %bb.2250(0x30000000), %bb.2251(0x50000000)",
+              "  ",
+              "    DBG_LABEL !4921, debug-location !28994",
+              "    $r1 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 634,
+        "accesses": 593,
+        "stores": 418,
+        "first": [
+          {
+            "block": 3605,
+            "index": 5,
+            "line": "STD killed $r2, %stack.634, 0",
+            "previous": [
+              "    liveins: $r1, $r7",
+              "  ",
+              "    DBG_LABEL !5493, debug-location !29459",
+              "    $r2 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 630,
+        "accesses": 696,
+        "stores": 433,
+        "first": [
+          {
+            "block": 1629,
+            "index": 5,
+            "line": "STW32 $w4, %stack.630, 0",
+            "previous": [
+              "    liveins: $r0, $r3, $r7, $r8, $w4, $w6",
+              "  ",
+              "    dead $r1 = LDD %stack.584, 0",
+              "    INLINEASM &\"$0 = *(u64 *)($1 + 0)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, $r3, !26797, debug-location !28188"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 617,
+        "accesses": 736,
+        "stores": 640,
+        "first": [
+          {
+            "block": 25867,
+            "index": 37,
+            "line": "STD killed $r3, %stack.617, 0",
+            "previous": [
+              "    $w5 = COPY $w4, implicit-def $r5",
+              "    $r5 = SLL_ri killed $r5, 32",
+              "    $r0 = OR_rr killed $r0, killed $r5",
+              "    STD killed $r0, %stack.616, 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 586,
+        "accesses": 772,
+        "stores": 524,
+        "first": [
+          {
+            "block": 0,
+            "index": 134,
+            "line": "STW32 killed $w1, %stack.586, 0, debug-location !26640",
+            "previous": [
+              "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !26637",
+              "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !26637",
+              "    $w1 = MOV_ri_32 0",
+              "    DBG_LABEL !510, debug-location !26639"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 621,
+        "accesses": 776,
+        "stores": 519,
+        "first": [
+          {
+            "block": 1477,
+            "index": 5,
+            "line": "STD killed $r8, %stack.621, 0",
+            "previous": [
+              "    liveins: $r1, $r8, $r9, $w5",
+              "  ",
+              "    DBG_LABEL !1067, debug-location !27459",
+              "    STW32 killed $w5, %stack.627, 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 610,
+        "accesses": 809,
+        "stores": 464,
+        "first": [
+          {
+            "block": 3026,
+            "index": 7,
+            "line": "STD killed $r2, %stack.610, 0, debug-location !29348",
+            "previous": [
+              "    DBG_LABEL !5424, debug-location !29345",
+              "    $w2 = MOV_ri_32 0",
+              "    STW32 killed $w2, %stack.630, 0",
+              "    $r2 = MOV_ri 0"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 584,
+        "accesses": 867,
+        "stores": 1,
+        "first": [
+          {
+            "block": 0,
+            "index": 36,
+            "line": "STD killed $r6, %stack.584, 0",
+            "previous": [
+              "    $r3 = LDD $r6, 0, debug-location !26605 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !26596)",
+              "    $r4 = LDD $r6, 0, debug-location !26608 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !26596)",
+              "    $r5 = LDD $r6, 0, debug-location !26611 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !26596)",
+              "    $r6 = LDD killed $r6, 0, debug-location !26614 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !26596)"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 625,
+        "accesses": 951,
+        "stores": 607,
+        "first": [
+          {
+            "block": 1491,
+            "index": 30,
+            "line": "STD killed $r2, %stack.625, 0, debug-location !27549",
+            "previous": [
+              "    $r8 = COPY $r0, debug-location !27549",
+              "    $r1 = LD_imm64 @kprog_unspecified_input, debug-location !27549",
+              "    $r0 = LDD $r1, 0, debug-location !27549 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !26596)",
+              "    $r2 = LDD $r1, 0, debug-location !27549 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !26596)"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 602,
+        "accesses": 1041,
+        "stores": 640,
+        "first": [
+          {
+            "block": 1505,
+            "index": 6,
+            "line": "STD killed $r4, %stack.602, 0",
+            "previous": [
+              "  ",
+              "    DBG_LABEL !1639, debug-location !27663",
+              "    STD killed $r2, %stack.601, 0",
+              "    STD killed $r1, %stack.619, 0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
