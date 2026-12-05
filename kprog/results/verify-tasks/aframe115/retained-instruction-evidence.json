@@ -1,0 +1,57 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "source_commit": "580d8ee161091d333596c767e09299e4599c9e2b",
+  "verification_commit": "580d8ee161091d333596c767e09299e4599c9e2b",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "B_sha256": "6da20baa88e60303fc97b9c8e4abe69497b026cc15604fccd4fddd94a3c7932f",
+  "B_digest": "5856f0b255aaea485fd688061a7cdb313f20f7f90fddb21037eed07ff6f74c11",
+  "indexed_key": "9d40e6e68ba5489c8e9f9d3a640de5d553aff097450118186fa2865359284c19",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stack_bytes": 440,
+  "stopping_instruction": 13819,
+  "bytecode_excerpt": [
+    "13813:\tif w1 == 0x4 goto +0x44 <LBB_END0_3153>",
+    "13814:\tif w1 == 0x1 goto +0x8 <LBB_END0_3137>",
+    "13815:\tr1 = *(u32 *)(r10 - 0x188)",
+    "13816:\tw1 &= 0xff",
+    "13817:\tif w1 == 0x7 goto +0x3e <LBB_END0_3152>",
+    "13818:\tif w1 > 0x6 goto +0x4 <LBB_END0_3137>",
+    "13819:\tw2 = 0x1",
+    "13820:\tw2 <<= w1",
+    "13821:\tw2 &= 0x6c",
+    "13822:\tif w2 != 0x0 goto +0x3b <LBB_END0_3153>"
+  ],
+  "checker_stop": [
+    "13819: (b4) w2 = 1",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 22440883 usec",
+    "stack depth 440",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 59 total_states 1083138 peak_states 190052 mark_read 0",
+    ""
+  ],
+  "nearest_preceding_BTF_line": {
+    "B": 13807,
+    "file": "/var/tmp/kprog-tmp/aframe113/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-9b699a94b2f91e2531db3095ad949dc56990f6b4a7d8da7fb10d8329ee6e4254-2k2zzeb_/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "line": 23402
+  },
+  "native_region": "P0x1b84: ldr x8, [x13]",
+  "native_excerpt": [
+    "1b7c:\t9100818d \tadd\tx13, x12, #0x20",
+    "1b80:\tb6f8018d \ttbz\tx13, #63, 1bb0 <vfs_writev_magic_return+0x1bb0>",
+    "1b84:\tf94001a8 \tldr\tx8, [x13]",
+    "1b88:\tf94005ae \tldr\tx14, [x13, #8]",
+    "1b8c:\t1400000b \tb\t1bb8 <vfs_writev_magic_return+0x1bb8>",
+    "1b90:\teb08019f \tcmp\tx12, x8",
+    "1b94:\t54007ae1 \tb.ne\t2af0 <vfs_writev_magic_return+0x2af0>  // b.any"
+  ],
+  "mapping_scope": "B13819 is generated tag dispatch within the P0x1b84 pointer-load lowering region; it is not a distinct native instruction.",
+  "measured_cause": "Stock checker processing limit reached; the ordinary log does not identify the growing state dimension.",
+  "new_generations": 0,
+  "new_ordinary_loads": 0,
+  "new_diagnostics": 0,
+  "next_step": "Capture state once for this exact retained B with the arm64 agenerr21 diagnostic path, keeping the indexed ordinary refusal; histogram the visited instructions and register dimensions around B13819/P0x1b84 and the bounded-copy iterator regions before selecting a semantics-preserving compiler change.",
+  "background_jobs": []
+}
