@@ -37,14 +37,14 @@ private def test : CC.Stmt := by run_tac cachePart (← `(parts.test))
 private def assign : CC.Stmt := by run_tac cachePart (← `(parts.assign))
 def write : CC.Stmt := by run_tac cachePart (← `(parts.write))
 theorem source : Arm64MemcpyStoreMask.afterValue = .Ssequence setup test ∧
-    setup = .Ssequence Arm64Program.s_kprog_arm64_program_memcpy_36 assign := ⟨rfl,rfl⟩
+    setup = .Ssequence Arm64Program.s_kprog_arm64_program_memcpy_34 assign := ⟨rfl,rfl⟩
 
 def index (i : Fin 16) : BitVec 64 := BitVec.ofNat 64 (80+i.val)
 def action (i : Fin 16) : BitVec 32 := if i.val=0 ∨ i.val=8 then 1 else 2
 private def aligned (i : Fin 16) : BitVec 32 := if i.val=0 ∨ i.val=8 then 1 else 0
 def temps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
-  (((((le.set Arm64Program._t'31 (.Vint 0)).set Arm64Program._t'33 (.Vint (aligned i))).set
-    Arm64Program._t'32 (.Vint (action i))).set Arm64Program._t'32 (.Vint (action i))).set
+  (((((le.set Arm64Program._t'29 (.Vint 0)).set Arm64Program._t'31 (.Vint (aligned i))).set
+    Arm64Program._t'30 (.Vint (action i))).set Arm64Program._t'30 (.Vint (action i))).set
     Arm64Program.___a64_stw_action (.Vint (action i)))
 
 private theorem cases16 : ∀ i : Fin 16,
@@ -63,7 +63,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
   rcases cases16 i with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals
     apply internalRun_of_steps
-    all_goals simp +decide [source.1,source.2,Arm64Program.s_kprog_arm64_program_memcpy_36,
+    all_goals simp +decide [source.1,source.2,Arm64Program.s_kprog_arm64_program_memcpy_34,
       assign,test,write,InternalPath,InternalState,steps,temps,action,aligned,index,
       CC.doStep,CC.doEvalExpr,hwidth,hindex,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
@@ -77,8 +77,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
       CC.Integers.Int.zero_ext,CC.Integers.MI.zero_ext,CC.E0,CC.Eapp,List.nil_append]
 
 theorem kept (le : CC.TempEnv) (i : Fin 16) (id : CC.Ident)
-    (actionOther : Arm64Program.___a64_stw_action ≠ id) (choiceOther : Arm64Program._t'32 ≠ id)
-    (alignedOther : Arm64Program._t'33 ≠ id) (guardOther : Arm64Program._t'31 ≠ id) :
+    (actionOther : Arm64Program.___a64_stw_action ≠ id) (choiceOther : Arm64Program._t'30 ≠ id)
+    (alignedOther : Arm64Program._t'31 ≠ id) (guardOther : Arm64Program._t'29 ≠ id) :
     (temps le i).get id = le.get id := by
   simp only [temps,CC.PTree.gso _ _ _ _ actionOther,CC.PTree.gso _ _ _ _ choiceOther,
     CC.PTree.gso _ _ _ _ alignedOther,CC.PTree.gso _ _ _ _ guardOther]
