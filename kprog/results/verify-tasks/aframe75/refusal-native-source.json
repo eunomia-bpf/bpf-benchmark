@@ -1,0 +1,44 @@
+{
+  "73839": {
+    "source_line": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "preceding_native_context": [
+      {
+        "line": 73811,
+        "text": "\t/* 0x32bc: tbz w1, #1, 2f30 <vfs_writev_magic_return+0x2f30> */"
+      },
+      {
+        "line": 73812,
+        "text": "\tARM64_SIM_A64_TBZ(ARM64_X1, 1, 0x32bc, 0x2f30, arm64_l_2f30);"
+      },
+      {
+        "line": 73838,
+        "text": "\t/* 0x32c0: ldrh w10, [x8, w9, uxtw] */"
+      }
+    ]
+  },
+  "73869": {
+    "source_line": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X0, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "preceding_native_context": [
+      {
+        "line": 73811,
+        "text": "\t/* 0x32bc: tbz w1, #1, 2f30 <vfs_writev_magic_return+0x2f30> */"
+      },
+      {
+        "line": 73812,
+        "text": "\tARM64_SIM_A64_TBZ(ARM64_X1, 1, 0x32bc, 0x2f30, arm64_l_2f30);"
+      },
+      {
+        "line": 73838,
+        "text": "\t/* 0x32c0: ldrh w10, [x8, w9, uxtw] */"
+      },
+      {
+        "line": 73839,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);"
+      },
+      {
+        "line": 73868,
+        "text": "\t/* 0x32c4: strh w10, [x0, w9, uxtw] */"
+      }
+    ]
+  }
+}

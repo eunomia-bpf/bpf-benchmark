@@ -1,0 +1,8 @@
+f6825df21713e9e57310b07b26bc8818bb91672e Isolate arm64 scalar-copy state in its native ABI
+ba399ef24e412970234c18f46d90b8f859fde50a Give the arm64 copy function its own proof section
+96b9c13185f2e4697a8922c04894df1eec838d6a Fit isolated arm64 copy within the shared stack budget
+b6b7a23c143bed839857602b084b1b423b5bce5a Keep packed arm64 stack-tag updates within one byte
+cd98aa070910d78cde68a1614ac5f9eb143fd333 Use halfword cells to retain the arm64 frame budget
+f52243b62bd816e9d78ff615f8add4241f9d2f59 Forward packed arm64 tag updates through halfword cells
+91bbd959cba15800650ada8f5408b3e4be7dd705 Preserve arm64 packed tag intervals through full spill words
+27634f3c04a84823406807e51b525a36730a0a12 Unroll bounded arm64 fill tails
