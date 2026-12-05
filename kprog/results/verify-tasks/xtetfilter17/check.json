@@ -1,0 +1,5 @@
+{
+  "8595": "#if defined(__bpf__) || defined(__BPF__)\n{ int __x86_two_latch_iter;\nbpf_for(__x86_two_latch_iter, 0, 10) {\nX86_SIM_L_WRITE_REG_WIDTH(X86_R12, 10U - (__u32)__x86_two_latch_iter, X86_WIDTH_32);\n#endif\ngoto x86_l_21a0;",
+  "8602": "if (X86_SIM_L_READ_REG(X86_R12) == 0) goto x86_l_2393;\n#if defined(__bpf__) || defined(__BPF__)\ncontinue;\n#endif",
+  "9101": "#if defined(__bpf__) || defined(__BPF__)\nif (X86_SIM_L_READ_REG(X86_R12) != 0) continue;\nbreak;\n} }\n#else\nif (X86_SIM_L_READ_REG(X86_R12) != 0) goto x86_l_21a0;\n#endif"
+}
