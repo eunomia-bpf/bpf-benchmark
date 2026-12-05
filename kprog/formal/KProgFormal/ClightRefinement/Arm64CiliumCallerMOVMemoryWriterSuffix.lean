@@ -110,7 +110,7 @@ theorem prefix_run {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (zero : le.get ___a64_store_off = some (.Vlong (0#64)))
     (value : le.get ___a64_store_value = some (.Vlong base)) (k : CC.Cont) :
     ∃ word : Arm64CiliumCallerMemoryWriterWord.Store (before := cache.after) storage base,
-      InternalRun ge 174
+      InternalRun ge 168
         (.State procedure .Sskip (Arm64CiliumCallerMOVReturnEntry.groupCont k) (allocation m).1 le cache.after)
         (.State procedure Arm64CiliumCallerMOVMemoryWriterUnmaterialize.after
           (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.continuation
