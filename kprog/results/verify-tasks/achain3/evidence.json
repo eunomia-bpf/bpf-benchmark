@@ -105,5 +105,19 @@
     504,
     40
   ],
-  "spark_B_sha256": "d644ebf89e52be479f1cee718d4de41e1beee07001a4e8e32b0e025c503c7267"
+  "spark_B_sha256": "d644ebf89e52be479f1cee718d4de41e1beee07001a4e8e32b0e025c503c7267",
+  "candidate_source_commit": "634256a2ccb85e4ef6ceba3b3b117d516b61e5fb",
+  "candidate_frames": [
+    {
+      "section": "kprobe/trusted",
+      "instructions": 29507,
+      "deepest_direct_stack_offset": -528
+    }
+  ],
+  "candidate_verdict": {
+    "verdict": "refused",
+    "B": 6561,
+    "processed": 14854,
+    "reason": "4-byte stack write at offset -520"
+  }
 }
