@@ -198,7 +198,7 @@ theorem execute {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
     (rhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock j) 0 = some (.Vint (4#32)))
     (cache : Arm64RegisterReads.WarmEntryCache false memory.nextblock memory (.Vptr entry.block 0) base) :
     ∃ after, Arm64RegisterWrite.Result storage dst (lhs + (raw + base)) false after ∧
-      InternalRun Arm64ProgramEntryLinked.ge 467
+      InternalRun Arm64ProgramEntryLinked.ge 469
         (.State Arm64Nop.handler Arm64Nop.handler.fn_body k e le memory)
         (.State Arm64Nop.handler .Sskip k e (finalTemps le lhs (raw + base)) after) := by
   have operands := Arm64AddRegisterPrefix.body_operands storage i j lhs raw base e le k
