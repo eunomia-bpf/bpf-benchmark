@@ -66,7 +66,7 @@ theorem original_reads {initial before markWritten markAfter constantWritten con
     (bound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
     (second : OrdinaryCall.Result (first.storage bound) 2 (16#64) addresses origins next nextK
       constantWritten constantAfter) (k : CC.Cont) :
-    InternalRun world 162
+    InternalRun world 164
       (.Callstate (.Internal Arm64MemsetSource.handler) [.Vptr entry.block 0] k constantAfter)
       (.State Arm64MemsetSource.handler Arm64MemsetSource.afterReads (Arm64MemsetSource.continuation k)
         (Arm64MemsetSource.allocation constantAfter).1
