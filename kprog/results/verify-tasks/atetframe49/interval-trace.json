@@ -1,0 +1,313 @@
+{
+  "request": "post-JJoagQ",
+  "retained_source": "5b78aef7fa",
+  "retained_B_instruction": 490057,
+  "retained_verdict": "refused",
+  "retained_processed": 1237,
+  "native_index_bound": [
+    0,
+    4
+  ],
+  "address_offset": 24224,
+  "element_bytes": 4,
+  "map_value_size": 25632,
+  "maximum_access_end": 24244,
+  "MIR_bound_block": [
+    "  bb.141 (%ir-block.1665):",
+    "    successors: %bb.26(0x04000000), %bb.142(0x7c000000)",
+    "    liveins: $r0, $r1, $r4, $r9",
+    "  ",
+    "    $r6 = COPY $r1, debug-location !383183",
+    "    $r6 = SLL_ri killed $r6, 32, debug-location !383183",
+    "    $r6 = SRL_ri killed $r6, 32, debug-location !383183",
+    "    DBG_LABEL !12362, debug-location !383185",
+    "    DBG_LABEL !12361, debug-location !383184",
+    "    JUGT_ri_32 $w1, 4, %bb.26, implicit killed $r1",
+    "    JMP %bb.142",
+    "  "
+  ],
+  "equivalence": "((x << 32) mod 2^64) >> 32 == x mod 2^32",
+  "transformation": "COPY plus shift pair becomes MOV_rr_32; comparisons and memory operations remain",
+  "retained_mir": "/workspaces/kprog-raw/atetframe43/mir/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.mir.gz",
+  "retained_mir_sha256": "f5d2371443791623c30c027db4dc23a0c6a2310bd4d7ea75dd8090d55427d158",
+  "address_path_blocks": [
+    {
+      "block": 141,
+      "instructions": [
+        "bb.141 (%ir-block.1665):",
+        "successors: %bb.26(0x04000000), %bb.142(0x7c000000)",
+        "liveins: $r0, $r1, $r4, $r9",
+        "",
+        "$r6 = COPY $r1",
+        "$r6 = SLL_ri killed $r6, 32",
+        "$r6 = SRL_ri killed $r6, 32",
+        "JUGT_ri_32 $w1, 4, %bb.26, implicit killed $r1",
+        "JMP %bb.142",
+        ""
+      ]
+    },
+    {
+      "block": 142,
+      "instructions": [
+        "bb.142..thread828733:",
+        "successors: %bb.144(0x2aaaaaab), %bb.143(0x55555555)",
+        "liveins: $r0, $r4, $r6, $r9",
+        "",
+        "$w2 = LDW32 %stack.459, 0",
+        "STD $r0, %stack.471, 0",
+        ""
+      ]
+    },
+    {
+      "block": 143,
+      "instructions": [
+        "bb.143..thread828733:",
+        "successors: %bb.144(0x40000001), %bb.145(0x3fffffff)",
+        "liveins: $r0, $r4, $r6, $r9, $w1, $w2",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 144,
+      "instructions": [
+        "bb.144..thread828743:",
+        "successors: %bb.146(0x80000000)",
+        "liveins: $r0, $r4, $r6, $r9",
+        "",
+        "$r3 = COPY $r6",
+        "$r3 = nuw nsw SLL_ri killed $r3, 2",
+        ""
+      ]
+    },
+    {
+      "block": 145,
+      "instructions": [
+        "bb.145 (%ir-block.1677):",
+        "successors: %bb.154(0x30000000), %bb.146(0x50000000)",
+        "liveins: $r0, $r4, $r6, $r9, $w2",
+        "",
+        "$r3 = COPY $r6",
+        "$r3 = nuw nsw SLL_ri killed $r3, 2",
+        ""
+      ]
+    },
+    {
+      "block": 146,
+      "instructions": [
+        "bb.146 (%ir-block.1680):",
+        "successors: %bb.147(0x40000000), %bb.149(0x40000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9",
+        "",
+        "$r3 = ADD_rr killed $r3, killed $r1",
+        "$w7 = MOV_ri_32 0",
+        ""
+      ]
+    },
+    {
+      "block": 147,
+      "instructions": [
+        "bb.147 (%ir-block.1680):",
+        "successors: %bb.155(0x33333333), %bb.148(0x4ccccccd)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w1, $w7",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 148,
+      "instructions": [
+        "bb.148 (%ir-block.1680):",
+        "successors: %bb.157(0x55555555), %bb.156(0x2aaaaaab)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w1, $w7",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 149,
+      "instructions": [
+        "bb.149 (%ir-block.1680):",
+        "successors: %bb.157(0x33333333), %bb.150(0x4ccccccd)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w1, $w7",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 150,
+      "instructions": [
+        "bb.150 (%ir-block.1680):",
+        "successors: %bb.151(0x55555555), %bb.156(0x2aaaaaab)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w1, $w7",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 151,
+      "instructions": [
+        "bb.151 (%ir-block.1685):",
+        "successors: %bb.153(0x30000000), %bb.152(0x50000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9",
+        "",
+        "JEQ_ri $r3, 0, %bb.153",
+        ""
+      ]
+    },
+    {
+      "block": 152,
+      "instructions": [
+        "bb.152..critedge825379.thread:",
+        "successors: %bb.158(0x80000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9",
+        "",
+        "$w7 = MOV_ri_32 0",
+        "$w2 = LDW32 %stack.459, 0",
+        ""
+      ]
+    },
+    {
+      "block": 153,
+      "instructions": [
+        "bb.153..thread845825:",
+        "successors: %bb.178(0x80000000)",
+        "liveins: $r0, $r4, $r6, $r9",
+        "",
+        "$r6 = nuw nsw SLL_ri killed $r6, 3",
+        "$r6 = ADD_rr killed $r6, killed $r1",
+        ""
+      ]
+    },
+    {
+      "block": 154,
+      "instructions": [
+        "bb.154 (%ir-block.1691):",
+        "successors: %bb.156(0x40000000), %bb.166(0x40000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9",
+        "",
+        "$r3 = ADD_rr killed $r3, killed $r1",
+        "$w7 = MOV_ri_32 1",
+        "$r1 = COPY $r3",
+        ""
+      ]
+    },
+    {
+      "block": 155,
+      "instructions": [
+        "bb.155..thread362:",
+        "successors: %bb.156(0x40000000), %bb.167(0x40000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w7",
+        "",
+        "$r1 = COPY $r3",
+        ""
+      ]
+    },
+    {
+      "block": 156,
+      "instructions": [
+        "bb.156..thread828762:",
+        "successors: %bb.157(0x30000000), %bb.168(0x50000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w7",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 157,
+      "instructions": [
+        "bb.157..critedge825379:",
+        "successors: %bb.161(0x40000000), %bb.158(0x40000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w7",
+        "",
+        "$w2 = LDW32 %stack.459, 0",
+        ""
+      ]
+    },
+    {
+      "block": 158,
+      "instructions": [
+        "bb.158 (%ir-block.1703):",
+        "successors: %bb.160(0x0ccccccb), %bb.159(0x73333335)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w2, $w7",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 159,
+      "instructions": [
+        "bb.159 (%ir-block.1703):",
+        "successors: %bb.164(0x71c71c72), %bb.160(0x0e38e38e)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w1, $w7",
+        "",
+        "$w2 = MOV_ri_32 1",
+        "$w2 = SLL_rr_32 killed $w2, killed $w1",
+        "$w2 = AND_ri_32 killed $w2, 108",
+        "JNE_ri_32 killed $w2, 0, %bb.164",
+        ""
+      ]
+    },
+    {
+      "block": 160,
+      "instructions": [
+        "bb.160..thread360:",
+        "successors: %bb.165(0x80000000)",
+        "liveins: $r3, $r6, $r9, $w7",
+        "",
+        "$r3 = nuw ADD_ri killed $r3, 24224",
+        "$r1 = MOV_rr %stack.19",
+        "JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3",
+        "$r0 = LDD %stack.471, 0",
+        "$r4 = LDD %stack.460, 0",
+        ""
+      ]
+    },
+    {
+      "block": 161,
+      "instructions": [
+        "bb.161 (%ir-block.1710):",
+        "successors: %bb.162(0x40000000), %bb.163(0x40000000)",
+        "liveins: $r0, $r3, $r6, $r9, $w7",
+        "",
+        "$r2 = COPY $r3",
+        "$r3 = nsw ADD_ri killed $r3, 24224",
+        "JSGE_rr killed $r3, killed $r2, %bb.163",
+        ""
+      ]
+    },
+    {
+      "block": 162,
+      "instructions": [
+        "bb.162 (%ir-block.1735):",
+        "successors: %bb.163(0x80000000)",
+        "liveins: $r0, $r6, $r9, $w7",
+        "",
+        ""
+      ]
+    },
+    {
+      "block": 163,
+      "instructions": [
+        "bb.163..thread359:",
+        "successors: %bb.165(0x80000000)",
+        "liveins: $r0, $r1, $r6, $r9, $w7",
+        "",
+        "$r4 = LDD %stack.460, 0",
+        ""
+      ]
+    },
+    {
+      "block": 164,
+      "instructions": [
+        "bb.164 (%ir-block.1738):",
+        "successors: %bb.165(0x80000000)",
+        "liveins: $r0, $r3, $r4, $r6, $r9, $w7",
+        "",
+        "INLINEASM &\"$0 = *(u32 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 24224, !383254",
+        ""
+      ]
+    }
+  ],
+  "equivalence_proof": "For every 64-bit x, logical-right-shift(left-shift(x,32) mod 2^64,32) equals x mod 2^32. BPF MOV32 zero extends that low word; the unsigned source comparison is preserved."
+}

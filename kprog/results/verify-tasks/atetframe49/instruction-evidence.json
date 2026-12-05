@@ -1,0 +1,157 @@
+{
+  "request": "post-JJoagQ",
+  "verdict": "refused",
+  "source_commit": "04a9690c128f971e6c52cd8a1426870d0919af4c",
+  "processed": 24327,
+  "first_refusal_instruction": 554235,
+  "checker_message": "invalid func unknown#-1",
+  "instruction": "554235: (85) call unknown#-1",
+  "checker_context": [
+    "554231: (57) r3 &= -61441             ; R3=0",
+    "554232: (7b) *(u64 *)(r10 -152) = r3          ; R3=0 R10=fp0 fp-152=0",
+    "554233: (55) if r1 != 0x0 goto pc+1   ; R1=0",
+    "554234: (16) if w2 == 0xa goto pc+1   ; R2=0",
+    "554235: (85) call unknown#-1",
+    "invalid func unknown#-1"
+  ],
+  "log": "/workspaces/kprog-raw/atetframe45/results/atetframe45-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+  "instruction_bytes": "85000000ffffffff",
+  "relocations": [],
+  "P_mapping": [
+    {
+      "offset": 4433864,
+      "file": "/var/tmp/kprog-tmp/atetframe45/packed/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-798b0d970ce5c6407b864e00ca97b334d88ed8469940c875219f407c1ee71d96-2t1br8c0/generated/trusted_arm64.bpf.c",
+      "line_text": "",
+      "line": 2752,
+      "column": 2
+    }
+  ],
+  "MIR_mapping": [
+    {
+      "instruction": "JNE_ri killed $r1, 0, %bb.2377, debug-location !384470",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "  ",
+        "    DBG_LABEL !26006, debug-location !384469",
+        "    JNE_ri killed $r1, 0, %bb.2377, debug-location !384470",
+        "    JMP %bb.2376, debug-location !384470",
+        "  "
+      ]
+    },
+    {
+      "instruction": "JMP %bb.2376, debug-location !384470",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "    DBG_LABEL !26006, debug-location !384469",
+        "    JNE_ri killed $r1, 0, %bb.2377, debug-location !384470",
+        "    JMP %bb.2376, debug-location !384470",
+        "  ",
+        "  bb.2376..loopexit:"
+      ]
+    },
+    {
+      "instruction": "JEQ_ri_32 killed $w2, 10, %bb.2378, debug-location !384470",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "    liveins: $r6, $w2",
+        "  ",
+        "    JEQ_ri_32 killed $w2, 10, %bb.2378, debug-location !384470",
+        "    JMP %bb.2377, debug-location !384470",
+        "  "
+      ]
+    },
+    {
+      "instruction": "JMP %bb.2377, debug-location !384470",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "  ",
+        "    JEQ_ri_32 killed $w2, 10, %bb.2378, debug-location !384470",
+        "    JMP %bb.2377, debug-location !384470",
+        "  ",
+        "  bb.2377 (%ir-block.9792):"
+      ]
+    },
+    {
+      "instruction": "INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, debug-location !384471",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "    liveins: $r6",
+        "  ",
+        "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, debug-location !384471",
+        "  ",
+        "  bb.2378 (%ir-block.9793):"
+      ]
+    },
+    {
+      "instruction": "JEQ_ri killed $r6, 0, %bb.72321, debug-location !384474",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "  ",
+        "    $w0 = MOV_ri_32 0, implicit-def $r0",
+        "    JEQ_ri killed $r6, 0, %bb.72321, debug-location !384474",
+        "    JMP %bb.2379, debug-location !384474",
+        "  "
+      ]
+    },
+    {
+      "instruction": "JMP %bb.2379, debug-location !384474",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "    $w0 = MOV_ri_32 0, implicit-def $r0",
+        "    JEQ_ri killed $r6, 0, %bb.72321, debug-location !384474",
+        "    JMP %bb.2379, debug-location !384474",
+        "  ",
+        "  bb.2379 (%ir-block.9794):"
+      ]
+    },
+    {
+      "instruction": "INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !384477, debug-location !384475",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "    successors: %bb.72321(0x80000000)",
+        "  ",
+        "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !384477, debug-location !384475",
+        "    $w0 = MOV_ri_32 0, implicit-def $r0",
+        "    JMP %bb.72321, debug-location !384475"
+      ]
+    },
+    {
+      "instruction": "JMP %bb.72321, debug-location !384475",
+      "nearest_label": "arm64_l_380",
+      "context": [
+        "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !384477, debug-location !384475",
+        "    $w0 = MOV_ri_32 0, implicit-def $r0",
+        "    JMP %bb.72321, debug-location !384475",
+        "  ",
+        "  bb.2380 (%ir-block.9795, machine-block-address-taken, inlineasm-br-indirect-target):"
+      ]
+    }
+  ],
+  "MIR_path": "/workspaces/kprog-raw/atetframe45/mir/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.mir.gz",
+  "native_P_mapping": {
+    "address": "0x380",
+    "instruction": "ret",
+    "label": "arm64_l_380",
+    "proof_object": "/workspaces/kprog-raw/atetframe45/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o",
+    "proof_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+    "disassembly": [
+      "",
+      "/workspaces/kprog-raw/atetframe45/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o:\tfile format elf64-littleaarch64",
+      "",
+      "Disassembly of section .text:",
+      "",
+      "0000000000000000 <generic_retkprobe_filter_arg>:",
+      "     360: a9464ff4     \tldp\tx20, x19, [sp, #0x60]",
+      "     364: 2a1f03e0     \tmov\tw0, wzr",
+      "     368: f9400bfd     \tldr\tx29, [sp, #0x10]",
+      "     36c: a94557f6     \tldp\tx22, x21, [sp, #0x50]",
+      "     370: a9445ff8     \tldp\tx24, x23, [sp, #0x40]",
+      "     374: a94367fb     \tldp\tx27, x25, [sp, #0x30]",
+      "     378: a94273fe     \tldp\tx30, x28, [sp, #0x20]",
+      "     37c: 9101c3ff     \tadd\tsp, sp, #0x70",
+      "     380: d65f03c0     \tret",
+      "     384: 394002c8     \tldrb\tw8, [x22]"
+    ]
+  },
+  "measured_cause": "B554235 calls unknown#-1 in return lowering mapped to native P 0x380 ret. The existing unsupported-PC path remains reachable to the static checker. The return-target value and tag require a native/MIR trace before classifying the path semantically."
+}
