@@ -1,0 +1,9 @@
+# xlimit42 result
+
+Candidate 6991909c1f (production +45/-18, evidence-open rows +3) is preserved without landing. Tracee post-g3rXmG: 0 accepted / 1 refused before and after. Changed B received one indexed refusal at B145374 / P0x2aee, processed 16,777,217; rounded chain 480 B. Receipt evidence.json records its index key, B digest and verification source. Other applications: zero generation and zero loads.
+
+The named reaching-definition step is recorded: fp-40 at the last measured call has fourteen reaching direct stores, fp-368 four. The latter includes three stores attributed to native RAX reload P0x2a8a, in addition to P0x2ac9. [rsp+8] is remaining capacity initialized to 0x4000 at P0x13ef/0x13f4, whereas the callee bound is the fresh masked count minus one. The syntactic CFG evidence overapproximates feasible paths. Assigning the callee's 0..4094 bound to both caller slots is not justified by these definitions.
+
+Exact next step: continue caller scalar relations at the existing checked subtraction P0x2b1e-P0x2b26 and its earlier repeated copies. Preserve the remaining-capacity >= requested-count relation across the byte-copy summary and its early-zero exit, so the later subtraction at P0x2ac6 and stack store at P0x2ac9 keep the source interval without changing skipped-copy RAX. Start from kprog/verifier_shaping.py:x86_scalar_facts and x86_countdown_branches, kprog/x86/x86_sim_local_bpf.h:stack-store/type propagation, /workspaces/kprog-raw/xlimit42/reaching.py and reaching.json, and evidence.json. Candidate TRUNC32 identity alone did not produce acceptance. Restore the saved candidate only if useful; compare newly generated B against xlimit42's retained object before any claim/load.
+
+No running jobs remain. Driver 1088690 ended with exit 0. Worktree dropped and compiler scratch removed. Saved candidate: /workspaces/kprog-raw/worktrees-saved/kprog-xlimit42-20261205T165359Z .
