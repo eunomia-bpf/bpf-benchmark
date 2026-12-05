@@ -1,0 +1,13 @@
+# aframe79 result
+
+Completed the pending constant-slot candidate load and the permitted processing-limit state capture. Tracee post-TNNfTY: 0 accepted / 1 refused before and after. The retained refusal belongs to f306fab290, at B16544 after 16,777,217 processed instructions; no production change landed.
+
+The earlier Spark driver exited before receiving its batch, so it had performed no load. Delivered batch-009, reused clear-claim.json, loaded B once and indexed its refusal in clear-index-add.json. Verification source: 69ff86ba99. The separate diagnostic capture leaves that indexed verdict unchanged.
+
+Measured state growth now includes the native byte-copy region: B16881/B16882 at P 0x2f34 and B16888 at P 0x2f38, 2,263 visits each; sampled differences include R1 and R9. The refusal location B16544 maps to P 0x1fc8. Each mapping's generated line matched the retained mapping.bpf.c line before its P annotation was recorded.
+
+Exact next step: create a fresh task worktree at current master, restore the aframe78 candidate chain from /workspaces/kprog-raw/worktrees-saved/kprog-aframe78-20261205T125905Z, and use the captured states to change the byte-copy counter/address representation at P 0x2f34/0x2f38 while preserving transferred bytes and tags. Start from /workspaces/kprog-raw/aframe78/histogram.json, source-map.json and diagnostic/full-state.log.gz, plus kprog/arm64/arm64_sim_local_bpf.h and kprog/verifier_range_shaping.h. The existing tag-transfer candidate passes macro comparisons but remains refused. Generate only post-TNNfTY, compare against gen-clear with bsame.py, claim and load only a changed B once, and land only after acceptance. Do not reload either retained B.
+
+Raw B: /workspaces/kprog-raw/aframe78/gen-clear/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o. Retained verdict: verdicts-clear/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz. Diagnostic archive: aframe78-diagnostic-result.tar.gz (SHA256 8f228e5970249bf375cbdcfa87990e7ed9481ca714f658c1bdac1d4813f37976). All relative raw paths are under /workspaces/kprog-raw/aframe78/. The archive contains the compressed capture, guest identity and diagnostic load log. Scripts analyze-capture.py, map-clear.py and diagnose-clear.py are retained there.
+
+All generation, loading, capture and transfer jobs completed. Diagnostic driver/guest PIDs were 1641197/1641204 on spark1; no pending job needs continuation. The aframe78 worktree was dropped after saving its complete chain. Blocker: the candidate still reaches the stock checker's processing limit; next work starts at the measured byte-copy region. No timing or performance run was started.
