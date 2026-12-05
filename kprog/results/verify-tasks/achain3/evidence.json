@@ -1,0 +1,109 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-pG39bL",
+  "indexed_B_sha256": "d644ebf89e52be479f1cee718d4de41e1beee07001a4e8e32b0e025c503c7267",
+  "source_commit": "74a5e488a4f687fe3ac1160de7835412f65486ec",
+  "indexed_verdict": "refused",
+  "diagnostic_only": true,
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "74a5e488a4f687fe3ac1160de7835412f65486ec",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-pG39bL",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "captured_visits": 406711,
+  "B14834_visits": 80,
+  "main_top": [
+    {
+      "B": 10103,
+      "visits": 495,
+      "instruction": "10103: (18) r2 = 0xffff0000c2a7e930   "
+    },
+    {
+      "B": 10105,
+      "visits": 495,
+      "instruction": "10105: (79) r1 = *(u64 *)(r2 +24)     "
+    },
+    {
+      "B": 10106,
+      "visits": 495,
+      "instruction": "10106: (7b) *(u64 *)(r10 -384) = r1   "
+    },
+    {
+      "B": 10107,
+      "visits": 495,
+      "instruction": "10107: (79) r1 = *(u64 *)(r10 -248)   "
+    },
+    {
+      "B": 10108,
+      "visits": 495,
+      "instruction": "10108: (54) w1 &= 15                  "
+    },
+    {
+      "B": 16784,
+      "visits": 394,
+      "instruction": "16784: (79) r2 = *(u64 *)(r10 -400)   "
+    },
+    {
+      "B": 16785,
+      "visits": 394,
+      "instruction": "16785: (0f) r2 += r7"
+    },
+    {
+      "B": 16786,
+      "visits": 394,
+      "instruction": "16786: (b7) r1 = 0                    "
+    },
+    {
+      "B": 16787,
+      "visits": 394,
+      "instruction": "16787: (73) *(u8 *)(r2 +0) = r1       "
+    },
+    {
+      "B": 16788,
+      "visits": 394,
+      "instruction": "16788: (79) r1 = *(u64 *)(r10 -416)   "
+    }
+  ],
+  "helper_top": [
+    {
+      "B": 28554,
+      "visits": 6262,
+      "instruction": "28554: (bf) r1 = r10"
+    },
+    {
+      "B": 28555,
+      "visits": 6262,
+      "instruction": "28555: (07) r1 += -8"
+    },
+    {
+      "B": 28556,
+      "visits": 6262,
+      "instruction": "28556: (85) call bpf_iter_num_destroy#69612"
+    },
+    {
+      "B": 28557,
+      "visits": 3837,
+      "instruction": "28557: (79) r0 = *(u64 *)(r10 -24)"
+    },
+    {
+      "B": 28558,
+      "visits": 3837,
+      "instruction": "28558: (95) exit"
+    }
+  ],
+  "frame_baseline": [
+    512,
+    40
+  ],
+  "rounded_baseline": 576,
+  "packing_experiment": [
+    504,
+    40
+  ],
+  "spark_B_sha256": "d644ebf89e52be479f1cee718d4de41e1beee07001a4e8e32b0e025c503c7267"
+}
