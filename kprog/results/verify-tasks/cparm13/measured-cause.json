@@ -1,0 +1,157 @@
+{
+  "request": "post-rLjXt6",
+  "application": "tracee",
+  "capture_source_commit": "2b3697b62d1fb612db57e7ded5a24b28114c4f50",
+  "capture": "/workspaces/kprog-raw/cparm12/capture/diagnostic/full-state.log.gz",
+  "visits": 438113,
+  "distinct_instructions": 3976,
+  "hotspots": [
+    {
+      "B": 14297,
+      "visits": 2209,
+      "instruction": "14297: (79) r1 = *(u64 *)(r10 -144)",
+      "varying_sample_fields": []
+    },
+    {
+      "B": 14298,
+      "visits": 2209,
+      "instruction": "14298: (77) r1 >>= 44",
+      "varying_sample_fields": []
+    },
+    {
+      "B": 14299,
+      "visits": 2209,
+      "instruction": "14299: (54) w1 &= 15",
+      "varying_sample_fields": []
+    },
+    {
+      "B": 7180,
+      "visits": 1748,
+      "instruction": "7180: (79) r6 = *(u64 *)(r10 -280)",
+      "varying_sample_fields": [
+        "fp-280"
+      ]
+    },
+    {
+      "B": 7181,
+      "visits": 1748,
+      "instruction": "7181: (15) if r0 == 0x0 goto pc+4",
+      "varying_sample_fields": [
+        "R0"
+      ]
+    },
+    {
+      "B": 7186,
+      "visits": 1368,
+      "instruction": "7186: (bf) r1 = r10",
+      "varying_sample_fields": [
+        "R10"
+      ]
+    },
+    {
+      "B": 7187,
+      "visits": 1368,
+      "instruction": "7187: (07) r1 += -8",
+      "varying_sample_fields": [
+        "R1"
+      ]
+    },
+    {
+      "B": 7188,
+      "visits": 1368,
+      "instruction": "7188: (85) call bpf_iter_num_destroy#69612",
+      "varying_sample_fields": []
+    },
+    {
+      "B": 7166,
+      "visits": 1140,
+      "instruction": "7166: (bf) r8 = r0",
+      "varying_sample_fields": [
+        "R0",
+        "R8"
+      ]
+    },
+    {
+      "B": 7167,
+      "visits": 1140,
+      "instruction": "7167: (bc) w7 = w5",
+      "varying_sample_fields": []
+    },
+    {
+      "B": 7168,
+      "visits": 1140,
+      "instruction": "7168: (79) r1 = *(u64 *)(r10 -280)",
+      "varying_sample_fields": []
+    },
+    {
+      "B": 7169,
+      "visits": 1140,
+      "instruction": "7169: (15) if r1 == 0x0 goto pc+29",
+      "varying_sample_fields": []
+    }
+  ],
+  "incoming_state_method": "Nearest preceding expanded parent-state record before each B14297 instruction visit; raw records retained in incoming-states.json.",
+  "incoming_variants": {
+    "R2": {
+      "distinct": 2,
+      "without_scalar_id": 2
+    },
+    "R7": {
+      "distinct": 913,
+      "without_scalar_id": 2
+    },
+    "R8": {
+      "distinct": 3,
+      "without_scalar_id": 3
+    },
+    "R1": {
+      "distinct": 305,
+      "without_scalar_id": 2
+    },
+    "R6": {
+      "distinct": 3,
+      "without_scalar_id": 3
+    },
+    "R9": {
+      "distinct": 2,
+      "without_scalar_id": 2
+    },
+    "fp-24": {
+      "distinct": 912,
+      "without_scalar_id": 836
+    },
+    "fp-264": {
+      "distinct": 79,
+      "without_scalar_id": 3
+    },
+    "fp-272": {
+      "distinct": 3,
+      "without_scalar_id": 3
+    },
+    "fp-288": {
+      "distinct": 3,
+      "without_scalar_id": 3
+    }
+  },
+  "constant_dispatch_samples": {
+    "B14297": "R1=0xcc006bbbb66b6610",
+    "B14298": "R1=0xcc006",
+    "B14299": "R1=6"
+  },
+  "source_mapping": {
+    "B14297-B14299": "P0x2a3c ldr x0, [sp, #88]",
+    "B10858-B10862": "P0x220c sub w23, w23, w13; full-word volatile cell",
+    "B7115_at_candidate": "P0x19d8 b.lt 0x1ae4"
+  },
+  "candidate_commit": "b88cc31c3c4e4d3cd63eb9f18d0dd6d79126c0f3",
+  "halfword_stack_operations": {
+    "previous": {
+      "stores": 0,
+      "loads": 0
+    },
+    "candidate": {
+      "stores": 38,
+      "loads": 38
+    }
+  }
+}
