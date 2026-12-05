@@ -1,0 +1,119 @@
+{
+  "request": "post-7iw23e",
+  "source_commit": "14d05c5cc90bd4a05b06fa7f897c9584f8360003",
+  "B": "/workspaces/kprog-raw/copyhelper48/gen-candidatei/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+  "B_sha256": "230cfd01dfc4a9a5c4c819a25bb3a6cc3b1c53c9c25ff7b6e86bf8923e39db41",
+  "function_symbols": [
+    {
+      "name": "trusted_arm64_arm64_sim_xdp",
+      "section": 3,
+      "size": 116056
+    }
+  ],
+  "code_relocations_near_refusal": [],
+  "instructions": [
+    {
+      "index": 2681,
+      "opcode": 121,
+      "registers": 164,
+      "offset": -152,
+      "immediate": 0
+    },
+    {
+      "index": 2682,
+      "opcode": 95,
+      "registers": 52,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "index": 2683,
+      "opcode": 123,
+      "registers": 74,
+      "offset": -152,
+      "immediate": 0
+    },
+    {
+      "index": 2684,
+      "opcode": 85,
+      "registers": 1,
+      "offset": 1,
+      "immediate": 0
+    },
+    {
+      "index": 2685,
+      "opcode": 22,
+      "registers": 2,
+      "offset": 1,
+      "immediate": 10
+    },
+    {
+      "index": 2686,
+      "opcode": 133,
+      "registers": 0,
+      "offset": 0,
+      "immediate": -1
+    },
+    {
+      "index": 2687,
+      "opcode": 121,
+      "registers": 160,
+      "offset": -336,
+      "immediate": 0
+    },
+    {
+      "index": 2688,
+      "opcode": 149,
+      "registers": 0,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "debug_instruction_excerpt": [
+    "",
+    "0000000000003f20 <LBB_END0_334>:",
+    "; LBB_END0_334():",
+    "; /var/tmp/kprog-tmp/copyhelper48/candidatei/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/cache/.build-8c2339f670c09c1a7da674c34e40c280ca9b179c11fc76a52f5f3d990dc6064f-3wlce8vv/generated/trusted_arm64.bpf.c:13361",
+    "    2684:\t55 01 01 00 00 00 00 00\tif r1 != 0x0 goto +0x1 <LBB_END0_336>",
+    "",
+    "00000000000053e8 <LBB_END0_335>:",
+    "; LBB0_336():",
+    "; /var/tmp/kprog-tmp/copyhelper48/candidatei/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/cache/.build-8c2339f670c09c1a7da674c34e40c280ca9b179c11fc76a52f5f3d990dc6064f-3wlce8vv/generated/trusted_arm64.bpf.c:13361",
+    "    2685:\t16 02 01 00 0a 00 00 00\tif w2 == 0xa goto +0x1 <LBB_END0_337>",
+    "",
+    "00000000000053f0 <LBB_END0_336>:",
+    "; LBB_END0_336():",
+    "; /var/tmp/kprog-tmp/copyhelper48/candidatei/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/cache/.build-8c2339f670c09c1a7da674c34e40c280ca9b179c11fc76a52f5f3d990dc6064f-3wlce8vv/generated/trusted_arm64.bpf.c:13361",
+    "    2686:\t85 00 00 00 ff ff ff ff\tcall -0x1"
+  ],
+  "generated_source_evidence": [
+    {
+      "line": 2,
+      "text": "#define ARM64_SIM_RET_CASES_1130",
+      "preceding": "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1"
+    },
+    {
+      "line": 135,
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X30, ARM64_X28, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 192ULL);",
+      "preceding": "/* 0x8: stp x30, x28, [sp, #192] */"
+    },
+    {
+      "line": 13338,
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X28, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 192ULL);",
+      "preceding": "/* 0x1128: ldp x30, x28, [sp, #192] */"
+    },
+    {
+      "line": 13361,
+      "text": "ARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_1130);",
+      "preceding": "/* 0x1130: ret */"
+    }
+  ],
+  "return_model": "kprog/formal/c/VerifierCallShaping.h:26-41",
+  "refusal_model": "kprog/arm64/arm64_sim_local_bpf.h:1804-1812",
+  "return_tag": 10,
+  "observed_checker_state": {
+    "B2684_R1": 0,
+    "B2685_R2": 0
+  },
+  "conclusion": "B2686 is the explicit invalid-return branch for native ret P0x1130; its src register is 0 and there is no call relocation. It has no missing helper target."
+}
