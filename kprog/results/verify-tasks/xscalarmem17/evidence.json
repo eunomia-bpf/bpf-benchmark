@@ -1,0 +1,361 @@
+{
+  "source_commit": "123f142fa3d41e43aa4de6abefe14c10c920c9f4",
+  "header": "kprog/x86/x86_sim_local_bpf.h",
+  "header_sha256": "a543ffecea61d9b710448ac3534d1d06255026eb32bb2db0c286aadf4dc4bb54",
+  "fault_definition": [
+    {
+      "line": 3003,
+      "text": "/* Native architectural faults reach the verifier-visible fault arm. Native"
+    },
+    {
+      "line": 3004,
+      "text": " * #DE and UD2/#UD keep their faulting control paths. In B the arm stores"
+    },
+    {
+      "line": 3005,
+      "text": " * through the null value it computes, so the stock verifier rejects every B"
+    },
+    {
+      "line": 3006,
+      "text": " * whose native program can reach a processor fault (a divide by zero or a"
+    },
+    {
+      "line": 3007,
+      "text": " * quotient overflow, an invalid opcode, a faulting RSP): B simulates P"
+    },
+    {
+      "line": 3008,
+      "text": " * faithfully, and P faults there. An arm the verifier proves unreachable stays"
+    },
+    {
+      "line": 3009,
+      "text": " * out of its analysis. Native compilation assumes the arm false only after"
+    },
+    {
+      "line": 3010,
+      "text": " * stock B acceptance (kprog/x86/compile_sim_ir.cpp). */"
+    },
+    {
+      "line": 3011,
+      "text": "#if defined(__bpf__)"
+    },
+    {
+      "line": 3012,
+      "text": "#define X86_SIM_L_ARCHITECTURAL_FAULT() do {                                    \\"
+    },
+    {
+      "line": 3013,
+      "text": "    __asm__ volatile(\"r0 = 0; *(u64 *)(r0 + 0) = r0; exit;\" ::: \"r0\", \"memory\");                   \\"
+    },
+    {
+      "line": 3014,
+      "text": "    __builtin_unreachable();                                             \\"
+    },
+    {
+      "line": 3015,
+      "text": "} while (0)"
+    },
+    {
+      "line": 3016,
+      "text": "#else"
+    },
+    {
+      "line": 3017,
+      "text": "#define X86_SIM_L_ARCHITECTURAL_FAULT() KPROG_C_TRAP()"
+    },
+    {
+      "line": 3018,
+      "text": "#endif"
+    },
+    {
+      "line": 3019,
+      "text": ""
+    },
+    {
+      "line": 3020,
+      "text": "#define X86_SIM_L_DIVIDE_FAULT() X86_SIM_L_ARCHITECTURAL_FAULT()"
+    },
+    {
+      "line": 3021,
+      "text": "#define X86_SIM_L_INVALID_OPCODE_FAULT() X86_SIM_L_ARCHITECTURAL_FAULT()"
+    }
+  ],
+  "divide32": [
+    {
+      "line": 3625,
+      "text": "                __u64 __x86_l_dividend = ((__u64)(__u32)__x86_l_rdx << 32) | (__u32)__x86_l_rax; \\"
+    },
+    {
+      "line": 3626,
+      "text": "                __u32 __x86_l_div = X86_SIM_L_TRUNC32(__x86_l_divisor); \\"
+    },
+    {
+      "line": 3627,
+      "text": "                if (__x86_l_div == 0 || (__u32)__x86_l_rdx >= __x86_l_div) \\"
+    },
+    {
+      "line": 3628,
+      "text": "                    X86_SIM_L_DIVIDE_FAULT(); \\"
+    },
+    {
+      "line": 3629,
+      "text": "                X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_l_dividend / __x86_l_div, X86_WIDTH_32); \\"
+    }
+  ],
+  "divide64": [
+    {
+      "line": 3631,
+      "text": "            } else { \\"
+    },
+    {
+      "line": 3632,
+      "text": "                if (__x86_l_divisor == 0 || __x86_l_rdx >= __x86_l_divisor) \\"
+    },
+    {
+      "line": 3633,
+      "text": "                    X86_SIM_L_DIVIDE_FAULT(); \\"
+    },
+    {
+      "line": 3634,
+      "text": "                if (__x86_l_rdx == 0) { \\"
+    },
+    {
+      "line": 3635,
+      "text": "                    X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_l_rax / __x86_l_divisor, X86_WIDTH_64); \\"
+    },
+    {
+      "line": 3636,
+      "text": "                    X86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_l_rax % __x86_l_divisor, X86_WIDTH_64); \\"
+    }
+  ],
+  "sites": {
+    "post-PuYq2a": {
+      "debug_source_line": 2524,
+      "P_label": "x86_l_c96:",
+      "source_excerpt": [
+        {
+          "line": 2521,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 2522,
+          "text": "x86_l_c96:"
+        },
+        {
+          "line": 2523,
+          "text": "\t/* 0xc96: div    ecx */"
+        },
+        {
+          "line": 2524,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RCX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "line": 2525,
+          "text": "x86_l_c98:"
+        },
+        {
+          "line": 2526,
+          "text": "\t/* 0xc98: inc    edx */"
+        }
+      ],
+      "P_excerpt": [
+        "     c4e:      \tmovq\t0x99c8(%rip), %rdi      # 0xa61d <tail_handle_ipv4_from_netdev+0xa61d>",
+        "     c55:      \tleaq\t0x38(%rsp), %rsi",
+        "     c5a:      \tcallq\t0xa627 <tail_handle_ipv4_from_netdev+0xa627>",
+        "     c5f:      \ttestq\t%rax, %rax",
+        "     c62:      \tjne\t0xce4 <tail_handle_ipv4_from_netdev+0xce4>",
+        "     c68:      \tmovq\t0x99c4(%rip), %rax      # 0xa633 <tail_handle_ipv4_from_netdev+0xa633>",
+        "     c6f:      \tmovzbl\t(%rax), %eax",
+        "     c72:      \tjmp\t0xc85 <tail_handle_ipv4_from_netdev+0xc85>",
+        "     c74:      \tmovq\t0x99c4(%rip), %rdi      # 0xa63f <tail_handle_ipv4_from_netdev+0xa63f>",
+        "     c7b:      \tleaq\t0x38(%rsp), %rsi",
+        "     c80:      \tcallq\t0xa649 <tail_handle_ipv4_from_netdev+0xa649>",
+        "     c85:      \txorl\t%r12d, %r12d",
+        "     c88:      \txorl\t%eax, %eax",
+        "     c8a:      \tcallq\t0xa653 <tail_handle_ipv4_from_netdev+0xa653>",
+        "     c8f:      \tmovzwl\t0x4(%r13), %ecx",
+        "     c94:      \txorl\t%edx, %edx",
+        "     c96:      \tdivl\t%ecx",
+        "     c98:      \tincl\t%edx"
+      ],
+      "checker_excerpt": [
+        "2126: (71) r1 = *(u8 *)(r1 +0)        ; R1=0",
+        "2127: (54) w1 &= 255                  ; R1=0",
+        "2128: (bc) w1 = w1                    ; R1=0",
+        "2129: (05) goto pc+8",
+        "2138: (85) call bpf_get_prandom_u32#7         ; R0=scalar()",
+        "2139: (69) r1 = *(u16 *)(r6 +0)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R6=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)",
+        "2140: (54) w1 &= 65535                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+        "2141: (bc) w1 = w1                    ; R1=scalar(id=110,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+        "2142: (bc) w1 = w1                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+        "2143: (56) if w1 != 0x0 goto pc+3     ; R1=0",
+        "2144: (b7) r0 = 0                     ; R0=0",
+        "2145: (7b) *(u64 *)(r0 +0) = r0",
+        "R0 invalid mem access 'scalar'"
+      ],
+      "maps": [
+        {
+          "name": "cilium_lb4_services_v2",
+          "value_offset": null,
+          "max_entries": 65536,
+          "map_flags": 128,
+          "map_type": 1,
+          "value_size": 12,
+          "key_size": 12
+        }
+      ]
+    },
+    "post-e5xyPj": {
+      "debug_source_line": 2753,
+      "P_label": "x86_l_dcd:",
+      "source_excerpt": [
+        {
+          "line": 2750,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 2751,
+          "text": "x86_l_dcd:"
+        },
+        {
+          "line": 2752,
+          "text": "\t/* 0xdcd: div    ecx */"
+        },
+        {
+          "line": 2753,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RCX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "line": 2754,
+          "text": "x86_l_dcf:"
+        },
+        {
+          "line": 2755,
+          "text": "\t/* 0xdcf: inc    edx */"
+        }
+      ],
+      "P_excerpt": [
+        "     d8a:      \tmovq\t0x899c(%rip), %rdi      # 0x972d <tail_handle_ipv4+0x972d>",
+        "     d91:      \tleaq\t0x58(%rsp), %rsi",
+        "     d96:      \tcallq\t0x9737 <tail_handle_ipv4+0x9737>",
+        "     d9b:      \ttestq\t%rax, %rax",
+        "     d9e:      \tjne\t0xe19 <tail_handle_ipv4+0xe19>",
+        "     da0:      \tmovq\t0x899c(%rip), %rax      # 0x9743 <tail_handle_ipv4+0x9743>",
+        "     da7:      \tmovzbl\t(%rax), %eax",
+        "     daa:      \tjmp\t0xdbd <tail_handle_ipv4+0xdbd>",
+        "     dac:      \tmovq\t0x899c(%rip), %rdi      # 0x974f <tail_handle_ipv4+0x974f>",
+        "     db3:      \tleaq\t0x58(%rsp), %rsi",
+        "     db8:      \tcallq\t0x9759 <tail_handle_ipv4+0x9759>",
+        "     dbd:      \txorl\t%ebp, %ebp",
+        "     dbf:      \txorl\t%eax, %eax",
+        "     dc1:      \tcallq\t0x9762 <tail_handle_ipv4+0x9762>",
+        "     dc6:      \tmovzwl\t0x4(%r15), %ecx",
+        "     dcb:      \txorl\t%edx, %edx",
+        "     dcd:      \tdivl\t%ecx",
+        "     dcf:      \tincl\t%edx"
+      ],
+      "checker_excerpt": [
+        "2035: (71) r1 = *(u8 *)(r1 +0)        ; R1=0",
+        "2036: (54) w1 &= 255                  ; R1=0",
+        "2037: (bc) w1 = w1                    ; R1=0",
+        "2038: (05) goto pc+8",
+        "2047: (85) call bpf_get_prandom_u32#7         ; R0=scalar()",
+        "2048: (69) r1 = *(u16 *)(r9 +0)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R9=map_value(map=cilium_lb4_serv,ks=12,vs=12,off=4)",
+        "2049: (54) w1 &= 65535                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+        "2050: (bc) w1 = w1                    ; R1=scalar(id=94,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+        "2051: (bc) w1 = w1                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+        "2052: (56) if w1 != 0x0 goto pc+3     ; R1=0",
+        "2053: (b7) r0 = 0                     ; R0=0",
+        "2054: (7b) *(u64 *)(r0 +0) = r0",
+        "R0 invalid mem access 'scalar'"
+      ],
+      "maps": [
+        {
+          "name": "cilium_lb4_services_v2",
+          "value_offset": null,
+          "key_size": 12,
+          "value_size": 12,
+          "max_entries": 65536,
+          "map_flags": 128,
+          "map_type": 1
+        }
+      ]
+    },
+    "post-Odott1": {
+      "debug_source_line": 1880,
+      "P_label": "x86_l_a95:",
+      "source_excerpt": [
+        {
+          "line": 1877,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 1878,
+          "text": "x86_l_a95:"
+        },
+        {
+          "line": 1879,
+          "text": "\t/* 0xa95: div    rsi */"
+        },
+        {
+          "line": 1880,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RSI, X86_WIDTH_64, 0, 0);"
+        },
+        {
+          "line": 1881,
+          "text": "x86_l_a98:"
+        },
+        {
+          "line": 1882,
+          "text": "\t/* 0xa98: jmp    bcc <perf_unwind_ruby+0xbcc> */"
+        }
+      ],
+      "P_excerpt": [
+        "     a4d:      \tmovq\t0x28(%rsp), %rbx",
+        "     a52:      \tjne\t0x826 <perf_unwind_ruby+0x826>",
+        "     a58:      \tjmp\t0x874 <perf_unwind_ruby+0x874>",
+        "     a5d:      \tcmpl\t$0x0, (%r15)",
+        "     a61:      \tjne\t0x1ded <perf_unwind_ruby+0x1ded>",
+        "     a67:      \tmovl\t$0xbbb, %ebp            # imm = 0xBBB",
+        "     a6c:      \txorl\t%r12d, %r12d",
+        "     a6f:      \tjmp\t0x2c0 <perf_unwind_ruby+0x2c0>",
+        "     a74:      \tmovq\t0x10(%rsp), %rcx",
+        "     a79:      \tmovq\t%rcx, %rax",
+        "     a7c:      \tsubq\t0x70(%rsp), %rax",
+        "     a81:      \tmovzbl\t0x23(%r15), %esi",
+        "     a86:      \tmovq\t%rax, %rdx",
+        "     a89:      \tshrq\t$0x20, %rdx",
+        "     a8d:      \tje\t0xbc8 <perf_unwind_ruby+0xbc8>",
+        "     a93:      \txorl\t%edx, %edx",
+        "     a95:      \tdivq\t%rsi",
+        "     a98:      \tjmp\t0xbcc <perf_unwind_ruby+0xbcc>"
+      ],
+      "checker_excerpt": [
+        "2884: (07) r7 += 35                   ; R7=map_value(map=ruby_procs,ks=4,vs=40,off=35)",
+        "2885: (71) r3 = *(u8 *)(r7 +0)        ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=map_value(map=ruby_procs,ks=4,vs=40,off=35)",
+        "2886: (54) w3 &= 255                  ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "2887: (bc) w3 = w3                    ; R3=scalar(id=36,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "2888: (bf) r2 = r1                    ; R1=scalar(id=37) R2=scalar(id=37)",
+        "2889: (1f) r2 -= r4                   ; R2=scalar() R4=scalar()",
+        "2890: (18) r4 = 0x100000000           ; R4=0x100000000",
+        "2892: (ad) if r2 < r4 goto pc+48      ; R2=scalar(umin=0x100000000) R4=0x100000000",
+        "2893: (bf) r9 = r8                    ; R8=0x100090 R9=0x100090",
+        "2894: (56) if w3 != 0x0 goto pc+52    ; R3=0",
+        "2895: (b7) r0 = 0                     ; R0=0",
+        "2896: (7b) *(u64 *)(r0 +0) = r0",
+        "R0 invalid mem access 'scalar'"
+      ],
+      "maps": [
+        {
+          "name": "ruby_procs",
+          "value_offset": null,
+          "max_entries": 1024,
+          "value_size": 40,
+          "map_flags": 0,
+          "map_type": 1,
+          "key_size": 4
+        }
+      ]
+    }
+  }
+}
