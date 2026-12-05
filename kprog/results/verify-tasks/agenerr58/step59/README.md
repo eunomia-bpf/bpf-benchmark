@@ -10,4 +10,4 @@ The complete dynamic-index SET and GET macros passed 20,000 updates and 720,000 
 
 Generation runs only post-xKDiTz using the candidate worktree. Each generation process has a 6 GB virtual-memory limit. Guest loading is outside that limit. The continuation compares both the 5372c185eb object and the latest retained object, stops on same, then claims the new object. Only reserved permits a first load. Retained and busy stop before loading. Returned ordinary verdicts are added to the shared index.
 
-Raw output: /workspaces/kprog-raw/agenerr58/step59/. The scripts and provenance are retained here for the continuation. See result.md for the last observed job states and exact next step.
+Raw output: /workspaces/kprog-raw/agenerr58/step59/. The scripts and provenance are retained here for the continuation. Generation completed. The object matches the retained 27369d8b67 B: refused at B27418, 16,777,217 processed, 288-byte stack. No new claim or load was made. The worktree was saved and removed; no jobs remain. See result.md for the exact next step.
