@@ -1,0 +1,90 @@
+[
+  {
+    "request": "post-JJoagQ",
+    "source_commit": "63fa188a2d",
+    "source_load": "0x6a8",
+    "source_store": "0x6b0",
+    "source_values": "provenance tags carried with x8 and x9 from the paired source load to the paired source stack store",
+    "packed_array_frame_slot": 1,
+    "definitions": [
+      {
+        "block": 9825,
+        "instructions": [
+          "liveins: $r0, $r1, $r2, $r3, $r5, $r6",
+          "$r4 = COPY $r2",
+          "$r4 = SRL_ri killed $r4, 4",
+          "$r7 = LD_imm64 1152921504606846968",
+          "$r4 = AND_rr killed $r4, killed $r7",
+          "$r7 = MOV_rr %stack.1",
+          "$r7 = ADD_rr killed $r7, killed $r4",
+          "$r8 = LDD killed $r7, 0",
+          "$r2 = SRL_ri killed $r2, 1",
+          "$r2 = AND_ri killed $r2, 60",
+          "$r8 = SRL_rr killed $r8, killed $r2",
+          "$w8 = AND_ri_32 $w8, 15, implicit killed $r8, implicit-def $r8"
+        ]
+      },
+      {
+        "block": 9832,
+        "instructions": [
+          "liveins: $r3, $r6",
+          "$r1 = COPY $r3",
+          "$r1 = SRL_ri killed $r1, 4",
+          "$r2 = LD_imm64 1152921504606846968",
+          "$r1 = AND_rr killed $r1, killed $r2",
+          "$r2 = MOV_rr %stack.1",
+          "$r2 = ADD_rr killed $r2, killed $r1",
+          "$r5 = LDD killed $r2, 0",
+          "$r3 = SRL_ri killed $r3, 1",
+          "$r3 = AND_ri killed $r3, 60",
+          "$r5 = SRL_rr killed $r5, killed $r3",
+          "$w5 = AND_ri_32 $w5, 15, implicit killed $r5, implicit-def $r5"
+        ]
+      }
+    ]
+  },
+  {
+    "request": "post-BZEDvA",
+    "source_commit": "63fa188a2d",
+    "source_load": "0x6f8",
+    "source_store": "0x700",
+    "source_values": "provenance tags carried with x8 and x9 from the paired source load to the paired source stack store",
+    "packed_array_frame_slot": 1,
+    "definitions": [
+      {
+        "block": 9840,
+        "instructions": [
+          "liveins: $r0, $r1, $r2, $r3, $r5, $r6",
+          "$r4 = COPY $r2",
+          "$r4 = SRL_ri killed $r4, 4",
+          "$r7 = LD_imm64 1152921504606846968",
+          "$r4 = AND_rr killed $r4, killed $r7",
+          "$r7 = MOV_rr %stack.1",
+          "$r7 = ADD_rr killed $r7, killed $r4",
+          "$r9 = LDD killed $r7, 0",
+          "$r2 = SRL_ri killed $r2, 1",
+          "$r2 = AND_ri killed $r2, 60",
+          "$r9 = SRL_rr killed $r9, killed $r2",
+          "$w9 = AND_ri_32 $w9, 15, implicit killed $r9, implicit-def $r9"
+        ]
+      },
+      {
+        "block": 9847,
+        "instructions": [
+          "liveins: $r3, $r6",
+          "$r1 = COPY $r3",
+          "$r1 = SRL_ri killed $r1, 4",
+          "$r2 = LD_imm64 1152921504606846968",
+          "$r1 = AND_rr killed $r1, killed $r2",
+          "$r2 = MOV_rr %stack.1",
+          "$r2 = ADD_rr killed $r2, killed $r1",
+          "$r5 = LDD killed $r2, 0",
+          "$r3 = SRL_ri killed $r3, 1",
+          "$r3 = AND_ri killed $r3, 60",
+          "$r5 = SRL_rr killed $r5, killed $r3",
+          "$w5 = AND_ri_32 $w5, 15, implicit killed $r5, implicit-def $r5"
+        ]
+      }
+    ]
+  }
+]

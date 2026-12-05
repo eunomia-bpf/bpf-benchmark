@@ -1,0 +1,76 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "B": "/workspaces/kprog-raw/atetframe7/packed2/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "commit": "79239da70d1ee54b793c15669e8c94e6a3118b2d",
+    "baseline_commit": "63fa188a2d",
+    "baseline_frame_bytes": 640,
+    "min_stack_offset": -1024,
+    "deepest_accesses": [
+      {
+        "section": "kprobe/trusted",
+        "B": 51304,
+        "offset": -1024,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 52563,
+        "offset": -1024,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 53341,
+        "offset": -1024,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 54385,
+        "offset": -1024,
+        "op": 121
+      }
+    ],
+    "out_of_frame_accesses": 1494,
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "B": "/workspaces/kprog-raw/atetframe7/packed2/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "commit": "79239da70d1ee54b793c15669e8c94e6a3118b2d",
+    "baseline_commit": "63fa188a2d",
+    "baseline_frame_bytes": 640,
+    "min_stack_offset": -1024,
+    "deepest_accesses": [
+      {
+        "section": "kprobe/trusted",
+        "B": 50317,
+        "offset": -1024,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 51576,
+        "offset": -1024,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 52354,
+        "offset": -1024,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 53398,
+        "offset": -1024,
+        "op": 121
+      }
+    ],
+    "out_of_frame_accesses": 1316,
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_exit": 0
+  }
+]
