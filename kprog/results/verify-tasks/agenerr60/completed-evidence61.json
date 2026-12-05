@@ -1,0 +1,58 @@
+{
+  "task": "agenerr61",
+  "predecessor": "agenerr60",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "2bad41de1293ae62d0c0f898c937a32cd2f11040",
+  "verify_commit": "2bad41de1293ae62d0c0f898c937a32cd2f11040",
+  "B_sha256": "5ee58780d8e849ea69500c6ebab3423c2b3c32bf2cc9058b85311bf3f8e1c446",
+  "retained_status": "refused",
+  "processed_instructions": 16777217,
+  "limit": 16777216,
+  "first_refusal_B": 27418,
+  "stack_bytes": 288,
+  "counts": {
+    "tracee_named_before": "2/3",
+    "tracee_named_after": "2/3",
+    "application_totals": "coordinator census"
+  },
+  "new_generations": 0,
+  "new_ordinary_loads": 0,
+  "new_diagnostic_loads": 0,
+  "recovered_predecessor_diagnostic_loads": 1,
+  "new_claims": 0,
+  "captured_instruction_visits": 640948,
+  "distinct_captured_instructions": 10092,
+  "capture_bytes": 1073741823,
+  "capture_archive_sha256": "4549c69a3f4aef6574a157aa87b8a5cea4e8970f1504e4fce9bc407616728507",
+  "capture_scope": "retained final rotating buffer; visit counts describe that captured buffer",
+  "source_maps_match": true,
+  "measured": {
+    "B27417_tested_tag_values": {
+      "0": 120
+    },
+    "B27416_R7": {
+      "0": 200
+    },
+    "B27416_fp128": {
+      "0x66bbbb00": 80
+    },
+    "B26957_fp128": {
+      "0x66bbbb00": 1022
+    },
+    "B21297_pointer_intervals": {
+      "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 342,
+      "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 42,
+      "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))": 216,
+      "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 36
+    },
+    "B21300_pointer_intervals": {
+      "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 57,
+      "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 57,
+      "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 39,
+      "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 33,
+      "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 12
+    }
+  },
+  "next_step": "Restore candidate 2bad41de12 in a fresh task worktree. Trace the producer of the bufs map pointer at native 0x3ce8/B21297 through the 0x3c88 copy-loop lowering, then change that interval dependency while preserving copy bytes, termination, counter exits and all tag fields. Generate only post-xKDiTz; bsame against retained B, claim and load only a changed unindexed B once. No further capture or ordinary reload of the retained B.",
+  "blocker": "The retained B remains refused at the processing limit; no changed B was produced in this evidence step."
+}
