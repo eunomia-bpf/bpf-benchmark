@@ -3683,8 +3683,16 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
         # Keep the request identity visible to the following count subtraction;
         # the preceding TEST still computes all native flags.
         for address, (request, zero_target) in iterator_guards.items():
-            branches[address] = (f'	if (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG({request})) == 0) '
-                                 f'goto x86_l_{zero_target:x};')
+            # The matcher proves request unchanged from this guard to LEA.
+            # Reuse the checked low word rather than rereading its tagged cell.
+            word = f'__x86_copy_request_{limit.addr:x}'
+            branches[address] = '\n'.join([
+                '	{',
+                f'		__u32 {word} = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG({request}));',
+                f'		if ({word} == 0) goto x86_l_{zero_target:x};'])
+            branches[limit.addr] = '\n'.join([
+                f'		X86_SIM_L_WRITE_REG_WIDTH({bound[0]}, (__u32)({word} - 1U), X86_WIDTH_32);',
+                '	}'])
         copy_function = 'x86_sim_bpf_copy_scalar8' + ('_iter' if iterator_bound is not None else '')
         # Unswitch the existing type dispatch: these bases and tags are invariant.
         branches[init.addr] = '\n'.join([
