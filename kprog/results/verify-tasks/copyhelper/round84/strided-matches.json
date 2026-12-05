@@ -1,0 +1,47 @@
+{
+  "0x43a9": {
+    "index": "X86_RAX",
+    "counter": "X86_RCX",
+    "mask": 4095,
+    "native": [
+      "mov    eax,ecx",
+      "mov    rsi,QWORD PTR [rdx+rax*1]",
+      "mov    QWORD PTR [rdi+rax*1],rsi",
+      "lea    eax,[rcx+0x8]",
+      "add    ecx,0x10",
+      "cmp    ecx,DWORD PTR [rsp+0x20]",
+      "mov    ecx,eax",
+      "jbe    43a9 <generic_retkprobe_event+0x43a9>"
+    ]
+  },
+  "0x458b": {
+    "index": "X86_RAX",
+    "counter": "X86_RCX",
+    "mask": 4095,
+    "native": [
+      "mov    eax,ecx",
+      "mov    rsi,QWORD PTR [rdx+rax*1]",
+      "mov    QWORD PTR [rdi+rax*1],rsi",
+      "lea    eax,[rcx+0x8]",
+      "add    ecx,0x10",
+      "cmp    ecx,DWORD PTR [rsp]",
+      "mov    ecx,eax",
+      "jbe    458b <generic_retkprobe_event+0x458b>"
+    ]
+  },
+  "0x4752": {
+    "index": "X86_RAX",
+    "counter": "X86_RCX",
+    "mask": 4095,
+    "native": [
+      "mov    eax,ecx",
+      "mov    rsi,QWORD PTR [rdx+rax*1]",
+      "mov    QWORD PTR [rdi+rax*1],rsi",
+      "lea    eax,[rcx+0x8]",
+      "add    ecx,0x10",
+      "cmp    ecx,DWORD PTR [rsp+0x20]",
+      "mov    ecx,eax",
+      "jbe    4752 <generic_retkprobe_event+0x4752>"
+    ]
+  }
+}

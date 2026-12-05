@@ -1,0 +1,151 @@
+{
+  "source_commit": "225c923d062e9fffded89eeb79e128cadc31ae17",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "diagnostic_only": true,
+  "captured_visits": 548385,
+  "distinct_instructions": 1649,
+  "hotspots": [
+    {
+      "B": 582675,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "line": 13738,
+      "P": "/* 0x463b: mov    eax,eax */",
+      "visits": 4095,
+      "instruction": "582675: (bc) w6 = w6",
+      "source_text_matches": true,
+      "values": {
+        "R6": {
+          "distinct": 2048,
+          "normalized_values": null,
+          "examples": [
+            "10",
+            "14",
+            "4",
+            "8"
+          ],
+          "min": 0,
+          "max": 4094,
+          "stride": 2
+        }
+      }
+    },
+    {
+      "B": 582696,
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RDX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "line": 13741,
+      "P": "/* 0x463d: movzx  ecx,BYTE PTR [rdx+rax*1] */",
+      "visits": 4095,
+      "instruction": "582696: (bf) r3 = r6",
+      "source_text_matches": true,
+      "values": {
+        "R3": {
+          "distinct": 2048,
+          "normalized_values": null,
+          "examples": [
+            "10",
+            "14",
+            "4",
+            "8"
+          ],
+          "min": 0,
+          "max": 4094,
+          "stride": 2
+        },
+        "R6": {
+          "distinct": 2048,
+          "normalized_values": null,
+          "examples": [
+            "10",
+            "14",
+            "4",
+            "8"
+          ],
+          "min": 0,
+          "max": 4094,
+          "stride": 2
+        }
+      }
+    },
+    {
+      "B": 582697,
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RDX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "line": 13741,
+      "P": "/* 0x463d: movzx  ecx,BYTE PTR [rdx+rax*1] */",
+      "visits": 4095,
+      "instruction": "582697: (79) r1 = *(u64 *)(r10 -392)",
+      "source_text_matches": true,
+      "values": {
+        "R1": {
+          "distinct": 2048,
+          "normalized_values": {
+            "scalar(id=*,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 4095
+          },
+          "examples": [
+            "scalar(id=575921,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=575929,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=585352,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=585380,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "R10": {
+          "distinct": 1,
+          "normalized_values": {
+            "fp0": 4095
+          },
+          "examples": [
+            "fp0",
+            "fp0"
+          ]
+        },
+        "fp-392": {
+          "distinct": 2048,
+          "normalized_values": {
+            "scalar(id=*,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 4095
+          },
+          "examples": [
+            "scalar(id=575921,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=575929,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=585352,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=585380,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 582698,
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RDX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "line": 13741,
+      "P": "/* 0x463d: movzx  ecx,BYTE PTR [rdx+rax*1] */",
+      "visits": 4095,
+      "instruction": "582698: (0f) r3 += r1",
+      "source_text_matches": true,
+      "values": {
+        "R1": {
+          "distinct": 2048,
+          "normalized_values": {
+            "scalar(id=*,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 4095
+          },
+          "examples": [
+            "scalar(id=575921,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=575929,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=585352,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=585380,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "R3": {
+          "distinct": 2048,
+          "normalized_values": null,
+          "examples": [
+            "scalar(smin=0x800000000000000a,smax=9)",
+            "scalar(smin=0x800000000000000e,smax=13)",
+            "scalar(smin=0x8000000000000004,smax=3)",
+            "scalar(smin=0x8000000000000008,smax=7)"
+          ]
+        }
+      }
+    }
+  ]
+}
