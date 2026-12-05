@@ -1,0 +1,27 @@
+{
+  "request": "post-3EJcuD",
+  "predecessor": "b63f20de4f",
+  "native": {
+    "guard": "P0x4673 TEST r8d; P0x4676 JE zero exit",
+    "request_interval": [
+      1,
+      4095
+    ],
+    "limit": "P0x468e LEA ecx,[r8-1]",
+    "count_interval": [
+      0,
+      4094
+    ],
+    "destination": "P0x467c AND edi,0x3fff; P0x4682 ADD rdi,r15",
+    "store": "P0x475f MOV BYTE PTR [rdi+rcx],0"
+  },
+  "bytecode": {
+    "bounded": "B124019 fp-400: 0..4094",
+    "widened": "B124025 shift return; B124026 spill fp-296; B124044 low-word read; B124045 fp-400: 0..0xffffffff",
+    "address": "B125189 fp-400 + B125190 fp-312 at B125191",
+    "refusal": "B125266",
+    "processed": 1033677
+  },
+  "identity": "Helper returns count <= bound <=4094. AND 4095 is an identity. Materialize the native low word with the existing ALU32 identity before the proven mask to retain it through LLVM optimization.",
+  "design": "kprog/docs/design.md step 2: faithful interpreter specialization to C for the stock checker"
+}

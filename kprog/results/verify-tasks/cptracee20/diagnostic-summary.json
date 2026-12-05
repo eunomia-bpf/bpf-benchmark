@@ -1,0 +1,119 @@
+{
+  "generated_source_available": false,
+  "request": "post-3EJcuD",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "source_commit": "569132241aaf351c4598d391ec3ec43f79181831",
+  "captured_instruction_visits": 1372455,
+  "distinct_instructions": 229,
+  "hotspots": [
+    {
+      "B": 120558,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);",
+      "line": 18359,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120558: (79) r2 = *(u64 *)(r10 -320)"
+    },
+    {
+      "B": 120559,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);",
+      "line": 18359,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120559: (79) r3 = *(u64 *)(r10 -416)"
+    },
+    {
+      "B": 120560,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);",
+      "line": 18359,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120560: (0f) r2 += r3"
+    },
+    {
+      "B": 120561,
+      "file": "/var/tmp/kprog-worktrees/kprog-cptracee20/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120561: (73) *(u8 *)(r2 +0) = r1"
+    },
+    {
+      "B": 120562,
+      "file": "/var/tmp/kprog-worktrees/kprog-cptracee20/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120562: (79) r2 = *(u64 *)(r10 -400)"
+    },
+    {
+      "B": 120563,
+      "file": "/var/tmp/kprog-worktrees/kprog-cptracee20/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120563: (67) r2 <<= 32"
+    },
+    {
+      "B": 120564,
+      "file": "/var/tmp/kprog-worktrees/kprog-cptracee20/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120564: (77) r2 >>= 32"
+    },
+    {
+      "B": 120565,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);",
+      "line": 18359,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120565: (54) w2 &= 255"
+    },
+    {
+      "B": 120566,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);",
+      "line": 18359,
+      "section": "raw_tracepoint/trusted",
+      "visits": 11689,
+      "instruction": "120566: (79) r1 = *(u64 *)(r10 -432)"
+    },
+    {
+      "B": 120188,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tif (X86_SIM_L_READ_REG(X86_R11) >= (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R10)) & 4095U)) goto x86_l_40a4;",
+      "line": 18348,
+      "section": "raw_tracepoint/trusted",
+      "visits": 5922,
+      "instruction": "120188: (67) r2 <<= 32"
+    },
+    {
+      "B": 120189,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tif (X86_SIM_L_READ_REG(X86_R11) >= (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R10)) & 4095U)) goto x86_l_40a4;",
+      "line": 18348,
+      "section": "raw_tracepoint/trusted",
+      "visits": 5922,
+      "instruction": "120189: (77) r2 >>= 32"
+    },
+    {
+      "B": 120190,
+      "file": "/var/tmp/kprog-tmp/cptracee20/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-48786d83bff91406067a3761fe8524cb3ebb9f64cefeef624454ce8affe69996-3spsbqas/generated/trusted_x86.bpf.c",
+      "text": "\tif (X86_SIM_L_READ_REG(X86_R11) >= (X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R10)) & 4095U)) goto x86_l_40a4;",
+      "line": 18348,
+      "section": "raw_tracepoint/trusted",
+      "visits": 5922,
+      "instruction": "120190: (54) w2 &= 255"
+    }
+  ]
+}
