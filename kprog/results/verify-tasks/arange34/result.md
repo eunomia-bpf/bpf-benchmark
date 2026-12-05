@@ -1,0 +1,9 @@
+# Continuation state
+
+Completed the source-interval evidence branch of arange34. The representative B13001 maps to P 0xd90, an unsigned-index byte load in the remainder of the inlined copy. source-interval.md gives the instruction-level q=M+R recurrence and final-copy bound R+i<=4095 for the recorded CONFIG_ITER_NUM=01 context. The stock checker's independent intervals lose that relation. The two restored representatives have identical transitive generation inputs and identical executable B to the retained candidate; both reused their indexed refusals without compilation or loading.
+
+Counts: Tetragon accepted 0/15 -> 0/15; Tracee accepted 0/6 -> 0/6. All 21 retained causes have instruction evidence. No production change landed. The restored packing candidate is archived in /workspaces/kprog-raw/worktrees-saved/kprog-arange34-20261205T093929Z. There are no running generation jobs, guest jobs or outstanding claims created by this step.
+
+Exact next step: implement a semantics-preserving representation of the original cross-loop pointer/remaining-count relation. Start with source-interval.md and source-instruction-evidence.txt in evidence.tar.xz, then kprog/verifier_shaping.py:arm64_masked_ranges, kprog/verifier_range_shaping.h:ARM64_SIM_A64_CMP_BRANCH_AFTER, and kprog/arm64/arm64_sim_local_bpf.h memory-access lowering. Restore 312d7e2761 in a new task worktree. Use P 0xaf0-0xb38 and 0xc68-0xca8 as the equivalence obligation; the independent intervals alone do not justify a tighter bound. Generate post-3JT6pR and post-7d0EC6 after a semantic source change, compare to their retained B and claim/load each different B once. Land only after named acceptance gains, then cover the remaining still-refused cohort. Remaining causes and exact B/log paths are in retained-cohort.tsv.
+
+Blocker: a faithful lowering that carries q-M=R through the loop has not been implemented. The tag-packing candidate alone has no named acceptance gain.
