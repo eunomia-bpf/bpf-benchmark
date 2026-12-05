@@ -1,0 +1,116 @@
+{
+  "P": "0x2f6c: stp xzr,xzr,[sp,#80]",
+  "hot": [
+    {
+      "B": 6958,
+      "instruction": "6958: (18) r1 = 0xffff0000c2bfc530",
+      "visits": 1839,
+      "states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=272)"
+      ]
+    },
+    {
+      "B": 6960,
+      "instruction": "6960: (7a) *(u64 *)(r1 +80) = 0",
+      "visits": 1839,
+      "states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=272)"
+      ]
+    },
+    {
+      "B": 6961,
+      "instruction": "6961: (79) r2 = *(u64 *)(r10 -224)",
+      "visits": 1839,
+      "states": [
+        "R2=11 R10=fp0 fp-224=11",
+        "R2=0 R10=fp0 fp-224=0",
+        "R2=scalar() R10=fp0 fp-224=mmmmmmmm"
+      ]
+    },
+    {
+      "B": 6962,
+      "instruction": "6962: (57) r2 &= -16",
+      "visits": 1839,
+      "states": [
+        "R2=0",
+        "R2=scalar(smax=0x7ffffffffffffff0,umax=0xfffffffffffffff0,smax32=0x7ffffff0,umax32=0xfffffff0,var_off=(0x0; 0xfffffffffffffff0))"
+      ]
+    },
+    {
+      "B": 6963,
+      "instruction": "6963: (47) r2 |= 11",
+      "visits": 1839,
+      "states": [
+        "R2=11",
+        "R2=scalar(smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0))"
+      ]
+    },
+    {
+      "B": 6964,
+      "instruction": "6964: (7b) *(u64 *)(r10 -224) = r2",
+      "visits": 1839,
+      "states": [
+        "R2=11 R10=fp0 fp-224=11",
+        "R2=scalar(id=1200580,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0)) R10=fp0 fp-224=scalar(id=1200580,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0))",
+        "R2=scalar(id=1200660,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0)) R10=fp0 fp-224=scalar(id=1200660,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0))"
+      ]
+    },
+    {
+      "B": 6965,
+      "instruction": "6965: (7a) *(u64 *)(r1 +88) = 0",
+      "visits": 1839,
+      "states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=272)"
+      ]
+    },
+    {
+      "B": 6966,
+      "instruction": "6966: (79) r2 = *(u64 *)(r10 -216)",
+      "visits": 1839,
+      "states": [
+        "R2=11 R10=fp0 fp-216=11",
+        "R2=0 R10=fp0 fp-216=0",
+        "R2=scalar() R10=fp0 fp-216=mmmmmmmm"
+      ]
+    },
+    {
+      "B": 6967,
+      "instruction": "6967: (57) r2 &= -16",
+      "visits": 1839,
+      "states": [
+        "R2=0",
+        "R2=scalar(smax=0x7ffffffffffffff0,umax=0xfffffffffffffff0,smax32=0x7ffffff0,umax32=0xfffffff0,var_off=(0x0; 0xfffffffffffffff0))"
+      ]
+    },
+    {
+      "B": 6968,
+      "instruction": "6968: (47) r2 |= 11",
+      "visits": 1839,
+      "states": [
+        "R2=11",
+        "R2=scalar(smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0))"
+      ]
+    },
+    {
+      "B": 6969,
+      "instruction": "6969: (7b) *(u64 *)(r10 -216) = r2",
+      "visits": 1839,
+      "states": [
+        "R2=11 R10=fp0 fp-216=11",
+        "R2=scalar(id=1200581,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0)) R10=fp0 fp-216=scalar(id=1200581,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0))",
+        "R2=scalar(id=1200661,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0)) R10=fp0 fp-216=scalar(id=1200661,smin=0x800000000000000b,smax=0x7ffffffffffffffb,umin=umin32=11,umax=0xfffffffffffffffb,smin32=0x8000000b,smax32=0x7ffffffb,umax32=0xfffffffb,var_off=(0xb; 0xfffffffffffffff0))"
+      ]
+    },
+    {
+      "B": 6970,
+      "instruction": "6970: (7a) *(u64 *)(r1 +72) = 0",
+      "visits": 1839,
+      "states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=272)"
+      ]
+    }
+  ],
+  "cause": "Independent low shadow-tag slots reload a scalar identity, clear the low nibble, then OR tag 11. The upper 60 bits are zero by initialization, single-tag writes, and clearing-only invalidation.",
+  "change": "Whole-word writes to independent slots; packed slots retain masked updates.",
+  "checks": 365968
+}
