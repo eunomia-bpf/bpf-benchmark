@@ -1,0 +1,45 @@
+{
+  "source_commit": "3555516932cae943a721ea6e3e286a7f9d9db7e4",
+  "request": "post-13aOPX",
+  "status": "refused",
+  "first_refusal_instruction": 27992,
+  "processed": 12691153,
+  "reason": "The sequence of 65537 jumps is too complex.",
+  "mapping": [
+    {
+      "B": 27991,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit30/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 59
+    },
+    {
+      "B": 27992,
+      "file": "/var/tmp/kprog-tmp/xtetlimit30/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-eace7ead387286c1f4b0ccffb3f0c75d8c65f42e5ee616cc5c82c90610a33b8e-f3q9l9jv/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1866, 0x1875, x86_l_1875);",
+      "line": 4857,
+      "P": "/* 0x1866: je     1875 <generic_kprobe_process_filter+0x1875> */"
+    },
+    {
+      "B": 27993,
+      "file": "/var/tmp/kprog-tmp/xtetlimit30/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-eace7ead387286c1f4b0ccffb3f0c75d8c65f42e5ee616cc5c82c90610a33b8e-f3q9l9jv/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "line": 4861,
+      "P": "/* 0x1868: mov    rcx,QWORD PTR [rsp+0x10] */"
+    }
+  ],
+  "refusal_window": [
+    "27981: (79) r0 = *(u64 *)(r10 -432)   ; R0=map_value(map=execve_map,ks=4,vs=896) R10=fp0 fp-432=map_value(map=execve_map,ks=4,vs=896)",
+    "27982: (55) if r7 != 0x0 goto pc+1 27984: R0=map_value(map=execve_map,ks=4,vs=896) R6=6 R7=map_value(map=execve_map,ks=4,vs=896) R8=0x106c7 R9=0xf0ffffff R10=fp0 fp-8=mmmmmmmm fp-16=1632 fp-24=0x6900690 fp-32=0x9910cc90 fp-40=0x99900000 fp-48=2457 fp-56=map_value(map=filter_map,ks=4,vs=4096) fp-64=map_value(map=process_call_he,ks=4,vs=25632,off=24336) fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=0 fp-112=0 fp-120=scalar() fp-128=map_value(map=buffer_heap_map,ks=4,vs=4352) fp-136=0 fp-144=0 fp-152=scalar() fp-160=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) fp-168=0 fp-176=scalar(smin=smin32=0,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7)) fp-184=0 fp-192=0 fp-200=0 fp-208=ctx() fp-216=scalar(smin=0xffffffff80000000,smax=0x7fffffff,umin=1) fp-224=scalar() fp-232=0 fp-240=0 fp-248=0 fp-256=0 fp-264=0 fp-272=scalar() fp-280=scalar() fp-288=scalar() fp-296=scalar() fp-304=scalar() fp-312=scalar() fp-320=scalar() fp-328=mmmm6 fp-336=map_value(map=tg_mb_sel_opts,ks=4,vs=12) fp-344=map_value(map=process_call_he,ks=4,vs=25632) fp-352=map_value(map=tg_mb_sel_opts,ks=4,vs=12) fp-360=scalar(umin=1) fp-368=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280) fp-376=map_value(map=tg_mbset_gen,ks=4,vs=8) fp-384=mmmm0 fp-392=????6 fp-400=scalar(id=94,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7)) fp-408=ctx() fp-416=mmmm0 fp-424=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280) fp-432=map_value(map=execve_map,ks=4,vs=896) fp-440=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) fp-448=0 fp-456=scalar(id=94,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7)) fp-464=map_value(map=process_call_he,ks=4,vs=25632,off=24440) fp-472=8 fp-480=scalar(id=94,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7)) fp-504=map_value(map=process_call_he,ks=4,vs=25632,off=24248)",
+    "27984: (bf) r2 = r7                   ; R2=map_value(map=execve_map,ks=4,vs=896) R7=map_value(map=execve_map,ks=4,vs=896)",
+    "27985: (07) r2 += 112                 ; R2=map_value(map=execve_map,ks=4,vs=896,off=112)",
+    "27986: (18) r1 = 0xffff8aefc8407c00   ; R1=map_ptr(map=tg_mbset_map,ks=256,vs=8)",
+    "27988: (85) call bpf_map_lookup_elem#1        ; R0=map_value_or_null(id=1166557,map=tg_mbset_map,ks=256,vs=8)",
+    "27989: (b7) r1 = 0                    ; R1=0",
+    "27990: (15) if r0 == 0x0 goto pc+948          ; R0=map_value(map=tg_mbset_map,ks=256,vs=8)",
+    "27991: (79) r2 = *(u64 *)(r0 +0)      ; R0=map_value(map=tg_mbset_map,ks=256,vs=8) R2=scalar()",
+    "27992: (15) if r2 == 0x0 goto pc+946",
+    "The sequence of 65537 jumps is too complex.",
+    "verification time 22268891 usec",
+    "stack depth 512"
+  ]
+}
