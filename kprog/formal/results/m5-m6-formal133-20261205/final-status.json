@@ -1,0 +1,15 @@
+{
+  "source": "67be2de6ab9e69fbda7d1a6a97ced60df63af522",
+  "checks": {},
+  "background_jobs": {
+    "closure": {
+      "pid": 26338,
+      "state": "Ss",
+      "output": "/workspaces/kprog-raw/formal133/closure.log",
+      "expected_finish_utc_estimate": "2026-12-05T17:34:24.546788+00:00"
+    }
+  },
+  "next_step": "Read /workspaces/kprog-raw/formal133/closure.rc and closure.log. The restarted closure is installing the Lean toolchain after the Workspace restart; no new proof verdict is recorded yet. closure-driver.sh starts /workspaces/kprog-raw/formal133/full.sh automatically when closure exits 0. Then read full.rc/full.log and check.rc/check.log; M5 remains open until lake build and make check pass. If closure fails, migrate the first failing exported-source proof and build its direct dependents. Preserve /workspaces/kprog-raw/formal129/flagmemory-pending.patch. M6 recount confirms all 662 retired paths absent and all 1240 frozen files unchanged; prior cleanup-log.md:393 retirement entries apply.",
+  "full_build": "not started",
+  "make_check": "not started"
+}
