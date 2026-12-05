@@ -1,0 +1,24 @@
+{
+  "request": "post-g3rXmG",
+  "retained_source": "04539b6ab13fa65fc77962153127b78c9a5b5a57",
+  "proof_object": "/workspaces/kprog-raw/xlimit9/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.proof.o",
+  "r8_definition": [
+    "0x2b09 memory load",
+    "0x2b10 shr 32",
+    "0x2b14 inc r8d zero-extends",
+    "0x2b17 and r8d 4095 scalar"
+  ],
+  "rdi_definition": [
+    "0x2ac6 sub eax,r8d zero-extends",
+    "0x2ac9 mov stack+8,rax",
+    "0x2b1e mov rdi,stack+8"
+  ],
+  "retained_tag_decode": [
+    "B146881 shift shared tag word by 4",
+    "B146883 scalar tag 0 arm",
+    "B146885 saved scalar tag 9 arm",
+    "B146892 stack tag 4 numeric-base arm"
+  ],
+  "change": "independent saved tag locals with by-reference inline bindings",
+  "limits": "terminal joins are observed; per-instruction state frequency is not in the retained stream"
+}
