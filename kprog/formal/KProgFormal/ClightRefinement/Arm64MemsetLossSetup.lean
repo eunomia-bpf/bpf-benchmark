@@ -108,10 +108,14 @@ private theorem abi_inputs (entry table cell abi : CC.Block) (mark : BitVec 32) 
     (Arm64MemsetStackRoute.inputTemps entry table cell abi mark).get Arm64Program.___a64_mwr_off = some (.Vlong 0) ∧
     (Arm64MemsetStackRoute.inputTemps entry table cell abi mark).get Arm64Program.___a64_lib_byte =
       some (.Vint ((byte mark).setWidth 32)) := by
-  change (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set Arm64Program._t'175 (.Vptr abi 0)).set
-    Arm64Program._t'176 (.Vint 2) |>.set Arm64Program._t'69 (.Vint 0)).get Arm64Program.___a64_mwr_off = _ ∧
-    (((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set Arm64Program._t'175 (.Vptr abi 0)).set
-      Arm64Program._t'176 (.Vint 2) |>.set Arm64Program._t'69 (.Vint 0)).get Arm64Program.___a64_lib_byte = _
+  change (((((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set
+    Arm64Program._t'174 (.Vptr abi 0)).set Arm64Program._t'175 (.Vint 2)).set
+    Arm64Program._t'68 (.Vint 0)).set Arm64Program._t'67 (.Vint 1) |>.set
+    Arm64Program._t'67 (.Vint 1)).get Arm64Program.___a64_mwr_off = _ ∧
+    (((((Arm64MemsetAbiOriginal.beforeTemps entry table cell mark).set
+    Arm64Program._t'174 (.Vptr abi 0)).set Arm64Program._t'175 (.Vint 2)).set
+    Arm64Program._t'68 (.Vint 0)).set Arm64Program._t'67 (.Vint 1) |>.set
+    Arm64Program._t'67 (.Vint 1)).get Arm64Program.___a64_lib_byte = _
   constructor
   · simp +decide only [CC.PTree.gso,Arm64MemsetAbiOriginal.beforeTemps,Arm64MemsetArmSelect.temps,
       Arm64MemsetTagRead.finalTemps,Arm64MemsetTagRead.temps,Arm64MemsetStackSetup.temps,CC.PTree.gss]
@@ -140,7 +144,7 @@ theorem inputs (entry tagTable tagCell abi sp : CC.Block) (spValue : BitVec 64)
       Arm64MemsetPointerRoute.regTemps,Arm64MemsetPointerRoute.inputTemps,Arm64MemsetStackRoute.temps,
       Arm64MemsetStackRoute.selectedTemps,CC.PTree.gso] using (abi_inputs entry tagTable tagCell abi mark).2
 
-/-- The SAME original memset call reaches its real stack-store loop in353
+/-- The SAME original memset call reaches its real stack-store loop in352
 transitions, retaining actual heap/storage/input observations and continuations. -/
 theorem original {initial before pointerWritten markWritten markAfter constantWritten constantAfter : CC.Mem}
     {entry : Arm64Producer.HeaderLocal initial}
@@ -161,7 +165,7 @@ theorem original {initial before pointerWritten markWritten markAfter constantWr
       CC.Mem.load .Mint8unsigned constantAfter tagsLocal.block (i.val : Int) = some (.Vint 0))
     (k : CC.Cont) :
     ∃ current : Arm64ProducerRegisterStorage.Storage initial (Arm64MemsetSource.allocation constantAfter).2 entry,
-      InternalRun world 353 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
+      InternalRun world 352 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
         (.State handler store
           (continuation (Arm64MemsetTagRead.continuation
             (Arm64MemsetLoop.writeCont (.Kseq Arm64MemsetLoop.effects (Arm64MemsetSource.continuation k)))))
