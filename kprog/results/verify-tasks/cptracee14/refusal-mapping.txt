@@ -1,0 +1,14 @@
+
+/workspaces/kprog-raw/cptracee14/gen-x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/trusted_x86.bpf.o:	file format elf64-bpf
+
+Disassembly of section raw_tracepoint/trusted:
+
+00000000000f8eb8 <LBB0_30239>:
+; LBB0_30239():
+  127450:	r2 += 0x1
+  127451:	*(u64 *)(r10 - 0x1c8) = r2
+  127452:	r2 = *(u64 *)(r10 - 0x188)
+; /var/tmp/kprog-worktrees/kprog-cptracee14/kprog/x86/../formal/generated/x86_mem_access.h:93
+  127453:	*(u8 *)(r1 + 0x0) = r2
+; /var/tmp/kprog-tmp/cptracee14/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-ac1d3688261f4056289085387460160cfd42ea39ec6acbd4336207883fba53c8-r7b5_435/generated/trusted_x86.bpf.c:20138
+  127454:	r1 = r2
