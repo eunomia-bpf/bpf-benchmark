@@ -73,7 +73,7 @@ private def parts : Parts := by
     let body ← peel loop[0]! ``CC.Stmt.Ssequence
     let offset ← peel body[0]! ``CC.Stmt.Sloop
     let offsetParts ← peel offset[0]! ``CC.Stmt.Ssequence
-    let math0 ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_8)) none) ``CC.Stmt.Ssequence
+    let math0 ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_9)) none) ``CC.Stmt.Ssequence
     let math1 ← peel math0[1]! ``CC.Stmt.Ssequence
     let math2 ← peel math1[1]! ``CC.Stmt.Ssequence
     let math3 ← peel math2[1]! ``CC.Stmt.Ssequence
@@ -159,14 +159,14 @@ private def tagSet : CC.Stmt := by run_tac cachePart (← `(parts.tagSet))
 private def tagEnd : CC.Stmt := by run_tac cachePart (← `(parts.tagEnd))
 private def addValue : CC.Expr := by run_tac cachePart (← `(parts.addValue))
 private theorem add_source : addOffset = .Sset Arm64Program.___a64_mws_off addValue := rfl
-private def mathLoop : CC.Stmt := .Sloop Arm64Program.s_kprog_arm64_program_memset_8 Arm64Program.s_kprog_arm64_program_memset_9
-private def mathAfter : CC.Stmt := Arm64Program.s_kprog_arm64_program_memset_10
+private def mathLoop : CC.Stmt := .Sloop Arm64Program.s_kprog_arm64_program_memset_9 Arm64Program.s_kprog_arm64_program_memset_10
+private def mathAfter : CC.Stmt := Arm64Program.s_kprog_arm64_program_memset_11
 private theorem write_source : Arm64MemsetLoop.write = .Sloop body .Sbreak := rfl
 private theorem body_source : body = .Ssequence offsetLoop address := rfl
 private theorem offset_source : offsetLoop = .Sloop offsetBody .Sbreak := rfl
 
 private theorem offsetBody_source : offsetBody = .Ssequence firstChoice afterChoice := rfl
-private theorem mathBody_source : Arm64Program.s_kprog_arm64_program_memset_8 =
+private theorem mathBody_source : Arm64Program.s_kprog_arm64_program_memset_9 =
     .Ssequence copyImm (.Ssequence copyIndex mathRest) := rfl
 private theorem mathRest_source : mathRest = .Ssequence prepost mathHas := rfl
 private theorem mathHas_source : mathHas = .Ssequence hasIndex mathTail := rfl
@@ -189,7 +189,7 @@ private theorem writeBody_source : writeBody = .Ssequence copyOffset writeRest :
 private theorem writeRest_source : writeRest = .Ssequence tagLoop tagRoute := rfl
 private theorem tagLoop_source : tagLoop = .Sloop tagBody .Sbreak := rfl
 private theorem tagBody_source : tagBody = .Ssequence tagSet tagEnd := rfl
-private theorem tagEnd_source : tagEnd = .Ssequence Arm64Program.s_kprog_arm64_program_memset_11 tagCopy := rfl
+private theorem tagEnd_source : tagEnd = .Ssequence Arm64Program.s_kprog_arm64_program_memset_12 tagCopy := rfl
 
 def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
 private def mathCont (k : CC.Cont) : CC.Cont := .Kseq mathAfter (.Kloop1 offsetBody .Sbreak (.Kseq address (continuation k)))
@@ -220,7 +220,7 @@ def temps (le : CC.TempEnv) (i : BitVec 64) : CC.TempEnv :=
     Arm64Program.___a64_mwr_off (.Vlong i)).set Arm64Program.___a64_l_reg__2 (.Vlong 0)
 private def offsetCont (k : CC.Cont) : CC.Cont := .Kloop1 offsetBody .Sbreak (.Kseq address (continuation k))
 private def mathLoopCont (k : CC.Cont) : CC.Cont :=
-  .Kloop1 Arm64Program.s_kprog_arm64_program_memset_8 Arm64Program.s_kprog_arm64_program_memset_9 (mathCont k)
+  .Kloop1 Arm64Program.s_kprog_arm64_program_memset_9 Arm64Program.s_kprog_arm64_program_memset_10 (mathCont k)
 def tagCont (k : CC.Cont) : CC.Cont := .Kseq tagCopy
   (.Kloop1 tagBody .Sbreak (.Kseq tagRoute (.Kloop1 writeBody .Sbreak (continuation k))))
 
@@ -468,7 +468,7 @@ theorem to_address (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step (mid := .State handler .Sskip (offsetCont k) e (offsetTemps le) m)
       trivial (CC.doStep_sound _ _ _ _ ?_) ?_
-    · simp only [mathAfter,Arm64Program.s_kprog_arm64_program_memset_10,CC.doStep,
+    · simp only [mathAfter,Arm64Program.s_kprog_arm64_program_memset_11,CC.doStep,
         CC.doEvalExpr,resultTemps,CC.PTree.gss,CC.Cop.semCast,CC.Cop.classifyCast,
         CC.typeof,CC.tulong,CC.tlong,CC.typeconv,CC.removeAttributes,CC.tattr]
       rfl
@@ -569,7 +569,7 @@ theorem selection (le : CC.TempEnv) (i : BitVec 64) :
 private theorem address_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : BitVec 64)
     (index : le.get Arm64Program.___a64_lib_i = some (.Vlong i)) :
     InternalRun world 13 (.State handler address (continuation k) e (offsetTemps le) m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_11 (tagCont k) e (temps le i) m) := by
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_12 (tagCont k) e (temps le i) m) := by
   let l1 := (offsetTemps le).set Arm64Program.___a64_mws_off (.Vlong i)
   let l2 := l1.set Arm64Program.___a64_mwr_off (.Vlong i)
   have carried : (offsetTemps le).get Arm64Program.___a64_lib_i = some (.Vlong i) :=
@@ -625,7 +625,7 @@ R0 selection reach the actual tag-reader source without memory effects. -/
 theorem to_tag (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : BitVec 64)
     (index : le.get Arm64Program.___a64_lib_i = some (.Vlong i)) :
     InternalRun world 86 (.State handler Arm64MemsetLoop.write k e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_11 (tagCont k) e (temps le i) m) :=
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_12 (tagCont k) e (temps le i) m) :=
   (to_address e le m k).trans (address_setup e le m k i index)
 
 
@@ -644,9 +644,9 @@ theorem original {initial before pointerWritten markWritten markAfter constantWr
       addresses origins prior priorK markWritten markAfter)
     (second : Arm64MovImmediate.OrdinaryCall.Result (first.storage bound) 2 (16#64)
       addresses origins next nextK constantWritten constantAfter) (k : CC.Cont) :
-    InternalRun world 256
+    InternalRun world 258
       (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_11
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_12
         (tagCont (Arm64MemsetLoop.writeCont (.Kseq Arm64MemsetLoop.effects (Arm64MemsetSource.continuation k))))
         (Arm64MemsetSource.allocation constantAfter).1
         (temps (Arm64MemsetLoop.initializedTemps entry.block (mark.setWidth 64) (16#64)) 0)
