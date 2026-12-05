@@ -28,14 +28,14 @@ private noncomputable def entryExpr : CC.Expr := .Eaddrof
   (.Evar ___a64_entry (.Tstruct _kprog_arm64_entry CC.noattr)) (CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr))
 
 theorem source : Arm64CiliumCallerConfigNextALU.tag = .Ssequence call save ∧
-    call = .Scall (some _t'1468) (.Evar _kprog_arm64_program_tag readerType)
+    call = .Scall (some _t'1537) (.Evar _kprog_arm64_program_tag readerType)
       [entryExpr,.Econst_int (9#32) CC.tuint] ∧
-    save = .Sset ___a64_alu_src_tag__1 (.Ecast (.Etempvar _t'1468 CC.tuint) CC.tuchar) := ⟨rfl,rfl,rfl⟩
+    save = .Sset ___a64_alu_src_tag__1 (.Ecast (.Etempvar _t'1537 CC.tuint) CC.tuchar) := ⟨rfl,rfl,rfl⟩
 
 noncomputable def resultEnv (le : CC.TempEnv) (tag : BitVec 8) : CC.TempEnv :=
-  (le.set _t'1468 (.Vint (tag.setWidth 32))).set ___a64_alu_src_tag__1 (.Vint (tag.setWidth 32))
+  (le.set _t'1537 (.Vint (tag.setWidth 32))).set ___a64_alu_src_tag__1 (.Vint (tag.setWidth 32))
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'1468) procedure e le (.Kseq save k)
+  .Kcall (some _t'1537) procedure e le (.Kseq save k)
 
 /-- The actual label34 tag call traverses the current entry's real table,
 slot and tag byte through the complete support-unit reader, then casts the
