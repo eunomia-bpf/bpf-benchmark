@@ -2,7 +2,7 @@
 
 Tracee request `post-LSEu4v`: before 0 accepted / 1 refused; after 0 accepted / 1 refused. The retained xlsframe43 B keeps its refusal at instruction 139065 after 9434 processed instructions. No B was generated, compared, claimed or loaded. No production change or landing was made. The task worktree xlsframe46, created at fa9e8f633c6f4a79affb64f37841e1ab9f4fe735, was saved and dropped at 22:30:06Z.
 
-The xlsframe47 receipt was recovered from `/workspaces/kprog-raw/xlsframe46/receipt/` after the reboot and is committed alongside this receipt in xlsframe46/. Its empty cleanup.json was left in raw storage. All original evidence remains there.
+The preserved xlsframe47 receipt under `/workspaces/kprog-raw/xlsframe46/receipt/` matches the nonempty files already committed as fa9e8f633c in xlsframe46/. Its empty raw cleanup.json was kept. All original evidence remains in raw storage.
 
 Source reconstruction uses the retained MIR from xlsframe34, generated at 319e44c1fe761d51f2c91a1fc41f5b74979a23fc. Its archive SHA256 is 71159525853e90b6bc13292a4fa05c0132cfd8617323e0fff4adeccc62f808bb; reconstructed ir.json SHA256 is 2a432c29e1ef25ba5ca8a4313623544b03ddd766f34d7c243a270f156dfe14af. The retained verdict used verification source 7a8d11b55502d451e10b9d29558e1a1c09f3d059. This session inspected source only.
 
