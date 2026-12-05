@@ -22,7 +22,9 @@ theorem table (complete : X86ProducerPushComplete.Result cache) (row : Fin 32) :
     have old : ready.gprs.block.toNat < ready.after.nextblock.toNat := by
       rw [ready.frontier]
       exact ready.gprs.owned
-    exact (complete.old_frame.load _ _ _ old).trans
+    exact ((complete.old_frame.load _ _ _ old).trans
+      ((CC.Mem.load_store_other complete.tag_stored _ _ _ (.inl (X86ProducerGprStage.local_separate before ready.gprs (ready.sources 8) (by decide +kernel)))).trans
+        (CC.Mem.load_store_other complete.pointer_stored _ _ _ (.inl (X86ProducerGprStage.local_separate before ready.gprs (ready.sources 7) (by decide +kernel)))))).trans
       ((cache.gprs _ _).trans ((metadata.gprs _ _).trans
         ((rsp.rows row selected).trans ((X86ProducerPushBody.entry_frame ready.after).2.load _ _ _ old))))
 
