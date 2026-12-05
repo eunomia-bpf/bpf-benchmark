@@ -1017,4 +1017,64 @@ theorem tail_slot_five_finish (e : CC.Env) (le : CC.TempEnv)
   exact ⟨middle, after, pointerStored, tagStored,
     star_trans run (star_trans first.sound last.sound), access, frontier⟩
 
+
+/-- The original scalar tail and slot-five stores compose from the same heap.
+The final heap retains its access map and allocation frontier. -/
+theorem tail_scalar_finish (layout : X86RegisterReadValue.Layout ge)
+    (binding cells helper : CC.Block) (k : CC.Cont) (frame memory : CC.Mem)
+    (le : CC.TempEnv) (word : BitVec 64)
+    (source : le.get X86_program_profile_bpf._src = some (.Vint (3#32)))
+    (bound : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
+    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells 0))
+    (rsp : CC.Mem.load CC.Mptr memory cells 64 = some (.Vlong X86ProducerPushRspStore.nextRsp))
+    (lookup : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_reg_tag = some helper ∧
+      CC.Genv.findFunctPtr ge.genv_genv helper =
+        some (.Internal X86_program_profile_bpf.f_x86_sim_inline_reg_tag))
+    (unshadowed : (allocation frame).1.get X86_program_profile_bpf._x86_sim_inline_reg_tag = none)
+    (tag : CC.Mem.load .Mint8unsigned memory cells 56 = some (X86Width.argument (0#8)))
+    (width : le.get X86_program_profile_bpf.___x86_l_pp_width = some (.Vint (8#32)))
+    (current : CC.Mem.load CC.Mptr memory cells 48 = some (.Vlong word))
+    (pointerBlock tagBlock : CC.Block) (offset : CC.Integers.Ptrofs)
+    (pointer : CC.Mem.load CC.Mptr memory binding 56 = some (.Vptr pointerBlock offset))
+    (nonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)
+    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock
+      (CC.Integers.Ptrofs.unsigned offset) .Writable = true)
+    (tagHeader : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock 0))
+    (zero : CC.Mem.load .Mint64 memory tagBlock 0 = some (.Vlong 0))
+    (tagWritable : CC.Mem.validAccess memory .Mint64 tagBlock 0 .Writable = true)
+    (notBinding : binding ≠ pointerBlock) (different : tagBlock ≠ pointerBlock) :
+    ∃ middle after finalLe,
+      CC.Mem.store .Mint64 memory pointerBlock (CC.Integers.Ptrofs.unsigned offset)
+        (.Vlong word) = some middle ∧
+      CC.Mem.store .Mint64 middle tagBlock 0 (.Vlong tailTagWord) = some after ∧
+      CC.Star (CC.Step2 ge)
+        (.State handler .Sskip (X86ProducerPushRspSource.control binding k frame)
+          (allocation frame).1 le memory) CC.E0
+        (.State handler .Sskip k (allocation frame).1 finalLe after) ∧
+      after.access = memory.access ∧ after.nextblock = memory.nextblock := by
+  let reached := tailPointerTemps
+    (tailWidthTemps (tailRspTemps
+      (tailScalarTemps ((tailTemps le cells).set X86_program_profile_bpf._t'58
+        (X86Width.argument (0#8)))) cells)) cells word
+  have scalar := tail_scalar_to_slot layout binding cells helper k frame memory le word
+    source bound header rsp lookup unshadowed tag width current
+  have reachedBound : reached.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
+    simpa +decide [reached, tailPointerTemps, tailWidthTemps, tailRspTemps, tailScalarTemps,
+      tailTemps, tailReadTemps, tailFirstTemps, CC.PTree.gso] using bound
+  have payload : reached.get X86_program_profile_bpf.___x86_sv_pointer = some (.Vlong word) := by
+    exact CC.PTree.gss _ _ _
+  have reachedTag : reached.get X86_program_profile_bpf.___x86_sv_tag = some (.Vint (9#32)) := by
+    simp +decide [reached, tailPointerTemps, tailWidthTemps, tailRspTemps, tailScalarTemps,
+      CC.PTree.gss, CC.PTree.gso]
+  have index : reached.get X86_program_profile_bpf.___x86_sv_at = some (.Vlong (40#64)) := by
+    simp +decide [reached, tailPointerTemps, tailWidthTemps, tailRspTemps, tailScalarTemps,
+      tailTemps, tailReadTemps, tailFirstTemps, CC.PTree.gss, CC.PTree.gso]
+  obtain ⟨middle, after, pointerStored, tagStored, suffix, access, frontier⟩ :=
+    tail_slot_five_finish (allocation frame).1 reached frame memory k binding pointerBlock tagBlock
+      offset word reachedBound pointer payload nonvolatile pointerWritable tagHeader zero reachedTag
+      tagWritable index notBinding different
+  exact ⟨middle, after, _, pointerStored, tagStored,
+    by simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans scalar.sound suffix,
+    access, frontier⟩
+
 end KProgFormal.ClightRefinement.X86ProducerPushExitSource
