@@ -175,4 +175,23 @@ theorem advance {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (offset_zero wordCells tagCells le base) k
   exact tagRun.trans writerRun
 
+
+private theorem constant_eq (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
+    CC.doEvalExpr ge e le memory
+      (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 32) CC.tuint)
+        (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (.Vint (1#32)) := rfl
+
+private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
+    CC.doEvalExpr ge e le memory
+      (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint) = some (.Vint (0#32)) := rfl
+
+private theorem one_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
+    CC.doEvalExpr ge e le memory (.Econst_int (CC.Integers.Int.repr 1) CC.tint) = some (.Vint (1#32)) := rfl
+
+private theorem arm_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+    (read : le.get _t'161 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory
+      (.Ecast (.Ecast (.Etempvar _t'161 CC.tuint) CC.tuchar) CC.tuchar) = some (.Vint (0#32)) := by
+  simp only [CC.doEvalExpr,read]
+  rfl
 end KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterPrefix

@@ -179,4 +179,11 @@ theorem from_prefix (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC
   rw [prefix_stage] at guardRun
   exact prefixRun.trans guardRun
 
+
+private theorem arm_true (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+    (read : le.get ___a64_mwr_arm = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar ___a64_mwr_arm CC.tuchar)
+      (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint) = some (.Vint (1#32)) := by
+  simp only [CC.doEvalExpr,read]
+  rfl
 end KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterGuard
