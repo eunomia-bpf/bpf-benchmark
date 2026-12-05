@@ -1,0 +1,115 @@
+{
+  "start": 30100,
+  "register": 6,
+  "blocks": 162,
+  "full_word_uses": [
+    {
+      "block": 30107,
+      "position": 5,
+      "instruction": "$w1 = COPY $w6, debug-location !55264"
+    },
+    {
+      "block": 30111,
+      "position": 10,
+      "instruction": "$w6 = AND_ri_32 killed $w6, 255, debug-location !55264"
+    },
+    {
+      "block": 30979,
+      "position": 5,
+      "instruction": "$w2 = COPY $w6, debug-location !55341"
+    },
+    {
+      "block": 31226,
+      "position": 6,
+      "instruction": "$w1 = COPY $w6, debug-location !55495"
+    },
+    {
+      "block": 30983,
+      "position": 3,
+      "instruction": "STW32 killed $w6, %stack.1279, 0"
+    },
+    {
+      "block": 31238,
+      "position": 5,
+      "instruction": "$w1 = COPY $w6, debug-location !55524"
+    },
+    {
+      "block": 31239,
+      "position": 3,
+      "instruction": "$w4 = COPY killed $w6"
+    },
+    {
+      "block": 31333,
+      "position": 4,
+      "instruction": "$w1 = COPY $w6, debug-location !55524"
+    }
+  ],
+  "terminating_definitions": [
+    {
+      "block": 30103,
+      "position": 3,
+      "instruction": "$w6 = MOV_ri_32 0"
+    },
+    {
+      "block": 30111,
+      "position": 10,
+      "instruction": "$w6 = AND_ri_32 killed $w6, 255, debug-location !55264"
+    },
+    {
+      "block": 31227,
+      "position": 8,
+      "instruction": "$r6 = MOV_ri 0"
+    },
+    {
+      "block": 30984,
+      "position": 11,
+      "instruction": "$w6 = IMPLICIT_DEF"
+    },
+    {
+      "block": 31239,
+      "position": 4,
+      "instruction": "$r6 = COPY $r9, debug-location !55524"
+    },
+    {
+      "block": 31434,
+      "position": 60,
+      "instruction": "$r6 = LDD %stack.994, 0, debug-location !55531 :: (volatile dereferenceable load (s64) from %ir.996, !tbaa !51910)"
+    },
+    {
+      "block": 31001,
+      "position": 9,
+      "instruction": "$w6 = LDW32 %stack.1274, 0"
+    },
+    {
+      "block": 31438,
+      "position": 2,
+      "instruction": "$w6 = LDW32 %stack.1260, 0, debug-location !54610"
+    },
+    {
+      "block": 30211,
+      "position": 3,
+      "instruction": "$w6 = LDW32 %stack.1260, 0, debug-location !54610"
+    },
+    {
+      "block": 31002,
+      "position": 11,
+      "instruction": "$w6 = IMPLICIT_DEF"
+    },
+    {
+      "block": 31554,
+      "position": 3,
+      "instruction": "$w6 = MOV_ri_32 0, implicit-def $r6"
+    },
+    {
+      "block": 187860,
+      "position": 5,
+      "instruction": "$r6 = MOV_ri 3328"
+    },
+    {
+      "block": 189481,
+      "position": 4,
+      "instruction": "$w6 = COPY $w2, debug-location !86657"
+    }
+  ],
+  "preservation": "The original component1382 LDW32 into register6 is unchanged; the masked copy into register1 reads its local byte."
+}

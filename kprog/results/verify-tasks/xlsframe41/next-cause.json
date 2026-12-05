@@ -1,0 +1,43 @@
+{
+  "mask_block": 30107,
+  "refusal_block": 30108,
+  "register": 6,
+  "parents": [
+    30106
+  ],
+  "backward_blocks": 13,
+  "reaching_definitions": [
+    {
+      "block": 30103,
+      "instruction": "$w6 = MOV_ri_32 0",
+      "successors": [
+        30104
+      ]
+    },
+    {
+      "block": 30094,
+      "instruction": "$w6 = COPY killed $w2",
+      "successors": [
+        30095,
+        30098
+      ]
+    },
+    {
+      "block": 30096,
+      "instruction": "$w6 = MOV_ri_32 0",
+      "successors": [
+        30097,
+        30098
+      ]
+    },
+    {
+      "block": 30097,
+      "instruction": "$w6 = LDW32 %stack.1382, 0",
+      "successors": [
+        216088
+      ]
+    }
+  ],
+  "entry_without_definition": [],
+  "next_step": "Preserve register6 full word; propagate its low8 shadow along every reaching definition into masked use at bb30107, then recolor, compile, compare with xlsframe41 B and claim/load only a different B once."
+}

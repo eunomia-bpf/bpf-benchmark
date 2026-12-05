@@ -1,0 +1,165 @@
+{
+  "instruction": 139009,
+  "mapping": [
+    {
+      "block": 30108,
+      "start_instruction": 139005,
+      "size_instructions": 6
+    }
+  ],
+  "instruction_fields": {
+    "138997": [
+      15,
+      33,
+      0,
+      0
+    ],
+    "138998": [
+      191,
+      130,
+      0,
+      0
+    ],
+    "138999": [
+      7,
+      2,
+      0,
+      142
+    ],
+    "139000": [
+      123,
+      42,
+      -344,
+      0
+    ],
+    "139001": [
+      197,
+      1,
+      2239,
+      0
+    ],
+    "139002": [
+      188,
+      97,
+      0,
+      0
+    ],
+    "139003": [
+      84,
+      1,
+      0,
+      255
+    ],
+    "139004": [
+      86,
+      1,
+      6,
+      4
+    ],
+    "139005": [
+      24,
+      1,
+      0,
+      2848
+    ],
+    "139006": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "139007": [
+      7,
+      1,
+      0,
+      264
+    ],
+    "139008": [
+      121,
+      162,
+      -344,
+      0
+    ],
+    "139009": [
+      15,
+      33,
+      0,
+      0
+    ]
+  },
+  "mir_blocks": {
+    "30105": [
+      "  bb.30105 (%ir-block.60790):",
+      "    successors: %bb.30106(0x80000000)",
+      "    liveins: $r8, $r9, $w4, $w6",
+      "",
+      "    $r1 = LDD %stack.1295, 0, debug-location !55257",
+      "    $r2 = LD_imm64 @__kprog_scalar_spills",
+      "    $r2 = LDD killed $r2, 192",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !52294, debug-location !55257",
+      ""
+    ],
+    "30106": [
+      "  bb.30106 (%ir-block.60793):",
+      "    successors: %bb.30107(0x50000000), %bb.30976(0x30000000)",
+      "    liveins: $r1, $r8, $r9, $w4, $w6",
+      "",
+      "    $r2 = COPY $r8, debug-location !52168",
+      "    $r2 = ADD_ri killed $r2, 142, debug-location !52168",
+      "    DBG_LABEL !2329, debug-location !55258",
+      "    STD killed $r2, %stack.1273, 0",
+      "    JSLT_ri killed $r1, 0, %bb.30976, debug-location !55259",
+      "    JMP %bb.30107, debug-location !55259",
+      ""
+    ],
+    "30107": [
+      "  bb.30107 (%ir-block.60796):",
+      "    successors: %bb.30108(0x40000000), %bb.30109(0x40000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    DBG_LABEL !2335, debug-location !55262",
+      "    DBG_LABEL !2336, debug-location !55263",
+      "    $w1 = COPY $w6, debug-location !55264",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !55264",
+      "    JNE_ri_32 killed $w1, 4, %bb.30109, debug-location !55264",
+      "    JMP %bb.30108, debug-location !55264",
+      ""
+    ],
+    "30108": [
+      "  bb.30108 (%ir-block.60799):",
+      "    successors: %bb.30109(0x80000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !55264",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !55264",
+      "    $r2 = LDD %stack.1273, 0, debug-location !55264",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !55265, debug-location !55264",
+      "    STD killed $r1, %stack.1273, 0",
+      ""
+    ],
+    "30109": [
+      "  bb.30109 (%ir-block.60801):",
+      "    successors: %bb.30110(0x40000000), %bb.30111(0x40000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    $w4 = AND_ri_32 killed $w4, 255, debug-location !55203",
+      "    JNE_ri_32 killed $w4, 4, %bb.30111, debug-location !55264",
+      "    JMP %bb.30110, debug-location !55264",
+      ""
+    ]
+  },
+  "log_excerpts": [
+    "138997: (0f) r1 += r2                 ; R1=scalar() R2=scalar()",
+    "138998: (bf) r2 = r8                  ; R2=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R8=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "138999: (07) r2 += 142                ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "139000: (7b) *(u64 *)(r10 -344) = r2          ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-344=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "139001: (c5) if r1 s< 0x0 goto pc+2239        ; R1=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+    "139002: (bc) w1 = w6                  ; R1=scalar(id=478,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=478,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "139003: (54) w1 &= 255                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "139004: (56) if w1 != 0x4 goto pc+6   ; R1=4",
+    "139005: (18) r1 = 0xffff8d4604a37c50          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=2848)",
+    "139007: (07) r1 += 264                ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=3112)",
+    "139008: (79) r2 = *(u64 *)(r10 -344)          ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-344=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "139009: (0f) r1 += r2"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "common_predecessors_preserved": [
+    30094,
+    30096
+  ],
+  "split_edge": [
+    30097,
+    216088
+  ],
+  "successors": [
+    30099,
+    30100
+  ],
+  "fullword_load_preserved": true,
+  "fullword_use_blocks_preserved": [
+    30107,
+    30111,
+    30979,
+    31226,
+    30983,
+    31238,
+    31239,
+    31333
+  ],
+  "matching_byte_stores": 24,
+  "byte_storage": 2194,
+  "clone_instructions": [
+    "$w1 = LDB32 %stack.2194, 0",
+    "$w1 = AND_ri_32 killed $w1, 255, debug-location !55255",
+    "$r2 = COPY $r8",
+    "JNE_ri_32 $w1, 4, %bb.30100, debug-location !55255",
+    "JMP %bb.30099, debug-location !55255"
+  ],
+  "original_instructions": [
+    "$w1 = COPY $w6, debug-location !55255",
+    "$w1 = AND_ri_32 killed $w1, 255, debug-location !55255",
+    "$r2 = COPY $r8",
+    "JNE_ri_32 $w1, 4, %bb.30100, debug-location !55255",
+    "JMP %bb.30099, debug-location !55255"
+  ]
+}

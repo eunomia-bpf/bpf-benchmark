@@ -1,0 +1,50 @@
+{
+  "task": "xlsframe41",
+  "task_source_commit": "d036b62bf44201c5c749b2861a0ca32e54bbdaeb",
+  "mir_source_commit": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
+  "request": "post-LSEu4v",
+  "baseline_object": "/workspaces/kprog-raw/xlsframe40/packed-tags/LSEu4v.map-ext.bpf.o",
+  "operation": "Preserve all incoming register6 values and full-word uses; split edge30097->30098 and supply that edge masked tag from component1382 local byte with the same24 stores.",
+  "scripts": {
+    "check-edge.py": "88f2dc385436bbd714321b4b23d758d218cc7f43c2f4b0fe5ab367a53fc2e0e1",
+    "byte-tags.py": "50d103923d4dbd820e76c470f89f1a78d57a65dd2ed16e5873f2abbd504c40e5",
+    "frames.py": "3e0b9017bd3a61b201067ae3533a09826d0b9cb4537c3028edd50330adf79986",
+    "analyze-verdict.py": "5545261dd738414a09de4e8004798458da81cc049272cdbb240c595553ad77fe",
+    "trace-new.py": "e07eb701c89761a1dea19ab8e8f656552094ecc116bb5b86dcf0a50ac4e3f130",
+    "load.py": "0b348c366186d6ff82cbabf1c1a75eea2788b4d7fc53c6b83b22a7855294fc6c",
+    "trace-next.py": "d3cf4f3a28a095d57148b14c7b5e24fdbf90bdece47405e876b5c8a229722f4e",
+    "packed-tags.py": "a00ea7606cb4cbccbff2676eaa53e7403571840c67290a6afc0d0cbb7efa8972",
+    "provenance.py": "f8cd6ebefff8691dedf8984bc5eb1943d14acfa809f8ad2703aefa38e259aaf6",
+    "map.py": "26b56c865b3b0081898794b3033585d5d0d96bc95d9922af6b3c53fb3ab8b956",
+    "trace-wide.py": "c4044f5a2dd67f2311a0e6077744845f208a0be6b9011e19f059d08bb96c5f7a",
+    "prepare.py": "97d65dff84fb0f41cb49008a0f27e85a74e817430539f5513db096589a81900c"
+  },
+  "comparison_baseline_task": "xlsframe40",
+  "generation_kind": "retained MIR experiment; no full gen.py generation",
+  "frames": {
+    "object": "/workspaces/kprog-raw/xlsframe41/packed-tags/LSEu4v.map-ext.bpf.o",
+    "frames": {
+      ".text": {
+        "bytes": 16,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 464,
+        "rounded": 480
+      }
+    },
+    "rounded_chain": 512
+  },
+  "new_verdict": {
+    "request": "post-LSEu4v",
+    "verdict": "refused",
+    "processed": 9392,
+    "first_refusal_instruction": 139009,
+    "log": "/workspaces/kprog-raw/xlsframe41/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "claim_exit": 1,
+    "index_add_exit": 0,
+    "verify_commit": "d036b62bf44201c5c749b2861a0ca32e54bbdaeb",
+    "candidate_kind": "retained MIR experiment"
+  }
+}
