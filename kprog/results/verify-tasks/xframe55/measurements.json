@@ -1,0 +1,69 @@
+{
+  "measured_at_utc": "2026-12-05T12:37:32.604106+00:00",
+  "candidate_commit": "009b179f8ff6f905ee3d702bbec685a23356ceff",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "request": "post-MtIuQx",
+  "application": "Tracee",
+  "generation_seconds": 3620.2,
+  "prior_timeout_seconds": 7200,
+  "prior_timeout_receipt": "xframe46 task prompt reference",
+  "frames": {
+    "request": "post-MtIuQx",
+    "object": "/workspaces/kprog-raw/xframe54/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/trusted_x86.bpf.o",
+    "candidate_commit": "009b179f8ff6f905ee3d702bbec685a23356ceff",
+    "functions": [
+      {
+        "section": "kprobe/trusted",
+        "section_index": 3,
+        "name": "trusted_x86_x86_sim_xdp",
+        "start": 0,
+        "frame": 824,
+        "rounded": 832,
+        "calls": []
+      }
+    ],
+    "call_chains": [
+      {
+        "functions": [
+          "trusted_x86_x86_sim_xdp"
+        ],
+        "rounded_combined_frame_bytes": 832,
+        "fits_512": false
+      }
+    ],
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "fits_512": false
+  },
+  "mir": [
+    {
+      "file": "/var/tmp/kprog-tmp/xframe54/post-MtIuQx-candidate/trusted_x86.bpf.before.mir",
+      "stack_objects": 103,
+      "object_counts": {
+        "default": 5,
+        "spill-slot": 98
+      },
+      "object_bytes": {
+        "default": 35,
+        "spill-slot": 784
+      },
+      "referenced_spill_objects": 98,
+      "referenced_stack_objects": 103
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe54/post-MtIuQx-candidate/trusted_x86.bpf.packed.mir",
+      "stack_objects": 101,
+      "object_counts": {
+        "default": 3,
+        "spill-slot": 98
+      },
+      "object_bytes": {
+        "default": 33,
+        "spill-slot": 784
+      },
+      "referenced_spill_objects": 98,
+      "referenced_stack_objects": 101
+    }
+  ],
+  "new_loads": 0,
+  "new_claims": 0
+}
