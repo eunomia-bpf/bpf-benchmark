@@ -1,0 +1,73 @@
+0x1901: jns 1b2a <generic_kprobe_process_filter+0x1b2a> 
+0x1907: test r13, r13 
+0x190a: jns 1a32 <generic_kprobe_process_filter+0x1a32> 
+0x1910: xor ecx, ecx 
+0x1912: cmp ebx, 0x8 
+0x1915: jb 1932 <generic_kprobe_process_filter+0x1932> 
+0x1917: xor ecx, ecx 
+0x1919: mov rdx, rcx 
+0x191c: mov rcx, QWORD PTR [r13+rcx*1+0x0] 
+0x1921: mov QWORD PTR [rdi+rdx*1], rcx 
+0x1925: lea rcx, [rdx+0x8] 
+0x1929: add rdx, 0x10 
+0x192d: cmp rdx, rbx 
+0x1930: jbe 1919 <generic_kprobe_process_filter+0x1919> 
+0x1932: test al, 0x4 
+0x1934: jne 27dd <generic_kprobe_process_filter+0x27dd> 
+0x193a: test al, 0x2 
+0x193c: jne 27f2 <generic_kprobe_process_filter+0x27f2> 
+0x1942: test al, 0x1 
+0x1944: mov rsi, QWORD PTR [rsp+0x88] 
+0x194c: je 1b45 <generic_kprobe_process_filter+0x1b45> 
+0x1952: jmp 2811 <generic_kprobe_process_filter+0x2811> 
+0x1957: mov DWORD PTR [rsp+0x98], 0x0 
+0x1962: mov rdi, QWORD PTR [rip+0x4dc1] tg_mbset_gen
+0x1969: lea rsi, [rsp+0x98] 
+0x1971: call 6737 <cwd_read_v61+0x3e0f> bpf_map_lookup_elem
+0x1976: test rax, rax 
+0x1979: je 1c04 <generic_kprobe_process_filter+0x1c04> 
+0x197f: mov rcx, QWORD PTR [rax] 
+0x1982: cmp rcx, QWORD PTR [r13+0x310] 
+0x1989: je 1c04 <generic_kprobe_process_filter+0x1c04> 
+0x198f: mov QWORD PTR [rsp+0x18], r12 
+0x1994: mov QWORD PTR [rsp+0x88], rax 
+0x199c: mov rax, QWORD PTR [rip+0x4dc1] CONFIG_ITER_NUM
+0x19a3: cmp BYTE PTR [rax], 0x0 
+0x19a6: je 1b89 <generic_kprobe_process_filter+0x1b89> 
+0x19ac: mov ebp, 0x1869f 
+0x19b1: xor r12d, r12d 
+0x19b4: mov rax, QWORD PTR [rsp+0x10] 
+0x19b9: mov eax, DWORD PTR [rax+0x10] 
+0x19bc: mov DWORD PTR [rsp+0x40], eax 
+0x19c0: mov rdi, QWORD PTR [rip+0x4dc1] execve_map
+0x19c7: lea rsi, [rsp+0x40] 
+0x19cc: call 6792 <cwd_read_v61+0x3e6a> bpf_map_lookup_elem
+0x19d1: test rax, rax 
+0x19d4: je 1bed <generic_kprobe_process_filter+0x1bed> 
+0x19da: mov rbx, rax 
+0x19dd: lea rsi, [rax+0x70] 
+0x19e1: mov rdi, QWORD PTR [rip+0x4dc1] tg_mbset_map
+0x19e8: call 67ae <cwd_read_v61+0x3e86> bpf_map_lookup_elem
+0x19ed: test rax, rax 
+0x19f0: je 1a02 <generic_kprobe_process_filter+0x1a02> 
+0x19f2: mov rax, QWORD PTR [rax] 
+0x19f5: test rax, rax 
+0x19f8: je 1a02 <generic_kprobe_process_filter+0x1a02> 
+0x19fa: or QWORD PTR [r13+0x308], rax 
+0x1a02: sub ebp, 0x1 
+0x1a05: setb al 
+0x1a08: cmp rbx, r12 
+0x1a0b: je 1bed <generic_kprobe_process_filter+0x1bed> 
+0x1a11: mov r12, rbx 
+0x1a14: test al, al 
+0x1a16: je 19b4 <generic_kprobe_process_filter+0x19b4> 
+0x1a18: jmp 1bed <generic_kprobe_process_filter+0x1bed> 
+0x1a1d: mov esi, ebx 
+0x1a1f: call 67e5 <cwd_read_v61+0x3ebd> bpf_probe_read_user
+0x1a24: test rax, rax 
+0x1a27: jns 1b7e <generic_kprobe_process_filter+0x1b7e> 
+0x1a2d: jmp 289b <generic_kprobe_process_filter+0x289b> 
+0x1a32: mov edx, ebx 
+0x1a34: xor esi, esi 
+0x1a36: call 67fc <cwd_read_v61+0x3ed4> memset
+0x1a3b: jmp 289b <generic_kprobe_process_filter+0x289b> 

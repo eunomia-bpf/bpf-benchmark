@@ -1,0 +1,31 @@
+85583: (54) w6 &= 255                 ; R6=6
+85584: (56) if w6 != 0x4 goto pc+7    ; R6=6
+85592: (07) r8 += 13                  ; R8=map_value(map=string_postfix_,ks=4,vs=132,off=129)
+85593: (73) *(u8 *)(r8 +0) = r2       ; R2=0 R8=map_value(map=string_postfix_,ks=4,vs=132,off=129)
+85594: (56) if w6 != 0x4 goto pc+6    ; R6=6
+85601: (bf) r8 = r5                   ; R5=map_value(map=string_postfix_,ks=4,vs=132,off=4) R8=map_value(map=string_postfix_,ks=4,vs=132,off=4)
+85602: (0f) r8 += r9                  ; R8=map_value(map=string_postfix_,ks=4,vs=132,off=116) R9=112
+85603: (bf) r4 = r8                   ; R4=map_value(map=string_postfix_,ks=4,vs=132,off=116) R8=map_value(map=string_postfix_,ks=4,vs=132,off=116)
+85604: (07) r4 += 14                  ; R4=map_value(map=string_postfix_,ks=4,vs=132,off=130)
+85605: (73) *(u8 *)(r4 +0) = r2       ; R2=0 R4=map_value(map=string_postfix_,ks=4,vs=132,off=130)
+85606: (bf) r1 = r3                   ; R1=scalar(id=594561) R3=scalar(id=594561)
+85607: (0f) r1 += r9                  ; R1=scalar(id=594561+112) R9=112
+85608: (61) r6 = *(u32 *)(r10 -328)   ; R6=6 R10=fp0 fp-328=mmmm6
+85609: (54) w6 &= 255                 ; R6=6
+85610: (56) if w6 != 0x4 goto pc+7    ; R6=6
+85618: (07) r8 += 15                  ; R8=map_value(map=string_postfix_,ks=4,vs=132,off=131)
+85619: (73) *(u8 *)(r8 +0) = r2       ; R2=0 R8=map_value(map=string_postfix_,ks=4,vs=132,off=131)
+85620: (56) if w6 != 0x4 goto pc-202          ; R6=6
+85419: (07) r9 += 16                  ; R9=128
+85420: (61) r0 = *(u32 *)(r10 -328)   ; R0=6 R10=fp0 fp-328=mmmm6
+85421: (79) r1 = *(u64 *)(r10 -304)   ; R1=scalar(id=594569,smin=smin32=0,smax=umax=smax32=umax32=111,var_off=(0x0; 0x70)) R10=fp0 fp-304=scalar(id=594569,smin=smin32=0,smax=umax=smax32=umax32=111,var_off=(0x0; 0x70))
+85422: (1d) if r1 == r9 goto pc+205   ; R1=scalar(id=594569,smin=smin32=0,smax=umax=smax32=umax32=111,var_off=(0x0; 0x70)) R9=128
+85423: (bf) r8 = r5                   ; R5=map_value(map=string_postfix_,ks=4,vs=132,off=4) R8=map_value(map=string_postfix_,ks=4,vs=132,off=4)
+85424: (0f) r8 += r9                  ; R8=map_value(map=string_postfix_,ks=4,vs=132,off=132) R9=128
+85425: (73) *(u8 *)(r8 +0) = r2
+invalid access to map value, value_size=132 off=132 size=1
+R8 min value is outside of the allowed memory range
+verification time 12696929 usec
+stack depth 496
+processed 5514396 insns (limit 16777216) max_states_per_insn 54 total_states 288393 peak_states 4010 mark_read 0
+

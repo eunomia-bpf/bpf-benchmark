@@ -1,0 +1,11 @@
+Preserve fixed-stride induction relations at native loop exits
+
+Design conformance: kprog/docs/design.md requires I to be faithfully
+ equivalent to ISA semantics. Before verification, retain the original CMP
+ and all flags while expressing its equality exit as an ordered comparison
+ only for a zero-based stride induction with a proven invariant aligned
+ bound. The zero-extended source word prevents unsigned overflow.
+
+The source exit at P 0x1d3b matches; nine changed induction, bound, restore
+ and entry cases are declined by the matcher. No source program or checker
+ behavior changes.

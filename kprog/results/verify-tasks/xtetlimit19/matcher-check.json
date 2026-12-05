@@ -1,0 +1,23 @@
+{
+  "match": {
+    "7483": "\tif (X86_SIM_L_READ_REG(X86_RBX) >= X86_SIM_L_READ_REG(X86_RCX)) goto x86_l_2137;"
+  },
+  "negative_cases": {
+    "0x1d34": "rejected",
+    "0x16d5": "rejected",
+    "0x16dd": "rejected",
+    "0x16fc": "rejected",
+    "0x1d1c": "rejected",
+    "entry 0x16d5": "rejected",
+    "entry 0x16dd": "rejected",
+    "entry 0x1d38": "rejected",
+    "entry 0x1d3b": "rejected"
+  },
+  "equivalent_iteration_counts": 4096,
+  "strides": [
+    1,
+    2,
+    4,
+    8
+  ]
+}

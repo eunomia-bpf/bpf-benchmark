@@ -1,0 +1,12 @@
+5211: x86_l_1a32:
+5212: 	/* 0x1a32: mov    edx,ebx */
+5213: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RBX, X86_WIDTH_32, 0, 0);
+5214: x86_l_1a34:
+5215: 	/* 0x1a34: xor    esi,esi */
+5216: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RSI, X86_WIDTH_32, X86_ALU_XOR, 0);
+5217: x86_l_1a36:
+5218: 	/* 0x1a36: call   67fc <cwd_read_v61+0x3ed4> */
+5219: 	X86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);
+5220: x86_l_1a3b:
+5221: 	/* 0x1a3b: jmp    289b <generic_kprobe_process_filter+0x289b> */
+5222: 	X86_SIM_X86_JMP(0x1a3b, 0x289b, x86_l_289b);
