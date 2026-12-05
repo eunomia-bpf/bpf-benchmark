@@ -22,8 +22,7 @@ private noncomputable def parts : Parts := by
       pure node.getAppArgs
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigHalfDataSelect.fallback)) none
     let source ← peel original ``CC.Stmt.Ssequence 2
-    let rest ← peel source[1]! ``CC.Stmt.Ssequence 2
-    let loop ← peel rest[0]! ``CC.Stmt.Sloop 2
+    let loop ← peel source[1]! ``CC.Stmt.Sloop 2
     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let width ← peel body[1]! ``CC.Stmt.Ssequence 2
     let tail ← peel width[1]! ``CC.Stmt.Ssequence 2
@@ -39,15 +38,15 @@ private noncomputable def body : CC.Stmt := by run_tac cache (← `(parts.body))
 private noncomputable def setResult : CC.Stmt := by run_tac cache (← `(parts.setResult))
 
 theorem source : Arm64CiliumCallerConfigHalfDataSelect.fallback =
-    .Ssequence pointer (.Ssequence (.Sloop body .Sbreak) .Sbreak) := rfl
+    .Ssequence pointer (.Sloop body .Sbreak) := rfl
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kseq setResult (.Kloop1 body .Sbreak (.Kseq .Sbreak k))
+  .Kseq setResult (.Kloop1 body .Sbreak k)
 private noncomputable def pointerEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
   let a := le.set ___a64_l_reg__214 (.Vlong (9#64))
-  let b := a.set _t'13260 (.Vptr cell 0)
-  let c := b.set _t'13261 (.Vptr src 0)
-  let d := c.set _t'1403 (.Vptr src 0)
-  (d.set _t'1403 (.Vptr src 0)).set ___a64_mrd_pointer__27 (.Vptr src 0)
+  let b := a.set _t'13649 (.Vptr cell 0)
+  let c := b.set _t'13650 (.Vptr src 0)
+  let d := c.set _t'1461 (.Vptr src 0)
+  (d.set _t'1461 (.Vptr src 0)).set ___a64_mrd_pointer__27 (.Vptr src 0)
 noncomputable def resultEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
   ((pointerEnv le cell src).set ___kprog_a64_lb_addr__20 (.Vptr src 0)).set ___kprog_a64_lb_width__20 (.Vint (2#32))
 
@@ -64,7 +63,7 @@ private noncomputable abbrev tableExpr : CC.Expr := .Ederef
     (.Ecast (.Etempvar ___a64_l_reg__214 CC.tulong) CC.tuchar)
     (CC.tptr (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))) (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr))
 private noncomputable abbrev valueExpr : CC.Expr := .Efield
-  (.Ederef (.Etempvar _t'13260 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+  (.Ederef (.Etempvar _t'13649 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
     (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)
 private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
@@ -77,7 +76,7 @@ private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bloc
 private theorem pointer_value
     (cell_lookup : world.genv_cenv.get _arm64_sim_gpr = some cellComposite) (e : CC.Env) (memory : CC.Mem) (cell src : CC.Block)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr src 0))
-    (le : CC.TempEnv) (read : le.get _t'13260 = some (.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'13649 = some (.Vptr cell 0)) :
     CC.doEvalExpr world e le memory valueExpr = some (.Vptr src 0) := by
   simp only [valueExpr,CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -130,7 +129,7 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr = some cellCom
     (slot : CC.Mem.load .Mint64 memory table 72 = some (.Vptr cell 0))
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr src 0))
     (width : le.get ___a64_l_width__9 = some (.Vint (2#32))) :
-    InternalRun world 34 (.State procedure Arm64CiliumCallerConfigHalfDataSelect.fallback k e le memory)
+    InternalRun world 33 (.State procedure Arm64CiliumCallerConfigHalfDataSelect.fallback k e le memory)
       (.State procedure choice (continuation k) e (resultEnv le cell src) memory) := by
   have actualWidth : ((pointerEnv le cell src).set ___kprog_a64_lb_addr__20 (.Vptr src 0)).get ___a64_l_width__9 =
       some (.Vint (2#32)) := by
@@ -140,7 +139,7 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr = some cellCom
   simp only [pointerEnv] at widthEvaluation
   rw [source]
   run_tac do
-    for _ in [:34] do
+    for _ in [:33] do
       let goal ← Lean.Elab.Tactic.getMainGoal
       let target ← Lean.Meta.whnf (← goal.getType)
       let state ← Lean.Meta.withTransparency .all (Lean.Meta.whnf target.getAppArgs[2]!)
