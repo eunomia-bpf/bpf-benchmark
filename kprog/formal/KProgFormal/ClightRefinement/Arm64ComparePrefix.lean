@@ -43,7 +43,7 @@ theorem rhs_scalar {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (op : le.get Arm64Program._op = some (.Vint (23#32)))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong value))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 138 (.State Arm64Nop.handler Operands.rhs k e le memory)
+    InternalRun Arm64ProgramEntryLinked.ge 139 (.State Arm64Nop.handler Operands.rhs k e le memory)
       (.State Arm64Nop.handler RhsCall.flags k e
         (Rhs.temps le (Arm64Modified.Modifier.result value narrow)) memory) := by
   have observed : Arm64EntryMemory.gpr memory.nextblock memory (.Vptr entry.block 0) i.val =
@@ -85,7 +85,7 @@ theorem execute {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
     (lhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (rhsWord : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock j) 0 = some (.Vlong rhs))
     (rhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock j) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 218 (.State Arm64Nop.handler Dispatch.branch k e le memory)
+    InternalRun Arm64ProgramEntryLinked.ge 220 (.State Arm64Nop.handler Dispatch.branch k e le memory)
       (.State Arm64Nop.handler RhsCall.flags k e (temps le lhs rhs narrow) memory) := by
   have left := Operands.lhs_scalar storage i lhs e le k readName entryRead dst lhsWord lhsTag
   have inputs :
