@@ -153,7 +153,7 @@ theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
 20 tag indices and18 actual GPR provider pairs to the genuine flag tail. -/
 theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
+    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
     (byteInputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe)
     (registerInputs : Inputs base abi byte outerLe) (before : CC.Mem) (k : CC.Cont) :
     ∃ after nextLe values trace, ∃ _current : Invariant base abi byte outerLe 18 values after nextLe,

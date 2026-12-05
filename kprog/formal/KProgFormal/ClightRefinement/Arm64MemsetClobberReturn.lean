@@ -47,7 +47,7 @@ theorem restore (before m : CC.Mem) (outerLe helperLe : CC.TempEnv) (k : CC.Cont
 stores, actual helper exit/free/return and the caller's real restoration. -/
 theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
+    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
     (byteInputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe)
     (registerInputs : Arm64MemsetClobberRegisterComplete.Inputs base abi byte outerLe)
     (flagInputs : ∀ gprs, Arm64MemsetClobberFlagsComplete.Inputs base abi byte outerLe gprs)

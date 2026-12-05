@@ -200,7 +200,7 @@ theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
 tag release scans, keeping all original providers/traces and actual stores. -/
 theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
+    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
     (inputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe) (before : CC.Mem) (k : CC.Cont) :
     ∃ after nextLe trace, ∃ _current : Invariant base abi byte outerLe 20 after nextLe,
       CC.Star (CC.Step2 world) (.State Arm64MemsetSource.handler Arm64MemsetTagTransfer.clobbers k

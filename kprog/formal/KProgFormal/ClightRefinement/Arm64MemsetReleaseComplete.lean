@@ -191,7 +191,7 @@ theorem iterations {initial seed before : CC.Mem} {entry : HeaderLocal initial}
 
 private def start {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe) :
+    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe) :
     Invariant base abi byte outerLe 0 m (Arm64MemsetClobberEntry.temps entry.block current.ready.storage.sp.block) := by
   have obs := Arm64MemsetClobberEntry.inputs entry.block current.ready.storage.sp.block
   exact ⟨current.ready,obs.1,obs.2.2.2,obs.2.1,obs.2.2.1⟩
@@ -212,7 +212,7 @@ private theorem continuation_source (k : CC.Cont) : Arm64MemsetClobberEntry.cont
 scan, all selected actual provider/stores, final guard and next tag statement. -/
 theorem execute {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
+    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
     (inputs : Inputs base abi byte outerLe) (before : CC.Mem) (k : CC.Cont) :
     ∃ after nextLe trace, ∃ _current : Invariant base abi byte outerLe 160 after nextLe,
       CC.Star (CC.Step2 world) (.State Arm64MemsetSource.handler Arm64MemsetTagTransfer.clobbers k

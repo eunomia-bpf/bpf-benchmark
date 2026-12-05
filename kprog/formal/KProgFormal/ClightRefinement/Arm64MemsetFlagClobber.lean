@@ -13,7 +13,7 @@ are restored on the reached heap, with the same initialized flag. -/
 theorem execute {initial seed calleeBefore before : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {cell : TailLocal initial 5} {flagValue : BitVec 8} {outerLe : CC.TempEnv}
-    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 before outerLe)
+    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 before outerLe)
     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before)
     (access : before.access = (Arm64MemsetSource.allocation calleeBefore).2.access)
     (byteInputs : Arm64ClobberReleaseComplete.Inputs base abi byte calleeBefore (-32#64) 0 cell flagValue outerLe)

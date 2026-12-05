@@ -155,7 +155,7 @@ theorem final_flags {initial seed m : CC.Mem} {entry : HeaderLocal initial}
 actual masked flag pairs to its genuine next vector-half statement. -/
 theorem original {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
-    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m outerLe)
+    {outerLe : CC.TempEnv} (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m outerLe)
     (byteInputs : Arm64MemsetReleaseComplete.Inputs base abi byte outerLe)
     (registerInputs : Arm64MemsetClobberRegisterComplete.Inputs base abi byte outerLe)
     (flagInputs : ∀ gprs, Inputs base abi byte outerLe gprs) (before : CC.Mem) (k : CC.Cont) :

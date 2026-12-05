@@ -318,7 +318,7 @@ the original helper call and real allocation-free entry reach its release loop. 
 theorem execute {initial seed m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : Arm64Producer.TailLocal initial 6}
     {byte : BitVec 8} {le : CC.TempEnv}
-    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 m le) (before : CC.Mem) (k : CC.Cont) :
+    (current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 m le) (before : CC.Mem) (k : CC.Cont) :
     InternalRun world 22 (.State Arm64MemsetSource.handler Arm64MemsetTagTransfer.clobbers k
       (Arm64MemsetSource.allocation before).1 le m)
       (.State helper loop (continuation (callCont before le k)) CC.emptyEnv
