@@ -1,0 +1,622 @@
+[
+  {
+    "request": "BZEDvA",
+    "peak_B": 138986,
+    "live_bytes": 644,
+    "groups": [
+      {
+        "root": -144,
+        "distinct_copies": 7,
+        "cells": [
+          {
+            "offset": -144,
+            "original_slot": 17,
+            "rejected_examples": [
+              "STD_imm 0, %stack.17..sroa.0, 0, debug-location !385203 :: (volatile store (s64) into %ir..sroa.0, !tbaa !385164)",
+              "$r7 = LDD %stack.17..sroa.0, 0, debug-location !386006 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !385164)",
+              "$r6 = LDD %stack.17..sroa.0, 0, debug-location !386443 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !385164)"
+            ]
+          },
+          {
+            "offset": -392,
+            "original_slot": 483,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.483, 0",
+              "STW32 killed $w1, %stack.483, 0",
+              "STW32 killed $w3, %stack.483, 0"
+            ]
+          },
+          {
+            "offset": -304,
+            "original_slot": 472,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.472, 0",
+              "STW32 killed $w1, %stack.472, 0",
+              "STW32 killed $w3, %stack.472, 0"
+            ]
+          },
+          {
+            "offset": -280,
+            "original_slot": 469,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.469, 0",
+              "STW32 killed $w1, %stack.469, 0",
+              "STW32 killed $w3, %stack.469, 0"
+            ]
+          },
+          {
+            "offset": -264,
+            "original_slot": 467,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.467, 0",
+              "STW32 killed $w1, %stack.467, 0",
+              "STW32 killed $w3, %stack.467, 0"
+            ]
+          },
+          {
+            "offset": -216,
+            "original_slot": 461,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.461, 0",
+              "STW32 killed $w3, %stack.461, 0",
+              "STW32 killed $w1, %stack.461, 0"
+            ]
+          },
+          {
+            "offset": -208,
+            "original_slot": 460,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.460, 0",
+              "STW32 killed $w1, %stack.460, 0",
+              "STW32 killed $w3, %stack.460, 0"
+            ]
+          },
+          {
+            "offset": -200,
+            "original_slot": 459,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.459, 0",
+              "STW32 killed $w1, %stack.459, 0",
+              "STW32 killed $w3, %stack.459, 0"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "B": 11131,
+            "offset": -216,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              3249,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 11130,
+              "delta": 0
+            }
+          },
+          {
+            "B": 22922,
+            "offset": -200,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              13997,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 22921,
+              "delta": 0
+            }
+          }
+        ]
+      },
+      {
+        "root": -184,
+        "distinct_copies": 6,
+        "cells": [
+          {
+            "offset": -184,
+            "original_slot": 457,
+            "rejected_examples": []
+          },
+          {
+            "offset": -632,
+            "original_slot": 513,
+            "rejected_examples": [
+              "STW32 killed $w4, %stack.513, 0",
+              "STW32 killed $w4, %stack.513, 0",
+              "$w1 = LDW32 %stack.513, 0, debug-location !390388"
+            ]
+          },
+          {
+            "offset": -624,
+            "original_slot": 512,
+            "rejected_examples": [
+              "STW32 killed $w4, %stack.512, 0",
+              "STW32 killed $w4, %stack.512, 0",
+              "$w1 = LDW32 %stack.512, 0, debug-location !390388"
+            ]
+          },
+          {
+            "offset": -472,
+            "original_slot": 493,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.493, 0",
+              "STW32 killed $w1, %stack.493, 0",
+              "STW32 killed $w1, %stack.493, 0"
+            ]
+          },
+          {
+            "offset": -448,
+            "original_slot": 490,
+            "rejected_examples": [
+              "STW32 killed $w2, %stack.490, 0",
+              "STW32 killed $w2, %stack.490, 0",
+              "$w1 = LDW32 %stack.490, 0, debug-location !387522"
+            ]
+          },
+          {
+            "offset": -432,
+            "original_slot": 488,
+            "rejected_examples": [
+              "STW32 killed $w5, %stack.488, 0",
+              "STW32 killed $w5, %stack.488, 0",
+              "$w1 = LDW32 %stack.488, 0, debug-location !387423"
+            ]
+          },
+          {
+            "offset": -192,
+            "original_slot": 458,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.458, 0, debug-location !386378",
+              "STW32 killed $w1, %stack.458, 0, debug-location !386380",
+              "STW32 killed $w1, %stack.458, 0, debug-location !386381"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "B": 6476,
+            "offset": -472,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              4247,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 6467,
+              "delta": 240
+            }
+          },
+          {
+            "B": 18338,
+            "offset": -432,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              4269,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 18333,
+              "delta": 272
+            }
+          }
+        ]
+      },
+      {
+        "root": -256,
+        "distinct_copies": 6,
+        "cells": [
+          {
+            "offset": -256,
+            "original_slot": 466,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.466, 0",
+              "STW32 killed $w1, %stack.466, 0",
+              "STW32 killed $w3, %stack.466, 0"
+            ]
+          },
+          {
+            "offset": -176,
+            "original_slot": 19,
+            "rejected_examples": [
+              "$r1 = MOV_rr %stack.19",
+              "$w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !385349 :: (dereferenceable load (s32) from %ir.19, align 8)",
+              "$r1 = MOV_rr %stack.19"
+            ]
+          },
+          {
+            "offset": -144,
+            "original_slot": 17,
+            "rejected_examples": [
+              "STD_imm 0, %stack.17..sroa.0, 0, debug-location !385203 :: (volatile store (s64) into %ir..sroa.0, !tbaa !385164)",
+              "$r7 = LDD %stack.17..sroa.0, 0, debug-location !386006 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !385164)",
+              "$r6 = LDD %stack.17..sroa.0, 0, debug-location !386443 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !385164)"
+            ]
+          },
+          {
+            "offset": -112,
+            "original_slot": 13,
+            "rejected_examples": []
+          },
+          {
+            "offset": -104,
+            "original_slot": 12,
+            "rejected_examples": []
+          },
+          {
+            "offset": -96,
+            "original_slot": 11,
+            "rejected_examples": []
+          },
+          {
+            "offset": -88,
+            "original_slot": 10,
+            "rejected_examples": []
+          }
+        ],
+        "examples": [
+          {
+            "B": 30798,
+            "offset": -104,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              12558,
+              2
+            ],
+            "origin": {
+              "root": -256,
+              "load": 30797,
+              "delta": 0
+            }
+          },
+          {
+            "B": 61137,
+            "offset": -112,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-e283553a11d0c736704d3e8516956e691153aeec9f42e4125eb92491b4a927c5-ilxgbaq7/generated/trusted_arm64.bpf.c",
+              12558,
+              2
+            ],
+            "origin": {
+              "root": -256,
+              "load": 61136,
+              "delta": 0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request": "JJoagQ",
+    "peak_B": 179530,
+    "live_bytes": 640,
+    "groups": [
+      {
+        "root": -184,
+        "distinct_copies": 7,
+        "cells": [
+          {
+            "offset": -184,
+            "original_slot": 452,
+            "rejected_examples": []
+          },
+          {
+            "offset": -640,
+            "original_slot": 509,
+            "rejected_examples": [
+              "STW32 killed $w4, %stack.509, 0",
+              "STW32 killed $w4, %stack.509, 0",
+              "$w1 = LDW32 %stack.509, 0, debug-location !387789"
+            ]
+          },
+          {
+            "offset": -632,
+            "original_slot": 508,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.508, 0",
+              "STW32 killed $w1, %stack.508, 0",
+              "$w1 = LDW32 %stack.508, 0, debug-location !386550"
+            ]
+          },
+          {
+            "offset": -488,
+            "original_slot": 490,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.490, 0",
+              "STW32 killed $w1, %stack.490, 0",
+              "STW32 killed $w1, %stack.490, 0"
+            ]
+          },
+          {
+            "offset": -448,
+            "original_slot": 485,
+            "rejected_examples": [
+              "STW32 killed $w2, %stack.485, 0",
+              "STW32 killed $w2, %stack.485, 0",
+              "$w1 = LDW32 %stack.485, 0, debug-location !383684"
+            ]
+          },
+          {
+            "offset": -432,
+            "original_slot": 483,
+            "rejected_examples": [
+              "STW32 killed $w5, %stack.483, 0",
+              "STW32 killed $w5, %stack.483, 0",
+              "$w1 = LDW32 %stack.483, 0, debug-location !383585"
+            ]
+          },
+          {
+            "offset": -368,
+            "original_slot": 475,
+            "rejected_examples": [
+              "STW32 killed $w5, %stack.475, 0",
+              "$w2 = LDW32 %stack.475, 0, debug-location !382477",
+              "$w2 = LDW32 %stack.475, 0, debug-location !382487"
+            ]
+          },
+          {
+            "offset": -192,
+            "original_slot": 453,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.453, 0",
+              "STW32 killed $w1, %stack.453, 0",
+              "STW32 killed $w1, %stack.453, 0"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "B": 6391,
+            "offset": -488,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              4002,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 6381,
+              "delta": 240
+            }
+          },
+          {
+            "B": 17655,
+            "offset": -432,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              4024,
+              2
+            ],
+            "origin": {
+              "root": -184,
+              "load": 17651,
+              "delta": 272
+            }
+          }
+        ]
+      },
+      {
+        "root": -144,
+        "distinct_copies": 7,
+        "cells": [
+          {
+            "offset": -144,
+            "original_slot": 17,
+            "rejected_examples": [
+              "STD_imm 0, %stack.17..sroa.0, 0, debug-location !381505 :: (volatile store (s64) into %ir..sroa.0, !tbaa !381466)",
+              "$r8 = LDD %stack.17..sroa.0, 0, debug-location !382168 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !381466)",
+              "$r7 = LDD %stack.17..sroa.0, 0, debug-location !382605 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !381466)"
+            ]
+          },
+          {
+            "offset": -392,
+            "original_slot": 478,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.478, 0",
+              "STW32 killed $w1, %stack.478, 0",
+              "STW32 killed $w3, %stack.478, 0"
+            ]
+          },
+          {
+            "offset": -344,
+            "original_slot": 472,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.472, 0",
+              "STW32 killed $w1, %stack.472, 0",
+              "STW32 killed $w3, %stack.472, 0"
+            ]
+          },
+          {
+            "offset": -320,
+            "original_slot": 469,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.469, 0",
+              "STW32 killed $w1, %stack.469, 0",
+              "STW32 killed $w3, %stack.469, 0"
+            ]
+          },
+          {
+            "offset": -304,
+            "original_slot": 467,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.467, 0",
+              "STW32 killed $w1, %stack.467, 0",
+              "STW32 killed $w3, %stack.467, 0"
+            ]
+          },
+          {
+            "offset": -240,
+            "original_slot": 459,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.459, 0",
+              "STW32 killed $w1, %stack.459, 0",
+              "STW32 killed $w3, %stack.459, 0"
+            ]
+          },
+          {
+            "offset": -208,
+            "original_slot": 455,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.455, 0",
+              "STW32 killed $w3, %stack.455, 0",
+              "STW32 killed $w1, %stack.455, 0"
+            ]
+          },
+          {
+            "offset": -200,
+            "original_slot": 454,
+            "rejected_examples": [
+              "STW32 killed $w3, %stack.454, 0",
+              "STW32 killed $w1, %stack.454, 0",
+              "STW32 killed $w3, %stack.454, 0"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "B": 11027,
+            "offset": -208,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              3004,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 11026,
+              "delta": 0
+            }
+          },
+          {
+            "B": 22184,
+            "offset": -200,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              13752,
+              2
+            ],
+            "origin": {
+              "root": -144,
+              "load": 22183,
+              "delta": 0
+            }
+          }
+        ]
+      },
+      {
+        "root": -208,
+        "distinct_copies": 7,
+        "cells": [
+          {
+            "offset": -208,
+            "original_slot": 455,
+            "rejected_examples": [
+              "STW32 killed $w1, %stack.455, 0",
+              "STW32 killed $w3, %stack.455, 0",
+              "STW32 killed $w1, %stack.455, 0"
+            ]
+          },
+          {
+            "offset": -144,
+            "original_slot": 17,
+            "rejected_examples": [
+              "STD_imm 0, %stack.17..sroa.0, 0, debug-location !381505 :: (volatile store (s64) into %ir..sroa.0, !tbaa !381466)",
+              "$r8 = LDD %stack.17..sroa.0, 0, debug-location !382168 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !381466)",
+              "$r7 = LDD %stack.17..sroa.0, 0, debug-location !382605 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !381466)"
+            ]
+          },
+          {
+            "offset": -128,
+            "original_slot": 15,
+            "rejected_examples": []
+          },
+          {
+            "offset": -120,
+            "original_slot": 14,
+            "rejected_examples": []
+          },
+          {
+            "offset": -112,
+            "original_slot": 13,
+            "rejected_examples": []
+          },
+          {
+            "offset": -104,
+            "original_slot": 12,
+            "rejected_examples": []
+          },
+          {
+            "offset": -72,
+            "original_slot": 8,
+            "rejected_examples": []
+          },
+          {
+            "offset": -56,
+            "original_slot": 6,
+            "rejected_examples": []
+          }
+        ],
+        "examples": [
+          {
+            "B": 19670,
+            "offset": -120,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              6484,
+              2
+            ],
+            "origin": {
+              "root": -208,
+              "load": 19669,
+              "delta": 0
+            }
+          },
+          {
+            "B": 19744,
+            "offset": -128,
+            "size": 8,
+            "live_bytes": 8,
+            "location": [
+              "kprog-tmp/atetframe23/candidate/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a38332fe3061353c89bb2b34b40dc738c34eaf572fd65c4b04d988341d8d67a2-q7c_6jqb/generated/trusted_arm64.bpf.c",
+              6484,
+              2
+            ],
+            "origin": {
+              "root": -208,
+              "load": 19743,
+              "delta": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

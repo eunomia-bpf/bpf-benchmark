@@ -1,0 +1,227 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 1c147a4ba6..b6b72cdf54 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -138,21 +138,15 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define KPROG_ARM64_RANGE_SHAPING_H
+ 
+ #if defined(__bpf__) || defined(__BPF__)
+-/* Low stack tags retain independent whole-word values. Later complete tags
+- * share sixteen four-bit cells per word within the native frame budget. */
++/* Sixteen complete four-bit stack tags share each metadata word. */
+ #undef ARM64_SIM_TAG_STORAGE_BYTES
+ #undef ARM64_SIM_L_TAG_WORD_PTR
+ #undef ARM64_SIM_L_TAG_GET_INTO
+ #undef ARM64_SIM_L_TAG_SET
+-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) <= 25U ? KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) : 25U + (KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)-25U+15U)/16U)*8U)
+-/* Compare the materialized slot index so its branch retains the subtraction bound. */
+-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) \
+-    ({ __u64 __a64_tw_index=(INDEX), __a64_tw_slot; if (!__builtin_constant_p(INDEX)) asm volatile("%0 = %0" : "+r"(__a64_tw_index)); \
+-       if (__a64_tw_index<25ULL) __a64_tw_slot=__a64_tw_index; \
+-       else { __a64_tw_index-=25ULL; if (!__builtin_constant_p(INDEX)) asm volatile("%0 = %0" : "+r"(__a64_tw_index)); __a64_tw_slot=25ULL+(__a64_tw_index>>4); } \
+-       (arm64_sim_tag_word *)(void *)&__a64_stack_tag[__a64_tw_slot*8U]; })
+-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=__ti<25ULL ? 0U : ((__ti-25ULL)&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
+-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u32 __ts=__ti<25ULL ? 0U : ((__ti-25ULL)&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
++#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+15U)/16U)*8U)
++#define ARM64_SIM_L_TAG_WORD_PTR(INDEX)     ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)>>4)*8U])
++#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
++#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u32 __ts=(__ti&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+ /* Architectural bytes live in a private verification map. Typed pointer
+  * representatives remain local so the stock verifier retains their types.
+  * Code addresses (saved link registers) keep a local representative too, so
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index b46e841128..8033d38a08 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -776,6 +776,171 @@ def prefer_loop_exit_fallthrough(document):
+         b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n', changes
+ 
+ 
++def recompute_frame_values(document):
++    """Recompute one group of private spill values from unchanged root cells."""
++    head, body = document.split('body:             |', 1)
++    body = re.sub(r'(%stack\.\d+)\.[-\w.]+', r'\1', body)
++    declarations = {int(m[1]): m[0] for m in re.finditer(
++        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
++    access = re.compile(r'\s*(?:(?:STD (?:killed )?\$(r\d+)|STD_imm (-?\d+)), %stack\.(\d+), 0|(?:dead )?\$(r\d+) = LDD %stack\.(\d+), 0)(?:, debug-location !\d+)?(?: :: .*)?')
++    partial_access = re.compile(r'\s*(?:(?:STW32 (?:killed )?\$w\d+|STW_imm -?\d+), %stack\.(\d+), 0|(?:dead )?\$w\d+ = LDW32 %stack\.(\d+), 0)(?:, debug-location !\d+)?(?: :: .*)?')
++    eligible = set(declarations)
++    for line in body.splitlines():
++        refs = set(map(int, re.findall(r'%stack\.(\d+)', line)))
++        if refs and not (access.fullmatch(line) or partial_access.fullmatch(line)):
++            eligible -= refs
++    blocks = machine_blocks(body)
++    parents = {n: set() for n in blocks}
++    for n, block in blocks.items():
++        for target in block['successors']:
++            parents[target].add(n)
++
++    def transfer(number, incoming, replacements=None):
++        state, registers = dict(incoming), {}
++        for index, line in enumerate(blocks[number]['lines']):
++            partial = partial_access.fullmatch(line)
++            if partial and partial[1] is not None:
++                slot = int(partial[1])
++                state = {k: v for k, v in state.items() if k != slot and v[0] != slot}
++                registers = {k: v for k, v in registers.items() if not v or v[0] != slot}
++                continue
++            match = access.fullmatch(line)
++            if match:
++                source, immediate, store, dest, load = match.groups()
++                if load is not None:
++                    slot = int(load)
++                    value = state.get(slot, (slot, 0)) if slot in eligible else None
++                    if value and value[0] != slot and replacements is not None:
++                        replacements[(number, index)] = (slot, *value)
++                    registers[dest] = value
++                else:
++                    slot = int(store)
++                    value = registers.get(source) if source else None
++                    state = {k: v for k, v in state.items() if k != slot and v[0] != slot}
++                    registers = {k: v for k, v in registers.items() if not v or v[0] != slot}
++                    if slot in eligible and value and value[0] in eligible and value[0] != slot:
++                        state[slot] = value
++                continue
++            value = None
++            move = re.match(r'\s*\$(r\d+) = MOV_rr (?:killed )?\$(r\d+)(?:,|$)', line)
++            affine = re.match(r'\s*\$(r\d+) = (ADD|SUB)_ri (?:killed )?\$(r\d+), (-?\d+)(?:,|$)', line)
++            if move:
++                value = registers.get(move[2])
++            elif affine and registers.get(affine[3]):
++                root, delta = registers[affine[3]]
++                delta += int(affine[4]) * (1 if affine[2] == 'ADD' else -1)
++                if -(1 << 31) <= delta < (1 << 31):
++                    value = root, delta
++            _, defined = register_effects(line)
++            for reg in defined:
++                registers['r' + str(reg)] = None
++            if move or affine:
++                registers[(move or affine)[1]] = value
++            if 'implicit-def' in line or re.search(r'\b(?:CALL|JAL|INLINEASM)\b', line):
++                registers.clear()
++        return state
++
++    after = {n: {} for n in blocks}
++    queue, queued = deque(blocks), set(blocks)
++    entry = next(iter(blocks))
++    def incoming(n):
++        if n == entry or not parents[n]:
++            return {}
++        states = [after[p] for p in parents[n]]
++        return {k: v for k, v in states[0].items() if all(t.get(k) == v for t in states[1:])}
++    while queue:
++        number = queue.popleft(); queued.remove(number)
++        result = transfer(number, incoming(number))
++        if result != after[number]:
++            after[number] = result
++            for target in set(blocks[number]['successors']) - queued:
++                queue.append(target); queued.add(target)
++    replacements = {}
++    for number in blocks:
++        transfer(number, incoming(number), replacements)
++    if not replacements:
++        return document, []
++    # A spill cell can represent different roots in distinct live ranges.
++    # Replace each proven read, then remove stores with no remaining read.
++    replaced = []
++    for number, block in blocks.items():
++        lines = []
++        for index, line in enumerate(block['lines']):
++            replacement = replacements.get((number, index))
++            if replacement:
++                slot, source, delta = replacement
++                match = access.fullmatch(line)
++                line = re.sub(r'%stack\.' + str(slot) + r'\b',
++                              '%stack.' + str(source), line)
++                line = line.replace('dead ', '', 1)
++                lines.append(line)
++                if delta:
++                    dest = match[4]
++                    lines.append(f'    ${dest} = ADD_ri killed ${dest}, {delta}')
++                replaced.append(dict(slot=slot, root=source, delta=delta))
++            else:
++                lines.append(line)
++        block['lines'] = lines
++    uses, kills = {}, {}
++    for number, block in blocks.items():
++        read, written = set(), set()
++        for line in block['lines']:
++            match = access.fullmatch(line)
++            if not match:
++                partial = partial_access.fullmatch(line)
++                if partial and partial[2] is not None:
++                    slot = int(partial[2])
++                    if slot not in written:
++                        read.add(slot)
++                continue
++            if match[5] is not None:
++                slot = int(match[5])
++                if slot not in written:
++                    read.add(slot)
++            else:
++                written.add(int(match[3]))
++        uses[number], kills[number] = read, written
++    live = {number: set() for number in blocks}
++    queue, queued = deque(blocks), set(blocks)
++    while queue:
++        number = queue.popleft(); queued.remove(number)
++        outgoing = set().union(*(live[t] for t in blocks[number]['successors']))
++        incoming = uses[number] | (outgoing - kills[number])
++        if incoming != live[number]:
++            live[number] = incoming
++            for parent in parents[number] - queued:
++                queue.append(parent); queued.add(parent)
++    removed = []
++    for number, block in blocks.items():
++        current = set().union(*(live[t] for t in block['successors']))
++        lines = []
++        for line in reversed(block['lines']):
++            match = access.fullmatch(line)
++            if not match:
++                partial = partial_access.fullmatch(line)
++                if partial and partial[2] is not None:
++                    current.add(int(partial[2]))
++            if match:
++                if match[5] is not None:
++                    current.add(int(match[5]))
++                else:
++                    slot = int(match[3])
++                    if slot in eligible and slot not in current:
++                        removed.append(slot)
++                        continue
++                    current.discard(slot)
++            lines.append(line)
++        block['lines'] = list(reversed(lines))
++    body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines'])
++                     for b in blocks.values()) + '\n'
++    remaining = set(map(int, re.findall(r'%stack\.(\d+)', body)))
++    deleted = sorted(set(removed) - remaining)
++    for slot in deleted:
++        head = head.replace(declarations[slot], '', 1)
++    return head + 'body:             |\n' + body, [dict(
++        reads=len(replaced), stores=len(removed), slots=deleted)]
++
++
+ def reuse_frame_storage(document):
+     """Reuse direct private frame cells across disjoint machine lifetimes."""
+     head, body = document.split('body:             |', 1)
+@@ -906,6 +1071,9 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+     before = source.with_suffix('.before.mir')
+     tool([clang, *flags, '-c', lowered, '-mllvm',
+           '-stop-before=prologepilog', '-o', before], before)
++    if arch == 'arm64':
++        target = Path('/var/tmp/kprog-tmp/atetframe26/mir') / (str(source).split('post-')[1].split('/')[0] + '.mir')
++        shutil.copyfile(before, target)
+     changes = []
+     if arch == 'x86':
+         shaped = source.with_suffix('.packed.mir')
+@@ -917,6 +1085,9 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+         for index, document in enumerate(documents):
+             if 'body:             |' not in document:
+                 continue
++            document, recomputed = recompute_frame_values(document)
++            if recomputed:
++                changes.append(dict(document=index, recomputed_frame_values=recomputed))
+             document, reused = reuse_frame_storage(document)
+             if reused:
+                 changes.append(dict(document=index, reused_frame_cells=reused))

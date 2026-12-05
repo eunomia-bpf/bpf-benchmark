@@ -1,0 +1,47 @@
+[
+  {
+    "case": "two-roots",
+    "passed": true,
+    "changes": [
+      {
+        "reads": 2,
+        "stores": 2,
+        "slots": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case": "root-overwrite",
+    "passed": true,
+    "changes": []
+  },
+  {
+    "case": "mixed-reads",
+    "passed": true,
+    "changes": [
+      {
+        "reads": 1,
+        "stores": 1,
+        "slots": []
+      }
+    ]
+  },
+  {
+    "case": "partial-read",
+    "passed": true,
+    "changes": [
+      {
+        "reads": 1,
+        "stores": 0,
+        "slots": []
+      }
+    ]
+  },
+  {
+    "case": "partial-root-write",
+    "passed": true,
+    "changes": []
+  }
+]
