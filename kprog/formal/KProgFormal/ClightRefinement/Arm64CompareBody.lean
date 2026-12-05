@@ -35,7 +35,7 @@ theorem branch_execute {initial memory : CC.Mem} {entry : HeaderLocal initial}
     (rhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock j) 0 = some (.Vint 0)) :
     ∃ after, Stores.Effect storage (Math.left lhs narrow) (Math.right (rhsValue rhs narrow) narrow)
         (Math.result lhs (rhsValue rhs narrow) narrow) (Math.sign narrow) after ∧
-      InternalRun Arm64ProgramEntryLinked.ge 291
+      InternalRun Arm64ProgramEntryLinked.ge 293
         (.State Arm64Nop.handler Dispatch.branch k e le memory)
         (.State Arm64Nop.handler .Sskip k e
           (branchTemps le lhs rhs narrow (fun n => (storage.flags (Stores.flagIndex n)).block)) after) := by
@@ -110,7 +110,7 @@ theorem execute {initial memory : CC.Mem} {entry : HeaderLocal initial}
     (rhsTag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock j) 0 = some (.Vint 0)) :
     ∃ after, Stores.Effect storage (Math.left lhs narrow) (Math.right (rhsValue rhs narrow) narrow)
         (Math.result lhs (rhsValue rhs narrow) narrow) (Math.sign narrow) after ∧
-      InternalRun Arm64ProgramEntryLinked.ge 411
+      InternalRun Arm64ProgramEntryLinked.ge 413
         (.State Arm64Nop.handler Arm64Nop.handler.fn_body k e le memory)
         (.State Arm64Nop.handler .Sskip k e
           (finalTemps le lhs rhs narrow (fun n => (storage.flags (Stores.flagIndex n)).block)) after) := by
