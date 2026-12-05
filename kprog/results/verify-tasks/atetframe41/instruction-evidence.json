@@ -1,0 +1,261 @@
+[
+  {
+    "request": "BZEDvA",
+    "status": "refused",
+    "source_commit": "1d6e1491c4456a62dfbffff57cb8e38b39b54992",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/atetframe40/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/atetframe40/results/atetframe40-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+    "instruction": 537039,
+    "processed": 17198,
+    "checker_message": [
+      "invalid func unknown#-1"
+    ],
+    "checker_excerpt": [
+      "559857: (18) r3 = 0xffff0000c1f60130          ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=11456)",
+      "559859: (79) r3 = *(u64 *)(r3 +8)     ; R3=scalar()",
+      "559860: (65) if r3 s> 0xffffffe0 goto pc-2741         ; R3=scalar(smax=-32,umin=0x8000000000000000,umax=0xffffffffffffffe0,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "559861: (05) goto pc-1602",
+      "558260: (16) if w7 == 0x0 goto pc-1137        ; R7=0",
+      "557124: (16) if w2 == 0x0 goto pc+1140        ; R2=0",
+      "558265: (18) r7 = 0xffff0000c1f60130          ; R7=map_value(map=.bss.kprog_stac,ks=4,vs=11456)",
+      "558267: (79) r7 = *(u64 *)(r7 +8)     ; R7=scalar()",
+      "558268: (18) r8 = 0xffff0000c1f60130          ; R8=map_value(map=.bss.kprog_stac,ks=4,vs=11456)",
+      "558270: (61) r8 = *(u32 *)(r8 +4096)          ; R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "558271: (16) if w1 == 0x0 goto pc+1   ; R1=0",
+      "558273: (06) gotol pc-21239",
+      "537035: (7b) *(u64 *)(r10 -16) = r9   ; R9=scalar(id=36) R10=fp0 fp-16=scalar(id=36)",
+      "537036: (bf) r1 = r7                  ; R1=scalar(id=37) R7=scalar(id=37)",
+      "537037: (57) r1 &= 15                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+      "537038: (15) if r1 == 0x0 goto pc+1   ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+      "537039: (85) call unknown#-1",
+      "invalid func unknown#-1"
+    ],
+    "instructions": [
+      {
+        "index": 537034,
+        "opcode": 123,
+        "dst": 10,
+        "src": 1,
+        "offset": -168,
+        "immediate": 0
+      },
+      {
+        "index": 537035,
+        "opcode": 123,
+        "dst": 10,
+        "src": 9,
+        "offset": -16,
+        "immediate": 0
+      },
+      {
+        "index": 537036,
+        "opcode": 191,
+        "dst": 1,
+        "src": 7,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "index": 537037,
+        "opcode": 87,
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 15
+      },
+      {
+        "index": 537038,
+        "opcode": 21,
+        "dst": 1,
+        "src": 0,
+        "offset": 1,
+        "immediate": 0
+      },
+      {
+        "index": 537039,
+        "opcode": 133,
+        "dst": 0,
+        "src": 0,
+        "offset": 0,
+        "immediate": -1
+      },
+      {
+        "index": 537040,
+        "opcode": 191,
+        "dst": 1,
+        "src": 7,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "index": 537041,
+        "opcode": 7,
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 288
+      },
+      {
+        "index": 537042,
+        "opcode": 191,
+        "dst": 9,
+        "src": 1,
+        "offset": 0,
+        "immediate": 0
+      }
+    ],
+    "index": {
+      "B_digest": "77e92790c06de7de26057aabb04b6b212212f6a8c671ae8fa8a3cac15b297e03",
+      "added": true,
+      "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "4ff3805a406cdcedd1ab7a31881586c829a04ae2055325f49612f9fb433e6a4a",
+      "key": "6fc7b699122a087052ef23fc1eeaaa061851bca850af548beadba072e2e6e54f",
+      "log": "/workspaces/kprog-raw/atetframe40/results/atetframe40-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+      "object": "/workspaces/kprog-raw/atetframe40/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+      "task": "atetframe40",
+      "time": "2026-12-05T21:08:04.228784+00:00",
+      "verdict": "refused"
+    },
+    "nearby_relocations": []
+  },
+  {
+    "request": "JJoagQ",
+    "status": "refused",
+    "source_commit": "1d6e1491c4456a62dfbffff57cb8e38b39b54992",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/atetframe40/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/atetframe40/results/atetframe40-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+    "instruction": 535902,
+    "processed": 17102,
+    "checker_message": [
+      "math between map_value pointer and register with unbounded min value is not allowed"
+    ],
+    "checker_excerpt": [
+      "546860: (61) r1 = *(u32 *)(r1 +3824)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "546861: (bc) w2 = w1                  ; R1=scalar(id=32,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=32,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "546862: (56) if w3 != 0x0 goto pc+1155        ; R3=1",
+      "548018: (18) r3 = 0xffff0000c1e80130          ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=11456)",
+      "548020: (61) r3 = *(u32 *)(r3 +3824)          ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "548021: (16) if w3 == 0x0 goto pc-1152        ; R3=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "548022: (79) r3 = *(u64 *)(r10 -152)          ; R3=0xbb0b R10=fp0 fp-152=0xbb0b",
+      "548023: (57) r3 &= -241               ; R3=0xbb0b",
+      "548024: (7b) *(u64 *)(r10 -152) = r3          ; R3=0xbb0b R10=fp0 fp-152=0xbb0b",
+      "548025: (56) if w2 != 0x0 goto pc-1155        ; R1=0 R2=0",
+      "548026: (18) r8 = 0xffff0000c1e80130          ; R8=map_value(map=.bss.kprog_stac,ks=4,vs=11456)",
+      "548028: (79) r8 = *(u64 *)(r8 +3976)          ; R8=scalar()",
+      "548029: (16) if w1 == 0x0 goto pc-12133       ; R1=0",
+      "535897: (15) if r0 == 0x0 goto pc+7190        ; R0=map_value(map=retprobe_map,ks=16,vs=24)",
+      "535898: (18) r6 = 0xffff0000c1e82cd0          ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=11456,off=11168)",
+      "535900: (18) r2 = 0xffff0000c1e82cd0          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=11456,off=11168)",
+      "535902: (0f) r2 += r8",
+      "math between map_value pointer and register with unbounded min value is not allowed"
+    ],
+    "instructions": [
+      {
+        "index": 535897,
+        "opcode": 21,
+        "dst": 0,
+        "src": 0,
+        "offset": 7190,
+        "immediate": 0
+      },
+      {
+        "index": 535898,
+        "opcode": 24,
+        "dst": 6,
+        "src": 0,
+        "offset": 0,
+        "immediate": 11168
+      },
+      {
+        "index": 535899,
+        "opcode": 0,
+        "dst": 0,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "index": 535900,
+        "opcode": 24,
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 11168
+      },
+      {
+        "index": 535901,
+        "opcode": 0,
+        "dst": 0,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "index": 535902,
+        "opcode": 15,
+        "dst": 2,
+        "src": 8,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "index": 535903,
+        "opcode": 24,
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "index": 535904,
+        "opcode": 0,
+        "dst": 0,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "index": 535905,
+        "opcode": 133,
+        "dst": 0,
+        "src": 0,
+        "offset": 0,
+        "immediate": 3
+      }
+    ],
+    "index": {
+      "B_digest": "2789141f1f4608896497e9381c2d807e4071680db2680f632497feb41268da1c",
+      "added": true,
+      "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"retkprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "586469d091a4b6c4e0fe0f832c3a4e4663251c82bedac0a5b5a4c09fcf74a46d",
+      "key": "ede25c02b3a69b13436edd17709f064985276b7547b10181b9d5c60b5f33db89",
+      "log": "/workspaces/kprog-raw/atetframe40/results/atetframe40-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "object": "/workspaces/kprog-raw/atetframe40/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+      "task": "atetframe40",
+      "time": "2026-12-05T21:08:04.229262+00:00",
+      "verdict": "refused"
+    },
+    "nearby_relocations": [
+      {
+        "instruction": 535898,
+        "symbol": ""
+      },
+      {
+        "instruction": 535900,
+        "symbol": ""
+      },
+      {
+        "instruction": 535903,
+        "symbol": "retprobe_map"
+      },
+      {
+        "instruction": 535907,
+        "symbol": "kprog_unspecified_input"
+      }
+    ]
+  }
+]
