@@ -1,0 +1,40 @@
+{
+  "post": "post-zxouP5",
+  "source_commit": "e081171d41f7dd8c566a4afa249dce866f3fe648",
+  "B": "/workspaces/kprog-raw/asubptr1c/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+  "B_instruction": "184: (7b) *(u64 *)(r10 -520) = r1",
+  "P_instruction": "/* 0x90: stp xzr, xzr, [x20, #32] */",
+  "source_line": 547,
+  "checker_state": [
+    "168: (85) call bpf_get_current_task#35        ; R0=scalar()",
+    "169: (7b) *(u64 *)(r10 -344) = r7     ; R7=map_value(map=event_data_map,ks=4,vs=32536,off=16) R10=fp0 fp-344=map_value(map=event_data_map,ks=4,vs=32536,off=16)",
+    "170: (7b) *(u64 *)(r7 +0) = r6        ; R6=0 R7=map_value(map=event_data_map,ks=4,vs=32536,off=16)",
+    "171: (bf) r1 = r8                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R8=map_value(map=event_data_map,ks=4,vs=32536)",
+    "172: (07) r1 += 24                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=24)",
+    "173: (7b) *(u64 *)(r10 -496) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=24) R10=fp0 fp-496=map_value(map=event_data_map,ks=4,vs=32536,off=24)",
+    "174: (7b) *(u64 *)(r1 +0) = r6        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=24) R6=0",
+    "175: (bf) r1 = r8                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R8=map_value(map=event_data_map,ks=4,vs=32536)",
+    "176: (07) r1 += 32208                 ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32208)",
+    "177: (7b) *(u64 *)(r1 +0) = r0        ; R0=scalar() R1=map_value(map=event_data_map,ks=4,vs=32536,off=32208)",
+    "178: (bf) r1 = r8                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R8=map_value(map=event_data_map,ks=4,vs=32536)",
+    "179: (07) r1 += 8                     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=8)",
+    "180: (7b) *(u64 *)(r10 -336) = r1     ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=8) R10=fp0 fp-336=map_value(map=event_data_map,ks=4,vs=32536,off=8)",
+    "181: (7b) *(u64 *)(r1 +0) = r6        ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=8) R6=0",
+    "182: (bf) r1 = r8                     ; R1=map_value(map=event_data_map,ks=4,vs=32536) R8=map_value(map=event_data_map,ks=4,vs=32536)",
+    "183: (07) r1 += 32                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32)",
+    "184: (7b) *(u64 *)(r10 -520) = r1",
+    "invalid write to stack R10 off=-520 size=8"
+  ],
+  "source_excerpt": [
+    "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+    "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+    "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+    "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+    "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+    "arm64_l_90:",
+    "\t/* 0x90: stp xzr, xzr, [x20, #32] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_X20, ARM64_XZR, ARM64_XZR, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+    "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+    "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+  ]
+}
