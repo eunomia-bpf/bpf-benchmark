@@ -1,0 +1,79 @@
+{
+  "Arm64CiliumCallerLinkedABIBase": [
+    "Arm64CiliumCallerLinkedStackABIEntry",
+    "Arm64CiliumCallerLinkedABIEntry"
+  ],
+  "Arm64CiliumCallerLinkedHelperEntry": [
+    "Arm64CiliumCallerLinkedABIBase"
+  ],
+  "Arm64CiliumCallerLinkedHelperSetup": [
+    "Arm64CiliumCallerLinkedHelperEntry",
+    "Arm64CiliumCallerLinkedStackHelperEntry"
+  ],
+  "Arm64CiliumCallerLinkedReturnSuffix": [
+    "Arm64CiliumCallerLinkedReturnOutcomes",
+    "Arm64CiliumCallerLinkedStackReturnEntry"
+  ],
+  "Arm64CiliumCallerLinkedStackHelperEntry": [
+    "Arm64CiliumCallerLinkedStackABIEntry"
+  ],
+  "Arm64CiliumCallerMOVMemoryWriterSuffix": [
+    "Arm64CiliumCallerMOVStoreReturnSuffix"
+  ],
+  "Arm64CiliumCallerMOVStoreSuccessor": [
+    "Arm64CiliumCallerMOVMemoryWriterSuffix"
+  ],
+  "Arm64CiliumCallerPostindex": [
+    "Arm64CiliumCallerStoreSuccessor"
+  ],
+  "Arm64CompareBody": [
+    "Arm64CompareCall"
+  ],
+  "Arm64CompareCall": [
+    "Arm64CompareFlagBytes",
+    "Arm64ProgramEntryCmpStores"
+  ],
+  "Arm64ComparePrefix": [
+    "Arm64CompareMath"
+  ],
+  "Arm64CompareRhs": [
+    "Arm64ComparePrefix"
+  ],
+  "Arm64CompareStores": [
+    "Arm64CompareBody",
+    "Arm64CiliumCallerConfigLdpCmpStores"
+  ],
+  "Arm64FmovNumeric": [
+    "Arm64FmovStoreEntry"
+  ],
+  "Arm64FmovStoreEntry": [
+    "Arm64FmovVectorWrite"
+  ],
+  "Arm64FmovVectorWrite": [
+    "Arm64FmovPath"
+  ],
+  "Arm64ModifiedEndCall": [
+    "Arm64CiliumCallerConfigLdpCmpCalls"
+  ],
+  "Arm64ModifiedEndRead": [
+    "Arm64ModifiedEndCall"
+  ],
+  "Arm64ModifiedLslOneCall": [
+    "Arm64OrnRhsCall"
+  ],
+  "Arm64ModifiedNoneCall": [
+    "Arm64ModifiedEndRead",
+    "Arm64ProgramEntryCmpModifiedCall"
+  ],
+  "Arm64OrnReadEntry": [
+    "Arm64OrnWrite",
+    "Arm64OrnRhsCall"
+  ],
+  "Arm64OrnRhsCall": [
+    "Arm64OrnNumeric"
+  ],
+  "Arm64ProgramEntryOrdinaryMoves": [
+    "Arm64ProgramEntryOrdinaryMovePath",
+    "Arm64MemsetSource"
+  ]
+}
