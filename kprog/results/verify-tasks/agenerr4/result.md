@@ -1,0 +1,7 @@
+# Result
+
+Candidate 9fa55f87adec9dbfd0171699dbfc820be8376524: +8/-3 production lines, +3 freeze-opening records, zero tests. Saved with wt.sh drop; no production landing. Tracee named cohort generation 3/3 -> 3/3; acceptance 0/3 -> 0/3. Three same comparisons, three retained indexed refusals, zero new loads.
+
+Exact next step: in a fresh task worktree, implement phase-aware recognition of the native pairwise byte-comparison loops before considering iterator exhaustion. Begin with kprog/verifier_shaping.py:arm64_counted_region_plan, loop-shape.json here, and /workspaces/kprog-raw/agenerr4/candidate/*/trusted_arm64.proof.o. For the comparison at 0xcf4, preserve entry 0xce4, the first-byte comparison, the bound-62 exit before the second-byte comparison, the two-position counter step, all early exits and live NZCV. The current matcher assumes header 0xcfc immediately after b.eq and rejects the real entry 0xce4 from 0xce0; simply relaxing that check would skip the first phase. Inspect the enclosing pathname state around the retained B5204/B23507 using agenerr3/candidate-evidence.json. Generate only these still-refused requests, compare B identities, and claim/load each changed B once. Land on a named acceptance gain.
+
+Blocker: the attempted branch simplification does not match the named native loops, so generated B is unchanged. No background generation or loads remain. The transfer server and compiler scratch are cleaned after collection. Candidate recovery: /workspaces/kprog-raw/agenerr4/drop.log.
