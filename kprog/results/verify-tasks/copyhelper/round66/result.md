@@ -1,0 +1,17 @@
+# Destination spill provenance
+
+Restored candidate 399c908d9e on master 363de3ced9 in the task worktree. No production change was landed. The unchanged candidate is saved at /workspaces/kprog-raw/worktrees-saved/kprog-copyhelper66-20261205T160753Z. The task worktree was dropped.
+
+At P4758, RDI has alias False and tag union 83, including the private-stack tag. The existing nonstack walk reaches P1207 (`mov r12,QWORD PTR [rsp+0x28]`) and stops because it has no private-stack reload transfer. That reload reads absolute private-stack offset -256. Its snapshot records pointer identity False, but has no per-cell tag, so the tag analysis falls back to its broader stored-value union. P4762 still gets no narrowing; both guards P46f0/P4716 bound the separate length cell at -264 to 4094.
+
+A predecessor walk from P1207 visits 3276 instructions and reaches one exact full-width definition of -256: P0334 (`mov QWORD PTR [rsp+0x28],r12`), whose R12 alias is False and tags are 65, excluding the private-stack tag. The same walk crosses 408 unresolved-address stores. The exact store alone does not prove that all intervening writes are disjoint.
+
+A diagnostic register/slot dependency walk exposes 99 unsupported obligations across 3142 queries. Extending the diagnostic to account for disjoint bounded helper writes, nonstack destinations, full-width immediate stack arithmetic and LEA reduces this to 33 obligations across 3582 queries. The remaining calls are bpf_loop (4), bpf_probe_read_user_str (13), and bpf_map_lookup_elem (2). Remaining definitions include P0f63 SUB, P0f8f ADC, P28b9 XOR EAX and helper return writes. These are analysis obligations, not new checker verdicts. The diagnostic has no production effect and is not a complete alias proof.
+
+The retained request verdicts stay with B from 623444934f: both refused at B568094 after 1,351,483 processed instructions, frame 512 B. Round65 already records that their retained B compare same (key a7369844cf5dc67a6c7bab93bbe1ef392570742256478b66b5746f1d72023e16). No generated C change was established, so no new B generation, load, claim or reconfirmation ran.
+
+Retained cohort counts before -> after: copy/fill 33/43 -> 33/43; x86 Tracee 7/8 -> 7/8; x86 Tetragon 0/2 -> 0/2; arm64 Tracee 26/31 -> 26/31; arm64 Tetragon 0/2 -> 0/2. These are the cohort counts inherited from round65; no global census was run.
+
+Exact next step: restore the saved candidate in a fresh task worktree. Start at kprog/verifier_shaping.py:x86_stack_reload_bounds/nonstack, kprog/x86/micro-prog/x86_abi.py:loaded_tags/read_alias/store, this receipt's analyze.py, and /workspaces/kprog-raw/copyhelper66/{snapshots.pkl,provenance2-failures.json,paths.json}. Run analyze.py with the new worktree, retained snapshots.pkl and an output JSON path. Add a source-proved spill reload transfer, including the callback write set for P1089 bpf_loop (context -248; the destination slot is -256), bounded string-read writes and helper returns. Carry SUB/ADC provenance only with their native semantics. Preserve slot facts only when every write affecting them is accounted for. Require P4762 to retain the guard and generated C to change before generating the two requests; then bsame, claim and load each changed B once, and land on gain with freeze evidence.
+
+No background job, claim, active task worktree or timing run remains. The blocker is the missing source proof through private-stack reloads and intervening helper/callback writes.

@@ -1,0 +1,412 @@
+{
+  "source_commit": "363de3ced9",
+  "restored_candidate": "399c908d9e",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "retained_source": "623444934f",
+  "retained_verification_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "target": {
+    "target": "P4762",
+    "mask": null,
+    "guards": [
+      "P46f0",
+      "P4716"
+    ],
+    "source_bound": 4094,
+    "spill_offset": -256,
+    "guard_offset": -264
+  },
+  "spill": {
+    "slot": -256,
+    "start": "P1207",
+    "visited": 3276,
+    "roots": [
+      {
+        "pc": "0x334",
+        "op": "mov",
+        "args": [
+          "QWORD PTR [rsp+0x28]",
+          "r12"
+        ],
+        "source": [
+          [
+            [
+              "X86_R12",
+              65,
+              "False"
+            ]
+          ]
+        ]
+      }
+    ],
+    "unknown_stores": 408,
+    "unknown_sample": [
+      "0x1015",
+      "0x1027",
+      "0x1039",
+      "0x113c",
+      "0x1169",
+      "0x1199",
+      "0x11bf",
+      "0x11c4"
+    ]
+  },
+  "first_walk": {
+    "queries": 3142,
+    "roots": 285,
+    "failures": 99,
+    "reasons": {
+      "stack-call": 83,
+      "overlap": 8,
+      "unsupported-definition": 7,
+      "register-write": 1
+    },
+    "first": [
+      [
+        [
+          10467,
+          -256
+        ],
+        "stack-call",
+        "0x28de"
+      ],
+      [
+        [
+          15612,
+          -288
+        ],
+        "overlap",
+        "0x3cf3"
+      ],
+      [
+        [
+          15570,
+          -288
+        ],
+        "overlap",
+        "0x3cc9"
+      ],
+      [
+        [
+          15656,
+          -256
+        ],
+        "stack-call",
+        "0x3d23"
+      ],
+      [
+        [
+          15656,
+          -296
+        ],
+        "stack-call",
+        "0x3d23"
+      ],
+      [
+        [
+          3411,
+          -256
+        ],
+        "stack-call",
+        "0xd4e"
+      ],
+      [
+        [
+          3534,
+          -256
+        ],
+        "stack-call",
+        "0xdc9"
+      ],
+      [
+        [
+          3850,
+          -256
+        ],
+        "stack-call",
+        "0xf05"
+      ],
+      [
+        [
+          3644,
+          -256
+        ],
+        "stack-call",
+        "0xe37"
+      ],
+      [
+        [
+          3942,
+          "X86_R15"
+        ],
+        "unsupported-definition",
+        "0xf63"
+      ],
+      [
+        [
+          3850,
+          -232
+        ],
+        "stack-call",
+        "0xf05"
+      ],
+      [
+        [
+          3644,
+          -232
+        ],
+        "stack-call",
+        "0xe37"
+      ]
+    ]
+  },
+  "extended_walk": {
+    "queries": 3582,
+    "roots": 307,
+    "failures": 33,
+    "reasons": {
+      "unsupported-definition": 2,
+      "stack-call": 19,
+      "register-write": 12
+    },
+    "first": [
+      [
+        [
+          3942,
+          "X86_R15"
+        ],
+        "unsupported-definition",
+        "0xf63"
+      ],
+      [
+        [
+          3986,
+          "X86_RDI"
+        ],
+        "unsupported-definition",
+        "0xf8f"
+      ],
+      [
+        [
+          4238,
+          -256
+        ],
+        "stack-call",
+        "0x1089"
+      ],
+      [
+        [
+          4238,
+          -288
+        ],
+        "stack-call",
+        "0x1089"
+      ],
+      [
+        [
+          4238,
+          -280
+        ],
+        "stack-call",
+        "0x1089"
+      ],
+      [
+        [
+          8616,
+          -256
+        ],
+        "stack-call",
+        "0x21a3"
+      ],
+      [
+        [
+          8616,
+          -296
+        ],
+        "stack-call",
+        "0x21a3"
+      ],
+      [
+        [
+          8717,
+          -256
+        ],
+        "stack-call",
+        "0x2208"
+      ],
+      [
+        [
+          8717,
+          -296
+        ],
+        "stack-call",
+        "0x2208"
+      ],
+      [
+        [
+          10383,
+          -256
+        ],
+        "stack-call",
+        "0x288a"
+      ],
+      [
+        [
+          11980,
+          -256
+        ],
+        "stack-call",
+        "0x2ec7"
+      ],
+      [
+        [
+          11980,
+          -288
+        ],
+        "stack-call",
+        "0x2ec7"
+      ]
+    ]
+  },
+  "unresolved_calls": {
+    "bpf_loop": 4,
+    "bpf_probe_read_user_str": 13,
+    "bpf_map_lookup_elem": 2
+  },
+  "unresolved_definitions": [
+    {
+      "pc": "0xf63",
+      "op": "sub",
+      "args": [
+        "r15",
+        "rsi"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf8f",
+      "op": "adc",
+      "args": [
+        "rdi",
+        "r15"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x28b9",
+      "op": "xor",
+      "args": [
+        "eax",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x3265",
+      "op": "call",
+      "args": [
+        "326a <generic_retkprobe_event+0x326a>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x2431",
+      "op": "call",
+      "args": [
+        "2436 <generic_retkprobe_event+0x2436>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x549",
+      "op": "call",
+      "args": [
+        "54e <generic_retkprobe_event+0x54e>"
+      ],
+      "symbol": "bpf_map_lookup_elem"
+    },
+    {
+      "pc": "0x1d27",
+      "op": "call",
+      "args": [
+        "1d2c <generic_retkprobe_event+0x1d2c>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x23c7",
+      "op": "call",
+      "args": [
+        "23cc <generic_retkprobe_event+0x23cc>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x23fc",
+      "op": "call",
+      "args": [
+        "2401 <generic_retkprobe_event+0x2401>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x246c",
+      "op": "call",
+      "args": [
+        "2471 <generic_retkprobe_event+0x2471>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x24af",
+      "op": "call",
+      "args": [
+        "24b4 <generic_retkprobe_event+0x24b4>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x2503",
+      "op": "call",
+      "args": [
+        "2508 <generic_retkprobe_event+0x2508>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x3a33",
+      "op": "call",
+      "args": [
+        "3a38 <generic_retkprobe_event+0x3a38>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    },
+    {
+      "pc": "0x3a6c",
+      "op": "call",
+      "args": [
+        "3a71 <generic_retkprobe_event+0x3a71>"
+      ],
+      "symbol": "bpf_probe_read_user"
+    }
+  ],
+  "destination_snapshot": {
+    "pc": "P4758",
+    "register": "RDI",
+    "alias": false,
+    "tags": 83
+  },
+  "reload_snapshot": {
+    "pc": "P1207",
+    "slot": -256,
+    "pointer_identity": false,
+    "cell_tag_present": false
+  },
+  "raw": "/workspaces/kprog-raw/copyhelper66",
+  "production_lines": 0,
+  "new_generation": 0,
+  "new_loads": 0,
+  "new_claims": 0
+}
