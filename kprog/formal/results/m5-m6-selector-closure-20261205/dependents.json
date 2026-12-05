@@ -1,0 +1,65 @@
+{
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterGuard": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterSP"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterMask": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterUnmaterialize"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPrefix": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTail",
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterGuard"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTag": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTagLoop",
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreFrames"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTail": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVFirstSTRPair",
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreSuccessor"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterUnmaterialize": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterPayload"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVReturnEntry": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreTag"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVStoreTag": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterSuffix"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterGuard": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterSP"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterPrefix": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterGuard"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterTag": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterTagLoop",
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMOVMemoryWriterTag"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterTail": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterOutcomes"
+  ],
+  "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterUnmaterialize": [
+    "KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterPayload"
+  ],
+  "KProgFormal.ClightRefinement.Arm64FmovDestinationSite": [
+    "KProgFormal.ClightRefinement.Arm64FmovReadEntry"
+  ],
+  "KProgFormal.ClightRefinement.Arm64FmovReadEntry": [
+    "KProgFormal.ClightRefinement.Arm64FmovReadOperands"
+  ],
+  "KProgFormal.ClightRefinement.Arm64FmovReadOperands": [
+    "KProgFormal.ClightRefinement.Arm64FmovNumeric"
+  ],
+  "KProgFormal.ClightRefinement.Arm64ModifiedCall": [
+    "KProgFormal.ClightRefinement.Arm64ModifiedNone",
+    "KProgFormal.ClightRefinement.Arm64CompareRhs",
+    "KProgFormal.ClightRefinement.Arm64ModifiedLslOneCall"
+  ],
+  "KProgFormal.ClightRefinement.Arm64ModifiedPrefix": [
+    "KProgFormal.ClightRefinement.Arm64ModifiedModifier"
+  ],
+  "KProgFormal.ClightRefinement.Arm64ModifiedRead": [
+    "KProgFormal.ClightRefinement.Arm64ModifiedPrefix"
+  ]
+}
