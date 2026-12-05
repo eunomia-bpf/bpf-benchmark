@@ -16,7 +16,7 @@ private structure Gate where
   key : CC.Ident
   active : CC.Expr
   body : CC.Stmt
-private def actual : List Gate := by
+private noncomputable def actual : List Gate := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -39,16 +39,16 @@ private def actual : List Gate := by
         #[tail,unit[0]!,select[0]!,select[2]!,selected[0]!,active[0]!,active[1]!])
     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_remaining_byte_gates
       (← Lean.Meta.mkListLit (Lean.mkConst ``Gate) rows.toList)
-private def gate (i : Fin 7) : Gate := actual[i.val]'(by change i.val<7; exact i.isLt)
-private def tail (i : Fin 7) : CC.Stmt := (gate i).tail
-private def key (i : Fin 7) : CC.Ident := (gate i).key
-private def test : CC.Expr := by
+private noncomputable def gate (i : Fin 7) : Gate := actual[i.val]'(by change i.val<7; exact i.isLt)
+private noncomputable def tail (i : Fin 7) : CC.Stmt := (gate i).tail
+private noncomputable def key (i : Fin 7) : CC.Ident := (gate i).key
+private noncomputable def test : CC.Expr := by
   run_tac do
     let term ← Lean.Elab.Term.elabTerm (← `((gate 0).test)) none
     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_remaining_byte_test
       (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 private def one : CC.Expr := .Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tuint
-private def unit (i : Fin 7) : CC.Stmt := .Ssequence (gate i).selector
+private noncomputable def unit (i : Fin 7) : CC.Stmt := .Ssequence (gate i).selector
   (.Sifthenelse (gate i).active (gate i).body .Sskip)
 private theorem cases7 : ∀ i : Fin 7, i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 := by decide +kernel
 private theorem cases6 : ∀ i : Fin 6, i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 := by decide +kernel
@@ -70,10 +70,10 @@ private theorem tails : ∀ i : Fin 6, tail i.castSucc = .Ssequence (unit i.cast
 private theorem final_source : tail 6 = unit 6 := rfl
 theorem source : Arm64MemcpyByteGates.afterByte = tail 0 := rfl
 
-def temps (le : CC.TempEnv) : CC.TempEnv :=
-  (((((((le.set Arm64Program._t'41 (.Vint 1)).set Arm64Program._t'42 (.Vint 1)).set
-    Arm64Program._t'43 (.Vint 1)).set Arm64Program._t'44 (.Vint 1)).set
-    Arm64Program._t'45 (.Vint 1)).set Arm64Program._t'46 (.Vint 1)).set Arm64Program._t'47 (.Vint 1))
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
+  (((((((le.set (key 0) (.Vint 1)).set (key 1) (.Vint 1)).set
+    (key 2) (.Vint 1)).set (key 3) (.Vint 1)).set
+    (key 4) (.Vint 1)).set (key 5) (.Vint 1)).set (key 6) (.Vint 1))
 
 private theorem test_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1)) :
