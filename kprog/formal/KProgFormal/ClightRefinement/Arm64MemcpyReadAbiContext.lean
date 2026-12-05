@@ -20,7 +20,7 @@ private structure Parts where
   yes : CC.Stmt
   no : CC.Stmt
 
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -40,16 +40,16 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_memcpy_abi_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
-private def head : CC.Stmt := by run_tac cachePart (← `(parts.head))
-def stack : CC.Stmt := by run_tac cachePart (← `(parts.stack))
-private def branch : CC.Stmt := by run_tac cachePart (← `(parts.branch))
-private def root : CC.Stmt := by run_tac cachePart (← `(parts.root))
-private def rest : CC.Stmt := by run_tac cachePart (← `(parts.rest))
-private def byte : CC.Stmt := by run_tac cachePart (← `(parts.byte))
-private def guard : CC.Stmt := by run_tac cachePart (← `(parts.guard))
-private def condition : CC.Expr := by run_tac cachePart (← `(parts.condition))
-private def yes : CC.Stmt := by run_tac cachePart (← `(parts.yes))
-private def no : CC.Stmt := by run_tac cachePart (← `(parts.no))
+private noncomputable def head : CC.Stmt := by run_tac cachePart (← `(parts.head))
+noncomputable def stack : CC.Stmt := by run_tac cachePart (← `(parts.stack))
+private noncomputable def branch : CC.Stmt := by run_tac cachePart (← `(parts.branch))
+private noncomputable def root : CC.Stmt := by run_tac cachePart (← `(parts.root))
+private noncomputable def rest : CC.Stmt := by run_tac cachePart (← `(parts.rest))
+private noncomputable def byte : CC.Stmt := by run_tac cachePart (← `(parts.byte))
+private noncomputable def guard : CC.Stmt := by run_tac cachePart (← `(parts.guard))
+private noncomputable def condition : CC.Expr := by run_tac cachePart (← `(parts.condition))
+private noncomputable def yes : CC.Stmt := by run_tac cachePart (← `(parts.yes))
+private noncomputable def no : CC.Stmt := by run_tac cachePart (← `(parts.no))
 
 theorem source : Arm64MemcpyReadContext.fallback = .Ssequence head branch := rfl
 private theorem head_source : head = .Ssequence root rest := rfl
@@ -87,15 +87,15 @@ private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     | none => none) = _
   rw [read]
 
-private def readTemps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
+private noncomputable def readTemps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
   (le.set Arm64Program._t'118 (.Vptr abi 0)).set Arm64Program._t'119 (.Vint (kind.setWidth 32))
 
-def temps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (readTemps le abi kind).set Arm64Program._t'63 (.Vint 0)
+noncomputable def temps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
+  (readTemps le abi kind).set Arm64Program._t'62 (.Vint 0)
 
 /-- These three actual setters retain every other caller temporary. -/
 theorem kept (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) (key : CC.Ident)
-    (conditionOther : Arm64Program._t'63 ≠ key)
+    (conditionOther : Arm64Program._t'62 ≠ key)
     (byteOther : Arm64Program._t'119 ≠ key)
     (pointerOther : Arm64Program._t'118 ≠ key) :
     (temps le abi kind).get key = le.get key := by
