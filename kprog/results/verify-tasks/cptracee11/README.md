@@ -7,7 +7,7 @@ Candidate commits:
 - `700aab71f9`: restore the retained scalar-frame candidate over `dc630de674`.
 - `66ceea7ef6`: compute byte liveness at machine control-flow joins and normalize dead eight-byte cells, preserving live low words.
 
-The candidate preserves unsupported/address-taken frame cells through the existing eligibility filter. Byte liveness unions every successor and every original slot mapped to one cell. A dead cell receives a zero doubleword; a cell with only low-word liveness receives a zero word at offset 4. No checker, source application, native loader, timing entry or runtime policy changed. The new change is +46/-10 lines relative to the restored candidate; the complete candidate is +592/-6 production lines and two freeze-ledger rows relative to its master base.
+The candidate preserves excluded/address-taken frame cells through the existing eligibility filter. Byte liveness unions every successor and every original slot mapped to one cell. A dead cell receives a zero doubleword; a cell with only low-word liveness receives a zero word at offset 4. No checker, source application, native loader, timing entry or runtime policy changed. The new change is +46/-10 lines relative to the restored candidate; the complete candidate is +592/-6 production lines and two freeze-ledger rows relative to its master base.
 
 Six focused checks pass: live doubleword, live low word, dead cell, live high word after a low-word store, address-taken exclusion, and successor union. Python compilation and whitespace checks pass. A separate read-only source review found no blocking issue in the byte-mask logic. Backend generation accepted the word-at-offset-4 instruction.
 
