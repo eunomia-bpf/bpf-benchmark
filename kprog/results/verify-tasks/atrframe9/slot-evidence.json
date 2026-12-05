@@ -1,0 +1,41 @@
+{
+  "B": "/workspaces/kprog-raw/atrframe7/gen-stack8/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.bpf.o",
+  "source_commit": "9900fbe2576df5ede06592a5a6b4a7db019dceb2",
+  "helper_slot": -72,
+  "value": "requested limit shifted left 32",
+  "definition_B": 30,
+  "use_B": 129,
+  "disassembly": {
+    "28:": [
+      "",
+      "00000000000000e0 <LBB_END0_3>:",
+      "      28:\t79 a1 d8 ff 00 00 00 00\tr1 = *(u64 *)(r10 - 0x28)",
+      "      29:\t67 01 00 00 20 00 00 00\tr1 <<= 0x20",
+      "      30:\t7b 1a b8 ff 00 00 00 00\t*(u64 *)(r10 - 0x48) = r1",
+      "      31:\t61 a7 d0 ff 00 00 00 00\tr7 = *(u32 *)(r10 - 0x30)",
+      "      32:\t54 07 00 00 01 00 00 00\tw7 &= 0x1",
+      "      33:\t05 00 25 00 00 00 00 00\tgoto +0x25 <LBB_END0_15>",
+      "",
+      "0000000000000110 <LBB_END0_4>:",
+      "      34:\t0f 32 00 00 00 00 00 00\tr2 += r3"
+    ],
+    "124:": [
+      "     122:\tbf 91 00 00 00 00 00 00\tr1 = r9",
+      "     123:\t77 01 00 00 08 00 00 00\tr1 >>= 0x8",
+      "     124:\t79 a2 d8 ff 00 00 00 00\tr2 = *(u64 *)(r10 - 0x28)",
+      "     125:\t1f 12 00 00 00 00 00 00\tr2 -= r1",
+      "     126:\t57 09 00 00 ff 00 00 00\tr9 &= 0xff",
+      "     127:\t67 02 00 00 08 00 00 00\tr2 <<= 0x8",
+      "     128:\t0f 29 00 00 00 00 00 00\tr9 += r2",
+      "     129:\t79 a1 b8 ff 00 00 00 00\tr1 = *(u64 *)(r10 - 0x48)",
+      "     130:\t4f 19 00 00 00 00 00 00\tr9 |= r1",
+      "     131:\tbf 98 00 00 00 00 00 00\tr8 = r9",
+      "     132:\t05 00 bd ff 00 00 00 00\tgoto -0x43 <LBB_END0_14>"
+    ]
+  },
+  "caller_slot": -472,
+  "caller_definition_B": 3074,
+  "caller_value": "zero-initialized scalar at this instruction; source identity remains to be mapped",
+  "candidate": "8b8645ad9e",
+  "replacement": "decode from caller __a64_copy_limit; helper returns remaining extent and low byte"
+}
