@@ -1,0 +1,200 @@
+{
+  "request": "post-BYpc61",
+  "source_commit": "14517c03f7bd0d3aed6905a20742fb43dad337e8",
+  "capture": "/workspaces/kprog-raw/agenerr38/agenerr38-diagnostic-result.tar.gz",
+  "diagnostic_only": true,
+  "records": 693783,
+  "native_site": {
+    "P": "0x3a58",
+    "instruction": "strb w8, [x10, w9, uxtw]",
+    "destination": "SP+0x48+w9",
+    "offset_samples": [
+      0,
+      2,
+      6,
+      4,
+      8,
+      10,
+      14,
+      12,
+      16,
+      18,
+      22,
+      20,
+      24,
+      26,
+      30,
+      28
+    ]
+  },
+  "hot_instructions": [
+    {
+      "B": 27818,
+      "visits": 1327,
+      "instruction": "27818: (bf) r2 = r8",
+      "differing": {
+        "R2": [
+          "0",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "2",
+          "20",
+          "22",
+          "24",
+          "26",
+          "28",
+          "30",
+          "4",
+          "6",
+          "8"
+        ],
+        "R8": [
+          "0",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "2",
+          "20",
+          "22",
+          "24",
+          "26",
+          "28",
+          "30",
+          "4",
+          "6",
+          "8"
+        ]
+      }
+    },
+    {
+      "B": 27819,
+      "visits": 1327,
+      "instruction": "27819: (07) r2 += 72",
+      "differing": {
+        "R2": [
+          "100",
+          "102",
+          "72",
+          "74",
+          "76",
+          "78",
+          "80",
+          "82",
+          "84",
+          "86",
+          "88",
+          "90",
+          "92",
+          "94",
+          "96",
+          "98"
+        ]
+      }
+    },
+    {
+      "B": 27820,
+      "visits": 1327,
+      "instruction": "27820: (bf) r3 = r2",
+      "differing": {
+        "R2": [
+          "100",
+          "102",
+          "72",
+          "74",
+          "76",
+          "78",
+          "80",
+          "82",
+          "84",
+          "86",
+          "88",
+          "90",
+          "92",
+          "94",
+          "96",
+          "98"
+        ],
+        "R3": [
+          "100",
+          "102",
+          "72",
+          "74",
+          "76",
+          "78",
+          "80",
+          "82",
+          "84",
+          "86",
+          "88",
+          "90",
+          "92",
+          "94",
+          "96",
+          "98"
+        ]
+      }
+    },
+    {
+      "B": 27821,
+      "visits": 1327,
+      "instruction": "27821: (77) r3 >>= 3",
+      "differing": {
+        "R3": [
+          "10",
+          "11",
+          "12",
+          "9"
+        ]
+      }
+    },
+    {
+      "B": 27822,
+      "visits": 1327,
+      "instruction": "27822: (bf) r5 = r3",
+      "differing": {
+        "R3": [
+          "10",
+          "11",
+          "12",
+          "9"
+        ],
+        "R5": [
+          "10",
+          "11",
+          "12",
+          "9"
+        ]
+      }
+    },
+    {
+      "B": 27823,
+      "visits": 1327,
+      "instruction": "27823: (bf) r5 = r5",
+      "differing": {
+        "R5": [
+          "10",
+          "11",
+          "12",
+          "9"
+        ]
+      }
+    },
+    {
+      "B": 27824,
+      "visits": 1327,
+      "instruction": "27824: (a5) if r5 < 0x19 goto pc+4",
+      "differing": {}
+    }
+  ],
+  "inactive_definition": "kprog/formal/c/VerifierCallShaping.h:13",
+  "active_definition": "kprog/verifier_range_shaping.h:157",
+  "reason": "The range-shaping header undefines and replaces ARM64_SIM_L_TAG_SET after the call-shaping header. The active definition still used a volatile tag-word pointer.",
+  "previous_candidate": "cb05d618bcf3b014b6bbf6bd81a783641fc64597",
+  "new_candidate": "be46032e7401422cca9191fed09a53e72b95a186",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr39-20261205T163905Z"
+}
