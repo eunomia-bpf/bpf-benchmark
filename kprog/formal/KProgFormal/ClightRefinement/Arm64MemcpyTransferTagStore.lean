@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTagFrame
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferTagStore
 
 open Arm64ProgramEntryAllocation (world)
@@ -64,7 +66,7 @@ private def tagShift (high : Bool) : BitVec 32 := if high then 24 else 16
 private def mathTemps (le : CC.TempEnv) (high : Bool) : CC.TempEnv :=
   (le.set Arm64Program.___ti__7 (.Vlong (tagIndex high))).set Arm64Program.___ts__6 (.Vint (tagShift high))
 def preparedTemps (le : CC.TempEnv) (high : Bool) (tags : CC.Block) : CC.TempEnv :=
-  ((mathTemps le high).set Arm64Program._t'88 (.Vptr tags 0)).set Arm64Program.___tp__6 (.Vptr tags 8)
+  ((mathTemps le high).set Arm64Program._t'89 (.Vptr tags 0)).set Arm64Program.___tp__6 (.Vptr tags 8)
 private def tagCont (k : CC.Cont) : CC.Cont := .Kloop1 tagBody .Sbreak k
 
 private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (high : Bool)
@@ -93,7 +95,7 @@ private theorem header_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags 0)) :
     CC.doStep world (.State handler header k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'88 (.Vptr tags 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'89 (.Vptr tags 0)) m) := by
   simp only [header,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tulong,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -146,12 +148,12 @@ private def builtinArgs (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit :
   Lean.Elab.Tactic.closeMainGoal `actual_transfer_builtin_arguments actual.getAppArgs[3]!
 private def loadArgs : List CC.Expr := by run_tac builtinArgs (← `(load))
 private def storeArgs : List CC.Expr := by run_tac builtinArgs (← `(store))
-private theorem load_source : load = .Sbuiltin (some Arm64Program._t'85) (.EF_vload .Mint64)
+private theorem load_source : load = .Sbuiltin (some Arm64Program._t'86) (.EF_vload .Mint64)
     [CC.tptr (CC.tvolatile CC.tulong)] loadArgs := rfl
 private theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint64)
     [CC.tptr (CC.tvolatile CC.tulong),CC.tvolatile CC.tulong] storeArgs := rfl
 private def rmwTemps (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set Arm64Program._t'85 (.Vlong 0)).set Arm64Program.___tv__6 (.Vlong 0)
+  (le.set Arm64Program._t'86 (.Vlong 0)).set Arm64Program.___tv__6 (.Vlong 0)
 
 private theorem load_arguments (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (tags : CC.Block)
     (pointer : le.get Arm64Program.___tp__6 = some (.Vptr tags 8)) :
@@ -182,7 +184,7 @@ private theorem read_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (pointer : le.get Arm64Program.___tp__6 = some (.Vptr tags 8))
     (observed : CC.Mem.load .Mint64 m tags 8 = some (.Vlong 0)) :
     CC.Step2 world (.State handler load k e le m) CC.E0
-      (.State handler .Sskip k e (le.set Arm64Program._t'85 (.Vlong 0)) m) := by
+      (.State handler .Sskip k e (le.set Arm64Program._t'86 (.Vlong 0)) m) := by
   rw [load_source]
   apply CC.Step.builtin (vargs := [.Vptr tags 8]) (vres := .Vlong 0)
   · exact CC.doEvalExprlist_sound _ _ _ _ _ _ _ (load_arguments e le m tags pointer)
@@ -233,7 +235,7 @@ theorem statement_execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   have first := read_step e le m readCont tags pointer observed
   have middle : InternalRun world 3
-      (.State handler .Sskip readCont e (le.set Arm64Program._t'85 (.Vlong 0)) m)
+      (.State handler .Sskip readCont e (le.set Arm64Program._t'86 (.Vlong 0)) m)
       (.State handler store k e (rmwTemps le) m) := by
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step (mid := .State handler .Sskip (.Kseq store k) e (rmwTemps le) m)
@@ -246,7 +248,7 @@ theorem statement_execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (by simp only [rmwTemps,CC.PTree.gss])
     (by simpa +decide only [rmwTemps,CC.PTree.gso] using tag) stored
   have oneRead : CC.Star (CC.Step2 world) (.State handler load readCont e le m) CC.E0
-      (.State handler .Sskip readCont e (le.set Arm64Program._t'85 (.Vlong 0)) m) :=
+      (.State handler .Sskip readCont e (le.set Arm64Program._t'86 (.Vlong 0)) m) :=
     .step _ _ _ _ _ _ first (.refl _) rfl
   have oneWrite : CC.Star (CC.Step2 world) (.State handler store k e (rmwTemps le) m) CC.E0
       (.State handler .Sskip k e (rmwTemps le) after) := .step _ _ _ _ _ _ last (.refl _) rfl
@@ -285,7 +287,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   have shift : (preparedTemps le high tags).get Arm64Program.___ts__6 = some (.Vint (tagShift high)) := by
     simp only [preparedTemps,mathTemps,
       CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program.___tp__6 ≠ Arm64Program.___ts__6),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'88 ≠ Arm64Program.___ts__6),CC.PTree.gss]
+      CC.PTree.gso _ _ _ _ (by decide +kernel : Arm64Program._t'89 ≠ Arm64Program.___ts__6),CC.PTree.gss]
   have scalar : (preparedTemps le high tags).get Arm64Program.___a64_mt_tag = some (.Vint 0) := by
     simpa +decide only [preparedTemps,mathTemps,CC.PTree.gso] using tag
   have word := Arm64MemsetTagWords.original m tags zero (1 : Fin 3)
@@ -295,8 +297,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   simpa only [CC.E0,CC.Eapp,List.nil_append] using
     star_trans (star_trans prefixRun.sound run) (exit_loop e (temps le high tags) after k).sound
 
-private def changed : List CC.Ident := [Arm64Program.___tv__6,Arm64Program._t'85,Arm64Program.___tp__6,
-  Arm64Program._t'88,Arm64Program.___ts__6,Arm64Program.___ti__7]
+private def changed : List CC.Ident := [Arm64Program.___tv__6,Arm64Program._t'86,Arm64Program.___tp__6,
+  Arm64Program._t'89,Arm64Program.___ts__6,Arm64Program.___ti__7]
 theorem kept (le : CC.TempEnv) (high : Bool) (tags : CC.Block) (id : CC.Ident) (other : id ∉ changed) :
     (temps le high tags).get id = le.get id := by
   have different (name : CC.Ident) (member : name ∈ changed) : name ≠ id := by
@@ -304,9 +306,9 @@ theorem kept (le : CC.TempEnv) (high : Bool) (tags : CC.Block) (id : CC.Ident) (
     exact other (same ▸ member)
   simp only [temps,rmwTemps,preparedTemps,mathTemps,
     CC.PTree.gso _ _ _ _ (different Arm64Program.___tv__6 (by decide +kernel)),
-    CC.PTree.gso _ _ _ _ (different Arm64Program._t'85 (by decide +kernel)),
+    CC.PTree.gso _ _ _ _ (different Arm64Program._t'86 (by decide +kernel)),
     CC.PTree.gso _ _ _ _ (different Arm64Program.___tp__6 (by decide +kernel)),
-    CC.PTree.gso _ _ _ _ (different Arm64Program._t'88 (by decide +kernel)),
+    CC.PTree.gso _ _ _ _ (different Arm64Program._t'89 (by decide +kernel)),
     CC.PTree.gso _ _ _ _ (different Arm64Program.___ts__6 (by decide +kernel)),
     CC.PTree.gso _ _ _ _ (different Arm64Program.___ti__7 (by decide +kernel))]
 
