@@ -16,8 +16,8 @@ private noncomputable def inputKey (j : Fin 6) : CC.Ident :=
     Arm64Program.___a64_memory_tag,Arm64Program.___a64_memory_source][j.val]
 
 private theorem separate : ∀ j : Fin 6,
-    Arm64Program._t'62 ≠ inputKey j ∧ Arm64Program._t'119 ≠ inputKey j ∧ Arm64Program._t'118 ≠ inputKey j ∧
-    Arm64Program._t'63 ≠ inputKey j ∧ Arm64Program._t'132 ≠ inputKey j ∧ Arm64Program._t'131 ≠ inputKey j := by decide +kernel
+    Arm64Program._t'67 ≠ inputKey j ∧ Arm64Program._t'124 ≠ inputKey j ∧ Arm64Program._t'123 ≠ inputKey j ∧
+    Arm64Program._t'68 ≠ inputKey j ∧ Arm64Program._t'137 ≠ inputKey j ∧ Arm64Program._t'136 ≠ inputKey j := by decide +kernel
 
 /-- Both actual context gates retain all six genuine reader inputs. -/
 theorem input_kept (le : CC.TempEnv) (flag : CC.Block) (flagValue : BitVec 8) (abi : CC.Block) (j : Fin 6) :
@@ -37,7 +37,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (flagByte : CC.Mem.load .Mint8unsigned m flag 0 = some (.Vint (flagValue.setWidth 32)))
     (abiHeader : CC.Mem.load CC.Mptr m entry 704 = some (.Vptr abi 0))
     (abiByte : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint 2)) :
-    InternalRun world 23 (.State reader Arm64MemcpyReadSelect.afterSelect k e le m)
+    InternalRun world 23 (.State reader Arm64MemcpyReadTag.afterTag k e le m)
       (.State reader Arm64MemcpyReadAbiContext.stack (.Kseq Arm64MemcpyReadContext.result k)
         e (temps le flag flagValue abi) m) := by
   have actualEntry := (Arm64MemcpyReadContext.kept le flag flagValue Arm64Program._entry
