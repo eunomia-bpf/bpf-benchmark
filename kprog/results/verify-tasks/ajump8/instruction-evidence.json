@@ -1,0 +1,50 @@
+{
+  "diagnostic": {
+    "task": "ajump7",
+    "diagnostic_only": true,
+    "indexed_verdict_unchanged": true,
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-djjiwy",
+    "source_commit": "58cbf3c3d37ff1dfddd721841a904971209e62a9",
+    "verify_commit": "58cbf3c3d37ff1dfddd721841a904971209e62a9",
+    "B": "/workspaces/kprog-raw/ajump6/gen/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/trusted_arm64.bpf.o",
+    "context": "/workspaces/kprog-raw/ajump6/contexts/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy.json",
+    "indexed_verdict": "refused",
+    "indexed_log": "/workspaces/kprog-raw/ajump6/results/ajump6-000/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy.log.gz",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "B_sha256": "16c427a22678b548ebbfb2a676d447389f490a6e7eebb4fd7e919655ce1a0654",
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "transport": "Spark KVM",
+    "prepared_utc": "2026-12-05T14:30:44.695762+00:00",
+    "capture_verify_guest_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+    "capture_verify_guest_blob": "69a8db9a3d40857f54315983d9253f54861d7a4f",
+    "start_utc": "2026-12-05T14:34:07.595310+00:00",
+    "diagnostic": true,
+    "log_bytes": 1073741823,
+    "finished_utc": "2026-12-05T14:35:00.198782+00:00"
+  },
+  "indexed_verdict_unchanged": true,
+  "visits": 794589,
+  "distinct_instructions": 266,
+  "summary": [
+    "The sequence of 65537 jumps is too complex.",
+    "verification time 38436294 usec",
+    "stack depth 448+24",
+    "processed 5081212 insns (limit 16777216) max_states_per_insn 65 total_states 355011 peak_states 41042 mark_read 0"
+  ],
+  "store_width_bytes": 1,
+  "alignment": "byte alignment; pointer variable offset masks 0x3fff or 0x7fff",
+  "remaining_count": "tail remainder 1..7; B4801 fallthrough sample 6..7; compare is 5",
+  "tail_indices": [
+    4784,
+    4788,
+    4792,
+    4796,
+    4800,
+    4804,
+    4808
+  ],
+  "first_candidate": "67e3fbc98c1b98363b368b3578bea97d47c09a07",
+  "second_candidate": "cd0b56e5e3"
+}

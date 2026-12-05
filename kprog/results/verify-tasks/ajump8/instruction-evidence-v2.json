@@ -1,0 +1,40 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-djjiwy": {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-djjiwy",
+    "index": 14327,
+    "section": ".text",
+    "source": {
+      "B": 33,
+      "file": "/var/tmp/kprog-worktrees/kprog-ajump8/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "        dest->byte[cursor] = value;",
+      "line": 62
+    },
+    "log_excerpt": [
+      "14322: (18) r1 = 0xffff0000c02cf530   ; frame1: R1=map_value(map=kprog_unspec,ks=4,vs=8) refs=902",
+      "14324: (79) r1 = *(u64 *)(r1 +0)      ; frame1: R1=scalar() refs=902",
+      "14325: (15) if r1 == 0x0 goto pc+4    ; frame1: R1=scalar(umin=1) refs=902",
+      "14326: (0f) r8 += r9                  ; frame1: R8=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=umax32=0x80003ffe,var_off=(0x0; 0xffffffff)) R9=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=902",
+      "14327: (72) *(u8 *)(r8 +0) = 0",
+      "R8 unbounded memory access, make sure to bounds check any such access"
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w": {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w",
+    "index": 4749,
+    "section": "kprobe/trusted",
+    "source": {
+      "B": 4722,
+      "file": "/var/tmp/kprog-tmp/ajump8/build-affine/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-f010c137c1b21eb9fd5b6a7865499048255f8a3466a20f2f8385b3a1ec13f107-5e5ymjmg/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+      "line": 11013
+    },
+    "log_excerpt": [
+      "4745: (bf) r2 = r8                    ; R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R8=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=747819",
+      "4746: (0f) r2 += r1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff)) refs=747819",
+      "4747: (bf) r3 = r6                    ; R3=scalar(id=747827,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R6=scalar(id=747827,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) refs=747819",
+      "4748: (1f) r3 -= r1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R3=scalar(smin=smin32=-4093,smax=smax32=4095) refs=747819",
+      "4749: (a5) if r3 < 0x8 goto pc-28",
+      "The sequence of 65537 jumps is too complex."
+    ]
+  }
+}
