@@ -1,0 +1,13 @@
+# x86 decrement-borrow numeric induction
+
+Tetragon named cohort: 0/14 accepted before; no new verdict yet. Request post-13aOPX represents the shared B. Other applications are outside scope.
+
+Candidate 827d340a22 (following 5d05bacbc0) lowers the measured P0x1822-P0x1889 loop and one same-shape loop through bpf_for numeric iteration. EBP is 99999 minus the iterator index, from zero through 99999. Original body instructions, map lookups, pointer comparisons, atomic OR, decrement, borrow-byte computation and exit flags remain in order. Original early exits leave the iterator scope and execute its cleanup. The selection requires a dominating immediate initialization, a callee-saved u32 counter, the decrement/SETB/TEST backedge shape, explicit body operations and map lookup calls, and no external entry. Unsupported shapes retain their original representation. This follows design.md step 2, faithful interpreter specialization before stock verification.
+
+The production-parser source inspection and render check select two loops. Nine exclusion cases retain the original lowering. The native SUB/SETB comparison covers 100035 counter and borrow states; the Python checks cover the same count and before/after-decrement exit states. Syntax compilation passes.
+
+The four saved candidate commits are restored as 508187000c, aeccad7b35, 56818c84ee and 17b769cc3b (the first exact hash is listed in result.md). The new production candidate is unlanded. The first generation at 5d05bacbc0 matched the retained B exactly and was not loaded: its recognizer did not admit the prepared map-helper CALL representation. Commit 827d340a22 admits that representation, and a new generation is running. The pipeline generates only post-13aOPX, compares against its retained B from xtetlimit30 using bsame.py, stops for the same B or retained/busy index outcome, and loads a different reserved B once. Generation alone has a 6 GB limit; the guest load is outside it. Raw outputs are under /workspaces/kprog-raw/xtetlimit33/.
+
+Exact next step: inspect gen.exit, comparison.txt, claim.json and load.exit. Summarize a completed load with vlog.py and retain its indexed verdict. Land only with a named acceptance gain; otherwise save/drop the candidate and retain the measured instruction evidence. If the pipeline is still running, continue from its recorded PID without regenerating or loading again. This receipt will be updated with the completed outcome.
+
+Pipeline PID 31659 started from the task worktree. Its outputs are in /workspaces/kprog-raw/xtetlimit33/iter/. Expected generation and load completion is approximately 2026-12-05T22:36Z. The worktree remains in use by that pipeline; its three-hour TTL ends before 2026-12-06T01:24Z.
