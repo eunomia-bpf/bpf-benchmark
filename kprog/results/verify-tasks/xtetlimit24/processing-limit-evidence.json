@@ -1,0 +1,15 @@
+[
+  "63419: (57) r2 &= 1                   ; R2=1",
+  "63420: (57) r2 &= 255                 ; R2=1",
+  "63421: (79) r3 = *(u64 *)(r10 -400)   ; R3=1 R10=fp0 fp-400=1",
+  "63422: (4f) r2 |= r3                  ; R2=1 R3=1",
+  "63423: (61) r3 = *(u32 *)(r10 -392)   ; R3=0 R10=fp0 fp-392=mmmm0",
+  "63424: (4c) w1 |= w3                  ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=0",
+  "63425: (bc) w3 = w1                   ; R1=scalar(id=2046941,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(id=2046941,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+  "63426: (bc) w3 = w3                   ; R3=scalar(id=2046941,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+  "63427: (57) r2 &= 255                 ; R2=1",
+  "63428: (bf) r3 = r1",
+  "BPF program is too large. Processed 16777217 insn",
+  "verification time 31822859 usec",
+  "stack depth 512"
+]
