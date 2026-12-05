@@ -1,0 +1,4791 @@
+{
+  "source": "/var/tmp/kprog-tmp/xframe50/x86_kvm_corpus_20261201_164031_677736-post-6yvtCV/generated/trusted_x86.bpf.packed.mir",
+  "blocks": 477194,
+  "eligible_slots": 90,
+  "excluded_slots": [
+    0
+  ],
+  "peak": {
+    "bytes": 692,
+    "block": 452748,
+    "operation": 110
+  },
+  "entry_live_bytes": 400,
+  "entry_live_cells": 50,
+  "cells": [
+    {
+      "id": 273,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 18
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 1288
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 2
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1226
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          463
+        ],
+        [
+          "STD killed $r2",
+          202
+        ],
+        [
+          "STD killed $r7",
+          168
+        ]
+      ]
+    },
+    {
+      "id": 274,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 57
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 429
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 340
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 328
+        }
+      ],
+      "store_operands": [
+        [
+          "STW32 killed $w3",
+          297
+        ],
+        [
+          "STD killed $r1",
+          101
+        ],
+        [
+          "STD killed $r7",
+          82
+        ]
+      ]
+    },
+    {
+      "id": 275,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 26719
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 14818
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r5",
+          2311
+        ],
+        [
+          "STD killed $r4",
+          2001
+        ],
+        [
+          "STD killed $r6",
+          1707
+        ]
+      ]
+    },
+    {
+      "id": 276,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 242
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 74
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          36
+        ],
+        [
+          "STD killed $r3",
+          12
+        ],
+        [
+          "STD killed $r2",
+          5
+        ]
+      ]
+    },
+    {
+      "id": 277,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 235
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 68
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345364,
+        "operation": 1,
+        "path_blocks": 8,
+        "instruction": "dead $r4 = LDD %stack.277, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 278,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 68
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345414,
+        "operation": 1,
+        "path_blocks": 9,
+        "instruction": "dead $r4 = LDD %stack.278, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 279,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 68
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345464,
+        "operation": 1,
+        "path_blocks": 10,
+        "instruction": "dead $r4 = LDD %stack.279, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 280,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 68
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345514,
+        "operation": 1,
+        "path_blocks": 8,
+        "instruction": "dead $r4 = LDD %stack.280, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 281,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 68
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345564,
+        "operation": 1,
+        "path_blocks": 9,
+        "instruction": "dead $r4 = LDD %stack.281, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 282,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345614,
+        "operation": 1,
+        "path_blocks": 10,
+        "instruction": "dead $r4 = LDD %stack.282, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 283,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345664,
+        "operation": 1,
+        "path_blocks": 8,
+        "instruction": "dead $r4 = LDD %stack.283, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 284,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345714,
+        "operation": 1,
+        "path_blocks": 9,
+        "instruction": "dead $r4 = LDD %stack.284, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 285,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345764,
+        "operation": 1,
+        "path_blocks": 10,
+        "instruction": "dead $r4 = LDD %stack.285, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 286,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345814,
+        "operation": 1,
+        "path_blocks": 8,
+        "instruction": "dead $r4 = LDD %stack.286, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 287,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345864,
+        "operation": 1,
+        "path_blocks": 9,
+        "instruction": "dead $r4 = LDD %stack.287, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 288,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          9
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345914,
+        "operation": 1,
+        "path_blocks": 10,
+        "instruction": "dead $r4 = LDD %stack.288, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 289,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 345950,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.289, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 290,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 67
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          30
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346000,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.290, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 291,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346050,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.291, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 292,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346100,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.292, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 293,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346150,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.293, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 294,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346200,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.294, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 295,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346250,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.295, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 296,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346300,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.296, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 297,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 238
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346350,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.297, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 298,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 239
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346400,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.298, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 299,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 452
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 74
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          11
+        ],
+        [
+          "STD killed $r4",
+          9
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346450,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.299, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 300,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 285
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346500,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.300, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 301,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 252
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346550,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.301, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 302,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 293
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346600,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.302, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 303,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 280
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 75
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          35
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346648,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.303, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 304,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 275
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 77
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          9
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346694,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.304, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 305,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 256
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 73
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346738,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.305, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 306,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 251
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 75
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          11
+        ],
+        [
+          "STD killed $r4",
+          11
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346780,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.306, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 307,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 270
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 73
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          34
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346820,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.307, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 308,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 250
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 74
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346858,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.308, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 309,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 242
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          34
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346894,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.309, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 310,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 252
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 76
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346928,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.310, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 311,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 242
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346961,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.311, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 312,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 269
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 93
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          34
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 346993,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.312, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 313,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 250
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 79
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          9
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347024,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.313, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 314,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347054,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.314, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 315,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 72
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347083,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.315, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 316,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 70
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347111,
+        "operation": 1,
+        "path_blocks": 15,
+        "instruction": "dead $r4 = LDD %stack.316, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 317,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 70
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347138,
+        "operation": 1,
+        "path_blocks": 14,
+        "instruction": "dead $r4 = LDD %stack.317, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 318,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 73
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          36
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347164,
+        "operation": 1,
+        "path_blocks": 15,
+        "instruction": "dead $r4 = LDD %stack.318, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 319,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 251
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347188,
+        "operation": 1,
+        "path_blocks": 16,
+        "instruction": "dead $r4 = LDD %stack.319, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 320,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 245
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 72
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347210,
+        "operation": 1,
+        "path_blocks": 19,
+        "instruction": "dead $r4 = LDD %stack.320, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 321,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 244
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 72
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r4",
+          9
+        ],
+        [
+          "STD killed $r3",
+          9
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347230,
+        "operation": 1,
+        "path_blocks": 19,
+        "instruction": "dead $r4 = LDD %stack.321, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 322,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347248,
+        "operation": 1,
+        "path_blocks": 19,
+        "instruction": "dead $r4 = LDD %stack.322, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 323,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 70
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347265,
+        "operation": 1,
+        "path_blocks": 19,
+        "instruction": "dead $r4 = LDD %stack.323, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 324,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 242
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 70
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347281,
+        "operation": 1,
+        "path_blocks": 19,
+        "instruction": "dead $r4 = LDD %stack.324, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 325,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ]
+    },
+    {
+      "id": 326,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 241
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347310,
+        "operation": 1,
+        "path_blocks": 19,
+        "instruction": "dead $r4 = LDD %stack.326, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 327,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 241
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 69
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ],
+      "entry_read_witness": {
+        "block": 347322,
+        "operation": 1,
+        "path_blocks": 19,
+        "instruction": "dead $r4 = LDD %stack.327, 0, debug-location !23420"
+      }
+    },
+    {
+      "id": 328,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          33
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          7
+        ]
+      ]
+    },
+    {
+      "id": 329,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ]
+    },
+    {
+      "id": 330,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          10
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ]
+    },
+    {
+      "id": 331,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ]
+    },
+    {
+      "id": 332,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 243
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 71
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          32
+        ],
+        [
+          "STD killed $r3",
+          9
+        ],
+        [
+          "STD killed $r4",
+          8
+        ]
+      ]
+    },
+    {
+      "id": 336,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 240
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 18199
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 55
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 5813
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          2021
+        ],
+        [
+          "STD killed $r4",
+          1272
+        ],
+        [
+          "STD killed $r3",
+          631
+        ]
+      ]
+    },
+    {
+      "id": 337,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 274
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 3250
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 226
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 201
+        }
+      ],
+      "store_operands": [
+        [
+          "STW32 killed $w1",
+          137
+        ],
+        [
+          "STW32 killed $w2",
+          69
+        ],
+        [
+          "STD killed $r1",
+          69
+        ]
+      ]
+    },
+    {
+      "id": 338,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 54
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 963
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 13
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 752
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          438
+        ],
+        [
+          "STD killed $r6",
+          90
+        ],
+        [
+          "STD killed $r2",
+          78
+        ]
+      ]
+    },
+    {
+      "id": 339,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 395
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 940
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 285
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1538
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          1125
+        ],
+        [
+          "STD killed $r4",
+          232
+        ],
+        [
+          "STW32 killed $w3",
+          154
+        ]
+      ]
+    },
+    {
+      "id": 340,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 1132
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 148
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r0",
+          62
+        ],
+        [
+          "STD killed $r2",
+          28
+        ],
+        [
+          "STD killed $r8",
+          27
+        ]
+      ]
+    },
+    {
+      "id": 341,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 108
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 66
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r7",
+          26
+        ],
+        [
+          "STD killed $r1",
+          15
+        ],
+        [
+          "STD killed $r0",
+          9
+        ]
+      ]
+    },
+    {
+      "id": 342,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 40
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 13
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 56
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 4
+        }
+      ],
+      "store_operands": [
+        [
+          "STW32 killed $w1",
+          31
+        ],
+        [
+          "STW32 killed $w2",
+          11
+        ],
+        [
+          "STW32 killed $w4",
+          9
+        ]
+      ]
+    },
+    {
+      "id": 344,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 150
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 331
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 115
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 347
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r4",
+          172
+        ],
+        [
+          "STD killed $r1",
+          122
+        ],
+        [
+          "STW32 killed $w1",
+          79
+        ]
+      ]
+    },
+    {
+      "id": 345,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 311
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 5901
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 181
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 4738
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          1704
+        ],
+        [
+          "STD killed $r9",
+          730
+        ],
+        [
+          "STD killed $r2",
+          636
+        ]
+      ]
+    },
+    {
+      "id": 346,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 85
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 3375
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 50
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 3262
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          1266
+        ],
+        [
+          "STD killed $r9",
+          448
+        ],
+        [
+          "STD killed $r6",
+          367
+        ]
+      ]
+    },
+    {
+      "id": 347,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 414
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 4648
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 120
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 4183
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          1223
+        ],
+        [
+          "STD killed $r2",
+          707
+        ],
+        [
+          "STD killed $r9",
+          438
+        ]
+      ]
+    },
+    {
+      "id": 348,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 137
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 761
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 68
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 259
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          119
+        ],
+        [
+          "STD killed $r2",
+          78
+        ],
+        [
+          "STW32 killed $w1",
+          38
+        ]
+      ]
+    },
+    {
+      "id": 349,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 518
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 3169
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 18
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 3278
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          1249
+        ],
+        [
+          "STD killed $r4",
+          432
+        ],
+        [
+          "STD killed $r2",
+          389
+        ]
+      ]
+    },
+    {
+      "id": 350,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 68
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 825
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 28
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 118
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          51
+        ],
+        [
+          "STD killed $r2",
+          30
+        ],
+        [
+          "STW32 killed $w1",
+          15
+        ]
+      ]
+    },
+    {
+      "id": 352,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 14
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 912
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 17
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 287
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r4",
+          171
+        ],
+        [
+          "STD killed $r3",
+          46
+        ],
+        [
+          "STD killed $r1",
+          35
+        ]
+      ]
+    },
+    {
+      "id": 353,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 107
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 12
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 277
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 3
+        }
+      ],
+      "store_operands": [
+        [
+          "STW32 killed $w1",
+          131
+        ],
+        [
+          "STW32 killed $w3",
+          69
+        ],
+        [
+          "STW32 killed $w2",
+          63
+        ]
+      ]
+    },
+    {
+      "id": 354,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 59
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 64
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 62
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 32
+        }
+      ],
+      "store_operands": [
+        [
+          "STW32 killed $w1",
+          39
+        ],
+        [
+          "STW32 killed $w2",
+          15
+        ],
+        [
+          "STD killed $r1",
+          12
+        ]
+      ]
+    },
+    {
+      "id": 356,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 10
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 22
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 6
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 16
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          7
+        ],
+        [
+          "STW32 killed $w1",
+          4
+        ],
+        [
+          "STD $r4",
+          4
+        ]
+      ]
+    },
+    {
+      "id": 357,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 395
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 51
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r3",
+          19
+        ],
+        [
+          "STD killed $r1",
+          15
+        ],
+        [
+          "STD killed $r2",
+          6
+        ]
+      ]
+    },
+    {
+      "id": 358,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 4,
+          "count": 1
+        },
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 49
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 4,
+          "count": 1
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 154
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r3",
+          140
+        ],
+        [
+          "STD killed $r6",
+          8
+        ],
+        [
+          "STD killed $r2",
+          4
+        ]
+      ]
+    },
+    {
+      "id": 359,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 12
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 3
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r8",
+          1
+        ],
+        [
+          "STD $r8",
+          1
+        ],
+        [
+          "STD killed $r6",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 361,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 3
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r0",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 362,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r4",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 363,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 364,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r3",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 396,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 27878
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 14643
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r1",
+          2924
+        ],
+        [
+          "STD killed $r5",
+          2478
+        ],
+        [
+          "STD killed $r2",
+          2464
+        ]
+      ]
+    },
+    {
+      "id": 13644,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 26175
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 12425
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r5",
+          2280
+        ],
+        [
+          "STD killed $r4",
+          2009
+        ],
+        [
+          "STD killed $r2",
+          1521
+        ]
+      ]
+    },
+    {
+      "id": 30053,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 22570
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 12463
+        }
+      ],
+      "store_operands": [
+        [
+          "STD killed $r2",
+          2939
+        ],
+        [
+          "STD killed $r4",
+          2175
+        ],
+        [
+          "STD killed $r1",
+          2150
+        ]
+      ]
+    },
+    {
+      "id": 35939,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 9
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        }
+      ],
+      "store_operands": [
+        [
+          "STD $r3",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 35941,
+      "size": 8,
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_live_bytes": [],
+      "access": [
+        {
+          "store": false,
+          "offset": 0,
+          "width": 8,
+          "count": 7
+        },
+        {
+          "store": true,
+          "offset": 0,
+          "width": 8,
+          "count": 1
+        }
+      ],
+      "store_operands": [
+        [
+          "STD $r4",
+          1
+        ]
+      ]
+    }
+  ],
+  "liveness_visits": 33664978,
+  "seconds": 25.8
+}

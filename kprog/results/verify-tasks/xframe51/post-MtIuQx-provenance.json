@@ -1,0 +1,3462 @@
+{
+  "request": "post-MtIuQx",
+  "mir": "/var/tmp/kprog-tmp/xframe50/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/generated/trusted_x86.bpf.before.mir",
+  "generator_commit": "8a720d46a6a48ee411303e8034f49fdae18b2baf",
+  "peak": {
+    "bytes": 572,
+    "block": 63220,
+    "operation": 1
+  },
+  "entry_bytes": 240,
+  "entry_cells": 30,
+  "entry_cells_at_peak": 29,
+  "entry_bytes_at_peak": 232,
+  "pointer_allocas": 30,
+  "root_counts": {
+    "auxiliary_reload": 73021,
+    "memory_load": 71640,
+    "scalar_representation": 6154,
+    "call_result": 3,
+    "constant_or_input": 3
+  },
+  "cells": [
+    {
+      "slot": 494,
+      "ir_alloca": "%496",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 31,
+        "operation": 1,
+        "path_blocks": 18,
+        "instruction": "$r4 = LDD %stack.494, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.17076",
+        "block": "925",
+        "line": 1368,
+        "instruction": "%.0..0..0..0.17076 = load volatile ptr, ptr %496, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6608",
+          "line": 12600,
+          "instruction": "store volatile ptr %6114, ptr %496, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10497",
+          "block": "10495",
+          "line": 20649,
+          "instruction": "store volatile ptr %10497, ptr %496, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11303",
+          "block": "11301",
+          "line": 22862,
+          "instruction": "store volatile ptr %11303, ptr %496, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 190
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "922",
+          "line": 1362,
+          "terminator": "br i1 %924, label %925, label %928, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%924",
+              "instruction": "icmp eq i64 %923, 10, !dbg !20541"
+            },
+            {
+              "value": "%923",
+              "instruction": "and i64 %.0..0..0..0.64275, 15, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64275",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 499,
+      "ir_alloca": "%501",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 51,
+        "operation": 1,
+        "path_blocks": 23,
+        "instruction": "$r4 = LDD %stack.499, 0, debug-location !20541"
+      },
+      "pointer_stores": 65,
+      "pointer_loads": 387,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.15120",
+        "block": "993",
+        "line": 1497,
+        "instruction": "%.0..0..0..0.15120 = load volatile ptr, ptr %501, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6651",
+          "line": 12837,
+          "instruction": "store volatile ptr %6114, ptr %501, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10532",
+          "block": "10530",
+          "line": 20878,
+          "instruction": "store volatile ptr %10532, ptr %501, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11338",
+          "block": "11336",
+          "line": 23091,
+          "instruction": "store volatile ptr %11338, ptr %501, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "call_result": 1,
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "call_result",
+          "value": "%301705",
+          "instruction": "call ptr inttoptr (i64 1 to ptr)(ptr noundef nonnull @data_filter_lpm_bufs, ptr nocapture noundef readonly %301704) #7, !dbg !34115",
+          "block": "301691",
+          "line": 641333
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "990",
+          "line": 1490,
+          "terminator": "br i1 %992, label %993, label %997, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%992",
+              "instruction": "icmp eq i64 %991, 10485760, !dbg !20541"
+            },
+            {
+              "value": "%991",
+              "instruction": "and i64 %.0..0..0..0.64290, 15728640, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64290",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 500,
+      "ir_alloca": "%502",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 55,
+        "operation": 1,
+        "path_blocks": 24,
+        "instruction": "$r4 = LDD %stack.500, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.14744",
+        "block": "1007",
+        "line": 1523,
+        "instruction": "%.0..0..0..0.14744 = load volatile ptr, ptr %502, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6660",
+          "line": 12870,
+          "instruction": "store volatile ptr %6114, ptr %502, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10539",
+          "block": "10537",
+          "line": 20909,
+          "instruction": "store volatile ptr %10539, ptr %502, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11345",
+          "block": "11343",
+          "line": 23122,
+          "instruction": "store volatile ptr %11345, ptr %502, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1004",
+          "line": 1516,
+          "terminator": "br i1 %1006, label %1007, label %1011, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1006",
+              "instruction": "icmp eq i64 %1005, 167772160, !dbg !20541"
+            },
+            {
+              "value": "%1005",
+              "instruction": "and i64 %.0..0..0..0.64293, 251658240, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64293",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 503,
+      "ir_alloca": "%505",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 67,
+        "operation": 1,
+        "path_blocks": 27,
+        "instruction": "$r4 = LDD %stack.503, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 379,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.13599",
+        "block": "1049",
+        "line": 1601,
+        "instruction": "%.0..0..0..0.13599 = load volatile ptr, ptr %505, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6687",
+          "line": 12957,
+          "instruction": "store volatile ptr %6114, ptr %505, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10560",
+          "block": "10558",
+          "line": 20990,
+          "instruction": "store volatile ptr %10560, ptr %505, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11366",
+          "block": "11364",
+          "line": 23203,
+          "instruction": "store volatile ptr %11366, ptr %505, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2701,
+        "memory_load": 2655,
+        "scalar_representation": 219
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1046",
+          "line": 1594,
+          "terminator": "br i1 %1048, label %1049, label %1053, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1048",
+              "instruction": "icmp eq i64 %1047, 687194767360, !dbg !20541"
+            },
+            {
+              "value": "%1047",
+              "instruction": "and i64 %.0..0..0..0.64302, 1030792151040, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64302",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 505,
+      "ir_alloca": "%507",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 75,
+        "operation": 1,
+        "path_blocks": 29,
+        "instruction": "$r4 = LDD %stack.505, 0, debug-location !20541"
+      },
+      "pointer_stores": 67,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.12842",
+        "block": "1077",
+        "line": 1653,
+        "instruction": "%.0..0..0..0.12842 = load volatile ptr, ptr %507, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6705",
+          "line": 13008,
+          "instruction": "store volatile ptr %6114, ptr %507, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10574",
+          "block": "10572",
+          "line": 21037,
+          "instruction": "store volatile ptr %10574, ptr %507, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11380",
+          "block": "11378",
+          "line": 23250,
+          "instruction": "store volatile ptr %11380, ptr %507, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2476,
+        "memory_load": 2430,
+        "scalar_representation": 233
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1074",
+          "line": 1646,
+          "terminator": "br i1 %1076, label %1077, label %1081, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1076",
+              "instruction": "icmp eq i64 %1075, 175921860444160, !dbg !20541"
+            },
+            {
+              "value": "%1075",
+              "instruction": "and i64 %.0..0..0..0.64308, 263882790666240, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64308",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 506,
+      "ir_alloca": "%508",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 79,
+        "operation": 1,
+        "path_blocks": 30,
+        "instruction": "$r4 = LDD %stack.506, 0, debug-location !20541"
+      },
+      "pointer_stores": 67,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.12466",
+        "block": "1091",
+        "line": 1679,
+        "instruction": "%.0..0..0..0.12466 = load volatile ptr, ptr %508, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6714",
+          "line": 13032,
+          "instruction": "store volatile ptr %6114, ptr %508, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10581",
+          "block": "10579",
+          "line": 21059,
+          "instruction": "store volatile ptr %10581, ptr %508, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11387",
+          "block": "11385",
+          "line": 23272,
+          "instruction": "store volatile ptr %11387, ptr %508, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2476,
+        "memory_load": 2430,
+        "scalar_representation": 233
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1088",
+          "line": 1672,
+          "terminator": "br i1 %1090, label %1091, label %1095, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1090",
+              "instruction": "icmp eq i64 %1089, 2814749767106560, !dbg !20541"
+            },
+            {
+              "value": "%1089",
+              "instruction": "and i64 %.0..0..0..0.64311, 4222124650659840, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64311",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 507,
+      "ir_alloca": "%509",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 83,
+        "operation": 1,
+        "path_blocks": 31,
+        "instruction": "$r4 = LDD %stack.507, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.12090",
+        "block": "1105",
+        "line": 1705,
+        "instruction": "%.0..0..0..0.12090 = load volatile ptr, ptr %509, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6723",
+          "line": 13056,
+          "instruction": "store volatile ptr %6114, ptr %509, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10588",
+          "block": "10586",
+          "line": 21081,
+          "instruction": "store volatile ptr %10588, ptr %509, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11394",
+          "block": "11392",
+          "line": 23294,
+          "instruction": "store volatile ptr %11394, ptr %509, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2521,
+        "memory_load": 2475,
+        "scalar_representation": 235
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1102",
+          "line": 1698,
+          "terminator": "br i1 %1104, label %1105, label %1109, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1104",
+              "instruction": "icmp eq i64 %1103, 45035996273704960, !dbg !20541"
+            },
+            {
+              "value": "%1103",
+              "instruction": "and i64 %.0..0..0..0.64314, 67553994410557440, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64314",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 508,
+      "ir_alloca": "%510",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 87,
+        "operation": 1,
+        "path_blocks": 32,
+        "instruction": "$r4 = LDD %stack.508, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.11714",
+        "block": "1119",
+        "line": 1731,
+        "instruction": "%.0..0..0..0.11714 = load volatile ptr, ptr %510, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6732",
+          "line": 13079,
+          "instruction": "store volatile ptr %6114, ptr %510, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10595",
+          "block": "10593",
+          "line": 21102,
+          "instruction": "store volatile ptr %10595, ptr %510, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11401",
+          "block": "11399",
+          "line": 23315,
+          "instruction": "store volatile ptr %11401, ptr %510, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2566,
+        "memory_load": 2520,
+        "scalar_representation": 238
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1116",
+          "line": 1724,
+          "terminator": "br i1 %1118, label %1119, label %1123, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1118",
+              "instruction": "icmp eq i64 %1117, 720575940379279360, !dbg !20541"
+            },
+            {
+              "value": "%1117",
+              "instruction": "and i64 %.0..0..0..0.64317, 1080863910568919040, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64317",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 509,
+      "ir_alloca": "%511",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 91,
+        "operation": 1,
+        "path_blocks": 33,
+        "instruction": "$r4 = LDD %stack.509, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.11338",
+        "block": "1132",
+        "line": 1755,
+        "instruction": "%.0..0..0..0.11338 = load volatile ptr, ptr %511, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6741",
+          "line": 13102,
+          "instruction": "store volatile ptr %6114, ptr %511, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10602",
+          "block": "10600",
+          "line": 21123,
+          "instruction": "store volatile ptr %10602, ptr %511, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11408",
+          "block": "11406",
+          "line": 23336,
+          "instruction": "store volatile ptr %11408, ptr %511, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2611,
+        "memory_load": 2565,
+        "scalar_representation": 241
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1129",
+          "line": 1749,
+          "terminator": "br i1 %1131, label %1132, label %1135, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1131",
+              "instruction": "icmp eq i64 %1130, -6917529027641081856, !dbg !20541"
+            },
+            {
+              "value": "%1130",
+              "instruction": "and i64 %.0..0..0..0.64320, -1152921504606846976, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.64320",
+              "instruction": "load volatile i64, ptr %493, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%493",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 510,
+      "ir_alloca": "%512",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 95,
+        "operation": 1,
+        "path_blocks": 34,
+        "instruction": "$r4 = LDD %stack.510, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.10962",
+        "block": "1145",
+        "line": 1780,
+        "instruction": "%.0..0..0..0.10962 = load volatile ptr, ptr %512, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6750",
+          "line": 13124,
+          "instruction": "store volatile ptr %6114, ptr %512, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10609",
+          "block": "10607",
+          "line": 21143,
+          "instruction": "store volatile ptr %10609, ptr %512, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11415",
+          "block": "11413",
+          "line": 23356,
+          "instruction": "store volatile ptr %11415, ptr %512, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2656,
+        "memory_load": 2610,
+        "scalar_representation": 244
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1142",
+          "line": 1774,
+          "terminator": "br i1 %1144, label %1145, label %1148, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1144",
+              "instruction": "icmp eq i64 %1143, 10, !dbg !20541"
+            },
+            {
+              "value": "%1143",
+              "instruction": "and i64 %.0..0..0..0.38442, 15, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38442",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 511,
+      "ir_alloca": "%513",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 99,
+        "operation": 1,
+        "path_blocks": 35,
+        "instruction": "$r4 = LDD %stack.511, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.10586",
+        "block": "1158",
+        "line": 1805,
+        "instruction": "%.0..0..0..0.10586 = load volatile ptr, ptr %513, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6758",
+          "line": 13145,
+          "instruction": "store volatile ptr %6114, ptr %513, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10616",
+          "block": "10614",
+          "line": 21163,
+          "instruction": "store volatile ptr %10616, ptr %513, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11422",
+          "block": "11420",
+          "line": 23376,
+          "instruction": "store volatile ptr %11422, ptr %513, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2701,
+        "memory_load": 2655,
+        "scalar_representation": 247
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1155",
+          "line": 1799,
+          "terminator": "br i1 %1157, label %1158, label %1161, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1157",
+              "instruction": "icmp eq i64 %1156, 160, !dbg !20541"
+            },
+            {
+              "value": "%1156",
+              "instruction": "and i64 %.0..0..0..0.38445, 240, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38445",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 512,
+      "ir_alloca": "%514",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 103,
+        "operation": 1,
+        "path_blocks": 36,
+        "instruction": "$r4 = LDD %stack.512, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.10210",
+        "block": "1171",
+        "line": 1831,
+        "instruction": "%.0..0..0..0.10210 = load volatile ptr, ptr %514, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6766",
+          "line": 13165,
+          "instruction": "store volatile ptr %6114, ptr %514, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10623",
+          "block": "10621",
+          "line": 21182,
+          "instruction": "store volatile ptr %10623, ptr %514, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11429",
+          "block": "11427",
+          "line": 23395,
+          "instruction": "store volatile ptr %11429, ptr %514, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1168",
+          "line": 1824,
+          "terminator": "br i1 %1170, label %1171, label %1175, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1170",
+              "instruction": "icmp eq i64 %1169, 2560, !dbg !20541"
+            },
+            {
+              "value": "%1169",
+              "instruction": "and i64 %.0..0..0..0.38448, 3840, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38448",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 513,
+      "ir_alloca": "%515",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 107,
+        "operation": 1,
+        "path_blocks": 37,
+        "instruction": "$r4 = LDD %stack.513, 0, debug-location !20541"
+      },
+      "pointer_stores": 65,
+      "pointer_loads": 376,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.9833",
+        "block": "1185",
+        "line": 1857,
+        "instruction": "%.0..0..0..0.9833 = load volatile ptr, ptr %515, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6775",
+          "line": 13186,
+          "instruction": "store volatile ptr %6114, ptr %515, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10630",
+          "block": "10628",
+          "line": 21201,
+          "instruction": "store volatile ptr %10630, ptr %515, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11436",
+          "block": "11434",
+          "line": 23414,
+          "instruction": "store volatile ptr %11436, ptr %515, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2386,
+        "memory_load": 2340,
+        "scalar_representation": 195
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1182",
+          "line": 1850,
+          "terminator": "br i1 %1184, label %1185, label %1189, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1184",
+              "instruction": "icmp eq i64 %1183, 40960, !dbg !20541"
+            },
+            {
+              "value": "%1183",
+              "instruction": "and i64 %.0..0..0..0.38451, 61440, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38451",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 514,
+      "ir_alloca": "%516",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 111,
+        "operation": 1,
+        "path_blocks": 38,
+        "instruction": "$r4 = LDD %stack.514, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.9457",
+        "block": "1199",
+        "line": 1883,
+        "instruction": "%.0..0..0..0.9457 = load volatile ptr, ptr %516, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6784",
+          "line": 13206,
+          "instruction": "store volatile ptr %6114, ptr %516, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10636",
+          "block": "10635",
+          "line": 21219,
+          "instruction": "store volatile ptr %10636, ptr %516, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11442",
+          "block": "11441",
+          "line": 23432,
+          "instruction": "store volatile ptr %11442, ptr %516, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1196",
+          "line": 1876,
+          "terminator": "br i1 %1198, label %1199, label %1203, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1198",
+              "instruction": "icmp eq i64 %1197, 655360, !dbg !20541"
+            },
+            {
+              "value": "%1197",
+              "instruction": "and i64 %.0..0..0..0.38454, 983040, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38454",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 515,
+      "ir_alloca": "%517",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 115,
+        "operation": 1,
+        "path_blocks": 39,
+        "instruction": "$r4 = LDD %stack.515, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.9081",
+        "block": "1213",
+        "line": 1909,
+        "instruction": "%.0..0..0..0.9081 = load volatile ptr, ptr %517, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6794",
+          "line": 13245,
+          "instruction": "store volatile ptr %6114, ptr %517, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10644",
+          "block": "10643",
+          "line": 21256,
+          "instruction": "store volatile ptr %10644, ptr %517, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11450",
+          "block": "11449",
+          "line": 23469,
+          "instruction": "store volatile ptr %11450, ptr %517, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1210",
+          "line": 1902,
+          "terminator": "br i1 %1212, label %1213, label %1217, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1212",
+              "instruction": "icmp eq i64 %1211, 10485760, !dbg !20541"
+            },
+            {
+              "value": "%1211",
+              "instruction": "and i64 %.0..0..0..0.38457, 15728640, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38457",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 516,
+      "ir_alloca": "%518",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 119,
+        "operation": 1,
+        "path_blocks": 40,
+        "instruction": "$r4 = LDD %stack.516, 0, debug-location !20541"
+      },
+      "pointer_stores": 71,
+      "pointer_loads": 376,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.8704",
+        "block": "1227",
+        "line": 1935,
+        "instruction": "%.0..0..0..0.8704 = load volatile ptr, ptr %518, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6804",
+          "line": 13286,
+          "instruction": "store volatile ptr %6114, ptr %518, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10652",
+          "block": "10651",
+          "line": 21295,
+          "instruction": "store volatile ptr %10652, ptr %518, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11458",
+          "block": "11457",
+          "line": 23508,
+          "instruction": "store volatile ptr %11458, ptr %518, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2431,
+        "memory_load": 2385,
+        "scalar_representation": 199,
+        "constant_or_input": 2
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "constant_or_input",
+          "value": "null"
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1224",
+          "line": 1928,
+          "terminator": "br i1 %1226, label %1227, label %1231, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1226",
+              "instruction": "icmp eq i64 %1225, 167772160, !dbg !20541"
+            },
+            {
+              "value": "%1225",
+              "instruction": "and i64 %.0..0..0..0.38460, 251658240, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38460",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 517,
+      "ir_alloca": "%519",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 123,
+        "operation": 1,
+        "path_blocks": 41,
+        "instruction": "$r4 = LDD %stack.517, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 376,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.8327",
+        "block": "1241",
+        "line": 1961,
+        "instruction": "%.0..0..0..0.8327 = load volatile ptr, ptr %519, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6814",
+          "line": 13326,
+          "instruction": "store volatile ptr %6114, ptr %519, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10660",
+          "block": "10659",
+          "line": 21333,
+          "instruction": "store volatile ptr %10660, ptr %519, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11466",
+          "block": "11465",
+          "line": 23546,
+          "instruction": "store volatile ptr %11466, ptr %519, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2431,
+        "memory_load": 2385,
+        "scalar_representation": 198
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1238",
+          "line": 1954,
+          "terminator": "br i1 %1240, label %1241, label %1245, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1240",
+              "instruction": "icmp eq i64 %1239, 2684354560, !dbg !20541"
+            },
+            {
+              "value": "%1239",
+              "instruction": "and i64 %.0..0..0..0.38463, 4026531840, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38463",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 518,
+      "ir_alloca": "%520",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 127,
+        "operation": 1,
+        "path_blocks": 42,
+        "instruction": "$r4 = LDD %stack.518, 0, debug-location !20541"
+      },
+      "pointer_stores": 65,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.7951",
+        "block": "1255",
+        "line": 1987,
+        "instruction": "%.0..0..0..0.7951 = load volatile ptr, ptr %520, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6824",
+          "line": 13365,
+          "instruction": "store volatile ptr %6114, ptr %520, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10668",
+          "block": "10667",
+          "line": 21370,
+          "instruction": "store volatile ptr %10668, ptr %520, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11474",
+          "block": "11473",
+          "line": 23583,
+          "instruction": "store volatile ptr %11474, ptr %520, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2476,
+        "memory_load": 2430,
+        "scalar_representation": 200
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1252",
+          "line": 1980,
+          "terminator": "br i1 %1254, label %1255, label %1259, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1254",
+              "instruction": "icmp eq i64 %1253, 42949672960, !dbg !20541"
+            },
+            {
+              "value": "%1253",
+              "instruction": "and i64 %.0..0..0..0.38466, 64424509440, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38466",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 519,
+      "ir_alloca": "%521",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 131,
+        "operation": 1,
+        "path_blocks": 43,
+        "instruction": "$r4 = LDD %stack.519, 0, debug-location !20541"
+      },
+      "pointer_stores": 65,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.7575",
+        "block": "1269",
+        "line": 2013,
+        "instruction": "%.0..0..0..0.7575 = load volatile ptr, ptr %521, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6834",
+          "line": 13403,
+          "instruction": "store volatile ptr %6114, ptr %521, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10676",
+          "block": "10675",
+          "line": 21406,
+          "instruction": "store volatile ptr %10676, ptr %521, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11482",
+          "block": "11481",
+          "line": 23619,
+          "instruction": "store volatile ptr %11482, ptr %521, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2521,
+        "memory_load": 2475,
+        "scalar_representation": 203
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1266",
+          "line": 2006,
+          "terminator": "br i1 %1268, label %1269, label %1273, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1268",
+              "instruction": "icmp eq i64 %1267, 687194767360, !dbg !20541"
+            },
+            {
+              "value": "%1267",
+              "instruction": "and i64 %.0..0..0..0.38469, 1030792151040, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38469",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 520,
+      "ir_alloca": "%522",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 135,
+        "operation": 1,
+        "path_blocks": 44,
+        "instruction": "$r4 = LDD %stack.520, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.7199",
+        "block": "1283",
+        "line": 2039,
+        "instruction": "%.0..0..0..0.7199 = load volatile ptr, ptr %522, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6844",
+          "line": 13441,
+          "instruction": "store volatile ptr %6114, ptr %522, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10685",
+          "block": "10683",
+          "line": 21442,
+          "instruction": "store volatile ptr %10685, ptr %522, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11491",
+          "block": "11489",
+          "line": 23655,
+          "instruction": "store volatile ptr %11491, ptr %522, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1280",
+          "line": 2032,
+          "terminator": "br i1 %1282, label %1283, label %1287, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1282",
+              "instruction": "icmp eq i64 %1281, 10995116277760, !dbg !20541"
+            },
+            {
+              "value": "%1281",
+              "instruction": "and i64 %.0..0..0..0.38472, 16492674416640, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38472",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 521,
+      "ir_alloca": "%523",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 139,
+        "operation": 1,
+        "path_blocks": 45,
+        "instruction": "$r4 = LDD %stack.521, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.6823",
+        "block": "1297",
+        "line": 2065,
+        "instruction": "%.0..0..0..0.6823 = load volatile ptr, ptr %523, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6853",
+          "line": 13466,
+          "instruction": "store volatile ptr %6114, ptr %523, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10692",
+          "block": "10690",
+          "line": 21465,
+          "instruction": "store volatile ptr %10692, ptr %523, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11498",
+          "block": "11496",
+          "line": 23678,
+          "instruction": "store volatile ptr %11498, ptr %523, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1294",
+          "line": 2058,
+          "terminator": "br i1 %1296, label %1297, label %1301, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1296",
+              "instruction": "icmp eq i64 %1295, 175921860444160, !dbg !20541"
+            },
+            {
+              "value": "%1295",
+              "instruction": "and i64 %.0..0..0..0.38475, 263882790666240, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38475",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 522,
+      "ir_alloca": "%524",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 143,
+        "operation": 1,
+        "path_blocks": 46,
+        "instruction": "$r4 = LDD %stack.522, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.6447",
+        "block": "1311",
+        "line": 2091,
+        "instruction": "%.0..0..0..0.6447 = load volatile ptr, ptr %524, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6862",
+          "line": 13489,
+          "instruction": "store volatile ptr %6114, ptr %524, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10698",
+          "block": "10697",
+          "line": 21486,
+          "instruction": "store volatile ptr %10698, ptr %524, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11504",
+          "block": "11503",
+          "line": 23699,
+          "instruction": "store volatile ptr %11504, ptr %524, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1308",
+          "line": 2084,
+          "terminator": "br i1 %1310, label %1311, label %1315, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1310",
+              "instruction": "icmp eq i64 %1309, 2814749767106560, !dbg !20541"
+            },
+            {
+              "value": "%1309",
+              "instruction": "and i64 %.0..0..0..0.38478, 4222124650659840, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38478",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 523,
+      "ir_alloca": "%525",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 147,
+        "operation": 1,
+        "path_blocks": 47,
+        "instruction": "$r4 = LDD %stack.523, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.6071",
+        "block": "1325",
+        "line": 2117,
+        "instruction": "%.0..0..0..0.6071 = load volatile ptr, ptr %525, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6872",
+          "line": 13524,
+          "instruction": "store volatile ptr %6114, ptr %525, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10707",
+          "block": "10705",
+          "line": 21519,
+          "instruction": "store volatile ptr %10707, ptr %525, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11513",
+          "block": "11511",
+          "line": 23732,
+          "instruction": "store volatile ptr %11513, ptr %525, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1322",
+          "line": 2110,
+          "terminator": "br i1 %1324, label %1325, label %1329, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1324",
+              "instruction": "icmp eq i64 %1323, 45035996273704960, !dbg !20541"
+            },
+            {
+              "value": "%1323",
+              "instruction": "and i64 %.0..0..0..0.38481, 67553994410557440, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38481",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 524,
+      "ir_alloca": "%526",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 151,
+        "operation": 1,
+        "path_blocks": 48,
+        "instruction": "$r4 = LDD %stack.524, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 375,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.5695",
+        "block": "1339",
+        "line": 2143,
+        "instruction": "%.0..0..0..0.5695 = load volatile ptr, ptr %526, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6881",
+          "line": 13548,
+          "instruction": "store volatile ptr %6114, ptr %526, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10714",
+          "block": "10712",
+          "line": 21541,
+          "instruction": "store volatile ptr %10714, ptr %526, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11520",
+          "block": "11518",
+          "line": 23754,
+          "instruction": "store volatile ptr %11520, ptr %526, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1336",
+          "line": 2136,
+          "terminator": "br i1 %1338, label %1339, label %1343, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1338",
+              "instruction": "icmp eq i64 %1337, 720575940379279360, !dbg !20541"
+            },
+            {
+              "value": "%1337",
+              "instruction": "and i64 %.0..0..0..0.38484, 1080863910568919040, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38484",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 525,
+      "ir_alloca": "%527",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [],
+      "entry_read_witness": {
+        "block": 155,
+        "operation": 1,
+        "path_blocks": 49,
+        "instruction": "$r4 = LDD %stack.525, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 378,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.5316",
+        "block": "1352",
+        "line": 2167,
+        "instruction": "%.0..0..0..0.5316 = load volatile ptr, ptr %527, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6890",
+          "line": 13571,
+          "instruction": "store volatile ptr %6114, ptr %527, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10721",
+          "block": "10719",
+          "line": 21562,
+          "instruction": "store volatile ptr %10721, ptr %527, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11527",
+          "block": "11525",
+          "line": 23775,
+          "instruction": "store volatile ptr %11527, ptr %527, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2342,
+        "memory_load": 2295,
+        "scalar_representation": 192,
+        "call_result": 2
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "call_result",
+          "value": "%848",
+          "instruction": "call ptr inttoptr (i64 1 to ptr)(ptr noundef nonnull @task_info_map, ptr nocapture noundef readonly %847) #7, !dbg !20524",
+          "block": "837",
+          "line": 1211
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1349",
+          "line": 2161,
+          "terminator": "br i1 %1351, label %1352, label %1355, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1351",
+              "instruction": "icmp eq i64 %1350, -6917529027641081856, !dbg !20541"
+            },
+            {
+              "value": "%1350",
+              "instruction": "and i64 %.0..0..0..0.38487, -1152921504606846976, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.38487",
+              "instruction": "load volatile i64, ptr %494, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%494",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 526,
+      "ir_alloca": "%528",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 159,
+        "operation": 1,
+        "path_blocks": 50,
+        "instruction": "$r4 = LDD %stack.526, 0, debug-location !20541"
+      },
+      "pointer_stores": 66,
+      "pointer_loads": 376,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.4940",
+        "block": "1365",
+        "line": 2192,
+        "instruction": "%.0..0..0..0.4940 = load volatile ptr, ptr %528, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6899",
+          "line": 13594,
+          "instruction": "store volatile ptr %6114, ptr %528, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10728",
+          "block": "10726",
+          "line": 21583,
+          "instruction": "store volatile ptr %10728, ptr %528, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11534",
+          "block": "11532",
+          "line": 23796,
+          "instruction": "store volatile ptr %11534, ptr %528, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191,
+        "constant_or_input": 1
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "constant_or_input",
+          "value": "null"
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1362",
+          "line": 2186,
+          "terminator": "br i1 %1364, label %1365, label %1368, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1364",
+              "instruction": "icmp eq i64 %1363, 10, !dbg !20541"
+            },
+            {
+              "value": "%1363",
+              "instruction": "and i64 %.0..0..0..0.17469, 15, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.17469",
+              "instruction": "load volatile i64, ptr %495, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%495",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 527,
+      "ir_alloca": "%529",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 163,
+        "operation": 1,
+        "path_blocks": 51,
+        "instruction": "$r4 = LDD %stack.527, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 376,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.4564",
+        "block": "1378",
+        "line": 2217,
+        "instruction": "%.0..0..0..0.4564 = load volatile ptr, ptr %529, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6907",
+          "line": 13615,
+          "instruction": "store volatile ptr %6114, ptr %529, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10735",
+          "block": "10733",
+          "line": 21603,
+          "instruction": "store volatile ptr %10735, ptr %529, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11541",
+          "block": "11539",
+          "line": 23816,
+          "instruction": "store volatile ptr %11541, ptr %529, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1375",
+          "line": 2211,
+          "terminator": "br i1 %1377, label %1378, label %1381, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1377",
+              "instruction": "icmp eq i64 %1376, 160, !dbg !20541"
+            },
+            {
+              "value": "%1376",
+              "instruction": "and i64 %.0..0..0..0.17472, 240, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.17472",
+              "instruction": "load volatile i64, ptr %495, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%495",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 528,
+      "ir_alloca": "%530",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 167,
+        "operation": 1,
+        "path_blocks": 52,
+        "instruction": "$r4 = LDD %stack.528, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 376,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.4188",
+        "block": "1391",
+        "line": 2243,
+        "instruction": "%.0..0..0..0.4188 = load volatile ptr, ptr %530, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6915",
+          "line": 13635,
+          "instruction": "store volatile ptr %6114, ptr %530, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10741",
+          "block": "10740",
+          "line": 21622,
+          "instruction": "store volatile ptr %10741, ptr %530, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11547",
+          "block": "11546",
+          "line": 23835,
+          "instruction": "store volatile ptr %11547, ptr %530, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1388",
+          "line": 2236,
+          "terminator": "br i1 %1390, label %1391, label %1395, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1390",
+              "instruction": "icmp eq i64 %1389, 2560, !dbg !20541"
+            },
+            {
+              "value": "%1389",
+              "instruction": "and i64 %.0..0..0..0.17475, 3840, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.17475",
+              "instruction": "load volatile i64, ptr %495, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%495",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 529,
+      "ir_alloca": "%531",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 171,
+        "operation": 1,
+        "path_blocks": 53,
+        "instruction": "$r4 = LDD %stack.529, 0, debug-location !20541"
+      },
+      "pointer_stores": 64,
+      "pointer_loads": 376,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.3812",
+        "block": "1405",
+        "line": 2269,
+        "instruction": "%.0..0..0..0.3812 = load volatile ptr, ptr %531, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6925",
+          "line": 13664,
+          "instruction": "store volatile ptr %6114, ptr %531, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10750",
+          "block": "10748",
+          "line": 21649,
+          "instruction": "store volatile ptr %10750, ptr %531, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11556",
+          "block": "11554",
+          "line": 23862,
+          "instruction": "store volatile ptr %11556, ptr %531, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2341,
+        "memory_load": 2295,
+        "scalar_representation": 191
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1402",
+          "line": 2262,
+          "terminator": "br i1 %1404, label %1405, label %1409, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1404",
+              "instruction": "icmp eq i64 %1403, 40960, !dbg !20541"
+            },
+            {
+              "value": "%1403",
+              "instruction": "and i64 %.0..0..0..0.17478, 61440, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.17478",
+              "instruction": "load volatile i64, ptr %495, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%495",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 532,
+      "ir_alloca": "%534",
+      "declaration": "alloca ptr, align 8",
+      "entry_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_live_bytes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_read_witness": {
+        "block": 183,
+        "operation": 1,
+        "path_blocks": 56,
+        "instruction": "$r4 = LDD %stack.532, 0, debug-location !20541"
+      },
+      "pointer_stores": 65,
+      "pointer_loads": 380,
+      "entry_block_stores": [],
+      "first_read": {
+        "value": "%.0..0..0..0.2676",
+        "block": "1447",
+        "line": 2347,
+        "instruction": "%.0..0..0..0.2676 = load volatile ptr, ptr %534, align 8, !dbg !20541, !tbaa !20143"
+      },
+      "store_examples": [
+        {
+          "value": "%6114",
+          "block": "6953",
+          "line": 13731,
+          "instruction": "store volatile ptr %6114, ptr %534, align 8, !dbg !20665, !tbaa !20143"
+        },
+        {
+          "value": "%10771",
+          "block": "10770",
+          "line": 21710,
+          "instruction": "store volatile ptr %10771, ptr %534, align 8, !dbg !20776, !tbaa !20143"
+        },
+        {
+          "value": "%11577",
+          "block": "11576",
+          "line": 23923,
+          "instruction": "store volatile ptr %11577, ptr %534, align 8, !dbg !20786, !tbaa !20143"
+        }
+      ],
+      "root_counts": {
+        "auxiliary_reload": 2611,
+        "memory_load": 2565,
+        "scalar_representation": 213
+      },
+      "root_examples": [
+        {
+          "kind": "auxiliary_reload",
+          "value": "%.0..0..0..0.17440",
+          "instruction": "load volatile ptr, ptr %496, align 8, !dbg !35430, !tbaa !20143",
+          "block": "361111",
+          "line": 787034
+        },
+        {
+          "kind": "memory_load",
+          "value": "%.0..0..0..0.89267",
+          "instruction": "load volatile i64, ptr %493, align 8, !dbg !35430, !tbaa !20118",
+          "block": "361111",
+          "line": 787031
+        },
+        {
+          "kind": "scalar_representation",
+          "value": "%361086",
+          "instruction": "inttoptr i64 %361085 to ptr, !dbg !35430",
+          "block": "361083",
+          "line": 786985
+        }
+      ],
+      "source_walk_truncated": false,
+      "first_read_predecessors": [
+        {
+          "block": "1444",
+          "line": 2340,
+          "terminator": "br i1 %1446, label %1447, label %1451, !dbg !20541",
+          "condition_definitions": [
+            {
+              "value": "%1446",
+              "instruction": "icmp eq i64 %1445, 167772160, !dbg !20541"
+            },
+            {
+              "value": "%1445",
+              "instruction": "and i64 %.0..0..0..0.17487, 251658240, !dbg !20541"
+            },
+            {
+              "value": "%.0..0..0..0.17487",
+              "instruction": "load volatile i64, ptr %495, align 8, !dbg !20541, !tbaa !20118"
+            },
+            {
+              "value": "%495",
+              "instruction": "alloca i64, align 8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mir_sha256": "4b63ea8c97f682b50f16125b5536a45c58bc0b2ba03882d302d81a1fc574f821"
+}
