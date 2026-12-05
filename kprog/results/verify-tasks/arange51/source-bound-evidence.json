@@ -1,0 +1,25 @@
+{
+  "source_commit": "3c3bb3e770",
+  "representatives": [
+    "post-3JT6pR",
+    "post-7d0EC6"
+  ],
+  "native_store": "P 0xba0: eight-byte store through X0+X11",
+  "target_store": "B15655 in retained arange50 object",
+  "map": "buffer_heap_map",
+  "map_value_bytes": 4352,
+  "source_region_bytes": 4096,
+  "induction": "q=M+R, 0<=R<=4096",
+  "selected_length": "N=min(R,L)",
+  "destination": "X0=M+R-N",
+  "loop": "i starts at zero and increases by 8; each store has i+8 <= (N & 255) <= N",
+  "conclusion": "R-N+i <= R-8 <=4088; the clamp is an identity on source-reachable stores",
+  "certificate": "copy_source_contract checks initialization, recurrence reaching definitions, protected source stack cells; additional matching checks store instructions, predecessors, branches and X24/X9 reaching definitions",
+  "integer_check": {
+    "cases": 8116544,
+    "maximum_store_start": 4088,
+    "value_extent": 4352,
+    "source_extent": 4096,
+    "width": 8
+  }
+}

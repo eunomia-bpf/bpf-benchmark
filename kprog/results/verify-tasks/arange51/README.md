@@ -1,0 +1,9 @@
+# Arm64 inline-copy store interval
+
+Candidate commit 3c3bb3e770 restores the arange50 copy lowering and packed metadata, then carries the native inline-copy store bound to P 0xba0. The worktree is /var/tmp/kprog-worktrees/kprog-arange51. The candidate has 514 production additions and 17 removals, with five freeze-record additions. There are no new test files.
+
+The retained arange50 B stores at B15655 after 4826397 processed instructions. Its abstract destination reaches offset 4351 for width eight in buffer_heap_map, whose value extent is 4352. P initializes q=M+R with 0<=R<=4096 and preserves that relation when updating q and R. For N=min(R,L), X0=M+R-N. Each eight-byte copy iteration has i+8<=(N&255)<=N, so the source store start is R-N+i<=4088. The new lowering uses that scalar expression and its proved bound with the saved M pointer. Source instructions, predecessor edges, relevant branches and reaching definitions are matched before activation. Both modified Python modules compile. The integer check covers 8116544 combinations and measures maximum store start 4088.
+
+The first generation produced both objects in about 243 seconds, recorded with its source diff under raw gen/<request>/attempt-1/. A source guard changed during generation; the automatic retry encountered FileExistsError because the intermediate-retention wrapper kept its scratch directory. It made no checker load and acquired no claim. A fresh generation from committed source is running under raw gen2/ with scratch /var/tmp/kprog-tmp/arange51/gen2/. Its PID and exact continuation are in result.md. Candidate acceptance and landing remain pending.
+
+Retained cohort counts before/after: Tetragon accepted 0/refused 15 -> 0/15; Tracee accepted 0/refused 6 -> 0/6. This session made zero checker loads and zero index claims. Nineteen other requests retain their existing verdicts. Raw scripts, logs and intermediate evidence are under /workspaces/kprog-raw/arange51/.

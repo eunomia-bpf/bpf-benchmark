@@ -1,0 +1,13 @@
+# Continuation
+
+Production candidate: 3c3bb3e770, Preserve arm64 copy cursor bounds through simulator lowering. It is committed in the arange51 worktree and has not landed. Preserve this worktree; use wt.sh land arange51 only after a named-request gain. Worktree creation was 2026-12-05 14:13 UTC; its three-hour TTL ends near 17:13 UTC.
+
+Generation is running: launcher PID 947220, command /workspaces/kprog-raw/arange51/generate2.sh; worker PIDs are descendants of that PID. Start time about 14:28 UTC; expected finish about 14:32-14:33 UTC based on the preceding 243-second generation. Outputs are /workspaces/kprog-raw/arange51/gen2/<request>/, log generation2.log, exit generation2-exit.txt. No guest, load server or index claim is active. The earlier PID 943258 has finished with the scratch-directory error, and its generated attempts remain retained.
+
+Exact next step after generation2-exit.txt exists: inspect gen2/*/gen.json status and source identity, then run python3 /workspaces/kprog-raw/arange51/compare.py. It compares each candidate with its latest indexed B using bsame.py and prepares request contexts. Stop for same B or a retained lookup verdict. For different unindexed B that fit the frame, run package.py once; it claims each B and packages only claim exit 1. Exit 0 and 3 never receive loads.
+
+If the package has new claims, start server.py with setsid nohup in the Workspace (port 19451, IP 10.42.1.18); record its PID. On spark1 use Windows OpenSSH from the laptop to download http://10.42.1.18:19451/load.py and launch it in the background as python3 load.py 1. This existing aregen KVM path uses a fresh arange51-000 guest output directory and gen2 objects. Keep loads outside the 6 GB generation limit. The driver posts arange51-000-result.tar.gz to the Workspace. Run collect.py once to validate archive/kernel/binary identities and add indexed verdicts, then summarize logs with coordinator/tools/vlog.py. The compare, package, server, load and collect scripts are already prepared under the raw directory.
+
+If representatives gain, land arange51, then generate the remaining nineteen still-refused requests from the original arange cohort. Otherwise keep the resulting verdicts and continue from the new refusing instruction; do not land without a gain. Preserve every earlier verdict. The source-bound proof and relevant instruction addresses are in source-bound-evidence.json. Source changes beyond 3c3bb3e770 require a new source identity and the standard B comparison.
+
+Counts: Tetragon accepted 0/refused 15 -> 0/15; Tracee accepted 0/refused 6 -> 0/6. Pending: both new representative verdicts, landing, and the remaining nineteen at a landed change.
