@@ -1,0 +1,218 @@
+[
+  {
+    "post": "post-7iw23e",
+    "arch": "arm64",
+    "group": "stack-frame-limit",
+    "instruction": "B14225",
+    "reason": "invalid write to stack R10 off=-520 size=8",
+    "source_commit": "0e23777faf0ed978a045536a62923cbf45d5aab6",
+    "B": "/workspaces/kprog-raw/copyhelper42/gen-arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.log.gz",
+    "checker_window": [
+      "14207: (79) r5 = *(u64 *)(r10 -360)   ; R5=0 R10=fp0 fp-360=0",
+      "14208: (7b) *(u64 *)(r10 -480) = r5   ; R5=0 R10=fp0 fp-480=0",
+      "14209: (7b) *(u64 *)(r10 -488) = r1   ; R1=scalar(id=615) R10=fp0 fp-488=scalar(id=615)",
+      "14210: (15) if r2 == 0x78 goto pc+2   ; R2=48",
+      "14211: (79) r5 = *(u64 *)(r10 -368)   ; R5=0 R10=fp0 fp-368=0",
+      "14212: (7b) *(u64 *)(r10 -488) = r5   ; R5=0 R10=fp0 fp-488=0",
+      "14213: (7b) *(u64 *)(r10 -496) = r1   ; R1=scalar(id=615) R10=fp0 fp-496=scalar(id=615)",
+      "14214: (15) if r2 == 0x70 goto pc+2   ; R2=48",
+      "14215: (79) r5 = *(u64 *)(r10 -376)   ; R5=0 R10=fp0 fp-376=0",
+      "14216: (7b) *(u64 *)(r10 -496) = r5   ; R5=0 R10=fp0 fp-496=0",
+      "14217: (7b) *(u64 *)(r10 -504) = r1   ; R1=scalar(id=615) R10=fp0 fp-504=scalar(id=615)",
+      "14218: (15) if r2 == 0x68 goto pc+2   ; R2=48",
+      "14219: (79) r5 = *(u64 *)(r10 -384)   ; R5=0 R10=fp0 fp-384=0",
+      "14220: (7b) *(u64 *)(r10 -504) = r5   ; R5=0 R10=fp0 fp-504=0",
+      "14221: (7b) *(u64 *)(r10 -512) = r1   ; R1=scalar(id=615) R10=fp0 fp-512=scalar(id=615)",
+      "14222: (15) if r2 == 0x60 goto pc+2   ; R2=48",
+      "14223: (79) r5 = *(u64 *)(r10 -392)   ; R5=0 R10=fp0 fp-392=0",
+      "14224: (7b) *(u64 *)(r10 -512) = r5   ; R5=0 R10=fp0 fp-512=0",
+      "14225: (7b) *(u64 *)(r10 -520) = r1",
+      "invalid write to stack R10 off=-520 size=8",
+      "verification time 21680 usec",
+      "stack depth 512",
+      "processed 13166 insns (limit 16777216) max_states_per_insn 11 total_states 957 peak_states 870 mark_read 0",
+      ""
+    ],
+    "association": {
+      "location": {
+        "file": "/var/tmp/kprog-tmp/copyhelper42/arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/cache/.build-a7edad67d9d8f08c112ae2c2306123266f31afb65e14d875040afc929192f8fb-mhwd2bly/generated/trusted_arm64.bpf.c",
+        "line": 16249
+      },
+      "disassembly": [
+        "   14222:\tif r2 == 0x60 goto +0x2 <LBB_END0_3100>",
+        "",
+        "000000000001bc78 <LBB_END0_3099>:",
+        "; LBB0_3100():",
+        "   14223:\tr5 = *(u64 *)(r10 - 0x188)",
+        "   14224:\t*(u64 *)(r10 - 0x200) = r5",
+        "",
+        "000000000001bc88 <LBB_END0_3100>:",
+        "; LBB_END0_3100():",
+        "   14225:\t*(u64 *)(r10 - 0x208) = r1"
+      ]
+    }
+  },
+  {
+    "post": "post-3EJcuD",
+    "arch": "x86",
+    "group": "stack-frame-limit",
+    "instruction": "B91699",
+    "reason": "invalid write to stack R10 off=-520 size=8",
+    "source_commit": "0e23777faf0ed978a045536a62923cbf45d5aab6",
+    "B": "/workspaces/kprog-raw/copyhelper42/gen-x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD.log.gz",
+    "checker_window": [
+      "91681: (47) r1 |= 144                 ; R1=0x9000999900999990",
+      "91682: (7b) *(u64 *)(r10 -24) = r1    ; R1=0x9000999900999990 R10=fp0 fp-24=0x9000999900999990",
+      "91683: (04) w9 += -1                  ; R9=scalar(id=34496-1,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+      "91684: (bc) w9 = w9                   ; R9=scalar(id=34497,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+      "91685: (7b) *(u64 *)(r10 -328) = r9   ; R9=scalar(id=34497,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-328=scalar(id=34497,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+      "91686: (b4) w1 = 0                    ; R1=0",
+      "91687: (b7) r2 = 0                    ; R2=0",
+      "91688: (7b) *(u64 *)(r10 -472) = r2   ; R2=0 R10=fp0 fp-472=0",
+      "91689: (bc) w2 = w4                   ; R2=0 R4=0",
+      "91690: (54) w2 &= 255                 ; R2=0",
+      "91691: (61) r4 = *(u32 *)(r10 -456)   ; R4=0 R10=fp0 fp-456=????0",
+      "91692: (79) r0 = *(u64 *)(r10 -512)   ; R0=0 R10=fp0 fp-512=0",
+      "91693: (67) r0 <<= 32                 ; R0=0",
+      "91694: (77) r0 >>= 32                 ; R0=0",
+      "91695: (bc) w5 = w4                   ; R4=0 R5=0",
+      "91696: (67) r5 <<= 32                 ; R5=0",
+      "91697: (4f) r0 |= r5                  ; R0=0 R5=0",
+      "91698: (7b) *(u64 *)(r10 -512) = r0   ; R0=0 R10=fp0 fp-512=0",
+      "91699: (7b) *(u64 *)(r10 -520) = r3",
+      "invalid write to stack R10 off=-520 size=8",
+      "verification time 1376316 usec",
+      "stack depth 512",
+      "processed 431147 insns (limit 16777216) max_states_per_insn 4 total_states 21098 peak_states 613 mark_read 0",
+      ""
+    ],
+    "association": {
+      "location": {
+        "file": "/var/tmp/kprog-tmp/copyhelper42/x86/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/cache/.build-c3a8fe39287cd927d051bf56b48599ccee5bacc90a17efa89a2fb4227441a6c1-7k6ntel3/generated/trusted_x86.bpf.c",
+        "line": 12254
+      },
+      "disassembly": [
+        "   91690:\tw2 &= 0xff",
+        "   91691:\tr4 = *(u32 *)(r10 - 0x1c8)",
+        "   91692:\tr0 = *(u64 *)(r10 - 0x200)",
+        "   91693:\tr0 <<= 0x20",
+        "   91694:\tr0 >>= 0x20",
+        "   91695:\tw5 = w4",
+        "   91696:\tr5 <<= 0x20",
+        "   91697:\tr0 |= r5",
+        "   91698:\t*(u64 *)(r10 - 0x200) = r0",
+        "   91699:\t*(u64 *)(r10 - 0x208) = r3"
+      ]
+    }
+  },
+  {
+    "post": "post-fg2gAp",
+    "arch": "x86",
+    "group": "stack-frame-limit",
+    "instruction": "B129246",
+    "reason": "invalid write to stack R10 off=-528 size=8",
+    "source_commit": "0e23777faf0ed978a045536a62923cbf45d5aab6",
+    "B": "/workspaces/kprog-raw/copyhelper42/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "checker_window": [
+      "129221: (7b) *(u64 *)(r10 -392) = r3          ; R3=scalar(id=5209) R10=fp0 fp-392=scalar(id=5209)",
+      "129222: (61) r3 = *(u32 *)(r10 -480)          ; R3=0 R10=fp0 fp-480=mmmm0",
+      "129223: (0f) r5 += r1                 ; R1=scalar(smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129224: (61) r2 = *(u32 *)(r10 -448)          ; R2=0 R10=fp0 fp-448=mmmm0",
+      "129225: (54) w2 &= 255                ; R2=0",
+      "129226: (79) r1 = *(u64 *)(r10 -392)          ; R1=scalar(id=5209) R10=fp0 fp-392=scalar(id=5209)",
+      "129227: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+      "129231: (7b) *(u64 *)(r10 -432) = r5          ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R10=fp0 fp-432=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129232: (63) *(u32 *)(r10 -488) = r7          ; R7=6 R10=fp0 fp-488=????6",
+      "129233: (65) if r1 s> 0xffffffff goto pc+2402         ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-392=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129234: (61) r2 = *(u32 *)(r10 -448)          ; R2=0 R10=fp0 fp-448=mmmm0",
+      "129235: (54) w2 &= 255                ; R2=0",
+      "129236: (79) r1 = *(u64 *)(r10 -392)          ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-392=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129237: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+      "129241: (65) if r1 s> 0xffffffff goto pc+1    ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129242: (05) goto pc+1",
+      "129244: (7b) *(u64 *)(r10 -368) = r9          ; R9=scalar(id=5210) R10=fp0 fp-368=scalar(id=5210)",
+      "129245: (7b) *(u64 *)(r10 -504) = r5          ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R10=fp0 fp-504=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129246: (7b) *(u64 *)(r10 -528) = r8",
+      "invalid write to stack R10 off=-528 size=8",
+      "verification time 553093 usec",
+      "stack depth 512",
+      "processed 212476 insns (limit 16777216) max_states_per_insn 4 total_states 17508 peak_states 472 mark_read 0",
+      ""
+    ],
+    "association": {
+      "location": {
+        "file": "/var/tmp/kprog-tmp/copyhelper42/x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-755af5341aeb661d09e9a99a066f10ae0811bcf326d5a43e1c9958c65794533a-kca9l8bf/generated/trusted_x86.bpf.c",
+        "line": 3802
+      },
+      "disassembly": [
+        "00000000000fc6d8 <LBB0_206294>:",
+        "; LBB0_206294():",
+        "; /var/tmp/kprog-tmp/copyhelper42/x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-755af5341aeb661d09e9a99a066f10ae0811bcf326d5a43e1c9958c65794533a-kca9l8bf/generated/trusted_x86.bpf.c:3802",
+        "  129243:\tgotol +0x6b18a <LBB0_191906>",
+        "",
+        "00000000000fc6e0 <LBB0_40637>:",
+        "; LBB0_40637():",
+        "  129244:\t*(u64 *)(r10 - 0x170) = r9",
+        "  129245:\t*(u64 *)(r10 - 0x1f8) = r5",
+        "  129246:\t*(u64 *)(r10 - 0x210) = r8"
+      ]
+    }
+  },
+  {
+    "post": "post-vGBOlO",
+    "arch": "x86",
+    "group": "stack-frame-limit",
+    "instruction": "B129246",
+    "reason": "invalid write to stack R10 off=-528 size=8",
+    "source_commit": "0e23777faf0ed978a045536a62923cbf45d5aab6",
+    "B": "/workspaces/kprog-raw/copyhelper42/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/trusted_x86.bpf.o",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "checker_window": [
+      "129221: (7b) *(u64 *)(r10 -392) = r3          ; R3=scalar(id=5209) R10=fp0 fp-392=scalar(id=5209)",
+      "129222: (61) r3 = *(u32 *)(r10 -480)          ; R3=0 R10=fp0 fp-480=mmmm0",
+      "129223: (0f) r5 += r1                 ; R1=scalar(smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129224: (61) r2 = *(u32 *)(r10 -448)          ; R2=0 R10=fp0 fp-448=mmmm0",
+      "129225: (54) w2 &= 255                ; R2=0",
+      "129226: (79) r1 = *(u64 *)(r10 -392)          ; R1=scalar(id=5209) R10=fp0 fp-392=scalar(id=5209)",
+      "129227: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+      "129231: (7b) *(u64 *)(r10 -432) = r5          ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R10=fp0 fp-432=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129232: (63) *(u32 *)(r10 -488) = r7          ; R7=6 R10=fp0 fp-488=????6",
+      "129233: (65) if r1 s> 0xffffffff goto pc+2402         ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-392=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129234: (61) r2 = *(u32 *)(r10 -448)          ; R2=0 R10=fp0 fp-448=mmmm0",
+      "129235: (54) w2 &= 255                ; R2=0",
+      "129236: (79) r1 = *(u64 *)(r10 -392)          ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-392=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129237: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+      "129241: (65) if r1 s> 0xffffffff goto pc+1    ; R1=scalar(id=5209,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "129242: (05) goto pc+1",
+      "129244: (7b) *(u64 *)(r10 -368) = r9          ; R9=scalar(id=5210) R10=fp0 fp-368=scalar(id=5210)",
+      "129245: (7b) *(u64 *)(r10 -504) = r5          ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7)) R10=fp0 fp-504=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=39,var_off=(0x20; 0x7))",
+      "129246: (7b) *(u64 *)(r10 -528) = r8",
+      "invalid write to stack R10 off=-528 size=8",
+      "verification time 553093 usec",
+      "stack depth 512",
+      "processed 212476 insns (limit 16777216) max_states_per_insn 4 total_states 17508 peak_states 472 mark_read 0",
+      ""
+    ],
+    "association": {
+      "location": {
+        "file": "/var/tmp/kprog-tmp/copyhelper42/x86/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/cache/.build-755af5341aeb661d09e9a99a066f10ae0811bcf326d5a43e1c9958c65794533a-onfi1h_e/generated/trusted_x86.bpf.c",
+        "line": 3802
+      },
+      "disassembly": [
+        "00000000000fc6d8 <LBB0_206294>:",
+        "; LBB0_206294():",
+        "; /var/tmp/kprog-tmp/copyhelper42/x86/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/cache/.build-755af5341aeb661d09e9a99a066f10ae0811bcf326d5a43e1c9958c65794533a-onfi1h_e/generated/trusted_x86.bpf.c:3802",
+        "  129243:\tgotol +0x6b18a <LBB0_191906>",
+        "",
+        "00000000000fc6e0 <LBB0_40637>:",
+        "; LBB0_40637():",
+        "  129244:\t*(u64 *)(r10 - 0x170) = r9",
+        "  129245:\t*(u64 *)(r10 - 0x1f8) = r5",
+        "  129246:\t*(u64 *)(r10 - 0x210) = r8"
+      ]
+    }
+  }
+]
