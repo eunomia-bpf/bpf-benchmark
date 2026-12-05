@@ -13,7 +13,7 @@ private structure Parts where
   choice : CC.Stmt
   labels : CC.LStmts
   selected : CC.Stmt
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -34,19 +34,19 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_memcpy_lane_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
-private def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
-private def choice : CC.Stmt := by run_tac cachePart (← `(parts.choice))
-private def labels : CC.LStmts := by run_tac cachePart (← `(parts.labels))
-private def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
+private noncomputable def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
+private noncomputable def choice : CC.Stmt := by run_tac cachePart (← `(parts.choice))
+private noncomputable def labels : CC.LStmts := by run_tac cachePart (← `(parts.labels))
+private noncomputable def selected : CC.Stmt := by run_tac cachePart (← `(parts.selected))
 private theorem selected_source : CC.seqOfLabeledStatement (CC.selectSwitch 0 labels) = selected := rfl
 private theorem loop_source : Arm64MemcpyByteGates.byteLoop = .Sloop body .Sbreak := rfl
 private theorem choice_source : choice = .Sswitch (.Etempvar Arm64Program.___kprog_a64_bl_lane CC.tulong) labels := rfl
-private def beforeTemps (le : CC.TempEnv) (value : BitVec 8) : CC.TempEnv :=
+private noncomputable def beforeTemps (le : CC.TempEnv) (value : BitVec 8) : CC.TempEnv :=
   ((le.set Arm64Program.___kprog_a64_bl_lane (.Vlong 0)).set
     Arm64Program.___kprog_a64_bl_value (.Vlong (value.setWidth 64))).set Arm64Program.___kprog_a64_bl_shift (.Vlong 0)
-def temps (le : CC.TempEnv) (value : BitVec 8) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (value : BitVec 8) : CC.TempEnv :=
   (beforeTemps le value).set Arm64Program.___kprog_a64_bl_shift (.Vlong 0)
-def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
+noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
 
 private theorem setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (value : BitVec 8)
     (hvalue : le.get Arm64Program.___a64_stw_value = some (.Vlong (value.setWidth 64))) :
