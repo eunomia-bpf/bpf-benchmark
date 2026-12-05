@@ -281,7 +281,7 @@ private theorem math_prepost (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
     InternalRun world 11 (.State reader mathRest (mathLoopCont k) e (copiedTemps (metadataTemps le)) m)
       (.State reader mathHas (mathLoopCont k) e (prepostTemps (copiedTemps (metadataTemps le))) m) := by
   apply internalRun_of_steps
-  · simp +decide only [mathRest_source,prepost,Arm64Program.s_kprog_arm64_program_memory_read_8,Arm64Program.s_kprog_arm64_program_memory_read_9,Arm64Program.s_kprog_arm64_program_memory_read_10,haux,metadataTemps,copiedTemps,prepostTemps,steps,InternalPath,InternalState,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
+  · simp +decide only [mathRest_source,prepost,Arm64Program.s_kprog_arm64_program_memory_read_11,Arm64Program.s_kprog_arm64_program_memory_read_12,Arm64Program.s_kprog_arm64_program_memory_read_13,haux,metadataTemps,copiedTemps,prepostTemps,steps,InternalPath,InternalState,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
       CC.Cop.semShl,CC.Cop.semShr,CC.Cop.semShift,CC.Cop.classifyShift,
       CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
       CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.Cop.castIntLong,CC.typeof,
@@ -295,7 +295,7 @@ private theorem math_prepost (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
       CC.Integers.Int.and,CC.Integers.MI.and,CC.Integers.Int.or,CC.Integers.MI.or,
       CC.Integers.Int.shru,CC.Integers.MI.shru,CC.Integers.Int.shl,CC.Integers.MI.shl,
       CC.Integers.Int.iwordsize,CC.Integers.MI.iwordsize,CC.Val.ofBool,ite_true,ite_false,CC.PTree.gss,CC.PTree.gso]
-  · simp +decide only [mathRest_source,prepost,Arm64Program.s_kprog_arm64_program_memory_read_8,Arm64Program.s_kprog_arm64_program_memory_read_9,Arm64Program.s_kprog_arm64_program_memory_read_10,haux,metadataTemps,copiedTemps,prepostTemps,steps,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
+  · simp +decide only [mathRest_source,prepost,Arm64Program.s_kprog_arm64_program_memory_read_11,Arm64Program.s_kprog_arm64_program_memory_read_12,Arm64Program.s_kprog_arm64_program_memory_read_13,haux,metadataTemps,copiedTemps,prepostTemps,steps,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
       CC.Cop.semShl,CC.Cop.semShr,CC.Cop.semShift,CC.Cop.classifyShift,
       CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
       CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.Cop.castIntLong,CC.typeof,
@@ -315,7 +315,7 @@ private theorem math_has (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Con
     InternalRun world 7 (.State reader mathHas (mathLoopCont k) e (prepostTemps (copiedTemps (metadataTemps le))) m)
       (.State reader mathTail (mathLoopCont k) e (hasTemps (prepostTemps (copiedTemps (metadataTemps le)))) m) := by
   apply internalRun_of_steps
-  · simp +decide only [mathHas_source,hasIndex,Arm64Program.s_kprog_arm64_program_memory_read_11,metadataTemps,copiedTemps,prepostTemps,hasTemps,steps,InternalPath,InternalState,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
+  · simp +decide only [mathHas_source,hasIndex,Arm64Program.s_kprog_arm64_program_memory_read_14,metadataTemps,copiedTemps,prepostTemps,hasTemps,steps,InternalPath,InternalState,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
       CC.Cop.semShl,CC.Cop.semShr,CC.Cop.semShift,CC.Cop.classifyShift,
       CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
       CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.Cop.castIntLong,CC.typeof,
@@ -329,7 +329,7 @@ private theorem math_has (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Con
       CC.Integers.Int.and,CC.Integers.MI.and,CC.Integers.Int.or,CC.Integers.MI.or,
       CC.Integers.Int.shru,CC.Integers.MI.shru,CC.Integers.Int.shl,CC.Integers.MI.shl,
       CC.Integers.Int.iwordsize,CC.Integers.MI.iwordsize,CC.Val.ofBool,ite_true,ite_false,CC.PTree.gss,CC.PTree.gso]
-  · simp +decide only [mathHas_source,hasIndex,Arm64Program.s_kprog_arm64_program_memory_read_11,metadataTemps,copiedTemps,prepostTemps,hasTemps,steps,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
+  · simp +decide only [mathHas_source,hasIndex,Arm64Program.s_kprog_arm64_program_memory_read_14,metadataTemps,copiedTemps,prepostTemps,hasTemps,steps,CC.doStep,CC.doEvalExpr,CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semAnd,CC.Cop.semOr,
       CC.Cop.semShl,CC.Cop.semShr,CC.Cop.semShift,CC.Cop.classifyShift,
       CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
       CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.Cop.castIntLong,CC.typeof,
