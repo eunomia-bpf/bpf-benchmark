@@ -1,0 +1,86 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "application": "tetragon",
+    "source_commit": "1b5f52a4ea7d8dec0cc84cf7cd6b1133d39abd96",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "verdict": "refused",
+    "B": "/workspaces/kprog-raw/atetframe58/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "B_sha256": "df0257ea289ce58dac7044899d1f75b017a16d7ea37dd97b130a33ab815db9f6",
+    "B_digest": "314978bd54cce9d90517c0db2c604774c9f666ea7414e5b8eb952e09032dfc68",
+    "index_key": "5dfcf92c28eec559bf3af1a071837ad4b5f9ed8b5fab10b8480650cf796cd343",
+    "context_digest": "586469d091a4b6c4e0fe0f832c3a4e4663251c82bedac0a5b5a4c09fcf74a46d",
+    "context": "/workspaces/kprog-raw/atetframe58/JJoagQ.context.json",
+    "log": "/workspaces/kprog-raw/atetframe58/results/atetframe58-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+    "processed": 254294,
+    "first_refusal_instruction": 224287,
+    "first_refusal": "invalid write to stack R10 off=-520 size=8",
+    "instruction": {
+      "opcode": 123,
+      "destination": 10,
+      "source": 2,
+      "offset": -520,
+      "immediate": 0,
+      "width": 8
+    },
+    "generated_source": {
+      "first_instruction": 224159,
+      "file": "/var/tmp/kprog-tmp/atetframe58/packed/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-07f15b09d5a2f49e1b5f665c901c4122d8e09c520cf84008893db4ff46aae1ea-omg258mr/generated/trusted_arm64.bpf.c",
+      "line": 14398,
+      "column": 2,
+      "statement": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    "physical_frame_bytes": 560,
+    "rounded_frame_bytes": 576,
+    "frame_excess_bytes": 48,
+    "deepest_instructions": [
+      38501,
+      38561,
+      38617
+    ],
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "new_loads_this_task": 0
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "application": "tetragon",
+    "source_commit": "1b5f52a4ea7d8dec0cc84cf7cd6b1133d39abd96",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "verdict": "refused",
+    "B": "/workspaces/kprog-raw/atetframe58/ext/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "B_sha256": "87a5056ff96546bdaaa88ebb7995726f6dba6cf9be05e6d1f9e4f42c1dc84d5d",
+    "B_digest": "2b8637b78dc21872e1f841859beaf967249950e3ad65223b5e064e11cffb3534",
+    "index_key": "64e16e1350d7fe4bded00f431a0a848f868921c0990ac8f8ded24b3298fddf4a",
+    "context_digest": "4ff3805a406cdcedd1ab7a31881586c829a04ae2055325f49612f9fb433e6a4a",
+    "context": "/workspaces/kprog-raw/atetframe58/BZEDvA.context.json",
+    "log": "/workspaces/kprog-raw/atetframe58/results/atetframe58-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+    "processed": 82515,
+    "first_refusal_instruction": 228314,
+    "first_refusal": "invalid write to stack R10 off=-536 size=8",
+    "instruction": {
+      "opcode": 123,
+      "destination": 10,
+      "source": 2,
+      "offset": -536,
+      "immediate": 0,
+      "width": 8
+    },
+    "generated_source": {
+      "first_instruction": 228190,
+      "file": "/var/tmp/kprog-tmp/atetframe58/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-d8588275d92c8e0be95fd4766e323aea94f6c79dea2d80aa4efdf6895be1533c-smjb5yv2/generated/trusted_arm64.bpf.c",
+      "line": 14663,
+      "column": 2,
+      "statement": "ARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    "physical_frame_bytes": 568,
+    "rounded_frame_bytes": 576,
+    "frame_excess_bytes": 56,
+    "deepest_instructions": [
+      392127,
+      392185,
+      392239
+    ],
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "new_loads_this_task": 0
+  }
+]

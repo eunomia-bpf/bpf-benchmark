@@ -1,0 +1,45 @@
+{
+  "task": "atetframe58",
+  "source_commit": "1b5f52a4ea7d8dec0cc84cf7cd6b1133d39abd96",
+  "source_commits": [
+    "76ee6d07adb3116967113e41c2b11bae3619752a Preserve release predicate dependencies during arm64 frame lowering",
+    "8c461ae426d974d13188525dd2678249bc9857dd Retain code and outer-return tag spill dependencies",
+    "cab9dfd2c241a95d2b35e35a84dd4a169f07b313 Preserve predicates selecting saved-return tag fallbacks",
+    "982e378f86ca6250fc1855a72fd529b6012221dd Integrate dependency-preserving arm64 spill component storage",
+    "f32c7fb240d31f08e8945aaa83dc2740fbf52c75 Reconstruct initialized constant spills at their reads",
+    "28beab525d13e733c18fd8538ca11e0756febd97 Preserve zero-cell forwarding in integrated arm64 frame lowering",
+    "957c69a97295e2f131fdbab5a82f2f1729453b31 Separate direct simulator register cells by reaching definition",
+    "1b5f52a4ea7d8dec0cc84cf7cd6b1133d39abd96 Retain default-cell declarations in component storage lowering"
+  ],
+  "worktree": "/var/tmp/kprog-worktrees/kprog-atetframe58",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "raw": "/workspaces/kprog-raw/atetframe58",
+  "generated_utc": "2026-12-05T23:37:33.465859+00:00",
+  "scripts": {
+    "generate.sh": "ab89a4222b552c5d284443c2dd4ae0529d02a79a479297469970e60db8fbc927",
+    "capture-clang.py": "4dd3e022949689223576e16d595abe70e3fb6f0fd6416016e2538e563d5c94d8",
+    "prepare.py": "ea4717dd3c46b2edf0961f5eb8454de3844cd0fca989b97fdfab5d21931b8427",
+    "package.py": "63f332d0dcfb56658d871b6898a7f517f9d96d82823567d6de03f2cfb47a8074",
+    "dispatch.py": "723472a9e6da5f52834ca282934120cf2d5365d0767fce8ac1a6f4befb577adf",
+    "load.py": "04fdf0ce9f213ade744f2120555a4a7ef9c65941dad235f621912759f119fb02",
+    "server.py": "3ddbcf282df47510fdb711f2e6de47a1fcb97350fa2aeefea4c676a2efba5b19",
+    "collect.py": "1e17b26b382c9adeae3580863965964e5aaa40aa6ec7768e988450c86f812761",
+    "finish.py": "63a7bbe0c8bbd56e20e46f639fa7353f484619ee806c459e1a450b1c2014d98f",
+    "unit.py": "2fa0a4ca57f36b2c245c791d6795b03bb187018694660edb2d0e9e48d1aa6a9d"
+  },
+  "shaping_sha256": "38ad76a8e7235bf7431d74abed0b3be1c46d7c0d70d72cfb5ca5a957678a4d07",
+  "retained_B": {
+    "JJoagQ": "/workspaces/kprog-raw/atetframe55/JJoagQ.map-ext.bpf.o",
+    "BZEDvA": "/workspaces/kprog-raw/atetframe55/BZEDvA.map-ext.bpf.o"
+  },
+  "continuation_task": "atetframe59",
+  "completion_rc": 0,
+  "new_loads_this_task": 0,
+  "landing": "saved and dropped; neither representative gained acceptance",
+  "drop_log": "saved /workspaces/kprog-raw/worktrees-saved/kprog-atetframe58-20261205T235617Z\nremoved /var/tmp/kprog-worktrees/kprog-atetframe58",
+  "transfer_server": {
+    "pid": 103696,
+    "command": "python3 /workspaces/kprog-raw/atetframe58/server.py",
+    "action": "SIGTERM after command-line match"
+  }
+}
