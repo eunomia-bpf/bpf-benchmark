@@ -20,7 +20,7 @@ private structure Parts where
   bias : CC.Stmt
   index : CC.Stmt
 
-private def parts : Parts := by
+private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
@@ -40,23 +40,23 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_reader_index_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 
-private def outer : CC.Stmt := by run_tac cachePart (← `(parts.outer))
-def caseBreak : CC.Stmt := by run_tac cachePart (← `(parts.caseBreak))
-private def outerBody : CC.Stmt := by run_tac cachePart (← `(parts.outerBody))
-private def inner : CC.Stmt := by run_tac cachePart (← `(parts.inner))
-def postRead : CC.Stmt := by run_tac cachePart (← `(parts.postRead))
-private def innerBody : CC.Stmt := by run_tac cachePart (← `(parts.innerBody))
-private def setup : CC.Stmt := by run_tac cachePart (← `(parts.setup))
-def afterIndex : CC.Stmt := by run_tac cachePart (← `(parts.afterIndex))
-private def bias : CC.Stmt := by run_tac cachePart (← `(parts.bias))
-private def index : CC.Stmt := by run_tac cachePart (← `(parts.index))
+private noncomputable def outer : CC.Stmt := by run_tac cachePart (← `(parts.outer))
+noncomputable def caseBreak : CC.Stmt := by run_tac cachePart (← `(parts.caseBreak))
+private noncomputable def outerBody : CC.Stmt := by run_tac cachePart (← `(parts.outerBody))
+private noncomputable def inner : CC.Stmt := by run_tac cachePart (← `(parts.inner))
+noncomputable def postRead : CC.Stmt := by run_tac cachePart (← `(parts.postRead))
+private noncomputable def innerBody : CC.Stmt := by run_tac cachePart (← `(parts.innerBody))
+private noncomputable def setup : CC.Stmt := by run_tac cachePart (← `(parts.setup))
+noncomputable def afterIndex : CC.Stmt := by run_tac cachePart (← `(parts.afterIndex))
+private noncomputable def bias : CC.Stmt := by run_tac cachePart (← `(parts.bias))
+private noncomputable def index : CC.Stmt := by run_tac cachePart (← `(parts.index))
 
 theorem source : Arm64MemcpyReadDispatch.read = .Ssequence outer caseBreak ∧
     outer = .Sloop outerBody .Sbreak ∧ outerBody = .Ssequence inner postRead ∧
     inner = .Sloop innerBody .Sbreak ∧ innerBody = .Ssequence setup afterIndex ∧
     setup = .Ssequence bias index := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
-def continuation (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 innerBody .Sbreak (.Kseq postRead (.Kloop1 outerBody .Sbreak (.Kseq caseBreak k)))
 
 private noncomputable def entryComposite : CC.Composite :=
@@ -66,9 +66,9 @@ private theorem layout :
     CC.fieldOffset world.genv_cenv Arm64Program._bias entryComposite.co_members = .OK (672,.Full) := by
   constructor <;> decide +kernel
 
-private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'95 (.Vlong 96)
+private noncomputable def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'95 (.Vlong 96)
 
-def temps (le : CC.TempEnv) (raw off : BitVec 64) : CC.TempEnv :=
+noncomputable def temps (le : CC.TempEnv) (raw off : BitVec 64) : CC.TempEnv :=
   (biasTemps le).set Arm64Program.___a64_str_index (.Vlong ((96#64)+(raw+off)))
 
 private theorem bias_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry : CC.Block)
