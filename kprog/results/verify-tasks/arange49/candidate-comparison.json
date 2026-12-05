@@ -1,0 +1,144 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000003_665543",
+      "app": "tetragon",
+      "post": "post-3JT6pR",
+      "entry": "generic_kprobe_process_event",
+      "status": "generated",
+      "seconds": 421.3,
+      "source_commit": "733559f34518c49c51e6203124b31528fae39e2d",
+      "source_diff": "",
+      "source_content": "55e63e42f9a5da43e0a6f559c3a2e328abe098ca00136b7a051d8b473fc28af4",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "733559f34518c49c51e6203124b31528fae39e2d",
+          "source_diff": "",
+          "source_content": "55e63e42f9a5da43e0a6f559c3a2e328abe098ca00136b7a051d8b473fc28af4",
+          "source_commit_end": "733559f34518c49c51e6203124b31528fae39e2d",
+          "source_diff_end": "",
+          "source_content_end": "55e63e42f9a5da43e0a6f559c3a2e328abe098ca00136b7a051d8b473fc28af4",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "733559f34518c49c51e6203124b31528fae39e2d",
+      "source_diff_end": "",
+      "source_content_end": "55e63e42f9a5da43e0a6f559c3a2e328abe098ca00136b7a051d8b473fc28af4",
+      "attempt": 1
+    },
+    "comparison": {
+      "exit": 0,
+      "output": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "old": "/workspaces/kprog-raw/arange47/diagnostic-gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "new": "/workspaces/kprog-raw/arange49/cursor-gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o"
+    },
+    "sections": [
+      {
+        "section": ".text",
+        "instructions": 64,
+        "frame": 32,
+        "outside_positions": []
+      },
+      {
+        "section": "kprobe/trusted",
+        "instructions": 221737,
+        "frame": 616,
+        "outside_positions": [
+          -616,
+          -608,
+          -600,
+          -592,
+          -584,
+          -576,
+          -568,
+          -560,
+          -552,
+          -544,
+          -536,
+          -528,
+          -520
+        ]
+      }
+    ],
+    "rounded_chain": 672,
+    "status": "frame-exceeds-bound-no-load"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000003_665543",
+      "app": "tetragon",
+      "post": "post-7d0EC6",
+      "entry": "generic_kprobe_process_event",
+      "status": "generated",
+      "seconds": 420.1,
+      "source_commit": "733559f34518c49c51e6203124b31528fae39e2d",
+      "source_diff": "",
+      "source_content": "31870e8b7e8ee0ab9a56325b7db6b4920b9f8f80722a1bbfdc0dd7ce8f61ae23",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "733559f34518c49c51e6203124b31528fae39e2d",
+          "source_diff": "",
+          "source_content": "31870e8b7e8ee0ab9a56325b7db6b4920b9f8f80722a1bbfdc0dd7ce8f61ae23",
+          "source_commit_end": "733559f34518c49c51e6203124b31528fae39e2d",
+          "source_diff_end": "",
+          "source_content_end": "31870e8b7e8ee0ab9a56325b7db6b4920b9f8f80722a1bbfdc0dd7ce8f61ae23",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "733559f34518c49c51e6203124b31528fae39e2d",
+      "source_diff_end": "",
+      "source_content_end": "31870e8b7e8ee0ab9a56325b7db6b4920b9f8f80722a1bbfdc0dd7ce8f61ae23",
+      "attempt": 1
+    },
+    "comparison": {
+      "exit": 0,
+      "output": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "old": "/workspaces/kprog-raw/arange47/diagnostic-gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "new": "/workspaces/kprog-raw/arange49/cursor-gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o"
+    },
+    "sections": [
+      {
+        "section": ".text",
+        "instructions": 64,
+        "frame": 32,
+        "outside_positions": []
+      },
+      {
+        "section": "kprobe/trusted",
+        "instructions": 221737,
+        "frame": 616,
+        "outside_positions": [
+          -616,
+          -608,
+          -600,
+          -592,
+          -584,
+          -576,
+          -568,
+          -560,
+          -552,
+          -544,
+          -536,
+          -528,
+          -520
+        ]
+      }
+    ],
+    "rounded_chain": 672,
+    "status": "frame-exceeds-bound-no-load"
+  }
+]
