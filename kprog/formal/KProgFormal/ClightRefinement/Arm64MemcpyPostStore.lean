@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyReadCaller
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyPostStore
 
 open Arm64ProgramEntryAllocation (world)
@@ -34,7 +36,7 @@ private def read : CC.Stmt := by run_tac cachePart (← `(parts.read))
 private def guard : CC.Stmt := by run_tac cachePart (← `(parts.guard))
 theorem source : Arm64MemcpyStoreIndex.post = .Ssequence root rest ∧ rest = .Ssequence read guard := ⟨rfl,rfl⟩
 def temps (le : CC.TempEnv) (sp : CC.Block) : CC.TempEnv :=
-  (le.set Arm64Program._t'105 (.Vptr sp 0)).set Arm64Program._t'106 (.Vlong (-32#64))
+  (le.set Arm64Program._t'107 (.Vptr sp 0)).set Arm64Program._t'108 (.Vlong (-32#64))
 private noncomputable def entryComposite : CC.Composite :=
   (world.genv_cenv.get Arm64Program._kprog_arm64_entry).get (by decide +kernel)
 private theorem layout :
@@ -45,7 +47,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (pointer : CC.Mem.load CC.Mptr m entry 40 = some (.Vptr sp 0)) :
     CC.doStep world (.State handler root k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'105 (.Vptr sp 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'107 (.Vptr sp 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.typeconv,CC.removeAttributes,CC.tattr,CC.doDerefLoc,CC.accessMode,
     CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -54,13 +56,13 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 40 = some (.Vptr sp 0) from pointer]
 private theorem read_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (sp : CC.Block)
     (observed : CC.Mem.load .Mint64 m sp 0 = some (.Vlong (-32#64))) :
-    CC.doStep world (.State handler read k e (le.set Arm64Program._t'105 (.Vptr sp 0)) m) =
+    CC.doStep world (.State handler read k e (le.set Arm64Program._t'107 (.Vptr sp 0)) m) =
       some (CC.E0,.State handler .Sskip k e (temps le sp) m) := by
   simp only [read,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,CC.PTree.gss,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tlong,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned,temps]
   change (match CC.Mem.load .Mint64 m sp 0 with
     | some value => some (CC.E0,CC.State.State handler .Sskip k e
-        ((le.set Arm64Program._t'105 (CC.Val.Vptr sp 0)).set Arm64Program._t'106 value) m)
+        ((le.set Arm64Program._t'107 (CC.Val.Vptr sp 0)).set Arm64Program._t'108 value) m)
     | none => none) = _
   rw [observed]
 private theorem above_sp : ∀ i : Fin 16,
@@ -123,7 +125,7 @@ theorem after_write (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   exact (leaveStore.trans (execute e le m (Arm64MemcpyReadCaller.continuation k) entry sp i hentry hoff pointer observed)).trans wrappers
 
 theorem kept (le : CC.TempEnv) (sp : CC.Block) (id : CC.Ident)
-    (readOther : Arm64Program._t'106 ≠ id) (pointerOther : Arm64Program._t'105 ≠ id) :
+    (readOther : Arm64Program._t'108 ≠ id) (pointerOther : Arm64Program._t'107 ≠ id) :
     (temps le sp).get id = le.get id := by
   simp only [temps,CC.PTree.gso _ _ _ _ readOther,CC.PTree.gso _ _ _ _ pointerOther]
 
