@@ -1,0 +1,7 @@
+# Next step
+
+The named landing step is complete. Production commit 5393b3f0ca87a4eaea4f085f4f156caa49e936e1 is on master and pushed. Tracee's named cohort moves from 0/3 to 2/3 accepted. All three new candidate verdicts were indexed by agenerr40 and collected here. The lost agenerr40 worktree was restored through a fresh agenerr41 worktree; wt.sh land removed that restored worktree.
+
+Continue only post-xKDiTz, which has an indexed processing-limit refusal at B28382 after 16,777,217 instructions. Start from `/workspaces/kprog-raw/agenerr40/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/{trusted_arm64.bpf.o,gen.json}`, its context `/workspaces/kprog-raw/agenerr40/contexts/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.json`, and `/workspaces/kprog-raw/agenerr40/results/agenerr40-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz`. Use the arm64 rotating diagnostic in `kprog/results/verify-tasks/agenerr21/{diagnose.py,analyze.py}` once for this B, beside the indexed verdict, to measure its high-visit instruction. The source starting points are `kprog/verifier_range_shaping.h:ARM64_SIM_L_TAG_SET` and `kprog/arm64/arm64_sim_local_bpf.h:ARM64_SIM_L_STACK_WRITE_OWNED`. Base new source work on current master in a fresh task worktree.
+
+post-BYpc61 and post-JKA8lH retain acceptance. There are no new background jobs or pending loads in this session. No infrastructure blocker remains; post-xKDiTz's processing limit is the remaining compiler-verification problem.
