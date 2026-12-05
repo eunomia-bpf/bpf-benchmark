@@ -1,0 +1,77 @@
+{
+  "task": "xlsframe42",
+  "request": "post-LSEu4v",
+  "application": "tracee",
+  "generation_kind": "retained MIR experiment",
+  "mir_source_commit": "319e44c1fe761d51f2c91a1fc41f5b74979a23fc",
+  "baseline_object": "/workspaces/kprog-raw/xlsframe41/packed-tags/LSEu4v.map-ext.bpf.o",
+  "operation": "Preserve register6 full word; carry a low8 shadow from all four reaching definitions to masked use bb30107; preserve all24 component1382 stores and eight later full-word uses.",
+  "scripts": {
+    "analyze-verdict.py": "106f13720b6a49135844236301798f8d85c32312b5b0747dd3ec3d1cad6647dd",
+    "trace-new.py": "76c99c84274244ab59c420f7e5a650e0a14d0b7c56154ac6376f19e7132381b8",
+    "byte-tags.py": "42022a6ea141e9e2241df318c5d35c3ef678c50a3cff983e718901801f2864be",
+    "prepare.py": "ede31c839102f5198db1c20d1f5580a7580aa4c96c055f4a63d0d5ba649c7d59",
+    "load.py": "831cba70a155fb129568825e2830804747d0031dd4a25973707fb466242889c1",
+    "provenance.py": "f8cd6ebefff8691dedf8984bc5eb1943d14acfa809f8ad2703aefa38e259aaf6",
+    "frames.py": "3e0b9017bd3a61b201067ae3533a09826d0b9cb4537c3028edd50330adf79986",
+    "map.py": "fa0979c0a103d7ebb42c6290a874fb7c563fa31485e80d0acd171b93313775de",
+    "check-shadow.py": "8c0c7dc3271b6b36e1d8264a7fd6c1c4459c229086791909845b0229df67f4e2",
+    "trace-next.py": "70c364256bebf2e8802d9f0b592f0e3787b135df6dda5f9459dfacab878edf74",
+    "packed-tags.py": "222c71265f66d259852db81ab18a5b136ee64bbdb908f0d3c2558b4be4d4b91d"
+  },
+  "task_source_commit": "41843c5d058dc76321c589ccc8f2f930c9e5afc6",
+  "frames": {
+    "object": "/workspaces/kprog-raw/xlsframe42/packed-tags/LSEu4v.map-ext.bpf.o",
+    "frames": {
+      ".text": {
+        "bytes": 16,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 464,
+        "rounded": 480
+      }
+    },
+    "rounded_chain": 512
+  },
+  "shadow": {
+    "shadow_slot": 2368,
+    "definitions": [
+      30094,
+      30096,
+      30097,
+      30103
+    ],
+    "use_block": 30107,
+    "uses": 1,
+    "temporary": 1,
+    "temporary_overwritten_in_successor": 216088,
+    "component_byte": 2194
+  },
+  "scope_counts_before": {
+    "tracee": {
+      "accepted": 0,
+      "refused": 1
+    }
+  },
+  "new_verdict": {
+    "request": "post-LSEu4v",
+    "verdict": "refused",
+    "processed": 9423,
+    "first_refusal_instruction": 139049,
+    "log": "/workspaces/kprog-raw/xlsframe42/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "claim_exit": 1,
+    "index_add_exit": 0,
+    "verify_commit": "41843c5d058dc76321c589ccc8f2f930c9e5afc6",
+    "candidate_kind": "retained MIR experiment"
+  },
+  "production_changes": 0,
+  "landings": 0,
+  "scope_counts_after": {
+    "tracee": {
+      "accepted": 0,
+      "refused": 1
+    }
+  }
+}

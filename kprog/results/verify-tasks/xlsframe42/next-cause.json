@@ -1,0 +1,50 @@
+{
+  "mask_block": 30109,
+  "refusal_block": 30110,
+  "register": 4,
+  "parents": [
+    30107,
+    30108
+  ],
+  "backward_blocks": 16,
+  "reaching_definitions": [
+    {
+      "block": 30094,
+      "instruction": "$w4 = LDW32 %stack.1776, 0",
+      "successors": [
+        30095,
+        30098
+      ]
+    }
+  ],
+  "entry_without_definition": [],
+  "next_step": "Preserve register4 full word; carry its low8 shadow from all reaching definitions into masked use bb30109, whose tag4 branch combines arena pointer and payload1295, then recolor, compile, compare with xlsframe42 B and claim/load only a different B once.",
+  "component1776": {
+    "slot": 1274,
+    "component": 5206144,
+    "scalar": true,
+    "width": 4,
+    "storage": 1776,
+    "stores": 71,
+    "reads": 32,
+    "first": 74625,
+    "last": 1656217,
+    "evidence": [
+      {
+        "block": 9103,
+        "line": 74625,
+        "slot": 1274,
+        "instruction": "STW32 killed $w7, %stack.1274, 0"
+      },
+      {
+        "block": 12403,
+        "line": 101609,
+        "slot": 1274,
+        "instruction": "STW32 killed $w8, %stack.1274, 0"
+      }
+    ]
+  },
+  "existing_component_byte": 2307,
+  "payload_slot": 1295,
+  "comparison_baseline_task": "xlsframe42"
+}

@@ -1,0 +1,166 @@
+{
+  "instruction": 139049,
+  "mapping": [
+    {
+      "block": 30110,
+      "start_instruction": 139045,
+      "size_instructions": 6
+    }
+  ],
+  "instruction_fields": {
+    "139037": [
+      24,
+      1,
+      0,
+      2848
+    ],
+    "139038": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "139039": [
+      7,
+      1,
+      0,
+      264
+    ],
+    "139040": [
+      121,
+      162,
+      -344,
+      0
+    ],
+    "139041": [
+      15,
+      33,
+      0,
+      0
+    ],
+    "139042": [
+      123,
+      26,
+      -344,
+      0
+    ],
+    "139043": [
+      84,
+      4,
+      0,
+      255
+    ],
+    "139044": [
+      86,
+      4,
+      6,
+      4
+    ],
+    "139045": [
+      24,
+      1,
+      0,
+      2848
+    ],
+    "139046": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "139047": [
+      7,
+      1,
+      0,
+      264
+    ],
+    "139048": [
+      121,
+      162,
+      -384,
+      0
+    ],
+    "139049": [
+      15,
+      33,
+      0,
+      0
+    ]
+  },
+  "mir_blocks": {
+    "30107": [
+      "  bb.30107 (%ir-block.60796):",
+      "    successors: %bb.30108(0x40000000), %bb.30109(0x40000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    DBG_LABEL !2335, debug-location !55262",
+      "    DBG_LABEL !2336, debug-location !55263",
+      "    $r1 = LDD %stack.2309, 0",
+      "    $r1 = SRL_ri $r1, 32",
+      "    $w1 = AND_ri_32 $w1, 255",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !55264",
+      "    JNE_ri_32 killed $w1, 4, %bb.30109, debug-location !55264",
+      "    JMP %bb.30108, debug-location !55264",
+      ""
+    ],
+    "30108": [
+      "  bb.30108 (%ir-block.60799):",
+      "    successors: %bb.30109(0x80000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !55264",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !55264",
+      "    $r2 = LDD %stack.1273, 0, debug-location !55264",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !55265, debug-location !55264",
+      "    STD killed $r1, %stack.1273, 0",
+      ""
+    ],
+    "30109": [
+      "  bb.30109 (%ir-block.60801):",
+      "    successors: %bb.30110(0x40000000), %bb.30111(0x40000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    $w4 = AND_ri_32 killed $w4, 255, debug-location !55203",
+      "    JNE_ri_32 killed $w4, 4, %bb.30111, debug-location !55264",
+      "    JMP %bb.30110, debug-location !55264",
+      ""
+    ],
+    "30110": [
+      "  bb.30110 (%ir-block.60804):",
+      "    successors: %bb.30111(0x80000000)",
+      "    liveins: $r8, $w6",
+      "",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !55264",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !55264",
+      "    $r2 = LDD %stack.1295, 0, debug-location !55264",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !55266, debug-location !55264",
+      "    STD killed $r1, %stack.1295, 0",
+      ""
+    ],
+    "30111": [
+      "  bb.30111 (%ir-block.60807):",
+      "    successors: %bb.30112(0x40000000), %bb.30204(0x40000000)",
+      "    liveins: $r8, $w6",
+      "",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !55264",
+      "    $r1 = LDD %stack.1273, 0, debug-location !55264",
+      "    $r2 = MOV_ri 4096, debug-location !55264",
+      "    $r3 = LDD %stack.1295, 0, debug-location !55264",
+      "    JAL 114, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !55264",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !55264",
+      "    STD $r0, %stack.1261, 0, debug-location !55264",
+      "    $w6 = AND_ri_32 killed $w6, 255, debug-location !55264",
+      "    JNE_ri_32 $w6, 4, %bb.30204, debug-location !55264",
+      "    JMP %bb.30112, debug-location !55264",
+      ""
+    ]
+  },
+  "log_excerpts": [
+    "139043: (54) w4 &= 255                ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "139044: (56) if w4 != 0x4 goto pc+6   ; R4=4",
+    "139045: (18) r1 = 0xffff8c62c6ba6c50          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=2848)",
+    "139047: (07) r1 += 264                ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=3112)",
+    "139048: (79) r2 = *(u64 *)(r10 -384)          ; R2=scalar(id=453,umin=1) R10=fp0 fp-384=scalar(id=453,umin=1)",
+    "139049: (0f) r1 += r2"
+  ]
+}
