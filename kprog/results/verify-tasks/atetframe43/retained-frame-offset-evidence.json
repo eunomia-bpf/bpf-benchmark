@@ -1,0 +1,32 @@
+[
+  {
+    "line": 11978,
+    "excerpt": [
+      "528272: (c5) if r7 s< 0xfffffef1 goto pc+1    ; R7=-112",
+      "528273: (05) goto pc+1",
+      "528275: (18) r1 = 0xffff0000c1e80130          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=11456)",
+      "528277: (7b) *(u64 *)(r1 +3976) = r8          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=11456) R8=176",
+      "528278: (18) r1 = 0xffff0000c1fdaf30          ; R1=map_value(map=kprog_unspec,ks=4,vs=8)"
+    ]
+  },
+  {
+    "line": 17103,
+    "excerpt": [
+      "548024: (7b) *(u64 *)(r10 -152) = r3          ; R3=0xbb0b R10=fp0 fp-152=0xbb0b",
+      "548025: (56) if w2 != 0x0 goto pc-1155        ; R1=0 R2=0",
+      "548026: (18) r8 = 0xffff0000c1e80130          ; R8=map_value(map=.bss.kprog_stac,ks=4,vs=11456)",
+      "548028: (79) r8 = *(u64 *)(r8 +3976)          ; R8=scalar()",
+      "548029: (16) if w1 == 0x0 goto pc-12133       ; R1=0"
+    ]
+  },
+  {
+    "line": 17108,
+    "excerpt": [
+      "535897: (15) if r0 == 0x0 goto pc+7190        ; R0=map_value(map=retprobe_map,ks=16,vs=24)",
+      "535898: (18) r6 = 0xffff0000c1e82cd0          ; R6=map_value(map=.bss.kprog_stac,ks=4,vs=11456,off=11168)",
+      "535900: (18) r2 = 0xffff0000c1e82cd0          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=11456,off=11168)",
+      "535902: (0f) r2 += r8",
+      "math between map_value pointer and register with unbounded min value is not allowed"
+    ]
+  }
+]

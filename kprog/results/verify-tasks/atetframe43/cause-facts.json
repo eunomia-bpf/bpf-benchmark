@@ -1,0 +1,103 @@
+{
+  "request": "post-JJoagQ",
+  "retained_source_commit": "1d6e1491c4456a62dfbffff57cb8e38b39b54992",
+  "retained_instruction": 535902,
+  "retained_status": "refused",
+  "retained_processed": 17102,
+  "retained_reason": "math between map_value pointer and register with unbounded min value is not allowed",
+  "scalar_component": {
+    "slot": 478,
+    "component": 195930,
+    "scalar": true,
+    "context_tag": false,
+    "width": 8,
+    "storage": 1135,
+    "stores": 1,
+    "reads": 2,
+    "first": 80308,
+    "last": 96448,
+    "evidence": [
+      {
+        "block": 3177,
+        "line": 80308,
+        "slot": 478,
+        "instruction": "STD killed $r8, %stack.478, 0"
+      }
+    ]
+  },
+  "offload_offset": 3976,
+  "definition": {
+    "block": 3151,
+    "expression": "R8 = R7 + 288",
+    "R7": -112,
+    "R8": 176
+  },
+  "R7_definitions": [
+    {
+      "line": 1070,
+      "instruction": "$r7 = MOV_ri -112"
+    },
+    {
+      "line": 1184,
+      "instruction": "$r1 = MOV_ri -112"
+    },
+    {
+      "line": 1185,
+      "instruction": "STD killed $r1, %stack.528, 0"
+    },
+    {
+      "line": 1203,
+      "instruction": "$r1 = MOV_ri -112"
+    },
+    {
+      "line": 1204,
+      "instruction": "STD killed $r1, %stack.528, 0"
+    }
+  ],
+  "bounds": [
+    {
+      "line": 80141,
+      "instruction": "JSLT_ri $r7, -287, %bb.3550, debug-location !383901"
+    },
+    {
+      "line": 80161,
+      "instruction": "JSLT_ri $r7, -285, %bb.3483, debug-location !383905"
+    },
+    {
+      "line": 80181,
+      "instruction": "JSLT_ri $r7, -283, %bb.3483, debug-location !383905"
+    },
+    {
+      "line": 80201,
+      "instruction": "JSLT_ri $r7, -281, %bb.3483, debug-location !383905"
+    },
+    {
+      "line": 80221,
+      "instruction": "JSLT_ri $r7, -279, %bb.3483, debug-location !383905"
+    },
+    {
+      "line": 80241,
+      "instruction": "JSLT_ri $r7, -277, %bb.3482, debug-location !383905"
+    },
+    {
+      "line": 80261,
+      "instruction": "JSLT_ri $r7, -275, %bb.3482, debug-location !383905"
+    },
+    {
+      "line": 80281,
+      "instruction": "JSLT_ri $r7, -273, %bb.3482, debug-location !383905"
+    },
+    {
+      "line": 80301,
+      "instruction": "JSLT_ri $r7, -271, %bb.3482, debug-location !383905"
+    }
+  ],
+  "native_call": {
+    "address": "0x3ec4",
+    "relocation": "bpf_map_delete_elem",
+    "key_address_instruction": "0x3ebc: mov x1, sp",
+    "key_size": 16
+  },
+  "semantic_conclusion": "The native key has a fixed frame address. Its translated offset is 176 within the 288-byte backing frame. Mapping scalar spill component 1135 into ordinary map memory loses the offset interval at its reload; this refusal records a lowering interval loss.",
+  "diagnostic_change": "Retain full-width component 1135 in the typed stack frame while mapping the other scalar components; no source checks or runtime checks added."
+}

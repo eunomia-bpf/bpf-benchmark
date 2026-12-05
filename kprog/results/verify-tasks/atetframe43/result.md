@@ -1,0 +1,10 @@
+Measured cause recorded: the retained post-JJoagQ B stores R8=176 at B528277, reloads it unconstrained at B548028, then refuses the pointer addition at B535902 (17,102 processed). P 0x3ec4 calls bpf_map_delete_elem with a fixed sp key, translated to bytes 176..191 within its 288-byte frame.
+
+Candidate commit: 5b78aef7fa — Preserve scalar tag identity during arm64 frame investigation (109 inserted production/opening lines; unlanded). Worktree saved and removed at /workspaces/kprog-raw/worktrees-saved/kprog-atetframe43-20261205T212447Z.
+Tetragon assigned cohort: 0/16 accepted before -> 0/16 recorded after; post-JJoagQ 0/1 -> 0/1 recorded. No other applications processed. No new verdict is claimed in this receipt.
+
+Fresh generation completed. Generalized pointer-operand dependencies retain the interval-bearing spills: frame 464 B, rounded call chain 480 B, 558731 instructions. bsame: different from retained B. vindex exit 1 reserved key 232a298693104fb916ad7d85d45f33e8c92486703dc0fbccdfc1efa1ffb664ef; one stock-checker load was submitted to spark1 through spark-relay/req/atetframe43-1.sh. No timing run.
+
+Background work: Spark relay request atetframe43-1.sh awaits dispatch/result; the worker PID will appear in spark-relay/res/atetframe43-1.out. HTTP server PID 252564 on port 19443 remains to receive /workspaces/kprog-raw/atetframe43/atetframe43-001-result.tar.gz. Expected completion about 21:30 UTC on 2026-12-05. Generation PIDs 240824 and 252434 have completed. No external blocker.
+
+Exact next step: when that archive exists, run python3 /workspaces/kprog-raw/atetframe43/collect.py < /dev/null; it adds the first verdict under the existing claim and writes load-results.json and vlog.txt. Stop server PID 252564 after upload. Record the first refusal instruction and processed count. If accepted, restore candidate 5b78aef7fa in a fresh task worktree, integrate selected external lifetime/provenance/mapping stages into arm64 frame_allocation, compare integrated B with the loaded B before landing. Otherwise continue from the indexed first refusal. Retain all earlier verdicts.
