@@ -420,6 +420,11 @@ theorem inputs (le : CC.TempEnv) (high : Bool) (tags : CC.Block) :
   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;>
     simp +decide only [temps,rmwTemps,preparedTemps,mathTemps,noCopyTemps,CC.PTree.gso]
 
+/-- The store temporaries preserve the address read by the exported tail. -/
+theorem address_input (le : CC.TempEnv) (high : Bool) (tags : CC.Block) :
+    (temps le high tags).get Arm64Program.___a64_mt_at = le.get Arm64Program.___a64_mt_at := by
+  simp +decide only [temps,rmwTemps,preparedTemps,mathTemps,noCopyTemps,CC.PTree.gso]
+
 /-- Execute the complete actual s105 body at each of its two selected byte
 positions. Both builtin operations and the real store equation stay explicit. -/
 theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
