@@ -1,0 +1,13 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean
+index 3c7112280c..8570b55c28 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean
+@@ -180,7 +180,7 @@ private theorem returned_width (le : CC.TempEnv) (base : BitVec 64) :
+ private theorem preindex_width (le : CC.TempEnv) :
+     (Arm64CiliumCallerSPPreindex.resultEnv le).get ___a64_l_width = le.get ___a64_l_width := by
+   unfold Arm64CiliumCallerSPPreindex.resultEnv
+-  rw [CC.PTree.gso _t'14188 ___a64_l_width _ _ (by decide +kernel),
++  rw [CC.PTree.gso _t'14577 ___a64_l_width _ _ (by decide +kernel),
+     CC.PTree.gso ___a64_l_pp ___a64_l_width _ _ (by decide +kernel),
+     CC.PTree.gso _t'137 ___a64_l_width _ _ (by decide +kernel)]
+ 
