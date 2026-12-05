@@ -1,0 +1,4 @@
+Align FMOV numeric refinement with exported source statement
+
+Use the current direction-zero case node in the source identity and internal-step proof. Arm64FmovNumeric and Arm64FmovStoreEntry pass lake build.
+Follows kprog/docs/design.md:238, refinement transfers verifier safety to the executed native code. Runtime source is unchanged.
