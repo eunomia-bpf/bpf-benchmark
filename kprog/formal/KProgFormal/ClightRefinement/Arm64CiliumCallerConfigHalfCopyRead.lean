@@ -25,8 +25,8 @@ private noncomputable def readStmt : CC.Stmt := by run_tac cache (← `(parts.re
 private noncomputable def extendStmt : CC.Stmt := by run_tac cache (← `(parts.extend))
 
 theorem source : Arm64CiliumCallerConfigHalfCopy.tail = .Ssequence readStmt extendStmt ∧
-    readStmt = .Sset _t'13258 (.Evar ___kprog_c_load_value__89 CC.tushort) ∧
-    extendStmt = .Sset ___kprog_a64_lb_value__20 (.Ecast (.Etempvar _t'13258 CC.tushort) CC.tulong) := ⟨rfl,rfl,rfl⟩
+    readStmt = .Sset _t'13672 (.Evar ___kprog_c_load_value__84 CC.tushort) ∧
+    extendStmt = .Sset ___kprog_a64_lb_value__19 (.Ecast (.Etempvar _t'13672 CC.tushort) CC.tulong) := ⟨rfl,rfl,rfl⟩
 
 /-- The unsigned halfword decoded from the two original packet bytes. -/
 def word (lo hi : CC.Byte) : CC.Integers.Int :=
@@ -36,21 +36,21 @@ theorem decode_bytes (lo hi : CC.Byte) :
     CC.decodeVal .Mint16unsigned [.Byte lo,.Byte hi] = .Vint (word lo hi) := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) (lo hi : CC.Byte) : CC.TempEnv :=
-  (le.set _t'13258 (.Vint (word lo hi))).set ___kprog_a64_lb_value__20 (.Vlong (widened lo hi))
+  (le.set _t'13672 (.Vint (word lo hi))).set ___kprog_a64_lb_value__19 (.Vlong (widened lo hi))
 
 private theorem read_value {before : CC.Mem} {src dst : CC.Block}
     (effect : Arm64CiliumCallerConfigHalfCopy.Stores before src dst) (lo hi : CC.Byte)
     (low : effect.lo = .Byte lo) (high : effect.hi = .Byte hi) (e : CC.Env)
-    (binding : e.get ___kprog_c_load_value__89 = some (dst,CC.tushort)) (le : CC.TempEnv) :
-    CC.doEvalExpr world e le effect.after (.Evar ___kprog_c_load_value__89 CC.tushort) =
+    (binding : e.get ___kprog_c_load_value__84 = some (dst,CC.tushort)) (le : CC.TempEnv) :
+    CC.doEvalExpr world e le effect.after (.Evar ___kprog_c_load_value__84 CC.tushort) =
       some (.Vint (word lo hi)) := by
   simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
   have actual := Arm64CiliumCallerConfigHalfCopy.readback effect
   rw [low,high,decode_bytes] at actual
   exact actual
 private theorem extend_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (lo hi : CC.Byte)
-    (read : le.get _t'13258 = some (.Vint (word lo hi))) :
-    CC.doEvalExpr world e le memory (.Ecast (.Etempvar _t'13258 CC.tushort) CC.tulong) =
+    (read : le.get _t'13672 = some (.Vint (word lo hi))) :
+    CC.doEvalExpr world e le memory (.Ecast (.Etempvar _t'13672 CC.tushort) CC.tulong) =
       some (.Vlong (widened lo hi)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -60,7 +60,7 @@ that the original two-byte memcpy produced. -/
 theorem execute {before : CC.Mem} {src dst : CC.Block}
     (effect : Arm64CiliumCallerConfigHalfCopy.Stores before src dst) (lo hi : CC.Byte)
     (low : effect.lo = .Byte lo) (high : effect.hi = .Byte hi) (e : CC.Env)
-    (binding : e.get ___kprog_c_load_value__89 = some (dst,CC.tushort))
+    (binding : e.get ___kprog_c_load_value__84 = some (dst,CC.tushort))
     (le : CC.TempEnv) (k : CC.Cont) :
     InternalRun world 4 (.State procedure Arm64CiliumCallerConfigHalfCopy.tail k e le effect.after)
       (.State procedure .Sskip k e (resultEnv le lo hi) effect.after) := by
@@ -68,11 +68,11 @@ theorem execute {before : CC.Mem} {src dst : CC.Block}
   all_goals
     simp only [source.1,source.2.1,source.2.2,steps,InternalPath,InternalState,CC.doStep,
       read_value world effect lo hi low high e binding,
-      extend_value world e (le.set _t'13258 (.Vint (word lo hi))) effect.after lo hi (CC.PTree.gss _ _ _),
+      extend_value world e (le.set _t'13672 (.Vint (word lo hi))) effect.after lo hi (CC.PTree.gss _ _ _),
       resultEnv,CC.PTree.gss,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem value (le : CC.TempEnv) (lo hi : CC.Byte) :
-    (resultEnv le lo hi).get ___kprog_a64_lb_value__20 = some (.Vlong (widened lo hi)) := CC.PTree.gss _ _ _
+    (resultEnv le lo hi).get ___kprog_a64_lb_value__19 = some (.Vlong (widened lo hi)) := CC.PTree.gss _ _ _
 
 
 /-- The complete exported halfword branch copies the two packet bytes at
@@ -82,8 +82,8 @@ theorem packet_read {before : CC.Mem} {src dst : CC.Block}
     (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (lo hi : CC.Byte)
     (read : CC.Mem.loadbytes before src 12 2 = some [.Byte lo,.Byte hi])
     (right : CC.Mem.validAccess before .Mint16unsigned dst 0 .Writable = true)
-    (binding : e.get ___kprog_c_load_value__89 = some (dst,CC.tushort))
-    (pointer : le.get ___kprog_a64_lb_addr__20 = some (.Vptr src 0))
+    (binding : e.get ___kprog_c_load_value__84 = some (dst,CC.tushort))
+    (pointer : le.get ___kprog_a64_lb_addr__19 = some (.Vptr src 0))
     (offset : le.get ___a64_memory_off__6 = some (.Vlong 12)) :
     ∃ effect : Arm64CiliumCallerConfigHalfCopy.Stores before src dst,
       effect.lo = .Byte lo ∧ effect.hi = .Byte hi ∧
