@@ -1,15 +1,13 @@
-# Result and exact continuation
+# Result and exact next step
 
-Acceptance remains 0/1 for x86 Tracee post-3EJcuD. The typed-spill and rounded-frame candidates are unlanded; the indexed B at ecfd38c48c is refused at B127453 / P0x46a6 for a map-value interval.
+Named x86 Tracee cohort: post-3EJcuD accepted 0/1 before and 0/1 after. Production changes landed: zero. Final candidate generation succeeded; executable B is identical to the indexed refusal at ecfd38c48c, so no additional load was performed.
 
-Final candidate: 558638fe486c4352f60c8c02947267ac18a968a4, worktree /var/tmp/kprog-worktrees/kprog-cptracee14. Its restored predecessor is f3bc92ad05; context/frame change is ecfd38c48cb2794400cc28af6f49dc295684880a.
+Saved worktree: /workspaces/kprog-raw/worktrees-saved/kprog-cptracee14-20261205T194549Z. Candidate commits remain f3bc92ad05, ecfd38c48c, and 558638fe48. Restore these in a fresh task worktree for the next interval problem.
 
-Generation PID 144902; started at 2026-12-05T19:32:56Z. Expected completion approximately 2026-12-05T19:38Z. This is an estimate, not a deadline. It writes /workspaces/kprog-raw/cptracee14/generate-active.{log,exit,end}, gen-active/, and bsame-active.txt. The generation process alone has the 6 GB limit; no guest has that limit.
+The context reload and rounded frame work reached the stock checker: entry/helper frames 456+16 B, rounded 480+32=512 B. The next refusal remains B127453 / P0x46a6, a byte store to bufs with checker index 16385 and possible offset 32768 in a 32768-byte value. The source path instead masks R8D to 4095 at P0x412b, preserves it along P0x413a -> P0x4673, tests it for zero, and uses count minus one at P0x468e. Its source byte-copy index is <=4093. The place where lowering loses that interval is the remaining blocker.
 
-Next step:
-1. Read generate-active.exit and bsame-active.txt. No job should be restarted while PID 144902 is live. The worktree reaper TTL is three hours from creation; finish saving or landing before that boundary.
-2. If same, retain the indexed ecfd38c48c refusal with zero loads. If different, run bash /workspaces/kprog-raw/cptracee14/load-active.sh from this worktree; it compares first, applies claim/lookup/add, and uses separate active-load records. Stop at retained or busy claims.
-3. If refused or same, update this receipt, then wt.sh drop cptracee14 to save both candidates. If accepted, wt.sh land cptracee14 and update the receipt. Commit receipt updates with csub/commit.sh.
-4. Start the next interval step from refusal-window.txt, refusal-mapping.txt, candidate-reaching-definitions.json, and the preserved generated source. Native P0x467c masks the destination offset with 0x3fff, P0x4682 adds the map base, P0x4694 compares RCX/RDX, and P0x46a6 stores a byte. Establish the source copy-count interval and preserve it through lowering. A genuine semantic refusal remains refused.
+Start with continuation-evidence.json, refusal-window.txt, refusal-mapping.txt, and the saved candidates. Inspect kprog/verifier_shaping.py (x86_copy_iterator_bound and x86_countdown_branches), kprog/x86/verifier_shaping.h, and the register/tag storage lowering around this copy path. Establish why the proven native count interval is absent from the checker path, then preserve that value interval without changing source behavior. No semantic classification of the source path has been made.
 
-The original generation/load pipeline PID 140307 and the first active-generation attempt PID 143481 have finished. Only generation PID 144902 remains. No load is scheduled automatically for the active candidate. After its comparison and any permitted first load, delete only task compiler intermediates and retain all raw logs and objects.
+Generate only this request after a source change, compare its executable B to /workspaces/kprog-raw/cptracee14/gen-active/x86_kvm_corpus_20261201_143829_608812-post-3EJcuD/trusted_x86.bpf.o, and stop at same or retained/busy claims. A different unindexed B receives one claim/load/add cycle using the candidate verification source. Land only upon the named request gaining ordinary static acceptance.
+
+Generation PID 144902 is finished. No background PID or expected finish time remains. Logs, objects, comparison results, scripts and verdict records remain in /workspaces/kprog-raw/cptracee14/. The diagnostic script record-source-bound.py can be reused on newly generated compiler intermediates.

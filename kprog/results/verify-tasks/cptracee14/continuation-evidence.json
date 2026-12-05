@@ -1,0 +1,137 @@
+{
+  "request": "post-3EJcuD",
+  "arch": "x86",
+  "application": "tracee",
+  "candidate": "558638fe486c4352f60c8c02947267ac18a968a4",
+  "native_object_sha256": "ad85b7ccafd90c09864246b59ef1ed055d57569ee5a387d49ed36be823bf1a77",
+  "native_instructions": [
+    {
+      "P": "0x4110",
+      "native": "xor    r8d,r8d"
+    },
+    {
+      "P": "0x4113",
+      "native": "mov    eax,0x0"
+    },
+    {
+      "P": "0x4118",
+      "native": "test   rcx,rcx"
+    },
+    {
+      "P": "0x411b",
+      "native": "jns    4124 <sched_process_exec_signal+0x4124>"
+    },
+    {
+      "P": "0x411d",
+      "native": "mov    r8,QWORD PTR [rcx]"
+    },
+    {
+      "P": "0x4120",
+      "native": "mov    rax,QWORD PTR [rcx+0x8]"
+    },
+    {
+      "P": "0x4124",
+      "native": "shr    r8,0x20"
+    },
+    {
+      "P": "0x4128",
+      "native": "inc    r8d"
+    },
+    {
+      "P": "0x412b",
+      "native": "and    r8d,0xfff"
+    },
+    {
+      "P": "0x4132",
+      "native": "mov    rdi,QWORD PTR [rsp+0x8]"
+    },
+    {
+      "P": "0x4137",
+      "native": "sub    edi,r8d"
+    },
+    {
+      "P": "0x413a",
+      "native": "jae    4673 <sched_process_exec_signal+0x4673>"
+    },
+    {
+      "P": "0x4673",
+      "native": "test   r8d,r8d"
+    },
+    {
+      "P": "0x4676",
+      "native": "je     4789 <sched_process_exec_signal+0x4789>"
+    },
+    {
+      "P": "0x467c",
+      "native": "and    edi,0x3fff"
+    },
+    {
+      "P": "0x4682",
+      "native": "add    rdi,r15"
+    },
+    {
+      "P": "0x4685",
+      "native": "test   rax,rax"
+    },
+    {
+      "P": "0x4688",
+      "native": "jns    4725 <sched_process_exec_signal+0x4725>"
+    },
+    {
+      "P": "0x468e",
+      "native": "lea    ecx,[r8-0x1]"
+    },
+    {
+      "P": "0x4692",
+      "native": "xor    edx,edx"
+    },
+    {
+      "P": "0x4694",
+      "native": "cmp    rcx,rdx"
+    },
+    {
+      "P": "0x4697",
+      "native": "je     475f <sched_process_exec_signal+0x475f>"
+    },
+    {
+      "P": "0x469d",
+      "native": "lea    r10,[rdx+0x1]"
+    },
+    {
+      "P": "0x46a1",
+      "native": "movzx  r11d,BYTE PTR [rax+rdx*1]"
+    },
+    {
+      "P": "0x46a6",
+      "native": "mov    BYTE PTR [rdi+rdx*1],r11b"
+    },
+    {
+      "P": "0x46aa",
+      "native": "mov    rdx,r10"
+    },
+    {
+      "P": "0x46ad",
+      "native": "test   r11b,r11b"
+    },
+    {
+      "P": "0x46b0",
+      "native": "jne    4694 <sched_process_exec_signal+0x4694>"
+    }
+  ],
+  "direct_entries_to_4673": [
+    {
+      "P": "0x413a",
+      "native": "jae    4673 <sched_process_exec_signal+0x4673>"
+    }
+  ],
+  "source_request_max": 4095,
+  "source_loop_bound_max": 4094,
+  "source_byte_copy_index_max": 4093,
+  "destination_offset_max": 16383,
+  "source_copy_store_offset_max": 20476,
+  "checker_store": "B127453",
+  "checker_index": 16385,
+  "checker_possible_offset": 32768,
+  "map_value_size": 32768,
+  "conclusion": "Source mask and nonzero guard bound this copy path. The lowering location that loses the interval remains unresolved."
+}
