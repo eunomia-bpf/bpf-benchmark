@@ -27,7 +27,7 @@ theorem first {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
     ∃ written after, OrdinaryCall.Result storage 1 (mark.setWidth 64) addresses origins s
         (Arm64ProgramEntryOrdinaryMovePath.callCont initial le k mark) written after ∧
-      InternalRun world 210
+      InternalRun world 211
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryPointerWrites.afterFirst k
           (allocation initial).1 le m)
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryOrdinaryMoves.afterFirst k
@@ -62,7 +62,7 @@ theorem constant {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial
     ∃ written after, OrdinaryCall.Result storage 2 (16#64) addresses origins s
         (.Kcall none Arm64ProgramFixture.f_arm64_execute_compile (allocation initial).1 le
           (.Kseq (Arm64ProgramEntryOrdinaryMovePath.afterConstant third) k)) written after ∧
-      InternalRun world 207
+      InternalRun world 208
         (.State Arm64ProgramFixture.f_arm64_execute_compile (Arm64ProgramEntryOrdinaryMovePath.beforeConstant third) k
           (allocation initial).1 le m)
         (.State Arm64ProgramFixture.f_arm64_execute_compile (Arm64ProgramEntryOrdinaryMovePath.afterConstant third) k
