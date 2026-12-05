@@ -1,0 +1,48 @@
+{
+  "task": "xlsframe12",
+  "request": "post-LSEu4v",
+  "application": "tracee",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xlsframe11",
+  "landing_task": "xlsframe11",
+  "source_commit": "2a087ec405d29ab5aaec651c8a0c3aebae90d0a0",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "counts": {
+    "before": {
+      "accepted": 0,
+      "refused": 1
+    },
+    "retained_after": {
+      "accepted": 0,
+      "refused": 1
+    },
+    "candidate": "pending"
+  },
+  "change": {
+    "production_added": 3,
+    "production_removed": 14,
+    "freeze_rows_added": 1
+  },
+  "unit_cases": 750,
+  "unit_result": "750 copy cases passed: bounds, zero positions, recovered faults, forward overlap, return values and read counts",
+  "measured_hotspot": {
+    "B_start": 563716,
+    "B_end": 563735,
+    "source": "kprog/x86/verifier_shaping.h:67",
+    "visits_at_B563716": 3420,
+    "varying_slots": [
+      "R1 0 or 1",
+      "iterator reference id"
+    ],
+    "evidence": "/workspaces/kprog-raw/xlsframe11/diagnostic/histogram.json"
+  },
+  "pipeline": {
+    "status": "generating",
+    "utc": "2026-12-05T12:07:43.694968+00:00"
+  },
+  "pids": {
+    "generate": 820279,
+    "pipeline": 820276
+  },
+  "expected_generation_finish_utc": "2026-12-05T12:13:10Z",
+  "expected_pipeline_finish_utc": "2026-12-05T12:15:00Z"
+}
