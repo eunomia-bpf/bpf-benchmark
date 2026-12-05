@@ -56,26 +56,26 @@ theorem source : Arm64CiliumCallerMOVSTPPrefix.guards = .Ssequence first
       (.Ssequence (.Sifthenelse (.Etempvar ___a64_pm_load CC.tint) fault .Sskip) after))) := rfl
 private theorem first_source : first = .Ssequence
     (.Sifthenelse (.Etempvar ___a64_pm_load CC.tint)
-      (.Sset _t'215 (.Ecast (.Ebinop .Oeq (.Econst_int (255#32) CC.tuint)
+      (.Sset _t'216 (.Ecast (.Ebinop .Oeq (.Econst_int (255#32) CC.tuint)
         (.Econst_int (20#32) CC.tuint) CC.tint) CC.tbool))
-      (.Sset _t'215 (.Econst_int (0#32) CC.tint)))
-    (.Sifthenelse (.Etempvar _t'215 CC.tint) unsupported .Sskip) := rfl
+      (.Sset _t'216 (.Econst_int (0#32) CC.tint)))
+    (.Sifthenelse (.Etempvar _t'216 CC.tint) unsupported .Sskip) := rfl
 private theorem guard20_source : guard20 = .Sloop
     (.Ssequence (.Ssequence
       (.Sifthenelse condition
-        (.Sset _t'216 (.Ecast (.Ebinop .One (.Econst_int (32#32) CC.tuint)
+        (.Sset _t'217 (.Ecast (.Ebinop .One (.Econst_int (32#32) CC.tuint)
           (.Econst_int (32#32) CC.tuint) CC.tint) CC.tbool))
-        (.Sset _t'216 (.Econst_int (0#32) CC.tint)))
-      (.Sifthenelse (.Etempvar _t'216 CC.tint) cold20 (.Sset _t'217 (.Econst_int (0#32) CC.tint))))
-      (.Sifthenelse (.Etempvar _t'217 CC.tint) unsupported .Sskip)) .Sbreak := rfl
+        (.Sset _t'217 (.Econst_int (0#32) CC.tint)))
+      (.Sifthenelse (.Etempvar _t'217 CC.tint) cold20 (.Sset _t'218 (.Econst_int (0#32) CC.tint))))
+      (.Sifthenelse (.Etempvar _t'218 CC.tint) unsupported .Sskip)) .Sbreak := rfl
 private theorem guard19_source : guard19 = .Sloop
     (.Ssequence (.Ssequence
       (.Sifthenelse condition
-        (.Sset _t'219 (.Ecast (.Ebinop .One (.Econst_int (32#32) CC.tuint)
+        (.Sset _t'220 (.Ecast (.Ebinop .One (.Econst_int (32#32) CC.tuint)
           (.Econst_int (32#32) CC.tuint) CC.tint) CC.tbool))
-        (.Sset _t'219 (.Econst_int (0#32) CC.tint)))
-      (.Sifthenelse (.Etempvar _t'219 CC.tint) cold19 (.Sset _t'220 (.Econst_int (0#32) CC.tint))))
-      (.Sifthenelse (.Etempvar _t'220 CC.tint) unsupported .Sskip)) .Sbreak := rfl
+        (.Sset _t'220 (.Econst_int (0#32) CC.tint)))
+      (.Sifthenelse (.Etempvar _t'220 CC.tint) cold19 (.Sset _t'221 (.Econst_int (0#32) CC.tint))))
+      (.Sifthenelse (.Etempvar _t'221 CC.tint) unsupported .Sskip)) .Sbreak := rfl
 private theorem condition_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory condition = some (.Vint (0#32)) := rfl
 private theorem condition_type : CC.typeof condition = CC.tuint := rfl
@@ -90,11 +90,11 @@ private theorem bool_zero (ty : CC.Ty) (memory : CC.Mem)
   rcases kind with rfl | rfl <;> rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  let a := le.set _t'215 (CC.Val.Vint (0#32))
-  let b := a.set _t'216 (CC.Val.Vint (0#32))
-  let c := b.set _t'217 (CC.Val.Vint (0#32))
-  let d := c.set _t'219 (CC.Val.Vint (0#32))
-  d.set _t'220 (CC.Val.Vint (0#32))
+  let a := le.set _t'216 (CC.Val.Vint (0#32))
+  let b := a.set _t'217 (CC.Val.Vint (0#32))
+  let c := b.set _t'218 (CC.Val.Vint (0#32))
+  let d := c.set _t'220 (CC.Val.Vint (0#32))
+  d.set _t'221 (CC.Val.Vint (0#32))
 
 /-- Actual store mode and encoded no-pre/post flags bypass only the original
 unsupported/load-fault branches. All cold branches and the whole heap remain. -/
@@ -124,11 +124,11 @@ theorem from_first_str {m memory : CC.Mem} (le : CC.TempEnv) (k : CC.Cont) :
 
 /-- The exact source temp updates retain every dispatch value and caller input. -/
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
-    (a : _t'215 ≠ id) (b : _t'216 ≠ id) (c : _t'217 ≠ id)
-    (d : _t'219 ≠ id) (e : _t'220 ≠ id) :
+    (a : _t'216 ≠ id) (b : _t'217 ≠ id) (c : _t'218 ≠ id)
+    (d : _t'220 ≠ id) (e : _t'221 ≠ id) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso _t'220 id _ _ e,CC.PTree.gso _t'219 id _ _ d,
-    CC.PTree.gso _t'217 id _ _ c,CC.PTree.gso _t'216 id _ _ b,CC.PTree.gso _t'215 id _ _ a]
+  rw [CC.PTree.gso _t'221 id _ _ e,CC.PTree.gso _t'220 id _ _ d,
+    CC.PTree.gso _t'218 id _ _ c,CC.PTree.gso _t'217 id _ _ b,CC.PTree.gso _t'216 id _ _ a]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPGuards
