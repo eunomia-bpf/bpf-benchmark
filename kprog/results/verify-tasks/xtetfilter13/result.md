@@ -13,14 +13,12 @@ Tetragon named cohort: accepted 0/14 before, accepted 0/14 at round12; refused 1
 
 ## Current candidate and exact next step
 
-The existing detached worktree `/var/tmp/kprog-worktrees/kprog-xtetfilter11` is at `033abd8f81a42023127cbe1159907be5d5ccf501`. Its six production commits remain unlanded. The existing generation and comparison/load pipeline is `/workspaces/kprog-raw/xtetfilter11/round-advance/run.sh`, with finishing logic in `finish.py`. It generates the fourteen at that commit, compares each to round12 with bsame.py, claims changed objects, loads each new indexed B once, and adds its verdict. Preserve its running processes and reservations.
+Updated 2026-12-05T07:16:52.963816+00:00.
 
-Next start from `round-advance/run.log`, `source.json`, `validation.json`, `guest.exit`, and `verdicts/`. Summarize any new log with coordinator/tools/vlog.py; inspect the final refusal instruction if declined. If the named requests gain acceptance, land with `wt.sh land xtetfilter11`; otherwise record the current stopping instruction and use `wt.sh drop xtetfilter11` after the pipeline ends. Keep per-request verdicts tied to their generating commit. No performance run is required.
+The fourteen latest objects finished generation at `033abd8f81a42023127cbe1159907be5d5ccf501` in `/workspaces/kprog-raw/xtetfilter11/round-advance/gen/`. The existing postprocessing stopped before any claim or load because it treated bsame.py exit status zero as an equality verdict; bsame.py actually printed `different: rel .relkprobe/trusted sec kprobe/trusted`. The first object's context is byte-identical to round12, and its new index key is `a33a67b8ce0c5cc6b2fa78c63c26a8ff20d35e9a579b10588ead2885678f5145`, with lookup miss.
 
-Raw prior outputs: `/workspaces/kprog-raw/xtetfilter11/round12/`, `round-iterator/`, `round-advance/`; check logs are in their parent. The active pipeline snapshot below records process IDs and expected completion.
+The recovery script `/workspaces/kprog-raw/xtetfilter13/finish.py` reads the comparison text, pins the generating source, reuses the fourteen generated objects, and uses claim/add for first loads. It runs as PID 568126, with log `/workspaces/kprog-raw/xtetfilter13/finish.log`. It writes comparisons and indexed verdicts to `/workspaces/kprog-raw/xtetfilter11/round-advance/validation.json`; guest outputs go to `round-advance/verdicts/`, with `guest.log`, `guest.exit`, `load.json` and `done` alongside. At this snapshot 14/14 comparisons are recorded. Expected finish: several minutes after this snapshot, including guest startup and one analysis; actual completion is determined from output files.
 
-```text
+Next start from `xtetfilter13/finish.log` and `xtetfilter11/round-advance/validation.json`, `guest.exit`, `verdicts/`. Summarize the new log with coordinator/tools/vlog.py. Preserve any index reservation until its actual load result is added; do not launch the load a second time. Then update per-request verdicts and instruction evidence. If the named requests gain, land with `wt.sh land xtetfilter11`; otherwise record the current stopping instruction and use `wt.sh drop xtetfilter11` after the pipeline ends. The worktree is `/var/tmp/kprog-worktrees/kprog-xtetfilter11`; its six production commits remain unlanded.
 
-```
-
-Expected output: round-advance/validation.json and run.log, with guest results under verdicts/ if a first load is needed. Generation usually takes about 90 seconds per request with three workers; the pipeline is expected to finish within several minutes of this snapshot. Actual completion is determined from the outputs.
+Raw prior outputs: `/workspaces/kprog-raw/xtetfilter11/round12/`, `round-iterator/`, `round-advance/`; semantic and guard check logs are in their parent. This session generated zero objects and repeated zero loads. The pending recovery performs only the first indexed load of a changed B. No performance run occurred.
