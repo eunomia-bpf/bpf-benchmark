@@ -34,7 +34,7 @@ theorem write_loop {initial seed before : CC.Mem} {entry : HeaderLocal initial}
     (separate _ _ _ _ cell.binding base.stack.binding (by decide +kernel))
   exact ⟨after,nextLe,current,run,⟨header.trans flag.header,value.trans flag.byte⟩,frame,access,next⟩
 
-/-- Both original tag-transfer stores and all sixteen real transfer
+/-- Both original tag-transfer stores and all eight real transfer
 iterations retain the initialized flag while executing their true source. -/
 theorem transfer {initial seed before : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
@@ -42,7 +42,7 @@ theorem transfer {initial seed before : CC.Mem} {entry : HeaderLocal initial}
     (addresses : Arm64Registers.PointerOrigins) (calleeBefore : CC.Mem) (k : CC.Cont)
     (cell : TailLocal initial 5) (flagValue : BitVec 8)
     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
-    ∃ after nextLe, ∃ _current : Arm64MemsetTagTransferComplete.Invariant base abi byte 16 after nextLe,
+    ∃ after nextLe, ∃ _current : Arm64MemsetTagTransferComplete.Invariant base abi byte 8 after nextLe,
       CC.Star (CC.Step2 world)
         (.State Arm64MemsetSource.handler .Sskip (.Kseq Arm64MemsetLoop.effects k)
           (Arm64MemsetSource.allocation calleeBefore).1 le before) CC.E0
@@ -71,7 +71,7 @@ theorem entry {initial seed before : CC.Mem} {entry : HeaderLocal initial}
     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
     ∃ copyLe, ∃ _current : Arm64MemcpyLoopState.Invariant base abi byte
         (Arm64MemcpyLengthState.words gprs) flags values before 0 (Arm64MemcpySource.allocation before).2 copyLe,
-      InternalRun world 121
+      InternalRun world 122
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryOrdinaryMoves.afterThird k
           (Arm64ProgramEntryAllocation.allocation initial).1 le before)
         (.State Arm64MemcpySource.handler Arm64MemcpyCopyEntry.loop
