@@ -1,0 +1,319 @@
+{
+  "source_commit": "789abd2ad454d46ace3be7f6bd6b1bb2782d1e32",
+  "indexed_verdict": "refused",
+  "refusing_instruction": 13097,
+  "processed": 16777217,
+  "stack": 512,
+  "captured_instruction_visits": 430134,
+  "distinct_instructions": 6334,
+  "top": [
+    {
+      "B": 20720,
+      "visits": 697,
+      "instruction": "20720: (bf) r1 = r10                  "
+    },
+    {
+      "B": 20721,
+      "visits": 697,
+      "instruction": "20721: (07) r1 += -8                  "
+    },
+    {
+      "B": 20722,
+      "visits": 697,
+      "instruction": "20722: (85) call bpf_iter_num_destroy#69612   "
+    },
+    {
+      "B": 18584,
+      "visits": 663,
+      "instruction": "18584: (bf) r1 = r10                  "
+    },
+    {
+      "B": 18585,
+      "visits": 663,
+      "instruction": "18585: (07) r1 += -8                  "
+    },
+    {
+      "B": 18586,
+      "visits": 663,
+      "instruction": "18586: (85) call bpf_iter_num_destroy#69612   "
+    },
+    {
+      "B": 19296,
+      "visits": 639,
+      "instruction": "19296: (bf) r1 = r10                  "
+    },
+    {
+      "B": 19297,
+      "visits": 639,
+      "instruction": "19297: (07) r1 += -8                  "
+    }
+  ],
+  "mapping": [
+    {
+      "B": 13097,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 20720,
+      "C_line": 66,
+      "source": "        if (!value || copied == limit)",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 20721,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 20722,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 18584,
+      "C_line": 66,
+      "source": "        if (!value || copied == limit)",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 18585,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 18586,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19296,
+      "C_line": 66,
+      "source": "        if (!value || copied == limit)",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19297,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19259,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19261,
+      "C_line": 54,
+      "source": "    bpf_for(next, 0, limit) {",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19274,
+      "C_line": 59,
+      "source": "        if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19282,
+      "C_line": 64,
+      "source": "        copied = cursor + 1U;",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19292,
+      "C_line": 66,
+      "source": "        if (!value || copied == limit)",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    },
+    {
+      "B": 19294,
+      "C_line": 66,
+      "source": "        if (!value || copied == limit)",
+      "file": "/var/tmp/kprog-worktrees/kprog-achain20/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+    }
+  ],
+  "branches": {
+    "19274->19282": [
+      {
+        "R6": "0",
+        "R7": "0",
+        "R8": "0",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1466369,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1466369,state=active,depth=2)"
+      },
+      {
+        "R6": "0",
+        "R7": "0",
+        "R8": "scalar()",
+        "R9": "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468545,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468545,state=active,depth=2)"
+      },
+      {
+        "R6": "0",
+        "R7": "0",
+        "R8": "0",
+        "R9": "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468602,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468602,state=active,depth=2)"
+      },
+      {
+        "R6": "0",
+        "R7": "0",
+        "R8": "scalar()",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468659,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468659,state=active,depth=2)"
+      }
+    ],
+    "19292->19294": [
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1466369,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1466369,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468545,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468545,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468602,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468602,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468659,state=active,depth=1)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468659,state=active,depth=2)"
+      }
+    ],
+    "19259->19261": [
+      {
+        "R6": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1466369,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468545,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468602,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468659,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468721,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1468783,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "0",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1469365,state=active,depth=2)"
+      },
+      {
+        "R6": "scalar(id=*+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0;",
+        "R7": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0;",
+        "R8": "scalar()",
+        "R9": "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0;",
+        "fp-8": "iter_num(ref_id=1470375,state=active,depth=2)"
+      }
+    ]
+  }
+}
