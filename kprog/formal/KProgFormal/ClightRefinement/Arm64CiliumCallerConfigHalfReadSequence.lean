@@ -122,4 +122,15 @@ theorem width (le : CC.TempEnv) (tagCell cell src : CC.Block) (xdp abi lo hi : C
     Arm64CiliumCallerConfigHalfReadHead.mboEnv,Arm64CiliumCallerConfigHalfPre.resultEnv,
     CC.PTree.gso]
 
+/-- All original packet-read temporaries preserve the zero-fault value. -/
+theorem fault (le : CC.TempEnv) (tagCell cell src : CC.Block) (xdp abi lo hi : CC.Byte) :
+    (resultEnv le tagCell cell src xdp abi lo hi).get ___a64_load_fault__2 =
+      le.get ___a64_load_fault__2 := by
+  simp (disch := decide +kernel) only [resultEnv,prefixEnv,
+    Arm64CiliumCallerConfigHalfDataRead.resultEnv,Arm64CiliumCallerConfigHalfDataRead.pointer_env,
+    Arm64CiliumCallerConfigHalfDataRead.select_env,Arm64CiliumCallerConfigHalfCopyRead.resultEnv,
+    Arm64CiliumCallerConfigHalfReadHead.srcEnv,Arm64CiliumCallerConfigHalfReadHead.tagEnv,
+    Arm64CiliumCallerConfigHalfReadHead.mboEnv,Arm64CiliumCallerConfigHalfPre.resultEnv,
+    CC.PTree.gso]
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadSequence
