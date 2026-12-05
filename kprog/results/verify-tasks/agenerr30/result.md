@@ -1,0 +1,9 @@
+# Continuation
+
+The measured cause is recorded and the implementation is committed. The no-wait rule ends this session while the guest loads run. Candidate production a169854a74 is unlanded in /var/tmp/kprog-worktrees/kprog-agenerr29, on top of ca96bc3976 and its restored predecessor chain. Use task name agenerr29 for wt.sh land/drop. Keep the worktree within its three-hour TTL.
+
+Start from /workspaces/kprog-raw/agenerr30/collect.done, collect.log and records.json. Generation writes generate.done; package.sh compares and claims the three B objects, writes jobs.json and schedule.done; the two Spark workers return archives; collect.sh records each returned verdict in the shared index and stops the transfer server. This chain is already running. Do not start duplicate generation or loads. All process IDs, output paths and the estimated finish time are in summary.json.
+
+When collect.done exists, summarize each records.json verdict and its retained log with coordinator/tools/vlog.py. Check the returned input/image/checker identities already enforced by driver.py. Record the three new verdicts with their B and source commit, alongside the retained verdicts. Land with coordinator/wt.sh land agenerr29 when the named requests gain. If none gains, drop agenerr29 with wt.sh so its commits and diff are saved; use the new measured instruction as the next task. Update this receipt with the actual counts and landing/saved-chain location, using csub/commit.sh in the shared tree. No new stock-checker load is needed for an indexed B.
+
+Only pending guest outputs block the landing decision. Expected completion is around 2026-12-05 14:20 UTC; this is an estimate. Workspace PIDs: generation 928729, transfer server 928730, package 928731, collector 930184. Spark worker PIDs: spark1 1662464, spark2 1457916. Worker logs: /home/yunwei37/kprog-verify/agenerr30/worker.log on each Spark.
