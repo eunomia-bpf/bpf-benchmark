@@ -1,0 +1,19 @@
+{
+  "previous_commit": "789abd2ad454d46ace3be7f6bd6b1bb2782d1e32",
+  "previous_verdict": "refused",
+  "processed": 16777217,
+  "stack": 512,
+  "old_B_instructions": [
+    "18888:\tb7 08 00 00 00 00 00 00\tr8 = 0x0",
+    "18918:\t79 a8 f8 ff 00 00 00 00\tr8 = *(u64 *)(r10 - 0x8)",
+    "18920:\t79 38 00 00 00 00 00 00\tr8 = *(u64 *)(r3 + 0x0)",
+    "18939:\t1d 81 2b 00 00 00 00 00\tif r1 == r8 goto +0x2b <LBB_END0_4926>",
+    "19274:\t15 01 07 00 00 00 00 00\tif r1 == 0x0 goto +0x7 <LBB_END0_5009>",
+    "19282:\tbf a1 00 00 00 00 00 00\tr1 = r10",
+    "19292:\t56 07 01 00 00 00 00 00\tif w7 != 0x0 goto +0x1 <LBB_END0_5010>",
+    "19294:\t79 a1 18 fe 00 00 00 00\tr1 = *(u64 *)(r10 - 0x1e8)",
+    "19354:\t7b 8a 30 fe 00 00 00 00\t*(u64 *)(r10 - 0x1d0) = r8"
+  ],
+  "R8": "Defined before the copy at B18888/B18918/B18920 and stored after it at B19354. It is caller state, not the copy source address. Candidate removes copied/last backedge state; caller R8 rematerialization remains to be traced.",
+  "equivalence_cases": 40960
+}
