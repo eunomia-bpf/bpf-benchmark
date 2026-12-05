@@ -9,6 +9,11 @@ for log in sorted(r.glob('*-commit.log')):
  text=log.read_text();matches=re.findall(r'commit.sh: (?:pushed|committed) ([a-f0-9]{40})',text)
  for c in matches:
   commits.append(dict(push_confirmed=('commit.sh: pushed '+c) in text,commit=c,subject=git('show','-s','--format=%s',c),numstat=git('show','--format=','--numstat',c)))
+delivery=json.loads((r/'delivery.json').read_text()) if (r/'delivery.json').exists() else None
+if delivery:
+ for item in commits:
+  if item['commit']==delivery['original_commit']:
+   item.update(original_commit=item['commit'],commit=delivery['published_commit'],push_confirmed=True)
 commits.sort(key=lambda x:int(git('show','-s','--format=%ct',x['commit'])));save('commits.json',commits)
 base=(r/'base.txt').read_text().strip();c=commits[-1]['commit'] if commits else git('rev-parse','HEAD')
 paths=sorted(set(p for x in commits for p in git('show','--format=','--name-only',x['commit']).splitlines() if p.endswith('.lean')));save('proof-source-hashes.json',{p:sha(root/p) for p in paths})
