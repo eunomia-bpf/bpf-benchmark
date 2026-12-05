@@ -1,0 +1,890 @@
+{
+  "B": "/workspaces/kprog-raw/achain15/generated-flags/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/trusted_arm64.bpf.o",
+  "source_commit": "33d9f8832bb65b29066d540e4f9ca46c9da2c8ee",
+  "instructions": [
+    {
+      "B": 22412,
+      "actual_btf": {
+        "line": 53,
+        "text": "    bpf_for(next, 0, limit) {",
+        "file": "/var/tmp/kprog-worktrees/kprog-achain15/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+      },
+      "source_line": 33315,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+      "native_context": [
+        {
+          "line": 33252,
+          "P": "0x2994",
+          "instruction": "ldrb w18, [x12, x16]"
+        },
+        {
+          "line": 33266,
+          "P": "0x2998",
+          "instruction": "tst w18, #0xff"
+        },
+        {
+          "line": 33279,
+          "P": "0x299c",
+          "instruction": "strb w18, [x8, x16]"
+        },
+        {
+          "line": 33292,
+          "P": "0x29a0",
+          "instruction": "mov x16, x17"
+        },
+        {
+          "line": 33303,
+          "P": "0x29a4",
+          "instruction": "b.ne 2988 <trace_security_kernel_post_read_file+0x2988>"
+        },
+        {
+          "line": 33314,
+          "P": "0x29a8",
+          "instruction": "mov w13, w17"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a4:",
+        "\t/* 0x29a4: b.ne 2988 <trace_security_kernel_post_read_file+0x2988> */",
+        "\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x29a4, 0x2988, arm64_l_2988);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a8:",
+        "\t/* 0x29a8: mov w13, w17 */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    },
+    {
+      "B": 22413,
+      "actual_btf": {
+        "line": 53,
+        "text": "    bpf_for(next, 0, limit) {",
+        "file": "/var/tmp/kprog-worktrees/kprog-achain15/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+      },
+      "source_line": 33315,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+      "native_context": [
+        {
+          "line": 33252,
+          "P": "0x2994",
+          "instruction": "ldrb w18, [x12, x16]"
+        },
+        {
+          "line": 33266,
+          "P": "0x2998",
+          "instruction": "tst w18, #0xff"
+        },
+        {
+          "line": 33279,
+          "P": "0x299c",
+          "instruction": "strb w18, [x8, x16]"
+        },
+        {
+          "line": 33292,
+          "P": "0x29a0",
+          "instruction": "mov x16, x17"
+        },
+        {
+          "line": 33303,
+          "P": "0x29a4",
+          "instruction": "b.ne 2988 <trace_security_kernel_post_read_file+0x2988>"
+        },
+        {
+          "line": 33314,
+          "P": "0x29a8",
+          "instruction": "mov w13, w17"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a4:",
+        "\t/* 0x29a4: b.ne 2988 <trace_security_kernel_post_read_file+0x2988> */",
+        "\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x29a4, 0x2988, arm64_l_2988);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a8:",
+        "\t/* 0x29a8: mov w13, w17 */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    },
+    {
+      "B": 22414,
+      "actual_btf": {
+        "line": 53,
+        "text": "    bpf_for(next, 0, limit) {",
+        "file": "/var/tmp/kprog-worktrees/kprog-achain15/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+      },
+      "source_line": 33315,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+      "native_context": [
+        {
+          "line": 33252,
+          "P": "0x2994",
+          "instruction": "ldrb w18, [x12, x16]"
+        },
+        {
+          "line": 33266,
+          "P": "0x2998",
+          "instruction": "tst w18, #0xff"
+        },
+        {
+          "line": 33279,
+          "P": "0x299c",
+          "instruction": "strb w18, [x8, x16]"
+        },
+        {
+          "line": 33292,
+          "P": "0x29a0",
+          "instruction": "mov x16, x17"
+        },
+        {
+          "line": 33303,
+          "P": "0x29a4",
+          "instruction": "b.ne 2988 <trace_security_kernel_post_read_file+0x2988>"
+        },
+        {
+          "line": 33314,
+          "P": "0x29a8",
+          "instruction": "mov w13, w17"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a4:",
+        "\t/* 0x29a4: b.ne 2988 <trace_security_kernel_post_read_file+0x2988> */",
+        "\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x29a4, 0x2988, arm64_l_2988);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a8:",
+        "\t/* 0x29a8: mov w13, w17 */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    },
+    {
+      "B": 22415,
+      "actual_btf": {
+        "line": 53,
+        "text": "    bpf_for(next, 0, limit) {",
+        "file": "/var/tmp/kprog-worktrees/kprog-achain15/kprog/arm64/../formal/c/VerifierLoopShaping.h"
+      },
+      "source_line": 33315,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+      "native_context": [
+        {
+          "line": 33252,
+          "P": "0x2994",
+          "instruction": "ldrb w18, [x12, x16]"
+        },
+        {
+          "line": 33266,
+          "P": "0x2998",
+          "instruction": "tst w18, #0xff"
+        },
+        {
+          "line": 33279,
+          "P": "0x299c",
+          "instruction": "strb w18, [x8, x16]"
+        },
+        {
+          "line": 33292,
+          "P": "0x29a0",
+          "instruction": "mov x16, x17"
+        },
+        {
+          "line": 33303,
+          "P": "0x29a4",
+          "instruction": "b.ne 2988 <trace_security_kernel_post_read_file+0x2988>"
+        },
+        {
+          "line": 33314,
+          "P": "0x29a8",
+          "instruction": "mov w13, w17"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a4:",
+        "\t/* 0x29a4: b.ne 2988 <trace_security_kernel_post_read_file+0x2988> */",
+        "\tARM64_SIM_A64_JCC(ARM64_COND_NE, 0x29a4, 0x2988, arm64_l_2988);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29a8:",
+        "\t/* 0x29a8: mov w13, w17 */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X13, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 0);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    },
+    {
+      "B": 22057,
+      "actual_btf": {
+        "line": 32830,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 32830,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "native_context": [
+        {
+          "line": 32763,
+          "P": "0x28ec",
+          "instruction": "ldr x8, [x8]"
+        },
+        {
+          "line": 32777,
+          "P": "0x28f0",
+          "instruction": "b 28f8 <trace_security_kernel_post_read_file+0x28f8>"
+        },
+        {
+          "line": 32788,
+          "P": "0x28f4",
+          "instruction": "mov x8, xzr"
+        },
+        {
+          "line": 32805,
+          "P": "0x28f8",
+          "instruction": "add x12, x24, #0x18"
+        },
+        {
+          "line": 32816,
+          "P": "0x28fc",
+          "instruction": "tbz x12, #63, 2908 <trace_security_kernel_post_read_file+0x2908>"
+        },
+        {
+          "line": 32829,
+          "P": "0x2900",
+          "instruction": "ldr x14, [x12]"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_28fc:",
+        "\t/* 0x28fc: tbz x12, #63, 2908 <trace_security_kernel_post_read_file+0x2908> */",
+        "\tARM64_SIM_A64_TBZ(ARM64_X12, 63, 0x28fc, 0x2908, arm64_l_2908);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_2900:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X12",
+        "\t/* 0x2900: ldr x14, [x12] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "\tgoto arm64_l_2904;",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+      ]
+    },
+    {
+      "B": 22058,
+      "actual_btf": {
+        "line": 32830,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 32830,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "native_context": [
+        {
+          "line": 32763,
+          "P": "0x28ec",
+          "instruction": "ldr x8, [x8]"
+        },
+        {
+          "line": 32777,
+          "P": "0x28f0",
+          "instruction": "b 28f8 <trace_security_kernel_post_read_file+0x28f8>"
+        },
+        {
+          "line": 32788,
+          "P": "0x28f4",
+          "instruction": "mov x8, xzr"
+        },
+        {
+          "line": 32805,
+          "P": "0x28f8",
+          "instruction": "add x12, x24, #0x18"
+        },
+        {
+          "line": 32816,
+          "P": "0x28fc",
+          "instruction": "tbz x12, #63, 2908 <trace_security_kernel_post_read_file+0x2908>"
+        },
+        {
+          "line": 32829,
+          "P": "0x2900",
+          "instruction": "ldr x14, [x12]"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_28fc:",
+        "\t/* 0x28fc: tbz x12, #63, 2908 <trace_security_kernel_post_read_file+0x2908> */",
+        "\tARM64_SIM_A64_TBZ(ARM64_X12, 63, 0x28fc, 0x2908, arm64_l_2908);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_2900:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X12",
+        "\t/* 0x2900: ldr x14, [x12] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "\tgoto arm64_l_2904;",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+      ]
+    },
+    {
+      "B": 22642,
+      "actual_btf": {
+        "line": 33203,
+        "text": "            if (__a64_copy_byte) {",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 33203,
+      "btf_text": "            if (__a64_copy_byte) {",
+      "native_context": [
+        {
+          "line": 33126,
+          "P": "0x2970",
+          "instruction": "and w15, w8, #0x3fff"
+        },
+        {
+          "line": 33137,
+          "P": "0x2974",
+          "instruction": "ldr x8, [sp, #24]"
+        },
+        {
+          "line": 33149,
+          "P": "0x2978",
+          "instruction": "add x8, x8, x15"
+        },
+        {
+          "line": 33164,
+          "P": "0x297c",
+          "instruction": "tbz x12, #63, 287c <trace_security_kernel_post_read_file+0x287c>"
+        },
+        {
+          "line": 33175,
+          "P": "0x2980",
+          "instruction": "mov x16, xzr"
+        },
+        {
+          "line": 33186,
+          "P": "0x2984",
+          "instruction": "sub w15, w13, #0x1"
+        }
+      ],
+      "source_excerpt": [
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_2984:",
+        "\t/* 0x2984: sub w15, w13, #0x1 */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X15, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 1ULL);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_2988:",
+        "    {",
+        "        int __a64_copy_handled;",
+        "        __u64 __a64_copy_result;",
+        "        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, ARM64_X15, ARM64_X12, ARM64_X8);",
+        "        if (__a64_copy_handled) {",
+        "            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;",
+        "            if (__a64_copy_byte) {",
+        "                __u64 __a64_copy_count = ARM64_SIM_L_READ_REG(ARM64_X15);",
+        "                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_count, ARM64_WIDTH_64);"
+      ]
+    },
+    {
+      "B": 22643,
+      "actual_btf": {
+        "line": 33508,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 33508,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "native_context": [
+        {
+          "line": 33445,
+          "P": "0x29d0",
+          "instruction": "tbz x8, #63, 29dc <trace_security_kernel_post_read_file+0x29dc>"
+        },
+        {
+          "line": 33458,
+          "P": "0x29d4",
+          "instruction": "ldr x11, [x8]"
+        },
+        {
+          "line": 33472,
+          "P": "0x29d8",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33483,
+          "P": "0x29dc",
+          "instruction": "mov x11, xzr"
+        },
+        {
+          "line": 33494,
+          "P": "0x29e0",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33507,
+          "P": "0x29e4",
+          "instruction": "strb wzr, [x8, x15]"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e0:",
+        "\t/* 0x29e0: b 2a08 <trace_security_kernel_post_read_file+0x2a08> */",
+        "\tARM64_SIM_A64_JMP(0x29e0, 0x2a08, arm64_l_2a08);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e4:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x29e4: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 22644,
+      "actual_btf": {
+        "line": 33508,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 33508,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "native_context": [
+        {
+          "line": 33445,
+          "P": "0x29d0",
+          "instruction": "tbz x8, #63, 29dc <trace_security_kernel_post_read_file+0x29dc>"
+        },
+        {
+          "line": 33458,
+          "P": "0x29d4",
+          "instruction": "ldr x11, [x8]"
+        },
+        {
+          "line": 33472,
+          "P": "0x29d8",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33483,
+          "P": "0x29dc",
+          "instruction": "mov x11, xzr"
+        },
+        {
+          "line": 33494,
+          "P": "0x29e0",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33507,
+          "P": "0x29e4",
+          "instruction": "strb wzr, [x8, x15]"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e0:",
+        "\t/* 0x29e0: b 2a08 <trace_security_kernel_post_read_file+0x2a08> */",
+        "\tARM64_SIM_A64_JMP(0x29e0, 0x2a08, arm64_l_2a08);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e4:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x29e4: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 22645,
+      "actual_btf": {
+        "line": 33508,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 33508,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "native_context": [
+        {
+          "line": 33445,
+          "P": "0x29d0",
+          "instruction": "tbz x8, #63, 29dc <trace_security_kernel_post_read_file+0x29dc>"
+        },
+        {
+          "line": 33458,
+          "P": "0x29d4",
+          "instruction": "ldr x11, [x8]"
+        },
+        {
+          "line": 33472,
+          "P": "0x29d8",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33483,
+          "P": "0x29dc",
+          "instruction": "mov x11, xzr"
+        },
+        {
+          "line": 33494,
+          "P": "0x29e0",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33507,
+          "P": "0x29e4",
+          "instruction": "strb wzr, [x8, x15]"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e0:",
+        "\t/* 0x29e0: b 2a08 <trace_security_kernel_post_read_file+0x2a08> */",
+        "\tARM64_SIM_A64_JMP(0x29e0, 0x2a08, arm64_l_2a08);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e4:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x29e4: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 22646,
+      "actual_btf": {
+        "line": 33508,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 33508,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "native_context": [
+        {
+          "line": 33445,
+          "P": "0x29d0",
+          "instruction": "tbz x8, #63, 29dc <trace_security_kernel_post_read_file+0x29dc>"
+        },
+        {
+          "line": 33458,
+          "P": "0x29d4",
+          "instruction": "ldr x11, [x8]"
+        },
+        {
+          "line": 33472,
+          "P": "0x29d8",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33483,
+          "P": "0x29dc",
+          "instruction": "mov x11, xzr"
+        },
+        {
+          "line": 33494,
+          "P": "0x29e0",
+          "instruction": "b 2a08 <trace_security_kernel_post_read_file+0x2a08>"
+        },
+        {
+          "line": 33507,
+          "P": "0x29e4",
+          "instruction": "strb wzr, [x8, x15]"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e0:",
+        "\t/* 0x29e0: b 2a08 <trace_security_kernel_post_read_file+0x2a08> */",
+        "\tARM64_SIM_A64_JMP(0x29e0, 0x2a08, arm64_l_2a08);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_29e4:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x29e4: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 22059,
+      "actual_btf": {
+        "line": 32830,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 32830,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "native_context": [
+        {
+          "line": 32763,
+          "P": "0x28ec",
+          "instruction": "ldr x8, [x8]"
+        },
+        {
+          "line": 32777,
+          "P": "0x28f0",
+          "instruction": "b 28f8 <trace_security_kernel_post_read_file+0x28f8>"
+        },
+        {
+          "line": 32788,
+          "P": "0x28f4",
+          "instruction": "mov x8, xzr"
+        },
+        {
+          "line": 32805,
+          "P": "0x28f8",
+          "instruction": "add x12, x24, #0x18"
+        },
+        {
+          "line": 32816,
+          "P": "0x28fc",
+          "instruction": "tbz x12, #63, 2908 <trace_security_kernel_post_read_file+0x2908>"
+        },
+        {
+          "line": 32829,
+          "P": "0x2900",
+          "instruction": "ldr x14, [x12]"
+        }
+      ],
+      "source_excerpt": [
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_28fc:",
+        "\t/* 0x28fc: tbz x12, #63, 2908 <trace_security_kernel_post_read_file+0x2908> */",
+        "\tARM64_SIM_A64_TBZ(ARM64_X12, 63, 0x28fc, 0x2908, arm64_l_2908);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_2900:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X12",
+        "\t/* 0x2900: ldr x14, [x12] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "\tgoto arm64_l_2904;",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+      ]
+    },
+    {
+      "B": 20046,
+      "actual_btf": {
+        "line": 30245,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+        "file": "/var/tmp/kprog-tmp/achain15/arm64_qemu_corpus_19700101_000002_713901-post-pG39bL/cache/.build-4d3cf9f836d3b479dbd0a4bef6507dc3d0d8478741e413e108fcbad236676130-71ux13iz/generated/trusted_arm64.bpf.c"
+      },
+      "source_line": 30245,
+      "btf_text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+      "native_context": [
+        {
+          "line": 30174,
+          "P": "0x258c",
+          "instruction": "cmp x12, x8; 0x2590: b.eq 25b0 <trace_security_kernel_post_read_file+0x25b0>"
+        },
+        {
+          "line": 30190,
+          "P": "0x2594",
+          "instruction": "cmp x12, x24; 0x2598: b.eq 25b0 <trace_security_kernel_post_read_file+0x25b0>"
+        },
+        {
+          "line": 30204,
+          "P": "0x259c",
+          "instruction": "add x13, x12, #0x20"
+        },
+        {
+          "line": 30215,
+          "P": "0x25a0",
+          "instruction": "tbz x13, #63, 25d0 <trace_security_kernel_post_read_file+0x25d0>"
+        },
+        {
+          "line": 30228,
+          "P": "0x25a4",
+          "instruction": "ldr x8, [x13]"
+        },
+        {
+          "line": 30244,
+          "P": "0x25a8",
+          "instruction": "ldr x14, [x13, #8]"
+        }
+      ],
+      "source_excerpt": [
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_25a4:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X13",
+        "\t/* 0x25a4: ldr x8, [x13] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "\tgoto arm64_l_25a8;",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_25a8:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X13",
+        "\t/* 0x25a8: ldr x14, [x13, #8] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+        "\tgoto arm64_l_25ac;",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+      ]
+    }
+  ]
+}
