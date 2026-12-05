@@ -1,0 +1,50 @@
+4606:                 0xbb0: ('b.ls', 0xb9c)}
+4607:     if any(by_pc[pc].mnemonic != op or
+4608:            isa.branch_target(by_pc[pc].operands[-1]) != target
+4609:            for pc, (op, target) in branches.items()):
+4610:         return plan
+4611:     # Tail offsets are the original zero-extended w10.  All four stores
+4612:     # address M + (R-N+i), since x0=M+R-N on this certified path.
+4613:     stores = {0xba0: (8, 'ARM64_X11', 'ARM64_X12'),
+4614:               0xbec: (4, 'ARM64_X10', 'ARM64_X8'),
+4615:               0xbfc: (2, 'ARM64_X10', 'ARM64_X8'),
+4616:               0xc0c: (1, 'ARM64_X10', 'ARM64_X8')}
+4617:     tails = {0xbe8: ('ldr', ('w8', '[x2, w10, uxtw]')),
+4618:              0xbf0: ('orr', ('w10', 'w10', '#0x4')),
+4619:              0xbf8: ('ldrh', ('w8', '[x2, w10, uxtw]')),
+4620:              0xc00: ('add', ('w10', 'w10', '#0x2')),
+4621:              0xc08: ('ldrb', ('w8', '[x2, w10, uxtw]')),
+4622:              0xbec: ('str', ('w8', '[x0, w10, uxtw]')),
+4623:              0xbfc: ('strh', ('w8', '[x0, w10, uxtw]')),
+4624:              0xc0c: ('strb', ('w8', '[x0, w10, uxtw]'))}
+4625:     if any(pc not in by_pc or
+4626:            (by_pc[pc].mnemonic, by_pc[pc].operands) != expected
+4627:            for pc, expected in tails.items()):
+4628:         return plan
+4629:     def emit_store(pc):
+4630:         size, index, value = stores[pc]
+4631:         out = ['{',
+4632:             '    __u64 __a64_store_offset = (__u32)ARM64_SIM_L_READ_REG(ARM64_X24) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X9);',
+4633:             f'    __a64_store_offset += ARM64_SIM_L_READ_REG({index});',
+4634:             '    ARM64_SIM_L_ADDRESS_OPACITY(__a64_store_offset);']
+4635:         if size == 8:
+4636:             out.append('    if (__a64_store_offset > 4088ULL) __a64_store_offset = 4088ULL;')
+4637:         out += [
+4638:             '    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);',
+4639:             f'    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_{size*8}, ARM64_SIM_L_READ_REG({value}));',
+4640:             '}']
+4641:         return chr(10).join(out)
+4642:     plan = [('copy', item, emit_store(insns[item].addr), {insns[item].addr})
+4643:             if isinstance(item, int) and insns[item].addr in stores else item
+4644:             for item in plan]
+4645:     copy = match_copy_region(insns, isa)
+4646:     if copy is None or copy['entry'] != 0xcbc or copy['exit'] != 0xcec:
+4647:         return plan
+4648:     pcs = set(range(0xc44, 0xcbc, 4)) | set(copy['nodes'])
+4649:     cloned = arm64_clone_region_plan(plan, insns, isa=isa, region=pcs,
+4650:                                     entries=contract['entries'], suffix='_inline')
+4651:     out = []
+4652:     for item in cloned:
+4653:         if isinstance(item, tuple) and item[0] == 'rename' and insns[item[1]].addr in copy['nodes']:
+4654:             if insns[item[1]].addr == copy['entry']:
+4655:                 # copy_source_contract proves SP=-320 and the saved base at SP+128.

@@ -1,0 +1,7 @@
+# Result and continuation
+
+Completed comparison and the first stock-checker load of both new representative B at 119f42d918. Both are indexed as refused at B12552 after 4561551 processed instructions. Named cohort acceptance remains Tetragon 0/15 and Tracee 0/6. No production change landed; the other nineteen requests were not generated.
+
+Exact next step: create one task worktree and restore the saved candidate chain from /workspaces/kprog-raw/worktrees-saved/kprog-arange58-20261205T162641Z. Start with kprog/verifier_shaping.py around lines 4606-4655, this receipt's refusal-context.txt, verdicts.json and tail-lowering-excerpt.txt, and /workspaces/kprog-raw/arange58/native-disassembly.txt. Address the measured scalar interval loss at B12545-B12549 while preserving the source address, store width, and branches. Preserve the generated source excerpt during the next changed generation so the DWARF/native-label association can be checked directly. Use only the two still-refused representatives until their named gain; compare each new B with the retained 119f42d918 B and obey the verdict-index claim protocol. The nineteen remaining requests follow only after a qualifying landing.
+
+Blocker: the current candidate expresses the byte-store destination using a 32-bit subtraction whose checker interval becomes [0, 0xffffffff], exceeding the 4352-byte map value. Current generated C is unavailable because gen.py removed its work directory. The measured instruction states, objects, proof objects and native disassembly are retained. No background jobs remain.
