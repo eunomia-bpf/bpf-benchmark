@@ -21,7 +21,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual original stack store address changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_136)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_142)) none
     let offset ← peel original ``CC.Stmt.Ssequence 2
     let width ← peel offset[1]! ``CC.Stmt.Ssequence 2
     let value ← peel width[1]! ``CC.Stmt.Ssequence 2
@@ -33,14 +33,14 @@ private noncomputable def parts : Parts := by
       (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,outer[1]!,storeWidth[1]!])
 
 noncomputable def stage : CC.Stmt := Arm64CiliumCallerMemoryWriterSP.after
-noncomputable def body : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_136
+noncomputable def body : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_142
 noncomputable def innerBody : CC.Stmt := parts.innerBody
 noncomputable def rest : CC.Stmt := parts.rest
 noncomputable def after : CC.Stmt := parts.after
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 innerBody .Sbreak (.Kseq rest (.Kloop1 body s_trusted_arm64_arm64_sim_xdp_137 k))
+  .Kloop1 innerBody .Sbreak (.Kseq rest (.Kloop1 body s_trusted_arm64_arm64_sim_xdp_143 k))
 
-theorem source : stage = .Sloop body s_trusted_arm64_arm64_sim_xdp_137 := rfl
+theorem source : stage = .Sloop body s_trusted_arm64_arm64_sim_xdp_143 := rfl
 theorem body_source : body = .Ssequence
     (.Sset ___a64_loss_off (.Ebinop .Oadd (.Etempvar ___a64_mwr_base CC.tlong)
       (.Etempvar ___a64_mwr_off CC.tlong) CC.tlong))
@@ -180,7 +180,7 @@ private theorem returned_width (le : CC.TempEnv) (base : BitVec 64) :
 private theorem preindex_width (le : CC.TempEnv) :
     (Arm64CiliumCallerSPPreindex.resultEnv le).get ___a64_l_width = le.get ___a64_l_width := by
   unfold Arm64CiliumCallerSPPreindex.resultEnv
-  rw [CC.PTree.gso _t'14188 ___a64_l_width _ _ (by decide +kernel),
+  rw [CC.PTree.gso _t'14577 ___a64_l_width _ _ (by decide +kernel),
     CC.PTree.gso ___a64_l_pp ___a64_l_width _ _ (by decide +kernel),
     CC.PTree.gso _t'137 ___a64_l_width _ _ (by decide +kernel)]
 
@@ -191,9 +191,9 @@ theorem stored_value {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells 
   rw [Arm64CiliumCallerMemoryWriterSP.temp_frame _ sp ___a64_store_value
       (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMemoryWriterGuard.temp_frame _ ___a64_store_value
-      (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMemoryWriterPrefix.temp_frame _ ___a64_store_value
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerStoreTag.temp_frame tagCells _ ___a64_store_value
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
   exact (Arm64CiliumCallerReturnOutcomes.values _ base).1
@@ -208,9 +208,9 @@ theorem width_preserved {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cel
   rw [Arm64CiliumCallerMemoryWriterSP.temp_frame _ sp ___a64_l_width
       (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMemoryWriterGuard.temp_frame _ ___a64_l_width
-      (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMemoryWriterPrefix.temp_frame _ ___a64_l_width
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerStoreTag.temp_frame tagCells _ ___a64_l_width
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerReturnMaterialize.temp_frame _ base ___a64_l_width
@@ -229,7 +229,7 @@ theorem width_preserved {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cel
     preindex_width]
 
 
-/-- The actual77-step reader/writer prefix composes with18 address-setup
+/-- The actual71-step reader/writer prefix composes with18 address-setup
 steps, on the same heap and explicit provider resources. Width8 is an
 incoming temporary invariant, not a read/store-success or native-state oracle. -/
 theorem advance {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
@@ -241,7 +241,7 @@ theorem advance {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (slot : CC.Mem.load .Mint64 supplied tags.block 240 = some (.Vptr (tagCells.block ⟨30,by decide⟩) 0))
     (tag : CC.Mem.load .Mint8unsigned supplied (tagCells.block ⟨30,by decide⟩) 0 = some (.Vint (10#32)))
     (le : CC.TempEnv) (width : le.get ___a64_l_width = some (.Vint (8#32))) (k : CC.Cont) :
-    InternalRun ge 95
+    InternalRun ge 89
       (.State procedure .Sskip (Arm64CiliumCallerReturnOutcomes.groupCont k) (allocation m).1
         (Arm64CiliumCallerReturnOutcomes.resultEnv
           (Arm64CiliumCallerReturnOutcomes.reachedEnv wordCells tagCells le) base) result.after)
