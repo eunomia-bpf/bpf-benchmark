@@ -1,0 +1,4472 @@
+[
+  {
+    "request": "post-BZEDvA",
+    "B": "/workspaces/kprog-raw/atetframe26/baseline/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "peak_B": 138986,
+    "live_bytes": 644,
+    "allocated_peak_bytes": 680,
+    "by_kind": {
+      "typed pointer representative": 136,
+      "tag word": 8,
+      "helper argument area": 32,
+      "typed register spill (scalar/pointer unresolved)": 504
+    },
+    "slots": [
+      {
+        "offset": -8,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 0,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 1,
+          "LDD": 1
+        },
+        "first_access": 16,
+        "last_access": 223252,
+        "examples": [
+          "STD_imm 0, %stack.0, 0, debug-location !385186 :: (store (s64) into %ir.1, !tbaa !385164)",
+          "STD killed $r1, %stack.0, 0, debug-location !418827 :: (volatile store (s64) into %ir.1, !tbaa !385164)"
+        ],
+        "live_range_count": 156,
+        "live_first_B": 17,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -16,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 1,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 2,
+          "LDD": 2
+        },
+        "first_access": 17,
+        "last_access": 223080,
+        "examples": [
+          "STD_imm 0, %stack.1, 0, debug-location !385186 :: (store (s64) into %ir.2, !tbaa !385164)",
+          "STD $r5, %stack.1, 0, debug-location !418864 :: (volatile store (s64) into %ir.2, !tbaa !385164)"
+        ],
+        "live_range_count": 157,
+        "live_first_B": 18,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -24,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 2,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 2,
+          "LDD": 2
+        },
+        "first_access": 18,
+        "last_access": 223083,
+        "examples": [
+          "STD_imm 0, %stack.2, 0, debug-location !385186 :: (store (s64) into %ir.3, !tbaa !385164)",
+          "STD $r5, %stack.2, 0, debug-location !418866 :: (volatile store (s64) into %ir.3, !tbaa !385164)"
+        ],
+        "live_range_count": 157,
+        "live_first_B": 19,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -32,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 3,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "STD": 2,
+          "LDD": 1
+        },
+        "first_access": 19,
+        "last_access": 201100,
+        "examples": [
+          "STD_imm 0, %stack.3, 0, debug-location !385186 :: (store (s64) into %ir.4, !tbaa !385164)",
+          "STD_imm 0, %stack.3, 0, debug-location !389034 :: (volatile store (s64) into %ir.4, !tbaa !385164)"
+        ],
+        "live_range_count": 159,
+        "live_first_B": 20,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -40,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 4,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 4,
+          "STD": 2,
+          "LDD": 7
+        },
+        "first_access": 20,
+        "last_access": 321001,
+        "examples": [
+          "STD_imm 0, %stack.4, 0, debug-location !385186 :: (store (s64) into %ir.5, !tbaa !385164)",
+          "STD_imm 0, %stack.4, 0, debug-location !389036 :: (volatile store (s64) into %ir.5, !tbaa !385164)"
+        ],
+        "live_range_count": 160,
+        "live_first_B": 21,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -48,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 5,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "LDD": 7,
+          "STD": 2
+        },
+        "first_access": 21,
+        "last_access": 321005,
+        "examples": [
+          "STD_imm 0, %stack.5, 0, debug-location !385186 :: (store (s64) into %ir.6, !tbaa !385164)",
+          "STD_imm 0, %stack.5, 0, debug-location !388960 :: (volatile store (s64) into %ir.6, !tbaa !385164)"
+        ],
+        "live_range_count": 159,
+        "live_first_B": 22,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -56,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 6,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "STD": 7,
+          "LDD": 15
+        },
+        "first_access": 22,
+        "last_access": 439892,
+        "examples": [
+          "STD_imm 0, %stack.6, 0, debug-location !385186 :: (store (s64) into %ir.7, !tbaa !385164)",
+          "STD_imm 0, %stack.6, 0, debug-location !388962 :: (volatile store (s64) into %ir.7, !tbaa !385164)"
+        ],
+        "live_range_count": 165,
+        "live_first_B": 23,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          140233
+        ]
+      },
+      {
+        "offset": -64,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 7,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 7,
+          "LDD": 14
+        },
+        "first_access": 23,
+        "last_access": 321013,
+        "examples": [
+          "STD_imm 0, %stack.7, 0, debug-location !385186 :: (store (s64) into %ir.8, !tbaa !385164)",
+          "STD killed $r9, %stack.7, 0, debug-location !404531 :: (volatile store (s64) into %ir.8, !tbaa !385164)"
+        ],
+        "live_range_count": 163,
+        "live_first_B": 24,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -72,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 8,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 10,
+          "LDD": 18
+        },
+        "first_access": 24,
+        "last_access": 439896,
+        "examples": [
+          "STD_imm 0, %stack.8, 0, debug-location !385186 :: (store (s64) into %ir.9, !tbaa !385164)",
+          "STD killed $r1, %stack.8, 0, debug-location !403672 :: (volatile store (s64) into %ir.9, !tbaa !385164)"
+        ],
+        "live_range_count": 165,
+        "live_first_B": 25,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          140419
+        ]
+      },
+      {
+        "offset": -80,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 9,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 12,
+          "LDD": 16
+        },
+        "first_access": 25,
+        "last_access": 439726,
+        "examples": [
+          "STD_imm 0, %stack.9, 0, debug-location !385186 :: (store (s64) into %ir.10, !tbaa !385164)",
+          "STD $r6, %stack.9, 0, debug-location !402921 :: (volatile store (s64) into %ir.10, !tbaa !385164)"
+        ],
+        "live_range_count": 167,
+        "live_first_B": 26,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          140342
+        ]
+      },
+      {
+        "offset": -88,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 10,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 5,
+          "LDD": 33,
+          "STD": 15
+        },
+        "first_access": 26,
+        "last_access": 439729,
+        "examples": [
+          "STD_imm 0, %stack.10, 0, debug-location !385186 :: (store (s64) into %ir.11, !tbaa !385164)",
+          "STD_imm 708, %stack.10, 0, debug-location !388722 :: (volatile store (s64) into %ir.11, !tbaa !385164)"
+        ],
+        "live_range_count": 175,
+        "live_first_B": 27,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          140445
+        ]
+      },
+      {
+        "offset": -96,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 11,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 14,
+          "LDD": 23
+        },
+        "first_access": 27,
+        "last_access": 439732,
+        "examples": [
+          "STD_imm 0, %stack.11, 0, debug-location !385186 :: (store (s64) into %ir.12, !tbaa !385164)",
+          "STD killed $r1, %stack.11, 0, debug-location !403180 :: (volatile store (s64) into %ir.12, !tbaa !385164)"
+        ],
+        "live_range_count": 169,
+        "live_first_B": 28,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          140417
+        ]
+      },
+      {
+        "offset": -104,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 12,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 2,
+          "STD": 19,
+          "LDD": 44
+        },
+        "first_access": 28,
+        "last_access": 439521,
+        "examples": [
+          "STD_imm 0, %stack.12, 0, debug-location !385186 :: (store (s64) into %ir.13, !tbaa !385164)",
+          "STD $r1, %stack.12, 0, debug-location !388756 :: (volatile store (s64) into %ir.13, !tbaa !385164)"
+        ],
+        "live_range_count": 176,
+        "live_first_B": 29,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          140774
+        ]
+      },
+      {
+        "offset": -112,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 13,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 2,
+          "STD": 19,
+          "LDD": 44
+        },
+        "first_access": 29,
+        "last_access": 439524,
+        "examples": [
+          "STD_imm 0, %stack.13, 0, debug-location !385186 :: (store (s64) into %ir.14, !tbaa !385164)",
+          "STD $r1, %stack.13, 0, debug-location !388758 :: (volatile store (s64) into %ir.14, !tbaa !385164)"
+        ],
+        "live_range_count": 176,
+        "live_first_B": 30,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          140732
+        ]
+      },
+      {
+        "offset": -120,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 14,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 7,
+          "STD": 6,
+          "LDD": 38
+        },
+        "first_access": 30,
+        "last_access": 428355,
+        "examples": [
+          "STD_imm 0, %stack.14, 0, debug-location !385186 :: (store (s64) into %ir.15, !tbaa !385164)",
+          "STD killed $r7, %stack.14, 0, debug-location !387623 :: (volatile store (s64) into %ir.15, !tbaa !385164)"
+        ],
+        "live_range_count": 167,
+        "live_first_B": 31,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          138571,
+          175213
+        ]
+      },
+      {
+        "offset": -128,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 15,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "STD": 6,
+          "LDD": 26
+        },
+        "first_access": 31,
+        "last_access": 428358,
+        "examples": [
+          "STD_imm 0, %stack.15, 0, debug-location !385186 :: (store (s64) into %ir.16, !tbaa !385164)",
+          "STD killed $r7, %stack.15, 0, debug-location !387625 :: (volatile store (s64) into %ir.16, !tbaa !385164)"
+        ],
+        "live_range_count": 163,
+        "live_first_B": 32,
+        "live_last_B": 443788,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -136,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 16,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "LDD": 1
+        },
+        "first_access": 32,
+        "last_access": 492063,
+        "examples": [
+          "STD_imm 0, %stack.16, 0, debug-location !385186 :: (store (s64) into %ir.17, !tbaa !385164)",
+          "$r1 = LDD %stack.16, 0, debug-location !387037 :: (dereferenceable load (s64) from %ir.17)"
+        ],
+        "live_range_count": 149,
+        "live_first_B": 33,
+        "live_last_B": 498137,
+        "peak_live_interval": [
+          134568,
+          205172
+        ]
+      },
+      {
+        "offset": -144,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 17,
+        "kind": "tag word",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "LDD": 211,
+          "STD": 45
+        },
+        "first_access": 52,
+        "last_access": 492168,
+        "examples": [
+          "STD_imm 0, %stack.17..sroa.0, 0, debug-location !385203 :: (volatile store (s64) into %ir..sroa.0, !tbaa !385164)",
+          "$r7 = LDD %stack.17..sroa.0, 0, debug-location !386006 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !385164)"
+        ],
+        "live_range_count": 193,
+        "live_first_B": 53,
+        "live_last_B": 498137,
+        "peak_live_interval": [
+          134568,
+          140459
+        ]
+      },
+      {
+        "offset": -168,
+        "size": 24,
+        "live_bytes": 24,
+        "slot": 18,
+        "kind": "helper argument area",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "LDD": 5421,
+          "STD": 5421,
+          "address": 560
+        },
+        "first_access": 33,
+        "last_access": 498086,
+        "examples": [
+          "STD_imm 0, %stack.18, 16, debug-location !385186 :: (store (s64) into %ir.18 + 16)",
+          "STD_imm 0, %stack.18, 8, debug-location !385186 :: (store (s64) into %ir.18 + 8)"
+        ],
+        "live_range_count": 151,
+        "live_first_B": 34,
+        "live_last_B": 498137,
+        "peak_live_interval": [
+          134568,
+          205172
+        ]
+      },
+      {
+        "offset": -176,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 19,
+        "kind": "helper argument area",
+        "proven_u32": false,
+        "accesses": {
+          "address": 486,
+          "LDW32": 313,
+          "LDD": 77,
+          "STD": 76
+        },
+        "first_access": 1076,
+        "last_access": 467863,
+        "examples": [
+          "$r1 = MOV_rr %stack.19",
+          "$w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !385349 :: (dereferenceable load (s32) from %ir.19, align 8)"
+        ],
+        "live_range_count": 324,
+        "live_first_B": 0,
+        "live_last_B": 497361,
+        "peak_live_interval": [
+          134568,
+          175247
+        ]
+      },
+      {
+        "offset": -184,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 457,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 28,
+          "LDD": 10286
+        },
+        "first_access": 4,
+        "last_access": 498130,
+        "examples": [
+          "STD killed $r1, %stack.457, 0, debug-location !385168",
+          "$r1 = LDD %stack.457, 0, debug-location !385224"
+        ],
+        "live_range_count": 379,
+        "live_first_B": 5,
+        "live_last_B": 498137,
+        "peak_live_interval": [
+          134646,
+          139117
+        ]
+      },
+      {
+        "offset": -192,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 458,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 13,
+          "LDD": 10611,
+          "STW32": 982,
+          "LDW32": 21
+        },
+        "first_access": 6,
+        "last_access": 497090,
+        "examples": [
+          "STD killed $r1, %stack.458, 0, debug-location !385170",
+          "$r1 = LDD %stack.458, 0, debug-location !385222"
+        ],
+        "live_range_count": 1310,
+        "live_first_B": 7,
+        "live_last_B": 497647,
+        "peak_live_interval": [
+          137836,
+          139141
+        ]
+      },
+      {
+        "offset": -200,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 459,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 114,
+          "LDD": 118,
+          "STW32": 3486,
+          "LDW32": 46
+        },
+        "first_access": 8,
+        "last_access": 495859,
+        "examples": [
+          "STD killed $r1, %stack.459, 0, debug-location !385172",
+          "$r1 = LDD %stack.459, 0, debug-location !385220"
+        ],
+        "live_range_count": 5255,
+        "live_first_B": 9,
+        "live_last_B": 497361,
+        "peak_live_interval": [
+          137053,
+          138999
+        ]
+      },
+      {
+        "offset": -208,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 460,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 73,
+          "LDD": 71,
+          "STW32": 2038,
+          "LDW32": 40
+        },
+        "first_access": 593,
+        "last_access": 496054,
+        "examples": [
+          "STD killed $r3, %stack.460, 0",
+          "$r3 = LDD %stack.460, 0"
+        ],
+        "live_range_count": 3695,
+        "live_first_B": 594,
+        "live_last_B": 496054,
+        "peak_live_interval": [
+          137053,
+          138999
+        ]
+      },
+      {
+        "offset": -216,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 461,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 122,
+          "LDD": 134,
+          "STW32": 2957,
+          "LDW32": 42
+        },
+        "first_access": 0,
+        "last_access": 496016,
+        "examples": [
+          "STD $r1, %stack.461, 0",
+          "$r6 = LDD %stack.461, 0"
+        ],
+        "live_range_count": 4415,
+        "live_first_B": 1,
+        "live_last_B": 496922,
+        "peak_live_interval": [
+          137053,
+          138999
+        ]
+      },
+      {
+        "offset": -224,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 462,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 223,
+          "STW32": 937,
+          "LDW32": 16
+        },
+        "first_access": 39,
+        "last_access": 495847,
+        "examples": [
+          "STD killed $r2, %stack.462, 0, debug-location !385194",
+          "$r1 = LDD %stack.462, 0, debug-location !385555"
+        ],
+        "live_range_count": 1370,
+        "live_first_B": 40,
+        "live_last_B": 497647,
+        "peak_live_interval": [
+          134568,
+          205172
+        ]
+      },
+      {
+        "offset": -232,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 463,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 224,
+          "STW32": 937,
+          "LDW32": 16
+        },
+        "first_access": 50,
+        "last_access": 495845,
+        "examples": [
+          "STD $r1, %stack.463, 0",
+          "$r1 = LDD %stack.463, 0, debug-location !385548"
+        ],
+        "live_range_count": 1375,
+        "live_first_B": 51,
+        "live_last_B": 497647,
+        "peak_live_interval": [
+          134568,
+          205172
+        ]
+      },
+      {
+        "offset": -240,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 464,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3933,
+          "LDW32": 119,
+          "STD": 9,
+          "LDD": 15
+        },
+        "first_access": 1188,
+        "last_access": 495840,
+        "examples": [
+          "STW32 killed $w2, %stack.464, 0",
+          "STW32 killed $w2, %stack.464, 0"
+        ],
+        "live_range_count": 5953,
+        "live_first_B": 1189,
+        "live_last_B": 497361,
+        "peak_live_interval": [
+          137053,
+          138999
+        ]
+      },
+      {
+        "offset": -248,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 465,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 21,
+          "LDD": 1228,
+          "STW32": 1684,
+          "LDW32": 28
+        },
+        "first_access": 1623,
+        "last_access": 496011,
+        "examples": [
+          "STD $r4, %stack.465, 0",
+          "$r4 = LDD %stack.465, 0"
+        ],
+        "live_range_count": 3030,
+        "live_first_B": 1624,
+        "live_last_B": 496011,
+        "peak_live_interval": [
+          137833,
+          138999
+        ]
+      },
+      {
+        "offset": -256,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 466,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 21,
+          "LDD": 1941,
+          "STW32": 1590,
+          "LDW32": 25
+        },
+        "first_access": 1631,
+        "last_access": 496009,
+        "examples": [
+          "STD $r6, %stack.466, 0",
+          "STD $r6, %stack.466, 0"
+        ],
+        "live_range_count": 3092,
+        "live_first_B": 1632,
+        "live_last_B": 496009,
+        "peak_live_interval": [
+          138916,
+          138999
+        ]
+      },
+      {
+        "offset": -264,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 467,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 42,
+          "LDD": 54,
+          "STW32": 1413,
+          "LDW32": 18
+        },
+        "first_access": 1138,
+        "last_access": 496004,
+        "examples": [
+          "STD killed $r1, %stack.467, 0, debug-location !385441",
+          "STD killed $r1, %stack.467, 0"
+        ],
+        "live_range_count": 2362,
+        "live_first_B": 1139,
+        "live_last_B": 496004,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -272,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 468,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3599,
+          "LDW32": 94,
+          "STD": 7,
+          "LDD": 1322
+        },
+        "first_access": 1190,
+        "last_access": 496002,
+        "examples": [
+          "STW32 killed $w2, %stack.468, 0",
+          "$w7 = LDW32 %stack.468, 0"
+        ],
+        "live_range_count": 5475,
+        "live_first_B": 1191,
+        "live_last_B": 496922,
+        "peak_live_interval": [
+          137053,
+          138990
+        ]
+      },
+      {
+        "offset": -280,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 469,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 34,
+          "LDD": 37,
+          "STW32": 1413,
+          "LDW32": 18
+        },
+        "first_access": 1044,
+        "last_access": 495997,
+        "examples": [
+          "STD killed $r1, %stack.469, 0",
+          "$r3 = LDD %stack.469, 0"
+        ],
+        "live_range_count": 2344,
+        "live_first_B": 1045,
+        "live_last_B": 495997,
+        "peak_live_interval": [
+          134568,
+          205172
+        ]
+      },
+      {
+        "offset": -288,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 470,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3903,
+          "LDW32": 112,
+          "LDD": 2467,
+          "STD": 112
+        },
+        "first_access": 1633,
+        "last_access": 495943,
+        "examples": [
+          "STW32 killed $w1, %stack.470, 0",
+          "STW32 killed $w1, %stack.470, 0, debug-location !385802"
+        ],
+        "live_range_count": 7276,
+        "live_first_B": 1634,
+        "live_last_B": 495943,
+        "peak_live_interval": [
+          138856,
+          138999
+        ]
+      },
+      {
+        "offset": -296,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 471,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 23,
+          "LDD": 116,
+          "STW32": 3208,
+          "LDW32": 44
+        },
+        "first_access": 1626,
+        "last_access": 495995,
+        "examples": [
+          "STD killed $r1, %stack.471, 0",
+          "STD killed $r1, %stack.471, 0, debug-location !385805"
+        ],
+        "live_range_count": 5438,
+        "live_first_B": 1627,
+        "live_last_B": 495995,
+        "peak_live_interval": [
+          138561,
+          138999
+        ]
+      },
+      {
+        "offset": -304,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 472,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 76,
+          "LDD": 51,
+          "STW32": 2227,
+          "LDW32": 24
+        },
+        "first_access": 1061,
+        "last_access": 496018,
+        "examples": [
+          "STD $r0, %stack.472, 0",
+          "$r0 = LDD %stack.472, 0"
+        ],
+        "live_range_count": 4055,
+        "live_first_B": 1062,
+        "live_last_B": 496018,
+        "peak_live_interval": [
+          137053,
+          138999
+        ]
+      },
+      {
+        "offset": -312,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 473,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 14,
+          "LDD": 38,
+          "STW32": 1421,
+          "LDW32": 12
+        },
+        "first_access": 1627,
+        "last_access": 496025,
+        "examples": [
+          "STD killed $r7, %stack.473, 0, debug-location !385741",
+          "$r7 = LDD %stack.473, 0"
+        ],
+        "live_range_count": 2353,
+        "live_first_B": 1628,
+        "live_last_B": 496025,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -320,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 474,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 1,
+          "STW32": 1407,
+          "LDW32": 12
+        },
+        "first_access": 1635,
+        "last_access": 495933,
+        "examples": [
+          "STD killed $r6, %stack.474, 0",
+          "$r6 = LDD %stack.474, 0"
+        ],
+        "live_range_count": 2309,
+        "live_first_B": 1636,
+        "live_last_B": 495933,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -328,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 475,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 134,
+          "LDD": 288,
+          "STW32": 3931,
+          "LDW32": 57
+        },
+        "first_access": 1628,
+        "last_access": 496027,
+        "examples": [
+          "STD killed $r3, %stack.475, 0",
+          "$r1 = LDD %stack.475, 0, debug-location !386376"
+        ],
+        "live_range_count": 6296,
+        "live_first_B": 1629,
+        "live_last_B": 496027,
+        "peak_live_interval": [
+          138844,
+          138999
+        ]
+      },
+      {
+        "offset": -336,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 476,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1416,
+          "LDW32": 23,
+          "STD": 5,
+          "LDD": 23
+        },
+        "first_access": 1197,
+        "last_access": 495935,
+        "examples": [
+          "STW32 killed $w2, %stack.476, 0",
+          "$w2 = LDW32 %stack.476, 0, debug-location !385731"
+        ],
+        "live_range_count": 2335,
+        "live_first_B": 1198,
+        "live_last_B": 495935,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -344,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 477,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1358,
+          "LDW32": 15,
+          "STD": 4,
+          "LDD": 4
+        },
+        "first_access": 1199,
+        "last_access": 496034,
+        "examples": [
+          "STW32 killed $w2, %stack.477, 0",
+          "$w3 = LDW32 %stack.477, 0"
+        ],
+        "live_range_count": 2210,
+        "live_first_B": 1200,
+        "live_last_B": 496034,
+        "peak_live_interval": [
+          134568,
+          175213
+        ]
+      },
+      {
+        "offset": -352,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 478,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 2318,
+          "LDW32": 41,
+          "STD": 6,
+          "LDD": 8
+        },
+        "first_access": 1193,
+        "last_access": 495937,
+        "examples": [
+          "STW32 killed $w2, %stack.478, 0",
+          "STW32 killed $w2, %stack.478, 0"
+        ],
+        "live_range_count": 4198,
+        "live_first_B": 1194,
+        "live_last_B": 495937,
+        "peak_live_interval": [
+          137053,
+          138999
+        ]
+      },
+      {
+        "offset": -360,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 479,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 5316,
+          "LDW32": 123,
+          "STD": 86,
+          "LDD": 152
+        },
+        "first_access": 1629,
+        "last_access": 496036,
+        "examples": [
+          "STW32 killed $w5, %stack.479, 0",
+          "$w2 = LDW32 %stack.479, 0, debug-location !386315"
+        ],
+        "live_range_count": 8593,
+        "live_first_B": 1630,
+        "live_last_B": 496036,
+        "peak_live_interval": [
+          138856,
+          138999
+        ]
+      },
+      {
+        "offset": -368,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 480,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 133,
+          "LDD": 398,
+          "STW32": 2995,
+          "LDW32": 32
+        },
+        "first_access": 1638,
+        "last_access": 495939,
+        "examples": [
+          "STD killed $r2, %stack.480, 0",
+          "STD killed $r6, %stack.480, 0"
+        ],
+        "live_range_count": 5080,
+        "live_first_B": 1639,
+        "live_last_B": 495939,
+        "peak_live_interval": [
+          138844,
+          138999
+        ]
+      },
+      {
+        "offset": -376,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 481,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1207,
+          "LDW32": 25,
+          "STD": 5,
+          "LDD": 8
+        },
+        "first_access": 1195,
+        "last_access": 497842,
+        "examples": [
+          "STW32 killed $w2, %stack.481, 0",
+          "STW32 killed $w2, %stack.481, 0"
+        ],
+        "live_range_count": 2060,
+        "live_first_B": 1196,
+        "live_last_B": 497966,
+        "peak_live_interval": [
+          134568,
+          205172
+        ]
+      },
+      {
+        "offset": -384,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 482,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 79,
+          "STW32": 3726,
+          "LDW32": 52,
+          "LDD": 168
+        },
+        "first_access": 1667,
+        "last_access": 496652,
+        "examples": [
+          "STD killed $r6, %stack.482, 0",
+          "STD killed $r6, %stack.482, 0"
+        ],
+        "live_range_count": 6160,
+        "live_first_B": 1668,
+        "live_last_B": 496775,
+        "peak_live_interval": [
+          138856,
+          138986
+        ]
+      },
+      {
+        "offset": -392,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 483,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 42,
+          "LDD": 33,
+          "STW32": 1222,
+          "LDW32": 22
+        },
+        "first_access": 1200,
+        "last_access": 495945,
+        "examples": [
+          "STD killed $r1, %stack.483, 0",
+          "$r1 = LDD %stack.483, 0"
+        ],
+        "live_range_count": 2236,
+        "live_first_B": 1201,
+        "live_last_B": 495945,
+        "peak_live_interval": [
+          138893,
+          139081
+        ]
+      },
+      {
+        "offset": -400,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 484,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 952,
+          "LDW32": 18,
+          "STD": 32,
+          "LDD": 957
+        },
+        "first_access": 1663,
+        "last_access": 496045,
+        "examples": [
+          "STW32 killed $w8, %stack.484, 0",
+          "STW32 killed $w8, %stack.484, 0"
+        ],
+        "live_range_count": 1914,
+        "live_first_B": 1664,
+        "live_last_B": 497831,
+        "peak_live_interval": [
+          138562,
+          139117
+        ]
+      },
+      {
+        "offset": -408,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 485,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 20,
+          "STW32": 1894,
+          "LDW32": 26,
+          "LDD": 1233
+        },
+        "first_access": 6459,
+        "last_access": 496052,
+        "examples": [
+          "STD $r1, %stack.485, 0",
+          "STW32 killed $w8, %stack.485, 0"
+        ],
+        "live_range_count": 3818,
+        "live_first_B": 6460,
+        "live_last_B": 496052,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -416,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 486,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 738,
+          "LDW32": 31,
+          "STD": 44,
+          "LDD": 9
+        },
+        "first_access": 1196,
+        "last_access": 497372,
+        "examples": [
+          "STW32 killed $w2, %stack.486, 0",
+          "$w2 = LDW32 %stack.486, 0, debug-location !385547"
+        ],
+        "live_range_count": 1606,
+        "live_first_B": 1197,
+        "live_last_B": 497500,
+        "peak_live_interval": [
+          138916,
+          139081
+        ]
+      },
+      {
+        "offset": -424,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 487,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1874,
+          "LDW32": 89,
+          "STD": 6,
+          "LDD": 8
+        },
+        "first_access": 6458,
+        "last_access": 495988,
+        "examples": [
+          "STW32 killed $w5, %stack.487, 0",
+          "STW32 killed $w5, %stack.487, 0"
+        ],
+        "live_range_count": 2310,
+        "live_first_B": 6459,
+        "live_last_B": 495988,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -432,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 488,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3709,
+          "LDW32": 68,
+          "STD": 3,
+          "LDD": 60
+        },
+        "first_access": 18338,
+        "last_access": 495986,
+        "examples": [
+          "STW32 killed $w5, %stack.488, 0",
+          "STW32 killed $w5, %stack.488, 0"
+        ],
+        "live_range_count": 5207,
+        "live_first_B": 18339,
+        "live_last_B": 495986,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -440,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 489,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 4150,
+          "LDW32": 66,
+          "STD": 3,
+          "LDD": 60
+        },
+        "first_access": 18732,
+        "last_access": 495979,
+        "examples": [
+          "STW32 killed $w5, %stack.489, 0",
+          "STW32 killed $w5, %stack.489, 0"
+        ],
+        "live_range_count": 6087,
+        "live_first_B": 18733,
+        "live_last_B": 495979,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -448,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 490,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 4372,
+          "LDW32": 66,
+          "STD": 3,
+          "LDD": 23
+        },
+        "first_access": 19245,
+        "last_access": 495493,
+        "examples": [
+          "STW32 killed $w2, %stack.490, 0",
+          "STW32 killed $w2, %stack.490, 0"
+        ],
+        "live_range_count": 6536,
+        "live_first_B": 19246,
+        "live_last_B": 495493,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -456,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 491,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 5070,
+          "LDW32": 70,
+          "STD": 4,
+          "LDD": 42
+        },
+        "first_access": 18745,
+        "last_access": 495486,
+        "examples": [
+          "STW32 killed $w2, %stack.491, 0",
+          "STW32 killed $w2, %stack.491, 0"
+        ],
+        "live_range_count": 7979,
+        "live_first_B": 18746,
+        "live_last_B": 495486,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -464,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 492,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 26,
+          "STW32": 4994,
+          "LDW32": 64
+        },
+        "first_access": 18743,
+        "last_access": 443035,
+        "examples": [
+          "STD killed $r9, %stack.492, 0",
+          "$r9 = LDD %stack.492, 0"
+        ],
+        "live_range_count": 7933,
+        "live_first_B": 18744,
+        "live_last_B": 443035,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -472,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 493,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 18,
+          "STW32": 5063,
+          "LDW32": 66
+        },
+        "first_access": 6476,
+        "last_access": 443125,
+        "examples": [
+          "STD $r4, %stack.493, 0, debug-location !388719",
+          "$r4 = LDD %stack.493, 0"
+        ],
+        "live_range_count": 7920,
+        "live_first_B": 6477,
+        "live_last_B": 443125,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -480,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 494,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 9,
+          "STW32": 5140,
+          "LDW32": 66
+        },
+        "first_access": 18222,
+        "last_access": 443132,
+        "examples": [
+          "STD $r5, %stack.494, 0, debug-location !388788",
+          "$r4 = LDD %stack.494, 0"
+        ],
+        "live_range_count": 8059,
+        "live_first_B": 18223,
+        "live_last_B": 443132,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -488,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 495,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 10,
+          "STW32": 4971,
+          "LDW32": 58
+        },
+        "first_access": 18529,
+        "last_access": 443037,
+        "examples": [
+          "STD $r5, %stack.495, 0, debug-location !388870",
+          "$r3 = LDD %stack.495, 0"
+        ],
+        "live_range_count": 7756,
+        "live_first_B": 18530,
+        "live_last_B": 443037,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -496,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 496,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "LDD": 10,
+          "STW32": 4985,
+          "LDW32": 64
+        },
+        "first_access": 18339,
+        "last_access": 443134,
+        "examples": [
+          "STD $r4, %stack.496, 0, debug-location !388832",
+          "$r3 = LDD %stack.496, 0"
+        ],
+        "live_range_count": 7844,
+        "live_first_B": 18340,
+        "live_last_B": 443134,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -504,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 497,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "LDD": 8,
+          "STW32": 5891,
+          "LDW32": 70
+        },
+        "first_access": 19269,
+        "last_access": 443039,
+        "examples": [
+          "STD killed $r5, %stack.497, 0",
+          "dead $r1 = LDD %stack.497, 0"
+        ],
+        "live_range_count": 9744,
+        "live_first_B": 19270,
+        "live_last_B": 443039,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -512,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 498,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 2,
+          "STW32": 5914,
+          "LDW32": 77
+        },
+        "first_access": 19242,
+        "last_access": 443141,
+        "examples": [
+          "STD $r3, %stack.498, 0",
+          "$r2 = LDD %stack.498, 0"
+        ],
+        "live_range_count": 9758,
+        "live_first_B": 19243,
+        "live_last_B": 443141,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -520,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 499,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5821,
+          "LDW32": 60
+        },
+        "first_access": 19240,
+        "last_access": 443041,
+        "examples": [
+          "STD $r5, %stack.499, 0",
+          "$r3 = LDD %stack.499, 0, debug-location !389948"
+        ],
+        "live_range_count": 9651,
+        "live_first_B": 19241,
+        "live_last_B": 443041,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -528,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 500,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5744,
+          "LDW32": 62
+        },
+        "first_access": 19250,
+        "last_access": 443143,
+        "examples": [
+          "STD $r2, %stack.500, 0",
+          "$r1 = LDD %stack.500, 0, debug-location !389949"
+        ],
+        "live_range_count": 9557,
+        "live_first_B": 19251,
+        "live_last_B": 443143,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -536,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 501,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5193,
+          "LDW32": 57
+        },
+        "first_access": 19310,
+        "last_access": 443043,
+        "examples": [
+          "STD $r6, %stack.501, 0",
+          "$r3 = LDD %stack.501, 0"
+        ],
+        "live_range_count": 8972,
+        "live_first_B": 19311,
+        "live_last_B": 443043,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -544,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 502,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5145,
+          "LDW32": 63
+        },
+        "first_access": 19307,
+        "last_access": 443150,
+        "examples": [
+          "STD $r3, %stack.502, 0",
+          "$r2 = LDD %stack.502, 0, debug-location !389951"
+        ],
+        "live_range_count": 8891,
+        "live_first_B": 19308,
+        "live_last_B": 443150,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -552,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 503,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 8,
+          "STW32": 4049,
+          "LDW32": 53
+        },
+        "first_access": 18207,
+        "last_access": 443045,
+        "examples": [
+          "STD killed $r0, %stack.503, 0, debug-location !388783",
+          "$r3 = LDD %stack.503, 0"
+        ],
+        "live_range_count": 6751,
+        "live_first_B": 18208,
+        "live_last_B": 443045,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -560,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 504,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "LDD": 17,
+          "STW32": 3933,
+          "LDW32": 44
+        },
+        "first_access": 7494,
+        "last_access": 443152,
+        "examples": [
+          "STD killed $r8, %stack.504, 0, debug-location !388746",
+          "$r3 = LDD %stack.504, 0"
+        ],
+        "live_range_count": 6723,
+        "live_first_B": 7495,
+        "live_last_B": 443152,
+        "peak_live_interval": [
+          138982,
+          139000
+        ]
+      },
+      {
+        "offset": -568,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 505,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 5,
+          "STW32": 4247,
+          "LDW32": 48,
+          "LDD": 31
+        },
+        "first_access": 19213,
+        "last_access": 443049,
+        "examples": [
+          "STD $r3, %stack.505, 0",
+          "STW32 killed $w1, %stack.505, 0"
+        ],
+        "live_range_count": 7749,
+        "live_first_B": 19214,
+        "live_last_B": 443049,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -576,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 506,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 6,
+          "STW32": 3831,
+          "LDW32": 48,
+          "LDD": 31
+        },
+        "first_access": 19209,
+        "last_access": 443159,
+        "examples": [
+          "STD $r2, %stack.506, 0",
+          "STW32 killed $w1, %stack.506, 0"
+        ],
+        "live_range_count": 6976,
+        "live_first_B": 19210,
+        "live_last_B": 443159,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -584,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 507,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 5,
+          "STW32": 3893,
+          "LDW32": 45,
+          "LDD": 24
+        },
+        "first_access": 19173,
+        "last_access": 443051,
+        "examples": [
+          "STD $r3, %stack.507, 0",
+          "STW32 killed $w1, %stack.507, 0, debug-location !390386"
+        ],
+        "live_range_count": 6980,
+        "live_first_B": 19174,
+        "live_last_B": 443051,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -592,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 508,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 5,
+          "STW32": 3690,
+          "LDW32": 52,
+          "LDD": 18
+        },
+        "first_access": 19171,
+        "last_access": 443095,
+        "examples": [
+          "STD $r5, %stack.508, 0",
+          "STW32 killed $w1, %stack.508, 0"
+        ],
+        "live_range_count": 6596,
+        "live_first_B": 19172,
+        "live_last_B": 443095,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -600,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 509,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 6,
+          "STW32": 2581,
+          "LDW32": 42,
+          "LDD": 17
+        },
+        "first_access": 19181,
+        "last_access": 443093,
+        "examples": [
+          "STD $r2, %stack.509, 0",
+          "STW32 killed $w1, %stack.509, 0"
+        ],
+        "live_range_count": 4783,
+        "live_first_B": 19182,
+        "live_last_B": 443093,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -608,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 510,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 6,
+          "STW32": 1967,
+          "LDW32": 48,
+          "LDD": 13
+        },
+        "first_access": 19294,
+        "last_access": 443086,
+        "examples": [
+          "STD killed $r5, %stack.510, 0",
+          "STW32 killed $w4, %stack.510, 0"
+        ],
+        "live_range_count": 3703,
+        "live_first_B": 19295,
+        "live_last_B": 443086,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -616,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 511,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 4,
+          "STW32": 1026,
+          "LDW32": 46,
+          "LDD": 9
+        },
+        "first_access": 19202,
+        "last_access": 443084,
+        "examples": [
+          "STD $r5, %stack.511, 0",
+          "STW32 killed $w4, %stack.511, 0"
+        ],
+        "live_range_count": 1907,
+        "live_first_B": 19203,
+        "live_last_B": 443084,
+        "peak_live_interval": [
+          138982,
+          138999
+        ]
+      },
+      {
+        "offset": -624,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 512,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 6,
+          "STW32": 1266,
+          "LDW32": 50
+        },
+        "first_access": 19026,
+        "last_access": 443077,
+        "examples": [
+          "STD $r0, %stack.512, 0, debug-location !389030",
+          "$r5 = LDD %stack.512, 0, debug-location !389672"
+        ],
+        "live_range_count": 2251,
+        "live_first_B": 19027,
+        "live_last_B": 443077,
+        "peak_live_interval": [
+          138982,
+          138986
+        ]
+      },
+      {
+        "offset": -632,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 513,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 5,
+          "STW32": 878,
+          "LDW32": 46
+        },
+        "first_access": 18930,
+        "last_access": 443075,
+        "examples": [
+          "STD $r5, %stack.513, 0, debug-location !389007",
+          "$r0 = LDD %stack.513, 0, debug-location !389639"
+        ],
+        "live_range_count": 1490,
+        "live_first_B": 18931,
+        "live_last_B": 443075,
+        "peak_live_interval": [
+          138982,
+          138986
+        ]
+      },
+      {
+        "offset": -640,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 514,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 2,
+          "STW32": 440,
+          "LDW32": 40
+        },
+        "first_access": 19027,
+        "last_access": 390033,
+        "examples": [
+          "STD $r4, %stack.514, 0, debug-location !389030",
+          "$r3 = LDD %stack.514, 0"
+        ],
+        "live_range_count": 656,
+        "live_first_B": 19028,
+        "live_last_B": 390033,
+        "peak_live_interval": [
+          138982,
+          138986
+        ]
+      },
+      {
+        "offset": -648,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 515,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 4,
+          "LDD": 8,
+          "STW32": 28,
+          "LDW32": 28
+        },
+        "first_access": 18931,
+        "last_access": 397852,
+        "examples": [
+          "STD $r4, %stack.515, 0, debug-location !389007",
+          "$r3 = LDD %stack.515, 0"
+        ],
+        "live_range_count": 56,
+        "live_first_B": 18932,
+        "live_last_B": 397852,
+        "peak_live_interval": [
+          138982,
+          138986
+        ]
+      },
+      {
+        "offset": -656,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 516,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 1,
+          "STW32": 29,
+          "LDW32": 29
+        },
+        "first_access": 18835,
+        "last_access": 360867,
+        "examples": [
+          "STD $r1, %stack.516, 0, debug-location !388972",
+          "STD $r4, %stack.516, 0"
+        ],
+        "live_range_count": 40,
+        "live_first_B": 18836,
+        "live_last_B": 360867,
+        "peak_live_interval": [
+          138982,
+          138986
+        ]
+      },
+      {
+        "offset": -664,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 517,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 4,
+          "STW32": 18,
+          "LDW32": 18
+        },
+        "first_access": 134668,
+        "last_access": 360865,
+        "examples": [
+          "STD killed $r0, %stack.517, 0",
+          "$r0 = LDD %stack.517, 0"
+        ],
+        "live_range_count": 25,
+        "live_first_B": 134669,
+        "live_last_B": 360865,
+        "peak_live_interval": [
+          138986,
+          138994
+        ]
+      },
+      {
+        "offset": -672,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 518,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 6,
+          "STW32": 16,
+          "LDW32": 16
+        },
+        "first_access": 134666,
+        "last_access": 371526,
+        "examples": [
+          "STD killed $r7, %stack.518, 0",
+          "$r7 = LDD %stack.518, 0"
+        ],
+        "live_range_count": 31,
+        "live_first_B": 134667,
+        "live_last_B": 371526,
+        "peak_live_interval": [
+          138985,
+          138995
+        ]
+      },
+      {
+        "offset": -680,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 519,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "LDD": 8,
+          "STW32": 4,
+          "LDW32": 4
+        },
+        "first_access": 134840,
+        "last_access": 380877,
+        "examples": [
+          "STD killed $r5, %stack.519, 0",
+          "$r5 = LDD %stack.519, 0"
+        ],
+        "live_range_count": 25,
+        "live_first_B": 134841,
+        "live_last_B": 380877,
+        "peak_live_interval": [
+          138983,
+          138997
+        ]
+      }
+    ]
+  },
+  {
+    "request": "post-JJoagQ",
+    "B": "/workspaces/kprog-raw/atetframe26/baseline/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "peak_B": 179530,
+    "live_bytes": 640,
+    "allocated_peak_bytes": 680,
+    "by_kind": {
+      "typed pointer representative": 136,
+      "tag word": 8,
+      "helper argument area": 32,
+      "typed register spill (scalar/pointer unresolved)": 504
+    },
+    "slots": [
+      {
+        "offset": -8,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 0,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 1,
+          "LDD": 1
+        },
+        "first_access": 16,
+        "last_access": 219381,
+        "examples": [
+          "STD_imm 0, %stack.0, 0, debug-location !381488 :: (store (s64) into %ir.1, !tbaa !381466)",
+          "STD killed $r6, %stack.0, 0, debug-location !414989 :: (volatile store (s64) into %ir.1, !tbaa !381466)"
+        ],
+        "live_range_count": 156,
+        "live_first_B": 17,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -16,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 1,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 2,
+          "LDD": 2
+        },
+        "first_access": 17,
+        "last_access": 219208,
+        "examples": [
+          "STD_imm 0, %stack.1, 0, debug-location !381488 :: (store (s64) into %ir.2, !tbaa !381466)",
+          "STD killed $r2, %stack.1, 0, debug-location !415026 :: (volatile store (s64) into %ir.2, !tbaa !381466)"
+        ],
+        "live_range_count": 157,
+        "live_first_B": 18,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -24,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 2,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 2,
+          "LDD": 2
+        },
+        "first_access": 18,
+        "last_access": 219211,
+        "examples": [
+          "STD_imm 0, %stack.2, 0, debug-location !381488 :: (store (s64) into %ir.3, !tbaa !381466)",
+          "STD killed $r2, %stack.2, 0, debug-location !415028 :: (volatile store (s64) into %ir.3, !tbaa !381466)"
+        ],
+        "live_range_count": 157,
+        "live_first_B": 19,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -32,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 3,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "STD": 2,
+          "LDD": 1
+        },
+        "first_access": 19,
+        "last_access": 198176,
+        "examples": [
+          "STD_imm 0, %stack.3, 0, debug-location !381488 :: (store (s64) into %ir.4, !tbaa !381466)",
+          "STD_imm 0, %stack.3, 0, debug-location !385196 :: (volatile store (s64) into %ir.4, !tbaa !381466)"
+        ],
+        "live_range_count": 159,
+        "live_first_B": 20,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          198004
+        ]
+      },
+      {
+        "offset": -40,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 4,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 4,
+          "STD": 2,
+          "LDD": 7
+        },
+        "first_access": 20,
+        "last_access": 319236,
+        "examples": [
+          "STD_imm 0, %stack.4, 0, debug-location !381488 :: (store (s64) into %ir.5, !tbaa !381466)",
+          "STD_imm 0, %stack.4, 0, debug-location !385198 :: (volatile store (s64) into %ir.5, !tbaa !381466)"
+        ],
+        "live_range_count": 160,
+        "live_first_B": 21,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -48,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 5,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "LDD": 7,
+          "STD": 2
+        },
+        "first_access": 21,
+        "last_access": 319240,
+        "examples": [
+          "STD_imm 0, %stack.5, 0, debug-location !381488 :: (store (s64) into %ir.6, !tbaa !381466)",
+          "STD_imm 0, %stack.5, 0, debug-location !385122 :: (volatile store (s64) into %ir.6, !tbaa !381466)"
+        ],
+        "live_range_count": 159,
+        "live_first_B": 22,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -56,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 6,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "STD": 7,
+          "LDD": 15
+        },
+        "first_access": 22,
+        "last_access": 437971,
+        "examples": [
+          "STD_imm 0, %stack.6, 0, debug-location !381488 :: (store (s64) into %ir.7, !tbaa !381466)",
+          "STD_imm 0, %stack.6, 0, debug-location !385124 :: (volatile store (s64) into %ir.7, !tbaa !381466)"
+        ],
+        "live_range_count": 165,
+        "live_first_B": 23,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -64,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 7,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 7,
+          "LDD": 14
+        },
+        "first_access": 23,
+        "last_access": 319248,
+        "examples": [
+          "STD_imm 0, %stack.7, 0, debug-location !381488 :: (store (s64) into %ir.8, !tbaa !381466)",
+          "STD killed $r6, %stack.7, 0, debug-location !400693 :: (volatile store (s64) into %ir.8, !tbaa !381466)"
+        ],
+        "live_range_count": 163,
+        "live_first_B": 24,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -72,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 8,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 10,
+          "LDD": 18
+        },
+        "first_access": 24,
+        "last_access": 437975,
+        "examples": [
+          "STD_imm 0, %stack.8, 0, debug-location !381488 :: (store (s64) into %ir.9, !tbaa !381466)",
+          "STD killed $r1, %stack.8, 0, debug-location !399834 :: (volatile store (s64) into %ir.9, !tbaa !381466)"
+        ],
+        "live_range_count": 165,
+        "live_first_B": 25,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -80,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 9,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 12,
+          "LDD": 16
+        },
+        "first_access": 25,
+        "last_access": 437804,
+        "examples": [
+          "STD_imm 0, %stack.9, 0, debug-location !381488 :: (store (s64) into %ir.10, !tbaa !381466)",
+          "STD $r7, %stack.9, 0, debug-location !399083 :: (volatile store (s64) into %ir.10, !tbaa !381466)"
+        ],
+        "live_range_count": 167,
+        "live_first_B": 26,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -88,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 10,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 5,
+          "LDD": 33,
+          "STD": 15
+        },
+        "first_access": 26,
+        "last_access": 437807,
+        "examples": [
+          "STD_imm 0, %stack.10, 0, debug-location !381488 :: (store (s64) into %ir.11, !tbaa !381466)",
+          "STD_imm 632, %stack.10, 0, debug-location !384884 :: (volatile store (s64) into %ir.11, !tbaa !381466)"
+        ],
+        "live_range_count": 175,
+        "live_first_B": 27,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -96,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 11,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "STD": 14,
+          "LDD": 23
+        },
+        "first_access": 27,
+        "last_access": 437810,
+        "examples": [
+          "STD_imm 0, %stack.11, 0, debug-location !381488 :: (store (s64) into %ir.12, !tbaa !381466)",
+          "STD killed $r9, %stack.11, 0, debug-location !399342 :: (volatile store (s64) into %ir.12, !tbaa !381466)"
+        ],
+        "live_range_count": 169,
+        "live_first_B": 28,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -104,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 12,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 2,
+          "STD": 19,
+          "LDD": 44
+        },
+        "first_access": 28,
+        "last_access": 437601,
+        "examples": [
+          "STD_imm 0, %stack.12, 0, debug-location !381488 :: (store (s64) into %ir.13, !tbaa !381466)",
+          "STD $r1, %stack.12, 0, debug-location !384918 :: (volatile store (s64) into %ir.13, !tbaa !381466)"
+        ],
+        "live_range_count": 176,
+        "live_first_B": 29,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -112,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 13,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 2,
+          "STD": 19,
+          "LDD": 44
+        },
+        "first_access": 29,
+        "last_access": 437604,
+        "examples": [
+          "STD_imm 0, %stack.13, 0, debug-location !381488 :: (store (s64) into %ir.14, !tbaa !381466)",
+          "STD $r1, %stack.13, 0, debug-location !384920 :: (volatile store (s64) into %ir.14, !tbaa !381466)"
+        ],
+        "live_range_count": 176,
+        "live_first_B": 30,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -120,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 14,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 7,
+          "STD": 6,
+          "LDD": 38
+        },
+        "first_access": 30,
+        "last_access": 426869,
+        "examples": [
+          "STD_imm 0, %stack.14, 0, debug-location !381488 :: (store (s64) into %ir.15, !tbaa !381466)",
+          "STD killed $r1, %stack.14, 0, debug-location !383785 :: (volatile store (s64) into %ir.15, !tbaa !381466)"
+        ],
+        "live_range_count": 167,
+        "live_first_B": 31,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -128,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 15,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "STD": 6,
+          "LDD": 26
+        },
+        "first_access": 31,
+        "last_access": 426872,
+        "examples": [
+          "STD_imm 0, %stack.15, 0, debug-location !381488 :: (store (s64) into %ir.16, !tbaa !381466)",
+          "STD killed $r1, %stack.15, 0, debug-location !383787 :: (volatile store (s64) into %ir.16, !tbaa !381466)"
+        ],
+        "live_range_count": 163,
+        "live_first_B": 32,
+        "live_last_B": 441860,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -136,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 16,
+        "kind": "typed pointer representative",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "LDD": 1
+        },
+        "first_access": 32,
+        "last_access": 490125,
+        "examples": [
+          "STD_imm 0, %stack.16, 0, debug-location !381488 :: (store (s64) into %ir.17, !tbaa !381466)",
+          "$r1 = LDD %stack.16, 0, debug-location !383199 :: (dereferenceable load (s64) from %ir.17)"
+        ],
+        "live_range_count": 149,
+        "live_first_B": 33,
+        "live_last_B": 496199,
+        "peak_live_interval": [
+          131366,
+          202231
+        ]
+      },
+      {
+        "offset": -144,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 17,
+        "kind": "tag word",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 1,
+          "LDD": 211,
+          "STD": 45
+        },
+        "first_access": 52,
+        "last_access": 490230,
+        "examples": [
+          "STD_imm 0, %stack.17..sroa.0, 0, debug-location !381505 :: (volatile store (s64) into %ir..sroa.0, !tbaa !381466)",
+          "$r8 = LDD %stack.17..sroa.0, 0, debug-location !382168 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !381466)"
+        ],
+        "live_range_count": 193,
+        "live_first_B": 53,
+        "live_last_B": 496199,
+        "peak_live_interval": [
+          161399,
+          198097
+        ]
+      },
+      {
+        "offset": -168,
+        "size": 24,
+        "live_bytes": 24,
+        "slot": 18,
+        "kind": "helper argument area",
+        "proven_u32": false,
+        "accesses": {
+          "STD_imm": 3,
+          "LDD": 5421,
+          "STD": 5421,
+          "address": 560
+        },
+        "first_access": 33,
+        "last_access": 496148,
+        "examples": [
+          "STD_imm 0, %stack.18, 16, debug-location !381488 :: (store (s64) into %ir.18 + 16)",
+          "STD_imm 0, %stack.18, 8, debug-location !381488 :: (store (s64) into %ir.18 + 8)"
+        ],
+        "live_range_count": 151,
+        "live_first_B": 34,
+        "live_last_B": 496199,
+        "peak_live_interval": [
+          131366,
+          202231
+        ]
+      },
+      {
+        "offset": -176,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 19,
+        "kind": "helper argument area",
+        "proven_u32": false,
+        "accesses": {
+          "address": 481,
+          "LDW32": 308,
+          "LDD": 77,
+          "STD": 76
+        },
+        "first_access": 1071,
+        "last_access": 465926,
+        "examples": [
+          "$r1 = MOV_rr %stack.19",
+          "$w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !381651 :: (dereferenceable load (s32) from %ir.19, align 8)"
+        ],
+        "live_range_count": 324,
+        "live_first_B": 0,
+        "live_last_B": 495423,
+        "peak_live_interval": [
+          179264,
+          179579
+        ]
+      },
+      {
+        "offset": -184,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 452,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 24,
+          "LDD": 10296
+        },
+        "first_access": 4,
+        "last_access": 496192,
+        "examples": [
+          "STD killed $r1, %stack.452, 0, debug-location !381470",
+          "$r1 = LDD %stack.452, 0, debug-location !381526"
+        ],
+        "live_range_count": 377,
+        "live_first_B": 5,
+        "live_last_B": 496199,
+        "peak_live_interval": [
+          172516,
+          202326
+        ]
+      },
+      {
+        "offset": -192,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 453,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 14,
+          "LDD": 10613,
+          "STW32": 988,
+          "LDW32": 24
+        },
+        "first_access": 6,
+        "last_access": 495152,
+        "examples": [
+          "STD killed $r1, %stack.453, 0, debug-location !381472",
+          "$r1 = LDD %stack.453, 0, debug-location !381524"
+        ],
+        "live_range_count": 1320,
+        "live_first_B": 7,
+        "live_last_B": 495709,
+        "peak_live_interval": [
+          179314,
+          201968
+        ]
+      },
+      {
+        "offset": -200,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 454,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 120,
+          "LDD": 100,
+          "STW32": 3909,
+          "LDW32": 46
+        },
+        "first_access": 8,
+        "last_access": 493921,
+        "examples": [
+          "STD killed $r1, %stack.454, 0, debug-location !381474",
+          "$r1 = LDD %stack.454, 0, debug-location !381522"
+        ],
+        "live_range_count": 6117,
+        "live_first_B": 9,
+        "live_last_B": 495423,
+        "peak_live_interval": [
+          172880,
+          179728
+        ]
+      },
+      {
+        "offset": -208,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 455,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 131,
+          "LDD": 115,
+          "STW32": 2996,
+          "LDW32": 41
+        },
+        "first_access": 0,
+        "last_access": 494116,
+        "examples": [
+          "STD $r1, %stack.455, 0",
+          "$r6 = LDD %stack.455, 0"
+        ],
+        "live_range_count": 4502,
+        "live_first_B": 1,
+        "live_last_B": 494984,
+        "peak_live_interval": [
+          172891,
+          198382
+        ]
+      },
+      {
+        "offset": -216,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 456,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 193,
+          "STW32": 898,
+          "LDW32": 16
+        },
+        "first_access": 39,
+        "last_access": 493914,
+        "examples": [
+          "STD killed $r2, %stack.456, 0, debug-location !381496",
+          "$r7 = LDD %stack.456, 0"
+        ],
+        "live_range_count": 1335,
+        "live_first_B": 40,
+        "live_last_B": 495709,
+        "peak_live_interval": [
+          131366,
+          202231
+        ]
+      },
+      {
+        "offset": -224,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 457,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 224,
+          "STW32": 937,
+          "LDW32": 16
+        },
+        "first_access": 50,
+        "last_access": 493909,
+        "examples": [
+          "STD $r1, %stack.457, 0",
+          "$r1 = LDD %stack.457, 0, debug-location !381715"
+        ],
+        "live_range_count": 1375,
+        "live_first_B": 51,
+        "live_last_B": 495709,
+        "peak_live_interval": [
+          131366,
+          202231
+        ]
+      },
+      {
+        "offset": -232,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 458,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3522,
+          "LDW32": 104,
+          "STD": 9,
+          "LDD": 17
+        },
+        "first_access": 1087,
+        "last_access": 493907,
+        "examples": [
+          "STW32 killed $w2, %stack.458, 0",
+          "STW32 killed $w2, %stack.458, 0"
+        ],
+        "live_range_count": 5126,
+        "live_first_B": 1088,
+        "live_last_B": 495423,
+        "peak_live_interval": [
+          172897,
+          198382
+        ]
+      },
+      {
+        "offset": -240,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 459,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 87,
+          "LDD": 92,
+          "STW32": 2239,
+          "LDW32": 40
+        },
+        "first_access": 1039,
+        "last_access": 494078,
+        "examples": [
+          "STD killed $r6, %stack.459, 0",
+          "$r6 = LDD %stack.459, 0"
+        ],
+        "live_range_count": 4072,
+        "live_first_B": 1040,
+        "live_last_B": 494078,
+        "peak_live_interval": [
+          176304,
+          198391
+        ]
+      },
+      {
+        "offset": -248,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 460,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 20,
+          "LDD": 1196,
+          "STW32": 1675,
+          "LDW32": 24
+        },
+        "first_access": 1524,
+        "last_access": 494073,
+        "examples": [
+          "STD $r4, %stack.460, 0",
+          "$r4 = LDD %stack.460, 0"
+        ],
+        "live_range_count": 3010,
+        "live_first_B": 1525,
+        "live_last_B": 494073,
+        "peak_live_interval": [
+          179379,
+          179677
+        ]
+      },
+      {
+        "offset": -256,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 461,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 24,
+          "LDD": 1957,
+          "STW32": 1581,
+          "LDW32": 30
+        },
+        "first_access": 1532,
+        "last_access": 494071,
+        "examples": [
+          "STD $r7, %stack.461, 0",
+          "STD $r7, %stack.461, 0"
+        ],
+        "live_range_count": 3017,
+        "live_first_B": 1533,
+        "live_last_B": 494071,
+        "peak_live_interval": [
+          179380,
+          179676
+        ]
+      },
+      {
+        "offset": -264,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 462,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 4021,
+          "LDW32": 91,
+          "STD": 5,
+          "LDD": 1174
+        },
+        "first_access": 1089,
+        "last_access": 494066,
+        "examples": [
+          "STW32 killed $w2, %stack.462, 0",
+          "STW32 killed $w2, %stack.462, 0"
+        ],
+        "live_range_count": 6176,
+        "live_first_B": 1090,
+        "live_last_B": 494984,
+        "peak_live_interval": [
+          172902,
+          198382
+        ]
+      },
+      {
+        "offset": -272,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 463,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 11,
+          "LDD": 39,
+          "STW32": 1425,
+          "LDW32": 16
+        },
+        "first_access": 1043,
+        "last_access": 494064,
+        "examples": [
+          "STD killed $r1, %stack.463, 0",
+          "$r3 = LDD %stack.463, 0"
+        ],
+        "live_range_count": 2334,
+        "live_first_B": 1044,
+        "live_last_B": 494064,
+        "peak_live_interval": [
+          136169,
+          202231
+        ]
+      },
+      {
+        "offset": -280,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 464,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3932,
+          "LDW32": 66,
+          "LDD": 2475,
+          "STD": 120
+        },
+        "first_access": 1526,
+        "last_access": 494059,
+        "examples": [
+          "STW32 killed $w1, %stack.464, 0",
+          "STW32 killed $w1, %stack.464, 0, debug-location !381964"
+        ],
+        "live_range_count": 7096,
+        "live_first_B": 1527,
+        "live_last_B": 494059,
+        "peak_live_interval": [
+          179332,
+          179728
+        ]
+      },
+      {
+        "offset": -288,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 465,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 24,
+          "LDD": 1278,
+          "STW32": 3401,
+          "LDW32": 46
+        },
+        "first_access": 1534,
+        "last_access": 494005,
+        "examples": [
+          "STD killed $r1, %stack.465, 0",
+          "STD killed $r1, %stack.465, 0, debug-location !381967"
+        ],
+        "live_range_count": 5845,
+        "live_first_B": 1535,
+        "live_last_B": 494005,
+        "peak_live_interval": [
+          179325,
+          179728
+        ]
+      },
+      {
+        "offset": -296,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 466,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 2,
+          "STW32": 1409,
+          "LDW32": 14
+        },
+        "first_access": 1527,
+        "last_access": 494057,
+        "examples": [
+          "STD killed $r6, %stack.466, 0",
+          "$r6 = LDD %stack.466, 0"
+        ],
+        "live_range_count": 2305,
+        "live_first_B": 1528,
+        "live_last_B": 494057,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -304,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 467,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 98,
+          "LDD": 97,
+          "STW32": 2461,
+          "LDW32": 28
+        },
+        "first_access": 1081,
+        "last_access": 494080,
+        "examples": [
+          "STD killed $r0, %stack.467, 0",
+          "$r1 = LDD %stack.467, 0, debug-location !381907"
+        ],
+        "live_range_count": 4279,
+        "live_first_B": 1082,
+        "live_last_B": 494080,
+        "peak_live_interval": [
+          176315,
+          198382
+        ]
+      },
+      {
+        "offset": -312,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 468,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1425,
+          "LDW32": 19,
+          "STD": 5,
+          "LDD": 7
+        },
+        "first_access": 1098,
+        "last_access": 494087,
+        "examples": [
+          "STW32 killed $w2, %stack.468, 0",
+          "$w1 = LDW32 %stack.468, 0, debug-location !381703"
+        ],
+        "live_range_count": 2347,
+        "live_first_B": 1099,
+        "live_last_B": 494087,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -320,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 469,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 34,
+          "LDD": 36,
+          "STW32": 1407,
+          "LDW32": 12
+        },
+        "first_access": 1082,
+        "last_access": 493995,
+        "examples": [
+          "STD killed $r6, %stack.469, 0",
+          "$r2 = LDD %stack.469, 0, debug-location !381896"
+        ],
+        "live_range_count": 2351,
+        "live_first_B": 1083,
+        "live_last_B": 493995,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -328,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 470,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1430,
+          "LDW32": 23,
+          "STD": 5,
+          "LDD": 21
+        },
+        "first_access": 1096,
+        "last_access": 494089,
+        "examples": [
+          "STW32 killed $w2, %stack.470, 0",
+          "$w2 = LDW32 %stack.470, 0, debug-location !381893"
+        ],
+        "live_range_count": 2356,
+        "live_first_B": 1097,
+        "live_last_B": 494089,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -336,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 471,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 133,
+          "LDD": 258,
+          "STW32": 4319,
+          "LDW32": 105
+        },
+        "first_access": 1537,
+        "last_access": 493997,
+        "examples": [
+          "STD $r0, %stack.471, 0",
+          "$r0 = LDD %stack.471, 0"
+        ],
+        "live_range_count": 7123,
+        "live_first_B": 1538,
+        "live_last_B": 493997,
+        "peak_live_interval": [
+          179325,
+          179540
+        ]
+      },
+      {
+        "offset": -344,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 472,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 16,
+          "LDD": 21,
+          "STW32": 1354,
+          "LDW32": 12
+        },
+        "first_access": 1083,
+        "last_access": 494096,
+        "examples": [
+          "STD killed $r3, %stack.472, 0",
+          "$r2 = LDD %stack.472, 0, debug-location !381843"
+        ],
+        "live_range_count": 2216,
+        "live_first_B": 1084,
+        "live_last_B": 494096,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -352,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 473,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 2316,
+          "LDW32": 37,
+          "STD": 6,
+          "LDD": 10
+        },
+        "first_access": 1092,
+        "last_access": 493999,
+        "examples": [
+          "STW32 killed $w2, %stack.473, 0",
+          "STW32 killed $w2, %stack.473, 0"
+        ],
+        "live_range_count": 4196,
+        "live_first_B": 1093,
+        "live_last_B": 493999,
+        "peak_live_interval": [
+          176321,
+          198391
+        ]
+      },
+      {
+        "offset": -360,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 474,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 138,
+          "LDD": 337,
+          "STW32": 5209,
+          "LDW32": 73
+        },
+        "first_access": 1530,
+        "last_access": 494098,
+        "examples": [
+          "STD killed $r2, %stack.474, 0",
+          "STD killed $r7, %stack.474, 0"
+        ],
+        "live_range_count": 8787,
+        "live_first_B": 1531,
+        "live_last_B": 494098,
+        "peak_live_interval": [
+          179325,
+          179540
+        ]
+      },
+      {
+        "offset": -368,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 475,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3773,
+          "LDW32": 75,
+          "STD": 87,
+          "LDD": 2511
+        },
+        "first_access": 1539,
+        "last_access": 494001,
+        "examples": [
+          "STW32 killed $w5, %stack.475, 0",
+          "$w2 = LDW32 %stack.475, 0, debug-location !382477"
+        ],
+        "live_range_count": 5036,
+        "live_first_B": 1540,
+        "live_last_B": 494001,
+        "peak_live_interval": [
+          179218,
+          196865
+        ]
+      },
+      {
+        "offset": -376,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 476,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1207,
+          "LDW32": 29,
+          "STD": 5,
+          "LDD": 21
+        },
+        "first_access": 1094,
+        "last_access": 495904,
+        "examples": [
+          "STW32 killed $w2, %stack.476, 0",
+          "STW32 killed $w2, %stack.476, 0"
+        ],
+        "live_range_count": 2062,
+        "live_first_B": 1095,
+        "live_last_B": 496028,
+        "peak_live_interval": [
+          131366,
+          202231
+        ]
+      },
+      {
+        "offset": -384,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 477,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 78,
+          "STW32": 4161,
+          "LDW32": 58,
+          "LDD": 169
+        },
+        "first_access": 1568,
+        "last_access": 494714,
+        "examples": [
+          "STD killed $r7, %stack.477, 0",
+          "STD killed $r7, %stack.477, 0"
+        ],
+        "live_range_count": 6984,
+        "live_first_B": 1569,
+        "live_last_B": 494837,
+        "peak_live_interval": [
+          179325,
+          179540
+        ]
+      },
+      {
+        "offset": -392,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 478,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 36,
+          "LDD": 32,
+          "STW32": 754,
+          "LDW32": 14
+        },
+        "first_access": 1099,
+        "last_access": 494007,
+        "examples": [
+          "STD killed $r1, %stack.478, 0",
+          "$r1 = LDD %stack.478, 0"
+        ],
+        "live_range_count": 1283,
+        "live_first_B": 1100,
+        "live_last_B": 494007,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -400,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 479,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1426,
+          "LDW32": 18,
+          "STD": 32,
+          "LDD": 136
+        },
+        "first_access": 1564,
+        "last_access": 494107,
+        "examples": [
+          "STW32 killed $w8, %stack.479, 0",
+          "STW32 killed $w8, %stack.479, 0"
+        ],
+        "live_range_count": 3044,
+        "live_first_B": 1565,
+        "live_last_B": 495893,
+        "peak_live_interval": [
+          179325,
+          197632
+        ]
+      },
+      {
+        "offset": -408,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 480,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 497,
+          "LDW32": 23,
+          "STD": 3,
+          "LDD": 6
+        },
+        "first_access": 1095,
+        "last_access": 494114,
+        "examples": [
+          "STW32 killed $w2, %stack.480, 0",
+          "$w2 = LDW32 %stack.480, 0, debug-location !381714"
+        ],
+        "live_range_count": 1142,
+        "live_first_B": 1096,
+        "live_last_B": 494114,
+        "peak_live_interval": [
+          171737,
+          202231
+        ]
+      },
+      {
+        "offset": -416,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 481,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 18,
+          "STW32": 725,
+          "LDW32": 18,
+          "LDD": 1235
+        },
+        "first_access": 6390,
+        "last_access": 495434,
+        "examples": [
+          "STD $r1, %stack.481, 0",
+          "STW32 killed $w8, %stack.481, 0"
+        ],
+        "live_range_count": 1391,
+        "live_first_B": 6391,
+        "live_last_B": 495562,
+        "peak_live_interval": [
+          179325,
+          197563
+        ]
+      },
+      {
+        "offset": -424,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 482,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 1913,
+          "LDW32": 89,
+          "STD": 5,
+          "LDD": 12
+        },
+        "first_access": 6372,
+        "last_access": 494050,
+        "examples": [
+          "STW32 killed $w5, %stack.482, 0",
+          "STW32 killed $w5, %stack.482, 0"
+        ],
+        "live_range_count": 2365,
+        "live_first_B": 6373,
+        "live_last_B": 494050,
+        "peak_live_interval": [
+          179325,
+          196839
+        ]
+      },
+      {
+        "offset": -432,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 483,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 2780,
+          "LDW32": 52,
+          "STD": 4,
+          "LDD": 43
+        },
+        "first_access": 17454,
+        "last_access": 494048,
+        "examples": [
+          "STW32 killed $w5, %stack.483, 0",
+          "STW32 killed $w5, %stack.483, 0"
+        ],
+        "live_range_count": 4056,
+        "live_first_B": 17455,
+        "live_last_B": 494048,
+        "peak_live_interval": [
+          179325,
+          196839
+        ]
+      },
+      {
+        "offset": -440,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 484,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 4689,
+          "LDW32": 68,
+          "STD": 3,
+          "LDD": 12
+        },
+        "first_access": 18047,
+        "last_access": 494041,
+        "examples": [
+          "STW32 killed $w5, %stack.484, 0",
+          "STW32 killed $w5, %stack.484, 0"
+        ],
+        "live_range_count": 7139,
+        "live_first_B": 18048,
+        "live_last_B": 494041,
+        "peak_live_interval": [
+          179325,
+          196839
+        ]
+      },
+      {
+        "offset": -448,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 485,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 3940,
+          "LDW32": 60,
+          "STD": 44,
+          "LDD": 20
+        },
+        "first_access": 18554,
+        "last_access": 493555,
+        "examples": [
+          "STW32 killed $w2, %stack.485, 0",
+          "STW32 killed $w2, %stack.485, 0"
+        ],
+        "live_range_count": 5798,
+        "live_first_B": 18555,
+        "live_last_B": 493555,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -456,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 486,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 4348,
+          "LDW32": 66,
+          "STD": 3,
+          "LDD": 24
+        },
+        "first_access": 17540,
+        "last_access": 493548,
+        "examples": [
+          "STW32 killed $w2, %stack.486, 0",
+          "STW32 killed $w2, %stack.486, 0"
+        ],
+        "live_range_count": 6547,
+        "live_first_B": 17541,
+        "live_last_B": 493548,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -464,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 487,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 25,
+          "STW32": 5180,
+          "LDW32": 64
+        },
+        "first_access": 18058,
+        "last_access": 441196,
+        "examples": [
+          "STD killed $r9, %stack.487, 0, debug-location !385118",
+          "$r9 = LDD %stack.487, 0"
+        ],
+        "live_range_count": 8095,
+        "live_first_B": 18059,
+        "live_last_B": 441196,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -472,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 488,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 26,
+          "STW32": 5021,
+          "LDW32": 66
+        },
+        "first_access": 18046,
+        "last_access": 441203,
+        "examples": [
+          "STD killed $r8, %stack.488, 0",
+          "$r3 = LDD %stack.488, 0"
+        ],
+        "live_range_count": 7789,
+        "live_first_B": 18047,
+        "live_last_B": 441203,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -480,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 489,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 29,
+          "STW32": 5128,
+          "LDW32": 68
+        },
+        "first_access": 17656,
+        "last_access": 441109,
+        "examples": [
+          "STD $r5, %stack.489, 0",
+          "$r5 = LDD %stack.489, 0"
+        ],
+        "live_range_count": 8022,
+        "live_first_B": 17657,
+        "live_last_B": 441109,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -488,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 490,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 18,
+          "STW32": 4988,
+          "LDW32": 54
+        },
+        "first_access": 6391,
+        "last_access": 441205,
+        "examples": [
+          "STD $r4, %stack.490, 0, debug-location !384881",
+          "$r4 = LDD %stack.490, 0"
+        ],
+        "live_range_count": 7764,
+        "live_first_B": 6392,
+        "live_last_B": 441205,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -496,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 491,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "LDD": 10,
+          "STW32": 4985,
+          "LDW32": 64
+        },
+        "first_access": 17845,
+        "last_access": 441111,
+        "examples": [
+          "STD $r4, %stack.491, 0, debug-location !385032",
+          "$r3 = LDD %stack.491, 0"
+        ],
+        "live_range_count": 7873,
+        "live_first_B": 17846,
+        "live_last_B": 441111,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -504,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 492,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "LDD": 3,
+          "STW32": 5504,
+          "LDW32": 67
+        },
+        "first_access": 18578,
+        "last_access": 441212,
+        "examples": [
+          "STD killed $r5, %stack.492, 0",
+          "$r3 = LDD %stack.492, 0"
+        ],
+        "live_range_count": 9063,
+        "live_first_B": 18579,
+        "live_last_B": 441212,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -512,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 493,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5926,
+          "LDW32": 75
+        },
+        "first_access": 18551,
+        "last_access": 441113,
+        "examples": [
+          "STD $r3, %stack.493, 0",
+          "$r2 = LDD %stack.493, 0"
+        ],
+        "live_range_count": 9738,
+        "live_first_B": 18552,
+        "live_last_B": 441113,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -520,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 494,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5830,
+          "LDW32": 62
+        },
+        "first_access": 18549,
+        "last_access": 441214,
+        "examples": [
+          "STD $r5, %stack.494, 0",
+          "$r3 = LDD %stack.494, 0, debug-location !386110"
+        ],
+        "live_range_count": 9647,
+        "live_first_B": 18550,
+        "live_last_B": 441214,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -528,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 495,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5769,
+          "LDW32": 64
+        },
+        "first_access": 18559,
+        "last_access": 441115,
+        "examples": [
+          "STD $r2, %stack.495, 0",
+          "$r1 = LDD %stack.495, 0, debug-location !386111"
+        ],
+        "live_range_count": 9573,
+        "live_first_B": 18560,
+        "live_last_B": 441115,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -536,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 496,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 3,
+          "STW32": 5242,
+          "LDW32": 59
+        },
+        "first_access": 18617,
+        "last_access": 441221,
+        "examples": [
+          "STD $r3, %stack.496, 0",
+          "$r2 = LDD %stack.496, 0, debug-location !386113"
+        ],
+        "live_range_count": 9039,
+        "live_first_B": 18618,
+        "live_last_B": 441221,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -544,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 497,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "LDD": 9,
+          "STW32": 4238,
+          "LDW32": 54
+        },
+        "first_access": 17527,
+        "last_access": 441117,
+        "examples": [
+          "STD killed $r8, %stack.497, 0, debug-location !384945",
+          "$r3 = LDD %stack.497, 0"
+        ],
+        "live_range_count": 7064,
+        "live_first_B": 17528,
+        "live_last_B": 441117,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -552,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 498,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 7,
+          "STW32": 4157,
+          "LDW32": 50
+        },
+        "first_access": 7409,
+        "last_access": 441223,
+        "examples": [
+          "STD killed $r8, %stack.498, 0, debug-location !384908",
+          "$r3 = LDD %stack.498, 0"
+        ],
+        "live_range_count": 6944,
+        "live_first_B": 7410,
+        "live_last_B": 441223,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -560,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 499,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 3,
+          "STW32": 4755,
+          "LDW32": 57,
+          "LDD": 13
+        },
+        "first_access": 18511,
+        "last_access": 441121,
+        "examples": [
+          "STD killed $r5, %stack.499, 0",
+          "STW32 killed $w1, %stack.499, 0"
+        ],
+        "live_range_count": 8386,
+        "live_first_B": 18512,
+        "live_last_B": 441121,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -568,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 500,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 5,
+          "STW32": 4382,
+          "LDW32": 40,
+          "LDD": 30
+        },
+        "first_access": 18526,
+        "last_access": 441230,
+        "examples": [
+          "STD $r3, %stack.500, 0",
+          "STW32 killed $w1, %stack.500, 0"
+        ],
+        "live_range_count": 8065,
+        "live_first_B": 18527,
+        "live_last_B": 441230,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -576,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 501,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 5,
+          "STW32": 3702,
+          "LDW32": 52,
+          "LDD": 29
+        },
+        "first_access": 18605,
+        "last_access": 441166,
+        "examples": [
+          "STD killed $r7, %stack.501, 0",
+          "STW32 killed $w1, %stack.501, 0"
+        ],
+        "live_range_count": 6765,
+        "live_first_B": 18606,
+        "live_last_B": 441166,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -584,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 502,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 5,
+          "STW32": 3034,
+          "LDW32": 44,
+          "LDD": 24
+        },
+        "first_access": 18521,
+        "last_access": 441164,
+        "examples": [
+          "STD $r2, %stack.502, 0",
+          "STW32 killed $w1, %stack.502, 0, debug-location !386548"
+        ],
+        "live_range_count": 5889,
+        "live_first_B": 18522,
+        "live_last_B": 441164,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -592,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 503,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 5,
+          "STW32": 2577,
+          "LDW32": 46,
+          "LDD": 18
+        },
+        "first_access": 18484,
+        "last_access": 441157,
+        "examples": [
+          "STD $r3, %stack.503, 0",
+          "STW32 killed $w1, %stack.503, 0"
+        ],
+        "live_range_count": 4912,
+        "live_first_B": 18485,
+        "live_last_B": 441157,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -600,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 504,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 6,
+          "STW32": 1982,
+          "LDW32": 46,
+          "LDD": 17
+        },
+        "first_access": 18482,
+        "last_access": 441155,
+        "examples": [
+          "STD $r5, %stack.504, 0",
+          "STW32 killed $w1, %stack.504, 0"
+        ],
+        "live_range_count": 3768,
+        "live_first_B": 18483,
+        "live_last_B": 441155,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -608,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 505,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 6,
+          "STW32": 1753,
+          "LDW32": 44,
+          "LDD": 13
+        },
+        "first_access": 18492,
+        "last_access": 441148,
+        "examples": [
+          "STD $r2, %stack.505, 0",
+          "STW32 killed $w1, %stack.505, 0"
+        ],
+        "live_range_count": 3339,
+        "live_first_B": 18493,
+        "live_last_B": 441148,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -616,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 506,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 4,
+          "STW32": 1071,
+          "LDW32": 42,
+          "LDD": 9
+        },
+        "first_access": 18603,
+        "last_access": 402473,
+        "examples": [
+          "STD killed $r5, %stack.506, 0",
+          "STW32 killed $w1, %stack.506, 0"
+        ],
+        "live_range_count": 1931,
+        "live_first_B": 18604,
+        "live_last_B": 402473,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -624,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 507,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "STW32": 1206,
+          "LDW32": 50,
+          "LDD": 3
+        },
+        "first_access": 18514,
+        "last_access": 388563,
+        "examples": [
+          "STD $r0, %stack.507, 0",
+          "STW32 killed $w1, %stack.507, 0"
+        ],
+        "live_range_count": 2210,
+        "live_first_B": 18515,
+        "live_last_B": 388563,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -632,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 508,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 5,
+          "STW32": 52,
+          "LDW32": 42
+        },
+        "first_access": 18335,
+        "last_access": 388558,
+        "examples": [
+          "STD $r4, %stack.508, 0, debug-location !385192",
+          "$r5 = LDD %stack.508, 0, debug-location !385834"
+        ],
+        "live_range_count": 62,
+        "live_first_B": 18336,
+        "live_last_B": 388558,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -640,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 509,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 5,
+          "STW32": 34,
+          "LDW32": 34
+        },
+        "first_access": 18237,
+        "last_access": 388556,
+        "examples": [
+          "STD $r4, %stack.509, 0, debug-location !385169",
+          "$r0 = LDD %stack.509, 0, debug-location !385801"
+        ],
+        "live_range_count": 44,
+        "live_first_B": 18238,
+        "live_last_B": 388556,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -648,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 510,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 4,
+          "LDD": 8,
+          "STW32": 26,
+          "LDW32": 26
+        },
+        "first_access": 18336,
+        "last_access": 396375,
+        "examples": [
+          "STD $r5, %stack.510, 0, debug-location !385192",
+          "$r3 = LDD %stack.510, 0"
+        ],
+        "live_range_count": 53,
+        "live_first_B": 18337,
+        "live_last_B": 396375,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -656,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 511,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 2,
+          "STW32": 26,
+          "LDW32": 26
+        },
+        "first_access": 18238,
+        "last_access": 359390,
+        "examples": [
+          "STD $r5, %stack.511, 0, debug-location !385169",
+          "$r3 = LDD %stack.511, 0"
+        ],
+        "live_range_count": 37,
+        "live_first_B": 18239,
+        "live_last_B": 359390,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -664,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 512,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 1,
+          "LDD": 4,
+          "STW32": 22,
+          "LDW32": 22
+        },
+        "first_access": 131464,
+        "last_access": 359388,
+        "examples": [
+          "STD killed $r7, %stack.512, 0",
+          "$r7 = LDD %stack.512, 0"
+        ],
+        "live_range_count": 29,
+        "live_first_B": 131465,
+        "live_last_B": 359388,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -672,
+        "size": 8,
+        "live_bytes": 8,
+        "slot": 513,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STD": 2,
+          "LDD": 6,
+          "STW32": 10,
+          "LDW32": 10
+        },
+        "first_access": 135745,
+        "last_access": 370049,
+        "examples": [
+          "STD killed $r5, %stack.513, 0",
+          "$r5 = LDD %stack.513, 0"
+        ],
+        "live_range_count": 25,
+        "live_first_B": 135746,
+        "live_last_B": 370049,
+        "peak_live_interval": [
+          179380,
+          179662
+        ]
+      },
+      {
+        "offset": -680,
+        "size": 8,
+        "live_bytes": 4,
+        "slot": 514,
+        "kind": "typed register spill (scalar/pointer unresolved)",
+        "proven_u32": false,
+        "accesses": {
+          "STW32": 9,
+          "LDW32": 9,
+          "STD": 2,
+          "LDD": 4
+        },
+        "first_access": 179529,
+        "last_access": 379400,
+        "examples": [
+          "STW32 killed $w2, %stack.514, 0",
+          "STW32 killed $w2, %stack.514, 0"
+        ],
+        "live_range_count": 25,
+        "live_first_B": 179530,
+        "live_last_B": 379400,
+        "peak_live_interval": [
+          179530,
+          179531
+        ]
+      }
+    ]
+  }
+]
