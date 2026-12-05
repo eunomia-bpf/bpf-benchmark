@@ -56,7 +56,7 @@ def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body increment k
 def active (i : Fin 16) : Bool := i.val == 0 || i.val == 8
 def position (i : Fin 16) : BitVec 64 := (64#64) + BitVec.ofNat 64 i.val
 def temps (le : CC.TempEnv) (i : Fin 16) : CC.TempEnv :=
-  (le.set Arm64Program.___a64_mt_at (.Vlong (position i))).set Arm64Program._t'81 (.Vint (if active i then 1 else 0))
+  (le.set Arm64Program.___a64_mt_at (.Vlong (position i))).set Arm64Program._t'80 (.Vint (if active i then 1 else 0))
 
 /-- The actual first-byte/alignment guard writes exactly the first and ninth
 transfer positions in the original sixteen-byte destination span. -/
@@ -105,7 +105,7 @@ private theorem at_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont
   rfl
 
 private def firstTest : CC.Expr := .Eunop .Onotbool (.Etempvar Arm64Program.___a64_mt_i CC.tulong) CC.tint
-private def firstSet : CC.Stmt := .Sset Arm64Program._t'81 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)
+private def firstSet : CC.Stmt := .Sset Arm64Program._t'80 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)
 private def alignedTest : CC.Expr :=
   .Eunop .Onotbool (.Ebinop .Oand (.Etempvar Arm64Program.___a64_mt_at CC.tulong)
     (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tulong) CC.tint
@@ -117,7 +117,7 @@ private def alignedSet : CC.Stmt := by
 private theorem selector_source : selector = .Sifthenelse firstTest firstSet
     alignedSet := rfl
 private theorem aligned_source : alignedSet =
-    .Sset Arm64Program._t'81 (.Ecast alignedTest CC.tbool) := rfl
+    .Sset Arm64Program._t'80 (.Ecast alignedTest CC.tbool) := rfl
 private def picked (i : Fin 16) : CC.Stmt :=
   if i.val == 0 then firstSet else alignedSet
 
@@ -159,7 +159,7 @@ private theorem selector_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : C
 private theorem picked_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i))) :
     CC.doStep world (.State handler (picked i) k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'81 (.Vint (if active i then 1 else 0))) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'80 (.Vint (if active i then 1 else 0))) m) := by
   by_cases first : (i.val == 0) = true
   · have selected : active i = true := by simp only [active,first,Bool.true_or]
     simp only [picked,first,ite_true,firstSet,CC.doStep,CC.doEvalExpr,selected]
@@ -175,14 +175,14 @@ private theorem selector_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
     (hi : le.get Arm64Program.___a64_mt_i = some (.Vlong (BitVec.ofNat 64 i.val)))
     (hat : le.get Arm64Program.___a64_mt_at = some (.Vlong (position i))) :
     InternalRun world 2 (.State handler selector k e le m)
-      (.State handler .Sskip k e (le.set Arm64Program._t'81 (.Vint (if active i then 1 else 0))) m) := by
+      (.State handler .Sskip k e (le.set Arm64Program._t'80 (.Vint (if active i then 1 else 0))) m) := by
   have safe : InternalState (.State handler (picked i) k e le m) := by
     unfold picked
     split <;> trivial
   exact .step trivial (CC.doStep_sound _ _ _ _ (selector_step e le m k i hi))
     (.step safe (CC.doStep_sound _ _ _ _ (picked_step e le m k i hat)) (.refl _))
 
-private def storeTest : CC.Expr := .Etempvar Arm64Program._t'81 CC.tint
+private def storeTest : CC.Expr := .Etempvar Arm64Program._t'80 CC.tint
 def storeBranch : CC.Stmt := by
   run_tac do
     let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(storeGuard)) none))
@@ -192,9 +192,9 @@ private theorem store_guard_source : storeGuard = .Sifthenelse storeTest
     storeBranch .Sskip := rfl
 
 private theorem store_guard_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16) :
-    CC.doStep world (.State handler storeGuard k e (le.set Arm64Program._t'81 (.Vint (if active i then 1 else 0))) m) =
+    CC.doStep world (.State handler storeGuard k e (le.set Arm64Program._t'80 (.Vint (if active i then 1 else 0))) m) =
       some (CC.E0,.State handler (if active i then storeBranch else .Sskip) k e
-        (le.set Arm64Program._t'81 (.Vint (if active i then 1 else 0))) m) := by
+        (le.set Arm64Program._t'80 (.Vint (if active i then 1 else 0))) m) := by
   rw [store_guard_source]
   simp only [CC.doStep,storeTest,CC.doEvalExpr,CC.PTree.gss]
   cases active i <;> rfl
