@@ -1,0 +1,13 @@
+# arm64 Tracee capacity-normalization candidate verdict
+
+Tracee named cohort: 2/3 accepted before and 2/3 accepted after. post-BYpc61 and post-JKA8lH retain their acceptances. post-xKDiTz is the only generated request in the preceding pipeline. Application totals remain with the coordinator census.
+
+The agenerr66 pipeline completed. At source and verification commit b7a4647f2fa02a30b991bfe335a242c74e83bd6f, bsame compared the candidate with agenerr63's retained B and reported different executable relocation material. The claim was reserved by that call. One ordinary Spark load returned refused: processed 16,777,217 instructions, first refusal instruction B21384, stack 288 bytes. B SHA-256 is 6065c1488b405539932f18c872a69cf82e4f94bb94dbaabe9efb70829933653a. The durable index lookup matches one indexed load and its refusal under key 8883534602112ba874a3bff5abb9f45c4f64efe24eb398d14d92f4ec17fcbf5e. This continuation performed zero generations, claims, loads or captures.
+
+The pipeline saved the three candidate commits 00896bf19e, 9b35624057 and b7a4647f2f as patches in /workspaces/kprog-raw/worktrees-saved/kprog-agenerr66-20261205T232919Z and removed its worktree. Candidate b7a4647f2f is not an ancestor of master. There is no production landing in this step.
+
+The prior measured normalization cause remains recorded in instruction-evidence.json: at native 0x3c78, generated C line 48887, memory typing changes empty tied barriers to freeze; backend optimization removes the freezes and the input mask, leaving B21260-B21264 unchanged for the restored candidate. The final candidate instead uses the existing scalar self-move lowering. Its focused memory-typing/backend check retains two masks and two moves with zero branches; six matcher cases and 624,288 modular arithmetic cases pass. These focused checks and the final full-program refusal are separate recorded results.
+
+Retained restored intermediates are /workspaces/kprog-raw/agenerr66/restored-intermediates.tar.gz. The final candidate directory retains B, its proof object, generation metadata and generation log; it contains no remaining C, LLVM or MIR intermediates. The raw pipeline, results archive, B and context remain under /workspaces/kprog-raw/agenerr66/. The receipt contains the indexed verdict, compressed checker log, source/verification identity, comparison and drop evidence.
+
+Next step: run one agenerr21 state diagnostic for retained B at b7a4647f2f, histogram repeated instruction states beginning with reported B21384, and map the hottest state to the native operation before a new source change. The processing-limit refusal is the remaining blocker. There are no pending jobs in this continuation.

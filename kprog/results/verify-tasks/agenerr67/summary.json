@@ -1,0 +1,44 @@
+{
+  "task": "agenerr67",
+  "source_task": "agenerr66",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "b7a4647f2fa02a30b991bfe335a242c74e83bd6f",
+  "verify_commit": "b7a4647f2fa02a30b991bfe335a242c74e83bd6f",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_state": "reserved",
+  "prior_task_loads": 1,
+  "new_generation": 0,
+  "new_loads": 0,
+  "verdict": "refused",
+  "processed_instructions": 16777217,
+  "first_refusal_instruction": "B21384",
+  "stack_bytes": 288,
+  "B_sha256": "6065c1488b405539932f18c872a69cf82e4f94bb94dbaabe9efb70829933653a",
+  "index_key": "8883534602112ba874a3bff5abb9f45c4f64efe24eb398d14d92f4ec17fcbf5e",
+  "matching_indexed_loads": 1,
+  "counts_before": {
+    "tracee": {
+      "accepted": 2,
+      "total": 3
+    }
+  },
+  "counts_after": {
+    "tracee": {
+      "accepted": 2,
+      "total": 3
+    }
+  },
+  "disposition": "saved and dropped; candidate is not an ancestor of master",
+  "saved_candidate": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr66-20261205T232919Z",
+  "retained_intermediates": "/workspaces/kprog-raw/agenerr66/restored-intermediates.tar.gz",
+  "candidate_products": [
+    "gen.json",
+    "trusted_arm64.bpf.o",
+    "trusted_arm64.proof.o",
+    "generation.log",
+    "cache.json",
+    "artifacts.json"
+  ],
+  "background_jobs": [],
+  "next_step": "Run one agenerr21 state diagnostic for retained B at b7a4647f2f; histogram the repeated instruction states, beginning with reported B21384, and map the hottest state to the native operation before a new source change."
+}
