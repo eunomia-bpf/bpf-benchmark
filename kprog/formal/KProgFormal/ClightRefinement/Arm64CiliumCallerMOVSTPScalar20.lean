@@ -20,7 +20,8 @@ private noncomputable def parts : Parts := by
       unless node.isAppOfArity ctor arity do throwError "actual STP scalar materialization changed"
       pure node.getAppArgs
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerMOVSTPTag20.after)) none
-    let loop ← peel original ``CC.Stmt.Sloop 2
+    let outer ← peel original ``CC.Stmt.Sifthenelse 3
+    let loop ← peel outer[2]! ``CC.Stmt.Sloop 2
     let value ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let tag ← peel value[1]! ``CC.Stmt.Ssequence 2
     let tail ← peel tag[1]! ``CC.Stmt.Ssequence 2
@@ -35,7 +36,11 @@ private noncomputable def body : CC.Stmt := by run_tac cache (← `(parts.body))
 private noncomputable def sp : CC.Stmt := by run_tac cache (← `(parts.sp))
 private noncomputable def returned : CC.Stmt := by run_tac cache (← `(parts.returned))
 
-theorem source : Arm64CiliumCallerMOVSTPTag20.after = .Sloop body .Sbreak := rfl
+theorem source : Arm64CiliumCallerMOVSTPTag20.after = .Sifthenelse
+    (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 20) CC.tuint)
+      (.Eunop .Oneg (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) CC.tint)
+    (.Sset ___a64_mwg_value (.Etempvar ___a64_read_value__10 CC.tulong))
+    (.Sloop body .Sbreak) := rfl
 private theorem body_source : body = .Ssequence
     (.Sset ___a64_mat_value__10 (.Etempvar ___a64_read_value__10 CC.tulong))
     (.Ssequence (.Sset ___a64_mat_tag__10 (.Ecast (.Etempvar ___a64_read_tag__10 CC.tuchar) CC.tuchar))
@@ -49,6 +54,11 @@ private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (id : CC.Ident) (ty : CC.Ty) : CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
 private theorem temp_type (id : CC.Ident) (ty : CC.Ty) : CC.typeof (.Etempvar id ty) = ty := rfl
 private theorem compare_type (a b : CC.Expr) : CC.typeof (.Ebinop .Oeq a b CC.tint) = CC.tint := rfl
+private theorem selector_false (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
+    CC.doEvalExpr ge e le memory
+      (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 20) CC.tuint)
+        (.Eunop .Oneg (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) CC.tint) =
+      some (.Vint (0#32)) := rfl
 private theorem cast_zero (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (read : le.get ___a64_read_tag__10 = some (.Vint (0#32))) :
     CC.doEvalExpr ge e le memory (.Ecast (.Etempvar ___a64_read_tag__10 CC.tuchar) CC.tuchar) =
@@ -82,12 +92,12 @@ keep both branches intact. No callback, read or memory write is introduced. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (value : BitVec 64)
     (word : le.get ___a64_read_value__10 = some (.Vlong value))
     (tag : le.get ___a64_read_tag__10 = some (.Vint (0#32))) :
-    InternalRun ge 14 (.State procedure Arm64CiliumCallerMOVSTPTag20.after k e le memory)
+    InternalRun ge 15 (.State procedure Arm64CiliumCallerMOVSTPTag20.after k e le memory)
       (.State procedure .Sskip k e (resultEnv le value) memory) := by
   apply internalRun_of_steps
   all_goals
     simp +decide only [source,body_source,steps,InternalPath,InternalState,CC.doStep,
-      temp_value,temp_type,compare_type,cast_zero,stack_false,return_false,bool_zero,
+      temp_value,temp_type,compare_type,selector_false,cast_zero,stack_false,return_false,bool_zero,
       CC.PTree.gss,CC.PTree.gso,word,tag,resultEnv,
       ite_true,ite_false,Bool.false_eq_true,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
 
@@ -120,7 +130,7 @@ theorem from_readers {m memory : CC.Mem} (words : Table false m) (tags : Table t
     (tagSlot : CC.Mem.load .Mint64 memory tags.block 160 = some (.Vptr (tagCells.block ⟨20,by decide⟩) 0))
     (tag : CC.Mem.load .Mint8unsigned memory (tagCells.block ⟨20,by decide⟩) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 65
+    InternalRun ge 66
       (.State procedure Arm64CiliumCallerMOVSTPWord20.stage k (allocation m).1 le memory)
       (.State procedure Arm64CiliumCallerMOVSTPWord20.rest k (allocation m).1
         (resultEnv (Arm64CiliumCallerMOVSTPTag20.resultEnv tagCells (0#8)
