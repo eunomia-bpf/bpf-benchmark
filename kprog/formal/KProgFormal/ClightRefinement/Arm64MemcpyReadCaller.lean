@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyDestinationRoute
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyReadCaller
 
 open Arm64ProgramEntryAllocation (world)
@@ -21,10 +23,10 @@ def continuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 body .Sbreak (Arm64MemcpyDestinationTag.continuation k)
 
 def temps (saved : CC.TempEnv) (word : BitVec 64) : CC.TempEnv :=
-  (saved.set Arm64Program._t'29 (.Vlong word)).set Arm64Program.___a64_loss_value (.Vlong word)
+  (saved.set Arm64Program._t'27 (.Vlong word)).set Arm64Program.___a64_loss_value (.Vlong word)
 
 private theorem kept (le : CC.TempEnv) (word : BitVec 64) (id : CC.Ident)
-    (valueOther : Arm64Program.___a64_loss_value ≠ id) (resultOther : Arm64Program._t'29 ≠ id) :
+    (valueOther : Arm64Program.___a64_loss_value ≠ id) (resultOther : Arm64Program._t'27 ≠ id) :
     (temps le word).get id = le.get id := by
   simp only [temps,CC.PTree.gso _ _ _ _ valueOther,CC.PTree.gso _ _ _ _ resultOther]
 
@@ -44,12 +46,12 @@ private def retain {initial seed calleeBefore m : CC.Mem} {entry : Arm64Producer
 private theorem input_names : ∀ id ∈ [Arm64Program._entry,Arm64Program.___a64_lib_len,
       Arm64Program.___a64_lib_i,Arm64Program.___a64_lib_src_tag],
     Arm64Program.___a64_loss_width ≠ id ∧ Arm64Program.___a64_loss_off ≠ id ∧
-    Arm64Program.___a64_loss_value ≠ id ∧ Arm64Program._t'29 ≠ id := by decide +kernel
+    Arm64Program.___a64_loss_value ≠ id ∧ Arm64Program._t'27 ≠ id := by decide +kernel
 
 set_option hygiene false in
 private theorem resume (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (word : BitVec 64) :
     InternalRun world 4
-      (.Returnstate (.Vlong word) (.Kcall (some Arm64Program._t'29) handler e le
+      (.Returnstate (.Vlong word) (.Kcall (some Arm64Program._t'27) handler e le
         (Arm64MemcpyReadCall.continuation (Arm64MemcpyDestinationTag.continuation k))) m)
       (.State handler Arm64MemcpyReadCall.store (continuation k) e (temps le word) m) := by
   run_tac do
@@ -90,7 +92,7 @@ theorem execute {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
       CC.PTree.gso _ _ _ _ other.2.1]
   let savedCurrent := retain destCurrent savedSame
   let callK := Arm64MemcpyReadCall.continuation (Arm64MemcpyDestinationTag.continuation k)
-  let readerK := CC.Cont.Kcall (some Arm64Program._t'29) handler
+  let readerK := CC.Cont.Kcall (some Arm64Program._t'27) handler
     (Arm64MemcpySource.allocation calleeBefore).1 saved callK
   have setupRun := Arm64MemcpyReadCall.enter (Arm64MemcpySource.allocation calleeBefore).1 destLe before
     (Arm64MemcpyDestinationTag.continuation k) (-16#64) (BitVec.ofNat 64 i.val) raw off
