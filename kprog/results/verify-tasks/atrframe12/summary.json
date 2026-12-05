@@ -1,0 +1,28 @@
+[
+  {
+    "phase": "packed",
+    "request": "post-zxouP5",
+    "application": "tracee",
+    "source_commit": "4e666b7ea5bf24382365e570de1c4d2c6450eaef",
+    "B": "/workspaces/kprog-raw/atrframe12/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+    "comparison": "different: btf rel .rel.text rel .relraw_tracepoint/trusted sec .text sec raw_tracepoint/trusted",
+    "status": "refused",
+    "mode": "one-changed-B-load",
+    "log": "/workspaces/kprog-raw/atrframe12/results/atrframe12-000/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+    "rounded_chain": 320,
+    "verify_commit": "4e666b7ea5bf24382365e570de1c4d2c6450eaef"
+  },
+  {
+    "phase": "zero-test",
+    "request": "post-zxouP5",
+    "application": "tracee",
+    "source_commit": "ccc6442fe94880ba1ccec122136de0e4f0665189",
+    "B": "/workspaces/kprog-raw/atrframe12/candidate/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relraw_tracepoint/trusted sec raw_tracepoint/trusted",
+    "status": "refused",
+    "mode": "one-changed-B-load",
+    "log": "/workspaces/kprog-raw/atrframe12/candidate/results/atrframe12-001/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+    "rounded_chain": 320,
+    "verify_commit": "ccc6442fe94880ba1ccec122136de0e4f0665189"
+  }
+]

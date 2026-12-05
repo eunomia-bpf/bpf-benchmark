@@ -1,0 +1,53 @@
+{
+  "request": "post-zxouP5",
+  "source_commit": "ccc6442fe94880ba1ccec122136de0e4f0665189",
+  "B": "/workspaces/kprog-raw/atrframe12/candidate/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+  "log": "/workspaces/kprog-raw/atrframe12/candidate/results/atrframe12-001/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+  "B_index": 13299,
+  "B_location": "; /var/tmp/kprog-tmp/atrframe12/candidate/build/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-bed6cc1713b7d1a979e4e0a10f1c3c7c878e6a466184db9d6fc1afefc0b95fe6-fy94_rod/generated/trusted_arm64.bpf.c:24861",
+  "B_excerpt": [
+    "; /var/tmp/kprog-tmp/atrframe12/candidate/build/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-bed6cc1713b7d1a979e4e0a10f1c3c7c878e6a466184db9d6fc1afefc0b95fe6-fy94_rod/generated/trusted_arm64.bpf.c:24861",
+    "   13298:\t0f 27 00 00 00 00 00 00\tr7 += r2",
+    "   13299:\t71 71 00 00 00 00 00 00\tr1 = *(u8 *)(r7 + 0x0)",
+    "   13300:\t05 00 0b 00 00 00 00 00\tgoto +0xb <LBB_END0_3445>",
+    ""
+  ],
+  "P_site": "\t/* 0x1e90: ldrb w9, [x23, w8, uxtw] */",
+  "C_excerpt": [
+    "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X29, 0ULL, ARM64_WIDTH_64);",
+    "\t/* 0x1e90: ldrb w9, [x23, w8, uxtw] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X23, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "\tgoto arm64_l_1e94;",
+    "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+  ],
+  "checker_states": [
+    "13261: (15) if r7 == 0x0 goto pc+50   ; R7=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+    "13262: (bf) r2 = r6                   ; R2=48 R6=48",
+    "13263: (67) r2 <<= 32                 ; R2=0x3000000000",
+    "13264: (77) r2 >>= 32                 ; R2=48",
+    "13265: (05) goto pc+17",
+    "13283: (54) w9 &= 255                 ; R9=6",
+    "13284: (bc) w3 = w9                   ; R3=6 R9=6",
+    "13285: (26) if w9 > 0x6 goto pc+4     ; R9=6",
+    "13286: (b4) w1 = 1                    ; R1=1",
+    "13287: (6c) w1 <<= w3                 ; R1=64 R3=6",
+    "13288: (54) w1 &= 108                 ; R1=64",
+    "13289: (56) if w1 != 0x0 goto pc+8    ; R1=64",
+    "13298: (0f) r7 += r2                  ; R2=48 R7=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+    "13299: (71) r1 = *(u8 *)(r7 +0)",
+    "invalid access to map value, value_size=200 off=200 size=1",
+    "R7 min value is outside of the allowed memory range",
+    "verification time 15101 usec"
+  ],
+  "P_object_address": "0x5f90 (sys_exit_submit base 0x4100 + 0x1e90)",
+  "classification": "Memory interval refusal retained; source/table relation classification remains open.",
+  "native_instructions": [
+    "    5f80: 78684ae9     \tldrh\tw9, [x23, w8, uxtw]",
+    "    5f84: 78284809     \tstrh\tw9, [x0, w8, uxtw]",
+    "    5f88: 11000908     \tadd\tw8, w8, #0x2",
+    "    5f8c: 36000478     \ttbz\tw24, #0x0, 0x6018 <sys_exit_submit+0x1f18>",
+    "    5f90: 38684ae9     \tldrb\tw9, [x23, w8, uxtw]",
+    "    5f94: 38284809     \tstrb\tw9, [x0, w8, uxtw]",
+    "    5f98: 14000020     \tb\t0x6018 <sys_exit_submit+0x1f18>"
+  ]
+}

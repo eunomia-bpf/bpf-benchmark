@@ -1,0 +1,43 @@
+{
+  "request": "post-zxouP5",
+  "P_site": "0x126c",
+  "native_instructions": [
+    "    5344: 5101bf08     \tsub\tw8, w24, #0x6f",
+    "    5348: 3101b91f     \tcmn\tw8, #0x6e",
+    "    534c: 540007e2     \tb.hs\t0x5448 <sys_exit_submit+0x1348>",
+    "    5350: 14000095     \tb\t0x55a4 <sys_exit_submit+0x14a4>",
+    "    5354: 71002d1f     \tcmp\tw8, #0xb",
+    "    5358: 54000180     \tb.eq\t0x5388 <sys_exit_submit+0x1288>",
+    "    535c: 71003d1f     \tcmp\tw8, #0xf",
+    "    5360: 54000720     \tb.eq\t0x5444 <sys_exit_submit+0x1344>",
+    "    5364: 7100351f     \tcmp\tw8, #0xd",
+    "    5368: 54fffee1     \tb.ne\t0x5344 <sys_exit_submit+0x1244>",
+    "    536c: b4000437     \tcbz\tx23, 0x53f0 <sys_exit_submit+0x12f0>",
+    "    5370: b6f80477     \ttbz\tx23, #0x3f, 0x53fc <sys_exit_submit+0x12fc>",
+    "    5374: aa1703e8     \tmov\tx8, x23",
+    "    5378: b6f80d08     \ttbz\tx8, #0x3f, 0x5518 <sys_exit_submit+0x1418>"
+  ],
+  "source_commit": "ccc6442fe94880ba1ccec122136de0e4f0665189",
+  "baseline_commit": "4e666b7ea5",
+  "baseline_log": "/workspaces/kprog-raw/atrframe12/results/atrframe12-000/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+  "baseline_refusing_B": 8301,
+  "baseline_processed": 3001,
+  "baseline_rounded_chain": 320,
+  "baseline_instruction_states": [
+    "8289: (61) r3 = *(u32 *)(r10 -296)    ; R3=6 R10=fp0 fp-296=mmmm6",
+    "8290: (16) if w7 == 0xf goto pc+1283          ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "8291: (bf) r5 = r6                    ; R5=scalar(id=157,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=157,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "8292: (79) r0 = *(u64 *)(r10 -184)    ; R0=scalar(id=157,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-184=scalar(id=157,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "8293: (56) if w7 != 0xd goto pc-1264          ; R7=13",
+    "8294: (54) w3 &= 255                  ; R3=6",
+    "8295: (16) if w3 == 0x4 goto pc+202   ; R3=6",
+    "8296: (b7) r2 = 0                     ; R2=0",
+    "8297: (79) r1 = *(u64 *)(r10 -216)    ; R1=scalar(id=160) R10=fp0 fp-216=scalar(id=160)",
+    "8298: (16) if w3 == 0xa goto pc+1     ; R3=6",
+    "8299: (b7) r1 = 0                     ; R1=0",
+    "8300: (79) r3 = *(u64 *)(r10 -192)    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-192=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+    "8301: (1f) r2 -= r3",
+    "R2 tried to subtract pointer from scalar"
+  ],
+  "P_object_address": "0x536c (sys_exit_submit base 0x4100 + 0x126c)"
+}
