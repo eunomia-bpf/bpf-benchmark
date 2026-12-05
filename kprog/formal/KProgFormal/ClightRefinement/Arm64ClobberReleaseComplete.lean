@@ -45,7 +45,7 @@ private def retime {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     Invariant base abi byte calleeBefore rawR0 copiedN cell flagValue outerLe nextN m nextLe :=
   ⟨prior.ready,parameter.trans prior.parameter,counter,old.trans prior.old,new.trans prior.new⟩
 
-private def prepared {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+private noncomputable def prepared {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {calleeBefore : CC.Mem} {rawR0 : BitVec 64} {copiedN : Nat} {cell : TailLocal initial 5} {flagValue : BitVec 8}
     {outerLe le : CC.TempEnv} (i : Fin 160) (prior : Invariant base abi byte calleeBefore rawR0 copiedN cell flagValue outerLe i.val m le) :
@@ -56,7 +56,7 @@ private def prepared {initial seed m : CC.Mem} {entry : HeaderLocal initial}
 private theorem successor : ∀ i : Fin 160,
     BitVec.ofNat 32 i.val + (1#32) = BitVec.ofNat 32 (i.val + 1) := by decide +kernel
 
-private def advanced {initial seed m : CC.Mem} {entry : HeaderLocal initial}
+private noncomputable def advanced {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {calleeBefore : CC.Mem} {rawR0 : BitVec 64} {copiedN : Nat} {cell : TailLocal initial 5} {flagValue : BitVec 8}
     {outerLe le : CC.TempEnv} (i : Fin 160) (prior : Invariant base abi byte calleeBefore rawR0 copiedN cell flagValue outerLe i.val m le) :
@@ -186,7 +186,7 @@ private def start (current : Arm64ClobberCoreState.Saved (Arm64MemcpySource.allo
   have obs := Arm64MemsetClobberEntry.inputs entry.block current.memory.storage.sp.block
   exact ⟨current,obs.1,obs.2.2.2,obs.2.1,obs.2.2.1⟩
 
-def tagCont (k : CC.Cont) : CC.Cont := Arm64MemsetReleaseComplete.tagCont k
+noncomputable def tagCont (k : CC.Cont) : CC.Cont := Arm64MemsetReleaseComplete.tagCont k
 private theorem continuation_source (k : CC.Cont) : Arm64MemsetClobberEntry.continuation k =
     .Kseq Arm64MemsetClobberEntry.tags (tagCont k) := rfl
 
