@@ -1,0 +1,230 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-13aOPX",
+  "source_commit": "ee0dd7b5d62ca61b5a216728ebbd64ce9a15723e",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 554565,
+  "distinct_instructions": 1180,
+  "hotspots": [
+    {
+      "B": 60073,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 7358,
+      "instruction": "60073: (bf) r0 = r1",
+      "differing": {}
+    },
+    {
+      "B": 60074,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 7358,
+      "instruction": "60074: (0f) r0 += r5",
+      "differing": {}
+    },
+    {
+      "B": 60075,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit7/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "section": "kprobe/trusted",
+      "visits": 7358,
+      "instruction": "60075: (b7) r8 = 0",
+      "differing": {}
+    },
+    {
+      "B": 60076,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit7/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "section": "kprobe/trusted",
+      "visits": 7358,
+      "instruction": "60076: (73) *(u8 *)(r0 +0) = r8",
+      "differing": {
+        "R0": [
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=64)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=65)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=66)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=67)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=68)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=69)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=70)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=71)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=72)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=73)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=74)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=75)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=76)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=77)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=78)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=280,off=79)"
+        ]
+      }
+    },
+    {
+      "B": 60077,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 7358,
+      "instruction": "60077: (bf) r8 = r2",
+      "differing": {}
+    },
+    {
+      "B": 60078,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 7358,
+      "instruction": "60078: (0f) r8 += r5",
+      "differing": {
+        "R5": [
+          "0",
+          "1",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "R8": [
+          "-201",
+          "-202",
+          "-203",
+          "-204",
+          "-205",
+          "-206",
+          "-207",
+          "-208",
+          "-209",
+          "-210",
+          "-211",
+          "-212",
+          "-213",
+          "-214",
+          "-215",
+          "-216"
+        ]
+      }
+    },
+    {
+      "B": 60079,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 7358,
+      "instruction": "60079: (65) if r8 s> 0xfffffee7 goto pc-11",
+      "differing": {}
+    },
+    {
+      "B": 60069,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 7358,
+      "instruction": "60069: (07) r5 += 1",
+      "differing": {
+        "R5": [
+          "1",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      }
+    },
+    {
+      "B": 60070,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 7358,
+      "instruction": "60070: (3d) if r5 >= r4 goto pc-21",
+      "differing": {}
+    },
+    {
+      "B": 60071,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6917,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2224: call   6ff4 <cwd_read_v61+0x46cc> */",
+      "visits": 6729,
+      "instruction": "60071: (a5) if r5 < 0x7fffffff goto pc+1",
+      "differing": {}
+    },
+    {
+      "B": 61505,
+      "file": "/var/tmp/kprog-tmp/xtetlimit7/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-ec3482c6e364dcc7987046a09539a3b092c1396a605af83b97a4fcb4ff0355d3-7vlvitcn/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R8, X86_RCX, X86_WIDTH_32, X86_ALU_OR, 0);",
+      "line": 6983,
+      "section": "kprobe/trusted",
+      "P": "/* 0x226d: or     r8d,ecx */",
+      "visits": 2833,
+      "instruction": "61505: (bc) w3 = w3",
+      "differing": {
+        "R3": [
+          "0",
+          "scalar(id=1736039,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(id=1736050,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 61506,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit7/kprog/x86/x86_sim.h",
+      "text": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+      "line": 269,
+      "section": "kprobe/trusted",
+      "visits": 2833,
+      "instruction": "61506: (4c) w4 |= w5",
+      "differing": {
+        "R4": [
+          "0",
+          "1"
+        ],
+        "R5": [
+          "0",
+          "1"
+        ]
+      }
+    }
+  ]
+}
