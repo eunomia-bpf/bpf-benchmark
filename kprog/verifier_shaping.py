@@ -1138,6 +1138,129 @@ def automatic(path, normalizations=None):
     return '\n---\n'.join(documents), records
 
 
+def rematerialize_frame_values(document):
+    """Rebuild a private spill from an unchanged frame root and an immediate."""
+    head, body = document.split('body:             |', 1)
+    blocks = machine_blocks(body)
+    parents = {n: set() for n in blocks}
+    refs = {}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+        for i, line in enumerate(block['lines']):
+            for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
+                refs.setdefault(slot, []).append((n, i, line))
+    direct = re.compile(r'\s*(?:(?:dead )?\$[rw]\d+ = LD[DWHB]\w* |ST\w+ (?:killed )?(?:\$[rw]\d+|-?\d+), )%stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    private = {s for s, uses in refs.items() if all(direct.fullmatch(l) for _, _, l in uses)}
+    load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+
+    def trace(n, end, reg, seen):
+        key = n, end, reg
+        if key in seen:
+            return None
+        seen = seen | {key}
+        writes = set()
+        result = None
+        for i in range(end - 1, -1, -1):
+            line = blocks[n]['lines'][i]
+            if line.lstrip().startswith('ST'):
+                writes.update(map(int, re.findall(r'%stack\.(\d+)', line)))
+            if reg not in register_effects(line)[1]:
+                continue
+            match = load.fullmatch(line)
+            copy = re.match(r'\s*\$([rw])(\d+) = (?:COPY|MOV_rr) (?:killed )?\$([rw])(\d+)\b', line)
+            add = re.fullmatch(r'\s*\$([rw])(\d+) = ADD_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
+            if match and int(match[2]) in private:
+                result = int(match[2]), 0, 64
+            elif copy:
+                result = trace(n, i, int(copy[4]), seen)
+                if result and (copy[1] == 'w' or copy[3] == 'w'):
+                    result = *result[:2], 32
+            elif add:
+                result = trace(n, i, int(add[4]), seen)
+                if result and (add[3] or result[2] == 64):
+                    root, offset, bits = result
+                    result = root, offset + int(add[5]), 32 if add[3] else bits
+                else:
+                    result = None
+            elif ('INLINEASM &"$0 = $0"' in line and
+                  register_effects(line)[1] == {reg}):
+                result = trace(n, i, reg, seen)
+                if result and 'regdef:GPR32' in line and result[2] != 32:
+                    result = None
+            break
+        else:
+            if len(parents[n]) == 1:
+                parent = next(iter(parents[n]))
+                result = trace(parent, len(blocks[parent]['lines']), reg, seen)
+        return result if result and result[0] not in writes else None
+
+    changes, replacements, removed = [], {}, set()
+    for slot in sorted(private):
+        uses = refs[slot]
+        stores = [(n, i, l) for n, i, l in uses if store.fullmatch(l)]
+        loads = [(n, i, l) for n, i, l in uses if load.fullmatch(l)]
+        if len(stores) != 1 or not loads or len(stores) + len(loads) != len(uses):
+            continue
+        n, i, line = stores[0]
+        expression = trace(n, i, int(store.fullmatch(line)[1]), set())
+        if not expression:
+            continue
+        root, offset, bits = expression
+        if root == slot or not -(1 << 31) <= offset < (1 << 31):
+            continue
+        # Every path to a reload must pass the spill and retain its frame root.
+        entry = next(iter(blocks))
+        queue, seen, valid = deque([(entry, 0)]), set(), True
+        reloads = {(n, i) for n, i, _ in loads}
+        while queue and valid:
+            block, state = queue.popleft()
+            if (block, state) in seen:
+                continue
+            seen.add((block, state))
+            for j, text in enumerate(blocks[block]['lines']):
+                if (block, j) == (n, i):
+                    state = 1
+                elif text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(root) + r'(?!\d)', text):
+                    if state:
+                        state = 2
+                if (block, j) in reloads and state != 1:
+                    valid = False
+                    break
+            queue.extend((target, state) for target in blocks[block]['successors'])
+        if not valid:
+            continue
+        removed.add((n, i))
+        for block, j, text in loads:
+            reg = load.fullmatch(text)[1]
+            debug = re.search(r', debug-location !\d+', text)
+            suffix = debug[0] if debug else ''
+            width = 'w' if bits == 32 else 'r'
+            opcode = 'LDW32' if bits == 32 else 'LDD'
+            replacement = [f'    ${width}{reg} = {opcode} %stack.{root}, 0{suffix}']
+            if offset:
+                opcode = 'ADD_ri_32' if bits == 32 else 'ADD_ri'
+                replacement.append(f'    ${width}{reg} = {opcode} killed ${width}{reg}, {offset}{suffix}')
+            replacements[block, j] = '\n'.join(replacement)
+        changes.append(dict(slot=slot, root=root, offset=offset, bits=bits))
+    # Keep declarations until after rewriting: other reconstructed values may
+    # use a retained cell as their root.
+    roots = {c['root'] for c in changes}
+    if roots & {c['slot'] for c in changes}:
+        return document, []
+    for block, data in blocks.items():
+        for i in range(len(data['lines']) - 1, -1, -1):
+            if (block, i) in removed:
+                data['lines'][i] = ''
+            elif (block, i) in replacements:
+                data['lines'][i] = replacements[block, i]
+    for change in changes:
+        head = re.sub(r'^  - \{ id: ' + str(change['slot']) + r',.*?\}\n', '', head, flags=re.M | re.S)
+    body = '\n'.join(data['label'] + '\n' + '\n'.join(data['lines']) for data in blocks.values())
+    return head + 'body:             |\n' + body + '\n', changes
+
+
 def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
                      compiler_state=None):
     def tool(command, output):
@@ -1167,6 +1290,9 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
             document, narrowed = narrow_scalar_storage(document)
             if narrowed:
                 changes.append(dict(document=index, narrowed_frame_cells=narrowed))
+            document, rematerialized = rematerialize_frame_values(document)
+            if rematerialized:
+                changes.append(dict(document=index, rematerialized_frame_cells=rematerialized))
             document, reused = reuse_frame_storage(document)
             if reused:
                 changes.append(dict(document=index, reused_frame_cells=reused))
