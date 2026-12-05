@@ -1,0 +1,13 @@
+# Arm64 range processing-limit diagnostic
+
+One state-log diagnostic of the retained e1180741c0 post-3JT6pR B started on spark1 through relay request arange84-1.sh. Its fresh destination is `/home/yunwei37/kprog-verify/arange84`, with executable modes retained during archive extraction and a 16 GiB guest. The input manifest checks every transferred file. This session generated zero programs and performed zero ordinary loads. Both representatives retain their indexed refusals at B193005, 16,777,217 processed, from arange83 receipt 70b8595b81.
+
+At the latest status request the Spark worker PID was 1777384 and guest PID 1777391; the guest had booted and received its diagnostic command. The local upload server PID is 72055 on port 19584. Its expected output is `/workspaces/kprog-raw/arange84/arange84-diagnostic-result.tar.gz`; the estimated finish is 2026-12-05T23:15Z. These jobs remain running. The diagnostic does not change the shared verdict index. `pending.json` records the identities and output paths.
+
+The candidate stack was restored as nine commits in the task worktree, ending at a5e1973930. No lowering change was made. The restored stack was saved to `/workspaces/kprog-raw/worktrees-saved/kprog-arange84-20261205T230640Z` and the task worktree removed. `restored-commits.txt` records the hashes. The original nine-commit stack remains available under the arange82 saved-worktree path.
+
+B193005 maps to generated line 8483, `ARM64_SIM_BPF_CALL_bpf_probe_read_user()`, and native P address 0xb64. The object's BTF line text matches the rendered source at this location. `endpoint-source.json` retains the mapping and B object hash. This is the endpoint mapping; the dominant instruction and differing states remain to be measured from the pending capture.
+
+Counts remain Tetragon 0/15 to 0/15 and Tracee 0/6 to 0/6; representatives remain 0/2 to 0/2. The nineteen other requests were not generated or loaded. No production change landed.
+
+Exact next step: after the archive arrives, run `python3 /workspaces/kprog-raw/arange84/analyze.py < /dev/null`, histogram the instruction visits, and map its dominant instruction indices with the retained-candidate BTF mapper. The source-render intermediate is `/var/tmp/kprog-tmp/arange84/post-3JT6pR.c`; restore the saved stack and rerun map_source.py if a restart removes it. Examine the differing states before choosing a semantics-preserving lowering change. Do not start another diagnostic of this B. Preserve both ordinary indexed refusals. Then regenerate the two representatives, compare with bsame.py, and claim and load only changed B once. Land on a representative gain before generating the remaining nineteen requests.
