@@ -1,0 +1,1089 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdicts_unchanged": true,
+  "captured_instruction_visits": 773607,
+  "distinct_instructions": 4304,
+  "finished_utc": "2026-12-05T22:04:25.008050+00:00",
+  "value_set_limit": 256,
+  "sample_scope": "Rotating allocated buffer, not a complete chronological checker trace. Distinct value sets are capped before removal of scalar ids.",
+  "hotspots": [
+    {
+      "B": 194026,
+      "visits": 6960,
+      "instruction": "194026: (57) r1 &= 255",
+      "explicit_predecessor_edges": [
+        {
+          "from": 194024,
+          "count": 3572
+        }
+      ],
+      "observed_preceding_instructions": [
+        [
+          194025,
+          3517
+        ],
+        [
+          194024,
+          3443
+        ]
+      ],
+      "source": {
+        "B": 194026,
+        "section": "kprobe/trusted",
+        "line": 8921,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc4",
+        "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+        "requested_B": 194026
+      },
+      "predecessor_sources": [
+        {
+          "B": 194023,
+          "section": "kprobe/trusted",
+          "line": 8933,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_A64_JCC(ARM64_COND_LS, 0xbc8, 0xc44, arm64_l_c44_inline);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc8",
+          "nearest_native_comment": "/* 0xbc8: b.ls c44 <generic_kprobe_process_event+0xc44> */",
+          "requested_B": 194025
+        },
+        {
+          "B": 194023,
+          "section": "kprobe/trusted",
+          "line": 8933,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_A64_JCC(ARM64_COND_LS, 0xbc8, 0xc44, arm64_l_c44_inline);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc8",
+          "nearest_native_comment": "/* 0xbc8: b.ls c44 <generic_kprobe_process_event+0xc44> */",
+          "requested_B": 194024
+        }
+      ],
+      "differing_fields": [
+        "R3",
+        "R2",
+        "fp-432",
+        "R0",
+        "fp-136",
+        "fp-264",
+        "fp-384",
+        "R4",
+        "R5",
+        "fp-72",
+        "fp-120",
+        "fp-192",
+        "fp-232",
+        "fp-328",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-392",
+        "fp-400"
+      ],
+      "selected_normalized_values": {
+        "R3": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R2": [
+          "0",
+          "1"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 194027,
+      "visits": 6960,
+      "instruction": "194027: (7b) *(u64 *)(r10 -216) = r1",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          194026,
+          6960
+        ]
+      ],
+      "source": {
+        "B": 194026,
+        "section": "kprobe/trusted",
+        "line": 8921,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc4",
+        "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+        "requested_B": 194027
+      },
+      "predecessor_sources": [
+        {
+          "B": 194026,
+          "section": "kprobe/trusted",
+          "line": 8921,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc4",
+          "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+          "requested_B": 194026
+        }
+      ],
+      "differing_fields": [
+        "R3",
+        "R2",
+        "fp-432",
+        "R0",
+        "fp-136",
+        "fp-264",
+        "fp-384",
+        "R4",
+        "R5",
+        "fp-72",
+        "fp-120",
+        "fp-192",
+        "fp-232",
+        "fp-328",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-392",
+        "fp-400"
+      ],
+      "selected_normalized_values": {
+        "R3": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R2": [
+          "0",
+          "1"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 194028,
+      "visits": 6960,
+      "instruction": "194028: (15) if r2 == 0x0 goto pc+1",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          194027,
+          6960
+        ]
+      ],
+      "source": {
+        "B": 194028,
+        "section": "kprobe/trusted",
+        "line": 8933,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_A64_JCC(ARM64_COND_LS, 0xbc8, 0xc44, arm64_l_c44_inline);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc8",
+        "nearest_native_comment": "/* 0xbc8: b.ls c44 <generic_kprobe_process_event+0xc44> */",
+        "requested_B": 194028
+      },
+      "predecessor_sources": [
+        {
+          "B": 194026,
+          "section": "kprobe/trusted",
+          "line": 8921,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc4",
+          "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+          "requested_B": 194027
+        }
+      ],
+      "differing_fields": [
+        "R3",
+        "R2",
+        "fp-432",
+        "R0",
+        "fp-136",
+        "fp-264",
+        "fp-384",
+        "R4",
+        "R5",
+        "fp-72",
+        "fp-120",
+        "fp-192",
+        "fp-232",
+        "fp-328",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-392",
+        "fp-400"
+      ],
+      "selected_normalized_values": {
+        "R3": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R2": [
+          "0",
+          "1"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 193985,
+      "visits": 4257,
+      "instruction": "193985: (57) r1 &= 255",
+      "explicit_predecessor_edges": [
+        {
+          "from": 193953,
+          "count": 1546
+        },
+        {
+          "from": 193950,
+          "count": 1165
+        }
+      ],
+      "observed_preceding_instructions": [
+        [
+          193977,
+          1546
+        ],
+        [
+          193953,
+          1546
+        ],
+        [
+          193950,
+          1165
+        ]
+      ],
+      "source": {
+        "B": 193927,
+        "section": "kprobe/trusted",
+        "line": 8883,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbb4",
+        "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+        "requested_B": 193985
+      },
+      "predecessor_sources": [
+        {
+          "B": 193927,
+          "section": "kprobe/trusted",
+          "line": 8883,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 193977
+        },
+        {
+          "B": 193927,
+          "section": "kprobe/trusted",
+          "line": 8883,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 193953
+        },
+        {
+          "B": 193927,
+          "section": "kprobe/trusted",
+          "line": 8883,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 193950
+        }
+      ],
+      "differing_fields": [
+        "R0",
+        "fp-232",
+        "R5",
+        "fp-136",
+        "fp-384",
+        "R1",
+        "R4",
+        "fp-328",
+        "R2",
+        "R3",
+        "fp-72",
+        "fp-120",
+        "fp-192",
+        "fp-264",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-392",
+        "fp-400",
+        "fp-432"
+      ],
+      "selected_normalized_values": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ],
+        "R1": [
+          "0",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R2": [
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(umin=1)"
+        ],
+        "R3": [
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 193986,
+      "visits": 4257,
+      "instruction": "193986: (79) r2 = *(u64 *)(r10 -224)",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          193985,
+          4257
+        ]
+      ],
+      "source": {
+        "B": 193986,
+        "section": "kprobe/trusted",
+        "line": 8889,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbb4",
+        "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+        "requested_B": 193986
+      },
+      "predecessor_sources": [
+        {
+          "B": 193927,
+          "section": "kprobe/trusted",
+          "line": 8883,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 193985
+        }
+      ],
+      "differing_fields": [
+        "R0",
+        "fp-232",
+        "R5",
+        "fp-136",
+        "fp-384",
+        "R1",
+        "R4",
+        "fp-328",
+        "R3",
+        "fp-72",
+        "fp-120",
+        "fp-192",
+        "fp-264",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-392",
+        "fp-400",
+        "fp-432"
+      ],
+      "selected_normalized_values": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ],
+        "R1": [
+          "0",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R3": [
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 193987,
+      "visits": 4257,
+      "instruction": "193987: (54) w2 &= 15",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          193986,
+          4257
+        ]
+      ],
+      "source": {
+        "B": 193986,
+        "section": "kprobe/trusted",
+        "line": 8889,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbb4",
+        "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+        "requested_B": 193987
+      },
+      "predecessor_sources": [
+        {
+          "B": 193986,
+          "section": "kprobe/trusted",
+          "line": 8889,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 193986
+        }
+      ],
+      "differing_fields": [
+        "R0",
+        "fp-232",
+        "R5",
+        "fp-136",
+        "fp-384",
+        "R1",
+        "R4",
+        "fp-328",
+        "R3",
+        "fp-72",
+        "fp-120",
+        "fp-192",
+        "fp-264",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-392",
+        "fp-400",
+        "fp-432"
+      ],
+      "selected_normalized_values": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ],
+        "R1": [
+          "0",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R3": [
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 193988,
+      "visits": 4257,
+      "instruction": "193988: (16) if w2 == 0xb goto pc+6",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          193987,
+          4257
+        ]
+      ],
+      "source": {
+        "B": 193986,
+        "section": "kprobe/trusted",
+        "line": 8889,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbb4",
+        "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+        "requested_B": 193988
+      },
+      "predecessor_sources": [
+        {
+          "B": 193986,
+          "section": "kprobe/trusted",
+          "line": 8889,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 193987
+        }
+      ],
+      "differing_fields": [
+        "R0",
+        "fp-232",
+        "R5",
+        "fp-136",
+        "fp-384",
+        "R1",
+        "R4",
+        "fp-328",
+        "R3",
+        "fp-72",
+        "fp-120",
+        "fp-192",
+        "fp-264",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-392",
+        "fp-400",
+        "fp-432"
+      ],
+      "selected_normalized_values": {
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ],
+        "R1": [
+          "0",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R3": [
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 194002,
+      "visits": 4098,
+      "instruction": "194002: (56) if w6 != 0x4 goto pc+2",
+      "explicit_predecessor_edges": [
+        {
+          "from": 193926,
+          "count": 1556
+        }
+      ],
+      "observed_preceding_instructions": [
+        [
+          194001,
+          2542
+        ],
+        [
+          193926,
+          1556
+        ]
+      ],
+      "source": {
+        "B": 194002,
+        "section": "kprobe/trusted",
+        "line": 8921,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc4",
+        "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+        "requested_B": 194002
+      },
+      "predecessor_sources": [
+        {
+          "B": 194000,
+          "section": "kprobe/trusted",
+          "line": 8890,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 194001
+        },
+        {
+          "B": 193926,
+          "section": "kprobe/trusted",
+          "line": 8882,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "if (__a64_tail_remaining >= 1U) {",
+          "source_line_matches": true,
+          "generated_control_label": "0xbb4",
+          "nearest_native_comment": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+          "requested_B": 193926
+        }
+      ],
+      "differing_fields": [
+        "R2",
+        "R3",
+        "R1",
+        "R0",
+        "R4",
+        "R5",
+        "fp-72",
+        "fp-120",
+        "fp-136",
+        "fp-192",
+        "fp-232",
+        "fp-264",
+        "fp-328",
+        "fp-336",
+        "fp-352",
+        "fp-360",
+        "fp-376",
+        "fp-384",
+        "fp-392",
+        "fp-400",
+        "fp-432"
+      ],
+      "selected_normalized_values": {
+        "R2": [
+          "0",
+          "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "R3": [
+          "0",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "R1": [
+          "0",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R0": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffc,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=250,var_off=(0x2; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))",
+          "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=254,var_off=(0x6; 0xf8))"
+        ],
+        "R5": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ],
+        "fp-432": [
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=umin32=3,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+        ]
+      }
+    },
+    {
+      "B": 194005,
+      "visits": 3706,
+      "instruction": "194005: (56) if w6 != 0xa goto pc+2",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          194002,
+          3706
+        ]
+      ],
+      "source": {
+        "B": 194002,
+        "section": "kprobe/trusted",
+        "line": 8921,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc4",
+        "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+        "requested_B": 194005
+      },
+      "predecessor_sources": [
+        {
+          "B": 194002,
+          "section": "kprobe/trusted",
+          "line": 8921,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc4",
+          "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+          "requested_B": 194002
+        }
+      ],
+      "differing_fields": [],
+      "selected_normalized_values": {}
+    },
+    {
+      "B": 194008,
+      "visits": 3679,
+      "instruction": "194008: (7b) *(u64 *)(r9 +336) = r7",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          194005,
+          3679
+        ]
+      ],
+      "source": {
+        "B": 194002,
+        "section": "kprobe/trusted",
+        "line": 8921,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc4",
+        "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+        "requested_B": 194008
+      },
+      "predecessor_sources": [
+        {
+          "B": 194002,
+          "section": "kprobe/trusted",
+          "line": 8921,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc4",
+          "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+          "requested_B": 194005
+        }
+      ],
+      "differing_fields": [],
+      "selected_normalized_values": {}
+    },
+    {
+      "B": 194009,
+      "visits": 3679,
+      "instruction": "194009: (b4) w1 = 11",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          194008,
+          3679
+        ]
+      ],
+      "source": {
+        "B": 194002,
+        "section": "kprobe/trusted",
+        "line": 8921,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc4",
+        "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+        "requested_B": 194009
+      },
+      "predecessor_sources": [
+        {
+          "B": 194002,
+          "section": "kprobe/trusted",
+          "line": 8921,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc4",
+          "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+          "requested_B": 194008
+        }
+      ],
+      "differing_fields": [],
+      "selected_normalized_values": {}
+    },
+    {
+      "B": 194010,
+      "visits": 3679,
+      "instruction": "194010: (16) if w6 == 0x0 goto pc+1",
+      "explicit_predecessor_edges": [],
+      "observed_preceding_instructions": [
+        [
+          194009,
+          3679
+        ]
+      ],
+      "source": {
+        "B": 194002,
+        "section": "kprobe/trusted",
+        "line": 8921,
+        "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "source_line_matches": true,
+        "generated_control_label": "0xbc4",
+        "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+        "requested_B": 194010
+      },
+      "predecessor_sources": [
+        {
+          "B": 194002,
+          "section": "kprobe/trusted",
+          "line": 8921,
+          "file": "/var/tmp/kprog-tmp/arange76/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-d28f02f6dd26925691e33a885ef6954b130ae04e287fd842cde243c550e6829c-0ah1eey_/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+          "source_line_matches": true,
+          "generated_control_label": "0xbc4",
+          "nearest_native_comment": "/* 0xbc4: str x25, [sp, #160] */",
+          "requested_B": 194009
+        }
+      ],
+      "differing_fields": [],
+      "selected_normalized_values": {}
+    }
+  ],
+  "diagnostic_metrics": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 35,
+    "total_states": 392672,
+    "peak_states": 475018,
+    "mark_read": 0
+  }
+}

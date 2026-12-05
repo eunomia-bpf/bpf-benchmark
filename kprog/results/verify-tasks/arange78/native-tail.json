@@ -1,0 +1,114 @@
+[
+  {
+    "P": "0xbb4",
+    "instruction": "tbnz w9, #2, be8 <generic_kprobe_process_event+0xbe8>"
+  },
+  {
+    "P": "0xbb8",
+    "instruction": "tbnz w9, #1, bf8 <generic_kprobe_process_event+0xbf8>"
+  },
+  {
+    "P": "0xbbc",
+    "instruction": "tbnz w9, #0, c08 <generic_kprobe_process_event+0xc08>"
+  },
+  {
+    "P": "0xbc0",
+    "instruction": "cmp w24, w21"
+  },
+  {
+    "P": "0xbc4",
+    "instruction": "str x25, [sp, #160]"
+  },
+  {
+    "P": "0xbc8",
+    "instruction": "b.ls c44 <generic_kprobe_process_event+0xc44>"
+  },
+  {
+    "P": "0xbcc",
+    "instruction": "add x8, sp, #0xb8"
+  },
+  {
+    "P": "0xbd0",
+    "instruction": "ldr x8, [x8]"
+  },
+  {
+    "P": "0xbd4",
+    "instruction": "str x8, [sp, #136]"
+  },
+  {
+    "P": "0xbd8",
+    "instruction": "add w27, w27, #0x1"
+  },
+  {
+    "P": "0xbdc",
+    "instruction": "cmp w27, #0x800"
+  },
+  {
+    "P": "0xbe0",
+    "instruction": "b.ne 95c <generic_kprobe_process_event+0x95c>"
+  },
+  {
+    "P": "0xbe4",
+    "instruction": "b c44 <generic_kprobe_process_event+0xc44>"
+  },
+  {
+    "P": "0xbe8",
+    "instruction": "ldr w8, [x2, w10, uxtw]"
+  },
+  {
+    "P": "0xbec",
+    "instruction": "str w8, [x0, w10, uxtw]"
+  },
+  {
+    "P": "0xbf0",
+    "instruction": "orr w10, w10, #0x4"
+  },
+  {
+    "P": "0xbf4",
+    "instruction": "tbz w9, #1, bbc <generic_kprobe_process_event+0xbbc>"
+  },
+  {
+    "P": "0xbf8",
+    "instruction": "ldrh w8, [x2, w10, uxtw]"
+  },
+  {
+    "P": "0xbfc",
+    "instruction": "strh w8, [x0, w10, uxtw]"
+  },
+  {
+    "P": "0xc00",
+    "instruction": "add w10, w10, #0x2"
+  },
+  {
+    "P": "0xc04",
+    "instruction": "tbz w9, #0, bc0 <generic_kprobe_process_event+0xbc0>"
+  },
+  {
+    "P": "0xc08",
+    "instruction": "ldrb w8, [x2, w10, uxtw]"
+  },
+  {
+    "P": "0xc0c",
+    "instruction": "strb w8, [x0, w10, uxtw]"
+  },
+  {
+    "P": "0xc10",
+    "instruction": "cmp w24, w21"
+  },
+  {
+    "P": "0xc14",
+    "instruction": "str x25, [sp, #160]"
+  },
+  {
+    "P": "0xc18",
+    "instruction": "b.hi bcc <generic_kprobe_process_event+0xbcc>"
+  },
+  {
+    "P": "0xc1c",
+    "instruction": "b c44 <generic_kprobe_process_event+0xc44>"
+  },
+  {
+    "P": "0xc20",
+    "instruction": "adrp x1, b830 <__arm64_section_Some(SectionIndex(1))_addend_912>"
+  }
+]
