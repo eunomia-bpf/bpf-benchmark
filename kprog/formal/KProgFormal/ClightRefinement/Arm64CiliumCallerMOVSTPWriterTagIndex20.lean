@@ -10,6 +10,8 @@ open Arm64CiliumCallerLinkedMOVProgram (ge)
 private structure Parts where
   body : CC.Stmt
   action : CC.Stmt
+  pointer : CC.Stmt
+  tail : CC.Stmt
 private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
@@ -20,8 +22,9 @@ private noncomputable def parts : Parts := by
     let loop ← peel original ``CC.Stmt.Sloop 2
     let index ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let shift ← peel index[1]! ``CC.Stmt.Ssequence 2
+    let tags ← peel shift[1]! ``CC.Stmt.Ssequence 2
     Lean.Elab.Tactic.closeMainGoal `actual_stp_tag_index
-      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,shift[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,shift[1]!,tags[0]!,tags[1]!])
 
 noncomputable def stage : CC.Stmt := Arm64CiliumCallerMOVSTPWriterScalar20.after
 noncomputable def body : CC.Stmt := parts.body
@@ -36,7 +39,7 @@ theorem body_source : body = .Ssequence
       (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__10 CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tulong) CC.tuint)) after) := rfl
-theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_392 := rfl
+theorem after_source : after = .Ssequence parts.pointer parts.tail := rfl
 
 private theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (index : le.get ___a64_stw_index__2 = some (.Vlong (16#64))) :
@@ -86,12 +89,12 @@ heap, retaining the complete tagged branch and all real tag-store source. -/
 theorem from_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_mwg_tag = some (.Vint (0#32)))
     (index : le.get ___a64_stw_index__2 = some (.Vlong (16#64))) (k : CC.Cont) :
-    InternalRun ge 17
+    InternalRun ge 24
       (.State procedure Arm64CiliumCallerMOVSTPWriterScalar20.stage k e le memory)
       (.State procedure after (continuation k) e
         (resultEnv (Arm64CiliumCallerMOVSTPWriterScalar20.resultEnv le)) memory) := by
   have reached := (Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame le ___a64_stw_index__2
-    (by decide +kernel)).trans index
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans index
   exact (Arm64CiliumCallerMOVSTPWriterScalar20.execute e le memory tag k).trans
     (execute e _ memory reached k)
 
