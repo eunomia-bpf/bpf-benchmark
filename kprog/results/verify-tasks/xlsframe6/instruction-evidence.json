@@ -1,0 +1,22 @@
+{
+  "candidate_commit": "ded916b7611cd417d447161d7f8132f569b0a813",
+  "P": "/workspaces/kprog-raw/xlsframe4/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.proof.o",
+  "P_sha256": "0a8225bf6661b6e1f878d33dd79c30ba20fa35da83b0b160c8192163d67ef95c",
+  "instructions": [
+    "83cc:\t49 39 f5             \tcmp    r13,rsi",
+    "83cf:\t0f 84 1a 01 00 00    \tje     84ef <trace_security_task_prctl+0x84ef>",
+    "83d5:\t49 8d 45 18          \tlea    rax,[r13+0x18]",
+    "83d9:\t48 85 c0             \ttest   rax,rax",
+    "83dc:\t79 62                \tjns    8440 <trace_security_task_prctl+0x8440>",
+    "8440:\t45 31 c0             \txor    r8d,r8d",
+    "8443:\t49 83 c5 10          \tadd    r13,0x10",
+    "8447:\t4d 85 ed             \ttest   r13,r13",
+    "844a:\t79 20                \tjns    846c <trace_security_task_prctl+0x846c>",
+    "844c:\t4c 89 e8             \tmov    rax,r13",
+    "844f:\t49 8b 45 00          \tmov    rax,QWORD PTR [r13+0x0]"
+  ],
+  "proof": "83dc taken: signed(u64(R13+24)) >= 0, hence signed(R13) in [-24, INT64_MAX-24]. 8443 adds 16; 844a fallthrough: signed(R13+16) < 0. Together the access offset is [-8,-1]. Width 8 additionally requires the offset <= -8 for a 264-byte arena ending at base 264; the local sign conditions alone do not establish that.",
+  "retained_B": "/workspaces/kprog-raw/xlsframe4/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "retained_verdict": "refused",
+  "retained_instruction": 576698
+}

@@ -1,0 +1,15 @@
+{
+  "predicate_cases": 10172,
+  "source_branch": "83dc",
+  "source_register": "R13",
+  "source_interval": [
+    -24,
+    "INT64_MAX-24"
+  ],
+  "access_interval": [
+    -8,
+    -1
+  ],
+  "alternate_entry_checks": 2,
+  "emitted": "\t{\n\t\t__s64 __x86_affine_sign = (__s64)X86_SIM_L_READ_REG(X86_R13);\n\t\tif (__x86_affine_sign >= -24LL) {\n\t\t\tasm volatile(\"\" : : \"r\"(__x86_affine_sign));\n\t\t\tif (__x86_affine_sign <= 9223372036854775783LL) goto x86_l_8440;\n\t\t}\n\t\tKPROG_C_MEMORY_BARRIER();\n\t}"
+}
