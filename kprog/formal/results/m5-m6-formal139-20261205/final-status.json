@@ -1,0 +1,61 @@
+{
+  "source": "4189acbd49424b2ed18b03b3a41094b190878316",
+  "checks": {
+    "suffix": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/suffix.log"
+    },
+    "closure2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/closure2.log"
+    },
+    "closure": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/closure.log"
+    },
+    "poststore": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/poststore.log"
+    },
+    "dependents": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/dependents.log"
+    },
+    "transfer2": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal139/transfer2.log"
+    },
+    "bytewrite": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal139/bytewrite.log"
+    },
+    "transferdeps": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/transferdeps.log"
+    },
+    "flag": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal139/flag.log"
+    },
+    "tagbyte": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal139/tagbyte.log"
+    },
+    "suffix2": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal139/suffix2.log"
+    },
+    "transfer": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/transfer.log"
+    },
+    "loop": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal139/loop.log"
+    }
+  },
+  "background_jobs": {},
+  "next_step": "Seven proof modules compile and are pushed. The latest closure (closure2.rc=1; closure2.log) reaches Arm64MemcpyTransferLoop.lean. Its noncomputable-only candidate failed at :103, :160-161 and :214 (loop.log). The actual exported loop has advance inside the body and Sskip as its loop increment; the old proof models advance as the loop increment. Start at kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyTransferLoop.lean:20-50, :98-103, :159-164 and :189-214. Use transferloop-boundary.json, inspect-loop.log and transferloop-pending.patch under /workspaces/kprog-raw/formal139/. The pending patch adds noncomputable section only; shared source is restored to its committed contents. Peel the nested selector/store guard, thread the actual advance continuation, and prove its step/exit path before composing the transfer loop. Check its direct dependents, rerun closure.sh with fresh names, then start full.sh detached when closure passes. Full lake build and make check were not started because closure fails. Full M5 O1/O2/O4 obligations remain open; scoped witnesses stay 4/1/1. M6 retains 662 retired paths absent and 1240 frozen hashes unchanged, with prior cleanup-log.md:393 entries. No additional removals and no background jobs.",
+  "full_build": "not started",
+  "make_check": "not started"
+}

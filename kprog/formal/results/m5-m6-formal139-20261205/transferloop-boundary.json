@@ -1,0 +1,11 @@
+{
+  "candidate_patch": "/workspaces/kprog-raw/formal139/transferloop-pending.patch",
+  "candidate_sha256": "4f6c435a1104f7b6be0c16b3c151bfb0d365207405cfda8f29cc3d0b4ecb257f",
+  "restored_source_sha256": "b5e1aa34ae2c0a6f03ba3a71309886f403be33cc7d2110fc735830d1231e39da",
+  "failed_candidate_log": "/workspaces/kprog-raw/formal139/loop.log",
+  "actual_loop_shape_log": "/workspaces/kprog-raw/formal139/inspect-loop.log",
+  "actual_loop": "Sloop (guard; atSet; (selector; storeGuard); advance) Sskip",
+  "old_model": "Sloop (guard; atSet; selector; storeGuard) increment",
+  "actual_advance": "set ___a64_mt_step; conditional break; set ___a64_mt_i",
+  "next": "Peel selector/storeGuard from the nested first part after atSet, retain advance in the continuation, and prove the actual step/exit path before composing the transfer loop. The selector writes _t'87. Do not equate Sskip with the old increment."
+}
