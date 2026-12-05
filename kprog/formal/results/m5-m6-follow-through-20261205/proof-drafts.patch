@@ -1,0 +1,13 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadObserve.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadObserve.lean
+index 15fdbba353..d7061097e5 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadObserve.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64MemcpyReadObserve.lean
+@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyReadWidthGuards
+ set_option Elab.async false
+ set_option linter.unusedSimpArgs false
+ 
++noncomputable section
++
+ namespace KProgFormal.ClightRefinement.Arm64MemcpyReadObserve
+ 
+ open Arm64ProgramEntryAllocation (world)
