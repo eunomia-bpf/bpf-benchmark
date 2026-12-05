@@ -1,0 +1,16 @@
+4925: (b7) r1 = 0                     ; R1=0
+4926: (b4) w8 = 0                     ; R8=0
+4927: (79) r4 = *(u64 *)(r10 -496)    ; R4=0 R10=fp0 fp-496=0
+4928: (bf) r3 = r4                    ; R3=0 R4=0
+4929: (07) r3 += 8                    ; R3=8
+4930: (0f) r1 += r3                   ; R1=8 R3=8
+4931: (b4) w5 = 0                     ; R5=0
+4932: (65) if r1 s> 0xffffffff goto pc+217    ; R1=8
+5150: (b7) r9 = 16                    ; R9=16
+5151: (b4) w6 = 1                     ; R6=1
+5152: (b7) r1 = 0                     ; R1=0
+5153: (7b) *(u64 *)(r10 -544) = r1
+invalid write to stack R10 off=-544 size=8
+verification time 5907 usec
+stack depth 512
+processed 3104 insns (limit 16777216) max_states_per_insn 0 total_states 167 peak_states 167 mark_read 0

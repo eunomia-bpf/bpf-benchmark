@@ -1,0 +1,16 @@
+4603: (63) *(u32 *)(r10 -360) = r3    ; R3=0 R10=fp0 fp-360=mmmm0
+4604: (63) *(u32 *)(r10 -496) = r7    ; R7=0 R10=fp0 fp-496=mmmm0
+4605: (16) if w2 == 0x1 goto pc+14    ; R2=0
+4606: (16) if w2 == 0x7 goto pc+7     ; R2=0
+4607: (b4) w9 = 0                     ; R9=0
+4608: (b4) w1 = 1                     ; R1=1
+4609: (b4) w8 = 0                     ; R8=0
+4610: (b4) w2 = 0                     ; R2=0
+4611: (63) *(u32 *)(r10 -360) = r2    ; R2=0 R10=fp0 fp-360=mmmm0
+4612: (63) *(u32 *)(r10 -496) = r2    ; R2=0 R10=fp0 fp-496=mmmm0
+4613: (05) goto pc+6
+4620: (63) *(u32 *)(r10 -520) = r9
+invalid write to stack R10 off=-520 size=4
+verification time 5859 usec
+stack depth 512
+processed 3294 insns (limit 16777216) max_states_per_insn 0 total_states 189 peak_states 189 mark_read 0

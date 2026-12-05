@@ -67,3 +67,8 @@ Landed `9131b9adbc` captures native SUBS operands through the adjacent carry bra
 ## Round39: doubleword store address lifetimes
 
 Four candidates generated and loaded only post-BGQq50, one indexed load per changed B. The final candidate passed native 0xb8 and refused at B4778, native 0xd14, with a 32-bit spill at -520 (3,253 processed; stack 504 B). 5,200 byte/tag comparisons and 33 BPF store compilation cases passed. Cohort 21/43 -> 21/43. Production saved and worktree dropped; see [round39/result.md](round39/result.md).
+
+
+## Round 40: read temporaries
+
+Three candidates generated and loaded only post-BGQq50, one indexed load per changed B. The final candidate reached native 0xda8 and refused at B5153 with an 8-byte spill at -544 (3,104 processed; reported stack 512 B). Memory-read, dispatch and helper-output semantic cases passed. Cohort 21/43 -> 21/43. Production saved and worktree dropped; see [round40/result.md](round40/result.md).
