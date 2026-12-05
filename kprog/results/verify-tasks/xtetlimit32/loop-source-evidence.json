@@ -1,0 +1,126 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "3555516932cae943a721ea6e3e286a7f9d9db7e4",
+  "initial_counter": 99999,
+  "counter_bits": 32,
+  "source_instructions": [
+    {
+      "P": "0x181a",
+      "instruction": "mov    ebp,0x1869f"
+    },
+    {
+      "P": "0x181f",
+      "instruction": "xor    r12d,r12d"
+    },
+    {
+      "P": "0x1822",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x10]"
+    },
+    {
+      "P": "0x1827",
+      "instruction": "mov    eax,DWORD PTR [rax+0x10]"
+    },
+    {
+      "P": "0x182a",
+      "instruction": "mov    DWORD PTR [rsp+0x40],eax"
+    },
+    {
+      "P": "0x182e",
+      "instruction": "mov    rdi,QWORD PTR [rip+0x4dc1]"
+    },
+    {
+      "P": "0x1835",
+      "instruction": "lea    rsi,[rsp+0x40]"
+    },
+    {
+      "P": "0x183a",
+      "instruction": "call   6600 <cwd_read_v61+0x3cd8>"
+    },
+    {
+      "P": "0x183f",
+      "instruction": "test   rax,rax"
+    },
+    {
+      "P": "0x1842",
+      "instruction": "je     1aa9 <generic_kprobe_process_filter+0x1aa9>"
+    },
+    {
+      "P": "0x1848",
+      "instruction": "mov    rbx,rax"
+    },
+    {
+      "P": "0x184b",
+      "instruction": "lea    rsi,[rax+0x70]"
+    },
+    {
+      "P": "0x184f",
+      "instruction": "mov    rdi,QWORD PTR [rip+0x4dc1]"
+    },
+    {
+      "P": "0x1856",
+      "instruction": "call   661c <cwd_read_v61+0x3cf4>"
+    },
+    {
+      "P": "0x185b",
+      "instruction": "test   rax,rax"
+    },
+    {
+      "P": "0x185e",
+      "instruction": "je     1875 <generic_kprobe_process_filter+0x1875>"
+    },
+    {
+      "P": "0x1860",
+      "instruction": "mov    rax,QWORD PTR [rax]"
+    },
+    {
+      "P": "0x1863",
+      "instruction": "test   rax,rax"
+    },
+    {
+      "P": "0x1866",
+      "instruction": "je     1875 <generic_kprobe_process_filter+0x1875>"
+    },
+    {
+      "P": "0x1868",
+      "instruction": "mov    rcx,QWORD PTR [rsp+0x10]"
+    },
+    {
+      "P": "0x186d",
+      "instruction": "lock or QWORD PTR [rcx+0x370],rax"
+    },
+    {
+      "P": "0x1875",
+      "instruction": "sub    ebp,0x1"
+    },
+    {
+      "P": "0x1878",
+      "instruction": "setb   al"
+    },
+    {
+      "P": "0x187b",
+      "instruction": "cmp    rbx,r12"
+    },
+    {
+      "P": "0x187e",
+      "instruction": "je     1aa9 <generic_kprobe_process_filter+0x1aa9>"
+    },
+    {
+      "P": "0x1884",
+      "instruction": "mov    r12,rbx"
+    },
+    {
+      "P": "0x1887",
+      "instruction": "test   al,al"
+    },
+    {
+      "P": "0x1889",
+      "instruction": "je     1822 <generic_kprobe_process_filter+0x1822>"
+    },
+    {
+      "P": "0x188b",
+      "instruction": "jmp    1aa9 <generic_kprobe_process_filter+0x1aa9>"
+    }
+  ],
+  "retained_verdict": "refused",
+  "ordinary_loads_this_task": 0
+}
