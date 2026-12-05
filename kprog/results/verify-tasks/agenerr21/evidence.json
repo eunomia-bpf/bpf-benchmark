@@ -18,7 +18,7 @@
   },
   "new_verdict_loads": 0,
   "diagnostic_loads_started": 1,
-  "diagnostic_status": "running",
+  "diagnostic_status": "complete",
   "log_level": 6,
   "capture_capacity": 1073741823,
   "spark_host": "spark1",
@@ -64,5 +64,28 @@
       "context": "/workspaces/kprog-raw/agenerr19/contexts/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.json",
       "log": "/workspaces/kprog-raw/agenerr19/results/agenerr19-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz"
     }
-  ]
+  ],
+  "diagnostic_finished_utc": "2026-12-05T11:51:52.128778+00:00",
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "2e91a00da0c256d7d1c9e43529d625f60cca0c08",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-BYpc61",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "diagnostic_syscall_summary": [
+    "diagnostic log_level=6 capacity=1073741823 insns=30887",
+    "diagnostic syscall_rc=-1 errno=28",
+    "verifier log capacity=536870912 required=4294967295",
+    "refused: service simulator verification failed before native compilation: No space left on device"
+  ],
+  "captured_instruction_visits": 606464,
+  "distinct_instructions": 19427,
+  "pending_processes": [],
+  "transfer_server_stopped": true,
+  "postprocessor_finished": true
 }
