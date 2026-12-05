@@ -1,0 +1,1 @@
+Inherited verdicts recorded. Next: inspect round2 generation diagnostics, establish the source copy bound and pointer provenance at P 0x1fcc / P 0x1e90, then fix lowering or record a genuine source semantic refusal. Continue in /var/tmp/kprog-worktrees/kprog-asubptr4, using /workspaces/kprog-raw/asubptr4/.
