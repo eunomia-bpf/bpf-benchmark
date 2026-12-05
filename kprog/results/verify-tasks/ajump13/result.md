@@ -1,0 +1,11 @@
+# Result and exact next step
+
+Measured-cause endpoint complete. Tracee named requests accepted 0/2 -> 0/2, refused 2/2 -> 2/2. No production landing. Original source and verification commit 31c304cfb3 retains both verdicts. One logging-only capture completed and added zero new indexed verdicts.
+
+At B3723 -> B3725, 2,087 captured pushed states retain 2,087 distinct incoming W24 intervals in both R9 and fp-424 after normalizing checker IDs. All other captured fields have one normalized representation when iterator depth is normalized. B3725 computes native W8 = W24 - W2; B3726 applies P 0xba0's 0x3fff mask. The earlier source subtraction at P 0xb1c updates W24, and the exit P 0xd70 compares W24 with 0x4000. instruction-evidence.json records exact source/dataflow mapping and representative intervals; full target populations remain in /workspaces/kprog-raw/ajump13/target-evidence.json.
+
+Next: implement a faithful remaining-count representation for this measured recurrence, starting from instruction-evidence.json and candidate 31c304cfb3. Production files: kprog/verifier_shaping.py, kprog/verifier_range_shaping.h and kprog/arm64/micro-prog/generate_micro_sim_proofs.py. Preserve modulo-32 arithmetic, filled bytes and source exits. The capture measures the still-growing W24 intervals; fp-16 is now a constant map-value pointer. Choose the source representation from these observations rather than assuming the prior scalar writeback bounded the recurrence.
+
+Generate only post-djjiwy and post-zxoS6w with the task worktree's gen.py, compare against ajump12 retained objects using bsame.py, then claim and load each different B once in the original per-request context and add its verdict. Apply 6 GiB only to generation processes. Land a named-request gain with current freeze evidence. No capture, guest, transfer server or analysis job remains running. The remaining dependency is a production lowering change yielding an acceptance gain; no external blocker remains.
+
+Raw archive: /workspaces/kprog-raw/ajump13/ajump13-diagnostic-result.tar.gz. Original Spark outputs remain at /home/yunwei37/kprog-verify/ajump13/. The restored candidate worktree is saved by wt.sh drop; retained original commit 31c304cfb3 remains the starting source.
