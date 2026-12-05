@@ -1,0 +1,167 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "43653bd595086b3564d3749cea217358106d6004",
+  "verdict": "refused",
+  "processed": 16777217,
+  "stop_B": 316262,
+  "stack": "504+24",
+  "retained_B": "/workspaces/kprog-raw/xlsframe10/fix/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "retained_log": "/workspaces/kprog-raw/xlsframe10/fix/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+  "stop_mapping": [
+    {
+      "B": 316245,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "line": 19357,
+      "P": "/* 0x5025: mov    QWORD PTR [rsp],rax */"
+    },
+    {
+      "B": 316253,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_R10) >= 0) goto x86_l_7091;",
+      "line": 19364,
+      "P": "/* 0x5029: add    rdi,rax */"
+    },
+    {
+      "B": 316255,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_R10) >= 0) goto x86_l_7091;",
+      "line": 19364,
+      "P": "/* 0x5029: add    rdi,rax */"
+    },
+    {
+      "B": 316262,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_R10) >= 0) goto x86_l_7091;",
+      "line": 19364,
+      "P": "/* 0x5029: add    rdi,rax */"
+    }
+  ],
+  "signed_branches": [
+    {
+      "B": 256,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_1ad;",
+      "line": 621,
+      "P": "/* 0x199: test   rax,rax */",
+      "visits": 1,
+      "state": "256: (65) if r3 s> 0xffffffff goto pc+10      ; R3=scalar(id=11+44,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-272=scalar(id=11,umin=0x7fffffffffffffd4,umax=0xffffffffffffffd3)"
+    },
+    {
+      "B": 271,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_1c8;",
+      "line": 651,
+      "P": "/* 0x1ba: add    rax,0x78 */",
+      "visits": 1,
+      "state": "271: (65) if r0 s> 0xffffffff goto pc+7       ; R0=ptr_pt_regs(off=120)"
+    },
+    {
+      "B": 291,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RBX) >= 0) goto x86_l_1e1;",
+      "line": 673,
+      "P": "/* 0x1d2: test   rbx,rbx */",
+      "visits": 1,
+      "state": "291: (65) if r1 s> 0xffffffff goto pc+10      ; R1=scalar(id=13,smax=-29,umin=0x8000000000000000,umax=0xffffffffffffffe3,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-272=scalar(id=13,smax=-29,umin=0x8000000000000000,umax=0xffffffffffffffe3,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 1244,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_283;",
+      "line": 778,
+      "P": "/* 0x259: add    rax,QWORD PTR [rbp+0x7dd0] */",
+      "visits": 1,
+      "state": "1244: (65) if r2 s> 0xffffffff goto pc-492    ; R2=scalar(id=19,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(id=19,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 3340,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) < 0) goto x86_l_28a;",
+      "line": 787,
+      "P": "/* 0x265: mov    rax,QWORD PTR [rax] */",
+      "visits": 1,
+      "state": "3340: (65) if r2 s> 0xffffffff goto pc-2588   ; R2=scalar(id=20,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(id=20,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 3720,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_274;",
+      "line": 823,
+      "P": "/* 0x28a: mov    rax,QWORD PTR [rax] */",
+      "visits": 1,
+      "state": "3720: (65) if r2 s> 0xffffffff goto pc-2968   ; R2=scalar(id=21,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(id=21,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 4140,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_2b6;",
+      "line": 835,
+      "P": "/* 0x295: add    rax,0x100 */",
+      "visits": 1,
+      "state": "4140: (65) if r2 s> 0xffffffff goto pc-3388   ; R2=scalar(id=23,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(id=23,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 4567,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_2b6;",
+      "line": 852,
+      "P": "/* 0x2ac: test   rax,rax */",
+      "visits": 1,
+      "state": "4567: (65) if r2 s> 0xffffffff goto pc-3815   ; R2=scalar(id=25,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(id=25,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 6371,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_1eba;",
+      "line": 6702,
+      "P": "/* 0x1d14: test   rax,rax */",
+      "visits": 1,
+      "state": "6371: (65) if r1 s> 0xffffffff goto pc+428    ; R1=map_value(map=config_map,ks=4,vs=272,off=16)"
+    },
+    {
+      "B": 76672,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) >= 0) goto x86_l_6ec;",
+      "line": 1710,
+      "P": "/* 0x6db: add    rax,QWORD PTR [rbp+0x7dd0] */",
+      "visits": 1,
+      "state": "76672: (65) if r1 s> 0xffffffff goto pc+807   ; R1=scalar(id=172,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R6=scalar(id=172,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 77501,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RCX) >= 0) goto x86_l_707;",
+      "line": 1731,
+      "P": "/* 0x6f2: xor    eax,eax */",
+      "visits": 1,
+      "state": "77501: (65) if r1 s> 0xffffffff goto pc+377   ; R1=scalar(id=176,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=scalar(id=176,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 77835,
+      "file": "/var/tmp/kprog-tmp/xlsframe10/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-afe7245fbaaddf469093d68c60b91d9dd61b8c91ea86afbf549fbf6e5fccff45-p10nxjlp/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RCX) < 0) goto x86_l_712;",
+      "line": 1744,
+      "P": "/* 0x700: test   rcx,rcx */",
+      "visits": 1,
+      "state": "77835: (65) if r1 s> 0xffffffff goto pc+43    ; R1=scalar(id=178,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=scalar(id=178,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    }
+  ],
+  "tail": [
+    "316250: (7b) *(u64 *)(r10 -48) = r2   ; R2=map_value(map=bufs,ks=4,vs=32768) R10=fp0 fp-48=map_value(map=bufs,ks=4,vs=32768)",
+    "316251: (0f) r3 += r2                 ; R2=map_value(map=bufs,ks=4,vs=32768) R3=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+    "316252: (7b) *(u64 *)(r10 -248) = r3          ; R3=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff)) R10=fp0 fp-248=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+    "316253: (61) r2 = *(u32 *)(r10 -488)          ; R2=0 R10=fp0 fp-488=????0",
+    "316254: (54) w2 &= 255                ; R2=0",
+    "316255: (79) r1 = *(u64 *)(r10 -304)          ; R1=scalar(id=1097365) R10=fp0 fp-304=scalar(id=1097365)",
+    "316256: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+    "316260: (b4) w2 = 6                   ; R2=6",
+    "316261: (79) r0 = *(u64 *)(r10 -496)          ; R0=0 R10=fp0 fp-496=0",
+    "316262: (77) r0 >>= 32",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 45133479 usec",
+    "stack depth 504+24",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 47 total_states 1346907 peak_states 37431 mark_read 0",
+    ""
+  ]
+}
