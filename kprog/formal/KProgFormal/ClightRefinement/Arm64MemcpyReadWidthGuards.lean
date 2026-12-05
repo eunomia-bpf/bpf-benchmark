@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpyReadWidthGuards
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpyReadCall (reader)
 
@@ -154,5 +156,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     trivial (CC.doStep_sound _ _ _ _ (guard5_step e le m _ width)) ?_
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   exact .step trivial (CC.doStep_sound _ _ _ _ (guard6_step e le m k width)) (.refl _)
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemcpyReadWidthGuards
