@@ -11,3 +11,5 @@ The four saved candidate commits are restored as 508187000c, aeccad7b35, 56818c8
 Exact next step: inspect gen.exit, comparison.txt, claim.json and load.exit. Summarize a completed load with vlog.py and retain its indexed verdict. Land only with a named acceptance gain; otherwise save/drop the candidate and retain the measured instruction evidence. If the pipeline is still running, continue from its recorded PID without regenerating or loading again. This receipt will be updated with the completed outcome.
 
 Pipeline PID 31659 started from the task worktree. Its outputs are in /workspaces/kprog-raw/xtetlimit33/iter/. Expected generation and load completion is approximately 2026-12-05T22:36Z. The worktree remains in use by that pipeline; its three-hour TTL ends before 2026-12-06T01:24Z.
+
+Generation at 827d340a22 completed. bsame.py reports different; vindex claim is reserved (exit 1), key 0f20a6182a0d6ec19b81a415d54d9e52d097535cf758da7d851ca1f1c68b52c0. The one guest load is running. Static B frame inspection reports main 520 bytes and helper zero bytes. No terminal verifier verdict has been recorded yet.
