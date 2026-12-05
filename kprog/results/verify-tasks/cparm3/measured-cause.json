@@ -1,0 +1,152 @@
+{
+  "source_commit": "9ac7ee282b5420a830d21a43b1ac52e35cc0574e",
+  "captured_instruction_visits": 427860,
+  "hotspots": [
+    {
+      "B": 20381,
+      "visits": 6435,
+      "instruction": "20381: (bf) r1 = r10",
+      "normalized_states": [
+        "frame1: R1=fp0 R10=fp0"
+      ]
+    },
+    {
+      "B": 20382,
+      "visits": 6435,
+      "instruction": "20382: (07) r1 += -8",
+      "normalized_states": [
+        "frame1: R1=fp-8"
+      ]
+    },
+    {
+      "B": 20383,
+      "visits": 6435,
+      "instruction": "20383: (85) call bpf_iter_num_destroy#69612",
+      "normalized_states": [
+        "frame1:"
+      ]
+    },
+    {
+      "B": 20384,
+      "visits": 5678,
+      "instruction": "20384: (79) r0 = *(u64 *)(r10 -24)",
+      "normalized_states": [
+        "frame1: R0=0 R10=fp0 fp-24=0",
+        "frame1: R0=scalar(id=N,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-24=scalar(id=N,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "frame1: R0=scalar(id=N,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00)) R10=fp0 fp-24=scalar(id=N,smin=umin=smin32=umin32=256,smax=umax=smax32=umax32=0xffe00,var_off=(0x0; 0xfff00))"
+      ]
+    },
+    {
+      "B": 20385,
+      "visits": 5678,
+      "instruction": "20385: (95) exit",
+      "normalized_states": []
+    },
+    {
+      "B": 20351,
+      "visits": 3299,
+      "instruction": "20351: (0f) r8 += r9",
+      "normalized_states": []
+    },
+    {
+      "B": 20352,
+      "visits": 3299,
+      "instruction": "20352: (72) *(u8 *)(r8 +0) = 0",
+      "normalized_states": [
+        "frame1: R8=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))"
+      ]
+    },
+    {
+      "B": 20353,
+      "visits": 3299,
+      "instruction": "20353: (04) w9 += 1",
+      "normalized_states": [
+        "frame1: R9=scalar(id=N+1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+        "frame1: R9=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+      ]
+    },
+    {
+      "B": 20354,
+      "visits": 3299,
+      "instruction": "20354: (05) goto pc+10",
+      "normalized_states": []
+    },
+    {
+      "B": 20347,
+      "visits": 3191,
+      "instruction": "20347: (18) r1 = 0xffff0000c2b54b30",
+      "normalized_states": [
+        "frame1: R1=map_value(map=kprog_unspec,ks=4,vs=8)"
+      ]
+    },
+    {
+      "B": 20349,
+      "visits": 3191,
+      "instruction": "20349: (79) r1 = *(u64 *)(r1 +0)",
+      "normalized_states": [
+        "frame1: R1=scalar()"
+      ]
+    },
+    {
+      "B": 20350,
+      "visits": 3191,
+      "instruction": "20350: (15) if r1 == 0x0 goto pc+4",
+      "normalized_states": [
+        "frame1: R1=scalar(umin=1)"
+      ]
+    }
+  ],
+  "source_mapping": [
+    {
+      "B": 20381,
+      "file": "/var/tmp/kprog-worktrees/kprog-cparm1/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 53,
+      "col": 5,
+      "section": ".text"
+    },
+    {
+      "B": 20384,
+      "file": "/var/tmp/kprog-worktrees/kprog-cparm1/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    return result;",
+      "line": 72,
+      "col": 5,
+      "section": ".text"
+    },
+    {
+      "B": 20352,
+      "file": "/var/tmp/kprog-worktrees/kprog-cparm1/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "        dest->byte[cursor] = value;",
+      "line": 62,
+      "col": 28,
+      "section": ".text"
+    },
+    {
+      "B": 20350,
+      "file": "/var/tmp/kprog-worktrees/kprog-cparm1/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "        if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())",
+      "line": 58,
+      "col": 13,
+      "section": ".text"
+    },
+    {
+      "B": 10931,
+      "file": "/var/tmp/kprog-tmp/cparm1/packed-gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/cache/.build-53ebef32bfcc0b66a347c40f66ba0bf172f0f0654652bdf14649ce7eca1260b0-ibp89tf_/generated/trusted_arm64.bpf.c",
+      "text": "            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;",
+      "line": 28280,
+      "col": 55,
+      "section": "kprobe/trusted",
+      "P": "/* 0x2504: sub w15, w13, #0x1 */"
+    }
+  ],
+  "cause": "A local typed copy subprogram is checked in caller contexts, with many distinct iterator references and three packed return interval classes. The global candidate preserves the body and permits independent function-level checking.",
+  "P_mapping": {
+    "entry": "0x2508",
+    "setup": "0x2504: sub w15, w13, #0x1",
+    "bound": "X15",
+    "source": "X14",
+    "destination": "X8",
+    "native_exit": "0x2564",
+    "helper": "arm64_sim_bpf_copy_scalar8"
+  }
+}

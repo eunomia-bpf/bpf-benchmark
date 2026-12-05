@@ -1,0 +1,54 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index bc58753fcd..155f91b1e4 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -295,3 +295,5 @@ kprog/verifier_range_shaping.h	2026-12-06	copyhelper49: candidate48 B13712 tag-w
+ kprog/verifier_range_shaping.h	2026-12-06	copyhelper54: preserve saved RETURN tags through compact stack-tag storage	copyhelper54
+ kprog/verifier_shaping.py	2026-12-06	copyhelper54: preserve saved RETURN tags through compact stack-tag storage	copyhelper54
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	copyhelper54: preserve saved RETURN tags through compact stack-tag storage	copyhelper54
++kprog/verifier_range_shaping.h	2026-12-05	/workspaces/kprog-raw/cparm3/measured-cause.json	cparm3
++kprog/formal/c/VerifierLoopShaping.h	2026-12-05	/workspaces/kprog-raw/cparm3/measured-cause.json	cparm3
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index 5a2bfdaf7d..61d6e7b272 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -41,7 +41,7 @@ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+     } while (0)
+ /* A separate typed function keeps caller metadata outside the copy loop.
+  * The destination extent and native byte outcomes are unchanged. */
+-static __noinline __u64 arm64_sim_bpf_copy_scalar8(
++__noinline __u64 arm64_sim_bpf_copy_scalar8(
+     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+     __u64 source, __u64 bound, int scalar_address, int full_count)
+ {
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 1c147a4ba6..b6b72cdf54 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -138,21 +138,15 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define KPROG_ARM64_RANGE_SHAPING_H
+ 
+ #if defined(__bpf__) || defined(__BPF__)
+-/* Low stack tags retain independent whole-word values. Later complete tags
+- * share sixteen four-bit cells per word within the native frame budget. */
++/* Sixteen complete four-bit stack tags share each metadata word. */
+ #undef ARM64_SIM_TAG_STORAGE_BYTES
+ #undef ARM64_SIM_L_TAG_WORD_PTR
+ #undef ARM64_SIM_L_TAG_GET_INTO
+ #undef ARM64_SIM_L_TAG_SET
+-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) <= 25U ? KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY) : 25U + (KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)-25U+15U)/16U)*8U)
+-/* Compare the materialized slot index so its branch retains the subtraction bound. */
+-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) \
+-    ({ __u64 __a64_tw_index=(INDEX), __a64_tw_slot; if (!__builtin_constant_p(INDEX)) asm volatile("%0 = %0" : "+r"(__a64_tw_index)); \
+-       if (__a64_tw_index<25ULL) __a64_tw_slot=__a64_tw_index; \
+-       else { __a64_tw_index-=25ULL; if (!__builtin_constant_p(INDEX)) asm volatile("%0 = %0" : "+r"(__a64_tw_index)); __a64_tw_slot=25ULL+(__a64_tw_index>>4); } \
+-       (arm64_sim_tag_word *)(void *)&__a64_stack_tag[__a64_tw_slot*8U]; })
+-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=__ti<25ULL ? 0U : ((__ti-25ULL)&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
+-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u32 __ts=__ti<25ULL ? 0U : ((__ti-25ULL)&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
++#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+15U)/16U)*8U)
++#define ARM64_SIM_L_TAG_WORD_PTR(INDEX)     ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)>>4)*8U])
++#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
++#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u32 __ts=(__ti&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+ /* Architectural bytes live in a private verification map. Typed pointer
+  * representatives remain local so the stock verifier retains their types.
+  * Code addresses (saved link registers) keep a local representative too, so
