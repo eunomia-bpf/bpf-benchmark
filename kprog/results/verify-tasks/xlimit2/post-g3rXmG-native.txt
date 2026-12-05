@@ -1,0 +1,25 @@
+2119: mov rax, rcx
+211c: mov rax, QWORD PTR [rcx]
+211f: jmp 2123 <trace_exec_binprm+0x2123>
+2121: xor eax, eax
+2123: mov QWORD PTR [rsp+0x20], rax
+2128: mov rax, QWORD PTR [rsp+0x20]
+212d: lea rdx, [rax+0x10]
+2131: mov rcx, rdx
+2134: test rdx, rdx
+2137: jns 213e <trace_exec_binprm+0x213e>
+2139: mov rdx, QWORD PTR [rdx]
+213c: jmp 216c <trace_exec_binprm+0x216c>
+213e: xor edx, edx
+2140: jmp 216c <trace_exec_binprm+0x216c>
+2142: mov BYTE PTR [rdi+r10*1], 0x0
+2147: cmp r8d, 0x2
+214b: jl 2c04 <trace_exec_binprm+0x2c04>
+2151: mov rax, QWORD PTR [rsp+0x8]
+2156: lea esi, [rax-0x1]
+2159: and esi, 0x7fff
+215f: mov BYTE PTR [r15+rsi*1], 0x2f
+2164: sub eax, r8d
+2167: mov QWORD PTR [rsp+0x8], rax
+216c: mov rsi, rcx
+216f: test rsi, rsi

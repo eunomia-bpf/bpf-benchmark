@@ -1,0 +1,18 @@
+
+/workspaces/kprog-raw/xlimit2/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+00000000001a7030 <LBB0_73880>:
+; LBB0_73880():
+  216583:	7b 1a a0 fe 00 00 00 00	*(u64 *)(r10 - 0x160) = r1
+
+00000000001a7040 <LBB0_73881>:
+; LBB0_73881():
+; /var/tmp/kprog-tmp/xlimit2/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-5c2a90be7b2423797cd2696706ef4acbf524302f79ee1e974f6df3af4078ac1b-7hpxm5yi/generated/trusted_x86.bpf.c:11909
+  216584:	79 a1 a0 fe 00 00 00 00	r1 = *(u64 *)(r10 - 0x160)
+  216585:	07 01 00 00 10 00 00 00	r1 += 0x10
+; /var/tmp/kprog-tmp/xlimit2/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-5c2a90be7b2423797cd2696706ef4acbf524302f79ee1e974f6df3af4078ac1b-7hpxm5yi/generated/trusted_x86.bpf.c:11915
+  216586:	bc 62 00 00 00 00 00 00	w2 = w6
+  216587:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+  216588:	7b 1a 40 fe 00 00 00 00	*(u64 *)(r10 - 0x1c0) = r1

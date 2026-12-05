@@ -1,0 +1,25 @@
+
+/workspaces/kprog-raw/xlimit2/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+0000000000117b00 <LBB0_43300>:
+; LBB0_43300():
+  143209:	b4 02 00 00 00 00 00 00	w2 = 0x0
+
+0000000000117b50 <LBB0_43303>:
+; LBB0_43303():
+; /var/tmp/kprog-worktrees/kprog-xlimit2/kprog/x86/verifier_shaping.h:67
+  143210:	66 07 01 00 ff ff ff ff	if w7 s> -0x1 goto +0x1 <LBB0_43305>
+  143211:	b4 01 00 00 00 00 00 00	w1 = 0x0
+
+0000000000117b60 <LBB0_43305>:
+; LBB0_43305():
+; /var/tmp/kprog-worktrees/kprog-xlimit2/kprog/x86/verifier_shaping.h:67
+  143212:	5c 21 00 00 00 00 00 00	w1 &= w2
+
+0000000000117b68 <LBB0_43306>:
+; LBB0_43306():
+; /var/tmp/kprog-worktrees/kprog-xlimit2/kprog/x86/verifier_shaping.h:67
+  143213:	54 01 00 00 01 00 00 00	w1 &= 0x1
+  143214:	56 01 01 00 00 00 00 00	if w1 != 0x0 goto +0x1 <LBB0_43307>

@@ -1,0 +1,18 @@
+{
+  "57020": [
+    1,
+    "python3 kprog/verify/gen.py /workspaces/kprog-raw/xlimit2/requests.tsv /workspaces/kprog-raw/xlimit2/gen /var/tmp/kprog-tmp/xlimit2/generate 2"
+  ],
+  "57752": [
+    1,
+    "python3 /workspaces/kprog-raw/xlimit2/load.py"
+  ],
+  "68577": [
+    57020,
+    "python3 /var/tmp/kprog-worktrees/kprog-xlimit2/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-LSEu4v/generated/request.native.o trace_security_task_prctl /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-LSEu4v/metadata.json /var/tmp/kprog-tmp/xlimit2/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/generated /var/tmp/kprog-worktrees/kprog-xlimit2/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xlimit2/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache"
+  ],
+  "72311": [
+    68577,
+    "/usr/bin/python3 /var/tmp/kprog-worktrees/kprog-xlimit2/kprog/verifier_shaping.py /var/tmp/kprog-tmp/xlimit2/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-9a44b0481d17c0ee1b9cc83607826ce29a449ac24884990172d7c594f5a81d51-c9hsmce6/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/xlimit2/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-9a44b0481d17c0ee1b9cc83607826ce29a449ac24884990172d7c594f5a81d51-c9hsmce6/generated/trusted_x86.bpf.packed.mir"
+  ]
+}

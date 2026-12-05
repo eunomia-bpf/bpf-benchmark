@@ -1,0 +1,21 @@
+4661: cmp esi, 0x1000
+4667: jb 4676 <trace_security_task_prctl+0x4676>
+4669: mov DWORD PTR [rsp+0x60], 0xfff
+4671: mov esi, 0xfff
+4676: mov rax, QWORD PTR [rsp+0x18]
+467b: lea rdi, [rax+r13*1]
+467f: add rdi, 0x8e
+4686: test rbp, rbp
+4689: jns 46df <trace_security_task_prctl+0x46df>
+468b: test rbp, rbp
+468e: jns 47e3 <trace_security_task_prctl+0x47e3>
+4694: xor eax, eax
+4696: cmp esi, 0x8
+4699: jb 46b1 <trace_security_task_prctl+0x46b1>
+469b: xor eax, eax
+469d: mov rcx, QWORD PTR [rbp+rax*1+0x0]
+46a2: mov QWORD PTR [rdi+rax*1], rcx
+46a6: add rax, 0x8
+46aa: lea ecx, [rax+0x8]
+46ad: cmp ecx, esi
+46af: jbe 469d <trace_security_task_prctl+0x469d>

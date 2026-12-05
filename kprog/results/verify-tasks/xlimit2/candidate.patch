@@ -1,0 +1,142 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 0abdae32e2..29ff73ed0e 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -277,3 +277,4 @@ kprog/verify/verify_guest.py	2026-12-04	Authorized vguest task: copyhelper round
+ kprog/verifier_shaping.py	2026-12-05	Authorized arange29 continuation; arange28 batch-002 B23927 reaches processed 16777217 with 424 B frame; retain native copy and stack tag semantics.	arange29
+ kprog/verifier_range_shaping.h	2026-12-05	Authorized arange29 continuation; arange28 batch-002 B23927 reaches processed 16777217 with 424 B frame; retain native copy and stack tag semantics.	arange29
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-05	Authorized arange29 continuation; arange28 batch-002 B23927 reaches processed 16777217 with 424 B frame; retain native copy and stack tag semantics.	arange29
++kprog/x86/verifier_shaping.h	2026-12-05	Authorized xlimit2: retained xlimit1 processing refusals; preserve native eight-byte copy ordering and extent.	xlimit2
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index ae899c9b1b..9f59269352 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2907,6 +2907,52 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
+             continue
+         branches[branch.addr] = f'\tif ({value} {test} 0) goto x86_l_{target:x};'
+     bound_at = x86_loop_length_bound(insns, isa=isa, incoming=incoming)
++    # Recognize the native eight-byte copy after its unsigned extent guard.
++    for n in range(len(insns) - 8):
++        guard, skip, init, load, store, step, next_, compare, back = insns[n:n + 9]
++        if ([i.mnemonic for i in (guard, skip, init, load, store, step, next_, compare, back)] !=
++                ['cmp', 'jb', 'xor', 'mov', 'mov', 'add', 'lea', 'cmp', 'jbe']
++                or any(len(i.operands) != (1 if i.mnemonic in {'jb', 'jbe'} else 2)
++                       for i in insns[n:n + 9])):
++            continue
++        extent = isa.reg_info(guard.operands[0])
++        counter = isa.reg_info(init.operands[0])
++        value = isa.reg_info(load.operands[0])
++        if (extent is None or counter is None or value is None
++                or extent[1:] != (32, 0) or counter[1:] != (32, 0)
++                or value[1:] != (64, 0) or len({extent[0], counter[0], value[0]}) != 3
++                or guard.operands[1] != '0x8' or init.operands[0] != init.operands[1]
++                or isa.reg_info(step.operands[0]) != (counter[0], 64, 0)
++                or step.operands[1] != '0x8'
++                or isa.reg_info(next_.operands[0]) != (value[0], 32, 0)
++                or isa.parse_mem_terms(next_.operands[1]) != (counter[0], 'X86_REG_NONE', 0, 8)
++                or compare.operands != (next_.operands[0], guard.operands[0])
++                or store.operands[1] != load.operands[0]
++                or isa.branch_target(skip.operands[0]) != back.end_addr
++                or isa.branch_target(back.operands[0]) != load.addr
++                or load.addr in incoming or predecessors.get(load.addr) != {back.addr}
++                or any(i.addr in targets for i in insns[n + 1:n + 9] if i is not load)
++                or any(a.end_addr != b.addr for a, b in zip(insns[n:n + 8], insns[n + 1:n + 9]))):
++            continue
++        source, destination = (isa.parse_mem_terms(load.operands[1]), isa.parse_mem_terms(store.operands[0]))
++        if (isa.operand_width(load.operands[1]) != 64 or isa.operand_width(store.operands[0]) != 64
++                or any(m[0] == 'X86_REG_NONE' or m[0] in {extent[0], counter[0], value[0]}
++                       or m[1:] != (counter[0], 0, 0) for m in (source, destination))):
++            continue
++        # A preceding clamp establishes the upper extent on every entry.
++        maximum = bound_at(n, extent[0])
++        if maximum is None or maximum >= (1 << 31):
++            continue
++        branches[init.addr] = '\n'.join([
++            '#if defined(__bpf__) || defined(__BPF__)',
++            f'\tif (X86_SIM_L_REG_TAG({source[0]}) == X86_SIM_TAG_SCALAR && X86_SIM_L_REG_TAG({destination[0]}) == X86_SIM_TAG_MAP_VALUE) {{',
++            f'\t\t__u32 __extent = (__u32)X86_SIM_L_READ_REG({extent[0]});',
++            f'\t\tx86_sim_bpf_copy_scalar64_iter(X86_SIM_L_READ_REG_PTR({destination[0]}), X86_SIM_L_READ_REG({source[0]}), __extent >> 3);',
++            f'\t\tX86_SIM_L_WRITE_REG_WIDTH({counter[0]}, __extent & ~7U, X86_WIDTH_64);',
++            f'\t\tX86_SIM_L_WRITE_REG_WIDTH({value[0]}, (__extent & ~7U) + 8U, X86_WIDTH_32);',
++            f'\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {value[0]}, {extent[0]}, X86_WIDTH_32, 0, 0);',
++            f'\t\tgoto x86_l_{back.end_addr:x};', '\t}', '#endif',
++            f'\tX86_SIM_RUN_OP(X86_OP_ALU_REG, {counter[0]}, {counter[0]}, X86_WIDTH_32, X86_ALU_XOR, 0);'])
+     for index in range(len(insns) - 9):
+         window = insns[index:index + 10]
+         if ([i.mnemonic for i in window] !=
+@@ -3002,16 +3048,25 @@ def x86_loop_length_bound(insns, *, isa, incoming=()):
+     def bound_at(index, register):
+         if insns[index].addr in incoming:
+             return None
+-        pending = [(n, register) for n in predecessors[index]]
++        pending = [(n, register, index) for n in predecessors[index]]
+         seen, limits = set(), []
+         while pending:
+-            n, reg = pending.pop()
+-            if (n, reg) in seen:
++            n, reg, successor = pending.pop()
++            if (n, reg, successor) in seen:
+                 continue
+-            seen.add((n, reg))
++            seen.add((n, reg, successor))
+             i = insns[n]
+             if i.mnemonic in {'call', 'ret'} or i.effects is None:
+                 return None
++            if (i.mnemonic == 'jb' and n and successor != n + 1 and
++                    isa.branch_target(i.operands[0]) == insns[successor].addr):
++                cmp = insns[n - 1]
++                if (cmp.mnemonic == 'cmp' and len(cmp.operands) == 2
++                        and isa.reg_info(cmp.operands[0]) == (reg, 32, 0)
++                        and isa.is_int(cmp.operands[1]) and isa.parse_int(cmp.operands[1]) > 0
++                        and i.addr not in incoming and predecessors[n] == [n - 1]):
++                    limits.append(isa.parse_int(cmp.operands[1]) - 1)
++                    continue
+             if reg in dict(i.effects.writes):
+                 operands = i.operands
+                 dst = isa.reg_info(operands[0]) if operands else None
+@@ -3033,7 +3088,7 @@ def x86_loop_length_bound(insns, *, isa, incoming=()):
+                     return None
+             if i.addr in incoming or not predecessors[n]:
+                 return None
+-            pending.extend((p, reg) for p in predecessors[n])
++            pending.extend((p, reg, n) for p in predecessors[n])
+         return max(limits) if limits else None
+ 
+     return bound_at
+diff --git a/kprog/x86/verifier_shaping.h b/kprog/x86/verifier_shaping.h
+index b7cf8d7445..99e4e43344 100644
+--- a/kprog/x86/verifier_shaping.h
++++ b/kprog/x86/verifier_shaping.h
+@@ -61,15 +61,29 @@ x86_sim_bpf_copy_scalar8(void *destination, __u64 source, __u64 bound)
+ static __always_inline __u64
+ x86_sim_bpf_copy_scalar8_iter(void *destination, __u64 source, __u32 bound)
+ {
+-    __u64 count = 0;
++    __u64 count = bound;
+     __u8 value = 0;
+     int index;
+     bpf_for(index, 0, bound) {
+         bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));
+         *(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;
+-        count = (__u32)index + 1U;
+-        if (!value) break;
++        if (!value) {
++            count = (__u32)index + 1U;
++            break;
++        }
+     }
+     return (count << 8) | value;
+ }
++/* Preserve each recovered eight-byte read before its corresponding store. */
++static __always_inline void
++x86_sim_bpf_copy_scalar64_iter(void *destination, __u64 source, __u32 chunks)
++{
++    int index;
++    bpf_for(index, 0, chunks) {
++        __u64 value = 0;
++        __u32 offset = (__u32)index * 8U;
++        bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + offset));
++        *(volatile __u64 *)((__u8 *)destination + offset) = value;
++    }
++}
+ #endif
