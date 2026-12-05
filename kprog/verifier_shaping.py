@@ -1162,6 +1162,10 @@ class Arm64RangeProvenance:
                               if state.aliases[0] is False} if not packet and not any(
                                   context for context, _ in (source_states or {})) else set()
 
+        self.nonstack_states = {pc: state for (context, pc), state in (source_states or {}).items()
+                                if not context} if not any(
+                                    context for context, _ in (source_states or {})) else {}
+
         self.nonstack_fill_bounds = {pc: state.maxima[2] for (context, pc), state in (source_states or {}).items()
                                      if pc in self.nonstack_fills and state.maxima[2] is not None
                                      and state.maxima[2] <= (1 << 23)}
@@ -1945,11 +1949,51 @@ class Arm64RangeProvenance:
                 f'		ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, {dst}, {lhs}, {rhs}, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);',
             ])
             return True
+        # A must-nonstack base excludes only the stack dispatch arm. All
+        # other tags retain the ordinary instruction and recovery routes.
+        if insn.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
+                             'str', 'strb', 'strh'} and len(insn.operands) == 2:
+            state = self.nonstack_states.get(insn.addr)
+            if state is not None and insn.operands[1].endswith(']'):
+                base = self.isa.parse_mem(insn.operands, 1).base
+                if base.startswith('ARM64_X'):
+                    register = int(base.removeprefix('ARM64_X'))
+                    if state.aliases[register] is False and not state.ghost[register]:
+                        lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
+                                      f'#define ARM64_SIM_L_KNOWN_NONSTACK_BASE {base}'])
+                        self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
+                                    self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
+                        lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
+                                      '#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)'])
+                        return True
         return False
-
 
     def append_compare_range(self, lines, index, fused):
         insn = self.insns[index]
+        # SUBS writes the same NZCV as CMP and also retains the difference.
+        # Expose the carry test on its captured operands before writeback,
+        # so a destination alias cannot hide the unsigned interval relation.
+        if (insn.mnemonic == 'subs' and len(insn.operands) == 3
+                and all(re.fullmatch(r'w(?:[0-9]|[12][0-9]|30)', r)
+                        for r in insn.operands)
+                and index + 1 < len(self.insns)):
+            branch = self.insns[index + 1]
+            if (branch.mnemonic in {'b.cc', 'b.lo', 'b.cs', 'b.hs'}
+                    and branch.addr not in self.incoming):
+                dst, lhs, rhs = map(self.isa.reg_const, insn.operands)
+                lines.extend([
+                    f'\t/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)}; '
+                    f'0x{branch.addr:x}: {self.isa.c_comment(branch.raw)} */',
+                    f'{self.isa.label(branch.addr)}:',
+                    f'\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_REG, {lhs}, {rhs}, '
+                    f'ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 0, '
+                    f'{self.isa.COND[branch.mnemonic[2:]]}, '
+                    f'{self.isa.label(self.isa.branch_target(branch.operands[0]))}, '
+                    f'ARM64_SIM_L_WRITE_REG_WIDTH({dst}, '
+                    f'(__u32)__a64_cmp_lhs - (__u32)__a64_cmp_rhs, ARM64_WIDTH_32));',
+                ])
+                fused.add(branch.addr)
+                return True
         # Recognized headlen guards must emit their bounded data pointer.
         if (insn.mnemonic == 'cmp' and index + 1 < len(self.insns)
                 and self.insns[index + 1].addr not in self.branches):
@@ -2001,6 +2045,13 @@ class Arm64RangeProvenance:
                                   f'{self.isa.label(self.isa.branch_target(branch.operands[0]))});'])
                     fused.add(branch.addr)
                     return True
+                state = self.nonstack_states.get(insn.addr)
+                register = int(enc.dst.removeprefix('ARM64_X')) if enc.dst.removeprefix('ARM64_X').isdigit() else None
+                raw_lhs = (state is not None and register is not None and
+                           state.aliases[register] is False and not state.ghost[register])
+                if raw_lhs:
+                    lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
+                                  f'#define ARM64_SIM_L_KNOWN_NONSTACK_BASE {enc.dst}'])
                 lines.extend([f'\t/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)}; '
                               f'0x{branch.addr:x}: {self.isa.c_comment(branch.raw)} */',
                               f'{self.isa.label(branch.addr)}:',
@@ -2008,6 +2059,9 @@ class Arm64RangeProvenance:
                               f'{enc.width}, {enc.aux}, {enc.imm}, '
                               f'{self.isa.COND[branch.mnemonic[2:]]}, '
                               f'{self.isa.label(self.isa.branch_target(branch.operands[0]))});'])
+                if raw_lhs:
+                    lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
+                                  '#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)'])
                 fused.add(branch.addr)
                 return True
         limit = self.csel_signed_min(self.insns, index, self.incoming)
