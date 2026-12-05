@@ -1,0 +1,48 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "2c9d1197edcabc05b7aa006bf52932135ae9f2fe",
+  "verdict": "refused",
+  "processed": 16777217,
+  "stop_B": 269207,
+  "stack": "504+40",
+  "rounded_chain": 576,
+  "mappings": [
+    {
+      "B": 269203,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) < 0) goto x86_l_42ab;",
+      "line": 15940,
+      "P": "/* 0x428c: call   4291 <trace_security_task_prctl+0x4291> */"
+    },
+    {
+      "B": 269204,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\tif ((__s64)X86_SIM_L_READ_REG(X86_RAX) < 0) goto x86_l_42ab;",
+      "line": 15940,
+      "P": "/* 0x428c: call   4291 <trace_security_task_prctl+0x4291> */"
+    },
+    {
+      "B": 269205,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, 0, 31999ULL);",
+      "line": 15891,
+      "P": "/* 0x424e: cmp    r14,0x7cff */"
+    },
+    {
+      "B": 269206,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, 0, 31999ULL);",
+      "line": 15891,
+      "P": "/* 0x424e: cmp    r14,0x7cff */"
+    },
+    {
+      "B": 269207,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 9ULL);",
+      "line": 15943,
+      "P": "/* 0x4296: add    r14d,0x9 */"
+    }
+  ],
+  "retained_B": "/workspaces/kprog-raw/xlsframe28/fix/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "retained_log": "/workspaces/kprog-raw/xlsframe28/fix/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz"
+}
