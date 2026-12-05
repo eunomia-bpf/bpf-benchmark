@@ -1,0 +1,33 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index ca7e913996..1c49702cd9 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -293,3 +293,4 @@ kprog/x86/x86_sim_local_bpf.h	2026-12-06	Authorized xlimit11 post-g3rXmG type-ta
+ kprog/verifier_range_shaping.h	2026-12-06	Authorized xlimit11 saved scalar tag definitions at post-g3rXmG B146881-B146896; independent cell representation	xlimit11
+ kprog/x86/x86_sim_inline.h	2026-12-06	Authorized xlimit11 per-cell saved-tag inline binding; generation diagnostics identify packed-word binding	xlimit11
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	Authorized xlimit11 independent saved tag storage; adapt existing copy materialization to each tag	xlimit11
++kprog/verifier_shaping.py	2026-12-05	/workspaces/kprog-raw/xlimit12/combined-result.json: frame 512 B after disjoint private-cell reuse	xlimit12
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 5572922cf1..3de64aafc9 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -873,6 +873,9 @@ def automatic(path, normalizations=None):
+     for index, document in enumerate(documents):
+         if 'body:             |' not in document:
+             continue
++        document, reused = reuse_frame_storage(document)
++        if reused:
++            records.append(dict(document=index, before_packing_reuse=reused))
+         document, layout = prefer_loop_exit_fallthrough(document)
+         if normalizations is not None and layout:
+             normalizations.append(dict(document=index, loop_exit_layout=layout))
+@@ -890,6 +893,9 @@ def automatic(path, normalizations=None):
+             document, changes = lower_text(document, low, high, require_final=False,
+                                           reuse_dead_source=True, save_live_scratch=True)
+             records.append(dict(document=index, low=low, high=high, changes=changes))
++        document, reused = reuse_frame_storage(document)
++        if reused:
++            records.append(dict(document=index, after_packing_reuse=reused))
+         documents[index] = document
+     return '\n---\n'.join(documents), records
+ 

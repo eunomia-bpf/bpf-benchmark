@@ -1,0 +1,49 @@
+{
+  "task": "xlimit12",
+  "post": "post-g3rXmG",
+  "phase": "complete",
+  "source_commit": "47a0485c8f9812c9d2ac175933e5b407eadd2ee8",
+  "generate_rc": 0,
+  "object": "/workspaces/kprog-raw/xlimit12/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+  "context": "/workspaces/kprog-raw/xcensus22/contexts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.json",
+  "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "guest_rc": 0,
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/xlimit12/verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+  "add_rc": 0,
+  "generated_frame_bytes": 512,
+  "checker_instruction": 117441,
+  "processed_instructions": 16777217,
+  "checker_stack_depth": 504,
+  "application_counts": {
+    "tracee": {
+      "before": {
+        "accepted": 0,
+        "refused": 1
+      },
+      "after": {
+        "accepted": 0,
+        "refused": 1
+      }
+    }
+  },
+  "verify_identity": {
+    "verify_commit": "47a0485c8f9812c9d2ac175933e5b407eadd2ee8",
+    "guest_helper_commit": "d65bffb5ee7ac2c2333f0dcfcfeae4a78167d265",
+    "virtual_memory_limit": "unlimited",
+    "files": {
+      "/var/tmp/kprog-worktrees/kprog-xlimit11/kprog/verify/run_guest.sh": "cbfa2aced099592d55f1f33ec2a2e4e641a7449e3924655ea2b7d6efff9e9aef",
+      "/workspaces/repository/kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96"
+    }
+  },
+  "retained_refusal": {
+    "source_commit": "8e0f6cbfd5662ea4c27849e71c20d35f609f179e",
+    "instruction": 117507,
+    "processed": 5577,
+    "stack_write_offset": -520,
+    "write_bytes": 8
+  },
+  "worktree_save": "/workspaces/kprog-raw/worktrees-saved/kprog-xlimit11-20261205T091943Z"
+}
