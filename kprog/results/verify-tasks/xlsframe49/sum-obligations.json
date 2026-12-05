@@ -1,0 +1,189 @@
+{
+  "request": "post-LSEu4v",
+  "retained_verdict": {
+    "task": "xlsframe43",
+    "accepted": 0,
+    "refused": 1,
+    "instruction": 139065,
+    "processed": 9434,
+    "source": "7a8d11b55502d451e10b9d29558e1a1c09f3d059"
+  },
+  "definitions": {
+    "%1270": {
+      "block": null,
+      "operation": "load volatile i64, ptr @kprog_unspecified_input, align 8, !dbg !51928, !tbaa !51910"
+    },
+    "%60757": {
+      "block": 60756,
+      "operation": "ptrtoint ptr %.fr122623 to i64, !dbg !54610"
+    },
+    "%60758": {
+      "block": 60756,
+      "operation": "icmp eq i8 %43959, 4, !dbg !55253"
+    },
+    "%60761": {
+      "block": 60759,
+      "operation": "call i64 asm sideeffect \"$0 += $1\", \"=r,r,0\"(i64 %1270, i64 %60760) #7, !dbg !55253, !srcloc !54757"
+    },
+    "%60763": {
+      "block": 60762,
+      "operation": "phi i64 [ %60761, %60759 ], [ %60757, %60756 ], !dbg !55253"
+    },
+    "%register_bits297": {
+      "block": 60762,
+      "operation": "freeze i64 %60763, !dbg !55253"
+    },
+    "%60764": {
+      "block": 60762,
+      "operation": "ptrtoint ptr %60501 to i64, !dbg !55243"
+    },
+    "%60765": {
+      "block": 60762,
+      "operation": "add i64 %register_bits297, %60764, !dbg !55253"
+    },
+    "%60766": {
+      "block": 60762,
+      "operation": "icmp eq i8 %60500, 0, !dbg !55253"
+    },
+    "%60770": {
+      "block": 60769,
+      "operation": "ptrtoint ptr %60501 to i64, !dbg !55243"
+    },
+    "%60771": {
+      "block": 60769,
+      "operation": "ptrtoint ptr %.fr122623 to i64, !dbg !54610"
+    },
+    "%60772": {
+      "block": 60769,
+      "operation": "add i64 %60770, %60771, !dbg !55253"
+    },
+    "%60774": {
+      "block": 60773,
+      "operation": "phi i8 [ %60500, %60762 ], [ %43959, %60769 ], [ 0, %60767 ], !dbg !55253"
+    },
+    "%60775": {
+      "block": 60773,
+      "operation": "phi i64 [ %60765, %60762 ], [ %60772, %60769 ], [ %60765, %60767 ], !dbg !55253"
+    },
+    "%60785": {
+      "block": 60784,
+      "operation": "phi i8 [ 0, %60783 ], [ %60774, %60782 ], !dbg !55255"
+    },
+    "%60786": {
+      "block": 60784,
+      "operation": "phi i64 [ %60780, %60783 ], [ %60775, %60782 ]"
+    },
+    "%.fr122639": {
+      "block": 60784,
+      "operation": "freeze i64 %60786, !dbg !55255"
+    },
+    "%60809": {
+      "block": 60807,
+      "operation": "icmp eq i8 %60785, 4, !dbg !55264"
+    },
+    "%60812": {
+      "block": 60811,
+      "operation": "add i64 %.fr122639, 406, !dbg !55264"
+    },
+    "%60813": {
+      "block": 60811,
+      "operation": "ashr i64 %60812, 3, !dbg !55264"
+    },
+    "%60814": {
+      "block": 60811,
+      "operation": "add i64 %.fr122639, 4502, !dbg !55264"
+    }
+  },
+  "branches": {
+    "60756": [
+      "60756:                                            ; preds = %60753",
+      "%60757 = ptrtoint ptr %.fr122623 to i64, !dbg !54610",
+      "call void @llvm.dbg.label(metadata !2326), !dbg !55252",
+      "%60758 = icmp eq i8 %43959, 4, !dbg !55253",
+      "br i1 %60758, label %60759, label %60762, !dbg !55253",
+      ""
+    ],
+    "60759": [
+      "60759:                                            ; preds = %60756",
+      "%60760 = ptrtoint ptr %.fr122623 to i64, !dbg !54610",
+      "%60761 = call i64 asm sideeffect \"$0 += $1\", \"=r,r,0\"(i64 %1270, i64 %60760) #7, !dbg !55253, !srcloc !54757",
+      "br label %60762, !dbg !55253",
+      ""
+    ],
+    "60762": [
+      "60762:                                            ; preds = %60759, %60756",
+      "%60763 = phi i64 [ %60761, %60759 ], [ %60757, %60756 ], !dbg !55253",
+      "%60764 = ptrtoint ptr %60501 to i64, !dbg !55243",
+      "%register_bits297 = freeze i64 %60763, !dbg !55253",
+      "%60765 = add i64 %register_bits297, %60764, !dbg !55253",
+      "%60766 = icmp eq i8 %60500, 0, !dbg !55253",
+      "br i1 %60766, label %60767, label %60773, !dbg !55253",
+      ""
+    ],
+    "60767": [
+      "60767:                                            ; preds = %60762",
+      "%60768 = zext i8 %43959 to i32, !dbg !55253",
+      "switch i32 %60768, label %60773 [",
+      "i32 6, label %60769",
+      "i32 4, label %60769",
+      "i32 3, label %60769",
+      "i32 2, label %60769",
+      "i32 1, label %60769",
+      "], !dbg !55253",
+      ""
+    ],
+    "60769": [
+      "60769:                                            ; preds = %60767, %60767, %60767, %60767, %60767",
+      "%60770 = ptrtoint ptr %60501 to i64, !dbg !55243",
+      "%60771 = ptrtoint ptr %.fr122623 to i64, !dbg !54610",
+      "%60772 = add i64 %60770, %60771, !dbg !55253",
+      "br label %60773, !dbg !55253",
+      ""
+    ],
+    "60773": [
+      "60773:                                            ; preds = %60769, %60767, %60762",
+      "%60774 = phi i8 [ %60500, %60762 ], [ %43959, %60769 ], [ 0, %60767 ], !dbg !55253",
+      "%60775 = phi i64 [ %60765, %60762 ], [ %60772, %60769 ], [ %60765, %60767 ], !dbg !55253",
+      "call void @llvm.dbg.label(metadata !2327), !dbg !55254",
+      "%60776 = icmp eq i8 %60774, 4, !dbg !55255",
+      "br i1 %60776, label %60777, label %60779, !dbg !55255",
+      ""
+    ],
+    "60779": [
+      "60779:                                            ; preds = %60777, %60773",
+      "%60780 = phi i64 [ %60778, %60777 ], [ %60775, %60773 ], !dbg !55255",
+      "%60781 = zext i8 %60774 to i32, !dbg !55255",
+      "switch i32 %60781, label %60783 [",
+      "i32 6, label %60782",
+      "i32 4, label %60782",
+      "i32 3, label %60782",
+      "i32 2, label %60782",
+      "i32 1, label %60782",
+      "], !dbg !55255",
+      ""
+    ],
+    "60782": [
+      "60782:                                            ; preds = %60779, %60779, %60779, %60779, %60779",
+      "br label %60784, !dbg !55255",
+      ""
+    ],
+    "60784": [
+      "60784:                                            ; preds = %60782, %60783",
+      "%60785 = phi i8 [ 0, %60783 ], [ %60774, %60782 ], !dbg !55255",
+      "%60786 = phi i64 [ %60780, %60783 ], [ %60775, %60782 ]",
+      "%60787 = icmp eq i8 %59488, 4, !dbg !55203",
+      "%60788 = ptrtoint ptr %.fr122640 to i64, !dbg !55203",
+      "%.fr122639 = freeze i64 %60786, !dbg !55255",
+      "%60789 = add i64 %.fr122639, 142, !dbg !55255",
+      "call void @llvm.dbg.label(metadata !2328), !dbg !55256",
+      "br i1 %60787, label %60790, label %60793, !dbg !55257",
+      ""
+    ]
+  },
+  "open_obligations": [
+    "Joint tag/payload path constraints for both operands at 60762 and 60769",
+    "Non-stack operand scalar values in each sum",
+    "Exclude or retain the volatile input term on the both-stack-tag path",
+    "Full-width sum equality, wrap relationships and shift interval bounds"
+  ]
+}
