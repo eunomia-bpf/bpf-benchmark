@@ -26,8 +26,7 @@ private def parts : Parts := by
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless actual.isAppOfArity ctor arity do throwError "original memory-reader volatile byte path changed"
       pure actual.getAppArgs
-    let root ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadDispatch.read)) none) ``CC.Stmt.Ssequence 2
-    let outer ← peel root[0]! ``CC.Stmt.Sloop 2
+    let outer ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadDispatch.read)) none) ``CC.Stmt.Sloop 2
     let outerBody ← peel outer[0]! ``CC.Stmt.Ssequence 2
     let loop ← peel outerBody[0]! ``CC.Stmt.Sloop 2
     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
@@ -70,7 +69,7 @@ private theorem layout :
   constructor <;> decide +kernel
 
 private def headerTemps (le : CC.TempEnv) (stack : CC.Block) : CC.TempEnv :=
-  le.set Arm64Program._t'91 (.Vptr stack 0)
+  le.set Arm64Program._t'96 (.Vptr stack 0)
 
 def temps (le : CC.TempEnv) (stack : CC.Block) (value : BitVec 8) : CC.TempEnv :=
   ((headerTemps le stack).set Arm64Program._t'47 (.Vint (value.setWidth 32))).set
@@ -92,7 +91,7 @@ private theorem index_unsigned : ∀ i : Fin 160,
     CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.repr (i.val : Int)) = (i.val : Int) := by decide +kernel
 
 private theorem arguments_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (stack : CC.Block) (i : Fin 160)
-    (hptr : le.get Arm64Program._t'91 = some (.Vptr stack 0))
+    (hptr : le.get Arm64Program._t'96 = some (.Vptr stack 0))
     (hindex : le.get Arm64Program.___a64_str_index = some (.Vlong (BitVec.ofNat 64 i.val))) :
     CC.doEvalExprlist world e le m arguments [CC.tptr (CC.tvolatile CC.tuchar)] =
       some [.Vptr stack (CC.Integers.Ptrofs.repr (i.val : Int))] := by
@@ -116,7 +115,7 @@ private theorem arguments_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (stac
 same stack object through the imported nonvolatile-load relation. -/
 theorem builtin (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (stack : CC.Block) (i : Fin 160) (value : BitVec 8)
-    (hptr : le.get Arm64Program._t'91 = some (.Vptr stack 0))
+    (hptr : le.get Arm64Program._t'96 = some (.Vptr stack 0))
     (hindex : le.get Arm64Program.___a64_str_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (observed : CC.Mem.load .Mint8unsigned m stack (i.val : Int) = some (.Vint (value.setWidth 32))) :
     CC.Step2 world (.State reader load k e le m) CC.E0
@@ -180,7 +179,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
 /-- All other source parameters and temporaries survive the actual byte path. -/
 theorem kept (le : CC.TempEnv) (stack : CC.Block) (value : BitVec 8) (key : CC.Ident)
     (resultOther : Arm64Program.___a64_str_value ≠ key)
-    (byteOther : Arm64Program._t'47 ≠ key) (pointerOther : Arm64Program._t'91 ≠ key) :
+    (byteOther : Arm64Program._t'47 ≠ key) (pointerOther : Arm64Program._t'96 ≠ key) :
     (temps le stack value).get key = le.get key := by
   simp only [temps,headerTemps,CC.PTree.gso _ _ _ _ resultOther,
     CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ pointerOther]
