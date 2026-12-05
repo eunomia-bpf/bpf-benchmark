@@ -8,18 +8,30 @@ open Arm64CiliumCallerLink (procedure allocation)
 open Arm64CiliumCallerLinkedMOVProgram (ge)
 
 noncomputable def stage : CC.Stmt := Arm64CiliumCallerMOVSTPWriterGuard20.after
-noncomputable def after : CC.Stmt :=
-  .Sloop (.Ssequence s_trusted_arm64_arm64_sim_xdp_383 s_trusted_arm64_arm64_sim_xdp_463) .Sbreak
+noncomputable def after : CC.Stmt := by
+  run_tac do
+    let peel (term : Lean.Expr) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
+      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do
+        throwError "actual original SP writer sequence changed"
+      pure node.getAppArgs
+    let original ← Lean.Elab.Term.elabTerm (← `(stage)) none
+    let source ← peel original
+    let base ← peel source[1]!
+    let tail ← peel base[1]!
+    Lean.Elab.Tactic.closeMainGoal `actual_sp_writer_loop tail[1]!
 
 theorem source : stage = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-        (.Sset _t'484 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
-        (.Sset _t'484 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
-      (.Sset ___a64_mwr_bsrc__1 (.Ecast (.Ecast (.Etempvar _t'484 CC.tuint) CC.tuchar) CC.tuchar)))
+        (.Sset _t'503 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
+        (.Sset _t'503 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
+      (.Sset ___a64_mwr_bsrc__1 (.Ecast (.Ecast (.Etempvar _t'503 CC.tuint) CC.tuchar) CC.tuchar)))
     (.Ssequence (.Sset ___a64_mwr_base__1 (.Evar ___a64_sp CC.tlong))
       (.Ssequence (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_mwr_bsrc__1 CC.tuchar)
-        (.Econst_int (0#32) CC.tuint) CC.tint) s_trusted_arm64_arm64_sim_xdp_382 .Sskip) after)) := rfl
+        (.Econst_int (0#32) CC.tuint) CC.tint) (.Ssequence
+          (.Sloop s_trusted_arm64_arm64_sim_xdp_416 s_trusted_arm64_arm64_sim_xdp_417)
+          s_trusted_arm64_arm64_sim_xdp_418) .Sskip) after)) := rfl
 
 theorem sp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Block) (sp : BitVec 64)
     (binding : e.get ___a64_sp = some (block,CC.tlong))
@@ -40,9 +52,9 @@ private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory
       (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint) = some (.Vint (0#32)) := rfl
 private theorem source_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'484 = some (.Vint (0#32))) :
+    (read : le.get _t'503 = some (.Vint (0#32))) :
     CC.doEvalExpr ge e le memory
-      (.Ecast (.Ecast (.Etempvar _t'484 CC.tuint) CC.tuchar) CC.tuchar) = some (.Vint (0#32)) := by
+      (.Ecast (.Ecast (.Etempvar _t'503 CC.tuint) CC.tuchar) CC.tuchar) = some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem pointer_false (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
@@ -60,7 +72,7 @@ private theorem bool_false (memory : CC.Mem) :
 
 noncomputable def resultEnv (le : CC.TempEnv) (sp : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_mwr_base__1 (CC.Val.Vlong sp)
-    (CC.PTree.set ___a64_mwr_bsrc__1 (CC.Val.Vint (0#32)) (CC.PTree.set _t'484 (CC.Val.Vint (0#32)) le))
+    (CC.PTree.set ___a64_mwr_bsrc__1 (CC.Val.Vint (0#32)) (CC.PTree.set _t'503 (CC.Val.Vint (0#32)) le))
 
 /-- Thirteen actual steps select the original register32 source, read the real
 post-provider SP, and skip the pointer alternative to the original address loop. -/
@@ -73,7 +85,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Blo
       CC.doEvalExpr ge e temps memory (.Evar ___a64_sp CC.tlong) = some (.Vlong sp) :=
     sp_value e temps memory block sp binding read
   have sourceFrame : ∀ v w, (CC.PTree.set ___a64_mwr_base__1 v (CC.PTree.set ___a64_mwr_bsrc__1 w
-      (CC.PTree.set _t'484 (.Vint (0#32)) le))).get ___a64_mwr_bsrc__1 = some w := by
+      (CC.PTree.set _t'503 (.Vint (0#32)) le))).get ___a64_mwr_bsrc__1 = some w := by
     intro v w
     rw [CC.PTree.gso ___a64_mwr_base__1 ___a64_mwr_bsrc__1 _ _ (by decide +kernel),CC.PTree.gss]
   apply internalRun_of_steps
@@ -84,20 +96,20 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Blo
       eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem temp_frame (le : CC.TempEnv) (sp : BitVec 64) (id : CC.Ident)
-    (h0 : id ≠ _t'484) (h1 : id ≠ ___a64_mwr_bsrc__1) (h2 : id ≠ ___a64_mwr_base__1) :
+    (h0 : id ≠ _t'503) (h1 : id ≠ ___a64_mwr_bsrc__1) (h2 : id ≠ ___a64_mwr_base__1) :
     (resultEnv le sp).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_mwr_base__1 id _ _ (Ne.symm h2),
-    CC.PTree.gso ___a64_mwr_bsrc__1 id _ _ (Ne.symm h1),CC.PTree.gso _t'484 id _ _ (Ne.symm h0)]
+    CC.PTree.gso ___a64_mwr_bsrc__1 id _ _ (Ne.symm h1),CC.PTree.gso _t'503 id _ _ (Ne.symm h0)]
 
 theorem values (le : CC.TempEnv) (sp : BitVec 64) :
-    (resultEnv le sp).get _t'484 = some (.Vint (0#32)) ∧
+    (resultEnv le sp).get _t'503 = some (.Vint (0#32)) ∧
     (resultEnv le sp).get ___a64_mwr_bsrc__1 = some (.Vint (0#32)) ∧
     (resultEnv le sp).get ___a64_mwr_base__1 = some (.Vlong sp) := by
   refine ⟨?_,?_,?_⟩
   · unfold resultEnv
-    rw [CC.PTree.gso ___a64_mwr_base__1 _t'484 _ _ (by decide +kernel),
-      CC.PTree.gso ___a64_mwr_bsrc__1 _t'484 _ _ (by decide +kernel)]
+    rw [CC.PTree.gso ___a64_mwr_base__1 _t'503 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_mwr_bsrc__1 _t'503 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_mwr_base__1 ___a64_mwr_bsrc__1 _ _ (by decide +kernel)]
@@ -113,7 +125,7 @@ theorem from_prefix (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (spBinding : e.get ___a64_sp = some (spBlock,CC.tlong))
     (spRead : CC.Mem.load .Mint64 memory spBlock 0 = some (.Vlong sp))
     (offset : le.get ___a64_mwg_off = some (.Vlong (16#64))) (k : CC.Cont) :
-    InternalRun ge 50 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix20.stage k e le memory)
+    InternalRun ge 44 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix20.stage k e le memory)
       (.State procedure after (Arm64CiliumCallerMOVSTPWriterPrefix20.continuation k) e
         (resultEnv (Arm64CiliumCallerMOVSTPWriterGuard20.resultEnv
           (Arm64CiliumCallerMOVSTPWriterPrefix20.resultEnv le)) sp) memory) := by
