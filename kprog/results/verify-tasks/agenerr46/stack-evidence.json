@@ -1,0 +1,17 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "ecdd5fd0577e2867804e15734dafacf401d012c4",
+  "verify_commit": "ecdd5fd0577e2867804e15734dafacf401d012c4",
+  "object": "/workspaces/kprog-raw/agenerr45/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "log": "/workspaces/kprog-raw/agenerr45/results/agenerr45-001/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "verdict": "refused",
+  "reason": "combined stack size of 2 calls is 560. Too large",
+  "stack_depths": [
+    488,
+    56
+  ],
+  "processed": 13400728,
+  "helper": "arm64_sim_bpf_probe_load_into",
+  "instruction_index": null,
+  "diagnosis": "The copy-tail candidate introduces saved entry and length values across its joins; the first checker refusal is the combined-frame bound. Reconstruct the same aligned entry from W9 and read unchanged W8 to remove those two saved values. A new B must measure the resulting frame and verdict."
+}
