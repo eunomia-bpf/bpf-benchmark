@@ -13,7 +13,7 @@ f6e83cc27aad56af119afc95aa21b10b79de53ca Unroll the counted byte fill across six
 
 Checks: 6,336 actual old/new fill/tag cases matched; 287,776 range-erasure cases passed. The first attempt lacked the temporary check directory; after creating it both checks completed successfully. These checks compile the actual macros with clang-18 -O2 -Werror. The candidate adds one pragma change and one freeze evidence row over the restored candidate.
 
-Generation and conditional first load started at 2026-12-05T18:09:28.721739+00:00, pipeline PID 72084. Expected output around 18:15Z; this is an estimate. Generation alone has the 6 GiB limit; guest loads run outside it. The driver compares against xtetlimit9 using bsame.py, stops on same B or a retained/deferred claim, and records each newly claimed verdict with vindex add. source.json pins the generation source and verification tool.
+Generation and conditional first load started at 2026-12-05T18:09:28.721739+00:00, pipeline PID 72084. Expected output around 18:15Z; this is an estimate. Generation alone has the 6 GiB limit; guest loads run outside it. The driver compares against xtetlimit9 using bsame.py, stops on same B or a retained/busy claim, and records each newly claimed verdict with vindex add. source.json pins the generation source and verification tool.
 
 One diagnostic state capture for the xtetlimit9 B started at 2026-12-05T18:06:35Z, PID 68091, expected output around 18:15Z. It records a diagnostic beside the existing indexed refusal. Expected files: diagnostic/exit, analyze.exit, histogram.json, diagnostic-summary.json and compressed full-state.log.gz. Its runner compresses the full capture when analysis ends.
 
