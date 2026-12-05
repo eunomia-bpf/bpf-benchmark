@@ -1,0 +1,30 @@
+[
+  {
+    "phase": "41",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-BGQq50",
+    "source_commit": "7bf98cd97bc5d9be6efeba3fcc816986e58a1dcf",
+    "B": "/workspaces/kprog-raw/copyhelper40/generated41-committed/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o",
+    "verdict": "refused",
+    "processed": 8079,
+    "max_stack_address": 552,
+    "reported_stack": 512,
+    "refusing_instruction": 5388,
+    "reason": "invalid write to stack R10 off=-520 size=8",
+    "source": [
+      43056,
+      "/var/tmp/kprog-tmp/copyhelper41/generation-a/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/cache/.build-450cabf7df19093306ac72923909c4fb47fdbad21e2e08fbeca04eb575d14fe3-lek_fbg4/generated/trusted_arm64.bpf.c",
+      10491,
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);"
+    ]
+  },
+  {
+    "phase": "41b",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-BGQq50",
+    "source_commit": "ffa2a9976e38ca85566a056168af63f2ec4d9de4",
+    "B": "/workspaces/kprog-raw/copyhelper40/generated41b-committed/arm64_qemu_corpus_19700101_000002_713901-post-BGQq50/trusted_arm64.bpf.o",
+    "verdict": "accepted",
+    "processed": 4283439,
+    "max_stack_address": 480,
+    "reported_stack": 480
+  }
+]

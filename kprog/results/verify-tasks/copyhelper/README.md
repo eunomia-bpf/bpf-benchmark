@@ -72,3 +72,7 @@ Four candidates generated and loaded only post-BGQq50, one indexed load per chan
 ## Round 40: read temporaries
 
 Three candidates generated and loaded only post-BGQq50, one indexed load per changed B. The final candidate reached native 0xda8 and refused at B5153 with an 8-byte spill at -544 (3,104 processed; reported stack 512 B). Memory-read, dispatch and helper-output semantic cases passed. Cohort 21/43 -> 21/43. Production saved and worktree dropped; see [round40/result.md](round40/result.md).
+
+## Round41: ARM64 memory temporary lifetimes
+
+Landed `e7387d295d` recovers the round40 memory temporary patch on master with packed slot tags. post-BGQq50 accepted (4,283,439 processed, stack 480 B); master-only B refused at B5388 with an 8-byte spill at -520 (8,079 processed). Each changed B had one indexed Spark1 load. Cohort 21/43 -> 22/43. See [round41/result.md](round41/result.md).
