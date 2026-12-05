@@ -1,0 +1,29 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index a9eb9248a7..5e14e2cda9 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -297,3 +297,4 @@ kprog/verifier_shaping.py	2026-12-05	/workspaces/kprog-raw/xlimit12/combined-res
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-05	post-g3rXmG B117441 processing limit; preserve independent tag values in scalar operands at copy boundaries	xlimit13
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	post-g3rXmG B119535 processing limit; use the proven native copy extent as numeric iterator endpoint	xlimit14
+ kprog/x86/verifier_shaping.h	2026-12-06	post-g3rXmG B121401 maps to copy_scalar8_iter at line 67; form completed count and byte at native exit edges	xlimit14
++kprog/verifier_shaping.py	2026-12-06	post-g3rXmG B118692 processing limit after expanded copy sites; preserve the numeric byte-copy as the existing single helper with identical native semantics.	xlimit15
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 3de64aafc9..2c51a6fd04 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -949,15 +949,6 @@ def shape_program(clang, source, frontend, obj, run, *, arch, flags,
+     """Run memory typing followed by the existing ISA frame representation."""
+     if arch not in {'x86', 'arm64'}:
+         raise ValueError(f'unknown simulator architecture: {arch}')
+-    if arch == 'x86':
+-        # Optimize the numeric copy independently, then inline it into B.
+-        inlined = source.with_suffix('.copy-inline.bc')
+-        copy = 'x86_sim_bpf_copy_scalar8_iter'
+-        run(['opt-18', '--passes=forceattrs,always-inline,globaldce',
+-             '--force-remove-attribute=' + copy + ':noinline',
+-             '--force-attribute=' + copy + ':alwaysinline',
+-             frontend, '-o', inlined])
+-        frontend = inlined
+     lowered = source.with_suffix('.bounds.bc')
+     memory_access_typing(frontend, lowered, run, arch=arch,
+                          bounds_compiler=bounds_compiler)
