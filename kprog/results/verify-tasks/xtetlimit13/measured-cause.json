@@ -1,0 +1,11 @@
+{
+  "request": "post-13aOPX",
+  "app": "tetragon",
+  "retained_source_commit": "6f3e980db25df5c4f0a711ddba4df5e1defb55a9",
+  "retained_log": "/workspaces/kprog-raw/xtetlimit11/candidate12/load/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "retained_verdict": "refused",
+  "refusing_B": 48038,
+  "processed": 16413477,
+  "frame_bytes": 496,
+  "observation": "B48028 transfers a scalar into R2; B48038 calls bpf_map_lookup_elem and requires a pointer key. The zero-valued packed tag at B48010 remains on this path."
+}
