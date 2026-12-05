@@ -1,0 +1,48 @@
+[
+  {
+    "post": "post-LSEu4v",
+    "status": "refused",
+    "source_commit": "158e6f00f9fc1b71d96fa5af7f802b113cae25e0",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "summary": "/workspaces/kprog-raw/xlimit4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz\trefused\tB232629\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=512",
+    "stack_depth": 512,
+    "processed": 16777217,
+    "B_index": 232629,
+    "BTF_line": {
+      "insn_offset": 1861032,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlimit4/kprog/x86/verifier_shaping.h",
+      "line": 67,
+      "column": 273,
+      "source": "    bpf_for(index, 0, bound) {"
+    },
+    "inline_chain": [
+      "x86_sim_bpf_copy_scalar8_iter",
+      "/var/tmp/kprog-worktrees/kprog-xlimit4/kprog/x86/verifier_shaping.h:67:273",
+      "LBB0_145831",
+      "/var/tmp/kprog-tmp/xlimit4/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-07e7f30884a1e144061839bc1b044b4393395fb931c9606d25c5513f9f2ea4cc-eyxylz1k/generated/trusted_x86.bpf.c:27904:30"
+    ]
+  },
+  {
+    "post": "post-g3rXmG",
+    "status": "refused",
+    "source_commit": "158e6f00f9fc1b71d96fa5af7f802b113cae25e0",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "mode": "first-load",
+    "summary": "/workspaces/kprog-raw/xlimit4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz\trefused\tB142708\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=424",
+    "stack_depth": 424,
+    "processed": 16777217,
+    "B_index": 142708,
+    "BTF_line": {
+      "insn_offset": 1141624,
+      "file": "/var/tmp/kprog-tmp/xlimit4/generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-d13d1dafa8945399f2b706838c64b6b927e54637a0ebf1f81fad0f9cdb41285a-szaa4b77/generated/trusted_x86.bpf.c",
+      "line": 10684,
+      "column": 2,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG, X86_RSI, X86_RBX, X86_WIDTH_64, 0, 0);"
+    },
+    "inline_chain": [
+      "LBB0_42998",
+      "/var/tmp/kprog-tmp/xlimit4/generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-d13d1dafa8945399f2b706838c64b6b927e54637a0ebf1f81fad0f9cdb41285a-szaa4b77/generated/trusted_x86.bpf.c:10684:2"
+    ]
+  }
+]

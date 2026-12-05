@@ -1,0 +1,122 @@
+[
+  {
+    "task": "xlimit3",
+    "post": "post-g3rXmG",
+    "target_B": 143734,
+    "scc_instructions": 1,
+    "B_range": [
+      143734,
+      143734
+    ],
+    "locations": []
+  },
+  {
+    "task": "xlimit3",
+    "post": "post-LSEu4v",
+    "target_B": 225952,
+    "scc_instructions": 1,
+    "B_range": [
+      225952,
+      225952
+    ],
+    "locations": []
+  },
+  {
+    "task": "xlimit4",
+    "post": "post-g3rXmG",
+    "target_B": 142708,
+    "scc_instructions": 1,
+    "B_range": [
+      142708,
+      142708
+    ],
+    "locations": []
+  },
+  {
+    "task": "xlimit4",
+    "post": "post-LSEu4v",
+    "target_B": 232629,
+    "scc_instructions": 29,
+    "B_range": [
+      232624,
+      232653
+    ],
+    "locations": [
+      {
+        "B": 232625,
+        "line": 67,
+        "source": "bpf_for(index, 0, bound) {"
+      },
+      {
+        "B": 232628,
+        "line": 67,
+        "source": "bpf_for(index, 0, bound) {"
+      },
+      {
+        "B": 232629,
+        "line": 67,
+        "source": "bpf_for(index, 0, bound) {"
+      },
+      {
+        "B": 232632,
+        "line": 67,
+        "source": "bpf_for(index, 0, bound) {"
+      },
+      {
+        "B": 232635,
+        "line": 67,
+        "source": "bpf_for(index, 0, bound) {"
+      },
+      {
+        "B": 232637,
+        "line": 67,
+        "source": "bpf_for(index, 0, bound) {"
+      },
+      {
+        "B": 232638,
+        "line": 67,
+        "source": "bpf_for(index, 0, bound) {"
+      },
+      {
+        "B": 232641,
+        "line": 68,
+        "source": "bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));"
+      },
+      {
+        "B": 232642,
+        "line": 68,
+        "source": "bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));"
+      },
+      {
+        "B": 232646,
+        "line": 68,
+        "source": "bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));"
+      },
+      {
+        "B": 232647,
+        "line": 68,
+        "source": "bpf_probe_read_kernel(&value, sizeof(value), (const void *)(source + (__u32)index));"
+      },
+      {
+        "B": 232649,
+        "line": 69,
+        "source": "*(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;"
+      },
+      {
+        "B": 232651,
+        "line": 69,
+        "source": "*(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;"
+      },
+      {
+        "B": 232652,
+        "line": 69,
+        "source": "*(volatile __u8 *)((__u8 *)destination + (__u32)index) = value;"
+      },
+      {
+        "B": 232653,
+        "line": 70,
+        "source": "if (!value) {"
+      }
+    ]
+  }
+]

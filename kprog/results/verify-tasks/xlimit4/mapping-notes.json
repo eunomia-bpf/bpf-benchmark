@@ -1,0 +1,38 @@
+{
+  "original_source": "93cf8a6b7e637edddaf88cd63497188f3f5e9291",
+  "original_stopping_native_addresses": {
+    "post-LSEu4v": "0x3472",
+    "post-g3rXmG": "0x2a76"
+  },
+  "original_stopping_B": {
+    "post-LSEu4v": 225952,
+    "post-g3rXmG": 143734
+  },
+  "original_native_component_size": 1,
+  "original_B_component_size": 1,
+  "layout_edge": {
+    "post": "post-g3rXmG",
+    "from_B": 143771,
+    "to_B": 143729,
+    "note": "Backward layout edge; no graph cycle at stopping instruction."
+  },
+  "first_candidate_source": "158e6f00f9fc1b71d96fa5af7f802b113cae25e0",
+  "first_candidate_iterator": {
+    "post": "post-LSEu4v",
+    "B_range": [
+      232624,
+      232653
+    ],
+    "component_instructions": 29,
+    "native_loop_header": "0x6f71",
+    "native_loop_backedge": "0x6f8d",
+    "native_body": "recovered byte load, ordered byte store, stop on extent or zero byte",
+    "generated_source_call_line": 27904,
+    "call": "x86_sim_bpf_copy_scalar8_iter"
+  },
+  "source_correspondence": {
+    "path": "vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h",
+    "line": 223,
+    "description": "Source path builder unrolls MAX_PATH_COMPONENTS iterations; consts.h:29 defines 20. Native windows carry the repeated parent/root comparisons and pathname component operations."
+  }
+}
