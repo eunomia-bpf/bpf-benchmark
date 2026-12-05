@@ -1,0 +1,368 @@
+{
+  "source_commit": "dfd0421532e064e98a3b80f2fe69b8e5c30347d4",
+  "request": "post-5BycZy",
+  "first_refusal": {
+    "B": 13344,
+    "P": "0x1f80",
+    "map": "task_info_map",
+    "map_value_size": 200,
+    "base_offset": 152,
+    "index": 48,
+    "read_offset": 200,
+    "read_width": 8
+  },
+  "table_path": {
+    "P": "0x1dbc",
+    "selector_interval": "1..15",
+    "B_selector": 10877,
+    "B_table_case": 10896,
+    "case_result": 4
+  },
+  "later_size": {
+    "P": "0x1ffc",
+    "native_instruction": "mov w25, #0x6e",
+    "B": 14101,
+    "size": 110,
+    "BTF_line_P": "0x2000"
+  },
+  "selected_trace": [
+    {
+      "B": 10875,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "line": 24476,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "10875: (57) r7 &= 255                 ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+    },
+    {
+      "B": 10876,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "line": 24476,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "10876: (26) if w7 > 0xf goto pc+544   ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+    },
+    {
+      "B": 10877,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "line": 24476,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "10877: (15) if r7 == 0x0 goto pc+543          ; R7=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+    },
+    {
+      "B": 10878,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "line": 24476,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "10878: (7b) *(u64 *)(r10 -304) = r4   ; R4=scalar(id=188,smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff)) R10=fp0 fp-304=scalar(id=188,smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))"
+    },
+    {
+      "B": 10879,
+      "P": "/* 0x1dac: ubfx x8, x8, #40, #8 */",
+      "line": 24476,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_BITFIELD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_BITFIELD(ARM64_BITFIELD_UBFX, 40, 8), 0);",
+      "state": "10879: (b7) r0 = 0                    ; R0=0"
+    },
+    {
+      "B": 10880,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "line": 24516,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "10880: (18) r1 = 0xffff0000c2055730   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)"
+    },
+    {
+      "B": 10882,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "line": 24516,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "10882: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()"
+    },
+    {
+      "B": 10883,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "line": 24516,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "10883: (79) r4 = *(u64 *)(r10 -200)   ; R4=map_value(map=task_info_map,ks=4,vs=200) R10=fp0 fp-200=map_value(map=task_info_map,ks=4,vs=200)"
+    },
+    {
+      "B": 10884,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "line": 24516,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "10884: (55) if r1 != 0x0 goto pc+34   ; R1=0"
+    },
+    {
+      "B": 10885,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "line": 24516,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "10885: (bf) r1 = r7                   ; R1=scalar(id=189,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf)) R7=scalar(id=189,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+    },
+    {
+      "B": 10886,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "line": 24516,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "10886: (67) r1 <<= 2                  ; R1=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c))"
+    },
+    {
+      "B": 10887,
+      "P": "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+      "line": 24516,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X25, ARM64_X19, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_LSL, 2, 0), 0ULL);",
+      "state": "10887: (07) r1 += 8                   ; R1=scalar(smin=umin=smin32=umin32=12,smax=umax=smax32=umax32=68,var_off=(0x0; 0x7c))"
+    },
+    {
+      "B": 10888,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10888: (bf) r2 = r1                   ; R1=scalar(id=190,smin=umin=smin32=umin32=12,smax=umax=smax32=umax32=68,var_off=(0x0; 0x7c)) R2=scalar(id=190,smin=umin=smin32=umin32=12,smax=umax=smax32=umax32=68,var_off=(0x0; 0x7c))"
+    },
+    {
+      "B": 10889,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10889: (77) r2 >>= 2                  ; R2=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=17,var_off=(0x0; 0x1f))"
+    },
+    {
+      "B": 10890,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10890: (65) if r2 s> 0x9 goto pc+7    ; R2=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))"
+    },
+    {
+      "B": 10891,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10891: (65) if r2 s> 0x5 goto pc+13   ; R2=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7))"
+    },
+    {
+      "B": 10892,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10892: (65) if r2 s> 0x3 goto pc+22   ; R2=3"
+    },
+    {
+      "B": 10893,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10893: (15) if r2 == 0x2 goto pc+25   ; R2=3"
+    },
+    {
+      "B": 10894,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10894: (15) if r2 == 0x3 goto pc+1    ; R2=3"
+    },
+    {
+      "B": 10896,
+      "P": null,
+      "line": 277,
+      "C": "    case 4: switch (off) {",
+      "state": "10896: (b7) r0 = 4                    ; R0=4"
+    },
+    {
+      "B": 14101,
+      "P": "/* 0x2000: ldrh w9, [x29, #3466] */",
+      "line": 26269,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+      "state": "14101: (b7) r6 = 110                  ; R6=110"
+    },
+    {
+      "B": 14102,
+      "P": "/* 0x2000: ldrh w9, [x29, #3466] */",
+      "line": 26269,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+      "state": "14102: (15) if r1 == 0x0 goto pc-3051         ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=28672)"
+    },
+    {
+      "B": 14103,
+      "P": "/* 0x2000: ldrh w9, [x29, #3466] */",
+      "line": 26269,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+      "state": "14103: (79) r1 = *(u64 *)(r10 -248)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R10=fp0 fp-248=map_value(map=event_data_map,ks=4,vs=32536,off=28672)"
+    },
+    {
+      "B": 14104,
+      "P": "/* 0x2000: ldrh w9, [x29, #3466] */",
+      "line": 26269,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+      "state": "14104: (69) r2 = *(u16 *)(r1 +3466)   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+    },
+    {
+      "B": 14105,
+      "P": "/* 0x2000: ldrh w9, [x29, #3466] */",
+      "line": 26269,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+      "state": "14105: (57) r2 &= 65535               ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+    },
+    {
+      "B": 14106,
+      "P": "/* 0x2000: ldrh w9, [x29, #3466] */",
+      "line": 26269,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X29, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 3466ULL);",
+      "state": "14106: (a6) if w2 < 0x7d00 goto pc-3055 11052: R0=6 R1=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=31999,var_off=(0x0; 0x7fff)) R3=map_value(map=task_info_map,ks=4,vs=200,off=152) R4=map_value(map=task_info_map,ks=4,vs=200) R5=6 R6=110 R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf)) R8=6 R9=6 R10=fp0 fp-24=scalar() fp-32=map_value(map=event_data_map,ks=4,vs=32536,off=36) fp-40=map_value(map=config_map,ks=4,vs=272) fp-48=map_value(map=event_data_map,ks=4,vs=32536,off=32140) fp-56=map_value(map=proc_info_map,ks=4,vs=368) fp-64=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-72=map_value(map=task_info_map,ks=4,vs=200) fp-80=mmmm???? fp-88=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-96=scalar() fp-104=scalar() fp-112=scalar() fp-120=scalar() fp-128=scalar() fp-136=scalar() fp-144=scalar() fp-152=0 fp-160=0xbbbbbbbbba0b0b fp-168=0xbbbbbb0c0666666b fp-176=map_value(map=event_data_map,ks=4,vs=32536) fp-184=map_value(map=config_map,ks=4,vs=272) fp-192=map_value(map=event_data_map,ks=4,vs=32536,off=8) fp-200=map_value(map=task_info_map,ks=4,vs=200) fp-208=scalar(smin=0x80000000000000a8,smax=167) fp-216=ctx() fp-224=mmmm6 fp-232=mmmm6 fp-240=scalar() fp-248=map_value(map=event_data_map,ks=4,vs=32536,off=28672) fp-256=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-264=map_value(map=event_data_map,ks=4,vs=32536,off=32138) fp-272=mmmm6 fp-280=map_value(map=task_info_map,ks=4,vs=200,off=168) fp-288=4 fp-296=4 fp-304=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff)) fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13342,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13342: (79) r1 = *(u64 *)(r10 -312)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13343,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13343: (0f) r1 += r7                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R7=0"
+    },
+    {
+      "B": 13344,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13344: (79) r6 = *(u64 *)(r1 +0)      ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R6=scalar()"
+    },
+    {
+      "B": 13342,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13342: (79) r1 = *(u64 *)(r10 -312)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13343,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13343: (0f) r1 += r7                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=160) R7=8"
+    },
+    {
+      "B": 13344,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13344: (79) r6 = *(u64 *)(r1 +0)      ; R1=map_value(map=task_info_map,ks=4,vs=200,off=160) R6=scalar()"
+    },
+    {
+      "B": 13342,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13342: (79) r1 = *(u64 *)(r10 -312)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13343,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13343: (0f) r1 += r7                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=168) R7=16"
+    },
+    {
+      "B": 13344,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13344: (79) r6 = *(u64 *)(r1 +0)      ; R1=map_value(map=task_info_map,ks=4,vs=200,off=168) R6=scalar()"
+    },
+    {
+      "B": 13342,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13342: (79) r1 = *(u64 *)(r10 -312)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13343,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13343: (0f) r1 += r7                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=176) R7=24"
+    },
+    {
+      "B": 13344,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13344: (79) r6 = *(u64 *)(r1 +0)      ; R1=map_value(map=task_info_map,ks=4,vs=200,off=176) R6=scalar()"
+    },
+    {
+      "B": 13342,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13342: (79) r1 = *(u64 *)(r10 -312)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13343,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13343: (0f) r1 += r7                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=184) R7=32"
+    },
+    {
+      "B": 13344,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13344: (79) r6 = *(u64 *)(r1 +0)      ; R1=map_value(map=task_info_map,ks=4,vs=200,off=184) R6=scalar()"
+    },
+    {
+      "B": 13342,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13342: (79) r1 = *(u64 *)(r10 -312)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13343,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13343: (0f) r1 += r7                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=192) R7=40"
+    },
+    {
+      "B": 13344,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13344: (79) r6 = *(u64 *)(r1 +0)      ; R1=map_value(map=task_info_map,ks=4,vs=200,off=192) R6=scalar()"
+    },
+    {
+      "B": 13342,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13342: (79) r1 = *(u64 *)(r10 -312)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-312=map_value(map=task_info_map,ks=4,vs=200,off=152)"
+    },
+    {
+      "B": 13343,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13343: (0f) r1 += r7                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R7=48"
+    },
+    {
+      "B": 13344,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+      "line": 25845,
+      "C": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "state": "13344: (79) r6 = *(u64 *)(r1 +0)"
+    }
+  ],
+  "native_markers": [
+    "/* 0x1dbc: ldr w25, [x19, x8, lsl #2] */",
+    "/* 0x1f2c: cmp w8, #0x1; 0x1f30: b.eq 1ffc <trace_ret_dup3+0x1ffc> */",
+    "/* 0x1f80: ldr x8, [x24, w9, uxtw] */",
+    "/* 0x1ffc: mov w25, #0x6e */",
+    "/* 0x2000: ldrh w9, [x29, #3466] */"
+  ],
+  "previous_selector_14_size_88_evidence": "/workspaces/kprog-raw/atrsrc1/instruction-evidence.json",
+  "semantic_classification": "unresolved: examine native pointer and size provenance before changing lowering"
+}
