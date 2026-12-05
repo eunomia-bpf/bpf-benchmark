@@ -1,0 +1,32 @@
+{
+  "blocks": 150186,
+  "slots": 98,
+  "peak_may_live_slots": 98,
+  "peak_may_live_bytes": 784,
+  "per_slot_live_blocks_min": 8462,
+  "per_slot_live_blocks_max": 150185,
+  "fixed_address_slot": {
+    "slot": 587,
+    "live_blocks": 150185,
+    "stores": 1,
+    "reads": 2,
+    "first": {
+      "block": 0,
+      "line": 761419,
+      "access": "STD $r2, %stack.587, 0",
+      "register_definition": "$r2 = ADD_ri killed $r2, 360, debug-location !20268"
+    }
+  },
+  "volatile_single_store_slot": {
+    "slot": 584,
+    "live_blocks": 148947,
+    "stores": 1,
+    "reads": 814,
+    "first": {
+      "block": 0,
+      "line": 761396,
+      "access": "STD killed $r1, %stack.584, 0, debug-location !20243",
+      "register_definition": "$r1 = LDD killed $r1, 0, debug-location !20224 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+    }
+  }
+}

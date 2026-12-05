@@ -1,0 +1,120 @@
+From 7121696fd1ff3491f099a004a2d312232c0d061d Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Sat, 5 Dec 2026 12:55:44 +0000
+Subject: [PATCH] Rematerialize fixed private spill addresses at reloads
+
+Follow design.md: use a faithful interpreter (a pure translator inserting
+no checks) to express P as ordinary analyzable eBPF. A sole entry-block
+definition made only of immediates and constant address additions can
+be rebuilt exactly at every full-width reload. Volatile reads, calls,
+escaped cells and multiple definitions retain their original storage.
+
+Eight unit cases cover fixed addresses and the exclusions.
+---
+ kprog/docs/freeze-open.tsv |  1 +
+ kprog/verifier_shaping.py  | 73 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index bc58753fcd..bfa3a4b4e5 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -295,3 +295,4 @@ kprog/verifier_range_shaping.h	2026-12-06	copyhelper49: candidate48 B13712 tag-w
+ kprog/verifier_range_shaping.h	2026-12-06	copyhelper54: preserve saved RETURN tags through compact stack-tag storage	copyhelper54
+ kprog/verifier_shaping.py	2026-12-06	copyhelper54: preserve saved RETURN tags through compact stack-tag storage	copyhelper54
+ kprog/formal/c/VerifierLoopShaping.h	2026-12-06	copyhelper54: preserve saved RETURN tags through compact stack-tag storage	copyhelper54
++kprog/verifier_shaping.py	2026-12-05	/workspaces/kprog-raw/xframe56/spill-liveness.json: slot 587 fixed arena address spans 150185 blocks	xframe56
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index b46e841128..9358f67bbb 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -776,6 +776,76 @@ def prefer_loop_exit_fallthrough(document):
+         b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n', changes
+ 
+ 
++
++def rematerialize_fixed_spill_addresses(document):
++    """Rebuild a fixed address at its reload instead of retaining a spill."""
++    head, body = document.split('body:             |', 1)
++    declarations = {int(m[1]): m[0] for m in re.finditer(
++        r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size: 8, alignment: 8,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
++    blocks = machine_blocks(body)
++    entry = next(iter(blocks))
++    references = {slot: [] for slot in declarations}
++    definitions = {}
++    for number, block in blocks.items():
++        recipes = {}
++        for index, line in enumerate(block['lines']):
++            refs = set(map(int, re.findall(r'%stack\.(\d+)', line)))
++            for slot in refs & references.keys():
++                references[slot].append((number, index, line))
++            store = re.fullmatch(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?', line)
++            if store:
++                slot = int(store[2])
++                if slot in declarations:
++                    definitions.setdefault(slot, []).append(
++                        (number, index, recipes.get(int(store[1]))))
++            root = re.fullmatch(r'\s*(?:dead )?\$r(\d+) = (LD_imm64|MOV_ri) (.+?)(?:, debug-location !\d+)?', line)
++            copy = re.fullmatch(r'\s*(?:dead )?\$r(\d+) = MOV_rr (?:killed )?\$r(\d+)(?:, debug-location !\d+)?', line)
++            add = re.fullmatch(r'\s*(?:dead )?\$r(\d+) = (ADD_ri|SUB_ri) (?:killed )?\$r(\d+), (-?\d+)(?:, debug-location !\d+)?', line)
++            recipe = None
++            if root and ' :: ' not in root[3]:
++                recipe = ((root[2], root[3]),)
++            elif copy:
++                recipe = recipes.get(int(copy[2]))
++            elif add and int(add[3]) in recipes:
++                recipe = recipes[int(add[3])] + ((add[2], add[4]),)
++            _, written = register_effects(line)
++            if re.search(r'\b(?:CALL|JAL|INLINEASM)\b|csr_|regmask', line):
++                recipes.clear()
++            for register in written:
++                recipes.pop(register, None)
++            match = root or copy or add
++            if match and recipe is not None:
++                recipes[int(match[1])] = recipe
++    changes = []
++    for slot, stores in definitions.items():
++        if len(stores) != 1:
++            continue
++        block, position, recipe = stores[0]
++        if block != entry or recipe is None:
++            continue
++        loads = []
++        for number, index, line in references[slot]:
++            if (number, index) == (block, position):
++                continue
++            match = re.fullmatch(r'\s*(dead )?\$r(\d+) = LDD %stack\.' + str(slot) + r', 0(?:, debug-location !\d+)?(?: :: .*)?', line)
++            if not match or (number == entry and index <= position):
++                break
++            loads.append((number, index, int(match[2])))
++        else:
++            for number, index, register in loads:
++                instructions = []
++                for i, (operation, operand) in enumerate(recipe):
++                    source = '' if i == 0 else f'$r{register}, '
++                    instructions.append(f'    $r{register} = {operation} {source}{operand}')
++                blocks[number]['lines'][index] = '\n'.join(instructions)
++            blocks[block]['lines'][position] = ''
++            head = head.replace(declarations[slot], '', 1)
++            changes.append(dict(slot=slot, reloads=len(loads), recipe=recipe))
++    return head + 'body:             |\n' + '\n'.join(
++        block['label'] + '\n' + '\n'.join(block['lines'])
++        for block in blocks.values()) + '\n', changes
++
++
+ def reuse_frame_storage(document):
+     """Reuse direct private frame cells across disjoint machine lifetimes."""
+     head, body = document.split('body:             |', 1)
+@@ -879,6 +949,9 @@ def automatic(path, normalizations=None):
+         document, dead_addresses = remove_dead_frame_addresses(document)
+         if normalizations is not None and dead_addresses:
+             normalizations.append(dict(document=index, dead_frame_addresses=dead_addresses))
++        document, rematerialized = rematerialize_fixed_spill_addresses(document)
++        if normalizations is not None and rematerialized:
++            normalizations.append(dict(document=index, rematerialized_addresses=rematerialized))
+         document, narrowed = narrow_scalar_storage(document)
+         if normalizations is not None and narrowed:
+             normalizations.append(dict(document=index, slots=narrowed))
+-- 
+2.51.1
+

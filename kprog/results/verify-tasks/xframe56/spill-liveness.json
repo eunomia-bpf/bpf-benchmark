@@ -1,0 +1,1391 @@
+{
+  "method": "Backward whole-slot may-liveness over machine CFG; partial stores retain the incoming slot; textual spans are separate.",
+  "input": "/var/tmp/kprog-tmp/xframe54/post-MtIuQx-candidate/trusted_x86.bpf.packed.mir",
+  "blocks": 150186,
+  "slots": 98,
+  "peak_live_slots": 98,
+  "peak_live_bytes": 784,
+  "peak_at": {
+    "block": 40572,
+    "line": 1228648
+  },
+  "peak_slots": [
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    656,
+    664,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    806,
+    865,
+    927,
+    986,
+    1043,
+    1096,
+    1148,
+    1200,
+    1251,
+    1301,
+    1351,
+    1401,
+    1451,
+    2046
+  ],
+  "worklist_visits": 6662958,
+  "histogram": {
+    "1": 4,
+    "2": 8,
+    "3": 13,
+    "4": 56,
+    "5": 4,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 2,
+    "20": 2,
+    "21": 2,
+    "22": 2,
+    "23": 2,
+    "24": 2,
+    "25": 2,
+    "26": 2,
+    "27": 2,
+    "28": 2,
+    "29": 2,
+    "30": 3,
+    "31": 3,
+    "32": 3,
+    "33": 5,
+    "34": 4,
+    "35": 7,
+    "36": 17,
+    "37": 19,
+    "38": 50,
+    "39": 39,
+    "40": 25,
+    "41": 181,
+    "42": 384,
+    "43": 396,
+    "44": 343,
+    "45": 13,
+    "46": 306,
+    "47": 530,
+    "48": 432,
+    "49": 783,
+    "50": 1089,
+    "51": 888,
+    "52": 713,
+    "53": 814,
+    "54": 1024,
+    "55": 2481,
+    "56": 4284,
+    "57": 6721,
+    "58": 7823,
+    "59": 9709,
+    "60": 17559,
+    "61": 36285,
+    "62": 42446,
+    "63": 32241,
+    "64": 31110,
+    "65": 29227,
+    "66": 75712,
+    "67": 76223,
+    "68": 46427,
+    "69": 46402,
+    "70": 43655,
+    "71": 39981,
+    "72": 34337,
+    "73": 29481,
+    "74": 27179,
+    "75": 25162,
+    "76": 23262,
+    "77": 21555,
+    "78": 19143,
+    "79": 18236,
+    "80": 17287,
+    "81": 16376,
+    "82": 15428,
+    "83": 14477,
+    "84": 13326,
+    "85": 12867,
+    "86": 12034,
+    "87": 11516,
+    "88": 10650,
+    "89": 9782,
+    "90": 8789,
+    "91": 7616,
+    "92": 6650,
+    "93": 5843,
+    "94": 5243,
+    "95": 4835,
+    "96": 4780,
+    "97": 3644,
+    "98": 1040
+  },
+  "per_slot": [
+    {
+      "slot": 582,
+      "live_blocks": 137853,
+      "stores": 210,
+      "reads": 1193,
+      "first": {
+        "block": 3,
+        "line": 761651,
+        "access": "STD $r7, %stack.582, 0",
+        "register_definition": "$r7 = ADD_ri killed $r7, 40, debug-location !20429"
+      }
+    },
+    {
+      "slot": 583,
+      "live_blocks": 139302,
+      "stores": 175,
+      "reads": 1056,
+      "first": {
+        "block": 5,
+        "line": 761720,
+        "access": "STD killed $r9, %stack.583, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 584,
+      "live_blocks": 148947,
+      "stores": 1,
+      "reads": 814,
+      "first": {
+        "block": 0,
+        "line": 761396,
+        "access": "STD killed $r1, %stack.584, 0, debug-location !20243",
+        "register_definition": "$r1 = LDD killed $r1, 0, debug-location !20224 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+      }
+    },
+    {
+      "slot": 585,
+      "live_blocks": 117634,
+      "stores": 1284,
+      "reads": 14158,
+      "first": {
+        "block": 0,
+        "line": 761428,
+        "access": "STD killed $r1, %stack.585, 0, debug-location !20273",
+        "register_definition": "$w1 = MOV_ri_32 0, implicit-def $r1"
+      }
+    },
+    {
+      "slot": 586,
+      "live_blocks": 142264,
+      "stores": 321,
+      "reads": 2217,
+      "first": {
+        "block": 11,
+        "line": 761914,
+        "access": "STD $r4, %stack.586, 0",
+        "register_definition": "$r4 = LDD %stack.588, 0"
+      }
+    },
+    {
+      "slot": 587,
+      "live_blocks": 150185,
+      "stores": 1,
+      "reads": 2,
+      "first": {
+        "block": 0,
+        "line": 761419,
+        "access": "STD $r2, %stack.587, 0",
+        "register_definition": "$r2 = ADD_ri killed $r2, 360, debug-location !20268"
+      }
+    },
+    {
+      "slot": 588,
+      "live_blocks": 119667,
+      "stores": 5909,
+      "reads": 8967,
+      "first": {
+        "block": 3,
+        "line": 761532,
+        "access": "STD $r6, %stack.588, 0, debug-location !20541",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 589,
+      "live_blocks": 127701,
+      "stores": 5614,
+      "reads": 12160,
+      "first": {
+        "block": 1,
+        "line": 761445,
+        "access": "STD killed $r1, %stack.589, 0, debug-location !20301",
+        "register_definition": "$r1 = LD_imm64 -6597069770497"
+      }
+    },
+    {
+      "slot": 590,
+      "live_blocks": 139678,
+      "stores": 844,
+      "reads": 1925,
+      "first": {
+        "block": 3,
+        "line": 761592,
+        "access": "STD $r7, %stack.590, 0",
+        "register_definition": "$r7 = ADD_ri killed $r7, 32208, debug-location !20409"
+      }
+    },
+    {
+      "slot": 591,
+      "live_blocks": 143631,
+      "stores": 1588,
+      "reads": 1038,
+      "first": {
+        "block": 6473,
+        "line": 816457,
+        "access": "STD killed $r1, %stack.591, 0, debug-location !20911",
+        "register_definition": "$r1 = LDD %stack.595, 0"
+      }
+    },
+    {
+      "slot": 592,
+      "live_blocks": 140304,
+      "stores": 750,
+      "reads": 1416,
+      "first": {
+        "block": 2338,
+        "line": 782267,
+        "access": "STW32 killed $w1, %stack.592, 0, debug-location !20778",
+        "register_definition": "$w1 = MOV_ri_32 6"
+      }
+    },
+    {
+      "slot": 593,
+      "live_blocks": 142215,
+      "stores": 109,
+      "reads": 113,
+      "first": {
+        "block": 11,
+        "line": 761915,
+        "access": "STD killed $r4, %stack.593, 0",
+        "register_definition": "$r4 = LDD %stack.588, 0"
+      }
+    },
+    {
+      "slot": 594,
+      "live_blocks": 131065,
+      "stores": 1789,
+      "reads": 664,
+      "first": {
+        "block": 11,
+        "line": 761917,
+        "access": "STW32 killed $w1, %stack.594, 0",
+        "register_definition": "$w1 = MOV_ri_32 6"
+      }
+    },
+    {
+      "slot": 595,
+      "live_blocks": 117408,
+      "stores": 5850,
+      "reads": 6992,
+      "first": {
+        "block": 1,
+        "line": 761450,
+        "access": "STD $r1, %stack.595, 0",
+        "register_definition": "$r1 = ADD_ri killed $r1, 8, debug-location !20301"
+      }
+    },
+    {
+      "slot": 596,
+      "live_blocks": 122546,
+      "stores": 5717,
+      "reads": 9662,
+      "first": {
+        "block": 2,
+        "line": 761524,
+        "access": "STD $r0, %stack.596, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 597,
+      "live_blocks": 146405,
+      "stores": 728,
+      "reads": 3911,
+      "first": {
+        "block": 1309,
+        "line": 773198,
+        "access": "STD $r0, %stack.597, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 598,
+      "live_blocks": 113450,
+      "stores": 7028,
+      "reads": 4902,
+      "first": {
+        "block": 1496,
+        "line": 774600,
+        "access": "STD killed $r4, %stack.598, 0",
+        "register_definition": "$r4 = LDD %stack.588, 0"
+      }
+    },
+    {
+      "slot": 599,
+      "live_blocks": 127663,
+      "stores": 5239,
+      "reads": 10790,
+      "first": {
+        "block": 10,
+        "line": 761844,
+        "access": "STD $r0, %stack.599, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 600,
+      "live_blocks": 120628,
+      "stores": 5656,
+      "reads": 10155,
+      "first": {
+        "block": 2993,
+        "line": 787537,
+        "access": "STD $r1, %stack.600, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 601,
+      "live_blocks": 148946,
+      "stores": 1,
+      "reads": 195,
+      "first": {
+        "block": 0,
+        "line": 761360,
+        "access": "STD $r1, %stack.601, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 602,
+      "live_blocks": 109829,
+      "stores": 7881,
+      "reads": 2595,
+      "first": {
+        "block": 2993,
+        "line": 787536,
+        "access": "STD $r1, %stack.602, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 603,
+      "live_blocks": 110611,
+      "stores": 3919,
+      "reads": 7221,
+      "first": {
+        "block": 1,
+        "line": 761471,
+        "access": "STD $r0, %stack.603, 0",
+        "register_definition": "$r0 = OR_rr killed $r0, killed $r1, debug-location !20323"
+      }
+    },
+    {
+      "slot": 604,
+      "live_blocks": 124933,
+      "stores": 5528,
+      "reads": 11855,
+      "first": {
+        "block": 2993,
+        "line": 787539,
+        "access": "STD $r1, %stack.604, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 605,
+      "live_blocks": 122374,
+      "stores": 5656,
+      "reads": 10907,
+      "first": {
+        "block": 2993,
+        "line": 787538,
+        "access": "STD $r1, %stack.605, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 606,
+      "live_blocks": 123617,
+      "stores": 5479,
+      "reads": 12068,
+      "first": {
+        "block": 62,
+        "line": 762337,
+        "access": "$r4 = LDD %stack.606, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 607,
+      "live_blocks": 147752,
+      "stores": 66,
+      "reads": 366,
+      "first": {
+        "block": 0,
+        "line": 761369,
+        "access": "STD $r2, %stack.607, 0",
+        "register_definition": "$r2 = LDD $r1, 0, debug-location !20214 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+      }
+    },
+    {
+      "slot": 608,
+      "live_blocks": 128698,
+      "stores": 5315,
+      "reads": 11003,
+      "first": {
+        "block": 80,
+        "line": 762483,
+        "access": "$r4 = LDD %stack.608, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 609,
+      "live_blocks": 123761,
+      "stores": 5473,
+      "reads": 12492,
+      "first": {
+        "block": 65,
+        "line": 762362,
+        "access": "$r4 = LDD %stack.609, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 610,
+      "live_blocks": 148927,
+      "stores": 131,
+      "reads": 368,
+      "first": {
+        "block": 0,
+        "line": 761381,
+        "access": "STD $r2, %stack.610, 0",
+        "register_definition": "$r2 = LDD $r1, 0, debug-location !20220 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+      }
+    },
+    {
+      "slot": 611,
+      "live_blocks": 126284,
+      "stores": 5446,
+      "reads": 12183,
+      "first": {
+        "block": 71,
+        "line": 762412,
+        "access": "$r4 = LDD %stack.611, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 612,
+      "live_blocks": 131799,
+      "stores": 5237,
+      "reads": 10497,
+      "first": {
+        "block": 2993,
+        "line": 787540,
+        "access": "STD $r1, %stack.612, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 613,
+      "live_blocks": 125475,
+      "stores": 5442,
+      "reads": 12177,
+      "first": {
+        "block": 68,
+        "line": 762387,
+        "access": "$r4 = LDD %stack.613, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 614,
+      "live_blocks": 148930,
+      "stores": 68,
+      "reads": 368,
+      "first": {
+        "block": 0,
+        "line": 761385,
+        "access": "STD $r2, %stack.614, 0",
+        "register_definition": "$r2 = LDD $r1, 0, debug-location !20222 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+      }
+    },
+    {
+      "slot": 615,
+      "live_blocks": 127253,
+      "stores": 5375,
+      "reads": 11874,
+      "first": {
+        "block": 74,
+        "line": 762437,
+        "access": "$r4 = LDD %stack.615, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 616,
+      "live_blocks": 127951,
+      "stores": 5353,
+      "reads": 11606,
+      "first": {
+        "block": 77,
+        "line": 762460,
+        "access": "$r4 = LDD %stack.616, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 617,
+      "live_blocks": 148924,
+      "stores": 68,
+      "reads": 368,
+      "first": {
+        "block": 0,
+        "line": 761377,
+        "access": "STD $r2, %stack.617, 0",
+        "register_definition": "$r2 = LDD $r1, 0, debug-location !20218 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+      }
+    },
+    {
+      "slot": 618,
+      "live_blocks": 148921,
+      "stores": 68,
+      "reads": 368,
+      "first": {
+        "block": 0,
+        "line": 761373,
+        "access": "STD $r2, %stack.618, 0",
+        "register_definition": "$r2 = LDD $r1, 0, debug-location !20216 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+      }
+    },
+    {
+      "slot": 619,
+      "live_blocks": 148918,
+      "stores": 68,
+      "reads": 368,
+      "first": {
+        "block": 0,
+        "line": 761366,
+        "access": "STD $r2, %stack.619, 0",
+        "register_definition": "$r2 = LDD $r1, 0, debug-location !20208 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20210)"
+      }
+    },
+    {
+      "slot": 620,
+      "live_blocks": 135703,
+      "stores": 4118,
+      "reads": 6755,
+      "first": {
+        "block": 2993,
+        "line": 787541,
+        "access": "STD $r1, %stack.620, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 621,
+      "live_blocks": 144175,
+      "stores": 1747,
+      "reads": 7386,
+      "first": {
+        "block": 1496,
+        "line": 774596,
+        "access": "STD killed $r3, %stack.621, 0, debug-location !20754",
+        "register_definition": "$r3 = MOV_ri 0"
+      }
+    },
+    {
+      "slot": 622,
+      "live_blocks": 145889,
+      "stores": 1029,
+      "reads": 2090,
+      "first": {
+        "block": 11,
+        "line": 761919,
+        "access": "STD $r0, %stack.622, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 623,
+      "live_blocks": 133023,
+      "stores": 4971,
+      "reads": 9273,
+      "first": {
+        "block": 2993,
+        "line": 787542,
+        "access": "STD $r1, %stack.623, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 624,
+      "live_blocks": 134055,
+      "stores": 4579,
+      "reads": 8881,
+      "first": {
+        "block": 2993,
+        "line": 787543,
+        "access": "STD $r1, %stack.624, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 625,
+      "live_blocks": 135396,
+      "stores": 2989,
+      "reads": 6103,
+      "first": {
+        "block": 2993,
+        "line": 787544,
+        "access": "STD $r1, %stack.625, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 626,
+      "live_blocks": 137823,
+      "stores": 2704,
+      "reads": 5822,
+      "first": {
+        "block": 2993,
+        "line": 787545,
+        "access": "STD $r1, %stack.626, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 627,
+      "live_blocks": 143132,
+      "stores": 484,
+      "reads": 328,
+      "first": {
+        "block": 10,
+        "line": 761841,
+        "access": "STD killed $r1, %stack.627, 0",
+        "register_definition": "$r1 = LDD %stack.589, 0"
+      }
+    },
+    {
+      "slot": 628,
+      "live_blocks": 138571,
+      "stores": 2267,
+      "reads": 8155,
+      "first": {
+        "block": 2993,
+        "line": 787548,
+        "access": "STD $r1, %stack.628, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 629,
+      "live_blocks": 148391,
+      "stores": 282,
+      "reads": 874,
+      "first": {
+        "block": 11,
+        "line": 761894,
+        "access": "STW32 killed $w1, %stack.629, 0",
+        "register_definition": "$w1 = MOV_ri_32 1"
+      }
+    },
+    {
+      "slot": 630,
+      "live_blocks": 138775,
+      "stores": 2343,
+      "reads": 5936,
+      "first": {
+        "block": 2993,
+        "line": 787546,
+        "access": "STD $r1, %stack.630, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 631,
+      "live_blocks": 127940,
+      "stores": 2196,
+      "reads": 6661,
+      "first": {
+        "block": 2993,
+        "line": 787547,
+        "access": "STD $r1, %stack.631, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 632,
+      "live_blocks": 139330,
+      "stores": 2225,
+      "reads": 7901,
+      "first": {
+        "block": 2993,
+        "line": 787549,
+        "access": "STD $r1, %stack.632, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 633,
+      "live_blocks": 144835,
+      "stores": 1073,
+      "reads": 3458,
+      "first": {
+        "block": 1496,
+        "line": 774602,
+        "access": "STD killed $r4, %stack.633, 0, debug-location !20754",
+        "register_definition": "$r4 = LDD %stack.601, 0"
+      }
+    },
+    {
+      "slot": 634,
+      "live_blocks": 139957,
+      "stores": 2129,
+      "reads": 7852,
+      "first": {
+        "block": 2993,
+        "line": 787550,
+        "access": "STD $r1, %stack.634, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 635,
+      "live_blocks": 140610,
+      "stores": 1735,
+      "reads": 7411,
+      "first": {
+        "block": 2993,
+        "line": 787551,
+        "access": "STD $r1, %stack.635, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 636,
+      "live_blocks": 141201,
+      "stores": 1723,
+      "reads": 7215,
+      "first": {
+        "block": 2993,
+        "line": 787552,
+        "access": "STD $r1, %stack.636, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 637,
+      "live_blocks": 142741,
+      "stores": 1711,
+      "reads": 6432,
+      "first": {
+        "block": 2993,
+        "line": 787554,
+        "access": "STD $r1, %stack.637, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 638,
+      "live_blocks": 143592,
+      "stores": 1405,
+      "reads": 4766,
+      "first": {
+        "block": 2993,
+        "line": 787556,
+        "access": "STD killed $r1, %stack.638, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 639,
+      "live_blocks": 104316,
+      "stores": 4040,
+      "reads": 5869,
+      "first": {
+        "block": 2993,
+        "line": 787553,
+        "access": "STD $r1, %stack.639, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 640,
+      "live_blocks": 143417,
+      "stores": 1633,
+      "reads": 5701,
+      "first": {
+        "block": 2993,
+        "line": 787555,
+        "access": "STD $r1, %stack.640, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 641,
+      "live_blocks": 146966,
+      "stores": 463,
+      "reads": 1874,
+      "first": {
+        "block": 1,
+        "line": 761459,
+        "access": "STD $r1, %stack.641, 0",
+        "register_definition": "$r1 = ADD_ri killed $r1, 8, debug-location !20301"
+      }
+    },
+    {
+      "slot": 642,
+      "live_blocks": 141901,
+      "stores": 911,
+      "reads": 523,
+      "first": {
+        "block": 169,
+        "line": 763173,
+        "access": "STD killed $r6, %stack.642, 0, debug-location !20646",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 643,
+      "live_blocks": 120584,
+      "stores": 3238,
+      "reads": 1806,
+      "first": {
+        "block": 10,
+        "line": 761843,
+        "access": "STW32 killed $w1, %stack.643, 0, debug-location !20592",
+        "register_definition": "$w1 = MOV_ri_32 0"
+      }
+    },
+    {
+      "slot": 644,
+      "live_blocks": 115075,
+      "stores": 2779,
+      "reads": 3799,
+      "first": {
+        "block": 7495,
+        "line": 826877,
+        "access": "STD killed $r1, %stack.644, 0, debug-location !20924",
+        "register_definition": "$r1 = LDD %stack.595, 0"
+      }
+    },
+    {
+      "slot": 645,
+      "live_blocks": 104846,
+      "stores": 3770,
+      "reads": 1879,
+      "first": {
+        "block": 3195,
+        "line": 789072,
+        "access": "STD killed $r8, %stack.645, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 646,
+      "live_blocks": 92443,
+      "stores": 3323,
+      "reads": 1942,
+      "first": {
+        "block": 3201,
+        "line": 789180,
+        "access": "STW32 killed $w9, %stack.646, 0, debug-location !20875",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 647,
+      "live_blocks": 61189,
+      "stores": 4300,
+      "reads": 4215,
+      "first": {
+        "block": 7496,
+        "line": 826892,
+        "access": "STD killed $r1, %stack.647, 0, debug-location !20924",
+        "register_definition": "$r1 = LDD %stack.588, 0"
+      }
+    },
+    {
+      "slot": 648,
+      "live_blocks": 56599,
+      "stores": 10152,
+      "reads": 5775,
+      "first": {
+        "block": 7502,
+        "line": 826998,
+        "access": "STD killed $r1, %stack.648, 0, debug-location !20924",
+        "register_definition": "$r1 = LDD %stack.589, 0"
+      }
+    },
+    {
+      "slot": 649,
+      "live_blocks": 61778,
+      "stores": 11446,
+      "reads": 5620,
+      "first": {
+        "block": 7501,
+        "line": 826975,
+        "access": "STD killed $r1, %stack.649, 0, debug-location !20924",
+        "register_definition": "$r1 = LDD %stack.599, 0"
+      }
+    },
+    {
+      "slot": 650,
+      "live_blocks": 79207,
+      "stores": 11880,
+      "reads": 5428,
+      "first": {
+        "block": 8521,
+        "line": 839586,
+        "access": "STD killed $r1, %stack.650, 0, debug-location !20937",
+        "register_definition": "$r1 = LDD %stack.600, 0"
+      }
+    },
+    {
+      "slot": 651,
+      "live_blocks": 99621,
+      "stores": 11420,
+      "reads": 5517,
+      "first": {
+        "block": 8517,
+        "line": 839527,
+        "access": "STD killed $r1, %stack.651, 0, debug-location !20937",
+        "register_definition": "$r1 = LDD %stack.595, 0"
+      }
+    },
+    {
+      "slot": 652,
+      "live_blocks": 83325,
+      "stores": 8651,
+      "reads": 5422,
+      "first": {
+        "block": 8518,
+        "line": 839542,
+        "access": "STD killed $r1, %stack.652, 0, debug-location !20937",
+        "register_definition": "$r1 = LDD %stack.588, 0"
+      }
+    },
+    {
+      "slot": 656,
+      "live_blocks": 103745,
+      "stores": 11347,
+      "reads": 5437,
+      "first": {
+        "block": 8510,
+        "line": 839463,
+        "access": "STD killed $r8, %stack.656, 0, debug-location !20937",
+        "register_definition": "$r8 = ADD_ri killed $r8, 32616, debug-location !20937"
+      }
+    },
+    {
+      "slot": 664,
+      "live_blocks": 64268,
+      "stores": 7714,
+      "reads": 6058,
+      "first": {
+        "block": 8522,
+        "line": 839607,
+        "access": "STD killed $r1, %stack.664, 0, debug-location !20937",
+        "register_definition": "$r1 = LDD %stack.605, 0"
+      }
+    },
+    {
+      "slot": 668,
+      "live_blocks": 57549,
+      "stores": 11099,
+      "reads": 5562,
+      "first": {
+        "block": 8520,
+        "line": 839567,
+        "access": "STD killed $r1, %stack.668, 0, debug-location !20937",
+        "register_definition": "$r1 = LDD %stack.596, 0"
+      }
+    },
+    {
+      "slot": 669,
+      "live_blocks": 88378,
+      "stores": 10474,
+      "reads": 5460,
+      "first": {
+        "block": 8530,
+        "line": 839784,
+        "access": "STD killed $r1, %stack.669, 0, debug-location !20937",
+        "register_definition": "$r1 = LDD %stack.609, 0"
+      }
+    },
+    {
+      "slot": 670,
+      "live_blocks": 36838,
+      "stores": 10984,
+      "reads": 5284,
+      "first": {
+        "block": 9546,
+        "line": 855735,
+        "access": "STD killed $r3, %stack.670, 0, debug-location !20950",
+        "register_definition": "$r3 = LDD %stack.589, 0"
+      }
+    },
+    {
+      "slot": 671,
+      "live_blocks": 32744,
+      "stores": 11236,
+      "reads": 5156,
+      "first": {
+        "block": 10565,
+        "line": 873453,
+        "access": "STD killed $r2, %stack.671, 0, debug-location !20963",
+        "register_definition": "$r2 = LDD %stack.600, 0"
+      }
+    },
+    {
+      "slot": 672,
+      "live_blocks": 32715,
+      "stores": 11222,
+      "reads": 5033,
+      "first": {
+        "block": 10561,
+        "line": 873395,
+        "access": "STD killed $r2, %stack.672, 0, debug-location !20963",
+        "register_definition": "$r2 = LDD %stack.595, 0"
+      }
+    },
+    {
+      "slot": 673,
+      "live_blocks": 32948,
+      "stores": 10349,
+      "reads": 4966,
+      "first": {
+        "block": 10578,
+        "line": 873772,
+        "access": "STD killed $r2, %stack.673, 0, debug-location !20963",
+        "register_definition": "$r2 = LDD %stack.615, 0"
+      }
+    },
+    {
+      "slot": 674,
+      "live_blocks": 28627,
+      "stores": 9537,
+      "reads": 4782,
+      "first": {
+        "block": 11745,
+        "line": 893289,
+        "access": "STD killed $r3, %stack.674, 0, debug-location !20980",
+        "register_definition": "$r3 = LDD %stack.595, 0"
+      }
+    },
+    {
+      "slot": 675,
+      "live_blocks": 33546,
+      "stores": 8548,
+      "reads": 4674,
+      "first": {
+        "block": 11746,
+        "line": 893303,
+        "access": "STD killed $r3, %stack.675, 0, debug-location !20980",
+        "register_definition": "$r3 = LDD %stack.588, 0"
+      }
+    },
+    {
+      "slot": 676,
+      "live_blocks": 31271,
+      "stores": 9251,
+      "reads": 4550,
+      "first": {
+        "block": 11763,
+        "line": 893693,
+        "access": "STD killed $r3, %stack.676, 0, debug-location !20980",
+        "register_definition": "$r3 = LDD %stack.616, 0"
+      }
+    },
+    {
+      "slot": 677,
+      "live_blocks": 26489,
+      "stores": 9930,
+      "reads": 4347,
+      "first": {
+        "block": 11762,
+        "line": 893653,
+        "access": "STD killed $r3, %stack.677, 0, debug-location !20980",
+        "register_definition": "$r3 = LDD %stack.615, 0"
+      }
+    },
+    {
+      "slot": 678,
+      "live_blocks": 23942,
+      "stores": 9652,
+      "reads": 3844,
+      "first": {
+        "block": 35906,
+        "line": 1127956,
+        "access": "STD $r1, %stack.678, 0",
+        "register_definition": "$r1 = OR_rr killed $r1, killed $r2, debug-location !24673"
+      }
+    },
+    {
+      "slot": 806,
+      "live_blocks": 26650,
+      "stores": 9594,
+      "reads": 3775,
+      "first": {
+        "block": 35787,
+        "line": 1123909,
+        "access": "STD killed $r1, %stack.806, 0, debug-location !24673",
+        "register_definition": "$w1 = MOV_ri_32 9, implicit-def $r1"
+      }
+    },
+    {
+      "slot": 865,
+      "live_blocks": 25979,
+      "stores": 9600,
+      "reads": 3778,
+      "first": {
+        "block": 35816,
+        "line": 1124571,
+        "access": "STD killed $r1, %stack.865, 0, debug-location !24673",
+        "register_definition": "$r1 = LDD %stack.608, 0"
+      }
+    },
+    {
+      "slot": 927,
+      "live_blocks": 23024,
+      "stores": 9314,
+      "reads": 3654,
+      "first": {
+        "block": 35795,
+        "line": 1123997,
+        "access": "STD $r1, %stack.927, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 986,
+      "live_blocks": 20897,
+      "stores": 7970,
+      "reads": 3314,
+      "first": {
+        "block": 35802,
+        "line": 1124157,
+        "access": "STD killed $r1, %stack.986, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 1043,
+      "live_blocks": 19074,
+      "stores": 7416,
+      "reads": 2940,
+      "first": {
+        "block": 35800,
+        "line": 1124100,
+        "access": "STD killed $r1, %stack.1043, 0, debug-location !24673",
+        "register_definition": "$r1 = LDD %stack.596, 0"
+      }
+    },
+    {
+      "slot": 1096,
+      "live_blocks": 17583,
+      "stores": 6699,
+      "reads": 2531,
+      "first": {
+        "block": 35813,
+        "line": 1124444,
+        "access": "STD killed $r1, %stack.1096, 0, debug-location !24673",
+        "register_definition": "$r1 = LDD %stack.611, 0"
+      }
+    },
+    {
+      "slot": 1148,
+      "live_blocks": 17406,
+      "stores": 5974,
+      "reads": 2083,
+      "first": {
+        "block": 35810,
+        "line": 1124356,
+        "access": "STD killed $r1, %stack.1148, 0, debug-location !24673",
+        "register_definition": "$r1 = LDD %stack.609, 0"
+      }
+    },
+    {
+      "slot": 1200,
+      "live_blocks": 15532,
+      "stores": 5350,
+      "reads": 1637,
+      "first": {
+        "block": 35801,
+        "line": 1124118,
+        "access": "STD $r1, %stack.1200, 0",
+        "register_definition": "$r1 = LDD %stack.597, 0"
+      }
+    },
+    {
+      "slot": 1251,
+      "live_blocks": 11479,
+      "stores": 5238,
+      "reads": 1344,
+      "first": {
+        "block": 35822,
+        "line": 1124733,
+        "access": "STD killed $r2, %stack.1251, 0",
+        "register_definition": null
+      }
+    },
+    {
+      "slot": 1301,
+      "live_blocks": 11174,
+      "stores": 5225,
+      "reads": 1385,
+      "first": {
+        "block": 35797,
+        "line": 1124041,
+        "access": "STD killed $r1, %stack.1301, 0, debug-location !24673",
+        "register_definition": "$r1 = LDD %stack.595, 0"
+      }
+    },
+    {
+      "slot": 1351,
+      "live_blocks": 9529,
+      "stores": 4939,
+      "reads": 1288,
+      "first": {
+        "block": 35798,
+        "line": 1124056,
+        "access": "STD killed $r2, %stack.1351, 0",
+        "register_definition": "$r2 = LDD %stack.588, 0"
+      }
+    },
+    {
+      "slot": 1401,
+      "live_blocks": 10109,
+      "stores": 4493,
+      "reads": 951,
+      "first": {
+        "block": 35815,
+        "line": 1124514,
+        "access": "STD killed $r2, %stack.1401, 0",
+        "register_definition": "$r2 = LDD %stack.616, 0"
+      }
+    },
+    {
+      "slot": 1451,
+      "live_blocks": 8462,
+      "stores": 4075,
+      "reads": 938,
+      "first": {
+        "block": 35814,
+        "line": 1124478,
+        "access": "STD killed $r1, %stack.1451, 0, debug-location !24673",
+        "register_definition": "$r1 = LDD %stack.615, 0"
+      }
+    },
+    {
+      "slot": 2046,
+      "live_blocks": 20413,
+      "stores": 173,
+      "reads": 55,
+      "first": {
+        "block": 40571,
+        "line": 1228578,
+        "access": "STD killed $r1, %stack.2046, 0, debug-location !24737",
+        "register_definition": "$r1 = LDD %stack.636, 0"
+      }
+    }
+  ]
+}
