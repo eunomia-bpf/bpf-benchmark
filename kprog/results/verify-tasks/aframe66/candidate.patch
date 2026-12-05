@@ -1,0 +1,38 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index 1b1a16ca58..88d628952d 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -82,11 +82,16 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
+             __a64_copy_dtag == ARM64_SIM_TAG_MAP_VALUE; \
+         (HANDLED) = 0; \
+         ARM64_SIM_L_COPY_READONLY8_INTO(HANDLED, RESULT, __a64_copy_limit, SOURCE, DEST); \
++        if (HANDLED) { \
++            (RESULT) = ((RESULT) & 255ULL) ? \
++                (__a64_copy_limit << 8) | ((RESULT) & 255ULL) : \
++                ((RESULT) & (4095ULL << 8)); \
++        } \
+         if (!(HANDLED) && __a64_copy_contract) { \
+             void *__a64_copy_dest; __u64 __a64_copy_source; \
+             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
+             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
+-            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR, 0); \
++            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR, 1); \
+             (HANDLED) = 1; \
+         } \
+     } while (0)
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 561fcd6015..fd36320173 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2439,10 +2439,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                               '        __u64 __a64_copy_result;',
+                               f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',
+                               '        if (__a64_copy_handled) {',
+-                              # The W-defined bound fits beside the byte in one scalar.
+-                              '            __a64_copy_result = (__a64_copy_result & 255ULL) ?',
+-                              f'                (ARM64_SIM_L_READ_REG({isa.reg_const(bound)}) << 8) | (__a64_copy_result & 255ULL) :',
+-                              '                (__a64_copy_result & (4095ULL << 8));',
++                              # The copy result already retains its completed count and byte.
+                               f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_copy_result >> 8, ARM64_WIDTH_64);',
+                               '            if (__a64_copy_result) {',
+                               f'                ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(next_reg)}, __a64_copy_result >> 8, ARM64_WIDTH_64);',
