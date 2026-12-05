@@ -1,0 +1,36 @@
+{
+  "source_commit": "28fc145d6226279718f1137a1c5d58e729726a68",
+  "request": "post-13aOPX",
+  "status": "refused",
+  "first_refusal_instruction": 43028,
+  "processed": 16777217,
+  "reason": "BPF program is too large. Processed 16777217 insn",
+  "mapping": [
+    {
+      "B": 43027,
+      "file": "/var/tmp/kprog-tmp/xtetlimit34-reuse/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-1caf0b0ca3c51ec8dda4eb89b5dc40aace5edd8c6f8a0303f57a5e9d70118010-20ds9gkg/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x25b7, 0x25e3, x86_l_25e3);",
+      "line": 7791,
+      "P": "0x25b7"
+    },
+    {
+      "B": 43028,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit34/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "    return kprog_x86_mem_load((const void *)((unsigned long)base +",
+      "line": 82,
+      "P": null
+    },
+    {
+      "B": 43029,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit34/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "    return kprog_x86_mem_load((const void *)((unsigned long)base +",
+      "line": 82,
+      "P": null
+    }
+  ],
+  "refusal_window": [
+    "43027: (16) if w3 == 0x0 goto pc+729          ; R3=scalar(id=2117253,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "43028: (79) r2 = *(u64 *)(r10 -352)",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 89 total_states 730821 peak_states 5579 mark_read 0"
+  ]
+}
