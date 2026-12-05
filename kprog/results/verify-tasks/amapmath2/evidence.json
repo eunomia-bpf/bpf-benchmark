@@ -1,0 +1,662 @@
+{
+  "task": "amapmath2",
+  "analysis_base": "3ed74dbe702b904331114d78861b4b11e8a9fca8",
+  "retained_source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+  "counts": {
+    "tetragon": {
+      "accepted_before": 0,
+      "refused_before": 15,
+      "accepted_after": 0,
+      "refused_after": 15
+    }
+  },
+  "new_generations": 0,
+  "new_loads": 0,
+  "index_lookups": 15,
+  "groups": {
+    "post-5sOQk2": {
+      "entry": "generic_kprobe_process_filter",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "initializer": "0x3e0",
+      "size_load": "0x4ec",
+      "size_field": "[x29, #0x550]",
+      "absolute_map_value_offset": 25616,
+      "initializer_dominates_size_load_in_direct_CFG": true,
+      "CFG_call_model": "Calls fall through; external effects are listed separately.",
+      "direct_memory_writes_between_initializer_and_load": [
+        "     3f8: f9002bfb     \tstr\tx27, [sp, #0x50]",
+        "     434: f9002ff8     \tstr\tx24, [sp, #0x58]",
+        "     448: f9002bff     \tstr\txzr, [sp, #0x50]",
+        "     488: f9002fff     \tstr\txzr, [sp, #0x58]"
+      ],
+      "calls_between_initializer_and_load": [
+        {
+          "pc": "0x3e4",
+          "callee": "bpf_get_current_task",
+          "argument_instructions": [
+            "     3d8: 52820008     \tmov\tw8, #0x1000             // =4096",
+            "     3dc: aa0003f7     \tmov\tx23, x0",
+            "     3e0: b90553a8     \tstr\tw8, [x29, #0x550]"
+          ]
+        },
+        {
+          "pc": "0x414",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     408: 14000014     \tb\t0x458 <generic_kprobe_process_filter+0x458>",
+            "     40c: 910143e0     \tadd\tx0, sp, #0x50",
+            "     410: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x464",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     458: 910163e0     \tadd\tx0, sp, #0x58",
+            "     45c: 52800101     \tmov\tw1, #0x8                // =8",
+            "     460: aa1503e2     \tmov\tx2, x21"
+          ]
+        },
+        {
+          "pc": "0x49c",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     490: 54ffff24     \tb.mi\t0x474 <generic_kprobe_process_filter+0x474>",
+            "     494: 910183e0     \tadd\tx0, sp, #0x60",
+            "     498: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x4cc",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     4c0: 1400001b     \tb\t0x52c <generic_kprobe_process_filter+0x52c>",
+            "     4c4: 910183e0     \tadd\tx0, sp, #0x60",
+            "     4c8: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        }
+      ],
+      "native_regions": {
+        "initializer": [
+          "     3d8: 52820008     \tmov\tw8, #0x1000             // =4096",
+          "     3dc: aa0003f7     \tmov\tx23, x0",
+          "     3e0: b90553a8     \tstr\tw8, [x29, #0x550]"
+        ],
+        "read_and_error": [
+          "     4ec: b94553a8     \tldr\tw8, [x29, #0x550]",
+          "     4f0: 51002918     \tsub\tw24, w8, #0xa",
+          "     4f4: 7100251f     \tcmp\tw8, #0x9",
+          "     4f8: b90553b8     \tstr\tw24, [x29, #0x550]",
+          "     4fc: 540000ac     \tb.gt\t0x510 <generic_kprobe_process_filter+0x510>",
+          "     500: 12800468     \tmov\tw8, #-0x24              // =-36",
+          "     504: aa1903f7     \tmov\tx23, x25",
+          "     508: b90557a8     \tstr\tw8, [x29, #0x554]",
+          "     50c: 1400013b     \tb\t0x9f8 <generic_kprobe_process_filter+0x9f8>"
+        ],
+        "selection": [
+          "     9f8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+          "     9fc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+          "     a00: 1a893315     \tcsel\tw21, w24, w9, lo",
+          "     a04: 1a8833f3     \tcsel\tw19, wzr, w8, lo",
+          "     a08: 7103ff1f     \tcmp\tw24, #0xff",
+          "     a0c: 52801fe8     \tmov\tw8, #0xff               // =255",
+          "     a10: 1a883302     \tcsel\tw2, w24, w8, lo",
+          "     a14: b90553a2     \tstr\tw2, [x29, #0x550]"
+        ],
+        "consumer": [
+          "     af8: ab1302e2     \tadds\tx2, x23, x19",
+          "     afc: 8b080280     \tadd\tx0, x20, x8",
+          "     b00: 540000c5     \tb.pl\t0xb18 <generic_kprobe_process_filter+0xb18>",
+          "     b04: b6f80122     \ttbz\tx2, #0x3f, 0xb28 <generic_kprobe_process_filter+0xb28>",
+          "     b08: 7100231f     \tcmp\tw24, #0x8",
+          "     b0c: 540005a2     \tb.hs\t0xbc0 <generic_kprobe_process_filter+0xbc0>",
+          "     b10: 2a1f03e8     \tmov\tw8, wzr",
+          "     b14: 14000032     \tb\t0xbdc <generic_kprobe_process_filter+0xbdc>",
+          "     b18: 2a1503e1     \tmov\tw1, w21",
+          "     b1c: 94000000     \tbl\t0xb1c <generic_kprobe_process_filter+0xb1c>",
+          "     b20: b50000c0     \tcbnz\tx0, 0xb38 <generic_kprobe_process_filter+0xb38>",
+          "     b24: 14000033     \tb\t0xbf0 <generic_kprobe_process_filter+0xbf0>"
+        ]
+      },
+      "retained_checker_excerpts": {
+        "known_store": [
+          "1171: (7b) *(u64 *)(r10 -264) = r2    ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R10=fp0 fp-264=map_value(map=process_call_he,ks=4,vs=25632,off=25616)",
+          "1172: (63) *(u32 *)(r2 +0) = r1       ; R1=4096 R2=map_value(map=process_call_he,ks=4,vs=25632,off=25616)"
+        ],
+        "unknown_reload": [
+          "1433: (b7) r9 = 0                     ; R9=0",
+          "1434: (15) if r1 == 0x0 goto pc+3     ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24256)",
+          "1435: (61) r9 = *(u32 *)(r5 +1360)    ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=24256) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "1436: (67) r9 <<= 32                  ; R9=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))",
+          "1437: (77) r9 >>= 32                  ; R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ],
+        "small_size_error": [
+          "1455: (79) r4 = *(u64 *)(r10 -264)    ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R10=fp0 fp-264=map_value(map=process_call_he,ks=4,vs=25632,off=25616)",
+          "1456: (63) *(u32 *)(r4 +0) = r9       ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R9=0xffffffff",
+          "1457: (ac) w1 ^= w2                   ; R1=0 R2=0",
+          "1458: (5c) w3 &= w1                   ; R1=0 R3=0",
+          "1459: (15) if r3 == 0x0 goto pc+1     ; R3=0",
+          "1461: (bf) r1 = r5                    ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24256) R5=map_value(map=process_call_he,ks=4,vs=25632,off=24256)",
+          "1462: (07) r1 += 1364                 ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=25620)",
+          "1463: (18) r2 = 0xffffffdc            ; R2=0xffffffdc",
+          "1465: (63) *(u32 *)(r1 +0) = r2       ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=25620) R2=0xffffffdc",
+          "1466: (b4) w0 = 6                     ; R0=6",
+          "1467: (79) r6 = *(u64 *)(r10 -280)    ; R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R10=fp0 fp-280=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+          "1468: (79) r5 = *(u64 *)(r10 -264)    ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R10=fp0 fp-264=map_value(map=process_call_he,ks=4,vs=25632,off=25616)",
+          "1469: (05) goto pc+3078",
+          "4548: (bf) r2 = r9                    ; R2=0xffffffff R9=0xffffffff",
+          "4549: (a5) if r9 < 0xff goto pc+1     ; R9=0xffffffff",
+          "4550: (b7) r2 = 255                   ; R2=255",
+          "4551: (63) *(u32 *)(r5 +0) = r2       ; R2=255 R5=map_value(map=process_call_he,ks=4,vs=25632,off=25616)",
+          "4552: (b7) r3 = 0                     ; R3=0",
+          "4553: (a5) if r9 < 0x7f goto pc+2     ; R9=0xffffffff",
+          "4554: (bc) w3 = w9                    ; R3=0xffffffff R9=0xffffffff",
+          "4555: (04) w3 += -127                 ; R3=0xffffff80"
+        ],
+        "refusal": [
+          "5136: (54) w1 &= 255                  ; R1=6",
+          "5137: (56) if w1 != 0x4 goto pc+6     ; R1=6",
+          "5144: (79) r7 = *(u64 *)(r10 -360)    ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-360=map_value(map=process_call_he,ks=4,vs=25632)",
+          "5145: (79) r2 = *(u64 *)(r10 -280)    ; R2=0xffffff80 R10=fp0 fp-280=0xffffff80",
+          "5146: (56) if w1 != 0xa goto pc+3     ; R1=6",
+          "5150: (0f) r6 += r2",
+          "math between map_value pointer and 4294967168 is not allowed",
+          "verification time 3354 usec",
+          "stack depth 376",
+          "processed 2985 insns (limit 16777216) max_states_per_insn 4 total_states 148 peak_states 148 mark_read 0"
+        ]
+      },
+      "cause": "The native size read follows a dominating store of 4096. The B map-value reload is an unrestricted u32 in the checker. Size 9 follows the existing size-error path and reaches the refused arithmetic in the retained checker trace.",
+      "reachability_limit": "CFG dominance and distinct explicit stack writes do not establish map ownership across helpers, concurrency or reentry. No runtime witness of P reading 9 has been established.",
+      "consumer_limit": "The computed address reaches a sign-tested split into a direct-copy path and bpf_probe_read_user; it is not exclusively a helper argument."
+    },
+    "post-Z9ztjU": {
+      "entry": "execve_send",
+      "P_sha256": "c7d91bff3a586253a9327b46b72269ae552a811967dee1088f58a4f2f8b8c1cf",
+      "initializer": "0xb0",
+      "size_load": "0x1bc",
+      "size_field": "[x20, #0x1840]",
+      "absolute_map_value_offset": 6208,
+      "initializer_dominates_size_load_in_direct_CFG": true,
+      "CFG_call_model": "Calls fall through; external effects are listed separately.",
+      "direct_memory_writes_between_initializer_and_load": [
+        "      c8: f9000bfc     \tstr\tx28, [sp, #0x10]",
+        "     104: f9000ff8     \tstr\tx24, [sp, #0x18]",
+        "     118: f9000bff     \tstr\txzr, [sp, #0x10]",
+        "     158: f9000fff     \tstr\txzr, [sp, #0x18]"
+      ],
+      "calls_between_initializer_and_load": [
+        {
+          "pc": "0xb4",
+          "callee": "bpf_get_current_task",
+          "argument_instructions": [
+            "      a8: 52820008     \tmov\tw8, #0x1000             // =4096",
+            "      ac: aa0003f7     \tmov\tx23, x0",
+            "      b0: b9184288     \tstr\tw8, [x20, #0x1840]"
+          ]
+        },
+        {
+          "pc": "0xe4",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "      d8: 14000014     \tb\t0x128 <execve_send+0x128>",
+            "      dc: 910043e0     \tadd\tx0, sp, #0x10",
+            "      e0: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x134",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     128: 910063e0     \tadd\tx0, sp, #0x18",
+            "     12c: 52800101     \tmov\tw1, #0x8                // =8",
+            "     130: aa1603e2     \tmov\tx2, x22"
+          ]
+        },
+        {
+          "pc": "0x16c",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     160: 54ffff24     \tb.mi\t0x144 <execve_send+0x144>",
+            "     164: 910083e0     \tadd\tx0, sp, #0x20",
+            "     168: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        },
+        {
+          "pc": "0x19c",
+          "callee": "bpf_probe_read_user",
+          "argument_instructions": [
+            "     190: 1400001b     \tb\t0x1fc <execve_send+0x1fc>",
+            "     194: 910083e0     \tadd\tx0, sp, #0x20",
+            "     198: 52800101     \tmov\tw1, #0x8                // =8"
+          ]
+        }
+      ],
+      "native_regions": {
+        "initializer": [
+          "      a8: 52820008     \tmov\tw8, #0x1000             // =4096",
+          "      ac: aa0003f7     \tmov\tx23, x0",
+          "      b0: b9184288     \tstr\tw8, [x20, #0x1840]"
+        ],
+        "read_and_error": [
+          "     1bc: b9584288     \tldr\tw8, [x20, #0x1840]",
+          "     1c0: 51002918     \tsub\tw24, w8, #0xa",
+          "     1c4: 7100251f     \tcmp\tw8, #0x9",
+          "     1c8: b9184298     \tstr\tw24, [x20, #0x1840]",
+          "     1cc: 540000ac     \tb.gt\t0x1e0 <execve_send+0x1e0>",
+          "     1d0: 12800468     \tmov\tw8, #-0x24              // =-36",
+          "     1d4: aa1903f7     \tmov\tx23, x25",
+          "     1d8: b9184688     \tstr\tw8, [x20, #0x1844]",
+          "     1dc: 1400013b     \tb\t0x6c8 <execve_send+0x6c8>"
+        ],
+        "selection": [
+          "     6c8: 7101ff08     \tsubs\tw8, w24, #0x7f",
+          "     6cc: 52800fe9     \tmov\tw9, #0x7f               // =127",
+          "     6d0: 1a893316     \tcsel\tw22, w24, w9, lo",
+          "     6d4: 1a8833f9     \tcsel\tw25, wzr, w8, lo",
+          "     6d8: 7103ff1f     \tcmp\tw24, #0xff",
+          "     6dc: 52801fe8     \tmov\tw8, #0xff               // =255",
+          "     6e0: 1a883302     \tcsel\tw2, w24, w8, lo",
+          "     6e4: b9184282     \tstr\tw2, [x20, #0x1840]"
+        ],
+        "consumer": [
+          "     7c8: ab1902e2     \tadds\tx2, x23, x25",
+          "     7cc: 8b080280     \tadd\tx0, x20, x8",
+          "     7d0: 540000c5     \tb.pl\t0x7e8 <execve_send+0x7e8>",
+          "     7d4: b6f80122     \ttbz\tx2, #0x3f, 0x7f8 <execve_send+0x7f8>",
+          "     7d8: 7100231f     \tcmp\tw24, #0x8",
+          "     7dc: 540005a2     \tb.hs\t0x890 <execve_send+0x890>",
+          "     7e0: 2a1f03e8     \tmov\tw8, wzr",
+          "     7e4: 14000032     \tb\t0x8ac <execve_send+0x8ac>",
+          "     7e8: 2a1603e1     \tmov\tw1, w22",
+          "     7ec: 94000000     \tbl\t0x7ec <execve_send+0x7ec>",
+          "     7f0: b50000c0     \tcbnz\tx0, 0x808 <execve_send+0x808>",
+          "     7f4: 14000033     \tb\t0x8c0 <execve_send+0x8c0>"
+        ]
+      },
+      "retained_checker_excerpts": {
+        "known_store": [
+          "173: (b7) r1 = 4096                   ; R1=4096",
+          "174: (63) *(u32 *)(r7 +0) = r1        ; R1=4096 R7=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6208)"
+        ],
+        "unknown_reload": [
+          "439: (b7) r9 = 0                      ; R9=0",
+          "440: (15) if r1 == 0x0 goto pc+3      ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224)",
+          "441: (61) r9 = *(u32 *)(r7 +6208)     ; R7=map_value(map=execve_msg_heap,ks=4,vs=6224) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "442: (67) r9 <<= 32                   ; R9=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))",
+          "443: (77) r9 >>= 32                   ; R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ],
+        "small_size_error": [
+          "460: (b4) w1 = 0                      ; R1=0",
+          "461: (04) w9 += -10                   ; R9=0xffffffff",
+          "462: (63) *(u32 *)(r5 +0) = r9        ; R5=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6208) R9=0xffffffff",
+          "463: (ac) w1 ^= w2                    ; R1=0 R2=0",
+          "464: (5c) w3 &= w1                    ; R1=0 R3=0",
+          "465: (15) if r3 == 0x0 goto pc+1      ; R3=0",
+          "467: (79) r1 = *(u64 *)(r10 -216)     ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R10=fp0 fp-216=map_value(map=execve_msg_heap,ks=4,vs=6224)",
+          "468: (07) r1 += 6212                  ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6212)",
+          "469: (18) r2 = 0xffffffdc             ; R2=0xffffffdc",
+          "471: (63) *(u32 *)(r1 +0) = r2        ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6212) R2=0xffffffdc",
+          "472: (b4) w7 = 6                      ; R7=6",
+          "473: (79) r6 = *(u64 *)(r10 -272)     ; R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R10=fp0 fp-272=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)",
+          "474: (05) goto pc+2492",
+          "2967: (bf) r2 = r9                    ; R2=0xffffffff R9=0xffffffff",
+          "2968: (a5) if r9 < 0xff goto pc+1     ; R9=0xffffffff",
+          "2969: (b7) r2 = 255                   ; R2=255",
+          "2970: (63) *(u32 *)(r5 +0) = r2       ; R2=255 R5=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6208)",
+          "2971: (b7) r4 = 0                     ; R4=0",
+          "2972: (a5) if r9 < 0x7f goto pc+2     ; R9=0xffffffff",
+          "2973: (bc) w4 = w9                    ; R4=0xffffffff R9=0xffffffff",
+          "2974: (04) w4 += -127                 ; R4=0xffffff80"
+        ],
+        "refusal": [
+          "3566: (54) w7 &= 255                  ; R7=6",
+          "3567: (56) if w7 != 0x4 goto pc+5     ; R7=6",
+          "3573: (79) r8 = *(u64 *)(r10 -216)    ; R8=map_value(map=execve_msg_heap,ks=4,vs=6224) R10=fp0 fp-216=map_value(map=execve_msg_heap,ks=4,vs=6224)",
+          "3574: (56) if w7 != 0xa goto pc+3     ; R7=6",
+          "3578: (79) r1 = *(u64 *)(r10 -272)    ; R1=0xffffff80 R10=fp0 fp-272=0xffffff80",
+          "3579: (0f) r6 += r1",
+          "math between map_value pointer and 4294967168 is not allowed",
+          "verification time 2012 usec",
+          "stack depth 320",
+          "processed 2146 insns (limit 16777216) max_states_per_insn 4 total_states 76 peak_states 76 mark_read 0"
+        ]
+      },
+      "cause": "The native size read follows a dominating store of 4096. The B map-value reload is an unrestricted u32 in the checker. Size 9 follows the existing size-error path and reaches the refused arithmetic in the retained checker trace.",
+      "reachability_limit": "CFG dominance and distinct explicit stack writes do not establish map ownership across helpers, concurrency or reentry. No runtime witness of P reading 9 has been established.",
+      "consumer_limit": "The computed address reaches a sign-tested split into a direct-copy path and bpf_probe_read_user; it is not exclusively a helper argument."
+    }
+  },
+  "programs": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "post": "post-5sOQk2",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.bpf.o",
+      "B_sha256": "9618633c223b90e64d324889c8045424d848564233aff05f05467a0c33ee2c2b",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA",
+      "post": "post-BvRFVA",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA/trusted_arm64.bpf.o",
+      "B_sha256": "faf0736848f1aaa16be82491dea29d2f56ec1fa41118080cd5cf54eb443fa94b",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-BvRFVA.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-HijY2g",
+      "post": "post-HijY2g",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-HijY2g/trusted_arm64.bpf.o",
+      "B_sha256": "733eb45cbfb9051337e333e262d455be11a942dac0db5fec33c401ece2242357",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-HijY2g/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-HijY2g.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM",
+      "post": "post-PsCMSM",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM/trusted_arm64.bpf.o",
+      "B_sha256": "4a18c66a9654e7627bdbbfaac62454ed8269cc963a5b17320663fca844640315",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-PsCMSM.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-TofgWw",
+      "post": "post-TofgWw",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-TofgWw/trusted_arm64.bpf.o",
+      "B_sha256": "317638b0b51977937193cf40f5bbfe1844b5cea61bbb4bde89ab60eeee59ed5c",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-TofgWw/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-TofgWw.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0",
+      "post": "post-VtbHX0",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0/trusted_arm64.bpf.o",
+      "B_sha256": "64336ea4f0edc96c44b2e5b37fb76a102405cc6878429d037f5ea94f9687acf7",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-VtbHX0.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+      "post": "post-Z9ztjU",
+      "app": "tetragon",
+      "entry": "execve_send",
+      "group": "post-Z9ztjU",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/trusted_arm64.bpf.o",
+      "B_sha256": "68d708a7c6248abecc4651104befe84189c7531bf1b637ec4b7a06047392e71b",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/trusted_arm64.proof.o",
+      "P_sha256": "c7d91bff3a586253a9327b46b72269ae552a811967dee1088f58a4f2f8b8c1cf",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.json",
+      "indexed_verdict_key": "4c5bcc0a23e63e107b909d0bd109775a4877807f55dd0ae23491a3d1a165f86d",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-001/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.log.gz",
+      "B_instruction": "3579: (0f) r6 += r1",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta",
+      "post": "post-fYJ9Ta",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/trusted_arm64.bpf.o",
+      "B_sha256": "13c799b621153e9aabd87c521dfa08c7e1a8ea5916c4554fc80943f7579edf84",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-faIN0u",
+      "post": "post-faIN0u",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/trusted_arm64.bpf.o",
+      "B_sha256": "9ec97b8fcc87b849755f7039cb31a1a0fd021b2ec33f058f6987dbc589a97243",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V",
+      "post": "post-jY0w1V",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/trusted_arm64.bpf.o",
+      "B_sha256": "b9e7c76efe2d03834481aa8f01139f3bb2f106a68b9c13b5d905cf1d1d977107",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR",
+      "post": "post-lLjUcR",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/trusted_arm64.bpf.o",
+      "B_sha256": "67f1f07bd9313f11da353ca8f9e89d606c5b7210af04ca181031f64463088f8a",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK",
+      "post": "post-lTvuuK",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/trusted_arm64.bpf.o",
+      "B_sha256": "b84b331db6faeacc8a96426679366a92be33dadf1e2880d4e7e8d465dd1395ea",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g",
+      "post": "post-pjaR8g",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/trusted_arm64.bpf.o",
+      "B_sha256": "d43f1fa12193d9e16a95e565ff27d4afae250234f21c762802610d4e2a2a75a4",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm",
+      "post": "post-rQWpZm",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/trusted_arm64.bpf.o",
+      "B_sha256": "e3c858dfb0b3de1e8d107f34b1f4e2a75c49d07f56ea2f5a48876ab98fbf08ef",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b",
+      "post": "post-xDQ20b",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "group": "post-5sOQk2",
+      "status_before": "refused",
+      "status_after": "refused",
+      "source_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "verify_commit": "fa5d6077f7c8a8ee18d2d5df72b801273a660fb8",
+      "B": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/trusted_arm64.bpf.o",
+      "B_sha256": "13019f50930e64e8817d879a05d41245619c01bc98d919122852706a1cbefd9d",
+      "P": "/workspaces/kprog-raw/amapmath1/gen/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/trusted_arm64.proof.o",
+      "P_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+      "context": "/workspaces/kprog-raw/amapmath1/contexts/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b.json",
+      "indexed_verdict_key": "b56445b6b3c3f3ce20cf431cd8894baea97f96168607681541621c2ac4942494",
+      "retained_log": "/workspaces/kprog-raw/amapmath1/results/amapmath1-000/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "B_instruction": "5150: (0f) r6 += r2",
+      "checker_refusal": "math between map_value pointer and 4294967168 is not allowed",
+      "new_generation": false,
+      "new_load": false
+    }
+  ]
+}
