@@ -1,0 +1,12 @@
+B at 689be619ecd9dc2a211f794fc551c7371498ccc3: fourteen requests, one bytecode/context identity, one original load; zero reloads in xtetfilter20.
+Backward branch B66016 -> B59864 occurs 390 times. Last iterator depth is 6857.
+66274: (b7) r2 = 4                    ; R2=4
+66275: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm
+66276: (79) r8 = *(u64 *)(r10 -8)     ; R8=scalar() R10=fp0 fp-8=mmmmmmmm
+66277: (bc) w8 = w8                   ; R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+66278: (56) if w6 != 0x4 goto pc+4    ; R6=6
+BPF program is too large. Processed 16777217 insn
+verification time 59246120 usec
+stack depth 512
+processed 16777217 insns (limit 16777216) max_states_per_insn 65 total_states 1234951 peak_states 28578 mark_read 0
+
