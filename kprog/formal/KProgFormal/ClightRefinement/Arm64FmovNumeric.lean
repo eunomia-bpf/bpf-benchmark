@@ -46,7 +46,12 @@ private theorem choose_source : choose = .Sswitch (.Etempvar Arm64Program.___kpr
 private theorem chosen_source : CC.seqOfLabeledStatement (CC.selectSwitch 0 labels) = selected := rfl
 private def srcSet : CC.Stmt := .Sset Arm64Program.___kprog_a64_fmov_result
   (.Etempvar Arm64Program.___kprog_a64_fmov_src CC.tulong)
-private theorem case_source : Arm64Program.s_kprog_arm64_program_execute_3611 = .Ssequence srcSet .Sbreak := rfl
+private def selectedCase : CC.Stmt := by
+  run_tac do
+    let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.Elab.Term.elabTerm (← `(selected)) none))
+    unless actual.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "actual FMOV selected sequence changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_fmov_selected_case actual.getAppArgs[0]!
+private theorem case_source : selectedCase = .Ssequence srcSet .Sbreak := rfl
 
 private theorem choose_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (k : CC.Cont) (dir : le.get Arm64Program.___kprog_a64_fmov_dir = some (.Vlong 0)) :
@@ -119,7 +124,8 @@ theorem execute (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
         Lean.Elab.Tactic.evalTactic (← `(tactic| rw [CC.PTree.gso _ _ _ _ (by decide +kernel)]; exact src))
         continue
       if state.isAppOfArity ``CC.State.State 6 then
-        if state.getAppArgs[1]!.isConstOf ``Arm64Program.s_kprog_arm64_program_execute_3611 then
+        if ← Lean.Meta.isDefEq state.getAppArgs[1]! (Lean.mkConst ``selectedCase) then
+          Lean.Elab.Tactic.evalTactic (← `(tactic| change InternalRun _ _ (.State _ selectedCase _ _ _ _) _))
           Lean.Elab.Tactic.evalTactic (← `(tactic| rw [case_source]))
         else if let .const name _ := state.getAppArgs[1]! then
           if let .defnInfo _ ← Lean.getConstInfo name then
