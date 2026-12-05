@@ -20,7 +20,9 @@ theorem outside (complete : X86ProducerPushComplete.Result cache)
     exact (ready.sources 1).owned
   have separate : (ready.sources 1).block ≠ ready.gprs.block :=
     Ne.symm (X86ProducerGprStage.local_separate before ready.gprs (ready.sources 1) (by decide +kernel))
-  exact (complete.old_frame.load _ _ _ old).trans
+  exact ((complete.old_frame.load _ _ _ old).trans
+      ((CC.Mem.load_store_other complete.tag_stored _ _ _ (.inl (ready.separated.2.1 5).1)).trans
+        (CC.Mem.load_store_other complete.pointer_stored _ _ _ (.inl (ready.separated.2.1 5).2)))).trans
     ((cache.disjoint _ _ _ (.inr disjoint)).trans ((metadata.cache _ _).trans
       ((rsp.outside _ _ _ separate).trans ((X86ProducerPushBody.entry_frame ready.after).2.load _ _ _ old))))
 
