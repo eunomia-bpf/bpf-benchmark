@@ -271,7 +271,7 @@ theorem original {initial before pointerWritten markWritten markAfter constantWr
     (second : Arm64MovImmediate.OrdinaryCall.Result (first.storage bound) 2 (16#64)
       addresses origins next nextK constantWritten constantAfter) (k : CC.Cont) :
     ∃ current : Arm64ProducerRegisterStorage.Storage initial (Arm64MemsetSource.allocation constantAfter).2 entry,
-      InternalRun world 276 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
+      InternalRun world 278 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
         (.State handler afterTag
           (continuation (Arm64MemsetLoop.writeCont (.Kseq Arm64MemsetLoop.effects (Arm64MemsetSource.continuation k))))
           (Arm64MemsetSource.allocation constantAfter).1
