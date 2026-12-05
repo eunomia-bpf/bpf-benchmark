@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-04T19:39:21.492067+00:00",
+  "snapshot": "2026-12-05T05:17:36.422757+00:00",
   "source_commit": "097e76006ed21e10c3b76f78ca92cbb52e37eb9d",
   "verify_commit": "097e76006ed21e10c3b76f78ca92cbb52e37eb9d",
   "prior_accepted": 286,
@@ -10,25 +10,23 @@
   "cohort": 79,
   "selected_generation": 73,
   "unique_inputs": 45,
-  "generation_records": 72,
-  "completed_representatives": 44,
+  "generation_records": 73,
+  "completed_representatives": 45,
   "decisions": {
-    "refused": 68,
-    "accepted": 10,
-    "pending-generation": 1
+    "refused": 69,
+    "accepted": 10
   },
   "modes": {
     "retained-index": 35,
-    "first-load": 37,
-    "retained-landed-acceptance": 6,
-    "pending": 1
+    "first-load": 38,
+    "retained-landed-acceptance": 6
   },
-  "pending": 1,
-  "first_load_attempts": 37,
-  "generation_done": false,
+  "pending": 0,
+  "first_load_attempts": 38,
+  "generation_done": true,
   "controller_done": false,
-  "expected_finish": "2026-12-04T19:41:48.241309+00:00",
-  "estimate_basis": "mean completed representative generation seconds",
+  "expected_finish": null,
+  "estimate_basis": "Completed; no generation or load remains.",
   "counts": [
     {
       "app": "bcc",
@@ -102,11 +100,17 @@
       "landed_retained_gains": 5,
       "refresh_gains": 3,
       "accepted": 131,
-      "refused": 33,
+      "refused": 34,
       "generation-error": 0,
-      "pending-generation": 1,
+      "pending-generation": 0,
       "pending-load": 0,
       "load-unresolved": 0
     }
-  ]
+  ],
+  "closure_task": "xcensus24",
+  "closure_basis": "All 79 request verdicts reconciled with retained generation and indexed load records.",
+  "prior_controller_end_recorded": false,
+  "new_generations_this_session": 0,
+  "new_loads_this_session": 0,
+  "closure_done": true
 }
