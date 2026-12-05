@@ -16,7 +16,9 @@ theorem written (complete : X86ProducerPushComplete.Result cache) (lane : Fin 8)
   have old : (ready.sources 1).block.toNat < ready.after.nextblock.toNat := by
     rw [ready.frontier]
     exact (ready.sources 1).owned
-  exact (complete.old_frame.load _ _ _ old).trans (X86ScalarStoreBytes.load cache.stored lane)
+  exact ((complete.old_frame.load _ _ _ old).trans
+      ((CC.Mem.load_store_other complete.tag_stored _ _ _ (.inl (ready.separated.2.1 5).1)).trans
+        (CC.Mem.load_store_other complete.pointer_stored _ _ _ (.inl (ready.separated.2.1 5).2)))).trans (X86ScalarStoreBytes.load cache.stored lane)
 
 /-- The complete actual48-byte cache image: all40 lower observations are
 preserved, and every selected byte is the real saved RBX payload. -/
