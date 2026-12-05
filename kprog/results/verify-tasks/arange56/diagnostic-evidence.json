@@ -1,0 +1,27 @@
+{
+  "source_commit": "efa34f327a6c08adc9ce5c5b9fa8c1b1a55c85cd",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "refusal_instruction": 16120,
+  "processed": 4563795,
+  "instructions": [
+    "16112: (64) w1 <<= 3",
+    "16113: (bc) w2 = w1",
+    "16114: (54) w2 &= 4088",
+    "16115: (79) r3 = *(u64 *)(r10 -248)",
+    "16116: (0f) r3 += r2",
+    "16117: (1c) w1 -= w7",
+    "16118: (bf) r1 = (s32)r1",
+    "16119: (bf) r2 = r9",
+    "16120: (0f) r2 += r1",
+    "value -2147483648 makes map_value pointer be out of bounds",
+    "verification time 3420032 usec",
+    "stack depth 424+0",
+    "processed 4563795 insns (limit 16777216) max_states_per_insn 4 total_states 18783 peak_states 18783 mark_read 0",
+    ""
+  ],
+  "lengths_checked": 4097,
+  "word_addresses_checked": 1047040,
+  "identity": "cursor & 4095 == cursor for cursor=4096-length+8*i and 0<=i<floor(length/8)",
+  "log": "/workspaces/kprog-raw/arange56/results/arange56-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+  "log_sha256": "e829e2d3e9feca4dbe7824c87ce5234933b1a8825e50462eac20223df6368b31"
+}

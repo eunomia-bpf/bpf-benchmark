@@ -1,0 +1,9 @@
+# Arm64 copy cursor interval
+
+The two representatives post-3JT6pR and post-7d0EC6 generated at efa34f327a6c08adc9ce5c5b9fa8c1b1a55c85cd differ from their preceding retained bytecode. Each combined rounded frame is 480 bytes. Each changed bytecode received one indexed arm64 checker load in its own 16 GiB guest, on spark1 and spark2 respectively. Both were refused at B16120 after 4,563,795 processed instructions; stack depth is 424+0. The verification driver is from the arange51 worktree at efa34f327a. Collection checked the input archive, members, kernel identity, loader identity and returned-file hashes. Earlier verdicts remain with their bytecodes.
+
+The refusing word-source pointer is lowered as base+4096+(s32)(offset-length). B16117 subtracts length from the 32-bit offset, B16118 sign-extends it, and B16120 adds its signed interval to buffer_heap_map+4096. The checker reports a lower bound of -2147483648. The measured instruction evidence is in diagnostic-evidence.json, with full logs under /workspaces/kprog-raw/arange56/results/.
+
+Candidate e9533aa91e changes one production expression: the source cursor is masked with 4095 before pointer formation. The proven loop relation gives cursor=4096-length+8*i in 0..4088. Enumerating all 4,097 lengths and 1,047,040 word addresses confirmed that the mask preserves every address. Python compilation passed. The candidate adds one production line and removes one, plus one freeze-record line. It follows design.md's faithful simulator and stock-checker safety analysis. It is committed in the existing arange51 worktree and is not landed.
+
+Cohort accepted/refused counts: Tetragon 0/15 before -> 0/15 after; Tracee 0/6 before -> 0/6 after. The nineteen other requests keep their existing verdicts. No remaining-cohort generation was started because the representatives have not gained acceptance.
