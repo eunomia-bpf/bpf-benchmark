@@ -749,3 +749,7 @@ Manifest (path, bytes, mtime, file type): /workspaces/kprog-raw/cleanup/products
 2026-12-05T20:39:03Z copyhelper78: saved and dropped copyhelper75 before its TTL; patches remain at /workspaces/kprog-raw/worktrees-saved/kprog-copyhelper75-20261205T203805Z. Removed /var/tmp/kprog-tmp/copyhelper77 (three compiler MIR intermediates, 342281074 bytes) after extracting frame evidence. Raw logs, measurements, generated B and copyhelper75 snapshots remain; receipt kprog/results/verify-tasks/copyhelper/round77.
 
 2026-12-05 xlsframe39: saved and dropped the clean xlsframe38 task worktree through wt.sh drop; saved record /workspaces/kprog-raw/worktrees-saved/kprog-xlsframe38-20261205T203822Z. Removed five rebuildable MIR files from /var/tmp/kprog-tmp/xlsframe38 (734055941 bytes); named-file inventory is /workspaces/kprog-raw/xlsframe38/cleanup.json. Objects, final MIR archives, scripts, provenance, logs and indexed verdicts remain under /workspaces/kprog-raw/xlsframe38; receipt kprog/results/verify-tasks/xlsframe38/.
+
+## 2026-12-05 xframe69 diagnostic products
+
+Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir (198638327 bytes) after recording the retained candidate frame diagnostics. Raw evidence remains in /workspaces/kprog-raw/xframe69/ and kprog/results/verify-tasks/xframe69/. The unchanged task worktree was saved and removed by wt.sh drop xframe69.
