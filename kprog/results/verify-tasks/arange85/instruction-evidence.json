@@ -1,0 +1,269 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "source_commit": "e1180741c0e6539dd5b18fcab59acde3cc715c91",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B": "/workspaces/kprog-raw/arange82/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+  "B_sha256": "9336a928ce28824554fc34a3bb0660d24940205839d2fa5447324f1ce913ced7",
+  "diagnostic_archive": "/workspaces/kprog-raw/arange84/arange84-diagnostic-result.tar.gz",
+  "diagnostic_only": true,
+  "ordinary_loads": 0,
+  "generations": 0,
+  "new_captures": 0,
+  "indexed_verdicts_unchanged": true,
+  "captured_opcode_records": 839658,
+  "distinct_instructions": 4334,
+  "hotspots": [
+    {
+      "B": 193992,
+      "visits": 6496,
+      "instruction": "193992: (57) r1 &= 255"
+    },
+    {
+      "B": 193993,
+      "visits": 6496,
+      "instruction": "193993: (79) r2 = *(u64 *)(r10 -224)"
+    },
+    {
+      "B": 193994,
+      "visits": 6496,
+      "instruction": "193994: (54) w2 &= 15"
+    },
+    {
+      "B": 193995,
+      "visits": 6496,
+      "instruction": "193995: (16) if w2 == 0xb goto pc+6"
+    },
+    {
+      "B": 194009,
+      "visits": 6273,
+      "instruction": "194009: (79) r1 = *(u64 *)(r10 -272)"
+    },
+    {
+      "B": 194010,
+      "visits": 6273,
+      "instruction": "194010: (ad) if r5 < r1 goto pc+3"
+    },
+    {
+      "B": 193996,
+      "visits": 3560,
+      "instruction": "193996: (26) if w2 > 0x9 goto pc+102"
+    },
+    {
+      "B": 193997,
+      "visits": 3560,
+      "instruction": "193997: (b4) w3 = 1"
+    },
+    {
+      "B": 193998,
+      "visits": 3560,
+      "instruction": "193998: (6c) w3 <<= w2"
+    },
+    {
+      "B": 193999,
+      "visits": 3560,
+      "instruction": "193999: (54) w3 &= 622"
+    },
+    {
+      "B": 194000,
+      "visits": 3560,
+      "instruction": "194000: (56) if w3 != 0x0 goto pc+1"
+    },
+    {
+      "B": 194002,
+      "visits": 3560,
+      "instruction": "194002: (79) r2 = *(u64 *)(r10 -80)"
+    },
+    {
+      "B": 193005,
+      "visits": 536,
+      "instruction": "193005: (79) r1 = *(u64 *)(r2 +0)"
+    }
+  ],
+  "comparison_state_families": {
+    "capture": "/workspaces/kprog-raw/arange84/diagnostic/full-state.log.gz",
+    "normalization": "remove scalar IDs only; count opcode instruction records only",
+    "instructions": [
+      {
+        "B": 194009,
+        "visits": 6273,
+        "normalized_states": 7,
+        "distinct_states_with_scalar_ids": 3327,
+        "top_states": [
+          {
+            "count": 1829,
+            "state": "R1=scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R10=fp0 fp-272=scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+          },
+          {
+            "count": 1212,
+            "state": "R1=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-272=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          },
+          {
+            "count": 669,
+            "state": "R1=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R10=fp0 fp-272=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+          }
+        ]
+      },
+      {
+        "B": 194010,
+        "visits": 6273,
+        "normalized_states": 6,
+        "distinct_states_with_scalar_ids": 3399,
+        "top_states": [
+          {
+            "count": 1881,
+            "state": "R1=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R5=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) fp-136=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) fp-272=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) fp-336=scalar(smin=umin=umin32=1,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))"
+          },
+          {
+            "count": 1829,
+            "state": "R1=scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff)) R5=scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff)) fp-136=scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff)) fp-272=scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff)) fp-336=scalar(smin=umin=umin32=2,smax=umax=umax32=0xfffffffd,var_off=(0x0; 0xffffffff))"
+          },
+          {
+            "count": 659,
+            "state": "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-136=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-272=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-336=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          }
+        ]
+      }
+    ]
+  },
+  "source_map": [
+    {
+      "B": 193005,
+      "file": "/var/tmp/kprog-tmp/arange82/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5d5889fd4cf9f79044b8e2159cf8641855e3b79a4c71cf2081deeea6bea7ed61-qmaa7avo/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+      "line": 8483,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xb64: bl 0 <bpf_probe_read_user> */"
+    },
+    {
+      "B": 193992,
+      "file": "/var/tmp/kprog-tmp/arange82/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5d5889fd4cf9f79044b8e2159cf8641855e3b79a4c71cf2081deeea6bea7ed61-qmaa7avo/generated/trusted_arm64.bpf.c",
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 8818,
+      "col": 1,
+      "section": "kprobe/trusted",
+      "P": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */"
+    },
+    {
+      "B": 193993,
+      "file": "/var/tmp/kprog-tmp/arange82/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5d5889fd4cf9f79044b8e2159cf8641855e3b79a4c71cf2081deeea6bea7ed61-qmaa7avo/generated/trusted_arm64.bpf.c",
+      "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+      "line": 8824,
+      "col": 53,
+      "section": "kprobe/trusted",
+      "P": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */"
+    },
+    {
+      "B": 193994,
+      "file": "/var/tmp/kprog-tmp/arange82/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5d5889fd4cf9f79044b8e2159cf8641855e3b79a4c71cf2081deeea6bea7ed61-qmaa7avo/generated/trusted_arm64.bpf.c",
+      "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+      "line": 8824,
+      "col": 53,
+      "section": "kprobe/trusted",
+      "P": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */"
+    },
+    {
+      "B": 193995,
+      "file": "/var/tmp/kprog-tmp/arange82/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5d5889fd4cf9f79044b8e2159cf8641855e3b79a4c71cf2081deeea6bea7ed61-qmaa7avo/generated/trusted_arm64.bpf.c",
+      "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+      "line": 8824,
+      "col": 53,
+      "section": "kprobe/trusted",
+      "P": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */"
+    },
+    {
+      "B": 194009,
+      "file": "/var/tmp/kprog-tmp/arange82/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5d5889fd4cf9f79044b8e2159cf8641855e3b79a4c71cf2081deeea6bea7ed61-qmaa7avo/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_REG, ARM64_X24, ARM64_X21, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_LS, arm64_l_c44_inline,",
+      "line": 8846,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xbc0: CMP across a flag-preserving STR. */"
+    },
+    {
+      "B": 194010,
+      "file": "/var/tmp/kprog-tmp/arange82/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-5d5889fd4cf9f79044b8e2159cf8641855e3b79a4c71cf2081deeea6bea7ed61-qmaa7avo/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_REG, ARM64_X24, ARM64_X21, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_LS, arm64_l_c44_inline,",
+      "line": 8846,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0xbc0: CMP across a flag-preserving STR. */"
+    }
+  ],
+  "count_definitions": {
+    "interval": [
+      "0xb34",
+      "0xbc8"
+    ],
+    "observations": [
+      {
+        "P": "0xb34",
+        "instruction": "cmp w24, w21",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xb50",
+        "instruction": "cmp w8, #0x8",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xb64",
+        "instruction": "bl 0 <bpf_probe_read_user>",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xb68",
+        "instruction": "cmp w24, w21",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xb70",
+        "instruction": "b.hi bcc <generic_kprobe_process_event+0xbcc>",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xb80",
+        "instruction": "bl 0 <memset>",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xb84",
+        "instruction": "cmp w24, w21",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xb8c",
+        "instruction": "b.hi bcc <generic_kprobe_process_event+0xbcc>",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xbac",
+        "instruction": "cmp x12, x8",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xbb0",
+        "instruction": "b.ls b9c <generic_kprobe_process_event+0xb9c>",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xbc0",
+        "instruction": "cmp w24, w21",
+        "writes_count_operand": false
+      },
+      {
+        "P": "0xbc8",
+        "instruction": "b.ls c44 <generic_kprobe_process_event+0xc44>",
+        "writes_count_operand": false
+      }
+    ]
+  },
+  "restored_head": "e32196a93af084b312dd99453bfa0dcd567c4039",
+  "restored_source_diff_against_e1180741c0": [],
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-arange85-20261205T231602Z",
+  "server_stop": {
+    "pid": 72055,
+    "command_line": "python3 /workspaces/kprog-raw/arange84/server.py",
+    "signal": "SIGTERM"
+  }
+}
