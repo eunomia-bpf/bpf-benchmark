@@ -1,0 +1,22 @@
+post-3JT6pR; source cf0d69435ccd0e40d66831b7ee6cde3fe9976557
+1490: (b7) r5 = 0                     ; R5=0
+1491: (b7) r3 = 0                     ; R3=0
+1492: (15) if r1 == 0x0 goto pc+4     ; R1=map_value(map=config_map,ks=4,vs=736,smin=smin32=0,smax=umax=smax32=umax32=28,var_off=(0x0; 0x1c))
+1493: (61) r3 = *(u32 *)(r1 +24)      ; R1=map_value(map=config_map,ks=4,vs=736,smin=smin32=0,smax=umax=smax32=umax32=28,var_off=(0x0; 0x1c)) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1494: (61) r8 = *(u32 *)(r1 +4)       ; R1=map_value(map=config_map,ks=4,vs=736,smin=smin32=0,smax=umax=smax32=umax32=28,var_off=(0x0; 0x1c)) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1495: (bf) r5 = (s32)r3               ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=scalar(smin=0xffffffff80000000,smax=0x7fffffff)
+1496: (bf) r3 = r8                    ; R3=scalar(id=13,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=13,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1497: (bf) r9 = r6                    ; R6=map_value(map=process_call_he,ks=4,vs=25632) R9=map_value(map=process_call_he,ks=4,vs=25632)
+1498: (0f) r9 += r4                   ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=28,var_off=(0x0; 0x1c)) R9=map_value(map=process_call_he,ks=4,vs=25632,smin=smin32=0,smax=umax=smax32=umax32=28,var_off=(0x0; 0x1c))
+1499: (07) r9 += 24224                ; R9=map_value(map=process_call_he,ks=4,vs=25632,off=24224,smin=smin32=0,smax=umax=smax32=umax32=28,var_off=(0x0; 0x1c))
+1500: (7b) *(u64 *)(r10 -512) = r3    ; R3=scalar(id=13,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-512=scalar(id=13,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1501: (bc) w3 = w3                    ; R3=scalar(id=13,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1502: (63) *(u32 *)(r10 -552) = r3
+invalid write to stack R10 off=-552 size=4
+verification time 21874 usec
+stack depth 512+0
+processed 1477 insns (limit 16777216) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+
+
+Native P 0xa0: b9400517 ldr w23, [x8, #0x4]
+BTF line 696: ARM64_OP_LOAD, ARM64_X23, ARM64_X8, ARM64_WIDTH_32, offset 4.
