@@ -1,0 +1,41 @@
+49434: (bf) r2 = r6                   ; R2=152 R6=152
+49435: (07) r2 += 64                  ; R2=216
+49436: (77) r2 >>= 3                  ; R2=27
+49437: (65) if r2 s> 0xc goto pc+17   ; R2=27
+
+50167: (15) if r2 == 0x1b goto pc-73          ; R2=27
+50095: (79) r3 = *(u64 *)(r10 -24)    ; R3=0x9999600000000000 R10=fp0 fp-24=0x9999600000000000
+50096: (18) r5 = 0xffff0fffffffffff   ; R5=0xffff0fffffffffff
+50098: (5f) r3 &= r5                  ; R3=0x9999000000000000 R5=0xffff0fffffffffff
+50099: (7b) *(u64 *)(r10 -24) = r3    ; R3=0x9999000000000000 R10=fp0 fp-24=0x9999000000000000
+50100: (7a) *(u64 *)(r10 -240) = 0    ; R10=fp0 fp-240=0
+50101: (65) if r2 s> 0x1e goto pc+13          ; R2=27
+
+40836: (18) r2 = 0xffff899d86318930   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=280)
+40838: (0f) r2 += r6                  ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=152) R6=152
+40839: (63) *(u32 *)(r2 +64) = r1     ; R1=1 R2=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=152)
+40840: (b4) w9 = 0                    ; R9=0
+40841: (07) r6 += 4                   ; R6=156
+40842: (79) r1 = *(u64 *)(r10 -456)   ; R1=8 R10=fp0 fp-456=8
+40843: (5d) if r1 != r6 goto pc+1     ; R1=8 R6=156
+40845: (63) *(u32 *)(r10 -408) = r9   ; R9=0 R10=fp0 fp-408=mmmm0
+
+48355: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+48356: (79) r4 = *(u64 *)(r10 -24)    ; R4=0x9999000000000000 R10=fp0 fp-24=0x9999000000000000
+48357: (18) r2 = 0xf00000000000       ; R2=0xf00000000000
+48359: (5f) r4 &= r2                  ; R2=0xf00000000000 R4=0
+48360: (b7) r2 = 0                    ; R2=0
+48361: (b4) w3 = 0                    ; R3=0
+48362: (15) if r4 == 0x0 goto pc+11   ; R4=0
+48374: (16) if w3 == 0x0 goto pc+4    ; R3=0
+48379: (b4) w4 = 0                    ; R4=0
+48380: (bf) r2 = r1                   ; R1=scalar(id=117744) R2=scalar(id=117744)
+48381: (54) w4 &= 255                 ; R4=0
+48382: (56) if w4 != 0x4 goto pc+5    ; R4=0
+48388: (18) r1 = 0xffff899d87148c00   ; R1=map_ptr(map=execve_map,ks=4,vs=896)
+48390: (85) call bpf_map_lookup_elem#1
+R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_
+verification time 2610919 usec
+stack depth 496
+processed 1065527 insns (limit 16777216) max_states_per_insn 50 total_states 53105 peak_states 2397 mark_read 0
+
