@@ -1,0 +1,83 @@
+{
+  "242": {
+    "spill": {
+      "block": 5368,
+      "index": 5,
+      "store": "STD killed $r1, %stack.242, 0",
+      "expression": {
+        "root": 243,
+        "offset": -16,
+        "origin": {
+          "block": 5368,
+          "index": 3,
+          "instruction": "$r1 = LDD %stack.243, 0"
+        }
+      }
+    },
+    "root_write": {
+      "block": 50115,
+      "index": 5,
+      "instruction": "STD killed $r2, %stack.243, 0, debug-location !7730"
+    },
+    "reload": {
+      "block": 326625,
+      "index": 3,
+      "instruction": "$r3 = LDD %stack.242, 0, debug-location !14806"
+    },
+    "visited": 24319
+  },
+  "243": {
+    "spill": {
+      "block": 18795,
+      "index": 7,
+      "store": "STD killed $r1, %stack.243, 0, debug-location !7303",
+      "expression": {
+        "root": 241,
+        "offset": 0,
+        "origin": {
+          "block": 18795,
+          "index": 6,
+          "instruction": "$r1 = LDD %stack.241, 0"
+        }
+      }
+    },
+    "root_write": {
+      "block": 45,
+      "index": 5,
+      "instruction": "STD $r3, %stack.241, 0"
+    },
+    "reload": {
+      "block": 47,
+      "index": 5,
+      "instruction": "$r3 = LDD %stack.243, 0, debug-location !6838"
+    },
+    "visited": 16
+  },
+  "241": {
+    "spill": {
+      "block": 45,
+      "index": 5,
+      "store": "STD $r3, %stack.241, 0",
+      "expression": {
+        "root": 243,
+        "offset": 0,
+        "origin": {
+          "block": 45,
+          "index": 3,
+          "instruction": "$r3 = LDD %stack.243, 0, debug-location !6786"
+        }
+      }
+    },
+    "root_write": {
+      "block": 18795,
+      "index": 7,
+      "instruction": "STD killed $r1, %stack.243, 0, debug-location !7303"
+    },
+    "reload": {
+      "block": 19791,
+      "index": 125,
+      "instruction": "$r1 = LDD %stack.241, 0, debug-location !7328"
+    },
+    "visited": 10534
+  }
+}

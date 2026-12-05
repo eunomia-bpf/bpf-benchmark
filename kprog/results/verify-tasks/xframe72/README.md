@@ -1,0 +1,24 @@
+# x86 frame definition and lifetime evidence
+
+The predecessor result is already committed at b39c2a46dab80b968d5025de8c6bb0ae61fca651. Its three candidate commits were restored in the xframe72 task worktree as 6d2d76b972, 5c1f3ca6bf and bebb021551. No new production change was made.
+
+The retained post-0s9h2j bytecode generated at 2fba750ce3 has an 808-byte frame and an 832-byte rounded call chain. This session applied the existing lifetime-reuse analysis to its retained emitted MIR: zero cell substitutions; llc layout completed with an 808-byte frame and an 832-byte rounded chain. This is a new static diagnostic of the retained MIR, not a newly generated program or checker verdict. The earlier 880/896-byte and 808/832-byte objects keep their recorded provenance and verdicts.
+
+The conservative direct-cell interference graph has100 eligible cells,100 colors and99 neighbors for every cell. At bb.55666,99 cells are live out. The analysis therefore offers no disjoint lifetime pair; interference.json preserves every degree and the peak cells.
+
+The traced cells are the largest cells by reference count. Every full-width register store source was traced for cells242 (24 stores), 243 (14), 241 (34), 245 (42), 244 (72) and 246 (6). Cells251 and247 have 1,366 and333 full-width register stores; 80 stores of each were traced. access-kinds.json separately counts every access, including partial-width accesses. Cell242 has two additional STW32 stores and one LDW32 load; cells244/246/247 have27/1,064/20 other accesses respectively. reaching.json records the exact physical-register definitions and source block labels. spill-trace.json records the local definitions and counts.
+
+Cells242/243/241 each have a unique physical-register definition at every full-width register store. Their stored expressions vary over the program: cell242 uses roots243/242/244/241; cell243 uses constants and roots243/244/241; cell241 uses constants and roots242/241/244/243. Several expressions remain unresolved by the diagnostic's small expression grammar. These counts describe static definitions rather than runtime frequencies.
+
+root-write-witnesses.json records three CFG paths on which a proposed root is overwritten before a reload of the saved value, without another store to that saved cell: cell242 at bb.5368 uses root243-16, root243 is overwritten at bb.50115, and cell242 reloads at bb.326625; cell243 at bb.18795 copies root241, root241 is overwritten at bb.45, and cell243 reloads at bb.47; cell241 at bb.45 copies root243, root243 is overwritten at bb.18795, and cell241 reloads at bb.19791. These CFG witnesses prevent an unconditional root substitution using the current analysis; they do not assert that all graph paths are executable.
+
+The embedded source IR declares %214 and%215 as i64 allocas and %216 and%217 as pointer allocas. The first traced cell242 expression comes from `%1325 = ptrtoint ptr %.fr62102 to i64` and `%1326 = add i64 %1325, 248`; %.fr62102 freezes pointer%607, whose phi includes inttoptr(-88) and%19156. Source types and value provenance must therefore be followed through these definitions rather than inferred from eight-byte cell widths. Cell242 also has two32-bit stores: bb.11666 writes zero; the bb.11793 store receives either zero at bb.11791 or a w2 copy at bb.11792. Its later32-bit reload is at bb.11931. partial242.json and partial-reaching.json retain this distinct lifetime. The next large spill cells include helper-return and merged reaching definitions, recorded without a whole-cell scalar classification.
+
+| Application | Named accepted before | Named accepted after | Retained application before | Retained application after |
+| --- | --- | --- | --- | --- |
+| Tetragon | 0/33 | 0/33 | 68/116 | 68/116 |
+| Tracee | 0/19 | 0/19 | 132/165 | 132/165 |
+
+Counts retain census25 and the predecessor receipt; no census refresh occurred. post-ule59I and post-vH7E0H were not regenerated. No new bytecode, executable comparison, vindex claim, load, verdict or landing occurred. The retained rounded chain exceeds512 bytes by320 bytes; the raw frame needs at least296 bytes (37 eight-byte cells) removed to reach512.
+
+Exact next step: restore the saved three candidates, trace the99 live-out cells at bb.55666 to their source definitions, and select comparison spills whose scalar operand survives in an unchanged frame cell rather than a physical register. Prove the root is unchanged between each reaching store and every reload, including32-bit accesses, before extending comparison rematerialization. Preserve pointer identity and interval facts. A future change needs fresh post-0s9h2j generation, bsame.py comparison against the retained object, and frame measurement. Only a changed B with a rounded chain at most512 bytes proceeds to one indexed checker load. A named-request acceptance permits landing.

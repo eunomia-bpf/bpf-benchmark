@@ -1,0 +1,1582 @@
+{
+  "251": {
+    "stores": 1366,
+    "loads": 240,
+    "definitions": [
+      [
+        "predecessor",
+        47
+      ],
+      [
+        "$r2 = MOV_ri 0",
+        22
+      ],
+      [
+        "$r3 = MOV_ri 0",
+        21
+      ],
+      [
+        "$r4 = MOV_ri 0",
+        4
+      ],
+      [
+        "$r1 = AND_ri killed $r1, 7, debug-location !6838",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.214, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.216, !tbaa !6566)",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.215, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.217, !tbaa !6566)",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.216, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.218, !tbaa !6566)",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.217, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.219, !tbaa !6566)",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.218, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.220, !tbaa !6566)",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.219, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.221, !tbaa !6566)",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.220, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.222, !tbaa !6566)",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.42 (%ir-block.594):",
+        "index": 10,
+        "store": "STD $r1, %stack.251, 0",
+        "definition": [
+          9,
+          "    $r1 = AND_ri killed $r1, 7, debug-location !6838"
+        ],
+        "context": [
+          "$r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !6838",
+          "$r2 = ADD_ri killed $r2, 248, debug-location !6838",
+          "DBG_LABEL !653, debug-location !6845",
+          "$r1 = LDD %stack.243, 0",
+          "$r0 = COPY $r1, debug-location !6838",
+          "$r0 = ADD_ri killed $r0, 8, debug-location !6838",
+          "INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, $r0, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !6846, debug-location !6838",
+          "$r1 = AND_ri killed $r1, 7, debug-location !6838",
+          "STD $r1, %stack.251, 0",
+          "JNE_ri killed $r1, 0, %bb.44, debug-location !6838",
+          "JMP %bb.43, debug-location !6838"
+        ]
+      },
+      {
+        "block": "bb.38521 (%ir-block.53582):",
+        "index": 4,
+        "store": "STD killed $r2, %stack.251, 0",
+        "definition": [
+          3,
+          "    $r2 = MOV_ri 0"
+        ],
+        "context": [
+          "successors: %bb.38522(0x40000000), %bb.38525(0x40000000)",
+          "liveins: $r1, $r5, $r9",
+          "",
+          "$r2 = MOV_ri 0",
+          "STD killed $r2, %stack.251, 0",
+          "$w2 = MOV_ri_32 0, implicit-def $r2",
+          "JNE_ri $r9, 16, %bb.38525, debug-location !7506"
+        ]
+      },
+      {
+        "block": "bb.38524 (%ir-block.53590):",
+        "index": 5,
+        "store": "STD killed $r3, %stack.251, 0, debug-location !7506",
+        "definition": [
+          4,
+          "    $r3 = LDD %stack.214, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.216, !tbaa !6566)"
+        ],
+        "context": [
+          "successors: %bb.38525(0x80000000)",
+          "liveins: $r1, $r5, $r9",
+          "",
+          "$r2 = LDD %stack.212, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r3 = LDD %stack.214, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.216, !tbaa !6566)",
+          "STD killed $r3, %stack.251, 0, debug-location !7506",
+          "$w2 = SRL_ri_32 $w2, 8, implicit killed $r2, implicit-def $r2, debug-location !7506",
+          "$w2 = AND_ri_32 $w2, 15, implicit killed $r2, implicit-def $r2, debug-location !7506"
+        ]
+      },
+      {
+        "block": "bb.38528 (%ir-block.53603):",
+        "index": 5,
+        "store": "STD killed $r3, %stack.251, 0, debug-location !7506",
+        "definition": [
+          4,
+          "    $r3 = LDD %stack.215, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.217, !tbaa !6566)"
+        ],
+        "context": [
+          "successors: %bb.38529(0x80000000)",
+          "liveins: $r1, $r5, $r9",
+          "",
+          "$r2 = LDD %stack.212, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r3 = LDD %stack.215, 0, debug-location !7506 :: (volatile dereferenceable load (s64) from %ir.217, !tbaa !6566)",
+          "STD killed $r3, %stack.251, 0, debug-location !7506",
+          "$w2 = SRL_ri_32 $w2, 12, implicit killed $r2, implicit-def $r2, debug-location !7506",
+          "$w2 = AND_ri_32 $w2, 15, implicit killed $r2, implicit-def $r2, debug-location !7506"
+        ]
+      }
+    ]
+  },
+  "241": {
+    "stores": 34,
+    "loads": 7758,
+    "definitions": [
+      [
+        "$r1 = LDD %stack.242, 0",
+        8
+      ],
+      [
+        "predecessor",
+        5
+      ],
+      [
+        "$r1 = MOV_ri -88",
+        2
+      ],
+      [
+        "$r4 = MOV_ri -88",
+        1
+      ],
+      [
+        "$r6 = MOV_ri -88",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.243, 0, debug-location !6786",
+        1
+      ],
+      [
+        "$r4 = ADD_ri killed $r4, 16, debug-location !7697",
+        1
+      ],
+      [
+        "$r4 = ADD_ri killed $r4, 16, debug-location !7772",
+        1
+      ],
+      [
+        "$r4 = ADD_ri killed $r4, 16, debug-location !8662",
+        1
+      ],
+      [
+        "$r4 = ADD_ri killed $r4, 16, debug-location !8737",
+        1
+      ],
+      [
+        "$r4 = ADD_ri killed $r4, 16, debug-location !8906",
+        1
+      ],
+      [
+        "$r4 = ADD_ri killed $r4, 16, debug-location !8987",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 348,
+        "store": "STD killed $r1, %stack.241, 0, debug-location !6664",
+        "definition": [
+          347,
+          "    $r1 = MOV_ri -88"
+        ],
+        "context": [
+          "$r1 = LDD %stack.213, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -3841, debug-location !6664",
+          "STD killed $r1, %stack.213, 0, debug-location !6664 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "STD_imm 0, %stack.229, 0, debug-location !6664 :: (volatile store (s64) into %ir.231, !tbaa !6566)",
+          "$r1 = LDD %stack.213, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -61441, debug-location !6664",
+          "STD killed $r1, %stack.213, 0, debug-location !6664 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "$r1 = MOV_ri -88",
+          "STD killed $r1, %stack.241, 0, debug-location !6664",
+          "STD_imm 0, %stack.230, 0, debug-location !6664 :: (volatile store (s64) into %ir.232, !tbaa !6566)",
+          "DBG_LABEL !528, debug-location !6668"
+        ]
+      },
+      {
+        "block": "bb.1 (%ir-block.331):",
+        "index": 211,
+        "store": "STD killed $r1, %stack.241, 0, debug-location !6702",
+        "definition": [
+          210,
+          "    $r1 = MOV_ri -88"
+        ],
+        "context": [
+          "STD killed $r1, %stack.213, 0, debug-location !6702 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "STD_imm 0, %stack.229, 0, debug-location !6702 :: (volatile store (s64) into %ir.231, !tbaa !6566)",
+          "$r1 = LDD %stack.213, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -61441, debug-location !6702",
+          "STD killed $r1, %stack.213, 0, debug-location !6702 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "$w1 = MOV_ri_32 1",
+          "STW32 killed $w1, %stack.250, 0",
+          "$r1 = MOV_ri -88",
+          "STD killed $r1, %stack.241, 0, debug-location !6702",
+          "STD_imm 0, %stack.230, 0, debug-location !6702 :: (volatile store (s64) into %ir.232, !tbaa !6566)",
+          "$r1 = LDD $r6, 0, debug-location !6702 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)"
+        ]
+      },
+      {
+        "block": "bb.4 (%ir-block.408):",
+        "index": 23,
+        "store": "STD killed $r4, %stack.241, 0",
+        "definition": [
+          22,
+          "    $r4 = MOV_ri -88"
+        ],
+        "context": [
+          "$r7 = ADD_ri killed $r7, 24257, debug-location !6740",
+          "INLINEASM &\"$0 = *(u8 *)($1 + 0)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r3, 131081 /* reguse:GPR */, killed $r7, !6713, debug-location !6741",
+          "INLINEASM &\"$0 &= $2\", 9 /* sideeffect mayload attdialect */, 131082 /* regdef:GPR */, def $r3, 2147483657 /* reguse tiedto:$0 */, killed $r3(tied-def 3), 13 /* imm */, 255, debug-location !6740",
+          "$w4 = MOV_ri_32 6",
+          "STW32 killed $w4, %stack.249, 0",
+          "$w4 = MOV_ri_32 1",
+          "STW32 killed $w4, %stack.250, 0",
+          "$r4 = MOV_ri -88",
+          "STD killed $r4, %stack.241, 0",
+          "$w4 = MOV_ri_32 0",
+          "DBG_LABEL !557, debug-location !6743"
+        ]
+      },
+      {
+        "block": "bb.5 (%ir-block.421):",
+        "index": 45,
+        "store": "STD killed $r6, %stack.241, 0",
+        "definition": [
+          44,
+          "    $r6 = MOV_ri -88"
+        ],
+        "context": [
+          "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w5, 2147483657 /* reguse tiedto:$0 */, $w5(tied-def 3), implicit killed $r5, implicit-def $r5, debug-location !6768",
+          "$w0 = MOV_ri_32 25",
+          "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w0, 2147483657 /* reguse tiedto:$0 */, killed $w0(tied-def 3), debug-location !6765",
+          "$w6 = MOV_ri_32 6",
+          "STW32 killed $w6, %stack.249, 0",
+          "$w6 = MOV_ri_32 1",
+          "STW32 killed $w6, %stack.250, 0",
+          "$r6 = MOV_ri -88",
+          "STD killed $r6, %stack.241, 0",
+          "$w6 = MOV_ri_32 0",
+          "DBG_LABEL !571, debug-location !6769"
+        ]
+      }
+    ]
+  },
+  "242": {
+    "stores": 24,
+    "loads": 18154,
+    "definitions": [
+      [
+        "$r1 = ADD_ri killed $r1, -16, debug-location !6786",
+        4
+      ],
+      [
+        "$r1 = ADD_ri killed $r1, -16",
+        2
+      ],
+      [
+        "$r2 = LDD %stack.243, 0",
+        2
+      ],
+      [
+        "$r1 = ADD_ri killed $r1, 248, debug-location !6864",
+        1
+      ],
+      [
+        "$r2 = ADD_ri killed $r2, -112, debug-location !7130",
+        1
+      ],
+      [
+        "$r2 = ADD_ri killed $r2, -32, debug-location !7226",
+        1
+      ],
+      [
+        "$r5 = ADD_ri killed $r5, 112, debug-location !8366",
+        1
+      ],
+      [
+        "$r5 = ADD_ri killed $r5, 32, debug-location !8510",
+        1
+      ],
+      [
+        "$r5 = ADD_ri killed $r5, 32, debug-location !8582",
+        1
+      ],
+      [
+        "$r2 = ADD_ri killed $r2, -48, debug-location !6786",
+        1
+      ],
+      [
+        "$r3 = ADD_ri killed $r3, 232, debug-location !10477",
+        1
+      ],
+      [
+        "$r3 = ADD_ri killed $r3, 8, debug-location !10683",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.742 (%ir-block.1323):",
+        "index": 7,
+        "store": "STD $r1, %stack.242, 0",
+        "definition": [
+          4,
+          "    $r1 = ADD_ri killed $r1, 248, debug-location !6864"
+        ],
+        "context": [
+          "successors: %bb.743(0x3db6db6e), %bb.760(0x42492492)",
+          "liveins: $r3, $r6, $r7, $w9",
+          "",
+          "$r1 = LDD %stack.243, 0, debug-location !6864",
+          "$r1 = ADD_ri killed $r1, 248, debug-location !6864",
+          "$r2 = COPY $r1, debug-location !6864",
+          "$r2 = SRL_ri killed $r2, 3, debug-location !6864",
+          "STD $r1, %stack.242, 0",
+          "$r1 = SLL_ri killed $r1, 61, debug-location !6864",
+          "$r1 = OR_rr killed $r1, killed $r2, debug-location !6864"
+        ]
+      },
+      {
+        "block": "bb.5368 (%ir-block.4327):",
+        "index": 5,
+        "store": "STD killed $r1, %stack.242, 0",
+        "definition": [
+          4,
+          "    $r1 = ADD_ri killed $r1, -16"
+        ],
+        "context": [
+          "successors: %bb.49581(0x30000000), %bb.49013(0x50000000)",
+          "liveins: $r8, $r9, $w6",
+          "",
+          "$r1 = LDD %stack.243, 0",
+          "$r1 = ADD_ri killed $r1, -16",
+          "STD killed $r1, %stack.242, 0",
+          "JEQ_ri_32 killed $w6, 0, %bb.49581, debug-location !7090",
+          "JMP %bb.49013, debug-location !7090"
+        ]
+      },
+      {
+        "block": "bb.8041 (%ir-block.6725):",
+        "index": 8,
+        "store": "STD $r2, %stack.242, 0",
+        "definition": [
+          7,
+          "    $r2 = ADD_ri killed $r2, -112, debug-location !7130"
+        ],
+        "context": [
+          "successors: %bb.8095(0x40000000), %bb.8903(0x40000000)",
+          "liveins: $r0, $r1",
+          "",
+          "$r2 = LDD %stack.243, 0",
+          "$r5 = COPY $r2, debug-location !6786",
+          "$r5 = ADD_ri killed $r5, -40, debug-location !6786",
+          "DBG_LABEL !1245, debug-location !7129",
+          "$r2 = ADD_ri killed $r2, -112, debug-location !7130",
+          "STD $r2, %stack.242, 0",
+          "$r6 = LDD %stack.272, 0",
+          "JSGT_rr killed $r2, $r5, %bb.8095, debug-location !7130"
+        ]
+      },
+      {
+        "block": "bb.13123 (%ir-block.13277):",
+        "index": 8,
+        "store": "STD $r2, %stack.242, 0",
+        "definition": [
+          7,
+          "    $r2 = ADD_ri killed $r2, -32, debug-location !7226"
+        ],
+        "context": [
+          "successors: %bb.13177(0x40000000), %bb.13985(0x40000000)",
+          "liveins: $r0, $r7, $r8",
+          "",
+          "$r2 = LDD %stack.243, 0",
+          "$r1 = COPY $r2, debug-location !6786",
+          "$r1 = ADD_ri killed $r1, -16, debug-location !6786",
+          "DBG_LABEL !1694, debug-location !7225",
+          "$r2 = ADD_ri killed $r2, -32, debug-location !7226",
+          "STD $r2, %stack.242, 0",
+          "$r9 = COPY killed $r0",
+          "JSGT_rr killed $r2, $r1, %bb.13177, debug-location !7226"
+        ]
+      }
+    ]
+  },
+  "243": {
+    "stores": 14,
+    "loads": 8216,
+    "definitions": [
+      [
+        "$r1 = ADD_ri killed $r1, -24, debug-location !6786",
+        5
+      ],
+      [
+        "$r2 = ADD_ri killed $r2, -24, debug-location !6786",
+        3
+      ],
+      [
+        "$r4 = MOV_ri -88",
+        1
+      ],
+      [
+        "$r1 = LDD %stack.241, 0",
+        1
+      ],
+      [
+        "$r5 = ADD_ri killed $r5, -16, debug-location !10471",
+        1
+      ],
+      [
+        "$r4 = ADD_ri killed $r4, -32",
+        1
+      ],
+      [
+        "$r3 = ADD_ri killed $r3, 208, debug-location !10691",
+        1
+      ],
+      [
+        "predecessor",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.41 (%ir-block.582):",
+        "index": 19,
+        "store": "STD killed $r4, %stack.243, 0",
+        "definition": [
+          18,
+          "    $r4 = MOV_ri -88"
+        ],
+        "context": [
+          "STD killed $r4, %stack.231, 0, debug-location !6834 :: (volatile store (s64) into %ir.233, !tbaa !6566)",
+          "$r4 = LDD %stack.213, 0, debug-location !6834 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r4 = AND_ri killed $r4, -15728641, debug-location !6834",
+          "$r4 = OR_ri killed $r4, 6291456, debug-location !6834",
+          "STD killed $r4, %stack.213, 0, debug-location !6834 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "$w4 = MOV_ri_32 6",
+          "STW32 killed $w4, %stack.249, 0",
+          "$r4 = MOV_ri -88",
+          "STD killed $r4, %stack.243, 0",
+          "$r4 = MOV_ri 1",
+          "STD killed $r4, %stack.261, 0"
+        ]
+      },
+      {
+        "block": "bb.18795 (%ir-block.19187):",
+        "index": 7,
+        "store": "STD killed $r1, %stack.243, 0, debug-location !7303",
+        "definition": [
+          6,
+          "    $r1 = LDD %stack.241, 0"
+        ],
+        "context": [
+          "successors: %bb.6(0x04000000), %bb.42(0x7c000000)",
+          "liveins: $r1, $r3, $w2",
+          "",
+          "DBG_LABEL !971, debug-location !7302",
+          "STW32 killed $w2, %stack.262, 0",
+          "STD killed $r1, %stack.261, 0",
+          "$r1 = LDD %stack.241, 0",
+          "STD killed $r1, %stack.243, 0, debug-location !7303",
+          "JNE_ri killed $r3, 6, %bb.42, debug-location !7303",
+          "JMP %bb.6, debug-location !7303"
+        ]
+      },
+      {
+        "block": "bb.50115 (%ir-block.67695):",
+        "index": 5,
+        "store": "STD killed $r2, %stack.243, 0, debug-location !7730",
+        "definition": [
+          4,
+          "    $r2 = ADD_ri killed $r2, -24, debug-location !6786"
+        ],
+        "context": [
+          "successors: %bb.326508(0x30000000), %bb.325940(0x50000000)",
+          "liveins: $r1, $w6",
+          "",
+          "$r2 = LDD %stack.243, 0, debug-location !6786",
+          "$r2 = ADD_ri killed $r2, -24, debug-location !6786",
+          "STD killed $r2, %stack.243, 0, debug-location !7730",
+          "$r0 = LDD %stack.256, 0",
+          "JEQ_ri_32 killed $w6, 0, %bb.326508, debug-location !7730"
+        ]
+      },
+      {
+        "block": "bb.50650 (%ir-block.68106):",
+        "index": 5,
+        "store": "STD killed $r1, %stack.243, 0, debug-location !7751",
+        "definition": [
+          4,
+          "    $r1 = ADD_ri killed $r1, -24, debug-location !6786"
+        ],
+        "context": [
+          "successors: %bb.349226(0x30000000), %bb.348658(0x50000000)",
+          "liveins: $w6",
+          "",
+          "$r1 = LDD %stack.243, 0, debug-location !6786",
+          "$r1 = ADD_ri killed $r1, -24, debug-location !6786",
+          "STD killed $r1, %stack.243, 0, debug-location !7751",
+          "JEQ_ri_32 killed $w6, 0, %bb.349226, debug-location !7751",
+          "JMP %bb.348658, debug-location !7751"
+        ]
+      }
+    ]
+  },
+  "244": {
+    "stores": 72,
+    "loads": 1687,
+    "definitions": [
+      [
+        "predecessor",
+        25
+      ],
+      [
+        "$r5 = MOV_ri 16",
+        2
+      ],
+      [
+        "$r1 = ADD_ri killed $r1, 4, debug-location !6786",
+        2
+      ],
+      [
+        "$r6 = LDD %stack.255, 0",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.255, 0",
+        1
+      ],
+      [
+        "$r1 = LDD killed $r1, 0, debug-location !7504 :: (load (s64) from %ir.51139)",
+        1
+      ],
+      [
+        "$r3 = OR_rr killed $r3, killed $r1, debug-location !7504",
+        1
+      ],
+      [
+        "$r5 = ADD_ri killed $r5, -24, debug-location !6786",
+        1
+      ],
+      [
+        "$r0 = ADD_ri killed $r0, -24, debug-location !7653",
+        1
+      ],
+      [
+        "$r1 = LDD killed $r1, 0, debug-location !7695 :: (load (s64) from %ir.62200)",
+        1
+      ],
+      [
+        "$r4 = OR_rr killed $r4, killed $r1, debug-location !7695",
+        1
+      ],
+      [
+        "INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r3, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r3(tied-def 3), !7305, debug-location !8226",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.4 (%ir-block.408):",
+        "index": 27,
+        "store": "STD killed $r6, %stack.244, 0",
+        "definition": null,
+        "context": [
+          "STW32 killed $w4, %stack.249, 0",
+          "$w4 = MOV_ri_32 1",
+          "STW32 killed $w4, %stack.250, 0",
+          "$r4 = MOV_ri -88",
+          "STD killed $r4, %stack.241, 0",
+          "$w4 = MOV_ri_32 0",
+          "DBG_LABEL !557, debug-location !6743",
+          "STW32 killed $w4, %stack.265, 0",
+          "STD killed $r6, %stack.244, 0",
+          "JEQ_ri killed $r3, 0, %bb.12, debug-location !6744",
+          "JMP %bb.5, debug-location !6744"
+        ]
+      },
+      {
+        "block": "bb.5 (%ir-block.421):",
+        "index": 58,
+        "store": "STD killed $r6, %stack.244, 0, debug-location !6770",
+        "definition": [
+          57,
+          "    $r6 = LDD %stack.255, 0"
+        ],
+        "context": [
+          "$w6 = MOV_ri_32 0",
+          "$r7 = LDD %stack.273, 0",
+          "$r7 = SRL_ri killed $r7, 32",
+          "$r7 = SLL_ri killed $r7, 32",
+          "$w8 = COPY $w6, implicit-def $r8",
+          "$r7 = OR_rr killed $r7, killed $r8",
+          "STD killed $r7, %stack.273, 0",
+          "$r6 = LDD %stack.255, 0",
+          "STD killed $r6, %stack.244, 0, debug-location !6770",
+          "JUGE_rr_32 $w5, killed $w0, %bb.41, implicit killed $r5, debug-location !6770",
+          "JMP %bb.6, debug-location !6770"
+        ]
+      },
+      {
+        "block": "bb.41 (%ir-block.582):",
+        "index": 49,
+        "store": "STD killed $r2, %stack.244, 0",
+        "definition": [
+          48,
+          "    $r2 = LDD %stack.255, 0"
+        ],
+        "context": [
+          "$r0 = SRL_ri killed $r0, 32",
+          "$r0 = SLL_ri killed $r0, 32",
+          "$w4 = COPY $w2, implicit-def $r4",
+          "$r0 = OR_rr killed $r0, killed $r4",
+          "STD killed $r0, %stack.273, 0",
+          "$w2 = MOV_ri_32 1",
+          "STW32 killed $w2, %stack.250, 0",
+          "$r2 = LDD %stack.255, 0",
+          "STD killed $r2, %stack.244, 0",
+          "$w2 = MOV_ri_32 0",
+          "STW32 killed $w2, %stack.257, 0"
+        ]
+      },
+      {
+        "block": "bb.37542 (%ir-block.51140):",
+        "index": 4,
+        "store": "STD killed $r1, %stack.244, 0, debug-location !7504",
+        "definition": [
+          3,
+          "    $r1 = LDD killed $r1, 0, debug-location !7504 :: (load (s64) from %ir.51139)"
+        ],
+        "context": [
+          "successors: %bb.37544(0x80000000)",
+          "liveins: $r1, $r7, $r9",
+          "",
+          "$r1 = LDD killed $r1, 0, debug-location !7504 :: (load (s64) from %ir.51139)",
+          "STD killed $r1, %stack.244, 0, debug-location !7504",
+          "JMP %bb.37544, debug-location !7504",
+          ""
+        ]
+      }
+    ]
+  },
+  "245": {
+    "stores": 42,
+    "loads": 4072,
+    "definitions": [
+      [
+        "predecessor",
+        30
+      ],
+      [
+        "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6853, implicit killed $r1, implicit-def $r1, debug-location !6851",
+        1
+      ],
+      [
+        "$r3 = ADD_rr killed $r3, killed $r6, debug-location !6893",
+        1
+      ],
+      [
+        "JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !10494",
+        1
+      ],
+      [
+        "$r2 = LDD $r1, 0, debug-location !10889 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+        1
+      ],
+      [
+        "$r2 = ADD_ri killed $r2, 1, debug-location !10908",
+        1
+      ],
+      [
+        "$r2 = ADD_ri killed $r2, 2, debug-location !10974",
+        1
+      ],
+      [
+        "$r2 = LDD $r1, 0, debug-location !6786 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+        1
+      ],
+      [
+        "$r7 = ADD_ri killed $r7, 1, debug-location !11075",
+        1
+      ],
+      [
+        "$r1 = ADD_ri killed $r1, 2, debug-location !11129",
+        1
+      ],
+      [
+        "$r2 = LDD $r1, 0, debug-location !11218 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+        1
+      ],
+      [
+        "$r2 = LDD $r1, 0, debug-location !11228 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.41 (%ir-block.582):",
+        "index": 34,
+        "store": "STD killed $r2, %stack.245, 0",
+        "definition": null,
+        "context": [
+          "$w5 = COPY $w4, implicit-def $r5",
+          "$r5 = SLL_ri killed $r5, 32",
+          "$r0 = OR_rr killed $r0, killed $r5",
+          "STD killed $r0, %stack.273, 0",
+          "$w4 = MOV_ri_32 0",
+          "STW32 killed $w4, %stack.276, 0",
+          "$w4 = MOV_ri_32 0",
+          "STW32 killed $w4, %stack.246, 0",
+          "STD killed $r2, %stack.245, 0",
+          "$w2 = MOV_ri_32 0",
+          "STW32 killed $w2, %stack.265, 0"
+        ]
+      },
+      {
+        "block": "bb.163 (%ir-block.1036):",
+        "index": 13,
+        "store": "STD killed $r1, %stack.245, 0",
+        "definition": [
+          12,
+          "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6853, implicit killed $r1, implicit-def $r1, debug-location !6851"
+        ],
+        "context": [
+          "STD_imm 0, %stack.0, 0, debug-location !6851 :: (store (s64) into %ir.2)",
+          "ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !6851",
+          "$r1 = MOV_rr %stack.0",
+          "$r2 = MOV_ri 4, debug-location !6851",
+          "JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !6851",
+          "ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !6851",
+          "$r1 = LDD %stack.0, 0, debug-location !6851 :: (dereferenceable load (s64) from %ir.2)",
+          "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6853, implicit killed $r1, implicit-def $r1, debug-location !6851",
+          "STD killed $r1, %stack.245, 0",
+          "$w1 = MOV_ri_32 0",
+          "STW32 killed $w1, %stack.246, 0"
+        ]
+      },
+      {
+        "block": "bb.1880 (%ir-block.1788):",
+        "index": 4,
+        "store": "STD killed $r3, %stack.245, 0, debug-location !6893",
+        "definition": [
+          3,
+          "    $r3 = ADD_rr killed $r3, killed $r6, debug-location !6893"
+        ],
+        "context": [
+          "successors: %bb.1881(0x30000000), %bb.1882(0x50000000)",
+          "liveins: $r3, $r6, $r7, $w9",
+          "",
+          "$r3 = ADD_rr killed $r3, killed $r6, debug-location !6893",
+          "STD killed $r3, %stack.245, 0, debug-location !6893",
+          "$w6 = LDW32 %stack.246, 0, debug-location !6893",
+          "$w6 = AND_ri_32 killed $w6, 255, debug-location !6893"
+        ]
+      },
+      {
+        "block": "bb.49011 (%ir-block.67057):",
+        "index": 4,
+        "store": "STD $r5, %stack.245, 0",
+        "definition": null,
+        "context": [
+          "successors: %bb.49012(0x40000000), %bb.394858(0x40000000)",
+          "liveins: $r5, $r8, $w3",
+          "",
+          "STW32 $w3, %stack.246, 0",
+          "STD $r5, %stack.245, 0",
+          "$r1 = LDD %stack.241, 0, debug-location !7697",
+          "JSLT_ri killed $r1, -7, %bb.394858, debug-location !7697"
+        ]
+      }
+    ]
+  },
+  "246": {
+    "stores": 6,
+    "loads": 10,
+    "definitions": [
+      [
+        "predecessor",
+        4
+      ],
+      [
+        "$r3 = ADD_rr killed $r3, killed $r1, debug-location !10349",
+        1
+      ],
+      [
+        "JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !10506",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.147984 (%ir-block.237047):",
+        "index": 10,
+        "store": "STD $r3, %stack.246, 0",
+        "definition": [
+          7,
+          "    $r3 = ADD_rr killed $r3, killed $r1, debug-location !10349"
+        ],
+        "context": [
+          "",
+          "DBG_LABEL !2851, debug-location !10350",
+          "$r2 = LDD %stack.245, 0",
+          "$r3 = COPY $r2, debug-location !10349",
+          "$r1 = LDD %stack.249, 0, debug-location !10349",
+          "$r3 = ADD_rr killed $r3, killed $r1, debug-location !10349",
+          "DBG_LABEL !2853, debug-location !10353",
+          "DBG_LABEL !2852, debug-location !10351",
+          "STD $r3, %stack.246, 0",
+          "JEQ_ri killed $r3, -2, %bb.148733, debug-location !10354",
+          "JMP %bb.147985, debug-location !10354"
+        ]
+      },
+      {
+        "block": "bb.158462 (%ir-block.257328):",
+        "index": 13,
+        "store": "STD $r0, %stack.246, 0, debug-location !10506",
+        "definition": [
+          11,
+          "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !10506"
+        ],
+        "context": [
+          "DBG_LABEL !2951, debug-location !10505",
+          "$r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !10506",
+          "$r2 = ADD_ri killed $r2, 248, debug-location !10506",
+          "INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, $r8, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !6665, debug-location !10506",
+          "ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !10506",
+          "$r1 = LD_imm64 @string_prefix_maps_heap, debug-location !10506",
+          "JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !10506",
+          "ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !10506",
+          "STD $r0, %stack.246, 0, debug-location !10506",
+          "JSLT_ri $r8, -231, %bb.158464, debug-location !10506",
+          "JMP %bb.158463, debug-location !10506"
+        ]
+      },
+      {
+        "block": "bb.187006 (%ir-block.314736):",
+        "index": 10,
+        "store": "STD killed $r0, %stack.246, 0",
+        "definition": null,
+        "context": [
+          "",
+          "$r3 = LDD %stack.260, 0, debug-location !11279",
+          "$r1 = LDD %stack.270, 0, debug-location !11279",
+          "$r3 = ADD_rr killed $r3, killed $r1, debug-location !11279",
+          "STD_imm 0, %stack.0, 0, debug-location !11279 :: (store (s64) into %ir.2)",
+          "ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !11279",
+          "$r1 = MOV_rr %stack.0",
+          "$r2 = MOV_ri 2, debug-location !11279",
+          "STD killed $r0, %stack.246, 0",
+          "JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !11279",
+          "$r0 = LDD %stack.246, 0"
+        ]
+      },
+      {
+        "block": "bb.187134 (%ir-block.315202):",
+        "index": 10,
+        "store": "STD killed $r0, %stack.246, 0",
+        "definition": null,
+        "context": [
+          "",
+          "$r3 = COPY $r0, debug-location !11300",
+          "$r1 = LDD %stack.270, 0, debug-location !11300",
+          "$r3 = ADD_rr killed $r3, killed $r1, debug-location !11300",
+          "STD_imm 0, %stack.0, 0, debug-location !11300 :: (store (s64) into %ir.2)",
+          "ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !11300",
+          "$r1 = MOV_rr %stack.0",
+          "$r2 = MOV_ri 1, debug-location !11300",
+          "STD killed $r0, %stack.246, 0",
+          "JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !11300",
+          "$r0 = LDD %stack.246, 0"
+        ]
+      }
+    ]
+  },
+  "215": {
+    "stores": 49,
+    "loads": 249,
+    "definitions": [
+      [
+        "predecessor",
+        18
+      ],
+      [
+        "$r5 = LDD %stack.254, 0, debug-location !7121",
+        1
+      ],
+      [
+        "$r4 = LDD %stack.252, 0, debug-location !7124",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.259, 0, debug-location !7126",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.244, 0, debug-location !7128",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.245, 0, debug-location !7544",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.252, 0, debug-location !7756",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.244, 0, debug-location !7758",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.252, 0, debug-location !8721",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.244, 0, debug-location !8723",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.261, 0, debug-location !8845",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.254, 0, debug-location !8847",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.5019 (%ir-block.4165):",
+        "index": 3,
+        "store": "STD $r7, %stack.215, 0, debug-location !7086 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+        "definition": null,
+        "context": [
+          "successors: %bb.5020(0x3d89d89e), %bb.5035(0x42762762)",
+          "liveins: $r7, $r8, $r9",
+          "",
+          "STD $r7, %stack.215, 0, debug-location !7086 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !7086 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -61441, debug-location !7086"
+        ]
+      },
+      {
+        "block": "bb.6092 (%ir-block.5017):",
+        "index": 4,
+        "store": "STD killed $r5, %stack.215, 0, debug-location !7121 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+        "definition": [
+          3,
+          "    $r5 = LDD %stack.254, 0, debug-location !7121"
+        ],
+        "context": [
+          "successors: %bb.6093(0x3d89d89e), %bb.6108(0x42762762)",
+          "liveins: $r1, $r2, $r3, $r4",
+          "",
+          "$r5 = LDD %stack.254, 0, debug-location !7121",
+          "STD killed $r5, %stack.215, 0, debug-location !7121 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+          "$r5 = COPY $r4, debug-location !7121",
+          "$r5 = AND_ri killed $r5, 15, debug-location !7121"
+        ]
+      },
+      {
+        "block": "bb.6626 (%ir-block.5512):",
+        "index": 4,
+        "store": "STD killed $r4, %stack.215, 0, debug-location !7124 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+        "definition": [
+          3,
+          "    $r4 = LDD %stack.252, 0, debug-location !7124"
+        ],
+        "context": [
+          "successors: %bb.6627(0x3d89d89e), %bb.6642(0x42762762)",
+          "liveins: $r1, $r2, $r3",
+          "",
+          "$r4 = LDD %stack.252, 0, debug-location !7124",
+          "STD killed $r4, %stack.215, 0, debug-location !7124 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+          "$r4 = COPY $r3, debug-location !7124",
+          "$r4 = AND_ri killed $r4, 15, debug-location !7124"
+        ]
+      },
+      {
+        "block": "bb.7160 (%ir-block.6007):",
+        "index": 4,
+        "store": "STD killed $r3, %stack.215, 0, debug-location !7126 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+        "definition": [
+          3,
+          "    $r3 = LDD %stack.259, 0, debug-location !7126"
+        ],
+        "context": [
+          "successors: %bb.7161(0x3d89d89e), %bb.7176(0x42762762)",
+          "liveins: $r1, $r2",
+          "",
+          "$r3 = LDD %stack.259, 0, debug-location !7126",
+          "STD killed $r3, %stack.215, 0, debug-location !7126 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+          "$r3 = COPY $r2, debug-location !7126",
+          "$r3 = AND_ri killed $r3, 15, debug-location !7126"
+        ]
+      }
+    ]
+  },
+  "213": {
+    "stores": 6402,
+    "loads": 25176,
+    "definitions": [
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !16300",
+        24
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10592",
+        17
+      ],
+      [
+        "$r2 = AND_rr killed $r2, killed $r1, debug-location !6788",
+        16
+      ],
+      [
+        "$r2 = AND_rr killed $r2, killed $r1, debug-location !7447",
+        16
+      ],
+      [
+        "$r2 = AND_rr killed $r2, killed $r1, debug-location !7456",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !8218",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !8274",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !8298",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10174",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10194",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10270",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10282",
+        16
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 74,
+        "store": "STD killed $r7, %stack.213, 0, debug-location !6645 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+        "definition": [
+          73,
+          "    $r7 = AND_rr killed $r7, $r9, debug-location !6645"
+        ],
+        "context": [
+          "$r3 = LDD $r6, 0, debug-location !6633 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+          "$r4 = LDD $r6, 0, debug-location !6636 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+          "$r5 = LDD $r6, 0, debug-location !6639 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+          "$r7 = LDD $r6, 0, debug-location !6642 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+          "DBG_LABEL !515, debug-location !6644",
+          "STD killed $r7, %stack.248, 0, debug-location !6645",
+          "$r7 = LDD %stack.213, 0, debug-location !6645 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r7 = AND_rr killed $r7, $r9, debug-location !6645",
+          "STD killed $r7, %stack.213, 0, debug-location !6645 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "STD_imm 0, %stack.240, 0, debug-location !6645 :: (volatile store (s64) into %ir.242, !tbaa !6566)",
+          "$r8 = LD_imm64 @__x86_sim_stack_arena, debug-location !6645"
+        ]
+      },
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 83,
+        "store": "STD killed $r0, %stack.213, 0, debug-location !6645 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+        "definition": [
+          82,
+          "    $r0 = OR_rr killed $r0, killed $r7, debug-location !6645"
+        ],
+        "context": [
+          "STD_imm 0, %stack.240, 0, debug-location !6645 :: (volatile store (s64) into %ir.242, !tbaa !6566)",
+          "$r8 = LD_imm64 @__x86_sim_stack_arena, debug-location !6645",
+          "STD $r0, $r8, 240, debug-location !6645 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 30)`, !tbaa !6646)",
+          "STD killed $r0, %stack.240, 0, debug-location !6645 :: (volatile store (s64) into %ir.242, !tbaa !6566)",
+          "$r0 = LDD %stack.213, 0, debug-location !6645 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r0 = AND_rr killed $r0, killed $r9, debug-location !6645",
+          "$r7 = LD_imm64 648518346341351424",
+          "$r0 = OR_rr killed $r0, killed $r7, debug-location !6645",
+          "STD killed $r0, %stack.213, 0, debug-location !6645 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "$r7 = LD_imm64 -67553994410557441",
+          "DBG_LABEL !516, debug-location !6647"
+        ]
+      },
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 88,
+        "store": "STD killed $r0, %stack.213, 0, debug-location !6648 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+        "definition": [
+          87,
+          "    $r0 = AND_rr killed $r0, $r7, debug-location !6648"
+        ],
+        "context": [
+          "$r0 = AND_rr killed $r0, killed $r9, debug-location !6645",
+          "$r7 = LD_imm64 648518346341351424",
+          "$r0 = OR_rr killed $r0, killed $r7, debug-location !6645",
+          "STD killed $r0, %stack.213, 0, debug-location !6645 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "$r7 = LD_imm64 -67553994410557441",
+          "DBG_LABEL !516, debug-location !6647",
+          "$r0 = LDD %stack.213, 0, debug-location !6648 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r0 = AND_rr killed $r0, $r7, debug-location !6648",
+          "STD killed $r0, %stack.213, 0, debug-location !6648 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "STD_imm 0, %stack.239, 0, debug-location !6648 :: (volatile store (s64) into %ir.241, !tbaa !6566)",
+          "STD $r5, $r8, 232, debug-location !6648 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 29)`, !tbaa !6646)"
+        ]
+      },
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 96,
+        "store": "STD killed $r5, %stack.213, 0, debug-location !6648 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+        "definition": [
+          95,
+          "    $r5 = OR_rr killed $r5, killed $r0, debug-location !6648"
+        ],
+        "context": [
+          "STD killed $r0, %stack.213, 0, debug-location !6648 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "STD_imm 0, %stack.239, 0, debug-location !6648 :: (volatile store (s64) into %ir.241, !tbaa !6566)",
+          "STD $r5, $r8, 232, debug-location !6648 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 29)`, !tbaa !6646)",
+          "STD killed $r5, %stack.239, 0, debug-location !6648 :: (volatile store (s64) into %ir.241, !tbaa !6566)",
+          "$r5 = LDD %stack.213, 0, debug-location !6648 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+          "$r5 = AND_rr killed $r5, killed $r7, debug-location !6648",
+          "$r0 = LD_imm64 40532396646334464",
+          "$r5 = OR_rr killed $r5, killed $r0, debug-location !6648",
+          "STD killed $r5, %stack.213, 0, debug-location !6648 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+          "$r0 = LD_imm64 -4222124650659841",
+          "DBG_LABEL !517, debug-location !6649"
+        ]
+      }
+    ]
+  },
+  "212": {
+    "stores": 5967,
+    "loads": 23400,
+    "definitions": [
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !16300",
+        24
+      ],
+      [
+        "$r2 = AND_rr killed $r2, killed $r1, debug-location !6788",
+        16
+      ],
+      [
+        "$r2 = AND_rr killed $r2, killed $r1, debug-location !7447",
+        16
+      ],
+      [
+        "$r2 = AND_rr killed $r2, killed $r1, debug-location !7456",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !8218",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !8274",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !8298",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10174",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10194",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10270",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10282",
+        16
+      ],
+      [
+        "$r1 = AND_rr killed $r1, killed $r2, debug-location !10450",
+        16
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 166,
+        "store": "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+        "definition": [
+          165,
+          "    $r1 = AND_ri killed $r1, -3841, debug-location !6664"
+        ],
+        "context": [
+          "$r1 = MOV_ri -84",
+          "INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !6665, debug-location !6664",
+          "ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !6664",
+          "$r1 = LD_imm64 @process_call_heap, debug-location !6664",
+          "JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !6664",
+          "ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !6664",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -3841, debug-location !6664",
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.214, 0, debug-location !6664 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)"
+        ]
+      },
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 170,
+        "store": "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+        "definition": [
+          169,
+          "    $r1 = AND_ri killed $r1, -61441, debug-location !6664"
+        ],
+        "context": [
+          "JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !6664",
+          "ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !6664",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -3841, debug-location !6664",
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.214, 0, debug-location !6664 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -61441, debug-location !6664",
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.215, 0, debug-location !6664 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)"
+        ]
+      },
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 174,
+        "store": "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+        "definition": [
+          173,
+          "    $r1 = AND_ri killed $r1, -983041, debug-location !6664"
+        ],
+        "context": [
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.214, 0, debug-location !6664 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -61441, debug-location !6664",
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.215, 0, debug-location !6664 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -983041, debug-location !6664",
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.216, 0, debug-location !6664 :: (volatile store (s64) into %ir.218, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)"
+        ]
+      },
+      {
+        "block": "bb.0 (%ir-block.1):",
+        "index": 178,
+        "store": "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+        "definition": [
+          177,
+          "    $r1 = AND_ri killed $r1, -15728641, debug-location !6664"
+        ],
+        "context": [
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.215, 0, debug-location !6664 :: (volatile store (s64) into %ir.217, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -983041, debug-location !6664",
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.216, 0, debug-location !6664 :: (volatile store (s64) into %ir.218, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -15728641, debug-location !6664",
+          "STD killed $r1, %stack.212, 0, debug-location !6664 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+          "STD_imm 0, %stack.217, 0, debug-location !6664 :: (volatile store (s64) into %ir.219, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !6664 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)"
+        ]
+      }
+    ]
+  },
+  "214": {
+    "stores": 49,
+    "loads": 249,
+    "definitions": [
+      [
+        "predecessor",
+        18
+      ],
+      [
+        "$r5 = LDD %stack.254, 0, debug-location !7121",
+        1
+      ],
+      [
+        "$r4 = LDD %stack.252, 0, debug-location !7124",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.259, 0, debug-location !7126",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.244, 0, debug-location !7128",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.245, 0, debug-location !7544",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.252, 0, debug-location !7756",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.244, 0, debug-location !7758",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.252, 0, debug-location !8721",
+        1
+      ],
+      [
+        "$r2 = LDD %stack.244, 0, debug-location !8723",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.261, 0, debug-location !8845",
+        1
+      ],
+      [
+        "$r3 = LDD %stack.254, 0, debug-location !8847",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.4984 (%ir-block.4159):",
+        "index": 3,
+        "store": "STD $r7, %stack.214, 0, debug-location !7086 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+        "definition": null,
+        "context": [
+          "successors: %bb.4985(0x40000000), %bb.5002(0x40000000)",
+          "liveins: $r7, $r8, $r9",
+          "",
+          "STD $r7, %stack.214, 0, debug-location !7086 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+          "$r1 = LDD %stack.212, 0, debug-location !7086 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+          "$r1 = AND_ri killed $r1, -3841, debug-location !7086"
+        ]
+      },
+      {
+        "block": "bb.6057 (%ir-block.5008):",
+        "index": 4,
+        "store": "STD killed $r5, %stack.214, 0, debug-location !7121 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+        "definition": [
+          3,
+          "    $r5 = LDD %stack.254, 0, debug-location !7121"
+        ],
+        "context": [
+          "successors: %bb.6058(0x40000000), %bb.6075(0x40000000)",
+          "liveins: $r1, $r2, $r3, $r4",
+          "",
+          "$r5 = LDD %stack.254, 0, debug-location !7121",
+          "STD killed $r5, %stack.214, 0, debug-location !7121 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+          "$r5 = COPY $r4, debug-location !7121",
+          "$r5 = AND_ri killed $r5, 15, debug-location !7121"
+        ]
+      },
+      {
+        "block": "bb.6591 (%ir-block.5503):",
+        "index": 4,
+        "store": "STD killed $r4, %stack.214, 0, debug-location !7124 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+        "definition": [
+          3,
+          "    $r4 = LDD %stack.252, 0, debug-location !7124"
+        ],
+        "context": [
+          "successors: %bb.6592(0x40000000), %bb.6609(0x40000000)",
+          "liveins: $r1, $r2, $r3",
+          "",
+          "$r4 = LDD %stack.252, 0, debug-location !7124",
+          "STD killed $r4, %stack.214, 0, debug-location !7124 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+          "$r4 = COPY $r3, debug-location !7124",
+          "$r4 = AND_ri killed $r4, 15, debug-location !7124"
+        ]
+      },
+      {
+        "block": "bb.7125 (%ir-block.5998):",
+        "index": 4,
+        "store": "STD killed $r3, %stack.214, 0, debug-location !7126 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+        "definition": [
+          3,
+          "    $r3 = LDD %stack.259, 0, debug-location !7126"
+        ],
+        "context": [
+          "successors: %bb.7126(0x40000000), %bb.7143(0x40000000)",
+          "liveins: $r1, $r2",
+          "",
+          "$r3 = LDD %stack.259, 0, debug-location !7126",
+          "STD killed $r3, %stack.214, 0, debug-location !7126 :: (volatile store (s64) into %ir.216, !tbaa !6566)",
+          "$r3 = COPY $r2, debug-location !7126",
+          "$r3 = AND_ri killed $r3, 15, debug-location !7126"
+        ]
+      }
+    ]
+  },
+  "247": {
+    "stores": 333,
+    "loads": 428,
+    "definitions": [
+      [
+        "predecessor",
+        63
+      ],
+      [
+        "$r3 = MOV_ri 0",
+        7
+      ],
+      [
+        "$r2 = MOV_ri 0",
+        6
+      ],
+      [
+        "$w1 = KILL $w1, implicit killed $r1, implicit-def $r1",
+        5
+      ],
+      [
+        "$r4 = MOV_ri 0",
+        3
+      ],
+      [
+        "$r1 = MOV_ri 0",
+        2
+      ],
+      [
+        "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6962, implicit killed $r1, implicit-def $r1, debug-location !6984",
+        1
+      ],
+      [
+        "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6962, implicit killed $r1, implicit-def $r1, debug-location !7007",
+        1
+      ],
+      [
+        "$r1 = LD_imm64 6442450944",
+        1
+      ],
+      [
+        "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6853, implicit killed $r1, implicit-def $r1, debug-location !7088",
+        1
+      ],
+      [
+        "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6962, implicit killed $r1, implicit-def $r1, debug-location !7092",
+        1
+      ],
+      [
+        "$r0 = AND_rr killed $r0, killed $r8, debug-location !7203",
+        1
+      ]
+    ],
+    "samples": [
+      {
+        "block": "bb.41 (%ir-block.582):",
+        "index": 55,
+        "store": "STD killed $r3, %stack.247, 0",
+        "definition": null,
+        "context": [
+          "STW32 killed $w2, %stack.250, 0",
+          "$r2 = LDD %stack.255, 0",
+          "STD killed $r2, %stack.244, 0",
+          "$w2 = MOV_ri_32 0",
+          "STW32 killed $w2, %stack.257, 0",
+          "STD killed $r1, %stack.253, 0",
+          "$w1 = MOV_ri_32 0",
+          "STW32 killed $w1, %stack.256, 0",
+          "STD killed $r3, %stack.247, 0",
+          "$w1 = MOV_ri_32 6",
+          "STW32 killed $w1, %stack.258, 0"
+        ]
+      },
+      {
+        "block": "bb.1867 (%ir-block.1770):",
+        "index": 6,
+        "store": "STD $r1, %stack.247, 0",
+        "definition": null,
+        "context": [
+          "successors: %bb.1868(0x40000000), %bb.1869(0x40000000)",
+          "liveins: $r1, $r6, $r7, $w9",
+          "",
+          "DBG_LABEL !665, debug-location !6887",
+          "$w2 = LDW32 %stack.256, 0, debug-location !6888",
+          "$w2 = AND_ri_32 killed $w2, 255, debug-location !6888",
+          "STD $r1, %stack.247, 0",
+          "JNE_ri_32 killed $w2, 4, %bb.1869, debug-location !6888",
+          "JMP %bb.1868, debug-location !6888"
+        ]
+      },
+      {
+        "block": "bb.3754 (%ir-block.3007):",
+        "index": 13,
+        "store": "STD $r1, %stack.247, 0",
+        "definition": [
+          6,
+          "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6962, implicit killed $r1, implicit-def $r1, debug-location !6984"
+        ],
+        "context": [
+          "$w1 = ADD_ri_32 $w1, -15, implicit killed $r1, implicit-def $r1, debug-location !6984",
+          "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6962, implicit killed $r1, implicit-def $r1, debug-location !6984",
+          "$w2 = MOV_ri_32 0",
+          "DBG_LABEL !740, debug-location !6987",
+          "DBG_LABEL !739, debug-location !6985",
+          "STW32 killed $w2, %stack.257, 0",
+          "$w2 = MOV_ri_32 0",
+          "STW32 killed $w2, %stack.256, 0",
+          "STD $r1, %stack.247, 0",
+          "JULT_ri_32 $w1, 2, %bb.13997, implicit killed $r1, debug-location !6988",
+          "JMP %bb.3755, debug-location !6988"
+        ]
+      },
+      {
+        "block": "bb.4293 (%ir-block.3463):",
+        "index": 10,
+        "store": "STD $r1, %stack.247, 0",
+        "definition": [
+          6,
+          "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6962, implicit killed $r1, implicit-def $r1, debug-location !7007"
+        ],
+        "context": [
+          "",
+          "DBG_LABEL !763, debug-location !7006",
+          "$w1 = COPY $w7, implicit-def $r1, debug-location !7007",
+          "$w1 = ADD_ri_32 $w1, -38, implicit killed $r1, implicit-def $r1, debug-location !7007",
+          "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !6962, implicit killed $r1, implicit-def $r1, debug-location !7007",
+          "$w0 = MOV_ri_32 4, implicit-def $r0",
+          "DBG_LABEL !765, debug-location !7010",
+          "DBG_LABEL !764, debug-location !7008",
+          "STD $r1, %stack.247, 0",
+          "JULT_ri_32 $w1, 2, %bb.16654, implicit killed $r1, debug-location !7011",
+          "JMP %bb.4294, debug-location !7011"
+        ]
+      }
+    ]
+  }
+}
