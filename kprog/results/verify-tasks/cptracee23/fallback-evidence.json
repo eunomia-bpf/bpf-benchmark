@@ -1,0 +1,295 @@
+{
+  "request": "post-3EJcuD",
+  "diagnostic_only": true,
+  "captured_visits": 1322708,
+  "distinct_instructions": 208,
+  "source_commit": "95f3aaff688e52253fc61b602c1c551ce196589c",
+  "verify_source_commit": "2bdbc4b44e4b79e3ca9328d16a64db8ab464417b",
+  "measured_cause": "Original byte-copy fallback remains reachable after typed fast paths. Its scalar index is separately enumerated at the native compare, recovered read and map-byte store.",
+  "instructions": [
+    {
+      "B": 120529,
+      "P": "/* 0x3feb: mov    BYTE PTR [rdi+r11*1],al */",
+      "visits": 6360,
+      "instruction": "120529: (79) r2 = *(u64 *)(r10 -432)",
+      "differing": {},
+      "sample_states": [
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-432=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))"
+      ]
+    },
+    {
+      "B": 120530,
+      "P": "/* 0x3feb: mov    BYTE PTR [rdi+r11*1],al */",
+      "visits": 6360,
+      "instruction": "120530: (79) r3 = *(u64 *)(r10 -400)",
+      "differing": {
+        "R3": {
+          "distinct": 4010,
+          "examples": [
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006"
+          ],
+          "minimum": 85,
+          "maximum": 4094
+        },
+        "fp-400": {
+          "distinct": 4010,
+          "examples": [
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006"
+          ],
+          "minimum": 85,
+          "maximum": 4094
+        }
+      },
+      "sample_states": [
+        "R3=85 R10=fp0 fp-400=85",
+        "R3=86 R10=fp0 fp-400=86",
+        "R3=87 R10=fp0 fp-400=87"
+      ]
+    },
+    {
+      "B": 120532,
+      "P": null,
+      "visits": 6360,
+      "instruction": "120532: (73) *(u8 *)(r2 +0) = r1",
+      "differing": {
+        "R1": {
+          "distinct": 4010,
+          "examples": [
+            "scalar(id=1102776,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102792,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102808,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102824,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102840,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102856,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102872,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102888,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          ]
+        },
+        "R2": {
+          "distinct": 4010,
+          "examples": [
+            "map_value(map=bufs,ks=4,vs=32768,off=100,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,off=1000,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,off=1001,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,off=1002,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,off=1003,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,off=1004,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,off=1005,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+            "map_value(map=bufs,ks=4,vs=32768,off=1006,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))"
+          ]
+        }
+      },
+      "sample_states": [
+        "R1=scalar(id=1102776,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=map_value(map=bufs,ks=4,vs=32768,off=85,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+        "R1=scalar(id=1102792,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=map_value(map=bufs,ks=4,vs=32768,off=86,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+        "R1=scalar(id=1102808,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=map_value(map=bufs,ks=4,vs=32768,off=87,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))"
+      ]
+    },
+    {
+      "B": 120535,
+      "P": "/* 0x3feb: mov    BYTE PTR [rdi+r11*1],al */",
+      "visits": 6360,
+      "instruction": "120535: (79) r1 = *(u64 *)(r10 -440)",
+      "differing": {
+        "R1": {
+          "distinct": 4010,
+          "examples": [
+            "scalar(id=1102776,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102792,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102808,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102824,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102840,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102856,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102872,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102888,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          ]
+        },
+        "fp-440": {
+          "distinct": 4010,
+          "examples": [
+            "scalar(id=1102776,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102792,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102808,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102824,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102840,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102856,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102872,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "scalar(id=1102888,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          ]
+        }
+      },
+      "sample_states": [
+        "R1=scalar(id=1102776,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-440=scalar(id=1102776,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1102792,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-440=scalar(id=1102792,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1102808,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-440=scalar(id=1102808,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+      ]
+    },
+    {
+      "B": 120536,
+      "P": "/* 0x3ff2: test   al,al */",
+      "visits": 6360,
+      "instruction": "120536: (56) if w2 != 0x4 goto pc-373",
+      "differing": {},
+      "sample_states": []
+    },
+    {
+      "B": 120176,
+      "P": "/* 0x3fd9: cmp    r10,r11 */",
+      "visits": 6359,
+      "instruction": "120176: (79) r1 = *(u64 *)(r10 -376)",
+      "differing": {
+        "R1": {
+          "distinct": 6359,
+          "examples": [
+            "scalar(id=1102790,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102806,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102822,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102838,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102854,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102870,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102886,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102902,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+          ]
+        },
+        "fp-376": {
+          "distinct": 6359,
+          "examples": [
+            "scalar(id=1102790,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102806,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102822,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102838,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102854,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102870,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102886,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(id=1102902,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+          ]
+        }
+      },
+      "sample_states": [
+        "R1=scalar(id=1102790,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-376=scalar(id=1102790,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1102806,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-376=scalar(id=1102806,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1102822,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-376=scalar(id=1102822,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+      ]
+    },
+    {
+      "B": 120179,
+      "P": "/* 0x3fd9: cmp    r10,r11 */",
+      "visits": 6359,
+      "instruction": "120179: (79) r2 = *(u64 *)(r10 -400)",
+      "differing": {
+        "R2": {
+          "distinct": 4010,
+          "examples": [
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006"
+          ],
+          "minimum": 86,
+          "maximum": 4095
+        },
+        "fp-400": {
+          "distinct": 4010,
+          "examples": [
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006"
+          ],
+          "minimum": 86,
+          "maximum": 4095
+        }
+      },
+      "sample_states": [
+        "R2=86 R10=fp0 fp-400=86",
+        "R2=87 R10=fp0 fp-400=87",
+        "R2=88 R10=fp0 fp-400=88"
+      ]
+    },
+    {
+      "B": 120180,
+      "P": "/* 0x3fd9: cmp    r10,r11 */",
+      "visits": 6359,
+      "instruction": "120180: (3d) if r2 >= r1 goto pc+360",
+      "differing": {
+        "R1": {
+          "distinct": 4009,
+          "examples": [
+            "4095",
+            "scalar(smin=umin=smin32=umin32=100,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(smin=umin=smin32=umin32=1000,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(smin=umin=smin32=umin32=1001,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(smin=umin=smin32=umin32=1002,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(smin=umin=smin32=umin32=1003,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(smin=umin=smin32=umin32=1004,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+            "scalar(smin=umin=smin32=umin32=1005,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+          ],
+          "minimum": 4095,
+          "maximum": 4095
+        },
+        "R2": {
+          "distinct": 4009,
+          "examples": [
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006"
+          ],
+          "minimum": 86,
+          "maximum": 4094
+        }
+      },
+      "sample_states": [
+        "R1=scalar(smin=umin=smin32=umin32=87,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=86",
+        "R1=scalar(smin=umin=smin32=umin32=88,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=87",
+        "R1=scalar(smin=umin=smin32=umin32=89,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=88"
+      ]
+    },
+    {
+      "B": 120181,
+      "P": "/* 0x3fd9: cmp    r10,r11 */",
+      "visits": 6358,
+      "instruction": "120181: (61) r2 = *(u32 *)(r10 -352)",
+      "differing": {},
+      "sample_states": [
+        "R2=0 R10=fp0 fp-352=mmmm0"
+      ]
+    },
+    {
+      "B": 120183,
+      "P": "/* 0x3fe6: movzx  eax,BYTE PTR [rsi+r11*1] */",
+      "visits": 6358,
+      "instruction": "120183: (56) if w2 != 0x4 goto pc+14",
+      "differing": {},
+      "sample_states": []
+    }
+  ],
+  "candidate": "13a7e84ca3",
+  "differential_cases_per_path": 168
+}
