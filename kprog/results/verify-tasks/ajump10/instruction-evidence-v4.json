@@ -1,0 +1,76 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-djjiwy": {
+    "checker_tail": [
+      "4487: (b7) r4 = 0                     ; R4=0 refs=2184",
+      "4488: (b4) w1 = 0                     ; R1=0 refs=2184",
+      "4489: (63) *(u32 *)(r10 -424) = r1    ; R1=0 R10=fp0 fp-424=????0 refs=2184",
+      "4490: (18) r1 = 0xffff0000c307e930    ; R1=map_value(map=kprog_unspec,ks=4,vs=8) refs=2184",
+      "4492: (79) r1 = *(u64 *)(r1 +0)       ; R1=scalar() refs=2184",
+      "4493: (61) r8 = *(u32 *)(r10 -400)    ; R8=1 R10=fp0 fp-400=mmmm1 refs=2184",
+      "4494: (55) if r1 != 0x0 goto pc+16",
+      "The sequence of 65537 jumps is too complex.",
+      "verification time 10425065 usec",
+      "stack depth 448+24",
+      "processed 5242515 insns (limit 16777216) max_states_per_insn 65 total_states 319313 peak_states 41217 mark_read 0",
+      ""
+    ],
+    "B": 4494,
+    "disassembly": [
+      "; LBB_END0_1027():",
+      "    4487:\tr4 = 0x0",
+      "    4488:\tw1 = 0x0",
+      "; /var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-24aed5953b7d3867a70b28213524b3d36ef7e1bb1fccc3b00210822c968de9aa-ao91or_3/generated/trusted_arm64.bpf.c:8693",
+      "    4489:\t*(u32 *)(r10 - 0x1a8) = r1",
+      "    4490:\tr1 = 0x0 ll",
+      "    4492:\tr1 = *(u64 *)(r1 + 0x0)",
+      "    4493:\tr8 = *(u32 *)(r10 - 0x190)",
+      "    4494:\tif r1 != 0x0 goto +0x10 <LBB_END0_1032>",
+      "",
+      "0000000000008c78 <LBB_END0_1028>:",
+      "; LBB0_1029():"
+    ],
+    "BTF_source": {
+      "offset": 35912,
+      "file": "/var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-djjiwy/cache/.build-24aed5953b7d3867a70b28213524b3d36ef7e1bb1fccc3b00210822c968de9aa-ao91or_3/generated/trusted_arm64.bpf.c",
+      "line": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X11, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line_number": 8693
+    }
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w": {
+    "checker_tail": [
+      "3651: (07) r6 += -288                 ; R6=fp-288",
+      "3652: (bf) r1 = r6                    ; R1=fp-288 R6=fp-288",
+      "3653: (b4) w2 = 0                     ; R2=0",
+      "3654: (bc) w3 = w9                    ; R3=1 R9=1",
+      "3655: (85) call bpf_iter_num_new#69614        ; R0=scalar() fp-288=iter_num(ref_id=461697,state=active,depth=0) refs=461697",
+      "3656: (bf) r1 = r6                    ; R1=fp-288 R6=fp-288 refs=461697",
+      "3657: (85) call bpf_iter_num_next#69615",
+      "The sequence of 65537 jumps is too complex.",
+      "verification time 7977159 usec",
+      "stack depth 440+24",
+      "processed 4944300 insns (limit 16777216) max_states_per_insn 65 total_states 313115 peak_states 40050 mark_read 0",
+      ""
+    ],
+    "B": 3657,
+    "disassembly": [
+      "; /var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c:8603",
+      "    3651:\tr6 += -0x120",
+      "; /var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c:10842",
+      "    3652:\tr1 = r6",
+      "    3653:\tw2 = 0x0",
+      "    3654:\tw3 = w9",
+      "    3655:\tcall -0x1",
+      "    3656:\tr1 = r6",
+      "    3657:\tcall -0x1",
+      "    3658:\tif r0 == 0x0 goto +0xd6 <LBB_END0_751>",
+      "",
+      "0000000000007258 <LBB_END0_712>:"
+    ],
+    "BTF_source": {
+      "offset": 29216,
+      "file": "/var/tmp/kprog-tmp/ajump10/build-v4/arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w/cache/.build-038a35fa0da6f8f08e7e052e9af7429a405107fb4e9751561d008a3ab71e5993-bizwf0ml/generated/trusted_arm64.bpf.c",
+      "line": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4095);",
+      "line_number": 10842
+    }
+  }
+}
