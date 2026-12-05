@@ -1,0 +1,50 @@
+{
+  "task": "aframe86",
+  "request": "post-TNNfTY",
+  "app": "tracee",
+  "before": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "after": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "new_loads": 0,
+  "retained_verdict": {
+    "source_commit": "c0c5da0efc",
+    "verdict": "refused",
+    "instruction": 19402,
+    "processed": 435468,
+    "stack": "432+0",
+    "log": "/workspaces/kprog-raw/aframe85/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz"
+  },
+  "candidates": [
+    {
+      "source_commit": "a51c84264445fce4ef37df504073c9b13fa7695e",
+      "generation_seconds": 144.4,
+      "bsame": "same 9c666207c0636004bd99715667003b76efb0aff578f80cfd7f485a3509c6103e",
+      "verdict": "retained refusal; zero loads"
+    },
+    {
+      "source_commit": "20796cad5d013b09df3e52a1435eec96db6df6d5",
+      "generation_seconds": 151.0,
+      "bsame": "same 9c666207c0636004bd99715667003b76efb0aff578f80cfd7f485a3509c6103e",
+      "verdict": "retained refusal; zero loads"
+    },
+    {
+      "source_commit": "92202a2893397e5b26d8af68d649cf2b52232998",
+      "generation_seconds": 142.9,
+      "bsame": "same 9c666207c0636004bd99715667003b76efb0aff578f80cfd7f485a3509c6103e",
+      "verdict": "retained refusal; zero loads"
+    }
+  ],
+  "checks": {
+    "complete_spill_dataflow": 8,
+    "select_lowering": 4
+  },
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe85-20261205T145959Z",
+  "running_processes": [],
+  "landed_production_changes": []
+}
