@@ -1,0 +1,7 @@
+c1b230becd Preserve arm64 packed tag intervals through full spill words
+e73e95a808 Forward packed arm64 tag updates through halfword cells
+bd317db23c Use halfword cells to retain the arm64 frame budget
+9adf16177e Keep packed arm64 stack-tag updates within one byte
+549508a20f Fit isolated arm64 copy within the shared stack budget
+63fd353563 Give the arm64 copy function its own proof section
+8522ed6286 Isolate arm64 scalar-copy state in its native ABI
