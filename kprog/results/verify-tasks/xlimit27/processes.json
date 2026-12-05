@@ -1,0 +1,37 @@
+[
+  {
+    "pid": 893870,
+    "ppid": 1,
+    "state": "Ss",
+    "elapsed": "02:35",
+    "command": "bash /workspaces/kprog-raw/xlimit27/diagnostic-pipeline.sh"
+  },
+  {
+    "pid": 893872,
+    "ppid": 893870,
+    "state": "S",
+    "elapsed": "02:35",
+    "command": "/opt/virtme-ng/bin/python3 /usr/local/bin/vng --run /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage --cpus 3 --memory 16G --user root --rwdir /workspaces/kprog-raw/xlimit27/diagnostic/verdicts --exec mount -t debugfs none /sys/kernel/debug; insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko; env LD_PRELOAD=/workspaces/kprog-raw/xlimit27/diagnostic/state_log.so STATE_LOG_FILE=/workspaces/kprog-raw/xlimit27/diagnostic/full-state.log python3 -I /workspaces/repository/kprog/verify/verify_guest.py /workspaces/kprog-raw/xlimit27/requests.tsv /workspaces/kprog-raw/xlimit27/numeric-fallback-gen /workspaces/kprog-raw/xlimit27/diagnostic/verdicts 1 /workspaces/kprog-raw/xlimit27/diagnostic/verdicts/inner"
+  },
+  {
+    "pid": 893875,
+    "ppid": 893872,
+    "state": "S",
+    "elapsed": "02:34",
+    "command": "/bin/sh -c virtme-run --name virtme-ng --script-sh 'mount -t debugfs none /sys/kernel/debug; insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko; env LD_PRELOAD=/workspaces/kprog-raw/xlimit27/diagnostic/state_log.so STATE_LOG_FILE=/workspaces/kprog-raw/xlimit27/diagnostic/full-state.log python3 -I /workspaces/repository/kprog/verify/verify_guest.py /workspaces/kprog-raw/xlimit27/requests.tsv /workspaces/kprog-raw/xlimit27/numeric-fallback-gen /workspaces/kprog-raw/xlimit27/diagnostic/verdicts 1 /workspaces/kprog-raw/xlimit27/diagnostic/verdicts/inner' --user root       --rwdir /workspaces/kprog-raw/xlimit27/diagnostic/verdicts  --overlay-rwdir /etc --overlay-rwdir /lib --overlay-rwdir /home --overlay-rwdir /opt --overlay-rwdir /srv --overlay-rwdir /usr --overlay-rwdir /var --overlay-rwdir /tmp --pwd  --kimg /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage   --mods auto                     --cpus 3 --memory 16G            "
+  },
+  {
+    "pid": 893876,
+    "ppid": 893875,
+    "state": "S",
+    "elapsed": "02:34",
+    "command": "/opt/virtme-ng/bin/python3 /usr/local/bin/virtme-run --name virtme-ng --script-sh mount -t debugfs none /sys/kernel/debug; insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko; env LD_PRELOAD=/workspaces/kprog-raw/xlimit27/diagnostic/state_log.so STATE_LOG_FILE=/workspaces/kprog-raw/xlimit27/diagnostic/full-state.log python3 -I /workspaces/repository/kprog/verify/verify_guest.py /workspaces/kprog-raw/xlimit27/requests.tsv /workspaces/kprog-raw/xlimit27/numeric-fallback-gen /workspaces/kprog-raw/xlimit27/diagnostic/verdicts 1 /workspaces/kprog-raw/xlimit27/diagnostic/verdicts/inner --user root --rwdir /workspaces/kprog-raw/xlimit27/diagnostic/verdicts --overlay-rwdir /etc --overlay-rwdir /lib --overlay-rwdir /home --overlay-rwdir /opt --overlay-rwdir /srv --overlay-rwdir /usr --overlay-rwdir /var --overlay-rwdir /tmp --pwd --kimg /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage --mods auto --cpus 3 --memory 16G"
+  },
+  {
+    "pid": 893893,
+    "ppid": 893876,
+    "state": "Sl",
+    "elapsed": "02:34",
+    "command": "/usr/bin/qemu-system-x86_64 -name virtme-ng -m 16G -fsdev local,id=virtfs5,path=/,security_model=none,readonly=on,multidevs=remap -device virtio-9p-pci,fsdev=virtfs5,mount_tag=/dev/root -fsdev local,id=virtfs9,path=/workspaces/kprog-raw/xlimit27/diagnostic/verdicts,security_model=none,multidevs=remap -device virtio-9p-pci,fsdev=virtfs9,mount_tag=virtme.initmount0 -machine accel=kvm:tcg -device i6300esb,id=watchdog0 -cpu host,topoext=on -parallel none -net none -smp 3 -vga none -display none -serial chardev:console -chardev file,id=console,path=/dev/null -chardev stdio,id=stdin,signal=on,mux=off -device virtio-serial-pci -device virtserialport,name=virtme.stdin,chardev=stdin -chardev file,id=stdout,path=/proc/self/fd/1 -device virtio-serial-pci -device virtserialport,name=virtme.stdout,chardev=stdout -chardev file,id=stderr,path=/proc/self/fd/2 -device virtio-serial-pci -device virtserialport,name=virtme.stderr,chardev=stderr -chardev file,id=dev_stdout,path=/proc/self/fd/1 -device virtio-serial-pci -device virtserialport,name=virtme.dev_stdout,chardev=dev_stdout -chardev file,id=dev_stderr,path=/proc/self/fd/2 -device virtio-serial-pci -device virtserialport,name=virtme.dev_stderr,chardev=dev_stderr -chardev file,id=ret,path=/tmp/virtme_ret9qqb2eqz -device virtio-serial-pci -device virtserialport,name=virtme.ret,chardev=ret -no-reboot -kernel /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage -append virtme_hostname=virtme-ng nr_open=1048576 virtme_link_mods=/workspaces/.agent-state/kprog-ck/build-x86/.virtme_mods/lib/modules/0.0.0 virtme_initmount0=workspaces/kprog-raw/xlimit27/diagnostic/verdicts virtme_rw_overlay0=/etc virtme_rw_overlay1=/lib virtme_rw_overlay2=/home virtme_rw_overlay3=/opt virtme_rw_overlay4=/srv virtme_rw_overlay5=/usr virtme_rw_overlay6=/var virtme_rw_overlay7=/tmp virtme_console=ttyS0 console=ttyS0 earlyprintk=serial,ttyS0,115200 quiet loglevel=0 panic=-1 virtme.exec=`bW91bnQgLXQgZGVidWdmcyBub25lIC9zeXMva2VybmVsL2RlYnVnOyBpbnNtb2QgL3dvcmtzcGFjZXMvLmFnZW50LXN0YXRlL2twcm9nLWNrL3ZlcmlmaWVkLW1vZHVsZS9icGZfeDg2X25hdGl2ZV9sYWIua287IGVudiBMRF9QUkVMT0FEPS93b3Jrc3BhY2VzL2twcm9nLXJhdy94bGltaXQyNy9kaWFnbm9zdGljL3N0YXRlX2xvZy5zbyBTVEFURV9MT0dfRklMRT0vd29ya3NwYWNlcy9rcHJvZy1yYXcveGxpbWl0MjcvZGlhZ25vc3RpYy9mdWxsLXN0YXRlLmxvZyBweXRob24zIC1JIC93b3Jrc3BhY2VzL3JlcG9zaXRvcnkva3Byb2cvdmVyaWZ5L3ZlcmlmeV9ndWVzdC5weSAvd29ya3NwYWNlcy9rcHJvZy1yYXcveGxpbWl0MjcvcmVxdWVzdHMudHN2IC93b3Jrc3BhY2VzL2twcm9nLXJhdy94bGltaXQyNy9udW1lcmljLWZhbGxiYWNrLWdlbiAvd29ya3NwYWNlcy9rcHJvZy1yYXcveGxpbWl0MjcvZGlhZ25vc3RpYy92ZXJkaWN0cyAxIC93b3Jrc3BhY2VzL2twcm9nLXJhdy94bGltaXQyNy9kaWFnbm9zdGljL3ZlcmRpY3RzL2lubmVy` virtme_chdir=workspaces/repository virtme_root_user=1 quiet loglevel=1 init=/opt/virtme-ng/lib/python3.12/site-packages/virtme/guest/bin/virtme-ng-init -initrd /proc/self/fd/4"
+  }
+]

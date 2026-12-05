@@ -1,0 +1,42 @@
+{
+  "file": "/workspaces/repository/vendor/linux-framework/kernel/bpf/bpf_iter.c",
+  "sha256": "b104e38a5fc2fa77e9ac778b9fed43ecd637ce1fd87c1f8e5be540351dbdd1e8",
+  "lines": [
+    "__bpf_kfunc int bpf_iter_num_new(struct bpf_iter_num *it, int start, int end)",
+    "{",
+    "\tstruct bpf_iter_num_kern *s = (void *)it;",
+    "",
+    "\tBUILD_BUG_ON(sizeof(struct bpf_iter_num_kern) != sizeof(struct bpf_iter_num));",
+    "\tBUILD_BUG_ON(__alignof__(struct bpf_iter_num_kern) != __alignof__(struct bpf_iter_num));",
+    "",
+    "\t/* start == end is legit, it's an empty range and we'll just get NULL",
+    "\t * on first (and any subsequent) bpf_iter_num_next() call",
+    "\t */",
+    "\tif (start > end) {",
+    "\t\ts->cur = s->end = 0;",
+    "\t\treturn -EINVAL;",
+    "\t}",
+    "",
+    "\t/* avoid overflows, e.g., if start == INT_MIN and end == INT_MAX */",
+    "\tif ((s64)end - (s64)start > BPF_MAX_LOOPS) {",
+    "\t\ts->cur = s->end = 0;",
+    "\t\treturn -E2BIG;",
+    "\t}",
+    "",
+    "\t/* user will call bpf_iter_num_next() first,",
+    "\t * which will set s->cur to exactly start value;",
+    "\t * underflow shouldn't matter",
+    "\t */",
+    "\ts->cur = start - 1;",
+    "\ts->end = end;",
+    "",
+    "\treturn 0;",
+    "}",
+    ""
+  ],
+  "range": [
+    0,
+    4096
+  ],
+  "reason": "Fixed signed range is ordered and shorter than BPF_MAX_LOOPS; new returns zero and next enumerates each position."
+}
