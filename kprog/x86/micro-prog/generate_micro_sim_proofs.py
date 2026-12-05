@@ -1579,6 +1579,8 @@ def render_program(name: str, insns: list[NativeInsn],
         if insn.addr in captures:
             fact = captures[insn.addr]
             name = f"__x86_component_{fact['copy']:x}"
+            if 'capture' in fact:
+                lines.append(f"x86_l_{insn.addr:x}:")
             lines.extend([
                 (f"	{name}_request = (__u32)X86_SIM_L_READ_REG({fact['capture_request']});" if 'capture' in fact else
                  f"	{name}_request = (__u32)X86_SIM_L_READ_REG({fact['bound']}) + 1U;"),
@@ -1591,7 +1593,8 @@ def render_program(name: str, insns: list[NativeInsn],
         if insn.addr in cap_skips:
             continue
         label = f"x86_l_{insn.addr:x}"
-        lines.append(f"{label}:")
+        if insn.addr not in captures or 'capture' not in captures[insn.addr]:
+            lines.append(f"{label}:")
         if insn.addr in caps:
             append_x86_unsigned_cap(lines, insn, caps[insn.addr], isa=sys.modules[__name__],
                                     rodata_idents=rodata_idents)
