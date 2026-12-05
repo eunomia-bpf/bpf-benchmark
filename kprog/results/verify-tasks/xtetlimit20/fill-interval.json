@@ -1,0 +1,36 @@
+{
+  "request": "post-13aOPX",
+  "native_memset": "0x1a36",
+  "native_postfix_paths": [
+    {
+      "compare": "0x12a4",
+      "leave_if_above": "0x12a7",
+      "destination": "0x12ad..0x12b0"
+    },
+    {
+      "compare": "0x154d",
+      "leave_if_above": "0x1550",
+      "destination": "0x155b..0x155e"
+    }
+  ],
+  "unsigned_count_min": 0,
+  "unsigned_count_max": 127,
+  "destination_offset": 4,
+  "value_size": 132,
+  "last_byte_if_nonempty_max": 130,
+  "prefix_paths": {
+    "count_definition": [
+      "0x1776",
+      "0x18fa"
+    ],
+    "count_max": 255,
+    "heap_value_size": 16384
+  },
+  "native_count_copy": "0x1a32 mov edx,ebx",
+  "cause": "The existing count bound is lost in grouped-loop equality tests; P postfix paths retain unsigned count <=127.",
+  "production": "ca7f19a68c",
+  "prior_candidates": [
+    "3623a83ae6",
+    "04965e396c"
+  ]
+}
