@@ -1,0 +1,321 @@
+{
+  "task": "atrframe14",
+  "recorded_at": "2026-12-05T20:05:55.724915+00:00",
+  "inspected_master": "77cf5f32eb38498732e3b1bea61a419912e621ab",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-LZV15h",
+  "entry": "sched_process_exec_event_submit_tail",
+  "counts": {
+    "tracee_named_before": {
+      "accepted": 0,
+      "refused": 1
+    },
+    "tracee_named_after": {
+      "accepted": 0,
+      "refused": 1
+    },
+    "generations": 0,
+    "verdict_loads": 0,
+    "captures": 0
+  },
+  "source_object": {
+    "field": "task_info_t.context.comm",
+    "field_size": 16,
+    "map_value_size": 200,
+    "map_field_offset": 52,
+    "remaining_map_bytes": 148,
+    "native_scan_bound": 4095
+  },
+  "input_context": {
+    "path": "/workspaces/kprog-raw/atrframe1/contexts/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.json",
+    "sha256": "86d3a7ff78a2953e3045c19b009f76ec6f4631f0102d942cada5bc18159cf545",
+    "content": {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-LZV15h",
+      "app": "tracee",
+      "prog_type": 17,
+      "maps": [
+        {
+          "name": "bufs",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 32768,
+          "max_entries": 2,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "config_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 272,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "event_data_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 32536,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "events",
+          "map_type": 4,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "proc_info_map",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 368,
+          "max_entries": 30720,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "stack_addresses",
+          "map_type": 7,
+          "key_size": 4,
+          "value_size": 160,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "task_info_map",
+          "map_type": 9,
+          "key_size": 4,
+          "value_size": 200,
+          "max_entries": 10240,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "TRACE_EVENT_FL_TRACEPOINT": "10000000",
+        "TRACE_EVENT_FL_TRACEPOINT_BIT": "04000000",
+        "type_size_table": "00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000"
+      },
+      "inner_shapes": {},
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_arm64_arm64_sim_xdp",
+      "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+    }
+  },
+  "request_metadata": {
+    "path": "corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-LZV15h/metadata.json",
+    "sha256": "074f41de0fd6b252039553f78d275aaba4615eec39b5ad59247d65871615fe3a",
+    "keys": [
+      "version",
+      "prog_type",
+      "kernel_kfunc_context",
+      "maps",
+      "globals"
+    ],
+    "task_info_map": {
+      "name": "task_info_map",
+      "map_type": 9,
+      "key_size": 4,
+      "value_size": 200,
+      "max_entries": 10240,
+      "map_flags": 0,
+      "value_offset": null
+    }
+  },
+  "retained_B": {
+    "path": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+    "sha256": "949254572d8e544c0203e31a00bf9b719893e48927c88b336fb66c019f27097b",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "native_proof_object": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.proof.o",
+    "native_proof_sha256": "7ca494d370950fc61ace9afbbfc590445b5fb4b5a839287ed28d4f7e137c234c",
+    "verdict": {
+      "request": "post-LZV15h",
+      "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+      "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+      "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.log.gz\trefused\tB5244\tR3 max value is outside of the allowed memory range\tprocessed=729206\tstack=240+40",
+      "instruction_index": 5244,
+      "excerpt": [
+        "5238: (61) r2 = *(u32 *)(r0 +0)       ; R0=rdonly_mem(id=55860,ref_obj_id=55859,sz=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=55859",
+        "5239: (26) if w2 > 0xffe goto pc+55   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=55859",
+        "5240: (bf) r1 = r6                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) refs=55859",
+        "5241: (0f) r1 += r2                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=31993,var_off=(0x0; 0x7fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=55859",
+        "5242: (bf) r3 = r7                    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=52) R7=map_value(map=task_info_map,ks=4,vs=200,off=52) refs=55859",
+        "5243: (0f) r3 += r2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R3=map_value(map=task_info_map,ks=4,vs=200,off=52,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=55859",
+        "5244: (71) r3 = *(u8 *)(r3 +0)",
+        "invalid access to map value, value_size=200 off=4146 size=1",
+        "R3 max value is outside of the allowed memory range",
+        "verification time 1420313 usec",
+        "stack depth 240+40",
+        "processed 729206 insns (limit 16777216) max_states_per_insn 24 total_states 63996 peak_states 10083 mark_read 0",
+        ""
+      ]
+    }
+  },
+  "producer_reference_inventory": "/workspaces/kprog-raw/atrframe14/source-refs.json",
+  "context_reference_inventory": "/workspaces/kprog-raw/atrframe14/context-refs.json",
+  "sources": [
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/vmlinux_missing.h",
+      "first_line": 49,
+      "last_line": 57,
+      "sha256": "16e0b8cf8cae49da185c48ec96dda13f1e07e2829cd34ed6992e539cf4572395",
+      "text": "#define ICMPV6_ECHO_REQUEST 128\n\n#define PF_SIGNALED 0x00000400 /* Killed by a signal */\n#define PF_KTHREAD  0x00200000 /* I am a kernel thread */\n\n#define TASK_COMM_LEN 16\n\n#define PROC_SUPER_MAGIC 0x9fa0\n"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/types.h",
+      "first_line": 10,
+      "last_line": 28,
+      "sha256": "97e808389ae0025750016dc0ffeaec7cf2e0c6e947e302c00fd5f1b1d6965fea",
+      "text": "typedef struct task_context {\n    u64 start_time;               // task's start time\n    u64 cgroup_id;                // control group ID\n    u32 pid;                      // PID as in the userspace term\n    u32 tid;                      // TID as in the userspace term\n    u32 ppid;                     // Parent PID as in the userspace term\n    u32 host_pid;                 // PID in host pid namespace\n    u32 host_tid;                 // TID in host pid namespace\n    u32 host_ppid;                // Parent PID in host pid namespace\n    u32 uid;                      // task's effective UID\n    u32 mnt_id;                   // task's mount namespace ID\n    u32 pid_id;                   // task's pid namespace ID\n    char comm[TASK_COMM_LEN];     // task's comm\n    char uts_name[TASK_COMM_LEN]; // task's uts name\n    u32 flags;                    // task's status flags (see context_flags_e)\n    u64 leader_start_time;        // task leader's monotonic start time\n    u64 parent_start_time;        // parent process task leader's monotonic start time\n} task_context_t;\n"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/types.h",
+      "first_line": 296,
+      "last_line": 304,
+      "sha256": "97e808389ae0025750016dc0ffeaec7cf2e0c6e947e302c00fd5f1b1d6965fea",
+      "text": "typedef struct task_info {\n    task_context_t context;\n    syscall_data_t syscall_data;\n    bool syscall_traced;   // indicates that syscall_data is valid\n    u8 container_state;    // the state of the container the task resides in\n    address_range_t stack; // stack area, only relevant for tasks that aren't\n                           // group leaders (threads)\n} task_info_t;\n"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/maps.h",
+      "first_line": 60,
+      "last_line": 68,
+      "sha256": "97d8e7d37ad03ca47a4af5e35028c1a7b381d32751b5be557ee7031d88c87f9a",
+      "text": "// holds data for every task\nstruct task_info_map {\n    __uint(type, BPF_MAP_TYPE_LRU_HASH);\n    __uint(max_entries, 10240);\n    __type(key, u32);\n    __type(value, task_info_t);\n} task_info_map SEC(\".maps\");\n\ntypedef struct task_info_map task_info_map_t;"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/context.h",
+      "first_line": 28,
+      "last_line": 67,
+      "sha256": "6de3918b59da742590b53f3dd42adad6fe01b76b4dc3d89ac55022b5c4e34659",
+      "text": "{\n    // NOTE: parent process is always a real process, not a potential thread group leader\n    struct task_struct *leader = get_leader_task(task);\n    struct task_struct *parent_process = get_leader_task(get_parent_task(leader));\n\n    // Task Info on Host\n    tsk_ctx->host_ppid = get_task_pid(parent_process); // always a real process (not a lwp)\n    // Namespaces Info\n    tsk_ctx->tid = get_task_ns_pid(task);\n    tsk_ctx->pid = get_task_ns_tgid(task);\n\n    u32 task_pidns_id = get_task_pid_ns_id(task);\n    u32 parent_process_pidns_id = get_task_pid_ns_id(parent_process);\n\n    if (task_pidns_id == parent_process_pidns_id)\n        tsk_ctx->ppid = get_task_ns_pid(parent_process); // e.g: pid 1 will have nsppid 0\n\n    tsk_ctx->pid_id = task_pidns_id;\n    tsk_ctx->mnt_id = get_task_mnt_ns_id(task);\n    // User Info\n    tsk_ctx->uid = bpf_get_current_uid_gid();\n    // Times\n    tsk_ctx->start_time = get_task_start_time(task);\n    tsk_ctx->leader_start_time = get_task_start_time(leader);\n    tsk_ctx->parent_start_time = get_task_start_time(parent_process);\n\n    if (is_compat(task))\n        tsk_ctx->flags |= IS_COMPAT_FLAG;\n\n    // Program name - initialize to 0 before getting comm, because in some kernels (5.18-6.3)\n    // the destination buffer is not padded with zeroes (see\n    // https://github.com/torvalds/linux/commit/03b9c7fa3f15f51bcd07f3828c2a01311e7746c4 and\n    // https://github.com/torvalds/linux/commit/f3f21349779776135349a8e6f114a1485b2476b7)\n    __builtin_memset(&tsk_ctx->comm, 0, sizeof(tsk_ctx->comm));\n    bpf_get_current_comm(&tsk_ctx->comm, sizeof(tsk_ctx->comm));\n\n    // UTS Name\n    char *uts_name = get_task_uts_name(task);\n    if (uts_name)\n        bpf_probe_read_kernel_str(&tsk_ctx->uts_name, TASK_COMM_LEN, uts_name);"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/context.h",
+      "first_line": 89,
+      "last_line": 104,
+      "sha256": "6de3918b59da742590b53f3dd42adad6fe01b76b4dc3d89ac55022b5c4e34659",
+      "text": "statfunc void init_task_info_scratch(u32 tid, scratch_t *scratch)\n{\n    __builtin_memset(&scratch->task_info, 0, sizeof(task_info_t));\n    bpf_map_update_elem(&task_info_map, &tid, &scratch->task_info, BPF_NOEXIST);\n}\n\nstatfunc task_info_t *init_task_info(u32 tid, u32 scratch_idx)\n{\n    scratch_t *scratch = bpf_map_lookup_elem(&scratch_map, &scratch_idx);\n    if (unlikely(scratch == NULL))\n        return NULL;\n\n    init_task_info_scratch(tid, scratch);\n\n    return bpf_map_lookup_elem(&task_info_map, &tid);\n}"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/context.h",
+      "first_line": 154,
+      "last_line": 167,
+      "sha256": "6de3918b59da742590b53f3dd42adad6fe01b76b4dc3d89ac55022b5c4e34659",
+      "text": "        if (unlikely(p->proc_info == NULL))\n            return 0;\n    }\n\n    u32 host_tid = p->event->context.task.host_tid;\n    p->task_info = bpf_map_lookup_elem(&task_info_map, &host_tid);\n    if (unlikely(p->task_info == NULL)) {\n        p->task_info = init_task_info(host_tid, p->scratch_idx);\n        if (unlikely(p->task_info == NULL))\n            return 0;\n\n        init_task_context(&p->task_info->context, p->event->task, p->config->options);\n    }\n"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/context.h",
+      "first_line": 215,
+      "last_line": 240,
+      "sha256": "6de3918b59da742590b53f3dd42adad6fe01b76b4dc3d89ac55022b5c4e34659",
+      "text": "statfunc int init_tailcall_program_data(program_data_t *p, void *ctx)\n{\n    u32 zero = 0;\n\n    p->ctx = ctx;\n\n    p->event = bpf_map_lookup_elem(&event_data_map, &zero);\n    if (unlikely(p->event == NULL))\n        return 0;\n\n    p->config = bpf_map_lookup_elem(&config_map, &zero);\n    if (unlikely(p->config == NULL))\n        return 0;\n\n    p->task_info = bpf_map_lookup_elem(&task_info_map, &p->event->context.task.host_tid);\n    if (unlikely(p->task_info == NULL)) {\n        return 0;\n    }\n\n    p->proc_info = bpf_map_lookup_elem(&proc_info_map, &p->event->context.task.host_pid);\n    if (unlikely(p->proc_info == NULL)) {\n        return 0;\n    }\n\n    return 1;\n}"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h",
+      "first_line": 183,
+      "last_line": 189,
+      "sha256": "ff720df2eaa7cabdb52e23f3c7ef71fac1fc6d1e2155a7d590b5866c4fb3bb94",
+      "text": "}\n\nstatfunc u64 match_scope_filters(program_data_t *p)\n{\n    task_context_t *context = &p->event->context.task;\n\n    // Don't monitor self"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h",
+      "first_line": 303,
+      "last_line": 310,
+      "sha256": "ff720df2eaa7cabdb52e23f3c7ef71fac1fc6d1e2155a7d590b5866c4fb3bb94",
+      "text": "    if (policies_cfg->comm_filter_enabled) {\n        bpf_get_current_comm(&context->comm, sizeof(context->comm));\n        u64 match_if_key_missing = policies_cfg->comm_filter_match_if_key_missing;\n        u64 mask = ~policies_cfg->comm_filter_enabled;\n\n        filter_map = get_filter_map(&comm_filter_version, version);\n        res &= equality_filter_matches(match_if_key_missing, filter_map, &context->comm) | mask;\n    }"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/buffer.h",
+      "first_line": 284,
+      "last_line": 309,
+      "sha256": "373a039ac7af6b60ad51e6a4b7517312506e8042e43d1e5128b3cfb6779090d3",
+      "text": "statfunc int save_str_to_buf(args_buffer_t *buf, void *ptr, u8 index)\n{\n    // Data saved to submit buf: [index][size][ ... string ... ]\n\n    if (buf->offset > ARGS_BUF_SIZE - 1)\n        return 0;\n\n    // Save argument index\n    buf->args[buf->offset] = index;\n\n    // Save offset at the specified index\n    buf->args_offset[index] = buf->offset;\n\n    // Satisfy verifier for probe read\n    if (buf->offset > ARGS_BUF_SIZE - (MAX_STRING_SIZE + 1 + sizeof(int)))\n        return 0;\n\n    // Read into buffer\n    int sz = bpf_probe_read_str(&(buf->args[buf->offset + 1 + sizeof(int)]), MAX_STRING_SIZE, ptr);\n    if (sz > 0) {\n        barrier();\n        // Satisfy verifier for probe read\n        if (buf->offset > ARGS_BUF_SIZE - (MAX_STRING_SIZE + 1 + sizeof(int)))\n            return 0;\n\n        __builtin_memcpy(&(buf->args[buf->offset + 1]), &sz, sizeof(int));"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/buffer.h",
+      "first_line": 708,
+      "last_line": 714,
+      "sha256": "373a039ac7af6b60ad51e6a4b7517312506e8042e43d1e5128b3cfb6779090d3",
+      "text": "statfunc int events_perf_submit(program_data_t *p)\n{\n    // enrich event with task context\n    init_task_context(&p->event->context.task, p->event->task, p->config->options);\n    // keep task_info updated\n    bpf_probe_read_kernel(&p->task_info->context, sizeof(task_context_t), &p->event->context.task);\n"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "first_line": 65,
+      "last_line": 89,
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "text": "// 1. sys_enter_submit, general event submit logic from sys_enter\n// 2. directly to syscall tail hanler in sys_enter_tails\nSEC(\"raw_tracepoint/sys_enter_init\")\nint sys_enter_init(struct bpf_raw_tracepoint_args *ctx)\n{\n    struct task_struct *task = (struct task_struct *) bpf_get_current_task();\n\n    u64 pid_tgid = bpf_get_current_pid_tgid();\n    u32 tid = pid_tgid;\n    task_info_t *task_info = bpf_map_lookup_elem(&task_info_map, &tid);\n    if (unlikely(task_info == NULL)) {\n        task_info = init_task_info(tid, 0);\n        if (unlikely(task_info == NULL))\n            return 0;\n\n        int zero = 0;\n        config_entry_t *config = bpf_map_lookup_elem(&config_map, &zero);\n        if (unlikely(config == NULL))\n            return 0;\n\n        init_task_context(&task_info->context, task, config->options);\n    }\n\n    syscall_data_t *sys = &(task_info->syscall_data);\n    sys->id = ctx->args[1];"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "first_line": 207,
+      "last_line": 228,
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "text": "SEC(\"raw_tracepoint/sys_exit_init\")\nint sys_exit_init(struct bpf_raw_tracepoint_args *ctx)\n{\n    struct task_struct *task = (struct task_struct *) bpf_get_current_task();\n\n    u64 pid_tgid = bpf_get_current_pid_tgid();\n    u32 tid = pid_tgid;\n    task_info_t *task_info = bpf_map_lookup_elem(&task_info_map, &tid);\n    if (unlikely(task_info == NULL)) {\n        task_info = init_task_info(tid, 0);\n        if (unlikely(task_info == NULL))\n            return 0;\n\n        int zero = 0;\n        config_entry_t *config = bpf_map_lookup_elem(&config_map, &zero);\n        if (unlikely(config == NULL))\n            return 0;\n\n        init_task_context(&task_info->context, task, config->options);\n    }\n\n    // check if syscall is being traced and mark that it finished"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/common/probes.h",
+      "first_line": 163,
+      "last_line": 185,
+      "sha256": "cba242a74b5fe68b785aecd976b009847889672eef579782259cf41824f33686",
+      "text": "\n#define TRACE_SYS_ENT_FUNC(name, _id)                                                              \\\n    int trace_##name(struct pt_regs *ctx)                                                          \\\n    {                                                                                              \\\n        struct task_struct *task = (struct task_struct *) bpf_get_current_task();                  \\\n                                                                                                   \\\n        u32 tid = bpf_get_current_pid_tgid();                                                      \\\n        task_info_t *task_info = bpf_map_lookup_elem(&task_info_map, &tid);                        \\\n        if (unlikely(task_info == NULL)) {                                                         \\\n            task_info = init_task_info(tid, 0);                                                    \\\n            if (unlikely(task_info == NULL))                                                       \\\n                return 0;                                                                          \\\n                                                                                                   \\\n            int zero = 0;                                                                          \\\n            config_entry_t *config = bpf_map_lookup_elem(&config_map, &zero);                      \\\n            if (unlikely(config == NULL))                                                          \\\n                return 0;                                                                          \\\n                                                                                                   \\\n            init_task_context(&task_info->context, task, config->options);                         \\\n        }                                                                                          \\\n                                                                                                   \\\n        syscall_data_t *sys = &task_info->syscall_data;                                            \\\n        sys->id = _id;                                                                             \\"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "first_line": 637,
+      "last_line": 654,
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "text": "    int child_tid = get_task_host_pid(child);\n    int child_ns_pid = get_task_ns_tgid(child);\n    int child_ns_tid = get_task_ns_pid(child);\n\n    // Update the task_info map with the new task's info\n\n    ret = bpf_map_update_elem(&task_info_map, &child_tid, p.task_info, BPF_ANY);\n    if (ret < 0)\n        tracee_log(ctx, BPF_LOG_LVL_DEBUG, BPF_LOG_ID_MAP_UPDATE_ELEM, ret);\n    task_info_t *task = bpf_map_lookup_elem(&task_info_map, &child_tid);\n    if (unlikely(task == NULL)) {\n        // this should never happen - we just updated the map with this key\n        tracee_log(ctx, BPF_LOG_LVL_WARN, BPF_LOG_ID_MAP_LOOKUP_ELEM, 0);\n        return 0;\n    }\n\n    task->context.tid = child_ns_tid;\n    task->context.host_tid = child_tid;"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "first_line": 1401,
+      "last_line": 1409,
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "text": "int tracepoint__sched__sched_process_exec(struct bpf_raw_tracepoint_args *ctx)\n{\n    program_data_t p = {};\n    if (!init_program_data(&p, ctx, SCHED_PROCESS_EXEC))\n        return 0;\n    \n    // Reset thread stack area\n    p.task_info->stack = (address_range_t){0};\n"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "first_line": 1479,
+      "last_line": 1497,
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "text": "        save_to_submit_buf(&p.event->args_buf, &proc_info->interpreter.id.ctime, sizeof(u64), 9);    // interpreter changed time\n    }\n\n    bpf_tail_call(ctx, &prog_array_tp, TAIL_SCHED_PROCESS_EXEC_EVENT_SUBMIT);\n\n    return 0;\n}\n\n// clang-format on\n\nSEC(\"raw_tracepoint/sched_process_exec_event_submit_tail\")\nint sched_process_exec_event_submit_tail(struct bpf_raw_tracepoint_args *ctx)\n{\n    program_data_t p = {};\n    if (!init_tailcall_program_data(&p, ctx))\n        return -1;\n\n    struct task_struct *task = (struct task_struct *) ctx->args[0];\n    struct linux_binprm *bprm = (struct linux_binprm *) ctx->args[2];"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "first_line": 1517,
+      "last_line": 1525,
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "text": "    save_args_str_arr_to_buf(&p.event->args_buf, (void *) arg_start, (void *) arg_end, argc, 10);\n    save_str_to_buf(&p.event->args_buf, (void *) interp, 11);\n    save_to_submit_buf(&p.event->args_buf, &stdin_type, sizeof(unsigned short), 12);\n    save_str_to_buf(&p.event->args_buf, stdin_path, 13);\n    save_to_submit_buf(&p.event->args_buf, &invoked_from_kernel, sizeof(bool), 14);\n    save_str_to_buf(&p.event->args_buf, (void *) p.task_info->context.comm, 15);\n    if (p.config->options & OPT_EXEC_ENV) {\n        unsigned long env_start, env_end;\n        env_start = get_env_start_from_mm(mm);"
+    },
+    {
+      "file": "vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c",
+      "first_line": 4604,
+      "last_line": 4612,
+      "sha256": "3482f305df1d892e87aa90e121edf38e1200d04f1c237cb73994434a3195e3d1",
+      "text": "    proc_info->interpreter.id.inode = get_inode_nr_from_file(loaded_elf);\n    proc_info->interpreter.id.ctime = get_ctime_nanosec_from_file(loaded_elf);\n\n    // Cache the current task comm for use as prev_comm in sched_process_exec.\n    // This captures the task name just before exec happens.\n    bpf_get_current_comm(&p.task_info->context.comm, sizeof(p.task_info->context.comm));\n\n    if (!evaluate_scope_filters(&p))\n        return 0;"
+    },
+    {
+      "file": "vendor/libbpf/src/bpf_helper_defs.h",
+      "first_line": 397,
+      "last_line": 409,
+      "sha256": "05e718b9297813159527482b0174fcb5a3e705a4bea836cd46af206857fd3697",
+      "text": " * bpf_get_current_comm\n *\n * \tCopy the **comm** attribute of the current task into *buf* of\n * \t*size_of_buf*. The **comm** attribute contains the name of\n * \tthe executable (excluding the path) for the current task. The\n * \t*size_of_buf* must be strictly positive. On success, the\n * \thelper makes sure that the *buf* is NUL-terminated. On failure,\n * \tit is filled with zeroes.\n *\n * Returns\n * \t0 on success, or a negative error in case of failure.\n */\nstatic long (* const bpf_get_current_comm)(void *buf, __u32 size_of_buf) = (void *) 16;"
+    },
+    {
+      "file": "kprog/docs/design.md",
+      "first_line": 515,
+      "last_line": 528,
+      "sha256": "df9e4d8ae624f5ea0a7238f6d4506a4b266e6176093e0815bce84336398a3341",
+      "text": "\n\u91cd\u8981\u7684\u5931\u8d25\u6a21\u5f0f\u662f\u4e0d\u5fe0\u5b9e\u7684 lowering\u3002\u4f8b\u5982,\u628a\u4e00\u4e2a x86 \u5185\u5b58\u8bbf\u95ee lower \u6210\u4e00\u4e2a sandbox \u5316\u7684\nVM \u64cd\u4f5c:\n\n```text\nguest_addr = rax\nif guest_addr + 8 > guest_mem_size: unsupported\nload guest_mem[guest_addr]\n```\n\n\u8fd9\u8bc1\u660e\u7684\u662f sandbox \u5316 x86 simulator \u8bed\u4e49\u7684\u5b89\u5168\u6027,\u800c\u4e0d\u662f\u628a `rax` \u5f53\u4f5c\u771f\u5b9e\u5185\u6838\u5730\u5740\u6765\u7528\u7684\n\u5b89\u5168\u6027\u3002NativeBPF \u7684 lowering \u5fe0\u5b9e,\u5f53\u4e14\u4ec5\u5f53\u76ee\u6807\u7a0b\u5e8f\u5728 packet\u3001ctx\u3001map_value \u548c stack\n\u6307\u9488\u4e0a\u7684\u8bed\u4e49,\u4e00\u5bf9\u4e00\u5730\u6620\u5c04\u5230 verifier \u5df2\u7ecf\u5728\u68c0\u67e5\u7684 eBPF \u6307\u9488\u7c7b\u578b\u64cd\u4f5c\u4e0a\u3002\u4e0d\u5fe0\u5b9e\u7684 lowering\n\u4f1a\u7834\u574f safety transfer\u3002"
+    }
+  ],
+  "classification": "No terminating-byte precondition is present in the independently checked tail entry map-input contract. The direct native scan retains its semantic refusal for that contract. Source writer behavior alone is not a boundary precondition.",
+  "runtime_reachability": "No concrete runtime execution or whole-application reachability measurement was performed."
+}

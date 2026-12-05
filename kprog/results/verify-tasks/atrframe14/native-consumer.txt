@@ -1,0 +1,23 @@
+
+/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <sched_process_exec_event_submit_tail>:
+     a60: 791b5768     	strh	w8, [x27, #0xdaa]
+     a64: 540005e8     	b.hi	0xb20 <sched_process_exec_event_submit_tail+0xb20>
+     a68: 8b140108     	add	x8, x8, x20
+     a6c: 9100d2c2     	add	x2, x22, #0x34
+     a70: 91023908     	add	x8, x8, #0x8e
+     a74: b6f80182     	tbz	x2, #0x3f, 0xaa4 <sched_process_exec_event_submit_tail+0xaa4>
+     a78: b6f803e2     	tbz	x2, #0x3f, 0xaf4 <sched_process_exec_event_submit_tail+0xaf4>
+     a7c: aa1f03e9     	mov	x9, xzr
+     a80: f13ffd3f     	cmp	x9, #0xfff
+     a84: 54000420     	b.eq	0xb08 <sched_process_exec_event_submit_tail+0xb08>
+     a88: 91000520     	add	x0, x9, #0x1
+     a8c: 3869684a     	ldrb	w10, [x2, x9]
+     a90: 72001d5f     	tst	w10, #0xff
+     a94: 3829690a     	strb	w10, [x8, x9]
+     a98: aa0003e9     	mov	x9, x0
+     a9c: 54ffff21     	b.ne	0xa80 <sched_process_exec_event_submit_tail+0xa80>
+     aa0: 14000004     	b	0xab0 <sched_process_exec_event_submit_tail+0xab0>
