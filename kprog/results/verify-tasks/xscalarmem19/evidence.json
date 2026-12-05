@@ -1,0 +1,64 @@
+{
+  "task": "xscalarmem19",
+  "request": "post-Odott1",
+  "application": "otel",
+  "inspection_worktree_base": "92e16e978ec99b719cfa3d39f782f3d8ce5983a7",
+  "production_changes": 0,
+  "generation_runs": 0,
+  "comparisons": 0,
+  "loads": 0,
+  "claims": 0,
+  "proof_object": {
+    "path": "/workspaces/kprog-raw/xscalarmem17/gen/x86_kvm_corpus_20261201_143228_292165-post-Odott1/trusted_x86.proof.o",
+    "sha256": "30870a29e6acaf71aac96c88a5b4a0b41038eaefdb3ad4a00dc658913c0b82c1"
+  },
+  "retained_B": {
+    "path": "/workspaces/kprog-raw/xscalarmem17/gen/x86_kvm_corpus_20261201_143228_292165-post-Odott1/trusted_x86.bpf.o",
+    "sha256": "d4fb7345bdb2ba92a512c3bd5b0d923698dd705a887c930aae66a4610f55473c",
+    "source_commit": "123f142fa3d41e43aa4de6abefe14c10c920c9f4",
+    "canonical_digest": "52633801abb6f88eb5d59403b96f4cd8b04349739281885330f4ffede0a714c6"
+  },
+  "instruction_windows": [
+    {
+      "start": "0xa74",
+      "end_exclusive": "0xa9d",
+      "disassembly": "\n/workspaces/kprog-raw/xscalarmem17/gen/x86_kvm_corpus_20261201_143228_292165-post-Odott1/trusted_x86.proof.o:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n0000000000000a74 <perf_unwind_ruby+0xa74>:\n     a74:\t48 8b 4c 24 10       \tmov    0x10(%rsp),%rcx\n     a79:\t48 89 c8             \tmov    %rcx,%rax\n     a7c:\t48 2b 44 24 70       \tsub    0x70(%rsp),%rax\n     a81:\t41 0f b6 77 23       \tmovzbl 0x23(%r15),%esi\n     a86:\t48 89 c2             \tmov    %rax,%rdx\n     a89:\t48 c1 ea 20          \tshr    $0x20,%rdx\n     a8d:\t0f 84 35 01 00 00    \tje     bc8 <perf_unwind_ruby+0xbc8>\n     a93:\t31 d2                \txor    %edx,%edx\n     a95:\t48 f7 f6             \tdiv    %rsi\n     a98:\te9 2f 01 00 00       \tjmp    bcc <perf_unwind_ruby+0xbcc>\n"
+    },
+    {
+      "start": "0xbc8",
+      "end_exclusive": "0xbcc",
+      "disassembly": "\n/workspaces/kprog-raw/xscalarmem17/gen/x86_kvm_corpus_20261201_143228_292165-post-Odott1/trusted_x86.proof.o:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n0000000000000bc8 <perf_unwind_ruby+0xbc8>:\n     bc8:\t31 d2                \txor    %edx,%edx\n     bca:\tf7 f6                \tdiv    %esi\n"
+    }
+  ],
+  "interpretation": {
+    "load_site": "P0xa81",
+    "load_bytes": "41 0f b6 77 23",
+    "load": "movzbl 0x23(%r15), %esi",
+    "memory_load_width_bits": 8,
+    "zero_extension_destination_bits": 32,
+    "effective_register_bits": 64,
+    "upper_register_bits": "Writing ESI clears RSI[63:32]; the loaded byte is zero-extended, so RSI equals the unsigned byte.",
+    "offset": 35,
+    "arithmetic_add": "none; 0x23 is the memory displacement, not an addition to the loaded byte",
+    "divisor_range": "0..255",
+    "divisor_register_writes_until_division": "none after P0xa81",
+    "dividend_width_selection": "P0xa89 shifts RDX; P0xa8d branches on its zero flag, leaving RSI unchanged",
+    "division_sites": [
+      {
+        "P": "0xa95",
+        "bytes": "48 f7 f6",
+        "width_bits": 64,
+        "divisor": "RSI"
+      },
+      {
+        "P": "0xbca",
+        "bytes": "f7 f6",
+        "width_bits": 32,
+        "divisor": "ESI"
+      }
+    ],
+    "zero_divisor_semantics": "A zero byte reaches native DIV without a divisor-zero branch and produces an architectural division fault.",
+    "disposition": "Keep the recorded refusal; the task premise of byte plus 35 arithmetic is resolved as a byte load at offset 35."
+  },
+  "prior_receipt": "kprog/results/verify-tasks/xscalarmem18/records.json"
+}
