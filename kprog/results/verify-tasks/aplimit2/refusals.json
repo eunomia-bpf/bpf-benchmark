@@ -1,0 +1,97 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-LZV15h": {
+    "cause": "invalid access to map value, value_size=200 off=4146 size=1",
+    "instruction_context": [
+      "5175: (85) call bpf_iter_num_next#69615 5176: R0=rdonly_mem(id=46481,ref_obj_id=46480,sz=4) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R7=map_value(map=task_info_map,ks=4,vs=200,off=52) R8=fp-184 R9=map_value(map=event_data_map,ks=4,vs=32536,off=28672) R10=fp0 fp-8=0 fp-16=0 fp-24=6 fp-32=1 fp-40=6 fp-48=0 fp-56=12 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=0 fp-112=0 fp-120=0 fp-128=11 fp-136=0 fp-144=10 fp-152=11 fp-160=11 fp-168=11 fp-176=0xbbbbbb fp-184=iter_num(ref_id=46480,state=active,depth=1) fp-192=map_value(map=event_data_map,ks=4,vs=32536) fp-200=map_value(map=task_info_map,ks=4,vs=200) fp-208=map_value(map=event_data_map,ks=4,vs=32536,off=28672) fp-216=ctx() fp-224=scalar() fp-232=mmmm0 fp-240=map_value(map=config_map,ks=4,vs=272) fp-248=scalar(smin=-2272,smax=0x7ffffffffffff71f) fp-256=0 fp-264=scalar(smin=-104,smax=0x7fffffffffffff97) fp-272=????1 fp-280=0 fp-288=0 fp-296=mmmm6 fp-304=map_value(map=bufs,ks=4,vs=32768) fp-312=scalar(smin=-640,smax=0x7ffffffffffffd7f) fp-320=0 fp-328=mmmm0 fp-336=????0 fp-344=????1 fp-352=map_value(map=bufs,ks=4,vs=32768) fp-360=map_value(map=bufs,ks=4,vs=32768,off=16383) fp-368=1 fp-384=scalar(smin=smin32=-24,smax=smax32=-1,umin=0xffffffffffffffe8,umin32=0xffffffe8,var_off=(0xffffffffffffffe0; 0x1f)) refs=46480",
+      "5176: (15) if r0 == 0x0 goto pc+58    ; R0=rdonly_mem(id=46481,ref_obj_id=46480,sz=4) refs=46480",
+      "5177: (61) r2 = *(u32 *)(r0 +0)       ; R0=rdonly_mem(id=46481,ref_obj_id=46480,sz=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=46480",
+      "5178: (26) if w2 > 0xffe goto pc+56   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=46480",
+      "5179: (bf) r1 = r6                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) refs=46480",
+      "5180: (0f) r1 += r2                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=31993,var_off=(0x0; 0x7fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=46480",
+      "5181: (bf) r3 = r7                    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=52) R7=map_value(map=task_info_map,ks=4,vs=200,off=52) refs=46480",
+      "5182: (0f) r3 += r2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R3=map_value(map=task_info_map,ks=4,vs=200,off=52,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=46480",
+      "5183: (71) r3 = *(u8 *)(r3 +0)",
+      "invalid access to map value, value_size=200 off=4146 size=1",
+      "R3 max value is outside of the allowed memory range",
+      "verification time 831541 usec",
+      "stack depth 384+0",
+      "processed 519295 insns (limit 16777216) max_states_per_insn 21 total_states 37715 peak_states 6072 mark_read 0"
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-djjiwy": {
+    "cause": "The sequence of 65537 jumps is too complex.",
+    "instruction_context": [
+      "5720: (a5) if r1 < 0x3 goto pc+19     ; R1=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+      "5721: (bf) r3 = r9                    ; R3=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) R9=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "5722: (07) r3 += 2                    ; R3=map_value(map=bufs,ks=4,vs=32768,off=2,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "5723: (73) *(u8 *)(r3 +0) = r2        ; R2=0 R3=map_value(map=bufs,ks=4,vs=32768,off=2,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "5724: (15) if r1 == 0x3 goto pc+15    ; R1=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=7,var_off=(0x4; 0x3))",
+      "5725: (bf) r3 = r9                    ; R3=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) R9=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "5726: (07) r3 += 3                    ; R3=map_value(map=bufs,ks=4,vs=32768,off=3,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "5727: (73) *(u8 *)(r3 +0) = r2        ; R2=0 R3=map_value(map=bufs,ks=4,vs=32768,off=3,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "5728: (a5) if r1 < 0x5 goto pc+11",
+      "The sequence of 65537 jumps is too complex.",
+      "verification time 6584479 usec",
+      "stack depth 392+0",
+      "processed 3916906 insns (limit 16777216) max_states_per_insn 65 total_states 257256 peak_states 22876 mark_read 0",
+      ""
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-pG39bL": {
+    "cause": "combined stack size of 2 calls is 544. Too large",
+    "instruction_context": [
+      "--- stderr",
+      "libbpf: elf: skipping section(4) .llvm_bb_addr_map (size 72)",
+      "libbpf: elf: skipping relo section(5) .rel.llvm_bb_addr_map for section(4) .llvm_bb_addr_map",
+      "libbpf: elf: skipping section(8) .llvm_bb_addr_map (size 35714)",
+      "libbpf: elf: skipping relo section(9) .rel.llvm_bb_addr_map for section(8) .llvm_bb_addr_map",
+      "libbpf: elf: skipping unrecognized data section(11) .native_lab.rodata",
+      "verifier log capacity=536870912 required=661874",
+      "refused: service simulator verification failed before native compilation: Permission denied",
+      "Func#1 ('arm64_sim_bpf_copy_scalar8') is safe for any args that match its prototype",
+      "combined stack size of 2 calls is 544. Too large",
+      "verification time 19988105 usec",
+      "stack depth 488+40",
+      "processed 10026438 insns (limit 16777216) max_states_per_insn 123 total_states 940557 peak_states 15174 mark_read 0",
+      ""
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-zxoS6w": {
+    "cause": "The sequence of 65537 jumps is too complex.",
+    "instruction_context": [
+      "4591: (a5) if r1 < 0x5 goto pc-967    ; R1=scalar(smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=7,var_off=(0x4; 0x3))",
+      "4592: (bf) r3 = r8                    ; R3=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) R8=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "4593: (07) r3 += 4                    ; R3=map_value(map=bufs,ks=4,vs=32768,off=4,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "4594: (73) *(u8 *)(r3 +0) = r2        ; R2=0 R3=map_value(map=bufs,ks=4,vs=32768,off=4,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "4595: (15) if r1 == 0x5 goto pc-971   ; R1=scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=7,var_off=(0x6; 0x1))",
+      "4596: (bf) r3 = r8                    ; R3=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) R8=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "4597: (07) r3 += 5                    ; R3=map_value(map=bufs,ks=4,vs=32768,off=5,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "4598: (73) *(u8 *)(r3 +0) = r2        ; R2=0 R3=map_value(map=bufs,ks=4,vs=32768,off=5,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff))",
+      "4599: (55) if r1 != 0x7 goto pc-975",
+      "The sequence of 65537 jumps is too complex.",
+      "verification time 6030814 usec",
+      "stack depth 384+0",
+      "processed 3964714 insns (limit 16777216) max_states_per_insn 65 total_states 273147 peak_states 22537 mark_read 0",
+      ""
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W": {
+    "cause": "invalid access to map value, value_size=368 off=4374 size=1",
+    "instruction_context": [
+      "9193: (85) call bpf_iter_num_next#69615 9194: R0=rdonly_mem(id=372476,ref_obj_id=372475,sz=4) R6=map_value(map=signal_data_map,ks=4,vs=32072,off=10,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R7=map_value(map=proc_info_map,ks=4,vs=368,off=280) R8=fp-184 R9=map_value(map=signal_data_map,ks=4,vs=32072,off=28672) R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=11 fp-56=0 fp-64=12 fp-72=12 fp-80=11 fp-88=11 fp-96=1 fp-104=11 fp-112=11 fp-120=11 fp-128=11 fp-136=0 fp-144=10 fp-152=11 fp-160=11 fp-168=11 fp-176=0xbbbbbb fp-184=iter_num(ref_id=372475,state=active,depth=1) fp-192=map_value(map=signal_data_map,ks=4,vs=32072,off=28672) fp-200=map_value(map=signal_data_map,ks=4,vs=32072) fp-208=scalar(umin=0x7ffffffffffff730,umax=0xfffffffffffff5cf) fp-216=scalar(smin=0x8000000000000070,smax=103) fp-224=ctx() fp-232=scalar() fp-240=scalar(smin=-96,smax=0x7fffffffffffff9f) fp-248=map_value(map=bufs,ks=4,vs=32768) fp-256=map_value(map=signal_data_map,ks=4,vs=32072,off=4) fp-264=map_value(map=signal_data_map,ks=4,vs=32072,off=32006) fp-272=0 fp-280=????1 fp-288=map_value(map=proc_info_map,ks=4,vs=368) fp-296=0 fp-304=mmmm6 fp-312=0 fp-320=mmmm0 fp-328=0 fp-336=????1 fp-344=????1 fp-352=scalar(smin=-16,smax=0x7fffffffffffffef) fp-360=scalar(smin=umin=0x7fffffffffffffc0,smax=umax=0x7fffffffffffffdf,smin32=-64,smax32=-33,umin32=0xffffffc0,umax32=0xffffffdf,var_off=(0x7fffffffffffffc0; 0x1f)) fp-368=map_value(map=bufs,ks=4,vs=32768,off=16383) fp-376=????0 fp-392=0 refs=372475",
+      "9194: (15) if r0 == 0x0 goto pc+52    ; R0=rdonly_mem(id=372476,ref_obj_id=372475,sz=4) refs=372475",
+      "9195: (61) r2 = *(u32 *)(r0 +0)       ; R0=rdonly_mem(id=372476,ref_obj_id=372475,sz=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=372475",
+      "9196: (26) if w2 > 0xffe goto pc+50   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=372475",
+      "9197: (bf) r1 = r6                    ; R1=map_value(map=signal_data_map,ks=4,vs=32072,off=10,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=signal_data_map,ks=4,vs=32072,off=10,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) refs=372475",
+      "9198: (0f) r1 += r2                   ; R1=map_value(map=signal_data_map,ks=4,vs=32072,off=10,smin=smin32=0,smax=umax=smax32=umax32=31993,var_off=(0x0; 0x7fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=372475",
+      "9199: (bf) r3 = r7                    ; R3=map_value(map=proc_info_map,ks=4,vs=368,off=280) R7=map_value(map=proc_info_map,ks=4,vs=368,off=280) refs=372475",
+      "9200: (0f) r3 += r2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R3=map_value(map=proc_info_map,ks=4,vs=368,off=280,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=372475",
+      "9201: (71) r3 = *(u8 *)(r3 +0)",
+      "invalid access to map value, value_size=368 off=4374 size=1",
+      "R3 max value is outside of the allowed memory range",
+      "verification time 7042219 usec",
+      "stack depth 392+0",
+      "processed 3703306 insns (limit 16777216) max_states_per_insn 196 total_states 296200 peak_states 6311 mark_read 0"
+    ]
+  }
+}
