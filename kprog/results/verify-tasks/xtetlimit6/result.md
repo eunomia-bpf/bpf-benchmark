@@ -1,9 +1,9 @@
-# Assignment lookup receipt
+# Continuation state
 
-Blocked: the required /workspaces/.agent-state/kprog-lanes/coordinator/cx/xtetlimit6/prompt.md is absent. COMMON.md was read. The assignment directories present are xtetlimit1 through xtetlimit5. No production change, generation, load, or task worktree was created.
+The assignment is now present; the earlier missing-assignment blocker is resolved. Candidate production commit 8d82a2b6ef is unlanded in /var/tmp/kprog-worktrees/kprog-xtetlimit6 (created near 2026-12-05T17:05Z; TTL 3 h).
 
-Tetragon named cohort: before 0 accepted / 14 refused; after 0 accepted / 14 refused. These are the predecessor receipt counts, preserved here; this session ran no census.
+Tetragon named cohort before 0 accepted / 14 refused; after 0 accepted / 14 refused. Counts are retained from xtetlimit4, with no new load or census. Diagnostic evidence and source pin are in diagnostic.json and source.json.
 
-The predecessor result is kprog/results/verify-tasks/xtetlimit4/result.md. Its candidates 608cfcdd8d and 53e7a358da remain saved at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit4-20261205T165525Z. Its diagnostic has completed: /workspaces/kprog-raw/xtetlimit4/diagnostic/exit and analyze.exit both contain 0; diagnostic-summary.json exists. Its indexed verdict is unchanged. This session started no background jobs.
+Generation PID 20780 started near 2026-12-05T17:10Z; estimated finish by 2026-12-05T17:20Z. Current gen.exit: 0. Expected outputs: /workspaces/kprog-raw/xtetlimit6/gen.exit, gen.log, gen/, and trusted_x86.bpf.c. No load or diagnostic job was started. No claim is outstanding.
 
-Exact next step: restore the xtetlimit6 assignment at the missing path, then execute its named step. Start from that assignment and the predecessor result.md, with /workspaces/kprog-raw/xtetlimit4/diagnostic/diagnostic-summary.json and histogram.json available for the continuation. The predecessor candidates were not landed. No retained load or diagnostic needs repetition.
+Exact next step: inspect gen.exit and the short generation summary. If generation succeeded, start /workspaces/kprog-raw/xtetlimit6/load.sh as a detached job from the existing task worktree, outside the memory limit. Its load.py compares with /workspaces/kprog-raw/xtetlimit4/gen2 using bsame.py; same preserves the verdict with zero load; different goes through vindex claim and one stock-checker load, then vindex add. Read comparison.txt, frames.json, source.json, load.exit, verdict.json and add.json. Land xtetlimit6 only on a named-cohort gain; otherwise preserve the new verdict with its B and record the next source-grounded step. Do not repeat the completed xtetlimit4 diagnostic or reload any retained B.

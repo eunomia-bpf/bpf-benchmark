@@ -1,0 +1,9 @@
+# Counted native fill induction
+
+The named Tetragon cohort remains 0 accepted / 14 refused, before and after this session, using the predecessor receipt. No census or new load ran in this session.
+
+The assignment arrived after the initial lookup receipt. Its missing-file blocker is resolved. The retained xtetlimit4 capture and analysis both completed with exit 0; histogram.json exists, so no capture was repeated. It records 675,472 instruction visits at 735 distinct instructions. B66252..B66262 map to P 0x234d and have 4,369 visits each. At B66259 the saved tag word fp-16 takes 0x690060096969660, 0x690060996969660, 0x690069096969660 and 0x690069996969660; B66262's masked R1 takes 0 or 0x900000000. These are post-fill stack-tag states. The retained candidate's indexed processing-limit refusal stays recorded.
+
+Candidate 8d82a2b6ef restores the saved memory-loop work and replaces its numeric iterator with ordinary 32-bit counted induction inside full-count chunks. The cursor increases by one from zero through chunk_length-1. Every chunk is at most INT_MAX; the last short chunk ends at the full native unsigned count. Thus the generated path can retain its 4..16 byte induction while arbitrary unsigned counts keep their original byte positions. The empty index assembly constraint is removed. P and the checker are unchanged. Production delta is +20/-2 lines in VerifierLoopShaping.h. The candidate is committed in its task worktree and is not landed.
+
+Generation uses that worktree's gen.py with a 6 GB process limit and CPUs 8-19. Raw outputs are /workspaces/kprog-raw/xtetlimit6/. No claim is reserved. load.py compares with the retained xtetlimit4/gen2 B, stops on same or a retained claim result, and permits one indexed load only for different B. Guest loads run outside the generation memory limit.
