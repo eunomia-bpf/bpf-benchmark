@@ -1,0 +1,971 @@
+[
+  {
+    "task": "xlimit6",
+    "log": "/workspaces/kprog-raw/xlimit6/verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+    "lines": 10891,
+    "instruction_prints": 10880,
+    "distinct_indices": 10880,
+    "max_print_frequency": 1,
+    "repeat_indices": {},
+    "printed_frequency": {
+      "1": 10880
+    },
+    "jump_prints": 0,
+    "distinct_jump_pairs": 0,
+    "top_instructions": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19,
+        1
+      ]
+    ],
+    "top_edges": [],
+    "top_bins": [
+      [
+        0,
+        340
+      ],
+      [
+        55296,
+        327
+      ],
+      [
+        102400,
+        307
+      ],
+      [
+        71680,
+        235
+      ],
+      [
+        111616,
+        231
+      ],
+      [
+        130048,
+        220
+      ],
+      [
+        57344,
+        216
+      ],
+      [
+        69632,
+        213
+      ]
+    ],
+    "stats": [
+      "BPF program is too large. Processed 16777217 insn",
+      "stack depth 416",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 106 total_states 1136197 peak_states 10893 mark_read 0"
+    ],
+    "terminal_context": [
+      "147789: (77) r2 >>= 32                ; R2=0",
+      "147790: (54) w2 &= 255                ; R2=0",
+      "147791: (79) r1 = *(u64 *)(r10 -320)          ; R1=scalar(id=1002679) R10=fp0 fp-320=scalar(id=1002679)",
+      "147792: (56) if w2 != 0x4 goto pc+3   ; R2=0",
+      "147796: (79) r2 = *(u64 *)(r10 -336)          ; R2=0 R10=fp0 fp-336=0",
+      "147797: (77) r2 >>= 32                ; R2=0",
+      "147798: (79) r0 = *(u64 *)(r10 -392)          ; R0=0 R10=fp0 fp-392=0",
+      "147799: (67) r0 <<= 32                ; R0=0",
+      "147800: (77) r0 >>= 32                ; R0=0",
+      "147801: (bc) w3 = w2                  ; R2=0 R3=0",
+      "147802: (67) r3 <<= 32                ; R3=0",
+      "147803: (4f) r0 |= r3                 ; R0=0 R3=0",
+      "147804: (7b) *(u64 *)(r10 -392) = r0          ; R0=0 R10=fp0 fp-392=0",
+      "147805: (79) r2 = *(u64 *)(r10 -384)          ; R2=scalar(id=1002677) R10=fp0 fp-384=scalar(id=1002677)",
+      "147806: (7b) *(u64 *)(r10 -360) = r2          ; R2=scalar(id=1002677) R10=fp0 fp-360=scalar(id=1002677)",
+      "147807: (65) if r1 s> 0xffffffff goto pc+3704         ; R1=scalar(id=1002679,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-320=scalar(id=1002679,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "147808: (79) r1 = *(u64 *)(r10 -400)          ; R1=scalar(id=1002674,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-400=scalar(id=1002674,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+      "147809: (04) w1 += -1                 ; R1=scalar(id=1002674-1,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+      "147810: (bc) w1 = w1                  ; R1=scalar(id=1002680,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+      "147811: (7b) *(u64 *)(r10 -328) = r1"
+    ],
+    "top_instruction_locations": [
+      {
+        "B": 0,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 1,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 2,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 3,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 4,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 5,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 6,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 7,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 8,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 9,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 10,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 11,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 12,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 13,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 14,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 15,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 16,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 17,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 18,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 19,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      }
+    ],
+    "source_commit": "4b5f19cd7894a141bc84cf33fd7c767b6b0e7bf4",
+    "object": "/workspaces/kprog-raw/xlimit6/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+    "log_sha256": "d24d51238de343f359744fe4eb254477e7d70eb3777c667ce1242e59f07eb1f7"
+  },
+  {
+    "task": "xlimit8",
+    "log": "/workspaces/kprog-raw/xlimit8/verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+    "lines": 10891,
+    "instruction_prints": 10880,
+    "distinct_indices": 10880,
+    "max_print_frequency": 1,
+    "repeat_indices": {},
+    "printed_frequency": {
+      "1": 10880
+    },
+    "jump_prints": 0,
+    "distinct_jump_pairs": 0,
+    "top_instructions": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19,
+        1
+      ]
+    ],
+    "top_edges": [],
+    "top_bins": [
+      [
+        0,
+        340
+      ],
+      [
+        55296,
+        319
+      ],
+      [
+        102400,
+        307
+      ],
+      [
+        71680,
+        238
+      ],
+      [
+        111616,
+        231
+      ],
+      [
+        130048,
+        220
+      ],
+      [
+        57344,
+        219
+      ],
+      [
+        54272,
+        212
+      ]
+    ],
+    "stats": [
+      "BPF program is too large. Processed 16777217 insn",
+      "stack depth 416",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 106 total_states 1136196 peak_states 10893 mark_read 0"
+    ],
+    "terminal_context": [
+      "147773: (b4) w3 = 0                   ; R3=0",
+      "147774: (16) if w2 == 0x9 goto pc+4   ; R2=9",
+      "147779: (54) w3 &= 255                ; R3=0",
+      "147780: (56) if w3 != 0x4 goto pc+2   ; R3=0",
+      "147783: (bc) w1 = w5                  ; R1=scalar(id=1002685,smin=0,smax=umax=0xffffffff,smin32=-12278,smax32=16370,var_off=(0x0; 0xffffffff)) R5=scalar(id=1002685,smin=0,smax=umax=0xffffffff,smin32=-12278,smax32=16370,var_off=(0x0; 0xffffffff))",
+      "147784: (bc) w1 = w1                  ; R1=scalar(id=1002685,smin=0,smax=umax=0xffffffff,smin32=-12278,smax32=16370,var_off=(0x0; 0xffffffff))",
+      "147785: (79) r3 = *(u64 *)(r10 -400)          ; R3=scalar(id=1002684,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-400=scalar(id=1002684,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+      "147786: (1c) w5 -= w3                 ; R3=scalar(id=1002684,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R5=scalar(smin=0,smax=umax=0xffffffff,smin32=-16373,smax32=16370,var_off=(0x0; 0xffffffff))",
+      "147787: (bc) w5 = w5                  ; R5=scalar(id=1002686,smin=0,smax=umax=0xffffffff,smin32=-16373,smax32=16370,var_off=(0x0; 0xffffffff))",
+      "147788: (bf) r2 = r5                  ; R2=scalar(id=1002686,smin=0,smax=umax=0xffffffff,smin32=-16373,smax32=16370,var_off=(0x0; 0xffffffff)) R5=scalar(id=1002686,smin=0,smax=umax=0xffffffff,smin32=-16373,smax32=16370,var_off=(0x0; 0xffffffff))",
+      "147789: (ae) if w1 < w3 goto pc+3084          ; R1=scalar(id=1002685,smin=0,smax=umax=0xffffffff,smin32=-12278,smax32=16370,var_off=(0x0; 0xffffffff)) R3=scalar(id=1002684,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-40=scalar(id=1002685,smin=0,smax=umax=0xffffffff,smin32=-12278,smax32=16370,var_off=(0x0; 0xffffffff)) fp-400=scalar(id=1002684,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+      "147790: (79) r1 = *(u64 *)(r10 -336)          ; R1=0 R10=fp0 fp-336=0",
+      "147791: (77) r1 >>= 32                ; R1=0",
+      "147792: (63) *(u32 *)(r10 -248) = r1          ; R1=0 R10=fp0 fp-248=mmmm0",
+      "147793: (79) r1 = *(u64 *)(r10 -384)          ; R1=scalar(id=1002687) R10=fp0 fp-384=scalar(id=1002687)",
+      "147794: (7b) *(u64 *)(r10 -224) = r1          ; R1=scalar(id=1002687) R10=fp0 fp-224=scalar(id=1002687)",
+      "147795: (79) r1 = *(u64 *)(r10 -400)          ; R1=scalar(id=1002684,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-400=scalar(id=1002684,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+      "147796: (16) if w1 == 0x0 goto pc+4581        ; R1=scalar(id=1002684,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-400=scalar(id=1002684,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+      "147797: (54) w2 &= 16383              ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+      "147798: (bc) w2 = w2"
+    ],
+    "top_instruction_locations": [
+      {
+        "B": 0,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 1,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 2,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 3,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 4,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 5,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 6,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 7,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 8,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 9,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 10,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 11,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 12,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 13,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 14,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 15,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 16,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 17,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 18,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 19,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      }
+    ],
+    "source_commit": "54561f569a8c8ae59b084f8d742c2a6e1aae04e7",
+    "object": "/workspaces/kprog-raw/xlimit7/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+    "log_sha256": "a818bf2a105882fb76e38096a3db685bb302cbc22ec75727624d97af97f8038f"
+  },
+  {
+    "task": "xlimit9",
+    "log": "/workspaces/kprog-raw/xlimit9/verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+    "lines": 10171,
+    "instruction_prints": 10160,
+    "distinct_indices": 10160,
+    "max_print_frequency": 1,
+    "repeat_indices": {},
+    "printed_frequency": {
+      "1": 10160
+    },
+    "jump_prints": 0,
+    "distinct_jump_pairs": 0,
+    "top_instructions": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19,
+        1
+      ]
+    ],
+    "top_edges": [],
+    "top_bins": [
+      [
+        0,
+        339
+      ],
+      [
+        55296,
+        318
+      ],
+      [
+        71680,
+        238
+      ],
+      [
+        57344,
+        219
+      ],
+      [
+        54272,
+        213
+      ],
+      [
+        69632,
+        213
+      ],
+      [
+        110592,
+        208
+      ],
+      [
+        62464,
+        206
+      ]
+    ],
+    "stats": [
+      "BPF program is too large. Processed 16777217 insn",
+      "stack depth 424",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 90 total_states 1178154 peak_states 10951 mark_read 0"
+    ],
+    "terminal_context": [
+      "146871: (b4) w3 = 0                   ; R3=0",
+      "146872: (79) r2 = *(u64 *)(r1 +0)     ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=216,off=8) R2=scalar()",
+      "146873: (79) r1 = *(u64 *)(r10 -32)   ; R1=0x9999999400091690 R10=fp0 fp-32=0x9999999400091690",
+      "146874: (bc) w4 = w1                  ; R1=0x9999999400091690 R4=0x91690",
+      "146875: (74) w4 >>= 4                 ; R4=0x9169",
+      "146876: (54) w4 &= 15                 ; R4=9",
+      "146877: (04) w4 += -1                 ; R4=8",
+      "146878: (26) if w4 > 0x8 goto pc+4    ; R4=8",
+      "146879: (79) r5 = *(u64 *)(r10 -40)   ; R5=scalar(id=1054570,smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=scalar(id=1054570,smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+      "146880: (54) w1 &= 240                ; R1=144",
+      "146881: (74) w1 >>= 4                 ; R1=9",
+      "146882: (bc) w3 = w1                  ; R1=9 R3=9",
+      "146883: (16) if w3 == 0x0 goto pc+4   ; R3=9",
+      "146884: (b4) w1 = 0                   ; R1=0",
+      "146885: (16) if w3 == 0x9 goto pc+4   ; R3=9",
+      "146890: (54) w1 &= 255                ; R1=0",
+      "146891: (bf) r2 = r5                  ; R2=scalar(id=1054570,smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff)) R5=scalar(id=1054570,smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+      "146892: (56) if w1 != 0x4 goto pc+3   ; R1=0",
+      "146896: (bc) w2 = w2                  ; R2=scalar(id=1054570,smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+      "146897: (79) r3 = *(u64 *)(r10 -408)"
+    ],
+    "top_instruction_locations": [
+      {
+        "B": 0,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 1,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 2,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 3,
+        "count": 1,
+        "location": {
+          "line": 388,
+          "source": "int trusted_x86_x86_sim_xdp(void *ctx)"
+        }
+      },
+      {
+        "B": 4,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 5,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 6,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 7,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 8,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 9,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 10,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 11,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 12,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 13,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 14,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 15,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 16,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 17,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 18,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      },
+      {
+        "B": 19,
+        "count": 1,
+        "location": {
+          "line": 390,
+          "source": "X86_SIM_ENTRY_RAW(ctx);"
+        }
+      }
+    ],
+    "source_commit": "04539b6ab13fa65fc77962153127b78c9a5b5a57",
+    "object": "/workspaces/kprog-raw/xlimit9/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+    "log_sha256": "0b1de8e01cc17163afc82f01038c3b96e4578a271d128ea0acc4bda4782a5c40"
+  }
+]

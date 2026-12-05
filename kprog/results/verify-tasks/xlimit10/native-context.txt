@@ -1,0 +1,15 @@
+P retained in /workspaces/kprog-raw/xlimit9/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.proof.o
+    2b09:	mov    (%rdi),%r8
+    2b0c:	mov    0x8(%rdi),%rsi
+    2b10:	shr    $0x20,%r8
+    2b14:	inc    %r8d
+    2b17:	and    $0xfff,%r8d
+    2b1e:	mov    0x8(%rsp),%rdi
+    2b23:	sub    %r8d,%edi
+    2b26:	jb     2c6b <trace_exec_binprm+0x2c6b>
+    2b2c:	test   %r8d,%r8d
+    2b2f:	je     2c01 <trace_exec_binprm+0x2c01>
+    2b35:	and    $0x3fff,%edi
+    2b3b:	add    %r15,%rdi
+    2b3e:	test   %rsi,%rsi
+    2b41:	jns    2a35 <trace_exec_binprm+0x2a35>
