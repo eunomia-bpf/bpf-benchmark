@@ -1,0 +1,100 @@
+{
+  "native_object": "/workspaces/kprog-raw/aframe116/gen-combined/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.proof.o",
+  "tail": [
+    "    32d4: 2a1f03e1     \tmov\tw1, wzr",
+    "    32d8: 94000000     \tbl\t0x32d8 <vfs_writev_magic_return+0x32d8>",
+    "    32dc: 1400001e     \tb\t0x3354 <vfs_writev_magic_return+0x3354>",
+    "    32e0: f9400c49     \tldr\tx9, [x2, #0x18]",
+    "    32e4: f90043e9     \tstr\tx9, [sp, #0x80]",
+    "    32e8: 52800409     \tmov\tw9, #0x20               // =32",
+    "    32ec: 37100088     \ttbnz\tw8, #0x2, 0x32fc <vfs_writev_magic_return+0x32fc>",
+    "    32f0: 37080108     \ttbnz\tw8, #0x1, 0x3310 <vfs_writev_magic_return+0x3310>",
+    "    32f4: 3607d8a8     \ttbz\tw8, #0x0, 0x2e08 <vfs_writev_magic_return+0x2e08>",
+    "    32f8: 1400000b     \tb\t0x3324 <vfs_writev_magic_return+0x3324>",
+    "    32fc: 9101a3eb     \tadd\tx11, sp, #0x68",
+    "    3300: b869484a     \tldr\tw10, [x2, w9, uxtw]",
+    "    3304: b829496a     \tstr\tw10, [x11, w9, uxtw]",
+    "    3308: 321e0129     \torr\tw9, w9, #0x4",
+    "    330c: 360fff48     \ttbz\tw8, #0x1, 0x32f4 <vfs_writev_magic_return+0x32f4>",
+    "    3310: 9101a3eb     \tadd\tx11, sp, #0x68",
+    "    3314: 7869484a     \tldrh\tw10, [x2, w9, uxtw]",
+    "    3318: 7829496a     \tstrh\tw10, [x11, w9, uxtw]",
+    "    331c: 11000929     \tadd\tw9, w9, #0x2",
+    "    3320: 3607d748     \ttbz\tw8, #0x0, 0x2e08 <vfs_writev_magic_return+0x2e08>",
+    "    3324: 9101a3ea     \tadd\tx10, sp, #0x68",
+    "    3328: 38694848     \tldrb\tw8, [x2, w9, uxtw]",
+    "    332c: 38294948     \tstrb\tw8, [x10, w9, uxtw]",
+    "    3330: 17fffeb6     \tb\t0x2e08 <vfs_writev_magic_return+0x2e08>"
+  ],
+  "incoming": [
+    "    2dd0: 14000147     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>",
+    "    2eb0: 1400010f     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>",
+    "    2ee0: 14000103     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>",
+    "    2f00: 54001f02     \tb.hs\t0x32e0 <vfs_writev_magic_return+0x32e0>",
+    "    2f08: 140000f9     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>",
+    "    3180: b6f80aa8     \ttbz\tx8, #0x3f, 0x32d4 <vfs_writev_magic_return+0x32d4>",
+    "    32d8: 94000000     \tbl\t0x32d8 <vfs_writev_magic_return+0x32d8>",
+    "    32ec: 37100088     \ttbnz\tw8, #0x2, 0x32fc <vfs_writev_magic_return+0x32fc>",
+    "    32f0: 37080108     \ttbnz\tw8, #0x1, 0x3310 <vfs_writev_magic_return+0x3310>",
+    "    32f8: 1400000b     \tb\t0x3324 <vfs_writev_magic_return+0x3324>",
+    "    330c: 360fff48     \ttbz\tw8, #0x1, 0x32f4 <vfs_writev_magic_return+0x32f4>"
+  ],
+  "incoming_blocks": {
+    "tail0": [
+      "    2da0: f9400448     \tldr\tx8, [x2, #0x8]",
+      "    2da4: f9007be8     \tstr\tx8, [sp, #0xf0]",
+      "    2da8: f94077e2     \tldr\tx2, [sp, #0xe8]",
+      "    2dac: 7100827f     \tcmp\tw19, #0x20",
+      "    2db0: 52800408     \tmov\tw8, #0x20               // =32",
+      "    2db4: 1a883268     \tcsel\tw8, w19, w8, lo",
+      "    2db8: b6f80222     \ttbz\tx2, #0x3f, 0x2dfc <vfs_writev_magic_return+0x2dfc>",
+      "    2dbc: b6f800c2     \ttbz\tx2, #0x3f, 0x2dd4 <vfs_writev_magic_return+0x2dd4>",
+      "    2dc0: aa1303ea     \tmov\tx10, x19",
+      "    2dc4: 7100215f     \tcmp\tw10, #0x8",
+      "    2dc8: 540006a2     \tb.hs\t0x2e9c <vfs_writev_magic_return+0x2e9c>",
+      "    2dcc: 2a1f03e9     \tmov\tw9, wzr",
+      "    2dd0: 14000147     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>"
+    ],
+    "tail8": [
+      "    2e80: 540001e5     \tb.pl\t0x2ebc <vfs_writev_magic_return+0x2ebc>",
+      "    2e84: 9101a3e8     \tadd\tx8, sp, #0x68",
+      "    2e88: b6f802e8     \ttbz\tx8, #0x3f, 0x2ee4 <vfs_writev_magic_return+0x2ee4>",
+      "    2e8c: 7100203f     \tcmp\tw1, #0x8",
+      "    2e90: 540003e2     \tb.hs\t0x2f0c <vfs_writev_magic_return+0x2f0c>",
+      "    2e94: 2a1f03e9     \tmov\tw9, wzr",
+      "    2e98: 14000024     \tb\t0x2f28 <vfs_writev_magic_return+0x2f28>",
+      "    2e9c: 7100415f     \tcmp\tw10, #0x10",
+      "    2ea0: f9400049     \tldr\tx9, [x2]",
+      "    2ea4: f90037e9     \tstr\tx9, [sp, #0x68]",
+      "    2ea8: 54000122     \tb.hs\t0x2ecc <vfs_writev_magic_return+0x2ecc>",
+      "    2eac: 52800109     \tmov\tw9, #0x8                // =8",
+      "    2eb0: 1400010f     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>"
+    ],
+    "tail16": [
+      "    2ec0: 94000000     \tbl\t0x2ec0 <vfs_writev_magic_return+0x2ec0>",
+      "    2ec4: b5000480     \tcbnz\tx0, 0x2f54 <vfs_writev_magic_return+0x2f54>",
+      "    2ec8: 1400001d     \tb\t0x2f3c <vfs_writev_magic_return+0x2f3c>",
+      "    2ecc: 7100615f     \tcmp\tw10, #0x18",
+      "    2ed0: f9400449     \tldr\tx9, [x2, #0x8]",
+      "    2ed4: f9003be9     \tstr\tx9, [sp, #0x70]",
+      "    2ed8: 540000e2     \tb.hs\t0x2ef4 <vfs_writev_magic_return+0x2ef4>",
+      "    2edc: 52800209     \tmov\tw9, #0x10               // =16",
+      "    2ee0: 14000103     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>"
+    ],
+    "tail24": [
+      "    2ef0: 14000019     \tb\t0x2f54 <vfs_writev_magic_return+0x2f54>",
+      "    2ef4: 7100815f     \tcmp\tw10, #0x20",
+      "    2ef8: f9400849     \tldr\tx9, [x2, #0x10]",
+      "    2efc: f9003fe9     \tstr\tx9, [sp, #0x78]",
+      "    2f00: 54001f02     \tb.hs\t0x32e0 <vfs_writev_magic_return+0x32e0>",
+      "    2f04: 52800309     \tmov\tw9, #0x18               // =24",
+      "    2f08: 140000f9     \tb\t0x32ec <vfs_writev_magic_return+0x32ec>"
+    ],
+    "tail32": [
+      "    32e0: f9400c49     \tldr\tx9, [x2, #0x18]",
+      "    32e4: f90043e9     \tstr\tx9, [sp, #0x80]",
+      "    32e8: 52800409     \tmov\tw9, #0x20               // =32",
+      "    32ec: 37100088     \ttbnz\tw8, #0x2, 0x32fc <vfs_writev_magic_return+0x32fc>"
+    ]
+  }
+}
