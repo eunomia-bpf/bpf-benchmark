@@ -1411,7 +1411,7 @@ arm64_sim_bpf_probe_read_into(__u64 *value, const void *base,
     return *(__u8 *)value;
 }
 
-__noinline __u64
+static __always_inline __u64
 arm64_sim_bpf_probe_load_into(
     __u64 *value __attribute__((btf_decl_tag("arg:nonnull"))), __u64 base,
     __s64 displacement, __u8 width, struct arm64_sim_bpf_byte_span *dest)

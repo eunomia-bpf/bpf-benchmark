@@ -6,7 +6,7 @@
 #ifndef ARM64_SIM_L_READ_FAULT
 #if defined(__bpf__) || defined(__BPF__)
 struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
-__u64 arm64_sim_bpf_probe_load_into(
+static __always_inline __u64 arm64_sim_bpf_probe_load_into(
     __u64 *value __attribute__((btf_decl_tag("arg:nonnull"))), __u64 base,
     __s64 displacement, __u8 width, struct arm64_sim_bpf_byte_span *dest);
 /* The caller proves the length contract and the checker checks the complete
@@ -83,7 +83,7 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
             void *__a64_copy_dest; __u64 __a64_copy_source; \
             ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_dest, (DEST)); \
             ARM64_SIM_L_READ_REG_RAW_INTO(__a64_copy_source, (SOURCE)); \
-            (RESULT) = arm64_sim_bpf_probe_load_into(&(RESULT), __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR, __a64_copy_dest); \
+            (RESULT) = arm64_sim_bpf_copy_scalar8(__a64_copy_dest, __a64_copy_source, __a64_copy_limit, __a64_copy_stag == ARM64_SIM_TAG_SCALAR, 0); \
             (HANDLED) = 1; \
         } \
     } while (0)
