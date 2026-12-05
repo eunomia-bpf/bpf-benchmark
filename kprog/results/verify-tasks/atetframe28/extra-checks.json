@@ -1,0 +1,41 @@
+[
+  {
+    "case": "store-root",
+    "passed": true,
+    "changes": [
+      {
+        "reads": 1,
+        "stores": 1,
+        "slots": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case": "partial-overwrite",
+    "passed": true,
+    "changes": [
+      {
+        "reads": 1,
+        "stores": 2,
+        "slots": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "case": "upper-bytes-live",
+    "passed": true,
+    "changes": [
+      {
+        "reads": 1,
+        "stores": 1,
+        "slots": [
+          2
+        ]
+      }
+    ]
+  }
+]
