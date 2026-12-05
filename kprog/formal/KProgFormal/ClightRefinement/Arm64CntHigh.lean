@@ -10,14 +10,14 @@ namespace KProgFormal.ClightRefinement.Arm64Cnt.High
 private def condition : CC.Expr :=
   .Ebinop .Oeq (.Etempvar Arm64Program._aux CC.tuint) (.Econst_int (CC.Integers.Int.repr 16) CC.tint) CC.tint
 private def copyResult : CC.Stmt :=
-  .Sset Arm64Program._t'2843 (.Ecast (.Etempvar Arm64Program._t'2844 CC.tulong) CC.tulong)
+  .Sset Arm64Program._t'2921 (.Ecast (.Etempvar Arm64Program._t'2922 CC.tulong) CC.tulong)
 private def saveResult : CC.Stmt :=
-  .Sset Arm64Program.___a64_red_hi (.Etempvar Arm64Program._t'2843 CC.tulong)
+  .Sset Arm64Program.___a64_red_hi (.Etempvar Arm64Program._t'2921 CC.tulong)
 
 /-- The high-half choice and both copies are extracted from the actual CNT branch. -/
 theorem source : ReductionSite.highPath =
     .Ssequence (.Sifthenelse condition (.Ssequence (ReductionSite.readPrefix true) copyResult)
-      (.Sset Arm64Program._t'2843 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong))) saveResult := rfl
+      (.Sset Arm64Program._t'2921 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong))) saveResult := rfl
 
 private theorem choose_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (k : CC.Cont) (yes no : CC.Stmt) (aux : le.get Arm64Program._aux = some (.Vint (16#32))) :
@@ -33,15 +33,15 @@ private theorem choose_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m
   rfl
 
 private theorem copy_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
-    (k : CC.Cont) (value : BitVec 64) (input : le.get Arm64Program._t'2844 = some (.Vlong value)) :
+    (k : CC.Cont) (value : BitVec 64) (input : le.get Arm64Program._t'2922 = some (.Vlong value)) :
     CC.Step2 world (.State Arm64Nop.handler copyResult k e le m) CC.E0
-      (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2843 (.Vlong value)) m) := by
+      (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program._t'2921 (.Vlong value)) m) := by
   apply CC.doStep_sound
   simp only [copyResult,CC.doStep,CC.doEvalExpr,input,CC.Cop.semCast,CC.Cop.classifyCast,
     CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tulong,CC.Archi.ptr64,ite_true]
 
 private theorem save_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
-    (k : CC.Cont) (value : BitVec 64) (input : le.get Arm64Program._t'2843 = some (.Vlong value)) :
+    (k : CC.Cont) (value : BitVec 64) (input : le.get Arm64Program._t'2921 = some (.Vlong value)) :
     CC.Step2 world (.State Arm64Nop.handler saveResult k e le m) CC.E0
       (.State Arm64Nop.handler .Sskip k e (le.set Arm64Program.___a64_red_hi (.Vlong value)) m) := by
   apply CC.doStep_sound
@@ -49,7 +49,7 @@ private theorem save_step (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m :
     CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tulong]
 
 def temps (le : CC.TempEnv) (vb : CC.Block) (vo : CC.Integers.Ptrofs) (value : BitVec 64) : CC.TempEnv :=
-  ((ReadReduction.temps true le vb vo value).set Arm64Program._t'2843
+  ((ReadReduction.temps true le vb vo value).set Arm64Program._t'2921
     (.Vlong (DPSFP.simd_count_bytes value))).set Arm64Program.___a64_red_hi
       (.Vlong (DPSFP.simd_count_bytes value))
 
