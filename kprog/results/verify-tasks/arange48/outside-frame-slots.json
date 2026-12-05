@@ -1,0 +1,354 @@
+[
+  {
+    "id": 34,
+    "kind": "spill-slot",
+    "offset": -520,
+    "size": 8,
+    "reads": 80,
+    "writes": 57,
+    "other_refs": 0,
+    "samples": [
+      "STD killed $r4, %stack.316, 0",
+      "$r5 = LDD %stack.316, 0"
+    ],
+    "original_id": 316,
+    "interferes_with_outside_slots": [
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 35,
+    "kind": "spill-slot",
+    "offset": -528,
+    "size": 8,
+    "reads": 869,
+    "writes": 165,
+    "other_refs": 0,
+    "samples": [
+      "$r1 = LDD %stack.317, 0",
+      "$r1 = LDD %stack.317, 0"
+    ],
+    "original_id": 317,
+    "interferes_with_outside_slots": [
+      316,
+      318,
+      319,
+      320,
+      321,
+      322,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 36,
+    "kind": "spill-slot",
+    "offset": -536,
+    "size": 8,
+    "reads": 303,
+    "writes": 197,
+    "other_refs": 0,
+    "samples": [
+      "$r2 = LDD %stack.318, 0",
+      "$r9 = LDD %stack.318, 0"
+    ],
+    "original_id": 318,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      319,
+      320,
+      321,
+      322,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 37,
+    "kind": "spill-slot",
+    "offset": -544,
+    "size": 8,
+    "reads": 274,
+    "writes": 95,
+    "other_refs": 0,
+    "samples": [
+      "$w2 = LDW32 %stack.319, 0, debug-location !660869",
+      "$w1 = LDW32 %stack.319, 0"
+    ],
+    "original_id": 319,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      320,
+      321,
+      322,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 38,
+    "kind": "spill-slot",
+    "offset": -552,
+    "size": 8,
+    "reads": 217,
+    "writes": 82,
+    "other_refs": 0,
+    "samples": [
+      "STW32 killed $w3, %stack.320, 0",
+      "$w1 = LDW32 %stack.320, 0"
+    ],
+    "original_id": 320,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      321,
+      322,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 39,
+    "kind": "spill-slot",
+    "offset": -560,
+    "size": 8,
+    "reads": 63,
+    "writes": 63,
+    "other_refs": 0,
+    "samples": [
+      "STD killed $r1, %stack.321, 0",
+      "$r2 = LDD %stack.321, 0"
+    ],
+    "original_id": 321,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      322,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 40,
+    "kind": "spill-slot",
+    "offset": -568,
+    "size": 8,
+    "reads": 99,
+    "writes": 64,
+    "other_refs": 0,
+    "samples": [
+      "STD $r5, %stack.322, 0",
+      "$r9 = LDD %stack.322, 0"
+    ],
+    "original_id": 322,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      324,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 41,
+    "kind": "spill-slot",
+    "offset": -576,
+    "size": 8,
+    "reads": 113,
+    "writes": 52,
+    "other_refs": 0,
+    "samples": [
+      "$w2 = LDW32 %stack.323, 0",
+      "STD $r1, %stack.323, 0"
+    ],
+    "original_id": 323,
+    "interferes_with_outside_slots": [],
+    "live_at_peak": false
+  },
+  {
+    "id": 42,
+    "kind": "spill-slot",
+    "offset": -584,
+    "size": 8,
+    "reads": 65,
+    "writes": 24,
+    "other_refs": 0,
+    "samples": [
+      "$r0 = LDD %stack.324, 0",
+      "STD $r0, %stack.324, 0"
+    ],
+    "original_id": 324,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      325,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 43,
+    "kind": "spill-slot",
+    "offset": -592,
+    "size": 8,
+    "reads": 30,
+    "writes": 27,
+    "other_refs": 0,
+    "samples": [
+      "STD killed $r2, %stack.325, 0",
+      "STD killed $r1, %stack.325, 0"
+    ],
+    "original_id": 325,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      324,
+      326,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 44,
+    "kind": "spill-slot",
+    "offset": -600,
+    "size": 8,
+    "reads": 16,
+    "writes": 8,
+    "other_refs": 0,
+    "samples": [
+      "STD killed $r1, %stack.326, 0",
+      "$r1 = LDD %stack.326, 0, debug-location !660869"
+    ],
+    "original_id": 326,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      324,
+      325,
+      327,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 45,
+    "kind": "spill-slot",
+    "offset": -608,
+    "size": 8,
+    "reads": 12,
+    "writes": 8,
+    "other_refs": 0,
+    "samples": [
+      "STD $r0, %stack.327, 0, debug-location !660869",
+      "$r1 = LDD %stack.327, 0"
+    ],
+    "original_id": 327,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      324,
+      325,
+      326,
+      328
+    ],
+    "live_at_peak": true
+  },
+  {
+    "id": 46,
+    "kind": "spill-slot",
+    "offset": -616,
+    "size": 8,
+    "reads": 20,
+    "writes": 11,
+    "other_refs": 0,
+    "samples": [
+      "STD killed $r1, %stack.328, 0",
+      "$r1 = LDD %stack.328, 0, debug-location !660869"
+    ],
+    "original_id": 328,
+    "interferes_with_outside_slots": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      324,
+      325,
+      326,
+      327
+    ],
+    "live_at_peak": true
+  }
+]

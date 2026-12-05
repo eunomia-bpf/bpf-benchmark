@@ -1,0 +1,9 @@
+# Result
+
+The named frame-cause step is complete. No production change landed and no new B was loaded. Both representatives compare identical to their retained B. Counts accepted/refused remain Tetragon 0/15 and Tracee 0/6. No generation, frame-layout, or guest-load process remains running for this task.
+
+The arange47 worktree was dropped after diagnostic completion. Its unlanded source commit 97eb93d51d5dd10424193262e5be7b448391459d is preserved at /workspaces/kprog-raw/worktrees-saved/kprog-arange47-20261205T132551Z/0001-Restore-bounded-arm64-copy-lowering-for-frame-alloca.patch. Its uncommitted patch is empty.
+
+Exact next step: create the next task worktree through coordinator/wt.sh, restore that saved candidate subject to current master, and start at kprog/verifier_shaping.py:reuse_frame_storage and kprog/arm64/micro-prog/generate_micro_sim_proofs.py:render_program. Use lifetimes.json's main block-1877 forty-cell witness and outside-frame-slots.json's original spill identifiers to identify duplicated state values or values recomputable at their reads. The current direct-cell interference graph has a 600-byte conservative floor, so recoloring the thirteen spill positions alone cannot make the frame fit. The current main frame needs at least 136 bytes removed to fit with its helper. Start the source-value analysis at original spills 316-322 and 324-328 and the two address-exposed aggregates (32 and 224 bytes); the exact reaching-store samples are in raw spill-definitions.json. The inline-location exclusion at slot 323 is separately documented and accounts for only eight bytes.
+
+After a semantic storage or recomputation change, generate the same two representatives from that worktree, compare with their retained B, and load only changed B whose frame fits, under the shared verdict-index claim protocol. Land only upon a gain; then address the other nineteen requests. Each old verdict stays with its original B and source commit.
