@@ -17,6 +17,7 @@ private structure Parts where
   choice : CC.Stmt
   scalar : CC.Stmt
   post : CC.Stmt
+  tail : CC.Stmt
 private noncomputable def parts : Parts := by
   run_tac do
     let peel (term : Lean.Expr) (ctor : Lean.Name) (arity : Nat) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
@@ -26,10 +27,17 @@ private noncomputable def parts : Parts := by
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigHalfReadHead.rest)) none
     let r1 ← peel original ``CC.Stmt.Ssequence 2
     let r2 ← peel r1[1]! ``CC.Stmt.Ssequence 2
-    let r3 ← peel r2[1]! ``CC.Stmt.Ssequence 2
-    let choice ← peel r3[0]! ``CC.Stmt.Sifthenelse 3
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1519)) none
+    let mut outer := original
+    for _ in [:3] do
+      let row ← peel outer ``CC.Stmt.Ssequence 2
+      outer := row[1]!
+    let fault ← peel outer ``CC.Stmt.Ssequence 2
+    let tail ← peel fault[1]! ``CC.Stmt.Ssequence 2
+    let write ← peel tail[0]! ``CC.Stmt.Ssequence 2
+    let choice ← peel write[1]! ``CC.Stmt.Sifthenelse 3
     Lean.Elab.Tactic.closeMainGoal `actual_half_write_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[r1[0]!,r1[1]!,r2[0]!,r3[0]!,choice[2]!,r3[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[r1[0]!,r1[1]!,r2[0]!,tail[0]!,choice[2]!,tail[1]!,fault[1]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_half_write_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -40,22 +48,24 @@ noncomputable def choice : CC.Stmt := by run_tac cache (← `(parts.choice))
 noncomputable def scalar : CC.Stmt := by run_tac cache (← `(parts.scalar))
 noncomputable def post : CC.Stmt := by run_tac cache (← `(parts.post))
 
+noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
+
 theorem source : Arm64CiliumCallerConfigHalfReadHead.rest = .Ssequence tagLoop rest ∧
-    rest = .Ssequence preserve (.Ssequence choice post) := ⟨rfl,rfl⟩
+    tail = .Ssequence choice post := ⟨rfl,rfl⟩
 
 noncomputable def resultEnv (le : CC.TempEnv) (tag : CC.Integers.Int) : CC.TempEnv :=
   let a := (le.set ___kprog_a64_lt_op__2 (.Vlong 31)).set ___kprog_a64_lt_tag__2
     (.Vlong (CC.Cop.castIntLong .Unsigned tag))
   let b := (a.set ___kprog_a64_lt_width__2 (.Vlong 2)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
-  let c := (b.set _t'1439 (.Vint 0)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
-  c.set ___a64_load_preserve__2 (.Vlong 0)
+  let c := (b.set _t'1504 (.Vint 0)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
+  (((c.set ___a64_load_preserve__2 (.Vlong 0)).set _t'1524 (.Vint 0)).set _t'1525 (.Vint 0))
 
 /-- The actual width2 preservation test selects the scalar writer for every
 defined load tag, retaining the loaded value and the heap. -/
 theorem prepare (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (tag : CC.Integers.Int)
     (observed : le.get ___a64_load_tag__2 = some (.Vint tag))
     (width : le.get ___a64_l_width__9 = some (.Vint 2)) :
-    ∃ n, InternalRun world n (.State procedure rest k e le memory)
+    ∃ n, InternalRun world n (.State procedure rest (.Kseq tail k) e le memory)
       (.State procedure scalar (.Kseq post k) e (resultEnv le tag) memory) := by
   half_walk [] [] [observed,width]
 
@@ -94,12 +104,13 @@ theorem call (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   · rfl
 
 noncomputable def postEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'1457 (.Vlong 0)).set ___a64_l_pp__11 (.Vlong 0)
+  (le.set _t'1526 (.Vlong 0)).set ___a64_l_pp__11 (.Vlong 0)
 
 /-- The original post-writeback test has offset zero for this instruction. -/
-theorem post_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+theorem post_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (clear : le.get ___a64_load_fault__2 = some (.Vint 0)) :
     ∃ n, InternalRun world n (.State procedure post k e le memory)
       (.State procedure .Sskip k e (postEnv le) memory) := by
-  half_walk [] [] []
+  half_walk [] [] [clear]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfWrite
