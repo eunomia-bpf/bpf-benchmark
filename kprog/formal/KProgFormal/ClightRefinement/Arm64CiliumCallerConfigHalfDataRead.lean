@@ -25,9 +25,7 @@ private noncomputable def parts : Parts := by
     let localCont ← peel pointer ``CC.Cont.Kseq 2
     let byte ← peel localCont[1]! ``CC.Cont.Kloop1 3
     let selected ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigHalfDataSelect.continuation CC.Cont.Kstop)) none
-    let skip ← peel selected ``CC.Cont.Kseq 2
-    let switch ← peel skip[1]! ``CC.Cont.Kswitch 1
-    let next ← peel switch[0]! ``CC.Cont.Kseq 2
+    let next ← peel selected ``CC.Cont.Kseq 2
     let main ← peel next[1]! ``CC.Cont.Kloop1 3
     let tail ← peel main[2]! ``CC.Cont.Kseq 2
     Lean.Elab.Tactic.closeMainGoal `actual_copied_byte_continuation_parts
@@ -42,8 +40,8 @@ private noncomputable def defaultBody : CC.Stmt := by run_tac cache (← `(parts
 private noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
 private theorem continuation_source (k : CC.Cont) :
     Arm64CiliumCallerConfigHalfDataPointer.continuation (Arm64CiliumCallerConfigHalfDataSelect.continuation k) =
-      .Kseq setResult (.Kloop1 byteBody .Sbreak (.Kseq .Sbreak
-        (.Kseq .Sskip (.Kswitch (.Kseq setMemory (.Kloop1 defaultBody .Sbreak (.Kseq tail k))))))) := rfl
+      .Kseq setResult (.Kloop1 byteBody .Sbreak
+        (.Kseq setMemory (.Kloop1 defaultBody .Sbreak (.Kseq tail k)))) := rfl
 
 theorem source : setResult = .Sset ___a64_mrd_value__6 (.Etempvar ___kprog_a64_lb_value__20 CC.tulong) ∧
     setMemory = .Sset ___a64_memory_value__6 (.Etempvar ___a64_mrd_value__6 CC.tulong) ∧
@@ -57,27 +55,30 @@ noncomputable def resultEnv (le : CC.TempEnv) (lo hi : CC.Byte) : CC.TempEnv :=
 The accepted executions and source AST are unchanged. -/
 theorem select_env (le : CC.TempEnv) (xdp abi : BitVec 8) :
     Arm64CiliumCallerConfigHalfDataSelect.resultEnv le xdp abi =
-      (((le.set _t'13300 (.Vint (xdp.setWidth 32))).set _t'1405 (.Vint (0#32))).set
-        _t'13292 (.Vint (abi.setWidth 32))).set _t'1404 (.Vint (0#32)) := rfl
+      let guarded := (((le.set _t'13689 (.Vint (xdp.setWidth 32))).set _t'1468 (.Vint 0)).set
+        _t'13681 (.Vint (abi.setWidth 32))).set _t'1467 (.Vint 0)
+      let tagged := (Arm64CiliumCallerConfigHalfReadHead.srcEnv guarded).set ___a64_mrd_tag__6 (.Vint 2)
+      let numeric := (tagged.set _t'1466 (.Vint 0)).set _t'1466 (.Vint 0)
+      (((numeric.set _t'1464 (.Vint 0)).set _t'1465 (.Vint 0)).set _t'1462 (.Vint 0)).set _t'1463 (.Vint 0) := rfl
 theorem pointer_env (le : CC.TempEnv) (cell src : CC.Block) :
     Arm64CiliumCallerConfigHalfDataPointer.resultEnv le cell src =
-      ((((((((le.set ___a64_l_reg__214 (.Vlong (9#64))).set _t'13260 (.Vptr cell 0)).set
-        _t'13261 (.Vptr src 0)).set _t'1403 (.Vptr src 0)).set _t'1403 (.Vptr src 0)).set
+      ((((((((le.set ___a64_l_reg__214 (.Vlong (9#64))).set _t'13649 (.Vptr cell 0)).set
+        _t'13650 (.Vptr src 0)).set _t'1461 (.Vptr src 0)).set _t'1461 (.Vptr src 0)).set
         ___a64_mrd_pointer__27 (.Vptr src 0)).set ___kprog_a64_lb_addr__20 (.Vptr src 0)).set
         ___kprog_a64_lb_width__20 (.Vint (2#32))) := rfl
 
 /-- Execute every ORIGINAL continuation after the real memcpy/local read.
-All three scalar assignments and both nested loop/switch exits use the actual
+All three scalar assignments and both nested loop exits use the actual
 post-copy memory, without a heap identity or a completed LOAD premise. -/
 theorem finish (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (lo hi : CC.Byte) :
-    InternalRun world 13
+    InternalRun world 10
       (.State procedure .Sskip
         (Arm64CiliumCallerConfigHalfDataPointer.continuation (Arm64CiliumCallerConfigHalfDataSelect.continuation k))
         e (Arm64CiliumCallerConfigHalfCopyRead.resultEnv le lo hi) memory)
       (.State procedure .Sskip k e (resultEnv le lo hi) memory) := by
   rw [continuation_source]
   run_tac do
-    for _ in [:13] do
+    for _ in [:10] do
       let goal ← Lean.Elab.Tactic.getMainGoal
       let target ← Lean.Meta.whnf (← goal.getType)
       let state ← Lean.Meta.withTransparency .all (Lean.Meta.whnf target.getAppArgs[2]!)
@@ -122,12 +123,12 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
   let current := Arm64CiliumCallerConfigHalfDataSelect.resultEnv le xdp abi
   let loaded := Arm64CiliumCallerConfigHalfDataPointer.resultEnv current cell src
   have actualWidth : current.get ___a64_l_width__9 = some (.Vint 2) := by
-    simp (disch := decide +kernel) only [current,select_env,CC.PTree.gso]
+    simp (disch := decide +kernel) only [current,select_env,Arm64CiliumCallerConfigHalfReadHead.srcEnv,CC.PTree.gso]
     exact width
   have actualOffset : loaded.get ___a64_memory_off__6 = some (.Vlong 12) := by
-    simp (disch := decide +kernel) only [loaded,current,pointer_env,select_env,CC.PTree.gso]
+    simp (disch := decide +kernel) only [loaded,current,pointer_env,select_env,Arm64CiliumCallerConfigHalfReadHead.srcEnv,CC.PTree.gso]
     exact offset
-  have select := Arm64CiliumCallerConfigHalfDataSelect.execute world e le memory k xdpBlock abiBlock xdp abi
+  obtain ⟨_,select⟩ := Arm64CiliumCallerConfigHalfDataSelect.execute world e le memory k xdpBlock abiBlock xdp abi
     xdpBinding xdpRead abiBinding abiRead tag selected
   have pointer := Arm64CiliumCallerConfigHalfDataPointer.execute world cell_lookup e current memory
     (Arm64CiliumCallerConfigHalfDataSelect.continuation k) table cell src binding slot stored actualWidth
