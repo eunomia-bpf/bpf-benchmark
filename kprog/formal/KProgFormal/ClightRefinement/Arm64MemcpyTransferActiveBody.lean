@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyTransferTagStore
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferActiveBody
 
 open Arm64ProgramEntryAllocation (world)
@@ -30,7 +32,7 @@ theorem execute {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
     ∃ after nextLe, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore 16 after nextLe,
       CC.Star (CC.Step2 world)
-        (.State handler Arm64Program.s_kprog_arm64_program_memcpy_109 k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
+        (.State handler Arm64MemcpyTransferLoop.copyBody k (Arm64MemcpySource.allocation calleeBefore).1 le before) CC.E0
         (.State handler .Sskip k (Arm64MemcpySource.allocation calleeBefore).1 nextLe after) ∧
       CC.Mem.store .Mint64 before base.tags.block 8 (.Vlong 0) = some after ∧
       FrameBelow before.nextblock before after ∧ Arm64MemcpyReadCurrent.Flag entry cell flagValue after ∧
