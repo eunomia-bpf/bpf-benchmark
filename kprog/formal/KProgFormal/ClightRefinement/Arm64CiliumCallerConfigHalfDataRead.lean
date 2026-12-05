@@ -104,7 +104,6 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
     (abiBinding : e.get ___a64_sim_abi_kind = some (abiBlock,CC.tuchar))
     (abiRead : CC.Mem.load .Mint8unsigned memory abiBlock 0 = some (.Vint (abi.setWidth 32)))
     (tag : le.get ___a64_memory_tag__6 = some (.Vint 2))
-    (selected : le.get ___a64_memory_source__6 = some (.Vint 3))
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 72 = some (.Vptr cell 0))
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr src 0))
@@ -129,7 +128,7 @@ theorem execute (cell_lookup : world.genv_cenv.get _arm64_sim_gpr =
     simp (disch := decide +kernel) only [loaded,current,pointer_env,select_env,Arm64CiliumCallerConfigHalfReadHead.srcEnv,CC.PTree.gso]
     exact offset
   obtain ⟨_,select⟩ := Arm64CiliumCallerConfigHalfDataSelect.execute world e le memory k xdpBlock abiBlock xdp abi
-    xdpBinding xdpRead abiBinding abiRead tag selected
+    xdpBinding xdpRead abiBinding abiRead tag
   have pointer := Arm64CiliumCallerConfigHalfDataPointer.execute world cell_lookup e current memory
     (Arm64CiliumCallerConfigHalfDataSelect.continuation k) table cell src binding slot stored actualWidth
   let reachedCont := Arm64CiliumCallerConfigHalfDataPointer.continuation
