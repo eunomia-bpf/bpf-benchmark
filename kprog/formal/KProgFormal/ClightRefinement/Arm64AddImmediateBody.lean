@@ -66,7 +66,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (dst : le.get Arm64Program._dst = some (.Vlong (BitVec.ofNat 64 i.val)))
     (immediate : le.get Arm64Program._imm = some (.Vlong rhs)) :
     ∃ after, Arm64PointerWrite.Result storage i (storage.spValue + rhs) (4#8) after ∧
-      InternalRun Arm64ProgramEntryLinked.ge 331
+      InternalRun Arm64ProgramEntryLinked.ge 332
         (.State Arm64Nop.handler Arm64Nop.handler.fn_body k e le m)
         (.State Arm64Nop.handler .Sskip k e (finalTemps le native rhs storage.spValue) after) ∧
       Arm64Registers.Represents addresses origins (fun r => r.val) m.nextblock after (.Vptr entry.block 0)
