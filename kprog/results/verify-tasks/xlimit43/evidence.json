@@ -1,0 +1,49 @@
+{
+  "task": "xlimit43",
+  "baseline": "5393b3f0ca",
+  "candidate": "0f70d78377",
+  "request": "post-g3rXmG",
+  "app": "tracee",
+  "before": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "after": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "status": "refused",
+  "processed": 16777217,
+  "refusal": {
+    "B": 133842,
+    "file": "/var/tmp/kprog-tmp/xlimit43/generate/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/cache/.build-9d0bbbb933e77f91d2821887747af4db6b461230557aa1fae7797124e588995b-khtznif9/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R15, X86_WIDTH_64, X86_ALU_ADD, 0);",
+    "line": 9851,
+    "refusing_B": 133847,
+    "P": "/* 0x267d: add    rdi,r15 */"
+  },
+  "rounded_chain": 480,
+  "unsigned_guards": 18,
+  "component_remainders": 0,
+  "guard_checks": {
+    "emission": "passed",
+    "incoming_edge": "passed",
+    "other_conditions": "passed",
+    "borrow_boundaries": 49
+  },
+  "index_digest": "ba13b5fbe2f7b38d6f346fafc29f10a04ef02cfd09b668d4b21ab43e7820a1b1",
+  "object": "/workspaces/kprog-raw/xlimit43/gen/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG/trusted_x86.bpf.o",
+  "log": "/workspaces/kprog-raw/xlimit43/candidate-verdicts/x86_kvm_corpus_20261201_143829_608812-post-g3rXmG.log.gz",
+  "load_identity": {
+    "verify_commit": "0f70d78377d7cf3f5065798073cd034bc5d6e3e1",
+    "guest_helper_commit": "846c76baad4091a8a2de84106feed63d704030cd",
+    "virtual_memory_limit": "unlimited",
+    "files": {
+      "/var/tmp/kprog-worktrees/kprog-xlimit43/kprog/verify/run_guest.sh": "cbfa2aced099592d55f1f33ec2a2e4e641a7449e3924655ea2b7d6efff9e9aef",
+      "/workspaces/repository/kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "/workspaces/kprog-raw/verify-separate-20261201/bin/verify-b": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96"
+    }
+  },
+  "raw": "/workspaces/kprog-raw/xlimit43"
+}
