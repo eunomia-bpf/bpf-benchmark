@@ -1,0 +1,44 @@
+{
+  "source_commit": "8dd8b1637b59f1f8715ae7033d623d9f859ce1a4",
+  "object": "/workspaces/kprog-raw/copyhelper84/gen-x86/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+  "object_sha256": "ebd86cf34a731443228ad5e48bad479e4f498542d1bc3b0a143d4e9eff12184b",
+  "log": "/workspaces/kprog-raw/copyhelper84/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "verdict": "refused",
+  "processed": 212174,
+  "first_refusal_B": 128614,
+  "message": "invalid write to stack R10 off=-528 size=8",
+  "frame_bytes": 528,
+  "retained_frame_bytes": 504,
+  "instructions": [
+    {
+      "file": "/var/tmp/kprog-tmp/copyhelper84/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-68e3cc1b9d95c8e3d16882eafb118cc0f8201ef3b0d7b1bf6b1ccc1cfca1bc3a-pc0tvyo6/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x1330, 0x1b10, x86_l_1b10);",
+      "line": 3802,
+      "debug_B": 128609,
+      "B": 128612,
+      "instruction": "7b9a78fe00000000",
+      "source_text_matches": true,
+      "preceding_P": "0x1330"
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/copyhelper84/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-68e3cc1b9d95c8e3d16882eafb118cc0f8201ef3b0d7b1bf6b1ccc1cfca1bc3a-pc0tvyo6/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x1330, 0x1b10, x86_l_1b10);",
+      "line": 3802,
+      "debug_B": 128609,
+      "B": 128613,
+      "instruction": "7b5a08fe00000000",
+      "source_text_matches": true,
+      "preceding_P": "0x1330"
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/copyhelper84/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-68e3cc1b9d95c8e3d16882eafb118cc0f8201ef3b0d7b1bf6b1ccc1cfca1bc3a-pc0tvyo6/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x1330, 0x1b10, x86_l_1b10);",
+      "line": 3802,
+      "debug_B": 128609,
+      "B": 128614,
+      "instruction": "7b8af0fd00000000",
+      "source_text_matches": true,
+      "preceding_P": "0x1330"
+    }
+  ]
+}
