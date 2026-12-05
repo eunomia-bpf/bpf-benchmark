@@ -1,0 +1,108 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "B": "/workspaces/kprog-raw/atetframe16/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "source_commit": "d2afbddbfad405a3ccebd830cea657dd2b691cfc",
+    "source_commit_end": "d2afbddbfad405a3ccebd830cea657dd2b691cfc",
+    "frame_bytes": 712,
+    "previous_frame_bytes": 696,
+    "outside512": 519,
+    "deepest": [
+      {
+        "section": "kprobe/trusted",
+        "B": 193500,
+        "offset": -712,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 193510,
+        "offset": -712,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 243662,
+        "offset": -712,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 243746,
+        "offset": -712,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 243824,
+        "offset": -712,
+        "op": 121
+      }
+    ],
+    "comparisons": {
+      "frame-baseline": {
+        "previous_B": "/workspaces/kprog-raw/atetframe10/storage/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      },
+      "retained": {
+        "previous_B": "/workspaces/kprog-raw/aregen/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      }
+    }
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "B": "/workspaces/kprog-raw/atetframe16/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "source_commit": "d2afbddbfad405a3ccebd830cea657dd2b691cfc",
+    "source_commit_end": "d2afbddbfad405a3ccebd830cea657dd2b691cfc",
+    "frame_bytes": 712,
+    "previous_frame_bytes": 696,
+    "outside512": 3164,
+    "deepest": [
+      {
+        "section": "kprobe/trusted",
+        "B": 193408,
+        "offset": -712,
+        "op": 123
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 193418,
+        "offset": -712,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 244226,
+        "offset": -712,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 244311,
+        "offset": -712,
+        "op": 121
+      },
+      {
+        "section": "kprobe/trusted",
+        "B": 244390,
+        "offset": -712,
+        "op": 121
+      }
+    ],
+    "comparisons": {
+      "frame-baseline": {
+        "previous_B": "/workspaces/kprog-raw/atetframe10/storage/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      },
+      "retained": {
+        "previous_B": "/workspaces/kprog-raw/aregen/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+        "result": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+        "exit_status": 0
+      }
+    }
+  }
+]

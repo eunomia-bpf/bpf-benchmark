@@ -1,0 +1,17 @@
+# Arm64 Tetragon measured frame result
+
+Tetragon retained acceptance: 0/16 before, 0/16 after. programs.tsv preserves the sixteen existing request verdicts and their source identities unchanged. This session generated no additional B and made zero checker loads, claims or new checker verdicts. The other fourteen requests were not regenerated.
+
+The completed representative generations from candidate d2afbddbfad405a3ccebd830cea657dd2b691cfc both have a 712-byte main frame, versus the 696-byte frame at e6c3491281. Each generated B differs from both its retained aregen B and its e6c3491281 frame baseline in the bsame comparisons recorded in frames.json. The 504-byte subtraction estimate is not the measured frame. Both objects have a 40-byte .text helper frame. The main frame alone rounds to 736 bytes under the checker call-chain accounting, above 512 bytes.
+
+post-BZEDvA: main has 536,211 instructions, 519 direct frame accesses below -512, and 512 direct-live bytes at B193502. The immediately preceding stores are B193499 r6 -> -696, B193500 r8 -> -712, and B193501 r0 -> -704.
+
+post-JJoagQ: main has 538,781 instructions, 3,164 direct frame accesses below -512, and 512 direct-live bytes at B193410. The immediately preceding stores are B193407 r6 -> -696, B193408 r8 -> -712, and B193409 r0 -> -704.
+
+The backward direct-access CFG analysis passed all 1,074,992 liveness fixed-point equations. Its scope is direct r10 byte reads/writes; it does not establish the minimum frame under alias accesses or a new allocation. deep-definitions.json records both CFG-reaching register definitions for each of the three deepest peak stores. Their origins include a logical shift by 3 for r6 and additions of 251/248 for r8/r0 at generated source line 4347 (post-BZEDvA) / 4102 (post-JJoagQ), plus alternate move definitions at line 4358 / 4113. The changed release predicate leaves these values live at the frame peak. This is the measured slot evidence for continuing the frame problem; there is no new checker-refusal claim for these candidate objects.
+
+Candidate d2afbddbfa was saved and the atetframe16 worktree dropped through wt.sh: /workspaces/kprog-raw/worktrees-saved/kprog-atetframe16-20261205T102126Z. Its production delta was +56/-22 in kprog/arm64/arm64_sim_local_bpf.h, plus one freeze-opening row. This session landed zero production changes and added no production tests. This receipt contains result records only.
+
+Raw objects and generation metadata: /workspaces/kprog-raw/atetframe16/gen/. Frame/comparison replay: /workspaces/kprog-raw/atetframe16/analyze.py. New liveness analysis, complete per-request CFG/live sets, peak instruction windows and register-definition analysis: /workspaces/kprog-raw/atetframe17/. All jobs completed; no guest or background job remains.
+
+Next: create the next task worktree from current master; inspect the saved candidate patch, kprog/arm64/arm64_sim_local_bpf.h (ARM64_SIM_L_RELEASE_OVERLAPS and ARM64_SIM_L_STACK_RELEASE), slot-evidence.json and deep-definitions.json. Continue the faithful lowering change from the measured 712-byte frames and the three peak spills. Regenerate only post-BZEDvA and post-JJoagQ, compare with their retained B, and take each changed B's first indexed checker load only when its frame chain fits. Land on a named-request gain before generating the remaining fourteen. The current blocker is the 712-byte main frame.
