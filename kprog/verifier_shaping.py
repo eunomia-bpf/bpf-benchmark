@@ -41,6 +41,32 @@ def memory_map_bindings(bindings, *, arch):
     return names, idents, pointers
 
 
+def arm64_section_map_relocations(functions, native, bindings, *, isa):
+    """Bind a section-relative native address to its recorded direct map value."""
+    from elftools.elf.elffile import ELFFile
+
+    aliases = {}
+    with Path(native).open('rb') as stream:
+        elf = ELFFile(stream)
+        symbols = elf.get_section_by_name('.symtab')
+        for binding in bindings:
+            offset = binding.get('value_offset')
+            if offset is None:
+                continue
+            for symbol in symbols.get_symbol_by_name(binding['name']) or []:
+                index = symbol['st_shndx']
+                if not isinstance(index, int) or symbol['st_value'] != offset:
+                    continue
+                section = elf.get_section(index)
+                if section['sh_size'] != binding['value_size']:
+                    continue
+                aliases[(f'__arm64_section_Some(SectionIndex({index}))', offset)] = binding['name']
+    return type(functions)((name, [
+        isa.replace(insn, reloc_symbol=aliases.get(
+            (insn.reloc_symbol, insn.reloc_addend), insn.reloc_symbol))
+        for insn in body]) for name, body in functions.items())
+
+
 def memory_map_declarations(names, idents, referenced, *, arch):
     """Declare only the map identities referenced by the native instruction stream."""
     from trusted_generation import native_map_label

@@ -27,7 +27,7 @@ _SPEC.loader.exec_module(gen)
 sys.path.insert(0, str(ROOT / "kprog/x86/micro-prog"))
 from inline_scalar import pid_source
 from inline_array import lookup_source, dynamic_lookup_source
-from verifier_shaping import shape_program, arm64_masked_ranges
+from verifier_shaping import shape_program, arm64_masked_ranges, arm64_section_map_relocations
 
 def b_flags(*, sysroot=None) -> list:
     """The B compile flags shared by generation and the checked native leg."""
@@ -69,6 +69,7 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
     run([native_link, "--input", native, "--symbol", entry_symbol,
          "--mode", "proof", "--preserve-entry-abi", "--output", native_proof])
     functions, rodata = gen.parse_native_linked_program(gen.Bench(name, entry_symbol, "raw"), output_dir)
+    functions = arm64_section_map_relocations(functions, native, metadata["maps"], isa=gen)
     source = output_dir / (name + ".bpf.c")
     text = gen.render_program(name, entry_symbol, functions, kind, rodata16=rodata,
         linked_exit=True, program_section=metadata["section"],
