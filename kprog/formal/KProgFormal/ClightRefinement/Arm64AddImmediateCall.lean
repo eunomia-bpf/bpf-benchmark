@@ -85,7 +85,7 @@ theorem execute {initial before : CC.Mem} {entry : HeaderLocal initial}
     ∃ written after, ∃ finalStorage : Storage initial after entry,
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock i) 0 = some (.Vlong (storage.spValue + rhs)) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock i) 0 = some (.Vint (4#32)) ∧
-      InternalRun ge 333 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block i rhs src2 src3) k before)
+      InternalRun ge 334 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block i rhs src2 src3) k before)
         (.Returnstate .Vundef k after) ∧
       Arm64Registers.Represents addresses origins (fun r => r.val) before.nextblock after (.Vptr entry.block 0)
         (Arm64PointerWrite.nativeUpdate origins native i (storage.spValue + rhs) (4#8)) ∧
