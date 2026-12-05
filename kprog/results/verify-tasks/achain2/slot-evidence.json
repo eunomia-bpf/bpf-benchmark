@@ -1,0 +1,141 @@
+{
+  "request": "post-pG39bL",
+  "analysis_input": "/var/tmp/kprog-tmp/achain1/retained/trusted_arm64.bpf.before.mir",
+  "analysis_input_sha256": "d3d875b05f2c0be440694b132098ea7b9a7d4138e4c699e9ce9585083e9fe2a0",
+  "candidate_commit": "74a5e488a4",
+  "frames": [
+    {
+      "name": "trusted_arm64_arm64_sim_xdp",
+      "frame": 512,
+      "deepest_cells": [
+        {
+          "id": 38,
+          "kind": "spill-slot",
+          "offset": -512,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 37,
+          "kind": "spill-slot",
+          "offset": -504,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 36,
+          "kind": "spill-slot",
+          "offset": -496,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 35,
+          "kind": "spill-slot",
+          "offset": -488,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 34,
+          "kind": "spill-slot",
+          "offset": -480,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 33,
+          "kind": "spill-slot",
+          "offset": -472,
+          "size": 4,
+          "alignment": 8
+        },
+        {
+          "id": 32,
+          "kind": "spill-slot",
+          "offset": -464,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 31,
+          "kind": "spill-slot",
+          "offset": -456,
+          "size": 8,
+          "alignment": 8
+        }
+      ]
+    },
+    {
+      "name": "arm64_sim_bpf_copy_scalar8",
+      "frame": 40,
+      "deepest_cells": [
+        {
+          "id": 5,
+          "kind": "spill-slot",
+          "offset": -40,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 4,
+          "kind": "spill-slot",
+          "offset": -32,
+          "size": 4,
+          "alignment": 8
+        },
+        {
+          "id": 3,
+          "kind": "spill-slot",
+          "offset": -24,
+          "size": 8,
+          "alignment": 8
+        },
+        {
+          "id": 2,
+          "kind": "spill-slot",
+          "offset": -16,
+          "size": 4,
+          "alignment": 8
+        },
+        {
+          "id": 1,
+          "kind": "default",
+          "offset": -9,
+          "size": 1,
+          "alignment": 1
+        },
+        {
+          "id": 0,
+          "kind": "default",
+          "offset": -8,
+          "size": 8,
+          "alignment": 8
+        }
+      ]
+    }
+  ],
+  "before_main": 528,
+  "before_helper": 40,
+  "after_main": 512,
+  "after_helper": 40,
+  "before_rounded_combined": 608,
+  "after_rounded_combined": 576,
+  "zero_cells": [
+    3,
+    9,
+    10,
+    11
+  ],
+  "native_frame": {
+    "slot": 12,
+    "size": 208,
+    "address_materializations": 148
+  },
+  "needed_reduction": {
+    "main_for_helper40": 64,
+    "main_for_helper32": 32,
+    "helper_for_32": 8
+  },
+  "provenance": "Frame analysis uses retained achain1 machine IR with the candidate pass. The fresh generated B has its own pending verdict."
+}
