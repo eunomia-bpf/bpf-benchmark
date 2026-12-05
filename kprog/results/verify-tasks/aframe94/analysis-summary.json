@@ -1,0 +1,76 @@
+{
+  "captured_instruction_visits": 628223,
+  "distinct_instructions": 6424,
+  "top": [
+    {
+      "B": 16818,
+      "visits": 6408,
+      "instruction": "16818: (26) if w1 > 0x7cff goto pc+2141",
+      "sample_states": 80,
+      "differing_registers": [
+        "R1"
+      ]
+    },
+    {
+      "B": 16819,
+      "visits": 6408,
+      "instruction": "16819: (67) r1 <<= 32",
+      "sample_states": 80,
+      "differing_registers": [
+        "R1"
+      ]
+    },
+    {
+      "B": 16820,
+      "visits": 6408,
+      "instruction": "16820: (77) r1 >>= 32",
+      "sample_states": 80,
+      "differing_registers": [
+        "R1"
+      ]
+    },
+    {
+      "B": 16821,
+      "visits": 6408,
+      "instruction": "16821: (b7) r6 = 0",
+      "sample_states": 1,
+      "differing_registers": []
+    }
+  ],
+  "source": [
+    {
+      "B": 16813,
+      "file": "/var/tmp/kprog-tmp/aframe93/tail/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-4ca82bed02b646b789d39682ef8dbb25a6ec94c23cc92cfb8005b1864111688a-5586k5qf/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);",
+      "line": 45694,
+      "requested_B": 16818
+    },
+    {
+      "B": 16819,
+      "file": "/var/tmp/kprog-tmp/aframe93/tail/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-4ca82bed02b646b789d39682ef8dbb25a6ec94c23cc92cfb8005b1864111688a-5586k5qf/generated/trusted_arm64.bpf.c",
+      "text": "",
+      "line": 0,
+      "requested_B": 16819
+    },
+    {
+      "B": 16819,
+      "file": "/var/tmp/kprog-tmp/aframe93/tail/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-4ca82bed02b646b789d39682ef8dbb25a6ec94c23cc92cfb8005b1864111688a-5586k5qf/generated/trusted_arm64.bpf.c",
+      "text": "",
+      "line": 0,
+      "requested_B": 16820
+    },
+    {
+      "B": 16819,
+      "file": "/var/tmp/kprog-tmp/aframe93/tail/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-4ca82bed02b646b789d39682ef8dbb25a6ec94c23cc92cfb8005b1864111688a-5586k5qf/generated/trusted_arm64.bpf.c",
+      "text": "",
+      "line": 0,
+      "requested_B": 16821
+    }
+  ],
+  "B16818_sampled_R1_upper_bounds": {
+    "min": 31915,
+    "max": 31993,
+    "samples": 79
+  },
+  "completed_utc": "2026-12-05T17:57:36.084545+00:00"
+}
