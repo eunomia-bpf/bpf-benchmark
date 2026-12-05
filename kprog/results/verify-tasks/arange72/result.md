@@ -1,0 +1,11 @@
+# Result and exact next step
+
+Step complete at the measured-cause endpoint. One diagnostic capture of retained post-3JT6pR B at 8acba9bb2b was refused at B178031 after 7,915,053 processed instructions, with 65,537 pending jump states. The indexed verdict is unchanged. No ordinary load, new B generation, or production landing occurred.
+
+Measured branch growth belongs to P's earlier inline-copy loop, not the previously changed 0xcbc..0xcec tail. Captured B178031 maps to P0xbb4; its 5,818 visits all have two feasible bit values. P0xbb8 and P0xbbc similarly contribute 5,817 and 6,011 two-outcome visits. The captured window contains 17,646 split attempts across those tests; its counts are not the net outstanding stack. The numeric iterator for P0xb9c..0xbb0 has 11,636 header visits, and the surrounding load/store tag dispatches have 5,818/6,398 visits. P0xbe0 returns to the outer loop at P0x95c. The measured source mapping, state samples, complete compressed capture and identities are committed in the receipt.
+
+Counts: Tetragon 0/15 -> 0/15; Tracee 0/6 -> 0/6. No acceptance gain. Blocker for acceptance: branch-state growth through the earlier copy bulk/tail and outer loop.
+
+The saved four-commit candidate stack was restored, inspected and saved/dropped without another production change. Saved diff: /workspaces/kprog-raw/worktrees-saved/kprog-arange72-20261205T210911Z/. Original source commits remain be50e07c6e, 0aefebbc3d, 53223f8bc4, 8acba9bb2b. Transfer server PID 227760 was stopped after upload; Spark1 worker 1751387 and guest 1751394 completed; analysis is complete. No background job remains.
+
+Exact next step: restore that stack in a fresh coordinator-managed task worktree, then make a semantics-preserving lowering change for the measured P0xb9c..0xc0c bulk/tail region and loop-carried state across P0xbe0 -> P0x95c. Use branch-evidence.json and branch-state-samples.json to choose the specific state representation. Preserve memory effects, registers, flags, tags and fault outcomes. Generate only post-3JT6pR and post-7d0EC6, compare with /workspaces/kprog-raw/arange70/gen using bsame.py, and reuse retained verdicts. Claim and load each changed, newly reserved B once. Land on a named-request gain, then generate the nineteen others. Keep generation's 6 GiB process limit separate from guest loads.

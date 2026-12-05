@@ -1,0 +1,102 @@
+{
+  "8701": {
+    "P": "/* 0xb98: and w10, w9, #0xf8 */",
+    "text": "bpf_for(__a64_path_iter, 0, 31) {",
+    "context": [
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "{ int __a64_path_iter;",
+      "bpf_for(__a64_path_iter, 0, 31) {",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ]
+  },
+  "8905": {
+    "P": "/* 0xbc4: str x25, [sp, #160] */",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+    "context": [
+      "arm64_l_bc4:",
+      "\t/* 0xbc4: str x25, [sp, #160] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "#if defined(__bpf__) || defined(__BPF__)"
+    ]
+  },
+  "8879": {
+    "P": "/* 0xbbc: tbnz w9, #0, c08 <generic_kprobe_process_event+0xc08> */",
+    "text": "\tARM64_SIM_A64_TBNZ(ARM64_X9, 0, 0xbbc, 0xc08, arm64_l_c08);",
+    "context": [
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8, 0ULL, ARM64_WIDTH_64);",
+      "\t/* 0xbbc: tbnz w9, #0, c08 <generic_kprobe_process_event+0xc08> */",
+      "\tARM64_SIM_A64_TBNZ(ARM64_X9, 0, 0xbbc, 0xc08, arm64_l_c08);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ]
+  },
+  "8714": {
+    "P": "/* 0xb9c: ldr x12, [x2, x11] */",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X2, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "context": [
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X12, 0ULL, ARM64_WIDTH_64);",
+      "\t/* 0xb9c: ldr x12, [x2, x11] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X2, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_ba0;"
+    ]
+  },
+  "8729": {
+    "P": "/* 0xb9c: ldr x12, [x2, x11] */",
+    "text": "    if (__a64_store_offset > 4088ULL) __a64_store_offset = 4088ULL;",
+    "context": [
+      "    __a64_store_offset += ARM64_SIM_L_READ_REG(ARM64_X11);",
+      "    ARM64_SIM_L_ADDRESS_OPACITY(__a64_store_offset);",
+      "    if (__a64_store_offset > 4088ULL) __a64_store_offset = 4088ULL;",
+      "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);"
+    ]
+  },
+  "8730": {
+    "P": "/* 0xb9c: ldr x12, [x2, x11] */",
+    "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+    "context": [
+      "    ARM64_SIM_L_ADDRESS_OPACITY(__a64_store_offset);",
+      "    if (__a64_store_offset > 4088ULL) __a64_store_offset = 4088ULL;",
+      "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+      "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));"
+    ]
+  },
+  "8774": {
+    "P": "/* 0xba8: add x11, x11, #0x8 */",
+    "text": "if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto arm64_l_bb4;",
+    "context": [
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_bb0:",
+      "if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto arm64_l_bb4;",
+      "}"
+    ]
+  },
+  "8855": {
+    "P": "/* 0xbb4: tbnz w9, #2, be8 <generic_kprobe_process_event+0xbe8> */",
+    "text": "\tARM64_SIM_A64_TBNZ(ARM64_X9, 2, 0xbb4, 0xbe8, arm64_l_be8);",
+    "context": [
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8, 0ULL, ARM64_WIDTH_64);",
+      "\t/* 0xbb4: tbnz w9, #2, be8 <generic_kprobe_process_event+0xbe8> */",
+      "\tARM64_SIM_A64_TBNZ(ARM64_X9, 2, 0xbb4, 0xbe8, arm64_l_be8);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ]
+  },
+  "8866": {
+    "P": "/* 0xbb8: tbnz w9, #1, bf8 <generic_kprobe_process_event+0xbf8> */",
+    "text": "\tARM64_SIM_A64_TBNZ(ARM64_X9, 1, 0xbb8, 0xbf8, arm64_l_bf8);",
+    "context": [
+      "arm64_l_bb8:",
+      "\t/* 0xbb8: tbnz w9, #1, bf8 <generic_kprobe_process_event+0xbf8> */",
+      "\tARM64_SIM_A64_TBNZ(ARM64_X9, 1, 0xbb8, 0xbf8, arm64_l_bf8);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ]
+  },
+  "9156": {
+    "P": "/* 0xc08: ldrb w8, [x2, w10, uxtw] */",
+    "text": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+    "context": [
+      "    ARM64_SIM_L_ADDRESS_OPACITY(__a64_store_offset);",
+      "    __a64_store_offset &= 4095ULL;",
+      "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);",
+      "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));"
+    ]
+  }
+}
