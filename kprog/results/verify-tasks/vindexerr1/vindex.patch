@@ -1,0 +1,94 @@
+--- vindex.py.before
+
++++ vindex.py
+
+@@ -3,7 +3,8 @@
+
+ 
+ lookup B.o CONTEXT.json: JSON match, exit 0; miss, exit 1; error, exit 2.
+ claim B.o CONTEXT.json TASK: retained 0; reserved by this call 1; busy 3; error 2.
+-add B.o CONTEXT.json accepted|refused LOG TASK: append a load and release its claim.
++add B.o CONTEXT.json accepted|refused|load-error LOG TASK: append an observation.
++Logs without checker evidence are stored as load-error and never reused as verdicts.
+ CONTEXT has request, app, prog_type, maps, globals, inner_shapes,
+ expected_attach_type, attach_btf_id, simulator_program, verify_b_sha256.
+ Use request_context(row, artifacts, verify_b_sha256, inner_shapes, resolved_globals)
+@@ -14,6 +15,7 @@
+
+ import csv
+ import datetime as dt
+ import fcntl
++import gzip
+ import hashlib
+ import json
+ import os
+@@ -111,7 +113,7 @@
+
+ 
+ 
+ def retained(rows, key):
+-    rows = [r for r in rows if r['key'] == key]
++    rows = [r for r in rows if r['key'] == key and r['verdict'] in ('accepted', 'refused')]
+     if not rows:
+         return dict(match=False, key=key)
+     if len({r['verdict'] for r in rows}) != 1:
+@@ -185,19 +187,35 @@
+
+ 
+ 
+ def release_claim(index, key):
+-    # Caller holds the exclusive index lock; the verdict has already been fsynced.
++    # Caller holds the exclusive index lock; the observation has already been fsynced.
+     claims = read_claims(index)
+     if key in claims:
+         del claims[key]
+         write_claims(index, claims)
+ 
+ 
++def checker_log(log):
++    """Recognize checker output, including refusals before instruction analysis."""
++    opener = gzip.open if log.suffix == '.gz' else open
++    with opener(log, 'rt', errors='replace') as stream:
++        for line in stream:
++            if re.match(r'^(verification time \d+ usec|processed \d+ insns|\d+: \([0-9a-f]{2}\))', line):
++                return True
++            # verify-b reports the kernel's log size even for early checker refusals.
++            match = re.match(r'^verifier log capacity=\d+ required=(\d+)', line)
++            if match and int(match[1]) > 1:
++                return True
++    return False
++
++
+ def add(obj, context, verdict, log, task, index=None, b_digest=None, timestamp=None):
+-    if verdict not in ('accepted', 'refused'):
+-        raise ValueError('only actual accepted/refused loads enter the index')
++    if verdict not in ('accepted', 'refused', 'load-error'):
++        raise ValueError('expected accepted, refused or load-error')
+     log = Path(log)
+     if not log.is_file():
+         raise FileNotFoundError(log)
++    if verdict != 'load-error' and not checker_log(log):
++        verdict = 'load-error'
+     key, bd, cd = identity(obj, context, b_digest)
+     row = dict(key=key, B_digest=bd, context_digest=cd, verdict=verdict,
+                log=str(log.resolve()), request=context['request'], task=task,
+@@ -235,7 +253,7 @@
+
+         if name == 'claim':
+             p.add_argument('task')
+         if name == 'add':
+-            p.add_argument('verdict', choices=('accepted', 'refused'))
++            p.add_argument('verdict', choices=('accepted', 'refused', 'load-error'))
+             p.add_argument('log')
+             p.add_argument('task')
+     a = parser.parse_args()
+@@ -251,7 +269,7 @@
+
+             return 0 if result['match'] else 1 if result['claimed'] else 3
+         print(serialized(add(a.object, context, a.verdict, a.log, a.task)))
+         return 0
+-    except (OSError, ValueError, TypeError, KeyError, csv.Error, subprocess.CalledProcessError) as e:
++    except (OSError, EOFError, ValueError, TypeError, KeyError, csv.Error, subprocess.CalledProcessError) as e:
+         print('vindex: ' + str(e), file=sys.stderr)
+         return 2
+ 
