@@ -1,0 +1,13 @@
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index 88d628952d..bda1e614ac 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -40,7 +40,7 @@ struct arm64_sim_bpf_byte_span { __u8 byte[4095]; };
+         } \
+     } while (0)
+ /* Preserve the copy ABI across the native first-zero and bound exits. */
+-static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
++static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(
+     struct arm64_sim_bpf_byte_span *dest __attribute__((btf_decl_tag("arg:nonnull"))),
+     __u64 source, __u64 bound, int scalar_address, int full_count)
+ {

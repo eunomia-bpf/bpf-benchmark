@@ -1,0 +1,13 @@
+# aframe67 continuation
+
+Tracee post-TNNfTY: 0 accepted / 1 refused before and after; no application-wide refresh. Retained B at 2a1934b14a remains refused at B6366, stack write -520/8, 2,373,592 processed instructions (aframe64). B at 537bd1851c has a 528-byte deepest direct stack reference and was not loaded. candidate-summary.json records comparison against aframe65 and aframe64.
+
+Candidate e3f4da34b9 changes one declaration in kprog/formal/c/VerifierLoopShaping.h (+1/-1), making the scalar-copy helper noinline. Worktree: /var/tmp/kprog-worktrees/kprog-aframe58; wt task name aframe58. No production change is landed. Verification-tool commit: c65d03ba6587a59916d4e33853e8757c12664b10. Semantic harness and its 61,440-case passing log are included. Existing native-exit lowering is unchanged.
+
+Generation wrapper PID 654178 started about 2026-12-05T08:57:18Z; expected finish about 2026-12-05T09:00:30Z based on the preceding approximately three-minute generation. Only generation has the 6 GB limit. Logs: /workspaces/kprog-raw/aframe67/generation-001.log and generation-001.rc. Outputs: /workspaces/kprog-raw/aframe67/gen-copy-frame; intermediates: /var/tmp/kprog-tmp/aframe67-copy-frame. Preserve the active generation.
+
+Exact next step: inspect generation-001.rc and gen.json, then run python3 /workspaces/kprog-raw/aframe67/check-next.py. It compares B with bsame.py against aframe66 and retained aframe64 and measures per-function direct stack offsets. When each frame fits 512 bytes it runs pack.py for index lookup/claim and writes batch-001-manifest.json. Inspect cumulative call-stack requirements as well. Reuse any retained verdict; defer an existing reservation; a new claim permits one first load. The script, packer and manifest retain source and verification-tool identities.
+
+For a permitted first load, transfer batch-001.tar.gz and spark-driver.py with Windows OpenSSH/scp to Spark1 /home/yunwei37/kprog-verify/aframe67/queue/batch-001.tar.gz and /home/yunwei37/kprog-verify/aframe67/driver.py, creating the queue first. Start setsid nohup python3 driver.py outside the generation limit. Fresh guest outputs: ws/kprog-raw/aframe67/load/verdicts-batch-001; archive: batch-001-result.tar.gz. Retain the first verdict, register it using coordinator/tools/vindex.py add with contexts/*.json, and create the driver's finish marker once results are collected. Land acceptance using wt.sh land aframe58. If generation or stack layout still prevents loading, continue from generation.log or candidate-frame-summary.json. Preserve all earlier verdicts.
+
+The session hands off the running generation under COMMON.md's no-waiting rule. No guest is started and no B load is reserved.
