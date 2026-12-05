@@ -1,0 +1,64 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "94b8d06b011a2a45ef0cf006f45aa0d97a32e3c3",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "status": "refused",
+  "processed": 17513,
+  "instruction": 543111,
+  "instruction_fields": {
+    "opcode": 15,
+    "dst": 2,
+    "src": 8,
+    "offset": 0,
+    "immediate": 0
+  },
+  "P_mapping": [
+    {
+      "file": "/var/tmp/kprog-tmp/atetframe44/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-078a374482839284a8ae2c581161de0bfe1f20c55f613f445d2b9c0d8b863ad0-6l7fe8g1/generated/trusted_arm64.bpf.c",
+      "line": 3841,
+      "column": 2,
+      "B_start": 543107,
+      "B_end": 550533,
+      "native_PC": "0x474",
+      "native_instruction": "bl 0 <bpf_map_delete_elem>"
+    }
+  ],
+  "reason": "math between map_value pointer and register with unbounded min value is not allowed",
+  "instruction_evidence": [
+    "543111: (0f) r2 += r8"
+  ],
+  "BTF_source": [
+    {
+      "B": 543107,
+      "file": "/var/tmp/kprog-tmp/atetframe44/packed/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-078a374482839284a8ae2c581161de0bfe1f20c55f613f445d2b9c0d8b863ad0-6l7fe8g1/generated/trusted_arm64.bpf.c",
+      "text": "",
+      "line": 3841,
+      "column": 2
+    }
+  ],
+  "P_mapping_recovery": {
+    "method": "Render source in memory from retained native proof with candidate generator; no compilation or load",
+    "proof": "/workspaces/kprog-raw/atetframe44/packed/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+    "render_sha256": "fae3681e0e9e5dff8ea1973933b5b77d81493cdc8eac3e4320841fac8edeb467",
+    "line": 3841,
+    "statement": "ARM64_SIM_BPF_CALL_bpf_map_delete_elem();",
+    "preceding_labels": [
+      [
+        3802,
+        "/* 0x468: adrp x0, 0 <retprobe_map> */"
+      ],
+      [
+        3813,
+        "/* 0x46c: mov x1, sp */"
+      ],
+      [
+        3826,
+        "/* 0x470: ldr x0, [x0] */"
+      ],
+      [
+        3839,
+        "/* 0x474: bl 0 <bpf_map_delete_elem> */"
+      ]
+    ]
+  }
+}
