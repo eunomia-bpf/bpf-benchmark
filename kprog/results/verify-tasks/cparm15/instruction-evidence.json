@@ -1,0 +1,83 @@
+{
+  "candidate": "b88cc31c3c",
+  "request": "post-rLjXt6",
+  "captured_instruction_visits": 742125,
+  "top": [
+    {
+      "B": 7104,
+      "visits": 20057,
+      "instruction": "7104: (07) r6 += 1"
+    },
+    {
+      "B": 7105,
+      "visits": 16258,
+      "instruction": "7105: (15) if r2 == 0x0 goto pc+1"
+    },
+    {
+      "B": 7107,
+      "visits": 15877,
+      "instruction": "7107: (bf) r1 = r6"
+    },
+    {
+      "B": 7108,
+      "visits": 15877,
+      "instruction": "7108: (a7) r1 ^= 0"
+    },
+    {
+      "B": 7109,
+      "visits": 15877,
+      "instruction": "7109: (b4) w2 = 1"
+    },
+    {
+      "B": 7110,
+      "visits": 15877,
+      "instruction": "7110: (1c) w2 -= w1"
+    },
+    {
+      "B": 7111,
+      "visits": 15877,
+      "instruction": "7111: (5c) w2 &= w1"
+    },
+    {
+      "B": 7112,
+      "visits": 15877,
+      "instruction": "7112: (04) w1 += -2"
+    },
+    {
+      "B": 7113,
+      "visits": 15877,
+      "instruction": "7113: (ac) w2 ^= w1"
+    },
+    {
+      "B": 7114,
+      "visits": 15877,
+      "instruction": "7114: (74) w2 >>= 31"
+    },
+    {
+      "B": 7115,
+      "visits": 15877,
+      "instruction": "7115: (61) r5 = *(u32 *)(r10 -304)"
+    },
+    {
+      "B": 7116,
+      "visits": 15876,
+      "instruction": "7116: (bf) r0 = r8"
+    }
+  ],
+  "P": {
+    "0x1690": "AND w13,w8,4095",
+    "0x169c": "CBZ w13 exits before copy",
+    "0x16bc": "SUB w15,w13,1",
+    "0x16c0": "CMP x15,x16",
+    "0x16c8": "ADD x17,x16,1",
+    "0x16cc": "LDRB w18,[x14,x16]",
+    "0x16d4": "STRB w18,[x8,x16]",
+    "0x16dc": "B.NE copy header",
+    "0x19d4": "CMP w13,2"
+  },
+  "counter_samples": {
+    "min": 1478,
+    "max": 1557
+  },
+  "bound": "Nonzero masked length in 1..4095 gives copy bound in 0..4094; 4095 iterator steps include the terminal equality test."
+}

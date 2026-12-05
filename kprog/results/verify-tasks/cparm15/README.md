@@ -1,0 +1,11 @@
+# Arm64 byte-copy induction
+
+Named Tracee request post-rLjXt6 accepted/refused: 0/1 before, 0/1 after. Application-wide counts remain with the coordinator census. Candidate 9e6c79b5bd2341c9847155cd1a59beaa01f6dc1f is committed in the task worktree and has not landed. Generation is running; this receipt records no new B verdict.
+
+The completed cparm14 capture contains 742,125 instruction visits across 5,750 distinct instructions. B7104 (counter increment) has 20,057 visits; B7107-B7115 each have 15,877 visits. The retained sample states show R6 and its comparison copy R1 ranging from 1478 through 1557. The source-proof object maps the increment to P0x16c8, its architectural counter assignment to P0x16d8, and the joined comparison to P0x19d4 before the branch at P0x19d8. The native loop at P0x16c0 copies one byte per iteration, stops on zero, and otherwise advances its counter.
+
+P0x1690 masks the length to 4095; P0x169c exits when it is zero; P0x16bc subtracts one. Thus the native copy bound is 0..4094, and 4095 numeric-iterator steps include its terminal equality comparison. The candidate recognizes this instruction pattern only with its single-entry predecessor proof. It retains original memory operations, comparison flags, register updates and early exits. All four matching byte-copy loops in this request are structured through the existing iterator representation. The preceding candidate's halfword and stack representation changes were restored before this change.
+
+Validation: Python compilation and staged whitespace checks passed. The actual source-proof object's instruction plan selects the measured loop. Removing its nonzero branch or adding an alternate entrance at the bound definition disables that lowering. Plan and instruction evidence are retained in this directory. No stock-checker verdict is inferred from these checks.
+
+Generation PID 155785, started approximately 2026-12-05 19:47 UTC; expected finish approximately 19:50 UTC, an estimate. Outputs: /workspaces/kprog-raw/cparm15/generation.log, generation.done, and gen/arm64_qemu_corpus_19700101_000002_713901-post-rLjXt6/gen.json. The 6 GB limit applies to generation only. No load claim has been made. The prior candidate's indexed refusal remains B7115 at 16,777,217 processed instructions with a 352 B rounded call chain.
