@@ -1,0 +1,58 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "status": "generated",
+    "source_commit": "205af34bb18552d3c48677675666d90e902d2e24",
+    "previous": {
+      "B": "/workspaces/kprog-raw/arange60/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "arange60"
+    },
+    "comparison": "different: rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 24,
+        "instructions": 63
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 432,
+        "instructions": 218492
+      }
+    ],
+    "rounded_chain": 480,
+    "frame_fits": true,
+    "context": "/workspaces/kprog-raw/arange66/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"5a63ff2bd9c4b483a022ed3b109d8c1f8130c5c5caaf7e73c6c758442c4deb40\",\"match\":false}"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "status": "generated",
+    "source_commit": "205af34bb18552d3c48677675666d90e902d2e24",
+    "previous": {
+      "B": "/workspaces/kprog-raw/arange60/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "arange60"
+    },
+    "comparison": "different: rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 24,
+        "instructions": 63
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 432,
+        "instructions": 218492
+      }
+    ],
+    "rounded_chain": 480,
+    "frame_fits": true,
+    "context": "/workspaces/kprog-raw/arange66/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"119fa5bfb2d1cfb5672af7118fb2c2a2b5099c928184affc82475e5d07a2d701\",\"match\":false}"
+  }
+]
