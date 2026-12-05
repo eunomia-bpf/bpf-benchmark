@@ -23,7 +23,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual label30 halfword copy changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1480)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1449)) none
     let four ← peel original ``CC.Stmt.Sifthenelse 3
     let choice ← peel four[2]! ``CC.Stmt.Sifthenelse 3
     let loop ← peel choice[1]! ``CC.Stmt.Sloop 2
@@ -134,8 +134,8 @@ theorem readback (effect : Stores before src dst) :
 
 private theorem arguments_eval (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (src dst : CC.Block)
-    (binding : e.get ___kprog_c_load_value__89 = some (dst,CC.tushort))
-    (pointer : le.get ___kprog_a64_lb_addr__20 = some (.Vptr src 0))
+    (binding : e.get ___kprog_c_load_value__84 = some (dst,CC.tushort))
+    (pointer : le.get ___kprog_a64_lb_addr__19 = some (.Vptr src 0))
     (offset : le.get ___a64_memory_off__6 = some (.Vlong 12)) :
     CC.doEvalExprlist world e le memory arguments [CC.tptr CC.tushort,CC.tptr CC.tuchar] =
       some [.Vptr dst 0,.Vptr src 12] := by
@@ -150,8 +150,8 @@ private theorem arguments_eval (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
 
 /-- The exported two-byte memcpy uses the same source bytes and destination heap. -/
 theorem builtin (effect : Stores before src dst) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
-    (binding : e.get ___kprog_c_load_value__89 = some (dst,CC.tushort))
-    (pointer : le.get ___kprog_a64_lb_addr__20 = some (.Vptr src 0))
+    (binding : e.get ___kprog_c_load_value__84 = some (dst,CC.tushort))
+    (pointer : le.get ___kprog_a64_lb_addr__19 = some (.Vptr src 0))
     (offset : le.get ___a64_memory_off__6 = some (.Vlong 12)) :
     CC.Step2 world (.State procedure copy k e le before) CC.E0
       (.State procedure .Sskip k e le effect.after) := by
