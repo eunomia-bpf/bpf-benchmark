@@ -5,6 +5,8 @@ set_option linter.unusedSimpArgs false
 
 namespace KProgFormal.ClightRefinement.Arm64MemcpyReadPointer
 
+noncomputable section
+
 open Arm64ProgramEntryAllocation (world)
 open Arm64MemcpyReadCall (reader)
 
@@ -301,5 +303,7 @@ theorem kept (le : CC.TempEnv) (table cell : CC.Block) (raw : BitVec 64) (key : 
     CC.PTree.gso _ _ _ _ pointerOther,CC.PTree.gso _ _ _ _ copyOther,
     CC.PTree.gso _ _ _ _ wordOther,CC.PTree.gso _ _ _ _ cellOther,
     CC.PTree.gso _ _ _ _ tableOther,CC.PTree.gso _ _ _ _ selectorOther,CC.PTree.gso _ _ _ _ firstOther]
+
+end
 
 end KProgFormal.ClightRefinement.Arm64MemcpyReadPointer
