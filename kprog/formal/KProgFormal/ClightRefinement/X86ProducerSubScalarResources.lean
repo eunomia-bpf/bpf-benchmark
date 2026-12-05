@@ -24,10 +24,12 @@ theorem access (complete : X86ProducerPushComplete.Result cache)
     (X86ProducerSubResources.old_local complete object)).2
   have freed := (complete.old_frame object.block old).2
   have pushFrame := ((X86ProducerPushBody.entry_frame ready.after).2 object.block old).2
+  have tailAccess := (CC.Mem.store_access complete.tag_stored).trans
+    (CC.Mem.store_access complete.pointer_stored)
   have stores : CC.PMap.get object.block cache.after.access = CC.PMap.get object.block ready.after.access := by
     rw [cache.access,metadata.access,rsp.access]
     exact pushFrame
-  exact subFrame.trans (freed.trans (stores.trans (congrArg (CC.PMap.get object.block) ready.access)))
+  exact subFrame.trans (freed.trans ((congrArg (CC.PMap.get object.block) tailAccess).trans (stores.trans (congrArg (CC.PMap.get object.block) ready.access))))
 
 /-- All declared original scalar-object range rights are current on the
 actual SUB heap, for any offset and permission kind. -/
