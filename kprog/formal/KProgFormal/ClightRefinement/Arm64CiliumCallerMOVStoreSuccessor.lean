@@ -31,9 +31,9 @@ noncomputable def condition : CC.Expr := parts.condition
 noncomputable def body : CC.Stmt := .Ssequence
   (.Ssequence
     (.Sifthenelse condition
-      (.Sset _t'212 (.Ecast (.Econst_long (CC.Integers.Int64.repr (-32)) CC.tulong) CC.tulong))
-      (.Sset _t'212 (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong)))
-    (.Sset ___a64_l_pp__1 (.Ecast (.Etempvar _t'212 CC.tulong) CC.tlong)))
+      (.Sset _t'211 (.Ecast (.Econst_long (CC.Integers.Int64.repr (-32)) CC.tulong) CC.tulong))
+      (.Sset _t'211 (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong)))
+    (.Sset ___a64_l_pp__1 (.Ecast (.Etempvar _t'211 CC.tulong) CC.tlong)))
   (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_l_pp__1 CC.tlong)
       (.Econst_int (0#32) CC.tint) CC.tint) parts.update .Sskip)
 
@@ -47,8 +47,8 @@ private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong) =
       some (.Vlong (0#64)) := rfl
 private theorem pp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'212 = some (.Vlong (0#64))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'212 CC.tulong) CC.tlong) =
+    (read : le.get _t'211 = some (.Vlong (0#64))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'211 CC.tulong) CC.tlong) =
       some (.Vlong (0#64)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -67,7 +67,7 @@ private theorem bool_zero (ty : CC.Ty) (memory : CC.Mem)
   rcases kind with rfl | rfl <;> rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'212 (.Vlong (0#64))).set ___a64_l_pp__1 (.Vlong (0#64))
+  (le.set _t'211 (.Vlong (0#64))).set ___a64_l_pp__1 (.Vlong (0#64))
 
 /-- The actual encoded addressing flags select preindex, so the original
 postindex computes zero and skips both preserved writer-call branches. -/
@@ -83,10 +83,10 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
       CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
-    (first : id ≠ _t'212) (second : id ≠ ___a64_l_pp__1) :
+    (first : id ≠ _t'211) (second : id ≠ ___a64_l_pp__1) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso ___a64_l_pp__1 id _ _ (Ne.symm second),CC.PTree.gso _t'212 id _ _ (Ne.symm first)]
+  rw [CC.PTree.gso ___a64_l_pp__1 id _ _ (Ne.symm second),CC.PTree.gso _t'211 id _ _ (Ne.symm first)]
 
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kloop1 Arm64CiliumCallerOperandGuard.body Arm64CiliumCallerOperandGuard.increment
