@@ -4,6 +4,8 @@ import KProgFormal.ClightRefinement.Arm64MemcpyReadCurrent
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64MemcpyStorePrefix
 
 open Arm64ProgramEntryAllocation (world)
@@ -15,7 +17,7 @@ def temps (le : CC.TempEnv) (byte : BitVec 8) (i : Fin 16) : CC.TempEnv :=
     (Arm64MemcpyStoreMask.temps (Arm64MemcpyStoreIndex.temps le (offset i)) (byte.setWidth 64)) i
 
 private theorem mask_kept (le : CC.TempEnv) (word : BitVec 64) (id : CC.Ident)
-    (valueOther : Arm64Program.___a64_stw_value ≠ id) (maskOther : Arm64Program._t'30 ≠ id)
+    (valueOther : Arm64Program.___a64_stw_value ≠ id) (maskOther : Arm64Program._t'28 ≠ id)
     (widthOther : Arm64Program.___a64_stw_width ≠ id) :
     (Arm64MemcpyStoreMask.temps le word).get id = le.get id := by
   simp only [Arm64MemcpyStoreMask.temps,CC.PTree.gso _ _ _ _ valueOther,
@@ -42,7 +44,7 @@ theorem outputs (le : CC.TempEnv) (byte : BitVec 8) (i : Fin 16) :
       (by decide +kernel) (by decide +kernel)).trans observed.2
 
 /-- The same original store executes real bias/index, width/mask/value and
-alignment/action controls, retaining the true source81 continuation. -/
+alignment/action controls, retaining the true exported store continuation. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (entry : CC.Block) (byte : BitVec 8) (i : Fin 16)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
@@ -51,7 +53,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (hvalue : le.get Arm64Program.___a64_loss_value = some (.Vlong (byte.setWidth 64)))
     (bias : CC.Mem.load .Mint64 m entry 672 = some (.Vlong 96)) :
     InternalRun world 38 (.State handler Arm64MemcpyReadCall.store k e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memcpy_81 (Arm64MemcpyStoreIndex.continuation k)
+      (.State handler Arm64MemcpyStoreAction.write (Arm64MemcpyStoreIndex.continuation k)
         e (temps le byte i) m) := by
   let indexed := Arm64MemcpyStoreIndex.temps le (offset i)
   let masked := Arm64MemcpyStoreMask.temps indexed (byte.setWidth 64)
@@ -69,9 +71,9 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   exact (stepIndex.trans stepMask).trans stepAction
 
 private def changed : List CC.Ident :=
-  [Arm64Program.___a64_stw_index,Arm64Program._t'158,Arm64Program.___a64_stw_width,
-   Arm64Program._t'30,Arm64Program.___a64_stw_value,Arm64Program.___a64_stw_action,
-   Arm64Program._t'32,Arm64Program._t'33,Arm64Program._t'31]
+  [Arm64Program.___a64_stw_index,Arm64Program._t'160,Arm64Program.___a64_stw_width,
+   Arm64Program._t'28,Arm64Program.___a64_stw_value,Arm64Program.___a64_stw_action,
+   Arm64Program._t'30,Arm64Program._t'31,Arm64Program._t'29]
 theorem kept (le : CC.TempEnv) (byte : BitVec 8) (i : Fin 16) (id : CC.Ident) (other : id ∉ changed) :
     (temps le byte i).get id = le.get id := by
   have different (name : CC.Ident) (member : name ∈ changed) : name ≠ id := by
