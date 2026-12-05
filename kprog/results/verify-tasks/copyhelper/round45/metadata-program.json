@@ -1,0 +1,64 @@
+{
+  "arch": "arm64",
+  "app": "tracee",
+  "post": "post-7iw23e",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-7iw23e",
+  "request_line": "arm64_qemu_corpus_19700101_000002_713901\ttracee\tpost-7iw23e\ttrace_security_socket_connect\t/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-7iw23e/generated/request.native.o\t/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-7iw23e/metadata.json\t0\t\t",
+  "generation": {
+    "run": "arm64_qemu_corpus_19700101_000002_713901",
+    "app": "tracee",
+    "post": "post-7iw23e",
+    "entry": "trace_security_socket_connect",
+    "status": "generated",
+    "seconds": 75.6,
+    "source_commit": "c5c11908bffef600a0e63879273c4b3629675bbf",
+    "source_diff": "",
+    "source_content": "ff3d19659fec68f72dbdbf374509f76c9d4e496b4d637e7ba251f801b1608f33",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "c5c11908bffef600a0e63879273c4b3629675bbf",
+        "source_diff": "",
+        "source_content": "ff3d19659fec68f72dbdbf374509f76c9d4e496b4d637e7ba251f801b1608f33",
+        "source_commit_end": "c5c11908bffef600a0e63879273c4b3629675bbf",
+        "source_diff_end": "",
+        "source_content_end": "ff3d19659fec68f72dbdbf374509f76c9d4e496b4d637e7ba251f801b1608f33",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "c5c11908bffef600a0e63879273c4b3629675bbf",
+    "source_diff_end": "",
+    "source_content_end": "ff3d19659fec68f72dbdbf374509f76c9d4e496b4d637e7ba251f801b1608f33",
+    "attempt": 1
+  },
+  "B": "/workspaces/kprog-raw/copyhelper45/gen-arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+  "context": "/workspaces/kprog-raw/copyhelper45/contexts/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.json",
+  "source_commit": "c5c11908bffef600a0e63879273c4b3629675bbf",
+  "recent_retained_B": "/workspaces/kprog-raw/copyhelper44/gen-arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+  "recent_retained_verdict": "refused",
+  "comparison": "different: btf rel .rel.text sec .text",
+  "index_rc": 0,
+  "index": {
+    "B_digest": "34f041946c0c43cd06d03804b7c6658fcbbd0bc683897bab967d23cea4bae0cf",
+    "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-7iw23e\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+    "context_digest": "ed4419c453fe9d0d425fcba4db3460fcfa21ab155d470d9a53d98d8390733bbf",
+    "key": "54f30a8b676ad4601c9c2eafefe6f2d65d35f891b70cc8699b47660a5b445f74",
+    "log": "/workspaces/kprog-raw/copyhelper43/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.log.gz",
+    "match": true,
+    "matching_loads": 1,
+    "object": "/workspaces/kprog-raw/copyhelper42/gen-arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-7iw23e",
+    "task": "copyhelper43",
+    "time": "2026-12-05T07:59:59.331681+00:00",
+    "verdict": "refused"
+  },
+  "verify_b": "/workspaces/kprog-raw/azcopy4/bin/verify-b",
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/copyhelper43/verdicts-arm64/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.log.gz",
+  "mode": "indexed-verdict"
+}
