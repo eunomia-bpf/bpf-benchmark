@@ -1,0 +1,5 @@
+{
+  "0xb34": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X24, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);\n__a64_copy_nzcv = (__a64_n << 3) | (__a64_z << 2) | (__a64_c << 1) | __a64_v;\n#if defined(__bpf__) || defined(__BPF__)\nasm volatile(\"%0 ^= 0\" : \"+r\"(__a64_copy_nzcv));\n#endif",
+  "0xbc0": "__a64_n = (__a64_copy_nzcv >> 3) & 1U;\n__a64_z = (__a64_copy_nzcv >> 2) & 1U;\n__a64_c = (__a64_copy_nzcv >> 1) & 1U;\n__a64_v = __a64_copy_nzcv & 1U;\nARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);\nif ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44;",
+  "0xc10": "__a64_n = (__a64_copy_nzcv >> 3) & 1U;\n__a64_z = (__a64_copy_nzcv >> 2) & 1U;\n__a64_c = (__a64_copy_nzcv >> 1) & 1U;\n__a64_v = __a64_copy_nzcv & 1U;\nARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);\nif ((__a64_copy_nzcv & 6U) == 2U) goto arm64_l_bcc;"
+}
