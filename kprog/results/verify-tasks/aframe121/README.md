@@ -1,0 +1,15 @@
+aframe121: completed arm64 Tracee candidate verdict
+
+Named request: arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY. Tracee cohort before: 0 accepted / 1 refused; after: 0 accepted / 1 refused. Other applications: zero generations and loads in this task; application totals remain with the coordinator census.
+
+Candidate source and verification commit 2364676b6792f999bc7d43f838792f26c1bf3b52 produced a B different from aframe116/gen-combined. Generation and load-next exited 0; claim exit 1 reserved the first load. Spark relay aframe120-1 exited 0. The completed load refused B at 2364676b67 at the processing limit: 16,777,217 processed instructions (limit 16,777,216), 448-byte stack frame, 60 maximum states per instruction, 1,107,648 total states and 207,244 peak states. postprocess.done and index-add.json record the refusal under key e27e664dc2d75710f888b53b7c26dcb221032f361636cb433a63c459fbfabac3. B file SHA256: 1ca612ba7f80d71bbdbf1cf26802b265b29d6e6a2006627ab53f97d4278f75a0.
+
+The stopping instruction is B10299, r1 = r7. Its nearest preceding BTF line is B10298, generated C line 37261, ARM64_SIM_A64_TBZ on X2 bit 63 from P0x2dbc to P0x2dd4. The retained native proof object confirms P0x2dbc: tbz x2, #63, 0x2dd4. B10299 belongs to this branch lowering rather than a separate native operation. instruction-evidence.json retains the bytecode, BTF mapping, native excerpt, checker tail and object identity. The processing limit is measured; the ordinary log does not identify the growing state dimension.
+
+Candidate commits cc0e470791 (Specialize arm64 copy tails at immediate native offsets) and 2364676b67 (Compare native tail immediates by numeric value) remain saved at /workspaces/kprog-raw/worktrees-saved/kprog-aframe120-20261205T234829Z. worktree-drop.rc is 0; the worktree is absent. Neither candidate is an ancestor of origin/master. No production change landed. The predecessor's 600 effect cases and frontend checks remain recorded in aframe120.
+
+This task read the completed output: zero new generations, claims, ordinary loads or diagnostics. The predecessor generation and transfer server have exited. No background job remains from this task. Raw output stays at /workspaces/kprog-raw/aframe120; this receipt's evidence is at /workspaces/kprog-raw/aframe121. No timing or paper work was performed.
+
+Exact next step: Run one agenerr21 arm64 state diagnostic for this exact retained B at /workspaces/kprog-raw/aframe120/gen-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o, preserving its indexed refusal. Histogram instruction visits and register dimensions around B10299/P0x2dbc, the adjacent P0x2db8 sign test, and native copy/fill tail paths. Use the measured growing state dimension to select the next faithful lowering change. Restore saved candidate 2364676b67 through wt.sh only when source work starts; compare changed B and claim/load only an unindexed changed B once.
+
+The assigned verdict-recording step is complete. The remaining compiler issue is the stock checker's processing limit for this request.

@@ -1,0 +1,91 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "application": "tracee",
+  "source_commit": "2364676b6792f999bc7d43f838792f26c1bf3b52",
+  "verification_tool_commit": "2364676b6792f999bc7d43f838792f26c1bf3b52",
+  "B_sha256": "1ca612ba7f80d71bbdbf1cf26802b265b29d6e6a2006627ab53f97d4278f75a0",
+  "B_digest": "dbeda19c823f3d3b986ab5c2c74cadac10a1a06558553066686ff6c4e8c338ab",
+  "indexed_key": "e27e664dc2d75710f888b53b7c26dcb221032f361636cb433a63c459fbfabac3",
+  "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stack_bytes": 448,
+  "max_states_per_insn": 60,
+  "total_states": 1107648,
+  "peak_states": 207244,
+  "stopping_instruction": 10299,
+  "bytecode_excerpt": [
+    "10294:\tr3 = r7",
+    "10295:\tr4 = *(u64 *)(r10 - 0x108)",
+    "10296:\tr3 += r4",
+    "10297:\tif r3 s> -0x1 goto -0x1c7 <LBB_END0_2165>",
+    "10298:\tw2 *= w1",
+    "10299:\tr1 = r7",
+    "10300:\tif w2 != 0x0 goto +0x7 <LBB_END0_2295>",
+    "10301:\tif w6 == 0xa goto +0x4 <LBB_END0_2293>",
+    "10302:\tr1 = r7",
+    "10303:\tif w6 != 0x4 goto +0x4 <LBB_END0_2295>",
+    "10304:\tr1 = r5",
+    "10305:\tgoto +0x1 <LBB_END0_2294>"
+  ],
+  "checker_stop": [
+    "10299: (bf) r1 = r7",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 23475415 usec",
+    "stack depth 448",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 60 total_states 1107648 peak_states 207244 mark_read 0",
+    ""
+  ],
+  "nearest_preceding_BTF_line": {
+    "B": 10298,
+    "file": "/var/tmp/kprog-tmp/aframe120-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-de0e026353846fed4015f58f825e856eb390325bc83a889585cee75dc79ee093-z70i69xr/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_A64_TBZ(ARM64_X2, 63, 0x2dbc, 0x2dd4, arm64_l_2dd4);",
+    "line": 37261
+  },
+  "native_region": "P0x2dbc: tbz x2, #63, 0x2dd4",
+  "native_excerpt": [
+    "2da8:\tf94077e2 \tldr\tx2, [sp, #232]",
+    "2dac:\t7100827f \tcmp\tw19, #0x20",
+    "2db0:\t52800408 \tmov\tw8, #0x20                  \t// #32",
+    "2db4:\t1a883268 \tcsel\tw8, w19, w8, cc\t// cc = lo, ul, last",
+    "2db8:\tb6f80222 \ttbz\tx2, #63, 2dfc <vfs_writev_magic_return+0x2dfc>",
+    "2dbc:\tb6f800c2 \ttbz\tx2, #63, 2dd4 <vfs_writev_magic_return+0x2dd4>",
+    "2dc0:\taa1303ea \tmov\tx10, x19",
+    "2dc4:\t7100215f \tcmp\tw10, #0x8",
+    "2dc8:\t540006a2 \tb.cs\t2e9c <vfs_writev_magic_return+0x2e9c>  // b.hs, b.nlast",
+    "2dcc:\t2a1f03e9 \tmov\tw9, wzr",
+    "2dd0:\t14000147 \tb\t32ec <vfs_writev_magic_return+0x32ec>",
+    "2dd4:\t9101a3e0 \tadd\tx0, sp, #0x68"
+  ],
+  "mapping_scope": "B10299 copies r7 to r1 in the lowering of the P0x2dbc sign-bit test; it is not a distinct native operation.",
+  "measured_cause": "Stock checker processing limit reached. The ordinary log does not identify the growing state dimension.",
+  "action": "Candidate saved and worktree dropped after refusal; no production landing.",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe120-20261205T234829Z",
+  "before": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "after": {
+    "accepted": 0,
+    "refused": 1
+  },
+  "new_generations": 0,
+  "new_claims": 0,
+  "new_ordinary_loads": 0,
+  "new_diagnostics": 0,
+  "predecessor_processes": [
+    {
+      "pid_file": "generation.pid",
+      "pid": 121827,
+      "state": "exited"
+    },
+    {
+      "pid_file": "load-server.pid",
+      "pid": 124692,
+      "state": "exited"
+    }
+  ],
+  "background_jobs": [],
+  "next_step": "Run one agenerr21 arm64 state diagnostic for this exact retained B at /workspaces/kprog-raw/aframe120/gen-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o, preserving its indexed refusal. Histogram instruction visits and register dimensions around B10299/P0x2dbc, the adjacent P0x2db8 sign test, and native copy/fill tail paths. Use the measured growing state dimension to select the next faithful lowering change. Restore saved candidate 2364676b67 through wt.sh only when source work starts; compare changed B and claim/load only an unindexed changed B once."
+}
