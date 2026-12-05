@@ -1,0 +1,40 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "application": "tetragon",
+    "source_commit": "7178e002021494b5df5aa3f3abe15e4357e7c057",
+    "verification_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "verdict": "refused",
+    "first_refusal_instruction": 193702,
+    "instruction": "193702: (55) if r2 != 0x0 goto pc+107",
+    "cause": "The sequence of 65537 jumps is too complex.",
+    "processed": 6184030,
+    "instruction_limit": 16777216,
+    "max_states_per_insn": 65,
+    "total_states": 84240,
+    "peak_states": 135266,
+    "summary": "processed 6184030 insns (limit 16777216) max_states_per_insn 65 total_states 84240 peak_states 135266 mark_read 0",
+    "log": "/workspaces/kprog-raw/arange79/results/arange80-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "semantic_B_digest": "3061f289f4c5f1ec27859f0f937b4169acb389e63bad876b3b93107b492ca55e",
+    "object_sha256": "07d26d31f054a1082eb67be10432af032b8d236948c27b3b631b9143efcbfba3"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "application": "tetragon",
+    "source_commit": "7178e002021494b5df5aa3f3abe15e4357e7c057",
+    "verification_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "verdict": "refused",
+    "first_refusal_instruction": 193702,
+    "instruction": "193702: (55) if r2 != 0x0 goto pc+107",
+    "cause": "The sequence of 65537 jumps is too complex.",
+    "processed": 6184030,
+    "instruction_limit": 16777216,
+    "max_states_per_insn": 65,
+    "total_states": 84240,
+    "peak_states": 135266,
+    "summary": "processed 6184030 insns (limit 16777216) max_states_per_insn 65 total_states 84240 peak_states 135266 mark_read 0",
+    "log": "/workspaces/kprog-raw/arange79/results/arange80-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "semantic_B_digest": "3061f289f4c5f1ec27859f0f937b4169acb389e63bad876b3b93107b492ca55e",
+    "object_sha256": "657c929ac8ede10ab114c698e5396d0e63ea7d4ea8c975f63c8533f930b3ca23"
+  }
+]
