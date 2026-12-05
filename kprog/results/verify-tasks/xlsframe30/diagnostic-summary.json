@@ -1,0 +1,141 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-LSEu4v",
+  "source_commit": "2c9d1197edcabc05b7aa006bf52932135ae9f2fe",
+  "log_bytes": 32845621,
+  "captured_instruction_visits": 350192,
+  "distinct_instructions": 7107,
+  "hotspots": [
+    {
+      "B": 309557,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tbpf_for_each(num, __fill_position, 0, __fill_count) {",
+      "line": 18939,
+      "P": "/* 0x4e86: xor    esi,esi */",
+      "visits": 324,
+      "instruction": "309557: (bf) r1 = r10",
+      "differing_registers_or_slots": [
+        "R10"
+      ]
+    },
+    {
+      "B": 309558,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tbpf_for_each(num, __fill_position, 0, __fill_count) {",
+      "line": 18939,
+      "P": "/* 0x4e86: xor    esi,esi */",
+      "visits": 324,
+      "instruction": "309558: (07) r1 += -8",
+      "differing_registers_or_slots": [
+        "R1"
+      ]
+    },
+    {
+      "B": 309559,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tbpf_for_each(num, __fill_position, 0, __fill_count) {",
+      "line": 18939,
+      "P": "/* 0x4e86: xor    esi,esi */",
+      "visits": 324,
+      "instruction": "309559: (85) call bpf_iter_num_destroy#70936",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 309560,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tbpf_for_each(num, __fill_position, 0, __fill_count) {",
+      "line": 18939,
+      "P": "/* 0x4e86: xor    esi,esi */",
+      "visits": 324,
+      "instruction": "309560: (05) goto pc+21",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 309582,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "",
+      "line": 0,
+      "P": null,
+      "visits": 324,
+      "instruction": "309582: (18) r1 = 0xffff8eae03850130",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 309584,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "",
+      "line": 0,
+      "P": null,
+      "visits": 324,
+      "instruction": "309584: (79) r2 = *(u64 *)(r1 +0)",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 309585,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "",
+      "line": 0,
+      "P": null,
+      "visits": 324,
+      "instruction": "309585: (7b) *(u64 *)(r10 -400) = r2",
+      "differing_registers_or_slots": [
+        "R2",
+        "fp-400"
+      ]
+    },
+    {
+      "B": 309586,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "",
+      "line": 0,
+      "P": null,
+      "visits": 324,
+      "instruction": "309586: (79) r1 = *(u64 *)(r1 +0)",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 309587,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "line": 18957,
+      "P": "/* 0x4e90: mov    rax,QWORD PTR [rsp] */",
+      "visits": 324,
+      "instruction": "309587: (7b) *(u64 *)(r10 -360) = r1",
+      "differing_registers_or_slots": [
+        "R1",
+        "fp-360"
+      ]
+    },
+    {
+      "B": 309588,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "line": 18957,
+      "P": "/* 0x4e90: mov    rax,QWORD PTR [rsp] */",
+      "visits": 324,
+      "instruction": "309588: (18) r1 = 0xffff8eae067be530",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 309590,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "line": 18957,
+      "P": "/* 0x4e90: mov    rax,QWORD PTR [rsp] */",
+      "visits": 324,
+      "instruction": "309590: (07) r1 += 264",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 309591,
+      "file": "/var/tmp/kprog-tmp/xlsframe28/fix/generate/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-33783c7e148af02c86529ef8ae3d24b6278f29f00804c46c36d977b55d13dbaa-9r9d_mcg/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "line": 18957,
+      "P": "/* 0x4e90: mov    rax,QWORD PTR [rsp] */",
+      "visits": 324,
+      "instruction": "309591: (b7) r2 = -264",
+      "differing_registers_or_slots": []
+    }
+  ]
+}
