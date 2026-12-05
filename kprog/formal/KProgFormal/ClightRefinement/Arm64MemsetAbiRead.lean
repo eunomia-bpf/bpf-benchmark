@@ -48,8 +48,10 @@ private def condition : CC.Expr := by run_tac cachePart (← `(parts.condition))
 private def yes : CC.Stmt := by run_tac cachePart (← `(parts.yes))
 private def no : CC.Stmt := by run_tac cachePart (← `(parts.no))
 
-theorem source : Arm64MemsetArmSelect.abi = .Ssequence Arm64Program.s_kprog_arm64_program_memset_15 branch := rfl
-private theorem head_source : Arm64Program.s_kprog_arm64_program_memset_15 = .Ssequence root rest := rfl
+private def head : CC.Stmt := .Ssequence root rest
+
+theorem source : Arm64MemsetArmSelect.abi = .Ssequence head branch := rfl
+private theorem head_source : head = .Ssequence root rest := rfl
 private theorem rest_source : rest = .Ssequence byte guard := rfl
 private theorem guard_source : guard = .Sifthenelse condition yes no := rfl
 
@@ -64,7 +66,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 704 = some (.Vptr abi 0)) :
     CC.doStep world (.State handler root k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'175 (.Vptr abi 0)) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'174 (.Vptr abi 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -73,22 +75,22 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 704 = some (.Vptr abi 0) from read]
 
 private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (abi : CC.Block) (kind : BitVec 8)
-    (hptr : le.get Arm64Program._t'175 = some (.Vptr abi 0))
+    (hptr : le.get Arm64Program._t'174 = some (.Vptr abi 0))
     (read : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint (kind.setWidth 32))) :
     CC.doStep world (.State handler byte k e le m) =
-      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'176 (.Vint (kind.setWidth 32))) m) := by
+      some (CC.E0,.State handler .Sskip k e (le.set Arm64Program._t'175 (.Vint (kind.setWidth 32))) m) := by
   simp only [byte,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tuchar,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint8unsigned m abi 0 with
-    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'176 value) m)
+    | some value => some (CC.E0,CC.State.State handler .Sskip k e (le.set Arm64Program._t'175 value) m)
     | none => none) = _
   rw [read]
 
 private def readTemps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (le.set Arm64Program._t'175 (.Vptr abi 0)).set Arm64Program._t'176 (.Vint (kind.setWidth 32))
+  (le.set Arm64Program._t'174 (.Vptr abi 0)).set Arm64Program._t'175 (.Vint (kind.setWidth 32))
 
-def temps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  (readTemps le abi kind).set Arm64Program._t'69 (.Vint 0)
+private def abiTemps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
+  (readTemps le abi kind).set Arm64Program._t'68 (.Vint 0)
 
 private theorem read_prefix (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry abi : CC.Block) (kind : BitVec 8)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
@@ -105,7 +107,7 @@ private theorem read_prefix (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.
   rw [rest_source]
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step (mid := .State handler .Sskip (.Kseq guard (.Kseq branch k)) e (readTemps le abi kind) m)
-    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'175 (.Vptr abi 0)) m
+    trivial (CC.doStep_sound _ _ _ _ (byte_step e (le.set Arm64Program._t'174 (.Vptr abi 0)) m
       (.Kseq guard (.Kseq branch k)) abi kind (by simp only [CC.PTree.gss]) value)) ?_
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
@@ -120,6 +122,51 @@ private theorem condition_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (abi 
     CC.Integers.Int.repr,CC.Integers.MI.repr]
   rfl
 
+private def stack : CC.Stmt :=
+  .Ssequence Arm64Program.s_kprog_arm64_program_memset_27
+    (.Sifthenelse (.Etempvar Arm64Program._t'67 CC.tint)
+      Arm64Program.s_kprog_arm64_program_memset_115 Arm64Program.s_kprog_arm64_program_memset_116)
+
+def temps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
+  ((abiTemps le abi kind).set Arm64Program._t'67 (.Vint 1)).set Arm64Program._t'67 (.Vint 1)
+
+set_option maxHeartbeats 2000000 in
+private theorem stack_select (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
+    (tagged : le.get Arm64Program.___a64_mwr_tag = some (.Vint ((4#8).setWidth 32))) :
+    InternalRun world 9 (.State handler stack k e le m)
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_115 k e
+        ((le.set Arm64Program._t'67 (.Vint 1)).set Arm64Program._t'67 (.Vint 1)) m) := by
+  unfold stack
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step (mid := .State handler .Sskip (.Kseq (.Sset Arm64Program._t'67
+      (.Ecast (.Etempvar Arm64Program._t'67 CC.tint) CC.tbool))
+      (.Kseq (.Sifthenelse (.Etempvar Arm64Program._t'67 CC.tint)
+        Arm64Program.s_kprog_arm64_program_memset_115 Arm64Program.s_kprog_arm64_program_memset_116) k)) e (le.set Arm64Program._t'67 (.Vint 1)) m)
+    trivial (CC.doStep_sound _ _ _ _ ?_) ?_
+  · simp only [CC.doStep, CC.doEvalExpr, tagged, CC.Cop.semCast, CC.Cop.classifyCast,
+      CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
+      CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
+      CC.Cop.boolVal, CC.Cop.classifyBool, CC.Cop.castIntInt,
+      CC.Val.ofBool, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
+      CC.tuchar, CC.tuint, CC.tint, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
+      CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.repr, CC.Integers.MI.repr]
+    rfl
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step (mid := .State handler .Sskip
+    (.Kseq (.Sifthenelse (.Etempvar Arm64Program._t'67 CC.tint)
+      Arm64Program.s_kprog_arm64_program_memset_115 Arm64Program.s_kprog_arm64_program_memset_116) k) e
+    ((le.set Arm64Program._t'67 (.Vint 1)).set Arm64Program._t'67 (.Vint 1)) m)
+    trivial (CC.doStep_sound _ _ _ _ ?_) ?_
+  · simp only [CC.doStep, CC.doEvalExpr, CC.PTree.gss]
+    rfl
+  refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
+  refine .step trivial (CC.doStep_sound _ _ _ _ ?_) (.refl _)
+  simp only [CC.doStep, CC.doEvalExpr, CC.PTree.gss]
+  rfl
+
 /-- Execute the genuine ABI pointer and byte reads, both real ABI alternatives
 and the original false context guard into the stack arm, for every ABI byte. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry abi : CC.Block) (kind : BitVec 8)
@@ -127,14 +174,14 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry
     (tagged : le.get Arm64Program.___a64_mwr_tag = some (.Vint ((4#8).setWidth 32)))
     (header : CC.Mem.load CC.Mptr m entry 704 = some (.Vptr abi 0))
     (value : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint (kind.setWidth 32))) :
-    InternalRun world 11 (.State handler Arm64MemsetArmSelect.abi k e le m)
+    InternalRun world 20 (.State handler Arm64MemsetArmSelect.abi k e le m)
       (.State handler Arm64Program.s_kprog_arm64_program_memset_115 k e (temps le abi kind) m) := by
   have carried : (readTemps le abi kind).get Arm64Program.___a64_mwr_tag = some (.Vint ((4#8).setWidth 32)) := by
-    have byteOther : Arm64Program._t'176 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
-    have rootOther : Arm64Program._t'175 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
+    have byteOther : Arm64Program._t'175 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
+    have rootOther : Arm64Program._t'174 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
     simpa only [readTemps,CC.PTree.gso _ _ _ _ byteOther,CC.PTree.gso _ _ _ _ rootOther] using tagged
   have finish : InternalRun world 4 (.State handler guard (.Kseq branch k) e (readTemps le abi kind) m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_115 k e (temps le abi kind) m) := by
+      (.State handler stack k e (abiTemps le abi kind) m) := by
     rw [guard_source]
     let selected := if kind.setWidth 32 == (1#32) then yes else no
     have safe : InternalState (.State handler selected (.Kseq branch k) e (readTemps le abi kind) m) := by
@@ -149,7 +196,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry
       cases h : kind.setWidth 32 == (1#32) <;>
         simp only [selected,h,Bool.false_eq_true,ite_false,ite_true]
       all_goals rfl
-    refine .step (mid := .State handler .Sskip (.Kseq branch k) e (temps le abi kind) m)
+    refine .step (mid := .State handler .Sskip (.Kseq branch k) e (abiTemps le abi kind) m)
       safe (CC.doStep_sound _ _ _ _ ?_) ?_
     · unfold selected
       cases h : kind.setWidth 32 == (1#32)
@@ -159,9 +206,14 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry
         rfl
     refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
     refine .step trivial (CC.doStep_sound _ _ _ _ ?_) (.refl _)
-    simp only [branch,CC.doStep,CC.doEvalExpr,temps,CC.PTree.gss]
+    simp only [branch,CC.doStep,CC.doEvalExpr,abiTemps,CC.PTree.gss]
     rfl
-  exact (read_prefix e le m k entry abi kind hentry header value).trans finish
+  have tagAtBranch : (abiTemps le abi kind).get Arm64Program.___a64_mwr_tag =
+      some (.Vint ((4#8).setWidth 32)) := by
+    have other : Arm64Program._t'68 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
+    simpa only [abiTemps,CC.PTree.gso _ _ _ _ other] using carried
+  exact ((read_prefix e le m k entry abi kind hentry header value).trans finish).trans
+    (stack_select e (abiTemps le abi kind) m k tagAtBranch)
 
 
 /-- Original producer observations pass through the same actual pointer/MOV
