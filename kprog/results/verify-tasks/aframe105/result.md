@@ -1,0 +1,9 @@
+aframe105: candidate deb3ae45f9 remains unlanded; no production changes this session.
+Tracee post-TNNfTY: before 0 accepted / 1 refused; after 0 accepted / 1 refused. Other applications: zero generations and zero loads.
+B at deb3ae45f9: indexed refused at B23717 after 16,777,217 processed instructions, stack 432 B; B SHA256 a1d2f5d1f97168e22abe1f8e82f94df34a2411a0d3b6d06827ac208bba5fc7ef. No new generation, ordinary load or claim.
+B23717 maps through its nearest preceding BTF line to native X8 += 16; diagnostic state evidence is needed to attribute state growth.
+One permitted diagnostic started on Spark1: PID 1751611, /home/yunwei37/kprog-verify/aframe105. Local upload server PID 228242, port 19605. Expected finish approximately 21:15 UTC (estimate). Relay aframe105-1 and aframe105-2 exit 0; aframe105-2 confirmed the worker running, guest boot control marker reached and launch.log empty at 59 seconds.
+Expected outputs: /workspaces/kprog-raw/aframe105/aframe105-diagnostic-result.tar.gz, histogram.json, capture-comparison.json, analysis.done; callback analyzes automatically. Full-state log compressed before upload.
+Completed aframe104 upload server 222419 stopped after command-line validation. No task worktree remains or was created here; deb3ae45f9 stays saved in aframe104's retained worktree archive.
+Exact next step: read aframe105-2 status and analysis.done. Finish analysis from the uploaded archive if callback failed, without another capture/load. Map the hot instructions and differing states to P and compare aframe103; restore deb3ae45f9 via wt.sh, reduce only the measured cause, generate, bsame compare, claim/load a changed B once, and land only upon the named gain. Stop server 228242 after upload/analysis with command-line verification.
+Blocker: pending diagnostic evidence; no-wait rule ends this session.
