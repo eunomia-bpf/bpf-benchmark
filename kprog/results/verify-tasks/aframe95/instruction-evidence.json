@@ -1,0 +1,26 @@
+{
+  "request": "post-TNNfTY",
+  "retained_source": "a3865c4554",
+  "retained_verdict": "refused",
+  "processed": 16777217,
+  "limit_B": 18860,
+  "stack_bytes": 416,
+  "hot_B": [
+    16818,
+    16819,
+    16820,
+    16821
+  ],
+  "visits_each": 6408,
+  "hot_native_PC": "0x3b44",
+  "index_native_register": "W11",
+  "destination_counter": "X12",
+  "native_count_entries": [
+    "W13=(W8&255), nonzero native branch",
+    "W13=255 at P0x3b04, branch P0x3b08"
+  ],
+  "correction": "B16818 compares the decreasing source index at the native reverse-copy back edge; the nearest BTF record at B16813 names the later X21 stack store. X21 is not the enumerated R1 quantity.",
+  "candidate": "62b5c19c58",
+  "formula": "W11=(entry_W11-iterator) modulo 2^32; X12=iterator; native memory operations, early branches, and final CMP retained",
+  "recorded_utc": "2026-12-05T18:12:23.681271+00:00"
+}
