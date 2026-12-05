@@ -1,0 +1,7 @@
+Candidate source: ac770445f014da60c78ac4fdb606ef88033d219a. No landing or new verdict yet.
+Counts: Tetragon 0/15 -> 0/15; Tracee 0/6 -> 0/6.
+Changed the earlier P0xbb4..0xc0c tail to one shrinking local count; the temporary ends before the outer-loop edge. Preserved encoded memory/register effects and equivalent exit comparison/store. Emitted-code differential checks: 61,455 cases; trace enumeration: 32,768 cases.
+First generation attempt: two missing-label errors, retained. Corrected in ac770445f0.
+Running: generation/comparison PID 248338; completion/submission/cleanup PID 252122. Expected generation completion near 21:26Z, then eligible Spark first loads. No session waits for these jobs. Raw paths /workspaces/kprog-raw/arange73/; after-generation.json and submission.log record progress; pipeline.done records completion. The completion process saves/drops the task worktree and writes worktree-drop.log. Candidate commits and patch are already retained.
+Exact next step: inspect after-generation.json, then collect each available arange73-00N-result.tar.gz with collect.py once and summarize checker logs with vlog.py. Record verdicts against ac770445f014da60c78ac4fdb606ef88033d219a. If the representatives gain, restore the six commits from candidate-commits.txt in a fresh worktree and land, then generate nineteen remaining requests. Otherwise use new refusal instruction evidence for the next change.
+Blocker: running generation has not completed. No candidate bsame result or candidate load verdict exists yet.
