@@ -46,7 +46,7 @@ theorem source : Arm64MemcpyStoreIndex.afterIndex = .Ssequence width afterWidth 
     afterWidth = .Ssequence maskValue afterValue ∧ maskValue = .Ssequence choice value := ⟨rfl,rfl,rfl⟩
 
 def temps (le : CC.TempEnv) (word : BitVec 64) : CC.TempEnv :=
-  (((le.set Arm64Program.___a64_stw_width (.Vint 1)).set Arm64Program._t'30 (.Vlong 255))).set
+  (((le.set Arm64Program.___a64_stw_width (.Vint 1)).set Arm64Program._t'28 (.Vlong 255))).set
     Arm64Program.___a64_stw_value (.Vlong (word &&& (255#64)))
 
 /-- The original byte width selects the real mask255 assignment and actual
@@ -58,7 +58,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (word 
       (.State handler afterValue k e (temps le word) m) := by
   apply internalRun_of_steps
   all_goals simp +decide [source.1,source.2.1,source.2.2,width,choice,value,temps,
-    Arm64Program.s_kprog_arm64_program_memcpy_34,InternalPath,InternalState,steps,
+    Arm64Program.s_kprog_arm64_program_memcpy_32,InternalPath,InternalState,steps,
     CC.doStep,CC.doEvalExpr,hwidth,hvalue,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
     CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,
