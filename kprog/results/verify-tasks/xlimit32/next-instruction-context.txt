@@ -1,0 +1,27 @@
+x86_l_28c0:
+	/* 0x28c0: test   r8d,r8d */
+	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R8, X86_R8, X86_WIDTH_32, 0, 0);
+x86_l_28c3:
+	/* 0x28c3: je     2c01 <trace_exec_binprm+0x2c01> */
+	X86_SIM_X86_JCC(X86_CC_E, 0x28c3, 0x2c01, x86_l_2c01);
+x86_l_28c9:
+	/* 0x28c9: and    edi,0x3fff */
+	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 16383ULL);
+x86_l_28cf:
+	/* 0x28cf: add    rdi,r15 */
+	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R15, X86_WIDTH_64, X86_ALU_ADD, 0);
+x86_l_28d2:
+	/* 0x28d2: test   r9,r9 */
+	X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R9, X86_R9, X86_WIDTH_64, 0, 0);
+x86_l_28d5:
+	/* 0x28d5: jns    2a35 <trace_exec_binprm+0x2a35> */
+	X86_SIM_X86_JCC(X86_CC_NS, 0x28d5, 0x2a35, x86_l_2a35);
+x86_l_28db:
+	/* 0x28db: lea    r10d,[r8-0x1] */
+	X86_SIM_RUN_OP(X86_OP_LEA, X86_R10, X86_R8, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 18446744073709551615ULL);
+x86_l_28df:
+	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R11, X86_R11, X86_WIDTH_32, X86_ALU_XOR, 0);
+#if defined(__bpf__) || defined(__BPF__)
+	{
+			__u64 __x86_copy_bound = (__u32)X86_SIM_L_READ_REG(X86_R10);
+			asm volatile("%0 <<= 32; %0 >>= 32" : "+r"(__x86_copy_bound));
