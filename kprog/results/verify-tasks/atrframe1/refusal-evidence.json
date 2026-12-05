@@ -1,0 +1,192 @@
+[
+  {
+    "request": "post-5BycZy",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "instruction_index": 10133,
+    "excerpt": [
+      "10127: (16) if w3 == 0x4 goto pc+1513         ; R3=6",
+      "10128: (b7) r2 = 0                    ; R2=0",
+      "10129: (79) r1 = *(u64 *)(r10 -216)   ; R1=scalar(id=158) R10=fp0 fp-216=scalar(id=158)",
+      "10130: (16) if w3 == 0xa goto pc+1    ; R3=6",
+      "10131: (b7) r1 = 0                    ; R1=0",
+      "10132: (79) r3 = *(u64 *)(r10 -272)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-272=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+      "10133: (1f) r2 -= r3",
+      "R2 tried to subtract pointer from scalar",
+      "verification time 5261 usec",
+      "stack depth 288+24",
+      "processed 2828 insns (limit 16777216) max_states_per_insn 0 total_states 166 peak_states 166 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-7Qnv2s",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "instruction_index": 10133,
+    "excerpt": [
+      "10127: (16) if w3 == 0x4 goto pc+1513         ; R3=6",
+      "10128: (b7) r2 = 0                    ; R2=0",
+      "10129: (79) r1 = *(u64 *)(r10 -216)   ; R1=scalar(id=158) R10=fp0 fp-216=scalar(id=158)",
+      "10130: (16) if w3 == 0xa goto pc+1    ; R3=6",
+      "10131: (b7) r1 = 0                    ; R1=0",
+      "10132: (79) r3 = *(u64 *)(r10 -272)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-272=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+      "10133: (1f) r2 -= r3",
+      "R2 tried to subtract pointer from scalar",
+      "verification time 5255 usec",
+      "stack depth 288+24",
+      "processed 2828 insns (limit 16777216) max_states_per_insn 0 total_states 166 peak_states 166 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-Fa3tiZ",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "instruction_index": 10133,
+    "excerpt": [
+      "10127: (16) if w3 == 0x4 goto pc+1513         ; R3=6",
+      "10128: (b7) r2 = 0                    ; R2=0",
+      "10129: (79) r1 = *(u64 *)(r10 -216)   ; R1=scalar(id=158) R10=fp0 fp-216=scalar(id=158)",
+      "10130: (16) if w3 == 0xa goto pc+1    ; R3=6",
+      "10131: (b7) r1 = 0                    ; R1=0",
+      "10132: (79) r3 = *(u64 *)(r10 -272)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-272=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+      "10133: (1f) r2 -= r3",
+      "R2 tried to subtract pointer from scalar",
+      "verification time 5372 usec",
+      "stack depth 288+24",
+      "processed 2828 insns (limit 16777216) max_states_per_insn 0 total_states 166 peak_states 166 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-LZV15h",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-LZV15h.log.gz\trefused\tB5244\tR3 max value is outside of the allowed memory range\tprocessed=729206\tstack=240+40",
+    "instruction_index": 5244,
+    "excerpt": [
+      "5238: (61) r2 = *(u32 *)(r0 +0)       ; R0=rdonly_mem(id=55860,ref_obj_id=55859,sz=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=55859",
+      "5239: (26) if w2 > 0xffe goto pc+55   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=55859",
+      "5240: (bf) r1 = r6                    ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R6=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) refs=55859",
+      "5241: (0f) r1 += r2                   ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=142,smin=smin32=0,smax=umax=smax32=umax32=31993,var_off=(0x0; 0x7fff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=55859",
+      "5242: (bf) r3 = r7                    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=52) R7=map_value(map=task_info_map,ks=4,vs=200,off=52) refs=55859",
+      "5243: (0f) r3 += r2                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R3=map_value(map=task_info_map,ks=4,vs=200,off=52,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=55859",
+      "5244: (71) r3 = *(u8 *)(r3 +0)",
+      "invalid access to map value, value_size=200 off=4146 size=1",
+      "R3 max value is outside of the allowed memory range",
+      "verification time 1420313 usec",
+      "stack depth 240+40",
+      "processed 729206 insns (limit 16777216) max_states_per_insn 24 total_states 63996 peak_states 10083 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-NgKbN3",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "instruction_index": 10133,
+    "excerpt": [
+      "10127: (16) if w3 == 0x4 goto pc+1513         ; R3=6",
+      "10128: (b7) r2 = 0                    ; R2=0",
+      "10129: (79) r1 = *(u64 *)(r10 -216)   ; R1=scalar(id=158) R10=fp0 fp-216=scalar(id=158)",
+      "10130: (16) if w3 == 0xa goto pc+1    ; R3=6",
+      "10131: (b7) r1 = 0                    ; R1=0",
+      "10132: (79) r3 = *(u64 *)(r10 -272)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-272=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+      "10133: (1f) r2 -= r3",
+      "R2 tried to subtract pointer from scalar",
+      "verification time 5223 usec",
+      "stack depth 288+24",
+      "processed 2828 insns (limit 16777216) max_states_per_insn 0 total_states 166 peak_states 166 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-XNsb6b",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "instruction_index": 10133,
+    "excerpt": [
+      "10127: (16) if w3 == 0x4 goto pc+1513         ; R3=6",
+      "10128: (b7) r2 = 0                    ; R2=0",
+      "10129: (79) r1 = *(u64 *)(r10 -216)   ; R1=scalar(id=158) R10=fp0 fp-216=scalar(id=158)",
+      "10130: (16) if w3 == 0xa goto pc+1    ; R3=6",
+      "10131: (b7) r1 = 0                    ; R1=0",
+      "10132: (79) r3 = *(u64 *)(r10 -272)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-272=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+      "10133: (1f) r2 -= r3",
+      "R2 tried to subtract pointer from scalar",
+      "verification time 5223 usec",
+      "stack depth 288+24",
+      "processed 2828 insns (limit 16777216) max_states_per_insn 0 total_states 166 peak_states 166 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-hy9rXv",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv.log.gz\trefused\tB10133\tR2 tried to subtract pointer from scalar\tprocessed=2828\tstack=288+24",
+    "instruction_index": 10133,
+    "excerpt": [
+      "10127: (16) if w3 == 0x4 goto pc+1513         ; R3=6",
+      "10128: (b7) r2 = 0                    ; R2=0",
+      "10129: (79) r1 = *(u64 *)(r10 -216)   ; R1=scalar(id=158) R10=fp0 fp-216=scalar(id=158)",
+      "10130: (16) if w3 == 0xa goto pc+1    ; R3=6",
+      "10131: (b7) r1 = 0                    ; R1=0",
+      "10132: (79) r3 = *(u64 *)(r10 -272)   ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-272=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+      "10133: (1f) r2 -= r3",
+      "R2 tried to subtract pointer from scalar",
+      "verification time 5260 usec",
+      "stack depth 288+24",
+      "processed 2828 insns (limit 16777216) max_states_per_insn 0 total_states 166 peak_states 166 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-r9Lp3W",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-r9Lp3W.log.gz\trefused\tB15488\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=248+40",
+    "instruction_index": 15488,
+    "excerpt": [
+      "15481: (07) r1 += 40                  ; R1=scalar(id=1567662+40)",
+      "15482: (a5) if r1 < 0x1000 goto pc+12         ; R1=scalar(id=1567662+40,umin=4096) fp-208=scalar(id=1567662,umin=4056,umax=0xffffffffffffffd7)",
+      "15483: (18) r1 = 0xffff0000c2720930   ; R1=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "15485: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()",
+      "15486: (55) if r1 != 0x0 goto pc+8    ; R1=0",
+      "15487: (07) r9 += 8                   ; R9=scalar(smin=0x8000000000000008,smax=7)",
+      "15488: (bf) r1 = r10",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 35396162 usec",
+      "stack depth 248+40",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 176 total_states 1541504 peak_states 46922 mark_read 0",
+      ""
+    ]
+  },
+  {
+    "request": "post-zxouP5",
+    "B": "/workspaces/kprog-raw/atrframe1/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+    "source_commit": "2cd528a990e0bd682dfe1f747d1593a8af11a749",
+    "summary": "/workspaces/kprog-raw/atrframe1/results/atrframe1-000/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz\trefused\tB8249\tR2 tried to subtract pointer from scalar\tprocessed=2958\tstack=312+0",
+    "instruction_index": 8249,
+    "excerpt": [
+      "8243: (16) if w3 == 0x4 goto pc+450   ; R3=6",
+      "8244: (b7) r2 = 0                     ; R2=0",
+      "8245: (79) r1 = *(u64 *)(r10 -232)    ; R1=scalar(id=152) R10=fp0 fp-232=scalar(id=152)",
+      "8246: (16) if w3 == 0xa goto pc+1     ; R3=6",
+      "8247: (b7) r1 = 0                     ; R1=0",
+      "8248: (79) r3 = *(u64 *)(r10 -272)    ; R3=map_value(map=task_info_map,ks=4,vs=200,off=120) R10=fp0 fp-272=map_value(map=task_info_map,ks=4,vs=200,off=120)",
+      "8249: (1f) r2 -= r3",
+      "R2 tried to subtract pointer from scalar",
+      "verification time 5151 usec",
+      "stack depth 312+0",
+      "processed 2958 insns (limit 16777216) max_states_per_insn 0 total_states 177 peak_states 177 mark_read 0",
+      ""
+    ]
+  }
+]
