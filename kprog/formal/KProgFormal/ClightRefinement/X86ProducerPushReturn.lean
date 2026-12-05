@@ -27,21 +27,32 @@ theorem resume {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.
     X86ProducerPushPrefix.wrapperCont, X86ProducerPushCall.continuation, CC.setOpttemp,
     freed, empty, CC.Mem.freeList, CC.E0, CC.Eapp, List.nil_append, true_and]
 
-/-- SAME actual post-cache heap reaches original caller code through every
-exit and genuine local deallocation. No successful-free/return premise is
-added; the complete original allocation and actual access maps derive it. -/
+/-- The actual tail stores reach the original caller through genuine local
+deallocation. The free operation and raw frame refer to the reached heap. -/
 theorem from_cache {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs} {outer : CC.Cont}
     {ready : X86ProducerEntryReady.Result before ctxBlock ctxOffset outer} {rsp : X86ProducerPushRspPrefix.Result ready}
     {metadata : X86ProducerPushMetadataPrefix.Result rsp} (result : X86ProducerPushCachePrefix.Result metadata) :
-    ∃ after, InternalRun ge (14 + 2 * (X86ProducerPushExitSource.bodies ready.entry.block (X86ProducerPushPrefix.bodyCont ready) ready.after).length + 7)
-      (.State handler .Sskip (X86ProducerPushCacheExecute.following rsp (X86ProducerPushCachePrefix.control ready) metadata.after)
-        (allocation ready.after).1 (X86ProducerPushCachePrefix.temps metadata) result.after)
-      (.State producer X86ProducerContextSource.followingCalls outer (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output after) ∧
-    CC.Mem.freeList result.after (CC.blocksOfEnv ge.genv_cenv (allocation ready.after).1) = some after ∧
-    FrameBelow ready.after.nextblock result.after after ∧ after.contents = result.after.contents ∧ after.nextblock = result.after.nextblock ∧
-    (∀ row ∈ CC.blocksOfEnv ge.genv_cenv (allocation ready.after).1, ∀ ofs, row.2.1 ≤ ofs → ofs < row.2.2 →
-      ∀ kind permission, CC.Mem.perm after row.1 ofs kind permission = false) := by
-  obtain ⟨after,freed,frame,contents,frontier,released⟩ := X86ProducerPushDeallocate.execute result
-  exact ⟨after,(X86ProducerPushExit.from_cache result).trans (resume ready _ result.after after freed),freed,frame,contents,frontier,released⟩
+    ∃ middle reached after,
+      CC.Mem.store .Mint64 result.after (ready.sources 7).block 0 (.Vlong (ready.values 3)) = some middle ∧
+      CC.Mem.store .Mint64 middle (ready.sources 8).block 0
+        (.Vlong X86ProducerPushExitSource.tailTagWord) = some reached ∧
+      CC.Star (CC.Step2 ge)
+        (.State handler .Sskip (X86ProducerPushCacheExecute.following rsp (X86ProducerPushCachePrefix.control ready) metadata.after)
+          (allocation ready.after).1 (X86ProducerPushCachePrefix.temps metadata) result.after) CC.E0
+        (.State producer X86ProducerContextSource.followingCalls outer
+          (X86ProducerCacheAllocation.allocation ge.genv_cenv before).1 ready.output after) ∧
+      CC.Mem.freeList reached (CC.blocksOfEnv ge.genv_cenv (allocation ready.after).1) = some after ∧
+      FrameBelow ready.after.nextblock reached after ∧ after.contents = reached.contents ∧
+      after.nextblock = result.after.nextblock ∧
+      (∀ row ∈ CC.blocksOfEnv ge.genv_cenv (allocation ready.after).1, ∀ ofs, row.2.1 ≤ ofs → ofs < row.2.2 →
+        ∀ kind permission, CC.Mem.perm after row.1 ofs kind permission = false) := by
+  obtain ⟨middle,reached,finalLe,pointerStored,tagStored,exited,access,reachedFrontier⟩ :=
+    X86ProducerPushExit.from_cache result
+  obtain ⟨after,freed,frame,contents,frontier,released⟩ :=
+    X86ProducerPushDeallocate.execute_at result reached access
+  exact ⟨middle,reached,after,pointerStored,tagStored,
+    by simpa only [CC.E0, CC.Eapp, List.nil_append] using
+      star_trans exited (resume ready finalLe reached after freed).sound,
+    freed,frame,contents,frontier.trans reachedFrontier,released⟩
 
 end KProgFormal.ClightRefinement.X86ProducerPushReturn
