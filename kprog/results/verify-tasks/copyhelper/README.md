@@ -53,3 +53,5 @@ The 27 distinct remaining targets and the accepted control were regenerated. [Ro
 [Round 32](round32/result.md) records nonstack metadata and recovered-fault dispatch, 25056 metadata/fault, 69264 access-dispatch and 42240 load-routing comparisons, two indexed first-load processing-limit refusals, unchanged 20/43 cohort counts, and comparison-site mappings at 0x24fc and 0x22d8. The production candidate is saved unlanded.
 
 [Round 34](round34/result.md) records generic access-classification scoping, 1,351,680 value/read-route comparisons, two indexed first-load processing-limit refusals, unchanged 20/43 cohort counts, and source mappings at 0x1d14 and 0x2638. The production candidate is saved unlanded.
+
+[Round 35](round35/result.md) records direct read-tag dispatch and its recovered indexed refusals. [Round 36](round36/result.md) records direct write-tag dispatch, 1,966,080 semantic comparisons, one equivalent retained refusal and one indexed first-load refusal. The retained cohort remains 20/43; both candidates are saved unlanded.
