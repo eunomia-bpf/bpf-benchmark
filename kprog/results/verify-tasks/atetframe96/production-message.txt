@@ -1,0 +1,12 @@
+Group arm64 stack release with typed word-copy provenance
+
+Restore c4a14e57be prerequisites and apply the ordered stack-release lowering
+from de70fd3691 for post-BZEDvA. Retain independent environment reads, their
+order, clipped stack bytes, tags and source loop effects.
+
+Design: kprog/docs/design.md describes the faithful ISA interpreter as
+不插任何检查的纯翻译器. This changes lowering before standard static checking
+and preserves the native program effects.
+
+Validation: 14 focused provenance and induction tests; 255025 differential
+stack-release endpoint cases compare reads, bytes and tags.
