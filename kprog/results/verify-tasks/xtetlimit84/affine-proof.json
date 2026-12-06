@@ -1,0 +1,68 @@
+{
+  "source": "native-loop-effects.json",
+  "initial_cursor": "base in Z/(2^32)",
+  "header_invariant": "native r10d = (base + cumulative_advance) mod 2^32",
+  "empty_transition": "one decrement, no cursor change",
+  "active_transition": "one decrement; cumulative_advance += 12 + 4*(count & 7)",
+  "bound": "at most ten decrements from r12=10; each advance <=40; cumulative_advance<=400, so &511 is identity",
+  "comparisons": "P0x2235 uses (base+advance+12) mod 2^32; P0x231a uses (base+advance+24) mod 2^32; both preserve their unsigned comparison with 1000",
+  "address": "original native masks and reads remain; full values reconstruct modulo 2^32 before use",
+  "exit": "main exit is reached only from proved countdown edges; reconstruct r10d there; side exits keep original native register state",
+  "frontier_counts": [
+    {
+      "iterations": 0,
+      "states": 1,
+      "max_advance": 0
+    },
+    {
+      "iterations": 1,
+      "states": 9,
+      "max_advance": 40
+    },
+    {
+      "iterations": 2,
+      "states": 24,
+      "max_advance": 80
+    },
+    {
+      "iterations": 3,
+      "states": 46,
+      "max_advance": 120
+    },
+    {
+      "iterations": 4,
+      "states": 75,
+      "max_advance": 160
+    },
+    {
+      "iterations": 5,
+      "states": 111,
+      "max_advance": 200
+    },
+    {
+      "iterations": 6,
+      "states": 154,
+      "max_advance": 240
+    },
+    {
+      "iterations": 7,
+      "states": 204,
+      "max_advance": 280
+    },
+    {
+      "iterations": 8,
+      "states": 261,
+      "max_advance": 320
+    },
+    {
+      "iterations": 9,
+      "states": 325,
+      "max_advance": 360
+    },
+    {
+      "iterations": 10,
+      "states": 396,
+      "max_advance": 400
+    }
+  ]
+}
