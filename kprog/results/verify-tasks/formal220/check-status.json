@@ -1,10 +1,18 @@
 {
-  "snapshot_utc": "2026-12-06T15:41:53.681857+00:00",
+  "snapshot_utc": "2026-12-06T15:42:42.915710+00:00",
   "status": "running",
   "source_commit": "9312d28d11d8938bdb705756ffc8ed19349862e7",
   "wrapper_pid": 24717,
-  "first_error": "none reported",
-  "errors": [],
+  "first_error": "error: KProgFormal/ClightRefinement/Arm64MemcpyStoreMask.lean:22:2: original memcpy byte-mask route changed",
+  "errors": [
+    "error: KProgFormal/ClightRefinement/Arm64MemcpyStoreMask.lean:22:2: original memcpy byte-mask route changed",
+    "error: KProgFormal/ClightRefinement/Arm64MemcpyStoreMask.lean:46:99: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/Arm64MemcpyStoreMask.lean:73:2: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/Arm64MemcpyReadOffset.lean:284:2: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemcpyReadOffset.lean:312:14: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/Arm64MemcpyReadOffset.lean:318:2: unsolved goals",
+    "error: KProgFormal/ClightRefinement/Arm64MemcpyReadOffset.lean:346:14: Tactic `rfl` failed: The left-hand side"
+  ],
   "exit": null,
   "log": "/workspaces/kprog-raw/formal220/make-check.log"
 }
