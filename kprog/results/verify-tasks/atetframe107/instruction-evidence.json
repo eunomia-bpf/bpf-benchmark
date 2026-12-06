@@ -1,0 +1,87 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "retained_B_commit": "de40d0527323eb721fa94d408d7bf6a749027572",
+  "native_proof": "/workspaces/kprog-raw/atetframe100/half/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+  "native_instructions": [
+    "      1c: aa0003f3     \tmov\tx19, x0",
+    "      20: b9001fff     \tstr\twzr, [sp, #0x1c]",
+    "     438: aa1303e0     \tmov\tx0, x19",
+    "     43c: 52800062     \tmov\tw2, #0x3                // =3",
+    "     43c: 52800062     \tmov\tw2, #0x3                // =3",
+    "     440: f9400021     \tldr\tx1, [x1]",
+    "     440: f9400021     \tldr\tx1, [x1]",
+    "\t\t0000000000000440:  R_AARCH64_LD64_GOT_LO12_NC\tkprobe_calls",
+    "     444: 94000000     \tbl\t0x444 <generic_kprobe_filter_arg+0x444>",
+    "\t\t0000000000000444:  R_AARCH64_CALL26\tbpf_tail_call",
+    "     488: aa0003f3     \tmov\tx19, x0",
+    "     48c: 350000e2     \tcbnz\tw2, 0x4a8 <filter_file_buf+0x2c>",
+    "     a20: aa0003f3     \tmov\tx19, x0",
+    "     a24: 39400c22     \tldrb\tw2, [x1, #0x3]",
+    "     c08: aa0003f3     \tmov\tx19, x0",
+    "     c0c: 8b22c029     \tadd\tx9, x1, w2, sxtw",
+    "    1310: aa0003f3     \tmov\tx19, x0",
+    "    1314: 90000000     \tadrp\tx0, 0x1000 <filter_64ty_selector_val+0x29c>",
+    "    1724: aa0003f3     \tmov\tx19, x0",
+    "    1728: 90000000     \tadrp\tx0, 0x1000 <filter_64ty_selector_val+0x29c>",
+    "    1b0c: aa0003f3     \tmov\tx19, x0",
+    "    1b10: 91004017     \tadd\tx23, x0, #0x10",
+    "    22f8: aa0003f3     \tmov\tx19, x0",
+    "    22fc: 90000000     \tadrp\tx0, 0x2000 <filter_16ty_selector_val+0x2b4>",
+    "    2934: aa0003f3     \tmov\tx19, x0",
+    "    2938: 90000000     \tadrp\tx0, 0x2000 <filter_16ty_selector_val+0x2b4>",
+    "    2f70: aa0003f3     \tmov\tx19, x0",
+    "    2f74: 90000000     \tadrp\tx0, 0x2000 <filter_16ty_selector_val+0x2b4>",
+    "    3038: aa0003f3     \tmov\tx19, x0",
+    "    303c: 910033e0     \tadd\tx0, sp, #0xc"
+  ],
+  "refusal": {
+    "B": 221951,
+    "native_P": "0x444",
+    "processed": 1441,
+    "checker_stack": 512
+  },
+  "operands": [
+    {
+      "B": 221948,
+      "register": "R1",
+      "type": "ctx",
+      "source": "native x0 copied from x19 at P0x438; arena offset branch requires scalar simulated stack offset"
+    },
+    {
+      "B": 221949,
+      "register": "R2",
+      "type": "map_value",
+      "source": "translated native stack arena base, offset 480"
+    }
+  ],
+  "tag_stores": [
+    {
+      "B": 726,
+      "offset": -204,
+      "value": 1
+    },
+    {
+      "B": 730,
+      "offset": -208,
+      "value": 6
+    },
+    {
+      "B": 220162,
+      "offset": -208,
+      "value": 6
+    }
+  ],
+  "tag_reload": {
+    "B": 222298,
+    "offset": -204,
+    "range": "u32 unknown",
+    "then_mask": 255,
+    "branch_equal": 4
+  },
+  "cause": "The native helper call has no pointer addition. Its simulator context-pointer tag was stored as constant 1 in one half of a spill word. The adjacent half write removes its retained scalar facts in the stock checker. The tag==4 path then reaches arena-base plus ctx. This is a lowering precision loss, not a native addition of two pointers.",
+  "original_cells": {
+    "context_pointer_tag": 464,
+    "map_pointer_tag": 470,
+    "remaining_frame_cell": 622
+  }
+}
