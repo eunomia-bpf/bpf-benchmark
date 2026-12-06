@@ -1,0 +1,21 @@
+{
+  "value_cases": 76592,
+  "interval_cases": 10004,
+  "instruction_opcodes": [
+    "0xbf",
+    "0x67",
+    "0x77",
+    "0x77",
+    "0x67",
+    "0x95"
+  ],
+  "measured_interval": [
+    132,
+    1000
+  ],
+  "shift_pair_interval": [
+    132,
+    1000
+  ],
+  "proof": "For any unsigned 32-bit x, (x >> 2) << 2 equals x & 0xfffffffc, with no shift overflow. All existing ALU flag and register-width writes use this exact result."
+}
