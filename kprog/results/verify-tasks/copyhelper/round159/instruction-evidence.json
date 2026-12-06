@@ -1,0 +1,471 @@
+{
+  "source_commit": "18be9cc8cabc75d331c0df8ed4b38f0cde0ede8b",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "verdict": "refused",
+  "processed": 9963730,
+  "frame_bytes": 496,
+  "first_refusal_B": 17255,
+  "first_refusal_P": "0x1252",
+  "BTF_record": {
+    "B": 17252,
+    "file": "/var/tmp/kprog-tmp/copyhelper158/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-7adfd405d54d479214e642e0f5a0cfe94d1c3d1c93f658e3a87c9d8d63103ab7-hjii3nds/generated/trusted_x86.bpf.c",
+    "line": 3891,
+    "source": "\t\t\t__u64 __x86_byte_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_R15), __x86_byte_offset), X86_WIDTH_8);",
+    "rendered_line": 3891,
+    "candidate_lines": [
+      3891
+    ],
+    "P": "0x1252"
+  },
+  "log": "/workspaces/kprog-raw/copyhelper158/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "B_sha256": "0eb2322d4a4926e7d12e3b13275ad512558ea6f072058f6070f84e7168fc8d4d",
+  "native_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+  "map_value_size": 4352,
+  "observed_base_offset": 4086,
+  "observed_index": 266,
+  "observed_effective_offset": 4352,
+  "native_relation": "cursor - buffer_base == remaining in [0,4096]",
+  "native_transition": "consume = min(name_u32,remaining) + (name_u32 < remaining); subtract consume from cursor and remaining",
+  "native_copy_length": "0 when unchanged; otherwise (4096-remaining)&4095",
+  "at_observed_base": {
+    "possible_lengths": [
+      0,
+      10
+    ],
+    "last_possible_read_offset": 4095,
+    "final_byte_tail_reachable": false
+  },
+  "classification": "The measured read state is incompatible with the native cursor/length relation. This is local instruction evidence, not a verdict for all behavior of P.",
+  "native_sites": [
+    {
+      "pc": "0xb61",
+      "op": "lea",
+      "args": [
+        "r15",
+        "[r13+0x1000]"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xbc9",
+      "op": "mov",
+      "args": [
+        "r15",
+        "r13"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xbcc",
+      "op": "add",
+      "args": [
+        "r15",
+        "0xff6"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xbee",
+      "op": "mov",
+      "args": [
+        "eax",
+        "0xff6"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xbf5",
+      "op": "mov",
+      "args": [
+        "eax",
+        "0x1000"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xc2c",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x60]",
+        "r15"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xc35",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rsp+0x68]",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf3f",
+      "op": "sub",
+      "args": [
+        "ecx",
+        "r13d"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf47",
+      "op": "cmovb",
+      "args": [
+        "ecx",
+        "edi"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf4a",
+      "op": "setb",
+      "args": [
+        "dil"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf50",
+      "op": "mov",
+      "args": [
+        "eax",
+        "ebp"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf58",
+      "op": "add",
+      "args": [
+        "esi",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf5d",
+      "op": "sub",
+      "args": [
+        "edi",
+        "esi"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf5f",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rsp+0x68]",
+        "edi"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf63",
+      "op": "sub",
+      "args": [
+        "r15",
+        "rsi"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf6c",
+      "op": "cmp",
+      "args": [
+        "r15",
+        "0xfff"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b46",
+      "op": "sub",
+      "args": [
+        "r8",
+        "rdi"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b49",
+      "op": "mov",
+      "args": [
+        "ebp",
+        "DWORD PTR [rbx+0x38]"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b56",
+      "op": "sub",
+      "args": [
+        "esi",
+        "ebp"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b58",
+      "op": "cmovb",
+      "args": [
+        "esi",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b5b",
+      "op": "setb",
+      "args": [
+        "al"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b60",
+      "op": "mov",
+      "args": [
+        "ecx",
+        "r15d"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b66",
+      "op": "add",
+      "args": [
+        "r9d",
+        "ecx"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b6b",
+      "op": "sub",
+      "args": [
+        "eax",
+        "r9d"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b6e",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rbx+0x38]",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b76",
+      "op": "sub",
+      "args": [
+        "r8",
+        "r9"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b7f",
+      "op": "cmp",
+      "args": [
+        "r8",
+        "0xfff"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x10c4",
+      "op": "mov",
+      "args": [
+        "eax",
+        "DWORD PTR [rsp+0x68]"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x10d1",
+      "op": "mov",
+      "args": [
+        "esi",
+        "0x1000"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x10d6",
+      "op": "sub",
+      "args": [
+        "esi",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x10f9",
+      "op": "xor",
+      "args": [
+        "eax",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x110f",
+      "op": "and",
+      "args": [
+        "r12d",
+        "0xfff"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x1250",
+      "op": "mov",
+      "args": [
+        "eax",
+        "ecx"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x1252",
+      "op": "movzx",
+      "args": [
+        "ecx",
+        "BYTE PTR [r15+rax*1]"
+      ],
+      "symbol": null
+    }
+  ],
+  "coupled_field_writes": [
+    {
+      "pc": "0xc2c",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x60]",
+        "r15"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xc35",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rsp+0x68]",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xf5f",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rsp+0x68]",
+        "edi"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xfce",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x60]",
+        "r12"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0xfe5",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x60]",
+        "r12"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x1000",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x60]",
+        "r12"
+      ],
+      "symbol": null
+    },
+    {
+      "pc": "0x103f",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x60]",
+        "r12"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4b6e",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rbx+0x38]",
+        "eax"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4be8",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rbx+0x30]",
+        "r12"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4c31",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rbx+0x30]",
+        "r12"
+      ],
+      "symbol": null
+    },
+    {
+      "function": "native_link_sub_4957",
+      "pc": "0x4c7c",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rbx+0x30]",
+        "r12"
+      ],
+      "symbol": null
+    }
+  ],
+  "checks": {
+    "native_sites": 34,
+    "transition_cases": 8402947,
+    "copy_offsets": 4097,
+    "byte_tail_offsets": 2048
+  },
+  "scope": "Finite arithmetic checks cover all reachable remaining values, every smaller name, and the saturated comparison class. Induction uses the source/native initialization and field updates; this is not a whole-program proof."
+}
