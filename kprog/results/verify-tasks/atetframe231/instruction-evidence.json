@@ -1,0 +1,71 @@
+{
+  "request": "post-JJoagQ",
+  "retained_source_commit": "8719b4360e396b30de7b03a5e663ae5218bd6565",
+  "retained_verdict": "refused",
+  "first_refusal_instruction": 42850,
+  "processed": 14637,
+  "candidate_commit": "fc544ce3c9339fdd8dfb99e28fe6af62183748fd",
+  "observations": [
+    {
+      "B": 32808,
+      "fact": "X19 pointer representative is stored at fp-104 with filter_map value provenance"
+    },
+    {
+      "B": 32821,
+      "fact": "packed metadata word at fp-144 is 26214 (0x6666)"
+    },
+    {
+      "B": 37099,
+      "fact": "map-backed scalar spill offset 48 is written with 11"
+    },
+    {
+      "B": 43621,
+      "fact": "reload of map-backed scalar spill offset 48 is scalar with no retained value interval"
+    },
+    {
+      "B": 43652,
+      "fact": "first paired metadata read observes fp-144 = 26214"
+    },
+    {
+      "B": 43654,
+      "fact": "other selected metadata word observes fp-176 = 11"
+    },
+    {
+      "B": 43684,
+      "fact": "second restored word index is 19"
+    },
+    {
+      "B": 43690,
+      "fact": "second restored tag is 0 after the selected word is shifted by 12"
+    },
+    {
+      "B": 43721,
+      "fact": "X19 representative at fp-192 becomes scalar"
+    },
+    {
+      "B": 42850,
+      "fact": "the later X19+4 load receives a scalar"
+    }
+  ],
+  "change": "Track the tied input dependency of the exact unsigned shift-by-63/add-minus-one mask in physical spill provenance. Arithmetic and runtime conditions are unchanged.",
+  "tests": {
+    "frame_index_register_alias_and_restore": 20,
+    "spill_tag_half_storage_writeback_and_selector": 15,
+    "total": 35
+  },
+  "raw_evidence": [
+    "/workspaces/kprog-raw/atetframe231/btf-lines.json",
+    "/workspaces/kprog-raw/atetframe231/x19-log-slices.json",
+    "/workspaces/kprog-raw/atetframe231/save-path.log",
+    "/workspaces/kprog-raw/atetframe231/restore-path.log",
+    "/workspaces/kprog-raw/atetframe231/executed-source.json",
+    "/workspaces/kprog-raw/atetframe231/selector-storage-slices.json"
+  ],
+  "jobs": {
+    "generation_pid": 662605,
+    "driver_pid": 667052,
+    "expected_generation_finish_utc": "2026-12-06T23:51:00Z",
+    "state": "/workspaces/kprog-raw/atetframe231/pipeline-state.json",
+    "result_archive": "/workspaces/kprog-raw/atetframe231/atetframe231-001-result.tar.gz"
+  }
+}
