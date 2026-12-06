@@ -1,0 +1,24 @@
+
+/workspaces/kprog-raw/agenerr87/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+000000000002e248 <LBB_END0_5996>:
+; LBB_END0_5996():
+   23625:	r2 = 0x10
+   23626:	*(u64 *)(r10 - 0xd0) = r2
+   23627:	w2 = 0x0
+   23628:	*(u32 *)(r10 - 0x98) = r2
+   23629:	w6 = 0x1
+   23630:	r2 = 0x0
+   23631:	*(u64 *)(r10 - 0xe0) = r2
+   23632:	*(u64 *)(r10 - 0xf8) = r2
+   23633:	if r1 s> -0x1 goto +0x29 <LBB_END0_6012>
+
+000000000002e290 <LBB_END0_5997>:
+; LBB0_5998():
+   23634:	r1 = 0x0
+; /var/tmp/kprog-tmp/agenerr87/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-621b21ea116042e11cc0cb7143134681db9a3de4cafa632cd771f1b42add68d3-ff467jyo/generated/trusted_arm64.bpf.c:53580
+   23635:	*(u64 *)(r10 - 0xf8) = r1
+   23636:	r1 = *(u32 *)(r10 - 0xe8)
+   23637:	w1 &= 0xff

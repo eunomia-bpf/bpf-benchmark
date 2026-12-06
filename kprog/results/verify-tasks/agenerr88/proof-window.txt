@@ -1,0 +1,22 @@
+
+/workspaces/kprog-raw/agenerr87/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.proof.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000043c8 <trace_ret_vfs_writev_tail+0x43c8>:
+    43c8:	54ffff21 	b.ne	43ac <trace_ret_vfs_writev_tail+0x43ac>  // b.any
+    43cc:	2a1103ed 	mov	w13, w17
+    43d0:	1400000f 	b	440c <trace_ret_vfs_writev_tail+0x440c>
+    43d4:	aa1f03f8 	mov	x24, xzr
+    43d8:	91004128 	add	x8, x9, #0x10
+    43dc:	b6f80068 	tbz	x8, #63, 43e8 <trace_ret_vfs_writev_tail+0x43e8>
+    43e0:	f9400109 	ldr	x9, [x8]
+    43e4:	14000002 	b	43ec <trace_ret_vfs_writev_tail+0x43ec>
+    43e8:	aa1f03e9 	mov	x9, xzr
+    43ec:	9100412a 	add	x10, x9, #0x10
+    43f0:	aa0a03e8 	mov	x8, x10
+    43f4:	b6f80068 	tbz	x8, #63, 4400 <trace_ret_vfs_writev_tail+0x4400>
+    43f8:	f940010b 	ldr	x11, [x8]
+    43fc:	1400000b 	b	4428 <trace_ret_vfs_writev_tail+0x4428>
+    4400:	aa1f03eb 	mov	x11, xzr
