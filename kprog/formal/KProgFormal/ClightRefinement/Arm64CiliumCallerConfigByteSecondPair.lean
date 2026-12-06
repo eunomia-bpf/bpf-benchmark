@@ -66,9 +66,10 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
       copied.value = .Byte byte ∧
       CC.Star (CC.Step2 ge)
         (.State procedure Arm64CiliumCallerConfigByteSecondDataTag.rest
-          (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead k) (allocation m).1 le before) CC.E0
-        (.State procedure Arm64CiliumCallerConfigByteSecondWriterReady.post k (allocation m).1
-          (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv
+          (Arm64CiliumCallerConfigByteSecondDataTag.continuation
+            (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k))) (allocation m).1 le before) CC.E0
+        (.State procedure Arm64CiliumCallerConfigByteSecondWriterCall.post (Arm64CiliumCallerConfigByteSecondWriterCall.tail k) (allocation m).1
+          (Arm64CiliumCallerConfigByteSecondWriterCall.resultEnv
             (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8))) written.after) ∧
       Reference.AArch64.step s = ⟨Arm64CiliumCallerNativeConfigByte.after s 1 profile address,
         [.memory .read address [byte] true],none⟩ ∧
