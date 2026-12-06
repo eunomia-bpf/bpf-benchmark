@@ -1,0 +1,24 @@
+{
+  "request": "post-LSEu4v",
+  "source_pc": "0x2b8",
+  "payload_slot": 1256,
+  "payload_reaching_definition_block": 126,
+  "payload_input_slot": 1262,
+  "packed_tag_word": 2309,
+  "packed_tag_byte": 1,
+  "discriminator_on_measured_path": 6,
+  "stack_offset_discriminator": 4,
+  "cause": "Loading a masked byte from a mixed packed word lost the constant scalar discriminator; the checker then explored the stack-offset branch with a map-pointer payload.",
+  "change": "Mirror each scalar tag write in a private full-width spill and mask every mirror read to the original byte.",
+  "semantic_check": "Eight byte offsets and 856 full-width values retain masked byte values; original packed byte stores remain.",
+  "tag1_result": "At MIR bb.967 the checker records R4=6; bb.968 has zero visits on the recorded refused path.",
+  "tag13_result": "MIR bb.968 and bb.15057 have zero visits on the recorded refused path.",
+  "source_semantic_rejection_established": false,
+  "next_cause": {
+    "instruction": 121022,
+    "mir_block": 23850,
+    "native_pc": "0xcbd",
+    "operation": "scalar plus map pointer",
+    "reason": "scalar minimum is unbounded"
+  }
+}

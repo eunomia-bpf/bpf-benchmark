@@ -1,0 +1,275 @@
+{
+  "request": "post-LSEu4v",
+  "instruction": 94915,
+  "mapping": [
+    {
+      "block": 15057,
+      "start_instruction": 94912,
+      "size_instructions": 5
+    }
+  ],
+  "instruction_fields": {
+    "94907": [
+      121,
+      161,
+      -448,
+      0
+    ],
+    "94908": [
+      119,
+      1,
+      0,
+      24
+    ],
+    "94909": [
+      84,
+      1,
+      0,
+      255
+    ],
+    "94910": [
+      84,
+      1,
+      0,
+      255
+    ],
+    "94911": [
+      86,
+      1,
+      5,
+      4
+    ],
+    "94912": [
+      24,
+      1,
+      0,
+      2848
+    ],
+    "94913": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "94914": [
+      7,
+      1,
+      0,
+      264
+    ],
+    "94915": [
+      15,
+      33,
+      0,
+      0
+    ]
+  },
+  "mir_blocks": {
+    "15054": [
+      "  bb.15054 (%ir-block.26205):",
+      "    successors: %bb.15055(0x80000000)",
+      "    liveins: $r2, $r8, $w7",
+      "",
+      "    $w1 = COPY $w2, implicit killed $r2, implicit-def $r1",
+      ""
+    ],
+    "15055": [
+      "  bb.15055 (%ir-block.26205):",
+      "    successors: %bb.15060(0x30000000), %bb.15056(0x50000000)",
+      "    liveins: $r1, $r8, $w7",
+      "",
+      "    $r2 = LDD %stack.1258, 0, debug-location !52168",
+      "    $r2 = XOR_ri killed $r2, -1, debug-location !52168",
+      "    STD killed $r2, %stack.1258, 0, debug-location !53471",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !52194, implicit killed $r1, implicit-def $r1, debug-location !53471",
+      "    $r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !53475",
+      "    STH32 $w1, $r2, 96, implicit killed $r1, debug-location !53475 :: (store (s16) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 12)`, align 8, !tbaa !51932)",
+      "    $r1 = LD_imm64 -4222124650659841",
+      "    DBG_LABEL !1314, debug-location !53474",
+      "    $r3 = LDD %stack.993, 0, debug-location !53475 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r3 = AND_rr killed $r3, killed $r1, debug-location !53475",
+      "    STD killed $r3, %stack.993, 0, debug-location !53475 :: (volatile store (s64) into %ir.995, !tbaa !51910)",
+      "    STD_imm 0, %stack.1005, 0, debug-location !53475 :: (volatile store (s64) into %ir.1007, !tbaa !51860)",
+      "    DBG_LABEL !1317, debug-location !53478",
+      "    DBG_LABEL !1316, debug-location !53477",
+      "    DBG_LABEL !1315, debug-location !53476",
+      "    $r2 = ADD_ri killed $r2, 264, debug-location !53479",
+      "    $r1 = MOV_ri -168",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !51952, debug-location !53479",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !53479",
+      "    $r1 = LD_imm64 @mnt_ns_filter_version, debug-location !53479",
+      "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !53479",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !53479",
+      "    $r6 = MOV_ri -1",
+      "    $r5 = MOV_ri 0",
+      "    DBG_LABEL !1319, debug-location !53481",
+      "    DBG_LABEL !1318, debug-location !53480",
+      "    $r1 = LD_imm64 @kprog_unspecified_input, debug-location !53479",
+      "    $r2 = LDD $r1, 0, debug-location !53479 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !51910)",
+      "    $r3 = LDD $r1, 0, debug-location !53479 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !51910)",
+      "    STD killed $r3, %stack.1272, 0, debug-location !53479",
+      "    $r3 = LDD killed $r1, 0, debug-location !53479 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !51910)",
+      "    DBG_LABEL !1320, debug-location !53483",
+      "    $r1 = MOV_ri 0",
+      "    STD killed $r1, %stack.1261, 0, debug-location !53484",
+      "    JEQ_ri $r0, 0, %bb.15060, debug-location !53484",
+      "    JMP %bb.15056, debug-location !53484",
+      ""
+    ],
+    "15056": [
+      "  bb.15056 (%ir-block.26221):",
+      "    successors: %bb.15057(0x40000000), %bb.15058(0x40000000)",
+      "    liveins: $r0, $r6, $r8, $w7",
+      "",
+      "    DBG_LABEL !1326, debug-location !53485",
+      "    $r2 = LDD %stack.1262, 0, debug-location !53378",
+      "    $r2 = ADD_ri killed $r2, 52, debug-location !53378",
+      "    DBG_LABEL !1328, debug-location !53487",
+      "    DBG_LABEL !1327, debug-location !53486",
+      "    $r1 = LDD %stack.2309, 0",
+      "    $r1 = SRL_ri $r1, 24",
+      "    $w1 = AND_ri_32 $w1, 255",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !53488",
+      "    JNE_ri_32 killed $w1, 4, %bb.15058, debug-location !53488",
+      "    JMP %bb.15057, debug-location !53488",
+      ""
+    ],
+    "15057": [
+      "  bb.15057 (%ir-block.26226):",
+      "    successors: %bb.15058(0x80000000)",
+      "    liveins: $r0, $r2, $r6, $r8, $w7",
+      "",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !53488",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !53488",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !51952, debug-location !53488",
+      "    $r2 = COPY killed $r1",
+      ""
+    ],
+    "15058": [
+      "  bb.15058 (%ir-block.26228):",
+      "    successors: %bb.15060(0x30000000), %bb.15059(0x50000000)",
+      "    liveins: $r0, $r2, $r6, $r8, $w7",
+      "",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !53488",
+      "    $r1 = COPY killed $r0, debug-location !53488",
+      "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !53488",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !53488",
+      "    $r5 = MOV_ri 0",
+      "    DBG_LABEL !1329, debug-location !53489",
+      "    $r1 = LD_imm64 @kprog_unspecified_input, debug-location !53488",
+      "    $r2 = LDD $r1, 0, debug-location !53488 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !51910)",
+      "    $r3 = LDD $r1, 0, debug-location !53488 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !51910)",
+      "    STD killed $r3, %stack.1272, 0, debug-location !53488",
+      "    $r3 = LDD killed $r1, 0, debug-location !53488 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !51910)",
+      "    DBG_LABEL !1330, debug-location !53491",
+      "    $r1 = MOV_ri 0",
+      "    STD killed $r1, %stack.1261, 0, debug-location !53492",
+      "    JEQ_ri $r0, 0, %bb.15060, debug-location !53492",
+      "    JMP %bb.15059, debug-location !53492",
+      ""
+    ],
+    "15059": [
+      "  bb.15059 (%ir-block.26235):",
+      "    successors: %bb.15060(0x80000000)",
+      "    liveins: $r0, $r2, $r3, $r8, $w7",
+      "",
+      "    DBG_LABEL !1336, debug-location !53493",
+      "    INLINEASM &\"$0 = *(u64 *)($1 + 0)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r5, 131081 /* reguse:GPR */, $r0, !52289, debug-location !53494",
+      "    DBG_LABEL !1337, debug-location !53499",
+      "    $r1 = COPY $r0, debug-location !53503",
+      "    $r1 = ADD_ri killed $r1, 8, debug-location !53503",
+      "    INLINEASM &\"$0 = *(u64 *)($1 + 0)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r6, 131081 /* reguse:GPR */, killed $r1, !52289, debug-location !53506",
+      "    DBG_LABEL !1338, debug-location !53508",
+      "    $r6 = XOR_ri killed $r6, -1, debug-location !53509",
+      "    STD killed $r0, %stack.1261, 0",
+      ""
+    ]
+  },
+  "source_locations": {
+    "1314": "!DILabel(scope: !364, name: \"x86_l_72d\", file: !276, line: 1846)",
+    "1315": "!DILabel(scope: !364, name: \"x86_l_732\", file: !276, line: 1849)",
+    "1316": "!DILabel(scope: !364, name: \"x86_l_739\", file: !276, line: 1854)",
+    "1317": "!DILabel(scope: !364, name: \"x86_l_73e\", file: !276, line: 1857)",
+    "1318": "!DILabel(scope: !364, name: \"x86_l_743\", file: !276, line: 1860)",
+    "1319": "!DILabel(scope: !364, name: \"x86_l_74a\", file: !276, line: 1863)",
+    "1320": "!DILabel(scope: !364, name: \"x86_l_74d\", file: !276, line: 1866)",
+    "1326": "!DILabel(scope: !364, name: \"x86_l_74f\", file: !276, line: 1869)",
+    "1327": "!DILabel(scope: !364, name: \"x86_l_754\", file: !276, line: 1872)",
+    "1328": "!DILabel(scope: !364, name: \"x86_l_757\", file: !276, line: 1875)",
+    "1329": "!DILabel(scope: !364, name: \"x86_l_75c\", file: !276, line: 1878)",
+    "1330": "!DILabel(scope: !364, name: \"x86_l_75f\", file: !276, line: 1881)",
+    "1336": "!DILabel(scope: !364, name: \"x86_l_761\", file: !276, line: 1884)",
+    "1337": "!DILabel(scope: !364, name: \"x86_l_764\", file: !276, line: 1889)",
+    "1338": "!DILabel(scope: !364, name: \"x86_l_768\", file: !276, line: 1894)",
+    "52168": "!DILocation(line: 0, scope: !364)",
+    "53378": "!DILocation(line: 1871, column: 2, scope: !364)",
+    "53471": "!DILocation(line: 1844, column: 3, scope: !364)",
+    "53474": "!DILocation(line: 1846, column: 1, scope: !364)",
+    "53475": "!DILocation(line: 1848, column: 2, scope: !364)",
+    "53476": "!DILocation(line: 1849, column: 1, scope: !364)",
+    "53477": "!DILocation(line: 1854, column: 1, scope: !364)",
+    "53478": "!DILocation(line: 1857, column: 1, scope: !364)",
+    "53479": "!DILocation(line: 1859, column: 2, scope: !364)",
+    "53480": "!DILocation(line: 1860, column: 1, scope: !364)",
+    "53481": "!DILocation(line: 1863, column: 1, scope: !364)",
+    "53483": "!DILocation(line: 1866, column: 1, scope: !364)",
+    "53484": "!DILocation(line: 1868, column: 246, scope: !364)",
+    "53485": "!DILocation(line: 1869, column: 1, scope: !364)",
+    "53486": "!DILocation(line: 1872, column: 1, scope: !364)",
+    "53487": "!DILocation(line: 1875, column: 1, scope: !364)",
+    "53488": "!DILocation(line: 1877, column: 2, scope: !364)",
+    "53489": "!DILocation(line: 1878, column: 1, scope: !364)",
+    "53491": "!DILocation(line: 1881, column: 1, scope: !364)",
+    "53492": "!DILocation(line: 1883, column: 246, scope: !364)",
+    "53493": "!DILocation(line: 1884, column: 1, scope: !364)",
+    "53494": "!DILocation(line: 59, column: 9, scope: !52202, inlinedAt: !53495)",
+    "53499": "!DILocation(line: 1889, column: 1, scope: !364)",
+    "53503": "!DILocation(line: 82, column: 66, scope: !52210, inlinedAt: !53504)",
+    "53506": "!DILocation(line: 59, column: 9, scope: !52202, inlinedAt: !53507)",
+    "53508": "!DILocation(line: 1894, column: 1, scope: !364)",
+    "53509": "!DILocation(line: 269, column: 812, scope: !52100, inlinedAt: !53510)"
+  },
+  "nearby_native_labels": [
+    "0x72d",
+    "0x732",
+    "0x739",
+    "0x73e",
+    "0x743",
+    "0x74a",
+    "0x74d",
+    "0x74f",
+    "0x754",
+    "0x757",
+    "0x75c",
+    "0x75f",
+    "0x761",
+    "0x764",
+    "0x768"
+  ],
+  "dwarf_lines": [
+    {
+      "address": 759280,
+      "line": 1877,
+      "column": 2,
+      "file": 2
+    }
+  ],
+  "source_label_mapping": [
+    {
+      "source_line": 1877,
+      "native_pc": "0x757",
+      "label_source_line": 1875,
+      "metadata": 1328
+    }
+  ],
+  "log_excerpts": [
+    "94907: (79) r1 = *(u64 *)(r10 -448)   ; R1=scalar() R10=fp0 fp-448=m000m0mm",
+    "94908: (77) r1 >>= 24                 ; R1=scalar(smin=0,smax=umax=0xffffffffff,var_off=(0x0; 0xffffffffff))",
+    "94909: (54) w1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "94910: (54) w1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "94911: (56) if w1 != 0x4 goto pc+5    ; R1=4",
+    "94912: (18) r1 = 0xffff88a207552c50   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=2848)",
+    "94914: (07) r1 += 264                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=3112)",
+    "94915: (0f) r1 += r2"
+  ]
+}

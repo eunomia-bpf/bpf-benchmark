@@ -1,0 +1,86 @@
+{
+  "ranges": {
+    "14": [
+      401,
+      441
+    ],
+    "126": [
+      930,
+      937
+    ],
+    "967": [
+      951,
+      956
+    ],
+    "968": [
+      956,
+      961
+    ],
+    "969": [
+      961,
+      963
+    ]
+  },
+  "excerpts": {
+    "14": [
+      "401: (7a) *(u64 *)(r10 -88) = 0       ; R10=fp0 fp-88=0",
+      "402: (79) r5 = *(u64 *)(r10 -256)     ; R5=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-256=map_value(map=event_data_map,ks=4,vs=32536)",
+      "403: (7b) *(u64 *)(r10 -88) = r5      ; R5=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-88=map_value(map=event_data_map,ks=4,vs=32536)",
+      "404: (79) r2 = *(u64 *)(r10 -24)      ; R2=6 R10=fp0 fp-24=6",
+      "405: (57) r2 &= -251658241            ; R2=6",
+      "406: (47) r2 |= 100663296             ; R2=0x6000006",
+      "407: (7b) *(u64 *)(r10 -24) = r2      ; R2=0x6000006 R10=fp0 fp-24=0x6000006",
+      "408: (79) r2 = *(u64 *)(r10 -24)      ; R2=0x6000006 R10=fp0 fp-24=0x6000006",
+      "409: (57) r2 &= -61441                ; R2=0x6000006",
+      "410: (7b) *(u64 *)(r10 -24) = r2      ; R2=0x6000006 R10=fp0 fp-24=0x6000006",
+      "411: (7a) *(u64 *)(r10 -72) = 0       ; R10=fp0 fp-72=0",
+      "412: (7b) *(u64 *)(r10 -72) = r5      ; R5=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-72=map_value(map=event_data_map,ks=4,vs=32536)",
+      "413: (79) r2 = *(u64 *)(r10 -24)      ; R2=0x6000006 R10=fp0 fp-24=0x6000006",
+      "414: (57) r2 &= -61441                ; R2=0x6000006",
+      "415: (47) r2 |= 24576                 ; R2=0x6006006",
+      "416: (7b) *(u64 *)(r10 -24) = r2      ; R2=0x6006006 R10=fp0 fp-24=0x6006006",
+      "417: (18) r2 = 0xfffffff0ffffffff     ; R2=0xfffffff0ffffffff",
+      "419: (79) r3 = *(u64 *)(r10 -24)      ; R3=0x6006006 R10=fp0 fp-24=0x6006006",
+      "420: (5f) r3 &= r2                    ; R2=0xfffffff0ffffffff R3=0x6006006",
+      "421: (7b) *(u64 *)(r10 -24) = r3      ; R3=0x6006006 R10=fp0 fp-24=0x6006006",
+      "422: (7a) *(u64 *)(r10 -96) = 0       ; R10=fp0 fp-96=0",
+      "423: (7b) *(u64 *)(r10 -96) = r4      ; R4=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-96=map_value(map=config_map,ks=4,vs=272)",
+      "424: (79) r3 = *(u64 *)(r10 -24)      ; R3=0x6006006 R10=fp0 fp-24=0x6006006",
+      "425: (5f) r3 &= r2                    ; R2=0xfffffff0ffffffff R3=0x6006006",
+      "426: (18) r2 = 0x600000000            ; R2=0x600000000",
+      "428: (4f) r3 |= r2                    ; R2=0x600000000 R3=0x606006006",
+      "429: (7b) *(u64 *)(r10 -24) = r3      ; R3=0x606006006 R10=fp0 fp-24=0x606006006",
+      "430: (b4) w2 = 6                      ; R2=6",
+      "431: (18) r0 = 0xffff88a207552130     ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=3112)",
+      "433: (63) *(u32 *)(r0 +1320) = r2     ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=3112) R2=6",
+      "434: (73) *(u8 *)(r10 -445) = r2      ; R2=6 R10=fp0 fp-448=mmm0m0mm",
+      "435: (63) *(u32 *)(r0 +0) = r2        ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=3112) R2=6",
+      "436: (7b) *(u64 *)(r10 -456) = r2     ; R2=6 R10=fp0 fp-456=6",
+      "437: (73) *(u8 *)(r10 -447) = r2      ; R2=6 R10=fp0 fp-448=mmm0m0mm",
+      "438: (7b) *(u64 *)(r10 -272) = r5     ; R5=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-272=map_value(map=event_data_map,ks=4,vs=32536)",
+      "439: (b4) w6 = 6                      ; R6=6",
+      "440: (15) if r9 == 0x0 goto pc+1368   ; R9=map_value(map=task_info_map,ks=4,vs=200)"
+    ],
+    "126": [
+      "930: (79) r2 = *(u64 *)(r10 -272)     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-272=map_value(map=event_data_map,ks=4,vs=32536)",
+      "931: (7b) *(u64 *)(r10 -240) = r2     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+      "932: (54) w1 &= 1                     ; R1=0",
+      "933: (63) *(u32 *)(r10 -296) = r6     ; R6=6 R10=fp0 fp-296=????6",
+      "934: (79) r2 = *(u64 *)(r10 -256)     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-256=map_value(map=event_data_map,ks=4,vs=32536)",
+      "935: (7b) *(u64 *)(r10 -256) = r2     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-256=map_value(map=event_data_map,ks=4,vs=32536)",
+      "936: (16) if w1 == 0x0 goto pc+221    ; R1=0"
+    ],
+    "967": [
+      "951: (79) r4 = *(u64 *)(r10 -456)     ; R4=6 R10=fp0 fp-456=6",
+      "952: (54) w4 &= 255                   ; R4=6",
+      "953: (54) w4 &= 255                   ; R4=6",
+      "954: (79) r2 = *(u64 *)(r10 -240)     ; R2=map_value(map=event_data_map,ks=4,vs=32536) R10=fp0 fp-240=map_value(map=event_data_map,ks=4,vs=32536)",
+      "955: (56) if w4 != 0x4 goto pc+5      ; R4=6"
+    ],
+    "968": [],
+    "969": [
+      "961: (07) r2 += 16                    ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=16)",
+      "962: (56) if w4 != 0x4 goto pc+611    ; R4=6"
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "payload": {
+    "definitions": [
+      {
+        "block": 126,
+        "definition": "    STD killed $r2, %stack.1256, 0, debug-location !52168",
+        "preceding": [
+          "  bb.126 (%ir-block.1831):",
+          "    successors: %bb.127(0x40000000), %bb.128(0x40000000)",
+          "    liveins: $r9, $w1, $w6",
+          "  ",
+          "    $r2 = LDD %stack.1262, 0, debug-location !52168"
+        ]
+      }
+    ],
+    "backward_blocks": 842,
+    "entry_without_definition": []
+  },
+  "tag": {
+    "definitions": [
+      {
+        "block": 75898,
+        "definition": "    STB32 $w3, %stack.2309, 1",
+        "preceding": [
+          "  bb.75898 (%ir-block.153699):",
+          "    successors: %bb.75899(0x80000000)",
+          "    liveins: $r2, $r9, $w1",
+          "  ",
+          "    $w3 = MOV_ri_32 0",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w3, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75896,
+        "definition": "    STB32 $w2, %stack.2309, 1",
+        "preceding": [
+          "  bb.75896 (%ir-block.153696):",
+          "    successors: %bb.75897(0x80000000)",
+          "    liveins: $r3, $r9, $w1",
+          "  ",
+          "    $w2 = COPY $w3, implicit killed $r3",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75895,
+        "definition": "    STB32 $w2, %stack.2309, 1",
+        "preceding": [
+          "  bb.75895 (%ir-block.153696):",
+          "    successors: %bb.75896(0x40000000), %bb.75897(0x40000000)",
+          "    liveins: $r3, $r9, $w1",
+          "  ",
+          "    $w2 = MOV_ri_32 0",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75837,
+        "definition": "    STB32 $w1, %stack.2309, 1",
+        "preceding": [
+          "  bb.75837 (%ir-block.153313):",
+          "    successors: %bb.75838(0x80000000)",
+          "    liveins: $r2, $r3, $r9, $w6",
+          "  ",
+          "    $w1 = MOV_ri_32 0",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w1, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75835,
+        "definition": "    STB32 $w1, %stack.2309, 1",
+        "preceding": [
+          "  bb.75835 (%ir-block.153310):",
+          "    successors: %bb.75836(0x80000000)",
+          "    liveins: $r1, $r3, $r9, $w6",
+          "  ",
+          "    $w1 = KILL $w1, implicit killed $r1",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w1, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75834,
+        "definition": "    STB32 $w2, %stack.2309, 1",
+        "preceding": [
+          "  bb.75834 (%ir-block.153310):",
+          "    successors: %bb.75835(0x40000000), %bb.75836(0x40000000)",
+          "    liveins: $r1, $r3, $r9, $w6",
+          "  ",
+          "    $w2 = MOV_ri_32 0",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75869,
+        "definition": "    STB32 $w1, %stack.2309, 1",
+        "preceding": [
+          "  bb.75869 (%ir-block.153577):",
+          "    successors: %bb.75870(0x80000000)",
+          "    liveins: $r2",
+          "  ",
+          "    $w1 = MOV_ri_32 0",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w1, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75867,
+        "definition": "    STB32 $w1, %stack.2309, 1",
+        "preceding": [
+          "  bb.75867 (%ir-block.153574):",
+          "    successors: %bb.75868(0x80000000)",
+          "    liveins: $r1",
+          "  ",
+          "    $w1 = KILL $w1, implicit killed $r1",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w1, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 75866,
+        "definition": "    STB32 $w2, %stack.2309, 1",
+        "preceding": [
+          "  bb.75866 (%ir-block.153574):",
+          "    successors: %bb.75867(0x40000000), %bb.75868(0x40000000)",
+          "    liveins: $r1",
+          "  ",
+          "    $w2 = MOV_ri_32 0",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 0"
+        ]
+      },
+      {
+        "block": 14,
+        "definition": "    STB32 $w2, %stack.2309, 1",
+        "preceding": [
+          "    DBG_LABEL !764, debug-location !52256",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 1320",
+          "    STB32 $w2, %stack.2309, 3",
+          "    $w2 = MOV_ri_32 6",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 0"
+        ]
+      }
+    ],
+    "backward_blocks": 1015,
+    "entry_without_definition": []
+  }
+}

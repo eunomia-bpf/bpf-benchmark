@@ -1,0 +1,547 @@
+[
+  {
+    "block": 14,
+    "definition": "    STD killed $r5, %stack.1262, 0",
+    "preceding": [
+      "    DBG_LABEL !764, debug-location !52256",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w2, killed $r0, 1320",
+      "    STB32 $w2, %stack.2309, 3",
+      "    $w2 = MOV_ri_32 6",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w2, killed $r0, 0",
+      "    STB32 $w2, %stack.2309, 1"
+    ]
+  },
+  {
+    "block": 11701,
+    "definition": "    STD killed $r1, %stack.1262, 0",
+    "preceding": [
+      "  bb.11701 (%ir-block.19202):",
+      "    successors: %bb.11704(0x30000000), %bb.11702(0x50000000)",
+      "    liveins: $r1, $r7, $r9",
+      "",
+      "    DBG_LABEL !1061, debug-location !52991"
+    ]
+  },
+  {
+    "block": 11746,
+    "definition": "    STD killed $r1, %stack.1262, 0",
+    "preceding": [
+      "  bb.11746 (%ir-block.19334):",
+      "    successors: %bb.11747(0x80000000)",
+      "    liveins: $r1, $r6, $r7, $w8, $w9",
+      "",
+      "    $r1 = AND_rr killed $r1, killed $r7, debug-location !53021",
+      "    DBG_LABEL !1086, debug-location !53023",
+      "    $r2 = LDD %stack.1262, 0, debug-location !53024",
+      "    $r1 = OR_rr killed $r1, killed $r2, debug-location !53024"
+    ]
+  },
+  {
+    "block": 13546,
+    "definition": "    STD killed $r1, %stack.1262, 0",
+    "preceding": [
+      "    liveins: $r0, $r5, $r6, $w8",
+      "",
+      "    DBG_LABEL !1230, debug-location !53314",
+      "    $r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !53315",
+      "    $r2 = ADD_ri killed $r2, 264, debug-location !53315",
+      "    $r1 = MOV_ri -240",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !52191, debug-location !53315",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 13548,
+    "definition": "    STD killed $r3, %stack.1262, 0, debug-location !53315",
+    "preceding": [
+      "  bb.13548 (%ir-block.22724):",
+      "    successors: %bb.13549(0x80000000)",
+      "    liveins: $r0, $r2, $r5, $r6, $w8",
+      "",
+      "    $r1 = LDD %stack.993, 0, debug-location !53315 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r3 = LDD %stack.999, 0, debug-location !53315 :: (volatile dereferenceable load (s64) from %ir.1001, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 13553,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "  bb.13553 (%ir-block.22735):",
+      "    successors: %bb.13695(0x80000000)",
+      "    liveins: $r0, $r2, $r5, $r6, $w8",
+      "",
+      "    $w1 = MOV_ri_32 0",
+      "    $r3 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r3, 200",
+      "    STB32 $w1, %stack.2309, 3"
+    ]
+  },
+  {
+    "block": 13554,
+    "definition": "    STD killed $r1, %stack.1262, 0",
+    "preceding": [
+      "    liveins: $r7, $w0, $w6",
+      "",
+      "    DBG_LABEL !1232, debug-location !53318",
+      "    $r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !53319",
+      "    $r2 = ADD_ri killed $r2, 264, debug-location !53319",
+      "    $r1 = MOV_ri -240",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !52191, debug-location !53319",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 13556,
+    "definition": "    STD killed $r3, %stack.1262, 0, debug-location !53319",
+    "preceding": [
+      "  bb.13556 (%ir-block.22744):",
+      "    successors: %bb.13557(0x80000000)",
+      "    liveins: $r2, $r7, $w0, $w6",
+      "",
+      "    $r1 = LDD %stack.993, 0, debug-location !53319 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r3 = LDD %stack.999, 0, debug-location !53319 :: (volatile dereferenceable load (s64) from %ir.1001, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 13561,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "  bb.13561 (%ir-block.22755):",
+      "    successors: %bb.13562(0x80000000)",
+      "    liveins: $r2, $r7, $r8, $w0, $w3, $w6",
+      "",
+      "    $w1 = MOV_ri_32 0",
+      "    $r4 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r4, 200",
+      "    STB32 $w1, %stack.2309, 3"
+    ]
+  },
+  {
+    "block": 13675,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "    liveins: $r0, $r1, $r5, $r6, $r9, $w8",
+      "",
+      "    DBG_LABEL !1242, debug-location !53334",
+      "    $r3 = LD_imm64 @__x86_sim_stack_arena, debug-location !53335",
+      "    $r3 = ADD_ri killed $r3, 264, debug-location !53335",
+      "    $r2 = MOV_ri -240",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r3, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r3(tied-def 3), !52191, debug-location !53335",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 13677,
+    "definition": "    STD killed $r4, %stack.1262, 0, debug-location !53335",
+    "preceding": [
+      "  bb.13677 (%ir-block.23122):",
+      "    successors: %bb.13678(0x80000000)",
+      "    liveins: $r0, $r1, $r3, $r5, $r6, $r9, $w8",
+      "",
+      "    $r2 = LDD %stack.993, 0, debug-location !53335 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r4 = LDD %stack.999, 0, debug-location !53335 :: (volatile dereferenceable load (s64) from %ir.1001, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 13682,
+    "definition": "    STD killed $r3, %stack.1262, 0",
+    "preceding": [
+      "    successors: %bb.13690(0x30000000), %bb.13683(0x50000000)",
+      "    liveins: $r0, $r1, $r3, $r5, $r6, $r9, $w8",
+      "",
+      "    $w2 = MOV_ri_32 0",
+      "    DBG_LABEL !1243, debug-location !53338",
+      "    $r4 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w2, killed $r4, 200",
+      "    STB32 $w2, %stack.2309, 3"
+    ]
+  },
+  {
+    "block": 18418,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "  bb.18418 (%ir-block.34434):",
+      "    successors: %bb.18419(0x80000000)",
+      "    liveins: $r2",
+      "",
+      "    $w1 = MOV_ri_32 0",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r0, 200",
+      "    STB32 $w1, %stack.2309, 3"
+    ]
+  },
+  {
+    "block": 20503,
+    "definition": "    STD killed $r1, %stack.1262, 0, debug-location !54140",
+    "preceding": [
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !54140",
+      "    $r1 = LD_imm64 @uts_ns_filter_version, debug-location !54140",
+      "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !54140",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !54140",
+      "    $r8 = MOV_ri -1",
+      "    $r1 = MOV_ri 0",
+      "    DBG_LABEL !1677, debug-location !54142",
+      "    DBG_LABEL !1676, debug-location !54141"
+    ]
+  },
+  {
+    "block": 20510,
+    "definition": "    STD killed $r4, %stack.1262, 0, debug-location !54174",
+    "preceding": [
+      "  bb.20510 (%ir-block.39631):",
+      "    successors: %bb.20511(0x80000000)",
+      "    liveins: $r1, $r3, $r5, $r6, $r8",
+      "",
+      "    $r2 = LDD %stack.993, 0, debug-location !54174 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r4 = LDD %stack.999, 0, debug-location !54174 :: (volatile dereferenceable load (s64) from %ir.1001, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 20515,
+    "definition": "    STD killed $r3, %stack.1262, 0",
+    "preceding": [
+      "  bb.20515 (%ir-block.39642):",
+      "    successors: %bb.20516(0x80000000)",
+      "    liveins: $r1, $r3, $r6, $r8",
+      "",
+      "    $w2 = MOV_ri_32 0",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w2, killed $r0, 200",
+      "    STB32 $w2, %stack.2309, 3"
+    ]
+  },
+  {
+    "block": 20982,
+    "definition": "    STD killed $r1, %stack.1262, 0, debug-location !54247",
+    "preceding": [
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !54247",
+      "    $r1 = LD_imm64 @comm_filter_version, debug-location !54247",
+      "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !54247",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !54247",
+      "    $r8 = MOV_ri -1",
+      "    $r1 = MOV_ri 0",
+      "    DBG_LABEL !1724, debug-location !54249",
+      "    DBG_LABEL !1723, debug-location !54248"
+    ]
+  },
+  {
+    "block": 20989,
+    "definition": "    STD killed $r4, %stack.1262, 0, debug-location !54281",
+    "preceding": [
+      "  bb.20989 (%ir-block.41077):",
+      "    successors: %bb.20990(0x80000000)",
+      "    liveins: $r1, $r3, $r5, $r6, $r7, $r8",
+      "",
+      "    $r2 = LDD %stack.993, 0, debug-location !54281 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r4 = LDD %stack.999, 0, debug-location !54281 :: (volatile dereferenceable load (s64) from %ir.1001, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 20994,
+    "definition": "    STD killed $r3, %stack.1262, 0",
+    "preceding": [
+      "  bb.20994 (%ir-block.41088):",
+      "    successors: %bb.20995(0x80000000)",
+      "    liveins: $r1, $r3, $r6, $r7, $r8",
+      "",
+      "    $w2 = MOV_ri_32 0",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w2, killed $r0, 200",
+      "    STB32 $w2, %stack.2309, 3"
+    ]
+  },
+  {
+    "block": 22225,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "    $r4 = ADD_ri killed $r4, 264, debug-location !54606",
+      "    $r3 = MOV_ri -240",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r4, 131081 /* reguse:GPR */, killed $r3, 2147483657 /* reguse tiedto:$0 */, killed $r4(tied-def 3), !52191, debug-location !54606",
+      "    $r1 = AND_rr killed $r1, killed $r8, debug-location !54596",
+      "    DBG_LABEL !1890, debug-location !54598",
+      "    $r1 = OR_rr killed $r1, killed $r2, debug-location !54599",
+      "    DBG_LABEL !1891, debug-location !54601",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 22227,
+    "definition": "    STD killed $r4, %stack.1262, 0, debug-location !54606",
+    "preceding": [
+      "  bb.22227 (%ir-block.43940):",
+      "    successors: %bb.22228(0x80000000)",
+      "    liveins: $r1, $r2, $r7",
+      "",
+      "    $r3 = LDD %stack.993, 0, debug-location !54606 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r4 = LDD %stack.999, 0, debug-location !54606 :: (volatile dereferenceable load (s64) from %ir.1001, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 22232,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "    successors: %bb.22233(0x80000000)",
+      "    liveins: $r1, $r2",
+      "",
+      "    $w0 = MOV_ri_32 6",
+      "    $w3 = MOV_ri_32 0",
+      "    $r4 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w3, killed $r4, 200",
+      "    STB32 $w3, %stack.2309, 3"
+    ]
+  },
+  {
+    "block": 74706,
+    "definition": "    STD $r3, %stack.1262, 0",
+    "preceding": [
+      "  bb.74706 (%ir-block.149548):",
+      "    successors: %bb.74707(0x30000000), %bb.74708(0x50000000)",
+      "    liveins: $r3, $r6, $r7, $r9",
+      "",
+      "    DBG_LABEL !7227, debug-location !59194"
+    ]
+  },
+  {
+    "block": 75828,
+    "definition": "    STD killed $r2, %stack.1262, 0, debug-location !59985",
+    "preceding": [
+      "    $r1 = COPY $r9, debug-location !59981",
+      "    $r1 = ADD_ri killed $r1, 60, debug-location !59981",
+      "    $r3 = MOV_ri 0",
+      "    INLINEASM &\"*(u64 *)($0 + 0) = $1\", 25 /* sideeffect mayload maystore attdialect */, 131081 /* reguse:GPR */, killed $r1, 131081 /* reguse:GPR */, $r3, !51991, debug-location !59982",
+      "    $r1 = COPY $r9, debug-location !59979",
+      "    $r1 = ADD_ri killed $r1, 52, debug-location !59979",
+      "    DBG_LABEL !8123, debug-location !59984",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 75832,
+    "definition": "    STD killed $r4, %stack.1262, 0, debug-location !59998",
+    "preceding": [
+      "  bb.75832 (%ir-block.153302):",
+      "    successors: %bb.75833(0x80000000)",
+      "    liveins: $r2, $r3, $r9, $w6",
+      "",
+      "    $r1 = LDD %stack.993, 0, debug-location !59998 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r4 = LDD %stack.1001, 0, debug-location !59998 :: (volatile dereferenceable load (s64) from %ir.1003, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 75837,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "  bb.75837 (%ir-block.153313):",
+      "    successors: %bb.75838(0x80000000)",
+      "    liveins: $r2, $r3, $r9, $w6",
+      "",
+      "    $w1 = MOV_ri_32 0",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r0, 0",
+      "    STB32 $w1, %stack.2309, 1"
+    ]
+  },
+  {
+    "block": 75862,
+    "definition": "    STD killed $r2, %stack.1262, 0, debug-location !60246",
+    "preceding": [
+      "    liveins: $r9",
+      "",
+      "    DBG_LABEL !8318, debug-location !60243",
+      "    DBG_LABEL !8319, debug-location !60244",
+      "    $r1 = COPY killed $r9, debug-location !60245",
+      "    $r1 = ADD_ri killed $r1, 83, debug-location !60245",
+      "    $r3 = MOV_ri 0",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 75864,
+    "definition": "    STD killed $r3, %stack.1262, 0, debug-location !60249",
+    "preceding": [
+      "  bb.75864 (%ir-block.153566):",
+      "    successors: %bb.75865(0x80000000)",
+      "    liveins: $r2",
+      "",
+      "    $r1 = LDD %stack.993, 0, debug-location !60249 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r3 = LDD %stack.1001, 0, debug-location !60249 :: (volatile dereferenceable load (s64) from %ir.1003, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 75869,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "  bb.75869 (%ir-block.153577):",
+      "    successors: %bb.75870(0x80000000)",
+      "    liveins: $r2",
+      "",
+      "    $w1 = MOV_ri_32 0",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r0, 0",
+      "    STB32 $w1, %stack.2309, 1"
+    ]
+  },
+  {
+    "block": 75891,
+    "definition": "    STD killed $r3, %stack.1262, 0",
+    "preceding": [
+      "  bb.75891 (%ir-block.153681):",
+      "    successors: %bb.75894(0x30000000), %bb.75892(0x50000000)",
+      "    liveins: $r2, $r9, $w1",
+      "",
+      "    DBG_LABEL !8327, debug-location !60271",
+      "    $r3 = MOV_ri -216",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r3, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !52191, debug-location !60272",
+      "    $r3 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 75893,
+    "definition": "    STD killed $r4, %stack.1262, 0, debug-location !60272",
+    "preceding": [
+      "  bb.75893 (%ir-block.153688):",
+      "    successors: %bb.75894(0x80000000)",
+      "    liveins: $r2, $r9, $w1",
+      "",
+      "    $r3 = LDD %stack.993, 0, debug-location !60272 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r4 = LDD %stack.1001, 0, debug-location !60272 :: (volatile dereferenceable load (s64) from %ir.1003, !tbaa !51860)"
+    ]
+  },
+  {
+    "block": 75898,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "  bb.75898 (%ir-block.153699):",
+      "    successors: %bb.75899(0x80000000)",
+      "    liveins: $r2, $r9, $w1",
+      "",
+      "    $w3 = MOV_ri_32 0",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w3, killed $r0, 0",
+      "    STB32 $w3, %stack.2309, 1"
+    ]
+  },
+  {
+    "block": 190493,
+    "definition": "    STD $r3, %stack.1262, 0",
+    "preceding": [
+      "  bb.190493 (%ir-block.459438):",
+      "    successors: %bb.190494(0x30000000), %bb.191044(0x50000000)",
+      "    liveins: $r2, $r3",
+      "",
+      "    DBG_LABEL !50468, debug-location !86757",
+      "    $r9 = MOV_ri 0",
+      "    $w1 = MOV_ri_32 0",
+      "    $r0 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 193384,
+    "definition": "    STD killed $r2, %stack.1262, 0, debug-location !86961",
+    "preceding": [
+      "  bb.193384 (%ir-block.462658):",
+      "    successors: %bb.193385(0x30000000), %bb.193941(0x50000000)",
+      "    liveins: $r1, $r7, $w9",
+      "",
+      "    DBG_LABEL !50595, debug-location !86960",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 193514,
+    "definition": "    STD killed $r1, %stack.1262, 0, debug-location !86983",
+    "preceding": [
+      "  bb.193514 (%ir-block.463050):",
+      "    successors: %bb.193515(0x30000000), %bb.193516(0x50000000)",
+      "    liveins: $r6, $r7, $w9",
+      "",
+      "    DBG_LABEL !50620, debug-location !86982",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": 193515,
+    "definition": "    STD killed $r1, %stack.1262, 0",
+    "preceding": [
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !86983",
+      "    $r1 = MOV_rr %stack.0",
+      "    $r2 = MOV_ri 4, debug-location !86983",
+      "    $r3 = COPY $r6, debug-location !86983",
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !86983",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !86983",
+      "    $r1 = LDD %stack.0, 0, debug-location !86983 :: (dereferenceable load (s64) from %ir.2)",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !52144, implicit killed $r1, implicit-def $r1, debug-location !86983"
+    ]
+  },
+  {
+    "block": 193520,
+    "definition": "    STD killed $r2, %stack.1262, 0, debug-location !86986",
+    "preceding": [
+      "  bb.193520 (%ir-block.463071):",
+      "    successors: %bb.193522(0x80000000)",
+      "    liveins: $r1, $r6, $r7, $w9",
+      "",
+      "    $w2 = LDW32 $r1, 0, implicit-def $r2, debug-location !86986 :: (volatile load (s32) from %ir.463069)"
+    ]
+  },
+  {
+    "block": 193521,
+    "definition": "    STD killed $r2, %stack.1262, 0",
+    "preceding": [
+      "  bb.193521 (%ir-block.463074):",
+      "    successors: %bb.193522(0x80000000)",
+      "    liveins: $r1, $r6, $r7, $w9",
+      "",
+      "    INLINEASM &\"$0 = *(u32 *)($1 + 0)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, $r1, !52220, debug-location !86988",
+      "    $r2 = SLL_ri killed $r2, 32, debug-location !86991",
+      "    $r2 = SRL_ri killed $r2, 32, debug-location !86991"
+    ]
+  },
+  {
+    "block": 193524,
+    "definition": "    STD killed $r1, %stack.1262, 0",
+    "preceding": [
+      "  bb.193524 (%ir-block.463083):",
+      "    successors: %bb.193525(0x80000000)",
+      "    liveins: $r6, $r7, $w9",
+      "",
+      "    $r1 = LD_imm64 @kprog_unspecified_input, debug-location !86986",
+      "    $r1 = LDD killed $r1, 0, debug-location !86986 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !51910)",
+      "    $r1 = SLL_ri killed $r1, 32, debug-location !86992",
+      "    $r1 = SRL_ri killed $r1, 32, debug-location !86992"
+    ]
+  },
+  {
+    "block": 193940,
+    "definition": "    STD killed $r1, %stack.1262, 0",
+    "preceding": [
+      "  bb.193940 (%ir-block.463247):",
+      "    successors: %bb.193941(0x80000000)",
+      "",
+      "    $r1 = LDD %stack.1262, 0, debug-location !86986",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !52194, implicit killed $r1, implicit-def $r1, debug-location !86986"
+    ]
+  },
+  {
+    "block": 197310,
+    "definition": "    STD $r8, %stack.1262, 0",
+    "preceding": [
+      "  bb.197310 (%ir-block.467777):",
+      "    successors: %bb.197311(0x40000000), %bb.197403(0x40000000)",
+      "    liveins: $r3, $r4, $r7, $r8, $w2, $w5",
+      ""
+    ]
+  },
+  {
+    "block": 211527,
+    "definition": "    STD killed $r0, %stack.1262, 0",
+    "preceding": [
+      "  bb.211527 (%ir-block.489890):",
+      "    successors: %bb.211528(0x40000000), %bb.211620(0x40000000)",
+      "    liveins: $r0, $r3, $r4, $w5, $w7, $w9",
+      ""
+    ]
+  }
+]
