@@ -1,0 +1,427 @@
+{
+  "method": "Rank baseline frame cells by matching BTF source statement and access direction; matching source statements do not establish equal reaching values.",
+  "baseline_min_offset": -472,
+  "candidate_min_offset": -576,
+  "beyond_512": [
+    {
+      "offset": -576,
+      "width": 4,
+      "first": 54378,
+      "last": 77708,
+      "accesses": 72,
+      "baseline_source_matches": [
+        [
+          -160,
+          2304
+        ],
+        [
+          -152,
+          2304
+        ],
+        [
+          -216,
+          720
+        ],
+        [
+          -344,
+          704
+        ]
+      ],
+      "first_source": {
+        "B": 54309,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X30, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 80ULL);",
+        "line": 7272
+      }
+    },
+    {
+      "offset": -576,
+      "width": 8,
+      "first": 792,
+      "last": 151749,
+      "accesses": 304,
+      "baseline_source_matches": [
+        [
+          -160,
+          37840
+        ],
+        [
+          -152,
+          37500
+        ],
+        [
+          -448,
+          16586
+        ],
+        [
+          -144,
+          9324
+        ]
+      ],
+      "first_source": {
+        "B": 789,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X1, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 144ULL);",
+        "line": 1685
+      }
+    },
+    {
+      "offset": -568,
+      "width": 8,
+      "first": 34922,
+      "last": 77742,
+      "accesses": 10,
+      "baseline_source_matches": [
+        [
+          -448,
+          192
+        ],
+        [
+          -458,
+          32
+        ],
+        [
+          -457,
+          32
+        ],
+        [
+          -224,
+          32
+        ]
+      ],
+      "first_source": {
+        "B": 34913,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+        "line": 5298
+      }
+    },
+    {
+      "offset": -560,
+      "width": 4,
+      "first": 39482,
+      "last": 77829,
+      "accesses": 20,
+      "baseline_source_matches": [
+        [
+          -272,
+          46
+        ],
+        [
+          -216,
+          44
+        ],
+        [
+          -456,
+          24
+        ],
+        [
+          -200,
+          24
+        ]
+      ],
+      "first_source": {
+        "B": 39478,
+        "statement": "\tARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x6a8, 0x664, arm64_l_664);",
+        "line": 5601
+      }
+    },
+    {
+      "offset": -560,
+      "width": 8,
+      "first": 35133,
+      "last": 77773,
+      "accesses": 10,
+      "baseline_source_matches": [
+        [
+          -448,
+          192
+        ],
+        [
+          -458,
+          32
+        ],
+        [
+          -457,
+          32
+        ],
+        [
+          -224,
+          32
+        ]
+      ],
+      "first_source": {
+        "B": 35130,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 88ULL);",
+        "line": 5320
+      }
+    },
+    {
+      "offset": -552,
+      "width": 4,
+      "first": 21532,
+      "last": 151033,
+      "accesses": 68,
+      "baseline_source_matches": [
+        [
+          -176,
+          3448
+        ],
+        [
+          -208,
+          2976
+        ],
+        [
+          -472,
+          1751
+        ],
+        [
+          -160,
+          288
+        ]
+      ],
+      "first_source": {
+        "B": 21423,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4157
+      }
+    },
+    {
+      "offset": -552,
+      "width": 8,
+      "first": 32966,
+      "last": 149710,
+      "accesses": 108,
+      "baseline_source_matches": [
+        [
+          -448,
+          3468
+        ],
+        [
+          -312,
+          2418
+        ],
+        [
+          -336,
+          2146
+        ],
+        [
+          -136,
+          1446
+        ]
+      ],
+      "first_source": {
+        "B": 32958,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X20, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 112ULL);",
+        "line": 5241
+      }
+    },
+    {
+      "offset": -548,
+      "width": 1,
+      "first": 19015,
+      "last": 145821,
+      "accesses": 28,
+      "baseline_source_matches": [
+        [
+          -448,
+          1048
+        ],
+        [
+          -176,
+          854
+        ],
+        [
+          -216,
+          473
+        ],
+        [
+          -200,
+          368
+        ]
+      ],
+      "first_source": {
+        "B": 19002,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X30, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+        "line": 30616
+      }
+    },
+    {
+      "offset": -544,
+      "width": 8,
+      "first": 708,
+      "last": 149816,
+      "accesses": 80,
+      "baseline_source_matches": [
+        [
+          -304,
+          3068
+        ],
+        [
+          -320,
+          2434
+        ],
+        [
+          -216,
+          1386
+        ],
+        [
+          -288,
+          1213
+        ]
+      ],
+      "first_source": {
+        "B": 696,
+        "statement": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 25ULL, ARM64_COND_CS, arm64_l_138);",
+        "line": 1018
+      }
+    },
+    {
+      "offset": -536,
+      "width": 8,
+      "first": 572,
+      "last": 149827,
+      "accesses": 107,
+      "baseline_source_matches": [
+        [
+          -304,
+          3613
+        ],
+        [
+          -320,
+          2752
+        ],
+        [
+          -216,
+          2065
+        ],
+        [
+          -448,
+          1851
+        ]
+      ],
+      "first_source": {
+        "B": 564,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X9, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 653
+      }
+    },
+    {
+      "offset": -528,
+      "width": 4,
+      "first": 719,
+      "last": 150062,
+      "accesses": 30,
+      "baseline_source_matches": [
+        [
+          -264,
+          708
+        ],
+        [
+          -284,
+          283
+        ],
+        [
+          -248,
+          262
+        ],
+        [
+          -448,
+          162
+        ]
+      ],
+      "first_source": {
+        "B": 696,
+        "statement": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_IMM, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 25ULL, ARM64_COND_CS, arm64_l_138);",
+        "line": 1018
+      }
+    },
+    {
+      "offset": -524,
+      "width": 1,
+      "first": 32748,
+      "last": 84116,
+      "accesses": 72,
+      "baseline_source_matches": [
+        [
+          -448,
+          1968
+        ],
+        [
+          -136,
+          792
+        ],
+        [
+          -344,
+          638
+        ],
+        [
+          -312,
+          576
+        ]
+      ],
+      "first_source": {
+        "B": 32730,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X30, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 80ULL);",
+        "line": 5215
+      }
+    },
+    {
+      "offset": -523,
+      "width": 1,
+      "first": 32734,
+      "last": 84113,
+      "accesses": 40,
+      "baseline_source_matches": [
+        [
+          -448,
+          546
+        ],
+        [
+          -457,
+          209
+        ],
+        [
+          -458,
+          132
+        ],
+        [
+          -456,
+          88
+        ]
+      ],
+      "first_source": {
+        "B": 32730,
+        "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X30, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 80ULL);",
+        "line": 5215
+      }
+    },
+    {
+      "offset": -520,
+      "width": 8,
+      "first": 688,
+      "last": 150050,
+      "accesses": 109,
+      "baseline_source_matches": [
+        [
+          -264,
+          3527
+        ],
+        [
+          -216,
+          2666
+        ],
+        [
+          -448,
+          2425
+        ],
+        [
+          -136,
+          782
+        ]
+      ],
+      "first_source": {
+        "B": 686,
+        "statement": "\t\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X25, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+        "line": 959
+      }
+    }
+  ]
+}

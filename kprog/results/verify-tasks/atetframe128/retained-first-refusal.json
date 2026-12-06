@@ -1,0 +1,36 @@
+{
+  "source_commit": "bbdd27ddde83c8ccad63739fe4c4cba6d9c5e78c",
+  "request": "post-BZEDvA",
+  "verdict": "refused",
+  "first_instruction": 572,
+  "processed": 1064,
+  "source_record": {
+    "B": 564,
+    "file": "/var/tmp/kprog-tmp/atetframe125/array-gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-623cf80411fe503b1f2387f37beb5352f02318c425d094b264fccc76522dc86f-iq1c30wy/generated/trusted_arm64.bpf.c",
+    "line": 653,
+    "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X9, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "0x74"
+  },
+  "statement_matches": true,
+  "decoded": {
+    "opcode": 123,
+    "dst": 10,
+    "src": 7,
+    "offset": -536,
+    "immediate": 0
+  },
+  "checker_window": [
+    "560: (7b) *(u64 *)(r10 -56) = r1      ; R1=-112 R10=fp0 fp-56=-112",
+    "561: (57) r6 &= 7                     ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+    "562: (bf) r1 = r6                     ; R1=scalar(id=7,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R6=scalar(id=7,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+    "563: (0f) r1 += r8                    ; R1=map_value(map=process_call_he,ks=4,vs=25632,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R8=map_value(map=process_call_he,ks=4,vs=25632)",
+    "564: (15) if r1 == 0x0 goto pc+1      ; R1=map_value(map=process_call_he,ks=4,vs=25632,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+    "565: (05) goto pc+1",
+    "567: (71) r1 = *(u8 *)(r1 +24257)     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "568: (57) r1 &= 255                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "569: (15) if r1 == 0x0 goto pc+1      ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "570: (05) goto pc+1",
+    "572: (7b) *(u64 *)(r10 -536) = r7"
+  ],
+  "native_proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a"
+}

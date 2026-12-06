@@ -1,0 +1,35 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "bcec82d7e2fdb11a71a2a13b6172442ce1ffb960",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "B": 33,
+  "processed": 32,
+  "deepest_direct_frame_offset": -672,
+  "decoded": {
+    "opcode": 122,
+    "dst": 10,
+    "src": 0,
+    "offset": -520,
+    "immediate": 0,
+    "mnemonic": "ST_DW_IMM"
+  },
+  "source_record": {
+    "B": 1,
+    "statement": "\tARM64_SIM_ENTRY_RAW(ctx);",
+    "line": 276
+  },
+  "last_access": {
+    "B": 189199,
+    "kind": "load",
+    "reg": 4,
+    "source": {
+      "B": 189077,
+      "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 112ULL);",
+      "line": 8070
+    }
+  },
+  "B_digest": "8cb9f8e59a5ca077c015011c6d347553c4a7caadf6cd1a751e8f4db18ef63914",
+  "log": "/workspaces/kprog-raw/atetframe128/run/results/atetframe128-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+  "description": "Eight-byte immediate-zero initialization at R10-520, mapped by BTF to ARM64_SIM_ENTRY_RAW(ctx), line 276."
+}
