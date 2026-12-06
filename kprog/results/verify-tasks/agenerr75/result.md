@@ -1,0 +1,6 @@
+Production: no new commit; restored candidate 20573b5c32 saved and dropped at /workspaces/kprog-raw/worktrees-saved/kprog-agenerr75-20261206T004122Z.
+Tracee named cohort: 2/3 accepted before, 2/3 after. post-BYpc61 and post-JKA8lH keep retained acceptances. post-xKDiTz keeps indexed refusal at 20573b5c32: 16,777,217 processed, 272-byte frame, B22947 / P+0x4084.
+This session: zero generations, zero ordinary loads; one diagnostic launched on spark1, PID 1796143, /home/yunwei37/kprog-verify/agenerr75/diagnose.log.
+Local collection and transfer PIDs: 183368 and 181495. Expected finish approximately 00:46–00:50 UTC; result archive /workspaces/kprog-raw/agenerr75/agenerr75-diagnostic-result.tar.gz; completion /workspaces/kprog-raw/agenerr75/analysis.done and postprocess.exit.
+Exact next step: inspect completed histogram around B22943–B22949 and hotspot BTF/P mappings; record the measured cause; restore 20573b5c32 and implement the measured semantics-preserving lowering change, then generate only post-xKDiTz, bsame, claim/load changed B once, index and land on gain. On diagnostic failure inspect existing Spark driver log; do not start another diagnostic load.
+Blocker/dependency: diagnostic capture and automatic analysis still pending at handoff. No production generation or ordinary load is running.
