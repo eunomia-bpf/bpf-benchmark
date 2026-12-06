@@ -1,0 +1,13 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "6ee1c2f29ba24edaa8f9fb93e89775f7e7d6c4a2",
+  "retained_verdict": "refused",
+  "processed": 16777217,
+  "stop_B": 454400,
+  "native_P": "0x1632",
+  "operation": "mov ecx,ecx",
+  "source_operation": "byte-tail offset reconstruction before P0x1632",
+  "rounded_frame_chain": 480,
+  "proof": "The complete matched loop and 4/2/1-byte diamond preserve the tested bit lane. Capturing (count & 0xfffffff8) | (lane & 6) at entry preserves the byte-tail offset; clearing bit 1 yields the word-tail offset. Loop-written lanes suppress the capture. Native memory operations, flags and branches remain.",
+  "log": "/workspaces/kprog-raw/xframe120/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz"
+}
