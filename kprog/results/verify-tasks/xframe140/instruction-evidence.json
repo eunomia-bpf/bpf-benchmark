@@ -1,0 +1,44 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "ca90753fd93c553f8c3877bdc2e00703985ceebf",
+  "B_sha256": "78ba908d714a3cefba4f97f2c18a8f686da1032e3d3306319ff1e31f8fc21871",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_B": 432383,
+  "preceding_BTF_record": 432383,
+  "BTF_text": "X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+  "P": "0x156a",
+  "mapping": "Exact BTF source line/text match in reconstruction before this task change",
+  "frame_bytes": [
+    456,
+    0
+  ],
+  "rounded_chain": 480,
+  "profile": "/workspaces/kprog-raw/xframe136/diagnostic-summary.json",
+  "profile_generating_commit": "a307b24f61a3d2fed5e40dadb9c45142e1f4a04c",
+  "measured_shared_loop": {
+    "B_range": [
+      443162,
+      443166
+    ],
+    "visits_each": 262260,
+    "categories": [
+      "other_load",
+      "other_store",
+      "arithmetic_or_move",
+      "arithmetic_or_move",
+      "control"
+    ]
+  },
+  "other_profile_sites": [
+    {
+      "P": "0x1563",
+      "visits": 2100574
+    },
+    {
+      "P": "0x1553",
+      "visits": 1772776
+    }
+  ],
+  "transformation": "Batch the shared aligned retirement loop by four words, preserving per-word observations in increasing order and all byte/tag semantics."
+}

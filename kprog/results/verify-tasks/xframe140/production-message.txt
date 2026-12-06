@@ -1,0 +1,16 @@
+Batch aligned stack-byte retirement in four-word groups
+
+Recover the saved ca90753fd9 lowering chain on current master. Its B for
+request post-0s9h2j was refused after 16777217 processed instructions at
+B432383, exactly mapped to TEST RAX,RAX at P0x156a; frames are 456+0 bytes
+and the rounded chain is 480 bytes. The retained xframe136 profile records
+262260 visits each for B443162..B443166 in shared aligned byte retirement.
+
+Batch that loop four words at a time with a scalar remainder. Preserve the
+same clamped interval, increasing observation order, one fresh observation
+per retired word, reversed-range behavior, and the unaligned path.
+225 tests pass, including all 1089 aligned intervals in a 256-byte arena
+with distinct observation values and undefined-behavior instrumentation.
+
+Follows kprog/docs/design.md: 忠实解释器 I 与目标 ISA 真实语义的等价
+(I 不插任何检查、逐条忠实翻译).
