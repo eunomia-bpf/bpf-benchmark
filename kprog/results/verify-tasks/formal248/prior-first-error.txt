@@ -1,0 +1,16 @@
+   22 |         X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_CTX_FIXED_LOAD(ctx, 0, X86_WIDTH_64), X86_WIDTH_64);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/bin/ld: /tmp/ccvy7GA1.o: in function `divide_8_reg_x86_sim_xdp':
+divide_8_reg.c:(xdp+0x24d): undefined reference to `X86_SIM_L_CTX_FIXED_LOAD'
+/usr/bin/ld: divide_8_reg.c:(xdp+0x26c): undefined reference to `X86_SIM_L_CTX_FIXED_LOAD'
+/usr/bin/ld: divide_8_reg.c:(xdp+0x28b): undefined reference to `X86_SIM_L_CTX_FIXED_LOAD'
+collect2: error: ld returned 1 exit status
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/formal/tools/check_x86_divide_handler.py", line 92, in <module>
+    main()
+  File "/workspaces/repository/kprog/formal/tools/check_x86_divide_handler.py", line 55, in main
+    subprocess.run(["cc","-O2","-fsanitize=undefined","-fno-sanitize-recover=undefined",*includes,str(path),"-o",str(path.with_suffix(""))],check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cc', '-O2', '-fsanitize=undefined', '-fno-sanitize-recover=undefined', '-include', '/workspaces/repository/kprog/formal/oracles/arm64_entry_environment_host.h', '-I/workspaces/repository/kprog/x86/micro-prog', '-I/workspaces/repository/kprog/formal', '-I/workspaces/repository/kprog/x86', '-I/workspaces/repository/vendor/libbpf/src', '-I/usr/include/x86_64-linux-gnu', '/workspaces/repository/kprog/formal/build/divide-handler/divide_8_reg.c', '-o', '/workspaces/repository/kprog/formal/build/divide-handler/divide_8_reg']' returned non-zero exit status 1.
+make: *** [Makefile:24: check] Error 1
