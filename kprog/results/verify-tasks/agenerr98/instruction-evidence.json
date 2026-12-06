@@ -1,0 +1,45 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "5f6dbc66afc50392a7d6376efe89dfafee7173a3",
+  "verification_commit": "5f6dbc66afc50392a7d6376efe89dfafee7173a3",
+  "verdict": "refused",
+  "processed": 16777217,
+  "stack_bytes": 296,
+  "first_refusal_B": 26658,
+  "instruction": "26658:\tr1 = 0x0",
+  "mapping_method": "nearest preceding BTF line record and DWARF native label by generated-source line",
+  "mapping": {
+    "B": 26657,
+    "file": "/var/tmp/kprog-tmp/agenerr97/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-543ccca9e32ea219b7b947336d21bbe489287bc3cef1097c5b4a78e4f4fecbf7-erdcak94/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 24ULL);",
+    "line": 60098
+  },
+  "native_label": {
+    "P": "0x4cd0",
+    "line": 60096,
+    "B": 26652
+  },
+  "P": "0x4cd0",
+  "native": "add\tx8, x9, #0x18",
+  "neighbor_instructions": [
+    {
+      "B": 26657,
+      "instruction": "26657:\tif w2 == 0x4 goto +0x1 <LBB_END0_6710>",
+      "location": "; /var/tmp/kprog-tmp/agenerr97/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-543ccca9e32ea219b7b947336d21bbe489287bc3cef1097c5b4a78e4f4fecbf7-erdcak94/generated/trusted_arm64.bpf.c:60098"
+    },
+    {
+      "B": 26658,
+      "instruction": "26658:\tr1 = 0x0",
+      "location": "; LBB0_6710():"
+    },
+    {
+      "B": 26659,
+      "instruction": "26659:\tw2 = 0x0",
+      "location": "; LBB_END0_6710():"
+    }
+  ],
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "previous_B": "/workspaces/kprog-raw/agenerr92/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B": "/workspaces/kprog-raw/agenerr97/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "log": "/workspaces/kprog-raw/agenerr97/results/agenerr97-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz"
+}
