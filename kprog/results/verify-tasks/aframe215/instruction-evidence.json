@@ -1,0 +1,32 @@
+{
+  "request": "post-5VMIVk",
+  "retained_candidate": "d348a1b53f",
+  "frontend_entry_instructions": 6416984,
+  "frontend_allocations": 327032,
+  "failure_passes": [
+    "PromoteMemToReg",
+    "SROAPass::run"
+  ],
+  "first_allocation_sites": {
+    "__a64_mat_value": {
+      "ordinal": 99,
+      "instruction": "%100 = alloca i64, align 8",
+      "source_line": 354
+    },
+    "__a64_mat_tag": {
+      "ordinal": 100,
+      "instruction": "%101 = alloca i8, align 1",
+      "source_line": 354
+    },
+    "__a64_read_result": {
+      "ordinal": 98,
+      "instruction": "%99 = alloca i64, align 8",
+      "source_line": 354
+    }
+  },
+  "candidate": "9fbe66a950",
+  "candidate_action": "Standard mem2reg immediately after simplifycfg; scalar locals precede aggregate expansion",
+  "focused_cases": 163840,
+  "fixture_bsame": "same executable sections, relocations, data, canonical BTF; raw debug string tables differ",
+  "scope": "No checker load until final B exists; indexed retained acceptance unchanged"
+}

@@ -1,0 +1,44 @@
+{
+  "source_commit": "9fbe66a950",
+  "timestamp": "2026-12-06T15:10:47.602516+00:00",
+  "phases": {
+    "preprocessing-candidate": {
+      "returncode": 0,
+      "seconds": 16.56042174399954,
+      "peak_rss_kib": 813704
+    },
+    "frontend-candidate": {
+      "returncode": 0,
+      "seconds": 57.371275653999874,
+      "peak_rss_kib": 4741012
+    }
+  },
+  "jobs": [
+    {
+      "job": "generation",
+      "pid": 122592,
+      "status": "Ss"
+    },
+    {
+      "job": "probe",
+      "pid": 120763,
+      "status": "exited"
+    }
+  ],
+  "new_final_objects": 0,
+  "new_loads": 0,
+  "new_verdicts": 0,
+  "optimizer_probe": {
+    "command": [
+      "opt-18",
+      "-debug-pass-manager",
+      "-passes=function(simplifycfg,mem2reg),default<O2>",
+      "/var/tmp/kprog-tmp/aframe214/candidate.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe215/promoted.bc"
+    ],
+    "returncode": -6,
+    "seconds": 180.86501953300012,
+    "peak_rss_kib": 6182100
+  }
+}
