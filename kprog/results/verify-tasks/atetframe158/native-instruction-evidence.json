@@ -1,0 +1,50 @@
+[
+  {
+    "line": 16364,
+    "text": "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)"
+  },
+  {
+    "line": 16365,
+    "text": "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS"
+  },
+  {
+    "line": 16366,
+    "text": "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) M(10,4) M(11,5) M(12,6) M(13,7)"
+  },
+  {
+    "line": 16367,
+    "text": "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS"
+  },
+  {
+    "line": 16368,
+    "text": "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) "
+  },
+  {
+    "line": 16369,
+    "text": "arm64_l_1598:"
+  },
+  {
+    "line": 16370,
+    "text": "\t/* 0x1598: ldp x30, x25, [sp, #16] */"
+  },
+  {
+    "line": 16371,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);"
+  },
+  {
+    "line": 16372,
+    "text": "\tgoto arm64_l_159c;"
+  },
+  {
+    "line": 16373,
+    "text": "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+  },
+  {
+    "line": 16374,
+    "text": "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+  },
+  {
+    "line": 16375,
+    "text": "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT"
+  }
+]
