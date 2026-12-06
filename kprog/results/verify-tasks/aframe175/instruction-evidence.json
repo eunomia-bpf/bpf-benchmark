@@ -1,0 +1,1370 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-Zdq1Uy",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-Zdq1Uy/trusted_arm64.bpf.o",
+    "B_sha256": "21837304569477e5d8cfbce874d5dbc48906f960fdac4640f527a5ad87033582",
+    "B_digest": "cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-Zdq1Uy.json",
+    "context_sha256": "eeb5251932f4be28eb68247b356cd1c573a67cc697bee1adf75f610d0250c43f",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-018/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "log_sha256": "4143c93592defa13fa410ed38e7bdc5d8a93759a906521e03500d5552d95b85e",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "actual_load_task": "aframe161",
+    "comparison": "different 85f0c91dfb96d27c38d0e0d59053ec15f287f8711b4616ffe6f200ad020dfd38 cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B23802",
+      "message": "R2 max value is outside of the allowed memory range",
+      "processed": 3776377,
+      "stack": "488"
+    },
+    "mapping": {
+      "P": "0xd90",
+      "section": "kprobe/trusted",
+      "section_instruction": 23802,
+      "BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-Zdq1Uy/cache/.build-981286d5e52ce9a869627df37a48e422eb30af1d6ea84c36dcc154b4086a4736-wocoeyr5/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "native_BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-Zdq1Uy/cache/.build-981286d5e52ce9a869627df37a48e422eb30af1d6ea84c36dcc154b4086a4736-wocoeyr5/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "label_line": 10177,
+      "line_distance": 12,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "d90: 38694848     \tldrb\tw8, [x2, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-Zdq1Uy/trusted_arm64.proof.o",
+      "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-Zdq1Uy/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-Zdq1Uy/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-bKtm7L",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-bKtm7L/trusted_arm64.bpf.o",
+    "B_sha256": "448fd9868eae347c9491ce920de06888230b4580104c6ace1fc6a0132c124302",
+    "B_digest": "cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-bKtm7L.json",
+    "context_sha256": "8fa855d3424eac951e88d134208c2047feb1c73f3eda4f26787bd0a2f33a6802",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-018/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "log_sha256": "4143c93592defa13fa410ed38e7bdc5d8a93759a906521e03500d5552d95b85e",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "actual_load_task": "aframe161",
+    "comparison": "different 85f0c91dfb96d27c38d0e0d59053ec15f287f8711b4616ffe6f200ad020dfd38 cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B23802",
+      "message": "R2 max value is outside of the allowed memory range",
+      "processed": 3776377,
+      "stack": "488"
+    },
+    "mapping": {
+      "P": "0xd90",
+      "section": "kprobe/trusted",
+      "section_instruction": 23802,
+      "BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-bKtm7L/cache/.build-981286d5e52ce9a869627df37a48e422eb30af1d6ea84c36dcc154b4086a4736-bitwev28/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "native_BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-bKtm7L/cache/.build-981286d5e52ce9a869627df37a48e422eb30af1d6ea84c36dcc154b4086a4736-bitwev28/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "label_line": 10177,
+      "line_distance": 12,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "d90: 38694848     \tldrb\tw8, [x2, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-bKtm7L/trusted_arm64.proof.o",
+      "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-bKtm7L/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-bKtm7L/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-dB6QVx",
+    "application": "tetragon",
+    "entry": "generic_kprobe_filter_arg",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-dB6QVx/trusted_arm64.bpf.o",
+    "B_sha256": "597cef951f1925555eaac032a0c729e345082c2e8ae15bc9f5f81d87aec281fc",
+    "B_digest": "22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-dB6QVx.json",
+    "context_sha256": "3ef9dd740c08b438d25bfd2b21da556d5111ae44b4880c495c096bbc4f0d38fc",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-016/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.log.gz",
+    "log_sha256": "a653a248717eac50041a6086802cec52f8b358ba5b7910a23934cb4c5d28b7e9",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+    "actual_load_task": "aframe161",
+    "comparison": "different 46ce79ec663b31bcea1b1bf3982543f2a3bd25541e65f8a3729ec923b6cf66c7 22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B1532",
+      "message": "R3 unbounded memory access, make sure to bounds check any such access",
+      "processed": 28991,
+      "stack": "504"
+    },
+    "mapping": {
+      "P": "0x184",
+      "section": "kprobe/trusted",
+      "section_instruction": 1532,
+      "BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-dB6QVx/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-kj7ft92q/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "native_BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-dB6QVx/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-kj7ft92q/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "label_line": 1440,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "184: b87d694a     \tldr\tw10, [x10, x29]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-dB6QVx/trusted_arm64.proof.o",
+      "native_proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-dB6QVx/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-dB6QVx/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "application": "tetragon",
+    "entry": "generic_retkprobe_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.bpf.o",
+    "B_sha256": "e55ceff8504b29ed3a9726e999dc6f527c83b18ae5cdf3338e970ab62e76c43b",
+    "B_digest": "4e15acc9d5c85f48ab07a469ab531f21a5d95caaf6c1c668f7561398440fde4b",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO.json",
+    "context_sha256": "1298207c82b30f40155eda09c647e187259675c79af50b0a901e30744668cb57",
+    "log": "/workspaces/kprog-raw/aframe167/results/aframe167-000/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO.log.gz",
+    "log_sha256": "c4f0ff3a1bad36f13403aaeb0153b917e67918478a0490258e69ea806e3c2099",
+    "mode": "one-changed-B-load",
+    "claim_rc": 1,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "actual_load_task": "aframe167",
+    "comparison": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B38282",
+      "message": "BPF program is too large. Processed 16777217 insn",
+      "processed": 16777217,
+      "stack": "432"
+    },
+    "mapping": {
+      "P": "0x36c4",
+      "section": "kprobe/trusted",
+      "section_instruction": 38282,
+      "BTF": {
+        "offset": 306256,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-5361aa4d42b0bdfdf0df551dba31098af7d73f39ae91e16283135c31b7905e7d-vmxbh7o3/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2ULL);",
+        "line": 44702
+      },
+      "native_BTF": {
+        "offset": 306256,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-5361aa4d42b0bdfdf0df551dba31098af7d73f39ae91e16283135c31b7905e7d-vmxbh7o3/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2ULL);",
+        "line": 44702
+      },
+      "label_line": 44700,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "36c4: 11000908     \tadd\tw8, w8, #0x2"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.proof.o",
+      "native_proof_sha256": "7975248c5560aa5f1435f3b2db00ebdcdcf5de17daca9735dfff591a3f95d4ef"
+    },
+    "next_step": "agenerr",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-fSeJSO/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-fSeJSO/metadata.json",
+    "P_input_sha256": "d006956226dd374adf5dd16b2c3fe4eafe93af888c270d05f2e26b32a7824c21"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/trusted_arm64.bpf.o",
+    "B_sha256": "b9585c69863c9bc1590f1fe21dd4cbd9e7b4547cfac77503965a50a284fedebb",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta.json",
+    "context_sha256": "6feb0aef285f9c141e2d02f91d6be9a5015df38d28926b3c827833f18ef75ea3",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-papsp0aw/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-papsp0aw/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-fYJ9Ta/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-fYJ9Ta/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-fYJ9Ta/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-faIN0u",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/trusted_arm64.bpf.o",
+    "B_sha256": "074d06e9cd5245569d531b20c7df4c22fb7c76868ea06f427fcacc304cf9b806",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u.json",
+    "context_sha256": "ad83d7ec29c8e549296c4a7528d76d003284fff18b4e2e99ccf151d9faac27ec",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-615sew2a/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-615sew2a/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-faIN0u/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-faIN0u/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-faIN0u/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-j41zMw",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/trusted_arm64.bpf.o",
+    "B_sha256": "25d6b0175eb78a45e18703c5a43325aad6836ef5982996ff2c855070634c4319",
+    "B_digest": "cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw.json",
+    "context_sha256": "7938e5b18fa6ea6610d3c965804dc0047a0f44d5928e532886075975538cf831",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-017/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "log_sha256": "9b95dd69c7e47e2f3eceef4f654dee7495be5661f6257a05cff3606787a3b6a5",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "actual_load_task": "aframe161",
+    "comparison": "different cd36363ab0be4d48703e2e944cab6f92eb1bbdc9de706c81047b78fa79d5fc9b cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B23802",
+      "message": "R2 max value is outside of the allowed memory range",
+      "processed": 3776377,
+      "stack": "488"
+    },
+    "mapping": {
+      "P": "0xd90",
+      "section": "kprobe/trusted",
+      "section_instruction": 23802,
+      "BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-2tr4of1k/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "native_BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-2tr4of1k/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "label_line": 10177,
+      "line_distance": 12,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "d90: 38694848     \tldrb\tw8, [x2, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-j41zMw/trusted_arm64.proof.o",
+      "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-j41zMw/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-j41zMw/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-jOBI7f",
+    "application": "tetragon",
+    "entry": "generic_retkprobe_filter_arg",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-jOBI7f/trusted_arm64.bpf.o",
+    "B_sha256": "579a1138e8c1f35cc2490d9ce26ffa4b5d33a177997ddfb9738655aa38457d6f",
+    "B_digest": "905350841454598cb1de948b51ba427203e9735d84549b60bfea3c72cb44b332",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-jOBI7f.json",
+    "context_sha256": "2f97cfd73e5a988a8468d91ed0524e21a92dd4aebb138fdfa0590cb3fb6042ed",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-019/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+    "log_sha256": "cca2571e907db38dec79a81ec49eeca643168fc21952ed19475337228ca498b5",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "actual_load_task": "aframe161",
+    "comparison": "different b902856e0c5a35fa7b495b361da205bfb014f9a18f043f6f295c23650a829449 905350841454598cb1de948b51ba427203e9735d84549b60bfea3c72cb44b332",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B1437",
+      "message": "R3 unbounded memory access, make sure to bounds check any such access",
+      "processed": 24450,
+      "stack": "504"
+    },
+    "mapping": {
+      "P": "0x138",
+      "section": "kprobe/trusted",
+      "section_instruction": 1437,
+      "BTF": {
+        "offset": 11280,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-jOBI7f/cache/.build-9bdbe864e78b2828b0db127981a2bc02743121dbf1c0302d077cd6ab803752e6-5bl6moqd/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1208
+      },
+      "native_BTF": {
+        "offset": 11280,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-jOBI7f/cache/.build-9bdbe864e78b2828b0db127981a2bc02743121dbf1c0302d077cd6ab803752e6-5bl6moqd/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1208
+      },
+      "label_line": 1206,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "138: b87d694a     \tldr\tw10, [x10, x29]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-jOBI7f/trusted_arm64.proof.o",
+      "native_proof_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-jOBI7f/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-jOBI7f/metadata.json",
+    "P_input_sha256": "d006956226dd374adf5dd16b2c3fe4eafe93af888c270d05f2e26b32a7824c21"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/trusted_arm64.bpf.o",
+    "B_sha256": "628a90948a1cf5b8904f378d4da06040783255e567dc9fc878449193e90322f2",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V.json",
+    "context_sha256": "5a604ada629b1d7ecd3714444355142f1b6895356335d9a2bfde73810bade8a0",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-5mvrxsa4/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-5mvrxsa4/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-jY0w1V/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-jY0w1V/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-jY0w1V/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-jiR089",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-jiR089/trusted_arm64.bpf.o",
+    "B_sha256": "d1841e5c34e63704518d7da2d181df16f79866884923edfb725a9ac682dd0a21",
+    "B_digest": "cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-jiR089.json",
+    "context_sha256": "56746fa9d3abc516b1ab10742f705e460effecb51e043bf46ba4d32e3e561451",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-017/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "log_sha256": "9b95dd69c7e47e2f3eceef4f654dee7495be5661f6257a05cff3606787a3b6a5",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "actual_load_task": "aframe161",
+    "comparison": "different cd36363ab0be4d48703e2e944cab6f92eb1bbdc9de706c81047b78fa79d5fc9b cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B23802",
+      "message": "R2 max value is outside of the allowed memory range",
+      "processed": 3776377,
+      "stack": "488"
+    },
+    "mapping": {
+      "P": "0xd90",
+      "section": "kprobe/trusted",
+      "section_instruction": 23802,
+      "BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-jiR089/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-7zns_nuh/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "native_BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-jiR089/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-7zns_nuh/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "label_line": 10177,
+      "line_distance": 12,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "d90: 38694848     \tldrb\tw8, [x2, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-jiR089/trusted_arm64.proof.o",
+      "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-jiR089/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-jiR089/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-kVC4l0",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-kVC4l0/trusted_arm64.bpf.o",
+    "B_sha256": "04c884f2fb2fc7c2bf21be1953a76506a229182cf36cf3b6bff4b4e681db539a",
+    "B_digest": "cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-kVC4l0.json",
+    "context_sha256": "12d300562cecdf93c61695b557dcec957622d6c0739c80b9361288f2c9e71c37",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-017/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "log_sha256": "9b95dd69c7e47e2f3eceef4f654dee7495be5661f6257a05cff3606787a3b6a5",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "actual_load_task": "aframe161",
+    "comparison": "different cd36363ab0be4d48703e2e944cab6f92eb1bbdc9de706c81047b78fa79d5fc9b cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B23802",
+      "message": "R2 max value is outside of the allowed memory range",
+      "processed": 3776377,
+      "stack": "488"
+    },
+    "mapping": {
+      "P": "0xd90",
+      "section": "kprobe/trusted",
+      "section_instruction": 23802,
+      "BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-kVC4l0/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-0fzu5qco/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "native_BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-kVC4l0/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-0fzu5qco/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "label_line": 10177,
+      "line_distance": 12,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "d90: 38694848     \tldrb\tw8, [x2, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-kVC4l0/trusted_arm64.proof.o",
+      "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-kVC4l0/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-kVC4l0/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-l3ObNt",
+    "application": "tetragon",
+    "entry": "generic_kprobe_filter_arg",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-l3ObNt/trusted_arm64.bpf.o",
+    "B_sha256": "32c4b2c61043a61d5f838538454b586f711516efb4f61f0650c555beb3accddb",
+    "B_digest": "22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-l3ObNt.json",
+    "context_sha256": "4db27d3779912c050221cbf6a97c3a2dc60a02d653f6b891c82dd3ad49975c0f",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-016/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.log.gz",
+    "log_sha256": "a653a248717eac50041a6086802cec52f8b358ba5b7910a23934cb4c5d28b7e9",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+    "actual_load_task": "aframe161",
+    "comparison": "different 46ce79ec663b31bcea1b1bf3982543f2a3bd25541e65f8a3729ec923b6cf66c7 22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B1532",
+      "message": "R3 unbounded memory access, make sure to bounds check any such access",
+      "processed": 28991,
+      "stack": "504"
+    },
+    "mapping": {
+      "P": "0x184",
+      "section": "kprobe/trusted",
+      "section_instruction": 1532,
+      "BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-l3ObNt/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-shr63jvn/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "native_BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-l3ObNt/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-shr63jvn/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "label_line": 1440,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "184: b87d694a     \tldr\tw10, [x10, x29]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-l3ObNt/trusted_arm64.proof.o",
+      "native_proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-l3ObNt/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-l3ObNt/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/trusted_arm64.bpf.o",
+    "B_sha256": "4fe344c74d71a748479b745f640cef59f6ed8302524984678ed00f75526dfba9",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR.json",
+    "context_sha256": "3ae380b485464b39d115431ea5be7913a54585965addc1732d05d1155aa3ccc4",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-gucloxac/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-gucloxac/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-lLjUcR/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-lLjUcR/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-lLjUcR/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/trusted_arm64.bpf.o",
+    "B_sha256": "d0084565360fd693d8125a6f67b30f21adc8f0de6e8ad759e240dc30c6a5ed69",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK.json",
+    "context_sha256": "c2f741cee559370d488ed85b643e6e1b16ab5c6b440771c3c38bbffc3a348f70",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-6tl_z1s1/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-6tl_z1s1/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-lTvuuK/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-lTvuuK/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-lTvuuK/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/trusted_arm64.bpf.o",
+    "B_sha256": "edb82ccd7d7259fd734a13a61874d5e007d89109dd548f0ff8e0eb91a59cd81e",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g.json",
+    "context_sha256": "a9e07bcf7cb0cbdc82860dab34298c806fc61ec2714f9a61d6cac2a87859b23f",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-kq38tfv4/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-kq38tfv4/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-pjaR8g/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-pjaR8g/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-pjaR8g/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM",
+    "application": "tetragon",
+    "entry": "generic_retkprobe_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/trusted_arm64.bpf.o",
+    "B_sha256": "d7e62a5a504804395e61c8cac6f62b1478f994d13784f03d4fd30e94d414aafc",
+    "B_digest": "4e15acc9d5c85f48ab07a469ab531f21a5d95caaf6c1c668f7561398440fde4b",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM.json",
+    "context_sha256": "14aa69e1d600317345e0c14a6ff3946e2969b03db942b02b65c6f3f69400be67",
+    "log": "/workspaces/kprog-raw/aframe167/results/aframe167-000/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO.log.gz",
+    "log_sha256": "c4f0ff3a1bad36f13403aaeb0153b917e67918478a0490258e69ea806e3c2099",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "actual_load_task": "aframe167",
+    "comparison": "different 6f2c5bd058c2ef31ebb87fe38418b04f2792fc3ebb0a54d727d7e62b3b9ccfd4 4e15acc9d5c85f48ab07a469ab531f21a5d95caaf6c1c668f7561398440fde4b",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B38282",
+      "message": "BPF program is too large. Processed 16777217 insn",
+      "processed": 16777217,
+      "stack": "432"
+    },
+    "mapping": {
+      "P": "0x36c4",
+      "section": "kprobe/trusted",
+      "section_instruction": 38282,
+      "BTF": {
+        "offset": 306256,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-5361aa4d42b0bdfdf0df551dba31098af7d73f39ae91e16283135c31b7905e7d-rk4cegnn/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2ULL);",
+        "line": 44702
+      },
+      "native_BTF": {
+        "offset": 306256,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-5361aa4d42b0bdfdf0df551dba31098af7d73f39ae91e16283135c31b7905e7d-rk4cegnn/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2ULL);",
+        "line": 44702
+      },
+      "label_line": 44700,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "36c4: 11000908     \tadd\tw8, w8, #0x2"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/trusted_arm64.proof.o",
+      "native_proof_sha256": "7975248c5560aa5f1435f3b2db00ebdcdcf5de17daca9735dfff591a3f95d4ef"
+    },
+    "next_step": "agenerr",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-pzCbRM/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-pzCbRM/metadata.json",
+    "P_input_sha256": "d006956226dd374adf5dd16b2c3fe4eafe93af888c270d05f2e26b32a7824c21"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/trusted_arm64.bpf.o",
+    "B_sha256": "e78cb609e493aeca2de5b6f8953faf3c37ab0b273eb5fe7134b191d0e4f38ebc",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm.json",
+    "context_sha256": "e7e191f28e5ed91561a06e16287d7907f3752d03cf2619eb330e2b173c711ac5",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-efo_ig5a/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-efo_ig5a/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-rQWpZm/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-rQWpZm/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-rQWpZm/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-ranU2v",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-ranU2v/trusted_arm64.bpf.o",
+    "B_sha256": "2d819cd59be4f9b4aeefbb8fd87fe8b3c22050234955b8ec0d1b39ff0875d96a",
+    "B_digest": "cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-ranU2v.json",
+    "context_sha256": "93a9176b680a2834c64c718e13af7cef77929e38605a622b0a9517c4475608d5",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-017/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "log_sha256": "9b95dd69c7e47e2f3eceef4f654dee7495be5661f6257a05cff3606787a3b6a5",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "actual_load_task": "aframe161",
+    "comparison": "different cd36363ab0be4d48703e2e944cab6f92eb1bbdc9de706c81047b78fa79d5fc9b cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B23802",
+      "message": "R2 max value is outside of the allowed memory range",
+      "processed": 3776377,
+      "stack": "488"
+    },
+    "mapping": {
+      "P": "0xd90",
+      "section": "kprobe/trusted",
+      "section_instruction": 23802,
+      "BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-ranU2v/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-ildrramu/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "native_BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-ranU2v/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-ildrramu/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "label_line": 10177,
+      "line_distance": 12,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "d90: 38694848     \tldrb\tw8, [x2, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-ranU2v/trusted_arm64.proof.o",
+      "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-ranU2v/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-ranU2v/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-tPnquf",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_event",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-tPnquf/trusted_arm64.bpf.o",
+    "B_sha256": "efa317eb633cc005e4df4a1f97088fe5ff5dbb543b8ff9a0fd15e3bd07528532",
+    "B_digest": "cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-tPnquf.json",
+    "context_sha256": "65fb78d94b0fde9df0cf04f9d30b6068744ed7ab9f3f29d7da0b690ca28c3ddf",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-017/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "log_sha256": "9b95dd69c7e47e2f3eceef4f654dee7495be5661f6257a05cff3606787a3b6a5",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "actual_load_task": "aframe161",
+    "comparison": "different cd36363ab0be4d48703e2e944cab6f92eb1bbdc9de706c81047b78fa79d5fc9b cd68587b67c2b2d794f6138f2b2f814533f7f2c4d7ccb6e3995852e189995f07",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B23802",
+      "message": "R2 max value is outside of the allowed memory range",
+      "processed": 3776377,
+      "stack": "488"
+    },
+    "mapping": {
+      "P": "0xd90",
+      "section": "kprobe/trusted",
+      "section_instruction": 23802,
+      "BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-tPnquf/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-406bma5z/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "native_BTF": {
+        "offset": 190152,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-tPnquf/cache/.build-612b67fd275d45d976b963e6eadbc3c1762ee44ca5a331114ac515ccd8e879a5-406bma5z/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 10189
+      },
+      "label_line": 10177,
+      "line_distance": 12,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "d90: 38694848     \tldrb\tw8, [x2, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-tPnquf/trusted_arm64.proof.o",
+      "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-tPnquf/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-tPnquf/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-vMzTvN",
+    "application": "tetragon",
+    "entry": "generic_kprobe_filter_arg",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-vMzTvN/trusted_arm64.bpf.o",
+    "B_sha256": "5284fe4651c67f49604f21cea112623c6e89961c25571348be83fcb865ec9c41",
+    "B_digest": "22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-vMzTvN.json",
+    "context_sha256": "365a42ed33d33e65f7e9ec6a71ab266dde2cc543efb1ca20240c20f91eda5067",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-016/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.log.gz",
+    "log_sha256": "a653a248717eac50041a6086802cec52f8b358ba5b7910a23934cb4c5d28b7e9",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+    "actual_load_task": "aframe161",
+    "comparison": "different 46ce79ec663b31bcea1b1bf3982543f2a3bd25541e65f8a3729ec923b6cf66c7 22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B1532",
+      "message": "R3 unbounded memory access, make sure to bounds check any such access",
+      "processed": 28991,
+      "stack": "504"
+    },
+    "mapping": {
+      "P": "0x184",
+      "section": "kprobe/trusted",
+      "section_instruction": 1532,
+      "BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-vMzTvN/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-mc66ln64/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "native_BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-vMzTvN/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-mc66ln64/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "label_line": 1440,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "184: b87d694a     \tldr\tw10, [x10, x29]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-vMzTvN/trusted_arm64.proof.o",
+      "native_proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-vMzTvN/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-vMzTvN/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-vQ5kS4",
+    "application": "tetragon",
+    "entry": "generic_kprobe_filter_arg",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-vQ5kS4/trusted_arm64.bpf.o",
+    "B_sha256": "34cd55790fbadd3cabbb14471241ff1cf511dd7d316ac7df507a26a3e0d6a66a",
+    "B_digest": "22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-vQ5kS4.json",
+    "context_sha256": "9b5b8cc13f276cacc3c39e9e105962aa67b1cc0434388a818a8bea39864f8702",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-016/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.log.gz",
+    "log_sha256": "a653a248717eac50041a6086802cec52f8b358ba5b7910a23934cb4c5d28b7e9",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+    "actual_load_task": "aframe161",
+    "comparison": "different 46ce79ec663b31bcea1b1bf3982543f2a3bd25541e65f8a3729ec923b6cf66c7 22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B1532",
+      "message": "R3 unbounded memory access, make sure to bounds check any such access",
+      "processed": 28991,
+      "stack": "504"
+    },
+    "mapping": {
+      "P": "0x184",
+      "section": "kprobe/trusted",
+      "section_instruction": 1532,
+      "BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-vQ5kS4/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-fof3ij9h/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "native_BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-vQ5kS4/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-fof3ij9h/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "label_line": 1440,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "184: b87d694a     \tldr\tw10, [x10, x29]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-vQ5kS4/trusted_arm64.proof.o",
+      "native_proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-vQ5kS4/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-vQ5kS4/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs",
+    "application": "tetragon",
+    "entry": "event_execve",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs/trusted_arm64.bpf.o",
+    "B_sha256": "cf0d8a270f09f8039b0f87b721e8ce9a5e67f56ac66c669a7142dbffe4795416",
+    "B_digest": "db02d3c663ef53e6bce3967603a27c370dc136c28cb1ec58b0b3e4a6910e0c91",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs.json",
+    "context_sha256": "5fc288313a30e5560a8e67379fb1bce61a9b8020b3a20458ddf6c9c91f86f385",
+    "log": "/workspaces/kprog-raw/aframe167/results/aframe167-001/arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs.log.gz",
+    "log_sha256": "b33978e0a48bdcbd169322c999a19487e57d6d22efa99c73dc44b0f1a868e0cc",
+    "mode": "one-changed-B-load",
+    "claim_rc": 1,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs",
+    "actual_load_task": "aframe167",
+    "comparison": "different: btf rel .rel.text rel .reltracepoint/trusted/trusted sec .text sec tracepoint/trusted/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B57112",
+      "message": "R9 max value is outside of the allowed memory range",
+      "processed": 3751536,
+      "stack": "464"
+    },
+    "mapping": {
+      "P": "0x1d8c",
+      "section": "tracepoint/trusted/trusted",
+      "section_instruction": 57112,
+      "BTF": {
+        "offset": 456624,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs/cache/.build-273542c46537b4ddc21641bc5a5c85481e923f8d9f71a8c2b58ae87ca27cbcee-7uahhhuw/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X22, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 23726
+      },
+      "native_BTF": {
+        "offset": 456624,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs/cache/.build-273542c46537b4ddc21641bc5a5c85481e923f8d9f71a8c2b58ae87ca27cbcee-7uahhhuw/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X22, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 23726
+      },
+      "label_line": 23713,
+      "line_distance": 13,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "1d8c: 38694ac8     \tldrb\tw8, [x22, w9, uxtw]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-vSeBHs/trusted_arm64.proof.o",
+      "native_proof_sha256": "38282d59a111c8f7d94003a300ff2fbab6cc40798a5763975682e7b21554eb44"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-vSeBHs/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-vSeBHs/metadata.json",
+    "P_input_sha256": "4e897953ac0614a66cb70f45e3f0367918274dbcfb7f821221ef62fc8afae00d"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b",
+    "application": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/trusted_arm64.bpf.o",
+    "B_sha256": "476fec90dba260acace33954654d1022330d6b59daddca3b173baa5fa75f2919",
+    "B_digest": "4eace14ddf3a7418d9fe055b14e0168e489740e94406f8ab4df6d3e941b7a367",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b.json",
+    "context_sha256": "bd450c3a03bbf0ae2d7f2387ae4871f33e19a21162608b80b86e2cb3ed5bcc57",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-015/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "log_sha256": "f150598177c4c38ff07f53e23f31e5179d7b7332687b427e1f96c10c03889900",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "actual_load_task": "aframe161",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "comparison_method": "bsame.py",
+    "summary": {
+      "verdict": "refused",
+      "B": "B4192",
+      "message": "math between map_value pointer and 4294967168 is not allowed",
+      "processed": 2151,
+      "stack": "280"
+    },
+    "mapping": {
+      "P": "0xaf8",
+      "section": "kprobe/trusted",
+      "section_instruction": 4192,
+      "BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-jrb0_2yg/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "native_BTF": {
+        "offset": 33408,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/cache/.build-2380fe1eb5cc2db0b2ebfeb7db1a067a10fecd10748165cb9db526375ca6a2d3-jrb0_2yg/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_REG, ARM64_X2, ARM64_X23, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+        "line": 9312
+      },
+      "label_line": 9310,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "af8: ab1302e2     \tadds\tx2, x23, x19"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-xDQ20b/trusted_arm64.proof.o",
+      "native_proof_sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-xDQ20b/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-xDQ20b/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-z2sCGR",
+    "application": "tetragon",
+    "entry": "generic_kprobe_filter_arg",
+    "status": "refused",
+    "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-z2sCGR/trusted_arm64.bpf.o",
+    "B_sha256": "81f8524e0b3df1730cf7d9a14adcecc6353e172056961a704f9a255977d2a6c2",
+    "B_digest": "22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "context": "/workspaces/kprog-raw/aframe167/contexts/arm64_qemu_corpus_19700101_000003_665543-post-z2sCGR.json",
+    "context_sha256": "6bf0b34e261a3f19fa00b4945446869b84a15f79a7697a194a4d0e802e65079b",
+    "log": "/workspaces/kprog-raw/aframe161/results/aframe161-016/arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ.log.gz",
+    "log_sha256": "a653a248717eac50041a6086802cec52f8b358ba5b7910a23934cb4c5d28b7e9",
+    "mode": "retained-index",
+    "claim_rc": 0,
+    "actual_load_request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+    "actual_load_task": "aframe161",
+    "comparison": "different 46ce79ec663b31bcea1b1bf3982543f2a3bd25541e65f8a3729ec923b6cf66c7 22c0fa5c42a9107f66db3e54de4f14c0fc00a10ca5277d10d35f157a544b3a43",
+    "comparison_method": "bsame canonical digest versus indexed retained B_digest; retained object absent",
+    "summary": {
+      "verdict": "refused",
+      "B": "B1532",
+      "message": "R3 unbounded memory access, make sure to bounds check any such access",
+      "processed": 28991,
+      "stack": "504"
+    },
+    "mapping": {
+      "P": "0x184",
+      "section": "kprobe/trusted",
+      "section_instruction": 1532,
+      "BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-z2sCGR/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-zubv2m61/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "native_BTF": {
+        "offset": 12032,
+        "file": "/var/tmp/kprog-tmp/aframe167/build/arm64_qemu_corpus_19700101_000003_665543-post-z2sCGR/cache/.build-8ac1c4ed59d7b4548c6204f59065d8224df8143d34b0d768da12fc21aa80961e-zubv2m61/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 1442
+      },
+      "label_line": 1440,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label",
+      "native_instruction": [
+        "184: b87d694a     \tldr\tw10, [x10, x29]"
+      ],
+      "native_proof": "/workspaces/kprog-raw/aframe167/gen/arm64_qemu_corpus_19700101_000003_665543-post-z2sCGR/trusted_arm64.proof.o",
+      "native_proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a"
+    },
+    "next_step": "arange",
+    "P_input": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-z2sCGR/generated/request.native.o",
+    "P_metadata": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-z2sCGR/metadata.json",
+    "P_input_sha256": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f"
+  }
+]
