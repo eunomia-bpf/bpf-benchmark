@@ -1,0 +1,570 @@
+{
+  "fixtures": {
+    "ssa": {
+      "cases": 65536,
+      "checksums": [
+        "7290516142455750656",
+        "7290516142455750656",
+        "7290516142455750656",
+        "7290516142455750656",
+        "7290516142455750656",
+        "7290516142455750656",
+        "7290516142455750656",
+        "7290516142455750656"
+      ]
+    },
+    "automatic": {
+      "cases": 65536,
+      "checksums": [
+        "10662609828400758784",
+        "10662609828400758784",
+        "10662609828400758784",
+        "10662609828400758784",
+        "10662609828400758784",
+        "10662609828400758784"
+      ]
+    },
+    "reshaped": {
+      "cases": 65536,
+      "checksums": [
+        "10662609828400758784",
+        "10662609828400758784",
+        "10662609828400758784",
+        "10662609828400758784"
+      ]
+    },
+    "private": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "capture_type": "{ i32, i1 }"
+    },
+    "carried": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "capture_type": "{ i32, i32, i1 }"
+    },
+    "immutable": {
+      "cases": 65536,
+      "checksums": [
+        "16985061697589149696",
+        "16985061697589149696",
+        "16985061697589149696",
+        "16985061697589149696"
+      ],
+      "forwarded_tables": 1
+    },
+    "helper-write": {
+      "cases": 65536,
+      "checksums": [
+        "2968899217404526592",
+        "2968899217404526592",
+        "2968899217404526592",
+        "2968899217404526592"
+      ],
+      "forwarded_tables": 0
+    },
+    "merged-write": {
+      "cases": 65536,
+      "checksums": [
+        "14040098488975228928",
+        "14040098488975228928",
+        "14040098488975228928",
+        "14040098488975228928"
+      ],
+      "forwarded_tables": 0
+    },
+    "write-only": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "discarded_objects": 1
+    },
+    "read-after": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "discarded_objects": 0
+    },
+    "volatile-write": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "discarded_objects": 0
+    },
+    "boundary-embedded": {
+      "cases": 65536,
+      "checksum": "4632167186340806656"
+    },
+    "boundary-escaped": {
+      "cases": 65536,
+      "checksum": "4632167186340806656"
+    },
+    "boundary-volatile": {
+      "cases": 65536,
+      "checksum": "4632167186340806656"
+    },
+    "boundary-atomic": {
+      "cases": 65536,
+      "checksum": "4632167186340806656"
+    },
+    "boundary-aligned": {
+      "cases": 65536,
+      "checksum": "4632167186340806656"
+    },
+    "register-aggregate": {
+      "cases": 65536,
+      "checksums": [
+        "6889495681036222464",
+        "6889495681036222464"
+      ],
+      "aggregate_embedded": true
+    },
+    "register-projection": {
+      "cases": 65536,
+      "checksums": [
+        "6889495681036222464",
+        "6889495681036222464"
+      ],
+      "aggregate_embedded": true
+    },
+    "register-phi": {
+      "cases": 65536,
+      "checksums": [
+        "6889495681036222464",
+        "6889495681036222464"
+      ],
+      "aggregate_embedded": true
+    },
+    "register-select": {
+      "cases": 65536,
+      "checksums": [
+        "6889495681036222464",
+        "6889495681036222464"
+      ],
+      "aggregate_embedded": true
+    },
+    "register-cycle": {
+      "cases": 65536,
+      "checksums": [
+        "6889495681036222464",
+        "6889495681036222464"
+      ],
+      "aggregate_embedded": true
+    },
+    "register-escape": {
+      "cases": 65536,
+      "checksums": [
+        "6889495681036222464",
+        "6889495681036222464"
+      ],
+      "aggregate_embedded": false
+    },
+    "register-offset": {
+      "cases": 65536,
+      "checksums": [
+        "1400010117821267968",
+        "1400010117821267968"
+      ],
+      "aggregate_embedded": false
+    },
+    "register-compare": {
+      "cases": 65536,
+      "checksums": [
+        "6889495681036222464",
+        "6889495681036222464"
+      ],
+      "aggregate_embedded": false
+    },
+    "shared-snapshot-stable": {
+      "cases": 65536,
+      "checksums": [
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840"
+      ]
+    },
+    "shared-snapshot-changed": {
+      "cases": 65536,
+      "checksums": [
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840"
+      ]
+    },
+    "shared-snapshot-call": {
+      "cases": 65536,
+      "checksums": [
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840"
+      ]
+    },
+    "shared-snapshot-volatile": {
+      "cases": 65536,
+      "checksums": [
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840"
+      ]
+    },
+    "shared-snapshot-lifetime": {
+      "cases": 65536,
+      "checksums": [
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840",
+        "12636011996516515840"
+      ]
+    },
+    "snapshot-stable": {
+      "cases": 65536,
+      "checksums": [
+        "16732107319961255936",
+        "16732107319961255936",
+        "16732107319961255936",
+        "16732107319961255936"
+      ]
+    },
+    "snapshot-alias": {
+      "cases": 65536,
+      "checksums": [
+        "7675978418146574336",
+        "7675978418146574336",
+        "7675978418146574336",
+        "7675978418146574336"
+      ]
+    },
+    "snapshot-call": {
+      "cases": 65536,
+      "checksums": [
+        "7675978418146574336",
+        "7675978418146574336",
+        "7675978418146574336",
+        "7675978418146574336"
+      ]
+    },
+    "snapshot-volatile": {
+      "cases": 65536,
+      "checksums": [
+        "7675978418146574336",
+        "7675978418146574336",
+        "7675978418146574336",
+        "7675978418146574336"
+      ]
+    },
+    "captured-table-stable": {
+      "cases": 65536,
+      "checksums": [
+        "8477071192945033216",
+        "8477071192945033216",
+        "8477071192945033216",
+        "8477071192945033216",
+        "8477071192945033216",
+        "8477071192945033216"
+      ]
+    },
+    "captured-table-modified": {
+      "cases": 65536,
+      "checksums": [
+        "8107704723442794496",
+        "8107704723442794496",
+        "8107704723442794496",
+        "8107704723442794496"
+      ]
+    },
+    "captured-table-dynamic": {
+      "cases": 65536,
+      "checksums": [
+        "7057269385896230912",
+        "7057269385896230912",
+        "7057269385896230912",
+        "7057269385896230912"
+      ]
+    },
+    "captured-table-escaped": {
+      "cases": 65536,
+      "checksums": [
+        "8107704723442794496",
+        "8107704723442794496",
+        "8107704723442794496",
+        "8107704723442794496"
+      ]
+    },
+    "captured-table-volatile": {
+      "cases": 65536,
+      "checksums": [
+        "8477071192945033216",
+        "8477071192945033216",
+        "8477071192945033216",
+        "8477071192945033216"
+      ]
+    },
+    "shared-peak": {
+      "cases": 65536,
+      "checksums": [
+        "2993081195328471040",
+        "2993081195328471040",
+        "2993081195328471040",
+        "2993081195328471040"
+      ]
+    },
+    "schedule-plain": {
+      "cases": 65536,
+      "checksums": [
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "schedule-phi": {
+      "cases": 65536,
+      "checksums": [
+        "17335117414802011392",
+        "17335117414802011392",
+        "17335117414802011392",
+        "17335117414802011392"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "schedule-mutated": {
+      "cases": 65536,
+      "checksums": [
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192"
+      ],
+      "diagnostic": "early capture stores=0 late capture uses=0"
+    },
+    "schedule-escape": {
+      "cases": 65536,
+      "checksums": [
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192"
+      ],
+      "diagnostic": "early capture stores=0 late capture uses=0"
+    },
+    "schedule-volatile": {
+      "cases": 65536,
+      "checksums": [
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192"
+      ],
+      "diagnostic": "early capture stores=0 late capture uses=0"
+    },
+    "schedule-caller-read": {
+      "cases": 65536,
+      "checksums": [
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192"
+      ],
+      "diagnostic": "early capture stores=0 late capture uses=0"
+    },
+    "schedule-same-address": {
+      "cases": 65536,
+      "checksums": [
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "schedule-other-address": {
+      "cases": 65536,
+      "checksums": [
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192",
+        "7474392825330696192"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "mixed-schedule-select": {
+      "cases": 65536,
+      "checksums": [
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "mixed-schedule-phi": {
+      "cases": 65536,
+      "checksums": [
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "mixed-schedule-cycle": {
+      "cases": 65536,
+      "checksums": [
+        "341596137046698129",
+        "341596137046698129",
+        "341596137046698129",
+        "341596137046698129"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "mixed-schedule-external": {
+      "cases": 65536,
+      "checksums": [
+        "11562568458189423032",
+        "11562568458189423032",
+        "11562568458189423032",
+        "11562568458189423032"
+      ],
+      "diagnostic": "early capture stores=2 late capture uses=2"
+    },
+    "mixed-schedule-partial": {
+      "cases": 65536,
+      "checksums": [
+        "536131965118676992",
+        "536131965118676992",
+        "536131965118676992",
+        "536131965118676992"
+      ],
+      "diagnostic": "early capture stores=1 late capture uses=2"
+    },
+    "mixed-schedule-escape": {
+      "cases": 65536,
+      "checksums": [
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560"
+      ],
+      "diagnostic": "early capture stores=0 late capture uses=0"
+    },
+    "mixed-schedule-volatile": {
+      "cases": 65536,
+      "checksums": [
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560",
+        "536071862896066560"
+      ],
+      "diagnostic": "early capture stores=0 late capture uses=0"
+    },
+    "remat-capture-ptrtoint": {
+      "cases": 65536,
+      "checksums": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "diagnostic": "discarded write-only captured objects=0\nforwarded immutable pointer tables=0\nshared memory-version snapshots=0 source_objects=0\nembedded scalar boundary objects=0\nrepacked capture fields=2\nrematerialized capture fields=1"
+    },
+    "remat-capture-gep": {
+      "cases": 65536,
+      "checksums": [
+        "529451984845012992",
+        "529451984845012992",
+        "529451984845012992",
+        "529451984845012992"
+      ],
+      "diagnostic": "discarded write-only captured objects=0\nforwarded immutable pointer tables=0\nshared memory-version snapshots=0 source_objects=0\nembedded scalar boundary objects=0\nrepacked capture fields=2\nrematerialized capture fields=1"
+    },
+    "remat-capture-chain": {
+      "cases": 65536,
+      "checksums": [
+        "529451984845012992",
+        "529451984845012992",
+        "529451984845012992",
+        "529451984845012992"
+      ],
+      "diagnostic": "discarded write-only captured objects=0\nforwarded immutable pointer tables=0\nshared memory-version snapshots=0 source_objects=0\nembedded scalar boundary objects=0\nrepacked capture fields=3\nrematerialized capture fields=2"
+    },
+    "remat-capture-uncaptured": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "diagnostic": "discarded write-only captured objects=0\nforwarded immutable pointer tables=0\nshared memory-version snapshots=0 source_objects=0\nembedded scalar boundary objects=0\nrepacked capture fields=2\nrematerialized capture fields=0"
+    },
+    "remat-capture-load": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "diagnostic": "discarded write-only captured objects=0\nforwarded immutable pointer tables=0\nshared memory-version snapshots=0 source_objects=0\nembedded scalar boundary objects=0\nrepacked capture fields=2\nrematerialized capture fields=0"
+    },
+    "remat-capture-changed-load": {
+      "cases": 65536,
+      "checksums": [
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776",
+        "17589425696835403776"
+      ],
+      "diagnostic": "discarded write-only captured objects=0\nforwarded immutable pointer tables=0\nshared memory-version snapshots=0 source_objects=0\nembedded scalar boundary objects=0\nrepacked capture fields=2\nrematerialized capture fields=0"
+    },
+    "remat-capture-debug": {
+      "cases": 65536,
+      "checksums": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "diagnostic": "discarded write-only captured objects=0\nforwarded immutable pointer tables=0\nshared memory-version snapshots=0 source_objects=0\nembedded scalar boundary objects=0\nrepacked capture fields=2\nrematerialized capture fields=1"
+    }
+  },
+  "automatic_function_sizes": [
+    63,
+    38,
+    44,
+    42,
+    46,
+    50,
+    34,
+    34,
+    47
+  ],
+  "final_inventory": "f instructions=200 allocas=11\nf.native_region.capture instructions=28 allocas=0"
+}

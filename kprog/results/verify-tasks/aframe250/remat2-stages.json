@@ -1,0 +1,102 @@
+[
+  {
+    "stage": "build",
+    "returncode": 0,
+    "seconds": 4.99725839200255,
+    "peak_rss_kib": 398708,
+    "command": [
+      "bash",
+      "/workspaces/kprog-raw/aframe250/build.sh"
+    ]
+  },
+  {
+    "stage": "tests",
+    "returncode": 0,
+    "seconds": 14.228127465998114,
+    "peak_rss_kib": 100768,
+    "command": [
+      "python3",
+      "/var/tmp/kprog-worktrees/kprog-aframe250/kprog/arm64/test_optimizer_region.py",
+      "/var/tmp/kprog-tmp/aframe250/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe250/tests-remat2",
+      "/workspaces/kprog-raw/aframe250/tests-remat2.json"
+    ]
+  },
+  {
+    "stage": "repack",
+    "returncode": 0,
+    "seconds": 2.6834896610016585,
+    "peak_rss_kib": 416992,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe250/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc",
+      "/var/tmp/kprog-tmp/aframe250/remat.bc",
+      "--repack-remat",
+      "0"
+    ]
+  },
+  {
+    "stage": "schedule",
+    "returncode": 0,
+    "seconds": 2.4182282969995867,
+    "peak_rss_kib": 393116,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe250/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe250/remat.bc",
+      "/var/tmp/kprog-tmp/aframe250/remat-scheduled.bc",
+      "--schedule",
+      "0"
+    ]
+  },
+  {
+    "stage": "promote",
+    "returncode": 0,
+    "seconds": 2.983326304001821,
+    "peak_rss_kib": 405560,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce),globaldce",
+      "/var/tmp/kprog-tmp/aframe250/remat-scheduled.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe250/remat-compact.bc"
+    ]
+  },
+  {
+    "stage": "verify",
+    "returncode": 0,
+    "seconds": 2.014056867999898,
+    "peak_rss_kib": 359424,
+    "command": [
+      "opt-18",
+      "-passes=verify",
+      "/var/tmp/kprog-tmp/aframe250/remat-compact.bc",
+      "-disable-output"
+    ]
+  },
+  {
+    "stage": "frames",
+    "returncode": 0,
+    "seconds": 18.453578542998002,
+    "peak_rss_kib": 946604,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe250/remat-compact.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  },
+  {
+    "stage": "live",
+    "returncode": 0,
+    "seconds": 17.300054920000548,
+    "peak_rss_kib": 837564,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/segment-bound",
+      "/var/tmp/kprog-tmp/aframe250/remat-compact.bc",
+      "-stop-before=regallocbasic",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]

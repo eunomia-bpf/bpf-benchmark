@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "build",
+    "returncode": 0,
+    "seconds": 4.887307417000557,
+    "peak_rss_kib": 398644,
+    "command": [
+      "bash",
+      "/workspaces/kprog-raw/aframe250/build.sh"
+    ]
+  },
+  {
+    "stage": "tests",
+    "returncode": 0,
+    "seconds": 13.581616063998808,
+    "peak_rss_kib": 100860,
+    "command": [
+      "python3",
+      "/var/tmp/kprog-worktrees/kprog-aframe250/kprog/arm64/test_optimizer_region.py",
+      "/var/tmp/kprog-tmp/aframe250/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe250/tests-remat",
+      "/workspaces/kprog-raw/aframe250/tests-remat.json"
+    ]
+  },
+  {
+    "stage": "repack",
+    "returncode": 5,
+    "seconds": 2.0567808050000167,
+    "peak_rss_kib": 380788,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe250/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc",
+      "/var/tmp/kprog-tmp/aframe250/remat.bc",
+      "--repack-remat",
+      "0"
+    ]
+  }
+]

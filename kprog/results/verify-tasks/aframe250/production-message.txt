@@ -1,0 +1,11 @@
+Schedule immutable capture fields independently of mixed addresses
+
+Track every capture-relative offset through constant projections and merges.
+Keep mixed accesses in place and include all their writes in overlap checks.
+Independent fields retain their unique initialization and can be scheduled
+around SSA definitions and uses.
+
+Follows kprog/docs/design.md: a faithful (no-sanitization) ISA interpreter,
+specialized to P. The transformation precedes static checking and preserves
+every source memory effect. O0/O2 fixtures cover mixed roots, distinct offsets,
+cyclic PHIs, overlapping writes, volatile observations and escaped addresses.

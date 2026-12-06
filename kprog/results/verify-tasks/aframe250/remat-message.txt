@@ -1,0 +1,12 @@
+Rematerialize capture casts and constant address projections
+
+Add an explicit --repack-remat mode that derives captured casts and constant
+projections from their captured SSA operands. Memory reads remain separate
+inputs, including reads whose source changes before the helper invocation.
+Synthetic instructions carry no caller subprogram location; debug types and
+helper subprogram attachments remain in place. Include dependency-order,
+pointer conversion, changed-memory and debug-scope fixtures at O0/O2.
+
+Follows kprog/docs/design.md: a faithful (no-sanitization) ISA interpreter,
+specialized to P. These equivalent scalar operations precede static checking.
+The capture address proof also retains its schedule on signed offset overflow.
