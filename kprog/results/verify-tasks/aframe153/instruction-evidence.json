@@ -1,0 +1,25 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "source_commit": "b87596916c7ca29a0f4a55df44a4125b9e694a9b",
+  "verify_source_commit": "7557b629fb",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "first_refusal_B": 9785,
+  "P": "0x3318",
+  "native_instruction": "strh w10, [x11, w9, uxtw]",
+  "operation": "packed stack-tag masked update for the halfword write",
+  "B_neighborhood": {
+    "9779": "r6 = *(u64 *)(r10 - 0xd0)",
+    "9780": "r6 &= r7",
+    "9781": "*(u64 *)(r10 - 0xd0) = r6",
+    "9782": "r0 >>= 0x3f",
+    "9783": "r0 += -0x1",
+    "9784": "r6 = r3",
+    "9785": "r6 &= r0",
+    "9786": "r6 ^= -0x1",
+    "9787": "r0 = *(u64 *)(r10 - 0xc8)",
+    "9788": "r0 &= r6",
+    "9789": "*(u64 *)(r10 - 0xc8) = r0"
+  },
+  "status": "capture running; no state histogram yet"
+}
