@@ -1,0 +1,2509 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "f47f805798580cb374e8725aeba0450e66f299af",
+  "aggregate_run": "xlsframe99",
+  "state_suffix_run": "xlsframe98",
+  "method": "Map each lowered loop native-source visit group through the native CFG block to its nearest dominating call region; retain mixed region attribution and unmapped visits separately. State suffix and aggregate counters are separate runs and are not chronologically aligned.",
+  "regions": [
+    {
+      "native_call": "0x1654",
+      "region_visits": 7793735,
+      "loops": [
+        {
+          "head_B": 567463,
+          "native_region_mapped_visits": 220968,
+          "mapped_visit_partition": {
+            "0x1654": 220968
+          },
+          "head_visits": 6144,
+          "iterator_next_B": [],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 245963,
+          "native_region_mapped_visits": 15743,
+          "mapped_visit_partition": {
+            "0x1654": 15743
+          },
+          "head_visits": 801,
+          "iterator_next_B": [
+            245965
+          ],
+          "captured_head_instructions": 8,
+          "reference_sets": 3,
+          "predecessor_counts": {
+            "backedge": 6,
+            "other_predecessor": 2
+          },
+          "iterator_next": [
+            {
+              "B": 245965,
+              "processed_instructions": 5,
+              "direct_safe": 3,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "R0": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  2
+                ],
+                [
+                  "rdonly_mem(ref_obj_id=1043091,sz=4)",
+                  1
+                ]
+              ]
+            },
+            "R6": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "map_value(map=event_data_map,ks=4,vs=32536)",
+                  2
+                ],
+                [
+                  "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "R7": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+                  1
+                ]
+              ]
+            },
+            "R8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+                  2
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            },
+            "R9": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "fp-8": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1043091,state=active,depth=1)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1094081,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1094345,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-224": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "???????0",
+                  2
+                ],
+                [
+                  "???????m",
+                  1
+                ]
+              ]
+            },
+            "fp-280": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16377,var_off=(0x0; 0x3fff))",
+                  2
+                ],
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16379,var_off=(0x2000; 0x1fff))",
+                  1
+                ]
+              ]
+            },
+            "fp-296": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "fp-328": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+                  2
+                ],
+                [
+                  "1",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smin=smin32=0,smax=umax=smax32=umax32=16377,var_off=(0x0; 0x3fff))",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16379,var_off=(0x2000; 0x1fff))",
+                  1
+                ]
+              ]
+            },
+            "fp-440": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "6",
+                  2
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-8": 3,
+            "R8": 2,
+            "R6": 2,
+            "R0": 2,
+            "R7": 2,
+            "R9": 2
+          }
+        },
+        {
+          "head_B": 193271,
+          "native_region_mapped_visits": 1967,
+          "mapped_visit_partition": {
+            "0x1654": 1967
+          },
+          "head_visits": 1967,
+          "iterator_next_B": [
+            193273
+          ],
+          "captured_head_instructions": 19,
+          "reference_sets": 7,
+          "predecessor_counts": {
+            "other_predecessor": 7,
+            "backedge": 12
+          },
+          "iterator_next": [
+            {
+              "B": 193273,
+              "processed_instructions": 13,
+              "direct_safe": 6,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 7,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092083,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092255,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1093663,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1093781,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1093912,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-56": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  3
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  2
+                ]
+              ]
+            },
+            "fp-248": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+                  4
+                ],
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  3
+                ]
+              ]
+            },
+            "fp-264": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "mmmm0",
+                  4
+                ],
+                [
+                  "mmmm6",
+                  3
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  4
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  3
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  4
+                ],
+                [
+                  "scalar(umin=1)",
+                  3
+                ]
+              ]
+            },
+            "fp-392": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "map_value(map=event_data_map,ks=4,vs=32536,off=136)",
+                  3
+                ],
+                [
+                  "0",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+                  2
+                ]
+              ]
+            },
+            "fp-408": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  3
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  2
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  4
+                ],
+                [
+                  "0",
+                  3
+                ]
+              ]
+            },
+            "fp-472": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar()",
+                  3
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  2
+                ]
+              ]
+            },
+            "fp-480": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  3
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  2
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  2
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-304": 6,
+            "R6": 6,
+            "fp-8": 6,
+            "fp-224": 6,
+            "R2": 6,
+            "R7": 6
+          }
+        },
+        {
+          "head_B": 214896,
+          "native_region_mapped_visits": 936,
+          "mapped_visit_partition": {
+            "0x1654": 936
+          },
+          "head_visits": 936,
+          "iterator_next_B": [
+            214898
+          ],
+          "captured_head_instructions": 6,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2,
+            "backedge": 4
+          },
+          "iterator_next": [
+            {
+              "B": 214898,
+              "processed_instructions": 4,
+              "direct_safe": 2,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092501,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092946,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-304": 2,
+            "R6": 2,
+            "fp-8": 2,
+            "fp-224": 2,
+            "R2": 2,
+            "R7": 2
+          }
+        },
+        {
+          "head_B": 221718,
+          "native_region_mapped_visits": 897,
+          "mapped_visit_partition": {
+            "0x1654": 897
+          },
+          "head_visits": 897,
+          "iterator_next_B": [
+            221720
+          ],
+          "captured_head_instructions": 6,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2,
+            "backedge": 4
+          },
+          "iterator_next": [
+            {
+              "B": 221720,
+              "processed_instructions": 4,
+              "direct_safe": 2,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092586,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092885,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-304": 2,
+            "R6": 2,
+            "fp-8": 2,
+            "fp-224": 2,
+            "R2": 2,
+            "R7": 2
+          }
+        },
+        {
+          "head_B": 197897,
+          "native_region_mapped_visits": 735,
+          "mapped_visit_partition": {
+            "0x1654": 735
+          },
+          "head_visits": 735,
+          "iterator_next_B": [
+            197899
+          ],
+          "captured_head_instructions": 3,
+          "reference_sets": 3,
+          "predecessor_counts": {
+            "other_predecessor": 3
+          },
+          "iterator_next": [
+            {
+              "B": 197899,
+              "processed_instructions": 3,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092143,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092315,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1093740,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-56": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  1
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  1
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  1
+                ]
+              ]
+            },
+            "fp-248": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+                  2
+                ],
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  1
+                ]
+              ]
+            },
+            "fp-264": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "mmmm0",
+                  2
+                ],
+                [
+                  "mmmm6",
+                  1
+                ]
+              ]
+            },
+            "fp-392": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "0",
+                  1
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+                  1
+                ],
+                [
+                  "map_value(map=event_data_map,ks=4,vs=32536,off=136)",
+                  1
+                ]
+              ]
+            },
+            "fp-408": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  1
+                ]
+              ]
+            },
+            "fp-336": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=5,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  1
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3fff))",
+                  1
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16378,var_off=(0x0; 0x3fff))",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 228536,
+          "native_region_mapped_visits": 724,
+          "mapped_visit_partition": {
+            "0x1654": 724
+          },
+          "head_visits": 724,
+          "iterator_next_B": [
+            228538
+          ],
+          "captured_head_instructions": 4,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2,
+            "backedge": 2
+          },
+          "iterator_next": [
+            {
+              "B": 228538,
+              "processed_instructions": 3,
+              "direct_safe": 1,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092672,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092823,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-304": 1,
+            "R6": 1,
+            "fp-8": 1,
+            "fp-224": 1,
+            "R2": 1,
+            "R7": 1
+          }
+        },
+        {
+          "head_B": 235617,
+          "native_region_mapped_visits": 648,
+          "mapped_visit_partition": {
+            "0x1654": 648
+          },
+          "head_visits": 648,
+          "iterator_next_B": [
+            235619
+          ],
+          "captured_head_instructions": 4,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2,
+            "backedge": 2
+          },
+          "iterator_next": [
+            {
+              "B": 235619,
+              "processed_instructions": 3,
+              "direct_safe": 1,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092742,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092767,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-304": 1,
+            "R6": 1,
+            "fp-8": 1,
+            "fp-224": 1,
+            "R2": 1,
+            "R7": 1
+          }
+        },
+        {
+          "head_B": 208081,
+          "native_region_mapped_visits": 636,
+          "mapped_visit_partition": {
+            "0x1654": 636
+          },
+          "head_visits": 636,
+          "iterator_next_B": [
+            208083
+          ],
+          "captured_head_instructions": 2,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2
+          },
+          "iterator_next": [
+            {
+              "B": 208083,
+              "processed_instructions": 2,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092427,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1093007,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 218329,
+          "native_region_mapped_visits": 489,
+          "mapped_visit_partition": {
+            "0x1654": 489
+          },
+          "head_visits": 489,
+          "iterator_next_B": [
+            218331
+          ],
+          "captured_head_instructions": 2,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2
+          },
+          "iterator_next": [
+            {
+              "B": 218331,
+              "processed_instructions": 2,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092548,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092922,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-376": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            },
+            "fp-488": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 201277,
+          "native_region_mapped_visits": 488,
+          "mapped_visit_partition": {
+            "0x1654": 488
+          },
+          "head_visits": 488,
+          "iterator_next_B": [
+            201279
+          ],
+          "captured_head_instructions": 2,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2
+          },
+          "iterator_next": [
+            {
+              "B": 201279,
+              "processed_instructions": 2,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092353,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1093059,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 225149,
+          "native_region_mapped_visits": 487,
+          "mapped_visit_partition": {
+            "0x1654": 487
+          },
+          "head_visits": 487,
+          "iterator_next_B": [
+            225151
+          ],
+          "captured_head_instructions": 2,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2
+          },
+          "iterator_next": [
+            {
+              "B": 225151,
+              "processed_instructions": 2,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092634,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092861,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-376": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            },
+            "fp-488": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 204701,
+          "native_region_mapped_visits": 483,
+          "mapped_visit_partition": {
+            "0x1654": 483
+          },
+          "head_visits": 483,
+          "iterator_next_B": [
+            204703
+          ],
+          "captured_head_instructions": 2,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2
+          },
+          "iterator_next": [
+            {
+              "B": 204703,
+              "processed_instructions": 2,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092389,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1093036,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-376": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            },
+            "fp-488": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 211507,
+          "native_region_mapped_visits": 475,
+          "mapped_visit_partition": {
+            "0x1654": 475
+          },
+          "head_visits": 475,
+          "iterator_next_B": [
+            211509
+          ],
+          "captured_head_instructions": 2,
+          "reference_sets": 2,
+          "predecessor_counts": {
+            "other_predecessor": 2
+          },
+          "iterator_next": [
+            {
+              "B": 211509,
+              "processed_instructions": 2,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1092463,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1092982,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-320": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  1
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  1
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-376": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            },
+            "fp-448": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            },
+            "fp-488": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  1
+                ],
+                [
+                  "scalar(umin=1)",
+                  1
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 186697,
+          "native_region_mapped_visits": 387,
+          "mapped_visit_partition": {
+            "0x1654": 387
+          },
+          "head_visits": 387,
+          "iterator_next_B": [
+            186699
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 186699,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 232555,
+          "native_region_mapped_visits": 258,
+          "mapped_visit_partition": {
+            "0x1654": 258
+          },
+          "head_visits": 258,
+          "iterator_next_B": [
+            232557
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 232557,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        }
+      ],
+      "observed_failed_convergence_heads": [],
+      "conclusion": "Captured numeric loops have explicit pruning evidence; no failed-convergence head is established by these retained states. Unsampled heads have no assigned state differences."
+    },
+    {
+      "native_call": "0x3f34",
+      "region_visits": 3642740,
+      "loops": [
+        {
+          "head_B": 266055,
+          "native_region_mapped_visits": 797,
+          "mapped_visit_partition": {
+            "0x3f34": 797
+          },
+          "head_visits": 797,
+          "iterator_next_B": [
+            266057
+          ],
+          "captured_head_instructions": 47,
+          "reference_sets": 18,
+          "predecessor_counts": {
+            "backedge": 30,
+            "other_predecessor": 17
+          },
+          "iterator_next": [
+            {
+              "B": 266057,
+              "processed_instructions": 32,
+              "direct_safe": 15,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "R6": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  17
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "R7": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  17
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "R8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  17
+                ],
+                [
+                  "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "R9": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  17
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "fp-8": {
+              "distinct_values": 18,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1059620,state=active,depth=1)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1074124,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1074233,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1076010,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1076046,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-224": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "???????0",
+                  17
+                ],
+                [
+                  "???????m",
+                  1
+                ]
+              ]
+            },
+            "fp-248": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+                  6
+                ]
+              ]
+            },
+            "fp-272": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  12
+                ],
+                [
+                  "scalar()",
+                  6
+                ]
+              ]
+            },
+            "fp-288": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  6
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  6
+                ],
+                [
+                  "0",
+                  6
+                ]
+              ]
+            },
+            "fp-296": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  9
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+                  9
+                ]
+              ]
+            },
+            "fp-304": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+                  6
+                ],
+                [
+                  "scalar(smin=-16,smax=0x7fffffffffffffef)",
+                  6
+                ],
+                [
+                  "-16",
+                  6
+                ]
+              ]
+            },
+            "fp-376": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  12
+                ],
+                [
+                  "0",
+                  6
+                ]
+              ]
+            },
+            "fp-400": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(umin=0x7fffffffffffffc0,umax=0xffffffffffffffb7)",
+                  12
+                ],
+                [
+                  "scalar(smin=umin=0x7fffffffffffffb8,smax=umax=0x7fffffffffffffbf,smin32=-72,smax32=-65,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0x7fffffffffffffb8; 0x7))",
+                  6
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-8": 15,
+            "R8": 14,
+            "R6": 14,
+            "fp-224": 14,
+            "R2": 14,
+            "R7": 14,
+            "R9": 14
+          }
+        },
+        {
+          "head_B": 489478,
+          "native_region_mapped_visits": 790,
+          "mapped_visit_partition": {
+            "0x3f34": 790
+          },
+          "head_visits": 40,
+          "iterator_next_B": [
+            489480
+          ],
+          "captured_head_instructions": 1,
+          "reference_sets": 1,
+          "predecessor_counts": {
+            "other_predecessor": 1
+          },
+          "iterator_next": [
+            {
+              "B": 489480,
+              "processed_instructions": 1,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 344478,
+          "native_region_mapped_visits": 359,
+          "mapped_visit_partition": {
+            "0x3f34": 359
+          },
+          "head_visits": 359,
+          "iterator_next_B": [
+            344480
+          ],
+          "captured_head_instructions": 42,
+          "reference_sets": 15,
+          "predecessor_counts": {
+            "backedge": 28,
+            "other_predecessor": 14
+          },
+          "iterator_next": [
+            {
+              "B": 344480,
+              "processed_instructions": 28,
+              "direct_safe": 14,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "R7": {
+              "distinct_values": 4,
+              "most_common": [
+                [
+                  "scalar(smin=umin=umin32=0xf000,smax=umax=0xffffffff,smin32=0x8000f000,var_off=(0xf000; 0xffff0fff))",
+                  6
+                ],
+                [
+                  "16384",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+                  2
+                ],
+                [
+                  "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "R8": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  14
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "fp-8": {
+              "distinct_values": 15,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1059754,state=active,depth=1)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1066114,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1066283,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1066530,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1066639,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-224": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "???????0",
+                  14
+                ],
+                [
+                  "???????m",
+                  1
+                ]
+              ]
+            },
+            "fp-232": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "mm??????",
+                  7
+                ],
+                [
+                  "00??????",
+                  2
+                ]
+              ]
+            },
+            "fp-240": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+                  9
+                ],
+                [
+                  "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+                  6
+                ]
+              ]
+            },
+            "fp-248": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  8
+                ],
+                [
+                  "scalar(umin=1)",
+                  7
+                ]
+              ]
+            },
+            "fp-256": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  14
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  1
+                ]
+              ]
+            },
+            "fp-272": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  8
+                ],
+                [
+                  "0",
+                  7
+                ]
+              ]
+            },
+            "fp-280": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "mmmm0",
+                  9
+                ],
+                [
+                  "mmmm6",
+                  6
+                ]
+              ]
+            },
+            "fp-288": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  8
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  6
+                ],
+                [
+                  "0",
+                  1
+                ]
+              ]
+            },
+            "fp-304": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar()",
+                  12
+                ],
+                [
+                  "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+                  2
+                ],
+                [
+                  "-16",
+                  1
+                ]
+              ]
+            },
+            "fp-328": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  8
+                ],
+                [
+                  "scalar(umin=1)",
+                  7
+                ]
+              ]
+            },
+            "fp-368": {
+              "distinct_values": 4,
+              "most_common": [
+                [
+                  "map_value(map=event_data_map,ks=4,vs=32536)",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  5
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+                  2
+                ],
+                [
+                  "0",
+                  2
+                ]
+              ]
+            },
+            "fp-376": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  8
+                ],
+                [
+                  "scalar(umin=1)",
+                  7
+                ]
+              ]
+            },
+            "fp-392": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar()",
+                  12
+                ],
+                [
+                  "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+                  2
+                ],
+                [
+                  "-16",
+                  1
+                ]
+              ]
+            },
+            "fp-400": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(umin=0x7fffffffffffffc0,umax=0xffffffffffffffb7)",
+                  9
+                ],
+                [
+                  "scalar(smin=smin32=-72,smax=smax32=-65,umin=0xffffffffffffffb8,umax=0xffffffffffffffbf,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0xffffffffffffffb8; 0x7))",
+                  5
+                ],
+                [
+                  "scalar(smin=umin=0x7fffffffffffffb8,smax=umax=0x7fffffffffffffbf,smin32=-72,smax32=-65,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0x7fffffffffffffb8; 0x7))",
+                  1
+                ]
+              ]
+            },
+            "fp-408": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smin=umin=umin32=0xf000,smax=umax=0xffffffff,smin32=0x8000f000,var_off=(0xf000; 0xffff0fff))",
+                  7
+                ],
+                [
+                  "16384",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+                  2
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "fp-8": 14,
+            "R8": 13,
+            "fp-256": 13,
+            "fp-224": 13,
+            "R2": 13,
+            "R7": 13
+          }
+        }
+      ],
+      "observed_failed_convergence_heads": [],
+      "conclusion": "Captured numeric loops have explicit pruning evidence; no failed-convergence head is established by these retained states. Unsampled heads have no assigned state differences."
+    },
+    {
+      "native_call": "0x4911",
+      "region_visits": 2303488,
+      "loops": [
+        {
+          "head_B": 303446,
+          "native_region_mapped_visits": 2047,
+          "mapped_visit_partition": {
+            "0x4911": 2047
+          },
+          "head_visits": 2047,
+          "iterator_next_B": [
+            303448
+          ],
+          "captured_head_instructions": 42,
+          "reference_sets": 18,
+          "predecessor_counts": {
+            "other_predecessor": 18,
+            "backedge": 24
+          },
+          "iterator_next": [
+            {
+              "B": 303448,
+              "processed_instructions": 30,
+              "direct_safe": 12,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {
+            "fp-8": {
+              "distinct_values": 18,
+              "most_common": [
+                [
+                  "iter_num(ref_id=1094552,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1094603,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1094640,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1094725,state=active,depth=0)",
+                  1
+                ],
+                [
+                  "iter_num(ref_id=1094742,state=active,depth=0)",
+                  1
+                ]
+              ]
+            },
+            "fp-248": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+                  6
+                ]
+              ]
+            },
+            "fp-288": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "0",
+                  12
+                ],
+                [
+                  "scalar()",
+                  6
+                ]
+              ]
+            },
+            "fp-376": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+                  6
+                ],
+                [
+                  "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+                  6
+                ],
+                [
+                  "0",
+                  6
+                ]
+              ]
+            },
+            "fp-400": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar(umin=0x7fffffffffffffc0,umax=0xffffffffffffffb7)",
+                  12
+                ],
+                [
+                  "scalar(smin=umin=0x7fffffffffffffb8,smax=umax=0x7fffffffffffffbf,smin32=-72,smax32=-65,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0x7fffffffffffffb8; 0x7))",
+                  6
+                ]
+              ]
+            },
+            "fp-424": {
+              "distinct_values": 2,
+              "most_common": [
+                [
+                  "scalar()",
+                  12
+                ],
+                [
+                  "0",
+                  6
+                ]
+              ]
+            },
+            "fp-456": {
+              "distinct_values": 3,
+              "most_common": [
+                [
+                  "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+                  6
+                ],
+                [
+                  "scalar(smin=-16,smax=0x7fffffffffffffef)",
+                  6
+                ],
+                [
+                  "-16",
+                  6
+                ]
+              ]
+            }
+          },
+          "references_with_within_reference_changes": {
+            "R8": 12,
+            "R6": 12,
+            "fp-8": 12,
+            "fp-224": 12,
+            "R2": 12,
+            "R7": 12,
+            "R9": 12
+          }
+        },
+        {
+          "head_B": 559631,
+          "native_region_mapped_visits": 1746,
+          "mapped_visit_partition": {
+            "0x4911": 1746
+          },
+          "head_visits": 85,
+          "iterator_next_B": [
+            559633
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 559633,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 353674,
+          "native_region_mapped_visits": 311,
+          "mapped_visit_partition": {
+            "0x4911": 311
+          },
+          "head_visits": 311,
+          "iterator_next_B": [
+            353676
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 353676,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 383992,
+          "native_region_mapped_visits": 296,
+          "mapped_visit_partition": {
+            "0x4911": 296
+          },
+          "head_visits": 296,
+          "iterator_next_B": [
+            383994
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 383994,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 324444,
+          "native_region_mapped_visits": 296,
+          "mapped_visit_partition": {
+            "other": 780,
+            "0x4911": 296
+          },
+          "head_visits": 296,
+          "iterator_next_B": [
+            324446
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 324446,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 367918,
+          "native_region_mapped_visits": 288,
+          "mapped_visit_partition": {
+            "0x4911": 288
+          },
+          "head_visits": 288,
+          "iterator_next_B": [
+            367920
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 367920,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 416136,
+          "native_region_mapped_visits": 282,
+          "mapped_visit_partition": {
+            "0x4911": 282
+          },
+          "head_visits": 282,
+          "iterator_next_B": [
+            416138
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 416138,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 400066,
+          "native_region_mapped_visits": 267,
+          "mapped_visit_partition": {
+            "0x4911": 267
+          },
+          "head_visits": 267,
+          "iterator_next_B": [
+            400068
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 400068,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        },
+        {
+          "head_B": 435193,
+          "native_region_mapped_visits": 227,
+          "mapped_visit_partition": {
+            "0x4911": 227
+          },
+          "head_visits": 227,
+          "iterator_next_B": [
+            435195
+          ],
+          "captured_head_instructions": 0,
+          "reference_sets": 0,
+          "predecessor_counts": {},
+          "iterator_next": [
+            {
+              "B": 435195,
+              "processed_instructions": 0,
+              "direct_safe": 0,
+              "branch_safe": 0
+            }
+          ],
+          "explicit_safe_transitions": 0,
+          "first_observed_reference_differences": {},
+          "references_with_within_reference_changes": {}
+        }
+      ],
+      "observed_failed_convergence_heads": [],
+      "conclusion": "Captured numeric loops have explicit pruning evidence; no failed-convergence head is established by these retained states. Unsampled heads have no assigned state differences."
+    }
+  ]
+}

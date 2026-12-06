@@ -1,0 +1,104 @@
+{
+  "object": "/workspaces/kprog-raw/xlsframe100/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "frames": [
+    {
+      "section": ".text",
+      "depth": 0,
+      "rounded": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "depth": 504,
+      "rounded": 512
+    }
+  ],
+  "rounded_chain": 512,
+  "mapping": [
+    {
+      "section": "kprobe/trusted",
+      "B": 353580,
+      "BTF_B": 353568,
+      "line": 19785,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R9, X86_R9, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x50cf: test   r9,r9 */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 353871,
+      "BTF_B": 353613,
+      "line": 19792,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBP, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x50d4: mov    rbp,QWORD PTR [r9] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 353873,
+      "BTF_B": 353613,
+      "line": 19792,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBP, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x50d4: mov    rbp,QWORD PTR [r9] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 353904,
+      "BTF_B": 353898,
+      "line": 19808,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG, X86_R8, X86_RBP, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x50e4: cmp    r8,rbp */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 354033,
+      "BTF_B": 354031,
+      "line": 19983,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RAX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 24ULL);",
+      "P": "/* 0x5187: lea    rax,[rcx+0x18] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 300507,
+      "BTF_B": 300507,
+      "line": 15921,
+      "source": "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RAX, (__u64)(__u32)__x86_word_iter * 8ULL, X86_WIDTH_64);",
+      "P": null,
+      "source_line_matches": false
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 300813,
+      "BTF_B": 300813,
+      "line": 15929,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "P": "/* 0x4192: mov    QWORD PTR [rdi+rax*1],rcx */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 301113,
+      "BTF_B": 301113,
+      "line": 120,
+      "source": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "P": null,
+      "source_line_matches": false
+    }
+  ],
+  "source_commit": "cb8811f95a721f98a9039649456ccfed3eff3838",
+  "request": "post-LSEu4v",
+  "verdict": "refused",
+  "refusal_B": 301113,
+  "processed": 665594,
+  "native_store": "0x4192",
+  "native_store_at_B": 300813,
+  "index_setup_B": 300507,
+  "numeric_index_semantics": "0 <= index < floor(length/8), length <=4095",
+  "old_offset_unsigned_max": "0x3fffffff8",
+  "identity_mask": 511,
+  "conservative_access_end": 32137,
+  "map_value_bytes": 32536,
+  "candidate": "86633ed65f288a98bda0aaf0977b61cc07244315"
+}

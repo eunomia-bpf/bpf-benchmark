@@ -1,0 +1,25 @@
+Tracee post-LSEu4v: before 0/1 accepted; after on landed source 0/1 accepted. Recorded x86 baseline 299/385; application-wide counts belong to the census.
+
+Saved production commits: cda396d501 restores measured lowering from cb8811f95a; 86633ed65f preserves the counted-copy interval with an identity mask. Neither is landed yet. Five focused tests pass. Rendering confirms all three proven counted copies retain explicit bounded indices.
+
+The previous pipeline is complete: B at cb8811f95a was refused at B301113, processed 665594 instructions, stack depth 488 B; the caller object uses 504 B and the rounded chain is 512 B. Its one load is already indexed. No repeated claim or load was made.
+
+The refusal is an interval loss in the newly counted word copy, rather than a measured processing-limit failure. B300507 initializes the counted offset from the iterator index. B300813 maps exactly to native P0x4192's qword store; B301113 is its inline store instruction. Before it, R9 has unsigned interval 0..0x3fffffff8. The destination base has fixed offset 142 and variable offset 0..27899 in event_data_map (32536 bytes). The existing native clamp at P0x40bb..P0x40d0 establishes length <=4095. For the numeric copy, index is in [0, length/8), so index <=510. Masking index with 511 preserves each possible value and exposes a static offset <=4088. The resulting conservative upper access bound is 142+27899+4088+8=32137, within 32536. No source access, flag update, fault recovery, or residual-tail operation is removed or reordered.
+
+Candidate 86633ed65f applies that identity to all three proven counted copies, at native P0x1599, P0x418e, and P0x469d. It follows restoration cda396d501 of cb8811f95a. Five tests pass: rendered differential execution for lengths 0..4095, overlap and recovered faults; predecessor-path and external-entry proof cases; and identity of the index mask for every admitted clamp bound 8..4096. Rendering confirms three counted copies have explicit index masks.
+
+Region evidence retains B at f47f805798 and its existing refusal; aggregate counters are xlsframe99, and the state suffix is the distinct xlsframe98 diagnostic. They are not chronologically aligned. No retained B is reloaded. Attribution uses each loop's mapped native instructions and retains mixed regions. States outside the retained suffix remain unsampled. Printed state differences are not assigned a role in the checker's live-state comparison.
+
+Native call P0x1654: 7,793,735 aggregate visits, 16 attributed lowered loops, 13 sampled heads (B245963, B193271, B214896, B221718, B197897, B228536, B235617, B208081, B218329, B201277, B225149, B204701, B211507). No head is established as failing convergence. Exact incoming-value distributions, within-reference changes, explicit safe records, and mixed attribution are in region-evidence.json.
+
+Native call P0x3f34: 3,642,740 aggregate visits, 3 attributed lowered loops, 3 sampled heads (B266055, B489478, B344478). No head is established as failing convergence. Exact incoming-value distributions, within-reference changes, explicit safe records, and mixed attribution are in region-evidence.json.
+
+Native call P0x4911: 2,303,488 aggregate visits, 9 attributed lowered loops, 1 sampled heads (B303446). No head is established as failing convergence. Exact incoming-value distributions, within-reference changes, explicit safe records, and mixed attribution are in region-evidence.json.
+
+The measured reason for the next lowering change is the indexed B301113 interval refusal. The retained numeric-loop samples do not support claiming failed convergence in the three call regions. Every earlier verdict remains attached to its own B and source commit.
+
+Exact next step: Read pipeline-status.json once PID 383417 exits. The pipeline generates only post-LSEu4v with candidate 86633ed65f, checks the rounded frame chain <=512 B, compares with the retained cb8811f95a object using bsame.py, and claims only a changed B. Claim reserved permits its first load; retained or busy skips it. Any actual verdict is indexed. The pipeline lands through wt.sh only on acceptance; otherwise it saves and drops the task worktree. Read summary.log with coordinator/tools/vlog.py; keep every earlier B verdict. On a new refusal, continue from that precise instruction and source commit.
+
+Background: pipeline PID 383417; generation PID 383422. Started 2026-12-06T21:18:57Z. Expected generation completion around 21:34Z from the previous 875-second generation, followed by comparison and one possible guest load. Outputs: /workspaces/kprog-raw/xlsframe101/gen/, /workspaces/kprog-raw/xlsframe101/verdicts/, /workspaces/kprog-raw/xlsframe101/pipeline-status.json. The pipeline commits its final receipt itself. Current outcome: generation dispatched. No verdict exists yet for candidate 86633ed65f.
+
+Blockers: no landed acceptance gain yet. The active pipeline owns the remaining generation/comparison/load step; do not start a duplicate or claim/load its B again. Worktree: /var/tmp/kprog-worktrees/kprog-xlsframe101, created 2026-12-06 about 21:16Z; pipeline removes it on completion, within the 3-hour TTL.

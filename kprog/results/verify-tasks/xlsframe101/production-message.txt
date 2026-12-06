@@ -1,0 +1,5 @@
+Preserve proven word-copy index intervals in numeric iteration
+
+B at cb8811f95a is refused at B301113: the counted index has an offset range up to 0x3fffffff8 despite a native clamp to 4095 bytes. Mask the numeric iterator index to the power-of-two envelope of the proven source bound. Every admitted iteration index is unchanged, and native loads, stores, flags, faults and residual tails remain in order.
+
+Design: kprog/docs/design.md specifies a faithful ISA interpreter specialized to P. This identity under the established clamp preserves that equivalence and exposes the source interval to ordinary static analysis. Five focused tests pass, including all admitted clamp bounds and rendered differential execution.
