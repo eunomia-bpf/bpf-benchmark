@@ -1,0 +1,29 @@
+P	logged_instruction_records	mnemonic	operands
+0x1f4	11844	mov	DWORD PTR [r12+r13*1], 0x0
+0xa37	11055	mov	BYTE PTR [rdi+rax*1], cl
+0xa33	7371	movzx	ecx, BYTE PTR [rdx+rax*1]
+0xa20	4734	mov	WORD PTR [rdi+rcx*1], si
+0xa07	4734	mov	esi, DWORD PTR [rdx+rcx*1]
+0x4ba	4222	jne	a31 <generic_retkprobe_event+0xa31>
+0xa1c	4208	movzx	esi, WORD PTR [rdx+rcx*1]
+0x4c3	3692	je	61a <generic_retkprobe_event+0x61a>
+0xa0a	3419	mov	DWORD PTR [rdi+rcx*1], esi
+0xa31	3159	mov	eax, eax
+0x491	2904	mov	QWORD PTR [rdi+rax*1], rsi
+0x48d	2376	mov	rsi, QWORD PTR [rdx+rax*1]
+0x4b0	2112	jne	a1a <generic_retkprobe_event+0xa1a>
+0xa2b	2104	je	4c0 <generic_retkprobe_event+0x4c0>
+0x4cc	1846	jne	61d <generic_retkprobe_event+0x61d>
+0xa1a	1578	mov	ecx, eax
+0x495	1056	lea	eax, [rcx+0x8]
+0xa3d	1052	jne	4c9 <generic_retkprobe_event+0x4c9>
+0xa24	1052	add	eax, 0x2
+0x48b	792	mov	eax, ecx
+0x49e	792	mov	ecx, eax
+0x4a6	792	jne	a05 <generic_retkprobe_event+0xa05>
+0xa05	789	mov	ecx, eax
+0xa0d	526	or	eax, 0x4
+0xa10	526	test	r13b, 0x2
+0x498	264	add	ecx, 0x10
+0x4a0	264	jbe	48b <generic_retkprobe_event+0x48b>
+0xa14	263	je	4b6 <generic_retkprobe_event+0x4b6>
