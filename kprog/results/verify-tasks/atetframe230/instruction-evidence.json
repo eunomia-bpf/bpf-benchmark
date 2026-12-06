@@ -1,0 +1,228 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "8719b4360e396b30de7b03a5e663ae5218bd6565",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "first_refusal_instruction": 42850,
+  "processed": 14637,
+  "reported_stack": 400,
+  "reason": "R9 invalid mem access 'scalar'",
+  "preceding_checker_state": [
+    "44715: (b4) w4 = 0                    ; R4=0",
+    "44716: (b7) r6 = 0                    ; R6=0",
+    "44717: (79) r1 = *(u64 *)(r10 -264)   ; R1=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-264=map_value(map=filter_map,ks=4,vs=4096)",
+    "44718: (7b) *(u64 *)(r10 -264) = r1   ; R1=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-264=map_value(map=filter_map,ks=4,vs=4096)",
+    "44719: (79) r5 = *(u64 *)(r10 -256)   ; R5=20 R10=fp0 fp-256=20",
+    "44720: (18) r8 = 0xffff0000c2bd7a30   ; R8=map_value(map=.bss.kprog_stac,ks=4,vs=544,off=256)",
+    "44722: (79) r7 = *(u64 *)(r10 -200)   ; R7=scalar(id=123,smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff)) R10=fp0 fp-200=scalar(id=123,smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff))",
+    "44723: (79) r0 = *(u64 *)(r10 -352)   ; R0=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-352=map_value(map=process_call_he,ks=4,vs=25632)",
+    "44724: (79) r9 = *(u64 *)(r10 -192)   ; R9=scalar(id=124) R10=fp0 fp-192=scalar(id=124)",
+    "44725: (15) if r2 == 0x4d0 goto pc-1880       ; R2=1232",
+    "42846: (7b) *(u64 *)(r10 -248) = r7   ; R7=scalar(id=123,smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff)) R10=fp0 fp-248=scalar(id=123,smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff))",
+    "42847: (bf) r1 = r9                   ; R1=scalar(id=124) R9=scalar(id=124)",
+    "42848: (b7) r2 = 0                    ; R2=0",
+    "42849: (15) if r1 == 0x0 goto pc+328          ; R1=scalar(id=124,umin=1) R9=scalar(id=124,umin=1) fp-192=scalar(id=124,umin=1)",
+    "42850: (61) r1 = *(u32 *)(r9 +4)"
+  ],
+  "B": "/workspaces/kprog-raw/atetframe226/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+  "log": "/workspaces/kprog-raw/atetframe229/results/atetframe229-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+  "index_key": "12cec1ace6f6124b9dad2ae3cd9b549b3ce50e0f7c496e6a51769a41f5d5d3d5",
+  "disassembly": [
+    {
+      "B": 42820,
+      "instruction": "r1 &= -0xf1",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42821,
+      "instruction": "*(u64 *)(r10 - 0x90) = r1",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42822,
+      "instruction": "r1 = *(u64 *)(r10 - 0xf8)",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42823,
+      "instruction": "if w1 == 0x0 goto +0x6 <LBB_END0_7474>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42824,
+      "instruction": "r1 = *(u64 *)(r10 - 0x90)",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42825,
+      "instruction": "r1 &= -0xf01",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42826,
+      "instruction": "*(u64 *)(r10 - 0x90) = r1",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42827,
+      "instruction": "r1 = *(u64 *)(r10 - 0x90)",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42828,
+      "instruction": "r1 &= -0xf001",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42829,
+      "instruction": "*(u64 *)(r10 - 0x90) = r1",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18545"
+    },
+    {
+      "B": 42830,
+      "instruction": "if r2 != 0x0 goto +0x1 <LBB_END0_7476>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18556"
+    },
+    {
+      "B": 42831,
+      "instruction": "if w3 == 0xa goto +0x2d95 <LBB_END0_8973>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18556"
+    },
+    {
+      "B": 42832,
+      "instruction": "if w3 == 0x9 goto +0x1 <LBB_END0_7477>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18556"
+    },
+    {
+      "B": 42833,
+      "instruction": "goto -0x216 <LBB_END0_7444>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18556"
+    },
+    {
+      "B": 42834,
+      "instruction": "w4 = 0x0",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42835,
+      "instruction": "r1 = *(u64 *)(r10 - 0x180)",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42836,
+      "instruction": "*(u64 *)(r10 - 0x108) = r1",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42837,
+      "instruction": "r5 = *(u64 *)(r10 - 0x100)",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42838,
+      "instruction": "r8 = 0x100 ll",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42840,
+      "instruction": "r7 = *(u64 *)(r10 - 0x120)",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42841,
+      "instruction": "r0 = *(u64 *)(r10 - 0xc8)",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42842,
+      "instruction": "r6 = 0x1",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42843,
+      "instruction": "r9 = *(u64 *)(r10 - 0xc0)",
+      "location": "; LBB_END0_7477():"
+    },
+    {
+      "B": 42844,
+      "instruction": "if r2 == 0x4d0 goto +0x1 <LBB_END0_7478>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18556"
+    },
+    {
+      "B": 42845,
+      "instruction": "goto +0x13 <LBB_END0_7481>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:18556"
+    },
+    {
+      "B": 42846,
+      "instruction": "*(u64 *)(r10 - 0xf8) = r7",
+      "location": "; LBB_END0_7478():"
+    },
+    {
+      "B": 42847,
+      "instruction": "r1 = r9",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:4113"
+    },
+    {
+      "B": 42848,
+      "instruction": "r2 = 0x0",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:4113"
+    },
+    {
+      "B": 42849,
+      "instruction": "if r1 == 0x0 goto +0x148 <LBB_END0_7554>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:4113"
+    },
+    {
+      "B": 42850,
+      "instruction": "r1 = *(u32 *)(r9 + 0x4)",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:4113"
+    },
+    {
+      "B": 42851,
+      "instruction": "w2 = w1",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:4113"
+    },
+    {
+      "B": 42852,
+      "instruction": "if w1 < 0x26 goto +0x145 <LBB_END0_7554>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:4113"
+    },
+    {
+      "B": 42853,
+      "instruction": "goto +0x14d <LBB_END0_7556>",
+      "location": "; /var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c:4113"
+    },
+    {
+      "B": 42854,
+      "instruction": "w4 = 0x0",
+      "location": "; LBB_END0_7480():"
+    },
+    {
+      "B": 42855,
+      "instruction": "r1 = *(u64 *)(r10 - 0x180)",
+      "location": "; LBB_END0_7480():"
+    }
+  ],
+  "btf_line_evidence": [
+    {
+      "B": 42830,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c",
+      "line": 18556,
+      "column": 2,
+      "source": "\tARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_192c);"
+    },
+    {
+      "B": 42847,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-dd8cf0da3d61f33921d1670befe8a92fb8955d33ac4160f7706d6db56f10b352-aa_e9vie/generated/trusted_arm64.bpf.c",
+      "line": 4113,
+      "column": 2,
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+    }
+  ],
+  "B_sha256": "f8ec833c1495aa8a83fe33046294e5209edf97305ea6ac8dd06da4e36328188e",
+  "summary": "B42843 reloads R9 from r10-192; B42850 reads 32 bits at R9+4, corresponding to the static ARM64 load X8 from X19+4. The checker classifies R9 as scalar at this read.",
+  "next_step": "Trace X19 value and static pointer provenance through the r10-192 spill and paired-restore lowering before B42843. Check whether the source operation is well typed. If so, preserve that provenance during lowering without new runtime checks; otherwise retain the semantic refusal. Generate only post-JJoagQ for a new source candidate, compare with this retained B, then claim and load only a different unrecorded B once."
+}
