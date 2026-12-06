@@ -29,12 +29,16 @@ theorem execute {m before : CC.Mem} {words : Cells false m} {tags : Cells true m
     (tagSlot : CC.Mem.load .Mint64 before tagTable.block 80 = some (.Vptr (tags.block 10) 0))
     (wordRight : CC.Mem.validAccess before .Mint64 (words.block 10) 0 .Writable = true)
     (tagRight : CC.Mem.validAccess before .Mint8unsigned (tags.block 10) 0 .Writable = true)
-    (le : CC.TempEnv) (k : CC.Cont) :
+    (le : CC.TempEnv) (k : CC.Cont)
+    (zero : le.get ___a64_load_value__1 = some (.Vlong (0#64)))
+    (width : le.get ___a64_l_width__5 = some (.Vint (8#32))) :
     ∃ effect : Stores before words tags (0#8),
       InternalRun ge 69
-        (.State procedure Arm64CiliumCallerConfigByteSecondExit.writeFault
-          (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k) (allocation m).1 le before)
-        (.State procedure .Sskip (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k)
+        (.State procedure Arm64CiliumCallerConfigByteSecondWriterCall.call
+          ((.Kseq Arm64CiliumCallerConfigByteSecondWriterCall.post
+          (Arm64CiliumCallerConfigByteSecondWriterCall.tail k))) (allocation m).1 le before)
+        (.State procedure .Sskip ((.Kseq Arm64CiliumCallerConfigByteSecondWriterCall.post
+          (Arm64CiliumCallerConfigByteSecondWriterCall.tail k)))
           (allocation m).1 le effect.after) ∧
       CC.Mem.load .Mint64 effect.after (words.block 10) 0 = some (.Vlong (0#64)) ∧
       CC.Mem.load .Mint8unsigned effect.after (tags.block 10) 0 = some (.Vint (0#32)) ∧
@@ -48,7 +52,7 @@ theorem execute {m before : CC.Mem} {words : Cells false m} {tags : Cells true m
     (CC.Mem.load_store_other effect.word .Mint64 entry.block 8 (.inl wordHeader)).trans tagRoot
   have tagSlotAfter : CC.Mem.load .Mint64 effect.middle tagTable.block 80 = some (.Vptr (tags.block 10) 0) :=
     (CC.Mem.load_store_other effect.word .Mint64 tagTable.block 80 (.inl wordTableOther)).trans tagSlot
-  have call := Arm64CiliumCallerConfigByteSecondFaultCall.execute entered entry.block entry.binding le before k
+  have call := Arm64CiliumCallerConfigByteSecondFaultCall.execute entered entry.block entry.binding le before k zero width
   have helper : InternalRun ge 67
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_write)
         [.Vptr entry.block 0,.Vlong (10#64),.Vlong (0#64),.Vint (8#32)]

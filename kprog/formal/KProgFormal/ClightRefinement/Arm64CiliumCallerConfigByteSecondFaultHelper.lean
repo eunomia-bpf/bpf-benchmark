@@ -8,7 +8,7 @@ namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFaultHel
 open Arm64Producer
 open Arm64ProducerRegisterStorage
 
-def procedure : CC.Function := Arm64Program.f_kprog_arm64_program_write
+noncomputable def procedure : CC.Function := Arm64Program.f_kprog_arm64_program_write
 
 private structure Pieces where
   eager : CC.Stmt
@@ -20,7 +20,7 @@ private structure Pieces where
   releaseTest : CC.Expr
   releaseAlternative : CC.Stmt
 
-private def pieces : Pieces := by
+private noncomputable def pieces : Pieces := by
   run_tac do
     let mut root ← Lean.Elab.Term.elabTerm (← `(procedure.fn_body)) none
     root ← Lean.Meta.withTransparency .all (Lean.Meta.whnf root)
@@ -49,23 +49,23 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
   Lean.Elab.Tactic.closeMainGoal `actual_writer_part actual
 
-private def eager : CC.Stmt := by
+private noncomputable def eager : CC.Stmt := by
   run_tac cachePart (← `(pieces.eager))
-private def regSet : CC.Stmt := by
+private noncomputable def regSet : CC.Stmt := by
   run_tac cachePart (← `(pieces.regSet))
-private def masked : CC.Stmt := by
+private noncomputable def masked : CC.Stmt := by
   run_tac cachePart (← `(pieces.masked))
-private def spTest : CC.Expr := by
+private noncomputable def spTest : CC.Expr := by
   run_tac cachePart (← `(pieces.spTest))
-private def spAlternative : CC.Stmt := by
+private noncomputable def spAlternative : CC.Stmt := by
   run_tac cachePart (← `(pieces.spAlternative))
-private def ordinary : CC.Stmt := by
+private noncomputable def ordinary : CC.Stmt := by
   run_tac cachePart (← `(pieces.ordinary))
-private def releaseTest : CC.Expr := by
+private noncomputable def releaseTest : CC.Expr := by
   run_tac cachePart (← `(pieces.releaseTest))
-private def releaseAlternative : CC.Stmt := by
+private noncomputable def releaseAlternative : CC.Stmt := by
   run_tac cachePart (← `(pieces.releaseAlternative))
-private def body : CC.Stmt := .Ssequence eager (.Ssequence regSet (.Ssequence masked
+private noncomputable def body : CC.Stmt := .Ssequence eager (.Ssequence regSet (.Ssequence masked
   (.Ssequence (.Sifthenelse spTest spAlternative ordinary)
     (.Sifthenelse releaseTest releaseAlternative .Sskip))))
 private theorem body_eq : procedure.fn_body = .Sloop body .Sbreak := rfl
