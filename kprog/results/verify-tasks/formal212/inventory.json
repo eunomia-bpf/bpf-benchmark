@@ -1,0 +1,240 @@
+{
+  "baseline": "cbdb6e4c8226dc5f16b03ae1e7793149e1ddcf30",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "changed_modules": 12,
+  "changed_module_theorem_names": 130,
+  "theorem_names_preserved": true,
+  "changed_module_theorems": {
+    "Arm64CiliumCallerLinkedSPCall.lean": [
+      "header_value",
+      "payload_value",
+      "reg_value",
+      "tag_value",
+      "argument_types",
+      "cast_header",
+      "cast_payload",
+      "cast_reg",
+      "cast_tag",
+      "arguments_value",
+      "callee_value",
+      "function_class",
+      "callee_type",
+      "call_ready"
+    ],
+    "Arm64CiliumCallerMOVReaders.lean": [
+      "layout",
+      "pointer_layout",
+      "observation",
+      "helpers",
+      "pointer_cont",
+      "pointer_return",
+      "tag_ready",
+      "tag_return",
+      "writer_ready",
+      "tag_absent",
+      "writer_absent",
+      "unshadowed",
+      "invoke"
+    ],
+    "Arm64CiliumCallerSPPreindex.lean": [
+      "source",
+      "setup_source",
+      "branch_source",
+      "condition_value_in",
+      "condition_value",
+      "condition_type",
+      "delta_value",
+      "pp_value",
+      "nonzero_value",
+      "compare_value",
+      "branch_type",
+      "compare_type",
+      "bool_one",
+      "execute_at",
+      "execute_in",
+      "execute"
+    ],
+    "Arm64CiliumCallerSPWriterCall.lean": [
+      "call_source",
+      "resolved",
+      "callee_lookup",
+      "unshadowed",
+      "header_value_at",
+      "header_value",
+      "payload_value",
+      "reg_value",
+      "tag_value",
+      "argument_types",
+      "cast_header",
+      "cast_payload",
+      "cast_reg",
+      "cast_tag",
+      "arguments_value",
+      "callee_value_at",
+      "callee_value",
+      "function_class",
+      "callee_type",
+      "call_ready"
+    ],
+    "Arm64CiliumCallerSPWriterEntry.lean": [
+      "temp_frame",
+      "entry"
+    ],
+    "Arm64MemsetAbiOriginal.lean": [
+      "entry_get",
+      "tag_get",
+      "original"
+    ],
+    "Arm64MemsetAbiRead.lean": [
+      "source",
+      "head_source",
+      "rest_source",
+      "guard_source",
+      "layout",
+      "root_step",
+      "byte_step",
+      "read_prefix",
+      "condition_eval",
+      "stack_select",
+      "execute",
+      "transport"
+    ],
+    "Arm64MemsetArmSelect.lean": [
+      "execute",
+      "original"
+    ],
+    "Arm64MemsetLossSetup.lean": [
+      "source",
+      "body_source",
+      "rest1_source",
+      "rest2_source",
+      "rest3_source",
+      "widen_byte",
+      "execute",
+      "abi_inputs",
+      "inputs",
+      "original"
+    ],
+    "Arm64MemsetPointerRoute.lean": [
+      "source",
+      "path_source",
+      "loop_source",
+      "body_source",
+      "tail_source",
+      "ordinary_source",
+      "enter",
+      "layout",
+      "union_layout",
+      "read_source",
+      "root_rest_source",
+      "slot_rest_source",
+      "root_step",
+      "slot_step",
+      "word_step",
+      "word_read",
+      "read",
+      "finish",
+      "execute",
+      "initial_inputs",
+      "original_inputs",
+      "original"
+    ],
+    "Arm64MemsetStackAction.lean": [
+      "cases16",
+      "execute",
+      "result"
+    ],
+    "Arm64MemsetStackRoute.lean": [
+      "source",
+      "selected_source",
+      "bsrc_source",
+      "rest_source",
+      "sp_source",
+      "select",
+      "layout",
+      "root_step",
+      "read_step",
+      "sp",
+      "execute",
+      "original_inputs",
+      "original"
+    ]
+  },
+  "added_proof_placeholders": 0,
+  "method": "Recount Arm64Cilium modules and theorem declarations; compare every changed module theorem-name list against baseline; scoped witnesses and other applications remain unchanged.",
+  "proof_diff": [
+    "3\t3\tkprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPCall.lean",
+    "6\t6\tkprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReaders.lean",
+    "2\t2\tkprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPPreindex.lean",
+    "4\t4\tkprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean",
+    "4\t4\tkprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterEntry.lean",
+    "2\t2\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetAbiOriginal.lean",
+    "5\t5\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetAbiRead.lean",
+    "1\t1\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetArmSelect.lean",
+    "1\t1\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetLossSetup.lean",
+    "1\t1\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetPointerRoute.lean",
+    "6\t4\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackAction.lean",
+    "5\t5\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStackRoute.lean"
+  ]
+}
