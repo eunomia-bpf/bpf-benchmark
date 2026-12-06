@@ -1,0 +1,266 @@
+{
+  "request": "post-3JT6pR",
+  "P": "0xb64",
+  "source_commit": "334bc791b2f8b8341658e5397dd199238af77f3f",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "capture": {
+    "archive": "/workspaces/kprog-raw/arange93/arange93-diagnostic-result.tar.gz",
+    "sha256": "7055e1d3ca8812fe7a14224e70157c10ddeb046ad5e08e66a12ec5372e6d222d",
+    "instruction_visits": 645275,
+    "distinct_instructions": 1792
+  },
+  "region": [
+    {
+      "B": 151869,
+      "visits": 454,
+      "instruction": "151869: (85) call bpf_probe_read_user#112",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "",
+          454
+        ]
+      ],
+      "values": {}
+    },
+    {
+      "B": 151871,
+      "visits": 9988,
+      "instruction": "151871: (18) r2 = 0xffff0000c228e930",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+          9988
+        ]
+      ],
+      "values": {
+        "R2": {
+          "map_value(map=.bss.kprog_stac,ks=4,vs=496)": 9988
+        }
+      }
+    },
+    {
+      "B": 151890,
+      "visits": 9988,
+      "instruction": "151890: (07) r1 += 8",
+      "distinct_states": 22,
+      "sample_states": [
+        [
+          "R1=8",
+          454
+        ],
+        [
+          "R1=16",
+          454
+        ],
+        [
+          "R1=24",
+          454
+        ],
+        [
+          "R1=32",
+          454
+        ],
+        [
+          "R1=40",
+          454
+        ],
+        [
+          "R1=48",
+          454
+        ]
+      ],
+      "values": {
+        "R1": {
+          "8": 454,
+          "16": 454,
+          "24": 454,
+          "32": 454,
+          "40": 454,
+          "48": 454,
+          "56": 454,
+          "64": 454,
+          "72": 454,
+          "80": 454,
+          "88": 454,
+          "96": 454,
+          "104": 454,
+          "112": 454,
+          "120": 454,
+          "128": 454,
+          "136": 454,
+          "144": 454,
+          "152": 454,
+          "160": 454,
+          "168": 454,
+          "176": 454
+        }
+      }
+    },
+    {
+      "B": 151891,
+      "visits": 9988,
+      "instruction": "151891: (55) if r1 != 0xb0 goto pc-21",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "",
+          9988
+        ]
+      ],
+      "values": {}
+    },
+    {
+      "B": 151892,
+      "visits": 454,
+      "instruction": "151892: (79) r1 = *(u64 *)(r10 -208)",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "R1=0 R10=fp0 fp-208=0",
+          454
+        ]
+      ],
+      "values": {
+        "R1": {
+          "0": 454
+        },
+        "R10": {
+          "fp0": 454
+        },
+        "fp-208": {
+          "0": 454
+        }
+      }
+    },
+    {
+      "B": 151923,
+      "visits": 454,
+      "instruction": "151923: (79) r1 = *(u64 *)(r10 -208)",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "R1=0 R10=fp0 fp-208=0",
+          454
+        ]
+      ],
+      "values": {
+        "R1": {
+          "0": 454
+        },
+        "R10": {
+          "fp0": 454
+        },
+        "fp-208": {
+          "0": 454
+        }
+      }
+    },
+    {
+      "B": 151926,
+      "visits": 454,
+      "instruction": "151926: (5f) r1 &= r2",
+      "distinct_states": 2,
+      "sample_states": [
+        [
+          "R1=0 R2=0xffffff0fffffffff",
+          453
+        ],
+        [
+          "",
+          1
+        ]
+      ],
+      "values": {
+        "R1": {
+          "0": 453
+        },
+        "R2": {
+          "0xffffff0fffffffff": 453
+        }
+      }
+    },
+    {
+      "B": 151927,
+      "visits": 453,
+      "instruction": "151927: (7b) *(u64 *)(r10 -208) = r1",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "R1=0 R10=fp0 fp-208=0",
+          453
+        ]
+      ],
+      "values": {
+        "R1": {
+          "0": 453
+        },
+        "R10": {
+          "fp0": 453
+        },
+        "fp-208": {
+          "0": 453
+        }
+      }
+    },
+    {
+      "B": 151958,
+      "visits": 453,
+      "instruction": "151958: (79) r1 = *(u64 *)(r10 -200)",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "R1=0xb0666600000000 R10=fp0 fp-200=0xb0666600000000",
+          453
+        ]
+      ],
+      "values": {
+        "R1": {
+          "0xb0666600000000": 453
+        },
+        "R10": {
+          "fp0": 453
+        }
+      }
+    },
+    {
+      "B": 151978,
+      "visits": 453,
+      "instruction": "151978: (61) r3 = *(u32 *)(r10 -136)",
+      "distinct_states": 1,
+      "sample_states": [
+        [
+          "R3=6 R10=fp0 fp-136=mmmm6",
+          453
+        ]
+      ],
+      "values": {
+        "R3": {
+          "6": 453
+        },
+        "R10": {
+          "fp0": 453
+        }
+      }
+    }
+  ],
+  "parent_state_summary": "parent-state-summary.json",
+  "observations": [
+    "B151871-B151891 release loop: 9988 visits = 454 entries times 22 iterations. Eight independent input reads and byte stores remain per iteration.",
+    "B151892-B151927 packed-tag input fp-208 stays zero. B151926 has 453 complete zero-input records and one empty state field at the limit.",
+    "Preceding live parent checkpoints have 379 distinct snapshots over 454 entries. Per-field interval bounds are counted after removing scalar IDs; local state equality relationships are retained in the separate full-state count.",
+    "The checkpoint is before entry to the mask sequence, not a complete live-state snapshot at B151926. The observed instruction-local states do not prove where all path distinctions arise."
+  ],
+  "next_instruction_region": {
+    "start": 151606,
+    "end": 151847,
+    "focus": [
+      "B151606 saved count fp-264",
+      "B151645 saved count fp-312",
+      "B151796 count equality comparison",
+      "B151817/B151847 reload fp-312"
+    ]
+  }
+}
