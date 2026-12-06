@@ -1,0 +1,118 @@
+{
+  "source_commit": "a2d35892f683aa950233d4b6a1c27c6a12e8b985",
+  "diagnostic_only": true,
+  "captured_visits": 687340,
+  "endpoint": 167668,
+  "endpoint_visits": 113,
+  "post_tail_native_pcs": [
+    "0xbc4",
+    "0xc14"
+  ],
+  "source_mapping_note": "The inherited P0xbac comment describes the enclosing fused range. Encode guards and emitted operation identify this store as P0xbc4/P0xc14.",
+  "hottest": [
+    {
+      "B": 165711,
+      "visits": 10788,
+      "instruction": "165711: (56) if w3 != 0x4 goto pc+5",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {}
+    },
+    {
+      "B": 165717,
+      "visits": 10788,
+      "instruction": "165717: (18) r6 = 0xffff0000c247e130",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {}
+    },
+    {
+      "B": 165719,
+      "visits": 10788,
+      "instruction": "165719: (79) r9 = *(u64 *)(r10 -288)",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {
+        "R9": 80,
+        "fp-288": 80
+      }
+    },
+    {
+      "B": 165720,
+      "visits": 10788,
+      "instruction": "165720: (56) if w3 != 0xa goto pc+2",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {}
+    },
+    {
+      "B": 165723,
+      "visits": 7108,
+      "instruction": "165723: (7b) *(u64 *)(r6 +336) = r5",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {}
+    },
+    {
+      "B": 165724,
+      "visits": 7108,
+      "instruction": "165724: (b4) w1 = 11",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {}
+    },
+    {
+      "B": 165725,
+      "visits": 7108,
+      "instruction": "165725: (16) if w3 == 0x0 goto pc+1",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {}
+    },
+    {
+      "B": 165726,
+      "visits": 7108,
+      "instruction": "165726: (bc) w1 = w3",
+      "generated_line": 8881,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+      "differing_counts": {}
+    },
+    {
+      "B": 165709,
+      "visits": 6162,
+      "instruction": "165709: (57) r1 &= 255",
+      "generated_line": 8844,
+      "source": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "differing_counts": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 165710,
+      "visits": 6162,
+      "instruction": "165710: (73) *(u8 *)(r6 +0) = r1",
+      "generated_line": 8845,
+      "source": "ARM64_SIM_L_STORE_ADDR(__a64_tail_dest, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));",
+      "differing_counts": {
+        "R1": 2,
+        "R6": 12
+      }
+    },
+    {
+      "B": 165643,
+      "visits": 4268,
+      "instruction": "165643: (16) if w7 == 0x0 goto pc+67",
+      "generated_line": 8843,
+      "source": "if (__a64_tail_remaining >= 1U) {",
+      "differing_counts": {}
+    },
+    {
+      "B": 165644,
+      "visits": 4268,
+      "instruction": "165644: (b4) w1 = 0",
+      "generated_line": 8843,
+      "source": "if (__a64_tail_remaining >= 1U) {",
+      "differing_counts": {}
+    }
+  ]
+}
