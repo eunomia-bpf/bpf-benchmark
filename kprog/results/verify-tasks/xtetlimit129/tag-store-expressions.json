@@ -1,0 +1,61 @@
+[
+  {
+    "block": 9486,
+    "store": "STD killed $r5, %stack.201, 0",
+    "preceding": [
+      "successors: %bb.9487(0x40000000), %bb.9488(0x40000000)",
+      "liveins: $r0, $r2, $r5, $r6, $r7, $r8, $w3",
+      "",
+      "DBG_LABEL !5488, debug-location !18258"
+    ],
+    "following": [
+      "$w1 = MOV_ri_32 0",
+      "STW32 killed $w1, %stack.198, 0",
+      "$w1 = MOV_ri_32 0, implicit-def $r1"
+    ]
+  },
+  {
+    "block": 9518,
+    "store": "STD killed $r4, %stack.201, 0",
+    "preceding": [
+      "successors: %bb.13831(0x80000000)",
+      "liveins: $r1, $r2, $r3, $r4, $r6",
+      "",
+      "$r5 = COPY killed $r4",
+      "$r4 = LDD %stack.180, 0",
+      "$r4 = nuw nsw ADD_ri killed $r4, 4, debug-location !14355"
+    ],
+    "following": [
+      "$r4 = LD_imm64 @__x86_sim_stack_arena, debug-location !18370",
+      "STD killed $r3, killed $r4, 32, debug-location !18370 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 4)`, !tbaa !14314)",
+      "$r3 = LDD %stack.132, 0, debug-location !18370 :: (volatile dereferenceable load (s64) from %ir.134, !tbaa !14292)"
+    ]
+  },
+  {
+    "block": 14522,
+    "store": "STD killed $r3, %stack.201, 0",
+    "preceding": [
+      "successors: %bb.14523(0x80000000)",
+      "liveins: $r0, $r1, $r9, $w5",
+      "",
+      "$w2 = MOV_ri_32 0",
+      "$r3 = MOV_ri 0"
+    ],
+    "following": [
+      ""
+    ]
+  },
+  {
+    "block": 14531,
+    "store": "STD killed $r4, %stack.201, 0",
+    "preceding": [
+      "successors: %bb.14532(0x80000000)",
+      "liveins: $r0, $r1, $r4, $r9",
+      "",
+      "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w4, 2147483657 /* reguse tiedto:$0 */, $w4(tied-def 3), !21021, implicit killed $r4, implicit-def $r4, debug-location !21020"
+    ],
+    "following": [
+      ""
+    ]
+  }
+]

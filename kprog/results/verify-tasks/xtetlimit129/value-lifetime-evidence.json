@@ -1,0 +1,94 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "4e546a266be164c33a2cf0335916d511ed95a1f4",
+  "frame_bytes": [
+    520
+  ],
+  "colored_slot": 203,
+  "frame_slot": 64,
+  "greedy_slot": 237,
+  "definitions": 4,
+  "loads": [
+    {
+      "load": {
+        "block": 10424,
+        "index": 6,
+        "instruction": "$r8 = LDD %stack.203, 0",
+        "label": "bb.10424 (%ir-block.28751):"
+      },
+      "reaching_stores": [
+        {
+          "block": 10417,
+          "index": 4,
+          "instruction": "STD killed $r5, %stack.203, 0",
+          "label": "bb.10417 (%ir-block.28719):"
+        }
+      ]
+    },
+    {
+      "load": {
+        "block": 10425,
+        "index": 5,
+        "instruction": "$r8 = LDD %stack.203, 0",
+        "label": "bb.10425 (%ir-block.28753):"
+      },
+      "reaching_stores": [
+        {
+          "block": 10417,
+          "index": 4,
+          "instruction": "STD killed $r5, %stack.203, 0",
+          "label": "bb.10417 (%ir-block.28719):"
+        }
+      ]
+    },
+    {
+      "load": {
+        "block": 15463,
+        "index": 4,
+        "instruction": "$r4 = LDD %stack.203, 0",
+        "label": "bb.15463 (%ir-block.42679):"
+      },
+      "reaching_stores": [
+        {
+          "block": 10417,
+          "index": 4,
+          "instruction": "STD killed $r5, %stack.203, 0",
+          "label": "bb.10417 (%ir-block.28719):"
+        },
+        {
+          "block": 10449,
+          "index": 5,
+          "instruction": "STD killed $r4, %stack.203, 0",
+          "label": "bb.10449 (%ir-block.28875):"
+        },
+        {
+          "block": 15453,
+          "index": 5,
+          "instruction": "STD killed $r3, %stack.203, 0",
+          "label": "bb.15453 (%ir-block.42642):"
+        },
+        {
+          "block": 15462,
+          "index": 4,
+          "instruction": "STD killed $r4, %stack.203, 0",
+          "label": "bb.15462 (%ir-block.42673):"
+        }
+      ]
+    }
+  ],
+  "ir_value_expressions": [
+    "%29995 = and i8 %29994, 15, !dbg !18262",
+    "%29996 = add nsw i8 %29995, -1, !dbg !18262",
+    "%29997 = icmp ult i8 %29996, 9, !dbg !18262",
+    "%30002 = icmp eq i64 %29879, 96, !dbg !18262",
+    "%30004 = lshr i64 %.0..0..0..0.7094, 48, !dbg !18262",
+    "%44799 = and i64 %.0..0..0..0.7954, -983041, !dbg !21965",
+    "%44800 = and i64 %.0..0..0..0.7955, -15728641, !dbg !21965",
+    "%44801 = and i64 %.0..0..0..0.7956, -251658241, !dbg !21965",
+    "%44802 = and i64 %.0..0..0..0.7957, -4026531841, !dbg !21965",
+    "%45111 = icmp eq i64 %45110, 0, !dbg !22122",
+    "%45113 = select i1 false, i1 %45111, i1 %45112, !dbg !22122",
+    "%45117 = ptrtoint ptr %226 to i64, !dbg !14097"
+  ],
+  "identity_note": "Fresh mapping from backend-frame-evidence.json by frame-object order and store ordinal."
+}

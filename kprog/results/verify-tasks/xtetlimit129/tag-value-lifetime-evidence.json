@@ -1,0 +1,81 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "04898b8e83fb88209361be5a08d97fffbcadc754",
+  "frame_bytes": [
+    520
+  ],
+  "colored_slot": 201,
+  "frame_slot": 64,
+  "greedy_slot": 227,
+  "definitions": 4,
+  "loads": [
+    {
+      "load": {
+        "block": 9493,
+        "index": 7,
+        "instruction": "$r8 = LDD %stack.201, 0",
+        "label": "bb.9493 (%ir-block.25306):"
+      },
+      "reaching_stores": [
+        {
+          "block": 9486,
+          "index": 4,
+          "instruction": "STD killed $r5, %stack.201, 0",
+          "label": "bb.9486 (%ir-block.25274):"
+        }
+      ]
+    },
+    {
+      "load": {
+        "block": 9494,
+        "index": 4,
+        "instruction": "$r8 = LDD %stack.201, 0",
+        "label": "bb.9494 (%ir-block.25308):"
+      },
+      "reaching_stores": [
+        {
+          "block": 9486,
+          "index": 4,
+          "instruction": "STD killed $r5, %stack.201, 0",
+          "label": "bb.9486 (%ir-block.25274):"
+        }
+      ]
+    },
+    {
+      "load": {
+        "block": 14532,
+        "index": 4,
+        "instruction": "$r4 = LDD %stack.201, 0",
+        "label": "bb.14532 (%ir-block.39234):"
+      },
+      "reaching_stores": [
+        {
+          "block": 9486,
+          "index": 4,
+          "instruction": "STD killed $r5, %stack.201, 0",
+          "label": "bb.9486 (%ir-block.25274):"
+        },
+        {
+          "block": 9518,
+          "index": 6,
+          "instruction": "STD killed $r4, %stack.201, 0",
+          "label": "bb.9518 (%ir-block.25430):"
+        },
+        {
+          "block": 14522,
+          "index": 5,
+          "instruction": "STD killed $r3, %stack.201, 0",
+          "label": "bb.14522 (%ir-block.39197):"
+        },
+        {
+          "block": 14531,
+          "index": 4,
+          "instruction": "STD killed $r4, %stack.201, 0",
+          "label": "bb.14531 (%ir-block.39228):"
+        }
+      ]
+    }
+  ],
+  "ir_value_expressions": [],
+  "identity_note": "Fresh mapping from tag-backend-frame-evidence.json by frame-object order and store ordinal."
+}
